@@ -75,12 +75,13 @@ Two plans at a time. The head becomes two pickers with price and button. Picking
 
 ## The same job elsewhere
 
-- phone: Two plans on screen, either can be changed. Built into this option below 720 px.
+- phone: Two plans on screen, either can be changed. Built into this option below 720 px. See [Two-item comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
 - print: All groups open, the head repeated on every page, no buttons.
 - tablet: All plans side by side from 720 px, first column narrower.
 
 ## Also consider
 
+- [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
 - [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md): Enter your team size and see the cheapest plan and its full price.
 

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare standing desks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  [tabindex="-1"]:focus { outline: 0; }
+  .desk { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+  .none { color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-6); margin-top: calc(var(--sp-2) * -1); } .tools .ui-choice { align-items: center; } .tools .ui-switch { margin: 0; }
+  .tools .key { margin-left: auto; } .tools .key b { color: var(--text); font-weight: var(--fw-strong); }
+  .cmp { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-variant-numeric: tabular-nums; } .cmp col:first-child { width: 21%; }
+  .cmp :is(th, td) { padding: 10px var(--sp-4) 10px 0; text-align: left; vertical-align: top; font-weight: var(--fw-regular); border-bottom: 1px solid var(--line); line-height: 20px; }
+  .cmp .pics > * { padding-bottom: var(--sp-2); border: 0; } .cell { position: relative; } .cell__do { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; }
+  .cell__do .ui-btn { background: var(--surface); }
+  .cmp .names > * { position: sticky; top: 0; z-index: 3; padding-block: var(--sp-2) var(--sp-3); background: var(--surface); border-bottom: 1px solid var(--line-press); }
+  .names b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .names .cost { display: block; margin-bottom: var(--sp-2); }
+  .cmp .group th { padding-top: var(--sp-6); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); border-bottom-color: var(--line-press); }
+  .cmp tbody th[scope="row"] { color: var(--text-muted); } .cmp tbody tr:not(.group):hover > * { background: var(--wash-1); }
+  .cmp td b { font-weight: var(--fw-strong); }
+  .tip { display: inline-grid; place-items: center; width: 24px; height: 24px; margin: -2px 0 -2px 2px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); vertical-align: top; cursor: pointer; } .tip:hover { background: var(--wash-2); color: var(--text); }
+  .slot { display: grid; place-content: center; justify-items: center; gap: 4px; width: 100%; aspect-ratio: 240 / 166; border: 1px dashed var(--line-field); border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .slot:hover { background: var(--wash-1); }
+  .slot small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .ui-popover { max-width: 300px; } .bar { display: none; } .cmp tfoot { display: none; }
+  .pick { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; width: 100%; padding: var(--sp-2) 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .pick:hover { background: var(--wash-1); } .pick .ui-two { min-width: 0; }
+  .hush { border: 0 !important; }
+  @media (max-width: 760px) {
+    /* The fact stands above its values. The desks slide sideways, and their names stay in a bar on top. */
+    .tools .key { margin: 0; } .tools .ui-choice { min-height: 44px; }
+    .slide { overflow-x: auto; margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); scroll-snap-type: x proximity; scroll-padding-left: var(--sp-4); scrollbar-width: none; }
+    .cmp, .cmp :is(thead, tbody, tfoot) { display: block; width: max-content; } .cmp colgroup, .cmp thead :is(td.head0) { display: none; }
+    .cmp tr { display: grid; grid-template-columns: repeat(var(--n), 156px); gap: 0 var(--sp-3); border-bottom: 1px solid var(--line); padding: 10px 0; } .cmp tr[hidden] { display: none; }
+    .cmp :is(th, td) { min-width: 0; padding: 0; border: 0; overflow-wrap: anywhere; } .cmp thead :is(th, td) { scroll-snap-align: start; }
+    .cmp .pics { padding: 0 0 var(--sp-1); border: 0; } .cmp .names { padding: 0 0 var(--sp-4); border-color: var(--line-press); } .cmp .names > * { position: static; padding: 0; border: 0; }
+    .cmp tbody th { grid-column: 1 / -1; font-size: var(--fs-13); } .cmp tbody th > span { position: sticky; left: 0; display: inline-block; } .slide { position: relative; }
+    .cmp .group { padding: var(--sp-5) 0 var(--sp-2); border-color: var(--line-press); } .cmp .group th { padding: 0; }
+    .tip { width: 44px; height: 44px; margin: -12px 0 -12px -8px; } .cmp td { font-weight: var(--fw-medium); }
+    .cell__do { top: 0; right: 0; gap: 0; } .cell__do .ui-btn { background: none; border-color: transparent; } .cell__do .ui-btn .ui-icon { padding: 6px; border-radius: var(--r-md); background: var(--surface); box-sizing: content-box; width: 16px; height: 16px; }
+    .cmp tfoot { display: block; } .cmp tfoot tr { border: 0; padding: var(--sp-4) 0 0; }
+    .bar { position: sticky; top: 0; z-index: 4; display: block; height: 0; margin-block: calc(var(--sp-6) * -1) 0; } .bar > div { position: absolute; inset: 0 calc(var(--sp-4) * -1) auto; overflow: hidden; padding: 0 var(--sp-4); background: var(--surface); border-bottom: 1px solid var(--line-press); visibility: hidden; } .bar.is-on > div { visibility: visible; }
+    .bar ul { display: grid; grid-template-columns: repeat(var(--n), 156px); gap: var(--sp-3); width: max-content; padding: 8px 0; } .bar li { line-height: 20px; } .bar b { display: block; font-weight: var(--fw-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header><h1>Compare standing desks</h1></header>
+  <div class="tools">
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="diff"><span>Show only differences</span></label>
+    <span class="ui-small ui-muted" id="hid" role="status"></span>
+    <span class="ui-small ui-muted key"><b>Bold</b> is the best in the line</span>
+  </div>
+  <div class="bar" id="bar" aria-hidden="true"><div></div></div>
+  <div class="slide" id="slide"><table class="cmp" id="cmp" aria-label="Standing desks side by side"></table></div>
+</main>
+<div class="ui-popover" id="tip" popover role="note"><p></p></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="choose" aria-labelledby="choose-h"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="choose-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="choose-list"></div></dialog>
+<script>
+/* The same seven desks in every option of this type. */
+const DESKS = [
+  { id: 'halden', name: 'Halden 140', price: 749, w: 140, d: 70, low: 62, high: 128, load: 120, steady: 4, top: 'Oak veneer', motors: 2, noise: 44, presets: 4, build: 40, tray: 'Included', years: 10, score: 8.9 },
+  { id: 'tarn', name: 'Tarn Compact', price: 579, w: 100, d: 60, low: 64, high: 126, load: 80, steady: 4, top: 'Laminate', motors: 2, noise: 46, presets: 3, build: 25, tray: 'Included', years: 7, score: 8.6 },
+  { id: 'corrin', name: 'Corrin Pro', price: 1190, w: 160, d: 80, low: 60, high: 132, load: 160, steady: 5, top: 'Solid oak', motors: 2, noise: 41, presets: 4, build: 35, tray: 'Included', years: 15, score: 8.4 },
+  { id: 'merrow', name: 'Merrow Lite', price: 489, w: 120, d: 60, low: 72, high: 118, load: 70, steady: 2, top: 'Laminate', motors: 1, noise: null, presets: 0, build: 55, tray: '$35 extra', years: 5, score: 7.6 },
+  { id: 'sable', name: 'Sable 160', price: 899, w: 160, d: 80, low: 62, high: 127, load: 125, steady: 4, top: 'Bamboo', motors: 2, noise: 49, presets: 4, build: 45, tray: '$49 extra', years: 8, score: 7.9 },
+  { id: 'wexley', name: 'Wexley L-Shape', price: 1340, w: 180, d: 160, low: 63, high: 128, load: 150, steady: 4, top: 'Laminate', motors: 3, noise: 47, presets: 4, build: 90, tray: 'Included', years: 10, score: 8.1 },
+  { id: 'pell', name: 'Pell Crank', price: 329, w: 120, d: 60, low: 71, high: 117, load: 60, steady: 2, top: 'Laminate', motors: 0, noise: null, presets: 0, build: 50, tray: 'None', years: 5, score: 7.0 },
+];
+const desk = (id) => DESKS.find((d) => d.id === id);
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const dollars = (n) => `$${n.toLocaleString('en-AU')}`;
+const STEADY = ['', '', 'Sways a little', '', 'Steady', 'Very steady'];
+const crank = (d) => d.motors === 0;
+/* One list of facts. show: what a person reads. n and best: which end is better, only where that is plain. */
+const FACTS = [
+  ['Size and height', [
+    { key: 'size', name: 'Tabletop size', show: (d) => `${d.w} × ${d.d} cm` },
+    { key: 'range', name: 'Height range', show: (d) => `${d.low} to ${d.high} cm`, n: (d) => d.high - d.low, best: 1, more: (x) => `${x} cm more travel` },
+    { key: 'body', name: 'Suits people from', show: (d) => `${Math.round(d.low / 0.42)} to ${Math.round(d.high / 0.63)} cm tall`, tip: 'Sitting and standing with straight wrists. We work it out from the height range.' },
+    { key: 'thick', name: 'Tabletop thickness', show: () => '25 mm' }]],
+  ['Strength', [
+    { key: 'load', name: 'Maximum load', show: (d) => `${d.load} kg`, n: (d) => d.load, best: 1, more: (x) => `${x} kg more` },
+    { key: 'steady', name: 'Steadiness when standing', show: (d) => STEADY[d.steady], n: (d) => d.steady, best: 1, more: () => 'Steadier', tip: 'We push the front edge with 5 kg at 120 cm and measure how far it moves. Under 4 mm is steady.' },
+    { key: 'top', name: 'Tabletop material', show: (d) => d.top },
+    { key: 'arm', name: 'Takes a monitor arm', show: () => 'Yes' }]],
+  ['Movement', [
+    { key: 'motors', name: 'Motors', show: (d) => (crank(d) ? 'None, turned by hand' : `${d.motors}`) },
+    { key: 'noise', name: 'Noise', show: (d) => (crank(d) ? 'No motor' : d.noise ? `${d.noise} dB` : null), n: (d) => d.noise, best: -1, more: (x) => `${x} dB quieter` },
+    { key: 'presets', name: 'Saved heights', show: (d) => (d.presets ? `${d.presets}` : 'None'), n: (d) => d.presets, best: 1, more: (x) => `${x} more` },
+    { key: 'stop', name: 'Stops when it hits something', show: (d) => (crank(d) ? 'No motor' : 'Yes') },
+    { key: 'lock', name: 'Child lock', show: (d) => (crank(d) ? 'No motor' : 'Yes') }]],
+  ['Buying', [
+    { key: 'build', name: 'Assembly for one person', show: (d) => `${d.build} min`, n: (d) => d.build, best: -1, more: (x) => `${x} min faster` },
+    { key: 'tray', name: 'Cable tray', show: (d) => d.tray },
+    { key: 'colours', name: 'Frame colours', show: () => 'Black, white' },
+    { key: 'delivery', name: 'Delivery', show: () => 'Free, 3 to 5 days' },
+    { key: 'returns', name: 'Returns', show: () => '30 days, we collect' },
+    { key: 'years', name: 'Warranty', show: (d) => `${d.years} years`, n: (d) => d.years, best: 1, more: (x) => `${x} years longer` }]],
+];
+const ALL = FACTS.flatMap(([, rows]) => rows);
+const shown = (f, d) => f.show(d) ?? 'Not published';
+const same = (f, list) => list.every((d) => shown(f, d) === shown(f, list[0]));
+/* Pictures: one drawing for all, to one scale, so a small desk looks small. */
+const INK = { tile: 'oklch(.957 .006 230)', floor: 'oklch(.915 .008 230)', shade: 'oklch(.8 .01 230)', frame: 'oklch(.33 .015 240)', frameLit: 'oklch(.45 .015 240)', frameLow: 'oklch(.62 .012 240)', pale: 'oklch(.97 .004 230)', paleSide: 'oklch(.86 .008 230)', paleLow: 'oklch(.75 .01 230)' };
+const TOPS = { 'Oak veneer': ['oklch(.8 .07 72)', 'oklch(.69 .08 66)'], 'Solid oak': ['oklch(.68 .085 60)', 'oklch(.56 .085 54)'], Bamboo: ['oklch(.86 .075 88)', 'oklch(.75 .08 82)'], Laminate: ['oklch(.985 .003 230)', 'oklch(.87 .008 230)'] };
+function deskPic(d, { up = 1, alt = '', crop = '0 -16 240 166' } = {}) {
+  const L = d.id === 'wexley', s = L ? .86 : .98, W = d.w * s, D = (L ? 75 : d.d) * s, vx = D * .36, vy = -D * .27, th = 4;
+  const floor = 130, h = (d.low + (d.high - d.low) * (up ? .62 : 0)) * .72, x = 120 - (W + vx) / 2 + (L ? 12 : 0), y = floor + vy * .5 - h + D * .13;
+  const [lit, side] = TOPS[d.top], pale = d.id === 'tarn' || d.id === 'pell' || d.id === 'wexley';
+  const [a, b, c] = pale ? [INK.pale, INK.paleSide, INK.paleLow] : [INK.frameLit, INK.frame, INK.frameLow];
+  const p = (...pts) => pts.map((q) => q.map((n) => n.toFixed(1)).join()).join(' ');
+  const leg = (lx) => { const mx = lx + vx / 2, my = y + vy / 2, fl = floor + vy / 2 + D * .13; return `
+    <polygon fill="${b}" points="${p([lx + 2, floor + 1], [lx + 10, floor + 1], [lx + 10 + vx * .94, floor + vy * .94 + 1], [lx + 2 + vx * .94, floor + vy * .94 + 1])}"/><polygon fill="${a}" points="${p([lx + 2, floor - 2], [lx + 10, floor - 2], [lx + 10 + vx * .94, floor + vy * .94 - 2], [lx + 2 + vx * .94, floor + vy * .94 - 2])}"/><rect fill="${b}" x="${lx + 2}" y="${floor - 2}" width="8" height="3.500"/>
+    <rect fill="${c}" x="${mx + 3.4}" y="${my + h * .4}" width="5.200" height="${Math.max(4, floor + vy * .5 - my - h * .4 - 1)}"/><rect fill="${b}" x="${mx + 2}" y="${my}" width="8" height="${h * .55}"/><rect fill="${a}" x="${mx + 2}" y="${my}" width="3" height="${h * .55}"/>`; };
+  const wing = L ? `<polygon fill="${lit}" points="${p([x, y + .5], [x + 52, y + .5], [x + 52 - 27, y + 21], [x - 27, y + 21])}"/><rect fill="${side}" x="${x - 27}" y="${y + 21}" width="52" height="${th}"/><polygon fill="${side}" points="${p([x + 25, y + 21], [x + 52, y], [x + 52, y + th], [x + 25, y + 21 + th])}"/>` : '';
+  return `<svg class="desk" viewBox="${crop}" ${alt ? `role="img" aria-label="${ui.escape(alt)}"` : 'aria-hidden="true"'}><rect y="-20" width="240" height="170" fill="${INK.tile}"/><rect y="112" width="240" height="38" fill="${INK.floor}"/>
+    <ellipse cx="${120 + 4}" cy="${floor + vy * .4}" rx="${W * .5}" ry="${D * .14}" fill="${INK.shade}" opacity=".55"/>
+    ${leg(x + W * .1)}${leg(x + W * .9 - 12)}${L ? `<rect fill="${c}" x="${x - 10}" y="${y + 40}" width="5" height="${floor + 8 - y - 40}"/><rect fill="${b}" x="${x - 11.500}" y="${y + 22}" width="8" height="${h * .5}"/><rect fill="${b}" x="${x - 20}" y="${floor + 6}" width="26" height="3.500" rx="1"/>` : ''}
+    <polygon fill="${lit}" points="${p([x, y], [x + W, y], [x + W + vx, y + vy], [x + vx, y + vy])}"/><polygon fill="${side}" points="${p([x + W, y], [x + W + vx, y + vy], [x + W + vx, y + vy + th], [x + W, y + th])}"/><rect fill="${side}" x="${x}" y="${y}" width="${W}" height="${th}"/>${wing}
+    ${crank(d) ? `<path d="M${x + W - 12} ${y + 6}h9v7h5" fill="none" stroke="${INK.frame}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>` : `<rect fill="${INK.frame}" x="${x + W - 26}" y="${y + th}" width="16" height="3.600" rx="1"/>`}</svg>`;
+}
+const MAX = 4;
+let list = ['halden', 'tarn', 'corrin', 'merrow'], diff = false, cart = new Set(), slot = null;
+/* Bold only when somebody is really ahead, never when all the known values are equal. */
+const bestOf = (f, ds) => { if (!f.best) return []; const known = ds.filter((d) => f.n(d)); const v = known.map(f.n), top = f.best > 0 ? Math.max(...v) : Math.min(...v); return new Set(v).size < 2 ? [] : known.filter((d) => f.n(d) === top).map((d) => d.id); };
+const buy = (d) => `<button class="ui-btn ui-btn--block" data-buy="${d.id}" aria-label="${cart.has(d.id) ? 'In your cart' : 'Add to cart'}: ${d.name}">${cart.has(d.id) ? `${ui.icon('check', 'sm')}In cart` : 'Add to cart'}</button>`;
+function draw(focus) {
+  const ds = list.map(desk), free = ds.length < MAX, n = ds.length + (free ? 1 : 0), end = free ? '<td></td>' : '';
+  let hidden = 0;
+  const body = FACTS.map(([title, rows]) => {
+    const show = rows.filter((f) => !(diff && ds.length > 1 && same(f, ds))); hidden += rows.length - show.length;
+    return !show.length ? '' : `<tbody><tr class="group"><th colspan="${n + 1}" scope="rowgroup"><span>${title}</span></th></tr>${show.map((f) => { const top = bestOf(f, ds);
+      return `<tr><th scope="row"><span>${f.name}${f.tip ? `<button class="tip" type="button" data-tip="${ui.escape(f.tip)}" aria-label="About: ${f.name}">${ui.icon('info', 'sm')}</button>` : ''}</span></th>${ds.map((d) => { const v = f.show(d); return `<td>${v === null ? '<span class="none">Not published</span>' : top.includes(d.id) ? `<b>${v}</b><span class="ui-sr">, best</span>` : v}</td>`; }).join('')}${end}</tr>`; }).join('')}</tbody>`; }).join('');
+  const t = $('#cmp'); t.style.setProperty('--n', n);
+  t.innerHTML = `<colgroup><col>${'<col>'.repeat(n)}</colgroup><thead>
+    <tr class="pics"><td class="head0"></td>${ds.map((d, i) => `<td><div class="cell">${deskPic(d)}<span class="cell__do"><button class="ui-btn ui-btn--icon ui-btn--sm" data-swap="${i}" id="swap-${i}" data-ui-tip="Swap for another" aria-label="Swap ${d.name} for another">${ui.icon('refresh', 'sm')}</button>${ds.length > 2 ? `<button class="ui-btn ui-btn--icon ui-btn--sm" data-drop="${i}" data-ui-tip="Remove" aria-label="Remove ${d.name}">${ui.icon('x', 'sm')}</button>` : ''}</span></div></td>`).join('')}${free ? `<td><button class="slot" id="slot" type="button">${ui.icon('plus')}Add a desk<small>Up to ${MAX}</small></button></td>` : ''}</tr>
+    <tr class="names"><td class="head0"></td>${ds.map((d) => `<th scope="col"><b>${d.name}</b><span class="cost">${dollars(d.price)}</span>${buy(d)}</th>`).join('')}${end}</tr></thead>${body}
+    <tfoot><tr>${ds.map((d) => `<td>${buy(d)}</td>`).join('')}${end}</tr></tfoot>`;
+  $('#bar').style.setProperty('--n', n);
+  $('#bar > div').innerHTML = `<ul>${ds.map((d) => `<li><b>${d.name}</b>${dollars(d.price)}</li>`).join('')}</ul>`;
+  $('#hid').textContent = !diff ? '' : hidden ? `${hidden} of ${ALL.length} lines are the same and hidden` : 'Every line differs';
+  $('#diff').checked = diff;
+  if (focus) document.getElementById(focus)?.focus();
+}
+function choose(i, by) {
+  slot = i; const old = list[i];
+  $('#choose-h').textContent = old ? `Swap ${desk(old).name} for` : 'Add a desk';
+  $('#choose-list').innerHTML = DESKS.filter((d) => !list.includes(d.id)).map((d) => `<button class="pick" data-pick="${d.id}">${deskPic(d)}<span class="ui-two"><span>${d.name}</span><small>${d.w} × ${d.d} cm, ${d.load} kg</small></span><span class="ui-num">${dollars(d.price)}</span></button>`).join('');
+  ui.open('choose', by);
+}
+$('#cmp').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.tip) { $('#tip p').textContent = b.dataset.tip; ui.show($('#tip'), b); }
+  else if (b.dataset.swap) choose(+b.dataset.swap, b);
+  else if (b.id === 'slot') choose(list.length, b);
+  else if (b.dataset.drop) { const i = +b.dataset.drop, gone = list[i]; list.splice(i, 1); draw('slot'); ui.toast(`${desk(gone).name} removed`, { action: 'Undo', onAction() { list.splice(i, 0, gone); draw(`swap-${i}`); } }); }
+  else if (b.dataset.buy) {
+    const d = desk(b.dataset.buy), foot = !!b.closest('tfoot'); if (cart.has(d.id)) return ui.toast(`${d.name} is already in your cart`);
+    cart.add(d.id); draw(); $(`${foot ? 'tfoot' : 'thead'} [data-buy="${d.id}"]`).focus({ preventScroll: true });
+    ui.toast(`${d.name} is in your cart, ${dollars(d.price)}`, { action: 'Undo', onAction() { cart.delete(d.id); draw(); } });
+  }
+});
+$('#choose-list').addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (!b) return; const i = slot; list[i] = b.dataset.pick; ui.close('choose'); draw(); requestAnimationFrame(() => document.getElementById(`swap-${i}`)?.focus()); ui.say(`${desk(list[i]).name} added`); });
+$('#diff').addEventListener('change', (e) => { diff = e.target.checked; draw(); });
+/* phone: the names bar follows the sideways slide and shows once the heads are gone */
+$('#slide').addEventListener('scroll', () => { $('#bar > div').scrollLeft = $('#slide').scrollLeft; }, { passive: true });
+const names = () => { const h = $('.names')?.getBoundingClientRect(), t = $('#cmp').getBoundingClientRect(); $('#bar').classList.toggle('is-on', !!h && h.bottom < 60 && t.bottom > 120); };
+addEventListener('scroll', names, { passive: true });
+document.addEventListener('ui:state', () => { diff = ui.state === 'differences-only'; list = ui.state === 'two-and-a-slot' ? ['halden', 'merrow'] : ['halden', 'tarn', 'corrin', 'merrow']; draw(); });
+draw();
+</script>
+</body>
+</html>

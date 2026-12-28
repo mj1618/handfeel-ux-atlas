@@ -4,7 +4,7 @@
 Two sentences say what you do; short blocks cover team, history, figures and jobs.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most companies: one page for customers, job seekers, journalists and suppliers.
 - Avoid when: You are one person, or have nothing yet to put into the blocks. Then a short paragraph and a photo do the job.
@@ -95,3 +95,11 @@ One column, the text and the button before the picture. The links stand in two c
 - [Founder letter page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/founder-letter-page.md): A signed letter in one column says why the company exists; plain facts follow.
 - [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
 - [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
+
+## Tested by agents, not by people
+
+- Feel: Quick and even. The row of links answers most questions with one press, and nothing stays with you afterwards.
+- Reached 10 of 10 goals, 1 presses on average, ease 6.4 of 7
+- Easy: What the company does, before any scrolling; Every goal took one or two presses, all of them right the first time; Pressing a button twice in a hurry leaves the part open
+- Hard: Faces show first names only, so who does what costs another press; The reason for the outage is not here, only that it happened and what was changed
+- Verdict: ship

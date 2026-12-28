@@ -3,7 +3,7 @@
 
 Find out who is behind a company, and whether to trust them.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 65 of 100, which is how likely a normal product needs this. Also called: about us, about page, company page, who we are, our story, meet the team, our mission.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you are old, or have been through a lot, and that is why people trust you: **Company history timeline** (`company-history-timeline`). Dates turn age into proof. Below six dates, use five dates inside the company summary instead.
 - If you ask for money, votes or patience: a charity, a public body, a cause: **Mission and impact page** (`mission-and-impact-page`). The aim comes with figures, and each figure says how it was counted. Only with real figures.
 - If you are young and the reason you started is stronger than your record: **Founder letter page** (`founder-letter-page`). One person speaking plainly is remembered. It needs somebody who writes well, and a list of facts below.
+- If something went wrong and customers remember it: **Founder letter page** (`founder-letter-page`). Only the letter has room for the reason, the apology and what you changed. Link to it from any other about page.
 
 ## Compare
 
@@ -29,27 +30,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Company summary with sections (`company-summary-with-sections`)
 
-Two sentences say what you do; short blocks cover team, history, figures and jobs. Best for: Most companies: one page for customers, job seekers, journalists and suppliers. Avoid when: You are one person, or have nothing yet to put into the blocks. Then a short paragraph and a photo do the job.
+Two sentences say what you do; short blocks cover team, history, figures and jobs. Best for: Most companies: one page for customers, job seekers, journalists and suppliers. Avoid when: You are one person, or have nothing yet to put into the blocks. Then a short paragraph and a photo do the job. In the test: Quick and even. The row of links answers most questions with one press, and nothing stays with you afterwards.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-summary-with-sections.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/company-summary-with-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/company-summary-with-sections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/company-summary-with-sections.html)
 
 ### 2. Team page (`team-page`)
 
-Photos, names and job titles fill the page, grouped by department. Best for: Agencies, clinics, schools, law firms and small companies, where people choose the people. Avoid when: People come and go every month, or some must not be found by name for their safety.
+Photos, names and job titles fill the page, grouped by department. Best for: Agencies, clinics, schools, law firms and small companies, where people choose the people. Avoid when: People come and go every month, or some must not be found by name for their safety. In the test: You know whom to write to within seconds. Everything that is not a person comes late.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/team-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/team-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/team-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/team-page.html)
 
 ### 3. Company history timeline (`company-history-timeline`)
 
-The years run down the page, each with a title, a short text and often a picture. Best for: Family firms, schools, clubs, councils and brands whose age is a reason to trust them. Avoid when: You have fewer than six dates that mean something to an outsider.
+The years run down the page, each with a title, a short text and often a picture. Best for: Family firms, schools, clubs, councils and brands whose age is a reason to trust them. Avoid when: You have fewer than six dates that mean something to an outsider. In the test: A pleasant read with pictures, and long. What is true now stands at the end, one press away if you notice it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-history-timeline.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/company-history-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/company-history-timeline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/company-history-timeline.html)
 
 ### 4. Mission and impact page (`mission-and-impact-page`)
 
-One aim on top, then yearly figures against goals, each with how it was counted. Best for: Charities, public bodies and companies that publish what they achieve each year. Avoid when: You have no honest figures, or the only one is your own turnover.
+One aim on top, then yearly figures against goals, each with how it was counted. Best for: Charities, public bodies and companies that publish what they achieve each year. Avoid when: You have no honest figures, or the only one is your own turnover. In the test: The most convincing page once you look at the figures. It takes a moment to see what the company sells.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/mission-and-impact-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/mission-and-impact-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/mission-and-impact-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/mission-and-impact-page.html)
 
 ### 5. Founder letter page (`founder-letter-page`)
 
-A signed letter in one column says why the company exists; plain facts follow. Best for: Young or small companies with a clear reason to exist and a founder who can write. Avoid when: The company is large, the founder has left, or a committee would write it.
+A signed letter in one column says why the company exists; plain facts follow. Best for: Young or small companies with a clear reason to exist and a founder who can write. Avoid when: The company is large, the founder has left, or a committee would write it. In the test: Sounds like one person who means it, and says sorry properly. You have to read, or know to press the facts link.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/founder-letter-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/founder-letter-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/founder-letter-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/founder-letter-page.html)
 
 ## Pitfalls
@@ -63,6 +64,31 @@ A signed letter in one column says why the company exists; plain facts follow. B
 - Direct email addresses and life stories of people who did not agree to it.
 - Figures that differ between the about page, the home page and the footer.
 - In-page links and old letters without an address of their own: Back then leaves the page instead of going one step back.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One page for every kind of visitor: **Company summary with sections**. The only one where every goal scored 6 or 7 out of 7 at both widths, with no more than two presses and no wrong turn.
+- Best for Visitors who want to reach the right person: **Team page**. The person for bills, with face and address, was one press from the first screen, ease 7. It was slowest to show history.
+- Best for Claims that have to be believed: **Mission and impact page**. The method behind the main figure was one press from the first screen and names what is left out, ease 7. The others needed scrolling or a second press.
+- Best for Explaining a mistake and keeping trust: **Founder letter page**. The only one that gives the reason for the outage, an apology and a free month. On the others it is a line or two.
+- Best for A long past that is itself the proof: **Company history timeline**. Good and bad years stand in the same size with what was done. It won none of the goals outright, and the outage took three screens of scrolling, more than four on a phone.
+
+Goals:
+1. Say in a few words what this firm sells and how many years it has been going.
+2. Get the address of whoever sorts out money questions.
+3. Find something that went badly, and what they did about it. (The hard one.)
+4. They brag about a number. See whether it holds up.
+5. See whether they would take you on.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Company summary with sections | 5/5 | 1 | 5/5 | 6.4 | 5/5 | 1 | 5/5 | 6.4 | 0 |
+| Team page | 5/5 | 0.4 | 5/5 | 5.4 | 5/5 | 0.4 | 5/5 | 5 | 0 |
+| Company history timeline | 5/5 | 0.8 | 5/5 | 5.6 | 5/5 | 0.8 | 5/5 | 5.2 | 0 |
+| Mission and impact page | 5/5 | 0.8 | 4/5 | 5.4 | 5/5 | 0.8 | 4/5 | 5.2 | 2 |
+| Founder letter page | 5/5 | 1 | 5/5 | 5.6 | 5/5 | 1 | 5/5 | 5.6 | 0 |
 
 ## Often used with it
 

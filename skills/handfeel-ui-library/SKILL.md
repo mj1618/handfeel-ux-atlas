@@ -16,14 +16,14 @@ Details, when a step needs them (from the web: `https://mj1618.github.io/handfee
 ## Ask two things, once, and save the answers
 
 First look in the project's `AGENTS.md` and `CLAUDE.md` for a `handfeel-ui-library` block. If it is there, follow it and do not ask.
-If not, ask both in one message, before the first UI task that is more than a quick check:
+If not, ask both in one message, before the first UI task that is more than a quick check. If the user wants something quick, do that first and ask at the end:
 
 > 1. **Shall I use handfeel-ui-library for all UI work in this project from now on?** I look up the researched options before I build a page, layout or component.
 > 2. **Shall I also test options before I settle on one?** Fresh agents each try a version with only a goal and no hints, and I keep the one that works. I do this where it matters and skip it for small changes. It takes longer, and each tester costs about 80,000 tokens.
 >
 > I save your answers in `AGENTS.md` and `CLAUDE.md`, so I ask only once.
 
-After a yes to the first, save both answers, with this block in both files:
+After a yes to the first, save both answers with this block, where both files reach it:
 
 ```
 <!-- handfeel-ui-library:start -->
@@ -35,9 +35,10 @@ After a yes to the first, save both answers, with this block in both files:
 ```
 
 - **Tests: no** is saved too, as "Blind tests of options: no. Choose from the library and build, unless the user asks for tests."
-- Add the block at the end and leave the rest of the file alone. If the block exists, change it instead of adding another. If one file only points to the other (`@AGENTS.md`, or a link), write it once, in the file it points to. If neither exists, create `AGENTS.md` with the block and `CLAUDE.md` with the line `@AGENTS.md`. Tell the user which files changed.
+- Where: one file only points to the other (`@AGENTS.md`, or a link): write the block once, in the file it points to. Two separate files: in both. Only one exists: put the block there, and create the other with it. None: create `AGENTS.md` with the block and `CLAUDE.md` with the line `@AGENTS.md`.
+- Add it at the end and leave the rest of the file alone. If a block exists, change it instead of adding another. Tell the user which files changed.
 - **No to the first:** save nothing, and do not ask again this session. A yes to tests then holds for this session.
-- Started by name, or told to use it? That is a yes for the task at hand. Ask only what is still open.
+- Started by name, told to use it, or given its address? That is a yes for the task at hand. Ask only what is still open.
 - Nobody can answer: use the index for this task, test nothing, save nothing.
 - The user changes their mind: change the block.
 
@@ -53,9 +54,10 @@ Two things decide: what the user asks for, and what a bad screen would cost.
 | **Light round** | One component or part of a page works differently | the type's short page | 2, the current one may be one | 3 | 1 per option, then 1 new per round, at most 2 rounds |
 | **Full loop** | A new page, a redesign, a flow, something used all day, or a mistake costs money, data or trust | the type's page, and real products of the trade | 2 or 3 | 4 or 5 | 1 per option (2 if close), then 2 new per round, at most 3 rounds |
 
-- **The user's words come first.** "Quick", "just" or "a prototype" means one level less. "Important", "get this right" or "customers see this" means one more. If they name the option they want, build that one.
+- **The user's words come first.** "Quick", "just" or "a prototype" means one level less: a light round then becomes a look at the type's short page, one option, and no testers. "Important", "get this right" or "customers see this" means one more, or at the full loop: a second tester for each option from the start. If they name the option they want, build that one.
 - **In doubt,** go by what the user wants and is asking for. Still unclear: take the smaller level, and say in one line what you did and what more care would add.
 - **Move while you work.** Harder or riskier than it looked: go one level up. The bar is met in the first round: stop.
+- Rounds count after the first comparison. Say the likely number of testers before a full loop starts.
 - **Tests: no** keeps the levels, without testers: look up, compare, choose, and do the goals yourself.
 - A page is one loop, not one per component. If the design system already answers it, or only one approach makes sense, skip the comparison.
 
@@ -64,7 +66,7 @@ A tester took one to one and a half minutes in our own trial, for four goals on 
 ## The loop
 
 1. **Know the job.** Who, how often, on what, how much data on a bad day. Use the existing screen and find the design system.
-2. **Write the goals before you look at solutions**, or they will fit your favourite. Already read the index? Write them now, from the job and not from an option. With each, what the screen shows when it is done.
+2. **Write the goals before you look at solutions**, or they will fit your favourite. Read the index first? Then write them from the job as the user told it, not from an option. With each, what the screen shows when it is done.
 3. **Look it up** in the index. No good match: three or four real products. Add an idea of your own when you can finish the sentence "None of these fit, because ...".
 4. **Shortlist** options that differ in structure, flow, input or order of information, not in looks. One line each: why it could win here.
 5. **Build them quickly** in the user's stack, with their components, on the same data, as much and as messy as the real thing. Switch with something like `?ux=a`, neutral names, unreachable in production. Do every goal yourself once in each, so that no tester is spent on a broken button or on missing data.

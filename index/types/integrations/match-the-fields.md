@@ -86,3 +86,4 @@ The receiving field comes first as a label, with the select and the value below 
 - [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
 - [Sample record mapping](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/sample-record-mapping.md) in Imports and exports: Check three finished records and fix what is wrong; all rows follow.
 - [Import preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
+- [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.

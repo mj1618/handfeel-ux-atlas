@@ -4,7 +4,7 @@
 Photos, names and job titles fill the page, grouped by department.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Agencies, clinics, schools, law firms and small companies, where people choose the people.
 - Avoid when: People come and go every month, or some must not be found by name for their safety.
@@ -89,3 +89,12 @@ Cards turn into rows: photo 96 px at the left, name, title and line at the right
 - [Company summary with sections](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
 - [Trust profile](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
 - [Careers page, culture first](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/careers-page-with-culture-first.md) in Job board and careers pages: Shows the people, a working day and the hard parts first, then the open jobs.
+
+## Tested by agents, not by people
+
+- Feel: You know whom to write to within seconds. Everything that is not a person comes late.
+- Reached 10 of 10 goals, 0.4 presses on average, ease 5.2 of 7
+- Easy: Finding the right person: one press from the first screen; Walking through everybody with the arrow keys, round the ends as well; Closing returns to the name you pressed
+- Hard: History and figures sit under all the faces, with no link to them; On a phone the links Tom and Raj are 40 and 32 px wide, though 44 px high
+- Still open: No links from the top to history, figures or the open job
+- Verdict: ship

@@ -90,6 +90,7 @@ The columns become one stacked frame in the same order. Name and price share the
 - [Base plan plus add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/base-plus-add-ons.md): Tick the features you want and watch the total add up.
 - [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md): Pick another plan and see what you pay today, what you pay next and what you lose.
 - [Trial timeline](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/trial-as-a-line.md): See the dates of the free days, the reminder and the first charge on one line.
+- [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 
 ## Tested by agents, not by people
 

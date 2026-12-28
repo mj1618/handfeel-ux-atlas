@@ -4,7 +4,7 @@
 A signed letter in one column says why the company exists; plain facts follow.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Young or small companies with a clear reason to exist and a founder who can write.
 - Avoid when: The company is large, the founder has left, or a committee would write it.
@@ -84,3 +84,12 @@ The same page, 17 px text with 28 px line height and 16 px at the sides. Names o
 - [Mission and impact page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/mission-and-impact-page.md): One aim on top, then yearly figures against goals, each with how it was counted.
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
 - [Customer interview page](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/customer-interview-page.md) in Case study and customer story pages: Questions and answers in the customer’s words, with a film that follows the text.
+
+## Tested by agents, not by people
+
+- Feel: Sounds like one person who means it, and says sorry properly. You have to read, or know to press the facts link.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.6 of 7
+- Easy: The fullest and most honest account of what went wrong; The list of facts puts contact, job and team on one screen at 1280 px; Back returns to the letter you came from
+- Hard: Nothing to skim in the letter; The age of the company is hidden in the third paragraph; The mistake in the letter does not link to the older letter about it
+- Still open: No link from the paragraph about the outage to the letter from that week
+- Verdict: ship-with-caveats

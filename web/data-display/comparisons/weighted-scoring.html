@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Score the desks by what matters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  [tabindex="-1"]:focus { outline: 0; }
+  .desk { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+  .none { color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .job { box-sizing: border-box; width: 100%; max-width: 1160px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .top p { color: var(--text-muted); } .grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); margin-top: var(--sp-6); align-items: start; }
+  .grid h2 { font-size: var(--fs-16); line-height: 24px; }
+  .w { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-3); align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); } .w > span:first-child { min-width: 0; font-weight: var(--fw-medium); } .w small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); } .w .key { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 3px; } .w.is-off .key { background: none !important; box-shadow: inset 0 0 0 1px var(--line-field); }
+  .ws { border-top: 1px solid var(--line-press); margin-top: var(--sp-2); } .limit { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: var(--sp-3); align-items: center; padding-top: var(--sp-4); } .limit label { font-weight: var(--fw-medium); }
+  .ans { padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line-press); } .ans b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; display: block; } .ans span { color: var(--text-muted); }
+  .r { border-bottom: 1px solid var(--line); } .r__top { display: grid; grid-template-columns: 20px 76px minmax(0, 150px) minmax(0, 1fr) 40px 20px; gap: var(--sp-3); align-items: center; width: 100%; padding: 9px 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; } .r__top:hover { background: var(--wash-1); } .r__top .n { color: var(--text-muted); text-align: right; } .r .name b { display: block; font-weight: var(--fw-strong); } .r .name span { color: var(--text-muted); font-size: var(--fs-13); } .r .pts { font-size: 18px; font-weight: var(--fw-strong); text-align: right; } .r .chev { color: var(--text-muted); transition: rotate var(--dur-2); } .r [aria-expanded="true"] .chev { rotate: 180deg; }
+  .bars { display: flex; height: 20px; gap: 2px; border-radius: var(--r-sm); background: var(--surface-2); overflow: hidden; } .bars i { height: 100%; transition: width var(--dur-3) var(--ease-out); }
+  .calc { padding: 0 0 var(--sp-4) 120px; } .calc table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .calc :is(th, td) { padding: 6px 12px 6px 0; text-align: left; font-weight: var(--fw-regular); line-height: 20px; border-bottom: 1px solid var(--line); } .calc thead th { color: var(--text-muted); font-size: var(--fs-13); } .calc .is-num { text-align: right; padding-right: 0; padding-left: 12px; } .calc tr:last-child > * { border: 0; } .calc tfoot > tr > * { font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); }
+  .out { padding-top: var(--sp-5); } .out h3 { font-size: var(--fs-14); line-height: 20px; margin-bottom: 4px; } .out li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); padding: 9px 0; border-bottom: 1px solid var(--line); } .out li span { color: var(--text-muted); }
+  .c1 { background: var(--c1); } .c2 { background: var(--c2); } .c3 { background: var(--c3); } .c4 { background: var(--c4); } .c5 { background: var(--c5); }
+  @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .job { max-width: 720px; } }
+  @media (max-width: 640px) {
+    .job { padding: var(--sp-4) var(--sp-4) var(--sp-8); } .grid { margin-top: var(--sp-4); gap: var(--sp-5); } .w { grid-template-columns: minmax(0, 1fr); padding: 10px 0 12px; } .w .ui-segment { display: flex; } .w .ui-segment button { flex: 1; height: 40px; } .w > span:first-child small { display: inline; margin-left: 4px; }
+    .ans { position: sticky; top: 0; z-index: 3; background: var(--surface); padding-block: var(--sp-3); order: -1; } .grid { display: flex; flex-direction: column; align-items: stretch; } .res { display: contents; } .ans b { font-size: 18px; line-height: 24px; } #rank { order: 2; } .out { order: 3; padding: 0; }
+    .r__top { grid-template-columns: 16px 60px minmax(0, 1fr) auto 16px; gap: 4px 10px; } .r .bars { grid-column: 1 / -1; grid-row: 2; height: 14px; } .calc { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="job">
+  <header class="top"><h1>Desks for the new office</h1><p>Say what matters to you. The order changes as you press.</p></header>
+  <div class="grid">
+    <section class="left" aria-labelledby="wh"><h2 id="wh">How much does it matter?</h2><div class="ws" id="ws"></div>
+      <div class="limit"><label for="max">Most you want to pay for one</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="max" inputmode="numeric" placeholder="No limit" autocomplete="off"></div></div></section>
+    <section class="res" aria-label="Result"><p class="ans" id="ans" role="status"></p><ol id="rank"></ol><div class="out" id="out" hidden></div></section>
+  </div>
+</main>
+<script>
+/* The same seven desks in every option of this type. */
+const DESKS = [
+  { id: 'halden', name: 'Halden 140', price: 749, w: 140, d: 70, low: 62, high: 128, load: 120, steady: 4, top: 'Oak veneer', motors: 2, noise: 44, presets: 4, build: 40, tray: 'Included', years: 10, score: 8.9 },
+  { id: 'tarn', name: 'Tarn Compact', price: 579, w: 100, d: 60, low: 64, high: 126, load: 80, steady: 4, top: 'Laminate', motors: 2, noise: 46, presets: 3, build: 25, tray: 'Included', years: 7, score: 8.6 },
+  { id: 'corrin', name: 'Corrin Pro', price: 1190, w: 160, d: 80, low: 60, high: 132, load: 160, steady: 5, top: 'Solid oak', motors: 2, noise: 41, presets: 4, build: 35, tray: 'Included', years: 15, score: 8.4 },
+  { id: 'merrow', name: 'Merrow Lite', price: 489, w: 120, d: 60, low: 72, high: 118, load: 70, steady: 2, top: 'Laminate', motors: 1, noise: null, presets: 0, build: 55, tray: '$35 extra', years: 5, score: 7.6 },
+  { id: 'sable', name: 'Sable 160', price: 899, w: 160, d: 80, low: 62, high: 127, load: 125, steady: 4, top: 'Bamboo', motors: 2, noise: 49, presets: 4, build: 45, tray: '$49 extra', years: 8, score: 7.9 },
+  { id: 'wexley', name: 'Wexley L-Shape', price: 1340, w: 180, d: 160, low: 63, high: 128, load: 150, steady: 4, top: 'Laminate', motors: 3, noise: 47, presets: 4, build: 90, tray: 'Included', years: 10, score: 8.1 },
+  { id: 'pell', name: 'Pell Crank', price: 329, w: 120, d: 60, low: 71, high: 117, load: 60, steady: 2, top: 'Laminate', motors: 0, noise: null, presets: 0, build: 50, tray: 'None', years: 5, score: 7.0 },
+];
+const desk = (id) => DESKS.find((d) => d.id === id);
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const dollars = (n) => `$${n.toLocaleString('en-AU')}`;
+const STEADY = ['', '', 'Sways a little', '', 'Steady', 'Very steady'];
+const crank = (d) => d.motors === 0;
+/* One list of facts. show: what a person reads. n and best: which end is better, only where that is plain. */
+const FACTS = [
+  ['Size and height', [
+    { key: 'size', name: 'Tabletop size', show: (d) => `${d.w} × ${d.d} cm` },
+    { key: 'range', name: 'Height range', show: (d) => `${d.low} to ${d.high} cm`, n: (d) => d.high - d.low, best: 1, more: (x) => `${x} cm more travel` },
+    { key: 'body', name: 'Suits people from', show: (d) => `${Math.round(d.low / 0.42)} to ${Math.round(d.high / 0.63)} cm tall`, tip: 'Sitting and standing with straight wrists. We work it out from the height range.' },
+    { key: 'thick', name: 'Tabletop thickness', show: () => '25 mm' }]],
+  ['Strength', [
+    { key: 'load', name: 'Maximum load', show: (d) => `${d.load} kg`, n: (d) => d.load, best: 1, more: (x) => `${x} kg more` },
+    { key: 'steady', name: 'Steadiness when standing', show: (d) => STEADY[d.steady], n: (d) => d.steady, best: 1, more: () => 'Steadier', tip: 'We push the front edge with 5 kg at 120 cm and measure how far it moves. Under 4 mm is steady.' },
+    { key: 'top', name: 'Tabletop material', show: (d) => d.top },
+    { key: 'arm', name: 'Takes a monitor arm', show: () => 'Yes' }]],
+  ['Movement', [
+    { key: 'motors', name: 'Motors', show: (d) => (crank(d) ? 'None, turned by hand' : `${d.motors}`) },
+    { key: 'noise', name: 'Noise', show: (d) => (crank(d) ? 'No motor' : d.noise ? `${d.noise} dB` : null), n: (d) => d.noise, best: -1, more: (x) => `${x} dB quieter` },
+    { key: 'presets', name: 'Saved heights', show: (d) => (d.presets ? `${d.presets}` : 'None'), n: (d) => d.presets, best: 1, more: (x) => `${x} more` },
+    { key: 'stop', name: 'Stops when it hits something', show: (d) => (crank(d) ? 'No motor' : 'Yes') },
+    { key: 'lock', name: 'Child lock', show: (d) => (crank(d) ? 'No motor' : 'Yes') }]],
+  ['Buying', [
+    { key: 'build', name: 'Assembly for one person', show: (d) => `${d.build} min`, n: (d) => d.build, best: -1, more: (x) => `${x} min faster` },
+    { key: 'tray', name: 'Cable tray', show: (d) => d.tray },
+    { key: 'colours', name: 'Frame colours', show: () => 'Black, white' },
+    { key: 'delivery', name: 'Delivery', show: () => 'Free, 3 to 5 days' },
+    { key: 'returns', name: 'Returns', show: () => '30 days, we collect' },
+    { key: 'years', name: 'Warranty', show: (d) => `${d.years} years`, n: (d) => d.years, best: 1, more: (x) => `${x} years longer` }]],
+];
+const ALL = FACTS.flatMap(([, rows]) => rows);
+const shown = (f, d) => f.show(d) ?? 'Not published';
+const same = (f, list) => list.every((d) => shown(f, d) === shown(f, list[0]));
+/* Pictures: one drawing for all, to one scale, so a small desk looks small. */
+const INK = { tile: 'oklch(.957 .006 230)', floor: 'oklch(.915 .008 230)', shade: 'oklch(.8 .01 230)', frame: 'oklch(.33 .015 240)', frameLit: 'oklch(.45 .015 240)', frameLow: 'oklch(.62 .012 240)', pale: 'oklch(.97 .004 230)', paleSide: 'oklch(.86 .008 230)', paleLow: 'oklch(.75 .01 230)' };
+const TOPS = { 'Oak veneer': ['oklch(.8 .07 72)', 'oklch(.69 .08 66)'], 'Solid oak': ['oklch(.68 .085 60)', 'oklch(.56 .085 54)'], Bamboo: ['oklch(.86 .075 88)', 'oklch(.75 .08 82)'], Laminate: ['oklch(.985 .003 230)', 'oklch(.87 .008 230)'] };
+function deskPic(d, { up = 1, alt = '', crop = '0 -16 240 166' } = {}) {
+  const L = d.id === 'wexley', s = L ? .86 : .98, W = d.w * s, D = (L ? 75 : d.d) * s, vx = D * .36, vy = -D * .27, th = 4;
+  const floor = 130, h = (d.low + (d.high - d.low) * (up ? .62 : 0)) * .72, x = 120 - (W + vx) / 2 + (L ? 12 : 0), y = floor + vy * .5 - h + D * .13;
+  const [lit, side] = TOPS[d.top], pale = d.id === 'tarn' || d.id === 'pell' || d.id === 'wexley';
+  const [a, b, c] = pale ? [INK.pale, INK.paleSide, INK.paleLow] : [INK.frameLit, INK.frame, INK.frameLow];
+  const p = (...pts) => pts.map((q) => q.map((n) => n.toFixed(1)).join()).join(' ');
+  const leg = (lx) => { const mx = lx + vx / 2, my = y + vy / 2, fl = floor + vy / 2 + D * .13; return `
+    <polygon fill="${b}" points="${p([lx + 2, floor + 1], [lx + 10, floor + 1], [lx + 10 + vx * .94, floor + vy * .94 + 1], [lx + 2 + vx * .94, floor + vy * .94 + 1])}"/><polygon fill="${a}" points="${p([lx + 2, floor - 2], [lx + 10, floor - 2], [lx + 10 + vx * .94, floor + vy * .94 - 2], [lx + 2 + vx * .94, floor + vy * .94 - 2])}"/><rect fill="${b}" x="${lx + 2}" y="${floor - 2}" width="8" height="3.500"/>
+    <rect fill="${c}" x="${mx + 3.4}" y="${my + h * .4}" width="5.200" height="${Math.max(4, floor + vy * .5 - my - h * .4 - 1)}"/><rect fill="${b}" x="${mx + 2}" y="${my}" width="8" height="${h * .55}"/><rect fill="${a}" x="${mx + 2}" y="${my}" width="3" height="${h * .55}"/>`; };
+  const wing = L ? `<polygon fill="${lit}" points="${p([x, y + .5], [x + 52, y + .5], [x + 52 - 27, y + 21], [x - 27, y + 21])}"/><rect fill="${side}" x="${x - 27}" y="${y + 21}" width="52" height="${th}"/><polygon fill="${side}" points="${p([x + 25, y + 21], [x + 52, y], [x + 52, y + th], [x + 25, y + 21 + th])}"/>` : '';
+  return `<svg class="desk" viewBox="${crop}" ${alt ? `role="img" aria-label="${ui.escape(alt)}"` : 'aria-hidden="true"'}><rect y="-20" width="240" height="170" fill="${INK.tile}"/><rect y="112" width="240" height="38" fill="${INK.floor}"/>
+    <ellipse cx="${120 + 4}" cy="${floor + vy * .4}" rx="${W * .5}" ry="${D * .14}" fill="${INK.shade}" opacity=".55"/>
+    ${leg(x + W * .1)}${leg(x + W * .9 - 12)}${L ? `<rect fill="${c}" x="${x - 10}" y="${y + 40}" width="5" height="${floor + 8 - y - 40}"/><rect fill="${b}" x="${x - 11.500}" y="${y + 22}" width="8" height="${h * .5}"/><rect fill="${b}" x="${x - 20}" y="${floor + 6}" width="26" height="3.500" rx="1"/>` : ''}
+    <polygon fill="${lit}" points="${p([x, y], [x + W, y], [x + W + vx, y + vy], [x + vx, y + vy])}"/><polygon fill="${side}" points="${p([x + W, y], [x + W + vx, y + vy], [x + W + vx, y + vy + th], [x + W, y + th])}"/><rect fill="${side}" x="${x}" y="${y}" width="${W}" height="${th}"/>${wing}
+    ${crank(d) ? `<path d="M${x + W - 12} ${y + 6}h9v7h5" fill="none" stroke="${INK.frame}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>` : `<rect fill="${INK.frame}" x="${x + W - 26}" y="${y + th}" width="16" height="3.600" rx="1"/>`}</svg>`;
+}
+/* Points from 0 to 10 for each fact, from the same data as every other option of this type. */
+const scale = (lo, hi) => (v) => Math.round(Math.max(0, Math.min(1, (v - lo) / (hi - lo))) * 10);
+const CRIT = [
+  { id: 'price', name: 'Low price', hint: '$300 is 10, $1,400 is 0', fact: (d) => dollars(d.price), pts: (d) => scale(1400, 300)(d.price) },
+  { id: 'steady', name: 'Steadiness', hint: 'How little it moves', fact: (d) => STEADY[d.steady], pts: (d) => ({ 2: 3, 4: 8, 5: 10 })[d.steady] },
+  { id: 'range', name: 'Fits everybody', hint: 'Height range', fact: (d) => `${d.low} to ${d.high} cm`, pts: (d) => scale(40, 72)(d.high - d.low) },
+  { id: 'room', name: 'Small footprint', hint: 'Width of the top', fact: (d) => `${d.w} cm wide`, pts: (d) => scale(190, 100)(d.w) },
+  { id: 'years', name: 'Long warranty', hint: '15 years is 10', fact: (d) => `${d.years} years`, pts: (d) => scale(0, 15)(d.years) },
+];
+const LEVEL = ['Not', 'Some', 'A lot'], TIMES = [0, 1, 3];
+const START = { price: 1, steady: 2, range: 1, room: 0, years: 1 };
+let w = { ...START }, max = null, open = '';
+$('#ws').innerHTML = CRIT.map((c, i) => `<div class="w" data-w="${c.id}"><span id="l-${c.id}"><i class="key c${i + 1}"></i>${c.name}<small>${c.hint}</small></span><span class="ui-segment" role="group" aria-labelledby="l-${c.id}">${LEVEL.map((l, k) => `<button type="button" value="${k}" aria-pressed="false">${l}</button>`).join('')}</span></div>`).join('');
+/* The weights are in the address, so somebody else sees the same result: #w12101 */
+const fromUrl = () => { const m = /^#w([0-2]{5})$/.exec(location.hash); return m ? Object.fromEntries(CRIT.map((c, i) => [c.id, +m[1][i]])) : { ...START }; };
+function result() {
+  const sum = CRIT.reduce((s, c) => s + TIMES[w[c.id]], 0) || 1;
+  const rows = DESKS.map((d) => { const parts = CRIT.map((c, i) => ({ c, i, raw: c.pts(d), pts: c.pts(d) * TIMES[w[c.id]] * 10 / sum })); return { d, parts, total: parts.reduce((s, p) => s + p.pts, 0) }; });
+  /* the same points: the cheaper one goes first */
+  const order = (a, b) => Math.round(b.total) - Math.round(a.total) || a.d.price - b.d.price;
+  return { in: rows.filter((r) => !max || r.d.price <= max).sort(order), out: rows.filter((r) => max && r.d.price > max).sort(order) };
+}
+function draw(focus) {
+  const { in: on, out } = result(), any = CRIT.some((c) => w[c.id]);
+  $$('.w').forEach((r) => { const k = w[r.dataset.w]; r.classList.toggle('is-off', !k); $$('button', r).forEach((b) => b.setAttribute('aria-pressed', String(+b.value === k))); });
+  const [a, b] = on, gap = a && b ? Math.round(a.total) - Math.round(b.total) : 0;
+  $('#ans').innerHTML = !any ? '<b>Nothing chosen yet</b><span>Set at least one line to Some or A lot.</span>' : !a ? `<b>No desk under ${dollars(max)}</b><span>The cheapest one is ${dollars(Math.min(...DESKS.map((d) => d.price)))}.</span>` : !b ? `<b>${a.d.name}</b><span>The only one under ${dollars(max)}.</span>` : gap < 3 ? `<b>${a.d.name}, but it is close</b><span>${gap ? `Only ${gap} ${gap === 1 ? 'point' : 'points'} ahead of ${b.d.name}.` : `The same points as ${b.d.name}, and cheaper.`} Look at both.</span>` : `<b>${a.d.name} scores highest</b><span>${gap} points ahead of ${b.d.name}.</span>`;
+  $('#rank').innerHTML = !any ? '' : on.map((r, i) => `<li class="r"><button class="r__top" type="button" id="r-${r.d.id}" aria-expanded="${open === r.d.id}" aria-controls="c-${r.d.id}"><span class="n">${i + 1}</span>${deskPic(r.d)}<span class="name"><b>${r.d.name}</b><span>${dollars(r.d.price)}</span></span><span class="bars" aria-hidden="true">${r.parts.filter((p) => p.pts >= .5).map((p) => `<i class="c${p.i + 1}" style="width:${p.pts.toFixed(1)}%"></i>`).join('')}</span><span class="pts">${Math.round(r.total)}<span class="ui-sr"> of 100 points</span></span><span class="chev">${ui.icon('chevron-down', 'sm')}</span></button>
+    <div class="calc" id="c-${r.d.id}"${open === r.d.id ? '' : ' hidden'}><table><thead><tr><th scope="col">What counts</th><th scope="col">${r.d.name}</th><th class="is-num" scope="col">Rated</th><th class="is-num" scope="col">Points</th></tr></thead><tbody>${r.parts.filter((p) => w[p.c.id]).map((p) => `<tr><th scope="row">${p.c.name}</th><td>${p.c.fact(r.d)}</td><td class="is-num">${p.raw} of 10</td><td class="is-num">${p.pts.toFixed(1)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row" colspan="3">Total of 100</th><td class="is-num">${r.total.toFixed(1)}</td></tr></tfoot></table></div></li>`).join('');
+  $('#out').hidden = !out.length || !any; $('#out').innerHTML = `<h3>Over ${dollars(max || 0)}</h3><ul>${out.map((r) => `<li><b class="ui-strong">${r.d.name}</b><span>${dollars(r.d.price - max)} too much, ${Math.round(r.total)} points</span></li>`).join('')}</ul>`;
+  if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
+}
+/* The rows slide to their new places, so you see what moved. */
+function redraw(focus) {
+  const was = new Map($$('.r').map((r) => [$('button', r).id, r.getBoundingClientRect().top])); draw(focus);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  $$('.r').forEach((r) => { const from = was.get($('button', r).id), to = r.getBoundingClientRect().top; if (from !== undefined && Math.abs(from - to) > 1) r.animate([{ transform: `translateY(${from - to}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+}
+$('#ws').addEventListener('ui:change', (e) => { const r = e.target.closest('.w'); w[r.dataset.w] = +e.detail.value; history.replaceState(null, '', `#w${CRIT.map((c) => w[c.id]).join('')}`); redraw(); });
+$('#max').addEventListener('input', (e) => { const n = parseInt(e.target.value.replace(/[^\d]/g, ''), 10); max = n >= 100 ? n : null; redraw(); });
+$('#rank').addEventListener('click', (e) => { const b = e.target.closest('.r__top'); if (!b) return; const id = b.id.slice(2); open = open === id ? '' : id; draw(b.id); });
+document.addEventListener('ui:state', () => { w = { ...fromUrl(), ...(ui.state === 'close-call' && { price: 2, room: 2, steady: 1 }) }; max = ui.state === 'budget-set' ? 800 : null; $('#max').value = max ?? ''; open = ui.state === 'sum-open' ? 'corrin' : ''; draw(); if (ui.state === 'sum-open') { open = result().in[0].d.id; draw(); } });
+w = fromUrl(); draw();
+</script>
+</body>
+</html>

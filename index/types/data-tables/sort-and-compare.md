@@ -91,6 +91,7 @@ Still a table. The name column is 160 px with the name on up to two lines, the r
 ## Also consider
 
 - [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md): A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
+- [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 - [Column picker table](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
 
 ## Tested by agents, not by people

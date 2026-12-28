@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which value is right?</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  [tabindex="-1"]:focus { outline: 0; }
+  .desk { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+  .none { color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .job { box-sizing: border-box; width: 100%; max-width: 980px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-6); align-items: end; } .top p { color: var(--text-muted); } .top .all { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .cols, .q { display: grid; grid-template-columns: minmax(0, 220px) repeat(2, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-4); }
+  .cols { margin-top: var(--sp-6); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line-press); } .cols b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .cols span { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .q { margin: 0; padding: var(--sp-4) 0; border: 0; border-bottom: 1px solid var(--line); min-width: 0; } .q legend { float: left; } .q__name { padding: 10px 0 0; } .q__name b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .q__name small { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; display: block; }
+  .a { position: relative; display: flex; gap: var(--sp-3); align-items: flex-start; min-width: 0; padding: 10px 14px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; } .a:hover { background: var(--wash-1); } .a:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .a input { margin-top: 2px; } .a > span { min-width: 0; }
+  .a b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .a small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .a .who { display: none; }
+  .q__foot { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-4); min-height: 28px; font-size: var(--fs-13); } .q__foot p { flex: 1 1 200px; color: var(--text-muted); } .q__foot .ui-btn { margin-left: auto; margin-right: -8px; }
+  .a.is-own { grid-column: 2 / -1; align-items: center; cursor: default; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .a.is-own > .ui-icon { color: var(--accent); flex: none; } .a.is-own > span { flex: 1; }
+  body .ui-toasts { bottom: 88px; } .q__own .ui-error { flex: 1 1 100%; }
+  .q__own { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; } .q__own .ui-control { flex: 0 1 240px; }
+  .same { margin-top: var(--sp-4); } .same .ui-dl { columns: 2; column-gap: var(--sp-10); } .same .ui-dl > div { break-inside: avoid; }
+  .save { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-5); padding: var(--sp-3) 0; background: var(--surface); border-top: 1px solid var(--line-press); } .save p { flex: 1 1 200px; }
+  .done { max-width: 620px; margin: 0 auto; display: grid; gap: var(--sp-4); justify-items: start; } .done table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .done :is(th, td) { padding: 12px 12px 12px 0; text-align: left; font-weight: var(--fw-regular); border-bottom: 1px solid var(--line); vertical-align: top; } .done thead th { color: var(--text-muted); font-size: var(--fs-13); padding-block: 8px; border-color: var(--line-press); } .done td:last-child { font-weight: var(--fw-strong); }
+  @media (max-width: 760px) {
+    .job { padding: var(--sp-4) var(--sp-4) 0; } .top { grid-template-columns: minmax(0, 1fr); } .top .all .ui-btn { flex: 1 1 150px; } .cols { display: none; }
+    .q { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); } .q__name { grid-column: 1 / -1; padding: 0; } body .ui-toasts { bottom: 116px; } .q__foot, .q__own, .a.is-own { grid-column: 1 / -1; } .a { padding: 10px; gap: var(--sp-2); } .a .who { display: block; color: var(--text); font-weight: var(--fw-medium); } .same .ui-dl { columns: 1; }
+    .top + .cols + * { margin-top: var(--sp-4); border-top: 1px solid var(--line-press); } .save .ui-btn { flex: 1; } .save p { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="job">
+  <div id="ask">
+    <header class="top"><div><h1>Halden 140: which values are right?</h1><p>The supplier sent new product data on 21 December. 4 of 22 facts do not match ours.</p></div>
+      <div class="all"><button class="ui-btn" data-every="ours">Keep all of ours</button><button class="ui-btn" data-every="theirs">Use all of theirs</button></div></header>
+    <div class="cols" aria-hidden="true"><span></span><div><b>Our record</b><span>Last changed 12 August by Priya</span></div><div><b>Supplier</b><span>Data sheet, 21 December</span></div></div>
+    <div id="list"></div>
+    <details class="same ui-accordion" id="same"><summary>18 facts are the same in both</summary><dl class="ui-dl ui-dl--rows" id="alike"></dl></details>
+    <div class="save"><p id="count" role="status"></p><button class="ui-btn" id="later">Decide later</button><button class="ui-btn ui-btn--primary" id="save"><span>Save</span></button></div>
+  </div>
+  <div class="done" id="done" hidden></div>
+</main>
+<script>
+/* The same seven desks in every option of this type. */
+const DESKS = [
+  { id: 'halden', name: 'Halden 140', price: 749, w: 140, d: 70, low: 62, high: 128, load: 120, steady: 4, top: 'Oak veneer', motors: 2, noise: 44, presets: 4, build: 40, tray: 'Included', years: 10, score: 8.9 },
+  { id: 'tarn', name: 'Tarn Compact', price: 579, w: 100, d: 60, low: 64, high: 126, load: 80, steady: 4, top: 'Laminate', motors: 2, noise: 46, presets: 3, build: 25, tray: 'Included', years: 7, score: 8.6 },
+  { id: 'corrin', name: 'Corrin Pro', price: 1190, w: 160, d: 80, low: 60, high: 132, load: 160, steady: 5, top: 'Solid oak', motors: 2, noise: 41, presets: 4, build: 35, tray: 'Included', years: 15, score: 8.4 },
+  { id: 'merrow', name: 'Merrow Lite', price: 489, w: 120, d: 60, low: 72, high: 118, load: 70, steady: 2, top: 'Laminate', motors: 1, noise: null, presets: 0, build: 55, tray: '$35 extra', years: 5, score: 7.6 },
+  { id: 'sable', name: 'Sable 160', price: 899, w: 160, d: 80, low: 62, high: 127, load: 125, steady: 4, top: 'Bamboo', motors: 2, noise: 49, presets: 4, build: 45, tray: '$49 extra', years: 8, score: 7.9 },
+  { id: 'wexley', name: 'Wexley L-Shape', price: 1340, w: 180, d: 160, low: 63, high: 128, load: 150, steady: 4, top: 'Laminate', motors: 3, noise: 47, presets: 4, build: 90, tray: 'Included', years: 10, score: 8.1 },
+  { id: 'pell', name: 'Pell Crank', price: 329, w: 120, d: 60, low: 71, high: 117, load: 60, steady: 2, top: 'Laminate', motors: 0, noise: null, presets: 0, build: 50, tray: 'None', years: 5, score: 7.0 },
+];
+const desk = (id) => DESKS.find((d) => d.id === id);
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const dollars = (n) => `$${n.toLocaleString('en-AU')}`;
+const STEADY = ['', '', 'Sways a little', '', 'Steady', 'Very steady'];
+const crank = (d) => d.motors === 0;
+/* One list of facts. show: what a person reads. n and best: which end is better, only where that is plain. */
+const FACTS = [
+  ['Size and height', [
+    { key: 'size', name: 'Tabletop size', show: (d) => `${d.w} × ${d.d} cm` },
+    { key: 'range', name: 'Height range', show: (d) => `${d.low} to ${d.high} cm`, n: (d) => d.high - d.low, best: 1, more: (x) => `${x} cm more travel` },
+    { key: 'body', name: 'Suits people from', show: (d) => `${Math.round(d.low / 0.42)} to ${Math.round(d.high / 0.63)} cm tall`, tip: 'Sitting and standing with straight wrists. We work it out from the height range.' },
+    { key: 'thick', name: 'Tabletop thickness', show: () => '25 mm' }]],
+  ['Strength', [
+    { key: 'load', name: 'Maximum load', show: (d) => `${d.load} kg`, n: (d) => d.load, best: 1, more: (x) => `${x} kg more` },
+    { key: 'steady', name: 'Steadiness when standing', show: (d) => STEADY[d.steady], n: (d) => d.steady, best: 1, more: () => 'Steadier', tip: 'We push the front edge with 5 kg at 120 cm and measure how far it moves. Under 4 mm is steady.' },
+    { key: 'top', name: 'Tabletop material', show: (d) => d.top },
+    { key: 'arm', name: 'Takes a monitor arm', show: () => 'Yes' }]],
+  ['Movement', [
+    { key: 'motors', name: 'Motors', show: (d) => (crank(d) ? 'None, turned by hand' : `${d.motors}`) },
+    { key: 'noise', name: 'Noise', show: (d) => (crank(d) ? 'No motor' : d.noise ? `${d.noise} dB` : null), n: (d) => d.noise, best: -1, more: (x) => `${x} dB quieter` },
+    { key: 'presets', name: 'Saved heights', show: (d) => (d.presets ? `${d.presets}` : 'None'), n: (d) => d.presets, best: 1, more: (x) => `${x} more` },
+    { key: 'stop', name: 'Stops when it hits something', show: (d) => (crank(d) ? 'No motor' : 'Yes') },
+    { key: 'lock', name: 'Child lock', show: (d) => (crank(d) ? 'No motor' : 'Yes') }]],
+  ['Buying', [
+    { key: 'build', name: 'Assembly for one person', show: (d) => `${d.build} min`, n: (d) => d.build, best: -1, more: (x) => `${x} min faster` },
+    { key: 'tray', name: 'Cable tray', show: (d) => d.tray },
+    { key: 'colours', name: 'Frame colours', show: () => 'Black, white' },
+    { key: 'delivery', name: 'Delivery', show: () => 'Free, 3 to 5 days' },
+    { key: 'returns', name: 'Returns', show: () => '30 days, we collect' },
+    { key: 'years', name: 'Warranty', show: (d) => `${d.years} years`, n: (d) => d.years, best: 1, more: (x) => `${x} years longer` }]],
+];
+const ALL = FACTS.flatMap(([, rows]) => rows);
+const shown = (f, d) => f.show(d) ?? 'Not published';
+const same = (f, list) => list.every((d) => shown(f, d) === shown(f, list[0]));
+const QS = [
+  { id: 'cost', name: 'Cost price', where: 'Only your team sees this', ours: '$412.00', oursBy: 'On the last bill, 30 November', theirs: '$436.00', theirsBy: '$24.00 more. Valid from 1 January', unit: '$', kind: 'decimal',
+    then: { ours: 'Orders from 1 January will cost more than your record says.', theirs: 'Your margin goes from 39% to 36%. The shop price stays $749.' } },
+  { id: 'load', name: 'Maximum load', where: 'Customers see this', ours: '120 kg', oursBy: 'Our own test, 12 August', theirs: '100 kg', theirsBy: '20 kg less. No reason given', unit: 'kg', kind: 'numeric',
+    then: { ours: 'You promise more than the maker does. The warranty may not cover it.', theirs: 'The product page and 2 open quotes will say 100 kg.' } },
+  { id: 'build', name: 'Assembly for one person', where: 'Customers see this', ours: '40 min', oursBy: 'Our own test, 12 August', theirs: '30 min', theirsBy: '10 min less', unit: 'min', kind: 'numeric',
+    then: { ours: '', theirs: 'The product page will say 30 min.' } },
+  { id: 'years', name: 'Warranty', where: 'Customers see this', ours: '10 years', oursBy: 'Set when the product was added', theirs: '10 years on the frame, 5 years on motors and control panel', theirsBy: 'More exact', unit: '', kind: 'text',
+    then: { ours: '', theirs: 'The product page will show both periods.' } },
+];
+const halden = desk('halden'); let ans = {}, own = null;
+const value = (q) => (ans[q.id] === 'own' ? q.own : ans[q.id] ? q[ans[q.id]] : '');
+$('#alike').innerHTML = [['Name', halden.name], ['Shop price', dollars(halden.price)], ...ALL.filter((f) => !['load', 'build', 'years'].includes(f.key)).map((f) => [f.name, shown(f, halden)])].slice(0, 18).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+const card = (q, s, who) => `<label class="a"><input class="ui-radio" type="radio" name="${q.id}" value="${s}" id="${q.id}-${s}"${ans[q.id] === s ? ' checked' : ''}><span><small class="who">${who}</small><b>${q[s]}</b><small>${q[`${s}By`]}</small></span></label>`;
+function row(q) {
+  const a = ans[q.id], note = a ? q.then[a] ?? '' : '';
+  return `<fieldset class="q" data-q="${q.id}"><legend class="q__name"><b>${q.name}</b><small>${q.where}</small></legend>${card(q, 'ours', 'Our record')}${card(q, 'theirs', 'Supplier')}
+    ${own === q.id ? `<div class="q__own"><div class="ui-control ui-control--sm">${q.unit === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input" id="own-in" aria-label="${q.name}, the right value" inputmode="${q.kind}" value="${ui.escape((q.own || '').replace(/[$]|\s(kg|min)$/g, ''))}">${q.unit && q.unit !== '$' ? `<span class="ui-control__affix">${q.unit}</span>` : ''}</div><button class="ui-btn ui-btn--sm" type="button" data-own-ok>Use this</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-own-no>Cancel</button><p class="ui-error" id="own-e" hidden></p></div>`
+      : a === 'own' ? `<div class="a is-own">${ui.icon('check')}<span><b>${ui.escape(q.own)}</b><small>Typed by you. Neither record had it.</small></span><button class="ui-btn ui-btn--sm" type="button" data-own="${q.id}">Change</button></div>`
+      : `<div class="q__foot"><p id="${q.id}-note">${note}</p><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-own="${q.id}">Both are wrong</button></div>`}</fieldset>`;
+}
+function foot() {
+  const n = Object.keys(ans).length, left = QS.length - n;
+  $('#count').textContent = n ? `${n} of ${QS.length} answered` : 'Nothing changes until you save';
+  $('#save').disabled = !n; $('#save span').textContent = !n ? 'Save' : left ? `Save ${n}, leave ${left} open` : `Save ${n} answers`;
+}
+function draw(focus) { $('#list').innerHTML = QS.map(row).join(''); foot(); if (focus) document.getElementById(focus)?.focus({ preventScroll: true }); }
+$('#list').addEventListener('change', (e) => { if (e.target.type !== 'radio') return; const id = e.target.name, el = e.target.id; ans[id] = e.target.value; if (own === id) own = null; draw(el); });
+const useOwn = () => { const q = QS.find((x) => x.id === own), v = $('#own-in').value.trim(), bad = !v ? 'Type a value first.' : q.unit && !/^\d+([.,]\d+)?$/.test(v) ? 'Use a number, such as 110.' : ''; if (bad) { $('#own-e').hidden = false; $('#own-e').textContent = bad; $('#own-in').setAttribute('aria-invalid', 'true'); $('#own-in').setAttribute('aria-describedby', 'own-e'); return $('#own-in').focus(); }
+  q.own = q.unit === '$' ? ui.money(+v.replace(',', '.')) : q.unit ? `${v} ${q.unit}` : v; ans[q.id] = 'own'; const id = q.id; own = null; draw(); $(`[data-own="${id}"]`).focus({ preventScroll: true }); };
+$('#list').addEventListener('keydown', (e) => { if (e.target.id !== 'own-in') return; if (e.key === 'Enter') useOwn(); if (e.key === 'Escape') { const id = own; own = null; draw(); $(`[data-own="${id}"]`).focus(); } });
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.own) { own = b.dataset.own; draw('own-in'); } else if ('ownOk' in b.dataset) useOwn(); else if ('ownNo' in b.dataset) { const id = own; own = null; draw(); $(`[data-own="${id}"]`).focus(); } });
+$$('[data-every]').forEach((b) => b.addEventListener('click', () => { const was = { ...ans }; ans = Object.fromEntries(QS.map((q) => [q.id, b.dataset.every])); own = null; draw(); ui.toast(b.dataset.every === 'ours' ? 'All 4 answered with our values. Not saved yet' : 'All 4 answered with the supplier’s values. Not saved yet', { action: 'Undo', onAction() { ans = was; draw(); } }); }));
+$('#later').addEventListener('click', () => { ui.toast('Kept for later. Halden 140 stays under “To check”.'); });
+function finish() {
+  const got = QS.filter((q) => ans[q.id]), changed = got.filter((q) => ans[q.id] !== 'ours'), kept = got.length - changed.length, left = QS.length - got.length;
+  $('#ask').hidden = true; $('#done').hidden = false;
+  $('#done').innerHTML = `<h1 tabindex="-1" id="done-h">${changed.length ? `${changed.length} ${changed.length === 1 ? 'value' : 'values'} changed on Halden 140` : 'Halden 140 stays as it was'}</h1>
+    ${changed.length ? `<table><thead><tr><th scope="col">Fact</th><th scope="col">Was</th><th scope="col">Is now</th></tr></thead><tbody>${changed.map((q) => `<tr><th scope="row">${q.name}</th><td>${q.ours}</td><td>${ui.escape(value(q))}</td></tr>`).join('')}</tbody></table>` : ''}
+    <p class="ui-muted">${[kept ? `${kept} of our values kept. We will not ask again unless the supplier changes them.` : '', left ? `${left} still open under “To check”.` : ''].filter(Boolean).join(' ')}</p>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="next">Next: Tarn Compact</button><button class="ui-btn" id="undo">Undo</button></div>`;
+  scrollTo(0, 0); $('#done-h').focus();
+  $('#undo').onclick = () => { $('#done').hidden = true; $('#ask').hidden = false; draw(); $('#save').focus(); ui.say('Undone. Your answers are still here.'); };
+  $('#next').onclick = () => ui.toast('The next product with differences opens here.');
+}
+$('#save').addEventListener('click', (e) => { const b = e.currentTarget; if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); finish(); }, 500); });
+document.addEventListener('ui:state', () => { ans = { chosen: { cost: 'theirs', load: 'ours' }, saved: { cost: 'theirs', load: 'ours', years: 'theirs' } }[ui.state] ?? {}; own = null; $('#done').hidden = true; $('#ask').hidden = false; draw(); if (ui.state === 'saved') finish(); });
+draw();
+</script>
+</body>
+</html>

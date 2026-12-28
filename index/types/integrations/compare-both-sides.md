@@ -79,11 +79,12 @@ The two columns stay side by side, because that is the point. Each record takes 
 
 ## The same job elsewhere
 
-- phone: One pair at a time is easier when many fields differ. For missing records keep the two columns.
+- phone: One pair at a time is easier when many fields differ. For missing records keep the two columns. See [Two-item comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
 - email: The nightly result in one line: 4 orders have no invoice, $1,366.85. It opens the list.
 - terminal: A compare command that prints missing and different records with plus and minus signs.
 
 ## Also consider
 
 - [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
+- [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.

@@ -4,7 +4,7 @@
 One aim on top, then yearly figures against goals, each with how it was counted.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Charities, public bodies and companies that publish what they achieve each year.
 - Avoid when: You have no honest figures, or the only one is your own turnover.
@@ -88,3 +88,12 @@ The years become a row across the full width. The bar stays, and its parts stand
 - [Company summary with sections](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
 - [Founder letter page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/founder-letter-page.md): A signed letter in one column says why the company exists; plain facts follow.
 - [Goals scorecard](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
+
+## Tested by agents, not by people
+
+- Feel: The most convincing page once you look at the figures. It takes a moment to see what the company sells.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.3 of 7
+- Easy: Checking a figure: one press, and the method names its limits; Changing the year moves the bar, the sentence and all goals together; Missed goals are marked in words
+- Hard: The latest year met every goal, so nothing on the first screen says that others were missed; What went wrong and what was done about it stand in different parts; Team and jobs come after all the figures
+- Still open: No pointer from the latest year to the years with missed goals
+- Verdict: ship-with-caveats

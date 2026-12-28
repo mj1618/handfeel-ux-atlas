@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare two desks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  [tabindex="-1"]:focus { outline: 0; }
+  .desk { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+  .none { color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .two { box-sizing: border-box; width: 100%; max-width: 760px; margin-inline: auto; padding: var(--sp-6) var(--sp-6) var(--sp-12); }
+  h1 { text-align: center; margin-bottom: var(--sp-5); }
+  .heads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); }
+  .head { min-width: 0; } .head__pic { position: relative; overflow: hidden; border-radius: var(--r-md); touch-action: pan-y; } .head__pic .desk { transition: translate var(--dur-2) var(--ease-out), opacity var(--dur-2); } .head__pic.is-drag .desk { transition: none; }
+  .head__pic .ui-btn { position: absolute; top: 50%; translate: 0 -50%; background: var(--surface); } .head__pic .is-prev { left: 8px; } .head__pic .is-next { right: 8px; }
+  .head__name { display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 100%; min-height: 40px; margin-top: var(--sp-2); padding: 4px 8px 4px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .head__name:hover { background: var(--wash-1); } .head__name span { min-width: 0; overflow-wrap: anywhere; }
+  .head__cost { margin-top: 6px; padding-left: 13px; } .head__cost .ui-muted { white-space: nowrap; }
+  .sum { margin: var(--sp-5) 0 0; padding: var(--sp-4) 0; border-block: 1px solid var(--line-press); text-align: center; font-size: var(--fs-16); line-height: 24px; }
+  .stick { position: sticky; top: 0; z-index: 4; height: 0; } .stick > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); padding: 10px 0; background: var(--surface); border-bottom: 1px solid var(--line-press); visibility: hidden; } .stick.is-on > div { visibility: visible; } .stick b { font-weight: var(--fw-strong); }
+  .rows > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 200px) minmax(0, 1fr); gap: 2px var(--sp-4); align-items: center; min-height: 56px; padding: 8px 0; box-sizing: border-box; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .rows .v { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); overflow-wrap: anywhere; } .rows .v:last-child { text-align: right; } .rows .v.is-best { color: var(--text); font-weight: var(--fw-strong); } .rows .v.is-even { color: var(--text); }
+  .rows .f { text-align: center; line-height: 20px; color: var(--text-muted); } .rows .v small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .group { padding: var(--sp-6) 0 var(--sp-2); text-align: center; border-bottom: 1px solid var(--line-press); } 
+  .same { margin-top: var(--sp-6); } .same dl { padding-bottom: var(--sp-3); }
+  .buy { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); margin-top: var(--sp-6); padding: var(--sp-3) 0; background: var(--surface); border-top: 1px solid var(--line); } .buy .ui-btn { height: auto; min-height: var(--h-lg); padding-block: 6px; white-space: normal; }
+  body .ui-toasts { bottom: 80px; }
+  .pick { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; width: 100%; padding: var(--sp-2); border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .pick:hover { background: var(--wash-1); } .pick[aria-current] { background: var(--wash-accent); } .pick .ui-two { min-width: 0; }
+  @media (max-width: 620px) {
+    .two { padding: var(--sp-4) var(--sp-4) var(--sp-6); } h1 { font-size: 22px; line-height: 28px; margin-bottom: var(--sp-4); } .heads, .stick > div, .buy { gap: var(--sp-3); }
+    .head__name { min-height: 44px; font-size: var(--fs-14); } .head__pic .ui-btn { background: none; border: 0; } .head__pic .is-prev { left: -8px; } .head__pic .is-next { right: -8px; }
+    .rows > li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px var(--sp-3); } .rows .f { grid-column: 1 / -1; grid-row: 1; text-align: left; font-size: var(--fs-13); } .rows > li { align-items: start; } .rows .v:last-child { text-align: left; } .group { text-align: left; }
+    .head__cost { padding-left: 0; } .sum { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main class="two">
+  <h1 id="h1"></h1>
+  <div class="heads" id="heads"></div>
+  <p class="sum" id="sum" role="status"></p>
+  <div class="stick" id="stick" aria-hidden="true"><div></div></div>
+  <div id="facts"></div>
+  <details class="same ui-accordion" id="same"></details>
+  <div class="buy" id="buy"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="choose" aria-labelledby="choose-h"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="choose-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="choose-list"></div></dialog>
+<script>
+/* The same seven desks in every option of this type. */
+const DESKS = [
+  { id: 'halden', name: 'Halden 140', price: 749, w: 140, d: 70, low: 62, high: 128, load: 120, steady: 4, top: 'Oak veneer', motors: 2, noise: 44, presets: 4, build: 40, tray: 'Included', years: 10, score: 8.9 },
+  { id: 'tarn', name: 'Tarn Compact', price: 579, w: 100, d: 60, low: 64, high: 126, load: 80, steady: 4, top: 'Laminate', motors: 2, noise: 46, presets: 3, build: 25, tray: 'Included', years: 7, score: 8.6 },
+  { id: 'corrin', name: 'Corrin Pro', price: 1190, w: 160, d: 80, low: 60, high: 132, load: 160, steady: 5, top: 'Solid oak', motors: 2, noise: 41, presets: 4, build: 35, tray: 'Included', years: 15, score: 8.4 },
+  { id: 'merrow', name: 'Merrow Lite', price: 489, w: 120, d: 60, low: 72, high: 118, load: 70, steady: 2, top: 'Laminate', motors: 1, noise: null, presets: 0, build: 55, tray: '$35 extra', years: 5, score: 7.6 },
+  { id: 'sable', name: 'Sable 160', price: 899, w: 160, d: 80, low: 62, high: 127, load: 125, steady: 4, top: 'Bamboo', motors: 2, noise: 49, presets: 4, build: 45, tray: '$49 extra', years: 8, score: 7.9 },
+  { id: 'wexley', name: 'Wexley L-Shape', price: 1340, w: 180, d: 160, low: 63, high: 128, load: 150, steady: 4, top: 'Laminate', motors: 3, noise: 47, presets: 4, build: 90, tray: 'Included', years: 10, score: 8.1 },
+  { id: 'pell', name: 'Pell Crank', price: 329, w: 120, d: 60, low: 71, high: 117, load: 60, steady: 2, top: 'Laminate', motors: 0, noise: null, presets: 0, build: 50, tray: 'None', years: 5, score: 7.0 },
+];
+const desk = (id) => DESKS.find((d) => d.id === id);
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const dollars = (n) => `$${n.toLocaleString('en-AU')}`;
+const STEADY = ['', '', 'Sways a little', '', 'Steady', 'Very steady'];
+const crank = (d) => d.motors === 0;
+/* One list of facts. show: what a person reads. n and best: which end is better, only where that is plain. */
+const FACTS = [
+  ['Size and height', [
+    { key: 'size', name: 'Tabletop size', show: (d) => `${d.w} × ${d.d} cm` },
+    { key: 'range', name: 'Height range', show: (d) => `${d.low} to ${d.high} cm`, n: (d) => d.high - d.low, best: 1, more: (x) => `${x} cm more travel` },
+    { key: 'body', name: 'Suits people from', show: (d) => `${Math.round(d.low / 0.42)} to ${Math.round(d.high / 0.63)} cm tall`, tip: 'Sitting and standing with straight wrists. We work it out from the height range.' },
+    { key: 'thick', name: 'Tabletop thickness', show: () => '25 mm' }]],
+  ['Strength', [
+    { key: 'load', name: 'Maximum load', show: (d) => `${d.load} kg`, n: (d) => d.load, best: 1, more: (x) => `${x} kg more` },
+    { key: 'steady', name: 'Steadiness when standing', show: (d) => STEADY[d.steady], n: (d) => d.steady, best: 1, more: () => 'Steadier', tip: 'We push the front edge with 5 kg at 120 cm and measure how far it moves. Under 4 mm is steady.' },
+    { key: 'top', name: 'Tabletop material', show: (d) => d.top },
+    { key: 'arm', name: 'Takes a monitor arm', show: () => 'Yes' }]],
+  ['Movement', [
+    { key: 'motors', name: 'Motors', show: (d) => (crank(d) ? 'None, turned by hand' : `${d.motors}`) },
+    { key: 'noise', name: 'Noise', show: (d) => (crank(d) ? 'No motor' : d.noise ? `${d.noise} dB` : null), n: (d) => d.noise, best: -1, more: (x) => `${x} dB quieter` },
+    { key: 'presets', name: 'Saved heights', show: (d) => (d.presets ? `${d.presets}` : 'None'), n: (d) => d.presets, best: 1, more: (x) => `${x} more` },
+    { key: 'stop', name: 'Stops when it hits something', show: (d) => (crank(d) ? 'No motor' : 'Yes') },
+    { key: 'lock', name: 'Child lock', show: (d) => (crank(d) ? 'No motor' : 'Yes') }]],
+  ['Buying', [
+    { key: 'build', name: 'Assembly for one person', show: (d) => `${d.build} min`, n: (d) => d.build, best: -1, more: (x) => `${x} min faster` },
+    { key: 'tray', name: 'Cable tray', show: (d) => d.tray },
+    { key: 'colours', name: 'Frame colours', show: () => 'Black, white' },
+    { key: 'delivery', name: 'Delivery', show: () => 'Free, 3 to 5 days' },
+    { key: 'returns', name: 'Returns', show: () => '30 days, we collect' },
+    { key: 'years', name: 'Warranty', show: (d) => `${d.years} years`, n: (d) => d.years, best: 1, more: (x) => `${x} years longer` }]],
+];
+const ALL = FACTS.flatMap(([, rows]) => rows);
+const shown = (f, d) => f.show(d) ?? 'Not published';
+const same = (f, list) => list.every((d) => shown(f, d) === shown(f, list[0]));
+/* Pictures: one drawing for all, to one scale, so a small desk looks small. */
+const INK = { tile: 'oklch(.957 .006 230)', floor: 'oklch(.915 .008 230)', shade: 'oklch(.8 .01 230)', frame: 'oklch(.33 .015 240)', frameLit: 'oklch(.45 .015 240)', frameLow: 'oklch(.62 .012 240)', pale: 'oklch(.97 .004 230)', paleSide: 'oklch(.86 .008 230)', paleLow: 'oklch(.75 .01 230)' };
+const TOPS = { 'Oak veneer': ['oklch(.8 .07 72)', 'oklch(.69 .08 66)'], 'Solid oak': ['oklch(.68 .085 60)', 'oklch(.56 .085 54)'], Bamboo: ['oklch(.86 .075 88)', 'oklch(.75 .08 82)'], Laminate: ['oklch(.985 .003 230)', 'oklch(.87 .008 230)'] };
+function deskPic(d, { up = 1, alt = '', crop = '0 -16 240 166' } = {}) {
+  const L = d.id === 'wexley', s = L ? .86 : .98, W = d.w * s, D = (L ? 75 : d.d) * s, vx = D * .36, vy = -D * .27, th = 4;
+  const floor = 130, h = (d.low + (d.high - d.low) * (up ? .62 : 0)) * .72, x = 120 - (W + vx) / 2 + (L ? 12 : 0), y = floor + vy * .5 - h + D * .13;
+  const [lit, side] = TOPS[d.top], pale = d.id === 'tarn' || d.id === 'pell' || d.id === 'wexley';
+  const [a, b, c] = pale ? [INK.pale, INK.paleSide, INK.paleLow] : [INK.frameLit, INK.frame, INK.frameLow];
+  const p = (...pts) => pts.map((q) => q.map((n) => n.toFixed(1)).join()).join(' ');
+  const leg = (lx) => { const mx = lx + vx / 2, my = y + vy / 2, fl = floor + vy / 2 + D * .13; return `
+    <polygon fill="${b}" points="${p([lx + 2, floor + 1], [lx + 10, floor + 1], [lx + 10 + vx * .94, floor + vy * .94 + 1], [lx + 2 + vx * .94, floor + vy * .94 + 1])}"/><polygon fill="${a}" points="${p([lx + 2, floor - 2], [lx + 10, floor - 2], [lx + 10 + vx * .94, floor + vy * .94 - 2], [lx + 2 + vx * .94, floor + vy * .94 - 2])}"/><rect fill="${b}" x="${lx + 2}" y="${floor - 2}" width="8" height="3.500"/>
+    <rect fill="${c}" x="${mx + 3.4}" y="${my + h * .4}" width="5.200" height="${Math.max(4, floor + vy * .5 - my - h * .4 - 1)}"/><rect fill="${b}" x="${mx + 2}" y="${my}" width="8" height="${h * .55}"/><rect fill="${a}" x="${mx + 2}" y="${my}" width="3" height="${h * .55}"/>`; };
+  const wing = L ? `<polygon fill="${lit}" points="${p([x, y + .5], [x + 52, y + .5], [x + 52 - 27, y + 21], [x - 27, y + 21])}"/><rect fill="${side}" x="${x - 27}" y="${y + 21}" width="52" height="${th}"/><polygon fill="${side}" points="${p([x + 25, y + 21], [x + 52, y], [x + 52, y + th], [x + 25, y + 21 + th])}"/>` : '';
+  return `<svg class="desk" viewBox="${crop}" ${alt ? `role="img" aria-label="${ui.escape(alt)}"` : 'aria-hidden="true"'}><rect y="-20" width="240" height="170" fill="${INK.tile}"/><rect y="112" width="240" height="38" fill="${INK.floor}"/>
+    <ellipse cx="${120 + 4}" cy="${floor + vy * .4}" rx="${W * .5}" ry="${D * .14}" fill="${INK.shade}" opacity=".55"/>
+    ${leg(x + W * .1)}${leg(x + W * .9 - 12)}${L ? `<rect fill="${c}" x="${x - 10}" y="${y + 40}" width="5" height="${floor + 8 - y - 40}"/><rect fill="${b}" x="${x - 11.500}" y="${y + 22}" width="8" height="${h * .5}"/><rect fill="${b}" x="${x - 20}" y="${floor + 6}" width="26" height="3.500" rx="1"/>` : ''}
+    <polygon fill="${lit}" points="${p([x, y], [x + W, y], [x + W + vx, y + vy], [x + vx, y + vy])}"/><polygon fill="${side}" points="${p([x + W, y], [x + W + vx, y + vy], [x + W + vx, y + vy + th], [x + W, y + th])}"/><rect fill="${side}" x="${x}" y="${y}" width="${W}" height="${th}"/>${wing}
+    ${crank(d) ? `<path d="M${x + W - 12} ${y + 6}h9v7h5" fill="none" stroke="${INK.frame}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>` : `<rect fill="${INK.frame}" x="${x + W - 26}" y="${y + th}" width="16" height="3.600" rx="1"/>`}</svg>`;
+}
+let pair = ['halden', 'merrow'], side = 0, cart = new Set();
+const PRICE = { key: 'price', name: 'Price', show: (d) => dollars(d.price), n: (d) => d.price, best: -1, more: (x) => `${dollars(x)} cheaper` };
+const lines = [['', [PRICE]], ...FACTS];
+/* The address holds both, so the comparison can be sent: #halden,corrin */
+const fromUrl = () => { const ids = location.hash.slice(1).split(','); return ids.length === 2 && ids[0] !== ids[1] && ids.every(desk) ? ids : ['halden', 'merrow']; };
+/* 0 left is better, 1 right is better, -1 nobody can say */
+const ahead = (f, [a, b]) => { if (!f.best) return -1; const x = f.n(a), y = f.n(b); return !x && !y || x === y || x == null || y == null ? -1 : (x - y) * f.best > 0 ? 0 : 1; };
+const words = (n) => `${n} ${n === 1 ? 'line' : 'lines'}`;
+function draw() {
+  const ds = pair.map(desk), all = lines.flatMap(([, r]) => r), differ = all.filter((f) => !same(f, ds)), alike = all.filter((f) => same(f, ds)), won = [0, 1].map((i) => differ.filter((f) => ahead(f, ds) === i).length);
+  $('#h1').textContent = `${ds[0].name} or ${ds[1].name}?`;
+  $('#heads').innerHTML = ds.map((d, i) => `<div class="head"><div class="head__pic" data-side="${i}">${deskPic(d)}<button class="ui-btn ui-btn--icon is-prev" data-step="-1" data-side="${i}" id="prev-${i}" aria-label="${i ? 'Right' : 'Left'}: desk before">${ui.icon('chevron-left')}</button><button class="ui-btn ui-btn--icon is-next" data-step="1" data-side="${i}" id="next-${i}" aria-label="${i ? 'Right' : 'Left'}: next desk">${ui.icon('chevron-right')}</button></div>
+    <button class="head__name" data-choose="${i}" id="name-${i}" aria-haspopup="dialog" aria-label="${d.name}. Change the ${i ? 'right' : 'left'} desk"><span>${d.name}</span>${ui.icon('chevron-down', 'sm')}</button></div>`).join('');
+  $('#stick > div').innerHTML = ds.map((d) => `<span><b>${d.name}</b> ${dollars(d.price)}</span>`).join('');
+  const [w, l] = won[0] >= won[1] ? [0, 1] : [1, 0];
+  $('#sum').innerHTML = won[0] === won[1] ? `Each is better on ${words(won[0])}.` : `<b class="ui-strong">${ds[w].name}</b> is better on ${words(won[w])}, ${ds[l].name} on ${won[l]}.`;
+  $('#facts').innerHTML = lines.map(([title, rows]) => { const show = rows.filter((f) => differ.includes(f)); return show.length ? `${title ? `<h2 class="group ui-heading">${title}</h2>` : ''}<ul class="rows">${show.map((f) => { const a = ahead(f, ds);
+    const v = (i) => `<span class="v${a === i ? ' is-best' : a < 0 ? ' is-even' : ''}"><span class="ui-sr">${ds[i].name}: </span>${f.show(ds[i]) ?? '<span class="none">Not published</span>'}${a === i ? `<small>${f.more(Math.abs(f.n(ds[0]) - f.n(ds[1])))}</small>` : ''}</span>`;
+    return `<li>${v(0)}<span class="f">${f.name}</span>${v(1)}</li>`; }).join('')}</ul>` : ''; }).join('');
+  const open = $('#same').open; $('#same').hidden = !alike.length;
+  $('#same').innerHTML = `<summary>${alike.length} more lines are the same in both</summary><dl class="ui-dl ui-dl--rows">${alike.map((f) => `<div><dt>${f.name}</dt><dd>${shown(f, ds[0])}</dd></div>`).join('')}</dl>`; $('#same').open = open;
+  $('#buy').innerHTML = ds.map((d) => `<button class="ui-btn ui-btn--lg" data-buy="${d.id}">${cart.has(d.id) ? `${ui.icon('check', 'sm')}In cart` : `Add ${d.name}`}</button>`).join('');
+}
+/* The page stays where it is, so the same line can be read again with the new desk. The two are never the same: the other one is stepped over. */
+function put(i, id, focus) { if (pair[1 - i] === id) pair.reverse(); else pair[i] = id; draw(); history.replaceState(null, '', `#${pair}`); if (focus) document.getElementById(focus)?.focus({ preventScroll: true }); ui.say(`${desk(pair[0]).name} against ${desk(pair[1]).name}. ${$('#sum').textContent}`); }
+function step(i, by, focus) { const ids = DESKS.map((d) => d.id).filter((id) => id !== pair[1 - i]), at = ids.indexOf(pair[i]); put(i, ids[(at + by + ids.length) % ids.length], focus); }
+function choose(i, by) {
+  side = i; $('#choose-h').textContent = `Compare ${desk(pair[1 - i]).name} with`;
+  $('#choose-list').innerHTML = DESKS.filter((d) => d.id !== pair[1 - i]).map((d) => `<button class="pick" data-pick="${d.id}"${d.id === pair[i] ? ' aria-current="true"' : ''}>${deskPic(d)}<span class="ui-two"><span>${d.name}</span><small>${d.w} × ${d.d} cm, ${d.load} kg</small></span><span class="ui-num">${dollars(d.price)}</span></button>`).join('');
+  ui.open('choose', by);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.step) step(+b.dataset.side, +b.dataset.step, b.id);
+  else if (b.dataset.choose) choose(+b.dataset.choose, b);
+  else if (b.dataset.pick) { const i = side; ui.close('choose'); put(i, b.dataset.pick); requestAnimationFrame(() => document.getElementById(`name-${i}`).focus({ preventScroll: true })); }
+  else if (b.dataset.buy) { const d = desk(b.dataset.buy); if (cart.has(d.id)) return ui.toast(`${d.name} is already in your cart`); cart.add(d.id); draw(); $(`[data-buy="${d.id}"]`).focus({ preventScroll: true }); ui.toast(`${d.name} is in your cart, ${dollars(d.price)}`, { action: 'Undo', onAction() { cart.delete(d.id); draw(); } }); }
+});
+/* Swipe a picture: the next or the last desk on that side. 48 px is enough, less springs back. */
+let drag = null;
+$('#heads').addEventListener('pointerdown', (e) => { const p = e.target.closest('.head__pic'); if (p && !e.target.closest('button')) { drag = { p, x: e.clientX }; p.setPointerCapture(e.pointerId); p.classList.add('is-drag'); } });
+$('#heads').addEventListener('pointermove', (e) => { if (drag) $('.desk', drag.p).style.translate = `${e.clientX - drag.x}px 0`; });
+for (const type of ['pointerup', 'pointercancel']) $('#heads').addEventListener(type, (e) => { if (!drag) return; const { p, x } = drag, dx = e.clientX - x; drag = null; p.classList.remove('is-drag'); if (type === 'pointerup' && Math.abs(dx) > 48) step(+p.dataset.side, dx < 0 ? 1 : -1); else $('.desk', p).style.translate = ''; });
+addEventListener('scroll', () => $('#stick').classList.toggle('is-on', $('#heads').getBoundingClientRect().bottom < 0), { passive: true });
+document.addEventListener('ui:state', () => { pair = ui.state === 'swapped' ? ['halden', 'corrin'] : fromUrl(); draw(); if (ui.state === 'choosing') choose(1, $('#name-1')); });
+pair = fromUrl(); draw();
+</script>
+</body>
+</html>

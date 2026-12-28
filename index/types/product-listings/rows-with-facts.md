@@ -80,5 +80,6 @@ Each row becomes picture, name, price and three facts with small labels under it
 ## Also consider
 
 - [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
 - [Size line-up](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/size-line-up.md): All products at one scale on a ruled shelf. Set your space to see what fits.

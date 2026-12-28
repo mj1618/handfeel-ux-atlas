@@ -57,7 +57,7 @@ body { background: var(--surface); }
       <div class="ui-field"><label class="ui-label" for="mail">Send the invoice to</label><input class="ui-input" id="mail" type="email" value="accounts@northside.example" autocomplete="off"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Enter an email address, such as accounts@northside.example</span></p></div>
       <details class="more" id="d3"><summary><i data-ui-icon="chevron-right sm"></i><span id="d3-t">Add a purchase order number</span></summary>
         <div class="more__in">
-          <div class="ui-field"><label class="ui-label" for="po">Purchase order number</label><input class="ui-input" id="po" autocomplete="off"><p class="ui-error" id="po-e" hidden><i data-ui-icon="alert sm"></i><span>Use letters and numbers only, such as PO4471</span></p></div>
+          <div class="ui-field"><label class="ui-label" for="po">Purchase order number</label><input class="ui-input" id="po" autocomplete="off"><p class="ui-error" id="po-e" hidden><i data-ui-icon="alert sm"></i><span>Use letters, numbers and dashes, such as PO-4471</span></p></div>
         </div></details>
       <div><button class="ui-btn ui-btn--primary">Place order</button></div>
     </form></section>
@@ -65,13 +65,17 @@ body { background: var(--surface); }
 <script>
 const $ = (id) => document.getElementById(id);
 const po = $('po'), d3 = $('d3'), words = $('d3-t');
-const wrong = () => /[^a-z0-9]/i.test(po.value.trim());
+const wrong = () => /[^a-z0-9-]/i.test(po.value.trim());
 function mark(bad) { $('po-e').hidden = !bad; bad ? po.setAttribute('aria-invalid', 'true') : po.removeAttribute('aria-invalid'); bad ? po.setAttribute('aria-describedby', 'po-e') : po.removeAttribute('aria-describedby'); }
 /* A closed link never hides an answer: it says what was typed */
 function say() { const v = po.value.trim(); words.textContent = v && !d3.open ? 'Purchase order number: ' + v : v ? 'Purchase order number' : 'Add a purchase order number'; }
 d3.addEventListener('toggle', () => { say(); if (d3.open && d3.pressed) { d3.pressed = false; po.focus(); } });
 d3.querySelector('summary').addEventListener('click', () => { d3.pressed = !d3.open; });
-po.addEventListener('blur', () => mark(!!po.value && wrong()));
+/* An error that appears while a button is being pressed would push the button away from the pointer: let the press finish, it checks too */
+let pressing = false;
+$('form').addEventListener('pointerdown', (e) => { pressing = !!e.target.closest('button, summary'); });
+['click', 'pointercancel'].forEach((t) => document.addEventListener(t, () => { pressing = false; }));
+po.addEventListener('blur', () => { if (!pressing) mark(!!po.value && wrong()); });
 po.addEventListener('input', () => { if (!wrong()) mark(false); });
 const mail = $('mail'), badMail = () => !/^\S+@\S+\.\S+$/.test(mail.value.trim());
 function markMail(bad) { $('mail-e').hidden = !bad; bad ? mail.setAttribute('aria-invalid', 'true') : mail.removeAttribute('aria-invalid'); bad ? mail.setAttribute('aria-describedby', 'mail-e') : mail.removeAttribute('aria-describedby'); }
@@ -88,7 +92,7 @@ document.addEventListener('ui:state', ({ detail: { state } }) => {
   $('d1').open = state === 'default' || state === 'open';
   $('d2').open = state === 'open';
   d3.open = state === 'open' || state === 'error-inside';
-  po.value = state === 'filled-in' ? 'PO4471' : state === 'error-inside' ? 'PO 4471/B' : '';
+  po.value = state === 'filled-in' ? 'PO-4471' : state === 'error-inside' ? 'PO 4471/B' : '';
   mark(state === 'error-inside'); markMail(false); say();
 });
 </script>

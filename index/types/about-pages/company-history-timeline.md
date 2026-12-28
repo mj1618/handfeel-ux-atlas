@@ -4,7 +4,7 @@
 The years run down the page, each with a title, a short text and often a picture.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Family firms, schools, clubs, councils and brands whose age is a reason to trust them.
 - Avoid when: You have fewer than six dates that mean something to an outsider.
@@ -84,3 +84,12 @@ The list turns into a strip of years that stays under the top bar and scrolls si
 - [Company summary with sections](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
 - [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
+
+## Tested by agents, not by people
+
+- Feel: A pleasant read with pictures, and long. What is true now stands at the end, one press away if you notice it.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.4 of 7
+- Easy: Pressing a year lands exactly on it, also with a double press; Bad years are as visible as good ones; Skip to today
+- Hard: Finding an event when you do not know the year; About eight screens on a phone; The job and the figures come after twelve years and the team
+- Still open: The list of years has no titles, so it helps only somebody who knows the date
+- Verdict: ship-with-caveats

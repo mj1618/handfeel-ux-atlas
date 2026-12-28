@@ -93,3 +93,4 @@ One column. The header keeps the name, Sign in and a menu with the four links. H
 - [Product screenshot landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md): A large product picture fills the first screen, and each section shows another part.
 - [Service start page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/service-start-page.md): Plain text says what it does, time, cost and what you need, then one Start button.
 - [Founder letter page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/founder-letter-page.md) in About pages: A signed letter in one column says why the company exists; plain facts follow.
+- [Us versus them page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/us-versus-them-page.md) in Comparisons: Your product against one named rival, also where the rival is better.

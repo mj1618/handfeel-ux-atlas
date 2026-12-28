@@ -89,6 +89,7 @@ Two columns, no more. Two selects on top choose who is left and right, and they 
 
 - [One pick per need, with total](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/one-pick-per-need.md): Saved things sort themselves by need; pick one of each and see the total.
 - [Shared shortlist with votes](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shared-shortlist.md): Several people say yes or no and comment on each item until one is chosen.
+- [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
 - [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
 - [Key facts first listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/key-facts-first-listing.md) in Property and rental listing pages: A table of costs, size, rules and gaps comes first; pictures stand beside it.

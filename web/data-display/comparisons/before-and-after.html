@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before and after</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  [tabindex="-1"]:focus { outline: 0; }
+  .desk { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+  .none { color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .job { box-sizing: border-box; width: 100%; max-width: 1040px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--sp-3) var(--sp-6); } .top p { color: var(--text-muted); }
+  .ba { position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 16 / 10; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; --x: 50%; }
+  .room { display: block; width: 100%; height: 100%; } .ba .room { position: absolute; inset: 0; } .ba .is-before { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+  .ba.is-glide .is-before { transition: clip-path var(--dur-3) var(--ease-out); } .ba.is-glide .edge { transition: left var(--dur-3) var(--ease-out); }
+  .edge { position: absolute; inset-block: 0; left: var(--x); width: 4px; margin-left: -2px; background: var(--surface); box-shadow: 0 0 0 1px color-mix(in oklab, var(--text) 25%, transparent); pointer-events: none; } .edge > span { position: absolute; top: 50%; left: 50%; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: var(--surface); color: var(--text); box-shadow: var(--shadow); } .edge svg { margin: 0 -2px; }
+  .ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; } .ba:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .tag { position: absolute; top: 12px; padding: 4px 12px; border-radius: var(--r-md); background: var(--surface); color: var(--text); font-weight: var(--fw-strong); line-height: 20px; transition: opacity var(--dur-2); } .tag small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .tag--b { left: 12px; } .tag--a { right: 12px; } .tag[data-off] { visibility: hidden; }
+  .spot { position: absolute; width: 13%; aspect-ratio: 1; translate: -50% -50%; border: 3px solid var(--accent); border-radius: 50%; box-shadow: 0 0 0 3px var(--surface), inset 0 0 0 2px var(--surface); pointer-events: none; } .spot[hidden] { display: none; }
+  .both { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); } .both figure { position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 16 / 10.300; } .both .tag { left: 12px; right: auto; }
+  .moved { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .moved :is(th, td) { padding: 0; text-align: left; font-weight: var(--fw-regular); border-bottom: 1px solid var(--line); } .moved thead th { padding: 8px 16px 8px 0; font-size: var(--fs-13); color: var(--text-muted); border-color: var(--line-press); } .moved td { padding: 11px 16px 11px 0; line-height: 20px; } .moved td:last-child, .moved th:last-child { padding-right: 0; } .moved .now { font-weight: var(--fw-strong); } .moved .was { color: var(--text-muted); } .moved col:first-child { width: 28%; } .moved col:nth-child(2) { width: 32%; }
+  .find { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 42px; padding: 4px 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .find svg { color: var(--text-muted); flex: none; } .find:hover span { text-decoration: underline; text-underline-offset: 3px; } .find[aria-pressed="true"] { color: var(--accent); font-weight: var(--fw-strong); } .find[aria-pressed="true"] svg { color: var(--accent); }
+  @media (max-width: 640px) {
+    .job { padding: var(--sp-4) var(--sp-4) var(--sp-8); } .top .ui-segment { width: 100%; display: flex; } .top .ui-segment button { flex: 1; height: 44px; } .ba { aspect-ratio: 4 / 3; } .both { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .both figure { aspect-ratio: 16 / 10; } .tag small { display: none; }
+    .moved, .moved tbody { display: block; } .moved thead, .moved colgroup { display: none; } .moved tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--sp-3); padding: 4px 0 10px; border-bottom: 1px solid var(--line); } .moved :is(th, td) { display: block; padding: 0; border: 0; } .moved th { grid-column: 1 / -1; } .moved td::before { content: attr(data-l); display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  }
+</style>
+</head>
+<body>
+<main class="job">
+  <header class="top"><div><h1>Office at Harrow and Finch</h1><p>Six old desks replaced with the Halden 140 in one day.</p></div>
+    <span class="ui-segment" role="group" aria-label="View" id="mode"><button value="slider" aria-pressed="true">Slider</button><button value="both" aria-pressed="false">Side by side</button></span></header>
+  <div id="stage"></div>
+  <table class="moved"><colgroup><col><col><col></colgroup><thead><tr><th scope="col">What changed</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody id="moved"></tbody></table>
+</main>
+<script>
+/* The same seven desks in every option of this type. */
+const DESKS = [
+  { id: 'halden', name: 'Halden 140', price: 749, w: 140, d: 70, low: 62, high: 128, load: 120, steady: 4, top: 'Oak veneer', motors: 2, noise: 44, presets: 4, build: 40, tray: 'Included', years: 10, score: 8.9 },
+  { id: 'tarn', name: 'Tarn Compact', price: 579, w: 100, d: 60, low: 64, high: 126, load: 80, steady: 4, top: 'Laminate', motors: 2, noise: 46, presets: 3, build: 25, tray: 'Included', years: 7, score: 8.6 },
+  { id: 'corrin', name: 'Corrin Pro', price: 1190, w: 160, d: 80, low: 60, high: 132, load: 160, steady: 5, top: 'Solid oak', motors: 2, noise: 41, presets: 4, build: 35, tray: 'Included', years: 15, score: 8.4 },
+  { id: 'merrow', name: 'Merrow Lite', price: 489, w: 120, d: 60, low: 72, high: 118, load: 70, steady: 2, top: 'Laminate', motors: 1, noise: null, presets: 0, build: 55, tray: '$35 extra', years: 5, score: 7.6 },
+  { id: 'sable', name: 'Sable 160', price: 899, w: 160, d: 80, low: 62, high: 127, load: 125, steady: 4, top: 'Bamboo', motors: 2, noise: 49, presets: 4, build: 45, tray: '$49 extra', years: 8, score: 7.9 },
+  { id: 'wexley', name: 'Wexley L-Shape', price: 1340, w: 180, d: 160, low: 63, high: 128, load: 150, steady: 4, top: 'Laminate', motors: 3, noise: 47, presets: 4, build: 90, tray: 'Included', years: 10, score: 8.1 },
+  { id: 'pell', name: 'Pell Crank', price: 329, w: 120, d: 60, low: 71, high: 117, load: 60, steady: 2, top: 'Laminate', motors: 0, noise: null, presets: 0, build: 50, tray: 'None', years: 5, score: 7.0 },
+];
+const desk = (id) => DESKS.find((d) => d.id === id);
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const dollars = (n) => `$${n.toLocaleString('en-AU')}`;
+const STEADY = ['', '', 'Sways a little', '', 'Steady', 'Very steady'];
+const crank = (d) => d.motors === 0;
+/* One list of facts. show: what a person reads. n and best: which end is better, only where that is plain. */
+const FACTS = [
+  ['Size and height', [
+    { key: 'size', name: 'Tabletop size', show: (d) => `${d.w} × ${d.d} cm` },
+    { key: 'range', name: 'Height range', show: (d) => `${d.low} to ${d.high} cm`, n: (d) => d.high - d.low, best: 1, more: (x) => `${x} cm more travel` },
+    { key: 'body', name: 'Suits people from', show: (d) => `${Math.round(d.low / 0.42)} to ${Math.round(d.high / 0.63)} cm tall`, tip: 'Sitting and standing with straight wrists. We work it out from the height range.' },
+    { key: 'thick', name: 'Tabletop thickness', show: () => '25 mm' }]],
+  ['Strength', [
+    { key: 'load', name: 'Maximum load', show: (d) => `${d.load} kg`, n: (d) => d.load, best: 1, more: (x) => `${x} kg more` },
+    { key: 'steady', name: 'Steadiness when standing', show: (d) => STEADY[d.steady], n: (d) => d.steady, best: 1, more: () => 'Steadier', tip: 'We push the front edge with 5 kg at 120 cm and measure how far it moves. Under 4 mm is steady.' },
+    { key: 'top', name: 'Tabletop material', show: (d) => d.top },
+    { key: 'arm', name: 'Takes a monitor arm', show: () => 'Yes' }]],
+  ['Movement', [
+    { key: 'motors', name: 'Motors', show: (d) => (crank(d) ? 'None, turned by hand' : `${d.motors}`) },
+    { key: 'noise', name: 'Noise', show: (d) => (crank(d) ? 'No motor' : d.noise ? `${d.noise} dB` : null), n: (d) => d.noise, best: -1, more: (x) => `${x} dB quieter` },
+    { key: 'presets', name: 'Saved heights', show: (d) => (d.presets ? `${d.presets}` : 'None'), n: (d) => d.presets, best: 1, more: (x) => `${x} more` },
+    { key: 'stop', name: 'Stops when it hits something', show: (d) => (crank(d) ? 'No motor' : 'Yes') },
+    { key: 'lock', name: 'Child lock', show: (d) => (crank(d) ? 'No motor' : 'Yes') }]],
+  ['Buying', [
+    { key: 'build', name: 'Assembly for one person', show: (d) => `${d.build} min`, n: (d) => d.build, best: -1, more: (x) => `${x} min faster` },
+    { key: 'tray', name: 'Cable tray', show: (d) => d.tray },
+    { key: 'colours', name: 'Frame colours', show: () => 'Black, white' },
+    { key: 'delivery', name: 'Delivery', show: () => 'Free, 3 to 5 days' },
+    { key: 'returns', name: 'Returns', show: () => '30 days, we collect' },
+    { key: 'years', name: 'Warranty', show: (d) => `${d.years} years`, n: (d) => d.years, best: 1, more: (x) => `${x} years longer` }]],
+];
+const ALL = FACTS.flatMap(([, rows]) => rows);
+const shown = (f, d) => f.show(d) ?? 'Not published';
+const same = (f, list) => list.every((d) => shown(f, d) === shown(f, list[0]));
+/* Two drawings of one room from one place. What did not change stands in exactly the same spot. */
+const T = ['oklch(.94 .02 230)', 'oklch(.62 .09 145)', 'oklch(.54 .09 148)', 'oklch(.5 .02 80)', 'oklch(.96 .06 95)', 'oklch(.55 .04 70)']; // shades of the drawing
+const box = (f, x, y, w, h, r = 0, more = '') => `<rect fill="${f}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" ${more}/>`;
+const line = (s, d, w = 3) => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const poly = (f, pts) => `<polygon fill="${f}" points="${pts}"/>`;
+function room(after) {
+  const wall = after ? 'oklch(.93 .018 200)' : 'oklch(.86 .028 88)', wallLow = after ? 'oklch(.9 .02 200)' : 'oklch(.82 .03 86)', floor = after ? 'oklch(.77 .05 72)' : 'oklch(.63 .022 80)', floorLine = after ? 'oklch(.71 .055 70)' : 'oklch(.59 .022 80)';
+  const ink = 'oklch(.3 .015 240)', inkLit = 'oklch(.42 .015 240)';
+  /* window: the same in both */
+  const win = `${box('oklch(.98 .004 230)', 70, 90, 300, 300, 4)}${box('oklch(.85 .06 235)', 86, 106, 268, 268)}<path fill="${T[0]}" d="M86 220c40-30 80-22 110 0s90 14 158-14v60H86z"/><path fill="${T[1]}" d="M86 330c30-46 74-44 96-14 26-54 92-54 112-6 20-20 44-20 60-6v70H86z"/><path fill="${T[2]}" d="M86 352c60-26 190-30 268-4v26H86z"/>${box('oklch(.98 .004 230)', 214, 106, 12, 268)}${box('oklch(.98 .004 230)', 86, 232, 268, 10)}${box('oklch(.9 .008 230)', 58, 388, 324, 14, 2)}`;
+  const boards = Array.from({ length: 8 }, (_, i) => line(floorLine, `M${600 + (i - 3.5) * 150} 560L${600 + (i - 3.5) * 330} 900`, 3)).join('');
+  const base = `${box(wall, 0, 0, 1200, 560)}${box(wallLow, 0, 470, 1200, 90)}${box(floor, 0, 560, 1200, 340)}${boards}${box(after ? 'oklch(.985 .004 230)' : 'oklch(.76 .03 84)', 0, 546, 1200, 18)}${win}`;
+  if (!after) {
+    const wood = 'oklch(.47 .07 48)', woodLit = 'oklch(.55 .075 50)', woodLow = 'oklch(.38 .06 46)', cream = 'oklch(.87 .025 88)', creamLow = 'oklch(.78 .03 86)';
+    return `${base}
+      ${box('oklch(.92 .02 95)', 520, 0, 420, 14)}${box('oklch(.97 .035 100)', 540, 14, 380, 18, 4)}
+      ${box('oklch(.7 .06 66)', 820, 96, 250, 180, 3)}${box('oklch(.93 .05 98)', 842, 118, 62, 62)}${box('oklch(.94 .01 90)', 918, 112, 76, 96)}${box('oklch(.88 .06 20)', 1006, 130, 48, 48)}${box('oklch(.9 .05 150)', 850, 196, 52, 60)}${box('oklch(.93 .05 98)', 1000, 194, 54, 54)}${line('oklch(.7 .02 90)', 'M930 134h52M930 148h44M930 162h50M930 176h34', 4)}
+      <ellipse cx="730" cy="742" rx="390" ry="36" fill="${T[3]}" opacity=".4"/>
+      <g transform="translate(60)">${line('oklch(.28 .01 240)', 'M560 548c-14 60 30 90 6 140s56 40 40 58', 5)}${line('oklch(.36 .01 240)', 'M640 548c20 70-60 80-24 130s-60 40-20 66 40 10 66 6', 5)}${line('oklch(.5 .1 28)', 'M700 548c-10 50 26 70 0 110s-90 40-70 82', 4)}${box('oklch(.9 .01 90)', 600, 730, 130, 20, 4)}</g>
+      ${box(wood, 850, 540, 210, 200)}${box(woodLit, 866, 556, 178, 50, 3)}${box(woodLit, 866, 616, 178, 50, 3)}${box(woodLit, 866, 676, 178, 50, 3)}${box(creamLow, 936, 577, 38, 7, 3)}${box(creamLow, 936, 637, 38, 7, 3)}${box(creamLow, 936, 697, 38, 7, 3)}
+      ${box(wood, 420, 540, 36, 200)}${poly(woodLit, '440,480 1050,480 1090,520 400,520')}${box(woodLow, 400, 520, 690, 26)}
+      ${box(cream, 590, 300, 220, 172, 12)}${box('oklch(.35 .02 200)', 608, 318, 184, 122, 8)}${box('oklch(.45 .04 220)', 620, 330, 160, 98, 4)}${line('oklch(.7 .04 220)', 'M636 350h84M636 366h110M636 382h70M636 398h96', 5)}${box(creamLow, 640, 470, 120, 14, 3)}${poly(cream, '570,494 800,494 812,512 558,512')}
+      ${box('oklch(.96 .01 90)', 870, 470, 110, 10)}${box('oklch(.9 .02 90)', 876, 460, 108, 10)}${box('oklch(.95 .01 90)', 866, 450, 112, 10)}${box('oklch(.88 .04 80)', 878, 440, 96, 10)}${box('oklch(.95 .01 90)', 872, 430, 104, 10)}${box('oklch(.93 .015 90)', 488, 484, 74, 8)}${box('oklch(.97 .01 90)', 480, 476, 76, 8)}
+      ${box('oklch(.5 .1 28)', 1008, 446, 34, 42, 5)}
+      <g transform="translate(-85)">${box('oklch(.38 .035 260)', 500, 470, 190, 170, 26)}${box('oklch(.44 .035 260)', 514, 482, 162, 140, 20)}${box('oklch(.34 .03 260)', 486, 642, 218, 40, 18)}${box(ink, 588, 680, 14, 74)}${line(ink, 'M595 754L510 800M595 754L680 800M595 754V812', 12)}<circle cx="508" cy="806" r="10" fill="${ink}"/><circle cx="682" cy="806" r="10" fill="${ink}"/><circle cx="595" cy="818" r="10" fill="${ink}"/></g>`;
+  }
+  const oak = 'oklch(.82 .07 74)', oakLow = 'oklch(.7 .08 68)', leaf = 'oklch(.55 .1 150)', leafLit = 'oklch(.64 .11 148)';
+  const leg = (x) => `${poly(inkLit, `${x - 8},744 ${x + 30},744 ${x + 22},722 ${x},722`)}${box(ink, x - 8, 742, 38, 12, 3)}${box('oklch(.62 .012 240)', x + 3, 560, 16, 168)}${box(ink, x - 2, 420, 26, 176)}${box(inkLit, x - 2, 420, 8, 176)}`;
+  return `${base}
+    ${box('oklch(.82 .07 74)', 820, 236, 250, 12, 2)}${box('oklch(.55 .09 235)', 838, 168, 20, 68, 2)}${box('oklch(.8 .09 80)', 860, 176, 16, 60, 2)}${box('oklch(.9 .02 200)', 878, 164, 22, 72, 2)}${box('oklch(.5 .08 25)', 902, 180, 16, 56, 2)}${box('oklch(.97 .005 230)', 990, 202, 44, 34, 6)}<path fill="${leaf}" d="M1012 204c-30-10-36-44-30-60 22 6 32 30 30 60z"/><path fill="${leafLit}" d="M1012 204c-4-30 10-54 34-62 6 26-8 54-34 62z"/>
+    ${line(ink, 'M700 0V96', 4)}<path fill="${ink}" d="M640 142c0-32 26-48 60-48s60 16 60 48z"/><ellipse cx="700" cy="143" rx="58" ry="8" fill="${T[4]}"/>
+    <ellipse cx="730" cy="750" rx="340" ry="28" fill="${T[5]}" opacity=".35"/>
+    ${box('oklch(.4 .02 240)', 540, 780, 260, 26, 10)}${box('oklch(.47 .02 240)', 548, 776, 244, 22, 9)}
+    ${leg(470)}${leg(972)}${box(ink, 496, 424, 476, 12)}
+    ${box('oklch(.52 .012 240)', 580, 424, 300, 30, 4)}${line('oklch(.62 .012 240)', 'M600 436h260M600 444h260', 2)}
+    ${poly(oak, '440,372 1040,372 1070,404 410,404')}${box(oakLow, 410, 404, 660, 16)}${box(ink, 990, 420, 54, 10, 3)}
+    ${box(ink, 724, 300, 12, 80)}${box(ink, 700, 374, 60, 8, 3)}${box(ink, 600, 190, 260, 154, 8)}${box('oklch(.96 .012 230)', 609, 199, 242, 136, 3)}${box('oklch(.55 .09 235)', 624, 214, 70, 106, 3)}${box('oklch(.85 .03 230)', 706, 214, 130, 14, 3)}${box('oklch(.9 .02 230)', 706, 238, 130, 8, 3)}${box('oklch(.9 .02 230)', 706, 254, 104, 8, 3)}${box('oklch(.8 .09 80)', 706, 278, 58, 42, 3)}${box('oklch(.9 .02 230)', 774, 278, 62, 42, 3)}
+    ${poly('oklch(.97 .004 230)', '640,384 800,384 806,396 634,396')}${box('oklch(.97 .004 230)', 824, 384, 22, 11, 5)}${box('oklch(.6 .1 28)', 556, 362, 26, 28, 4)}${line('oklch(.6 .1 28)', 'M582 368q12 0 10 9t-12 7', 4)}
+    ${box('oklch(.96 .006 230)', 1090, 664, 84, 92, 10)}<path fill="${leaf}" d="M1132 668c-60-20-84-90-72-140 46 16 76 80 72 140z"/><path fill="${leafLit}" d="M1132 668c-6-70 14-150 50-176 18 60-6 140-50 176z"/><path fill="${leaf}" d="M1132 668c-26-60-30-140-6-196 28 50 30 130 6 196z"/>
+    <ellipse cx="250" cy="772" rx="62" ry="12" fill="${T[5]}" opacity=".4"/>${box('oklch(.5 .07 235)', 192, 636, 116, 32, 14)}${box(ink, 243, 666, 14, 84)}<ellipse cx="250" cy="760" rx="50" ry="10" fill="${ink}"/>`;
+}
+const pic = (after, cls = '') => `<svg class="room ${cls}" viewBox="0 70 1200 775" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${after ? 'After: a standing desk with one flat screen, a cable tray and a plant' : 'Before: an old fixed desk with a large monitor, paper and loose cables'}">${room(after)}</svg>`;
+/* x and y: where to look, in percent of the picture */
+const MOVED = [
+  { name: 'Desk height', was: '73 cm, fixed', now: '62 to 128 cm', x: 63, y: 47 },
+  { name: 'Free tabletop', was: '0.4 m²', now: '0.9 m²', x: 43, y: 45.5 },
+  { name: 'Cables', was: '9 on the floor', now: 'All in the tray', x: 60, y: 57 },
+  { name: 'Light on the desk', was: '310 lux', now: '540 lux', x: 58, y: 16.5 },
+  { name: 'Places to sit or stand', was: '1', now: '2, with a stool', x: 21, y: 84 },
+];
+let mode = 'slider', at = 50, spot = -1;
+function draw() {
+  $('#stage').innerHTML = mode === 'slider' ? `<div class="ba" id="ba" style="--x:${at}%">${pic(true)}${pic(false, 'is-before')}<span class="tag tag--b">Before <small>May</small></span><span class="tag tag--a">After <small>November</small></span><span class="spot" hidden></span><span class="edge"><span>${ui.icon('chevron-left', 'sm')}${ui.icon('chevron-right', 'sm')}</span></span><input type="range" min="0" max="100" value="${at}" aria-label="How much of the before picture shows" id="at"></div>`
+    : `<div class="both"><figure>${pic(false)}<figcaption class="tag">Before <small>May</small></figcaption><span class="spot" hidden></span></figure><figure>${pic(true)}<figcaption class="tag">After <small>November</small></figcaption><span class="spot" hidden></span></figure></div>`;
+  move(at); mark();
+}
+function move(x) { at = Math.max(0, Math.min(100, x)); const b = $('#ba'); if (!b) return; b.style.setProperty('--x', `${at}%`); $('#at').value = at; $('#at').setAttribute('aria-valuetext', `${Math.round(at)}% before, ${100 - Math.round(at)}% after`); const edge = b.clientWidth < 500 ? 26 : 17; $('.tag--b', b).toggleAttribute('data-off', at < edge); $('.tag--a', b).toggleAttribute('data-off', at > 100 - edge - 2); }
+/* The picture is cut to fit, so a place in the drawing has to be worked out for the frame. */
+function mark() {
+  const m = MOVED[spot]; $$('.spot').forEach((s) => { s.hidden = !m; if (!m) return; const w = s.parentElement.clientWidth, h = s.parentElement.clientHeight, k = Math.max(w / 1200, h / 775); s.style.left = `${w / 2 + (m.x - 50) * 12 * k}px`; s.style.top = `${h / 2 + (m.y * 8.44 - 457.5) * k}px`; });
+  $$('.find').forEach((b, i) => b.setAttribute('aria-pressed', String(i === spot)));
+}
+$('#moved').innerHTML = MOVED.map((m, i) => `<tr><th scope="row"><button class="find" type="button" data-find="${i}" aria-pressed="false">${ui.icon('search', 'sm')}<span>${m.name}</span></button></th><td class="was" data-l="Before">${m.was}</td><td class="now" data-l="After">${m.now}</td></tr>`).join('');
+/* A line in the list: ring the place, and swing from before to after across it. */
+let swing = 0;
+$('#moved').addEventListener('click', (e) => { const b = e.target.closest('.find'); if (!b) return; const i = +b.dataset.find; clearTimeout(swing); spot = spot === i ? -1 : i; mark(); if (spot < 0 || mode !== 'slider') { ui.say(spot < 0 ? 'Mark removed' : `${MOVED[i].name} is marked in both pictures`); return; }
+  const ba = $('#ba'); if (ba.getBoundingClientRect().top < 0) ba.scrollIntoView({ block: 'start' }); ba.classList.add('is-glide'); move(Math.min(96, MOVED[i].x + 14)); swing = setTimeout(() => { move(Math.max(4, MOVED[i].x - 14)); swing = setTimeout(() => ba.classList.remove('is-glide'), 400); }, 1100); });
+let held = false; const toX = (e) => { const r = $('#ba').getBoundingClientRect(); move((e.clientX - r.left) / r.width * 100); };
+$('#stage').addEventListener('pointerdown', (e) => { const b = e.target.closest('#ba'); if (!b || e.button) return; clearTimeout(swing); b.classList.remove('is-glide'); held = true; b.setPointerCapture(e.pointerId); toX(e); $('#at').focus({ preventScroll: true }); e.preventDefault(); });
+$('#stage').addEventListener('pointermove', (e) => held && toX(e)); for (const t of ['pointerup', 'pointercancel']) $('#stage').addEventListener(t, () => { held = false; });
+$('#stage').addEventListener('input', (e) => { clearTimeout(swing); $('#ba').classList.remove('is-glide'); move(+e.target.value); });
+$('#stage').addEventListener('keydown', (e) => { if (e.target.id === 'at' && (e.key === 'PageUp' || e.key === 'PageDown')) { e.preventDefault(); move(at + (e.key === 'PageUp' ? 10 : -10)); } });
+$('#mode').addEventListener('ui:change', (e) => { mode = e.detail.value; draw(); });
+addEventListener('resize', () => { move(at); mark(); });
+document.addEventListener('ui:state', () => { mode = ui.state === 'side-by-side' ? 'both' : 'slider'; spot = ui.state === 'marked' ? 2 : -1; at = ui.state === 'marked' ? 37 : 50; $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === mode))); draw(); });
+draw();
+</script>
+</body>
+</html>

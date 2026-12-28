@@ -73,7 +73,7 @@ The title has a small picture at its right that opens all of them. The table los
 ## The same job elsewhere
 
 - phone: Two columns, fact and value. One other home at a time when comparing. See [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
-- tablet: Table and pictures side by side in landscape, three homes in columns.
+- tablet: Table and pictures side by side in landscape, three homes in columns. See [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - tv: Too much to read from a sofa: show six facts beside the picture and send the rest to the phone.
 - voice: Ask for one fact at a time: "How high is it? Is there a lift?".
 
@@ -81,4 +81,5 @@ The title has a small picture at its right that opens all of them. The table los
 
 - [Must-have checklist listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/must-have-checklist-listing.md): Starts with your own list: what fits, what does not, and what is not stated.
 - [Listing with section menu](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/listing-with-section-menu.md): One long page; a bar that stays on top jumps to pictures, facts, costs and place.
+- [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
