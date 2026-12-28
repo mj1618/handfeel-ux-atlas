@@ -41,7 +41,7 @@ Deals as rows under each stage. Change stage, value or date in the row. Best for
 
 ### 3. Deal list by next activity (`list-by-next-step`)
 
-Deals listed by what to do next and when: overdue, today, nothing planned, later. Best for: Sellers with 10 to 80 deals of their own who call, write and meet people all day. Avoid when: Managers want totals, or the team does not write down its next steps. In the test: The best at forgotten customers, equally good on a phone. Anything else about a deal goes through the opened deal.
+Deals listed by what to do next and when: overdue, today, nothing planned, later. Best for: Sellers with 10 to 80 deals of their own who call, write and meet people all day. Avoid when: Managers want totals, or the team does not write down its next steps. Take crm-screen/task-list-with-contact-panel when people need the customer's history beside each task; this one when the list is about deals and a short form in the row is enough. In the test: The best at forgotten customers, equally good on a phone. Anything else about a deal goes through the opened deal.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/list-by-next-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/list-by-next-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/list-by-next-step.html)
 
 ### 4. Required fields per stage (`asks-at-the-door`)

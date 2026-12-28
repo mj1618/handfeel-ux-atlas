@@ -38,7 +38,7 @@ Pick a day in a calendar; that day’s free times appear beside it. Best for: Mo
 
 ### 2. Service, staff, then time (`what-who-when`)
 
-Choose the service, then the person, then a time that fits both. Best for: Businesses with several services and staff: salons, clinics, garages, tutors. Avoid when: There is one service or one person: then a step has only one answer. In the test: Reads like a short conversation. Never confusing, always the longest way to a time.
+Choose the service, then the person, then a time that fits both. Best for: Businesses with several services and staff: salons, clinics, garages, tutors. Avoid when: There is one service or one person: then a step has only one answer. Take booking-screen/public-booking-page when you need the whole public page with details, deposit and changes later; this one when you only need the choice of service, person and time. In the test: Reads like a short conversation. Never confusing, always the longest way to a time.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/what-who-when.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/what-who-when.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/what-who-when-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/what-who-when.html)
 
 ### 3. Next available slots (`first-free`)

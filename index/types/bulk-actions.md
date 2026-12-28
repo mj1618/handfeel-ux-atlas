@@ -31,7 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Bulk action bar (`bar-over-the-list`)
 
-Tick rows, and the table head turns into a bar with the count and the actions. Best for: Almost every table where people act on rows: orders, contacts, tickets, files. Avoid when: Selecting is rare (use the menu on the row), or the selected rows are usually in different states: then use the bulk action with exceptions. In the test: Tick, press, done. The count and the actions sit where the eye already is, and no row ever moves.
+Tick rows, and the table head turns into a bar with the count and the actions. Best for: Almost every table where people act on rows: orders, contacts, tickets, files. Avoid when: Selecting is rare (use the menu on the row), or the selected rows are usually in different states: then use the bulk action with exceptions. Take data-tables/tick-and-act when you still have to choose the whole table; this one when you have a list and only add the bar, its rules for large selections and its progress. In the test: Tick, press, done. The count and the actions sit where the eye already is, and no row ever moves.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html)
 
 ### 2. Bulk edit form (`change-many-at-once`)

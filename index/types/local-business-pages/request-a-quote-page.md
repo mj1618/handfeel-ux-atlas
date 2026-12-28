@@ -43,6 +43,7 @@ Rebuild it with the product's own components.
 - The range comes from finished jobs of the last 12 months: lowest and highest tenth left out, the middle one marked.
 - Changing the kind of job keeps photos, name and note.
 - A double press sends once.
+- Rows without a fixed price in the list further down lead back to the form, with that kind of job chosen.
 
 ## States
 
@@ -95,8 +96,8 @@ One column. The range stands directly under the cards, what happens next follows
 
 ## Tested by agents, not by people
 
-- Feel: The best answer to a hard question, and a detour for everything simple.
-- Reached 10 of 10 goals, 4.1 presses on average, ease 4.4 of 7
-- Easy: Usual cost, most common price and hours after one press, before any contact detail; Errors name the fix, and a town too far away is said early
-- Hard: Fixed prices hide behind one small link; On a phone, Book is only in the menu; Most to fill in of all six
+- Feel: Takes a hard question seriously and answers by a clock time. Too much for a haircut.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5.2 of 7
+- Easy: Usual cost after one press, before any contact detail; Errors say the fix, and a town too far away is said early; Price rows further down lead back to the form
+- Hard: Fixed prices hide behind one small link; Most to fill in of all six; On a phone, booking needs the link or the menu
 - Verdict: ship

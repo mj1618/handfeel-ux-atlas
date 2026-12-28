@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Shops, clinics, agencies and accountants, where a person works in some places or for some clients only.
-- Avoid when: Everybody has the same access everywhere: a role in a table row is enough.
+- Avoid when: Everybody has the same access everywhere: a role in a table row is enough. Take permissions/access-levels-by-area when access differs by part of the product, such as orders or reports; this one when it differs by location or client.
 - Gains: Answers "what can Tom do here?" on one page; Several changes are checked and saved together; Access can be copied from somebody with the same job
 - Costs: Nobody sees the access of the whole team at once; Setting up ten people means ten pages; More settings to understand and keep tidy; "Everywhere" can also open places that were closed before
 - Seen in: Shopify, Cloudflare
@@ -82,7 +82,6 @@ The list first, with the search always in view, then the person as a page of its
 
 - phone: The list, then a page per person with the same rows and a bar at the bottom.
 - tablet: List and person side by side, as on a desktop. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- Equivalent to [Access level per area](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
 
 ## Also consider
 
@@ -90,6 +89,7 @@ The list first, with the search always in view, then the person as a page of its
 - [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
 - [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [Access level per area](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
 - Alternative to [Employee profile](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/everything-about-one.md) in Staff directories and org charts: One page per person; every group of facts says who can see it.
 - Alternative to [Access by source](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/where-access-comes-from.md) in Sharing and access: Shows how each person gets in: added, through the project, or by working here.
 

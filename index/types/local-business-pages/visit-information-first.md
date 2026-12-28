@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 1. The person reads the headline and knows whether to go.
 2. They press Directions and the maps app opens, or they press the number and call.
 3. Whoever wants to be sure looks one step down, at the week.
-4. Book opens the booking window over the page. It has three steps: service, time, then name and mobile. A page that already knows the service starts at the time. Work without a fixed price is in the same list and leads to the photo request.
+4. Book opens the booking window over the page. It has three steps: service, time, then name and mobile. A page that already knows the service starts at the time. Another week marks its first day with free times, so the times below always belong to a day in view. Work without a fixed price is in the same list and opens a small window with the usual range, the e-mail address for photos and by when a price comes.
 
 ## Behaviour
 
@@ -42,6 +42,7 @@ Rebuild it with the product's own components.
 - The week always starts today. It is never a list from Monday to Sunday that people have to search.
 - A press on a pin moves the focus to that branch and tints it for a second.
 - The map is a picture with buttons. It does not catch the scroll. For more than three branches use a locations page.
+- Before the last press the booking window says what cancelling costs for this very time: free until 24 hours before, or half because it is closer than that.
 
 ## States
 
@@ -94,8 +95,8 @@ One column: headline, first branch with Directions and the number side by side, 
 
 ## Tested by agents, not by people
 
-- Feel: You know whether to go before you have read a second line. The rest of the page has to be looked for.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 5.6 of 7
-- Easy: Closing time, landmark, wait and Directions for both branches on the first screen; Closed, holiday and one branch closed each change the headline and the first button
-- Hard: Prices and pictures are far down; Nothing on the first screen says why to choose this place
+- Feel: Reads like the sign on the door. Whether to go is settled at a glance, a price takes looking.
+- Reached 10 of 10 goals, 2.3 presses on average, ease 5.9 of 7
+- Easy: Weekend hours of both branches without a press; Directions of the branch by the station in one press; Closed, holiday and one branch closed each change headline and first button
+- Hard: Prices are a range until you press a row; Work, team and reviews are far down
 - Verdict: ship

@@ -3,15 +3,15 @@
 
 Tell people the few things worth doing or knowing, and let them act right there.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 64 of 100, which is how likely a normal product needs this. Also called: insights, recommendations, action cards, next best action, suggested actions, smart suggestions, nudges, tasks widget, anomaly detection card, churn alert, optimisation tips, automation suggestions.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+7 options, most useful first. Usefulness 64 of 100, which is how likely a normal product needs this. Also called: insights, recommendations, action cards, next best action, suggested actions, smart suggestions, nudges, tasks widget, anomaly detection card, churn alert, optimisation tips, automation suggestions, contextual recommendation, win-back list, at-risk customers.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If your product knows what should be done next, across many records: **Next best action cards** (`do-this-next`). Each card can be done, put off or refused without opening a page.
-- If the advice only makes sense while looking at one customer, order or ticket: **Suggestion on the record** (`on-the-record`). The proof is already on the page, so nobody has to go and check.
-- If people should hear about a figure only when it leaves its usual range: **Anomaly insight card** (`speaks-when-it-shifts`). It stays silent when all is normal, and shows where the change comes from.
+- If the advice only makes sense while looking at one customer, order or ticket: **Contextual suggestion on a record** (`on-the-record`). The proof is already on the page, so nobody has to go and check.
+- If people should hear about a figure only when it leaves its usual range: **Anomaly insight card** (`speaks-when-it-shifts`). It stays silent when all is normal, and shows where the change comes from. It explains, it does not fix.
 - If the ideas are improvements that can wait, and you can estimate their money: **Recommendations ranked by impact** (`ranked-by-what-it-brings`). The biggest comes first, and each one later shows what it really brought.
 - If income depends on customers who come back: **Inactive customer alerts** (`gone-quiet`). It measures each customer against their own rhythm, not against 60 days for all.
 - If the team repeats the same steps every week: **Automation suggestions** (`work-still-by-hand`). It starts from hours lost, and tries the rule on last week before it is on.
@@ -19,51 +19,51 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Compare
 
-| Option | Starts from | What people do | Without an answer | Damage if wrong | Data it needs | Work to build |
+| Option | Starts from | What people do | Without an answer | Damage if wrong | Data it needs | Shows if it helped |
 |---|---|---|---|---|---|---|
-| Next best action cards | Open work, all records | Do, later or refuse | Nothing happens | Low: one card refused | Records and dates | Medium |
-| Suggestion on the record | The record on screen | Accept or decline in place | Nothing happens | Low: it is one box | History of one record | Medium |
-| Anomaly insight card | A figure out of range | Look, then give the reason | Card stays while it lasts | Medium: people stop reading | 2 to 3 months of figures | High: ranges and causes |
-| Recommendations ranked by impact | Money to gain | Check the sum, accept | Idea stays in the list | High: it changes prices | A year of history | High: work is prepared |
-| Inactive customer alerts | A booking that did not come | Send, or give a reason | Customer stays in the list | Low: one friendly email | 4 bookings per customer | Medium |
-| Automation suggestions | Hours of repeated steps | Test a rule, turn it on | Work stays by hand | High: errors repeat | Log of who did what | High: rules and test runs |
-| Planned actions you can stop | Today’s routine actions | Stop the exceptions | The action goes out | Medium: small and capped | Clear rules, amount limits | Medium |
+| Next best action cards | Open work, all records | Do, later or refuse | Nothing happens | Low: one card refused | Records and dates | Yes, list under the cards |
+| Contextual suggestion on a record | The record on screen | Accept or decline in place | Nothing happens | Low: it is one box | History of one record | Only in that record’s history |
+| Anomaly insight card | A figure out of range | Look, then give the reason | Card stays while it lasts | Medium: people stop reading | 2 to 3 months of figures | No, only keeps the reason |
+| Recommendations ranked by impact | Money to gain | Check the sum, accept | Idea stays in the list | High: it changes prices | A year of history | Yes, expected beside actual |
+| Inactive customer alerts | A booking that did not come | Send, or give a reason | Customer stays in the list | Low: one friendly email | 4 bookings per customer | Yes, who booked again |
+| Automation suggestions | Hours of repeated steps | Test a rule, turn it on | Work stays by hand | High: errors repeat | Log of who did what | Yes, hours saved per rule |
+| Planned actions you can stop | Today’s routine actions | Stop the exceptions | The action goes out | Medium: small and capped | Clear rules, amount limits | Yes, action by action |
 
 ## Options
 
 ### 1. Next best action cards (`do-this-next`)
 
-Each card names one thing to do, why, and a button that does it. Best for: Home pages of CRMs, accounting tools, shops and booking systems, where the product can see what is waiting. Avoid when: The product can only point at topics to read about, or cannot do the thing itself. Then use plain notifications.
+Each card names one thing to do, why, and a button that does it. Best for: Home pages of CRMs, accounting tools, shops and booking systems, where the product can see what is waiting. Avoid when: The product can only point at topics to read about, or cannot do the thing itself. Then use plain notifications. In the test: Read a title, press the button, the card says what happened. The fastest way to clear several different things.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/do-this-next.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/do-this-next.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/do-this-next-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/do-this-next.html)
 
-### 2. Suggestion on the record (`on-the-record`)
+### 2. Contextual suggestion on a record (`on-the-record`)
 
-The suggestion sits on the customer’s own page, next to the facts it is based on. Best for: Customer, order, ticket and invoice pages that people open anyway while working. Avoid when: Nobody opens the record without a reason. Then the advice needs a list or a message to be found.
+The suggestion sits on the customer’s own page, next to the facts it is based on. Best for: Customer, order, ticket and invoice pages that people open anyway while working. Avoid when: Nobody opens the record without a reason. Then the advice needs a list or a message to be found. In the test: The most convincing: one press marks the five bookings it counted, in the table right below.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/on-the-record.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/on-the-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/on-the-record-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/on-the-record.html)
 
 ### 3. Anomaly insight card (`speaks-when-it-shifts`)
 
-Silent while figures are normal. When one shifts, a card shows how much, since when and why. Best for: Figures nobody wants to check every day: durations, cancellations, late payments, supplies. Avoid when: Seconds count, as with servers or fraud. Or there are under two months of data to know what is usual.
+Silent while figures are normal. When one shifts, a card shows how much, since when and why. Best for: Figures nobody wants to check every day: durations, cancellations, late payments, supplies. Avoid when: Seconds count, as with servers or fraud. Or there are under two months of data to know what is usual. In the test: Explains a change better than any other option here, and then leaves the fixing to somebody else.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/speaks-when-it-shifts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/speaks-when-it-shifts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/speaks-when-it-shifts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/speaks-when-it-shifts.html)
 
 ### 4. Recommendations ranked by impact (`ranked-by-what-it-brings`)
 
-Ideas in order of the money they bring, each ready to accept, with its real result later. Best for: Prices, plans, costs and settings: improvements for a quiet hour, where the effect can be estimated. Avoid when: The work has a deadline, or the effect cannot be estimated honestly.
+Ideas in order of the money they bring, each ready to accept, with its actual result later. Best for: Prices, plans, costs and settings: improvements for a quiet hour, where the effect can be estimated. Avoid when: The work has a deadline, or the effect cannot be estimated honestly. In the test: Feels like a careful adviser: the sum is open, the guess can be changed, and old advice shows how it did.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/ranked-by-what-it-brings.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/ranked-by-what-it-brings.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/ranked-by-what-it-brings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/ranked-by-what-it-brings.html)
 
 ### 5. Inactive customer alerts (`gone-quiet`)
 
-Lists regulars who are late against their own habit, with the message ready to send. Best for: Businesses with repeat customers: salons, clinics, wholesalers, schools, services, subscriptions. Avoid when: Customers buy once, or too rarely to have a habit.
+Lists regulars who are late against their own habit, with the message ready to send. Best for: Businesses with repeat customers: salons, clinics, wholesalers, schools, services, subscriptions. Avoid when: Customers buy once, or too rarely to have a habit. In the test: The dots tell the story at once: a steady row, then a gap. On a wide screen it is one press to write.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/gone-quiet.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/gone-quiet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/gone-quiet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/gone-quiet.html)
 
 ### 6. Automation suggestions (`work-still-by-hand`)
 
-Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work. Best for: Teams growing out of manual work, in products that already have rules or automations. Avoid when: The product cannot see who does what, or the steps differ each time.
+Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work. Best for: Teams growing out of manual work, in products that already have rules or automations. Avoid when: The product cannot see who does what, or the steps differ each time. In the test: Two presses to turn on, but a good minute of reading before anybody should. The trial on real work earns it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/work-still-by-hand.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/work-still-by-hand.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/work-still-by-hand-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/work-still-by-hand.html)
 
 ### 7. Planned actions you can stop (`runs-unless-stopped`)
 
-New idea, not seen in a product yet. Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones. Best for: Small, repeated and harmless actions that people approve nearly every time: reminders, confirmations, follow-ups. Avoid when: Money moves, something cannot be taken back, or people do not know the product yet.
+New idea, not seen in a product yet. Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones. Best for: Small, repeated and harmless actions that people approve nearly every time: reminders, confirmations, follow-ups. Avoid when: Money moves, something cannot be taken back, or people do not know the product yet. In the test: The only one where doing nothing is the right answer. The heading says plainly what will happen.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/runs-unless-stopped.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/runs-unless-stopped.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/runs-unless-stopped-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/runs-unless-stopped.html)
 
 ## Pitfalls
@@ -77,9 +77,40 @@ New idea, not seen in a product yet. Today’s routine actions run at 5 pm by th
 - Filling the list to look busy. Three good ones beat twenty, and none is a good answer.
 - A button that only opens another page. Prepare the message, the price or the rule, so that accepting finishes it.
 - New cards sliding in under the pointer after an answer, so the second press of a double-click hits the next one.
+- Advice with no memory. Keep a short list of what was decided and what came of it: without it nobody can tell good advice from noise.
+- Undo on something that already left. Hold a message for some seconds with Stop it, and after that offer nothing.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A home page that has to clear several different kinds of work: **Next best action cards**. Every goal reached at both widths. Doing it took two presses, refusing two, taking it back one, and nothing opened another page.
+- Best for Advice people will doubt, about one customer or order: **Contextual suggestion on a record**. One press marked the five bookings behind it on the same screen. It scored 7 of 7 for trust and for acting.
+- Best for Knowing why a figure changed: **Anomaly insight card**. Size, start and likely cause were readable without a press. It failed the goal of taking care of it, so do not use it alone for that.
+- Best for Improvements in prices, costs or plans, where the owner asks if the advice was any good: **Recommendations ranked by impact**. The clearest answer to the hard goal: one press shows expected beside actual for each accepted idea.
+- Best for Winning back regular customers: **Inactive customer alerts**. One press sent the message on a wide screen, two on a phone, and the gap in the dots explained itself.
+- Best for Persuading a careful team to automate something: **Automation suggestions**. It shows the rule against last week’s real cases before it is on. It asks for the most reading of all seven.
+- Best for The same small approvals every day: **Planned actions you can stop**. Nothing had to be pressed for the routine cases. It was the weakest at showing what matters most, with 4 of 7.
+
+Goals:
+1. Which one matters most right now, and why should I believe it?
+2. Take care of it from here.
+3. That is no use to us. Get rid of it and make sure it stays away.
+4. Oops, that was a mistake. Take it back.
+5. Hard: a week later, what did I decide back then, and was it any good?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Next best action cards | 5/5 | 1.2 | 5/5 | 6.4 | 5/5 | 1.2 | 5/5 | 6.2 | 0 |
+| Contextual suggestion on a record | 4/5 | 1.2 | 4/5 | 6 | 4/5 | 1.2 | 4/5 | 6 | 0 |
+| Anomaly insight card | 3/5 | 1.6 | 3/5 | 5.2 | 3/5 | 1.6 | 3/5 | 5.2 | 2 |
+| Recommendations ranked by impact | 5/5 | 1.6 | 5/5 | 6.6 | 5/5 | 1.6 | 5/5 | 6.6 | 0 |
+| Inactive customer alerts | 5/5 | 1 | 5/5 | 6.6 | 5/5 | 1.4 | 5/5 | 6.4 | 0 |
+| Automation suggestions | 5/5 | 1.4 | 5/5 | 6 | 5/5 | 1.4 | 5/5 | 5.8 | 0 |
+| Planned actions you can stop | 5/5 | 0.8 | 5/5 | 6 | 5/5 | 0.8 | 5/5 | 5.8 | 0 |
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md), [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Analytics report pages](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md), [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md), [Shift rosters](https://mj1618.github.io/handfeel-ui-library/index/types/rosters.md)
+[Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Analytics screens](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md), [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Analytics report pages](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md), [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md), [Shift rosters](https://mj1618.github.io/handfeel-ui-library/index/types/rosters.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=attention-insights. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.json

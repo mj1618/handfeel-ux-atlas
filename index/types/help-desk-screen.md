@@ -31,7 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Three-pane agent workspace (`three-pane-agent-workspace`)
 
-Queue, conversation and order side by side; an exchange or refund goes out with the reply. Best for: Teams of 2 to 30 at a shop or service who answer email, forms and chat for most of the day. Avoid when: A few messages a day: a shared mailbox is enough. For cases that run for weeks add the full ticket page.
+Queue, conversation and order side by side; an exchange or refund goes out with the reply. Best for: Teams of 2 to 30 at a shop or service who answer email, forms and chat for most of the day. Avoid when: A few messages a day: a shared mailbox is enough. For cases that run for weeks add the full ticket page. Same UX as support-inboxes/three-pane-support-inbox. Open that one, unless you want a refund or an exchange to go out together with the reply.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/three-pane-agent-workspace.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/three-pane-agent-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/three-pane-agent-workspace-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/three-pane-agent-workspace.html)
 
 ### 2. Full ticket page (`full-ticket-page`)
@@ -41,7 +41,7 @@ One case fills the page: open tasks on top, then the whole history, with details
 
 ### 3. Support manager dashboard (`support-manager-dashboard`)
 
-Who waits too long, what everybody writes about, and who has too much, with a button for each. Best for: Leads of teams over five who look in several times a day and share out the work. Avoid when: One to four people: they see it all in the queue. For monthly figures use a report page.
+Who waits too long, what everybody writes about, and who has too much, with a button for each. Best for: Leads of teams over five who look in several times a day and share out the work. Avoid when: One to four people: they see it all in the queue. For monthly figures use a report page. Take support-inboxes/ticket-table-for-managers when you go through single tickets and pass many on at once; this one when you first want to know what is wrong and why.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/support-manager-dashboard.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/support-manager-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/support-manager-dashboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/support-manager-dashboard.html)
 
 ### 4. Live chat console (`live-chat-console`)

@@ -39,7 +39,7 @@ Press a name to split it further, or any figure to see the records behind it. Th
 
 ### 3. Pivot table (`two-directions`)
 
-Choose what goes down and what goes across. Each crossing shows the figure for both. Best for: Questions about two things at once: which location spends on what, which product sells in which month. Avoid when: People only want one total and its parts, or mostly use a phone.
+Choose what goes down and what goes across. Each crossing shows the figure for both. Best for: Questions about two things at once: which location spends on what, which product sells in which month. Avoid when: People only want one total and its parts, or mostly use a phone. Take report-builders/pivot-table-builder when people drag fields together to build their own report; this one when you offer a few ready choices for rows and columns.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/two-directions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/tree-tables/previews/two-directions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/tree-tables/previews/two-directions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/tree-tables/two-directions.html)
 
 ### 4. Tree opened to the biggest changes (`opens-where-it-changed`)

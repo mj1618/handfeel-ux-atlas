@@ -41,7 +41,7 @@ Many short quotes in columns; press a topic to read only those, problems include
 
 ### 3. Featured customer story (`one-story`)
 
-One customer: the result, their quote, and what it looked like before and after. Best for: A product whose effect can be shown, and a customer who looks like most of your visitors. Avoid when: Your customers differ so much that one of them only speaks to a few visitors.
+One customer: the result, their quote, and what it looked like before and after. Best for: A product whose effect can be shown, and a customer who looks like most of your visitors. Avoid when: Your customers differ so much that one of them only speaks to a few visitors. Take case-study-pages/results-first-case-study when the story is a page of its own; this one when you only need a section on another page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/one-story.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/one-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/one-story-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/one-story.html)
 
 ### 4. Objection-handling FAQ with proof (`doubts-answered`)

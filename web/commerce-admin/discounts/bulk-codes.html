@@ -121,14 +121,15 @@ by('nil').onclick = (e) => { if (!e.target.closest('#wipe')) return; if (view ==
 const file = (l) => { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([`Code,Status,Given to,Order\n${l.map((c) => `${c.code},${NAMES[c.st === 'free' ? 'free' : c.st]},"${c.who}",${c.order || ''}`).join('\n')}`], { type: 'text/csv' })); a.href = u; a.download = 'knitwear-codes.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); ui.toast(`${some(l.length, 'code')} downloaded as a spreadsheet file`); };
 by('dl').onclick = () => file(list()); const ticked = () => [...by('rows').querySelectorAll('tr:has([type=checkbox]:checked)')].map((tr) => C[tr.dataset.i]);
 by('b-dl').onclick = () => file(ticked());
-const stop = (l) => { const can = l.filter((c) => c.st === 'free'), rest = l.length - can.length; if (!can.length) { ui.toast('These are used or stopped already'); return; } can.forEach((c) => { c.st = 'stop'; }); draw(); ui.toast(`${can.length === 1 ? can[0].code : some(can.length, 'code')} stopped${rest ? `. ${rest} were used already` : ''}`, { action: 'Undo', onAction() { can.forEach((c) => { c.st = 'free'; }); draw(); } }); };
+const stop = (l) => { const can = l.filter((c) => c.st === 'free'), rest = l.length - can.length; if (!can.length) { ui.toast('These are used or stopped already'); return; } can.forEach((c) => { c.st = 'stop'; }); draw(); ui.toast(`${can.length === 1 ? can[0].code : some(can.length, 'code')} stopped${rest ? `. ${rest} ${rest === 1 ? 'was' : 'were'} used or stopped already` : ''}`, { action: 'Undo', onAction() { can.forEach((c) => { c.st = 'free'; }); draw(); } }); };
 by('b-stop').onclick = () => { stop(ticked()); by('find').focus({ preventScroll: true }); };
 by('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-ui-menu]'); if (!b) return; cur = C[b.closest('tr').dataset.i]; by('act-l').textContent = cur.code; by('a-order').hidden = cur.st !== 'used'; by('a-stop').hidden = cur.st !== 'free'; by('a-go').hidden = cur.st !== 'stop'; }, true);
-by('a-copy').onclick = () => { navigator.clipboard?.writeText(cur.code).catch(() => {}); ui.toast(`${cur.code} copied`); }; by('a-order').onclick = () => ui.toast(`Opens order ${cur.order}`); by('a-stop').onclick = () => stop([cur]); by('a-go').onclick = () => { cur.st = 'free'; draw(); ui.toast(`${cur.code} works again`); };
+by('a-copy').onclick = () => { navigator.clipboard?.writeText(cur.code).catch(() => {}); ui.toast(`${cur.code} copied`); }; by('a-order').onclick = () => ui.toast(`Opens order ${cur.order}`); const again = () => (by('rows').querySelector(`tr[data-i="${C.indexOf(cur)}"] [data-ui-menu]`) || by('find')).focus({ preventScroll: true }); // the table is drawn again: stay at the same code
+by('a-stop').onclick = () => { stop([cur]); again(); }; by('a-go').onclick = () => { cur.st = 'free'; draw(); again(); ui.toast(`${cur.code} works again`); };
 by('back').onclick = () => ui.toast('Back to all discounts');
 
 // Making codes
-const num = () => parseInt(by('count').value.replace(/[\s,]/g, ''), 10), len = () => +by('len').value, pre = () => by('pre').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const num = () => { const t = by('count').value.replace(/[\s,]/g, ''); return /^\d+$/.test(t) ? +t : NaN; }, len = () => +by('len').value, pre = () => by('pre').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
 let sample = part(10, Math.random) + part(10, Math.random) + part(10, Math.random);
 function preview() {
   const n = num(), p = pre() ? `${pre()}-` : '', one = Math.round(ABC.length ** len() / ((n || 1) + count('free'))), weak = one < 1e5;
@@ -139,7 +140,8 @@ function preview() {
 ['count', 'pre'].forEach((id) => by(id).addEventListener('input', () => { if (id === 'count') bad(''); preview(); })); by('len').onchange = preview; by('pre').onblur = () => { by('pre').value = pre(); };
 const bad = (t) => { by('count-e').hidden = !t; by('count-e').lastElementChild.textContent = t; by('count')[t ? 'setAttribute' : 'removeAttribute']('aria-invalid', 'true'); };
 let run = 0;
-by('make').addEventListener('ui:open', () => { by('mk-f').hidden = false; by('mk-p').hidden = true; by('mk-go').hidden = false; bad(''); preview(); });
+by('make').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input') && !by('mk-go').hidden) { e.preventDefault(); by('mk-go').click(); } });
+by('make').addEventListener('ui:open', () => { by('mk-f').hidden = false; by('mk-p').hidden = true; by('mk-go').hidden = false; bad(''); preview(); by('count').select(); });
 by('make').addEventListener('close', () => { clearInterval(run); });
 by('mk-go').onclick = () => {
   const n = num(); if (!(n > 0) || n > 10000) { bad(n > 10000 ? 'At most 10,000 at a time' : 'Type a number, such as 200'); by('count').focus(); return; }

@@ -4,11 +4,11 @@
 Each card names one thing to do, why, and a button that does it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Home pages of CRMs, accounting tools, shops and booking systems, where the product can see what is waiting
 - Avoid when: The product can only point at topics to read about, or cannot do the thing itself. Then use plain notifications.
-- Gains: Most cards are finished without opening another page; Reads fast: title, reason, button; A no with a reason makes the next suggestions better
+- Gains: An act takes one or two presses, without opening another page; Reads fast: title, reason, button; A no with a reason makes the next suggestions better
 - Costs: Every kind of card needs its own prepared action; One wrong card costs trust in the others; More than about eight feel like a second inbox
 - Seen in: Pipedrive, HubSpot, Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/do-this-next.html (add `?state=answered`, `?state=not-needed`, `?state=failed`, `?state=many`, `?state=empty`)
@@ -23,7 +23,8 @@ Rebuild it with the product's own components. Not tested yet.
 5. Reason: one or two sentences with a real date or amount
 6. If something will be sent: a link that opens the exact message in the card
 7. Buttons in this order: the act, Later, Not needed. Only the first open card has a filled button
-8. Under the cards: “Show 4 more of 26”, when there are more than four
+8. After the cards: “Show 4 more of 26”, when there are more than four
+9. Last: “What came of earlier steps”, closed at first. Open, it lists what was done and what followed: they said yes, not paid yet
 
 ## Flow
 
@@ -41,7 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - An answered card stays in its place until the page is opened again, so nothing jumps. Its height is held until the pointer leaves it, and for one second at least, so a second press hits nothing new
 - Before a card is shown, the server checks if it is still true. If a colleague did it meanwhile, the card says who and when
 - When the facts are unsure the title says Check, not Do: “Check if Northgate Physio has paid”, with the doubt in the reason
-- “Not for this customer” is kept for that customer and that kind of suggestion. “Wrong” goes to whoever looks after the rule
+- “Not for this customer” is kept for that customer and that kind of suggestion. “Wrong” goes to whoever looks after the rule. The closed card still names the suggestion
 - A new look is taken three times a day, not every minute
 
 ## States
@@ -51,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Not needed: the card asks why
 - Failed: the card stays open and says “Not sent. Nothing went out.” The act becomes Try again
 - Many: four of thirty, with a button for the next four
-- Empty: “Nothing needs you right now”, what was looked at, and when the next look is
+- Empty: “Nothing needs you right now”, what was looked at, and when the next look is, and a button to what came of earlier ones
 
 ## Keyboard
 
@@ -89,10 +90,18 @@ One column. The act, Later and Not needed share one row and wrap when the act is
 ## Also consider
 
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
-- [Suggestion on the record](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/on-the-record.md): The suggestion sits on the customer’s own page, next to the facts it is based on.
+- [Contextual suggestion on a record](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/on-the-record.md): The suggestion sits on the customer’s own page, next to the facts it is based on.
 - [Planned actions you can stop](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/runs-unless-stopped.md): Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones.
 - [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - [Dismiss with scope](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/no-with-a-scope.md) in Work queues and triage: Press No thanks, then choose how far it goes: this time, until October, or always.
 - Alternative to [Sales task list with contact panel](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/task-list-with-contact-panel.md) in CRM screens: Today’s calls, emails and visits on the left; the person, the reason and the form beside them.
-- Alternative to [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/ranked-by-what-it-brings.md): Ideas in order of the money they bring, each ready to accept, with its real result later.
+- Alternative to [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/ranked-by-what-it-brings.md): Ideas in order of the money they bring, each ready to accept, with its actual result later.
 - Alternative to [Inactive customer alerts](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/gone-quiet.md): Lists regulars who are late against their own habit, with the message ready to send.
+
+## Tested by agents, not by people
+
+- Feel: Read a title, press the button, the card says what happened. The fastest way to clear several different things.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6.3 of 7
+- Easy: The button names the act, so there is nothing to work out; Every answered card keeps its place and can be undone; A call is not closed until somebody says how it went
+- Hard: The reason has to be believed: there is no link to the facts behind it; On a phone four cards are more than one screen, and the list of earlier steps is under them
+- Verdict: ship

@@ -35,7 +35,7 @@ Two sentences say what you do; short blocks cover team, history, figures and job
 
 ### 2. Team page (`team-page`)
 
-Photos, names and job titles fill the page, grouped by department. Best for: Agencies, clinics, schools, law firms and small companies, where people choose the people. Avoid when: People come and go every month, or some must not be found by name for their safety. In the test: You know whom to write to within seconds. Everything that is not a person comes late.
+Photos, names and job titles fill the page, grouped by department. Best for: Agencies, clinics, schools, law firms and small companies, where people choose the people. Avoid when: People come and go every month, or some must not be found by name for their safety. Take people-directories/staff-photo-grid-by-team when only colleagues use it; this one when customers look at it on the public site. In the test: You know whom to write to within seconds. Everything that is not a person comes late.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/team-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/team-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/team-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/team-page.html)
 
 ### 3. Company history timeline (`company-history-timeline`)

@@ -53,7 +53,7 @@ A panel under the field suggests searches and shows top products as you type. Be
 
 ### 5. Grouped global search (`everything-by-kind`)
 
-One search over customers, orders, items and suppliers, grouped by kind. Best for: Business tools with several kinds of records. Avoid when: The app has one main list. In the test: You need not know where a thing lives. Type a name and the customer, the orders and the supplier are all there.
+One search over customers, orders, items and suppliers, grouped by kind. Best for: Business tools with several kinds of records. Avoid when: The app has one main list. Take search-results-pages/grouped-results-by-type when people press Enter and read a results page, with pictures for some kinds; this one when results should come while they type, to open one record fast. In the test: You need not know where a thing lives. Type a name and the customer, the orders and the supplier are all there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/everything-by-kind.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/everything-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/everything-by-kind-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/everything-by-kind.html)
 
 ### 6. Search with filter tokens (`words-become-filters`)

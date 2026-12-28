@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of 2 to 30 at a shop or service who answer email, forms and chat for most of the day
-- Avoid when: A few messages a day: a shared mailbox is enough. For cases that run for weeks add the full ticket page
+- Avoid when: A few messages a day: a shared mailbox is enough. For cases that run for weeks add the full ticket page. Same UX as support-inboxes/three-pane-support-inbox. Open that one, unless you want a refund or an exchange to go out together with the reply
 - Gains: Reply and refund cannot drift apart: one press does both; The next customer is one press away; You see at once that a colleague is already writing
 - Costs: Three columns need about 1100 px; The order actions must be connected to the shop; Little room for cases with many steps
 - Seen in: Zendesk, Gorgias, HubSpot, Teamwork Desk

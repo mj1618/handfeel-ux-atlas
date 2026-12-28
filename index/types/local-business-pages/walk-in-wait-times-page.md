@@ -37,6 +37,7 @@ Rebuild it with the product's own components.
 - The wait is people waiting times the average time of a cut, divided by the chairs that work now, rounded to 5 minutes. It refreshes every minute.
 - Open lists stand first, the shorter wait before the longer one. When all lists are closed, the branch with the earliest free time comes first.
 - The time on the panel, in the window and after joining is the same. It changes only when the list does. Letting somebody go first adds about 10 minutes.
+- More people than chairs: the window and the receipt say that they go one after another, and the time is for the first of them.
 - Joining ends 45 minutes before closing. After that the panel says so and offers the first free time to book.
 - If the count is older than 10 minutes, no number is shown. The panel says what it was and when, and asks people to call.
 - Your place is kept for 10 minutes after your turn comes.
@@ -64,7 +65,7 @@ The panels stand under each other, so two waits and two buttons fit on one scree
 ## Accessibility
 
 - The wait is text with its unit: "25 minutes’ wait"
-- The panel area announces changes politely, not every minute
+- Joining and moving back are announced in one sentence, not the whole panel, and the focus goes to "You are number 4"
 - The circles have a label: "3 before you"
 - The hour bars have their minutes as text
 
@@ -91,9 +92,9 @@ The panels stand under each other, so two waits and two buttons fit on one scree
 
 ## Tested by agents, not by people
 
-- Feel: Two large numbers and two buttons. You are in the queue before you have thought about it.
-- Reached 10 of 10 goals, 3.3 presses on average, ease 5.3 of 7
-- Easy: Compare branches at a glance and join from home; Leave the list and Let someone go first both have Undo; When the count is old, no number is shown and it says to call
-- Hard: Colour and other longer work is an afterthought; On a phone, Book is only in the menu or further down
+- Feel: Two big numbers, one choice, and you are in the queue. Anything but a cut today is a side door.
+- Reached 10 of 10 goals, 2.9 presses on average, ease 5.2 of 7
+- Easy: Compare branches at a glance and join from home; Leave the list and Let someone go first both have Undo; Several people are told that they go one after another
+- Hard: Booking for another day is only in the menu on a phone; The exact price of a cut takes 2 presses, on a phone 3; Colour is an afterthought
 - Still open: The queue does not move by itself in the demo. The states on-the-list and nearly-your-turn show the later steps.
 - Verdict: ship

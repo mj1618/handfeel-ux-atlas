@@ -36,7 +36,7 @@ Your next payment in large type, who pays and how beside it, and all invoices be
 
 ### 2. Payment method manager (`cards-on-file`)
 
-A list of saved cards that says which one is charged next and which one is the backup. Best for: Products that charge again and again, and customers with more than one card or a bank account. Avoid when: Customers pay each invoice by transfer. One card only: the Change menu in the overview is enough. In the test: Tidy and safe. Removing the card in use sounds dangerous and is not: the backup steps in and it can be undone.
+A list of saved cards that says which one is charged next and which one is the backup. Best for: Products that charge again and again, and customers with more than one card or a bank account. Avoid when: Customers pay each invoice by transfer. One card only: the Change menu in the overview is enough. Take payment-fields/saved-card-picker when people are about to pay; this one when they look after their cards and nothing is paid now. In the test: Tidy and safe. Removing the card in use sounds dangerous and is not: the backup steps in and it can be undone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/cards-on-file.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/cards-on-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/cards-on-file-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/cards-on-file.html)
 
 ### 3. Failed payment recovery (`payment-failed`)
@@ -56,7 +56,7 @@ The bill of the running month, item by item, with an estimate of where it will e
 
 ### 6. Account statement (`several-to-pay`)
 
-All open invoices to tick and pay together, and a running balance of everything below. Best for: Business customers who pay by invoice: wholesale, agencies, schools, property. Avoid when: A card is charged by itself each month. There is never anything open, and the overview is shorter. In the test: A tidy ledger. The title is the answer, and the pay box recounts with every tick.
+All open invoices to tick and pay together, and a running balance of everything below. Best for: Business customers who pay by invoice: wholesale, agencies, schools, property. Avoid when: A card is charged by itself each month. There is never anything open, and the overview is shorter. Take pay-invoice-pages/statement-pick-invoices when they open a link from an email and only want to pay; this one when the customer is signed in and also needs the history with a running balance. In the test: A tidy ledger. The title is the answer, and the pay box recounts with every tick.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/several-to-pay.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/several-to-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/several-to-pay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/several-to-pay.html)
 
 ## Pitfalls

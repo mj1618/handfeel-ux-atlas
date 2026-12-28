@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, vets, garages and salons where people wait, change rooms and pay at the end
-- Avoid when: One person works alone, or people arrive and simply start
+- Avoid when: One person works alone, or people arrive and simply start. Take team-schedulers/who-is-here when only the front desk needs to know; this one when the whole team moves people between rooms
 - Gains: Waiting time is in plain sight, longest on top; Free and busy rooms are places on the board; The whole team sees the same thing, also on a screen on the wall
 - Costs: Only true if everybody presses when something happens; Shows the next hour only; Needs about 1,000 px for all four columns
 - Seen in: Digitail Flowboard (stages, time in stage, staff screen), SKED front desk (lobby and a column per room)
@@ -87,4 +87,4 @@ One column at a time. Four large figures on top are the switch: Expected, Waitin
 - [Board with WIP limits](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/with-a-limit.md) in Kanban boards: Each column shows its limit, turns red when over it, and says what to finish first.
 - [Front desk check-in list](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/front-desk.md): A large list of who comes next, with Here, Form and Paid as buttons in each row.
 - [Resource day schedule](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/resource-day-schedule.md): One column per person or room over the day, with the waiting list beside it.
-- Alternative to [Front desk arrivals list](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
+- [Front desk arrivals list](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.

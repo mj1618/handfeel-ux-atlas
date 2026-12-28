@@ -4,12 +4,12 @@
 Silent while figures are normal. When one shifts, a card shows how much, since when and why.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Figures nobody wants to check every day: durations, cancellations, late payments, supplies
 - Avoid when: Seconds count, as with servers or fraud. Or there are under two months of data to know what is usual.
 - Gains: Nobody has to look at charts to be safe; Shows where the change comes from, not only that there is one; Knowing the reason once stops the same alarm
-- Costs: Comes late on purpose: it waits for a lasting change; Seasons look like alarms in the first year; Finding a cause is hard, and often there is none
+- Costs: It explains but does not fix: people look, give a reason, and act somewhere else; Comes late on purpose: it waits for a lasting change; Seasons look like alarms in the first year; Finding a cause is hard, and often there is none
 - Seen in: Google Analytics, Datadog, Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/speaks-when-it-shifts.html (add `?state=no-cause`, `?state=explained`, `?state=quiet`, `?state=learning`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/speaks-when-it-shifts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/speaks-when-it-shifts-phone.jpg)
@@ -42,12 +42,13 @@ Rebuild it with the product's own components. Not tested yet.
 - The parts always add up to the change. A reason is called probable when something else started in the same week, and never more than that
 - No cause found is said in those words, with what was looked at
 - The colour is the accent, not red: unusual is not the same as bad
-- Not useful: silent for 4 weeks, or stop watching that figure. Both can be undone
+- Not useful: silent for 4 weeks, or stop watching that figure, which takes it out of the list and the count. Both can be undone
+- A reason stays as a small line under the name of the figure, with its date, so the next person does not ask again
 
 ## States
 
 - Default: one card, and four of the other figures
-- Quiet: “Everything is as usual”, and all twelve figures. If one is unusual but not for long enough: “Nothing has shifted for long”
+- Quiet: “Everything is as usual”, and all twelve figures. If one is unusual but not for long enough: “No lasting change”
 - No cause: a second card that says “We found no clear cause”
 - Explained: one line with the reason and the new range
 - Learning: “Week 5 of 8”. The figures show, but nothing is called unusual
@@ -93,3 +94,12 @@ Chart first, the parts below it, then the buttons. In the list of figures the ra
 - Alternative to [Scheduled reports and alerts](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/sent-by-itself.md) in Report builders: A saved report goes out by email every week or month, or only when a figure crosses a limit.
 - Alternative to [Alert threshold with history preview](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/threshold-with-history.md) in Alerts and monitoring: Drag the limit over the last 14 days and see how often it would have alerted you.
 - Alternative to [Automation list with status](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/automation-list.md) in Automation overviews and runs: One row per automation: last result, next run and an on switch, broken ones on top.
+
+## Tested by agents, not by people
+
+- Feel: Explains a change better than any other option here, and then leaves the fixing to somebody else.
+- Reached 6 of 10 goals, 1.6 presses on average, ease 5.2 of 7
+- Easy: Size, start, usual range and likely cause without a press; A reason given once is kept beside the figure; Says so when there is no clear cause
+- Hard: The main button only shows the records. Nothing on the card changes the route that caused it; The reason is kept, but not whether things got better
+- Still open: It informs and does not act. Pair it with Next best action cards when there is something to do about it
+- Verdict: ship-with-caveats

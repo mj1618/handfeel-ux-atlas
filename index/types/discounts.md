@@ -3,7 +3,7 @@
 
 Set up a discount that does what you mean, and see what it costs.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: coupon editor, create discount, promo code, promotion rules, voucher manager, sale pricing, markdown, promotion planner, coupon generator, gift card admin, store credit, offer builder.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -21,7 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | Starts from | Shows what it costs you | Finds clashes | How many at once | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Discount form with summary | The rule | Loss per product | With offers running now | One offer | Good, long page | Medium |
+| Discount form with summary | The rule | Loss per product | Codes and offers on those days | One offer | Good, long page | Medium |
 | Sale price list | The products | Best: per product | No | Up to about 100 products | Good, one card each | Medium |
 | Gift card manager | One card or person | Total still owed | Not needed | One card | Good, list then card | Medium: every change recorded |
 | Bulk code generator | A number of codes | Money saved per code | No | Thousands of codes | Good for looking up | Medium: needs a background job |
@@ -33,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Discount form with summary (`discount-form`)
 
-Fill in the rule on the left; one sentence on the right says what shoppers get. Best for: Any shop. Codes and automatic discounts, made one at a time. Avoid when: Every product needs its own sale price, or hundreds of people need their own code.
+Fill in the rule on the left; one sentence on the right says what shoppers get. Best for: Any shop. Codes and automatic discounts, made one at a time. Avoid when: Every product needs its own sale price, or hundreds of people need their own code. In the test: Long but ordinary. The sentence and the checks beside it catch what the fields hide.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-form.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/discount-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/discount-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/discount-form.html)
 
 ### 2. Sale price list (`sale-price-list`)
 
-A table of products with old price, sale price and what you keep on each. Best for: Seasonal sales and clearances where the lower price shows in the shop itself. Avoid when: Only some people get the offer, or it depends on the basket.
+A table of products with old price, sale price and what you keep on each. Best for: Seasonal sales and clearances where the lower price shows in the shop itself. Avoid when: Only some people get the offer, or it depends on the basket. In the test: Quick, like a spreadsheet. Every row answers "and what is left?".
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/sale-price-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/sale-price-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/sale-price-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/sale-price-list.html)
 
 ### 3. Gift card manager (`gift-cards`)
 
-Find a card by its last 4 characters and see its balance and every change to it. Best for: Shops that sell gift cards or give store credit, and support that answers "what is left on it?". Avoid when: You only give discounts. A discount has no balance.
+Find a card by its last 4 characters and see its balance and every change to it. Best for: Shops that sell gift cards or give store credit, and support that answers "what is left on it?". Avoid when: You only give discounts. A discount has no balance. In the test: Calm and made for support: type four characters, read the balance, act.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/gift-cards.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/gift-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/gift-cards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/gift-cards.html)
 
 ### 4. Bulk code generator (`bulk-codes`)
 
-Make hundreds of codes that work once each, then see who used which. Best for: Newsletters, partners, printed cards and apologies, where a public code would be passed on. Avoid when: One public code is enough. Then the form is quicker.
+Make hundreds of codes that work once each, then see who used which. Best for: Newsletters, partners, printed cards and apologies, where a public code would be passed on. Avoid when: One public code is enough. Then the form is quicker. In the test: A clear list. Finding one code among 400 takes one search.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/bulk-codes.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/bulk-codes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/bulk-codes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/bulk-codes.html)
 
 ### 5. Discount tester (`discount-tester`)
 
-Fill a test basket and see which discounts count, and why the others do not. Best for: Shops with several offers at once, and support teams that explain them. Avoid when: You run one simple code at a time.
+Fill a test basket and see which discounts count, and why the others do not. Best for: Shops with several offers at once, and support teams that explain them. Avoid when: You run one simple code at a time. In the test: Answers support questions in plain words, one basket at a time.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-tester.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/discount-tester.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/discount-tester-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/discount-tester.html)
 
 ### 6. Promotion calendar (`promotion-calendar`)
 
-All promotions as bars on a time line; days where two add up are marked. Best for: Teams that plan weeks ahead and run several offers at the same time. Avoid when: One or two offers a month. A list with dates does it.
+All promotions as bars on a time line; days where two add up are marked. Best for: Teams that plan weeks ahead and run several offers at the same time. Avoid when: One or two offers a month. A list with dates does it. In the test: You see the trouble before you touch anything: two marked bars and one sentence.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/promotion-calendar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/promotion-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/promotion-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/promotion-calendar.html)
 
 ### 7. Discount check on past orders (`past-order-check`)
 
-New idea, not seen in a product yet. Move a slider and see what the discount would have cost on your own past orders. Best for: Choosing the size of a discount when margins are thin. Avoid when: New shops with few orders, or shops that do not enter what goods cost.
+New idea, not seen in a product yet. Move a slider and see what the discount would have cost on your own past orders. Best for: Choosing the size of a discount when margins are thin. Avoid when: New shops with few orders, or shops that do not enter what goods cost. In the test: One slider, one honest figure: keep $14,083 instead of $19,009.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/past-order-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/past-order-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/past-order-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/past-order-check.html)
 
 ## Pitfalls
@@ -80,6 +80,37 @@ New idea, not seen in a product yet. Move a slider and see what the discount wou
 - Short codes that can be guessed, or characters that look the same, such as 0 and O.
 - Changing a gift card balance without keeping who, when and why.
 - Deleting old discounts. Orders still refer to them, so end them.
+
+## Test results
+
+agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, not typed keys. The system's own list of choices counts as two. Goals that a page has no place for are recorded as not reached, with 0 presses. After the repairs the same agent did the changed goals again and knew the way by then, so wrong turns are lower than for a newcomer., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One discount page for an ordinary shop: **Discount form with summary**. Reached 5 of 7 goals at both widths, more than any other, and showed the loss and the 32% by itself.
+- Best for Lower prices that everybody sees: **Sale price list**. Six presses for five products, and it shows what is left on each one.
+- Best for A customer asks about a gift card: **Gift card manager**. Four characters opened the card with the reason on top. Stopping it took two presses.
+- Best for A shared code must not cost you the whole campaign: **Bulk code generator**. One code out of 400 was stopped in three presses and the others kept working.
+- Best for Support has to say why a code failed: **Discount tester**. The only one that gave the reason for a public code, in one sentence.
+- Best for Several offers in the same weeks: **Promotion calendar**. The clash was on the page before the first press, and one press ended it.
+- Best for Deciding how large the discount should be: **Discount check on past orders**. The only one that gave the cost in total: 26% less kept over 640 orders.
+
+Goals:
+1. A fifth off all the jumpers and other woollies for the first week of January, ready to go live.
+2. Would that sell anything for less than we paid for it? If so, prevent it.
+3. Hard: two deals run on the same days. What does a customer really end up with if both count?
+4. Make sure those two never pile up.
+5. Somebody writes that theirs did not work. Find out why.
+6. One that works right now has got into the wrong hands. Make it useless.
+7. How much less would we have earned overall?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Discount form with summary | 5/7 | 1.7 | 5/7 | 5 | 5/7 | 2.1 | 5/7 | 4.6 | 1 |
+| Sale price list | 3/7 | 1.4 | 3/7 | 3.3 | 3/7 | 1.7 | 3/7 | 3.1 | 0 |
+| Gift card manager | 2/7 | 0.4 | 2/7 | 2.7 | 2/7 | 0.6 | 2/7 | 2.7 | 0 |
+| Bulk code generator | 2/7 | 0.6 | 2/7 | 2.4 | 2/7 | 0.6 | 2/7 | 2.4 | 0 |
+| Discount tester | 2/7 | 0.7 | 2/7 | 2.6 | 2/7 | 1 | 2/7 | 2.3 | 0 |
+| Promotion calendar | 4/7 | 1.4 | 4/7 | 4.3 | 4/7 | 1.7 | 4/7 | 4.1 | 0 |
+| Discount check on past orders | 2/7 | 0.3 | 2/7 | 2.6 | 2/7 | 0.3 | 2/7 | 2.4 | 0 |
 
 ## Often used with it
 

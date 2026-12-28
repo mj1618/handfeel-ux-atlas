@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Title, one line, open or closed for each branch, link to addresses and hours.
 2. Two settings above the list: what the price depends on (here hair length: Short, Shoulder, Long) and the branch.
-3. Strip with the kinds of service. It stays at the top while the list scrolls and marks the kind in view.
+3. Strip with the kinds of service. It stays at the top while the list scrolls and marks the kind in view, with a line under it so rows do not look cut off.
 4. Rows in groups: name with one line of explanation, time, price, Add.
 5. Your visit, a box at the right that stays in view: chosen services with a cross each, total time, total price, first free time, Choose a time.
 6. Then in this order: work, good to know, team, reviews, addresses and hours.
@@ -40,7 +40,7 @@ Rebuild it with the product's own components.
 - Two services that exclude each other swap, and a message says so: "Short cut instead of cut and blow-dry".
 - A service that is part of another cannot be added twice. The row says "Included already".
 - Services that this branch does not offer stay in the list, with "Northcote only" in place of the button. Changing the branch takes off what it does not offer, with Undo.
-- Work that cannot be priced in advance shows "from" and a button Get a price.
+- Work that cannot be priced in advance shows "from" and a button Get a price. It opens the usual range, where to e-mail photos and by when the price comes.
 - If nobody can do the chosen services in one go, the box says so and suggests two visits.
 - Order: kinds by how often they are booked, and inside a kind the most booked first. Not by price.
 - Up to about 40 services. Above that add a search box in the strip.
@@ -95,8 +95,8 @@ One column. The settings stand on top, the strip sticks under the header. In a r
 
 ## Tested by agents, not by people
 
-- Feel: Like a good menu: one fact about you, and every price is exact. The place itself comes last.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 5.3 of 7
-- Easy: The exact price and length in one press; Two services add up to one total and one free time; Book in the header goes on with what was added
-- Hard: Address and wait are at the end of the page; A person who does not know the word for what they want has to read many rows
+- Feel: Calm and exact, like a good menu. You know the sum before you talk to anybody.
+- Reached 10 of 10 goals, 2.1 presses on average, ease 6.1 of 7
+- Easy: Exact price without a press for shoulder hair; Two services give one total and one free time; Book in the header goes on with what was added
+- Hard: Booking is one step longer than on a booking page; Branches and hours are behind a link
 - Verdict: ship

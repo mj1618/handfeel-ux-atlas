@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Orders to ship, invoices to send, products to discount: the same step for many records
-- Avoid when: People only read, or each record needs its own decision
+- Avoid when: People only read, or each record needs its own decision. Take bulk-actions/bar-over-the-list when you have a list and only add the bar, its rules for large selections and its progress; this one when you still have to choose the whole table
 - Gains: Forty records in one go, across pages and searches; No action buttons in the way until something is ticked; Undo instead of a question before every action
 - Costs: A column of checkboxes on every row, all the time; Nobody finds the Shift range without being told; Every action needs an answer for records it does not fit; A selection made before a search is easy to forget, so the bar has to say what is out of sight; It answers nothing about the most or the total; add sorting by column when people ask that
 - Seen in: Shopify admin (Polaris index table), IBM Carbon data table

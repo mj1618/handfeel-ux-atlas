@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Business tools with several kinds of records
-- Avoid when: The app has one main list
+- Avoid when: The app has one main list. Take search-results-pages/grouped-results-by-type when people press Enter and read a results page, with pictures for some kinds; this one when results should come while they type, to open one record fast
 - Gains: No need to know where something is stored; Shows how a name appears across the business; An exact number goes straight to its record
 - Costs: No filters: a long group needs another word, such as unpaid; Ranking across kinds is hard to get right; Permissions must be checked per record
 - Seen in: Slack, Figma, Linear
@@ -83,15 +83,16 @@ The tabs scroll sideways. Rows keep icon, name and detail at the left, and put t
 - desktop: The same search in a window over any page, with actions among the results. See [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - watch: Recent records only, picked from a list.
 - voice: "Two customers and 41 orders. Which one?".
-- Equivalent to [Grouped results by type](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/grouped-results-by-type.md) in Search results pages: The best three or four of every kind on one page, each group with See all.
 
 ## Also consider
 
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md): Results get their own page, with filters, sorting and a link to share.
+- [Grouped results by type](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/grouped-results-by-type.md) in Search results pages: The best three or four of every kind on one page, each group with See all.
 - Alternative to [Search-centred navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/search-in-the-middle.md) in Navbars: A wide search field fills the middle, with only a few links beside it.
 - Alternative to [No results here, found elsewhere](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/found-elsewhere.md) in Empty states: Nothing in this list, but it says where matches are: archive, trash, another account.
+- Alternative to [Search-first home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/search-first-home.md) in App home pages: Puts one large search field in the middle, with recent items under it.
 
 ## Tested by agents, not by people
 

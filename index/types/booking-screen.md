@@ -29,22 +29,22 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Public booking page (`public-booking-page`)
 
-Four questions on one page; each folds to one line when it is answered. Best for: Clinics, salons, garages, tutors and studios whose customers book by themselves, often on a phone. Avoid when: Staff book for others all day, or the price needs a visit or a quote first.
+Four questions on one page; each folds to one line when it is answered. Best for: Clinics, salons, garages, tutors and studios whose customers book by themselves, often on a phone. Avoid when: Staff book for others all day, or the price needs a visit or a quote first. Take slot-pickers/what-who-when when you only need the choice of service, person and time inside your own page, and local-business-pages/booking-first-page when booking belongs on the home page of the site; this one for a whole page that also takes details and a deposit.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/public-booking-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/public-booking-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/public-booking-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/public-booking-page.html)
 
 ### 2. Resource day schedule (`resource-day-schedule`)
 
-One column per person or room over the day, with the waiting list beside it. Best for: Two to eight people, rooms, chairs or courts, and somebody who answers the phone and fills gaps. Avoid when: Customers book by themselves, or people only need to be greeted.
+One column per person or room over the day, with the waiting list beside it. Best for: Two to eight people, rooms, chairs or courts, and somebody who answers the phone and fills gaps. Avoid when: Customers book by themselves, or people only need to be greeted. Take team-schedulers/staff-columns-day when you only need the day columns to put into your own page; this one when the page must also fill gaps from a waiting list and settle clashes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/resource-day-schedule.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/resource-day-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/resource-day-schedule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/resource-day-schedule.html)
 
 ### 3. Front desk check-in list (`front-desk`)
 
-A large list of who comes next, with Here, Form and Paid as buttons in each row. Best for: Reception at a clinic, salon, studio, gym or office, with somebody standing in front of you. Avoid when: You plan ahead or look for a free time.
+A large list of who comes next, with Here, Form and Paid as buttons in each row. Best for: Reception at a clinic, salon, studio, gym or office, with somebody standing in front of you. Avoid when: You plan ahead or look for a free time. Take team-schedulers/who-is-here when people wait to be called and the longest wait matters most; this one when each arrival also needs a form or a payment.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/front-desk.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/front-desk.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/front-desk-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/front-desk.html)
 
 ### 4. Visit status board (`visit-status-board`)
 
-Four columns from Expected to To pay show where everybody is and how long they wait. Best for: Clinics, vets, garages and salons where people wait, change rooms and pay at the end. Avoid when: One person works alone, or people arrive and simply start.
+Four columns from Expected to To pay show where everybody is and how long they wait. Best for: Clinics, vets, garages and salons where people wait, change rooms and pay at the end. Avoid when: One person works alone, or people arrive and simply start. Take team-schedulers/who-is-here when only the front desk needs to know; this one when the whole team moves people between rooms.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/visit-status-board.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/visit-status-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/visit-status-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/visit-status-board.html)
 
 ### 5. Next-day confirmation list (`next-day-confirmation-list`)

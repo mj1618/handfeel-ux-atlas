@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reception at a clinic, salon, studio, gym or office, with somebody standing in front of you
-- Avoid when: You plan ahead or look for a free time
+- Avoid when: You plan ahead or look for a free time. Take team-schedulers/who-is-here when people wait to be called and the longest wait matters most; this one when each arrival also needs a form or a payment
 - Gains: Check-in is three letters and Enter, or one press; Form and payment are in the same row, so nothing is forgotten at the counter; Learned in a minute by somebody who helps out
 - Costs: Shows no free time and no lengths; Says little about the rooms behind; About seven people on the screen, because rows are large
 - Seen in: Jane (Arrived and No show, paid and unpaid), SKED front desk (pending arrivals, lobby), Digitail (check-in as the first button)
@@ -91,6 +91,6 @@ Each row is a card: time, name, then the open buttons side by side. Search and t
 - [Visit status board](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/visit-status-board.md): Four columns from Expected to To pay show where everybody is and how long they wait.
 - [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - [Resource day schedule](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/resource-day-schedule.md): One column per person or room over the day, with the waiting list beside it.
-- Alternative to [Front desk arrivals list](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
+- [Front desk arrivals list](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
 - Alternative to [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - Alternative to [Phone support call screen](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/phone-support-call-screen.md) in Help desk pages: Who is calling, why they probably call, what to say, and notes to type while you talk.

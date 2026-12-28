@@ -11,7 +11,7 @@ Rebuild it with the product's own components.
 - Gains: Fastest for people who know the names; All choices readable without opening anything; Removing one takes one press; Exact names can be pasted as a list
 - Costs: The field grows and pushes the form down, and it is weak for browsing; A whole team is slow: the text empties after each pick, so it is typed again for every person; Chip keys (Backspace, arrows) have to be learned
 - Seen in: Material UI autocomplete
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/chips-in-the-field.html (add `?state=typing`, `?state=already-added`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/chips-in-the-field.html (add `?state=open`, `?state=typing`, `?state=already-added`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field-phone.jpg)
 
 ## Anatomy

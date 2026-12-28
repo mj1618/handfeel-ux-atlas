@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Businesses with several services and staff: salons, clinics, garages, tutors.
-- Avoid when: There is one service or one person: then a step has only one answer.
+- Avoid when: There is one service or one person: then a step has only one answer. Take booking-screen/public-booking-page when you need the whole public page with details, deposit and changes later; this one when you only need the choice of service, person and time.
 - Gains: Every time shown fits the length and the person; Shows how soon each person is free before one is chosen; Each answer can be changed without starting again
 - Costs: Two presses before the first time is seen, three to hold one; People must know which service they need; Needs length, price and staff kept up to date for each service
 - Seen in: Fresha
@@ -91,7 +91,7 @@ One question per screen. "Your visit" becomes a strip on top with the answers so
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md) in Small business website pages: Every service with its time and price. Add one or more, see the total, then pick a time.
-- Alternative to [Public booking page](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
+- [Public booking page](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
 
 ## Tested by agents, not by people
 

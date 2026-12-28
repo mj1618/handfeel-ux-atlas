@@ -28,7 +28,7 @@
   .closed { margin-top: 16px; }
   /* one post */
   .post { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; min-width: 0; scroll-margin-top: calc(72px + var(--pill, 0px)); border-radius: var(--r-md); }
-  .post:focus { outline: none; } .post:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+  .post:focus { outline: none; } .post:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: var(--r-md) !important; }
   .post > .ui-avatar { margin-top: 1px; } .post > .post__b { min-width: 0; }
   .post__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 20px; line-height: 20px; }
   .post__head b { font-weight: var(--fw-strong); } .post__head .shop { color: var(--text-muted); font-size: var(--fs-13); }
@@ -52,7 +52,7 @@
   [data-slot]:not(:empty) { padding: 10px 0 6px; }
   /* things that float */
   .pill { position: fixed; z-index: 9; left: 50%; translate: -50% 0; box-shadow: var(--shadow); border-radius: 99px; background: var(--surface-float); border-color: transparent; } .pill[hidden] { display: none; } #arrived { top: 68px; } #back { bottom: calc(16px + var(--dock, 0px)); }
-  .step { position: fixed; z-index: 9; left: 50%; bottom: calc(16px + var(--dock, 0px)); translate: -50% 0; display: flex; align-items: center; gap: 2px; padding: 4px 4px 4px 16px; border-radius: 99px; background: var(--surface-float); box-shadow: var(--shadow); font-variant-numeric: tabular-nums; white-space: nowrap; } .step[hidden] { display: none; } .step .ui-btn { border-radius: 99px; } .step span { margin-right: 6px; }
+  .step { position: fixed; z-index: 9; left: 50%; bottom: calc(16px + var(--dock, 0px)); translate: -50% 0; display: flex; align-items: center; gap: 2px; padding: 4px 4px 4px 16px; border-radius: 99px; background: var(--surface-float); box-shadow: var(--shadow); font-variant-numeric: tabular-nums; white-space: nowrap; } .step[hidden] { display: none; } .step .ui-btn { border-radius: 99px; } .step span { min-width: 104px; margin-right: 6px; }
   .is-writing :is(.step, #back) { display: none; } body:has(#arrived:not([hidden])) { --pill: 44px; }
   .nobody { padding: 24px 0 8px; } .nobody h2 { margin: 0 0 4px; font-size: var(--fs-16); } .nobody > p { margin: 0 0 16px; color: var(--text-muted); }
   @media (max-width: 859px) { .top { padding: 0 8px 0 16px; } }
@@ -185,7 +185,7 @@ function post(p, o = {}) {
 function head(o = {}) {
   const n = fresh().length;
   return `<header class="head"><a class="head__up" href="#list">${icon('chevron-left', 'sm')}Delivery and returns</a><h1 id="h1">${esc(TITLE)}</h1>
-    <div class="head__act"><button class="ui-btn" id="follow" aria-pressed="${!!S.follow}">${icon(S.follow ? 'check' : 'bell')}<span>${S.follow ? 'Following' : 'Follow'}</span></button>${S.closed ? '' : `<button class="ui-btn ui-btn--primary" data-reply="1" data-f="r1">${o.act || 'Reply'}</button>`}</div>
+    <div class="head__act"><button class="ui-btn" id="follow" aria-pressed="${!!S.follow}">${icon(S.follow ? 'check' : 'bell')}<span>${S.follow ? 'Following' : 'Follow'}</span></button>${S.closed ? '' : `<button class="ui-btn ui-btn--primary" data-reply="1" data-f="r1">${S.drafts[1] && writing !== 1 ? 'Go on writing' : o.act || 'Reply'}</button>`}</div>
     <p class="head__meta">${S.closed ? `<span class="ui-badge">${icon('lock', 'sm')}Closed</span>` : o.noBadge ? '' : S.accepted ? `<span class="ui-badge ui-badge--good">${icon('check', 'sm')}Answered</span>` : ''}<span>${o.count || many(replies(), 'reply', 'replies')}</span>${o.meta || ''}${n && !o.noNew ? `<button class="ui-btn ui-btn--sm" data-new data-f="new">${icon('arrow-down', 'sm')}${n} new since ${S.lastText}</button>` : ''}</p></header>
     ${S.closed ? `<div class="ui-alert closed">${icon('lock')}<div class="ui-alert__body"><p class="ui-alert__title">Closed today at 9:00 am by Ruth Kaminski, moderator</p><p>The question is answered. You can still read, link and mark posts as helpful.</p></div><button class="ui-btn ui-btn--sm" data-ask>Ask a new question</button></div>` : ''}`;
 }
@@ -196,6 +196,7 @@ function paint() {
   const f = document.activeElement?.closest?.('[data-f]')?.dataset.f, y = scrollY;
   V.draw(); mount(); if (f) $(`[data-f="${f}"]`)?.focus({ preventScroll: true });
   if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: 'instant' });
+  look();
 }
 const comp = document.createElement('form'); comp.className = 'comp'; comp.noValidate = true;
 let writing = 0, editing = 0;
@@ -238,17 +239,29 @@ function go(n, o = {}) {
   if (o.back !== false && was && +was !== n && Math.abs(scrollY - y) > innerHeight * .8) { from = +was; const b = $('#back'); b.hidden = false; b.innerHTML = `${icon('undo', 'sm')}Back to #${from}`; }
   else if (o.back !== false) $('#back').hidden = true;
   landed = scrollY;
-  try { history.replaceState(null, '', `${location.pathname}${location.search}#${n}`); } catch (e) { /* opened from disk */ }
+  try { history.replaceState(history.state, '', `${location.pathname}${location.search}#${n}`); } catch (e) { /* opened from disk */ }
 }
-/* Step through what is new, wherever it hides. */
-let stepAt = -1; const stepList = () => V.order ? V.order(fresh()) : fresh();
-function step(d) { const l = stepList(); if (!l.length) return; stepAt = Math.max(0, Math.min(l.length - 1, stepAt + d)); $('#back').hidden = true; go(l[stepAt].n, { back: false }); const b = $('#step'); b.hidden = false; $('span', b).textContent = `New ${stepAt + 1} of ${l.length}`; $('[data-d="-1"]', b).disabled = !stepAt; $('[data-d="1"]', b).disabled = stepAt === l.length - 1; }
+/* Step through what is new, wherever it hides. What has been on the screen counts as read: "next" goes on after it. */
+let lo = -1, hi = -1; const shown = new Set(), stepList = () => V.order ? V.order(fresh()) : fresh();
+function look(first = -1) {
+  const b = $('#step'), l = stepList(); if (b.hidden || !l.length) return ''; const box = $('.pane__in')?.getBoundingClientRect(), top = box?.top ?? 56, end = Math.min(box?.bottom ?? 1e9, innerHeight - 60);
+  const on = l.map((p) => { const r = document.querySelector(`#p${p.n} .post__x`)?.getBoundingClientRect(); return !!r?.height && r.top >= top && r.bottom <= end; });
+  if (first >= 0) { on[first] = true; lo = first; } else if (on.includes(true)) lo = on.indexOf(true); if (lo >= 0 && on[lo]) { hi = lo; while (on[hi + 1]) hi++; }
+  on.forEach((x, i) => { if (x) shown.add(l[i].n); }); const text = `New ${lo + 1}${hi > lo ? ' to ' + (hi + 1) : ''} of ${l.length}`;
+  $('span', b).textContent = text; $('[data-d="-1"]', b).disabled = lo < 1; $('[data-d="1"]', b).disabled = l.every((p) => shown.has(p.n)); return text;
+}
+function step(d) {
+  const l = stepList(); if (!l.length) return; const b = $('#step'), left = (p, i) => i > hi && !shown.has(p.n); let i = d < 0 ? Math.max(0, lo - 1) : l.findIndex(left); if (i < 0) i = l.findIndex((p) => !shown.has(p.n));
+  if (i < 0) { ui.say('You have seen all the new posts'); return; }
+  $('#back').hidden = true; b.hidden = false; go(l[i].n, { back: false }); ui.say(look(i));
+}
+let looks = 0; addEventListener('scroll', () => { cancelAnimationFrame(looks); looks = requestAnimationFrame(() => look()); }, { passive: true, capture: true });
 
 document.body.insertAdjacentHTML('afterbegin', `<div class="top" id="topbar"><a class="brand" href="#home" aria-label="Main Street, home"><span>${icon('store', 'sm')}</span><span>Main Street</span></a><div class="topq"><button class="ui-btn ui-btn--ghost" data-ui-popover="qpop" aria-label="Show the question"><span>${esc(TITLE)}</span>${icon('chevron-down', 'sm')}</button></div><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search Main Street" data-search>${icon('search')}</button>${face(S.me)}</div>`);
 document.body.insertAdjacentHTML('beforeend', `<div class="ui-popover qpop" id="qpop" popover><p class="ui-small ui-muted">${esc(PEOPLE.priya[0])}, ${esc(PEOPLE.priya[1])}</p>${para(at(1).x)}</div><div class="ui-menu ui-menu--sheet" id="pm" popover></div><button class="ui-btn pill" id="back" hidden></button><button class="ui-btn pill" id="arrived" hidden>${icon('arrow-down', 'sm')}Show 1 new reply</button><div class="step" id="step" role="group" aria-label="New posts" hidden><span></span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-d="-1" aria-label="New one before">${icon('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-d="1" aria-label="Next new one">${icon('chevron-down')}</button><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-d="0" aria-label="Stop">${icon('x', 'sm')}</button></div>`);
 function menu(n) {
   const p = at(n), own = p.who === S.me, item = (a, i, t, c = '') => `<button class="ui-menu__item ${c}" data-m="${a}" data-n="${n}">${icon(i)}<span>${t}</span></button>`;
-  $('#pm').innerHTML = item('link', 'link', `Copy link to #${n}`) + (S.closed ? '' : item('quote', 'quote', 'Quote in a reply')) + (V.menu ? V.menu(p, item) : '') + '<div class="ui-menu__sep"></div>' + (own ? (S.closed ? '' : item('edit', 'edit', 'Edit')) + item('del', 'trash', 'Delete', 'ui-menu__item--danger') : item('flag', 'flag', 'Report to a moderator'));
+  $('#pm').innerHTML = item('link', 'link', `Copy link to #${n}`) + (S.closed ? '' : item('quote', 'quote', `Quote in a ${(S.under || 'reply').toLowerCase()}`)) + (V.menu ? V.menu(p, item) : '') + '<div class="ui-menu__sep"></div>' + (own ? (S.closed ? '' : item('edit', 'edit', 'Edit')) + item('del', 'trash', 'Delete', 'ui-menu__item--danger') : item('flag', 'flag', 'Report to a moderator'));
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-more]'); if (b) menu(+b.dataset.more); }, true);
 document.addEventListener('click', (e) => {
@@ -259,8 +272,8 @@ document.addEventListener('click', (e) => {
   else if ((b = q('[data-up]'))) { const n = +b.dataset.up; shownUp.has(n) ? shownUp.delete(n) : shownUp.add(n); paint(); }
   else if (q('[data-shut]')) shut();
   else if ((b = q('[data-undel]'))) { delete at(+b.dataset.undel).gone; paint(); $(`[data-f="m${b.dataset.undel}"]`)?.focus(); }
-  else if (q('[data-new]')) { if (V.toNew) V.toNew(); else { stepAt = -1; step(1); } }
-  else if ((b = q('#step [data-d]'))) { const d = +b.dataset.d; if (d) { step(d); (b.disabled ? $(`#step [data-d="${-d}"]`) : b).focus({ preventScroll: true }); } else { $('#step').hidden = true; document.getElementById('p' + stepList()[stepAt]?.n)?.focus({ preventScroll: true }); } }
+  else if (q('[data-new]')) { if (V.toNew) V.toNew(); else { lo = hi = -1; shown.clear(); step(1); } }
+  else if ((b = q('#step [data-d]'))) { const d = +b.dataset.d; if (d) { step(d); (b.disabled ? $(`#step [data-d="${-d}"]`) : b).focus({ preventScroll: true }); } else { $('#step').hidden = true; document.getElementById('p' + stepList()[lo]?.n)?.focus({ preventScroll: true }); } }
   else if (q('#back') && typeof from === 'function') { $('#back').hidden = true; from(); }
   else if (q('#back')) { const n = from; $('#back').hidden = true; go(n, { back: false }); }
   else if (q('#arrived')) { $('#arrived').hidden = $('#step').hidden = true; POSTS.push(LATER); V.added?.(LATER); paint(); go(LATER.n); }
@@ -316,7 +329,7 @@ V.draw = () => {
     + `<section class="qa q" aria-label="Question"><div class="vote">${voteBtn(at(1))}</div>${post(at(1), { big: true, noHelp: true, lead: small(at(1)), wordy: true, num: false, noReply: true }).replace(/<div data-slot="1"><\/div>/, '')}</section>`
     + (n ? (STATE === 'unsolved' && !S.accepted ? `<div class="ui-alert ui-alert--info note">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">Did one of these help?</p><p>Accept it. The next person with this problem then finds it first.</p></div></div>` : stale() ? `<div class="ui-alert ui-alert--warn note">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The accepted answer is out of date</p><p>It lost its place at the top. The answers stand in the order of votes.</p></div><a class="ui-btn ui-btn--sm" href="#39" data-go="39">See it</a></div>` : '')
       + `<div class="bar"><h2>${many(n, 'answer', 'answers')}</h2><span class="ui-segment" role="group" aria-label="Order" id="ord">${[['top', 'Most helpful'], ['new', 'Newest'], ['old', 'Oldest']].map(([v, t]) => `<button data-f="o${v}" data-ord="${v}" aria-pressed="${order === v}">${t}</button>`).join('')}</span></div>` + l.map(answer).join('') : '')
-    + (S.closed ? '' : n ? `<section class="yours"><h2>Know another way?</h2><div data-slot="1"></div>${writing === 1 ? '' : '<button class="ui-btn" data-reply="1">Write an answer</button>'}</section>` : nobody());
+    + (S.closed ? '' : n ? `<section class="yours"><h2>Know another way?</h2><div data-slot="1"></div>${writing === 1 ? '' : `<button class="ui-btn" data-reply="1">${S.drafts[1] ? 'Go on writing' : 'Write an answer'}</button>`}</section>` : nobody());
 };
 V.reveal = (n) => { const p = at(n); if (p.p > 1) { const t = topOf(p); if (!openC.has(t.n) || !document.getElementById('p' + n)) { openC.add(t.n); openLow.add(t.n); paint(); } } else if (p.p === 1 && !document.getElementById('p' + n)) { openLow.add(n); paint(); } };
 V.order = (l) => { const o = sorted().map((p) => p.n); return [...l].sort((a, b) => o.indexOf(topOf(a).n) - o.indexOf(topOf(b).n) || a.n - b.n); };

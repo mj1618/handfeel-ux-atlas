@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Trained people who work in one table all day on a large screen
-- Avoid when: People come now and then, or work by touch
+- Avoid when: People come now and then, or work by touch. Take editable-grids/like-a-spreadsheet when people change many values; this one when they only look up, compare and copy
 - Gains: 25 rows on a laptop, twice as many as a normal table; Hands stay on the keyboard, also to jump to a product by SKU; Any block can be summed at once or pasted into a spreadsheet
 - Costs: Newcomers see a wall of figures; Every cell takes the focus, so it must behave as a grid in all details; Poor by touch and at large text sizes
 - Seen in: AG Grid

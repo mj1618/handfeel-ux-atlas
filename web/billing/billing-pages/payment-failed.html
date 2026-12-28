@@ -89,22 +89,25 @@ function cardField(host, { last4 = '', name = 'Card details' } = {}) {
     exp: () => { const d = digits(exp), m = +d.slice(0, 2), y = 2000 + +d.slice(2); if (d.length < 4) return 'Enter the expiry date as month and year, such as 08/29'; if (m < 1 || m > 12) return 'The month goes from 01 to 12'; return new Date(y, m, 1) <= today ? `This card expired in ${M[m - 1]} ${y}` : ''; },
     code: () => (digits(code).length < codeLong() ? `Enter the ${codeLong()} digits ${codeLong() === 4 ? 'on the front' : 'on the back'} of the card` : ''),
   };
-  const put = (el, text) => { const at = el.value.slice(0, el.selectionStart).replace(/\D/g, '').length, end = el.selectionStart === el.value.length; el.value = text; if (!end) { let i = 0, n = 0; while (n < at && i < text.length) if (/\d/.test(text[i++])) n++; el.setSelectionRange(i, i); } };
+  /* A field that is put in order at every key: the text goes in the way typing does, so Ctrl+Z keeps working. */
+  let tidying = false; const undoing = (e) => !!e?.inputType?.startsWith('history');
+  const retype = (el, text) => { if (el.value === text) return; if (document.activeElement !== el) { el.value = text; return; } tidying = true; el.select(); if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) el.value = text; tidying = false; };
+  const put = (el, text) => { const at = el.value.slice(0, el.selectionStart).replace(/\D/g, '').length, end = el.selectionStart === el.value.length; retype(el, text); if (!end) { let i = 0, n = 0; while (n < at && i < text.length) if (/\d/.test(text[i++])) n++; el.setSelectionRange(i, i); } };
   num.addEventListener('focus', () => { if (kept()) num.select(); });
   // A second card is typed over the date and code of the first one.
   [exp, code].forEach((x) => x.addEventListener('focus', () => x.select()));
   num.addEventListener('beforeinput', () => { if (kept()) num.value = ''; });
   num.addEventListener('input', (e) => {
-    const d = digits(num).slice(0, long()); put(num, brand() === 'Amex' ? d.replace(/^(\d{4})(\d{0,6})(\d*)$/, (_, a, b, c) => [a, b, c].filter(Boolean).join(' ')) : d.replace(/(\d{4})(?=\d)/g, '$1 '));
+    if (tidying) return; const d = digits(num).slice(0, long()); if (!undoing(e)) put(num, brand() === 'Amex' ? d.replace(/^(\d{4})(\d{0,6})(\d*)$/, (_, a, b, c) => [a, b, c].filter(Boolean).join(' ')) : d.replace(/(\d{4})(?=\d)/g, '$1 '));
     $('[data-brand]', host).textContent = brand(); say();
-    if (d.length === long() && !e.inputType?.startsWith('delete')) { const w = wrong.num(); if (w) say(num, w); else if (document.activeElement === num) exp.focus(); }
+    if (d.length === long() && !undoing(e) && !e.inputType?.startsWith('delete')) { const w = wrong.num(); if (w) say(num, w); else if (document.activeElement === num) exp.focus(); }
   });
   exp.addEventListener('input', (e) => {
-    const del = e.inputType?.startsWith('delete'); let d = digits(exp); if (d.length === 1 && +d > 1 && !del) d = `0${d}`; if (d.length === 6) d = d.slice(0, 2) + d.slice(4); d = d.slice(0, 4);
+    if (tidying) return; if (undoing(e)) return say(); const del = e.inputType?.startsWith('delete'); let d = digits(exp); if (d.length === 1 && +d > 1 && !del) d = `0${d}`; if (d.length === 6) d = d.slice(0, 2) + d.slice(4); d = d.slice(0, 4);
     put(exp, d.length > 2 || (d.length === 2 && !del) ? `${d.slice(0, 2)}/${d.slice(2)}` : d); say();
     if (d.length === 4 && !del) { const w = wrong.exp(); if (w) say(exp, w); else if (document.activeElement === exp) code.focus(); }
   });
-  code.addEventListener('input', () => { code.value = digits(code).slice(0, codeLong()); say(); });
+  code.addEventListener('input', (e) => { if (tidying) return; if (!undoing(e)) retype(code, digits(code).slice(0, codeLong())); say(); });
   [[exp, num], [code, exp]].forEach(([el, before]) => el.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !el.value && !(before === num && kept())) { e.preventDefault(); before.focus(); before.setSelectionRange(before.value.length, before.value.length); } }));
   host.addEventListener('focusout', (e) => { if (host.contains(e.relatedTarget) || !err.hidden) return; for (const [el, k] of [[num, 'num'], [exp, 'exp'], [code, 'code']]) if (el.value && !(k === 'num' && kept()) && wrong[k]()) return say(el, wrong[k]()); });
   $('.try', host).addEventListener('click', (e) => { const k = e.target.dataset.try; if (!k) return; num.value = TRY[k].replace(/(\d{4})(?=\d)/g, '$1 '); exp.value = '08/29'; code.value = '318'; $('[data-brand]', host).textContent = brand(); say(); });

@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Products that charge again and again, and customers with more than one card or a bank account.
-- Avoid when: Customers pay each invoice by transfer. One card only: the Change menu in the overview is enough.
+- Avoid when: Customers pay each invoice by transfer. One card only: the Change menu in the overview is enough. Take payment-fields/saved-card-picker when people are about to pay; this one when they look after their cards and nothing is paid now.
 - Gains: A backup card saves many payments before anybody notices; A card that expires is seen weeks before it matters; Nothing leaves the page: adding and updating happen in the list
 - Costs: Default and backup are two ideas to explain; Bank checks and refusals need their own steps; The card fields usually sit in the payment provider’s frame, which limits the design; Switching the card does not settle an invoice that already failed. That needs its own button
 - Seen in: Stripe customer portal, Stripe retries, which follow an order of saved methods
@@ -92,7 +92,7 @@ Update goes under the text of its row and "Use for payments" lives in the menu, 
 - [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md): Your next payment in large type, who pays and how beside it, and all invoices below.
 - [Failed payment recovery](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md): Says what failed and until when all works, with a box beside it to pay right there.
 - [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
-- Alternative to [Saved cards with new card option](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/saved-card-picker.md) in Payment fields: Pick a card you used before, renew its date, or add a new one.
+- [Saved cards with new card option](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/saved-card-picker.md) in Payment fields: Pick a card you used before, renew its date, or add a new one.
 - Alternative to [Share checkout with the payer](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
 - Alternative to [Prepaid credit with auto top-up](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/prepaid-credits.md) in Usage and limits: You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
 

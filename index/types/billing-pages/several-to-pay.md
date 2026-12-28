@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Business customers who pay by invoice: wholesale, agencies, schools, property.
-- Avoid when: A card is charged by itself each month. There is never anything open, and the overview is shorter.
+- Avoid when: A card is charged by itself each month. There is never anything open, and the overview is shorter. Take pay-invoice-pages/statement-pick-invoices when they open a link from an email and only want to pay; this one when the customer is signed in and also needs the history with a running balance.
 - Gains: Several invoices in one payment, less the credit; Part payments work, and show where the money goes; The running balance can be checked against the customer’s own books
 - Costs: Credits, part payments and transfers must be matched on your side; Words such as balance and credit need care for people outside accounting; A long table on a phone; It does not say that a card was refused or when access stops, only that an invoice is late
 - Seen in: AWS Payments, Google payments center, Kaseya billing portal
@@ -87,8 +87,8 @@ Invoices as cards with ticks, then the pay box, then the statement as cards: amo
 - [Aged receivables table](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
 - [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md): Your next payment in large type, who pays and how beside it, and all invoices below.
 - [Transaction history pages](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
+- [Statement with several invoices](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
 - Alternative to [Batch bill payment](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
-- Alternative to [Statement with several invoices](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
 
 ## Tested by agents, not by people
 

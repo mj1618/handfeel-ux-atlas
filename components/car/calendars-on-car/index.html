@@ -159,7 +159,7 @@
 
   function command(s) {
     let q = s.match(/^(?:(?:tell|text|message|warn) (?!me\b)(\w+)(?: that)?|let (?!me\b)(\w+) know(?: that)?|say(?: that)?) (?:i|we) (?:am|are|will be) (?:(?:running|about|a bit|a little) )*(?:(\w+) (?:min|mins|minutes) )?late$/) || s.match(/^send (?:a |the |my )?(?:late )?message(?: to (\w+))?$/);
-    if (q || /^(tell|text|message|warn|say|send) (?!me\b)|^let (?!me\b)\w+ know\b/.test(s)) {
+    if (q || /^(tell|text|message|warn|send) (?!me\b)|^say .*\blate\b|^let (?!me\b)\w+ know\b/.test(s)) {
       const x = due(), who = q && (q[1] || q[2]), min = q?.[3];
       if (!x) { reply(told.size ? `${esc(whom([...told][0]))} knows already<em>You arrive at ${clock(NOW + DRIVE[[...told][0].t])}. That is the only message I can send.</em>` : 'You are in good time<em>There is nobody to tell.</em>'); return true; }
       const go = () => { cur = x; show('late'); };
@@ -190,7 +190,7 @@
     if (!has(/^(what|when|where|who|which|how|is|are|am|will|do|does|did|can|should|have|has|any|anything|tell me|show me|give me)\b/) && !has(/^(on )?(next|next stop|today|tomorrow|free( today| tomorrow)?|\w+day)$/)) return false;
     s = s.replace(/^tell me\b/, '').trim();
     let d = has(/\btomorrow\b/) ? 1 : has(/\btoday\b/) ? 0 : null; if (wday >= 0) d = (wday - date(0).getDay() + 7) % 7 || (has(/\bnext\b/) ? 7 : 0);
-    const w = s.split(' ').filter((q) => q && !SKIP.has(q)), pool = E.filter((x) => (x.all ? x.to : x.d) >= 0 && (x.all || x.d || x.e > NOW) && (d === null || (x.all ? x.d <= d && x.to >= d : x.d === d))).sort((a, b) => a.d - b.d || (a.s || 0) - (b.s || 0));
+    const w = s.split(' ').filter((q) => q && !SKIP.has(q) && !(q === 'leave' && has(/\b(i|we|to) leave\b/))), pool = E.filter((x) => (x.all ? x.to : x.d) >= 0 && (x.all || x.d || x.e > NOW) && (d === null || (x.all ? x.d <= d && x.to >= d : x.d === d))).sort((a, b) => a.d - b.d || (a.s || 0) - (b.s || 0));
     const hit = pool.map((x) => { const own = words(`${x.t} ${x.who}${x.tel ? ' call phone' : ''}`); return { x, n: w.filter((q) => own.includes(q)).length }; }).sort((a, b) => b.n - a.n)[0], x = hit && hit.n && hit.n * 2 >= w.length ? hit.x : null;
     const drive = (v) => { const n = late(v); return `${DRIVE[v.t]} min drive, arrive ${clock(NOW + DRIVE[v.t])}${n > 0 ? `, ${n} min late` : ''}`; };
     const about = (v) => reply(`${esc(v.t)}<em>${v.all ? `${short(v.d)}${v.to > v.d ? ` to ${short(v.to)}` : ''}` : `${clock(v.s)} ${(near(v.d) || short(v.d)).replace(/^T/, 't')}${v.d ? '' : v.s > NOW ? `, in ${span(v.s - NOW)}` : ', now'}<br>${esc(v.where) || 'By phone'}${v.who ? `, with ${esc(v.who.replace(', ', ' and '))}` : ''}`}</em>`, list.includes(v) ? v : null);

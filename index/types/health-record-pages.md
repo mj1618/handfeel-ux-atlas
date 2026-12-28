@@ -10,53 +10,53 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If patients come from a message that says “your results are here”: **Test results in plain words** (`results-explained`). It answers “is it bad, and what do I do” before it shows a number. This is the safe default.
-- If the record is shown to a new doctor, or checked before a treatment: **Health summary by topic** (`record-by-topic`). Allergies and medicines are on top, and all that counts today fits on one page.
+- If the record is shown to a new doctor, or checked before a treatment: **Health summary by topic** (`record-by-topic`). The allergy and what to avoid are read without a press, and all that counts today prints on paper.
 - If the question is what happened when, over many years or clinics: **Medical timeline** (`medical-timeline`). Search finds one old event in one press, and years without records are shown as gaps.
-- If one value decides: blood pressure, sugar, weight: **One measurement over time** (`single-value-over-time`). The direction matters more than the last reading, and the chart shows what changed it.
+- If one value decides: blood pressure, sugar, weight: **One measurement over time** (`single-value-over-time`). The title says the direction, and the chart marks when a dose or habit changed.
 - If the same tests come back every few months, or doctors read along: **Results table by date** (`results-table-by-date`). Ten tests on six dates in one grid. One press keeps the rows that were ever outside the range.
-- If somebody lives with a condition and has to act every day: **Care plan with daily tasks** (`care-plan-page`). It turns the record into three things to tick today, and shows what the clinic does.
+- If somebody lives with a condition and has to act every day: **Care plan with daily tasks** (`care-plan-page`). It turns the record into a few things to tick today. Add another page for new results: a test to book is easy to miss here.
 
 ## Compare
 
 | Option | First thing you see | Tells you what to do | Finding an exact number | Finding an old event | Risk of needless worry | On a phone |
 |---|---|---|---|---|---|---|
 | Test results in plain words | The result that needs you | Best: words, then one button | Beside each result | One press, then a long scroll | Lowest: words come first | Very good |
-| Health summary by topic | Allergies, then all topics | One line among many blocks | Newest four, one press for all | Fair: past illnesses, newest four events | Low | Good, but long |
-| Medical timeline | What comes next, then newest events | Pinned above the events | Two presses | Best: years, kinds, search | Low | Good with search, long without |
-| One measurement over time | One sentence and its line | One line above the chart | Best: every reading listed | Only for that value | Medium: small moves look big | Good, picker becomes a menu |
-| Results table by date | A grid of numbers | One line above the table | Best: all tests, all dates | Only tests | Highest: low and high everywhere | Fair: two dates at a time |
+| Health summary by topic | Allergies, then all topics | One line among many blocks | Newest four, one press for all | Fair: past illnesses, newest four events | Low | Good: long, with topic buttons |
+| Medical timeline | What comes next, then newest events | Pinned above the events | Two presses | Best: years, kinds, search | Low | Good with search, very long otherwise |
+| One measurement over time | One sentence and its line | One line above the chart | Best: every reading listed | Only for that value | Medium: small moves draw attention | Good, picker becomes a menu |
+| Results table by date | A grid of numbers | One line above the table | Best: all tests, all dates | Only tests | Highest: numbers before meaning | Fair: two dates at a time |
 | Care plan with daily tasks | Tasks for today | Best for today, booking lower down | Goals only, rest one press | One press, then a long scroll | Low | Very good, used daily |
 
 ## Options
 
 ### 1. Test results in plain words (`results-explained`)
 
-Each result says what it means and what to do. The number and its range come after. Best for: Patients who open a message about new results: clinics, labs, check-ups, home test kits. Avoid when: Clinicians who compare many values, or when nobody writes and checks the sentences. In the test: Calm and clear. The title answers before any number does, and the rest can wait.
+Each result says what it means and what to do. The number and its range come after. Best for: Patients who open a message about new results: clinics, labs, check-ups, home test kits. Avoid when: Clinicians who compare many values, or when nobody writes and checks the sentences. In the test: Calm. The title says how much needs me, and one box says what to do about it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/results-explained.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/results-explained.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/results-explained-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/results-explained.html)
 
 ### 2. Health summary by topic (`record-by-topic`)
 
-Allergies on top, then a block each for medicines, conditions, results and more. Best for: Showing a record to a new doctor, checking before a treatment, and as the start page of a health record. Avoid when: The visit is about one new result, or about what led to what. In the test: Like a good summary sheet. Everything is there, and the danger is first.
+Allergies on top, then a block each for medicines, conditions, results and more. Best for: Showing a record to a new doctor, checking before a treatment, and as the start page of a health record. Avoid when: The visit is about one new result, or about what led to what. In the test: A tidy sheet to hand to any doctor: the danger first, then everything else in its place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/record-by-topic.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/record-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/record-by-topic-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/record-by-topic.html)
 
 ### 3. Medical timeline (`medical-timeline`)
 
-Visits, tests, medicines and letters in one list by date. Filter by kind or search. Best for: Long histories, several clinics, a new doctor, and questions such as “when was my last tetanus shot?”. Avoid when: People come for one value, or the record holds fewer than about five entries. In the test: The place to ask when something happened. Search does the work, the list gives the story.
+Visits, tests, medicines and letters in one list by date. Filter by kind or search. Best for: Long histories, several clinics, a new doctor, and questions such as “when was my last tetanus shot?”. Avoid when: People come for one value, or the record holds fewer than about five entries. In the test: A diary that can be searched. Strong for “when”, slower for “how am I now”.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/medical-timeline.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/medical-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/medical-timeline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/medical-timeline.html)
 
 ### 4. One measurement over time (`single-value-over-time`)
 
-A sentence and a line show where one value is heading, with what was done marked on it. Best for: Blood pressure, blood sugar, weight and other values that are measured often and treated. Avoid when: There are only one or two readings, or many different tests to go through. In the test: One question, answered fully: the title says the direction and the line proves it.
+A sentence and a line show where one value is heading, with what was done marked on it. Best for: Blood pressure, blood sugar, weight and other values that are measured often and treated. Avoid when: There are only one or two readings, or many different tests to go through. In the test: One clear answer to one question. The sentence, the line and the marked dose agree.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/single-value-over-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/single-value-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/single-value-over-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/single-value-over-time.html)
 
 ### 5. Results table by date (`results-table-by-date`)
 
-One row per test, one column per date. Values outside the usual range say low or high. Best for: People tested several times a year, and pages that patients and doctors read together. Avoid when: Most visitors see their first result, or numbers without words would frighten them. In the test: Dense and exact. Strong for comparing, cold for somebody who fears the answer.
+One row per test, one column per date. Values outside the usual range say low or high. Best for: People tested several times a year, and pages that patients and doctors read together. Avoid when: Most visitors see their first result, or numbers without words would frighten them. In the test: Exact and quick to compare for somebody who likes numbers. Cold for anybody else.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/results-table-by-date.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/results-table-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/results-table-by-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/results-table-by-date.html)
 
 ### 6. Care plan with daily tasks (`care-plan-page`)
 
-Today's tasks to tick off, what the clinic does and when, and how close the goals are. Best for: Living with a condition, recovering after an operation, pregnancy, and coaching over months. Avoid when: Single visits, or clinics where nobody looks at the ticks. In the test: Feels like a short to-do list, and shows that the clinic has tasks as well.
+Today's tasks to tick off, what the clinic does and when, and how close the goals are. Best for: Living with a condition, recovering after an operation, pregnancy, and coaching over months. Avoid when: Single visits, or clinics where nobody looks at the ticks. In the test: A short list for today that is friendly about missed days and strict about dangerous readings.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/care-plan-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/care-plan-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/care-plan-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/care-plan-page.html)
 
 ## Pitfalls
@@ -72,35 +72,36 @@ Today's tasks to tick off, what the clinic does and when, and how close the goal
 - Missing years look like healthy years. Show the gap and why it is there.
 - Search that knows only the clinic's words. “Antibiotic” must find a penicillin allergy, because “nothing found” reads as “no allergy”.
 - A page about one good value stays silent about another that needs something. Say it in one line on top.
+- A chart that contradicts its title. If the scale is cut to the readings, a steady value climbs like an alarm. If it covers the whole usual range, a real fall looks flat. Set the scale for each test by hand.
+- Advice that differs in two places. If the reading says “call us now”, the list of when to call must not say “the same day”.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Patients who open a message about new results, or when you are not sure: **Test results in plain words**. Finding what was off and booking the follow-up took 2 presses without scrolling, ease 7 at both widths. The unexplained result was as easy.
-- Best for A new doctor, a dentist, or any treatment: **Health summary by topic**. The only layout that showed the allergy and what to avoid without a press, at both widths. It was also 0 presses to see that the higher dose worked.
-- Best for Finding one event from years ago: **Medical timeline**. The broken bone took one press and one word, ease 7. In four other layouts it was at the end of a list of 21.
-- Best for Seeing if a treatment works: **One measurement over time**. The answer was the title: 0 presses and no scrolling at both widths, ease 7.
-- Best for Comparing many tests over years, on a wide screen: **Results table by date**. One press showed what used to be off. The plain-words page took 8 presses for the same, the single-value page 6, and 12 on a phone.
-- Best for Doing something every day for a condition: **Care plan with daily tasks**. Noting a tablet is one tick, ease 7, and no other layout can take it. Booking the follow-up needed scrolling.
+- Best for Patients who open a message about new results, or when you are not sure: **Test results in plain words**. Seeing what is wrong and booking the follow-up took 2 presses without scrolling, ease 7 at both widths. The past of that value was one press more.
+- Best for A dentist, a new doctor, or any treatment: **Health summary by topic**. The only layout with the drug to avoid and its reaction in view at 0 presses, at both widths.
+- Best for Finding one event from years ago: **Medical timeline**. “Broken arm” found the wrist, the date and the hospital with one press in the search, ease 7. Elsewhere it was in a folded list or a list of 21.
+- Best for Seeing if a treatment works: **One measurement over time**. The title answered it: 0 presses, ease 7 at both widths, with the higher dose marked on the line.
+- Best for Comparing values over years on a wide screen: **Results table by date**. The iron of four years is one row, 0 presses, ease 7 at 1280. On a phone it took a press or two swipes, ease 5.
+- Best for Doing something every day for a condition: **Care plan with daily tasks**. The only layout that reached “what is left today”: 0 presses, ease 7. Do not use it alone for new results: booking had ease 4.
 
 Goals:
-1. Was anything off in what they drew last week? If so, arrange the follow-up.
-2. Did the stronger pills do any good?
-3. The dentist wants to prescribe something for an infected tooth. What must I warn her about?
-4. When did I break a bone, and who fixed it?
-5. Hard: one number came back that nobody has explained. What is it, and when do I hear?
-6. Which numbers used to be off and are all right now? (tried on the results table and its two nearest neighbours)
-7. Note that I took today's iron. (tried on the care plan, the only layout that takes ticks)
+1. Is anything wrong after my last check, and is there something I have to arrange? Arrange it.
+2. The dentist asks which drug I must never be given, and what it does to me.
+3. Hard: I broke a bone some years ago. Which year was it, and who treated me?
+4. Did the stronger pill do its job over the year?
+5. The thing that is too low now: was it already sliding for years?
+6. What am I still supposed to do before bed? (the care plan's own goal, tried on all)
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Test results in plain words | 6/6 | 2.3 | 6/6 | 5.3 | 6/6 | 2.3 | 6/6 | 4.8 | 0 |
-| Health summary by topic | 5/5 | 1 | 5/5 | 5.8 | 5/5 | 1 | 5/5 | 5.4 | 0 |
-| Medical timeline | 5/5 | 1 | 5/5 | 6 | 5/5 | 1.2 | 4/5 | 5.2 | 1 |
-| One measurement over time | 6/6 | 2 | 6/6 | 5 | 6/6 | 3.2 | 6/6 | 4.3 | 0 |
-| Results table by date | 6/6 | 1 | 6/6 | 5.2 | 6/6 | 1 | 6/6 | 4.3 | 0 |
-| Care plan with daily tasks | 6/6 | 1 | 6/6 | 5.2 | 6/6 | 1 | 6/6 | 4.8 | 0 |
+| Test results in plain words | 5/6 | 1.2 | 6/6 | 5.5 | 5/6 | 1.2 | 6/6 | 5 | 0 |
+| Health summary by topic | 5/6 | 0.8 | 6/6 | 5.7 | 5/6 | 1 | 6/6 | 5.5 | 0 |
+| Medical timeline | 5/6 | 1.2 | 6/6 | 5.3 | 5/6 | 1.7 | 6/6 | 5 | 0 |
+| One measurement over time | 5/6 | 1.3 | 6/6 | 4.8 | 5/6 | 1.3 | 6/6 | 4.5 | 0 |
+| Results table by date | 5/6 | 0.8 | 6/6 | 4.7 | 5/6 | 1 | 6/6 | 3.8 | 0 |
+| Care plan with daily tasks | 6/6 | 1 | 6/6 | 4.8 | 6/6 | 1 | 6/6 | 4.3 | 0 |
 
 ## Often used with it
 

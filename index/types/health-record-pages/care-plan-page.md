@@ -36,7 +36,7 @@ Rebuild it with the product's own components.
 - A second press takes a tick back, with Undo
 - Squares: filled is done, empty is missed or still open, pale is a day without this task
 - The title never scolds. After missed days: “Start again today”, and a safe rule: “Take one today, not two”
-- Readings are checked: upper 70 to 260, lower 40 to 160. From 180/110 the task stays open: the row says to measure again in five minutes, with a phone button and the fields ready. A second one that high says to call now
+- Readings are checked: upper 70 to 260, lower 40 to 160. From 180/110 the task stays open: the row says to measure again in five minutes, with a phone button and the fields ready. A second one that high says to call now. The goal at the side and the list of when to call say the same
 - Numbers typed but not saved stay in their fields when another task is ticked
 - Only the care team changes the plan. The page shows who, when and why until the patient confirms
 - Tasks start again at midnight, local time
@@ -74,7 +74,7 @@ One column: tasks, what comes when, goals, when to call. The seven squares move 
 ## Wording
 
 - Tasks start with a verb and say how much: “Walk for 20 minutes”
-- After a miss: “It has been a thin week, and that happens”
+- After a miss: “You missed a few things this week, and that happens”, then what went well
 - Change: “It works as well and is easier on the stomach”
 - When to call: a value or a feeling, then what to do
 
@@ -94,9 +94,9 @@ One column: tasks, what comes when, goals, when to call. The seven squares move 
 
 ## Tested by agents, not by people
 
-- Feel: Feels like a short to-do list, and shows that the clinic has tasks as well.
-- Reached 12 of 12 goals, 1 presses on average, ease 5 of 7
-- Easy: Taking the iron is one tick, and the title counts down; Who reads the open result, and by when, stands under the tasks
-- Hard: The test to book is not in the title and stands lower down; History is the last row of the page
-- Still open: The title counts today's tasks only. The test to book is not part of the count
-- Verdict: ship
+- Feel: A short list for today that is friendly about missed days and strict about dangerous readings.
+- Reached 12 of 12 goals, 1 presses on average, ease 4.6 of 7
+- Easy: What is left today is the title, and each thing is one tick; Two dangerous readings in a row change the advice from “measure again” to “call us now”
+- Hard: The unbooked blood test is one row under the tasks; Allergies and history are at the end of the page
+- Still open: The title counts only today's tasks. The test to book is not counted and is easy to miss
+- Verdict: ship-with-caveats

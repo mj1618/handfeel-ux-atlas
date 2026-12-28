@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to eight people, rooms, chairs or courts, and somebody who answers the phone and fills gaps
-- Avoid when: Customers book by themselves, or people only need to be greeted
+- Avoid when: Customers book by themselves, or people only need to be greeted. Take team-schedulers/staff-columns-day when you only need the day columns to put into your own page; this one when the page must also fill gaps from a waiting list and settle clashes
 - Gains: Free time is as visible as booked time, and says who could take it; A move is checked against person, room, hours and lunch before anybody hears of it; One panel for bookings, gaps, moves and the waiting list
 - Costs: The most work of the five: grid, dragging, clash rules, a way without dragging; More than eight columns get too narrow and need a filter; Names are small, so greeting somebody from it is slow
 - Seen in: Cliniko calendar (one column per practitioner, wait list), Jobber schedule (day by person, unscheduled drawer), Jane schedule (panel for the chosen appointment)
@@ -92,6 +92,6 @@ One person at a time. A row of faces with their free time switches between them.
 - [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
 - [Visit status board](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/visit-status-board.md): Four columns from Expected to To pay show where everybody is and how long they wait.
 - [Front desk check-in list](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/front-desk.md): A large list of who comes next, with Here, Form and Paid as buttons in each row.
+- [Staff columns day view](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
 - Alternative to [Staff day timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
-- Alternative to [Staff columns day view](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
 - Alternative to [Next-day confirmation list](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/next-day-confirmation-list.md): Tomorrow’s bookings that are not certain yet, with a call card for each person.

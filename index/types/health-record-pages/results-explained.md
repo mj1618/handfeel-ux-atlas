@@ -95,8 +95,8 @@ One column: box, unread, fine, then next steps and the rest of the record. The s
 
 ## Tested by agents, not by people
 
-- Feel: Calm and clear. The title answers before any number does, and the rest can wait.
-- Reached 12 of 12 goals, 2.3 presses on average, ease 5.1 of 7
-- Easy: The title and one box say what is wrong and what to do; A result nobody has explained has its own heading, with a date; Results that are fine say so, also the one just above its range
-- Hard: Old events are the last row at the side, then a long list without search; Comparing with earlier years means opening every row
+- Feel: Calm. The title says how much needs me, and one box says what to do about it.
+- Reached 10 of 12 goals, 1.2 presses on average, ease 5.3 of 7
+- Easy: What is wrong and the booking button are both on the first screen; Earlier values of the low result open right under it; Harmless results say that they are fine, also the one above its range
+- Hard: An old event means scrolling a list of 21 without search; Allergies and medicines are at the side, on a phone about two screens down
 - Verdict: ship

@@ -4,7 +4,7 @@
 Make hundreds of codes that work once each, then see who used which.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Newsletters, partners, printed cards and apologies, where a public code would be passed on.
 - Avoid when: One public code is enough. Then the form is quicker.
@@ -91,3 +91,11 @@ Each code is a card: code, name, status, order. The figures scroll sideways. The
 - [Gift card manager](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/gift-cards.md): Find a card by its last 4 characters and see its balance and every change to it.
 - [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+
+## Tested by agents, not by people
+
+- Feel: A clear list. Finding one code among 400 takes one search.
+- Reached 4 of 14 goals, 0.6 presses on average, ease 2.4 of 7
+- Easy: A name, a code or an order number finds the row with status and date; One leaked code is stopped, the other 399 keep working
+- Hard: The rule itself is made on another page; Stop is behind the menu at the end of a row; On a phone the fourth number, Stopped, is cut off at the edge until you swipe
+- Verdict: ship

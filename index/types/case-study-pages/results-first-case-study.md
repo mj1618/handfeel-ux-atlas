@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Readers who have to defend a price to somebody else, and products whose effect can be counted
-- Avoid when: Nobody counted before the change, or the gain is how people feel about their work
+- Avoid when: Nobody counted before the change, or the gain is how people feel about their work. Take proof-sections/one-story when you only need a section on another page; this one when the story is a page of its own
 - Gains: The gain is read on the first screen, without a press; Figures can be checked and copied with their source; Shows cost and own time next to the gain; Little to write: every part has the same form
 - Costs: Needs counts from before the change, so plan it before the customer starts; Weak or rounded figures do harm here; Says little about the people and the way there; Readers doubt large figures: how it was counted must be one press away; What was hard and what it cost come after all charts, far down on a phone
 - Seen in: Stripe (three figures above the text), GitHub (four figures on a featured story), Sanity and Mews (figures over the opening picture)
@@ -91,7 +91,7 @@ Figures become three rows: the figure at the left (34 px, 138 px wide), what it 
 - [Stats strip with sources](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/figures-that-hold.md) in Testimonials and social proof: Four large figures in a row; press "How we count" to see what each one is based on.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
 - [Mission and impact page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/mission-and-impact-page.md) in About pages: One aim on top, then yearly figures against goals, each with how it was counted.
-- Alternative to [Featured customer story](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/one-story.md) in Testimonials and social proof: One customer: the result, their quote, and what it looked like before and after.
+- [Featured customer story](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/one-story.md) in Testimonials and social proof: One customer: the result, their quote, and what it looked like before and after.
 
 ## Tested by agents, not by people
 

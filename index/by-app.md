@@ -45,7 +45,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Analytics: reports, charts, metrics
 
-- Screens: dashboards, docs-pages, ai-assistant-pages, analytics-report-pages, report-library-pages, template-gallery-pages, lesson-pages
+- Screens: dashboards, docs-pages, ai-assistant-pages, analytics-report-pages, report-library-pages, analytics-screen, template-gallery-pages, lesson-pages
 - Parts: data-tables, table-filters, trend-charts, bar-share-charts, pipelines, report-builders, financial-reports, tree-tables
 
 ## Content: articles, pages, media

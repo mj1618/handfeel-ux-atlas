@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filterable analytics overview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- Page frame and the parts every analytics page here shares ---- */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+.ui-page { max-width: 1240px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; } .head > div { min-width: 0; }
+.head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; } .filters .ui-chip { max-width: 100%; }
+.pick { display: grid; gap: 14px; width: 280px; } .link { display: grid; gap: 10px; width: 320px; max-width: 100%; } .link p { margin: 0; } .link .row { display: flex; gap: 8px; } .link .ui-input { flex: 1; min-width: 0; }
+.chg { color: var(--text-muted); font-variant-numeric: tabular-nums; } .chg.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+.plot { position: relative; min-width: 0; } .plot > svg { display: block; width: 100%; overflow: visible; }
+.plot .was { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 3 4; } .plot .is-ahead { stroke-dasharray: 2 5; } .plot .mark { stroke: var(--text-muted); stroke-width: 1; shape-rendering: crispEdges; }
+.plot .cursor { stroke: var(--line-field); stroke-width: 1; shape-rendering: crispEdges; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); } .key li { display: inline-flex; align-items: center; gap: 6px; } .key li::before { content: ""; width: 16px; border-top: 2px solid var(--_s, var(--c1)); } .key .was::before { border-top: 2px dashed var(--text-muted); }
+.sub { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .hint { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.ui-topbar .ui-truncate { padding-left: 4px; }
+@media (max-width: 640px) { .controls { width: 100%; } .controls > .ui-select { flex: 1 1 118px; } .share { width: 40px; padding: 0; } .share > span { display: none; } .head h1 { font-size: 22px; line-height: 28px; } .pick, .link { width: 100%; } }
+
+/* ---- This page ---- */
+.board { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.fig { position: relative; display: grid; gap: 2px; padding: 14px 20px 14px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; align-content: start; } .fig + .fig { border-left: 1px solid var(--line); } .fig:hover { background: var(--wash-1); } .fig:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: var(--r-lg); }
+.fig > span:first-child { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .fig b { font-size: 26px; line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .fig small { font-size: var(--fs-13); line-height: 18px; }
+.fig[aria-selected="true"] > span:first-child { color: var(--text); font-weight: var(--fw-medium); } .fig[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--accent); }
+.graph { padding: 16px 20px 12px; display: grid; gap: 14px; min-width: 0; } .graph .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+.found { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--surface-2); } .found p { margin: 0; line-height: 22px; min-width: 0; flex: 1 1 300px; } .found b { font-weight: var(--fw-strong); }
+.lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+.list h2 { display: flex; margin: 0; padding: 0 8px 8px; border-bottom: 1px solid var(--line); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .list h2 span { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+.line { display: grid; grid-template-columns: 16px minmax(0, 1.25fr) minmax(40px, 1fr) 76px 108px; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .line:hover { background: var(--wash-1); } .line[aria-pressed="true"] { background: var(--wash-accent); font-weight: var(--fw-medium); } .line .tick { display: grid; color: var(--accent); }
+.line .bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .line .bar i { display: block; height: 100%; border-radius: 4px; background: var(--c1); } .line .n { text-align: right; font-variant-numeric: tabular-nums; } .line .chg { text-align: right; white-space: nowrap; font-size: var(--fs-13); font-weight: var(--fw-regular); } .line .chg.is-bad { font-weight: var(--fw-medium); }
+.bones { display: grid; gap: 16px; }
+@media (max-width: 860px) { .lists { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fig { padding: 10px 14px 12px; } .fig b { font-size: 22px; line-height: 28px; } .fig:nth-child(3) { border-left: 0; } .fig:nth-child(n+3) { border-top: 1px solid var(--line); } .graph { padding: 14px 12px 10px; } .found { padding: 12px 14px; } .line { grid-template-columns: 16px minmax(0, 1fr) auto auto; min-height: 44px; gap: 8px; padding-inline: 4px; } .line .bar { display: none; } .line .chg { min-width: 104px; } .list h2 { padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">N</span>Northpeak</a><nav class="ui-navbar__links" aria-label="Analytics"><a class="ui-tab" href="#x" aria-current="page">Overview</a><a class="ui-tab" href="#x">Reports</a><a class="ui-tab" href="#x">Funnels</a><a class="ui-tab" href="#x">Retention</a><a class="ui-tab" href="#x">What changed</a></nav></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Northpeak analytics</span></div>
+<main class="ui-page">
+  <header class="head"><div><h1>Overview</h1><p id="dates"></p></div>
+    <div class="controls"><span class="ui-select ui-select--sm"><select id="period" aria-label="Period"><option value="7">Last 7 days</option><option value="28" selected>Last 28 days</option><option value="84">Last 12 weeks</option></select></span><span class="ui-select ui-select--sm"><select id="versus" aria-label="Compare with"><option value="before">Period before</option><option value="none">No comparison</option></select></span><button class="ui-btn share" type="button" data-ui-popover="share" data-ui-align="end" aria-label="Share"><i data-ui-icon="link"></i><span>Share</span></button></div></header>
+  <div class="ui-alert ui-alert--warn" id="late" hidden><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">Phone figures for 26 and 27 Dec are still on their way</p><p>They usually arrive by noon. Until then the last two days are too low, and the line is dotted.</p></div><button class="ui-btn ui-btn--sm" type="button" id="without">End on 25 Dec</button></div>
+  <div class="filters"><button class="ui-btn" type="button" id="addf" data-ui-popover="pick"><i data-ui-icon="filter"></i>Filter</button><span class="hint" id="everyone">Showing everybody. Press any row below to narrow the page.</span><span class="filters" id="chips"></span></div>
+  <div id="page" style="display:contents">
+    <section class="board" aria-label="Figures">
+      <div class="figs" role="tablist" aria-label="Figure in the chart" id="figs"></div>
+      <div id="view"><div class="graph"><div class="top"><p class="hint" id="how"></p><ul class="key" id="key"></ul></div><div id="chart"></div></div><div class="found" id="found" role="status"></div></div>
+    </section>
+    <section class="lists" id="lists" aria-label="Where it comes from"></section>
+  </div>
+  <div class="ui-empty" id="failed" hidden><i data-ui-icon="offline"></i><h3>The figures did not load</h3><p>Nothing is lost. The last figures we could read were from 27 Dec, 11:40 pm.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="again">Try again</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body"><nav aria-label="Analytics on a phone"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" aria-current="page"><i data-ui-icon="home"></i><span>Overview</span></a></li><li><a class="ui-nav__item" href="#x"><i data-ui-icon="chart"></i><span>Reports</span></a></li><li><a class="ui-nav__item" href="#x"><i data-ui-icon="filter"></i><span>Funnels</span></a></li><li><a class="ui-nav__item" href="#x"><i data-ui-icon="users"></i><span>Retention</span></a></li><li><a class="ui-nav__item" href="#x"><i data-ui-icon="trend-down"></i><span>What changed</span></a></li></ul></nav></div></dialog>
+<div class="ui-popover ui-popover--sheet" id="pick" popover aria-label="Filter"></div>
+<div class="ui-popover ui-popover--sheet" id="share" popover aria-label="Share this view"><div class="link"><label class="ui-label" for="url">Link to this view</label><div class="row"><input class="ui-input" id="url" readonly value="northpeak.example/a/7f3k"><button class="ui-btn ui-btn--lg" type="button" data-ui-copy="#url">Copy</button></div><p class="hint">Opens with the same dates, filters and selection. Only your team can open it.</p></div></div>
+<script>
+/* ---- Invented accounts of an invoicing product. Every figure on the page is counted from this one list. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const DIMS = {
+  size: { name: 'Business size', all: 'Any size', v: ['Just me', '2 to 5 people', '6 to 20 people', 'More than 20'], w: [.46, .27, .17, .10] },
+  device: { name: 'Device', all: 'Any device', v: ['Computer', 'Phone', 'Tablet'], w: [.52, .41, .07] },
+  source: { name: 'Source', all: 'Any source', v: ['Search engines', 'Direct', 'Search ads', 'Accountant referral', 'Social posts'], w: [.34, .22, .17, .16, .11] },
+  country: { name: 'Country', all: 'Any country', v: ['Australia', 'United Kingdom', 'New Zealand', 'Ireland'], w: [.48, .24, .16, .12] } };
+const KEYS = Object.keys(DIMS), LAST = 202, SHIFT = 183, MON = ui.date.MONTHS.map((m) => m.slice(0, 3)); // LAST is yesterday, Sun 27 Dec; SHIFT is Tue 8 Dec
+const EVENTS = [{ day: 162, text: 'Phone app update' }, { day: SHIFT, text: 'Bank details now asked for in set-up', short: 'Bank details in set-up' }];
+const dayDate = (i) => ui.date.addDays(ui.date.today(), i - LAST - 1), dm = (i) => { const d = dayDate(i); return `${d.getDate()} ${MON[d.getMonth()]}`; };
+const span = (a, b) => (a === b ? dm(a) : dayDate(a).getMonth() === dayDate(b).getMonth() ? `${dayDate(a).getDate()} to ${dm(b)}` : `${dm(a)} to ${dm(b)}`);
+const ACC = (() => {
+  let s = 41027; const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const pick = (w) => { let r = rnd() * w.reduce((a, b) => a + b, 0), i = 0; while (i < w.length - 1 && (r -= w[i]) > 0) i++; return i; }, out = [];
+  const week = [1.13, 1.15, 1.1, 1.06, .97, .74, .8], xmas = { 199: .62, 200: .3, 201: .42, 202: .6 };
+  for (let day = 0; day <= LAST; day++) {
+    const n = Math.round(186 * (1 + (day - 120) * .0009) * week[day % 7] * (xmas[day] ?? 1) * (.96 + rnd() * .08));
+    for (let k = 0; k < n; k++) {
+      const size = pick(DIMS.size.w), device = pick(size ? [.57, .36, .07] : [.46, .47, .07]), source = pick(DIMS.source.w), country = pick(DIMS.country.w), hit = day >= SHIFT && !size;
+      const p = [0, device === 1 ? .92 : .945, [.84, .85, .87, .84][size] * [1.02, .98, 1][device] * [1, 1, .95, 1.05, .98][source] * (hit ? (device === 1 ? .54 : .6) : 1), .85 * (source === 2 ? .95 : 1), .835];
+      let r1 = 0; while (r1 < 4 && rnd() < p[r1 + 1]) r1++; let r7 = r1; while (r7 < 4 && rnd() < .2) r7++;
+      const last = rnd(), a = { day, size, device, source, country, r1, r7, last: r1 === 1 ? (hit ? [.12, .13, .92, 1] : day >= SHIFT ? [.3, .56, .72, 1] : [.34, .64, .7, 1]).findIndex((x) => last < x) : last < .55 ? 0 : last < .84 ? 1 : 2, paid: rnd() < (r7 === 4 ? .34 : .04), on: 0 };
+      const keep = [.95, .97, .66, 1.07, .86][source], wk = Math.floor((LAST - day) / 7) + 1;
+      for (let w = 0; w <= Math.min(wk, 23); w++) if (rnd() < (w === 0 ? (r1 === 4 ? 1 : r7 === 4 ? .5 : 0) : (r7 === 4 ? keep * (.52 + .3 * Math.exp(-(w - 1) / 2.6)) : .09 * Math.exp(-(w - 1) / 4)))) a.on |= 1 << w;
+      out.push(a);
+    }
+  }
+  return out;
+})();
+const METRICS = {
+  signups: { name: 'Sign-ups', how: 'New accounts, counted on the day they were made.', short: 'sign-ups' },
+  setup: { name: 'Set-up finished', rate: 2, how: 'Share of new accounts that finish set-up within a day of signing up.', short: 'finished set-up' },
+  sent: { name: 'First invoice sent', rate: 4, how: 'Share of new accounts that send an invoice within a day of signing up.', short: 'sent a first invoice' },
+  paid: { name: 'Paid plans started', how: 'Accounts that started to pay, 30 days after they signed up.', short: 'paid plans' } };
+let missing = false; // true while the phone figures of the last two days have not arrived
+const FEW = 50; // under this many sign-ups a share says nothing
+const fits = (a, f) => { for (const k in f) if (a[k] !== f[k]) return false; return true; };
+/** One figure: { n: hits, d: accounts it is a share of, v } for days a to b. */
+function count(metric, a, b, f = {}, days) {
+  const m = METRICS[metric], per = days && Array.from({ length: b - a + 1 }, () => [0, 0]), late = metric === 'paid' ? 30 : 0; let n = 0, d = 0;
+  for (const x of ACC) { const day = x.day + late; if (day < a || day > b || !fits(x, f) || (late && !x.paid) || (missing && x.device === 1 && x.day > LAST - 2)) continue; d++; const h = !m.rate || x.r1 >= m.rate; if (h) n++; if (per) { per[day - a][1]++; if (h) per[day - a][0]++; } }
+  return { n, d, v: m.rate ? (d ? n / d : 0) : n, few: !!m.rate && d < FEW, per };
+}
+const values = (metric, per) => per.map(([n, d]) => (METRICS[metric].rate ? (d ? n / d : 0) : n));
+const weekly = (per) => { const o = []; for (let i = 0; i < per.length; i += 7) o.push(per.slice(i, i + 7).reduce((s, x) => [s[0] + x[0], s[1] + x[1]], [0, 0])); return o; };
+const whole = (n) => Math.round(n).toLocaleString('en-AU'), pc = (v) => `${Math.round(v * 100)}%`;
+const show = (metric, c) => (METRICS[metric].rate ? (c.few ? `${c.n} of ${c.d}` : pc(c.v)) : whole(c.v));
+/** The change in words. A share changes by points, a count by percent. */
+function change(metric, now, was) {
+  if (!was) return { text: '', bad: false, d: 0 }; if (now.few || was.few) return { text: 'Too few to compare', bad: false, d: 0, few: true };
+  if (!METRICS[metric].rate && was.v < FEW) { const k = now.v - was.v; return { d: 0, bad: false, text: k ? `${whole(Math.abs(k))} ${k > 0 ? 'more' : 'fewer'}` : 'No change' }; }
+  const rate = METRICS[metric].rate, d = rate ? Math.round(now.v * 100) - Math.round(was.v * 100) : was.v ? Math.round((now.v / was.v - 1) * 100) : 0, n = Math.abs(d);
+  return { d, text: !d ? 'No change' : `${n}${rate ? (n === 1 ? ' point' : ' points') : '%'} ${d < 0 ? 'down' : 'up'}`, bad: rate ? d <= -6 : d <= -20 };
+}
+const chg = (c) => `<span class="chg${c.bad ? ' is-bad' : ''}">${c.text}</span>`;
+/** Draws again without losing the place of the keyboard. */
+function paint(el, html) { const was = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (was) $(`[data-k="${CSS.escape(was)}"]`, el)?.focus({ preventScroll: true }); }
+const PERIODS = { 7: 'Last 7 days', 28: 'Last 28 days', 84: 'Last 12 weeks' };
+
+/* ---- Line chart: lines, the period before, marks for what the company did, values under the pointer ---- */
+function plot(el, o) {
+  el.classList.add('plot'); el.plotSpec = o; const f = o.rate ? pc : whole, all = o.lines.flatMap((l) => l.values).filter((v) => v != null);
+  const raw = Math.max(...all, o.rate ? .1 : 4) / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((m) => m * mag >= raw * .999) * mag, top = Math.ceil(Math.max(...all, step) / step - .001) * step;
+  if (!$('svg', el)) { el.innerHTML = '<svg aria-hidden="true"></svg><div class="ui-chart__tip" hidden></div><div class="ui-sr"></div>'; new ResizeObserver(() => { if (el.clientWidth && el.clientWidth !== el.plotW) draw(el); }).observe(el); }
+  $('.ui-sr', el).innerHTML = `<table><caption>${esc(o.title)}</caption><tr><td></td>${o.lines.map((l) => `<th scope="col">${esc(l.name)}</th>`).join('')}</tr>${o.labels.map((t, i) => `<tr><th scope="row">${t}</th>${o.lines.map((l) => `<td>${l.values[i] == null ? '' : f(l.values[i])}</td>`).join('')}</tr>`).join('')}</table>`;
+  Object.assign(o, { f, step, top }); draw(el); return el;
+}
+function draw(el) {
+  const o = el.plotSpec, W = el.plotW = el.clientWidth; if (!W) return; const svg = $('svg', el), tip = $('.ui-chart__tip', el), H = o.height ?? 260, names = o.ends && W > 560, L = o.f(o.top).length * 7.5 + 12, R = names ? 132 : 8, T = o.marks?.length ? 26 : 10, h = H - T - 26, n = o.labels.length, x = (i) => L + (n > 1 ? i / (n - 1) : .5) * (W - L - R), y = (v) => T + h - (v / o.top) * h;
+  el.geo = { x, y, L, R, T, h, W, H, n, at: (px) => Math.max(0, Math.min(n - 1, Math.round((px - L) / (W - L - R) * (n - 1)))) };
+  let s = o.under?.(el.geo) ?? ''; for (let v = 0; v <= o.top + o.step / 2; v += o.step) s += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${o.f(v)}</text>`;
+  const every = [1, 2, 7, 14, 28].find((e) => e * (W - L - R) / (n - 1 || 1) >= 62) ?? 28; o.labels.forEach((t, i) => { const end = i && x(i) > W - 24; if (i % every === 0) s += `<text class="ui-chart__tick" x="${x(i)}" y="${H - 6}" text-anchor="${end ? 'end' : i ? 'middle' : 'start'}">${t}</text>`; });
+  for (const m of o.marks ?? []) { const left = x(m.i) > W * .55; s += `<line class="mark" x1="${x(m.i)}" x2="${x(m.i)}" y1="14" y2="${T + h}"/><text class="ui-chart__label" x="${x(m.i) + (left ? -7 : 7)}" y="16" text-anchor="${left ? 'end' : 'start'}">${esc(m.text)}</text>`; }
+  const ends = [];
+  for (const l of o.lines) { const p = l.values.map((v, i) => (v == null ? null : `${x(i).toFixed(1)} ${y(v).toFixed(1)}`)), cut = l.solid ?? n; const path = (a) => { const q = a.filter(Boolean); return q.length ? `M${q.join('L')}` : ''; };
+    s += `<path class="ui-chart__line ${l.cls}" d="${path(p.slice(0, cut))}"/>`; if (cut < n) s += `<path class="ui-chart__line is-ahead ${l.cls}" d="${path(p.slice(cut - 1))}"/>`; const e = l.values.findLastIndex((v) => v != null); if (names && e >= 0) ends.push({ l, y: y(l.values[e]), x: x(e) }); }
+  ends.sort((a, b) => a.y - b.y).forEach((e, i) => { e.t = i ? Math.max(e.y, ends[i - 1].t + 17) : e.y; }); const over = ends.length ? ends.at(-1).t - (T + h) : 0; ends.forEach((e) => { s += `<text class="ui-chart__label" x="${W - R + 10}" y="${e.t + 4 - Math.max(0, over)}">${esc(e.l.name)}</text>`; });
+  s += `<line class="cursor" y1="${T}" y2="${T + h}" hidden/>`; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = s; o.drawn?.(el.geo);
+  const cur = $('.cursor', svg); svg.onpointerleave = () => { tip.hidden = true; cur.setAttribute('hidden', ''); };
+  svg.onpointermove = (e) => { const px = e.clientX - svg.getBoundingClientRect().left; if (px < L - 6 || px > W - R + 6) return svg.onpointerleave(); const i = el.geo.at(px); cur.removeAttribute('hidden'); cur.setAttribute('x1', x(i)); cur.setAttribute('x2', x(i));
+    tip.hidden = false; tip.innerHTML = `<b>${o.tips?.[i] ?? o.labels[i]}</b>${o.lines.filter((l) => l.values[i] != null).map((l) => `<div class="${l.cls === 'was' ? 'ui-s0' : l.cls}">${esc(l.name)}<b>${o.f(l.values[i])}</b></div>`).join('')}`; tip.style.top = '34px'; tip.style.left = `${x(i) > W / 2 ? x(i) - tip.offsetWidth - 12 : x(i) + 12}px`; };
+}
+const marksIn = (a, b, wk) => EVENTS.filter((e) => e.day >= a && e.day <= b).map((e) => ({ i: wk ? (e.day - a) / 7 : e.day - a, text: innerWidth < 640 ? `${e.short ?? e.text}, ${dm(e.day)}` : `${e.text}, ${dm(e.day)}` }));
+
+/* ---- Filters: four selects in a popover, and what is on as chips. Used by every page that filters. ---- */
+const F = {}; let onFilter = () => {};
+function setFilter(k, v, quiet) { if (v == null || v === '') delete F[k]; else F[k] = +v; const s = $(`#f-${k}`); if (s) s.value = F[k] ?? ''; if (!quiet) { chips(); onFilter(); } }
+const who = (f = F) => KEYS.filter((k) => k in f).map((k) => DIMS[k].v[f[k]]).join(', ') || 'Everybody';
+function chips() {
+  const host = $('#chips'); if (!host) return; const on = KEYS.filter((k) => k in F);
+  host.innerHTML = on.map((k) => `<span class="ui-chip"><button type="button" data-ui-popover="pick">${DIMS[k].name} <b>${DIMS[k].v[F[k]]}</b></button><button type="button" data-off="${k}" aria-label="Remove ${DIMS[k].name}: ${DIMS[k].v[F[k]]}">${ui.icon('x', 'sm')}</button></span>`).join('') + (on.length > 1 ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-off="all">Clear all</button>' : '');
+}
+addEventListener('DOMContentLoaded', () => {
+  if ($('#pick')) { $('#pick').innerHTML = `<div class="pick">${KEYS.map((k) => `<div class="ui-field"><label class="ui-label" for="f-${k}">${DIMS[k].name}</label><span class="ui-select"><select id="f-${k}"><option value="">${DIMS[k].all}</option>${DIMS[k].v.map((v, i) => `<option value="${i}">${v}</option>`).join('')}</select></span></div>`).join('')}</div>`;
+    KEYS.forEach((k) => { $(`#f-${k}`).value = F[k] ?? ''; $(`#f-${k}`).onchange = (e) => setFilter(k, e.target.value); }); chips(); }
+  document.addEventListener('click', (e) => {
+    const off = e.target.closest('[data-off]'); if (off) { if (off.dataset.off === 'all') KEYS.forEach((k) => setFilter(k, null, true)); else setFilter(off.dataset.off, null, true); chips(); onFilter(); $('#addf')?.focus(); }
+    if (e.target.closest('a[href="#x"]')) e.preventDefault();
+  });
+});
+
+let metric = 'sent', stop = LAST;
+const M = ['signups', 'setup', 'sent', 'paid'];
+$('#figs').innerHTML = M.map((m) => `<button class="fig" type="button" role="tab" aria-controls="view" aria-selected="${m === metric}" data-value="${m}"><span>${METRICS[m].name}</span><b></b><small></small></button>`).join('');
+const dates = () => { const n = +$('#period').value, b = stop, a = b - n + 1; return { n, a, b, c: a - n, d: a - 1, vs: $('#versus').value === 'before' }; };
+/** The one group that moved much more than everybody else, or nothing. */
+function mover(p) {
+  if (!p.vs) return null; const rate = METRICS[metric].rate, tot = count(metric, p.a, p.b, F), was = count(metric, p.c, p.d, F); let best = null; if (tot.few || was.few) return null;
+  for (const k of KEYS) if (!(k in F)) DIMS[k].v.forEach((name, i) => {
+    const f = { ...F, [k]: i }, x = count(metric, p.a, p.b, f), y = count(metric, p.c, p.d, f); if (x.few || y.few || (!rate && y.n < 150)) return;
+    const rn = { n: tot.n - x.n, d: tot.d - x.d }, ry = { n: was.n - y.n, d: was.d - y.d }, c = change(metric, x, y), r = rate ? { now: rn.n / rn.d, was: ry.n / ry.d } : { now: rn.n, was: ry.n }, rest = rate ? Math.round(r.now * 100) - Math.round(r.was * 100) : Math.round((r.now / r.was - 1) * 100);
+    const gap = Math.abs(c.d - rest) * Math.sqrt(x.d / tot.d); if (Math.abs(c.d) >= (rate ? 5 : 12) && Math.abs(rest) <= Math.abs(c.d) * .4 && (!best || gap > best.gap)) best = { k, i, name, x, y, r, gap, c };
+  });
+  return best;
+}
+function render() {
+  const p = dates(), few = count('sent', p.a, p.b, F).few; $('#everyone').hidden = KEYS.some((k) => k in F);
+  $('#dates').textContent = `${span(p.a, p.b)}${p.vs ? `, compared with ${span(p.c, p.d)}` : ''}`;
+  $$('.fig').forEach((b) => { const m = b.dataset.value, x = count(m, p.a, p.b, F), y = p.vs && count(m, p.c, p.d, F), c = change(m, x, y); $('b', b).textContent = show(m, x); $('small', b).innerHTML = y ? `${chg(c)}${c.few ? '' : `<span class="ui-muted">, was ${show(m, y)}</span>`}` : ''; });
+  const top = change(metric, count(metric, p.a, p.b, F), p.vs && count(metric, p.c, p.d, F)), only = (c) => ({ ...c, bad: c.bad && c.d <= top.d * 1.4 }), M1 = METRICS[metric], wk = p.n === 84, prep = (c) => values(metric, wk ? weekly(c.per) : c.per), now = count(metric, p.a, p.b, F, true), was = p.vs && count(metric, p.c, p.d, F, true), N = wk ? 12 : p.n, lab = (s) => Array.from({ length: N }, (_, i) => dm(s + i * (wk ? 7 : 1)));
+  $('#how').textContent = M1.how; $('#key').innerHTML = `<li class="ui-s1">${span(p.a, p.b)}</li>${p.vs ? `<li class="was">${span(p.c, p.d)}</li>` : ''}`;
+  const plain = M1.rate && few, hits = (c) => (wk ? weekly(c.per) : c.per).map((x) => x[0]), get = plain ? hits : prep, V = get(now); if (plain) $('#how').textContent = `Accounts that ${M1.short}, as a plain count.`;
+  const pts = lab(p.a), tips = wk ? pts.map((t) => `Week from ${t}`) : pts;
+  plot($('#chart'), { title: `${M1.name} by ${wk ? 'week' : 'day'}`, rate: M1.rate && !plain, labels: pts, tips, height: innerWidth < 640 ? 220 : 250, marks: marksIn(p.a, p.b, wk), lines: [...(was ? [{ name: 'Before', cls: 'was', values: get(was) }] : []), { name: 'Now', cls: 'ui-s1', values: V, solid: missing && stop === LAST ? N - 2 : N }] });
+  const b = mover(p), f = $('#found'), rate = M1.rate, sh = (v) => (rate ? pc(v) : whole(v));
+  paint(f, few && rate ? `<p><b>Only ${now.d} sign-ups fit these filters.</b> Under ${FEW} a percentage says little, so you see plain counts.</p><button class="ui-btn ui-btn--sm" type="button" data-k="wider" data-off="${KEYS.filter((k) => k in F).at(-1)}">Take off “${DIMS[KEYS.filter((k) => k in F).at(-1)].v[F[KEYS.filter((k) => k in F).at(-1)]]}”</button>`
+    : b ? `<p><b>${b.name}</b> moved most: ${sh(b.y.v)} to ${sh(b.x.v)}. Everybody else: ${sh(b.r.was)} to ${sh(b.r.now)}.</p><button class="ui-btn ui-btn--sm" type="button" data-k="only" data-set="${b.k}:${b.i}">Show only ${b.name}</button>` : p.vs ? `<p>${KEYS.some((k) => k in F) ? `Within “${who()}” no` : 'No'} single group stands out in this period.</p>` : '<p>Choose a comparison to see which group moved most.</p>');
+  paint($('#lists'), KEYS.map((k) => {
+    const g = { ...F }; delete g[k]; const rows = DIMS[k].v.map((name, i) => ({ name, i, x: count(metric, p.a, p.b, { ...g, [k]: i }), y: p.vs && count(metric, p.c, p.d, { ...g, [k]: i }) })), max = rate ? 1 : Math.max(...rows.map((r) => r.x.v), 1); if (k !== 'size') rows.sort((a, c) => c.x.d - a.x.d);
+    return `<section class="list"><h2>${DIMS[k].name}<span>${M1.name}</span></h2>${rows.map((r) => `<button class="line" type="button" data-k="${k}${r.i}" data-set="${k}:${r.i}" aria-pressed="${F[k] === r.i}"><span class="tick">${F[k] === r.i ? ui.icon('check', 'sm') : ''}</span><span class="ui-truncate">${r.name}</span><span class="bar"><i style="width:${r.x.few ? 0 : r.x.v / max * 100}%"></i></span><span class="n">${show(metric, r.x)}</span>${chg(change(metric, r.x, r.y).few ? { text: 'Too few' } : only(change(metric, r.x, r.y)))}</button>`).join('')}</section>`;
+  }).join(''));
+}
+onFilter = render; $('#period').onchange = $('#versus').onchange = render;
+$('#figs').addEventListener('ui:change', (e) => { metric = e.detail.value; render(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-set]'); if (!b) return; const [k, i] = b.dataset.set.split(':'); const on = F[k] === +i; setFilter(k, on ? null : i); ui.say(on ? 'Filter off' : `Showing ${who()}`); if (b.dataset.k === 'only') $('#chips button')?.focus(); });
+$('#without').onclick = () => { stop = 200; $('#late').hidden = true; render(); ui.toast('The period now ends on 25 Dec', { action: 'Undo', onAction() { stop = LAST; $('#late').hidden = false; render(); } }); };
+const fail = (on) => { $('#page').style.display = on ? 'none' : 'contents'; $('#failed').hidden = !on; $('.filters').hidden = on; };
+$('#again').onclick = (e) => { e.target.setAttribute('aria-busy', 'true'); setTimeout(() => { e.target.removeAttribute('aria-busy'); fail(false); render(); $('#figs [aria-selected="true"]').focus(); }, 700); };
+if (ui.state === 'filtered') F.size = 0; if (ui.state === 'too-few') Object.assign(F, { device: 2, country: 3, size: 0 });
+if (ui.state === 'late-data') { missing = true; metric = 'signups'; $('#late').hidden = false; $$('.fig').forEach((b) => b.setAttribute('aria-selected', b.dataset.value === metric)); }
+render(); if (ui.state === 'not-loaded') fail(true);
+</script>
+</body>
+</html>

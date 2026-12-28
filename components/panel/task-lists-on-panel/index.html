@@ -96,7 +96,7 @@
 
   app.addEventListener('click', (e) => {
     const b = e.target.closest('button'), d = b?.dataset, s = S[on]; if (!b || (d.i ? 0 : b === $('start') ? startCalm : calm) > performance.now()) return;
-    if (d.i) { go(+d.i, true); if (!S[on].st) follow = true; } else if ('yes' in d) { s.st = 'ok'; s.val = clock(); s.why = ''; note = ''; tell(`${s.t}: confirmed`); follow = true; advance(); } else if ('un' in d) { s.st = ''; s.val = ''; tell('Tick taken back'); }
+    if (d.i) { go(+d.i, true); if (S[on].st !== 'ok') follow = true; } else if ('yes' in d) { s.st = 'ok'; s.val = clock(); s.why = ''; note = ''; tell(`${s.t}: confirmed`); follow = true; advance(); } else if ('un' in d) { s.st = ''; s.val = ''; tell('Tick taken back'); }
     else if ('no' in d) { ask = true; draw(); return app.querySelector('[data-why]').focus({ preventScroll: true }); } else if (d.why !== undefined) { ask = false; if (d.why) { s.st = 'open'; s.why = `Left open at ${clock()}: ${d.why}`; tell(`${s.t}: left open`); advance(); } }
     else if (b === $('start')) { if (running) { running = false; dwell = 0; note = `Production stopped at ${clock()}.`; tell('Production stopped'); } else if (left().length) { const x = S.findIndex((q) => q.st === 'lost'), y = x >= 0 ? x : S.findIndex((q) => q.st !== 'ok'); go(y, true); follow = true; tell(`Not yet. Do this first: ${S[y].st === 'lost' ? S[y].lost : S[y].t}`); note = `Not yet. Do this first: ${S[y].lost && S[y].st === 'lost' ? S[y].lost : S[y].t}`; } else { running = true; follow = true; note = ''; tell('Production started'); } }
     draw();
@@ -121,7 +121,7 @@
     if (ask) { const k = [...app.querySelectorAll('[data-why]')], i = k.indexOf(document.activeElement); return k[Math.max(0, Math.min(k.length - 1, i + d))].focus({ preventScroll: true }); }
     const last = S.length - 1, sum = summary(), edge = atStart() || sum;
     if (d > 0 && (edge || on === last)) { if (!left().length || running) { follow = true; draw(); } return $('start').focus({ preventScroll: true }); }
-    go(edge ? (sum ? last : on) : on + d, true); if (!S[on].st) follow = true; draw(); row(); tell(`${on + 1}, ${S[on].t}, ${STATE[S[on].st] || 'to do'}`);
+    go(edge ? (sum ? last : on) : on + d, true); if (S[on].st !== 'ok') follow = true; draw(); row(); tell(`${on + 1}, ${S[on].t}, ${STATE[S[on].st] || 'to do'}`);
   };
   /* A press on a step confirms it. Where there is nothing to confirm, it says so and changes nothing. */
   function press() {

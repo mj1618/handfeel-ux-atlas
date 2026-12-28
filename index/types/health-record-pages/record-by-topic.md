@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Showing a record to a new doctor, checking before a treatment, and as the start page of a health record.
 - Avoid when: The visit is about one new result, or about what led to what.
 - Gains: The dangerous facts are read first; Everything that counts today is on one page, also on paper; Easy to keep right: one block at a time can be confirmed
-- Costs: Order in time is lost: the dose change is in one block and its effect in another; A new result is one block among eight, and its button is in a panel; Long on a phone
+- Costs: Order in time is lost: the dose change is in one block and its effect in another; A new result is one block among eight, and its button is in a panel; Long on a phone: needs buttons that jump to a topic
 - Seen in: NHS App, Apple Health, My HealtheVet on VA.gov
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/record-by-topic.html (add `?state=to-confirm`, `?state=child`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/record-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/record-by-topic-phone.jpg)
@@ -19,10 +19,10 @@ Rebuild it with the product's own components.
 1. Title “Your health summary”, name, date of birth, age, and when it was last checked with whom. Button: Print for another doctor
 2. Allergies in a red outlined box over the full width: what, what happens, what to avoid, since when, confirmed when, and “Not right?”
 3. Blocks in two columns, 48 px apart, each under a firm line: test results, medicines, conditions, blood pressure, vaccinations, what comes next
-4. Test results start with the one thing to do, then the four that matter most. “All 9” opens the rest
+4. Test results start with the one thing to do, then the four that matter most. “Show all 9” opens the rest in a panel
 5. Medicines: name and dose, how to take it, why and since when. “New” on what was added in the last 30 days
 6. Folded at the end of a block: no longer taken, in the past. Each past illness has its date and who treated it
-7. Visits and letters over the full width, newest four, with “All 21”
+7. Visits and letters over the full width, newest four, with “Show all 21”
 
 ## Flow
 
@@ -30,13 +30,14 @@ Rebuild it with the product's own components.
 2. Press a result to see what it means in a panel at the right.
 3. Open “No longer taken” or “In the past” when an old medicine or illness matters.
 4. Before a visit: answer Yes or No for each medicine and send the list.
-5. Press Print to get one page without buttons.
+5. Press Print to get a summary without buttons, with all results and the folded lists open.
 
 ## Behaviour
 
 - Block order is fixed by danger, not by date: allergies, results, medicines, conditions, readings, vaccinations, next, history
 - A block shows what counts now. The past is folded, never deleted
 - Lists that a patient can confirm carry the date of the last confirmation
+- On paper nothing can be opened, so all results, past illnesses and old medicines are printed, and no block is cut by a page end where it fits
 - Medicine check: every line needs an answer before it can be sent. After “No” the page asks the patient not to stop a tablet alone
 - Blocks with nothing to say, such as blood pressure for a child, are left out. Allergies are never left out
 - Ask, book and report open in a dialog and return to the same place. Each sends a message with Undo
@@ -59,7 +60,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One column in the same order. The red box stays first. “Not right?” moves under its text. Print moves under the title.
+One column in the same order. The red box stays first, with “Not right?” under its text and Print under the title. Below it one row of topic buttons scrolls sideways; each jumps to its block.
 
 ## Accessibility
 
@@ -91,9 +92,8 @@ One column in the same order. The red box stays first. “Not right?” moves un
 
 ## Tested by agents, not by people
 
-- Feel: Like a good summary sheet. Everything is there, and the danger is first.
-- Reached 10 of 10 goals, 1 presses on average, ease 5.6 of 7
-- Easy: The allergy and what to avoid are read without a press; Whether the higher dose worked stands in one sentence with its line; Past illnesses are folded where one looks for them
-- Hard: The booking button is inside a panel or far down the page; On a phone it is a long page without a way to jump
-- Still open: On a phone there is no list of topics to jump to
+- Feel: A tidy sheet to hand to any doctor: the danger first, then everything else in its place.
+- Reached 10 of 12 goals, 0.9 presses on average, ease 5.6 of 7
+- Easy: Allergy, reaction and what to avoid are read without a press; The broken wrist is where one looks, with day and hospital; Medicines with dose and reason are all in view
+- Hard: Booking takes one press more, because the box opens the meaning first; The page is long, so whatever is not on top must be looked for
 - Verdict: ship

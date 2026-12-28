@@ -11,7 +11,7 @@ Rebuild it with the product's own components.
 - Gains: Room for long names and a detail for each pick; Everything chosen is on the page, ready to check; One box both adds and finds what is already there
 - Costs: Takes the most height; One at a time: a team of seven is seven searches; The results close and the text empties after each pick
 - Seen in: Shopify draft orders
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/rows-under-the-search.html (add `?state=many`, `?state=search`, `?state=removed`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/rows-under-the-search.html (add `?state=none`, `?state=many`, `?state=search`, `?state=removed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/rows-under-the-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/rows-under-the-search-phone.jpg)
 
 ## Anatomy

@@ -11,7 +11,7 @@ Rebuild it with the product's own components.
 - Gains: Same height for 1 or 40 picks; Select all, also for just what a search found; Works for people who do not know the names
 - Costs: The names are hidden until it is opened: two presses to check them; A list of names from an email goes in one by one, and Enter on somebody already in takes them out; Useless for something that is not in the list
 - Seen in: IBM Carbon multiselect, GitHub Primer select panel
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html (add `?state=search`, `?state=selected`, `?state=no-match`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html (add `?state=open`, `?state=search`, `?state=selected`, `?state=no-match`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count-phone.jpg)
 
 ## Anatomy

@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Teams of any size where each person has one role for the whole product.
-- Avoid when: Access differs per project or location, or roles come from a company directory.
+- Avoid when: Access differs per project or location, or roles come from a company directory. Take share-dialogs/people-and-roles when you give access to one document or project; this one when the role counts for the whole product.
 - Gains: One look answers who is in, as what, and who never came; A role changes in two presses once the person is found, with undo; Works for 3 people and for 600
 - Costs: One role per person, so exceptions have no place; A quick change can be a wrong change: undo and a question for owners are needed; Removing somebody ends the access, but their work stays in their name; A long pasted list is corrected one mistake at a time in a single line
 - Seen in: Vercel, Cloudflare, Notion

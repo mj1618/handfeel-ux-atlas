@@ -41,6 +41,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - app-home-pages (home after sign-in; start page): sidebars, launchers, setup-checklists, stacked-lists, loading
 - analytics-report-pages (metrics page; reports page): date-ranges, stat-tiles, trend-charts, bar-share-charts, table-filters, data-tables, attention-insights, report-builders
 - report-library-pages (reports page; reporting page): report-builders, financial-reports, search-boxes, data-tables, permissions, share-dialogs
+- analytics-screen (report explorer; conversion funnel): analytics-report-pages, dashboards, trend-charts, bar-share-charts, stat-tiles, date-ranges, table-filters, report-builders
 
 ## Marketing pages
 

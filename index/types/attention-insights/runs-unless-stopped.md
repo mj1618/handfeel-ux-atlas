@@ -4,14 +4,14 @@
 Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Suggestion lists make people press yes for things they always approve, and full automation hides them. Here the answer is yes by default, each item can be stopped until a fixed time, and the plan only runs on days when somebody has opened it. The closest is the queue of automatically applied recommendations in Google Ads, which is set per kind and runs whether or not anybody looked. It fails if people open the list out of habit without reading, so large or first-time actions always ask.
 
 - Best for: Small, repeated and harmless actions that people approve nearly every time: reminders, confirmations, follow-ups
 - Avoid when: Money moves, something cannot be taken back, or people do not know the product yet.
 - Gains: No press needed for the normal case; One fixed time a day to look, not many small notices; The exceptions get the attention
-- Costs: Something wrong goes out if people look without reading; Nothing goes out on days when nobody looks; Needs trust, so it comes after weeks of asking first
+- Costs: Something wrong goes out if people look without reading; Nothing goes out on days when nobody looks; Needs trust, so it comes after weeks of asking first; Shows what will go out, not what matters most
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/runs-unless-stopped.html (add `?state=stopped`, `?state=missed`, `?state=done`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/runs-unless-stopped.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/runs-unless-stopped-phone.jpg)
 
@@ -21,13 +21,14 @@ A new idea of this library, not seen in a product yet. Suggestion lists make peo
 2. At the right: Stop all of today
 3. Needs your yes: actions over a limit, with Add to today and Not today
 4. Today at 5:00 pm: one row per action with its icon, what it does and to whom, why, Read the message, and Stop
-5. Last line: the plan only runs on days when somebody opened this list, and who did today
+5. A line: the plan only runs on days when somebody opened this list, and who did today
+6. Last: “What came of Wednesday’s plan”, closed at first: sent, paid, no answer, or stopped
 
 ## Flow
 
 1. Open the list once a day. Opening it is what lets the plan run
 2. Read down the titles. Open a message if in doubt
-3. Press Stop on what should not go out. The row is struck through, stays, and has Put back
+3. Press Stop on what should not go out. The row is struck through, stays, and has Put back and “Do not plan it again”
 4. Answer what needs a yes, or leave it: without an answer it does not run
 5. At 5:00 pm the plan runs. The list then shows what was sent, stopped and failed
 
@@ -35,7 +36,7 @@ A new idea of this library, not seen in a product yet. Suggestion lists make peo
 
 - Ready at 8:00 am, runs at 5:00 pm. The time is one setting for the whole team
 - Before running, each action is checked again. A paid invoice drops out and says so
-- Stop is for today. The action is planned again the next day unless it only made sense today, and after three stops in a row it asks if it should end
+- Stop is for today. The action is planned again the next day unless it only made sense today, or somebody pressed “Do not plan it again”
 - Over $1,000, a kind of action that is new, or more than 50 people at once: always needs a yes
 - Nobody opened the list: nothing runs, everything moves to the next day, and a note says so. A reminder comes at 3:00 pm
 - Who opened it and who stopped what is kept
@@ -87,3 +88,12 @@ The same list, with Stop at the right of each row. Stop all of today takes the f
 - [Autonomy level per task](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - Alternative to [Automation history on a record](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/record-activity.md) in Automation overviews and runs: On the order itself: what automations will send, what they sent, and why some did not run.
+
+## Tested by agents, not by people
+
+- Feel: The only one where doing nothing is the right answer. The heading says plainly what will happen.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.9 of 7
+- Easy: Routine work is done without a press; Larger amounts stand apart and wait for a yes; A double press on Stop does not undo itself
+- Hard: The list says what will go out, not what matters most; Safe only if somebody really reads it, which this test cannot show
+- Still open: The idea held up for routine work: no presses against one or two elsewhere. Whether people keep reading the list after some weeks is not known
+- Verdict: ship-with-caveats

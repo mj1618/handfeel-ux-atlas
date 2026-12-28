@@ -4,7 +4,7 @@
 Fill a test basket and see which discounts count, and why the others do not.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops with several offers at once, and support teams that explain them.
 - Avoid when: You run one simple code at a time.
@@ -86,3 +86,11 @@ Basket first, result below. A bar at the bottom always shows the total and "1 of
 - [Discount form with summary](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-form.md): Fill in the rule on the left; one sentence on the right says what shoppers get.
 - [Rule test on past records](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
 - [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
+
+## Tested by agents, not by people
+
+- Feel: Answers support questions in plain words, one basket at a time.
+- Reached 4 of 14 goals, 0.9 presses on average, ease 2.4 of 7
+- Easy: "Only for a first order. This shopper has ordered before" is the full answer to a complaint; A code that has not started is tried on its first day with one press; "Try them together" shows the total if both counted
+- Hard: Finds a loss only on what you put in the basket; It can show a problem but not stop it; By keyboard, each typed code has a stop of its own before the box
+- Verdict: ship

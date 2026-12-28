@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Team chat, order chat and customer chat: short messages, many a day
-- Avoid when: Messages are letters with paragraphs, a subject or several recipients: Enter would send half of them
+- Avoid when: Messages are letters with paragraphs, a subject or several recipients: Enter would send half of them. Take prompt-boxes/standard-prompt-box when the message goes to an AI and Send must turn into Stop; this one when it goes to people
 - Gains: The fastest: type, Enter, done; Takes one line of the screen until there is more to say; Nothing gets lost: offline, too long, not sent or left unfinished, the text stays
 - Costs: Enter sends. People who come from email send half a message once; One line looks like “be brief”, so long answers get squeezed; No subject, no copy to others, hardly any formatting
 - Seen in: Slack (Enter sends, files, drafts kept by themselves), Front (chat composer with its own Enter setting)

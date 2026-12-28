@@ -140,7 +140,8 @@
     "circle": '<circle cx="10" cy="10" r="7"/>',
     "bell-off": '<path d="M5 13.75V9c0-.9.25-1.75.65-2.5M7.6 4.6A5 5 0 0 1 15 9v2.9M13.1 14.75H3.75L5 13.75M8.25 17.25h3.5M3.5 3.5l13 13"/>',
     "tablet": '<rect x="4" y="2.5" width="12" height="15" rx="1.75"/><path d="M9 14.75h2"/>',
-    "monitor": '<rect x="2.75" y="3.5" width="14.5" height="10" rx="1.5"/><path d="M10 13.5v3M6.75 16.75h6.5"/>'
+    "monitor": '<rect x="2.75" y="3.5" width="14.5" height="10" rx="1.5"/><path d="M10 13.5v3M6.75 16.75h6.5"/>',
+    "apps": '<g fill="currentColor" stroke="none"><circle cx="4.5" cy="4.5" r="1.45"/><circle cx="10" cy="4.5" r="1.45"/><circle cx="15.5" cy="4.5" r="1.45"/><circle cx="4.5" cy="10" r="1.45"/><circle cx="10" cy="10" r="1.45"/><circle cx="15.5" cy="10" r="1.45"/><circle cx="4.5" cy="15.5" r="1.45"/><circle cx="10" cy="15.5" r="1.45"/><circle cx="15.5" cy="15.5" r="1.45"/></g>'
   };
   const ART = {
     "box": '<ellipse cx="80" cy="106" rx="58" ry="5" fill="var(--a-shade)"/><path d="M44 58h72v42a4 4 0 0 1-4 4H48a4 4 0 0 1-4-4z" fill="var(--a-main)"/><path d="M80 58h36v42a4 4 0 0 1-4 4H80z" fill="color-mix(in oklab, var(--a-main) 84%, var(--a-ink))"/><path d="M44 58l-14 14 36 8 14-22z" fill="var(--a-soft)"/><path d="M116 58l14 14-36 8-14-22z" fill="var(--a-soft)"/><rect x="70" y="84" width="20" height="10" rx="2" fill="var(--a-paper)"/><path d="M80 44V28M62 46l-7-13M98 46l7-13" fill="none" stroke="var(--a-line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="20" r="3" fill="var(--a-sun)"/><circle cx="52" cy="27" r="2.5" fill="var(--a-warm)"/><circle cx="108" cy="27" r="2.5" fill="var(--a-leaf)"/>',
@@ -520,12 +521,18 @@
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.isComposing) return;
     const typing = e.target.matches?.('input:not([type=checkbox], [type=radio], [type=range]), textarea, select, [contenteditable]');
-    for (const el of $$('[data-ui-key]')) {
-      const k = el.dataset.uiKey; if ((typing && !/mod|alt/.test(k)) || !isKey(e, k) || el.disabled || (behindModal(el))) continue;
-      if (!el.getClientRects().length && !el.closest('[popover], dialog, details')) continue; // hidden here, for instance on a phone; an item of a closed menu still counts
+    let spare = null; const list = $$('[data-ui-key]');
+    for (let n = 0; n <= list.length; n++) {
+      const el = list[n] ?? spare; if (!el) return; const k = el.dataset.uiKey; if ((typing && !/mod|alt/.test(k)) || !isKey(e, k) || el.disabled || (behindModal(el))) continue;
+      if (el !== spare && !el.getClientRects().length && !el.closest('[popover], dialog, details')) { spare ??= foldedAway(el) ? el : null; continue; } // hidden here, for instance on a phone; an item of a closed menu still counts
       e.preventDefault(); if (el.matches('input, textarea, select')) { el.focus(); el.select?.(); } else el.click(); return;
     }
   });
+  /** A button that is only gone because the kit puts the whole sidebar or navbar away in a narrow window: its shortcut still works when nothing in view has it. */
+  const foldedAway = (el) => {
+    const bar = el.closest('.ui-sidebar, .ui-navbar'); if (!bar || el.matches('input, textarea, select, [data-ui-menu], [data-ui-popover], [aria-haspopup="menu"]') || getComputedStyle(bar).display !== 'none' || el.closest('[hidden], [inert]')) return false;
+    for (let p = el; p !== bar; p = p.parentElement) if (getComputedStyle(p).display === 'none') return false; return true;
+  };
   const behindModal = (el) => { const m = $$('dialog:modal').at(-1); return !!m && !m.contains(el); };
 
   /* ---- tooltip: data-ui-tip="Text" ---- */
@@ -556,8 +563,15 @@
   });
   document.addEventListener('focusin', (e) => {
     if (!e.target.matches('[data-ui-tip]:focus-visible')) return; const from = e.relatedTarget?.closest?.('[popover], dialog');
-    if (!(from && !from.contains(e.target) && !isOpen(from))) showTip(e.target); // not when something closed and gave the focus back
+    if ((from && !from.contains(e.target) && !isOpen(from)) || e.target === givenBack) return; // something closed and gave the focus back
+    clearTimeout(tipTimer); tipTimer = setTimeout((t) => t === document.activeElement && showTip(t), 0, e.target); // not at once: a popover may be opening or closing right now
   });
+  // Where the focus was when a popover opened is where the browser puts it back, also for one that the page opens itself.
+  const cameFrom = new WeakMap(); let givenBack = null;
+  document.addEventListener('beforetoggle', (e) => {
+    if (e.target === tip || !e.target.matches?.('[popover]')) return; if (e.newState === 'open') return cameFrom.set(e.target, document.activeElement);
+    givenBack = cameFrom.get(e.target) ?? null; setTimeout(() => { givenBack = null; });
+  }, true);
   document.addEventListener('pointerdown', (e) => { const t = e.target.closest?.('[data-ui-tip]'); tipMute = t ? t.getBoundingClientRect() : null; }, true);
   for (const type of ['focusout', 'pointerdown', 'keydown']) document.addEventListener(type, hideTip);
 
@@ -995,8 +1009,20 @@
   /** Shows what belongs to a state: <div data-ui-when="default many">. Without ?state= it is "default". */
   function setState(name) { api.state = name; $$('[data-ui-when]').forEach((el) => { el.hidden = !el.dataset.uiWhen.split(' ').includes(name); }); emit(document, 'ui:state', { state: name }); }
 
+  // The second half of a double press must not land on what the first one opened. A part that has just come up takes no press and no Enter for a moment.
+  const settling = new Map(); let lateClick = false, lateEnter = false;
+  const letSettle = (el, ms = 500) => { if (el) settling.set(el, performance.now() + ms); return el; };
+  const isSettling = (target) => { const now = performance.now(); let hit = false; for (const [el, until] of settling) if (now >= until) settling.delete(el); else if (target instanceof Node && el.contains(target)) hit = true; return hit; };
+  const swallow = (e) => { e.preventDefault(); e.stopImmediatePropagation(); };
+  for (const type of ['pointerdown', 'mousedown', 'click', 'dblclick']) addEventListener(type, (e) => {
+    if (!e.isTrusted) return; const early = isSettling(e.target); if (type === 'pointerdown') lateClick = early; // pressed too early, let go later: still not a press
+    if (early || (lateClick && type !== 'pointerdown' && e.detail)) swallow(e);
+  }, true);
+  addEventListener('keydown', (e) => { if (e.key !== 'Enter' || !e.isTrusted) return; if (isSettling(e.target)) lateEnter = true; else if (!e.repeat) lateEnter = false; if (lateEnter) swallow(e); }, true); // a held Enter counts as one press
+  addEventListener('keyup', (e) => { if (e.key === 'Enter') lateEnter = false; }, true);
+
   const api = window.ui = { icon, art, icons: Object.keys(ICONS), escape, mark, matches, keyText, isKey, open, close, show, hide, place, listbox, chart, toast, emit, say, enhance, setState, state: params.get('state') || 'default',
-    write, date: { today, parse: parseDate, parseSpan, text: dateText, iso, fromIso, addDays, addMonths, MONTHS, DAYS }, money: (n, sign = '$') => `${n < 0 ? '−' : ''}${sign}${Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` };
+    write, settle: letSettle, date: { today, parse: parseDate, parseSpan, text: dateText, iso, fromIso, addDays, addMonths, MONTHS, DAYS }, money: (n, sign = '$') => `${n < 0 ? '−' : ''}${sign}${Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` };
 
   function start() {
     const box = document.createElement('div'); box.hidden = true;

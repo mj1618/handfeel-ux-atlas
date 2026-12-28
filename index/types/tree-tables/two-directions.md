@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Questions about two things at once: which location spends on what, which product sells in which month.
-- Avoid when: People only want one total and its parts, or mostly use a phone.
+- Avoid when: People only want one total and its parts, or mostly use a phone. Take report-builders/pivot-table-builder when people drag fields together to build their own report; this one when you offer a few ready choices for rows and columns.
 - Gains: Shows how two fields relate at a glance; One table answers many questions; Share of row, column or total without a formula
 - Costs: People have to know what a row and a column field is; Wide with many values; Many figures, and none is pointed out
 - Seen in: Google Sheets, Power BI (matrix), Data Studio

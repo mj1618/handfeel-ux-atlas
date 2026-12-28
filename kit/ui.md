@@ -117,7 +117,7 @@ From the kit:
 
 20px, or 16px with `sm`. Colour follows the text. The `<i>` is replaced by an `<svg class="ui-icon">`, hidden from screen readers. In script: `` `${ui.icon('check')}` ``, `ui.icon('check', 'sm')`. A name that does not exist is a console error, and `check` fails.
 
-All 134: `search plus minus check x chevron-down chevron-up chevron-right chevron-left up-down arrow-up arrow-down arrow-right external more menu home inbox box tag user users chart settings bell calendar clock mail lock key eye eye-off filter sort columns download upload file receipt paperclip printer truck card bank edit trash copy link info alert check-circle x-circle help grip store globe refresh logout pause command arrow-left chevrons-right chevrons-left enter undo redo maximize sidebar grid board table list list-number list-check bold italic underline heading quote code image video mic play stop folder folder-plus archive history calendar-check star heart flag bookmark pin map-pin phone mobile laptop chat send at hash smile thumb-up thumb-down sparkle bolt bulb sun moon shield user-plus building briefcase cash percent cart gift barcode trend-up trend-down pie layers plug cloud offline wallet scissors gear circle bell-off tablet monitor`
+All 135: `search plus minus check x chevron-down chevron-up chevron-right chevron-left up-down arrow-up arrow-down arrow-right external more menu home inbox box tag user users chart settings bell calendar clock mail lock key eye eye-off filter sort columns download upload file receipt paperclip printer truck card bank edit trash copy link info alert check-circle x-circle help grip store globe refresh logout pause command arrow-left chevrons-right chevrons-left enter undo redo maximize sidebar grid board table list list-number list-check bold italic underline heading quote code image video mic play stop folder folder-plus archive history calendar-check star heart flag bookmark pin map-pin phone mobile laptop chat send at hash smile thumb-up thumb-down sparkle bolt bulb sun moon shield user-plus building briefcase cash percent cart gift barcode trend-up trend-down pie layers plug cloud offline wallet scissors gear circle bell-off tablet monitor apps`
 
 Pictures (`data-ui-art`, `ui.art('box')`), 160 by 120, for empty states and first runs only, one per view: `box search done files calendar people offline money chat`, and `shelf` for the sign-in panel.
 Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">` with stroke paths, and tell the kit's owner.
@@ -149,14 +149,16 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 
 - Kinds: none, `--primary`, `--soft` (filled grey), `--ghost` (no line), `--danger`, `--danger-quiet` (red words, for delete in a page), `--link`.
 - Sizes: `--sm`, none, `--lg`, `--xl` (phone and sign-in), `--icon` (square), `--block` (full width).
+- A label that comes from data (an email address, a name, a file) can be wider than its column on a phone. Add `ui-btn--wrap` and it goes on to a second line; `--block` does so by itself. Other buttons keep to one line.
 - `aria-busy="true"` swaps the words for a spinner and keeps the width and the name. A busy button takes no second press. With `ui-btn--spin` the spinner stands beside the words.
+- When a press brings up something else in the same place (the next step, a sheet, the row that moves up), call `ui.settle(part)` with the part that has just appeared. For half a second it takes no press and no Enter, so the second half of a double press does not choose there. The rest of the page still answers, and focus and typing are not touched. After a dialog closes: `ui.settle(theList)` for what was behind it.
 - `ui-btn--done` is pale green, for "it worked". `ui-btn--toggle` shows `aria-pressed="true"` in the accent. A busy or done button may also have `aria-disabled="true"` and keeps its colour.
 - Text to press: `ui-btn--link` when it stands alone (44px to a finger), `ui-link` in a sentence, as `<a>` or `<button>`. Beside a field use `ui-btn--lg`: a field is `--h-lg` high.
 - An icon button needs `aria-label` or `data-ui-tip` (which names it too). The tooltip opens above; `data-ui-tip-side="right"` (`left`, `bottom`) for buttons that stand above each other, where it would cover the next one. It goes with the press and stays away until the pointer has left.
 - A ghost button that unfolds something in the page (Show more, Hide) looks pressed while it is open. Add `ui-btn--fold` when its words already say so.
 - `data-ui-press` turns `aria-pressed` on and off. `ui-segment` does it for you, one at a time, and sends `ui:change` from the pressed button, with `detail.value`: its `value`, else its `data-value`, else its words.
 - `data-ui-copy="INV-2046"` or `data-ui-copy="#id"` copies, then says "Copied". `data-ui-toggle="id"` shows and hides an element.
-- `data-ui-key="mod+k"` on a button presses it with that key; on an input it focuses it. Plain letters are ignored while someone types. The tooltip shows the key. The kit does the press, so do not listen for the same key yourself. A button hidden on this screen is not pressed; an item in a closed menu is.
+- `data-ui-key="mod+k"` on a button presses it with that key; on an input it focuses it. Plain letters are ignored while someone types. The tooltip shows the key. The kit does the press, so do not listen for the same key yourself. A button hidden on this screen is not pressed, except one in a `ui-sidebar` or `ui-navbar` that is put away in a narrow window, when nothing in view has the key and it does not open a menu or popover. An item in a closed menu is pressed.
 
 ## Fields
 
@@ -626,6 +628,7 @@ Each entry in `states` after the first opens with `?state=`, and must look diffe
 | `money(1234.5)`, `money(n, '')` | `$1,234.50`, with a real minus sign |
 | `date.today() .parse(text, from) .parseSpan(text, from) .text(d) .iso(d) .fromIso(s) .addDays(d, n) .addMonths(d, n) .MONTHS .DAYS` | days, without the time zone traps |
 | `write(input, text)` | sets a field, on leaving it or at every key, and undo keeps working |
+| `settle(el, ms)` | what has just opened takes no press and no Enter for `ms` (500), see [Buttons](#buttons) |
 | `say(text)` | read out by a screen reader |
 | `emit(el, type, detail)`, `enhance(el)` | your own event; set up markup outside the page body's reach (rarely needed) |
 | `state`, `setState(name)` | demo states |

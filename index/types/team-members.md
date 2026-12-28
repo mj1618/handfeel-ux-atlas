@@ -31,7 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Members table with roles (`list-with-roles`)
 
-Everyone in one table. Change a role in the row, and see open invitations on top. Best for: Teams of any size where each person has one role for the whole product. Avoid when: Access differs per project or location, or roles come from a company directory. In the test: Quick and calm. Nearly every daily job is two or three presses in a row you can see.
+Everyone in one table. Change a role in the row, and see open invitations on top. Best for: Teams of any size where each person has one role for the whole product. Avoid when: Access differs per project or location, or roles come from a company directory. Take share-dialogs/people-and-roles when you give access to one document or project; this one when the role counts for the whole product. In the test: Quick and calm. Nearly every daily job is two or three presses in a row you can see.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/list-with-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/list-with-roles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/list-with-roles.html)
 
 ### 2. Bulk invite from a pasted list (`invite-many`)
@@ -41,7 +41,7 @@ Paste a list of addresses, check who it found, and send all invitations at once.
 
 ### 3. Member page with access by location (`member-page`)
 
-Open one person, set what they may do in each location, then save. Best for: Shops, clinics, agencies and accountants, where a person works in some places or for some clients only. Avoid when: Everybody has the same access everywhere: a role in a table row is enough. In the test: Thorough and clear about one person. It feels slow when the question is about the whole team.
+Open one person, set what they may do in each location, then save. Best for: Shops, clinics, agencies and accountants, where a person works in some places or for some clients only. Avoid when: Everybody has the same access everywhere: a role in a table row is enough. Take permissions/access-levels-by-area when access differs by part of the product, such as orders or reports; this one when it differs by location or client. In the test: Thorough and clear about one person. It feels slow when the question is about the whole team.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/member-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/member-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/member-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/member-page.html)
 
 ### 4. Offboard a member (`someone-is-leaving`)

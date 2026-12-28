@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A product whose effect can be shown, and a customer who looks like most of your visitors
-- Avoid when: Your customers differ so much that one of them only speaks to a few visitors
+- Avoid when: Your customers differ so much that one of them only speaks to a few visitors. Take case-study-pages/results-first-case-study when the story is a page of its own; this one when you only need a section on another page
 - Gains: The most convincing proof for visitors in the same position; The picture shows the change before anybody reads; Works with a single customer; Can say what was hard, which makes the rest believable
 - Costs: Visitors from another trade may skip it; Needs real data from the customer, and their time; One bad month at that customer and the story is out of date
 - Seen in: Slack (one featured story above the others), Notion (large card for one customer), Preline (single quote filling the section)

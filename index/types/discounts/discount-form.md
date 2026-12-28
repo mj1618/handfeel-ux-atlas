@@ -4,12 +4,12 @@
 Fill in the rule on the left; one sentence on the right says what shoppers get.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any shop. Codes and automatic discounts, made one at a time.
 - Avoid when: Every product needs its own sale price, or hundreds of people need their own code.
 - Gains: Covers nearly every offer in one page that people already know; The sentence shows a wrong date or a forgotten limit at once; Losses and clashes come up before it starts, each with a button that fixes it
-- Costs: Long: a simple 10% code still passes five groups of fields; Shows the loss on one item, not on a whole month; People can save without reading the summary
+- Costs: Long: a simple 10% code still passes five groups of fields; Shows the loss on one item, not on a whole month, and cannot say why a code failed; People can save without reading the summary
 - Seen in: Shopify, WooCommerce, Square, Stripe
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/discount-form.html (add `?state=new`, `?state=on-now`, `?state=ended`, `?state=errors`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/discount-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/discount-form-phone.jpg)
@@ -39,12 +39,14 @@ Rebuild it with the product's own components. Not tested yet.
 - The main button says what happens: "Start now" when the start is today or earlier, "Schedule" when it is later, "Save changes" afterwards
 - Codes are stored in capitals. Letters, figures and a hyphen are allowed
 - Moving the start past the end moves the end to a week after the start
-- Checks, in this order: something costs nothing, something sells below cost after GST, two codes add up, another offer runs on the same products, no end date, no limit
+- Checks, in this order: something costs nothing, something sells below cost after GST, two codes add up (with the real total, such as 32%), another offer runs on the same products, no end date, no limit
 - Checks never block. Errors do: no value, more than 100%, nothing chosen, a code that is taken, an end before the start
 - Two offers that cannot be used together: the shopper gets the larger one
 - While it runs, code and start are fixed. Other changes count for new baskets at once
 - Stopping asks what happens to baskets that are open: one more hour, or now
 - An ended discount is read only. "Run it again" makes a draft with a new code and new dates
+- The calendar for the end opens at the month of the start
+- The list of errors gets shorter with each correction, and goes away with the last one
 
 ## States
 
@@ -70,7 +72,7 @@ One column, the summary after the form. A bar at the bottom always shows the off
 
 - Parts of the sentence are links that move the focus to the field
 - The error list takes the focus. When only a date or a time is wrong, that field takes it
-- After a fix the focus goes to the heading of the checks, and the change is read out
+- After a fix the focus goes to the heading of the checks, and what changed is read out, such as "The wool scarf is left out". After Schedule or Stop it goes to the title
 - A loss has words, not only a colour
 
 ## Wording
@@ -96,3 +98,12 @@ One column, the summary after the form. A bar at the bottom always shows the off
 - [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
 - Alternative to [Bulk code generator](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/bulk-codes.md): Make hundreds of codes that work once each, then see who used which.
 - Alternative to [Promotion calendar](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/promotion-calendar.md): All promotions as bars on a time line; days where two add up are marked.
+
+## Tested by agents, not by people
+
+- Feel: Long but ordinary. The sentence and the checks beside it catch what the fields hide.
+- Reached 10 of 14 goals, 1.9 presses on average, ease 4.8 of 7
+- Easy: The loss on the scarf shows without looking for it, and one press leaves the scarf out; Ticking "Other codes" says at once that subscribers can get 32% off; Stopping asks about baskets that are open, in two presses
+- Hard: On a phone the list of categories stays open after a choice and covers the next fields until you press beside it; A press on a covered field takes one more category without a sound; It cannot say why one shopper's code failed
+- Still open: The list of categories stays open after a choice. This is how the kit box works
+- Verdict: ship

@@ -59,7 +59,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The picture takes a little under half of the screen, the panel becomes plain text below it. A bar at the bottom holds Call and Book a time all the way down. The pictures stand in two columns with the first one across both, and open in place with the facts below.
+The picture takes a little under half of the screen, the panel becomes plain text below it. A bar at the bottom holds Call and Book a time all the way down. The pictures stand in two columns with the first one across both, and open as a sheet from the bottom with the facts below the picture.
 
 ## Accessibility
 
@@ -89,9 +89,9 @@ The picture takes a little under half of the screen, the panel becomes plain tex
 
 ## Tested by agents, not by people
 
-- Feel: You see the room and the work first and want to go there. Facts take one or two presses more.
-- Reached 10 of 10 goals, 3.2 presses on average, ease 4.6 of 7
-- Easy: A picture leads to price, person, length and first free time in one press; Book a time never leaves the screen
-- Hard: The price on a picture is for that person’s hair, not yours; Second branch, hours and prices are far down
-- Still open: The pictures are drawings. Whether real photographs of a business carry this page depends on those photographs.
+- Feel: You want to sit in that chair before you have read a word. Plain questions wait behind the menu.
+- Reached 10 of 10 goals, 2.9 presses on average, ease 5.4 of 7
+- Easy: A picture leads to price, person, length and first free time; Book a time stays in view; Arrow keys and Escape work in the large picture
+- Hard: The price on a picture is for that hair, not yours; Hours and addresses are near the end
+- Still open: The pictures are drawings. Whether real photographs carry this page depends on those photographs.; A phone shows five of the six pictures in the wall. The sixth appears only when going through the large ones.
 - Verdict: ship

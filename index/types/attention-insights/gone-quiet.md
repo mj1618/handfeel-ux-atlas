@@ -4,11 +4,11 @@
 Lists regulars who are late against their own habit, with the message ready to send.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Businesses with repeat customers: salons, clinics, wholesalers, schools, services, subscriptions
 - Avoid when: Customers buy once, or too rarely to have a habit.
-- Gains: Shows what no report shows: something that did not happen; Fair to slow and fast customers alike; Reasons people give make the next list shorter
+- Gains: Shows what no report shows: something that did not happen; Fair to slow and fast customers alike; Reasons people give make the next list shorter; Shows later who booked again after a message
 - Costs: Says nothing about new customers; Writing too early feels pushy; Needs clean dates for each customer
 - Seen in: Phorest
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/gone-quiet.html (add `?state=sent`, `?state=excused`, `?state=many`, `?state=empty`)
@@ -16,12 +16,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Heading with the number, and one line: late against their own habit, most to lose first
+1. Heading with the number, and one line: late against their own habit, highest yearly spend first
 2. A small key: a full dot is a booking, an empty ring a usual time without one
 3. Row: name, “Every 5 weeks, now 9 weeks”, the last 44 weeks as dots on a line, and what they bring in a year
 4. The gap since the last booking is drawn in the warning colour, with a ring at each time that was missed
 5. Beside the list: the message to the chosen customer, ready to edit, with Send and There is a reason
 6. Last line: how many customers are too new to be judged
+7. Below that: “What came of earlier messages”, closed at first, with who booked again and when
 
 ## Flow
 
@@ -37,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Habit: the usual gap between the last 6 bookings, from 4 bookings on. The longest gap is left out
 - Late: one and a half times their usual gap or more, and at least a week over it
 - A booking in the future takes them off the list at once, and so does an open complaint: that needs a person
-- Order: yearly value, times how many of their own gaps they are late
+- Order: what they spend in a year, the amount shown in the row, so anybody can see why somebody is on top
 - Away: silent for 8 weeks. Less often: the current gap becomes the habit. Moved or left: never listed again
 - One message per gap. If there is no answer it is not repeated by itself
 - The next customer is offered, not opened, so a second press on Send cannot write to the next one
@@ -46,7 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Default: five customers, the first one chosen
 - Sent: the row says when, and that a booking will show here
-- Excused: the new habit, and when they are expected
+- Excused: the new habit, and until when it waits before it tells you again
 - Many: eight of 24, then a button for the rest
 - Empty: “Everybody books as usual”, with how many were compared
 - Phone without a choice: only the list
@@ -84,7 +85,16 @@ Only the list, with the dots under the name. A press opens the message as a shee
 ## Also consider
 
 - [Next best action cards](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/do-this-next.md): Each card names one thing to do, why, and a button that does it.
-- [Suggestion on the record](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/on-the-record.md): The suggestion sits on the customer’s own page, next to the facts it is based on.
+- [Contextual suggestion on a record](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/on-the-record.md): The suggestion sits on the customer’s own page, next to the facts it is based on.
 - [Deal list by next activity](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
 - [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
+- Alternative to [Cohort retention page](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/cohort-retention-page.md) in Analytics screens: One row per sign-up week shows how many are still active; press a figure to see who.
 - Alternative to [Missing event alert](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/did-not-happen.md) in Alerts and monitoring: Knows when each thing usually arrives, and tells you when one has not come.
+
+## Tested by agents, not by people
+
+- Feel: The dots tell the story at once: a steady row, then a gap. On a wide screen it is one press to write.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6.5 of 7
+- Easy: Fewest presses to act on a wide screen; A reason instead of a plain dismiss teaches the list something; The next customer is offered after sending
+- Hard: On a phone the message covers the list, so each customer costs one more press; It only covers one kind of problem
+- Verdict: ship

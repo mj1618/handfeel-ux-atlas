@@ -51,7 +51,7 @@ Only the failed block shows an error and Try again; the rest still works. Best f
 
 ### 5. No-access page with request (`not-allowed-ask`)
 
-Shows who can let you in, and lets you ask or switch account right there. Best for: Team products where links get passed around. Avoid when: Nobody can say yes, or the page should stay secret: then answer as not found. In the test: Not a dead end: somebody with a name has your request.
+Shows who can let you in, and lets you ask or switch account right there. Best for: Team products where links get passed around. Avoid when: Nobody can say yes, or the page should stay secret: then answer as not found. Take share-dialogs/ask-to-get-in when it is one shared item, and its owner answers in the share dialog; this one when a whole area of the product is closed to somebody. In the test: Not a dead end: somebody with a name has your request.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-allowed-ask.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-allowed-ask-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/not-allowed-ask.html)
 
 ### 6. Maintenance page with return time (`down-for-work`)

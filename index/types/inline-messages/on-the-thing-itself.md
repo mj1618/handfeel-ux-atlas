@@ -85,7 +85,7 @@ The count stays at the top of the screen with the text, the position and one 'Ne
 - [Expandable alert](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/opens-to-the-list.md): One line says how many failed. Open it to see each one with its reason and fix.
 - [Error summary with links](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- Alternative to [Suggestion on the record](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/on-the-record.md) in To-do cards and insights: The suggestion sits on the customer’s own page, next to the facts it is based on.
+- Alternative to [Contextual suggestion on a record](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/on-the-record.md) in To-do cards and insights: The suggestion sits on the customer’s own page, next to the facts it is based on.
 - Alternative to [Fix problems while it runs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/fix-while-it-runs.md) in Progress and long jobs: Failed ones show under the bar at once. Fix one and it goes back into the queue.
 
 ## Tested by agents, not by people

@@ -4,12 +4,12 @@
 Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams growing out of manual work, in products that already have rules or automations
 - Avoid when: The product cannot see who does what, or the steps differ each time.
 - Gains: Starts from a pain people feel: hours; The test on real work answers “can I trust it?”; Each exception found is one press to add
-- Costs: Can feel like being watched. Count the work, not the person; Needs a log of repeated steps; Of no use once the large piles are gone
+- Costs: Can feel like being watched. Count the work, not the person; Needs a log of repeated steps; Of no use once the large piles are gone; Much to read before the button: on a phone it is below the first screen
 - Seen in: Zendesk, Visma Business NXT
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/work-still-by-hand.html (add `?state=remedy`, `?state=agreed`, `?state=nothing`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/work-still-by-hand.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/work-still-by-hand-phone.jpg)
@@ -23,6 +23,7 @@ Rebuild it with the product's own components. Not tested yet.
 5. Test: how many of last week’s cases it would have done the same way, a bar, and the others by name with why
 6. Beside each of these: a button that adds the exception to the rule
 7. How it begins: Ask me each time, or Do it alone
+8. Last: “What the rules you turned on have done”, closed at first: since when, how many, how many you corrected, time saved
 
 ## Flow
 
@@ -40,7 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The test runs on real records of the last full week and sends and changes nothing
 - Turning on is possible with open exceptions, but “Ask me each time” is always the first choice
 - After 20 in a row accepted without a change, offer to do it alone
-- Keep doing it by hand hides the row for good, with Undo
+- Keep doing it by hand leaves the row and its hours in the total, since the work is still done, and says “You keep doing this by hand”. It is not brought up again
 - Hours are shown for the team. Names appear, but no hours per person
 
 ## States
@@ -83,7 +84,16 @@ The bar stands under the name and the button takes the full width. Exceptions ha
 
 - [Rule test on past records](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
 - [Create rule from example](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/from-example.md) in Rule and condition builders: Start from one record and tick which of its facts make the rule.
-- [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/ranked-by-what-it-brings.md): Ideas in order of the money they bring, each ready to accept, with its real result later.
+- [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/ranked-by-what-it-brings.md): Ideas in order of the money they bring, each ready to accept, with its actual result later.
 - [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
 - [Autonomy level per task](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
 - Alternative to [Planned actions you can stop](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/runs-unless-stopped.md): Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones.
+
+## Tested by agents, not by people
+
+- Feel: Two presses to turn on, but a good minute of reading before anybody should. The trial on real work earns it.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.9 of 7
+- Easy: Hours make the order obvious; Each exception is one press and the trial runs again; A switch turns it off at any time
+- Hard: The opened suggestion is long: on a phone the button is below the first screen; It can be turned on with known mistakes left in
+- Still open: Turning it on while the trial still shows wrong cases gives no extra warning
+- Verdict: ship-with-caveats

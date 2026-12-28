@@ -4,12 +4,12 @@
 All promotions as bars on a time line; days where two add up are marked.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams that plan weeks ahead and run several offers at the same time.
 - Avoid when: One or two offers a month. A list with dates does it.
 - Gains: Gaps, crowded weeks and overlaps show at a glance; Dates change by dragging; Tells harmful overlaps from harmless ones
-- Costs: Only dates and names, so the rule itself is edited elsewhere; Needs a wide screen. A phone gets a list; Dragging needs a way to do it with keys and with a date field
+- Costs: Holds a name, a percentage, products and days. Codes and limits are set on the page of the discount; Needs a wide screen. A phone gets a list; Dragging needs a way to do it with keys and with a date field; Warns of a loss only where offers add up, not for one offer alone
 - Seen in: Pricefx, PromoOS
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/promotion-calendar.html (add `?state=no-overlap`, `?state=many`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/promotion-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/promotion-calendar-phone.jpg)
@@ -26,10 +26,10 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Look for marked pieces and read the notice
-2. Press "Do not add up", or "Start NEWS15 on 10 Jan"
+2. Press "Stop them adding up", or "Start NEWS15 on 10 Jan"
 3. Drag a bar to move it, or one end to change the length. A label shows dates and number of days
-4. Press a bar for its details and a date field
-5. New promotion puts a bar in and opens its details
+4. Press a bar for its details, a date field and, while it runs, "Stop now"
+5. New promotion asks for a name, a percentage, the products and the days. Only then is there a bar
 
 ## Behaviour
 
@@ -41,6 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - A harmless overlap is named only in the details: "Shoppers get the larger one"
 - Back and forward move by two weeks
 - Short bars have their dates beside them
+- While the days are chosen, the form for a new promotion names the offers it will meet
+- Stopping counts at once, turns the bar grey and can be undone
 
 ## States
 
@@ -55,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Up and Down: promotion before or after
 - Left and Right: move by one day
 - Shift with Left and Right: change the end
-- Enter: details
+- Enter: details. In the form for a new promotion: add it
 - Escape while dragging: put it back
 
 ## On a phone
@@ -88,3 +90,12 @@ A list instead of bars: On now, Coming up, Always on, Ended, each with dates and
 - [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
 - [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
+
+## Tested by agents, not by people
+
+- Feel: You see the trouble before you touch anything: two marked bars and one sentence.
+- Reached 8 of 14 goals, 1.6 presses on average, ease 4.2 of 7
+- Easy: "7 to 9 Jan: 32% off knitwear" is on the page before the first press; One press stops the two adding up, or moves the later one
+- Hard: Silent when one offer alone sells below cost; A new promotion has no code and no limits here
+- Still open: Warns of a loss only where offers add up
+- Verdict: ship-with-caveats

@@ -34,7 +34,7 @@ Tells one customer’s story in three parts, with a box of facts at the side. Be
 
 ### 2. Results-first case study (`results-first-case-study`)
 
-Three large figures come first; charts and text below explain each one. Best for: Readers who have to defend a price to somebody else, and products whose effect can be counted. Avoid when: Nobody counted before the change, or the gain is how people feel about their work. In the test: Direct. The first screen answers what was gained and who says so.
+Three large figures come first; charts and text below explain each one. Best for: Readers who have to defend a price to somebody else, and products whose effect can be counted. Avoid when: Nobody counted before the change, or the gain is how people feel about their work. Take proof-sections/one-story when you only need a section on another page; this one when the story is a page of its own. In the test: Direct. The first screen answers what was gained and who says so.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/results-first-case-study.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/results-first-case-study.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/results-first-case-study-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/results-first-case-study.html)
 
 ### 3. Customer story index with filters (`story-index-with-filters`)

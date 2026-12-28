@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Products, orders, customers, invoices: everyday lists where people look for one thing
-- Avoid when: People compare more than two or three figures, or act on many records at once
+- Avoid when: People compare more than two or three figures, or act on many records at once. Take index-pages/simple-list-with-search-and-filters when each row reads like a line and looks the same on a phone; this one when people read figures down a column
 - Gains: Nothing to learn: press the thing you want; Few columns leave room for long names; Turns into a good phone list
 - Costs: Only two or three figures can be compared; Every action on a record costs a visit to its page; About 11 rows on a laptop screen
 - Seen in: Shopify admin (Polaris index table), IBM Carbon data table
@@ -91,8 +91,9 @@ No header and no columns. Each row is a list item: name with the price at the ri
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md): Click a row to unfold its details underneath, without leaving the table.
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
 - Alternative to [Status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md) in Status badges: A small coloured label, or a dot and a word, that says what state something is in.
-- Alternative to [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
+- Alternative to [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 
 ## Tested by agents, not by people
 

@@ -4,7 +4,7 @@
 Find a card by its last 4 characters and see its balance and every change to it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops that sell gift cards or give store credit, and support that answers "what is left on it?"
 - Avoid when: You only give discounts. A discount has no balance.
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Type the last 4 characters, a name or an email
-2. With one match, the card opens beside the list
+2. The open card is always one the search found. On a wide screen the first match opens beside the list
 3. Read the balance and the last change
 4. Send it again, change the balance with a reason, replace it or stop it
 
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A new card needs amount, name and email. It lasts three years, the least the law allows in Australia
 - Full codes are not shown to staff after the card was made
 - Used cards cannot be deleted
+- Stopping a card, letting it work again and giving it more time are lines in its history too
 
 ## States
 
@@ -48,18 +49,18 @@ Rebuild it with the product's own components. Not tested yet.
 - Used up: balance zero, only Change balance
 - Stopped: a note with since when, and "Let it work again"
 - Expired: a note with what was left, and "Give it one more year"
-- No match: what was searched, and what to ask the customer for
+- No match: what was searched, what to ask the customer for, and no card open beside it
 - No cards yet: what they are for, and New gift card
 
 ## Keyboard
 
 - /: search
-- Enter in the search: open the first match
+- Enter in the search: open the first match. Enter in a dialog: do what its main button says
 - Up and Down in the list: open the card before or after
 
 ## On a phone
 
-The list fills the screen. A card opens over it with Back at the top, and the four buttons in two rows under the balance.
+The list fills the screen. A card opens over it with Back at the top, and the four buttons in two rows under the balance. The browser's own Back also leads to the list.
 
 ## Accessibility
 
@@ -87,3 +88,11 @@ The list fills the screen. A card opens over it with Back at the top, and the fo
 - [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
 - [Transaction history pages](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
 - [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-exchange-or-store-credit.md) in Returns and refunds: Three cards side by side show what each way out gives, when, and what it costs.
+
+## Tested by agents, not by people
+
+- Feel: Calm and made for support: type four characters, read the balance, act.
+- Reached 4 of 14 goals, 0.5 presses on average, ease 2.7 of 7
+- Easy: Four characters open the card, with "Stopped since 19 Dec" on top; Stop card works at once, keeps the money and offers Undo
+- Hard: A different job from a discount: most goals here have no place on this page
+- Verdict: ship

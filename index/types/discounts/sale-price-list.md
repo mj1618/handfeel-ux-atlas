@@ -4,12 +4,12 @@
 A table of products with old price, sale price and what you keep on each.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Seasonal sales and clearances where the lower price shows in the shop itself.
 - Avoid when: Only some people get the offer, or it depends on the basket.
 - Gains: Shoppers see the price at once and type nothing; One percentage for all, and a price of your own where it does not fit; What is left on each product stands beside its price
-- Costs: Somebody has to choose the products; Everybody gets it, also those who would have paid the full price; Slow above about a hundred products without filters
+- Costs: Somebody has to choose the products; Everybody gets it, and codes may still come off on top. The list does not show that; Slow above about a hundred products without filters
 - Seen in: PromoOS, WooCommerce
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/sale-price-list.html (add `?state=empty`, `?state=on-now`, `?state=ended`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/sale-price-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/sale-price-list-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Bar at the top: back, name of the sale, status, Schedule
 2. Tools: Take off (percent), Round to (exact, .95, whole dollars), dates, Add products
-3. One line that says how many products, the average discount and how many sell at a loss
+3. One line that says how many products, the average discount and how many sell at a loss. The last part is a button that goes to the first of them
 4. Table: tick, picture and name, price now, percent off, sale price, what you keep with the full-price figure under it, remove
 
 ## Flow
@@ -36,10 +36,11 @@ Rebuild it with the product's own components. Not tested yet.
 - With rows ticked, the common percentage counts for those only, also where a price was typed
 - .95 rounds down to the nearest price that ends in .95
 - You keep = price without GST minus cost. A loss is shown in words and colour, and does not block
-- A sale price that is not lower than the price now is an error and stops scheduling
+- A sale price that is zero, or not lower than the price now, is an error at the row and stops scheduling. Percent and "you keep" are empty until it is right
 - If a price went up in the last 30 days, the row says so and offers to cross out the lower one
 - While the sale runs, the last column shows how many were sold
 - Ending a sale puts the old prices back at once. Paid orders keep the sale price
+- Nothing is scheduled without days: the button says "Choose the days" until they are set
 
 ## States
 
@@ -84,3 +85,11 @@ Each product is a card: name, percent and sale price side by side, then what you
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md): Add a product, with its pictures, price and versions, and keep it right.
 - Alternative to [Discount check on past orders](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/past-order-check.md): Move a slider and see what the discount would have cost on your own past orders.
+
+## Tested by agents, not by people
+
+- Feel: Quick, like a spreadsheet. Every row answers "and what is left?"
+- Reached 6 of 14 goals, 1.6 presses on average, ease 3.2 of 7
+- Easy: One percentage fills all rows, and each row says what you keep; "1 sold at a loss" jumps to the row, one more press takes it out; Ending the sale brings the old prices back in two presses
+- Hard: Says nothing about codes that still come off on top; On a phone five products are already a long page
+- Verdict: ship

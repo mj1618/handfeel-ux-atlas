@@ -33,7 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Auto-growing chat input (`line-that-grows`)
 
-One line that grows as you type. Enter sends, Shift+Enter starts a new line. Best for: Team chat, order chat and customer chat: short messages, many a day. Avoid when: Messages are letters with paragraphs, a subject or several recipients: Enter would send half of them. In the test: Quick and quiet. Type, press, gone; the box never asks anything and nothing in it moves while you write.
+One line that grows as you type. Enter sends, Shift+Enter starts a new line. Best for: Team chat, order chat and customer chat: short messages, many a day. Avoid when: Messages are letters with paragraphs, a subject or several recipients: Enter would send half of them. Take prompt-boxes/standard-prompt-box when the message goes to an AI and Send must turn into Stop; this one when it goes to people. In the test: Quick and quiet. Type, press, gone; the box never asks anything and nothing in it moves while you write.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/line-that-grows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/line-that-grows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/line-that-grows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/line-that-grows.html)
 
 ### 2. Email compose window (`email-compose-window`)

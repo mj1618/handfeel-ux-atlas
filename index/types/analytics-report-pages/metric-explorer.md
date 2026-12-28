@@ -88,7 +88,7 @@ Only the result is shown. A bar at the bottom names the choice, "Change: Visits 
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
 - Alternative to [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - Alternative to [Metric and dimension report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/choose-the-parts.md) in Report builders: Pick a measure, a split and filters in a side panel; the chart follows at once.
-- Alternative to [Pivot table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.
+- Alternative to [Single report explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/single-report-explorer.md) in Analytics screens: Fill in a sentence to ask a question, then save the chart with what you found.
 
 ## Tested by agents, not by people
 

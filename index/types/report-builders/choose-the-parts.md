@@ -91,6 +91,7 @@ Only the result is on the page. A bar at the bottom has "Change parts", which op
 - [Metric explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
 - [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
 - Alternative to [Column and grouping report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/column-report-builder.md): Tick the columns you want and group the rows; every record stays visible with subtotals.
+- Alternative to [Single report explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/single-report-explorer.md) in Analytics screens: Fill in a sentence to ask a question, then save the chart with what you found.
 - Alternative to [Step-by-step query builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/step-by-step-query-builder.md): Stack steps such as keep, summarise and sort; each one shows how many rows are left.
 
 ## Tested by agents, not by people

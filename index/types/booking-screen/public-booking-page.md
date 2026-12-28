@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, salons, garages, tutors and studios whose customers book by themselves, often on a phone
-- Avoid when: Staff book for others all day, or the price needs a visit or a quote first
+- Avoid when: Staff book for others all day, or the price needs a visit or a quote first. Take slot-pickers/what-who-when when you only need the choice of service, person and time inside your own page, and local-business-pages/booking-first-page when booking belongs on the home page of the site; this one for a whole page that also takes details and a deposit
 - Gains: Everything already answered stays in sight and can be changed without going back; No account and no page loads: about two minutes; The same page moves or cancels the booking later
 - Costs: One question is open at a time, so nobody sees all of it before starting; Free times must be checked again at the last press; With 30 services the first question needs groups and search
 - Seen in: Fresha (service, person, time, review, card), Cliniko online bookings (deposit per kind of appointment), Jobber online booking (area check, services, time)
@@ -98,3 +98,4 @@ The same page in one column. The box at the side becomes a bar at the bottom wit
 - [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
 - [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
 - [Book a call page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
+- [Booking calendar on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.

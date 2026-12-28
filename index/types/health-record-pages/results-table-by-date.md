@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: People tested several times a year, and pages that patients and doctors read together.
 - Avoid when: Most visitors see their first result, or numbers without words would frighten them.
 - Gains: Nearly every value and date on one wide screen; Compares tests with each other, and with what was done; Copies into a letter or a spreadsheet
-- Costs: Numbers come before their meaning; Harmless “high” looks like harmful “high”; Scrolls sideways on a phone
+- Costs: Numbers come before their meaning; Low and high look alike until the word is read: only the newest harmless one says “high, fine”; Two dates at a time on a phone, the others sideways
 - Seen in: MedicalDirector Clinical (cumulative results), TELUS Health CHR, Rupa Health Trends
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/results-table-by-date.html (add `?state=outside-only`, `?state=first-test`, `?state=child`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/results-table-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/results-table-by-date-phone.jpg)
@@ -20,9 +20,9 @@ Rebuild it with the product's own components.
 2. Box above the table with the one thing to do, its button and “What it means”
 3. Rows to show: All, Outside now, Ever outside, each with its number. Copy table at the right
 4. Table: test with lab name and unit, usual range, then one column for each date, newest first and tinted
-5. First row: what was done around each date, such as “Blood pressure dose raised to 5 mg”
+5. First row: what was done around each date, with its own day: “Blood pressure dose raised to 5 mg, 15 Jun”
 6. Rows grouped by body part: blood and iron, thyroid and vitamins, kidneys and liver, heart and sugar
-7. A line under the table on what low and high do and do not mean, then what comes next and the rest of the record
+7. A line under the table on what low, high and the dot mean, then what comes next and the rest of the record
 
 ## Flow
 
@@ -36,7 +36,7 @@ Rebuild it with the product's own components.
 
 - Newest date right after the names, so it is never off screen
 - The row of dates stays at the top of the window while the page scrolls past the table
-- Outside the range: bold value and the word “low” or “high” under it. No colour for good or bad
+- Outside the range: bold value and the word “low” or “high” under it. If the doctor says a new one needs nothing, “high, fine”. No colour for good or bad
 - A date where a test was not done shows a small dot, named “Not tested”
 - An unread result says “Not read yet”, one at the lab “At the lab”. Neither counts as inside or outside
 - A treatment stands in the column of the test that led to it, up to two weeks before. Otherwise it stands at the next test date
@@ -62,7 +62,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The names stay fixed at the left, 162 px wide, with unit and usual range under them, so two dates fit beside them. Older dates by scrolling sideways, stopping at whole columns. The dates stay on top. The three row choices fill the width.
+The names stay fixed at the left, 140 px wide, with unit and usual range under them, so two dates fit beside them. The third fades out at the edge to show that there is more. Sideways scrolling stops at whole columns. The dates stay on top. The three row choices fill the width.
 
 ## Accessibility
 
@@ -91,9 +91,9 @@ The names stay fixed at the left, 162 px wide, with unit and usual range under t
 
 ## Tested by agents, not by people
 
-- Feel: Dense and exact. Strong for comparing, cold for somebody who fears the answer.
-- Reached 12 of 12 goals, 1 presses on average, ease 4.8 of 7
-- Easy: One press leaves only what was ever outside its range; The treatment stands in the column of its date, above the values it changed
-- Hard: A harmless high and a low that needs treatment look the same; On a phone two dates fit, the other four are sideways; Allergies and old events are below the whole table
-- Still open: Low and high are marked alike whether or not something must be done. The box above and the panel tell them apart
+- Feel: Exact and quick to compare for somebody who likes numbers. Cold for anybody else.
+- Reached 10 of 12 goals, 0.9 presses on average, ease 4.3 of 7
+- Easy: The fall over the years is one row, read without a press on a wide screen; The box above the table says what needs doing
+- Hard: On a phone two dates fit, the other four are sideways; Everything that is not a number is below the table
+- Still open: Older harmless highs are marked like harmful ones. Only the newest says “high, fine”
 - Verdict: ship

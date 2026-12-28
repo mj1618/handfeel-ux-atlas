@@ -38,11 +38,11 @@
   let later = [];
   /* Words for a place, how to say it, its name, and the minutes to it. */
   const PLACES = [[/\b(home|house)\b/, 'home', 'Home', 41], [/\boffice shop\b/, 'at the office shop', 'Office shop', 11], [/\b(post office|post)\b/, 'at the post office', 'Post office', 4], [/\b(office|work)\b/, 'at the office', 'Office', 18]];
-  let screen = 'list', on = 3, acts = [], timer, undo = null, tries = 0, card = null, spoke = 0;
+  let screen = 'list', on = 3, acts = [], timer, undo = null, tries = 0, card = null, calm = 0, question = '', idea = '', again = null;
   const speak = (t) => { if (!hf.preview) hf.announce(t); };
 
   function mark(i, focus) { const b = [...app.querySelectorAll('button')]; on = Math.max(0, Math.min(b.length - 1, i)); b.forEach((x, k) => x.classList.toggle('is-on', k === on)); if (focus && !hf.preview) b[on]?.focus({ preventScroll: true }); }
-  function set(name, html, a, at = 0) { const held = app.contains(document.activeElement); clearTimeout(timer); screen = name; app.className = 'tlc' + (name === 'list' ? '' : ' one'); app.innerHTML = html; acts = a; [...app.querySelectorAll('button')].forEach((b, i) => { b.onclick = () => { if (performance.now() - spoke > 350) { spoke = performance.now(); a[i](); } }; }); mark(at, held); }
+  function set(name, html, a, at = 0) { const held = app.contains(document.activeElement); clearTimeout(timer); screen = name; if (name !== 'hear' && name !== 'miss') question = ''; if (app.innerHTML) calm = performance.now() + 500; app.className = 'tlc' + (name === 'list' ? '' : ' one'); app.innerHTML = html; acts = a; [...app.querySelectorAll('button')].forEach((b, i) => { /* What has just opened under a finger or the knob ignores presses for half a second. */ b.onclick = () => { if (performance.now() > calm) a[i](); }; }); mark(at, held); }
   const mins = (t) => t.min ? `${t.min}<small> min</small>` : 'Here';
   const sorted = () => [...tasks].sort((a, b) => a.min - b.min);
   function list(at) {
@@ -53,35 +53,66 @@
   const back = (ms) => { timer = setTimeout(() => list(), ms); };
   function open(t) { card = t; set('card', big(`${t.at}, ${t.min ? `${t.min} min` : 'here'}`, t.t, '', [t.stop ? 'Remove the stop' : 'Stop there', 'Done', 'Back']), [() => stopAt(t), () => done(t), () => list(tasks.indexOf(t))]); speak(`${t.t}, ${t.at}, ${t.min ? `in ${t.min} minutes` : 'here'}.`); back(20000); }
   function stopAt(t) { t.stop = !t.stop; said(t.stop ? 'Stop added' : 'Stop removed', t.at, '', () => { t.stop = !t.stop; }, t.stop ? 'The stop is removed again' : 'The stop is back'); }
-  function said(small, head, sub, u, after) { undo = u && { run: u, head, after }; set('said', big(small, head, sub, u ? ['OK', 'Undo'] : ['OK'], 'good'), [() => list(), () => takeBack()]); speak(`${small}. ${head}. ${sub}`); back(7000); }
-  function takeBack() { if (!undo) { speak('Nothing to take back'); return list(); } const { run, head, after } = undo; run(); undo = null; set('back', big('Taken back', head, after, ['OK']), [() => list()]); speak(`Taken back. ${head}. ${after}`); back(4000); }
-  function done(t) { const i = tasks.indexOf(t); tasks.splice(i, 1); said('Done', t.t, '', () => tasks.splice(i, 0, t), 'It is on your list again'); }
-  function arrive(t) { card = t; const pass = () => { t.min = 26; t.stop = false; }; set('here', big('You are here', t.t, t.at, ['Done', 'Next time']), [() => done(t), () => { pass(); said('Later', t.t, 'The car asks again when you pass', null); }]); speak(`You are ${PLACES.find((p) => p[2] === t.at)[1]}. ${t.t}.`); /* No answer: the car has driven on, so "you are here" is no longer true. */ timer = setTimeout(() => { tasks.forEach((x) => { if (x.at === t.at) { x.min = 26; x.stop = false; } }); list(); }, 25000); }
+  function said(small, head, sub, u, after) { if (u) undo = { run: u, head, after, small, sub }; set('said', big(small, head, sub, u ? ['OK', 'Undo'] : ['OK'], 'good'), u ? [() => list(), () => takeBack()] : [() => list()]); speak(`${small}. ${head}. ${sub}`); back(7000); }
+  /* Taking back names the thing and what is true now, and can itself be reversed. */
+  function takeBack() {
+    if (!undo) { set('said', big('Nothing was changed', 'Nothing to take back', '', ['OK']), [() => list()]); speak('Nothing to take back'); return back(4000); }
+    const u = undo, was = [tasks, later, tasks.map((t) => [t, t.stop, t.min])]; tasks = [...tasks]; later = [...later]; u.run(); undo = null; const after = typeof u.after === 'function' ? u.after() : u.after; again = () => { again = null; tasks = was[0]; later = was[1]; was[2].forEach(([t, stop, min]) => { t.stop = stop; t.min = min; }); said(u.small, u.head, u.sub, u.run, u.after); };
+    set('back', big('Taken back', u.head, after, ['OK', 'Put it back']), [() => list(), () => again()]); speak(`Taken back. ${u.head}. ${after}`); back(7000);
+  }
+  /* "Cancel" on a finished change takes it back. Later it does nothing by itself: it says what still stands and offers Undo. */
+  function cancel(word) {
+    if (screen === 'said' && acts.length > 1 && word !== 'stop') return takeBack();
+    if (screen === 'here') return acts[1](); if (/^(hear|miss|ask|card)$/.test(screen)) { list(); return speak('Cancelled. Nothing was changed'); }
+    if (!undo) { list(); return speak('Nothing to cancel'); }
+    const u = undo; set('said', big('Nothing was cancelled', u.head, `${u.small}${u.sub ? `. ${u.sub}` : ''}`, ['OK', 'Undo']), [() => list(), () => takeBack()]); speak(`Nothing was cancelled. ${u.small}: ${u.head}. Say undo to take it back`); back(10000);
+  }
+  /* The car has gone on while the task was away. For some 25 seconds after arriving it is still there. */
+  const drove = (t) => { const p = PLACES.find((x) => x[2] === t.at); if (p) t.min = p[3] > 23 ? 0 : p[3]; };
+  function done(t) { const l = tasks.includes(t) ? 'tasks' : 'later', cut = () => { if (l === 'tasks') tasks = tasks.filter((x) => x !== t); else later = later.filter((x) => x !== t); }; cut(); said('Done', t.t, '', () => { if (l === 'tasks') { drove(t); tasks.push(t); } else later.push(t); }, 'It is on your list again'); }
+  function arrive(t) { card = t; const stop = t.stop, pass = () => { t.min = 26; t.stop = false; }; set('here', big('You are here', t.t, t.at, ['Done', 'Next time']), [() => done(t), () => { pass(); said('Later', t.t, 'The car asks again when you pass', () => { drove(t); t.stop = stop; }, () => (t.min ? `Next time is in ${t.min} minutes` : 'You are still here')); }]); speak(`You are ${PLACES.find((p) => p[2] === t.at)[1]}. ${t.t}.`); /* No answer: the car has driven on, so "you are here" is no longer true. */ timer = setTimeout(() => { tasks.forEach((x) => { if (x.at === t.at) { x.min = 26; x.stop = false; } }); list(); }, 25000); }
 
-  /* The car says back what it understood. The words come first, the place or the time below. */
+  /* Only a whole phrase is a command. After "Add a task" any words are the task; at other times ordinary talk is asked about first.
+     The car says back what it understood. The words come first, the place or the time below. */
+  const LEAD = /^(?:please )?(?:remind me to|remind me|add a task to|add a task|add)(?:\s+|$)/i, SOFT = /^(?:please )?(?:i need to|i have to|don'?t forget to)\s+/i;
   function heard(raw) {
-    const s = ' ' + raw.toLowerCase().replace(/[.,!?]/g, '') + ' ';
-    if (/ (undo|take (it|that) back) /.test(s)) return takeBack(); if (/^ (cancel|stop|never mind)( it| that| please)? $/.test(s)) { speak('Cancelled'); return list(); }
-    if (screen === 'here' && / (done|yes|got it|have it) /.test(s)) return done(card); if (screen === 'here' && / (next time|later|not now|no) /.test(s)) return acts[1](); if (screen === 'card' && / (done|stop there) /.test(s)) return acts[/ done /.test(s) ? 1 : 0]();
-    if (/ (what|which|read) .*(task|list|do|way)/.test(s)) {
+    raw = raw.trim().replace(/[’]/g, "'").replace(/[.!?]+$/, ''); const s = raw.toLowerCase().replace(/[.,!?]/g, '').replace(/^please | please$/g, '').trim(), is = (r) => r.exec(s), on = screen, asked = question, dictated = screen === 'hear';
+    if (is(/^(undo|undo (that|it)|take (it|that) back)$/)) return takeBack(); if (is(/^put (it|that) back$/)) return on === 'back' && again ? again() : ask(raw);
+    const c = is(/^(cancel|stop|never ?mind|forget it)( it| that)?$/); if (c || (is(/^no$/) && /^(said|ask|miss)$/.test(on))) return cancel(c?.[1]);
+    if (on === 'here') { if (is(/^(done|it's done|yes|yes done|got it|i have it|i've got it)$/)) return done(card); if (is(/^((remind me )?(next time|later)|not now|no|back)$/)) return acts[1](); }
+    if (on === 'card') { if (is(/^(done|it's done)$/)) return done(card); if (is(card.stop ? /^remove (the|that) stop$/ : /^(stop there|add (a|the) stop)$/)) return stopAt(card); }
+    if (on === 'ask' && is(/^(yes|yeah|yes add it|add it)$/)) return add(idea); if (on === 'miss' && is(/^(yes|say it again|again)$/)) return listen(asked);
+    if (on !== 'here' && is(/^(ok|okay|back|thanks|thank you)$/) || (/^(said|back)$/.test(on) && is(/^done$/))) return on === 'list' ? undefined : list();
+    if (is(/^(read|what|what's|what is|which|show)\b.*\b(tasks?|list|on (my|the) way|have to do)$/)) {
       list(); const l = sorted(), rest = [...l.slice(3).map((t) => `${t.t}, ${t.at}`), ...later.map((t) => `${t.t}, ${t.when}`)];
       return speak((l.length ? l.slice(0, 3).map((t) => `${t.t}, ${t.at}, ${t.min} minutes`).join('. ') : 'No tasks on this route') + (rest.length ? `. Also on your list: ${rest.slice(0, 3).join('. ')}${rest.length > 3 ? `. And ${rest.length - 3} more` : ''}` : ''));
     }
-    if (/ (add|make|need) a stop | stop (at|for|by) /.test(s)) { const t = named(s); return !t ? miss('No stop was added', 'I do not know that stop') : t.stop ? said('Stop added', t.at, 'It was there already', null) : stopAt(t); }
-    if (screen === 'said' && /^ (ok|okay|done|thanks|thank you) $/.test(s)) return list();
-    if (/^ (done|finished) |^ mark .* done $| (is|are) done $/.test(s)) { const t = named(s); return t ? done(t) : miss('Nothing was ticked', 'Which task is done?'); }
-    let t = raw.replace(/[.!?]$/, '').replace(/^\s*(please )?(remind me to|remind me|add a task to|add a task|add|i need to|i have to|don'?t forget to)\s+/i, ''), when = 'On your phone, no date', place = null;
+    let m = is(/^(?:(?:add|make|i need) (?:a|the) stop|stop)(?: (?:at|for|by) (.+))?$/) || (asked === 'stop' && !LEAD.test(raw) && [0, s]);
+    if (m) { const [t, more] = named(m[1], tasks, true); return !t ? miss('No stop was added', more ? 'Which one do you mean?' : m[1] ? 'I do not know that stop' : 'Where should I stop?', 'stop') : t.stop ? said('Stop added', t.at, 'It was there already', null) : stopAt(t); }
+    m = is(/^remove the stop (?:at|for|by) (.+)$/); if (m) { const [t] = named(m[1], tasks.filter((x) => x.stop)); return t ? stopAt(t) : miss('No stop was removed', 'I do not know that stop', ''); }
+    m = is(/^(?:i'm |i am )?(?:done|finished)(?: with)?(?: (.+))?$/) || is(/^(?:mark|tick)(?: off)? (.+?)(?: as)?(?: done| off)?$/) || is(/^(.+) (?:is|are) (?:done|finished)$/) || (asked === 'done' && !LEAD.test(raw) && [0, s]);
+    if (m) { const [t, more] = named(m[1], [...tasks, ...later]); return t ? done(t) : miss('Nothing was ticked', more ? 'Which one do you mean?' : m[1] ? 'That is not on your list' : 'Which task is done?', 'done'); }
+    if (LEAD.test(raw)) return add(raw.replace(LEAD, '')); if (dictated) return add(raw.replace(SOFT, '')); if (on === 'here') return speak('Say done, or next time'); ask(raw);
+  }
+  function add(words) {
+    let t = words.replace(/\s+(?:to|on) (?:my|the) (?:task |to.?do )?list$/i, ''), when = 'On your phone, no date', place = null;
     const at = / (?:when i (?:get|am|arrive|'m)(?: to| at)?|at|in)(?: the| my)? (home|house|office shop|office|work|post office|post)\s*$/i.exec(t); if (at) { place = PLACES.find((p) => p[0].test(at[1].toLowerCase())); t = t.slice(0, at.index); when = `When you are ${place[1]}`; }
     const day = / (?:on )?(today|tonight|this evening|tomorrow(?: morning| evening)?|monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: at (\w+(?::\d\d)?)( am| pm)?)?\s*$/i.exec(t); if (!at && day) { t = t.slice(0, day.index); when = day[1][0].toUpperCase() + day[1].slice(1) + (day[2] ? ` at ${day[2]}${day[3] || ''}` : ''); }
     t = t.trim(); if (t.length < 3) return miss();
-    const n = { t: t[0].toUpperCase() + t.slice(1), at: place?.[2], min: place?.[3], when }; (place ? tasks : later).push(n); said('Added', n.t, when, () => { tasks = tasks.filter((x) => x !== n); later = later.filter((x) => x !== n); }, 'It is no longer on your list');
+    const n = { t: t[0].toUpperCase() + t.slice(1), at: place?.[2], min: place?.[3], when }; if (place) tasks.push(n); else later.push(n); said('Added', n.t, when, () => { tasks = tasks.filter((x) => x !== n); later = later.filter((x) => x !== n); }, 'It is no longer on your list');
   }
-  /* The task whose words or place were said. "The office" is the office before it is the office shop. */
-  function named(s) { let best = null, top = 0; sorted().forEach((t) => { const hit = (x) => x.toLowerCase().split(' ').filter((w) => w.length > 3 && s.includes(` ${w} `)).length, n = hit(t.t) + hit(t.at) + hit(t.at) / t.at.split(' ').length; if (n > top) { top = n; best = t; } }); return best; }
-  function miss(small = 'No task was added', head = 'I did not hear a task') { set('miss', big(small, head, '', ['Say it again', 'Back']), [listen, () => list()]); speak(`${head}${head.endsWith('?') ? '' : '. Say it again?'}`); back(15000); }
+  function ask(raw) { const t = raw.replace(SOFT, '').trim(); if (t.length < 3) return miss(); idea = t; set('ask', big('Nothing was added yet. Is this a task?', t[0].toUpperCase() + t.slice(1), '', ['Add it', 'No']), [() => add(t), () => list()], 1); speak(`Add this as a task? ${t}`); back(12000); }
+  /* The one task that has every word that was said, in its name or its place. "The office" is the office before it is the office shop.
+     Gives [task], or [null, true] when several fit. */
+  function named(said, from, place) {
+    const w = (said || '').split(/\W+/).filter((x) => x && !/^(the|a|an|my|at|to|for|with|of|and|that|this|task)$/.test(x)); if (!w.length) return [null];
+    const hit = from.filter((t) => { const all = `${t.t} ${t.at || ''}`.toLowerCase().split(/\W+/); return w.every((x) => all.includes(x)); }), exact = hit.filter((t) => t.at?.toLowerCase() === w.join(' ')), l = exact.length ? exact : hit;
+    return l.length === 1 || (place && l.length && l.every((t) => t.at === l[0].at)) ? [l.find((t) => !t.stop) || l[0]] : [null, l.length > 1];
+  }
+  function miss(small = 'No task was added', head = 'I did not hear a task', about = '') { set('miss', big(small, head, '', ['Say it again', 'Back']), [() => listen(about), () => list()]); question = about; speak(`${head}${head.endsWith('?') ? '' : '. Say it again?'}`); back(15000); }
   /* The demo has no microphone: it "hears" these in turn. */
   const SAY = ['Remind me to call Anna when I get home', 'Send the quote tomorrow at nine', '', 'Order new business cards'];
-  function listen() { set('hear', '<section class="tlc-main"><div class="tlc-big"><small>Say the task, and when or where</small><h2>Listening</h2><div class="tlc-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="tlc-acts"><button>Cancel</button></div></section>', [() => list()]); speak('What should I add?'); timer = setTimeout(() => { const s = SAY[tries++ % 4]; s ? heard(s) : miss(); }, 2600); }
+  function listen(about = '') { set('hear', `<section class="tlc-main"><div class="tlc-big"><small>${about ? 'Say the task or the place' : 'Say the task, and when or where'}</small><h2>Listening</h2><div class="tlc-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="tlc-acts"><button>Cancel</button></div></section>`, [() => list()]); question = about; speak(about ? 'Which task?' : 'What should I add?'); timer = setTimeout(() => { const s = about ? sorted()[0]?.t : SAY[tries++ % 4]; s ? heard(s) : miss(); }, 2600); }
   hf.on('voice', heard);
 
   /* The knob goes round: the first turn moves something, whatever is chosen. */
@@ -89,7 +120,9 @@
   let turn = 0; addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); turn += e.deltaY; if (Math.abs(turn) >= 40) { step(Math.sign(turn), app.contains(document.activeElement)); turn = 0; } }, { passive: false });
   addEventListener('keydown', (e) => {
     const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); return e.key === 'ArrowRight' && screen === 'list' ? mark(9, true) : step(d, true); }
-    if (e.key === 'Escape' && screen !== 'list') return list(); if (e.key === 'Enter' && !app.contains(document.activeElement)) { e.preventDefault(); app.querySelectorAll('button')[on].click(); }
+    /* Holding the knob down is one press. */
+    if (e.repeat && (e.key === 'Enter' || e.key === ' ')) return e.preventDefault();
+    if (e.key === 'Escape' && screen === 'here') { if (performance.now() > calm) acts[1](); return; } if (e.key === 'Escape' && screen !== 'list') return list(); if (e.key === 'Enter' && !app.contains(document.activeElement)) { e.preventDefault(); app.querySelectorAll('button')[on].click(); }
   });
   app.addEventListener('focusin', (e) => { const i = [...app.querySelectorAll('button')].indexOf(e.target); if (i >= 0 && i !== on) mark(i); });
   list();

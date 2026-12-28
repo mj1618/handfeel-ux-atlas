@@ -11,7 +11,7 @@ Rebuild it with the product's own components.
 - Gains: Stops "Remote", "remotee" and "remotes" from living side by side; One press tags many records and leaves the others alone; New words without a trip to settings
 - Costs: Needs somebody to merge and prune now and then; A typo is one Enter away from a new tag for everyone, when nothing is near it; Changes apply at once, so Undo has to be good
 - Seen in: GitHub labels, Front, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/shared-tags.html (add `?state=mixed`, `?state=near-duplicate`, `?state=new-tag`, `?state=no-permission`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/shared-tags.html (add `?state=open`, `?state=mixed`, `?state=near-duplicate`, `?state=new-tag`, `?state=no-permission`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/shared-tags.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/shared-tags-phone.jpg)
 
 ## Anatomy

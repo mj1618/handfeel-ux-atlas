@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Team products where links get passed around
-- Avoid when: Nobody can say yes, or the page should stay secret: then answer as not found
+- Avoid when: Nobody can say yes, or the page should stay secret: then answer as not found. Take share-dialogs/ask-to-get-in when it is one shared item, and its owner answers in the share dialog; this one when a whole area of the product is closed to somebody
 - Gains: The wrong account is visible at once: 2 presses to the right one; A request takes 1 press, or 2 with a note, and goes to a named person; The answer finds the person on any page of the app
 - Costs: Tells that the page exists; Somebody gets the requests and has to answer; Needs a named owner for each closed area
 - Seen in: Google Docs and Drive, Slack canvases, Carbon for IBM Products (403)

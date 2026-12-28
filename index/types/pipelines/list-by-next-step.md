@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Sellers with 10 to 80 deals of their own who call, write and meet people all day.
-- Avoid when: Managers want totals, or the team does not write down its next steps.
+- Avoid when: Managers want totals, or the team does not write down its next steps. Take crm-screen/task-list-with-contact-panel when people need the customer's history beside each task; this one when the list is about deals and a short form in the row is enough.
 - Gains: Answers what to do now without thinking; Logging one step and planning the next is one form; Deals with nothing planned cannot hide
 - Costs: No totals, and stages are only a word at the side; Worthless if people do not plan activities; Every call takes a small form afterwards
 - Seen in: Close, Pipedrive
@@ -86,7 +86,7 @@ One column. Who and how on the first line with the time at the right, then the d
 - [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
 - [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
 - [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
-- Alternative to [Sales task list with contact panel](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/task-list-with-contact-panel.md) in CRM screens: Today’s calls, emails and visits on the left; the person, the reason and the form beside them.
+- [Sales task list with contact panel](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/task-list-with-contact-panel.md) in CRM screens: Today’s calls, emails and visits on the left; the person, the reason and the form beside them.
 - Alternative to [Inactive customer alerts](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
 - Alternative to [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
 

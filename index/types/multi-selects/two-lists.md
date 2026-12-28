@@ -11,7 +11,7 @@ Rebuild it with the product's own components.
 - Gains: Shows what is left out, which no other option does; Order is part of the choice; A whole team in one go: search, tick all, Add
 - Costs: Half a page, and a different form on a phone; Two steps to pick by eye: tick, then Add; More work than a quick choice deserves; Names from an email go in one by one
 - Seen in: PatternFly dual list selector, Salesforce dueling picklist
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/two-lists.html (add `?state=start`, `?state=everyone`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/two-lists.html (add `?state=picked`, `?state=start`, `?state=everyone`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/two-lists.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/two-lists-phone.jpg)
 
 ## Anatomy

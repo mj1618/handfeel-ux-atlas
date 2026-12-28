@@ -4,7 +4,7 @@
 Move a slider and see what the discount would have cost on your own past orders.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Discount forms show the rule, and simulators such as VTEX and Antavo test one made-up basket. Neither says what an offer costs over a month. This runs it over real past orders before it starts. Closest: testing a rule on past records in rule builders, and what-if runs in retail planning suites. It fails if people read it as a forecast, so it never adds expected sales and only says how many more orders are needed.
 
@@ -85,3 +85,12 @@ One column: slider first, figures below each other, levels in two rows of four. 
 - [Discount tester](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-tester.md): Fill a test basket and see which discounts count, and why the others do not.
 - [Rule test on past records](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
 - [Sale price list](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/sale-price-list.md): A table of products with old price, sale price and what you keep on each.
+
+## Tested by agents, not by people
+
+- Feel: One slider, one honest figure: keep $14,083 instead of $19,009.
+- Reached 4 of 14 goals, 0.3 presses on average, ease 2.5 of 7
+- Easy: The only option that gives the cost in total, before the first press; "Sold at a loss 37" lists the very orders; Another level shows its result at once
+- Hard: Lowering the discount is the only way to stop a loss here. It cannot leave one product out; "Use this discount" makes a draft without dates; On a phone the levels are a screen below the slider, so you do not see both
+- Still open: Needs the cost of every product, which many shops do not enter
+- Verdict: ship-with-caveats

@@ -86,6 +86,7 @@ Cards become rows: a small picture at the left, the question at the right. In th
 - [Natural-language report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/ask-and-check.md): Ask in your own words; next to the answer you see how each word was understood.
 - [Reports by question](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/reports-by-question.md) in Report library pages: Reports are listed as questions. Press one and the answer opens under it.
 - [Report gallery with previews](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-gallery-with-previews.md) in Report library pages: Each report is a card with a small picture of its result, from your own data.
+- Alternative to [Single report explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/single-report-explorer.md) in Analytics screens: Fill in a sentence to ask a question, then save the chart with what you found.
 - Alternative to [Report rebuilt from your spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/rebuild-from-a-spreadsheet.md): Paste the table you make by hand; its figures show which live report it is.
 
 ## Tested by agents, not by people

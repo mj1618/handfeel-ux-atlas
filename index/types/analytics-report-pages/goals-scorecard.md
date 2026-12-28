@@ -86,7 +86,7 @@ Each goal is a card: name and value, then target and gap, then the eight bars in
 - [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - [Metric tree](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
 - [Report table with owners](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-table-with-owners.md) in Report library pages: A sortable table shows who owns each report, who reads it and when it is sent.
-- Alternative to [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/ranked-by-what-it-brings.md) in To-do cards and insights: Ideas in order of the money they bring, each ready to accept, with its real result later.
+- Alternative to [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/ranked-by-what-it-brings.md) in To-do cards and insights: Ideas in order of the money they bring, each ready to accept, with its actual result later.
 - Alternative to [Goals and OKR tracker](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/goals-and-how-they-go.md) in Gantt charts, roadmaps and goals: Each goal has a few numbers with a start and a target. A line on the bar says where they should be today.
 
 ## Tested by agents, not by people

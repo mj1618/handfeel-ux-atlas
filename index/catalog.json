@@ -8612,7 +8612,7 @@
     "The amount is already known, such as a bill",
     "Every amount is different: open the keys at once"
    ],
-   "a11y": "All targets are 83 px or higher and text is 24 px or larger. The question, the amount, problems and the result are announced, and problems are written in words. Arrow keys, Enter, Escape and a number pad work, and a held Enter counts as one press. After 45 seconds it asks Still there? and waits 15 more; after payment the screen clears in 12. Known gaps: no lower layout for somebody seated, no other languages and no sound.",
+   "a11y": "All targets are 83 px or higher and text is 24 px or larger. The question, the amount, problems and the result are announced, and problems are written in words. Arrow keys, Enter, Escape and a number pad work, and a held Enter or Escape counts as one press. With an amount typed, focus is on Add. A new screen ignores touches and Enter for half a second. While it asks Still there?, nothing behind the question can be reached. After 45 seconds it asks Still there? and waits 15 more; after payment the screen clears in 12. Known gaps: no lower layout for somebody seated, no other languages and no sound.",
    "controls": [
     {
      "input": "Touch $10, $20, $50 or $100",
@@ -8636,15 +8636,19 @@
     },
     {
      "input": "Pay $100 or more",
-     "does": "The bank says no, so that this screen can be seen"
+     "does": "The bank refuses the first card, so that this screen can be seen. Try another card works"
     },
     {
      "input": "Back / Cancel",
-     "does": "One screen back, or stop without paying, which the first screen confirms for five seconds"
+     "does": "One screen back, or stop without paying. The first screen says for five seconds that nothing was charged, or nothing more if you have paid"
     },
     {
      "input": "Pay, Finish, then start again",
-     "does": "The balance has grown and the ready amounts that no longer fit are gone"
+     "does": "The first screen says what was added. The balance has grown and the ready amounts that no longer fit are gone"
+    },
+    {
+     "input": "Touch twice quickly",
+     "does": "Counts once. For half a second after a screen opens, no button on it answers"
     },
     {
      "input": "Arrow keys, Enter, Escape, number keys",
@@ -8656,7 +8660,7 @@
     }
    ],
    "simulates": "The card reader is a picture on the screen. Touching it stands for holding a bank card to the real one.",
-   "portingNotes": "Web kiosk or Android in lock task mode. Take the limits and the balance from the card system at the moment of payment, not from the screen. Point the arrow or the light at the place of the real reader. Keep the pay screen until the bank has answered.",
+   "portingNotes": "Web kiosk or Android in lock task mode. Take the limits and the balance from the card system at the moment of payment, not from the screen. Point the arrow or the light at the place of the real reader. Keep the pay screen until the bank has answered. Ignore touches for half a second after every change of screen, on the buttons that stay in place too.",
    "tasks": [
     "Add $20 to the card",
     "Add $35",
@@ -8714,9 +8718,9 @@
     },
     "tester": "traveller topping up a card with a train to catch",
     "date": "2026-12-28",
-    "rounds": 1,
-    "findings": 7,
-    "fixed": 6
+    "rounds": 2,
+    "findings": 17,
+    "fixed": 15
    }
   },
   {
@@ -24103,7 +24107,7 @@
    "origin": "sourced",
    "equivalentOf": "calendars",
    "summary": "The next stop with its drive time, and whether you will be late. Navigate or tell them with one press.",
-   "description": "The screen answers the question of a driver: where next, and will I make it? The car knows the traffic, so it works out the arrival and says \"8 min late\" or \"In good time\". One press starts the route or the call. If you are late, a second press writes the message for you, reads it out and sends it after five seconds unless you stop it; until then the rest of the screen is locked. Later stops today and tomorrow are listed beside it, by name and time only. Adding and moving events is left to the phone.",
+   "description": "The screen answers the question of a driver: where next, and will I make it? The car knows the traffic, so it works out the arrival and says \"8 min late\" or \"In good time\". One press starts the route or the call. If you are late, a second press writes the message for you, reads it out and sends it after five seconds unless you stop it; until then the rest of the screen is locked. By voice, questions are only answered: just a complete command sends, rings or changes the route, and one that is half understood is asked back. Adding and moving events is left to the phone.",
    "level": "pattern",
    "tier": "specialist",
    "usefulness": 37,
@@ -24169,11 +24173,11 @@
     "Events without place or phone number",
     "Names that passengers must not see, such as patients: show first names or only the address"
    ],
-   "a11y": "A second press within half a second is ignored. All targets are at least 60 px high, text at least 20 px. Everything can be reached with the knob, by touch and by voice, and answers are announced. Late and in time differ in words as well as colour. Gap: the voice is announced to screen readers and not spoken aloud by the demo.",
+   "a11y": "A second press within half a second is ignored, and a key held down presses once. All targets are at least 60 px high, text at least 20 px. Everything can be reached with the knob, by touch and by voice, and answers, calls and route changes are announced. After a touch the first Enter only shows the focus ring, so what is ringed is what Enter presses. A screen that closes by itself leaves the ring on the stop where it was. Late and in time differ in words as well as colour. Gap: the voice is announced to screen readers and not spoken aloud by the demo.",
    "controls": [
     {
      "input": "Navigate",
-     "does": "Starts the route and shows the arrival"
+     "does": "Starts the route and shows the arrival. While another route runs it reads “Change route”, and “Undo change” brings the old one back"
     },
     {
      "input": "Say I’m 8 min late",
@@ -24181,15 +24185,27 @@
     },
     {
      "input": "Rotary knob (wheel) or arrow keys, Enter",
-     "does": "Move through the buttons and stops, choose"
+     "does": "Move through the buttons and stops, choose. After a touch the first Enter only shows where you are"
     },
     {
      "input": "Tap a later stop",
-     "does": "Shows it large, with Navigate or Call if it has an address or a number. “Back to 11:00 am” returns to the next one"
+     "does": "Shows it large, with Navigate or Call if it has an address or a number, and where a running route goes. “Back to 11:00 am” returns to the next one"
     },
     {
-     "input": "Ask, or voice: “What’s next?”, “When am I free?”, “What’s on tomorrow?”",
-     "does": "Answers in one sentence. After Ask, three questions can also be tapped"
+     "input": "Ask, or voice: “What’s next?”, “Am I late?”, “When am I free?”, “When is my call with Petrel Insurance?”",
+     "does": "Answers and changes nothing. If you are late, the answer has a button to tell Tomasz. After Ask, three questions can also be tapped"
+    },
+    {
+     "input": "Voice: “Tell Tomasz I’m late”, “Call Petrel Insurance”, “Navigate to Van service”",
+     "does": "The message counts down for five seconds and a call for three; “stop” ends either. A route starts at once"
+    },
+    {
+     "input": "Voice: “Call”, “Tell Rosa I’m late”, “Navigate to Tomasz”",
+     "does": "Not clear enough, so it asks back with the name of who or where. Only yes goes on"
+    },
+    {
+     "input": "Voice: “Undo”, “End route”",
+     "does": "Brings back the route that was changed or ended. A message that has gone cannot be taken back, and it says so"
     },
     {
      "input": "Voice: “What’s on Friday?”",
@@ -24261,9 +24277,9 @@
     },
     "tester": "installer between two customers, already late, eyes mostly on the road",
     "date": "2026-12-28",
-    "rounds": 1,
-    "findings": 10,
-    "fixed": 9
+    "rounds": 2,
+    "findings": 20,
+    "fixed": 19
    }
   },
   {
@@ -24797,7 +24813,7 @@
    "name": "Alarm list on a machine panel",
    "origin": "sourced",
    "summary": "Alarms sorted by not seen and priority. Say you have seen one, pause it with a reason, and see what to do.",
-   "description": "The notification centre of a plant is its alarm list. An alarm has two questions: is the value still wrong, and has somebody seen it? It leaves the list only when both are settled. Shape, number and colour show the priority, and a filled mark means that nobody has seen it. The right side has the value, its last 30 minutes, the steps to take and the probable cause. Next not seen stands apart from I have seen it, so pressing many times answers for one alarm only. The horn is silenced apart from the alarms, and a pause needs a time and a reason.",
+   "description": "The notification centre of a plant is its alarm list. An alarm has two questions: is the value still wrong, and has somebody seen it? It leaves the list only when both are settled. Shape, number and colour show the priority, and a filled mark means that nobody has seen it. The right side has the value, its last 30 minutes, the steps to take and the probable cause. Next not seen stands apart from I have seen it, so pressing many times answers for one alarm only. The horn is silenced apart from the alarms, a pause needs a time and a reason, and the last step can be undone by a key that names it.",
    "level": "layout",
    "tier": "everyday",
    "usefulness": 36,
@@ -24878,7 +24894,7 @@
     "A safety function that must stop the machine: that is wiring, not a list",
     "News from colleagues: use messages"
    ],
-   "a11y": "Priority is a number and a shape as well as a colour. Not seen is bold, filled and written in words, so the blinking can be missed without loss, and it stops when less motion is asked for. Touch, keyboard and encoder do the same things. New alarms are announced and never move the choice. Keys are 48 to 76 px high. Known gaps: screen readers get new alarms politely, not at once, and the demo makes no horn sound.",
+   "a11y": "Priority is a number and a shape as well as a colour. Not seen is bold, filled and written in words, so the blinking can be missed without loss, and it stops when less motion is asked for. The list is one stop for Tab, always the chosen alarm, and arrow keys choose, so the ring, the focus and Enter are about the same alarm. The encoder reaches the list and the keys of the alarm; horn, tabs, connection and Undo need touch or Tab. New alarms are announced and never move the choice. Keys are 48 to 76 px high. Known gaps: screen readers get new alarms politely, not at once, and the demo makes no horn sound.",
    "controls": [
     {
      "input": "Tap an alarm, encoder or arrow keys",
@@ -24886,7 +24902,7 @@
     },
     {
      "input": "Encoder press (Enter)",
-     "does": "Goes to the keys on the right. Turning then moves between them, and past the last one back to the list. Escape does that too"
+     "does": "Goes to the keys of the alarm that has the focus. They ignore presses for half a second. Turning then moves between them, and past the last one back to the list. Escape does that too"
     },
     {
      "input": "I have seen it",
@@ -24905,12 +24921,16 @@
      "does": "Alarms on pause, with the way back"
     },
     {
+     "input": "Undo, beside the tabs",
+     "does": "Takes back the last seen, pause or bring back, also when the alarm has left the list. It names the alarm"
+    },
+    {
      "input": "Silence horn",
      "does": "Only the sound. The alarms stay"
     },
     {
-     "input": "Sensors OK, then Connect again",
-     "does": "No data and old values, then connecting, then 12 more alarms with one cause that can be seen in one press"
+     "input": "Connected, then Connect again",
+     "does": "No data and old values, then connecting, then 12 more alarms with one cause that can be seen in one press. The top line counts the sensors without data"
     },
     {
      "input": "Not seen",
@@ -24981,9 +25001,9 @@
     },
     "tester": "relief operator who does not know the plant",
     "date": "2026-12-28",
-    "rounds": 1,
-    "findings": 6,
-    "fixed": 6
+    "rounds": 2,
+    "findings": 14,
+    "fixed": 12
    }
   },
   {
@@ -33964,7 +33984,7 @@
    "name": "Notification centre on a smart display",
    "origin": "sourced",
    "summary": "A light and one line at rest. Ask what is new, and it reads one tile after another, each with one button.",
-   "description": "At rest the display shows the time, the first thing that is new, and a light along the edge that can be seen from the next room. Asked what is new, it shows one tile per thing and reads them in turn, with a frame around the tile it is reading. A spoken “got it” or “remind me” acts on the framed tile. Each tile has the one action that fits, such as a reminder or the shopping list. A private notice says only for whom it is, and opens for that voice.",
+   "description": "At rest the display shows the time, the first thing that is new, and a light along the edge that can be seen from the next room. Asked what is new, it shows one tile per thing and reads them in turn, with a frame around the tile it is reading. A spoken “got it” or “remind me” acts on the framed tile, and undo brings the frame back to the notice it returns. Each tile has the one action that fits, such as a reminder or the shopping list. A private notice says only for whom it is, and opens for that voice.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 26,
@@ -34030,7 +34050,7 @@
      "verified": true
     }
    ],
-   "differsFromSource": "Shows all notices as tiles while they are read, gives each one fitting action, and names the person a private one is for. Clearing can be undone.",
+   "differsFromSource": "Shows all notices as tiles while they are read, gives each one fitting action, and names the person a private one is for. Everything done to a notice can be undone, also by voice, and only whole commands act.",
    "whenToUse": [
     "Appliances, doorbells, deliveries and alarms that concern whoever is at home",
     "People have wet hands or stand across the room",
@@ -34041,7 +34061,7 @@
     "Danger now, such as smoke: sound an alarm, do not queue it",
     "More than about six at once: send fewer, or only the ones that need a hand"
    ],
-   "a11y": "Everything works by voice, touch and dial. What is spoken is written at the foot of the screen and announced. Targets are at least 52 px, titles 24 px and more. The light comes with a line of text. Without motion the light stays on and does not pulse. The frame shows which tile a spoken word acts on, and reading on does not move the focus. Known gaps: private notices need a voice, so people who do not speak read them on the phone. The spoken pace cannot be changed.",
+   "a11y": "Everything works by voice, touch and dial. What is spoken is written at the foot of the screen and announced. Targets are at least 52 px, titles 24 px and more. The light comes with a line of text. Without motion the light stays on and does not pulse. The frame shows which tile a spoken word acts on. Going onto a tile with the dial or Tab makes the reading wait and moves the frame there, so the frame, the focus and Enter are about the same tile. Known gaps: private notices need a voice, so people who do not speak read them on the phone. The spoken pace cannot be changed.",
    "controls": [
     {
      "input": "Show, or say what is new",
@@ -34049,19 +34069,23 @@
     },
     {
      "input": "Play, pause",
-     "does": "Reads one tile after another, and goes on where it was paused"
+     "does": "Reads one tile after another, and goes on where it was paused, with the ones not read yet"
     },
     {
-     "input": "Voice: next, got it, remind me, stop, undo",
-     "does": "Acts on the framed tile. Got it clears it, remind me sets a reminder"
+     "input": "Voice: next, got it, remind me, repeat, stop",
+     "does": "Acts on the framed tile. A name works too: clear the parcel, remind me about the washing. Said just as the frame moves on, it asks first"
+    },
+    {
+     "input": "Voice: undo, or undo the parcel",
+     "does": "Takes back the last thing, then the one before, also from the clock. The frame goes to the notice that came back. While tiles are read, it is read again, and then the others"
     },
     {
      "input": "Voice: add to the shopping list, clear all, close",
-     "does": "Finds the battery tile by itself, clears all but the private one, or goes back to the clock"
+     "does": "Finds the battery tile by itself, clears all but the private one, or goes back to the clock. Half a command or ordinary talk changes nothing"
     },
     {
      "input": "Button on a tile",
-     "does": "Its one action, with Undo in the same place"
+     "does": "Its one action, with Undo in the same place. Presses right after it are ignored for half a second"
     },
     {
      "input": "I am Kate, by voice or its button",
@@ -34073,7 +34097,7 @@
     },
     {
      "input": "Dial (wheel or arrow keys), Enter",
-     "does": "Moves from play along the tiles to the top row, and chooses"
+     "does": "Moves from play along the tiles to the top row, and chooses. On a tile the reading waits and the frame comes along"
     },
     {
      "input": "Escape, or a minute without use",
@@ -34149,9 +34173,9 @@
     },
     "tester": "parent unpacking groceries, hands full, glancing at the kitchen display",
     "date": "2026-12-28",
-    "rounds": 1,
-    "findings": 20,
-    "fixed": 18
+    "rounds": 2,
+    "findings": 30,
+    "fixed": 26
    }
   },
   {

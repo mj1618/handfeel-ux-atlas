@@ -89,7 +89,7 @@ Sales gets the full width, the other four figures stand two by two. Lists follow
 - [Metric tabs over a chart](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
 - Alternative to [Report menu with standard reports](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/report-menu.md): A list of named reports at the side. Each one has the same chart and table.
 - Alternative to [Goals scorecard](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/goals-scorecard.md): One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
-- Alternative to [Net worth overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/net-worth-overview.md) in Bank account overview pages: Everything you have less everything you owe, month by month, with each part below.
+- Alternative to [Filterable analytics overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/filterable-analytics-overview.md) in Analytics screens: Four figures, one chart and four lists; press any row to narrow the whole page.
 
 ## Tested by agents, not by people
 

@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Long histories, several clinics, a new doctor, and questions such as “when was my last tetanus shot?”
 - Avoid when: People come for one value, or the record holds fewer than about five entries.
 - Gains: Shows what came after what; One place for entries from every clinic; Gaps are visible, with a way to fill them
-- Costs: Gets long: needs years, filters and search; What counts today has to be repeated: at the side, on a phone after the last entry; Values are inside the entries
+- Costs: Gets long: needs years, filters and search; What counts today has to be repeated: at the side, on a phone in one line on top; Values are inside the entries
 - Seen in: NHS Wales App, Elation Health, MedicalDirector Helix
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/medical-timeline.html (add `?state=letters-only`, `?state=first-visit`, `?state=child`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/medical-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/medical-timeline-phone.jpg)
@@ -42,7 +42,7 @@ Rebuild it with the product's own components.
 - Pinned box, coming dates and gaps show only when all kinds are shown and nothing is searched
 - Years without entries are left out of the year list
 - Kinds without entries are left out of the filter
-- The current year is marked while scrolling. A jump moves the focus to the year heading
+- The current year is marked while scrolling. A pressed year stays marked until the person scrolls, also when the page is too short to bring it to the top. A jump moves the focus to the year heading
 - Above about 200 entries load ten years at a time, but search all of them
 - Ask, book and report open in a dialog and return to the same place. Each sends a message with Undo
 - Report a mistake: choose what is wrong, add what it should say. The entry keeps standing with “You reported a mistake”, because it may still be true
@@ -65,7 +65,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Kinds and years become two strips that scroll sideways, with the search between them. The date stands above the title, and the round marks stay at the left edge. “What counts now” comes after the last entry, so search is the short way to an allergy.
+Kinds and years become two strips that scroll sideways, with the search between them. A pressed kind is moved into view. The date stands above the title. One row under the page title names the allergy and counts medicines and conditions; it jumps to “What counts now” after the last entry.
 
 ## Accessibility
 
@@ -94,9 +94,9 @@ Kinds and years become two strips that scroll sideways, with the search between 
 
 ## Tested by agents, not by people
 
-- Feel: The place to ask when something happened. Search does the work, the list gives the story.
-- Reached 10 of 10 goals, 1.1 presses on average, ease 5.6 of 7
-- Easy: Typing “bone” finds the wrist, the date and the hospital at once; What needs the patient is pinned above the events; The next dates and who reads the open result stand on the first screen
-- Hard: Whether a dose worked is not in the entries: Medicines shows only the reading before; On a phone the present state comes after 21 entries
-- Still open: Coming dates run from the farthest to the nearest, which is right for the line but puts next December first
+- Feel: A diary that can be searched. Strong for “when”, slower for “how am I now”.
+- Reached 10 of 12 goals, 1.4 presses on average, ease 5.2 of 7
+- Easy: Everyday words find the old event, and the answer is in the result itself; What needs the patient is pinned on top, with its button
+- Hard: Values and trends are behind other lists; On a phone it is by far the longest page
+- Still open: Coming dates run from the farthest to the nearest. That fits newest first, but puts next December on top
 - Verdict: ship

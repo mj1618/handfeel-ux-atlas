@@ -32,7 +32,7 @@ body { background: var(--bg); }
 .side { position: sticky; top: 84px; display: grid; gap: 0; } .side section { padding: 20px; } .side section + section { border-top: 1px solid var(--line); } .side h2 { font-size: var(--fs-14); line-height: 20px; margin: 0 0 8px; }
 .say { font-size: var(--fs-16); line-height: 28px; text-wrap: pretty; } .say a { font-weight: var(--fw-strong); color: inherit; text-decoration: underline; text-decoration-color: var(--line-field); text-decoration-thickness: 1px; text-underline-offset: 5px; } .say a:hover { color: var(--accent); text-decoration-color: currentColor; } .say a.is-gap { color: var(--text-muted); font-weight: var(--fw-regular); }
 .pays { width: 100%; border-collapse: collapse; } .pays td { padding: 5px 0; vertical-align: top; } .pays td + td { padding-left: 12px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; } .pays s { color: var(--text-muted); } .pays .is-loss td:last-child { color: var(--warn); }
-.checks { display: grid; gap: 14px; } .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px 8px; } .checks .ui-icon { margin-top: 0; } .checks .is-warn > .ui-icon { color: var(--warn); } .checks .is-ok > .ui-icon { color: var(--text-muted); } .checks b { font-weight: var(--fw-medium); } .checks div > .ui-btn { margin-top: 8px; }
+.checks { display: grid; gap: 14px; } .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px 8px; } .checks .ui-icon { margin-top: 0; } .checks .is-warn > .ui-icon { color: var(--warn); } .checks .is-ok > .ui-icon { color: var(--text-muted); } .checks b { font-weight: var(--fw-medium); } .checks div > .ui-btn { margin-top: 8px; } .checks .is-none { display: block; }
 .mini { display: none; }
 @media (max-width: 860px) { body { background: var(--surface); } .page { display: block; padding: 0 0 24px; } .main { gap: 0; } .page .ui-card { border-width: 0 0 8px; border-color: var(--bg); border-radius: 0; } .page > .ui-alert { margin: 16px; } .side { position: static; } .side section { padding: 20px 16px; } .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); } .top .w-only { display: none; }
   .mini { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line-press); background: var(--surface); } .mini > div { flex: 1; min-width: 0; } .mini p { font-weight: var(--fw-medium); overflow-wrap: anywhere; } html { scroll-padding-bottom: 96px; scroll-padding-top: 72px; } .mini .ui-btn--link { min-height: 32px; } }
@@ -82,7 +82,7 @@ body { background: var(--bg); }
     <section class="ui-card"><div class="ui-card__body"><h2>Together with other offers</h2>
       <div class="ticks"><label class="ui-choice"><input class="ui-check" type="checkbox" id="w-ship"><span class="ui-choice__text"><span>Free delivery</span><span class="ui-small ui-muted">Now: orders over $120</span></span></label>
         <label class="ui-choice"><input class="ui-check" type="checkbox" id="w-auto"><span class="ui-choice__text"><span>Automatic offers</span><span class="ui-small ui-muted">Now: 15% off shoes, until 4 January</span></span></label>
-        <label class="ui-choice"><input class="ui-check" type="checkbox" id="w-code"><span class="ui-choice__text"><span>Other codes</span><span class="ui-small ui-muted">Now: WELCOME10, 10% off a first order</span></span></label></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="w-code"><span class="ui-choice__text"><span>Other codes</span><span class="ui-small ui-muted">Now: WELCOME10, 10% off a first order. From 7 January: NEWS15, 15% off</span></span></label></div>
       <p class="ui-help">Where two offers cannot be used together, the shopper gets the larger one.</p>
     </div></section>
     <section class="ui-card" id="when"><div class="ui-card__body"><h2>Dates</h2>
@@ -153,7 +153,7 @@ const things = () => (S.on === 'all' ? (S.kind === 'pct' || S.kind === 'ship' ? 
 function sentence() {
   const t = things(), first = { pct: 'pct', amt: 'amt', bxgy: 'buy', ship: 'kind' }[S.kind];
   let s = ph(first, blank() ? 'No amount yet' : offer(), blank()) + (blank() ? ',' : '') + (S.kind === 'bxgy' ? ' on ' : S.kind === 'ship' ? ' for ' : S.kind === 'amt' && S.per === 'order' ? ' an order with ' : ' ') + ph(S.on === 'cats' ? 'cats' : S.on === 'ids' ? 'ids' : 'on', t || 'nothing chosen yet', !t);
-  if (S.on !== 'ids' && S.out.length) s += `, but not ${ph('out', and(S.out.map((i) => `the ${lower(GOODS[i].name)}`)))}`;
+  const out = S.out.filter((i) => S.on === 'all' || S.cats.includes(GOODS[i].cat)); if (S.on !== 'ids' && out.length) s += `, but not ${ph('out', and(out.map((i) => `the ${lower(GOODS[i].name)}`)))}`;
   if (S.min === 'spend') s += `, when they spend ${ph('minv', `${money(num(S.minv) || 0).replace('.00', '')} or more`)}`; if (S.min === 'count') s += `, from ${ph('minv', some(num(S.minv) || 0, 'item'))}`;
   s += S.how === 'code' ? `, with the code ${ph('code', S.code || 'not set', !S.code)}` : `, taken off ${ph('how', 'by itself')}`;
   s += `. From ${ph('from', S.from ? `${day(S.from, 1)}, ${S.t1 || 'time not set'}` : 'not set', !S.from || !S.t1)} ${S.open ? `until ${ph('open', 'you stop it')}` : `to ${ph('to', S.to ? `${day(S.to, 1)}, ${S.t2 || 'time not set'}` : 'not set', !S.to || !S.t2)}`}. `;
@@ -167,33 +167,35 @@ function notes() {
   const out = [], ids = hit(), at = (id) => after(id);
   if (S.kind !== 'ship') {
     const zero = S.kind === 'amt' ? ids.filter((i) => at(i) === 0 && !(S.min === 'spend' && num(S.minv) > GOODS[i].price)) : [];
-    if (zero.length) out.push({ t: `The ${lower(GOODS[zero[0]].name)} costs nothing on its own`, p: `${offer()} is more than its price of ${money(GOODS[zero[0]].price)}.`, b: `Ask for ${money(num(S.amt) * 4).replace('.00', '')} or more`, f: () => { S.min = 'spend'; S.minv = String(r2(num(S.amt) * 4)); } });
+    if (zero.length) out.push({ t: `The ${lower(GOODS[zero[0]].name)} costs nothing on its own`, p: `${offer()} is more than its price of ${money(GOODS[zero[0]].price)}.`, b: `Ask for ${money(num(S.amt) * 4).replace('.00', '')} or more`, d: `Now for orders of ${money(num(S.amt) * 4).replace('.00', '')} or more`, f: () => { S.min = 'spend'; S.minv = String(r2(num(S.amt) * 4)); } });
     const loss = ids.filter((i) => !zero.includes(i) && keep(at(i), i) < 0 && !(S.kind === 'amt' && S.per === 'order' && S.min === 'spend'));
-    if (loss.length === 1) out.push({ t: `You lose ${money(-keep(at(loss[0]), loss[0]))} on each ${lower(GOODS[loss[0]].name)}`, p: `Of the ${money(at(loss[0]))} shoppers pay, ${money(at(loss[0]) / 11)} is GST. You paid ${money(GOODS[loss[0]].cost)} for it.`, b: 'Leave it out', f: () => leave(loss) });
-    if (loss.length > 1) out.push({ t: `You lose money on ${loss.length} products`, p: `${and(loss.map((i) => GOODS[i].name))}.`, b: `Leave out these ${loss.length}`, f: () => leave(loss) });
-    if (S.codes && S.kind === 'pct') { const both = r2(100 - (100 - num(S.pct)) * 0.9); out.push({ t: `A first order can get ${both}% off`, p: 'WELCOME10 comes on top of this code.', b: 'Do not allow other codes', f: () => { S.codes = false; } }); }
+    if (loss.length === 1) out.push({ t: `You lose ${money(-keep(at(loss[0]), loss[0]))} on each ${lower(GOODS[loss[0]].name)}`, p: `Of the ${money(at(loss[0]))} shoppers pay, ${money(at(loss[0]) / 11)} is GST. You paid ${money(GOODS[loss[0]].cost)} for it.`, b: 'Leave it out', d: `The ${lower(GOODS[loss[0]].name)} is left out`, f: () => leave(loss) });
+    if (loss.length > 1) out.push({ t: `You lose money on ${loss.length} products`, p: `${and(loss.map((i) => GOODS[i].name))}.`, b: `Leave out these ${loss.length}`, d: `${loss.length} products are left out`, f: () => leave(loss) });
+    if (S.codes && S.kind === 'pct') { const both = r2(100 - (100 - num(S.pct)) * 0.9); const news = (S.open || S.to >= '2027-01-07') && S.from && S.from <= '2027-01-13', most = r2(100 - (100 - num(S.pct)) * 0.85); out.push({ t: news ? `Subscribers can get ${most}% off` : `A first order can get ${both}% off`, p: news ? `NEWS15 comes on top from ${span(S.from > '2027-01-07' ? S.from : '2027-01-07', S.open || S.to > '2027-01-13' ? '2027-01-13' : S.to)}. WELCOME10 does on a first order.` : 'WELCOME10 comes on top of this code.', b: 'Do not allow other codes', d: 'Other codes cannot be added now', f: () => { S.codes = false; } }); }
     if (!S.auto && ids.some((i) => GOODS[i].cat === 'Shoes') && S.from && S.from <= '2027-01-04') out.push({ t: 'Shoes are 15% off until 4 January', p: 'Shoppers get the larger of the two, not both.' });
   }
   if (S.open) out.push({ t: 'It has no end', p: 'It runs until somebody stops it.' });
-  if (!S.once && S.how === 'code' && !S.cap) out.push({ t: 'A shared code can be used without limit', p: 'One customer can use it on every order.', b: 'Limit to once per customer', f: () => { S.once = true; } });
+  if (!S.once && S.how === 'code' && !S.cap) out.push({ t: 'A shared code can be used without limit', p: 'One customer can use it on every order.', b: 'Limit to once per customer', d: 'Now once per customer', f: () => { S.once = true; } });
   return out;
 }
 const leave = (ids) => { if (S.on === 'ids') S.ids = S.ids.filter((i) => !ids.includes(i)); else S.out = [...new Set([...S.out, ...ids])]; };
 const saveText = () => (mode === 'live' || mode === 'planned' ? 'Save changes' : S.from && S.from <= '2026-12-28' ? 'Start now' : 'Schedule');
+// Writes only what changed, so a press on a button that is drawn here again is never lost
+const put = (el, html) => { if (el.uiHtml !== html) { el.innerHTML = html; el.uiHtml = html; } };
 let list = []; const WHEN = ['from', 't1', 'to', 't2'];
 function draw() {
   const ids = hit(), show = (id, on) => { by(id).hidden = !on; };
   show('f-pct', S.kind === 'pct'); show('f-amt', S.kind === 'amt'); show('f-bxgy', S.kind === 'bxgy'); show('f-cats', S.on === 'cats'); show('f-ids', S.on === 'ids'); show('f-out', S.on !== 'ids'); show('f-code', S.how === 'code'); show('f-name', S.how === 'auto'); show('f-minv', S.min !== 'none'); show('f-capn', S.cap); show('f-to', !S.open);
   by('minv-a').hidden = S.min !== 'spend';
   by('h1').textContent = (S.how === 'code' ? S.code : S.title) || 'New discount';
-  by('say').innerHTML = sentence();
+  put(by('say'), sentence());
   const rows = S.kind === 'ship' ? '<tr><td>Standard delivery</td><td><s>$9.95</s></td><td>$0.00</td></tr>' : ids.slice(0, 6).map((i) => { const loss = keep(after(i), i) < 0; const n = (num(S.buy) || 1) + (num(S.get) || 0), k = S.kind === 'bxgy' ? n : 1; return `<tr${loss ? ' class="is-loss"' : ''}><td>${k > 1 ? `${k} × ` : ''}${esc(GOODS[i].name)}</td><td><s>${money(GOODS[i].price * k)}</s></td><td>${money(after(i) * k)}</td></tr>`; }).join('');
   by('pays').innerHTML = rows || '<tr><td class="mute">Choose what it applies to, and the new prices show here.</td></tr>';
   by('more').textContent = ids.length > 6 && S.kind !== 'ship' ? `and ${ids.length - 6} more` : S.kind === 'amt' && S.per === 'order' && ids.length ? 'Each bought on its own' : '';
   list = ids.length || S.kind === 'ship' ? notes() : [];
-  by('checks').innerHTML = list.length ? list.map((n, i) => `<li class="is-warn">${ui.icon('alert')}<div><b>${esc(n.t)}</b><p class="small mute">${esc(n.p)}</p>${n.b && mode !== 'ended' ? `<button class="ui-btn ui-btn--sm" type="button" data-fix="${i}">${esc(n.b)}</button>` : ''}</div></li>`).join('') : ids.length || S.kind === 'ship' ? `<li class="is-ok">${ui.icon('check')}<div><b>Nothing sells at a loss</b><p class="small mute">And nothing here clashes with your other offers.</p></div></li>` : '<li class="is-ok"><span></span><p class="small mute">Nothing to check yet.</p></li>';
+  put(by('checks'), list.length ? list.map((n, i) => `<li class="is-warn">${ui.icon('alert')}<div><b>${esc(n.t)}</b><p class="small mute">${esc(n.p)}</p>${n.b && mode !== 'ended' ? `<button class="ui-btn ui-btn--sm" type="button" data-fix="${i}">${esc(n.b)}</button>` : ''}</div></li>`).join('') : ids.length || S.kind === 'ship' ? `<li class="is-ok">${ui.icon('check')}<div><b>Nothing sells at a loss</b><p class="small mute">And nothing here clashes with your other offers.</p></div></li>` : '<li class="is-none"><p class="small mute">Nothing to check yet.</p></li>');
   const t = saveText(); document.querySelectorAll('[data-save]').forEach((b) => { b.textContent = t; b.hidden = mode === 'ended'; b.disabled = (mode === 'live' || mode === 'planned') && !dirty; });
-  by('mini-t').textContent = `${offer()}${things() ? ` ${blank() ? 'on ' : ''}${things()}` : ''}${S.from && S.to && !S.open ? `, ${span(S.from, S.to)}` : ''}`; by('mini-b').textContent = list.length ? `${some(list.length, 'thing')} to check` : 'See the summary';
+  by('mini-t').textContent = `${offer()}${things() ? ` ${blank() || S.kind === 'bxgy' || S.kind === 'ship' ? 'on ' : ''}${things()}` : ''}${S.from && S.to && !S.open ? `, ${span(S.from, S.to)}` : ''}`; by('mini-b').textContent = list.length ? `${some(list.length, 'thing')} to check` : 'See the summary';
 }
 // Put the model into the fields: once at the start, and after a fix. Never while somebody types.
 // `keep`: a date or time that cannot be read stays as it was typed
@@ -214,7 +216,8 @@ const RULES = {
   from: () => (S.from ? '' : unread('from') ? 'Write the start date like 2 Jan 2027' : 'Choose a start date'), t1: () => (S.t1 ? '' : unread('t1') ? 'Write the start time like 9:00 am' : 'Choose a start time'), t2: () => (S.open || S.t2 ? '' : unread('t2') ? 'Write the end time like 9:00 am' : 'Choose an end time'),
   to: () => (S.open ? '' : !S.to ? (unread('to') ? 'Write the end date like 9 Jan 2027' : 'Choose an end date, or tick "No end date"') : S.from && S.to < S.from ? `The end is before the start on ${day(S.from)}` : '') };
 const check = (id) => err(id, RULES[id]());
-const recheck = () => Object.keys(RULES).forEach((id) => { if (by(id).getAttribute('aria-invalid') || !by(`${id}-e`).hidden) check(id); });
+const recheck = () => { Object.keys(RULES).forEach((id) => { if (by(id).getAttribute('aria-invalid') || !by(`${id}-e`).hidden) check(id); }); if (!by('errs').hidden) tell(Object.keys(RULES).map((id) => [id, RULES[id]()]).filter(([, t]) => t)); };
+const tell = (bad) => { by('errs').hidden = !bad.length; by('errs-t').textContent = bad.length === 1 ? 'One thing to fix first' : `${bad.length} things to fix first`; put(by('errs-l'), bad.map(([id, t]) => `<li><button class="ui-link" type="button" data-go="${id}">${esc(t)}</button></li>`).join('')); };
 const changed = () => { dirty = true; recheck(); draw(); if (mode !== 'draft') by('said').textContent = 'Changes not saved'; };
 
 for (const id of ['cats']) by('c-cats').querySelector('.ui-listbox').innerHTML = CATS.map((c) => `<div class="ui-option" role="option" data-value="${c}"><span class="ui-option__text">${c}</span><span class="ui-option__end">${Object.values(GOODS).filter((g) => g.cat === c).length}</span></div>`).join('');
@@ -225,31 +228,33 @@ by('form').addEventListener('input', (e) => { const t = e.target; if (['pct', 'a
 by('form').addEventListener('change', (e) => { const t = e.target; if (['per', 'min', 'who'].includes(t.id)) S[t.id] = t.value; else if (['once', 'cap', 'open'].includes(t.id)) S[t.id] = t.checked; else if (t.id === 'w-ship') S.ship = t.checked; else if (t.id === 'w-auto') S.auto = t.checked; else if (t.id === 'w-code') S.codes = t.checked; else if (['kind', 'on', 'how'].includes(t.name)) S[t.name] = t.value; else return; changed(); });
 by('form').addEventListener('ui:change', (e) => { const k = { 'c-cats': 'cats', 'c-ids': 'ids', 'c-out': 'out', 'c-from': 'from', 'c-to': 'to', 'c-t1': 't1', 'c-t2': 't2' }[e.target.id]; if (!k) return; const v = e.detail.value; S[k] = ['cats', 'ids', 'out'].includes(k) ? [].concat(v ?? []) : v || ''; if (k === 'from' && S.to && S.to < S.from && S.from) { S.to = D.iso(D.addDays(D.fromIso(S.from), 7)); by('c-to').uiSet(S.to); } changed(); });
 by('form').addEventListener('focusout', (e) => { const id = e.target.id; if (id === 'code') e.target.value = S.code; if (['pct', 'amt', 'code', 'title', 'minv', 'capn'].includes(id) && e.target.value) check(id); });
+// The calendar for the end opens at the start, and nothing before it can be chosen
+let endCal = null; const endBtn = by('c-to').querySelector('button'); by('c-to').addEventListener('click', (e) => { if (!e.target.closest('button')) return; by('to').dataset.min = S.from; if (endCal) endCal.dataset.min = S.from; }, true); endBtn.addEventListener('click', () => { endCal ||= document.querySelector('.ui-popover:popover-open .ui-cal'); });
 by('make').onclick = () => { const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; S.code = Array.from({ length: 8 }, () => abc[Math.floor(Math.random() * abc.length)]).join(''); by('code').value = S.code; err('code', ''); changed(); };
 const go = (id) => { const el = id === 'on' || id === 'kind' || id === 'how' ? document.querySelector(`[name=${id}]:checked`) : by(id); el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
 by('say').onclick = (e) => { const b = e.target.closest('[data-to]'); if (b) { e.preventDefault(); go(b.dataset.to); } };
-by('checks').onclick = (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; const old = JSON.stringify(S), n = list[b.dataset.fix]; n.f(); fill(true); changed(); ui.toast(`${n.b}: done`, { action: 'Undo', onAction() { Object.assign(S, JSON.parse(old)); fill(true); changed(); } }); by('chk-h').focus({ preventScroll: true }); };
+by('checks').onclick = (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; const old = JSON.stringify(S), n = list[b.dataset.fix]; n.f(); fill(true); changed(); ui.toast(n.d, { action: 'Undo', onAction() { Object.assign(S, JSON.parse(old)); fill(true); changed(); } }); by('chk-h').focus({ preventScroll: true }); };
 by('mini-b').onclick = () => by('side').scrollIntoView({ block: 'start', behavior: 'smooth' });
 function save() {
   const at = document.activeElement; if (at?.matches('[data-ui-date] input, [data-ui-time] input')) { at.blur(); at.focus(); } // saved by a key: what is still being typed counts
-  const bad = Object.keys(RULES).map(check).filter(Boolean); by('errs').hidden = !bad.length;
-  if (bad.length) { by('errs-t').textContent = bad.length === 1 ? 'One thing to fix first' : `${bad.length} things to fix first`; by('errs-l').innerHTML = bad.map(([id, t]) => `<li><button class="ui-link" type="button" data-go="${id}">${esc(t)}</button></li>`).join(''); if (bad.every(([id]) => WHEN.includes(id))) return go(bad[0][0]); by('errs').focus({ preventScroll: true }); by('errs').scrollIntoView({ block: 'center' }); return; }
+  const bad = Object.keys(RULES).map(check).filter(Boolean); tell(bad);
+  if (bad.length) { if (bad.every(([id]) => WHEN.includes(id))) return go(bad[0][0]); by('errs').focus({ preventScroll: true }); by('errs').scrollIntoView({ block: 'center' }); return; }
   dirty = false;
   if (mode !== 'draft') { by('said').textContent = 'Saved'; draw(); ui.toast(mode === 'live' ? 'Saved. New baskets get the new offer from now on' : `Saved. It starts on ${day(S.from, 1)}`); return; }
-  const was = mode; mode = S.from <= '2026-12-28' ? 'live' : 'planned'; head(); draw();
+  const was = mode; mode = S.from <= '2026-12-28' ? 'live' : 'planned'; head('', '', true); draw(); by('h1').focus({ preventScroll: true });
   ui.toast(mode === 'live' ? `${by('h1').textContent} is on now` : `Scheduled. It starts on ${day(S.from, 1)} at ${S.t1}`, { kind: 'good', action: 'Undo', onAction() { mode = was; head(); draw(); } });
 }
 document.querySelectorAll('[data-save]').forEach((b) => { b.onclick = save; });
 by('errs-l').onclick = (e) => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); };
 by('back').onclick = () => ui.toast('Back to all discounts');
 by('stop').onclick = (e) => ui.open('halt', e.currentTarget);
-by('halt').addEventListener('close', () => { if (by('halt').returnValue !== 'stop') return; mode = 'ended'; S.to = '2026-12-28'; head('Stopped today at 2:14 pm', 'Used on 83 orders. Shoppers saved $1,412.60.'); draw(); });
+by('halt').addEventListener('close', () => { if (by('halt').returnValue !== 'stop') return; mode = 'ended'; S.to = '2026-12-28'; S.open = false; const hour = document.querySelector('[name=hold]').checked; S.t2 = hour ? '3:14 pm' : '2:14 pm'; fill(); head(hour ? 'Stopped today at 2:14 pm. Open baskets keep it until 3:14 pm' : 'Stopped today at 2:14 pm', 'Used on 83 orders. Shoppers saved $1,412.60.'); draw(); by('h1').focus({ preventScroll: true }); });
 by('again').onclick = () => { mode = 'draft'; S.from = '2027-01-02'; S.to = '2027-01-09'; S.code = S.code.replace(/\d*$/, (n) => `${n}B`); fill(); head(); draw(); by('h1').focus(); ui.toast('Copied with a new code and new dates. Nothing has started'); };
-function head(t, p) {
+function head(t, p, fresh) {
   const b = by('badge'), ro = mode === 'ended'; b.textContent = { draft: 'Draft', planned: 'Scheduled', live: 'On now', ended: 'Ended' }[mode]; b.className = `ui-badge${mode === 'live' ? ' ui-badge--good' : ''}`;
   by('stop').hidden = mode !== 'live'; by('stop').classList.remove('w-only'); by('note').hidden = mode === 'draft' || mode === 'planned'; by('again').hidden = !ro; by('said').textContent = mode === 'planned' ? `Starts ${day(S.from, 1)}` : '';
   by('chk-h').textContent = ro ? 'How it was set' : mode === 'live' ? 'Worth a look' : 'Check before it starts';
-  if (mode === 'live') { by('note-t').textContent = 'Used on 83 orders so far. Shoppers saved $1,412.60.'; by('note-p').textContent = 'The code and the start are fixed now, because people have them. Other changes count for new baskets at once.'; }
+  if (mode === 'live') { by('note-t').textContent = fresh ? 'On since a moment ago. Not used yet.' : 'Used on 83 orders so far. Shoppers saved $1,412.60.'; by('note-p').textContent = 'The code and the start are fixed now, because people have them. Other changes count for new baskets at once.'; }
   if (ro) { by('note-t').textContent = t || 'Ended on 9 December. Used on 214 orders, shoppers saved $3,640.20.'; by('note-p').textContent = p || 'An ended discount cannot be changed, so old orders still add up.'; }
   by('form').querySelectorAll('input, select, button').forEach((x) => { x.disabled = ro || (mode === 'live' && ['code', 'make', 'from', 't1'].includes(x.id)) || (mode === 'live' && (x.name === 'how' || x.closest('#c-from'))); });
 }

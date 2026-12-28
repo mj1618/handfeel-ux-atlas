@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Places with many regulars and links from a text, a profile or a card
-- Avoid when: People do not know you yet, or most of them should talk to you first
+- Avoid when: People do not know you yet, or most of them should talk to you first. Take booking-screen/public-booking-page when booking has a page of its own; this one when booking is the home page and prices, team and reviews follow below
 - Gains: Two presses and two fields to a confirmed booking in the next five days; Shows how busy you are without a word; Takes work off the phone at night
 - Costs: Newcomers meet a calendar before they know what the place is; Needs a diary that is always right; A week without free times makes a poor front page; Says at once that nothing is free this hour, and hides that you could walk in
 - Seen in: Square Appointments (booking built into the site), HubSpot scheduling pages
@@ -33,14 +33,14 @@ Rebuild it with the product's own components.
 
 - Open or closed is worked out from the weekly hours and a list of days that differ, at the moment the page opens, and again every minute.
 - A press on a phone number opens the dialler on a phone. On a computer it copies the number and says so. Directions does the same with the address and the maps app.
-- Every change of a setting redraws the times and drops the chosen time.
+- Every change of a setting redraws the times and drops the chosen time. A name or number already typed stays.
 - Closed days keep their column and say why: "Closed, New Year’s Day". Days without a free time say "Full".
 - Today shows only times at least 30 minutes ahead.
 - If the first free day is more than five days away, the calendar opens there.
 - When the chosen person has nothing in seven days, the calendar gives way to one sentence and three ways on: jump to their first day, the first colleague who is free, or a text when something comes up.
 - If somebody else took the time meanwhile, name and mobile stay, and the three nearest times of that day are offered in the same box.
 - After a visit this device remembers service and person and offers "Same again", with "Not you? Forget this" beside it. Nothing private is shown beyond the first name.
-- No account, no card. Changing and cancelling work through the link in the text.
+- No account, no card. The line under the button tells the truth for the chosen time: free to cancel until 24 hours before, or half the price because it is closer. Changing and cancelling work through the link in the text.
 
 ## States
 
@@ -58,7 +58,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The settings shrink to one box, "Cut and blow-dry, $95, shoulder hair, Northcote, anyone free", with Change, which says Done while the settings are open. Below it seven days in one row with the number of free times, then the times of the marked day. The box follows, and the page scrolls to it after a press on a time.
+The settings shrink to one box, "Cut and blow-dry, $95, shoulder hair, Northcote, anyone free", with Change, which says Done while the settings are open. Below it seven days in one row with the number of free times, then the date and times of the marked day. The link to addresses and hours stands under the title. The box follows, and the page scrolls to it after a press on a time.
 
 ## Accessibility
 
@@ -85,6 +85,7 @@ The settings shrink to one box, "Cut and blow-dry, $95, shoulder hair, Northcote
 ## Also consider
 
 - [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
+- [Public booking page](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
 - [Book a call page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
 - [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
 - Alternative to [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
@@ -92,8 +93,8 @@ The settings shrink to one box, "Cut and blow-dry, $95, shoulder hair, Northcote
 
 ## Tested by agents, not by people
 
-- Feel: Fastest by far when you know what you want. A newcomer meets a calendar and no word about the place.
-- Reached 10 of 10 goals, 2.5 presses on average, ease 5 of 7
-- Easy: Two presses fewer to a weekend booking than anywhere else; A time that was just taken keeps your name and offers three others; Works with the keyboard alone, and a double Enter books once
-- Hard: Looks as if nothing is possible within the hour, although you can walk in; The second branch is hidden behind a setting or a link
+- Feel: Quickest way to a chair. It feels made for people who have been here before.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.3 of 7
+- Easy: Tomorrow morning in 2 presses, on a phone 4; What is typed stays when the time or the service changes; It says before booking what cancelling this time costs
+- Hard: No word on why to choose this place; The second branch is behind a setting or a link; A walk-in today is not mentioned on the first screen
 - Verdict: ship

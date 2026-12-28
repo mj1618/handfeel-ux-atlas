@@ -113,6 +113,7 @@
     if (d === 'back') { const k = placed.indexOf(p); placed.splice(k, 1); if (p.from) p.from.done = false; draw(); $('panel').querySelector('.idea')?.focus({ focusVisible: false }); ui.toast(`Put back: ${p.short}`, { action: 'Undo', onAction() { placed.splice(k, 0, p); if (p.from) p.from.done = true; draw(); } }); }
   });
   $('panel').addEventListener('input', (e) => { if (e.target.id !== 'n') return; const i = ideas.find((x) => x.id === open); i.n = Math.max(0, Math.min(i.ask[2], Math.round(+e.target.value || 0))); $('total').textContent = money(i.gain(i.n)); const g = e.target.closest('.idea').querySelector('.gain b'); g.textContent = money(i.gain(i.n)); });
+  $('panel').addEventListener('change', (e) => { if (e.target.id === 'n') e.target.value = ideas.find((x) => x.id === open).n; }); // the box never shows a number the sum does not use
   $('why').addEventListener('click', (e) => { const x = e.target.closest('[data-no]'); if (!x) return; ui.hide($('why')); const i = current; i.no = true; open = ''; const d = { short: i.title, reason: x.dataset.no, when: 'today', back: x.dataset.back, from: i }; down.unshift(d); draw(); $('panel').querySelector('.idea [data-do]')?.focus({ focusVisible: false });
     ui.toast(`Turned down: ${i.title}`, { action: 'Undo', onAction() { i.no = false; down = down.filter((k) => k !== d); draw(); } }); });
   $('sort').addEventListener('click', (e) => { const x = e.target.closest('[data-sort]'); if (x) { sort = x.dataset.sort; shownOrder = order(); draw(); } });

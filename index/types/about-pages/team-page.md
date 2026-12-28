@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Agencies, clinics, schools, law firms and small companies, where people choose the people.
-- Avoid when: People come and go every month, or some must not be found by name for their safety.
+- Avoid when: People come and go every month, or some must not be found by name for their safety. Take people-directories/staff-photo-grid-by-team when only colleagues use it; this one when customers look at it on the public site.
 - Gains: Trust: these are real people with names; Visitors see whom to ask, and reach the right person at once; Job seekers see who they would work with
 - Costs: Out of date after every hire and every goodbye; Needs photos in one style and everybody’s consent; Says little about the product, so that has to go into the first lines; Invites cold sales calls to named people
 - Seen in: Nielsen Norman Group (leadership, experts, assistants)

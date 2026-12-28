@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Leads of teams over five who look in several times a day and share out the work
-- Avoid when: One to four people: they see it all in the queue. For monthly figures use a report page
+- Avoid when: One to four people: they see it all in the queue. For monthly figures use a report page. Take support-inboxes/ticket-table-for-managers when you go through single tickets and pass many on at once; this one when you first want to know what is wrong and why
 - Gains: The title is the answer: "9 people wait longer than promised"; Late work moves to people with room in two presses; 20 of 22 people with the same trouble get one answer
 - Costs: Worthless if times or absences are not kept up to date; Can feel like being watched: show load, not speed; Says nothing about how good the answers are
 - Seen in: Intercom

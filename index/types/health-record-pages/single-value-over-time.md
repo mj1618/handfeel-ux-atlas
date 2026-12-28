@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Measurements at the left, 248 px: name and newest value with a word, the chosen one marked
 2. If another value needs the patient, one grey line above the title: “Your iron is low. It needs something from you. What to do”
 3. Name of the value, then the direction as title: “Your blood pressure is coming down”, and one line with start, now and goal
-4. Period: 6 months, 1 year, all. Unit switch where two units are common. Button: Add a reading
+4. Period: 6 months, 1 year, all. Unit switch where two units are common. At the right: Add a reading, or the filled button when this value needs something, such as “Book the March blood test”
 5. Chart, 330 px high: usual range as a pale band, or goal lines for a value with two numbers. Dots for readings, last value written at the end
 6. Dashed lines with words for what was done: “Dose raised to 5 mg”
 7. Two columns: what it means and what to do, and every reading with date, place, value and change
@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - “What to do” opens that value. The line goes when it is open or its test is booked
 - The time axis is true to scale, so months without readings are wide
 - Opens with 1 year for home readings and with all for yearly tests. A period with fewer than three readings is not offered
-- The scale is chosen from the readings and the range together, so the band is always visible
+- The scale is set for each test, so the line looks like what the title says: steady is flat, a real fall falls. The end of the usual range nearest to the readings is always visible
 - A result that no doctor has read is left out, and a line under the chart says so
 - Readings are checked: upper 70 to 260, lower 40 to 160, upper larger than lower
 - From 180/110 the title changes to “This reading is very high” and a message stays: measure again in five minutes, then call. It has an Undo for typing mistakes. From 140/90: “one reading is no reason to worry”
@@ -94,8 +94,8 @@ The list of measurements becomes a menu above the title. The chart is 260 px hig
 
 ## Tested by agents, not by people
 
-- Feel: One question, answered fully: the title says the direction and the line proves it.
-- Reached 12 of 12 goals, 2.6 presses on average, ease 4.7 of 7
-- Easy: Before and after the higher dose is in the title, the sentence and the line; Every value has a direction in words, not only a chart
-- Hard: The other values are hidden in a menu on a phone; Everything that is not a measurement is below the readings
+- Feel: One clear answer to one question. The sentence, the line and the marked dose agree.
+- Reached 10 of 12 goals, 1.3 presses on average, ease 4.7 of 7
+- Easy: Whether the higher dose worked is the title of the page; One press on “What to do” shows the fall over four years and the button to book
+- Hard: Allergies and old events are at the very end; On a phone the other values are hidden in a menu
 - Verdict: ship

@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Almost every table where people act on rows: orders, contacts, tickets, files.
-- Avoid when: Selecting is rare (use the menu on the row), or the selected rows are usually in different states: then use the bulk action with exceptions.
+- Avoid when: Selecting is rare (use the menu on the row), or the selected rows are usually in different states: then use the bulk action with exceptions. Take data-tables/tick-and-act when you still have to choose the whole table; this one when you have a list and only add the bar, its rules for large selections and its progress.
 - Gains: Nothing to learn: tick, press; No room taken until something is ticked; Rows never move, so ticking fast is safe; Small changes happen at once and can be undone
 - Costs: One change per press; Room for three or four actions, the rest go into More; Ticking 40 single rows is work: it leans on good filters; Records that could not be changed are only counted, or named afterwards; Undo for a small change is gone after 12 seconds
 - Seen in: Shopify, HubSpot, Ramp, Zendesk
