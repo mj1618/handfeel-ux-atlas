@@ -82,7 +82,7 @@
   @container en (max-width: 680px) {
     .en__head { padding-left: 16px; padding-right: 12px; } .en__facts { margin-inline: 16px; grid-template-columns: 1fr 1fr; }
     .en__facts > div:nth-child(odd) { padding-left: 0; border-left: 0; } .en__facts > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
-    .en__thread, .en__stop { padding-inline: 16px; } .sent > p { flex-basis: 100%; min-height: 24px; } .sent > .ui-icon { position: absolute; } .sent > p { padding-left: 28px; } .sent > p + .ui-btn { margin-left: auto; } .reply, .sent { margin-inline: 12px; margin-bottom: 12px; } .en__note { padding-left: 16px; }
+    .en__thread, .en__stop { padding-inline: 16px; } .sent > p { flex-basis: 100%; min-height: 24px; } .sent > .ui-icon { position: absolute; } .sent > p { padding-left: 28px; } .sent > p + .ui-btn { margin-left: auto; } .sent:not(:has(.ui-btn + .ui-btn)) { > p { flex-basis: 0; padding-left: 0; } > .ui-icon { position: static; } } .reply, .sent { margin-inline: 12px; margin-bottom: 12px; } .en__note { padding-left: 16px; }
   }
   @media (max-width: 640px) { .reply textarea { font-size: 16px; } }
 
@@ -128,7 +128,7 @@
   @media (max-width: 719px) {
     .only-phone { display: flex !important; } .not-phone { display: none !important; }
     .desk > .ui-navbar { display: none; }
-    .bar { padding: 14px 16px 10px; gap: 8px; } .bar h1 { flex: 1 0 calc(100% - 60px); margin: 0; font-size: 22px; } .bar__n { order: 1; } .bar .ui-control { order: 2; width: auto; flex: 1; } .bar .ui-btn[data-ui-menu] { order: 3; } .nights { display: inline; }
+    .bar { padding: 14px 16px 10px; gap: 8px; } .bar h1 { flex: 1; margin: 0; font-size: 22px; } .bar::after { content: ""; order: 1; flex-basis: 100%; margin-top: -8px; } .bar__n { order: 1; } .bar .ui-control { order: 2; width: auto; flex: 1; } .bar .ui-btn[data-ui-menu="m-filter"] { order: 3; } .bar .order { order: 0; font-weight: var(--fw-medium); } .nights { display: inline; }
     .sheet__in { display: block; width: auto; } .sheet table { width: 100%; } .sheet table td:first-child { padding-left: 0; } .sheet table td:last-child { padding-right: 0; }
     .sheet tbody tr { position: relative; padding-left: 28px !important; grid-template-columns: minmax(0, 1fr) auto !important; } .sheet tr [data-m="title"] { grid-column: 1 !important; } .sheet tr [data-m="end"] { grid-column: 2 !important; } .sheet tr [data-m="meta"] { grid-column: 1 !important; } .sheet tr [data-m="meta-end"] { grid-column: 2 !important; }
     .sheet tbody tr[aria-selected="true"] { box-shadow: inset 3px 0 var(--accent); } .sheet tbody tr[aria-selected="true"] > :first-child { box-shadow: none; }
@@ -150,7 +150,7 @@
   </header>
   <main class="work" id="table">
     <div class="bar"><h1>Enquiries</h1><div class="ui-control ui-control--sm"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find an enquiry" placeholder="Name, cottage or words" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear the search"><i data-ui-icon="x sm"></i></button><kbd class="ui-kbd">/</kbd></div>
-      <button class="ui-btn" data-ui-menu="m-filter"><span data-ui-label>Any stage</span><i data-ui-icon="chevron-down sm"></i></button><span class="bar__n ui-num" role="status" id="n"></span></div>
+      <button class="ui-btn" data-ui-menu="m-filter"><span data-ui-label>Any stage</span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--ghost only-phone order" data-ui-menu="m-order" data-ui-align="end"><span id="order"></span><i data-ui-icon="chevron-down sm"></i></button><span class="bar__n ui-num" role="status" id="n"></span></div>
     <div class="sheet ui-tablewrap" id="sheet"><div class="sheet__in">
       <table class="ui-table ui-table--sticky ui-table--reflow" role="grid" aria-label="Enquiries. Space looks at one, Enter opens its page.">
         <thead><tr id="heads"></tr></thead><tbody id="rows"></tbody>
@@ -345,7 +345,7 @@ function Enquiry(host, o = {}) {
     if (e.gone?.known) { host.innerHTML = `<section class="en" aria-label="Enquiry from ${esc(e.guest)}"><header class="en__head">${o.lead?.(e) ?? ''}<div class="en__title"><${H} tabindex="-1">${esc(e.guest)}</${H}><p>${e.id}</p></div></header><div class="en__stop"><h2>This enquiry was merged into ${e.gone.into}</h2><p>${e.gone.by} did it at ${e.gone.at}, while your list was open. ${esc(e.first)} had asked twice, on the website and by phone. Nothing is lost.</p><div class="ui-row"><button class="ui-btn ui-btn--primary" data-do="into">Open ${e.gone.into}</button><button class="ui-btn" data-do="drop">Take it off my list</button></div></div></section>`; return; }
     const ok = seen.has(e.id), broke = e.broke;
     host.innerHTML = `<section class="en" aria-label="Enquiry from ${esc(e.guest)}">${head()}${note}<div class="en__scroll" tabindex="-1">${factsHTML(e)}${broke ? `<div class="en__stop"><h2>The messages did not load</h2><p>The dates and the quote above are right. The connection dropped before the messages arrived.</p><div class="ui-row"><button class="ui-btn" data-do="retry">${ico('refresh')}Try again</button></div></div>` : ok ? `<div class="en__thread">${threadHTML(e)}</div>` : waitHTML}</div>${broke || o.reply === false ? '' : foot()}</section>`;
-    $('.en__scroll', host).scrollTop = scrolls.get(e.id) ?? 0;
+    $('.en__scroll', host).scrollTop = scrolls.get(e.id) ?? 0; const t = $('textarea', host); t?.setSelectionRange(t.value.length, t.value.length); // go on after the last word
   }
   function load() {
     clearTimeout(timer); if (!e || seen.has(e.id) || e.gone?.known || e.broke) return;
@@ -446,6 +446,7 @@ function draw() { rows.innerHTML = items.map((e) => `<tr id="r-${e.id}" data-id=
 function run() {
   const by = HEADS.find((h) => h[0] === sort)[2]; items = E.filter((e) => (!stage || e.stage === stage) && has(e, q.value.trim())).sort((a, b) => { const x = by(a), y = by(b); return (x > y ? 1 : x < y ? -1 : 0) * (down === (sort !== 'asked') ? -1 : 1); });
   $('#n').textContent = items.length === E.length ? `${E.length}` : `${items.length} of ${E.length}`; heads(); draw();
+  $('#order').textContent = ORDER[sort] ?? `By ${HEADS.find((h) => h[0] === sort)[1].toLowerCase()}`; $$('[data-order]').forEach((b) => b.setAttribute('aria-checked', b.dataset.order === sort));
 }
 const refresh = (e) => { const r = rowOf(e.id); if (r) { r.innerHTML = cells(e); r.className = cls(e); } };
 
@@ -481,11 +482,13 @@ function table({ push = true } = {}) { if (where === 'table') return; const id =
 const toPage = (id) => { scrollWas = { x: sheet.scrollLeft, y: sheet.scrollTop }; page(id); };
 const step = (n) => { const i = items.findIndex((e) => e.id === (open || at)), e = items[Math.max(0, Math.min(items.length - 1, i + n))]; return e && e.id !== (open || at) ? e.id : ''; };
 const anyStage = () => { stage = ''; $$('[data-filter]').forEach((b) => b.setAttribute('aria-checked', !b.dataset.filter)); $('[data-ui-menu="m-filter"] [data-ui-label]').textContent = 'Any stage'; };
+const ORDER = { asked: 'Newest first', arrives: 'Arriving soonest', quote: 'Largest quote' };
 const clear = () => { q.value = ''; anyStage(); q.dispatchEvent(new Event('input', { bubbles: true })); };
 
 document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu" id="m-filter" popover aria-label="Stage">${[['', 'Any stage'], ...Object.entries(STAGES).map(([k, s]) => [k, s.name])].map(([k, n]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${!k}" data-filter="${k}">${ico('check', 'sm')}<span>${n}</span></button>`).join('')}</div>`);
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu" id="m-order" popover aria-label="Order">${Object.entries(ORDER).map(([k, n]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-order="${k}">${ico('check', 'sm')}<span>${n}</span></button>`).join('')}</div>`);
 menus(cur);
-q.addEventListener('input', run);
+q.addEventListener('input', () => { run(); if (!q.value) rowOf(at)?.scrollIntoView({ block: 'nearest' }); });
 rows.addEventListener('click', (ev) => { if (ev.metaKey || ev.ctrlKey) return; ev.preventDefault(); const r = ev.target.closest('tr'); if (r) look(r.dataset.id); });
 rows.addEventListener('dblclick', (ev) => { const r = ev.target.closest('tr'); if (r && wide()) toPage(r.dataset.id); });
 let rest;
@@ -497,10 +500,11 @@ rows.addEventListener('keydown', (ev) => {
   else if (ev.key === 'Enter') { ev.preventDefault(); toPage(r.dataset.id); }
 });
 document.addEventListener('click', (ev) => {
-  const t = ev.target.closest('[data-move], [data-go], [data-sort], [data-filter], [data-clear], [data-widen], [data-other], [data-home]'); if (!t) return;
+  const t = ev.target.closest('[data-move], [data-go], [data-sort], [data-order], [data-filter], [data-clear], [data-widen], [data-other], [data-home]'); if (!t) return;
   if (t.dataset.move) { const to = step(+t.dataset.move); if (to) go(to); }
   else if (t.dataset.go === 'page') toPage(open); else if (t.dataset.go === 'shut') shut(); else if (t.dataset.go === 'table') table();
   else if (t.dataset.sort) { const k = t.dataset.sort; if (sort === k) down = !down; else { sort = k; down = ['asked', 'quote'].includes(k); } run(); $(`[data-sort="${k}"]`).focus(); sheet.scrollTop = 0; }
+  else if (t.dataset.order) { sort = t.dataset.order; down = sort !== 'arrives'; run(); sheet.scrollTop = 0; }
   else if ('filter' in t.dataset) { stage = t.dataset.filter; run(); } else if (t.matches('[data-clear]')) { clear(); q.focus(); } else if (t.matches('[data-widen]')) { anyStage(); run(); rows.firstElementChild?.focus(); }
   else if (t.dataset.other) { ev.preventDefault(); if (!items.some((e) => e.id === t.dataset.other)) clear(); go(t.dataset.other); $('#story h1').focus({ preventScroll: true }); } else if (t.matches('[data-home]')) { ev.preventDefault(); table(); }
 });

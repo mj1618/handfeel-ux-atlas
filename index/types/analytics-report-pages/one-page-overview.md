@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Six rows per list, then "Show all 10 pages". The filtered row is always kept in view
 - After a press the page keeps its place: the pressed row stays under the pointer
 - Up to one filter per list. Filters, figure and period are kept in the address, so the page can be reloaded or shared
-- A conversion rate on fewer than 100 visits is not shown. It says "Too few"
+- A conversion rate on fewer than 100 visits is not shown. It says "Too few". A point in a chart needs 20 visits, and when most points have fewer, a sentence stands in place of the line
 - Points: one per day, per week for 12 weeks, per hour for today
 
 ## States
@@ -53,7 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Left, Right, Home, End on the figures: move and switch at once
 - In a chart: Left, Right, Home, End read one point after the other. Escape closes the reading
-- Enter or Space on a row: filter by it. The focus stays on the row. Taking a filter off in the bar puts the focus on its row
+- Enter or Space on a row: filter by it. The focus stays on the row. Taking a filter off in the bar puts the focus on its row. The name in a filter jumps to its list
 
 ## On a phone
 

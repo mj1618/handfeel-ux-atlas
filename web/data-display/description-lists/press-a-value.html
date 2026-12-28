@@ -95,10 +95,16 @@ function problem(f, v) {
   const max = (plan) => ({ Starter: 10, Team: 50 })[plan] ?? Infinity; // each value saves alone, so a pair has to be changed in an order that is right at every step
   if (f.id === 'seats' && +v > max(fact('plan').value)) return `${fact('plan').value} has up to ${max(fact('plan').value)} seats. Change the plan first.`;
   if (f.id === 'plan' && +fact('seats').value > max(v)) return `${v} has up to ${max(v)} seats and there are ${fact('seats').value}. Change the seats first.`;
+  if (['phone', 'mobile'].includes(f.id) && !/^\+?[\d\s().-]{6,}(\s*(ext|x)\.?\s*\d+)?$/i.test(v)) return 'Write a phone number, such as (02) 5550 0142.';
   if (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) return 'Write an address like name@company.com.';
   if (f.type === 'pick' && !f.opts.some(([o]) => o === v)) return `Choose a ${f.label.toLowerCase()} from the list.`;
   return '';
 }
+/* Typed "Vic" and went on without Enter: when only one choice starts like that, it is taken. The list alone would put the old answer back. */
+document.addEventListener('blur', (e) => {
+  const box = e.target.closest?.('[data-ui-combo]'), q = e.target.value?.trim().toLowerCase(); if (!box || !q) return;
+  const fits = $$('[role=option]', box).map((o) => o.dataset.value).filter((o) => o.toLowerCase().startsWith(q)); if (fits.length === 1) [e.target.value] = fits;
+}, true);
 const SHOWN = ['contact', 'email', 'phone', 'owner', 'plan', 'seats', 'renews', 'po', 'notes', 'number'], canEdit = ui.state !== 'view-only';
 const FIXED = { number: 'Set by the system' };
 let online = ui.state !== 'not-saved';

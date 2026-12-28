@@ -55,11 +55,18 @@
     return { on, flush };
   })();
 
-  /** The first press in a field selects the number, so typing replaces it. The next press puts the cursor where it lands. */
+  /** The first press on a finished number selects it all, so typing replaces it. The next press puts the cursor where it lands.
+      Finished means: before going in, and again after Enter or Escape. */
   const pickAll = (el) => {
-    let fresh = false;
-    el.addEventListener('pointerdown', () => { fresh = document.activeElement !== el; });
-    el.addEventListener('click', () => { if (fresh && el.selectionStart === el.selectionEnd) el.select(); fresh = false; });
+    let fresh = true;
+    el.addEventListener('blur', () => { fresh = true; });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') fresh = true; });
+    el.addEventListener('input', () => { fresh = false; });
+    // Browsers drop a selection only after the click when the press lands on it, so select once that is over. A part picked by dragging stays.
+    el.addEventListener('click', () => {
+      const all = el.selectionStart === el.selectionEnd || (!el.selectionStart && el.selectionEnd === el.value.length);
+      if (fresh && all) { el.select(); setTimeout(() => el.select()); } fresh = false;
+    });
   };
 
   /** The one line under a field: help, a doubt or what is wrong, with the ways out as buttons. */
@@ -77,6 +84,8 @@
     if (kind === 'bad') $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
     if (kind !== 'help') hf.announce(text);
   }
+  /** "$40.00", "1,240", "12 pcs" and "2,75" are all numbers. A comma groups thousands only where three digits follow. */
+  const digits = (text) => text.replace(/[\s$]/g, '').replace(/[−–]/g, '-').replace(/[a-z]+\.?$/i, '').replace(/,(?=\d{3}(\D|$))/g, '').replace(/^(-?\d+),(\d{1,2})$/, '$1.$2');
   const DELAY = 400, SLOW = 125, FAST = 50, SPEED_UP_AFTER = 8;
   const items = [
     { id: 'qty', cap: 'Ordinary', label: 'Quantity', n: 3, min: 1, max: 99, pack: 1, help: 'Press, hold or type', top: '99 is the most in one order.' },
@@ -107,7 +116,7 @@
     setTo(i, n); return n === to && n !== i.min && n !== i.max;
   }
   function settle(i) {
-    const el = $(i.id), text = el.value.replace(/[\s,]/g, ''), n = Number(text);
+    const el = $(i.id), text = digits(el.value), n = Number(text);
     if (text === String(i.kept) && !i.error) return setTo(i, i.kept);
     if (!/^-?(\d+\.?\d*|\.\d+)$/.test(text)) return bad(i, 'Enter a number.', [i.kept]);
     if (n > i.max) return bad(i, i.top, [i.max]);

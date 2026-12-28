@@ -4,7 +4,7 @@
 The box grows as you type and counts. Text over the limit is marked, not cut off.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Messages, descriptions, notes and bios of one to twenty lines, above all where people paste.
 - Avoid when: The text needs headings or bold (use a text editor), or the answer is always one line.
@@ -20,15 +20,15 @@ Rebuild it with the product's own components. Not tested yet.
 2. The box: 2 lines high when empty, no drag handle
 3. The extra: characters past the limit on a pale red ground, inside the text
 4. Line under the box: the count on the left, "Select the extra" on the right when over
-5. Hint with the limit in words: "Up to 180 characters."
+5. Hint under the count, saying where the text ends up: "Printed at the bottom of the invoice." The limit itself is in the count from the start: "0 of 180"
 
 ## Flow
 
 1. Type or paste. The box grows a line at a time and shrinks again when text is removed
 2. The count runs along: "25 of 180". In the last fifth it turns round: "21 characters left"
 3. Past the limit typing goes on. The box line turns red, the extra is marked, and the count says "15 characters too many"
-4. "Select the extra" selects exactly the marked part, ready to be deleted or cut
-5. Save while over is refused: the hint turns into "Take out 15 characters to save." and the extra is selected
+4. "Select the extra" selects the marked part, from the start of the word it begins in, ready to be deleted. So no half word is left
+5. Save while over is refused: the hint turns into "Not saved. Shorten the text first." and the extra is selected
 6. As soon as it fits, the mark, the red line and the message go
 
 ## Behaviour
@@ -54,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Enter: new line, never submit
 - Tab: leaves the box
-- Undo works through a paste and a deletion as in any text box
+- Undo takes back a paste, a deletion or a run of typing, a run in two steps at most. For that, change only the words of the copy behind the box, never its elements, while somebody types
 
 ## On a phone
 
@@ -62,7 +62,7 @@ Full width, 16 px text. The box grows to at most 44% of the screen height, so th
 
 ## Accessibility
 
-- A normal textarea with a label; the hint with the limit is tied with aria-describedby
+- A normal textarea with a label; the hint and the count are tied with aria-describedby
 - The count is announced one second after typing stops, only near or over the limit, never on each key
 - The copy behind the text is hidden from screen readers
 - aria-invalid while over; the extra is said to be at the end, not only coloured
@@ -71,7 +71,7 @@ Full width, 16 px text. The box grows to at most 44% of the screen height, so th
 
 - Say characters, not bytes or symbols
 - "15 characters too many", not "195/180"
-- A refusal names the amount and the way out: "Take out 15 characters to save."
+- The count names the amount, the refusal says what happened and the way out: "Not saved. Shorten the text first."
 
 ## The same job elsewhere
 
@@ -83,3 +83,12 @@ Full width, 16 px text. The box grows to at most 44% of the screen height, so th
 
 - [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
 - [Textarea with templates](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/filled-from-a-template.md): Pick a ready-made text, then press Tab to jump from blank to blank.
+- [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+
+## Tested by agents, not by people
+
+- Feel: Pasting too much is no accident here: you see all of it, and exactly where it stops fitting.
+- Reached 8 of 9 goals, 2.4 presses on average, ease 5.7 of 7
+- Easy: Cutting a long text down to size; Seeing everything that was written up to 11 lines
+- Hard: The button below moves down as the box grows; Getting an earlier text back on a phone
+- Verdict: ship

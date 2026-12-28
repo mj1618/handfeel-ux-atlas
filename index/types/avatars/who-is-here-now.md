@@ -4,12 +4,12 @@
 Shows who has the page open right now; press an avatar to follow them.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Documents, sheets, boards and plans that several people change at the same time
 - Avoid when: Nobody works at the same time, or you cannot send changes live
 - Gains: People see each other before they overwrite each other; "Look at line 19" becomes one press; You can be shown round without sharing a screen
-- Costs: Needs a live connection, and honest wording when it breaks; Movement in the corner of the eye; Some people do not like to be watched: let them know it is on
+- Costs: No names without hovering, and no role or phone: it shows where people are, not who they are; Needs a live connection, and honest wording when it breaks; Movement in the corner of the eye; Some people do not like to be watched: let them know it is on
 - Seen in: Figma
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/who-is-here-now.html (add `?state=alone`, `?state=following`, `?state=idle`, `?state=many`, `?state=not-live`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/who-is-here-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/who-is-here-now-phone.jpg)
@@ -24,7 +24,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. See who is here and, from the frames, where
-2. Press a face: the page goes to that place and keeps going there as the person moves
+2. Press a face: its name tag goes, because the bar now says who, and the page goes to that place and keeps going there as the person moves
 3. Scroll, type or press anywhere in the work: following ends, you stay where you are
 4. Or press Back to my place: following ends and you are where you started
 5. Somebody types in a field: the tag says "Ravi is typing" and the field can only be read. When it is done the new value is tinted for about 2 s
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Order: as people came. Nobody moves up for being busy
-- Up to five faces. With six or more: four, and "+7" that opens the list
+- Up to five faces. With six or more: four, and "+7" that opens the list. An open list keeps up with who is where and keeps the focus
 - Each person has their own colour, the same as their initials. There are six colours, so with more people two may share one: the face at the start of the row and the name tag tell them apart
 - After 3 minutes without a sign of life a person is idle: grey picture, dashed ring, dashed frame. After 10 minutes they leave the row
 - Coming and going is read out; every move is not
@@ -85,3 +85,12 @@ One button with three small faces and "4 here". It opens a list from the bottom 
 
 - [Avatar stack with list](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/stack-that-opens.md): Overlapping avatars and “+9”; press them to see, add or remove everybody.
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
+
+## Tested by agents, not by people
+
+- Feel: Lively and clear about where everybody is working. It tells nothing about who they are.
+- Reached 2 of 10 goals, 0.6 presses on average, ease 3.1 of 7
+- Easy: Following scrolls to the line, and Back to my place returns; The list on a phone says name and place together; When the connection breaks the faces go and a notice says why
+- Hard: Names need a hover on a wide screen; With 11 people two can have the same ring colour
+- Still open: Six colours: with more people two frames can look the same, only the small face at the row tells them apart
+- Verdict: ship-with-caveats

@@ -27,7 +27,9 @@
     .projects:not([data-ui-select]) tbody tr { column-gap: 0; } .projects:not([data-ui-select]) td.act { padding-left: 14px; }
   }
   @media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-8); } }
-  .ask { width: 300px; padding: var(--sp-4); }
+  /* Beside the column of bins, not over it: Delete must never appear where the next bin was. */
+  .ask { width: 300px; padding: var(--sp-4); translate: -42px 0; }
+  @media (max-width: 380px) { .ask { width: 272px; } }
   .ask h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); text-wrap: pretty; }
   .ask p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .ask p.ui-error { margin-top: 6px; color: var(--bad); }
   .ask__do { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); margin-top: var(--sp-4); }
@@ -48,7 +50,7 @@
   </table></div></div>
 </main>
 <div class="ui-popover why" id="why" popover aria-label="Why it cannot be deleted"><p>Only Head office can delete this project.</p><p>They share it with 14 teams.</p></div>
-<div class="ui-popover ask" id="ask" popover role="dialog" aria-labelledby="askTitle" aria-describedby="askText"></div>
+<div class="ui-popover ask" id="ask" popover="manual" role="dialog" aria-labelledby="askTitle" aria-describedby="askText"></div>
 <script>
   /* ---- A team's projects. The same list and the same job in every option of this type: delete a project. ---- */
   const PROJECTS = [
@@ -73,34 +75,36 @@
   /* ---- Ask beside the button ---- */
   const rows = $('#rows'), box = $('#ask'), rowOf = (id) => $(`tr[data-id="${id}"]`, rows);
   rows.innerHTML = PROJECTS.map((s) => `<tr data-id="${s.id}">${cells(s)}</tr>`).join('');
-  let failNext = state === 'failed', now = null, by = null, openedAt = 0, working = false, wasOpen = null;
+  let failNext = state === 'failed', now = null, by = null, openedAt = 0, working = false;
 
-  /* Opens under the button with its right edge on the button's, or above when there is no room.
+  /* Opens under the row with its right edge where the button begins, or above when there is no room.
      Both answers sit clear of the pointer, so the second half of a double-click hits nothing. */
   function ask(id, button) {
+    if (working) return; close(false);
     const s = now = project(id); by = button;
     box.innerHTML = `<h2 id="askTitle">Delete ${esc(s.name)}?</h2><p id="askText">${s.tasks ? `Its ${count(s.tasks, 'task')} ${s.tasks === 1 ? 'goes' : 'go'} with it, for good.` : 'It is empty.'}</p>
       <div class="ask__do"><button type="button" class="ui-btn" id="keep" autofocus>Keep</button><button type="button" class="ui-btn ui-btn--danger" id="go"><span>Delete</span></button></div>`;
-    unmark(); ui.show(box, button, { align: 'end' }); button.setAttribute('aria-expanded', 'true'); rowOf(id).classList.add('is-asked');
+    ui.show(box, button, { align: 'end' }); button.setAttribute('aria-expanded', 'true'); rowOf(id).classList.add('is-asked');
     openedAt = performance.now(); $('#keep').focus({ focusVisible: false });
   }
-  const unmark = () => { $$('.is-asked', rows).forEach((r) => r.classList.remove('is-asked')); $$('[data-delete][aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false')); };
-  box.addEventListener('toggle', (e) => {
-    if (e.newState === 'open') return;
-    unmark();
-    if (by?.isConnected && (document.activeElement === document.body || box.contains(document.activeElement))) by.focus({ preventScroll: true, focusVisible: false });
-  });
+  /* The question closes itself (the popover is manual): it must never stay open beside one row while focus is on another. */
+  const isOpen = () => box.matches(':popover-open');
+  function close(back, byKey) {
+    if (!isOpen()) return;
+    $$('.is-asked', rows).forEach((r) => r.classList.remove('is-asked')); by?.setAttribute('aria-expanded', 'false');
+    const had = by; by = null; box.hidePopover(); if (back) had?.focus({ preventScroll: true, focusVisible: !!byKey });
+  }
   async function go() {
     if (working) return;
     const s = now; working = true; $('#askText').nextElementSibling.matches('.ui-error') && $('.ui-error', box).remove();
-    $('#go').setAttribute('aria-busy', 'true'); $('#keep').disabled = true; box.setAttribute('popover', 'manual'); if (!box.matches(':popover-open')) box.showPopover(); ui.place(box, by, { align: 'end' });
+    $('#go').setAttribute('aria-busy', 'true'); $('#keep').disabled = true;
     ui.say('Deleting'); await wait(700); working = false;
     if (failNext) {
       failNext = false; $('#go').removeAttribute('aria-busy'); $('#keep').disabled = false; $('#go span').textContent = 'Try again';
       $('#askText').insertAdjacentHTML('afterend', `<p class="ui-error" role="alert">${ui.icon('alert', 'sm')}<span>Not deleted. We could not reach the server.</span></p>`);
-      box.setAttribute('popover', 'auto'); box.showPopover(); rowOf(s.id).classList.add('is-asked'); by.setAttribute('aria-expanded', 'true'); ui.place(box, by, { align: 'end' }); $('#go').focus({ focusVisible: false }); return;
+      ui.place(box, by, { align: 'end' }); $('#go').focus({ focusVisible: false }); return;
     }
-    by = null; box.hidePopover(); box.setAttribute('popover', 'auto'); leave(s);
+    close(false); leave(s);
   }
   /* The row says it is gone and keeps its place for a moment: no other bin moves under the pointer. */
   async function leave(s) {
@@ -111,13 +115,21 @@
     await wait(4000); while (rows.matches(':hover') || $('.ui-popover:popover-open')) await wait(400);
     $('.gone', tr).classList.add('is-closing'); await wait(200); tr.remove();
   }
-  /* A press outside closes the question before the click arrives. The same bin then only closes it. */
-  document.addEventListener('pointerdown', (e) => { wasOpen = box.matches(':popover-open') ? now?.id : null; if (e.detail > 1) wasOpen = null; }, true);
+  /* A press outside closes the question. The same bin closes it too, but the second half of a double-click does nothing. */
+  document.addEventListener('pointerdown', (e) => { if (!working && !box.contains(e.target) && !by?.contains(e.target)) close(false); }, true);
+  document.addEventListener('mousedown', (e) => { if (isOpen() && by?.contains(e.target)) e.preventDefault(); }); // focus stays on Keep
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.delete) { const twice = e.detail > 1 && now?.id === b.dataset.delete; if (wasOpen !== b.dataset.delete || twice) ask(b.dataset.delete, b); wasOpen = null; }
-    else if (b.id === 'keep') box.hidePopover();
+    if (b.dataset.delete) { if (e.detail > 1 || working) return; if (b === by && isOpen()) close(true); else ask(b.dataset.delete, b); }
+    else if (b.id === 'keep') close(true, e.detail === 0);
     else if (b.id === 'go' && performance.now() - openedAt > 400) go();
+  });
+  /* Escape, or Tab past either answer: the question closes and focus is back on the bin it came from. */
+  document.addEventListener('keydown', (e) => {
+    if (!isOpen()) return;
+    const past = e.key === 'Tab' && document.activeElement === (e.shiftKey ? $('#keep') : $('#go'));
+    if (!past && e.key !== 'Escape') return;
+    e.preventDefault(); if (!working) close(true, true);
   });
 
   /* ---- States ---- */

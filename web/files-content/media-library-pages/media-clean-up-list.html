@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media library: clean-up list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-pagehead > nav { flex: 0 0 100%; }
+  .brand svg { width: 22px; height: 22px; color: var(--accent); }
+  .sum { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  /* tiles: a picture is always shown whole */
+  .tiles { margin: 0; padding: 0; list-style: none; }
+  .tile { position: relative; margin: 0; padding: 0; cursor: pointer; border-radius: var(--r-sm); outline-offset: 2px; -webkit-user-select: none; user-select: none; }
+  .tile__pic { display: block; position: relative; overflow: hidden; border-radius: var(--r-sm); background: var(--surface-2); }
+  .tile__pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .tile__pic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 9%, transparent); }
+  .tile:hover .tile__pic::after { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 34%, transparent); }
+  .tile[aria-selected="true"] .tile__pic { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent); }
+  .tile:focus-visible { outline: 2px solid var(--text); outline-offset: 7px; }
+  .tick { position: absolute; top: 0; left: 0; z-index: 1; width: 40px; height: 40px; display: grid; place-items: center; opacity: 0; }
+  .tick span { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: transparent; box-shadow: 0 0 0 1.5px var(--line-field); }
+  .tick svg { width: 14px; height: 14px; stroke-width: 2.4; }
+  .tile:hover .tick, .tile:focus-visible .tick, .is-picking .tick, .tile[aria-selected="true"] .tick { opacity: 1; }
+  .tile[aria-selected="true"] .tick span { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 1.5px var(--surface); }
+  .flag { position: absolute; left: 6px; bottom: 6px; z-index: 1; display: inline-flex; align-items: center; gap: 4px; max-width: calc(100% - 12px); height: 22px; padding: 0 7px; border-radius: var(--r-sm); background: var(--surface); color: var(--text); font-size: var(--fs-12); line-height: 22px; font-weight: var(--fw-medium); white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+  .flag svg { width: 12px; height: 12px; flex: none; } .flag--bad { color: var(--bad); } .flag--warn { color: var(--warn); } .flag--film { left: auto; right: 6px; }
+  .tile__name { display: block; margin-top: 6px; font-size: var(--fs-13); line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile__sub { display: block; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tile__sub--bad { color: var(--bad); } .tile__sub--warn { color: var(--warn); }
+  .rows { display: flex; flex-wrap: wrap; gap: var(--row-gap, 8px); align-items: flex-start; } .rows .tile { flex: none; }
+  .rows .tile__name { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+  .is-picking .ui-toasts { bottom: 80px; }
+  .more { display: grid; justify-items: center; gap: 6px; padding-top: var(--sp-2); }
+  /* facts of one file */
+  .facts { display: grid; gap: var(--sp-5); align-content: start; }
+  .facts h2, .facts h3 { margin: 0; } .facts h2 { font-size: var(--fs-16); line-height: 22px; overflow-wrap: anywhere; } .facts h3 { font-size: var(--fs-13); line-height: 18px; margin-bottom: 6px; }
+  .facts p { margin: 0; } .facts__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .right { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px 8px; align-items: start; } .right > svg { color: var(--text-muted); } .right b { font-weight: var(--fw-strong); } .right > :not(svg) { grid-column: 2; } .right > svg { grid-row: 1; }
+  .right--bad b, .right--bad > svg { color: var(--bad); } .right--warn b, .right--warn > svg { color: var(--warn); } .right .ui-row { margin-top: 6px; }
+  .uses { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; } .uses li { display: flex; gap: 8px; justify-content: space-between; } .uses a { min-width: 0; padding: 2px 0; }
+  .facts .ui-textarea { min-height: 76px; } .facts .ui-dl { font-size: var(--fs-13); } .facts .ui-dl dd { overflow-wrap: anywhere; }
+  .toks { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .same { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: center; } .same img { width: 64px; height: 48px; object-fit: contain; background: var(--surface-2); border-radius: var(--r-sm); }
+  /* one file, large */
+  .see { width: min(1240px, calc(100vw - 48px)); max-width: none; height: min(860px, calc(100dvh - 48px)); max-height: none; padding: 0; overflow: hidden; }
+  .see__in { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 348px; grid-template-rows: 56px minmax(0, 1fr); }
+  .see__head { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-3) 0 var(--sp-5); border-bottom: 1px solid var(--line); } .see__head .sum { margin-right: auto; }
+  .see__stage { position: relative; min-height: 0; display: grid; place-items: center; padding: var(--sp-5); background: var(--surface-2); } .see__stage img { display: block; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; width: 100%; height: 100%; }
+  .see__stage .flag { left: 50%; translate: -50% 0; bottom: 14px; }
+  .see__side { overflow: auto; padding: var(--sp-5); border-left: 1px solid var(--line); }
+  /* what is chosen */
+  .pickbar { position: fixed; z-index: 20; left: 50%; bottom: 20px; translate: -50% 0; box-shadow: var(--shadow); height: 48px; white-space: nowrap; } .pickbar[hidden] { display: none; } .pickbar b { padding: 0 4px; font-variant-numeric: tabular-nums; }
+  /* uploads */
+  .tray { position: fixed; z-index: 30; right: 20px; bottom: 20px; width: min(380px, calc(100vw - 32px)); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); overflow: hidden; } .tray[hidden] { display: none; }
+  .tray__head { display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 14px; border-bottom: 1px solid var(--line); } .tray__head b { flex: 1; font-weight: var(--fw-strong); }
+  .tray ul { margin: 0; padding: 0; list-style: none; max-height: 320px; overflow: auto; } .tray li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 10px 14px; } .tray li + li { border-top: 1px solid var(--line); } .tray li img, .tray li > .blank { grid-row: span 2; width: 44px; height: 36px; object-fit: contain; border-radius: var(--r-sm); background: var(--surface-2); } .tray .blank { display: grid; place-items: center; color: var(--text-muted); }
+  .tray li progress { grid-column: 2 / -1; } .tray li small { grid-column: 2 / -1; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .tray li small.is-bad { color: var(--bad); } .tray li .ui-row { grid-column: 2 / -1; margin-top: 4px; } .tray__n { font-size: var(--fs-12); color: var(--text-muted); }
+  .alb { display: grid; max-height: 320px; overflow: auto; margin: 0 -8px; } .alb label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px; border-radius: var(--r-sm); cursor: pointer; } .alb label:hover { background: var(--wash-1); }
+  .none { padding: var(--sp-12) var(--sp-4); }
+  .none .ui-empty__actions { flex-wrap: wrap; justify-content: center; }
+  @media (hover: none), (max-width: 640px) { .tick { opacity: 1; width: 44px; height: 44px; } .tile:not([aria-selected="true"]) .tick span { background: color-mix(in srgb, var(--surface) 62%, transparent); } }
+  @media (max-width: 859px) {
+    .see { width: 100vw; height: 100dvh; margin: 0; border-radius: 0; max-width: none; } .see__in { display: block; overflow: auto; } .see__head { height: 56px; position: sticky; top: 0; z-index: 2; background: var(--surface-float); padding-left: var(--sp-4); }
+    .see__stage { padding: 0; height: auto; min-height: 120px; } .see__stage img { height: auto; max-height: 48dvh; } .see__side { border: 0; padding: var(--sp-5) var(--sp-4) var(--sp-10); overflow: visible; }
+    .pickbar { left: 0; right: 0; bottom: 0; translate: none; height: auto; min-height: 60px; border-radius: 0; padding: 6px 8px 6px 12px; gap: 2px; } .pickbar b { margin-right: auto; } .pickbar .ui-bulk__sep { display: none; } .pickbar .ui-btn { flex-direction: column; gap: 2px; height: 48px; padding: 0 8px; font-size: var(--fs-12); }
+    .tray { right: 16px; bottom: 16px; }
+    .desk { display: none !important; }
+  }
+  @media (min-width: 860px) { .hand { display: none !important; } }
+  /* this layout */
+  .page { padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); align-content: start; grid-template-columns: minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+  .prog { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; } .prog .ui-progress { grid-column: 1 / -1; }
+  .jobs { margin: 0; padding: 0; list-style: none; } .job { display: grid; gap: 6px var(--sp-5); align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .job__pic { display: block; width: 112px; height: 84px; padding: 0; border: 0; border-radius: var(--r-sm); background: var(--surface-2); overflow: hidden; cursor: zoom-in; } .job__pic img { display: block; width: 100%; height: 100%; object-fit: contain; } .job__do { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .job small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .job b { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .job--right { grid-template-columns: 112px minmax(0, 1.1fr) minmax(0, 1fr) auto; } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+  .job--bare { grid-template-columns: 20px 112px minmax(0, 1fr); } .job--bare .ui-textarea { min-height: 60px; } .hint { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 6px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .job--twice { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; } .copy { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 14px; align-items: center; } .copy .ui-btn { margin-top: 6px; }
+  .job--old { grid-template-columns: 160px minmax(0, 1fr) auto; } .strip { display: flex; gap: 4px; height: 60px; overflow: hidden; } .strip img { height: 60px; width: auto; border-radius: 3px; flex: none; }
+  .strip:empty { height: 0; }
+  .job.is-done { grid-template-columns: 20px minmax(0, 1fr) auto; color: var(--text-muted); } .job.is-done svg:first-child { color: var(--good); }
+  .keepers { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 0 4px; } .keepers button { position: relative; padding: 0; border: 0; border-radius: var(--r-sm); background: var(--surface-2); height: 92px; cursor: pointer; overflow: hidden; } .keepers img { display: block; height: 100%; } .keepers span { position: absolute; inset: auto 4px 4px auto; padding: 0 7px; height: 22px; line-height: 22px; border-radius: var(--r-sm); background: var(--accent); color: var(--on-accent); font-size: var(--fs-12); font-weight: var(--fw-medium); } .keepers [aria-pressed="false"] span { display: none; } .keepers [aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+  .over { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 36px; } .over p { margin: 0; color: var(--text-muted); max-width: 72ch; } .over .ui-choice { align-items: center; }
+  @media (max-width: 859px) {
+    .page { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .job__pic { width: 88px; height: 66px; } .job--right { grid-template-columns: 88px minmax(0, 1fr); gap: 6px 12px; } .job--right > :nth-child(n+3) { grid-column: 1 / -1; } .job--bare { grid-template-columns: 24px 88px minmax(0, 1fr); gap: 8px 12px; } .job--bare > .job__txt { display: contents; } .job--bare .job__f { grid-column: 1 / -1; } .job--twice { grid-template-columns: minmax(0, 1fr); gap: 12px; } .copy { grid-template-columns: 88px minmax(0, 1fr); } .job--old { grid-template-columns: minmax(0, 1fr); } .ui-figs { margin: 0 calc(var(--sp-4) * -1); padding: 0 var(--sp-1); }
+  }
+</style>
+</head>
+<body>
+<main class="page" id="main">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Clean up media</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="again"><span>Check again</span></button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="prog" id="prog"></div>
+  <div class="ui-figs" role="tablist" aria-label="What to tidy" id="tabs"></div>
+  <section id="body" class="ui-stack" role="tabpanel" aria-label="To tidy"></section>
+</main>
+<script>
+  const TONE = { sand: [34, 36, 72], clay: [16, 44, 52], sage: [105, 15, 56], night: [215, 30, 27], cream: [42, 38, 87], sky: [209, 36, 60], mustard: [41, 62, 54], rose: [9, 42, 72], oak: [31, 42, 60], walnut: [23, 34, 35], coal: [220, 8, 27], chalk: [40, 14, 92], leaf: [128, 24, 36], brass: [42, 45, 52] };
+  const tint = ([h, s, l], by = 0) => `hsl(${h} ${s}% ${Math.max(3, Math.min(98, l + by))}%)`;
+  function artist() {
+    let n = 0; const defs = [];
+    const def = (make) => { const id = 'g' + ++n; defs.push(make(id)); return `url(#${id})`; };
+    const stops = (list) => list.map(([at, c, o = 1]) => `<stop offset="${at}" stop-color="${c}" stop-opacity="${o}"/>`).join('');
+    const side = (c) => def((id) => `<linearGradient id="${id}">${stops([[0, tint(c, -3)], [.28, tint(c, 7)], [.62, tint(c, -4)], [1, tint(c, -17)]])}</linearGradient>`);
+    const down = (c, a = 5, b = -9) => def((id) => `<linearGradient id="${id}" x2="0" y2="1">${stops([[0, tint(c, a)], [1, tint(c, b)]])}</linearGradient>`);
+    const ball = (c) => def((id) => `<radialGradient id="${id}" cx=".36" cy=".3" r=".8">${stops([[0, tint(c, 11)], [.5, tint(c)], [1, tint(c, -19)]])}</radialGradient>`);
+    const glow = (c, o) => def((id) => `<radialGradient id="${id}">${stops([[0, tint(c), o], [1, tint(c), 0]])}</radialGradient>`);
+    const el = (x, y, rx, ry, f) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"/>`;
+    const p = (d, f) => `<path d="${d}" fill="${f}"/>`;
+    const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const box = (x, y, w, h, r, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+    const shade = (w, x = 6) => el(x, -1, w, w * .13, glow([28, 30, 14], .5));
+    const sprig = (x, y, to, lean, c) => { let s = line(`M${x} ${y} Q${x + lean * .2} ${(y + to) / 2} ${x + lean} ${to}`, tint(c, -8), 1.6); for (let i = 1; i < 7; i++) { const t = i / 6, px = x + lean * t * t * .8 + lean * .2 * t, py = y + (to - y) * t, a = (i % 2 ? -1 : 1) * 48 + lean * .6; s += `<ellipse cx="0" cy="-8" rx="3.4" ry="8.5" fill="${tint(c, i % 2 ? 4 : -3)}" transform="translate(${px} ${py}) rotate(${a})"/>`; } return s; };
+    /* Each stands with its foot at 0,0 and is about 120 wide */
+    const things = {
+      sofa: (c) => el(8, -2, 172, 16, glow([28, 30, 14], .5)) + [-138, 130].map((x) => box(x, -20, 8, 20, 2, tint(TONE.walnut))).join('') + box(-150, -132, 300, 92, 20, down(c, 5, -8)) + box(-140, -78, 138, 42, 12, down(c, 10, 0)) + box(2, -78, 138, 42, 12, down(c, 8, -2)) + box(-168, -102, 40, 88, 16, side(c)) + box(128, -102, 40, 88, 16, side(c)) + box(-132, -42, 264, 28, 6, down(c, -4, -14)),
+      frame: (c, on = TONE.chalk) => box(-42, -4, 92, 118, 2, glow([28, 30, 14], .35)) + box(-46, 0, 92, 116, 2, tint(c)) + box(-40, 6, 80, 104, 1, tint(TONE.chalk, 3)) + el(6, 48, 22, 22, tint(on)) + p('M-32 96 C-14 62 6 92 32 70 V102 H-32Z', tint(on, -16)),
+      rug: (c, on = TONE.cream) => el(0, 0, 190, 26, tint(c)) + `<ellipse cx="0" cy="0" rx="172" ry="21" fill="none" stroke="${tint(on)}" stroke-width="5"/><ellipse cx="0" cy="0" rx="120" ry="13" fill="none" stroke="${tint(on)}" stroke-width="3"/>`,
+      sidetable: (c) => shade(66) + line('M-40 -92 L-50 -2 M40 -92 L50 -2', side(c), 7) + p('M-66 -100 V-92 A66 11 0 0 0 66 -92 V-100Z', side([c[0], c[1], c[2] - 6])) + el(0, -100, 66, 11, down(c, 8, 10)),
+      mug: (c) => shade(62) + line('M38 -70 h12 q20 0 20 22 t-22 24 h-12', side(c), 10) + p('M-44 -86 V-20 Q-44 0 -24 0 H24 Q44 0 44 -20 V-86Z', side(c)) + el(0, -86, 44, 9.5, tint(c, 8)) + el(0, -85.5, 39, 7, tint([24, 40, 22])) ,
+      bowl: (c) => shade(66) + p('M-20 -6 H20 L23 0 H-23Z', tint(c, -16)) + p('M-68 -56 C-64 -18 -36 -4 -18 -4 H18 C36 -4 64 -18 68 -56Z', side(c)) + el(0, -56, 68, 13, tint(c, 9)) + el(0, -55, 62, 10, down(c, -18, -2)),
+      vase: (c, dry) => shade(50) + (dry ? sprig(-2, -120, -205, -26, dry) + sprig(0, -120, -222, 4, dry) + sprig(2, -120, -200, 30, dry) : '') + p('M-13 -132 C-13 -112 -48 -98 -48 -56 C-48 -16 -30 0 -20 0 H20 C30 0 48 -16 48 -56 C48 -98 13 -112 13 -132Z', side(c)) + el(0, -132, 13, 3.6, tint(c, -22)),
+      bottle: (c, dry) => shade(34) + (dry ? sprig(0, -150, -226, 14, dry) + sprig(-1, -150, -212, -20, dry) : '') + p('M-8 -156 V-112 C-8 -98 -32 -96 -32 -74 V-12 Q-32 0 -20 0 H20 Q32 0 32 -12 V-74 C32 -96 8 -98 8 -112 V-156Z', side(c)) + el(0, -156, 8, 2.4, tint(c, -22)),
+      lamp: (c, shadeTone = TONE.cream) => shade(48) + el(0, -118, 92, 74, glow([44, 90, 82], .75)) + p('M-26 0 C-44 -14 -38 -58 -8 -68 H8 C38 -58 44 -14 26 0Z', side(c)) + box(-3, -86, 6, 20, 1, tint(TONE.brass)) + p('M-34 -166 H34 L58 -84 H-58Z', side(shadeTone)) + el(0, -166, 34, 4, tint(shadeTone, 7)) + el(0, -84, 58, 5, tint([44, 70, 90])),
+      pendant: (c) => line('M0 -230 V-150', tint(TONE.coal), 2) + el(0, -76, 80, 34, glow([44, 90, 80], .8)) + box(-7, -156, 14, 14, 3, tint(TONE.brass)) + p('M-66 -88 C-64 -128 -30 -144 0 -144 C30 -144 64 -128 66 -88Z', side(c)) + el(0, -88, 66, 9, tint(c, -16)) + el(0, -87, 20, 6, tint([46, 95, 90])),
+      chair: (c) => shade(64) + line('M-32 -76 L-38 -2 M34 -76 L42 -4', tint(c, -20), 7) + line('M-36 -74 L-40 -168 M36 -74 L40 -168', side(c), 7) + p('M-46 -176 Q0 -164 46 -176 L44 -140 Q0 -128 -44 -140Z', down(c, 6, -5)) + line('M-14 -134 L-13 -84 M14 -134 L13 -84', tint(c, -8), 5) + p('M-48 -84 Q0 -94 48 -84 L56 -66 Q0 -56 -56 -66Z', down(c, 11, 0)) + p('M-56 -66 Q0 -56 56 -66 V-59 Q0 -49 -56 -59Z', tint(c, -14)) + line('M-48 -58 L-54 0 M48 -58 L54 0', side(c), 8),
+      stool: (c) => shade(54) + line('M0 -88 L4 -6', tint(c, -20), 8) + line('M-32 -34 Q0 -22 33 -34', tint(c, -12), 5) + line('M-30 -92 L-44 0 M30 -92 L46 0', side(c), 9) + p('M-54 -108 V-98 A54 12 0 0 0 54 -98 V-108Z', side([c[0], c[1], c[2] - 8])) + el(0, -108, 54, 12, down(c, 6, 10)),
+      cushion: (c, trim) => shade(66) + p('M-68 -128 Q0 -114 68 -128 Q56 -64 66 -4 Q0 -14 -66 -4 Q-56 -64 -68 -128Z', ball(c)) + (trim ? [-34, -20, 20, 34].map((x) => line(`M${x} ${-121} Q${x * .92} -64 ${x} -9`, tint(trim), 4)).join('') : line('M-68 -128 Q0 -114 68 -128 Q56 -64 66 -4 Q0 -14 -66 -4 Q-56 -64 -68 -128', tint(c, -12), 2.5)),
+      candle: (c) => shade(42) + el(0, -112, 40, 40, glow([42, 95, 78], .85)) + p('M-36 -84 V-8 Q-36 0 -28 0 H28 Q36 0 36 -8 V-84Z', side(c)) + el(0, -84, 36, 8, tint(c, 7)) + el(0, -83, 31, 6, tint([44, 50, 90])) + line('M0 -84 V-94', tint(TONE.coal), 2) + p('M0 -122 C10 -108 8 -94 0 -94 C-8 -94 -10 -108 0 -122Z', tint([38, 98, 62])) + p('M0 -110 C5 -103 4 -96 0 -96 C-4 -96 -5 -103 0 -110Z', tint([50, 100, 86])) + box(-20, -56, 40, 32, 2, tint(TONE.chalk, 2)) + line('M-11 -45 H11 M-7 -37 H7', tint(TONE.coal, 34), 2),
+      basket: (c) => { const weave = def((id) => `<pattern id="${id}" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 3 h8 M8 9 h8" stroke="${tint(c, -15)}" stroke-width="4" stroke-linecap="round"/><path d="M8 3 h8 M0 9 h8" stroke="${tint(c, 9)}" stroke-width="4" stroke-linecap="round"/></pattern>`); const d = 'M-62 -92 H62 L50 -6 Q49 0 42 0 H-42 Q-49 0 -50 -6Z'; return shade(64) + line('M-30 -96 C-28 -136 28 -136 30 -96', tint(c, -16), 7) + p(d, side(c)) + `<g opacity=".7">${p(d, weave)}</g>` + p('M20 -92 H62 L50 -6 Q49 0 42 0 H14Z', def((id) => `<linearGradient id="${id}">${stops([[0, tint(c, -30), 0], [1, tint(c, -30), .45]])}</linearGradient>`)) + el(0, -92, 62, 11, tint(c, -20)) + `<ellipse cx="0" cy="-92" rx="62" ry="11" fill="none" stroke="${tint(c, 2)}" stroke-width="6"/>`; },
+      clock: (c) => el(7, -84, 74, 74, glow([28, 30, 14], .45)) + el(0, -92, 66, 66, side(c)) + el(0, -92, 56, 56, down(TONE.chalk, 4, -2)) + Array.from({ length: 12 }, (_, i) => `<rect x="-1.5" y="-50" width="3" height="${i % 3 ? 6 : 11}" rx="1" fill="${tint(TONE.coal, i % 3 ? 30 : 0)}" transform="translate(0 -92) rotate(${i * 30})"/>`).join('') + line('M0 -92 L-22 -108', tint(TONE.coal), 5) + line('M0 -92 L26 -126', tint(TONE.coal), 3.5) + el(0, -92, 4.5, 4.5, tint(TONE.clay)),
+      teapot: (c) => shade(70) + line('M46 -76 C92 -88 92 -22 44 -26', side(c), 9) + p('M-48 -62 C-66 -62 -70 -84 -84 -88 L-74 -98 C-54 -92 -48 -84 -36 -80Z', side(c)) + p('M-54 -48 C-54 -82 -30 -96 0 -96 C30 -96 54 -82 54 -48 C54 -16 34 0 20 0 H-20 C-34 0 -54 -16 -54 -48Z', ball(c)) + p('M-28 -92 C-20 -106 20 -106 28 -92Z', tint(c, 4)) + el(0, -108, 7, 7, ball(c)),
+      jug: (c) => shade(48) + line('M34 -112 C78 -118 74 -42 40 -40', side(c), 9) + p('M-42 -134 L-28 -126 H34 C30 -100 46 -78 46 -48 C46 -14 32 0 22 0 H-22 C-32 0 -46 -14 -46 -48 C-46 -78 -30 -96 -28 -118Z', side(c)) + p('M-42 -134 L-28 -126 H34 Q2 -116 -28 -120Z', tint(c, -22)),
+      blanket: (c) => shade(74) + [0, 1, 2].map((i) => { const y = -4 - i * 26, w = 68 - i * 3; return Array.from({ length: 12 }, (_, k) => line(`M${-w + 3} ${y - 21 + k * 1.7} h-9`, tint(c, -8), 1.4)).join('') + box(-w, y - 25, w * 2, 27, 12, down([c[0], c[1], c[2] + i * 2], 7, -9)) + line(`M${-w + 16} ${y - 11} H${w - 12}`, tint(c, -14), 1.6); }).join('') + box(-14, -84, 20, 84, 2, tint(TONE.chalk)) + line('M-9 -46 H1 M-9 -40 H1', tint(TONE.coal, 34), 1.6),
+      mirror: (c) => el(6, -84, 62, 92, glow([28, 30, 14], .4)) + p('M-54 0 V-116 A54 54 0 0 1 54 -116 V0Z', side(c)) + p('M-46 -8 V-116 A46 46 0 0 1 46 -116 V-8Z', def((id) => `<linearGradient id="${id}" x2="1" y2="1">${stops([[0, tint([205, 24, 90])], [.45, tint([205, 18, 80])], [.46, tint([205, 24, 88])], [.62, tint([205, 22, 86])], [.63, tint([205, 16, 76])], [1, tint([205, 16, 70])]])}</linearGradient>`)),
+      plant: (c) => { const leaf = (r, l, k) => `<path d="M0 0 C${-13 * k} ${-l * .4} ${-10 * k} ${-l * .8} 0 ${-l} C${10 * k} ${-l * .8} ${13 * k} ${-l * .4} 0 0Z" fill="${tint(TONE.leaf, k * 9 - 7)}" transform="translate(0 -72) rotate(${r})"/>`; return shade(48) + leaf(-58, 76, 1) + leaf(56, 82, .8) + leaf(-34, 104, .7) + leaf(32, 112, 1.1) + leaf(-12, 126, 1.2) + leaf(12, 100, .9) + p('M-42 -78 H42 L33 -6 Q32 0 26 0 H-26 Q-32 0 -33 -6Z', side(c)) + box(-46, -84, 92, 15, 3, side([c[0], c[1], c[2] + 4])); },
+      board: (c) => shade(44) + p('M-46 -8 V-112 Q-46 -122 -36 -124 C-14 -128 -13 -134 -13 -156 A13 13 0 0 1 13 -156 C13 -134 14 -128 36 -124 Q46 -122 46 -112 V-8 Q46 0 38 0 H-38 Q-46 0 -46 -8Z', side(c)) + [-32, -18, 2, 22, 34].map((x, i) => line(`M${x} -6 C${x + 5} -40 ${x - 6} -76 ${x + (i % 2 ? 4 : -2)} -114`, tint(c, -8), 1.3)).join('') + el(0, -156, 5, 5, tint([30, 14, 78])),
+      glasses: (c) => [[-26, 0], [24, 4]].map(([x, y]) => `<g transform="translate(${x} ${y})">${shade(28, 4)}<path d="M-25 -80 L-21 -6 Q-20 0 -14 0 H14 Q20 0 21 -6 L25 -80Z" fill="${tint(c)}" fill-opacity=".45"/><path d="M-23 -50 L-21 -6 Q-20 0 -14 0 H14 Q20 0 21 -6 L23 -50Z" fill="${tint(c, -8)}" fill-opacity=".5"/><ellipse cx="0" cy="-80" rx="25" ry="5.5" fill="${tint(c, 14)}" fill-opacity=".7" stroke="${tint(c, -8)}" stroke-width="1.5"/><ellipse cx="0" cy="-50" rx="23" ry="4.5" fill="${tint(c, 6)}" fill-opacity=".7"/><path d="M-17 -70 L-14 -14" stroke="${tint(TONE.chalk, 6)}" stroke-width="4" stroke-linecap="round" stroke-opacity=".75"/></g>`).join(''),
+      plates: (c) => shade(78) + [0, 1, 2, 3].map((i) => p(`M-72 ${-8 - i * 10} C-50 ${i * -10 + 2} 50 ${i * -10 + 2} 72 ${-8 - i * 10}Z`, side([c[0], c[1], c[2] - i]))+ el(0, -8 - i * 10, 72, 11, tint(c, 6 - (3 - i) * 5))).join('') + el(0, -38, 50, 6.5, tint(c, -5)) + el(0, -37.4, 47, 5.6, tint(c, 4)),
+    };
+    return { things, defs, def, stops, el, p, line, box, down, glow };
+  }
+  /* One product on a plain backdrop, or a scene: a wall, a table, and things standing on it */
+  const asImage = (w, h, body, defs) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs>${defs.join('')}</defs>${body}</svg>`);
+  /* ---- pictures drawn from a short description, so the library is as big as a real one without a single file ---- */
+  const WALL = { green: [152, 12, 72], warm: [32, 26, 84], pink: [12, 36, 82], blue: [210, 24, 76], night: [214, 24, 30], stone: [36, 8, 78], straw: [44, 46, 78], white: [40, 12, 94], rust: [14, 38, 48] };
+  const TABLE = { oak: [31, 36, 64], white: [38, 14, 92], walnut: [23, 30, 34], linen: [38, 22, 84], slate: [212, 9, 44] };
+  const SIZE = { mug: [114, 92, .82], bowl: [138, 68, .95], vase: [100, 134, 1.12], bottle: [66, 156, 1], lamp: [120, 168, 1.35], pendant: [134, 90, 1.2], chair: [116, 180, 1.9], stool: [112, 120, 1.55], cushion: [138, 130, 1.1], candle: [76, 122, .72], basket: [128, 132, 1.15], clock: [134, 158, 1], teapot: [160, 114, 1], jug: [120, 134, .95], blanket: [140, 92, 1.1], mirror: [110, 172, 1.4], plant: [130, 196, 1.05], board: [94, 168, 1.05], glasses: [100, 86, .8], plates: [146, 52, 1], sofa: [340, 134, 1.7], sidetable: [134, 106, 1.45] };
+  function draw(spec) {
+    const { W, H, wall, table, edge, things, zoom = 1, dx = 0, sun = 1, word } = spec, a = artist(), y = H - edge, w = WALL[wall], t = TABLE[table];
+    let body;
+    if (spec.type === 'pattern') {
+      const c = TONE[things[0]], d = TONE[things[1]], k = spec.n;
+      const id = a.def((i) => `<pattern id="${i}" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="${tint(c)}"/>${k % 3 === 0 ? `<circle cx="30" cy="30" r="13" fill="${tint(d)}"/>` : k % 3 === 1 ? `<path d="M0 30 Q15 6 30 30 T60 30" fill="none" stroke="${tint(d)}" stroke-width="7"/>` : `<path d="M30 6 C44 20 44 40 30 54 C16 40 16 20 30 6Z" fill="${tint(d)}"/>`}</pattern>`);
+      body = `<rect width="${W}" height="${H}" fill="${id}"/>`;
+    } else if (spec.type === 'mark') {
+      const c = TONE[things[0]], d = TONE[things[1]], r = H * .24;
+      body = `<rect width="${W}" height="${H}" fill="${tint(c)}"/><g transform="translate(${W > H * 1.6 ? H * .46 : W / 2} ${W > H * 1.6 ? H / 2 : H * .5})"><path d="M0 ${r} C${-r * 1.1} ${r * .3} ${-r * .7} ${-r * .8} 0 ${-r} C${r * .7} ${-r * .8} ${r * 1.1} ${r * .3} 0 ${r}Z M0 ${r * 1.25} V${-r * .3}" fill="none" stroke="${tint(d)}" stroke-width="${r * .13}" stroke-linecap="round"/></g>${W > H * 1.6 ? `<text x="${H * .8}" y="${H * .58}" font-family="Georgia, serif" font-size="${H * .24}" fill="${tint(d)}">Fern Lane</text>` : ''}`;
+    } else if (spec.type === 'card') {
+      const c = TONE[things[0]], d = TONE[things[1]];
+      body = `<rect width="${W}" height="${H}" fill="${tint(c)}"/><circle cx="${W * .86}" cy="${H * .2}" r="${H * .42}" fill="${tint(c, 7)}"/><text x="${W * .07}" y="${H * .47}" font-family="Georgia, serif" font-size="${Math.min(H * .2, W * .13)}" fill="${tint(d)}">${word[0]}</text><text x="${W * .075}" y="${H * .47 + Math.min(H * .17, W * .1)}" font-family="system-ui, sans-serif" font-size="${Math.min(H * .085, W * .05)}" fill="${tint(d)}">${word[1]}</text>`;
+    } else {
+      const light = a.def((id) => `<linearGradient id="${id}" x2="1" y2="1">${a.stops([[0, tint(w, 5)], [.6, tint(w, -2)], [1, tint(w, -11)]])}</linearGradient>`);
+      const top = a.def((id) => `<linearGradient id="${id}" x2="0" y2="1">${a.stops([[0, tint(t, 6)], [1, tint(t, -7)]])}</linearGradient>`);
+      const s0 = W * (.06 + sun * .05), sunshine = sun ? `<path d="M${s0} 0 L${s0 + H * .7} 0 L${s0 + H * 1.35} ${y} L${s0 + H * .5} ${y}Z" fill="${tint(w, 14)}" fill-opacity=".28"/>` : '';
+      const put = things.map(([kind, tone, x, s, extra, up]) => `<g transform="translate(${x} ${up !== undefined && up !== null ? up : y + edge * .36}) scale(${s})">${a.things[kind](TONE[tone], TONE[extra])}</g>`).join('');
+      body = spec.plain ? `<rect width="${W}" height="${H}" fill="${a.def((id) => `<radialGradient id="${id}" cx=".45" cy=".35" r=".95">${a.stops([[0, tint(w, 5)], [1, tint(w, -4)]])}</radialGradient>`)}"/>${put}`
+        : `<rect width="${W}" height="${H}" fill="${light}"/>${sunshine}<rect y="${y}" width="${W}" height="${edge}" fill="${top}"/><rect y="${y}" width="${W}" height="1.5" fill="${tint(t, -14)}" fill-opacity=".5"/>${put}`;
+    }
+    const vw = W / zoom, vh = H / zoom, vx = Math.min(W - vw, Math.max(0, (W - vw) / 2 + dx * W)), vy = (H - vh) * .78;
+    return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" width="${W}" height="${H}"><defs>${a.defs.join('')}</defs>${body}</svg>`)}`;
+  }
+  const drawn = new Map();
+  /* The picture of a file. Drawn once, on demand; the oldest go when there are many */
+  function pic(f) {
+    if (f.url) return f.url;
+    const key = f.spec; if (drawn.has(key)) return drawn.get(key);
+    const url = draw(key); drawn.set(key, url); if (drawn.size > 500) drawn.delete(drawn.keys().next().value);
+    return url;
+  }
+  /* Stands things in a row so that they fill the picture well */
+  function arrange(W, H, edge, list, fill = .8, high = .7) {
+    const real = list.map(([k]) => SIZE[k][0] * SIZE[k][2]), tall = Math.max(...list.map(([k, , e]) => (SIZE[k][1] + (e && /vase|bottle/.test(k) ? 88 : 0)) * SIZE[k][2]));
+    const gap = W > H * 3.5 ? 70 : 16, sum = real.reduce((a, b) => a + b, 0) + gap * (list.length - 1), s = Math.min(W * fill / sum, H * high / tall);
+    let x = (W - sum * s) / 2;
+    return list.map(([k, tone, extra], i) => { const at = x + real[i] * s / 2 - (k === 'mug' || k === 'jug' ? 10 * s : 0); x += (real[i] + gap) * s; return [k, tone, Math.round(at), +(SIZE[k][2] * s).toFixed(3), extra, k === 'pendant' ? H * .1 + 150 * SIZE[k][2] * s : k === 'clock' ? Math.max(H * .12 + 158 * SIZE[k][2] * s, H * .56) : undefined]; });
+  }
+
+  /* ---- the library: 18,000 files of a homewares shop, made the same way every time ---- */
+  const TODAY = '2026-12-28', DAY = 864e5, D = (iso) => Date.parse(iso + 'T00:00:00Z'), isoOf = (ms) => new Date(ms).toISOString().slice(0, 10), addDays = (iso, n) => isoOf(D(iso) + n * DAY), daysTo = (iso) => Math.round((D(iso) - D(TODAY)) / DAY);
+  const MON = ui.date.MONTHS, dayText = (iso, year = true) => `${+iso.slice(8)} ${MON[+iso.slice(5, 7) - 1].slice(0, 3)}${year ? ' ' + iso.slice(0, 4) : ''}`, WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], weekday = (iso) => WEEK[new Date(D(iso)).getUTCDay()];
+  let seed = 41; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const one = (list) => list[Math.floor(rnd() * list.length)], between = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+  const WORD = { mug: 'mug', bowl: 'bowl', vase: 'vase', bottle: 'bottle vase', lamp: 'table lamp', pendant: 'pendant light', chair: 'chair', stool: 'stool', cushion: 'cushion', candle: 'candle', basket: 'basket', clock: 'wall clock', teapot: 'teapot', jug: 'jug', blanket: 'blankets', mirror: 'mirror', plant: 'plant pot', board: 'chopping board', glasses: 'glasses', plates: 'plates', sofa: 'sofa', sidetable: 'side table' };
+  const SUBJECT = { mug: 'Mugs', bowl: 'Bowls and plates', plates: 'Bowls and plates', vase: 'Vases', bottle: 'Vases', lamp: 'Lighting', pendant: 'Lighting', chair: 'Chairs and stools', stool: 'Chairs and stools', sofa: 'Sofas and tables', sidetable: 'Sofas and tables', cushion: 'Cushions and blankets', blanket: 'Cushions and blankets', candle: 'Candles', basket: 'Baskets', clock: 'Clocks and mirrors', mirror: 'Clocks and mirrors', teapot: 'Teapots and jugs', jug: 'Teapots and jugs', plant: 'Plants', board: 'Kitchen', glasses: 'Glasses' };
+  const TONEWORD = { sand: 'sand', clay: 'terracotta', sage: 'sage', night: 'navy', cream: 'cream', sky: 'blue', mustard: 'mustard', rose: 'pink', oak: 'oak', walnut: 'walnut', coal: 'black', chalk: 'white', leaf: 'green', brass: 'brass' };
+  const COLOUR = { sand: 'Beige', clay: 'Red', sage: 'Green', night: 'Blue', cream: 'White', sky: 'Blue', mustard: 'Yellow', rose: 'Pink', oak: 'Brown', walnut: 'Brown', coal: 'Black', chalk: 'White', leaf: 'Green', brass: 'Yellow', green: 'Green', warm: 'Beige', pink: 'Pink', blue: 'Blue', stone: 'Grey', straw: 'Yellow', white: 'White', rust: 'Red', slate: 'Grey', linen: 'Beige' };
+  const TABLEWORD = { oak: 'oak table', white: 'white table', walnut: 'walnut table', linen: 'linen cloth', slate: 'slate worktop' };
+  const FITS = { mug: ['sand', 'night', 'clay', 'chalk', 'sage', 'rose'], bowl: ['clay', 'cream', 'sky', 'sage'], vase: ['cream', 'rose', 'sage', 'clay', 'night'], bottle: ['sky', 'leaf', 'clay', 'mustard'], lamp: ['sage', 'clay', 'cream', 'night', 'mustard'], pendant: ['night', 'mustard', 'cream', 'clay'], chair: ['oak', 'walnut', 'coal'], stool: ['oak', 'walnut', 'sage'], cushion: ['mustard', 'cream', 'rose', 'sky', 'sage', 'night'], candle: ['rose', 'sage', 'sand', 'coal'], basket: ['sand', 'oak'], clock: ['oak', 'night', 'clay'], teapot: ['cream', 'night', 'clay', 'sage'], jug: ['sky', 'cream', 'sage'], blanket: ['rose', 'mustard', 'sky', 'cream'], mirror: ['brass', 'oak', 'coal'], plant: ['clay', 'cream', 'coal', 'sky'], board: ['oak', 'walnut'], glasses: ['sky', 'leaf', 'rose'], plates: ['cream', 'sky', 'chalk', 'sage'], sofa: ['sage', 'sky', 'rose', 'mustard', 'sand', 'night'], sidetable: ['oak', 'walnut', 'coal'] };
+  const cap = (s) => s[0].toUpperCase() + s.slice(1), slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const TABLETOP = ['mug', 'bowl', 'vase', 'teapot', 'jug', 'glasses', 'plates', 'candle', 'board', 'bottle'], ROOM = ['chair', 'stool', 'lamp', 'mirror', 'basket', 'plant', 'cushion', 'sofa', 'pendant', 'blanket', 'clock', 'sidetable'];
+  const wordOf = ([k, tone, extra]) => `${TONEWORD[tone]} ${WORD[k]}${extra === 'leaf' && /vase|bottle/.test(k) ? ' with olive branches' : ''}`;
+  const listOf = (l) => l.length < 2 ? l[0] : `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}`;
+  /* What a picture shows, in words: its name, its subjects, its colours */
+  function meaning(set) {
+    const { list, wall, table, plain } = set, words = list.map(wordOf), main = [...new Set(words)].map((x) => { const n = words.filter((y) => y === x).length; return n > 1 ? `${['two', 'three', 'four'][n - 2]} ${x}s` : x; });
+    const short = [...new Set(list.map(([k]) => WORD[k]))];
+    const name = plain ? cap(main[0]) : list.length === 1 ? `${cap(main[0])}${ROOM.includes(list[0][0]) ? ' at home' : ` on the ${TABLEWORD[table]}`}` : cap(listOf(short)) + (set.room ? ' in the living room' : ` on the ${TABLEWORD[table]}`);
+    return { name, says: `${cap(listOf(main))}${plain ? ' on a plain background' : set.room ? ` against a ${wall === 'warm' ? 'cream' : wall === 'straw' ? 'yellow' : wall === 'stone' ? 'grey' : wall === 'rust' ? 'red' : wall === 'night' ? 'navy' : wall} wall` : ` on ${/^o/.test(table) ? 'an' : 'a'} ${TABLEWORD[table]}`}`, subjects: [...new Set(list.map(([k]) => SUBJECT[k]))], colours: [...new Set([COLOUR[wall], ...list.slice(0, 2).map(([, t]) => COLOUR[t])])] };
+  }
+  const SHAPES = { wide: [480, 320, 5400, 3600], tall: [320, 480, 3600, 5400], four: [480, 360, 4000, 3000], portrait: [360, 450, 3200, 4000], square: [400, 400, 3000, 3000], film: [480, 270, 3840, 2160], banner: [900, 300, 4800, 1600], strip: [1280, 256, 6000, 1200] };
+  function setUp(list, o) { return { list, wall: o.wall || one(['green', 'warm', 'pink', 'blue', 'stone', 'straw', 'warm', 'white']), table: o.table || one(['oak', 'white', 'walnut', 'linen', 'oak', 'slate']), plain: o.plain, room: o.room }; }
+  function specOf(set, shape, take = 0) {
+    const [W, H] = SHAPES[shape], edge = Math.round(H * (set.room ? .24 : .27));
+    let things;
+    if (set.plain) { const [k, tone, extra] = set.list[0], [sw, sh, r] = SIZE[k], tall = sh + (extra && /vase|bottle/.test(k) ? 88 : 0), s = Math.min(W * .62 / sw, H * .66 / tall); things = [[k, tone, Math.round(W / 2 - (/mug|jug|teapot/.test(k) ? 9 * s : 0)), +s.toFixed(3), extra, Math.round(H / 2 + tall * s / 2)]]; }
+    else things = arrange(W, H, edge, set.list, shape === 'tall' || shape === 'portrait' ? .68 : .8, set.room ? .6 : .7);
+    if (set.room && shape !== 'strip') { const big = set.list.some(([k]) => /chair|sofa|stool|sidetable/.test(k)); if (big) things.unshift(['rug', take % 2 ? 'cream' : 'sand', W / 2, W / 420, 'chalk', H - edge * .52]); if (set.list[0][0] === "sofa") things.unshift(['frame', 'oak', W * .3, H / 420, 'clay', H * .1], ['frame', 'oak', W * .3 + 112 * H / 420, H / 420, 'sage', H * .1]); }
+    return { W, H, wall: set.wall, table: set.table, edge, things, plain: set.plain, zoom: shape === 'tall' || shape === 'portrait' ? [1, 1.05, 1.08, 1.12][take % 4] : [1, 1.12, 1.22, 1.06][take % 4], dx: H > W ? 0 : [0, -.02, .03, .02][take % 4], sun: [1, 2, 0, 3][take % 4] };
+  }
+  const PEOPLE = { noor: 'Noor Haddad', elliot: 'Elliot Vance', birch: 'Birchwell Ceramics' };
+  /* who may use it: ours = no limit; until = a licence with an end; web = not in print */
+  let files = [], n = 0, camera = 9950;
+  function add(day, set, shape, take, more = {}) {
+    const m = set.list ? meaning(set) : set, [W, H, pw, ph] = SHAPES[shape], small = more.small || 1;
+    const f = { id: 0, name: m.name + (take ? ` ${take + 1}` : ''), says: m.says, alt: m.says + '.', subjects: m.subjects, colours: m.colours, kind: 'Photo', w: Math.round(pw / small), h: Math.round(ph / small), day, by: 'noor', rights: { kind: 'ours' }, used: [], albums: [], file: `${slug(m.name)}-${String(take + 1).padStart(2, '0')}.jpg`, spec: set.list ? specOf(set, shape, take) : set.spec, ...more };
+    f.mb = +(f.w * f.h / 1e6 * (f.kind === 'Video' ? 9 : f.kind === 'Graphic' ? .09 : .42) + .1).toFixed(1); f.r = f.w / f.h; files.push(f); return f;
+  }
+  const thing = (pool) => { const k = one(pool); return [k, one(FITS[k]), /vase|bottle/.test(k) && rnd() < .5 ? 'leaf' : undefined]; };
+  const several = (pool, count) => { const got = []; while (got.length < count) { const t = thing(pool); if (!got.some((g) => g[0] === t[0])) got.push(t); } return got; };
+  const PLACES = [['Homepage', 'Winter sale banner'], ['Newsletter', 'December issue'], ['Category page', 'Lighting'], ['Category page', 'Tableware'], ['Homepage', 'New in'], ['Journal', 'Setting a small table'], ['Catalogue', 'Spring 2027, page 12'], ['Social post', '18 December']];
+
+  /* the newest days by hand: ordinary pictures and every awkward case */
+  function newest() {
+    const S = (list, o) => ({ list, ...o }), was = files.length;
+    const g = (name, says, subjects, colours, spec) => ({ name, says, subjects, colours, spec });
+    let f;
+    f = add('2026-12-23', S([['mug', 'sand'], ['mug', 'night'], ['mug', 'clay']], { wall: 'green', table: 'oak' }), 'wide', 0, { name: 'Three mugs on the oak table', file: 'mugs-oak-table-01.jpg', used: [['Homepage', 'New in'], ['Category page', 'Tableware'], ['Newsletter', 'December issue']] });
+    f.alt = 'Three mugs in sand, navy and terracotta on an oak table.';
+    add('2026-12-23', S([['lamp', 'sage']], { wall: 'pink', table: 'walnut' }), 'portrait', 0, { name: 'Sage table lamp, lit', file: 'lamp-sage-lit.jpg', used: [['Category page', 'Lighting']] });
+    add('2026-12-23', S([['teapot', 'cream'], ['mug', 'chalk'], ['mug', 'chalk']], { wall: 'night', table: 'walnut' }), 'wide', 0, { name: 'Tea for two', file: 'tea-for-two.jpg', alt: '' });
+    add('2026-12-23', S([['vase', 'cream', 'leaf']], { wall: 'warm', table: 'white' }), 'tall', 0, { name: 'Cream vase with olive branches', file: 'vase-cream-olive.jpg', by: 'elliot', rights: { kind: 'until', until: '2027-01-14' }, used: [['Homepage', 'Winter sale banner'], ['Social post', '18 December']] });
+    add('2026-12-23', S([['cushion', 'mustard'], ['cushion', 'cream', 'night']], { wall: 'blue', table: 'linen' }), 'four', 0, { name: 'Two cushions', file: 'cushions-mustard-cream.jpg', used: [['Product page', 'Mustard cushion']] });
+    add('2026-12-22', S([['jug', 'sky'], ['plates', 'cream'], ['bowl', 'clay'], ['glasses', 'sky'], ['board', 'oak'], ['candle', 'sand'], ['vase', 'sage', 'leaf']], { wall: 'warm', table: 'oak' }), 'strip', 0, { name: 'Kitchen shelf, full width', file: 'homepage-banner-kitchen-shelf-6000px.jpg', used: [['Homepage', 'Winter sale banner']] });
+    add('2026-12-22', S([['chair', 'oak']], { wall: 'stone', table: 'linen', room: true }), 'portrait', 0, { name: 'Oak chair', file: 'chair-oak-front.jpg', used: [['Product page', 'Oak chair']] });
+    add('2026-12-22', S([['sofa', 'sage'], ['sidetable', 'oak']], { wall: 'warm', table: 'oak', room: true }), 'film', 0, { kind: 'Video', secs: 24, name: 'Living room, slow pan', file: 'living-room-pan-4k.mp4' });
+    add('2026-12-22', S([['bowl', 'clay']], { wall: 'white', table: 'linen', plain: true }), 'square', 0, { name: 'Terracotta bowl', file: 'bowl-terracotta-cutout.jpg', by: 'birch', rights: { kind: 'web' }, used: [['Product page', 'Terracotta bowl']] });
+    add('2026-12-21', S([['plant', 'clay']], { wall: 'straw', table: 'white' }), 'portrait', 0, { name: 'Aloe on the windowsill', file: 'IMG_9948.jpg', alt: '' });
+    add('2026-12-21', S([['candle', 'rose'], ['candle', 'sage'], ['candle', 'sand']], { wall: 'pink', table: 'white' }), 'four', 0, { name: 'Three candles, burning', file: 'candles-three-burning.jpg', used: [['Newsletter', 'December issue'], ['Product page', 'Soy candle']] });
+    add('2026-12-21', g('Winter sale, square card', 'Winter sale, 20% off until 10 January', ['Signs and logos'], ['Red'], { type: 'card', W: 400, H: 400, things: ['clay', 'chalk'], word: ['Winter sale', '20% off until 10 January'] }), 'square', 0, { kind: 'Graphic', name: 'Winter sale, square card', file: 'winter-sale-square-FINAL-v3-for-social-and-newsletter-december-2026.png', used: [['Social post', '18 December']] });
+    add('2026-12-21', S([['sofa', 'sky'], ['lamp', 'cream']], { wall: 'stone', table: 'walnut', room: true }), 'wide', 0, { name: 'Blue sofa and lamp', file: 'sofa-blue-lamp.jpg', by: 'elliot', rights: { kind: 'until', until: '2026-11-30' }, used: [['Category page', 'Sofas']] });
+    add('2026-12-18', S([['mirror', 'brass'], ['stool', 'oak']], { wall: 'green', table: 'oak', room: true }), 'portrait', 0, { name: 'Brass mirror and stool', file: 'mirror-brass-stool.jpg' });
+    add('2026-12-18', S([['teapot', 'night'], ['glasses', 'leaf'], ['plates', 'sky']], { wall: 'straw', table: 'slate' }), 'wide', 0, { name: 'Lunch table', file: 'lunch-table-01.jpg', used: [['Journal', 'Setting a small table']] });
+    add('2026-12-18', S([['pendant', 'night']], { wall: 'rust', table: 'oak' }), 'portrait', 0, { name: 'Navy pendant light', file: 'pendant-navy.jpg', used: [['Product page', 'Navy pendant light']] });
+    add('2026-12-17', S([['basket', 'sand'], ['blanket', 'rose']], { wall: 'blue', table: 'oak', room: true }), 'wide', 0, { name: 'Basket and blankets', file: 'basket-blankets.jpg' });
+    add('2026-12-17', S([['bottle', 'leaf', 'leaf'], ['bottle', 'sky'], ['bottle', 'mustard']], { wall: 'white', table: 'white' }), 'four', 0, { name: 'Three bottle vases', file: 'bottle-vases-three.jpg', used: [['Homepage', 'New in']] });
+    add('2026-12-17', g('Logo, dark on white', 'Fern Lane logo', ['Signs and logos'], ['White'], { type: 'mark', W: 560, H: 280, things: ['chalk', 'leaf'] }), 'square', 0, { kind: 'Graphic', name: 'Logo, green on white', file: 'fern-lane-logo-green.svg', w: 2400, h: 1200, alt: 'Fern Lane.', used: [['Every page', 'Header'], ['Newsletter', 'Header']] });
+    add('2026-12-16', S([['clock', 'oak']], { wall: 'green', table: 'white', room: true }), 'square', 0, { name: 'Oak wall clock', file: 'clock-oak.jpg', used: [['Product page', 'Oak wall clock']] });
+    return files.length - was;
+  }
+  newest();
+  /* and the ten years before, shoot by shoot */
+  const START = D('2016-02-08');
+  for (let t = D('2026-12-15'); t > START;) {
+    const day = isoOf(t), age = (D(TODAY) - t) / DAY, wd = new Date(t).getUTCDay();
+    if (wd && wd < 6) {
+      const roll = rnd(), licence = rnd(), by = licence < .16 ? 'elliot' : licence < .24 ? 'birch' : 'noor';
+      let end; if (by === 'elliot' && age < 1160) end = addDays(day, 1095);
+      const rights = by === 'birch' ? { kind: 'web' } : end ? { kind: 'until', until: end } : { kind: 'ours' }, extra = () => ({ by, rights: { ...rights } });
+      const setups = between(1, age < 700 ? 4 : age < 2200 ? 3 : 2) + 1;
+      for (let s = 0; s < setups; s++) {
+        if (roll < .34) { const k = one(Object.keys(WORD).filter((x) => x !== 'sofa')), wall = one(['white', 'white', 'warm', 'stone']); FITS[k].slice(0, between(2, 4)).forEach((tone) => { for (let i = 0, c = between(1, 2); i < c; i++) add(day, setUp([[k, tone]], { wall, plain: true }), 'square', i, extra()); }); }
+        else if (roll < .7) { const set = setUp(several(TABLETOP, between(1, 4)), {}), c = between(2, 4); for (let i = 0; i < c; i++) add(day, set, i % 3 === 2 ? 'tall' : i % 3 ? 'four' : 'wide', i, extra()); }
+        else if (roll < .92) { const set = setUp(several(ROOM, between(1, 2)), { room: true }), c = between(2, 5); for (let i = 0; i < c; i++) add(day, set, i === 4 ? 'film' : i % 3 === 1 ? 'portrait' : 'wide', i, i === 4 ? { ...extra(), kind: 'Video', secs: between(8, 74), file: `${slug(set.list[0][0])}-film-${day}.mp4`, name: `${cap(WORD[set.list[0][0]])}, short film` } : extra()); }
+        else if (roll < .97) { const a = one(['clay', 'night', 'sage', 'mustard', 'rose']), b = one(['chalk', 'cream']); [['Signs and logos', 'Spring offer', 'card', 'square'], ['Signs and logos', 'Leaf pattern', 'pattern', 'four']].forEach(([sub, nm, type, shape]) => { const [W, H] = SHAPES[shape]; add(day, { name: nm, says: `${nm} in ${TONEWORD[a]} and ${TONEWORD[b]}`, subjects: [sub], colours: [COLOUR[a]], spec: { type, W, H, things: [a, b], n: between(0, 8), word: [nm, one(['15% off lighting', 'Free delivery over $80', 'New colours in store'])] } }, shape, 0, { kind: 'Graphic', file: `${slug(nm)}-${TONEWORD[a]}-${day}.png` }); }); }
+        else { const set = setUp(several(TABLETOP, 6), {}); add(day, set, 'banner', 0, extra()); add(day, set, 'strip', 1, extra()); }
+      }
+    }
+    t -= DAY * (rnd() < .5 + age / 9000 ? 1 : 2) * (rnd() < age / 12000 ? 2 : 1);
+  }
+  files.forEach((f, i) => { f.id = i + 1; });
+  /* where they are used, what is missing, what is there twice */
+  files.forEach((f, i) => {
+    if (i < 20) return; const age = -daysTo(f.day), u = rnd();
+    if (u < (age < 700 ? .3 : .12)) f.used.push(f.spec.plain ? ['Product page', cap(f.name.replace(/ \d+$/, ''))] : PLACES[Math.floor(rnd() * PLACES.length)].slice());
+    if (f.used.length && u < .06) f.used.push(['Journal', one(['Setting a small table', 'Five ways with a lamp', 'A calmer bedroom', 'Moving in'])]);
+    if (rnd() < (age < 500 ? .02 : .0012)) { f.alt = ''; f.file = `IMG_${String(camera -= between(3, 40)).padStart(4, '0')}.jpg`; }
+    if (f.rights.kind === 'until' && daysTo(f.rights.until) < 0) { if (!f.used.length || rnd() < .35) f.rights = { kind: 'ours' }; }
+    else if (f.rights.kind === 'until' && daysTo(f.rights.until) <= 60 && (!f.used.length || rnd() < .2)) f.rights = { kind: 'ours' };
+  });
+  const TWICE = [[1, 9], [5, 31], [15, 2], [11, 60], [44, 3], [82, 140], [120, 26], [260, 6], [420, 200], [700, 33], [1400, 380], [2600, 90]];
+  TWICE.forEach(([at, later], i) => { const a = files[at - 1]; const b = { ...a, id: 0, file: i % 2 ? a.file.replace(/(\.\w+)$/, ' (1)$1') : a.file.replace(/(\.\w+)$/, '-copy$1'), used: i % 3 === 1 ? [['Newsletter', 'October issue']] : [], albums: [], day: addDays(a.day, -(later % 12) - 5), alt: i % 2 ? '' : a.alt, mb: i % 4 === 3 ? +(a.mb * .3).toFixed(1) : a.mb }; if (i % 4 === 3) { b.w = Math.round(a.w / 2); b.h = Math.round(a.h / 2); } files.push(b); b.pair = a; a.pair = b; });
+  files.sort((a, b) => a.day < b.day ? 1 : a.day > b.day ? -1 : a.id - b.id);
+  files.forEach((f, i) => { f.id = i + 1; f.added = i < 20 ? addDays(f.day, 0) : f.day; });
+  const byId = (id) => files.find((f) => f.id === +id);
+  /* ---- shared by all layouts: who may use a file, choosing several, one file large, albums, uploads, the bin ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, num = (n) => n.toLocaleString('en-AU'), many = (n, word, plural) => `${num(n)} ${n === 1 ? word : plural || word + 's'}`;
+  const size = (mb) => mb >= 1000 ? `${(mb / 1000).toFixed(1)} GB` : mb < 1 ? `${Math.round(mb * 1000)} KB` : `${mb >= 10 ? Math.round(mb) : mb.toFixed(1)} MB`, clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const placeText = ([a, b]) => `${a}, ${b}`;
+  function rightOf(f) {
+    const r = f.rights; if (r.kind === 'ours') return { key: 'free', icon: 'check-circle', title: 'Free to use', line: 'Our own. Web and print, no end date.' };
+    if (r.kind === 'web') return { key: 'web', icon: 'globe', title: 'Web only', line: `From ${PEOPLE[f.by]}, the supplier. Not in print.` };
+    const left = daysTo(r.until), on = f.used.length;
+    if (left < 0) return { key: 'ended', tone: 'bad', icon: 'x-circle', title: `Do not use: ended ${dayText(r.until)}`, flag: `Ended ${dayText(r.until, false)}`, line: on ? `The licence from ${PEOPLE[f.by]} is over, but it is still on ${many(on, 'page')}.` : `The licence from ${PEOPLE[f.by]} is over.` };
+    if (left <= 60) return { key: 'soon', tone: 'warn', icon: 'clock', title: `Until ${dayText(r.until)}, ${left} more days`, flag: `Ends ${dayText(r.until, false)}`, line: `Licensed from ${PEOPLE[f.by]}, web and print.${on ? ` It is on ${many(on, 'page')}.` : ''}` };
+    return { key: 'until', icon: 'check-circle', title: `Free to use until ${dayText(r.until)}`, line: `Licensed from ${PEOPLE[f.by]}, web and print.` };
+  }
+  /* albums: a file can be in several. "rule" albums fill themselves */
+  const latest = (test, max, from = 0) => { const ids = new Set(); for (let i = from; i < files.length && ids.size < max; i++) if (test(files[i], i)) ids.add(files[i]); return ids; };
+  const has = (word) => (f) => f.subjects.includes(word);
+  let albums = [
+    { id: 'winter', name: 'Winter sale 2026', about: 'Everything for the sale from 27 December to 10 January.', when: '2026-12-23', files: latest((f, i) => f.used.some((u) => /Winter|18 Dec|December|New in/.test(u[1])), 17) },
+    { id: 'spring', name: 'Spring catalogue 2027', about: 'Chosen for print. Goes to the printer on 22 January.', when: '2026-12-22', shared: { who: 'Tallow Street Print', until: '2027-01-29' }, files: latest((f) => f.day < '2026-12-16' && f.day > '2026-02-01' && !f.spec.plain && f.kind === 'Photo' && f.rights.kind !== 'web' && f.id % 7 < 1, 86) },
+    { id: 'cutouts', name: 'Product cut-outs', about: 'One product on a plain background.', rule: 'Fills itself: plain background, since 2024', when: '2026-12-22', files: latest((f) => f.spec.plain && f.day > '2024', 9999) },
+    { id: 'lighting', name: 'Lighting range', about: 'Table lamps and pendants for the category page and the shop window.', when: '2026-12-18', files: latest(has('Lighting'), 64) },
+    { id: 'press', name: 'Press kit', about: 'For journalists. Free to print, with our name beside it.', when: '2026-12-09', shared: { who: 'Anyone with the link', until: '2027-06-30' }, files: latest((f) => f.rights.kind === 'ours' && f.kind !== 'Video' && f.id % 5 === 1 && f.r < 3, 18) },
+    { id: 'social', name: 'Social posts, December', about: '', when: '2026-12-18', files: latest((f) => f.day > '2026-12-01' && f.id % 4 === 3, 22) },
+    { id: 'table', name: 'Setting a small table', about: 'For the journal article.', when: '2026-12-18', files: latest((f) => /Teapots|Glasses|Bowls/.test(f.subjects.join()) && !f.spec.plain && f.id % 3 === 0, 31) },
+    { id: 'logos', name: 'Logos and signs', about: '', rule: 'Fills itself: logos, patterns and cards', when: '2026-12-21', files: latest((f) => f.kind === 'Graphic', 9999) },
+    { id: 'films', name: 'Short films', about: '', rule: 'Fills itself: all videos', when: '2026-12-22', files: latest((f) => f.kind === 'Video', 9999) },
+    { id: 'birch', name: 'Birchwell Ceramics', about: 'Sent by the supplier. Web only.', when: '2026-12-22', shared: { who: 'Birchwell Ceramics', until: null, add: true }, files: latest((f) => f.by === 'birch' && f.day > '2025', 9999) },
+    { id: 'xmas25', name: 'Christmas 2025', about: '', when: '2025-12-19', files: latest((f) => f.day < '2025-12-20' && f.day > '2025-11-01' && f.id % 3 === 0, 58) },
+    { id: 'sofas', name: 'Sofas in every colour', about: '', when: '2026-11-12', files: latest((f) => has('Sofas and tables')(f) && /sofa/i.test(f.says), 40) },
+  ];
+  const albumsOf = (f) => albums.filter((a) => a.files.has(f));
+  const hayOf = (f) => f.hay || (f.hay = [f.name, f.file, f.alt || '', f.says, f.subjects.filter((s) => f.kind === 'Graphic' || !/ and /.test(s)).join(' '), f.colours.join(' '), f.kind, PEOPLE[f.by]].join(' ').toLowerCase());
+  const wordsOf = (q) => q.toLowerCase().trim().split(/\s+/).filter(Boolean).map((w) => w.length > 3 ? w.replace(/(?<!s)s$/, '') : w);
+  const found = (f, words) => words.every((w) => hayOf(f).includes(w));
+
+  /* ---- a tile ---- */
+  const picks = new Set(); let VIEW = null;
+  const labelOf = (f) => { const r = rightOf(f); return [f.name, f.kind === 'Photo' ? '' : f.kind === 'Video' ? `video, ${clock(f.secs)}` : 'graphic', r.flag || (r.key === 'web' ? 'web only' : ''), f.alt ? '' : 'no description'].filter(Boolean).join(', '); };
+  function tile(f, o = {}) {
+    const r = rightOf(f), box = o.w ? `style="width:${o.w}px"` : '', inner = o.h ? `style="height:${o.h}px"` : '';
+    return `<li class="tile" role="option" tabindex="-1" data-id="${f.id}" aria-selected="${picks.has(f)}" aria-label="${esc(labelOf(f))}" ${box}><span class="tick" aria-hidden="true"><span>${ui.icon('check')}</span></span><span class="tile__pic" ${inner}><img src="${pic(f)}" alt="" draggable="false">${r.flag && !o.sub ? `<span class="flag flag--${r.tone}">${o.w && o.w < 116 ? '' : ui.icon(r.icon)}${o.w && o.w < 96 ? r.flag.replace(/^\w+ /, '') : r.flag}</span>` : ''}${f.kind === 'Video' ? `<span class="flag flag--film">${ui.icon('play')}${clock(f.secs)}</span>` : ''}</span>${o.name ? `<span class="tile__name">${esc(f.name)}</span>` : ''}${o.sub ? (r.flag ? `<span class="tile__sub tile__sub--${r.tone}">Right ${r.flag.toLowerCase().replace(/ [a-z]{3}$/, (m) => m[0] + m[1].toUpperCase() + m.slice(2))}</span>` : f.alt ? `<span class="tile__sub">${f.fresh ? 'Added just now' : f.used.length ? `On ${many(f.used.length, 'page')}` : 'Not used yet'}</span>` : `<span class="tile__sub">No description</span>`) : ''}</li>`;
+  }
+  /* Rows of one height, every picture whole. Returns [file, width, height] */
+  function justify(list, width, high, gap = 8, fillLast) {
+    const out = []; let row = [], sum = 0;
+    const flush = (full) => { const free = width - gap * (row.length - 1), h = full ? Math.min(high * 1.35, free / sum) : Math.min(high, free / sum); row.forEach((f) => out.push([f, Math.floor(f.r * h * 100) / 100, h])); row = []; sum = 0; };
+    list.forEach((f) => { if (row.length && f.r > 2.4 && (width - gap * row.length) / (sum + f.r) < high * .72) flush(true); row.push(f); sum += f.r; if (sum * high + gap * (row.length - 1) >= width) flush(true); });
+    if (row.length) flush(fillLast); return out;
+  }
+  /* A set of tiles: mouse, touch and keyboard. o.open(file) for a press, or o.single for "a press chooses it" */
+  function gallery(el, o) {
+    let items = [], cursor = 0, anchor = 0;
+    el.classList.add('tiles'); el.setAttribute('role', 'listbox'); el.setAttribute('aria-multiselectable', 'true');
+    const cells = () => $$('.tile', el), at = (t) => items.indexOf(byId(t.dataset.id));
+    const focus = (i, show = true) => { cursor = Math.max(0, Math.min(items.length - 1, i)); const c = cells(); c.forEach((x) => { x.tabIndex = -1; }); const t = c.find((x) => +x.dataset.id === items[cursor]?.id); if (t) { t.tabIndex = 0; if (show) { t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest' }); } } };
+    const range = (a, b) => { for (let i = Math.min(a, b); i <= Math.max(a, b); i++) picks.add(items[i]); };
+    const only = (i) => { picks.clear(); picks.add(items[i]); anchor = i; };
+    const flip = (i) => { const f = items[i]; picks.has(f) ? picks.delete(f) : picks.add(f); anchor = i; };
+    el.addEventListener('click', (e) => {
+      const t = e.target.closest('.tile'); if (!t) return; const i = at(t), tick = e.target.closest('.tick'); focus(i);
+      if (e.shiftKey) range(anchor, i); else if (tick || e.metaKey || e.ctrlKey) flip(i);
+      else if (o.single && !matchMedia('(max-width: 859px)').matches) only(i); else if (picks.size && !o.single) flip(i); else return o.open(items[i], items);
+      picked();
+    });
+    el.addEventListener('dblclick', (e) => { const t = e.target.closest('.tile'); if (t && o.single && !e.target.closest('.tick')) o.open(items[at(t)], items); });
+    el.addEventListener('keydown', (e) => {
+      const t = e.target.closest('.tile'); if (!t) return; const i = at(t); let to = null;
+      const cs = cells(), me = t.getBoundingClientRect(), mid = me.left + me.width / 2;
+      const step = (dir) => { const p = cs.indexOf(t); let best = null, line = null; for (let k = p + dir; k >= 0 && k < cs.length; k += dir) { const r = cs[k].getBoundingClientRect(); if (dir > 0 ? r.top < me.bottom - 4 : r.bottom > me.top + 4) continue; if (line === null) line = r.top; if (Math.abs(r.top - line) > 6) break; const d = Math.abs(r.left + r.width / 2 - mid); if (!best || d < best[0]) best = [d, k]; } return best ? at(cs[best[1]]) : null; };
+      if (e.key === 'ArrowRight') to = i + 1; else if (e.key === 'ArrowLeft') to = i - 1; else if (e.key === 'ArrowDown') to = step(1); else if (e.key === 'ArrowUp') to = step(-1); else if (e.key === 'Home') to = 0; else if (e.key === 'End') to = at(cs[cs.length - 1]);
+      else if (e.key === ' ') { e.preventDefault(); flip(i); return picked(); } else if (e.key === 'Enter') { e.preventDefault(); return o.open(items[i], items); }
+      else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'a') { e.preventDefault(); cs.forEach((c) => picks.add(byId(c.dataset.id))); return picked(); }
+      else if (e.key === 'Escape' && picks.size) { picks.clear(); return picked(); } else if ((e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); return toBin(picks.size ? [...picks] : [items[i]]); } else return;
+      e.preventDefault(); if (to === null || to < 0 || to >= items.length) return; if (!cs.some((c) => +c.dataset.id === items[to].id)) return;
+      if (e.shiftKey) { range(anchor, to); } focus(to); if (e.shiftKey) picked(); else if (o.single) { only(to); picked(); } else anchor = to;
+    });
+    return { focus, get cursor() { return items[cursor]; }, find: (f) => items.indexOf(f), only, set(list) { items = list; cursor = Math.min(cursor, Math.max(0, list.length - 1)); }, tabstop() { const c = cells(); if (!c.some((x) => x.tabIndex === 0) && c[0]) { const me = c.find((x) => +x.dataset.id === items[cursor]?.id) || c.find((x) => x.getBoundingClientRect().top > 60) || c[0]; me.tabIndex = 0; } },
+      draw(list, html, keep) { const before = items[cursor], had = el.contains(document.activeElement); items = list; el.innerHTML = html; const i = keep || had ? Math.max(0, items.indexOf(before)) : 0; cursor = i; focus(i, had); if (!$('.tile[tabindex="0"]', el)) { const t = $('.tile', el); if (t) t.tabIndex = 0; } } };
+  }
+  /* something was chosen or let go: repaint ticks and the bar */
+  function picked() {
+    $$('.tile').forEach((t) => t.setAttribute('aria-selected', String([...picks].some((f) => f.id === +t.dataset.id)))); document.body.classList.toggle('is-picking', picks.size > (VIEW.single ? 1 : 0));
+    const show = picks.size > 0 && !(VIEW.single && (picks.size === 1 || !matchMedia('(max-width: 859px)').matches)) ; bar.hidden = !show; $('#bar-n').textContent = `${num(picks.size)} chosen`; bar.setAttribute('aria-label', `${picks.size} chosen`);
+    VIEW.picked?.(); if (picks.size > 1 || !VIEW.single) ui.say(`${picks.size} chosen`);
+  }
+
+  /* ---- the facts, wherever one file is shown ---- */
+  function facts(f, o = {}) {
+    const r = rightOf(f), al = albumsOf(f);
+    return `<div class="facts" data-file="${f.id}"><div><h2>${esc(f.name)}</h2><p class="ui-small ui-muted ui-num">${f.kind}${f.secs ? `, ${clock(f.secs)}` : ''}, ${num(f.w)} × ${num(f.h)}, ${size(f.mb)}</p></div>
+      <div class="facts__do"><button class="ui-btn ${o.primary && !r.tone ? 'ui-btn--primary' : ''}" data-do="download"><i data-ui-icon="download"></i>Download</button><button class="ui-btn" data-ui-copy="https://media.fernlane.example/${esc(f.file)}"><i data-ui-icon="link"></i>Copy link</button><button class="ui-btn ui-btn--icon" data-do="bin" data-ui-tip="Move to bin" aria-label="Move to bin"><i data-ui-icon="trash"></i></button></div>
+      <section class="right ${r.tone ? `right--${r.tone}` : ''}" aria-label="May it be used?">${ui.icon(r.icon)}<b>${r.title}</b><p class="ui-small ui-muted">${r.line}</p>${r.tone ? `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" data-do="renew">Mark as renewed</button>${f.used.length ? `<button class="ui-btn ui-btn--sm" data-do="take-off">Take off ${many(f.used.length, 'page')}</button>` : ''}</div>` : ''}</section>
+      <section><h3>Used on</h3>${f.used.length ? `<ul class="uses">${f.used.map((u) => `<li><a class="ui-link ui-link--quiet" href="#page" data-do="page">${esc(placeText(u))}</a></li>`).join('')}</ul>` : '<p class="ui-small ui-muted">No page yet.</p>'}</section>
+      ${f.pair && files.includes(f.pair) ? `<section class="same"><img src="${pic(f.pair)}" alt=""><p class="ui-small">The same picture is here twice. <button class="ui-btn ui-btn--link" data-do="pair">Show the other one</button></p></section>` : ''}
+      <div class="ui-field"><label class="ui-label" for="alt-${o.key || 'x'}">Description <span class="ui-label__hint" id="altn-${o.key || 'x'}" role="status">${f.alt ? '' : 'Missing'}</span></label><textarea class="ui-textarea" id="alt-${o.key || 'x'}" data-alt placeholder="Say what is in the picture" aria-describedby="alth-${o.key || 'x'}">${esc(f.alt || '')}</textarea><p class="ui-help" id="alth-${o.key || 'x'}">Read out to people who cannot see it, and used by search.</p></div>
+      <section><h3>Albums</h3><div class="toks">${al.map((a) => `<span class="ui-token">${esc(a.name)}${a.rule ? '' : `<button type="button" data-do="un-album" data-album="${a.id}" aria-label="Take out of ${esc(a.name)}"><i data-ui-icon="x sm"></i></button>`}</span>`).join('')}<button class="ui-btn ui-btn--sm" data-do="album"><i data-ui-icon="plus sm"></i>${al.length ? 'Add' : 'Add to album'}</button></div></section>
+      <dl class="ui-dl ui-dl--start"><dt>Taken</dt><dd>${dayText(f.day)}</dd><dt>By</dt><dd>${esc(PEOPLE[f.by])}</dd><dt>File</dt><dd>${esc(f.file)}</dd></dl></div>`;
+  }
+  const saveAlt = (area) => { const f = byId(area.closest('[data-file]').dataset.file), v = area.value.trim(); if (!f || v === (f.alt || '')) return; f.alt = v; f.hay = null; const n = $(`#${area.id.replace('alt-', 'altn-')}`); if (n) n.textContent = v ? 'Saved' : 'Missing'; VIEW.touched?.(f); };
+  document.addEventListener('change', (e) => { if (e.target.matches?.('[data-alt]')) saveAlt(e.target); });
+  document.addEventListener('keydown', (e) => { if (e.target.matches?.('[data-alt]') && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) saveAlt(e.target); });
+
+  /* ---- what can be done with files ---- */
+  function download(list, o = {}) { const bad = list.filter((f) => rightOf(f).key === 'ended'), ok = list.filter((f) => !bad.includes(f)); if (list.length === 1 && !bad.length) return ui.toast(`Downloading ${o.as || list[0].file}`); if (!ok.length) return ui.toast(`Not downloaded: the right to use ${list.length === 1 ? 'it' : 'them'} has ended`, { kind: 'warn', action: 'Download anyway', onAction: () => ui.toast(`Downloading ${many(list.length, 'file')}`) }); ui.toast(`Downloading ${many(ok.length, 'file')}, ${size(ok.reduce((a, f) => a + f.mb, 0))}${bad.length ? `. ${bad.length} left out: the right has ended` : ''}`); }
+  /* the facts are drawn again after every change: the focus stays on the same button, or the first one if that is gone */
+  function changed(keep = true) {
+    const e = document.activeElement, box = e?.closest?.('#see-s, #side'), key = e && (e.id ? `#${e.id}` : e.dataset?.do ? `[data-do="${e.dataset.do}"]` : null);
+    VIEW.refresh(keep); if (seeing && viewer.open) drawViewer();
+    if (box && !box.contains(document.activeElement)) ((key && $(`${key}:not(:disabled)`, box)) || $('button:not(:disabled)', box))?.focus({ preventScroll: true });
+  }
+  function removeNow(list) {
+    const was = list.map((f) => [f, files.indexOf(f)]).sort((a, b) => a[1] - b[1]), gone = new Set(list), inAlbums = albums.map((a) => [a, list.filter((f) => a.files.has(f))]);
+    if (viewer.open && seeing && gone.has(seeing.list[seeing.at])) { const next = seeing.list.filter((f) => !gone.has(f)); seeing.list = next; seeing.at = Math.min(seeing.at, next.length - 1); if (!next.length) viewer.close(); }
+    files = files.filter((f) => !gone.has(f)); albums.forEach((a) => list.forEach((f) => a.files.delete(f))); list.forEach((f) => picks.delete(f)); picks.clear(); picked(); changed();
+    ui.toast(`${list.length === 1 ? `“${list[0].name}” is` : `${many(list.length, 'file')} are`} in the bin for 30 days`, { action: 'Undo', onAction() { was.forEach(([f, i]) => files.splice(i, 0, f)); inAlbums.forEach(([a, l]) => l.forEach((f) => a.files.add(f))); changed(); } });
+  }
+  function toBin(list) {
+    const used = list.filter((f) => f.used.length); if (!used.length && list.length < 200) return removeNow(list);
+    const pages = used.reduce((a, f) => a + f.used.length, 0), rest = list.filter((f) => !f.used.length);
+    $('#ask-t').textContent = used.length ? (list.length === 1 ? 'This is on a page now' : `${used.length} of these ${num(list.length)} are on pages now`) : `Move ${num(list.length)} files to the bin?`;
+    $('#ask-b').innerHTML = used.length ? `<p>${used.length === 1 ? `“${esc(used[0].name)}” is` : 'They are'} on ${many(pages, 'page')}. Each will show an empty space there.</p><ul class="uses">${used.slice(0, 4).map((f) => `<li><span>${esc(placeText(f.used[0]))}${f.used.length > 1 ? ` and ${f.used.length - 1} more` : ''}</span></li>`).join('')}${used.length > 4 ? `<li>and ${used.length - 4} more</li>` : ''}</ul>` : `<p>${size(list.reduce((a, f) => a + f.mb, 0))}. None of them is on a page. They stay in the bin for 30 days.</p>`;
+    $('#ask-f').innerHTML = `<button class="ui-btn" data-ui-close autofocus>Keep ${list.length === 1 ? 'it' : 'them'}</button>${used.length && rest.length ? `<button class="ui-btn" data-ui-close="rest">Move only the ${num(rest.length)} not in use</button>` : ''}<button class="ui-btn ui-btn--danger" data-ui-close="all">Move ${list.length === 1 ? 'it' : `all ${num(list.length)}`} to the bin</button>`;
+    ui.open('ask'); $('#ask').onclose = () => { const v = $('#ask').returnValue; $('#ask').onclose = null; if (v === 'all') removeNow(list); if (v === 'rest') removeNow(rest); };
+  }
+  let forAlbum = [];
+  function toAlbum(list) { forAlbum = list; $('#alb-t').textContent = list.length === 1 ? 'Add to albums' : `Add ${num(list.length)} files to albums`; $('#alb-new').value = ''; drawAlbums(); ui.open('alb'); }
+  function drawAlbums(open = null) { $('#alb-l').innerHTML = albums.filter((a) => !a.rule).map((a) => { const n = forAlbum.filter((f) => a.files.has(f)).length; return `<label><input class="ui-check" type="checkbox" data-album="${a.id}" ${open === a.id || n === forAlbum.length ? 'checked' : ''} ${n && n < forAlbum.length ? 'data-ui-some' : ''}><span class="ui-truncate">${esc(a.name)}</span><span class="sum">${num(a.files.size)}</span></label>`; }).join(''); }
+  function saveAlbums() {
+    const undo = albums.map((a) => [a, new Set(a.files)]), into = [];
+    $$('#alb-l input').forEach((c) => { const a = albums.find((x) => x.id === c.dataset.album); if (c.indeterminate) return; const had = forAlbum.every((f) => a.files.has(f)); if (c.checked === had) return; forAlbum.forEach((f) => { c.checked ? a.files.add(f) : a.files.delete(f); f.hay = null; }); if (c.checked) into.push(a.name); });
+    ui.close('alb'); changed(); ui.toast(into.length ? `Added to ${listOf(into.map((n) => `“${n}”`))}` : 'Albums saved', { action: 'Undo', onAction() { undo.forEach(([a, s]) => { a.files = s; }); changed(); } });
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'); if (!b) return; const what = b.dataset.do, box = b.closest('[data-file]'), list = box ? [byId(box.dataset.file)] : [...picks], f = list[0];
+    if (what === 'download') download(list); else if (what === 'bin') toBin(list); else if (what === 'album') toAlbum(list);
+    else if (what === 'clear') { picks.clear(); picked(); } else if (what === 'upload') ui.open('up');
+    else if (what === 'page') { e.preventDefault(); ui.toast('This would open the page in the editor'); }
+    else if (what === 'renew') { const was = f.rights.until; f.rights.until = addDays(TODAY, 365); changed(); ui.toast(`Free to use until ${dayText(f.rights.until)}`, { action: 'Undo', onAction() { f.rights.until = was; changed(); } }); }
+    else if (what === 'take-off') { const was = f.used; f.used = []; f.hay = null; changed(); ui.toast(`Taken off ${many(was.length, 'page')}. The pages show no picture there now`, { action: 'Undo', onAction() { f.used = was; f.hay = null; changed(); } }); }
+    else if (what === 'un-album') { const a = albums.find((x) => x.id === b.dataset.album); a.files.delete(f); f.hay = null; changed(); ui.toast(`Taken out of “${a.name}”`, { action: 'Undo', onAction() { a.files.add(f); f.hay = null; changed(); } }); }
+    else if (what === 'pair') { if (viewer.open) { seeing = { list: [f, f.pair], at: 1 }; drawViewer(); } else see(f.pair, [f, f.pair]); }
+    else if (what === 'nav') ui.open('nav');
+  });
+
+  /* ---- one file, large ---- */
+  let seeing = null;
+  function see(f, list) { seeing = { list: list.slice(), at: list.indexOf(f) }; drawViewer(); if (!viewer.open) ui.open('see'); }
+  function drawViewer() { const f = seeing.list[seeing.at]; if (!f) return; $('#see-n').textContent = `${num(seeing.at + 1)} of ${num(seeing.list.length)}`; $('#see-p').innerHTML = VIEW.stage?.(f) || `<img src="${pic(f)}" alt="${esc(f.alt || f.name)}">${f.kind === 'Video' ? `<span class="flag">${ui.icon('play')}Film, ${clock(f.secs)}</span>` : ''}`; $('#see-s').innerHTML = VIEW.side?.(f) || facts(f, { primary: true, key: 'see' }); $('#see-prev').disabled = seeing.at === 0; $('#see-next').disabled = seeing.at === seeing.list.length - 1; viewer.setAttribute('aria-label', f.name); }
+  const go = (d) => { const area = $('#see-s [data-alt]'); if (area) saveAlt(area); const to = seeing.at + d; if (to < 0 || to >= seeing.list.length) return; seeing.at = to; drawViewer(); $('#see-s').scrollTop = 0; ui.say(seeing.list[to].name); };
+
+  /* ---- uploads ---- */
+  let ups = [];
+  const LIMIT = 1000, SAMPLES = () => { const S = (list, o) => ({ list, ...o }); return [
+    { name: 'Jug and glasses, spring', file: 'spring-jug-glasses.jpg', mb: 8.2, set: S([['jug', 'cream'], ['glasses', 'rose'], ['vase', 'sage', 'leaf']], { wall: 'pink', table: 'white' }), shape: 'wide' },
+    { name: 'Green stool', file: 'stool-sage.jpg', mb: 6.1, set: S([['stool', 'sage'], ['basket', 'sand']], { wall: 'warm', table: 'oak', room: true }), shape: 'portrait' },
+    { file: 'mugs-oak-table-01.jpg', mb: 8.2, twin: files.find((f) => f.file === 'mugs-oak-table-01.jpg') },
+    { file: 'warehouse-tour-8k.mov', mb: 1400, error: 'Too big: 1.4 GB. The limit is 1 GB, so save it smaller and try again.' } ]; };
+  const TRAYPIC = (u) => u.f ? `<img src="${pic(u.f)}" alt="">` : u.twin ? `<img src="${pic(u.twin)}" alt="">` : `<span class="blank">${ui.icon(/mov|mp4/.test(u.file) ? 'video' : 'file')}</span>`;
+  function drawTray() {
+    const going = ups.filter((u) => u.state === 'going').length, stuck = ups.filter((u) => u.state === 'bad' || u.state === 'twin').length, done = ups.filter((u) => u.state === 'done').length;
+    tray.hidden = !ups.length; $('#tray-t').textContent = going ? `Uploading ${going} of ${ups.length}` : `${done} added${stuck ? `, ${stuck} ${stuck === 1 ? 'needs' : 'need'} you` : ''}`;
+    $('#tray-l').innerHTML = ups.map((u, i) => `<li>${TRAYPIC(u)}<span class="ui-truncate">${esc(u.file)}</span><span class="tray__n ui-num">${u.state === 'going' ? `${Math.round(u.p)}%` : size(u.mb)}</span>${u.state === 'going' ? `<progress class="ui-progress" max="100" value="${u.p}" aria-label="Uploading ${esc(u.file)}"></progress>` : u.state === 'bad' ? `<small class="is-bad">${u.error}</small>` : u.state === 'twin' ? `<small>This picture is already here.</small><div class="ui-row"><button class="ui-btn ui-btn--sm" data-up="skip" data-i="${i}">Use the one here</button><button class="ui-btn ui-btn--sm" data-up="both" data-i="${i}">Keep both</button></div>` : u.state === 'skipped' ? '<small>Not added. The one here stays.</small>' : `<small>Added. <button class="ui-btn ui-btn--link" data-up="show" data-i="${i}">Describe it</button></small>`}</li>`).join('');
+  }
+  function arrive(u) { const set = u.set, m = set ? meaning(set) : { subjects: u.twin ? u.twin.subjects : ['Not sorted yet'], colours: u.twin ? u.twin.colours : [], says: u.name || u.file }; const [, , pw, ph] = SHAPES[u.shape || 'wide']; const f = { id: Math.max(...files.map((x) => x.id)) + 1, name: u.name || (u.twin ? u.twin.name + ', copy' : u.file.replace(/\.\w+$/, '').replace(/[-_]+/g, ' ')), says: m.says, alt: '', subjects: m.subjects, colours: m.colours, kind: u.kind || 'Photo', secs: u.kind === 'Video' ? 12 : undefined, w: u.w || pw, h: u.h || ph, day: TODAY, added: TODAY, by: 'noor', rights: { kind: 'ours' }, used: [], albums: [], file: u.file, mb: u.mb, spec: set ? specOf(set, u.shape) : u.twin?.spec || {}, url: u.url, fresh: true }; f.r = f.w / f.h; u.f = f; u.state = 'done'; files.unshift(f); changed(); }
+  function upload(list) {
+    list.forEach((u) => { u.p = 0; u.state = u.error ? 'bad' : u.twin ? 'twin' : 'going'; }); ups = [...list, ...ups]; drawTray();
+    const run = setInterval(() => { const g = ups.filter((u) => u.state === 'going'); if (!g.length) { clearInterval(run); drawTray(); return; } g.forEach((u, i) => { u.p = Math.min(100, u.p + 2.4 / (i + 1)); if (u.p >= 100) arrive(u); }); drawTray(); }, 120);
+  }
+  async function take(fl) { const out = []; for (const x of fl) { const u = { file: x.name, mb: Math.max(.01, x.size / 1e6) }; if (!/^(image|video)\//.test(x.type)) u.error = 'Not a picture or a film.'; else if (u.mb > LIMIT) u.error = `Too big: ${size(u.mb)}. The limit is 1 GB.`; else { const t = files.find((f) => f.file === x.name); if (t) u.twin = t; else if (/^image/.test(x.type)) { u.url = URL.createObjectURL(x); await new Promise((ok) => { const im = new Image(); im.onload = () => { u.w = im.naturalWidth || 1200; u.h = im.naturalHeight || 800; ok(); }; im.onerror = ok; im.src = u.url; }); } else { u.kind = 'Video'; u.set = { list: [['lamp', 'cream']], wall: 'stone', table: 'oak' }; u.shape = 'film'; } } out.push(u); } upload(out); }
+
+  /* ---- the frame around every layout ---- */
+  const NAV = [['Orders', 'inbox'], ['Products', 'tag'], ['Customers', 'users'], ['Pages', 'file'], ['Media', 'image']], leaf = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 16.500C4 12.500 5 5.500 10 2.500c5 3 6 10 0 14ZM10 18.500V8"/></svg>';
+  document.body.insertAdjacentHTML('afterbegin', `<header class="ui-navbar"><a class="ui-navbar__brand brand" href="#home">${leaf}Fern Lane</a><nav class="ui-navbar__links" aria-label="Main">${NAV.map(([n]) => `<a class="ui-tab" href="#${n.toLowerCase()}" ${n === 'Media' ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Signed in as Priya">PR</span></div></header>
+    <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Media</span><button class="ui-btn ui-btn--primary" data-do="upload"><i data-ui-icon="upload"></i>Upload</button></div>`);
+  document.body.insertAdjacentHTML('beforeend', `<div class="ui-bulk pickbar" id="bar" role="region" hidden><b id="bar-n"></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" data-do="album"><i data-ui-icon="folder-plus"></i>Album</button><button class="ui-btn ui-btn--sm" data-do="download"><i data-ui-icon="download"></i>Download</button><button class="ui-btn ui-btn--sm" data-do="bin"><i data-ui-icon="trash"></i>Bin</button><button class="ui-btn ui-btn--sm ui-btn--icon" data-do="clear" aria-label="Choose nothing"><i data-ui-icon="x"></i></button></div>
+    <dialog class="ui-dialog see" id="see"><div class="see__in"><div class="see__head"><span class="sum" id="see-n"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="see-prev" aria-label="Picture before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="see-next" aria-label="Next picture"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" autofocus><i data-ui-icon="x"></i></button></div><div class="see__stage" id="see-p"></div><div class="see__side" id="see-s"></div></div></dialog>
+    <dialog class="ui-dialog ui-dialog--sm" id="ask" aria-labelledby="ask-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2></div><div class="ui-dialog__body ui-stack ui-stack--sm" id="ask-b"></div><div class="ui-dialog__foot" id="ask-f"></div></dialog>
+    <dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="alb" aria-labelledby="alb-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="alb-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="alb" id="alb-l"></div><form class="ui-row" id="alb-f"><input class="ui-input" id="alb-new" aria-label="Name of a new album" placeholder="New album"><button class="ui-btn">Create</button></form></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="alb-ok">Save</button></div></dialog>
+    <dialog class="ui-dialog ui-dialog--sheet" id="up" aria-labelledby="up-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="up-t">Upload</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><label class="ui-drop" id="drop"><i data-ui-icon="upload"></i><b>Drop pictures and films here</b><span>or choose files, up to 1 GB each</span><input type="file" multiple accept="image/*,video/*" aria-label="Choose files"></label><p class="ui-small ui-muted">Nothing at hand? <button class="ui-btn ui-btn--link" id="samples">Upload four sample files</button></p></div></dialog>
+    <dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body"><ul class="ui-nav">${NAV.map(([n, i]) => `<li><a class="ui-nav__item" href="#${n.toLowerCase()}" data-ui-close ${n === 'Media' ? 'aria-current="page"' : ''}><i data-ui-icon="${i}"></i><span>${n}</span></a></li>`).join('')}</ul></div></dialog>
+    <section class="tray" id="tray" aria-label="Uploads" hidden><div class="tray__head"><b id="tray-t" role="status"></b><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="tray-x" aria-label="Close uploads"><i data-ui-icon="x"></i></button></div><ul id="tray-l"></ul></section>`);
+  const viewer = $('#see'), bar = $('#bar'), tray = $('#tray');
+  $('#see-prev').onclick = () => go(-1); $('#see-next').onclick = () => go(1);
+  viewer.addEventListener('keydown', (e) => { if (e.target.matches('textarea, input, [role="slider"]')) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  viewer.addEventListener('close', () => { const f = seeing?.list[seeing.at]; VIEW.closed?.(f); });
+  $('#alb-ok').onclick = saveAlbums; $('#alb-f').onsubmit = (e) => { e.preventDefault(); const name = $('#alb-new').value.trim(); if (!name) return $('#alb-new').focus(); const a = { id: 'n' + Date.now(), name, about: '', when: TODAY, files: new Set() }; albums.unshift(a); $('#alb-new').value = ''; drawAlbums(a.id); };
+  $('#samples').onclick = () => { ui.close('up'); upload(SAMPLES()); }; $('#drop').addEventListener('ui:files', (e) => { ui.close('up'); take([...e.detail.files]); });
+  $('#tray-x').onclick = () => { ups = ups.filter((u) => u.state === 'going'); drawTray(); };
+  tray.addEventListener('click', (e) => { const b = e.target.closest('[data-up]'); if (!b) return; const u = ups[b.dataset.i]; if (b.dataset.up === 'skip') { u.state = 'skipped'; drawTray(); } if (b.dataset.up === 'both') { arrive(u); drawTray(); } if (b.dataset.up === 'show') { const l = files.filter((f) => f.fresh); see(u.f, l); setTimeout(() => $('#see-s [data-alt]')?.focus(), 60); } });
+  addEventListener('dragover', (e) => { if (e.dataTransfer?.types?.includes('Files')) { e.preventDefault(); if (!$('#up').open) ui.open('up'); } }); addEventListener('drop', (e) => { if (e.dataTransfer?.files?.length && !e.target.closest?.('#drop')) { e.preventDefault(); ui.close('up'); take([...e.dataTransfer.files]); } });
+  let lastWide = innerWidth; addEventListener('resize', () => { if (innerWidth === lastWide) return; lastWide = innerWidth; clearTimeout(resize.t); resize.t = setTimeout(() => VIEW.refresh(true), 80); }); function resize() {}
+  const debounce = (fn, ms = 120) => { let t; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; };
+  const FIRSTUSE = `<div class="ui-empty none"><i data-ui-art="files"></i><h2 class="ui-title">No pictures yet</h2><p>Photos, films and logos for your pages, newsletters and posts are kept here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-do="upload">Upload the first ones</button></div></div>`;
+  function start(view) { VIEW = view; view.refresh(false); }
+
+  /* ---- this layout ---- */
+  /* the check is a snapshot: a job that is done stays in its place, with a way back, until the next check */
+  let jobs = {}, tab = 'right', shownN = { bare: 12, twice: 12 }, ticks = new Set(), openYear = null, keepers = new Set(), clean = false;
+  const NAMES = { right: 'Right ended or ending', twice: 'Same picture twice', bare: 'No description', old: 'Never used, over 7 years old' };
+  $('#tabs').innerHTML = Object.keys(NAMES).map((k) => `<button class="ui-fig" role="tab" id="tab-${k}" data-value="${k}" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}"><b></b><span>${NAMES[k]}</span></button>`).join('');
+  const better = (a, b) => { const s = (f) => f.used.length * 10 + (f.w > 0 ? f.w / 1e4 : 0) + (f.alt ? 1 : 0) + (/copy|\(1\)/.test(f.file) ? 0 : .5); return s(a) >= s(b) ? [a, b] : [b, a]; };
+  let checked = 0;
+  function check() {
+    checked = files.length;
+    const seen = new Set(); jobs = { right: files.filter((f) => rightOf(f).tone && f.used.length).sort((a, b) => a.rights.until < b.rights.until ? -1 : 1).map((f) => ({ f })), twice: files.filter((f) => { if (!f.pair || seen.has(f) || !files.includes(f.pair)) return false; seen.add(f.pair); return true; }).map((f) => { const [keep, drop] = better(f, f.pair); return { keep, drop }; }), bare: files.filter((f) => !f.alt).map((f) => ({ f })), old: [] };
+    const by = {}; files.forEach((f) => { if (!f.used.length && f.day < '2019-12-28') (by[f.day.slice(0, 4)] ||= []).push(f); }); jobs.old = Object.keys(by).sort().map((y) => ({ y, l: by[y] })); ticks.clear();
+  }
+  const left = (k) => k === 'old' ? jobs.old.filter((j) => !j.done).reduce((a, j) => a + j.l.length, 0) : jobs[k].filter((j) => !j.done).length;
+  const small = ['right', 'twice', 'bare'], doneN = () => small.reduce((a, k) => a + jobs[k].length - left(k), 0), allN = () => small.reduce((a, k) => a + jobs[k].length, 0);
+  const picBtn = (f) => `<button class="job__pic" data-see="${f.id}" aria-label="Show ${esc(f.name)} large"><img src="${pic(f)}" alt=""></button>`;
+  const doneRow = (j, k, i) => `<li class="job is-done" data-i="${i}">${ui.icon('check-circle')}<span>${j.done}</span>${j.undo ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo="${i}">Undo</button>` : ''}</li>`;
+  const DRAW = {
+    right: () => `<div class="over"><p>A picture on a page after its right has ended can cost money. Ended ones come first.</p></div><ul class="jobs">${jobs.right.map((j, i) => { if (j.done) return doneRow(j, 'right', i); const f = j.f, r = rightOf(f), d = daysTo(f.rights.until); return `<li class="job job--right" data-i="${i}">${picBtn(f)}<div><b>${esc(f.name)}</b><br><small>By ${esc(PEOPLE[f.by])}</small></div><div><span class="is-${r.tone}">${d < 0 ? `Ended ${-d} days ago` : `Ends in ${d} days`}, ${dayText(f.rights.until)}</span><br><small>On ${esc(f.used.map(placeText).join('; '))}</small></div><div class="job__do"><button class="ui-btn ui-btn--sm" data-fix="renew" data-i="${i}">Mark as renewed</button><button class="ui-btn ui-btn--sm" data-fix="off" data-i="${i}">Take off ${many(f.used.length, 'page')}</button></div></li>`; }).join('')}</ul>`,
+    twice: () => { const n = left('twice'); return `<div class="over"><p>Keep one. Pages and albums that use the other one switch to it, and the other goes to the bin for 30 days.</p>${n > 1 ? `<button class="ui-btn" data-all="twice">Keep the suggested one in all ${n}</button>` : ''}</div><ul class="jobs">${jobs.twice.map((j, i) => { if (j.done) return doneRow(j, 'twice', i); const side = (f, sug) => { const o = f === j.keep ? j.drop : j.keep, why = f.w > o.w ? 'larger' : f.used.length > o.used.length ? 'in use' : f.alt && !o.alt ? 'has a description' : 'came first'; return `<div class="copy">${picBtn(f)}<div><b>${esc(f.file)}</b><br><small class="ui-num">${num(f.w)} × ${num(f.h)}, ${size(f.mb)}, ${dayText(f.day)}<br>${f.used.length ? `On ${many(f.used.length, 'page')}` : 'Not used'}</small><br><button class="ui-btn ui-btn--sm" data-fix="${sug ? 'keep' : 'swap'}" data-i="${i}" aria-label="Keep ${esc(f.file)}">${sug ? 'Keep this one' : 'Keep this one instead'}</button>${sug ? ` <small>Suggested: ${why}</small>` : ''}</div></div>`; }; return `<li class="job job--twice" data-i="${i}">${side(j.keep, true)}${side(j.drop, false)}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-fix="both" data-i="${i}">Keep both</button></li>`; }).join('')}</ul>`; },
+    bare: () => { const vis = jobs.bare.slice(0, shownN.bare), can = vis.filter((j) => !j.done), all = can.length && can.every((j) => ticks.has(j)); return `<div class="over"><label class="ui-choice"><input class="ui-check" type="checkbox" id="t-all" ${all ? 'checked' : ''} ${ticks.size && !all ? 'data-ui-some' : ''} ${can.length ? '' : 'disabled'}><span>${ticks.size ? `${ticks.size} chosen` : `Choose these ${can.length}`}</span></label>${ticks.size ? `<button class="ui-btn ui-btn--primary" data-all="bare">Use ${many(ticks.size, 'suggestion')}</button>` : '<p>Suggestions are written by the computer. Read them before you use them.</p>'}</div><ul class="jobs">${vis.map((j, i) => { if (j.done) return doneRow(j, 'bare', i); const f = j.f; return `<li class="job job--bare" data-i="${i}"><input class="ui-check" type="checkbox" data-t="${i}" ${ticks.has(j) ? 'checked' : ''} aria-label="Choose ${esc(f.file)}">${picBtn(f)}<div class="job__txt"><small>${esc(f.file)}</small><div class="job__f"><textarea class="ui-textarea" rows="2" data-write="${i}" aria-label="Description of ${esc(f.file)}" placeholder="Say what is in the picture">${esc(j.draft || '')}</textarea><p class="hint"><span>Suggested: ${esc(f.says)}.</span><button class="ui-btn ui-btn--link" data-fix="use" data-i="${i}">Use it</button></p></div></div></li>`; }).join('')}</ul>${jobs.bare.length > shownN.bare ? `<div class="more"><button class="ui-btn" id="next">Show ${Math.min(12, jobs.bare.length - shownN.bare)} more</button><span class="sum">${vis.length} of ${jobs.bare.length} shown</span></div>` : ''}`; },
+    old: () => `<div class="over"><p>Taken before 28 December 2019 and on no page. Look through a year, press the ones to keep, and put the rest in the bin.</p></div><ul class="jobs">${jobs.old.map((j, i) => { if (j.done) return doneRow(j, 'old', i); const isOpen = openYear === j.y, k = j.l.filter((f) => keepers.has(f)).length, gap = Math.max(1, Math.floor(j.l.length / 12)); return `<li class="job job--old" data-i="${i}"><div><b>${j.y}</b><br><small class="ui-num">${many(j.l.length, 'file')}, ${size(j.l.reduce((a, f) => a + f.mb, 0))}</small></div><div class="strip" aria-hidden="true">${isOpen ? '' : j.l.filter((f, n) => n % gap === 0).slice(0, 12).map((f) => `<img src="${pic(f)}" alt="">`).join('')}</div><div class="job__do"><button class="ui-btn ui-btn--sm" data-look="${j.y}" aria-expanded="${isOpen}">${isOpen ? 'Close' : 'Look through'}</button><button class="ui-btn ui-btn--sm" data-fix="old" data-i="${i}">${k ? `Bin the other ${num(j.l.length - k)}` : `Bin all ${num(j.l.length)}`}</button></div>${isOpen ? `<div class="keepers">${j.l.slice(0, shownN[j.y] || 48).map((f) => `<button data-keep="${f.id}" aria-pressed="${keepers.has(f)}" aria-label="Keep ${esc(f.name)}"><img src="${pic(f)}" alt=""><span>Keep</span></button>`).join('')}</div>${j.l.length > (shownN[j.y] || 48) ? `<div class="more" style="grid-column:1/-1"><button class="ui-btn ui-btn--sm" data-further="${j.y}">Show 48 more</button><span class="sum">${num(shownN[j.y] || 48)} of ${num(j.l.length)} shown</span></div>` : ''}` : ''}</li>`; }).join('')}</ul>` };
+  function drawPage() {
+    const n = doneN(), a = allN(), total = small.reduce((s, k) => s + left(k), 0);
+    $('#lead').textContent = !files.length ? '' : `${many(checked, 'file')} checked today at 6:00 am. The next check is on Monday 4 January.`;
+    const over = !total && !left('old'); $('#prog').hidden = !a || over; $('#prog').innerHTML = `<b>${n ? `${n} of ${a} small jobs done` : `${many(a, 'small job')} to do`}</b><span class="sum">${total ? `${total} left` : 'All done. Only old files are left'}</span><progress class="ui-progress" max="${a || 1}" value="${n}" aria-label="Small jobs done"></progress>`;
+    $('#tabs').hidden = over; Object.keys(NAMES).forEach((k) => { const t = $('#tab-' + k); t.classList.toggle('ui-fig--bad', k === 'right' && left(k) > 0); t.setAttribute('aria-selected', String(k === tab)); t.tabIndex = k === tab ? 0 : -1; $('b', t).textContent = num(left(k)); });
+    { const box = $('#tabs'), t = $('#tab-' + tab), a = t.offsetLeft - box.offsetLeft; if (box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, a - (box.clientWidth - t.offsetWidth) / 2); }
+    const body = $('#body'); body.setAttribute('aria-label', NAMES[tab]);
+    if (over) { body.innerHTML = `<div class="ui-empty none"><i data-ui-art="done"></i><h2 class="ui-title">Nothing left to tidy</h2><p>Every file is described, there once, and may be used where it is. The next check is on Monday 4 January.</p><div class="ui-empty__actions"><button class="ui-btn" id="to-all">Go to all media</button></div></div>`; $('#to-all').onclick = () => ui.toast('This would open the library'); return; }
+    if (!jobs[tab].length) { body.innerHTML = `<div class="ui-empty none"><h3>Nothing here</h3><p>${{ right: 'No picture on a page has a right that ends within 60 days.', twice: 'Every picture is here once.', bare: 'Every picture has a description.', old: 'No unused file is older than seven years.' }[tab]}</p></div>`; return; }
+    body.innerHTML = DRAW[tab]();
+  }
+  /* repaint, and put the focus on the next thing to do */
+  function redo(sel) { const y = scrollY; drawPage(); scrollTo(0, y); const t = sel && $(sel); if (t) t.focus({ preventScroll: true }); }
+  const finish = (j, text, undo) => { j.done = text; j.undo = undo; ticks.delete(j); };
+  function describe(j, text) { const f = j.f; f.alt = text; f.hay = null; finish(j, `<b>${esc(f.name)}</b>: ${esc(text)}`, () => { f.alt = ''; j.draft = text; f.hay = null; }); }
+  function keepOne(j, k, d) { const was = [k.used, d.used, files.indexOf(d), albums.filter((a) => a.files.has(d))]; const have = new Set(k.used.map(placeText)); k.used = [...k.used, ...d.used.filter((u) => !have.has(placeText(u)))]; was[3].forEach((a) => { a.files.delete(d); a.files.add(k); }); files.splice(was[2], 1); finish(j, `Kept <b>${esc(k.file)}</b>. The other one is in the bin${d.used.length ? `, and ${many(d.used.length, 'page')} switched over` : ''}`, () => { k.used = was[0]; files.splice(was[2], 0, d); was[3].forEach((a) => a.files.add(d)); }); }
+  const nextSel = (i, what) => { const l = jobs[tab]; for (let k = +i + 1; k < l.length; k++) if (!l[k].done) return `.job[data-i="${k}"] ${what}`; return '#tab-' + tab; };
+  $('#body').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const i = b.dataset.i, j = i !== undefined && jobs[tab][i];
+    if (b.dataset.see) return see(byId(b.dataset.see), tab === 'old' ? [byId(b.dataset.see)] : jobs[tab].flatMap((x) => x.f || [x.keep, x.drop]).filter((f) => files.includes(f)));
+    if (b.dataset.undo) { const x = jobs[tab][b.dataset.undo]; x.undo(); x.done = null; return redo(`.job[data-i="${b.dataset.undo}"] button, .job[data-i="${b.dataset.undo}"] textarea`); }
+    if (b.dataset.look) { openYear = openYear === b.dataset.look ? null : b.dataset.look; return redo(`[data-look="${b.dataset.look}"]`); }
+    if (b.dataset.further) { const y = b.dataset.further, at = shownN[y] || 48; shownN[y] = at + 48; redo(); return $$('.keepers button')[at]?.focus(); }
+    if (b.dataset.keep) { const f = byId(b.dataset.keep); keepers.has(f) ? keepers.delete(f) : keepers.add(f); return redo(`[data-keep="${f.id}"]`); }
+    if (b.id === 'next') { const at = shownN.bare; shownN.bare += 12; return redo(`[data-t="${at}"]`); }
+    if (b.dataset.all === 'bare') { const l = [...ticks]; l.forEach((x) => describe(x, x.f.says + '.')); redo('#tab-bare'); return ui.toast(`${many(l.length, 'description')} added`, { action: 'Undo', onAction() { l.forEach((x) => { x.undo(); x.draft = ''; x.done = null; }); redo(); } }); }
+    if (b.dataset.all === 'twice') { const l = jobs.twice.filter((x) => !x.done); l.forEach((x) => keepOne(x, x.keep, x.drop)); redo('#tab-twice'); return ui.toast(`${l.length} copies moved to the bin`, { action: 'Undo', onAction() { [...l].reverse().forEach((x) => { x.undo(); x.done = null; }); redo(); } }); }
+    const fix = b.dataset.fix; if (!fix) return; const f = j.f;
+    if (fix === 'renew') { const was = f.rights.until; f.rights.until = addDays(TODAY, 365); finish(j, `<b>${esc(f.name)}</b> is free to use until ${dayText(f.rights.until)}`, () => { f.rights.until = was; }); redo(nextSel(i, '[data-fix]')); }
+    if (fix === 'off') { const was = f.used; f.used = []; f.hay = null; finish(j, `<b>${esc(f.name)}</b> is taken off ${many(was.length, 'page')}: ${esc(was.map(placeText).join('; '))}`, () => { f.used = was; f.hay = null; }); redo(nextSel(i, '[data-fix]')); }
+    if (fix === 'keep' || fix === 'swap') { fix === 'keep' ? keepOne(j, j.keep, j.drop) : keepOne(j, j.drop, j.keep); redo(nextSel(i, '[data-fix]')); }
+    if (fix === 'both') { finish(j, `Both kept: <b>${esc(j.keep.name)}</b>. It will not be listed again`, () => {}); redo(nextSel(i, '[data-fix]')); }
+    if (fix === 'use') { describe(j, f.says + '.'); redo(nextSel(i, '[data-fix]')); }
+    if (fix === 'old') { const l = j.l.filter((x) => !keepers.has(x)), kept = j.l.length - l.length; $('#ask-t').textContent = `Move ${num(l.length)} files from ${j.y} to the bin?`; $('#ask-b').innerHTML = `<p>${size(l.reduce((a, x) => a + x.mb, 0))}. None of them is on a page. They can be put back for 30 days.${kept ? ` ${many(kept, 'file')} you marked ${kept === 1 ? 'stays' : 'stay'}.` : ''}</p>`; $('#ask-f').innerHTML = `<button class="ui-btn" data-ui-close autofocus>Keep them</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Move ${num(l.length)} to the bin</button>`; ui.open('ask'); $('#ask').onclose = () => { const yes = $('#ask').returnValue === 'yes'; $('#ask').onclose = null; if (!yes) return; const was = files, gone = new Set(l); files = files.filter((x) => !gone.has(x)); finish(j, `<b>${j.y}</b>: ${num(l.length)} files in the bin until 27 January${kept ? `, ${kept} kept` : ''}`, () => { const back = new Set([...files, ...l]); files = was.filter((x) => back.has(x)); }); openYear = null; redo(nextSel(i, 'button')); }; }
+  });
+  $('#body').addEventListener('change', (e) => { const t = e.target; if (t.id === 't-all') { const vis = jobs.bare.slice(0, shownN.bare).filter((j) => !j.done); t.checked ? vis.forEach((j) => ticks.add(j)) : ticks.clear(); redo('#t-all'); } if (t.dataset.t) { const j = jobs.bare[t.dataset.t]; t.checked ? ticks.add(j) : ticks.delete(j); redo(`[data-t="${t.dataset.t}"]`); } });
+  $('#body').addEventListener('input', (e) => { if (e.target.dataset.write) jobs.bare[e.target.dataset.write].draft = e.target.value; });
+  $('#body').addEventListener('keydown', (e) => { const t = e.target; if (!t.dataset?.write || e.key !== 'Enter' || e.shiftKey) return; e.preventDefault(); const v = t.value.trim(); if (!v) return; describe(jobs.bare[t.dataset.write], v); redo(nextSel(t.dataset.write, 'textarea')); });
+  /* leaving a written field saves it too */
+  $('#body').addEventListener('focusout', (e) => { const t = e.target; if (!t.dataset?.write || !t.value.trim() || !t.isConnected) return; const i = t.dataset.write; setTimeout(() => { const j = jobs.bare[i]; if (j.done || !t.isConnected || document.activeElement === t) return; const a = document.activeElement?.closest?.('.job'); describe(j, t.value.trim()); const tag = document.activeElement?.tagName.toLowerCase(); redo(a ? `.job[data-i="${a.dataset.i}"] ${tag}` : null); }, 160); });
+  const go2 = (k) => { tab = k; ticks.clear(); drawPage(); };
+  $('#tabs').addEventListener('ui:change', (e) => { if (e.detail.value && e.detail.value !== tab) go2(e.detail.value); });
+  $('#again').onclick = () => { const b = $('#again'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); check(); drawPage(); const n = small.reduce((s, k) => s + left(k), 0); ui.toast(n ? `Checked. ${many(n, 'small job')} left` : 'Checked. No small jobs left'); }, 900); };
+  start({ refresh(keep) { if (!keep || !jobs.right) check(); keep ? redo() : drawPage(); }, touched(f) { const j = jobs.bare.find((x) => x.f === f); if (j && f.alt && !j.done) { describe(j, f.alt); } redo(); } });
+  if (ui.state === 'no-description') go2('bare');
+  if (ui.state === 'fixing-many') { go2('bare'); [0, 1, 2, 4, 5].forEach((i) => ticks.add(jobs.bare[i])); describe(jobs.bare[3], jobs.bare[3].f.says + '.'); drawPage(); }
+  if (ui.state === 'same-twice') go2('twice');
+  if (ui.state === 'clean') { jobs = { right: [], twice: [], bare: [], old: [] }; drawPage(); }
+</script>
+</body>
+</html>

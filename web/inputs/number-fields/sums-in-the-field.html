@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Math in the field</title>
+<title>Calculator field</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -53,11 +53,18 @@
     return { on, flush };
   })();
 
-  /** The first press in a field selects the number, so typing replaces it. The next press puts the cursor where it lands. */
+  /** The first press on a finished number selects it all, so typing replaces it. The next press puts the cursor where it lands.
+      Finished means: before going in, and again after Enter or Escape. */
   const pickAll = (el) => {
-    let fresh = false;
-    el.addEventListener('pointerdown', () => { fresh = document.activeElement !== el; });
-    el.addEventListener('click', () => { if (fresh && el.selectionStart === el.selectionEnd) el.select(); fresh = false; });
+    let fresh = true;
+    el.addEventListener('blur', () => { fresh = true; });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') fresh = true; });
+    el.addEventListener('input', () => { fresh = false; });
+    // Browsers drop a selection only after the click when the press lands on it, so select once that is over. A part picked by dragging stays.
+    el.addEventListener('click', () => {
+      const all = el.selectionStart === el.selectionEnd || (!el.selectionStart && el.selectionEnd === el.value.length);
+      if (fresh && all) { el.select(); setTimeout(() => el.select()); } fresh = false;
+    });
   };
 
   /** The one line under a field: help, a doubt or what is wrong, with the ways out as buttons. */
@@ -140,6 +147,7 @@
   }
   function settle(r) {
     const el = $(r.id), text = el.value.trim(), w = work(text);
+    if (!r.error && r.n !== null && text === fmt(r.n)) return rest(r); // left as it was: the sum behind it is kept
     r.error = false;
     if (w.empty) { r.n = null; r.sum = ''; el.value = ''; }
     else if ('n' in w && Math.abs(w.n) < 1e9) { r.n = round(w.n); r.sum = w.sum || round(w.n) !== round(w.n, 8) ? text : ''; el.value = fmt(r.n); }
@@ -151,8 +159,12 @@
     }
     rest(r);
   }
-  /** As on a calculator: a sign right after going in continues the sum, a digit starts a new one. */
-  const goOn = (el, sign) => { if ('+-−*/x×÷%'.includes(sign) && el.value && !el.selectionStart && el.selectionEnd === el.value.length) el.setSelectionRange(el.value.length, el.value.length); };
+  /** As on a calculator: a sign right after going in continues the sum, a digit starts a new one. Times and divide take the whole sum, so it gets brackets. */
+  const goOn = (el, sign) => {
+    if (!'+-−*/x×÷%'.includes(sign) || !el.value || el.selectionStart || el.selectionEnd !== el.value.length) return;
+    if ('*/x×÷'.includes(sign) && /.[+\-−–]/.test(el.value.replace(/\([^()]*\)/g, '1')) && 'n' in work(el.value)) el.value = `(${el.value})`;
+    el.setSelectionRange(el.value.length, el.value.length);
+  };
   for (const r of rows) {
     const el = $(r.id); let start;
     // A tap in the empty space left of a right-aligned number means the end, not the start

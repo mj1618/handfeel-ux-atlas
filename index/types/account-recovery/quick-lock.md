@@ -4,7 +4,7 @@
 Lock a shared screen, and unlock it or switch person with four digits.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tills, front desks, wards and workshops, where several people share one signed-in computer.
 - Avoid when: Everybody has a device of their own. The system's lock does this already.
@@ -18,9 +18,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Lock screen, whole window. One half: logo, large clock, date and which desk this is, readable across the room. No names of customers, no counts.
 2. Other half: photo or initials, name, "Locked since 11:02 am", four dots, one line for messages, a number pad with 0 and delete in the last row.
-3. Under the pad, two equal buttons: "Fingerprint" and "Someone else".
-4. Staff list: "Who is at the desk?", then a row per colleague with what they have open.
-5. The desk itself: logo, who is signed in, and "Lock" at the top right of every page. The shared list on the left, the person's own open work on the right.
+3. Under the pad, two equal buttons as wide as the pad: "Fingerprint" and "Someone else". Below them, quiet: "Forgot your PIN? Use your password".
+4. Password view, in place of the pad: password, "Unlock", then "Use your PIN", "Someone else" and "Forgot your password?".
+5. Staff list: "Who is at the counter?", then a row per colleague with what they have open.
+6. The desk itself: logo, who is signed in, and "Lock" at the top right of every page. The shared list on the left, the person's own open work on the right.
 
 ## Flow
 
@@ -37,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Remove the page from the screen when it locks. A blur can still be read.
 - The lock opens on the person who locked. Colleagues are one press away, with a note on whether they have something open.
 - Digits typed anywhere on the lock screen go into the PIN.
-- A wrong PIN shakes the dots, empties them and says how many tries are left. After five that person needs their password. The others are not affected, so the desk never stops.
+- A wrong PIN shakes the dots, empties them and says how many tries are left. After five that person needs their password, and the way back to the PIN is gone. The others are not affected, so the desk never stops.
 - Shared data stays live behind the lock: the list of orders is up to date for whoever comes next.
 - Open work belongs to a person, not to the computer. It is kept field by field, with the place of the cursor.
 - Ask for the full sign-in once a day and after the device restarts.
@@ -47,6 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 - locked, for the person who locked
 - one to four digits typed
 - wrong PIN, with the tries left
+- forgot the PIN: password in place of the pad, with a way back to the PIN
 - too many tries: password for this person only
 - waiting for the fingerprint: "Touch the reader"
 - someone else: the staff list
@@ -56,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - 0 to 9: the PIN, wherever the focus is
 - Backspace: takes the last digit back
-- Escape: empties the PIN, or goes back from the staff list
+- Escape: empties the PIN, or goes back from the staff list or the password
 - Cmd or Ctrl + Shift + L: locks from anywhere
 
 ## On a phone
@@ -87,3 +89,12 @@ The clock shrinks to a bar on top, and the pad gets the space, with keys 76 by 5
 - [Session timeout warning](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/about-to-sign-out.md): A countdown asks if you are still there before it signs you out.
 - [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
 - [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+
+## Tested by agents, not by people
+
+- Feel: The fastest of the five. Four digits and the half-done refund is there again.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.8 of 7
+- Easy: No Enter and no button after the last digit; Colleagues switch without closing each other's work; A forgotten PIN has its own way out from the start
+- Hard: Only fits a screen that several people share; Somebody who forgot both PIN and password has to go through the email
+- Still open: Forgot your password? opens the reset demo of the online shop, not one for staff
+- Verdict: ship

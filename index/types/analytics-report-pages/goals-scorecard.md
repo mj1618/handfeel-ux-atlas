@@ -81,3 +81,4 @@ Each goal is a card: name and value, then target and gap, then the eight bars in
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
 - [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - [Metric tree](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
+- [Report table with owners](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-table-with-owners.md) in Report library pages: A sortable table shows who owns each report, who reads it and when it is sent.

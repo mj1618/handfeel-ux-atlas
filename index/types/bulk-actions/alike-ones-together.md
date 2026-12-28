@@ -4,12 +4,12 @@
 Similar requests are grouped for one decision; unusual ones are listed separately.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Queues of small requests that repeat: refunds, expense claims, leave, access requests, matched payments.
 - Avoid when: Requests all differ, a wrong yes is costly, or somebody must have looked at each one by law.
 - Gains: 31 decisions become 3; Time goes to the few that need judgement; The reason for each doubt is written on it; The person sets the limit, so the grouping is theirs
-- Costs: Easy to approve without looking; Needs rules people understand and trust; A wrong rule is wrong many times at once; Too much for ten requests a week
+- Costs: Easy to approve without looking; Needs rules people understand and trust; A wrong rule is wrong many times at once; Too much for ten requests a week. No way to pick a handful of your own
 - Seen in: Workday (keeps critical items out of bulk approval and marks exceptions)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/alike-ones-together.html (add `?state=open`, `?state=odd-ones`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/alike-ones-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/alike-ones-together-phone.jpg)
@@ -24,7 +24,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Read the rule and the total of a group
-2. Open it if in doubt. Untick the one that looks wrong; the button now says "Approve 18"
+2. Open it if in doubt: press anywhere on the row except the button. Untick the one that looks wrong; the button now says "Approve 18"
 3. Press it. The row turns into "18 requests approved, $1,042.18" with Undo, in the same place
 4. The unticked one moves to the list below, marked "You took it out of its group"
 5. Answer the odd ones. Decline asks for one of four reasons, Ask sends a question to the customer
@@ -40,8 +40,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Only the first open group has the filled button
 - Undo takes the place of the button. For half a second after the press it does nothing, so a double-click cannot undo the approval
 - Declining needs a reason, because the customer will read it
-- Groups with one member are shown as odd ones, not as a group
-- Approval is recorded per request, with the rule and the limit used
+- Not in the demo: show a group with one member as an odd one, not as a group
+- The limit takes 1 to 200. Anything else is refused beside the field, and nothing moves. Record each approval with the rule and the limit used
 
 ## States
 
@@ -52,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 - No group left at this limit: "Nothing in this group", Back to $80
 - No odd ones: "Every request fits a group"
 - All done: totals and when the money is back
-- Nothing came in: the same page, without totals
+- Limit refused: "Type an amount from 1 to 200"
 
 ## Keyboard
 
@@ -89,3 +89,12 @@ Each group is a block with a full-width Approve button. Opened, its table become
 ## Also consider
 
 - [Batch run (choose the job first)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/pick-the-action-first.md): Choose a job and get only the records that are ready for it, already ticked.
+
+## Tested by agents, not by people
+
+- Feel: Quick on the dull ones, honest about the odd ones. The rule can be read before you trust it.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5.8 of 7
+- Easy: 31 refunds were settled with three presses; Each odd request says what is odd and what is usual; A request that was unticked moved to the single ones by itself; Undo stood in the same row and did not go away
+- Hard: Approve 19 can be pressed without opening the group: nothing slows you down; You cannot make a group of your own
+- Still open: Easy to approve a group unseen. Use it only where a wrong yes is cheap or can be undone
+- Verdict: ship-with-caveats

@@ -3,7 +3,7 @@
 
 Change many records at once, without changing the wrong ones.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: batch actions, group approve, partial selection, multi-select bar, mass update, mass edit, selection toolbar, select all, bulk edit, batch processing, bulk approve.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -14,7 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If rows in one selection are often in different states: draft, sent, paid: **Bulk action with exceptions** (`some-cannot`). The bar says "Ship 6 of 10" before the press, and the dialog names the four and why.
 - If the same job comes back every day or week: invoice, pay, send, confirm: **Batch run (choose the job first)** (`pick-the-action-first`). The product already knows which records are ready. Nobody should hunt for them with checkboxes.
 - If somebody answers a queue of requests, and most of them are routine: **Batch similar items (grouped approval)** (`alike-ones-together`). One decision clears the routine ones and leaves time for the odd ones.
-- If each row needs a different new value: **Bulk action bar** (`bar-over-the-list`). None of these forms fit. Offer an editable grid from the bar: see editable-grids.
+- If each row needs a different new value: **Editable tables** (`editable-grids`). One shared value does not fit. Open the ticked rows in an editable grid.
 
 ## Compare
 
@@ -30,27 +30,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Bulk action bar (`bar-over-the-list`)
 
-Tick rows, and the table head turns into a bar with the count and the actions. Best for: Almost every table where people act on rows: orders, contacts, tickets, files. Avoid when: Selecting is rare (use the menu on the row), or the selected rows are usually in different states: then use the bulk action with exceptions.
+Tick rows, and the table head turns into a bar with the count and the actions. Best for: Almost every table where people act on rows: orders, contacts, tickets, files. Avoid when: Selecting is rare (use the menu on the row), or the selected rows are usually in different states: then use the bulk action with exceptions. In the test: Nothing to learn. The count and the actions sit where the eye already is, and no row ever moves.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html)
 
 ### 2. Bulk edit form (`change-many-at-once`)
 
-One form for many records. Only the fields you touch are changed. Best for: Changing several facts of many records: owners, dates, categories, tags, notes. Avoid when: One fact changes (put it in the action bar), or every record needs its own value (use an editable grid).
+One form for many records. Only the fields you touch are changed. Best for: Changing several facts of many records: owners, dates, categories, tags, notes. Avoid when: One fact changes (put it in the action bar), or every record needs its own value (use an editable grid). In the test: Careful and exact. You read what each order has now, and what it will have, before anything is saved.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/change-many-at-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/change-many-at-once-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/change-many-at-once.html)
 
 ### 3. Bulk action with exceptions (`some-cannot`)
 
-Before it runs, it shows which records will go, which will not, and why. Best for: Actions with rules that depend on the state of each record: ship, invoice, pay, refund, archive. Avoid when: Every record can take every action, or a left-out record does not matter enough to name it.
+Before it runs, it shows which records will go, which will not, and why. Best for: Actions with rules that depend on the state of each record: ship, invoice, pay, refund, archive. Avoid when: Every record can take every action, or a left-out record does not matter enough to name it. In the test: The awkward questions are answered before the press, and what is left over is still ticked afterwards.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/some-cannot.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/some-cannot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/some-cannot.html)
 
 ### 4. Batch run (choose the job first) (`pick-the-action-first`)
 
-Choose a job and get only the records that are ready for it, already ticked. Best for: Jobs that come back: invoicing shipped orders, paying bills, sending reminders, printing labels. Avoid when: What to do differs from one time to the next. Then start from the table with an action bar.
+Choose a job and get only the records that are ready for it, already ticked. Best for: Jobs that come back: invoicing shipped orders, paying bills, sending reminders, printing labels. Avoid when: What to do differs from one time to the next. Then start from the table with an action bar. In the test: The work is laid out ready. You check a list, not hunt for rows, and press once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/pick-the-action-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/pick-the-action-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/pick-the-action-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/pick-the-action-first.html)
 
 ### 5. Batch similar items (grouped approval) (`alike-ones-together`)
 
-Similar requests are grouped for one decision; unusual ones are listed separately. Best for: Queues of small requests that repeat: refunds, expense claims, leave, access requests, matched payments. Avoid when: Requests all differ, a wrong yes is costly, or somebody must have looked at each one by law.
+Similar requests are grouped for one decision; unusual ones are listed separately. Best for: Queues of small requests that repeat: refunds, expense claims, leave, access requests, matched payments. Avoid when: Requests all differ, a wrong yes is costly, or somebody must have looked at each one by law. In the test: Quick on the dull ones, honest about the odd ones. The rule can be read before you trust it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/alike-ones-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/alike-ones-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/alike-ones-together.html)
 
 ## Pitfalls
@@ -64,6 +64,32 @@ Similar requests are grouped for one decision; unusual ones are listed separatel
 - "Are you sure?" for something that could be undone, and no question for 40 emails that cannot
 - One failure stops the whole run, or the result says "Done" when two did not go through
 - The button says "Apply" instead of what happens to how many
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Ticking some rows and doing one simple thing: **Bulk action bar**. One press for eight ticked orders and one to put them back. The bulk edit form needed three for one change.
+- Best for Everything in a long list, across pages: **Bulk action bar**. The only option that reached all 230 orders: four presses, with a count, Stop and Undo.
+- Best for Changing several fields, or moving dates by some days: **Bulk edit form**. The only one that shows old and new values for each record before saving. Seven dates moved from their own day in one save.
+- Best for Selections where some records are not allowed: **Bulk action with exceptions**. The hard goal took one press and the reasons were on screen before it. In the plain bar it took five, and they came afterwards.
+- Best for The same job every day or week: **Batch run (choose the job first)**. One press for all 24 ready orders, against four in the bar. It is the slowest for a handful of your own choice: four presses.
+- Best for A queue of small requests, mostly routine: **Batch similar items (grouped approval)**. 31 of 35 requests were settled with three presses, and the four odd ones stood apart with their reason.
+
+Goals:
+1. I have a handful here. Treat them all the same, in a single go.
+2. Now the entire pile, also what I cannot see from here.
+3. Hang on, keep this particular record out of it.
+4. Oops. Put everything back how it was.
+5. Hard: a few of them can't go through. Tell me which and why, and get the others done anyway.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Bulk action bar | 5/5 | 2.4 | 5/5 | 6 | 5/5 | 2.4 | 5/5 | 6 | 0 |
+| Bulk edit form | 4/5 | 2 | 4/5 | 5.6 | 4/5 | 2 | 4/5 | 5 | 2 |
+| Bulk action with exceptions | 5/5 | 1.6 | 5/5 | 6.6 | 5/5 | 1.6 | 5/5 | 6.4 | 0 |
+| Batch run (choose the job first) | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 1.8 | 5/5 | 6.2 | 0 |
+| Batch similar items (grouped approval) | 5/5 | 2.8 | 5/5 | 5.8 | 5/5 | 2.8 | 5/5 | 5.8 | 0 |
 
 ## Often used with it
 

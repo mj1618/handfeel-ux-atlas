@@ -4,7 +4,7 @@
 Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Records that are read many times and changed now and then: customers, products, tasks, settings.
 - Avoid when: Somebody fills in many fields in one go, or several values must be saved together. Then a form is faster and safer.
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Opening and closing never push the rows below; an error floats under the box
+- Opening, closing and "Saved" never push the rows below: an error floats under the box, and the row label moves up to make room for "Saved"
 - Leaving without a change closes the box and sends nothing
 - Leaving with an answer that is not allowed keeps the box open, and does not pull the focus back
 - Going to another window leaves the box open
@@ -67,7 +67,7 @@ Label above the value, result to the right of the label. The pencil is always th
 
 - A value is a button named "Edit, Contact, Priya Raghunathan"
 - The box is labelled by the row label; the error is tied with aria-describedby
-- Saved, not saved and not changed are announced
+- Saved, not saved, not changed and changed back are announced
 - Undo is named after its row: "Undo the change to email"
 
 ## Wording
@@ -87,3 +87,12 @@ Label above the value, result to the right of the label. The pencil is always th
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 - [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+
+## Tested by agents, not by people
+
+- Feel: Like correcting a word on paper. The row says it is saved, and Undo is there when it was the wrong row.
+- Reached 9 of 9 goals, 2.9 presses on average, ease 6.4 of 7
+- Easy: Changing one value: press, type, Enter; Taking a change back, on a phone as well
+- Hard: The reason for a refusal covers the row below; Undo is gone after 10 seconds
+- Still open: Pressing elsewhere saves. Somebody who expects that to cancel has only Undo to help
+- Verdict: ship

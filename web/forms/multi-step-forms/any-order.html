@@ -98,12 +98,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const clash = (a) => a.plan === 'starter' && a.volume && a.volume !== 'low' ? 'Starter takes up to $10,000 a month, and you expect ' + (a.volume === 'mid' ? '$10,000 to $50,000' : 'more than $50,000') + '. Choose another plan, or change the amount.' : '';
   const has = (v) => Array.isArray(v) ? v.length > 0 : !!v;
   const mailOk = (v) => /^\S+@\S+\.[a-z]{2,}$/i.test(v);
+  const mailSays = (v) => !v.includes('@') ? 'An email address has an @ in it' : /@[^.\s]/.test(v) ? 'Add the ending, such as .com' : 'Add the part after the @, such as company.com';
   const digits = (v) => v.replace(/\D/g, '').replace(/^61/, '0');
   function fault(id, a) {
     const v = a[id], q = Q[id];
     if (!shown(id, a)) return '';
     if (!has(v)) return q.optional ? '' : q.none;
-    if (q.type === 'email' && !mailOk(v)) return v.includes('@') ? 'Add the ending, such as .com' : 'An email address has an @ in it';
+    if (q.type === 'email' && !mailOk(v)) return mailSays(v);
     if (q.type === 'tel' && !/^0\d{9}$/.test(digits(v))) return 'A phone number has 10 digits, such as 0491 570 156';
     if (id === 'place' && v === 'other') return 'We can only open accounts in Australia and New Zealand for now';
     return id === 'plan' ? clash(a) : '';
@@ -145,6 +146,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (q.type && a[id]) mark(id, fault(id, a), root);
     });
   }
+  /* A double press counts once. And a press on a button lands, even when leaving the field makes a message above it come or go. */
+  let press = { t: -1e4, x: 0, y: 0 };
+  const again = (e) => performance.now() - press.t < 500 && (e.detail > 1 || Math.hypot(e.clientX - press.x, e.clientY - press.y) < 24);
+  document.addEventListener('mousedown', (e) => { if (e.target.closest('.ui-btn') || again(e)) e.preventDefault(); });
+  document.addEventListener('click', (e) => {
+    if (!e.detail) return;
+    if (again(e)) { e.preventDefault(); return e.stopImmediatePropagation(); }
+    if (!e.target.closest('button')) return;
+    press = { t: performance.now(), x: e.clientX, y: e.clientY };
+    const f = document.activeElement; if (f?.matches('input:not([type=radio]):not([type=checkbox]), textarea')) f.blur();
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.repeat && !e.target.matches('textarea')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   const land = (el) => { scrollTo(0, 0); el?.focus({ preventScroll: true, focusVisible: false }); };
   /* The browser's Back button walks through the steps, never out of them with the answers lost. */
   const past = { go(s, swap) { try { history[swap ? 'replaceState' : 'pushState'](s, ''); } catch { } } };
@@ -159,8 +172,8 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- This option ---------- */
   /* Papers and other people: the reason why somebody needs days for this. */
   const PAPER = {
-    owner: { ask: 'How do you want to confirm the other owner?', mode: [['have', 'I have their signed form'], ['ask', 'Email them to confirm']], drop: 'Drop the signed form here', mail: 'Their email', help: 'They get one link and need about 2 minutes.', yes: 'They confirmed today.', news: 'The other owner has confirmed', then: 'You can book your ID check now.' },
-    reg: { ask: 'Who has the certificate?', mode: [['have', 'I have it'], ['ask', 'My accountant has it']], drop: 'Drop the certificate here', mail: 'Your accountant’s email', help: 'We ask only for this one paper.', yes: 'Your accountant sent it today.', news: 'Your accountant sent the certificate', then: 'That task is done.' },
+    owner: { ask: 'How do you want to confirm the other owner?', mode: [['have', 'I have their signed form'], ['ask', 'Email them to confirm']], drop: ['Drop the signed form here', 'Add the signed form'], todo: { have: 'Add the signed form.', ask: 'Add their email, and we write to them.' }, send: 'Email them and go back', mail: 'Their email', help: 'They get one link and need about 2 minutes.', yes: 'They confirmed today.', news: 'The other owner has confirmed', then: 'You can book your ID check now.' },
+    reg: { ask: 'Who has the certificate?', mode: [['have', 'I have it'], ['ask', 'My accountant has it']], drop: ['Drop the certificate here', 'Add the certificate'], todo: { have: 'Add the certificate.', ask: 'Add your accountant’s email, and we write to them.' }, send: 'Email them and go back', mail: 'Your accountant’s email', help: 'We ask only for this one paper.', yes: 'Your accountant sent it today.', news: 'Your accountant sent the certificate', then: 'That task is done.' },
   };
   const TASKS = [
     { id: 'you', part: 'About you and the business', name: 'Enter your contact details', short: 'your contact details', f: ['name', 'email', 'phone'] },
@@ -173,6 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'call', part: 'Your account', name: 'Book your ID check', short: 'your ID check', hint: 'A video call of about 10 minutes.', f: ['call', 'note'], wait: () => a.others !== 'no' && !yes('owner') ? 'Opens when the other owner has confirmed.' : '' },
   ];
   const a = {}, papers = { owner: {}, reg: {} }; let at = '', timer, news = '';
+  const TOUCH = matchMedia('(pointer: coarse)').matches;
   const T = (id) => TASKS.find((t) => t.id === id), tasks = () => TASKS.filter((t) => !t.when || t.when());
   const yes = (id) => !!(papers[id].files || papers[id].agreed);
   const waits = (t) => t.paper && papers[t.id].asked && !yes(t.id);
@@ -184,6 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (waits(t)) return '<span class="ui-status ui-status--part">Asked, waiting</span>';
     if (t.id === 'plan' && clash(a)) return '<span class="ui-status ui-status--part ui-status--bad">Look again</span>';
     const [n, all] = count(t); if (n === all) return '<span class="ui-status ui-status--done">Done</span>';
+    if (t.paper && papers[t.id].mode) return '<span class="ui-status ui-status--part">Not finished</span>';
     return n || begun(t) ? '<span class="ui-status ui-status--part">' + n + ' of ' + all + ' done</span>' : '<span class="ui-status">Not started</span>';
   }
   /* The quiet line under a name: what to have ready before, the answer afterwards. */
@@ -192,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (waits(t)) return 'We wrote to ' + esc(papers[t.id].mail) + ' today. You get an email when they answer.';
     if (t.id === 'plan' && clash(a)) return clash(a);
     if (t.id === 'team' && has(a.team) && !done(t)) return 'Say what your accountant can do.';
-    if (!done(t)) return t.hint ?? '';
+    if (!done(t)) return t.paper && papers[t.id].mode ? PAPER[t.id].todo[papers[t.id].mode] : t.hint ?? '';
     if (t.paper) return papers[t.id].files ? esc(papers[t.id].files) : PAPER[t.id].yes;
     if (t.id === 'money') return esc(says('volume', a) + ' a month, ' + { yes: 'money abroad', no: 'nothing abroad', unsure: 'not sure about abroad' }[a.abroad]);
     if (t.id === 'biz') return esc(a.company + ', ' + says('place', a) + (a.others === 'yes' ? ', two owners' : ', one owner'));
@@ -205,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const l = tasks(), n = l.filter(done).length, nx = nextTask(), parts = [...new Set(l.map((t) => t.part))], all = n === l.length, rest = l.length - n;
     const stuck = !nx && !all;
     by('col').innerHTML = '<div class="hub__top"><div><h1 tabindex="-1">Open a business account</h1><p class="lead">' + (all ? 'Everything is here. Read it once more, then send it.' : stuck ? 'There is nothing for you to do right now. We email you when somebody answers.' : 'Any order, any day. Your answers are kept until ' + KEPT + '.') + '</p></div>' + (nx ? '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-to="' + nx.id + '">' + (n || l.some(begun) ? 'Carry on with ' : 'Start with ') + nx.short + '</button>' : '') +
-      '<div class="hub__bar"><div class="ui-spread ui-small" style="margin-bottom:6px"><b>' + n + ' of ' + l.length + ' done</b></div><progress class="ui-progress" max="' + l.length + '" value="' + n + '" aria-label="' + n + ' of ' + l.length + ' done"></progress></div></div>' + (news && !all ? '<div class="ui-alert ui-alert--good news">' + ui.icon('check-circle') + '<div class="ui-alert__body"><p class="ui-alert__title">' + PAPER[news].news + '</p><p>' + PAPER[news].then + '</p></div></div>' : '') +
+      '<div class="hub__bar"><div class="ui-spread ui-small" style="margin-bottom:6px"><b>' + n + ' of ' + l.length + ' done</b></div><progress class="ui-progress" max="' + l.length + '" value="' + n + '" aria-label="' + n + ' of ' + l.length + ' done"></progress></div></div>' + (news && !all && l.some((t) => t.id === news) ? '<div class="ui-alert ui-alert--good news">' + ui.icon('check-circle') + '<div class="ui-alert__body"><p class="ui-alert__title">' + PAPER[news].news + '</p><p>' + PAPER[news].then + '</p></div></div>' : '') +
       parts.map((p) => '<section class="part"><h2>' + p + '</h2><ul class="tasks">' + l.filter((t) => t.part === p).map((t) => { const b = blocked(t), ln = line(t); return '<li><span class="task__name">' + (b ? '<span>' + t.name + '</span>' : '<button type="button" data-to="' + t.id + '" aria-describedby="s-' + t.id + '">' + t.name + '</button>') + (ln ? '<small>' + ln + '</small>' : '') + '</span><span id="s-' + t.id + '">' + state(t) + '</span></li>'; }).join('') + '</ul></section>').join('') +
       '<div class="hub__end">' + (all ? '<p>By sending it you confirm that these answers are true and that you may open an account for this business.</p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send">Send application</button>' : '<p class="ui-muted">You can send it when ' + (rest === 1 ? 'the last one is' : 'the other ' + rest + ' are') + ' done.</p>') + '</div>';
     if (focusOn) { const b = $('.tasks [data-to="' + focusOn + '"]'); if (b) { b.focus({ preventScroll: true, focusVisible: false }); b.closest('li').scrollIntoView({ block: 'nearest' }); } }
@@ -213,14 +228,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (w && ui.state !== 'blocked') timer = setTimeout(() => { if (at || !$('.tasks')) return; papers[w.id].agreed = true; news = w.id; hub(document.activeElement?.dataset?.to); ui.say(PAPER[w.id].news + '. ' + PAPER[w.id].then); }, 6000);
   }
   const paper = (id) => { const p = PAPER[id], v = papers[id]; return '<div class="ui-field" id="p-' + id + '" role="radiogroup" aria-labelledby="pl-' + id + '" aria-describedby="pe-' + id + '"><span class="ui-label" id="pl-' + id + '">' + p.ask + '</span><div class="ui-choices">' + p.mode.map(([k, t]) => '<div class="ui-stack ui-stack--sm"><label class="ui-choice"><input class="ui-radio" type="radio" name="m-' + id + '" value="' + k + '"' + (v.mode === k ? ' checked' : '') + '><span>' + t + '</span></label><div class="way" data-way="' + k + '"' + (v.mode === k ? '' : ' hidden') + '>' + (k === 'have' ? '<div data-file></div>' : '<div class="ui-field"><label class="ui-label" for="pm-' + id + '">' + p.mail + '</label><input class="ui-input" id="pm-' + id + '" type="email" value="' + esc(v.mail ?? '') + '" aria-describedby="ph-' + id + ' pe-' + id + '"><p class="ui-help" id="ph-' + id + '">' + p.help + '</p></div>') + '</div></div>').join('') + '</div><p class="ui-error" id="pe-' + id + '" hidden>' + ICON('alert') + '<span></span></p></div>'; };
-  function files(id) { const box = $('#p-' + id + ' [data-file]'), v = papers[id]; if (!box) return; box.innerHTML = v.files ? '<div class="filed">' + ui.icon('file') + '<span class="ui-two"><span>' + esc(v.files) + '</span><small>Added today</small></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-unfile="' + id + '">Remove</button></div>' : '<label class="ui-drop">' + ui.icon('upload') + '<b>' + PAPER[id].drop + '</b><span>or choose a photo or a PDF, up to 20 MB</span><input type="file" accept="image/*,.pdf" aria-label="Choose the file"></label>'; }
+  function files(id) { const box = $('#p-' + id + ' [data-file]'), v = papers[id]; if (!box) return; box.innerHTML = v.files ? '<div class="filed">' + ui.icon('file') + '<span class="ui-two"><span>' + esc(v.files) + '</span><small>Added today</small></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-unfile="' + id + '">Remove</button></div>' : '<label class="ui-drop">' + ui.icon('upload') + '<b>' + PAPER[id].drop[+TOUCH] + '</b><span>' + (TOUCH ? 'Take a photo or choose a PDF' : 'or choose a photo or a PDF') + ', up to 20 MB</span><input type="file" accept="image/*,.pdf" aria-label="Choose the file"></label>'; }
   const wrongPaper = (id, msg) => { const p = by('pe-' + id); p.hidden = !msg; $('span', p).textContent = msg; };
   function open(id, push = true) {
     at = id; clearTimeout(timer); if (push) past.go({ at }); const t = T(id), nx = tasks().find((x) => x.id !== id && !blocked(x) && !done(x) && !waits(x)); by('leave').hidden = false;
     const body = t.paper ? paper(id) : t.f.map((f) => field(f, a)).join('');
     by('col').innerHTML = '<form class="page" id="form" novalidate><div class="top"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="list">' + ICON('arrow-left') + 'All tasks</button></div><h1 tabindex="-1">' + t.name + '</h1>' + (t.hint ? '<p class="lead">' + t.hint + '</p>' : '') + '<div class="qs">' + body + '</div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Save and go back</button></div></form>';
-    if (t.paper) files(id); if (id === 'plan' && clash(a)) mark('plan', clash(a)); land($('h1'));
+    if (t.paper) files(id), words(); if (id === 'plan' && clash(a)) mark('plan', clash(a)); land($('h1'));
   }
+  /* The button says so when it writes to somebody. */
+  const words = () => { const t = T(at), n = by('next'); if (!t?.paper || !n) return; const v = papers[at], m = by('pm-' + at)?.value.trim() ?? ''; n.textContent = v.mode === 'ask' && mailOk(m) && !(v.asked && m === v.mail) ? PAPER[at].send : 'Save and go back'; };
+  by('col').addEventListener('input', (e) => { if (e.target.id.startsWith('pm-')) { words(); if (mailOk(e.target.value.trim())) wrongPaper(at, ''); } });
   const back = (push = true) => { const was = at; if (push) past.go({ at: '' }); scrollTo(0, 0); hub(was); };
   /* A gap is fine and shows in the list. A wrong address is not: it stops here, where it can be put right. */
   by('col').addEventListener('submit', (e) => {
@@ -228,14 +246,15 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const id of t.f ?? []) if (Q[id].type && a[id] && fault(id, a)) { mark(id, fault(id, a)); return goTo(id); }
     for (const id of t.paper ? [at] : []) {
       const v = papers[id], m = by('pm-' + id)?.value.trim() ?? '';
-      if (v.mode === 'ask') { if (m && !mailOk(m)) { wrongPaper(id, m.includes('@') ? 'Add the ending, such as .com' : 'An email address has an @ in it'); return by('pm-' + id).focus(); } v.mail = m; v.asked = !!m; v.files = ''; if (!m) v.agreed = false; } else { v.asked = false; v.agreed = false; }
+      if (v.mode === 'ask') { if (m && !mailOk(m)) { wrongPaper(id, mailSays(m)); return by('pm-' + id).focus(); } v.mail = m; v.asked = !!m; v.files = ''; if (!m) v.agreed = false; } else { v.asked = false; v.agreed = false; }
     }
     if (at === 'biz' && a.others === 'no') papers.owner = {};
     const [n, all] = count(t), was = t; back();
-    if (tasks().length < before) ui.toast('You are the only owner, so confirming the other one is off the list.', { kind: 'info' });
+    if (tasks().length > before) ui.toast('This adds a task: confirm the other owner.', { kind: 'info', action: 'Open it', onAction: () => open('owner') });
+    else if (tasks().length < before) ui.toast('You are the only owner, so confirming the other one is off the list.', { kind: 'info' });
     else ui.say(was.name + ', ' + (n === all ? 'done' : n + ' of ' + all + ' done'));
   });
-  by('col').addEventListener('change', (e) => { const m = /^m-(owner|reg)$/.exec(e.target.name); if (m) { papers[m[1]].mode = e.target.value; $$('#p-' + m[1] + ' [data-way]').forEach((w) => { w.hidden = w.dataset.way !== e.target.value; }); wrongPaper(m[1], ''); } });
+  by('col').addEventListener('change', (e) => { const m = /^m-(owner|reg)$/.exec(e.target.name); if (m) { papers[m[1]].mode = e.target.value; $$('#p-' + m[1] + ' [data-way]').forEach((w) => { w.hidden = w.dataset.way !== e.target.value; }); wrongPaper(m[1], ''); words(); } });
   by('col').addEventListener('ui:files', (e) => { const id = e.target.closest('[id^="p-"]').id.slice(2), f = e.detail.files[0]; if (f) { papers[id].files = f.name; files(id); ui.say(f.name + ' added'); $('[data-unfile]').focus({ focusVisible: false }); } });
   listen(by('col'), a);
   document.addEventListener('click', (e) => {

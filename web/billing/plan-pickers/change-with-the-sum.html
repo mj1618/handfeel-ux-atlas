@@ -103,7 +103,7 @@ const STEPS = {
 };
 const PERIOD = { start: ui.date.fromIso('2026-12-09'), end: ui.date.fromIso('2027-01-09') }; // end: the day of the next payment
 const days = (a, b) => Math.round((b - a) / 864e5), rank = (id) => PLANS.findIndex((p) => p.id === id), round = (n) => Math.round(n * 100) / 100;
-let now, pick, by, keep, card, result, error, missing;
+let now, pick, by, keep, card, result, error, missing, warned = 0;
 
 const cost = (id, period = by) => priceOf(plan(id), period, US.members);
 function quote() {
@@ -168,7 +168,8 @@ function drawSum(q, end) {
 function go(b) {
   if (b.getAttribute('aria-busy') === 'true') return;
   const q = quote(), max = pick === 'cancel' ? 0 : plan(pick).projects;
-  if (tooMany() && (keep.size > max || (keep.size < max && !missing))) { missing = true; draw(); $('#who-e').scrollIntoView({ block: 'center' }); $('#who [data-projects="0"]').focus({ preventScroll: true }); ui.say($('#who-e').textContent); return; }
+  if (missing && performance.now() - warned < 800) return; // the second press of a double-click is not a yes to the warning
+  if (tooMany() && (keep.size > max || (keep.size < max && !missing))) { missing = true; warned = performance.now(); draw(); $('#who-e').scrollIntoView({ block: 'center' }); $('#who [data-projects="0"]').focus({ preventScroll: true }); ui.say($('#who-e').textContent); return; }
   b.setAttribute('aria-busy', 'true');
   $$('.ui-toast [data-ui-dismiss]').forEach((x) => x.click());
   const asked = pick + by;

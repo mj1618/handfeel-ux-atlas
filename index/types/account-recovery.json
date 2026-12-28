@@ -43,7 +43,7 @@
   {
    "if": "They forget in the middle of a checkout, or you make an app",
    "use": "code-on-the-same-page",
-   "because": "The order stays in view, and there is no second tab or deep link."
+   "because": "The order stays in view, and it took one press less than the link."
   },
   {
    "if": "The page shows money, health or addresses on shared computers",
@@ -79,7 +79,7 @@
     "No, a dialog over it",
     "Password or emailed code",
     "Stays on screen, then saves",
-    "Page stays readable while signed out",
+    "Page stays readable until sign-out",
     "Very good, a sheet"
    ],
    "code-on-the-same-page": [
@@ -95,7 +95,7 @@
     "Only if you do not answer",
     "One press, or your password",
     "Saved, hidden, then restored",
-    "Interrupts people who are reading",
+    "Interrupts people who sit and read",
     "Fair, phones lock themselves"
    ],
    "quick-lock": [
@@ -125,9 +125,11 @@
   "Silence when the email does not come. Offer to send again after 30 seconds, name the sender to look for, and give a way in for somebody who has lost the mailbox.",
   "Leaving other sessions open after a reset. End them, and say so.",
   "Signing people in after a reset without thinking about it. It is the kinder flow and the one shown here, but security guidance such as OWASP's prefers a normal sign-in afterwards. If the account has a second step, ask for it before you let anybody in.",
+  "A lock screen where the only way past a forgotten PIN is to fail five times. Offer the password from the start.",
   "Sending people to the sign-in page when a save fails with \"not signed in\". Whatever they wrote is gone.",
   "A dialog that opens on top of somebody who is typing. Their next words go into it. Use a bar, and wait for them to press something.",
   "Counting time in the browser with a timer. It stops when the laptop sleeps. Compare against the clock.",
+  "Leaving the last person's email or half-typed password in the form after they sign out or press \"Someone else\".",
   "Keeping the draft only in the browser of a shared computer. The next person can open it.",
   "A timeout on a product that holds nothing private. It only teaches people to resent you."
  ],
@@ -310,11 +312,12 @@
      "One password field, with a show button and paste allowed. At least 10 characters, no rules about kinds of characters, and common passwords are refused.",
      "Typing the current password is not an error to scold: say that it still works, and offer to keep it and sign in.",
      "Saving ends all other sessions, uses up the link, and signs this browser in. If the account has a second step, ask for it first.",
+     "Signing out empties the email field, so the next person at the computer sees no address. Going back to sign in from the reset keeps it.",
      "The link carries the page they came from, so the return works on another device too."
     ],
     "states": [
      "ask: the email is filled in when it is known",
-     "wrong address format: \"That is not a whole address. It looks like name@example.com\"",
+     "wrong address format: \"That is not a whole address. It looks like name@example.com\". It goes away as soon as the address is whole",
      "sent: address, end time, Send again counting down",
      "no email: Send again is on, three things to try",
      "used, too old, replaced: one page with three texts and one button",
@@ -327,7 +330,7 @@
      "Enter or Space on an email's heading: opens or folds it (demo)",
      "Escape: closes the list of devices"
     ],
-    "phone": "One column. The picture becomes a strip on top, and goes away once the email is on its way. Buttons fill the width and are 48 px high. In the real thing the email opens in the mail app and its link comes back to the browser.",
+    "phone": "One column. The picture becomes a strip on top, and goes away once the email is on its way, at any width. Buttons fill the width and are 48 px high. In the real thing the email opens in the mail app and its link comes back to the browser.",
     "a11y": [
      "Each new page of the flow moves the focus to its title, so a screen reader reads it. The new password page moves it on to the field.",
      "Errors are tied to the field with aria-describedby and aria-invalid, and are read out.",
@@ -370,7 +373,8 @@
     "used",
     "expired",
     "new-password",
-    "back-in"
+    "back-in",
+    "sign-in"
    ],
    "height": 760,
    "width": "full",
@@ -401,7 +405,7 @@
      "Covers every reason a session ends, not only time"
     ],
     "costs": [
-     "The page stays readable while signed out",
+     "The page stays readable while signed out, until somebody closes the dialog and signs out from the menu",
      "Everything that talks to the server must be able to wait and try again",
      "What is not saved lives only in this tab until they sign in",
      "Company sign-in needs a small window of its own"
@@ -431,13 +435,13 @@
      "The account is fixed: this work belongs to one person, so there is no way to change it in the dialog.",
      "A press outside does not close the dialog. Escape and \"Not now\" do. The page stays editable, the bar stays, and the next save asks again.",
      "The code route works in the same dialog: six digits, 10 minutes, five tries, a new one after 30 seconds. The sixth right digit signs in without a press.",
-     "After signing in say so once in a toast. Do not reload the page."
+     "After signing in say so once in a toast that does not cover the page's own button. Do not reload the page."
     ],
     "states": [
      "signed in: \"Saved 2:02 pm\" beside the button",
      "signed out, still typing: bar, and \"Not saved\"",
      "dialog with the password, and with the code",
-     "wrong password: says that it was changed, if that is why the session ended",
+     "wrong password: \"That is not the password for this account\". If a changed password is why the session ended, say that instead",
      "saved: dialog gone, toast, and the next step or the same field"
     ],
     "keyboard": [
@@ -453,7 +457,7 @@
      "\"Not saved\" is a word as well as a colour, in a status region."
     ],
     "copy": [
-     "Time and reason, never \"Session expired\": \"You were signed out at 2:09 pm, because your password was changed on another device.\"",
+     "Time and reason, not only \"Session expired\": \"You were signed out at 2:09 pm, because sessions end after 12 hours.\"",
      "Say what is safe: \"What you typed is still here.\"",
      "Name the button after both things it does: \"Sign in and save\"."
     ]
@@ -546,10 +550,11 @@
      "One field for the code, not six boxes. Spaces and other characters are dropped, so \"418 206\" can be pasted.",
      "The code works for 10 minutes and once. Five wrong tries switch it off. Say how many are left.",
      "\"Send again\" is off for 30 seconds with the time in its label. A new code ends the old one, and typing the old one says so.",
+     "\"Use another one\" turns the same section into one email field with \"Email me a code\". It does not send people back through the sign-in form.",
      "When the code is dead, by tries or by time, the field is switched off and the focus moves to \"Send again\".",
      "The new password can be typed before the code. It is kept when the code turns out wrong.",
      "The same line for every address. An unknown one gets an email that says there is no account.",
-     "The basket is held on the server for the whole reset, and the time it is held until stays in view.",
+     "The basket is held on the server for the whole reset. Each new code and the sign-in extend the time, which stays in view.",
      "Saving signs them in here and out everywhere else."
     ],
     "states": [
@@ -559,6 +564,7 @@
      "switched off, or too old: says which, Send again has the focus",
      "code right: only the password is left to do",
      "no email: after 30 seconds a line with the spam folder, another address and a phone number",
+     "another address: one email field, and the code form again after sending",
      "signed in: section folded, Payment open"
     ],
     "keyboard": [
@@ -637,7 +643,7 @@
      "Meets the accessibility rule on time limits"
     ],
     "costs": [
-     "Interrupts people who were only reading",
+     "Interrupts people who read one screen for long",
      "Needs a server draft of everything they type",
      "The warning is easily missed in another tab",
      "Every tab has to agree on the time"
@@ -655,15 +661,15 @@
      "Signed-out page: title with the clock time, why it happened, that the work is kept, the account half hidden with \"Someone else\" beside it, password, \"Sign in and carry on\"."
     ],
     "flow": [
-     "Nothing is pressed or typed for 13 minutes. The dialog opens at 2:00.",
+     "Nothing is pressed, typed or scrolled for 13 minutes. The dialog opens at 2:00.",
      "Stay: the dialog closes, the focus is back in the same field, a toast says they are still signed in, and the 15 minutes start again.",
      "No answer: at 0:00 the page is emptied and replaced by \"We signed you out at 2:42 pm\".",
      "They type the password and are back in the same field of the same form, with a toast that gives the time of the last save.",
-     "Someone else signs in with another account and sees only their own things. The first person's draft stays with its own account."
+     "Someone else gets an empty form, also when a password was half typed, signs in with another account and sees only their own things. The first person's draft stays with its own account."
     ],
     "behaviour": [
      "The session ends after 15 quiet minutes. The warning comes 2 minutes before.",
-     "Pressing and typing count as being there. Moving the pointer and an open video do not.",
+     "Pressing, typing and scrolling count as being there. Moving the pointer and an open video do not.",
      "Once the dialog is open only an answer counts, so a stray key does not keep it alive.",
      "Escape means stay. A press outside does nothing.",
      "Count against the clock, not with a timer. A laptop that wakes after an hour goes straight to the signed-out page.",
@@ -775,8 +781,9 @@
     "anatomy": [
      "Lock screen, whole window. One half: logo, large clock, date and which desk this is, readable across the room. No names of customers, no counts.",
      "Other half: photo or initials, name, \"Locked since 11:02 am\", four dots, one line for messages, a number pad with 0 and delete in the last row.",
-     "Under the pad, two equal buttons: \"Fingerprint\" and \"Someone else\".",
-     "Staff list: \"Who is at the desk?\", then a row per colleague with what they have open.",
+     "Under the pad, two equal buttons as wide as the pad: \"Fingerprint\" and \"Someone else\". Below them, quiet: \"Forgot your PIN? Use your password\".",
+     "Password view, in place of the pad: password, \"Unlock\", then \"Use your PIN\", \"Someone else\" and \"Forgot your password?\".",
+     "Staff list: \"Who is at the counter?\", then a row per colleague with what they have open.",
      "The desk itself: logo, who is signed in, and \"Lock\" at the top right of every page. The shared list on the left, the person's own open work on the right."
     ],
     "flow": [
@@ -792,7 +799,7 @@
      "Remove the page from the screen when it locks. A blur can still be read.",
      "The lock opens on the person who locked. Colleagues are one press away, with a note on whether they have something open.",
      "Digits typed anywhere on the lock screen go into the PIN.",
-     "A wrong PIN shakes the dots, empties them and says how many tries are left. After five that person needs their password. The others are not affected, so the desk never stops.",
+     "A wrong PIN shakes the dots, empties them and says how many tries are left. After five that person needs their password, and the way back to the PIN is gone. The others are not affected, so the desk never stops.",
      "Shared data stays live behind the lock: the list of orders is up to date for whoever comes next.",
      "Open work belongs to a person, not to the computer. It is kept field by field, with the place of the cursor.",
      "Ask for the full sign-in once a day and after the device restarts."
@@ -801,6 +808,7 @@
      "locked, for the person who locked",
      "one to four digits typed",
      "wrong PIN, with the tries left",
+     "forgot the PIN: password in place of the pad, with a way back to the PIN",
      "too many tries: password for this person only",
      "waiting for the fingerprint: \"Touch the reader\"",
      "someone else: the staff list",
@@ -809,7 +817,7 @@
     "keyboard": [
      "0 to 9: the PIN, wherever the focus is",
      "Backspace: takes the last digit back",
-     "Escape: empties the PIN, or goes back from the staff list",
+     "Escape: empties the PIN, or goes back from the staff list or the password",
      "Cmd or Ctrl + Shift + L: locks from anywhere"
     ],
     "phone": "The clock shrinks to a bar on top, and the pad gets the space, with keys 76 by 56 px. On the desk page the list comes first, with a button that jumps to the open work.",
@@ -878,5 +886,342 @@
  "path": "web/auth/account-recovery",
  "doc": "index/types/account-recovery.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option at both widths. Presses are clicks, taps and Enter. Typing on the keyboard is not counted, taps on an on-screen number pad are. Waiting was simulated with the clock buttons in the demo bar, which are not counted. The numbers are from the last run, after the fixes, when the way was already known",
+  "date": "2026-12-28",
+  "tester": "test agent that did not build the options",
+  "goals": [
+   "I am shut out. Let me get going where I stopped",
+   "I mistype at the first attempt. Let me recover",
+   "I cannot remember the secret I normally need, or nothing turns up. Find me an alternative route",
+   "I walked off for ages. Let me resume without redoing anything",
+   "This is a borrowed computer. Make sure a stranger cannot see my stuff"
+  ],
+  "options": {
+   "link-in-the-mail": {
+    "feel": "Calm and known. One question per page, and the order is still there at the end.",
+    "easy": [
+     "No screen asks for more than one thing",
+     "Old, used and lost links each have a page that says what to do next",
+     "After saving you are signed in and back on the order"
+    ],
+    "hard": [
+     "The email interrupts: it was the most presses for the plain case, three",
+     "After an hour it takes a second email"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 3.2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "sign-in-again-in-place": {
+    "feel": "Hardly an interruption. The page never moves, and the press you made still counts.",
+    "easy": [
+     "One field, because the account is known",
+     "Not now and Escape are safe: the page and the text stay",
+     "A code by email is one press away"
+    ],
+    "hard": [
+     "Leaving for good is three presses, and the page can be read all that time"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "The page stays readable while signed out. On shared computers use the session timeout warning, which hides it"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 1.8,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "code-on-the-same-page": {
+    "feel": "Quick and in one place. The total never leaves the screen while you fix the password.",
+    "easy": [
+     "Nothing to find again afterwards: payment opens on the same page",
+     "A code with a space in it works",
+     "Five wrong codes switch it off and put focus on Send again"
+    ],
+    "hard": [
+     "Six digits to read in one place and type in another",
+     "Ten minutes go by quickly if the email is slow"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2.2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "about-to-sign-out": {
+    "feel": "Polite but firm. You always know how long is left, and missing it costs one password.",
+    "easy": [
+     "Staying takes one key",
+     "Nothing private is left on the screen after the time is up",
+     "The half-written note comes back, with the cursor in it"
+    ],
+    "hard": [
+     "The countdown covers the page of somebody who is sitting and reading",
+     "A lost password means a trip through the email"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "In another tab only the page title counts down, so the warning is easy to miss"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 1.8,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      }
+     }
+    }
+   },
+   "quick-lock": {
+    "feel": "The fastest of the five. Four digits and the half-done refund is there again.",
+    "easy": [
+     "No Enter and no button after the last digit",
+     "Colleagues switch without closing each other's work",
+     "A forgotten PIN has its own way out from the start"
+    ],
+    "hard": [
+     "Only fits a screen that several people share",
+     "Somebody who forgot both PIN and password has to go through the email"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Forgot your password? opens the reset demo of the online shop, not one for staff"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2.2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.8
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "A forgotten password in almost any product",
+    "option": "link-in-the-mail",
+    "why": "Every goal was reached, also with a lost email and an hour-old link. It is what people expect, so build it first."
+   },
+   {
+    "for": "A session that ends while somebody fills in a form",
+    "option": "sign-in-again-in-place",
+    "why": "One press and the page carries on. Nothing typed was lost, not even after Not now."
+   },
+   {
+    "for": "A forgotten password in a checkout or an app",
+    "option": "code-on-the-same-page",
+    "why": "Two presses against three for the link, and the total stays on the screen."
+   },
+   {
+    "for": "Private pages on computers that others use",
+    "option": "about-to-sign-out",
+    "why": "The page hides itself when nobody is there. Coming back took one password, with the text and the cursor in place."
+   },
+   {
+    "for": "One till or counter with several people",
+    "option": "quick-lock",
+    "why": "Four digits to get back in, one press to lock, and each person finds their own open work."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "code-on-the-same-page",
+    "severity": "major",
+    "what": "\"Use another one\" went back to the sign-in form, so changing the address meant starting over",
+    "fix": "An email field opens in the same place, with \"Email me a code\""
+   },
+   {
+    "option": "sign-in-again-in-place",
+    "severity": "major",
+    "what": "Signing out landed on \"Forgot your password?\"",
+    "fix": "It lands on an empty sign-in page that says what was typed is saved"
+   },
+   {
+    "option": "about-to-sign-out",
+    "severity": "major",
+    "what": "\"Someone else\" kept the half-typed password and its error",
+    "fix": "Both are cleared, and the form starts empty"
+   },
+   {
+    "option": "quick-lock",
+    "severity": "major",
+    "what": "The only way past a forgotten PIN was to get it wrong five times, and there was no way on without the password",
+    "fix": "\"Forgot your PIN? Use your password\" under the pad, and \"Forgot your password?\" beside the password"
+   },
+   {
+    "option": "link-in-the-mail",
+    "severity": "major",
+    "what": "After signing out the email address was still in the form",
+    "fix": "Email and password are emptied"
+   },
+   {
+    "option": "code-on-the-same-page",
+    "severity": "major",
+    "what": "After signing out the email address was still in the form",
+    "fix": "Email and password are emptied"
+   },
+   {
+    "option": "sign-in-again-in-place",
+    "severity": "minor",
+    "what": "On a phone the message after signing in covered \"Continue to payment\"",
+    "fix": "It sits above the button. The other order pages got the same change"
+   },
+   {
+    "option": "sign-in-again-in-place",
+    "severity": "minor",
+    "what": "The reason given was a password changed elsewhere, but the old password still worked",
+    "fix": "The reason is now that sessions end after 12 hours"
+   },
+   {
+    "option": "code-on-the-same-page",
+    "severity": "minor",
+    "what": "\"Held until\" showed a time that had passed",
+    "fix": "Each new code and the step to payment extend it"
+   },
+   {
+    "option": "link-in-the-mail",
+    "severity": "minor",
+    "what": "The error for a half address stayed after the address was corrected",
+    "fix": "It goes as soon as the address is whole"
+   },
+   {
+    "option": "link-in-the-mail",
+    "severity": "minor",
+    "what": "\"Forgot your password?\" with an empty form put focus on the title, so typing did nothing",
+    "fix": "Focus is in the email field"
+   },
+   {
+    "option": "link-in-the-mail",
+    "severity": "minor",
+    "what": "The drawn shelves competed with the email beside them",
+    "fix": "They go away once the email is on its way"
+   },
+   {
+    "option": "about-to-sign-out",
+    "severity": "minor",
+    "what": "Scrolling did not count as being there, so a reader was warned",
+    "fix": "Scrolling counts"
+   },
+   {
+    "option": "about-to-sign-out",
+    "severity": "minor",
+    "what": "On a phone the title sat too close to the top edge of the sheet",
+    "fix": "More space above it"
+   },
+   {
+    "option": "quick-lock",
+    "severity": "minor",
+    "what": "The buttons under the pad were 8 px wider than the pad",
+    "fix": "They line up with it"
+   }
+  ]
+ }
 }

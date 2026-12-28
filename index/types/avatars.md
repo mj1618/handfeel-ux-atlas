@@ -3,7 +3,7 @@
 
 Show who somebody is, and let people get to them.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 82 of 100, which is how likely a normal product needs this. Also called: avatar, facepile, avatar group, user chip, persona, initials, profile picture, assignee picker, hover card, presence.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -11,52 +11,52 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If A table, list or detail page says who owns, wrote or sent something: **Avatar with name and detail** (`person-line`). A written name needs no guessing. It is the base for all the others: start here, and add behaviour only where the job asks for it.
 - If people hand work to each other all day: **Assignee picker** (`assignee-picker`). The name is already where they look, so let them change it there. Opening an edit form to swap one name costs a page load each time.
-- If three or more people belong to one thing, such as a project, a meeting or a chat: **Avatar stack with list** (`stack-that-opens`). The row stays one line high for 3 people or 300, and one press gives every name.
-- If colleagues do not all know each other, and names turn up inside text: **Profile hover card** (`card-on-hover-or-press`). It answers "who is this, and can I reach them now?" and the reader keeps the place in the text.
-- If A team stands round one board and asks "what does Maya have?": **Avatar filter** (`faces-that-filter`). One press per person, and every name can be seen without opening a menu. It works up to about 15 people with work on the board.
+- If three or more people belong to one thing, such as a project, a meeting or a chat: **Avatar stack with list** (`stack-that-opens`). The row stays one line high for 3 people or 300, and one press gives every name and role.
+- If colleagues do not all know each other, and names turn up inside text: **Profile hover card** (`card-on-hover-or-press`). It is the only one that gives role, local time and a way to write without leaving the page.
+- If A team stands round one board and asks "what does Maya have?": **Avatar filter** (`faces-that-filter`). One press per person, and the numbers show who has much before anything is filtered. The first seven stand in the row, the rest wait under More.
 - If two people can change the same page at the same moment: **Live presence avatars** (`who-is-here-now`). They see each other before they collide. If your data is not live, leave it out: a stale face is worse than none.
 
 ## Compare
 
-| Option | Pressing it | Name always visible | How many people | On a phone | What you must build |
-|---|---|---|---|---|---|
-| Avatar with name and detail | Opens the person | Yes | One | Same line, full width | A name and one detail |
-| Assignee picker | Opens a search, changes the person | Yes | One, from hundreds | List slides up from below | Search, saving, undo |
-| Avatar stack with list | Opens the full list | Only for one or two | 3 to hundreds | List slides up from below | Members with roles |
-| Profile hover card | Opens a contact card | Yes | One at a time | Card slides up from below | Up-to-date contact details |
-| Avatar filter | Filters the list | First name | Up to about 15 | Row slides sideways | A list with owners |
-| Live presence avatars | Follows that person | On hover | 2 to 5, then a number | One button with a list | A live connection |
+| Option | Pressing it | Get in touch from it | Name always visible | How many people | On a phone | What you must build |
+|---|---|---|---|---|---|---|
+| Avatar with name and detail | Opens the person | Two presses, on their page | Yes | One | Same line, full width | A name and one detail |
+| Assignee picker | Opens a search, changes the person | No | Yes | One, from hundreds | List slides up from below | Search, saving, undo |
+| Avatar stack with list | Opens the full list | No | Only for one or two | 3 to hundreds | List slides up from below | Members with roles |
+| Profile hover card | Opens a contact card | Yes, in the card | Yes | One at a time | Card slides up from below | Up-to-date contact details |
+| Avatar filter | Filters the list | No | First name | Up to about 15 | Row slides sideways | A list with owners |
+| Live presence avatars | Follows that person | No, only their place | On hover | 2 to 5, then a number | One button with a list | A live connection |
 
 ## Options
 
 ### 1. Avatar with name and detail (`person-line`)
 
-A picture or initials, the name beside it, and one detail under it. Best for: Owners, authors, senders and contacts in tables, lists, details and page headers. Avoid when: A whole group belongs to one row, or changing the person is the daily work.
+A picture or initials, the name beside it, and one detail under it. Best for: Owners, authors, senders and contacts in tables, lists, details and page headers. Avoid when: A whole group belongs to one row, or changing the person is the daily work. In the test: Plain and quick to read: name and role are simply there, and the person who left stands out by itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/person-line.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/person-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/person-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/person-line.html)
 
 ### 2. Assignee picker (`assignee-picker`)
 
-Press the avatar to search people and give the task to somebody else. Best for: Task lists, tickets, deals and orders that change hands often. Avoid when: Few people may change the owner, or a change needs a reason and an approval.
+Press the avatar to search people and give the task to somebody else. Best for: Task lists, tickets, deals and orders that change hands often. Avoid when: Few people may change the owner, or a change needs a reason and an approval. In the test: The fastest hand-over of the six. Seeing who is away and how much each person has helps before choosing.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/assignee-picker.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/assignee-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/assignee-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/assignee-picker.html)
 
 ### 3. Avatar stack with list (`stack-that-opens`)
 
-Overlapping avatars and “+9”; press them to see, add or remove everybody. Best for: Meetings, projects, chats and shared files where a group belongs to one row or card. Avoid when: There are only one or two people, or it matters exactly who is missing.
+Overlapping avatars and “+9”; press them to see, add or remove everybody. Best for: Meetings, projects, chats and shared files where a group belongs to one row or card. Avoid when: There are only one or two people, or it matters exactly who is missing. In the test: One press turns five faces into a tidy list with roles. Adding somebody by typing and Enter felt natural.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/stack-that-opens.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/stack-that-opens.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/stack-that-opens-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/stack-that-opens.html)
 
 ### 4. Profile hover card (`card-on-hover-or-press`)
 
-Hover or press a name to see a small card with role, local time and contact buttons. Best for: Comments, messages and documents in companies where people do not all know each other. Avoid when: Everybody knows everybody, or your contact facts are out of date.
+Hover or press a name to see a small card with role, local time and contact buttons. Best for: Comments, messages and documents in companies where people do not all know each other. Avoid when: Everybody knows everybody, or your contact facts are out of date. In the test: Answers who, where and what time it is there, and lets you write at once. You only have to know the name can be pressed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/card-on-hover-or-press.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/card-on-hover-or-press.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/card-on-hover-or-press-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/card-on-hover-or-press.html)
 
 ### 5. Avatar filter (`faces-that-filter`)
 
-A row of avatars above a list; press one to show only that person’s items. Best for: Task lists and boards of one team of up to about 15 people. Avoid when: Hundreds of people can own rows, or people mostly filter by something else.
+A row of avatars above a list; press one to show only that person’s items. Best for: Task lists and boards of one team of up to about 15 people. Avoid when: Hundreds of people can own rows, or people mostly filter by something else. In the test: Very quick for what somebody has on the plate. It is a filter with faces, not a way to learn about a person.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/faces-that-filter.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/faces-that-filter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/faces-that-filter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/faces-that-filter.html)
 
 ### 6. Live presence avatars (`who-is-here-now`)
 
-Shows who has the page open right now; press an avatar to follow them. Best for: Documents, sheets, boards and plans that several people change at the same time. Avoid when: Nobody works at the same time, or you cannot send changes live.
+Shows who has the page open right now; press an avatar to follow them. Best for: Documents, sheets, boards and plans that several people change at the same time. Avoid when: Nobody works at the same time, or you cannot send changes live. In the test: Lively and clear about where everybody is working. It tells nothing about who they are.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/who-is-here-now.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/who-is-here-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/who-is-here-now-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/who-is-here-now.html)
 
 ## Pitfalls
@@ -70,6 +70,33 @@ Shows who has the page open right now; press an avatar to follow them. Best for:
 - "+1" at the end of a stack. That place could hold the face itself.
 - Facts that exist only on hover: a phone has none, and a keyboard user never sees them.
 - Reading the face out as "image, MO, Milo Ostrander". Hide the picture from screen readers when the name is next to it.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Any table, list or detail page that names a person: **Avatar with name and detail**. The only one that gave name and role with 0 presses, and it showed who had left before anything was pressed. Start here.
+- Best for Work that changes hands often: **Assignee picker**. The only one that could hand work from one person to another: 2 presses at both widths, with Undo. It does not lead to the person.
+- Best for A group on one row or card: **Avatar stack with list**. 1 press gave all 14 or 32 names with roles. The names lead nowhere, so add a card or a link if people need to be reached.
+- Best for Reaching somebody while reading comments or messages: **Profile hover card**. A message was sent in 3 presses without leaving the page, and for somebody who had left it offered the right colleague.
+- Best for Asking what one person has on a board of up to about 15 people: **Avatar filter**. 1 press per person, and 1 for work without an owner. It has no roles and no contact, so it does not replace a name in the row.
+- Best for Several people editing one page at the same time: **Live presence avatars**. The only one that shows where each person is right now and takes you there in 1 press. It reached just 1 of the 5 goals about who somebody is, so use it beside another option.
+
+Goals:
+1. Who looks after this, and what is their job?
+2. Name everybody involved, also those I cannot see straight away
+3. Get hold of one of them now
+4. Hand it to somebody else
+5. Hard: the one I need is no longer around. Tell me before I wait for an answer
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Avatar with name and detail | 3/5 | 0.8 | 4/5 | 4.8 | 3/5 | 0.8 | 4/5 | 4.8 | 2 |
+| Assignee picker | 3/5 | 1 | 4/5 | 4.4 | 3/5 | 1 | 4/5 | 4.4 | 2 |
+| Avatar stack with list | 3/5 | 1 | 5/5 | 4.2 | 3/5 | 1 | 5/5 | 4.4 | 0 |
+| Profile hover card | 3/5 | 1.2 | 5/5 | 4.4 | 3/5 | 1.2 | 5/5 | 4.4 | 0 |
+| Avatar filter | 2/5 | 0.6 | 3/5 | 3.6 | 2/5 | 0.4 | 3/5 | 3.4 | 4 |
+| Live presence avatars | 1/5 | 0.2 | 5/5 | 2.8 | 1/5 | 1 | 5/5 | 3.4 | 0 |
 
 ## Often used with it
 

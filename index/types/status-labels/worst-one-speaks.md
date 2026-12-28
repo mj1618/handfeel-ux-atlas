@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. One row per group: arrow, name, number of items
 2. One badge for the group: 1 of 5 late. Filled if somebody must act, a quiet dot otherwise
 3. Next to it in small text the other problems: and 1 on hold
-4. Opened: each problem on its own line, worst first, with a note and a button
+4. Opened: each problem on its own line, worst first, with a note and a button for the next step: Mark shipped, or Start packing for what is on hold or out of stock
 5. Last line: all the parts that are fine, as a number: 3 more items, Shipped. If they are still being packed, one button settles them together: Mark 3 shipped
 
 ## Flow
@@ -35,10 +35,12 @@ Rebuild it with the product's own components.
 - Order from worst: out of stock, late, not known, on hold, packing, shipped
 - The first state in that order with at least one item is shown. The number is how many are in it
 - If all are in the same state it reads All 5 shipped
+- What is on hold or out of stock cannot be marked as shipped. It has to be packed first
 - Not known ranks above every normal state, so silence is never shown as fine
 - An item that was settled keeps its line until the group is closed, so the list does not jump
 - Groups keep their order when their status changes
 - Parts that are fine are never listed one by one
+- A second press within 400 ms is ignored, so a double click does not pack and ship
 
 ## States
 
@@ -85,9 +87,8 @@ The badge goes under the name. In an open group each problem has its name first,
 
 ## Tested by agents, not by people
 
-- Feel: Twenty-two items in four words. You open only the red ones.
-- Reached 6 of 10 goals, 1.2 presses on average, ease 4.4 of 7
-- Easy: A problem in one item shows on the whole order; The group is worked out again as each item is settled
-- Hard: The reason takes a press, and since when is not always there; Two red groups do not say which is worse
-- Still open: An item that is out of stock can also be marked shipped
+- Feel: One line says how bad it is, and opening it shows only the items that matter.
+- Reached 6 of 10 goals, 0.6 presses on average, ease 4.4 of 7
+- Easy: The late item among five was already open, with its button beside it; Items that are fine stay folded into a number
+- Hard: Two orders are red at once, and only the words say which is worse; The note says why an item waits, but not since when
 - Verdict: ship

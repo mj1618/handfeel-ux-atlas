@@ -19,7 +19,10 @@
     "click to edit",
     "input mask",
     "floating label",
-    "username check"
+    "username check",
+    "username availability",
+    "autosize textarea",
+    "canned response"
   ],
   "tags": [
     "form",
@@ -30,7 +33,7 @@
     {
       "if": "It is an ordinary question on a form",
       "use": "hint-then-error",
-      "because": "Everybody knows it, and the label stays visible. Take the floating label only if height is scarce."
+      "because": "Everybody knows it, and the label stays visible. A floating label saves only 6 to 14 px per field."
     },
     {
       "if": "The answer is longer than a line, or has a limit",
@@ -106,7 +109,7 @@
         "Inside, then at the top",
         "After you leave the box",
         "Kept exactly",
-        "Short forms, little height",
+        "Short labels, few fields",
         "Low"
       ],
       "filled-from-a-template": [
@@ -136,6 +139,7 @@
     "An error that stays after the mistake is fixed, because it is only checked on leaving",
     "maxlength on free text: a pasted text loses its end and nobody notices",
     "Emptying the box after an error",
+    "Rebuilding the elements round a box on every key: the browser then undoes one letter at a time",
     "Blocking paste, or a mask that rejects a pasted number",
     "Read-only shown as disabled: it can no longer be read well, focused or copied",
     "A country code added silently to a phone number",
@@ -288,7 +292,8 @@
         "costs": [
           "Takes the most height: three lines for each field",
           "A mistake is only seen after leaving the box",
-          "The hint is gone while the error shows, so the error has to repeat the rule"
+          "The hint is gone while the error shows, so the error has to repeat the rule",
+          "Long text runs out of sight: a box 268 px wide showed 34 characters"
         ]
       },
       "seenIn": [
@@ -413,14 +418,14 @@
           "The box: 2 lines high when empty, no drag handle",
           "The extra: characters past the limit on a pale red ground, inside the text",
           "Line under the box: the count on the left, \"Select the extra\" on the right when over",
-          "Hint with the limit in words: \"Up to 180 characters.\""
+          "Hint under the count, saying where the text ends up: \"Printed at the bottom of the invoice.\" The limit itself is in the count from the start: \"0 of 180\""
         ],
         "flow": [
           "Type or paste. The box grows a line at a time and shrinks again when text is removed",
           "The count runs along: \"25 of 180\". In the last fifth it turns round: \"21 characters left\"",
           "Past the limit typing goes on. The box line turns red, the extra is marked, and the count says \"15 characters too many\"",
-          "\"Select the extra\" selects exactly the marked part, ready to be deleted or cut",
-          "Save while over is refused: the hint turns into \"Take out 15 characters to save.\" and the extra is selected",
+          "\"Select the extra\" selects the marked part, from the start of the word it begins in, ready to be deleted. So no half word is left",
+          "Save while over is refused: the hint turns into \"Not saved. Shorten the text first.\" and the extra is selected",
           "As soon as it fits, the mark, the red line and the message go"
         ],
         "behaviour": [
@@ -443,11 +448,11 @@
         "keyboard": [
           "Enter: new line, never submit",
           "Tab: leaves the box",
-          "Undo works through a paste and a deletion as in any text box"
+          "Undo takes back a paste, a deletion or a run of typing, a run in two steps at most. For that, change only the words of the copy behind the box, never its elements, while somebody types"
         ],
         "phone": "Full width, 16 px text. The box grows to at most 44% of the screen height, so the count stays above the keyboard. \"Select the extra\" matters more here, because selecting by finger is slow.",
         "a11y": [
-          "A normal textarea with a label; the hint with the limit is tied with aria-describedby",
+          "A normal textarea with a label; the hint and the count are tied with aria-describedby",
           "The count is announced one second after typing stops, only near or over the limit, never on each key",
           "The copy behind the text is hidden from screen readers",
           "aria-invalid while over; the extra is said to be at the end, not only coloured"
@@ -455,7 +460,7 @@
         "copy": [
           "Say characters, not bytes or symbols",
           "\"15 characters too many\", not \"195/180\"",
-          "A refusal names the amount and the way out: \"Take out 15 characters to save.\""
+          "The count names the amount, the refusal says what happened and the way out: \"Not saved. Shorten the text first.\""
         ]
       },
       "equivalents": [
@@ -530,7 +535,7 @@
           "After a cancel that threw text away, \"Bring back\" stands there for 10 seconds"
         ],
         "behaviour": [
-          "Opening and closing never push the rows below; an error floats under the box",
+          "Opening, closing and \"Saved\" never push the rows below: an error floats under the box, and the row label moves up to make room for \"Saved\"",
           "Leaving without a change closes the box and sends nothing",
           "Leaving with an answer that is not allowed keeps the box open, and does not pull the focus back",
           "Going to another window leaves the box open",
@@ -559,7 +564,7 @@
         "a11y": [
           "A value is a button named \"Edit, Contact, Priya Raghunathan\"",
           "The box is labelled by the row label; the error is tied with aria-describedby",
-          "Saved, not saved and not changed are announced",
+          "Saved, not saved, not changed and changed back are announced",
           "Undo is named after its row: \"Undo the change to email\""
         ],
         "copy": [
@@ -630,7 +635,7 @@
         "anatomy": [
           "Label",
           "A box about as wide as the answer: 220 px for a phone number",
-          "Beside the box: a tick, what it was read as where that is news (\"Australian mobile\"), and \"You typed +61 (0)491-570.006\" with Undo",
+          "Beside the box: a tick, what it was read as where that is news (\"Australian mobile\"), and \"You typed +61 (0)491-570.006\" with Undo, on one line; a long original is cut with dots there",
           "Hint below: any form is fine, and the one rule that matters (\"Outside Australia, start with +.\")"
         ],
         "flow": [
@@ -647,7 +652,7 @@
           "A missing first 0 is put back, and the field says so",
           "Known countries are written +64 21 234 5678 and read as \"Number in New Zealand\". An unknown country code is not an error: the text is kept as typed",
           "Invoice number: 2046, inv2046 and \"Invoice no. 2046\" all become INV-2046",
-          "Website: https://, www. and the last slash are dropped, capitals become small",
+          "Website: https://, www. and the last slash are dropped. Capitals become small in the name of the site only, because after the first slash they can matter",
           "Numbers with check digits (tax, bank) are tested with them",
           "Store both: the clean form for machines, the original for support"
         ],
@@ -726,7 +731,8 @@
         "costs": [
           "Needs a fast, rate-limited endpoint, and still a second check on save",
           "Anyone can use it to find out which names exist",
-          "Five states to design, two of which are about a bad connection"
+          "Five states to design, two of which are about a bad connection",
+          "Swapping the answer on every key can cut browser undo into single letters, so only draw it when it changes"
         ]
       },
       "seenIn": [
@@ -743,7 +749,7 @@
           "Type. 400 ms after the last key the field asks the server and shows a small spinner with \"Checking\"",
           "The answer replaces it: \"priya.raghunathan is free\" with a tick, or \"priya is taken\" with two free names",
           "Pressing a free name fills it in at once; the caret stays in the box",
-          "Save checks once more. If the name went in the meantime: \"Somebody just took priya.r\", with new names"
+          "Save checks once more, and \"is free\" becomes \"is yours\". If the name went in the meantime: \"Somebody just took priya.r\", with new names"
         ],
         "behaviour": [
           "Starts at 3 characters. Fewer is only mentioned on leaving the box; more than 30 is said at once",
@@ -819,11 +825,11 @@
       "name": "Floating label",
       "usefulness": 57,
       "idea": "The label sits in the empty box and moves to its top edge when you type.",
-      "bestFor": "Short forms with well-known fields where height is scarce, or a design system that already works this way.",
+      "bestFor": "Short forms with well-known fields, such as sign-in, or a design system that already works this way.",
       "avoidWhen": "Labels are long, forms are long, or many people use the form once. The label above the box is easier to read.",
       "tradeoffs": {
         "gains": [
-          "Saves the line above the box: 56 px for label and box together",
+          "Saves the line above the box: 56 px instead of 62, and instead of 70 on a phone",
           "The label stays visible after typing, unlike a plain placeholder",
           "Works without script"
         ],
@@ -856,7 +862,7 @@
           "Reduced motion: it jumps",
           "A label that is too long is cut off with dots, so keep labels to about 25 characters",
           "A press on the label focuses the box",
-          "In a box of several lines the label sits on the first line and stays at the top",
+          "In a box of several lines the label keeps a strip of its own at the top, and long text scrolls away below it, never under it",
           "Do not mix with fields that have the label above: a form has one kind"
         ],
         "states": [
@@ -869,7 +875,7 @@
         "keyboard": [
           "The same as a plain text field"
         ],
-        "phone": "The same at full width. This is where it earns its place: about 20 px less for each field.",
+        "phone": "The same at full width. It saves 14 px for each field here, because a plain box is 44 px high on a phone.",
         "a11y": [
           "A real label element, not a placeholder: a lone space as placeholder lets the style know that the box is empty",
           "Label at least 12 px and 4.5:1 in both places",
@@ -920,6 +926,7 @@
           "The text stays free: every word can still be changed"
         ],
         "costs": [
+          "The most presses for one message: 5 for a refund note, plus a few typed words",
           "Somebody has to write and look after the templates",
           "Notes start to sound alike",
           "Tab does something else inside this box until the blanks are done"
@@ -931,7 +938,7 @@
       "spec": {
         "anatomy": [
           "Label on the left, a \"Templates\" menu button on the right",
-          "The menu: name of each template and a few words on what is in it",
+          "The menu: name of each template, and under it the blanks you will have to fill",
           "A growing text box. Blanks stand in the sentence as [new date], tinted and underlined",
           "Line under the box: the number of blanks left with \"Next blank\", or ready answers for the blank you are in",
           "Send button"
@@ -941,14 +948,14 @@
           "Type: it replaces the blank. Or press one of the ready answers (\"bad weather\"), which also moves on",
           "Tab goes to the next blank, Shift+Tab to the one before",
           "After the last blank Tab leaves the box as usual",
-          "Send with a blank left is refused: \"1 blank left to fill: what we offer.\" and that blank is selected"
+          "Send with a blank left is refused: \"Not sent. Fill in: what we offer.\" and that blank is selected"
         ],
         "behaviour": [
           "Into an empty box, or over a template nobody has touched, the new one replaces the text. Otherwise only its middle part goes in, without greeting and signature, as a paragraph after the line the caret is in. Nothing is lost",
           "A click inside a blank selects all of it",
           "Only blanks from templates count. Brackets that somebody types are left alone",
           "A blank that does not apply is deleted like any other text",
-          "Undo takes back the template and each answer, step by step",
+          "Undo takes back the template and each answer, step by step. On a phone nothing on the screen offers this",
           "Write in only what is certain: the customer, the order, who is writing",
           "\"Next blank\" starts again at the top after the last one"
         ],

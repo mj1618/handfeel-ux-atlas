@@ -9,16 +9,16 @@ Rebuild it with the product's own components.
 - Best for: Anything that waits: orders on hold, tickets, approvals
 - Avoid when: The reason is private, always the same, or nobody will keep it up to date
 - Gains: Answers why before anybody asks; Forgotten items show themselves by their date; The next step is one press away
-- Costs: Takes two lines, so fewer rows fit; Somebody has to give the reason: ask for it when the status is set
+- Costs: Takes two lines, so fewer rows fit; Somebody has to give the reason: ask for it when the status is set; The day to come back is in the panel, not in the list
 - Seen in: Zendesk splits waiting into Pending (for the customer) and On-hold (for somebody else)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/state-with-reason.html (add `?state=open`, `?state=long-text`, `?state=no-reason`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/state-with-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/state-with-reason-phone.jpg)
 
 ## Anatomy
 
-1. Badge with icon first: On hold in amber, Late in red
+1. Badge with icon first: On hold in amber, Late 10 days in red
 2. Under it the reason in normal text: what it waits for, a comma, since when
-3. If a promise was broken: that date in red after the reason, Promised by 18 December
+3. If a promised date has gone by, the badge is red and counts the days. The date itself is in the panel
 4. A small arrow at the right. Badge, reason and arrow are one button
 5. Panel on press: the reason as the title, one more sentence, up to three facts (Since, Expected, Looking after it), then one or two buttons for the next step
 
@@ -31,7 +31,8 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Since is a time for today, a weekday for the last six days, then a date
+- Since is a weekday for the last six days, then a date. A change made just now has its time instead: Released at 2:40 pm
+- A broken promise wins over On hold: an order that waits for the supplier and is ten days over reads Late 10 days
 - Every change of reason starts Since again
 - A reason over about 84 characters is cut at a word. The date after it never is. The full text is the title of the panel
 - A missing reason is shown as No reason given, in red. Its panel asks why and offers the three usual answers
@@ -44,7 +45,7 @@ Rebuild it with the product's own components.
 - Normal: badge and reason
 - Open: panel with facts and next step
 - No reason: No reason given, since 14 December, and the panel asks
-- Promise broken: Promised by 18 December in red
+- Promise broken: Late 10 days in red, the reason stays under it
 - Long reason: cut with three dots, the date stays
 - Error in the panel: the message sits under the field and focus goes back to it
 
@@ -85,9 +86,8 @@ Name on the first line, badge on the second, reason on the third at full width. 
 
 ## Tested by agents, not by people
 
-- Feel: The question in your head is answered before you press anything.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 6 of 7
-- Easy: Why and since when with no press; A missing reason is as visible as a late one
-- Hard: Taller rows, so fewer fit on a phone; On a wide screen the panel covers the rows below it
-- Still open: Focus starts on the next step, so pressing Enter twice does it. Undo is offered
+- Feel: Answers the question before it is asked. The panel then offers exactly the next step.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6 of 7
+- Easy: Why and since when were read in the list, without a press; An order on hold without a reason stands out in red, and its panel asks for one
+- Hard: The day to come back is only in the panel, and only for orders with an expected date; Two or three lines per order, so a long list gets long
 - Verdict: ship

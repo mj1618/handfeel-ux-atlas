@@ -138,9 +138,10 @@
   function known(m) { s.waiting = m; sums(); id('known-mail').textContent = m; id('known-send').hidden = mode !== 'send'; id('known-t').textContent = m.toLowerCase() === KNOWN ? 'You already have an account' : 'Check your email'; id('keep-f').hidden = true; id('keep-known').hidden = false; id('known-t').focus(); }
   id('known-other').addEventListener('click', () => { offer(mode === 'signin' ? 'keep' : mode); id('mail').select(); });
 
-  /* A quick second press lands on the backdrop: it must not close what the first one opened */
-  document.addEventListener('ui:open', (e) => { const d = e.target; if (!d.matches('dialog')) return; d.toggleAttribute('data-ui-strict', true); setTimeout(() => d.removeAttribute('data-ui-strict'), 500); });
-  document.addEventListener('mousedown', (e) => { if (e.target.matches('dialog[data-ui-strict]')) e.preventDefault(); });
+  /* A quick second press lands on what the first one opened, or behind it. It must not close it again */
+  let opened = 0;
+  document.addEventListener('ui:open', (e) => { if (e.target.matches('dialog')) opened = performance.now(); });
+  for (const t of ['pointerdown', 'mousedown', 'click']) window.addEventListener(t, (e) => { if (performance.now() - opened < 400 && (e.detail || t === 'pointerdown') && e.target.closest?.('dialog')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 
   document.addEventListener('DOMContentLoaded', () => {
     if (asked === 'save-prompt' || asked === 'exists' || asked === 'kept') { s.touched = true; s.inv.cust = 'Miller Construction'; s.inv.lines.push({ what: 'Changes after launch, per hour', n: 3.5, p: 95 }); if (asked === 'kept') s.mail = 'emma.walsh@brightside.example'; }

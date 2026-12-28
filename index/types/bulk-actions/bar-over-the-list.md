@@ -4,12 +4,12 @@
 Tick rows, and the table head turns into a bar with the count and the actions.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Almost every table where people act on rows: orders, contacts, tickets, files.
 - Avoid when: Selecting is rare (use the menu on the row), or the selected rows are usually in different states: then use the bulk action with exceptions.
 - Gains: Nothing to learn: tick, press; No room taken until something is ticked; Rows never move, so ticking fast is safe; Small changes happen at once and can be undone
-- Costs: One change per press; Room for three or four actions, the rest go into More; Ticking 40 single rows is work: it leans on good filters; Records that could not be changed are only named afterwards
+- Costs: One change per press; Room for three or four actions, the rest go into More; Ticking 40 single rows is work: it leans on good filters; Records that could not be changed are only counted, or named afterwards
 - Seen in: Shopify, HubSpot, Ramp, Zendesk
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html (add `?state=page`, `?state=all-matching`, `?state=filter-changed`, `?state=running`, `?state=partly-failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list-phone.jpg)
@@ -37,13 +37,13 @@ Rebuild it with the product's own components. Not tested yet.
 - The head checkbox means this page only. It is ticked when all are, a dash when some are. Pressing a dash ticks the rest
 - Reach link, one at a time, in this order: "3 not in this list, show all 8" after a filter hides some; "Select all 230" when the page is full; "3 on other pages, show all 8"
 - With a filter on, it reads "Select all 41 that match". It means those 41 as they are now, not whatever matches later
-- Selection survives paging, sorting, searching and filtering. Show all 8 opens a list of only the selected ones
+- Selection survives paging, searching and filtering. Show all 8 opens a list of only the selected ones
 - Rows stay selected after an action, so a second action can follow. Clear, or Escape, ends it, with Bring back in a toast
 - Actions that send something out always ask first, and say to how many people. Actions that can be undone do not ask up to 50 records
 - Records that are already as wanted are skipped and counted, not reported as errors
 - While a job runs the checkboxes are locked. Stop keeps what is done, says both numbers, and offers Carry on and Undo
 - Each record is checked again when its turn comes. One changed by somebody else in the meantime is left alone and named at the end
-- An action the person has no right to at all is not in the bar
+- Undo for a small change stays in a toast for 12 seconds. Six was too short to read the result and decide. After a long run it stays in the bar until Done
 
 ## States
 
@@ -75,7 +75,7 @@ The bar moves to the bottom edge in two lines: count and Clear, then two actions
 - The new count is announced after a short pause: "8 orders selected"
 - Each checkbox names its row: "Select order 4182, Harbour Cafe"
 - Rows carry aria-selected; the head checkbox is mixed when some are ticked
-- After Clear the focus goes to the head checkbox; when a run ends, to the first button of the result
+- After Clear the focus goes to the head checkbox, after Select all 230 to the first action, and when a run ends to the first button of the result
 
 ## Wording
 
@@ -97,3 +97,12 @@ The bar moves to the bottom edge in two lines: count and Clear, then two actions
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md): Before it runs, it shows which records will go, which will not, and why.
 - [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md): One form for many records. Only the fields you touch are changed.
 - [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn. The count and the actions sit where the eye already is, and no row ever moves.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6 of 7
+- Easy: One press marked five orders and said that three were packed already; "50 selected" stood next to "Select all 230", so page and pile were never mixed up; After a search the bar said "4 not in this list, show all 5"; 101 orders ran with a count and Stop, and Undo stayed until Done
+- Hard: Which orders could not be changed is only known after the run; The email question says that 1 order has no address, but not which one; Undo for a small change goes away after 12 seconds
+- Still open: The email question does not name the orders without an address
+- Verdict: ship

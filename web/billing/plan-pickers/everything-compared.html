@@ -152,7 +152,7 @@ function draw() {
   // On a phone the two chosen plans stand in the order they were picked, left and right.
   const ord = (id) => (narrow.matches ? ` style="order:${pair.indexOf(id) + 1}"` : '');
   $('#cmp thead').innerHTML = `<tr><td></td>${PLANS.map((p) => { const slot = pair.indexOf(p.id); return `<th scope="col" class="${cls(p.id)}"${ord(p.id)}>
-    <span class="pickers">${slot < 0 ? '' : `<span class="ui-select"><select id="slot-${slot}" aria-label="${slot ? 'Right' : 'Left'} plan">${PLANS.map((o) => `<option value="${o.id}"${o === p ? ' selected' : ''}>${o.name}</option>`).join('')}</select></span>`}</span>
+    <span class="pickers">${slot < 0 ? '' : `<span class="ui-select"><select id="slot-${slot}" aria-label="${slot ? 'Right' : 'Left'} plan">${PLANS.map((o) => `<option value="${o.id}"${o === p ? ' selected' : ''}>${o.name}${o.id === fit && !mine ? ', fits you' : ''}</option>`).join('')}</select></span>`}</span>
     <b>${p.name}${p.id === fit && !mine ? ' <span class="ui-badge ui-badge--accent">Fits you</span>' : ''}</b><span class="cost">${money(p.month * times())} <span>${per(period)}</span></span>
     <button class="ui-btn ui-btn--block${p.id === fit ? ' ui-btn--primary' : ''}" id="go-${p.id}" data-plan="${p.id}"${mine === p.id ? ' disabled' : ''}>${mine === p.id ? 'Current plan' : narrow.matches ? 'Choose' : `Choose ${p.name}`}</button></th>`; }).join('')}</tr>`;
   $$('#cmp tbody').forEach((t) => t.remove());
@@ -192,7 +192,7 @@ $('#cmp').addEventListener('click', (e) => {
       done() { mine = p.id; draw(); ui.toast(`You are on ${p.name}. The receipt is in your email.`, { kind: 'good' }); } }, b);
   }
 });
-$('#big').addEventListener('click', (e) => { const b = e.currentTarget; b.parentElement.innerHTML = `${ui.icon('check')}<span>Sent. You get a price by email within one working day.</span>`; ui.say('Sent. You get a price by email within one working day.'); });
+$('#big').addEventListener('click', (e) => { const p = e.currentTarget.parentElement; p.tabIndex = -1; p.style.outline = 0; p.focus(); p.innerHTML = `${ui.icon('check')}<span>Sent. You get a price by email within one working day.</span>`; ui.say('Sent. You get a price by email within one working day.'); });
 document.addEventListener('ui:state', () => { diff = ui.state === 'differences'; $('#diff').checked = diff; folded = new Set(ui.state === 'folded' ? GROUPS.slice(1).map((g) => g[0]) : []); draw(); });
 </script>
 </body>

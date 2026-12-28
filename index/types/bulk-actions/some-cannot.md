@@ -4,11 +4,11 @@
 Before it runs, it shows which records will go, which will not, and why.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Actions with rules that depend on the state of each record: ship, invoice, pay, refund, archive.
 - Avoid when: Every record can take every action, or a left-out record does not matter enough to name it.
-- Gains: No surprise afterwards: the exceptions are named before; No need to untick the wrong ones by hand; Small gaps, such as a missing postcode, are filled on the spot; What is left over stays selected as a to-do list
+- Gains: No surprise afterwards: the exceptions are named before; No need to untick the wrong ones by hand, and one more can be left out in the same place; Small gaps, such as a missing postcode, are filled on the spot; What is left over stays selected as a to-do list
 - Costs: One more step whenever the selection is mixed; Every action needs a list of rules with wording; Must be recalculated on every tick
 - Seen in: Workday, Zendesk
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/some-cannot.html (add `?state=before`, `?state=none-can`, `?state=done`)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Action bar with a count on each action it does not fully fit: "Ship 6 of 10", "Pack 1 of 10", "Export"
 2. Dialog, about 880 px, titled "Ship 6 of 10 orders"
-3. Left list: "Will be shipped: 6" with the total, then name, number, items and amount of each
+3. Left list: "Will be shipped: 6" with the total, then a ticked checkbox, name, number, items and amount for each
 4. Right list: "Left out: 4", grouped under a reason: No postcode, Not packed yet, Brisbane warehouse ships it, Shipped already
 5. Under a reason, where it can be put right here: a postcode field with Add postcode, or Ask them
 6. Foot: "The 4 left out stay selected", Not now, and "Ship 6 orders"
@@ -27,9 +27,9 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Tick ten rows. The bar already says Ship 6 of 10
 2. Press it. The two lists open side by side
-3. Fill in the missing postcode. The order moves to the left list with a short highlight; title, total and button now say 7
-4. Press Ship 7 orders. The dialog closes, the seven rows show Shipped, a toast offers Undo
-5. The three left over are still ticked, ready for the next thing
+3. Untick one that should wait. It stays in its place, greyed, and the counts and the total follow. Fill in the missing postcode. The order moves to the left list with a short highlight, and the button counts it
+4. Press Ship 6 orders. The dialog closes, those rows show Shipped, and a toast offers Undo for 12 seconds
+5. The ones left out are still ticked in the table, ready for the next thing
 
 ## Behaviour
 
@@ -38,8 +38,8 @@ Rebuild it with the product's own components. Not tested yet.
 - One reason per record: the first that applies, the most final one first (done already, not your right, too early, something missing)
 - Reasons that can be mended here come first in the right list
 - More than 7 under one heading: the first 5 and "Show 4 more"
-- The result can be undone. If something goes out to customers, the line above the button says so
-- The server checks the same rules again. A record that changed in between goes to the left-out list and the result says so
+- Unticking in the dialog is the same as unticking the row in the table. Closing keeps it. With nothing ticked the main button is off
+- Not in the demo: check the same rules again on the server. A record that changed in between is left out and the result says so
 - Never grey out an action without saying why
 
 ## States
@@ -56,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: through what can be mended, then the foot
 - Enter in the postcode field: add it; the focus goes to the main button
-- Escape: close and change nothing, the selection stays; once more: clear the selection
+- Space on a checkbox: leave that one out, or take it back. Escape: close without shipping; once more: clear the selection
 
 ## On a phone
 
@@ -88,3 +88,12 @@ The dialog is a sheet. The left-out list comes first, because it is the news; th
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md): Tick rows, and the table head turns into a bar with the count and the actions.
 - [Batch run (choose the job first)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/pick-the-action-first.md): Choose a job and get only the records that are ready for it, already ticked.
 - [Disabled button with reason](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/says-why-not-ready.md) in Buttons: Greyed out, with the reason and what to do about it right below.
+
+## Tested by agents, not by people
+
+- Feel: The awkward questions are answered before the press, and what is left over is still ticked afterwards.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.5 of 7
+- Easy: "Ship 6 of 10" was in the bar before anything was opened; Four orders, four reasons, each with its name; A missing postcode was typed right there and the order joined the others
+- Hard: An extra dialog each time the selection is mixed; On a phone the title scrolls away with the list. The button still says how many; "Ask them" sends at once and cannot be taken back
+- Still open: On a phone the sheet's title scrolls out of sight with the content
+- Verdict: ship

@@ -26,7 +26,7 @@
   .small { display: grid; gap: 24px; }
   .wait { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 308px; } .wait p { margin: 0; color: var(--text-muted); }
   .s16 { width: 16px; height: 16px; } .s32 { width: 32px; height: 32px; border-width: 3px; } .ui-spinner { flex: none; }
-  .line { display: flex; align-items: center; gap: 8px; min-height: 24px; } .line .ui-icon { color: var(--good); } .small .is-bad { color: var(--bad); }
+  #pay:focus { outline: 0; } .line { display: flex; align-items: center; gap: 8px; min-height: 32px; } .line .ui-icon { color: var(--good); } .small .is-bad { color: var(--bad); }
   .note { color: var(--text-muted); font-size: var(--fs-13); } #count { margin: 6px 0 0; } .field .ui-help { min-height: 18px; margin: 0; } .field .slot { display: grid; place-items: center; width: 16px; flex: none; }
   .sizes { display: flex; align-items: end; gap: 24px; } .sizes > span { display: grid; justify-items: center; align-content: end; gap: 6px; color: var(--text-muted); font-size: var(--fs-12); }
   @media (max-width: 640px) {
@@ -36,7 +36,7 @@
     .orders.ui-table--reflow tbody tr, .orders.ui-table--reflow tbody tr:not(:has([data-m="check"])) { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 8px; padding: 11px 16px 11px 8px; height: 65px; } .orders.ui-table--reflow tbody tr:last-child { border-bottom: 0; }
     .orders.ui-table--reflow tbody :is(td, th) { height: auto; padding: 0; max-width: none; } .orders [data-m="title"] { font-weight: var(--fw-medium); }
     .demo { flex-direction: column; } .demo .ui-segment { width: 100%; } .demo .ui-segment > button { flex: 1; height: 44px; }
-    .kinds { grid-template-columns: minmax(0, 1fr); gap: 24px; } .wait { min-height: 390px; } .small { padding: 0 4px; }
+    .kinds { grid-template-columns: minmax(0, 1fr); gap: 24px; } .wait { min-height: 390px; } .small { padding: 0 4px; } .line { min-height: 44px; }
   }
 </style>
 </head>
@@ -53,10 +53,10 @@
 </section>
 </div>
 <div class="small">
-  <div><p class="cap">In a button</p><div class="line"><button type="button" class="ui-btn ui-btn--primary" id="save"><span>Save changes</span></button><span class="note" id="saved"></span></div></div>
-  <div><p class="cap">In a field</p><div class="ui-field field"><label class="ui-label" for="find">Customer</label><div class="ui-control"><input class="ui-input" id="find" type="text" autocomplete="off" value="harbour" aria-describedby="found"><span class="slot" id="slot"></span></div><p class="ui-help" id="found"></p></div></div>
-  <div><p class="cap">Beside text</p><div class="line" id="pay"></div></div>
-  <div><p class="cap">At the end of a list</p><button type="button" class="ui-btn" id="more"><span>Show more</span></button><p class="note" id="count" tabindex="-1"></p></div>
+  <div><p class="cap">In a button</p><div class="line"><button type="button" class="ui-btn ui-btn--primary" id="save" aria-label="Save changes"><span>Save changes</span></button><span class="note" id="saved" role="status"></span></div></div>
+  <div><p class="cap">In a field</p><div class="ui-field field"><label class="ui-label" for="find">Customer</label><div class="ui-control"><input class="ui-input" id="find" type="text" autocomplete="off" value="harbour" aria-describedby="found"><span class="slot" id="slot"></span></div><p class="ui-help" id="found" role="status"></p></div></div>
+  <div><p class="cap">Beside text</p><div class="line" id="pay" role="status" tabindex="-1"></div></div>
+  <div><p class="cap">At the end of a list</p><button type="button" class="ui-btn" id="more" aria-label="Show more customers"><span>Show more</span></button><p class="note" id="count" tabindex="-1"></p></div>
   <div><p class="cap">Sizes</p><div class="sizes"><span><i class="ui-spinner s16"></i>16 px</span><span><i class="ui-spinner"></i>20 px</span><span><i class="ui-spinner s32"></i>32 px</span></div></div>
 </div>
 </div>
@@ -110,24 +110,27 @@ const get = loader({ box,
 const load = (q, o) => { asked = q; get.ask(q, o); };
 $('.ui-segment', card).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.value !== asked.show) load({ ...asked, show: b.value }); });
 $('[data-refresh]').addEventListener('click', () => { if (box.getAttribute('aria-busy') !== 'true') load({ ...asked, fresh: true }); });
-/* In this demo a second try works. The button goes away, so focus moves to the heading. */
-box.addEventListener('click', (e) => { if (e.target.closest('[data-retry]')) { if (failing()) setSpeed('2000'); title.focus({ preventScroll: true }); load(asked);  } });
+/* In this demo a second try works. The button goes away, so focus moves to the heading. A press needs an answer at once, so here the 300 ms are skipped. */
+box.addEventListener('click', (e) => { if (e.target.closest('[data-retry]')) { if (failing()) setSpeed('2000'); title.focus({ preventScroll: true }); load(asked, { ran: QUIET }); } });
 
 /* ---- The small forms. Each has its own question, and pressing or typing asks again. ---- */
+const second = () => { if (failing()) setSpeed('2000'); }; // as in the panel, a second try works
 const say = (el, text, bad) => { el.textContent = text; el.classList.toggle('is-bad', !!bad); };
 const busy = (b, on) => (on ? b.setAttribute('aria-busy', 'true') : b.removeAttribute('aria-busy'));
 const save = loader({ wait() { busy($('#save'), true); }, done() { busy($('#save'), false); say($('#saved'), 'Saved'); }, failed() { busy($('#save'), false); say($('#saved'), 'Not saved. Try again.', true); } });
-$('#save').addEventListener('click', (e) => { if (e.currentTarget.dataset.on) return; ask(save, e.currentTarget); say($('#saved'), ''); });
+$('#save').addEventListener('click', (e) => { if (e.currentTarget.dataset.on) return; if ($('#saved').matches('.is-bad')) second(); ask(save, e.currentTarget); say($('#saved'), ''); });
 const PEOPLE = [...ORDERS, ...NEWER.slice(0, 1)].map((o) => o[1]);
 const find = loader({ wait() { $('#slot').innerHTML = '<span class="ui-spinner s16" role="img" aria-label="Searching"></span>'; },
   done() { $('#slot').innerHTML = ''; const v = $('#find').value.trim(), n = PEOPLE.filter((p) => ui.matches(p, v)).length; say($('#found'), !v ? '' : n ? `${n} customer${n > 1 ? 's' : ''} found` : 'No customer with that name'); },
   failed() { $('#slot').innerHTML = ''; say($('#found'), 'Search did not work. Type again.', true); } });
-let typing; $('#find').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { say($('#found'), ''); find.ask(); }, 250); });
+let typing; $('#find').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { if ($('#found').matches('.is-bad')) second(); say($('#found'), ''); find.ask(); }, 250); });
+const unpaid = '<span class="is-bad">Payment not checked</span><button type="button" class="ui-btn ui-btn--sm" aria-label="Try again to check the payment">Try again</button>';
 const pay = loader({ wait() { $('#pay').innerHTML = '<span class="ui-spinner s16" aria-hidden="true"></span><span>Checking payment</span>'; },
-  done() { $('#pay').innerHTML = `${ui.icon('check')}<span>Payment received</span>`; }, failed() { $('#pay').innerHTML = '<span class="is-bad">Payment could not be checked</span>'; } });
-let n = 12; const count = () => { $('#count').textContent = `${n} of 48 customers`; $('#more').hidden = n >= 48; };
-const more = loader({ wait() { busy($('#more'), true); }, done() { busy($('#more'), false); n = Math.min(48, n + 12); const had = document.activeElement === $('#more'); count(); if (had && $('#more').hidden) $('#count').focus({ preventScroll: true }); hf.announce(`${n} of 48 customers`); }, failed() { busy($('#more'), false); $('#count').textContent = 'No more loaded. Try again.'; } });
-$('#more').addEventListener('click', (e) => { if (!e.currentTarget.dataset.on) ask(more, e.currentTarget); });
+  done() { $('#pay').innerHTML = `${ui.icon('check')}<span>Payment received</span>`; }, failed() { $('#pay').innerHTML = unpaid; } });
+$('#pay').addEventListener('click', (e) => { if (!e.target.closest('button')) return; second(); $('#pay').focus({ preventScroll: true }); pay.ask(null, { ran: QUIET }); });
+let n = 12; const count = () => { say($('#count'), `${n} of 48 customers`); $('#more').hidden = n >= 48; };
+const more = loader({ wait() { busy($('#more'), true); }, done() { busy($('#more'), false); n = Math.min(48, n + 12); const had = document.activeElement === $('#more'); count(); if (had && $('#more').hidden) $('#count').focus({ preventScroll: true }); hf.announce(`${n} of 48 customers`); }, failed() { busy($('#more'), false); say($('#count'), 'More customers did not load. Try again.', true); hf.announce('More customers did not load'); } });
+$('#more').addEventListener('click', (e) => { if (e.currentTarget.dataset.on) return; if ($('#count').matches('.is-bad')) { second(); count(); } ask(more, e.currentTarget); });
 /* A second press while the first is on its way does nothing. */
 function ask(what, b, o) { b.dataset.on = 1; what.ask(null, o); clearTimeout(b.free); b.free = setTimeout(() => delete b.dataset.on, Math.max(takes(), QUIET)); }
 function all(o) { say($('#saved'), ''); say($('#found'), ''); $('#pay').innerHTML = '<span>Payment</span>'; n = 12; count(); ask(save, $('#save'), o); find.ask(null, o); pay.ask(null, o); ask(more, $('#more'), o); }
@@ -135,7 +138,7 @@ function all(o) { say($('#saved'), ''); say($('#found'), ''); $('#pay').innerHTM
 function replay(o) { press('All'); shown = null; box.innerHTML = ''; load({ show: 'All', fresh: false }, o); all(o); }
 count();
 if (ui.state === 'loaded') { setSpeed('200'); box.innerHTML = orders(shown = asked); $('#pay').innerHTML = `${ui.icon('check')}<span>Payment received</span>`; say($('#found'), '1 customer found'); say($('#saved'), 'Saved'); }
-else if (ui.state === 'failed') { setSpeed('fail'); box.innerHTML = miss('Orders'); $('#pay').innerHTML = '<span class="is-bad">Payment could not be checked</span>'; say($('#found'), 'Search did not work. Type again.', true); say($('#saved'), 'Not saved. Try again.', true); }
+else if (ui.state === 'failed') { setSpeed('fail'); box.innerHTML = miss('Orders'); $('#pay').innerHTML = unpaid; say($('#count'), 'More customers did not load. Try again.', true); say($('#found'), 'Search did not work. Type again.', true); say($('#saved'), 'Not saved. Try again.', true); }
 else replay({ ran: QUIET });
 </script>
 </body>

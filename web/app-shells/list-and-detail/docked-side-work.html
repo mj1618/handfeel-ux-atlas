@@ -82,7 +82,7 @@
   @container en (max-width: 680px) {
     .en__head { padding-left: 16px; padding-right: 12px; } .en__facts { margin-inline: 16px; grid-template-columns: 1fr 1fr; }
     .en__facts > div:nth-child(odd) { padding-left: 0; border-left: 0; } .en__facts > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
-    .en__thread, .en__stop { padding-inline: 16px; } .sent > p { flex-basis: 100%; min-height: 24px; } .sent > .ui-icon { position: absolute; } .sent > p { padding-left: 28px; } .sent > p + .ui-btn { margin-left: auto; } .reply, .sent { margin-inline: 12px; margin-bottom: 12px; } .en__note { padding-left: 16px; }
+    .en__thread, .en__stop { padding-inline: 16px; } .sent > p { flex-basis: 100%; min-height: 24px; } .sent > .ui-icon { position: absolute; } .sent > p { padding-left: 28px; } .sent > p + .ui-btn { margin-left: auto; } .sent:not(:has(.ui-btn + .ui-btn)) { > p { flex-basis: 0; padding-left: 0; } > .ui-icon { position: static; } } .reply, .sent { margin-inline: 12px; margin-bottom: 12px; } .en__note { padding-left: 16px; }
   }
   @media (max-width: 640px) { .reply textarea { font-size: 16px; } }
 
@@ -320,7 +320,7 @@ function Enquiry(host, o = {}) {
     if (e.gone?.known) { host.innerHTML = `<section class="en" aria-label="Enquiry from ${esc(e.guest)}"><header class="en__head">${o.lead?.(e) ?? ''}<div class="en__title"><${H} tabindex="-1">${esc(e.guest)}</${H}><p>${e.id}</p></div></header><div class="en__stop"><h2>This enquiry was merged into ${e.gone.into}</h2><p>${e.gone.by} did it at ${e.gone.at}, while your list was open. ${esc(e.first)} had asked twice, on the website and by phone. Nothing is lost.</p><div class="ui-row"><button class="ui-btn ui-btn--primary" data-do="into">Open ${e.gone.into}</button><button class="ui-btn" data-do="drop">Take it off my list</button></div></div></section>`; return; }
     const ok = seen.has(e.id), broke = e.broke;
     host.innerHTML = `<section class="en" aria-label="Enquiry from ${esc(e.guest)}">${head()}${note}<div class="en__scroll" tabindex="-1">${factsHTML(e)}${broke ? `<div class="en__stop"><h2>The messages did not load</h2><p>The dates and the quote above are right. The connection dropped before the messages arrived.</p><div class="ui-row"><button class="ui-btn" data-do="retry">${ico('refresh')}Try again</button></div></div>` : ok ? `<div class="en__thread">${threadHTML(e)}</div>` : waitHTML}</div>${broke || o.reply === false ? '' : foot()}</section>`;
-    $('.en__scroll', host).scrollTop = scrolls.get(e.id) ?? 0;
+    $('.en__scroll', host).scrollTop = scrolls.get(e.id) ?? 0; const t = $('textarea', host); t?.setSelectionRange(t.value.length, t.value.length); // go on after the last word
   }
   function load() {
     clearTimeout(timer); if (!e || seen.has(e.id) || e.gone?.known || e.broke) return;
@@ -436,16 +436,16 @@ function build(w) {
   const el = document.createElement('section'); el.className = 'win'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', title(w)); w.el = el; const reply = w.kind === 'reply', e = get(w.id);
   el.innerHTML = `<div class="win__top"><button class="win__name" aria-expanded="true">${ico(reply ? 'mail' : 'phone', 'sm')}<span class="ui-truncate" data-title>${esc(title(w))}</span>${reply ? '' : '<span class="ui-num" data-clock></span>'}</button>
       <button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-win="min" aria-label="Minimise">${ico('minus', 'sm')}</button>${reply ? `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-win="away" aria-label="Close and keep the draft">${ico('x', 'sm')}</button>` : ''}</div>
-    ${reply ? `<div class="win__line"><span class="ui-truncate"><span class="ui-muted">To</span> ${esc(e.guest)}</span><a class="ui-link ui-small" href="#${e.id}" data-one="${e.id}">${e.id}</a></div>` : `<div class="win__line"><label class="ui-muted" for="w${w.n}">About</label><span class="ui-select"><select id="w${w.n}"><option value="">Nobody chosen yet</option>${E.filter((x) => !x.gone && x.stage !== 'closed').map((x) => `<option value="${x.id}"${x.id === w.id ? ' selected' : ''}>${esc(x.guest)}, ${x.cottage.name}</option>`).join('')}</select></span></div>`}
+    ${reply ? `<div class="win__line"><span class="ui-truncate"><span class="ui-muted">To</span> ${esc(e.guest)}</span><a class="ui-link ui-small" href="#${e.id}" data-one="${e.id}">${e.id}</a></div>` : `<div class="win__line"><label class="ui-muted" for="w${w.n}">About</label><span class="ui-select"><select id="w${w.n}"><option value="">Nobody chosen yet</option>${E.filter((x) => x.id === w.id || (!x.gone && x.stage !== 'closed')).map((x) => `<option value="${x.id}"${x.id === w.id ? ' selected' : ''}>${esc(x.guest)}, ${x.cottage.name}</option>`).join('')}</select></span></div>`}
     ${w.warn ? `<div class="win__alert"><span>${w.warn}</span><button class="ui-btn ui-btn--sm" data-one="${w.id}">Read it</button></div>` : ''}
     <textarea aria-label="${esc(title(w))}" placeholder="${reply ? `Write to ${esc(e.first)}` : 'What was said'}">${esc(w.text)}</textarea>
     <div class="win__foot"><button class="ui-btn ui-btn--primary ui-btn--sm" data-win="done">${reply ? 'Send' : 'Save note'}</button>${reply ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="m-ready">Insert${ico('chevron-down', 'sm')}</button>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-win="end"${w.ended ? ' disabled' : ''}>${w.ended ? 'Call ended' : 'End call'}</button>`}<span data-say></span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-win="bin" aria-label="Throw away">${ico('trash', 'sm')}</button></div>`;
-  dock.prepend(el);
+  dock.prepend(el); const t = $('textarea', el); t.setSelectionRange(t.value.length, t.value.length);
 }
 /** A new window goes to the right edge and the others move over. Started from a message on a screen without room for two, it minimises them, so the message stays readable. More open than fit: the one used longest ago is minimised, never closed. */
 function start(kind, id = '', o = {}) {
   let w = kind === 'reply' ? wins.find((x) => x.kind === 'reply' && x.id === id && !x.done) : o.fresh ? null : wins.find((x) => x.kind === 'call' && !x.text && !x.done);
-  if (!w) { w = { kind, id, n: n += 1, text: kind === 'reply' ? drafts.get(id) ?? '' : '', start: Date.now(), used: 0, ...o }; wins.push(w); build(w); } if (kind === 'call' && id && !w.id) { w.id = id; $('select', w.el).value = id; name(w); }
+  if (!w) { w = { kind, id, n: n += 1, text: kind === 'reply' ? drafts.get(id) ?? '' : '', start: Date.now(), used: 0, ...o }; wins.push(w); build(w); } if (kind === 'call' && id && !w.id) { w.id = id; const s = $('select', w.el), e = get(id); if (![...s.options].some((x) => x.value === id)) s.add(new Option(`${e.guest}, ${e.cottage.name}`, id)); s.value = id; name(w); }
   if (leaf === 'one' && innerWidth < 1560) wins.forEach((x) => { if (x !== w) x.min = true; });
   if (dock.firstElementChild !== w.el) { wins = [...wins.filter((x) => x !== w), w]; dock.prepend(w.el); }
   show(w, o); return w;

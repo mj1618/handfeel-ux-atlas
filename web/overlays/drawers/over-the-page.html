@@ -14,7 +14,7 @@
 html:has(dialog:modal) { overflow: hidden; }
 .orders tbody tr[data-id] { cursor: pointer; }
 .orders .open { display: block; max-width: 100%; min-height: 24px; margin: -2px 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; font-weight: var(--fw-medium); cursor: pointer; border-radius: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.orders .open:focus-visible { outline-offset: 0; }
+.orders .open:focus-visible { outline: 0; } .orders tr[data-id]:has(.open:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
 .orders .ui-two { min-width: 0; }
 @container ui-table (max-width: 640px) { .orders tr[data-id] { min-height: 64px; } }
 .drawer { width: min(480px, 100vw); }
@@ -26,6 +26,7 @@ html:has(dialog:modal) { overflow: hidden; }
 /* A toast never lies on the drawer's own buttons. */
 .drawer .ui-toasts { right: auto; left: var(--sp-6); justify-items: start; } @media (max-width: 860px) { .drawer .ui-toasts { inset: auto 16px 84px; } .drawer:has(.ask) .ui-toasts { bottom: 124px; } }
 .ask { flex-wrap: wrap; } .ask p { flex: 1 0 100%; font-weight: var(--fw-medium); }
+@media (min-width: 481px) { .ui-fields > .c-email { grid-column: span 4; } .ui-fields > .c-phone { grid-column: span 2; } }
 .kind { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); }
 .kind .ui-two { flex: 1; } .kind:last-child { border-bottom: 0; }
 .sums { display: grid; grid-template-columns: 1fr auto; gap: 8px var(--sp-4); margin: 0; } .sums dt, .sums dd { margin: 0; } .sums dd { text-align: right; font-variant-numeric: tabular-nums; }
@@ -130,13 +131,13 @@ function drawBody(o) {
     return;
   }
   body.innerHTML = `<form id="form" class="ui-stack ui-stack--lg" novalidate>
-    ${o.status === 'On hold' ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${esc(o.needs || 'On hold')}</p><p>The suburb and postcode are missing. Ask ${esc(o.name.split(' ')[0])}, ${o.phone}.</p></div></div>` : ''}
+    ${o.status === 'On hold' ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${esc(o.needs || 'On hold')}</p>${o.needs ? `<p>The suburb and postcode are missing. Ask ${esc(o.name.split(' ')[0])}, ${o.phone}.</p>` : ''}</div></div>` : ''}
     <div class="ui-fields">
       <div class="ui-field is-half is-keep"><label class="ui-label" for="status">Status</label><span class="ui-select"><select id="status" name="status">${options(STATUSES, o.status)}</select></span></div>
       <div class="ui-field is-half is-keep"><label class="ui-label" for="ship">Delivery</label><span class="ui-select"><select id="ship" name="ship">${options(Object.keys(SHIP), o.ship)}</select></span></div>
       <div class="ui-field"><label class="ui-label" for="name">Name</label><input class="ui-input" id="name" name="name" value="${esc(o.name)}"></div>
-      <div class="ui-field is-half"><label class="ui-label" for="email">Email</label><input class="ui-input" id="email" name="email" type="email" value="${esc(o.email)}"><p class="ui-error" id="e-err" hidden><i data-ui-icon="alert sm"></i><span>Enter a full email address</span></p></div>
-      <div class="ui-field is-half"><label class="ui-label" for="phone">Phone</label><input class="ui-input" id="phone" name="phone" type="tel" value="${o.phone}"></div>
+      <div class="ui-field c-email"><label class="ui-label" for="email">Email</label><input class="ui-input" id="email" name="email" type="email" value="${esc(o.email)}"><p class="ui-error" id="e-err" hidden><i data-ui-icon="alert sm"></i><span>Enter a full email address</span></p></div>
+      <div class="ui-field c-phone"><label class="ui-label" for="phone">Phone</label><input class="ui-input" id="phone" name="phone" type="tel" value="${o.phone}"></div>
       <div class="ui-field"><label class="ui-label" for="address">Address</label><input class="ui-input" id="address" name="address" value="${esc(o.address)}"></div>
     </div>
     <section><h3 class="ui-heading">Items</h3><div>${o.items.map((i) => { const p = PRODUCTS[i.k]; return `<div class="kind"><span class="ui-two ui-two--wrap"><span>${esc(p.name)}</span><small>${money(p.price)}</small></span>${stepper(`q-${i.k}`, esc(p.name), i.n, `name="q-${i.k}"`)}</div>`; }).join('')}</div><dl class="sums" id="sums" style="margin-top:var(--sp-3)"></dl></section>
@@ -205,7 +206,8 @@ drawer.addEventListener('click', (ev) => {
 $('#shut').onclick = wantClose;
 let downOut = false; const out = (ev) => { const r = drawer.getBoundingClientRect(); return ev.target === drawer && (ev.clientX < r.left); };
 drawer.addEventListener('pointerdown', (ev) => { downOut = out(ev); });
-drawer.addEventListener('click', (ev) => { if (downOut && out(ev)) wantClose(); });
+drawer.addEventListener('mousedown', (ev) => { if (out(ev)) ev.preventDefault(); }); // no text selected, focus stays
+drawer.addEventListener('click', (ev) => { if (downOut && out(ev) && ev.detail < 2) wantClose(); /* the second half of a double click on the row is not a press outside */ });
 const floating = () => $('[popover]:popover-open:not(.ui-toasts)');
 document.addEventListener('keydown', (ev) => {
   if (!drawer.open) return;

@@ -93,5 +93,6 @@ The same order in one column. Cards become rows with lines between them, blanks 
 
 - [Chat with a history sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
 - [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+- [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
 - [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
 - [AI project workspace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/ai-project-workspace.md): One page holds the files, instructions and chats of one project.

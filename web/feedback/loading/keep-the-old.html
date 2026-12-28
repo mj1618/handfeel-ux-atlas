@@ -95,7 +95,7 @@ const time = (q) => (q.fresh ? '9:41 am' : '9:10 am');
    A refresh: they are still right, only older, so they stay as they are. */
 function says(kind) {
   const el = $('#says'), retry = '<button type="button" class="ui-btn ui-btn--sm" data-retry>Try again</button>';
-  el.innerHTML = { filter: `<p>Loading ${named(asked)}. Still showing ${shown.show === 'All' ? 'all' : shown.show.toLowerCase()} orders.</p>`, refresh: `<p>Updated ${time(shown)}. Checking for new orders.</p>`,
+  el.innerHTML = { filter: `<p>Loading ${asked.show === 'All' ? 'all orders' : named(asked)}. Still showing ${shown.show === 'All' ? 'all' : shown.show.toLowerCase()} orders.</p>`, refresh: `<p>Updated ${time(shown)}. Checking for new orders.</p>`,
     news: `<p>Updated ${time(shown)}. ${shown.found ?? 'Nothing new.'}</p>`,
     failed: `${ui.icon('alert', 'sm')}<p>${isFilter(asked) ? `${big(named(asked))} did not load.` : 'Refresh did not work.'} Still showing ${shown.show === 'All' ? 'all' : shown.show.toLowerCase()} orders from ${time(shown)}.</p>${retry}` }[kind] ?? `<p class="ui-muted">Updated ${time(shown)}</p>`;
 }
@@ -106,7 +106,7 @@ function old(on, q) {
 }
 const paint = () => { box.innerHTML = orders(shown); };
 const get = loader({ box,
-  wait(q) { old(true, q); says(isFilter(q) ? 'filter' : 'refresh'); },
+  wait(q) { old(true, q); says(isFilter(q) ? 'filter' : 'refresh'); hf.announce(isFilter(q) ? `Loading ${named(q)}` : 'Checking for new orders'); },
   done(q) { const again = !isFilter(q) && q.refresh; old(false); shown = { show: q.show, fresh: q.fresh, found: again && !shown.fresh ? '1 new order, 1 payment.' : undefined }; paint(); says(again ? 'news' : ''); hf.announce(again ? $('#says').textContent : `${rowsOf(q).length} ${named(q)}`); },
   /* The filter goes back to what is on the screen, so the two never disagree. */
   failed(q) { old(false); press(shown.show); says('failed'); hf.announce($('#says p').textContent); } });

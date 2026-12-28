@@ -87,9 +87,9 @@ The menu is a drawer, so a new row would not be seen. What is urgent therefore a
 
 ## Tested by agents, not by people
 
-- Feel: The shortest and quietest menu. Pages outside the seven take a search, and you have to know they exist.
-- Reached 10 of 10 goals, 2 presses on average, ease 5.9 of 7
-- Easy: A failed payment is noticed at once: a new red row, and a button in the top bar of the phone; Finished rows say "All done" and leave only after the pointer has left the menu
-- Hard: Products looked like the way to low stock, and was not: Stock is only in All pages; Search needs typing, which is not counted as a press
-- Still open: Stock and Refunds are only reachable by All pages or a link
+- Feel: The shortest and quietest menu. Pages outside the seven need All pages, and you have to know they exist.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 5.6 of 7
+- Easy: A failed payment is seen at once: a new red row, and a button in the top bar of the phone; "money back" in All pages finds Refunds
+- Hard: Products looked like the way to low stock and was not: Stock is only in All pages; Refunds needs opening All pages and typing or scrolling
+- Still open: Stock and Refunds can only be reached by All pages or a link
 - Verdict: ship-with-caveats

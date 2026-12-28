@@ -28,7 +28,7 @@
   .pop .ui-menu__item[aria-checked="true"] { font-weight: var(--fw-medium); } .pop hr { height: 1px; margin: 4px -4px; border: 0; background: var(--line); }
   .other { padding: 8px 12px 12px; } .other > header { display: flex; align-items: center; gap: 4px; margin: 0 0 8px -6px; } .other > header > b { font-weight: var(--fw-strong); }
   .other .back { margin: 6px 0; } .other .ui-cal { margin-inline: auto; }
-  .other .ui-cal__day[aria-disabled] { color: color-mix(in oklab, var(--text-muted) 78%, var(--surface)); cursor: not-allowed; }
+  .other .ui-cal__day[aria-disabled] { color: color-mix(in oklab, var(--text-muted) 78%, var(--surface)); cursor: not-allowed; } .other .ui-cal__day[aria-disabled]:hover { background: none; }
   .pop > header { display: none; }
   @media (max-width: 640px) {
     .tasks .ui-list__row { padding: 10px 8px 10px 16px; } .due { min-width: 0; }
@@ -180,8 +180,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return d && gap(today, d) >= 0 ? d : null;
     };
     word.addEventListener('input', say1);
-    word.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); cal.focus(); } if (e.key === 'Enter') { e.preventDefault(); const d = say1(); if (d) pick(d); else if (word.value.trim() && readDate(word.value).d) { heard.classList.add('is-bad'); word.select(); } else if (word.value.trim()) { heard.textContent = readDate(word.value).lost ? 'That does not read as a day. Try 3 june.' : readDate(word.value).bad; heard.classList.add('is-bad'); } } });
-    word.value = text; say1(); ui.place(pop, by(), { align: 'end' }); if (focus) word.focus();
+    word.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); cal.focus(); } if (e.key === 'Enter') { e.preventDefault(); const d = say1(); if (d) pick(d); else if (word.value.trim() && readDate(word.value).d) { heard.classList.add('is-bad'); word.select(); } else if (word.value.trim()) { heard.textContent = readDate(word.value).lost ? 'That does not read as a day. Try 3 june.' : readDate(word.value).bad; heard.classList.add('is-bad'); word.select(); } } });
+    word.value = text; say1(); ui.place(pop, by(), { align: 'end' }); if (focus) { if (!text && matchMedia('(max-width: 640px)').matches) cal.focus(); else word.focus(); } // on a phone the keyboard would cover the month
   }
   const by = () => $(`[data-due="${at}"]`);
   function pick(d) {

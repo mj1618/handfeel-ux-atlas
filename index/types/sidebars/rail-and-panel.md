@@ -88,9 +88,9 @@ The rail becomes a bar at the bottom with four areas and More. A tab opens the l
 
 ## Tested by agents, not by people
 
-- Feel: Two short lists instead of a long one. You must first think which area a page is in, then it is quick.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 5.9 of 7
-- Easy: No scrolling in any goal, also at 560 px height; On a phone no menu has to be opened first: the areas are always there
-- Hard: A page in another area takes two presses, unless it is the one you had there last; Settings sits under More on a phone: three presses
+- Feel: Two short lists instead of one long one. You first think which area a page is in, then it is quick.
+- Reached 10 of 10 goals, 2.9 presses on average, ease 6.6 of 7
+- Easy: No goal needed scrolling, on either width; On a phone the areas are always in view, so there is no menu to open first; The parcel price has its own row in the Settings panel
+- Hard: Low stock is one of three pages in Products: two presses, where the grouped list takes one; Arrow right goes from an area into its pages, but nothing on the screen says so
 - Still open: The areas are buttons, so they cannot be opened in a new tab. The pages in the panel are links.
 - Verdict: ship

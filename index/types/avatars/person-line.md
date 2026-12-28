@@ -4,12 +4,12 @@
 A picture or initials, the name beside it, and one detail under it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Owners, authors, senders and contacts in tables, lists, details and page headers
 - Avoid when: A whole group belongs to one row, or changing the person is the daily work
 - Gains: Nobody has to know a face or decode initials; Can be read, searched, copied and printed; The same part works in a sentence, a row and a page header
-- Costs: Needs about 200 px for each person; Changing the person or reading more means going somewhere else
+- Costs: Needs about 200 px for each person; Changing who has it, or calling them, means going to another page
 - Seen in: Workday Canvas (initials stay when the photo fails), Microsoft Fluent (round people, square groups)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/person-line.html (add `?state=no-photos`, `?state=person-page`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/person-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/person-line-phone.jpg)
@@ -25,7 +25,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Read the name first, then the detail. In a column they line up, so exceptions stand out
-2. Press anywhere on the picture or name: the page of that person opens with role, phone and email
+2. Press anywhere on the picture or name: the page of that person opens with role, phone and email. Both are links, so a second press calls or writes
 3. Press Back: you are where you were, with the focus on the same name
 4. Press "Assign": a short menu offers up to four people from the right team. Choose one: the line changes in place, and a message says "Assigned to Bea Lindqvist" with Undo
 
@@ -46,7 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Photo: over the initials
 - No photo, or it did not load: initials on the colour of that person
 - Nobody: dashed circle, "Nobody yet", "Open for 9 days", button Assign
-- Left: grey, no photo, the date. Their page says so at the top and names the person to ask
+- Left: grey, no photo, the date. Their page says so at the top and links to somebody who is there now
 - Away: "Away, back Monday 4 January"
 - Automation: icon in a square, "Automation, set up by Colette". Its page says that nobody reads messages there and whom to ask
 
@@ -86,3 +86,11 @@ The line keeps both rows and goes under the title of the item at full width. The
 - [Assignee picker](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/assignee-picker.md): Press the avatar to search people and give the task to somebody else.
 - [Profile hover card](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/card-on-hover-or-press.md): Hover or press a name to see a small card with role, local time and contact buttons.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+
+## Tested by agents, not by people
+
+- Feel: Plain and quick to read: name and role are simply there, and the person who left stands out by itself.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.8 of 7
+- Easy: Name and role without a press or a hover; Back returns to the same name; The page of somebody who left links to a colleague who is there
+- Hard: An existing owner cannot be changed from the line; A phone call needs a second page
+- Verdict: ship

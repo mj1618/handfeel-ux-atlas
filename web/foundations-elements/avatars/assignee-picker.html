@@ -26,7 +26,7 @@
   .pick { width: 336px; overflow: hidden; } .pick:popover-open { display: flex; flex-direction: column; height: min(416px, var(--room, 416px)); }
   .pick__head { padding: var(--sp-2); border-bottom: 1px solid var(--line); } .pick__title { display: none; margin: 0; font-size: var(--fs-16); }
   .pick .ui-listbox { flex: 1; min-height: 0; background: var(--surface-float); } .pick .ui-option { min-height: 44px; }
-  .pick__none { padding: var(--sp-4); } .pick__none p { margin: 0 0 var(--sp-3); }
+  .pick__none { padding: var(--sp-4); } .pick__none p { margin: 0 0 var(--sp-3); overflow-wrap: anywhere; }
   @media (max-width: 640px) {
     .demo { padding: var(--sp-5) var(--sp-4); } .foot { display: none; }
     .task { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: var(--sp-3); } .task p { font-weight: var(--fw-medium); } .own { border-color: var(--line-press); }
@@ -45,7 +45,7 @@
 </main>
 <div class="ui-popover ui-popover--flush pick" id="pick" popover role="dialog">
   <div class="pick__head"><h2 class="pick__title"><span id="pickTitle"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></h2>
-    <div class="ui-control"><i data-ui-icon="search sm"></i><input class="ui-input" id="find" type="search" role="combobox" aria-expanded="true" aria-controls="people" aria-autocomplete="list" aria-label="Find a person" placeholder="Name or role" autocomplete="off" spellcheck="false"></div></div>
+    <div class="ui-control"><i data-ui-icon="search sm"></i><input class="ui-input" id="find" type="search" role="combobox" aria-expanded="true" aria-controls="people" aria-autocomplete="list" aria-label="Find a person" placeholder="Name or role" autocomplete="off" spellcheck="false"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-clear hidden aria-label="Clear the search"><i data-ui-icon="x sm"></i></button></div></div>
   <div class="ui-listbox" id="people" role="listbox" aria-label="People"></div>
   <div class="pick__none" id="none" hidden><p id="noneText"></p><button class="ui-btn ui-btn--sm" type="button" id="clear">Show everyone</button></div>
 </div>
@@ -124,6 +124,7 @@
   let job = null, button = null;
   const option = (p, o = {}) => `<div class="ui-option" role="option" data-id="${p?.id ?? ''}" aria-selected="${!!o.now}" ${p?.left ? 'aria-disabled="true"' : ''}>${face(p, 'ui-avatar--sm')}<span class="ui-two"><span>${p ? ui.mark(p.name, o.q ?? '') + you(p) : 'Nobody'}</span>${p ? note(p) || `<small>${ui.mark(p.role, o.q ?? '')}</small>` : ''}</span>${o.now && !p?.left ? ui.icon('check', 'sm ui-option__check') : ''}${p && !p.left && !o.now && load(p.id) ? `<span class="ui-option__end">${load(p.id)} ${load(p.id) > 1 ? 'tasks' : 'task'}</span>` : ''}</div>`;
   function fill() {
+    $('pick').querySelector('[data-ui-clear]').hidden = !$('find').value;
     const q = $('find').value.trim(), now = PEOPLE[job.who], rest = ALL.filter((p) => p !== now), byName = (a, b) => latin(a).localeCompare(latin(b));
     let html;
     if (q) html = ALL.filter((p) => ui.matches(`${p.name} ${p.role} ${p.team}`, q)).sort((a, b) => ui.matches(b.name, q) - ui.matches(a.name, q) || byName(a, b)).map((p) => option(p, { q, now: p === now })).join('');
@@ -146,6 +147,7 @@
     if (matchMedia('(pointer: coarse)').matches) { $('pick').tabIndex = -1; $('pick').focus({ focusVisible: false }); } else $('find').focus({ preventScroll: true });
   }
   $('pick').addEventListener('toggle', (e) => { if (e.newState === 'closed') { button?.setAttribute('aria-expanded', false); if (document.activeElement === document.body || $('pick').contains(document.activeElement)) button?.focus(); } });
+  // A second press closes it; the second half of a double press does not.
   let again = false; document.addEventListener('pointerdown', (e) => { again = $('pick').matches(':popover-open') && e.target.closest('.own') === button; }, true);
 
   function give(j, who, quiet) {
@@ -155,11 +157,12 @@
     if (fails) return setTimeout(() => { put(was); ui.toast(`Not saved. ${was ? PEOPLE[was].name : 'Nobody'} still has “${j.job}”.`, { kind: 'bad', ms: 0, action: 'Try again', onAction: () => give(j, who) }); }, 900);
     if (!quiet) ui.toast(`${name} has “${j.job}”`, { action: 'Undo', onAction: () => { put(was); ui.say(`${was ? PEOPLE[was].name : 'Nobody'} has it again`); } });
   }
-  $('rows').addEventListener('click', (e) => { const b = e.target.closest('.own'); if (b && !(again && e.detail)) openFor(jobs.find((j) => j.id === b.closest('.task').dataset.id)); again = false; });
-  let over = null; $('rows').addEventListener('pointerover', (e) => { over = e.target.closest('.task'); }); $('rows').addEventListener('pointerleave', () => { over = null; });
+  $('rows').addEventListener('click', (e) => { const b = e.target.closest('.own'); if (b && !(again && e.detail === 1)) openFor(jobs.find((j) => j.id === b.closest('.task').dataset.id)); again = false; });
+  // A and I act on the row used last: the one the pointer moved onto, or the one that got the focus after that.
+  let at = null, spot = ''; $('rows').addEventListener('pointermove', (e) => { const s = `${e.screenX},${e.screenY}`; if (s !== spot) { spot = s; at = e.target.closest('.task'); } }); $('rows').addEventListener('pointerleave', () => { at = document.activeElement.closest('.task'); }); $('rows').addEventListener('focusin', (e) => { at = e.target.closest('.task'); });
   document.addEventListener('keydown', (e) => {
     if (!may || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, [popover]')) return;
-    const r = e.target.closest?.('.task') ?? over; if (!r) return; const j = jobs.find((x) => x.id === r.dataset.id), k = e.key.toLowerCase();
+    const own = e.target.closest?.('.task'), r = e.key.startsWith('Arrow') ? own ?? at : at ?? own; if (!r) return; const j = jobs.find((x) => x.id === r.dataset.id), k = e.key.toLowerCase();
     if (k === 'a') { e.preventDefault(); openFor(j); } if (k === 'i') { e.preventDefault(); give(j, YOU); }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); r[e.key === 'ArrowDown' ? 'nextElementSibling' : 'previousElementSibling']?.querySelector('.own').focus(); }
   });

@@ -111,8 +111,8 @@
     const one = list.length === 1 && list[0], tasks = sum(list, 'tasks'), open = sum(list, 'open'), met = list.filter((s) => s.meeting), guests = met.flatMap((s) => s.meeting.guests), people = sum(list, 'people');
     return [
       tasks && line('list-check', count(tasks, 'task'), open ? `${open} ${open === 1 ? 'is' : 'are'} still open.` : 'All of them are done.'),
-      met.length && line('calendar', one ? `The meeting on ${one.meeting.day}` : count(met.length, 'meeting'), guests.length ? `${names(guests)} ${guests.length > 1 ? 'are' : 'is'} invited. We email them that ${met.length > 1 ? 'they are' : 'it is'} off.` : `${met.length > 1 ? 'They come' : 'It comes'} off the calendar.`),
-      people && line('users', count(people, 'member'), `${people === 1 ? 'Loses' : 'They lose'} access. We do not write to them.`),
+      met.length && line('calendar', one ? `The meeting on ${one.meeting.day}` : count(met.length, 'meeting'), guests.length ? `${names(guests)} ${guests.length > 1 ? 'get' : 'gets'} an email that ${met.length > 1 ? 'they are' : 'it is'} cancelled.` : `${met.length > 1 ? 'They come' : 'It comes'} off the calendar.`),
+      people && line('users', count(people, 'member'), `${people === 1 ? 'Loses access and is' : 'They lose access and are'} not notified.`),
     ].filter(Boolean).join('');
   }
   const foot = (label) => `<div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close autofocus>${going.length > 1 ? 'Keep them' : 'Keep the project'}</button><button type="button" class="ui-btn ui-btn--danger" id="go"><span>${label}</span></button></div>`;
@@ -121,9 +121,9 @@
     if (!going.length) return ui.toast('Brand guidelines stays. Only Head office can delete it.', { kind: 'info' });
     const many = going.length > 1, s = going[0], lost = losses(going);
     openAsk(`<div class="ui-dialog__head"><h2 class="ui-dialog__title">${many ? `Delete ${going.length} projects?` : `Delete ${esc(s.name)}?`}</h2></div>
-      <div class="ui-dialog__body"><p>${lost ? `This goes with ${many ? 'them' : 'it'}, and nobody can bring it back.` : 'It has no tasks, meetings or members, so nothing goes with it. You cannot get it back.'}</p>
+      <div class="ui-dialog__body"><p>${lost ? 'You cannot undo this. It also affects:' : 'It is empty: no tasks, meetings or members. You cannot undo this.'}</p>
       ${lost ? `<ul class="loss">${lost}</ul>` : ''}
-      ${many ? `<details class="names"><summary>Which ${going.length} projects</summary><ul tabindex="0" aria-label="Projects to delete">${going.map((x) => `<li><span>${esc(x.name)}</span><span class="ui-num">${x.tasks.toLocaleString('en-AU')}</span></li>`).join('')}</ul></details>` : ''}
+      ${many ? `<details class="names"${going.length > 5 ? '' : ' open'}><summary>Which ${going.length} projects</summary><ul tabindex="0" aria-label="Projects to delete">${going.map((x) => `<li><span>${esc(x.name)}</span><span class="ui-num">${count(x.tasks, 'task')}</span></li>`).join('')}</ul></details>` : ''}
       ${hours ? `<p class="stays">${ui.icon('check')}<span>${count(hours, 'logged hour')} ${hours === 1 ? 'stays' : 'stay'} in your reports.</span></p>` : ''}
       ${stays.length ? `<p class="stays">${ui.icon('lock')}<span>Brand guidelines is not deleted. Only Head office can do that.</span></p>` : ''}</div>${foot(many ? `Delete ${going.length} projects` : 'Delete project')}`, by);
   }

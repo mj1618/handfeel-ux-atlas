@@ -95,3 +95,4 @@ Names on top, the week below with days as rows and morning, midday, evening as c
 
 - [Product screenshot landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md): A large product picture fills the first screen, and each section shows another part.
 - [Try first, sign up later](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
+- [Describe it to start](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/describe-it-to-start.md) in Template gallery pages: Say what you need in a sentence, get three drafts, with close templates under them.

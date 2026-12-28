@@ -19,7 +19,7 @@ body { background: var(--surface); }
   @media (max-width: 640px) { .frame { padding: 16px; } .frame > .ui-card > .ui-card__head { padding-left: 16px; } }
 
 /* This option */
-  .bar { display: flex; align-items: center; gap: 12px; } .bar .ui-control { flex: 1; max-width: 360px; } .bar p { margin: 0; }
+  .bar { display: flex; align-items: center; gap: 12px; } .bar .ui-control { flex: 1; max-width: 360px; } .bar p { margin: 0; } .bar .ui-control:focus-within kbd { display: none; }
   .body { display: grid; gap: 16px; padding: 16px 20px 20px; }
   .facts { margin: 0; }
   .fact { position: relative; display: grid; grid-template-columns: 148px minmax(0, 1fr) 32px; gap: 0 16px; align-items: start; padding: 6px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
@@ -82,7 +82,7 @@ const soon = (f) => { if (!f.value || !['renews', 'ends'].includes(f.id)) return
 
 /* ---- This option ---- */
 /* Other words people use for the same thing */
-const ALSO = { owner: 'sales rep manager', number: 'id', tax: 'abn vat gst', po: 'po number reference', terms: 'due invoice', pays: 'card bank', renews: 'renewal subscription expires ends', plan: 'subscription price', owes: 'balance due owes invoice', street: 'address', suburb: 'address city town', state: 'address', postcode: 'address zip', shipto: 'shipping address', shipby: 'shipping', phone: 'call telephone', mobile: 'cell phone', staff: 'size', notes: 'comment' };
+const ALSO = { owner: 'sales rep manager', number: 'id', tax: 'abn vat gst', po: 'po number reference', terms: 'due invoice paid days credit', pays: 'card bank', renews: 'renewal subscription expires ends', plan: 'subscription price', owes: 'balance due owes owing unpaid invoice', street: 'address', suburb: 'address city town', state: 'address', postcode: 'address zip', shipto: 'shipping address', shipby: 'shipping', phone: 'call telephone', mobile: 'cell phone', staff: 'size', notes: 'comment' };
 let keys = ['contact', 'email', 'phone', 'plan', 'renews'], open = ui.state === 'all' || ui.state === 'gaps', gaps = ui.state === 'gaps'; const MOST = 7;
 const row = (f, q = '', where = false) => `<div class="fact"><dt>${ui.mark(f.label, q)}</dt><dd>${f.value ? `<span>${soft(ui.mark(read(f), q))}</span>${soon(f)}` : '<span class="none">Not set</span>'}${where ? `<small>${f.group}</small>` : ''}</dd><dd class="p"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon pin" data-pin="${f.id}" aria-pressed="${keys.includes(f.id)}" aria-label="Key detail: ${f.label}" title="${keys.includes(f.id) ? 'Remove from the key details' : 'Add to the key details'}">${icon('pin', 'sm')}</button></dd></div>`;
 const find = $('#find'), blank = FACTS.filter((f) => !f.value).length;
@@ -110,7 +110,7 @@ document.addEventListener('click', (e) => {
   $$('.ui-toast').forEach((t) => t.remove()); // one message at a time, about the last press
   if (!had && keys.length >= MOST) { ui.toast(`${MOST} key details is the most. Take one out first.`, { kind: 'info' }); return; }
   keys = had ? keys.filter((k) => k !== id) : [...keys, id]; draw(); const again = $(`${place} [data-pin="${id}"]`);
-  if (again) { again.focus({ focusVisible: false, preventScroll: true }); scrollBy(0, again.getBoundingClientRect().top - top); } else $('#more').focus({ focusVisible: false, preventScroll: true }); // the row that was pressed stays under the finger
+  if (again) { again.focus({ focusVisible: false, preventScroll: true }); scrollBy(0, again.getBoundingClientRect().top - top); } else ($$('#key [data-pin]')[Math.min(before.indexOf(id), keys.length - 1)] ?? $('#more')).focus({ focusVisible: false, preventScroll: true }); // the row that was pressed stays under the finger
   ui.toast(had ? `${fact(id).label} is no longer a key detail` : `${fact(id).label} added to the key details`, { kind: 'info', action: 'Undo', onAction() { keys = before; draw(); } });
 });
 find.value = { searching: 'invoice', none: 'fax' }[ui.state] ?? ''; draw();

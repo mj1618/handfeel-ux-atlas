@@ -53,7 +53,7 @@
   {
    "if": "Something is not wrong yet, but must be looked at again",
    "use": "watching-with-a-plan",
-   "because": "The badge has an end: after a number of orders or on a date, it asks for a decision."
+   "because": "The list shows the day to look again, and then the badge asks for a decision."
   }
  ],
  "compare": {
@@ -68,7 +68,7 @@
    "quiet-dot-and-word": [
     "The state",
     "One word",
-    "None, it only shows",
+    "None, or a button beside it",
     "Best",
     "Too many colours at once"
    ],
@@ -89,7 +89,7 @@
    "worst-one-speaks": [
     "The worst state, and how many",
     "A few words per group",
-    "2",
+    "1 per item, once open",
     "Best, it folds them",
     "Old problem keeps it red"
    ],
@@ -101,11 +101,11 @@
     "Wider than one badge"
    ],
    "watching-with-a-plan": [
-    "What to check, and until when",
-    "A badge and a panel",
-    "1 per order, 1 to decide",
-    "For a few rows only",
-    "Nobody answers the question"
+    "What is watched, and until when",
+    "A few words",
+    "2",
+    "Good, stop watching clears them",
+    "Forgotten if nobody opens the list"
    ]
   }
  },
@@ -361,7 +361,8 @@
     ],
     "costs": [
      "Takes two lines, so fewer rows fit",
-     "Somebody has to give the reason: ask for it when the status is set"
+     "Somebody has to give the reason: ask for it when the status is set",
+     "The day to come back is in the panel, not in the list"
     ]
    },
    "seenIn": [
@@ -369,9 +370,9 @@
    ],
    "spec": {
     "anatomy": [
-     "Badge with icon first: On hold in amber, Late in red",
+     "Badge with icon first: On hold in amber, Late 10 days in red",
      "Under it the reason in normal text: what it waits for, a comma, since when",
-     "If a promise was broken: that date in red after the reason, Promised by 18 December",
+     "If a promised date has gone by, the badge is red and counts the days. The date itself is in the panel",
      "A small arrow at the right. Badge, reason and arrow are one button",
      "Panel on press: the reason as the title, one more sentence, up to three facts (Since, Expected, Looking after it), then one or two buttons for the next step"
     ],
@@ -382,7 +383,8 @@
      "If the next step needs a fact, the panel asks for that one fact: Purchase order number"
     ],
     "behaviour": [
-     "Since is a time for today, a weekday for the last six days, then a date",
+     "Since is a weekday for the last six days, then a date. A change made just now has its time instead: Released at 2:40 pm",
+     "A broken promise wins over On hold: an order that waits for the supplier and is ten days over reads Late 10 days",
      "Every change of reason starts Since again",
      "A reason over about 84 characters is cut at a word. The date after it never is. The full text is the title of the panel",
      "A missing reason is shown as No reason given, in red. Its panel asks why and offers the three usual answers",
@@ -394,7 +396,7 @@
      "Normal: badge and reason",
      "Open: panel with facts and next step",
      "No reason: No reason given, since 14 December, and the panel asks",
-     "Promise broken: Promised by 18 December in red",
+     "Promise broken: Late 10 days in red, the reason stays under it",
      "Long reason: cut with three dots, the date stays",
      "Error in the panel: the message sits under the field and focus goes back to it"
     ],
@@ -610,7 +612,7 @@
      "One row per group: arrow, name, number of items",
      "One badge for the group: 1 of 5 late. Filled if somebody must act, a quiet dot otherwise",
      "Next to it in small text the other problems: and 1 on hold",
-     "Opened: each problem on its own line, worst first, with a note and a button",
+     "Opened: each problem on its own line, worst first, with a note and a button for the next step: Mark shipped, or Start packing for what is on hold or out of stock",
      "Last line: all the parts that are fine, as a number: 3 more items, Shipped. If they are still being packed, one button settles them together: Mark 3 shipped"
     ],
     "flow": [
@@ -624,10 +626,12 @@
      "Order from worst: out of stock, late, not known, on hold, packing, shipped",
      "The first state in that order with at least one item is shown. The number is how many are in it",
      "If all are in the same state it reads All 5 shipped",
+     "What is on hold or out of stock cannot be marked as shipped. It has to be packed first",
      "Not known ranks above every normal state, so silence is never shown as fine",
      "An item that was settled keeps its line until the group is closed, so the list does not jump",
      "Groups keep their order when their status changes",
-     "Parts that are fine are never listed one by one"
+     "Parts that are fine are never listed one by one",
+     "A second press within 400 ms is ignored, so a double click does not pack and ship"
     ],
     "states": [
      "A problem: filled badge with count, other problems in small text",
@@ -816,20 +820,21 @@
   },
   {
    "id": "watching-with-a-plan",
-   "name": "Watch status with condition",
+   "name": "Watch status with review date",
    "usefulness": 44,
-   "idea": "Shows that something is being watched, and when somebody must decide.",
-   "bestFor": "Cases to keep an eye on: a customer with complaints, a shaky deal, a returning fault",
-   "avoidWhen": "Fine and not fine are enough, or nobody will record what happens in between",
+   "idea": "Says what is watched and until when. Then it changes to Decide now.",
+   "bestFor": "Things to keep an eye on: a customer with complaints, a shaky deal, a returning fault",
+   "avoidWhen": "Something is already wrong, or nobody has to look at it again",
    "tradeoffs": {
     "gains": [
-     "Watched things cannot be forgotten: it always ends in a decision",
-     "The decision comes with its evidence"
+     "The day to look again is in the list, without a press",
+     "Watched things cannot be forgotten: each one ends in a decision",
+     "The decision comes with what was seen"
     ],
     "costs": [
-     "Four answers to set it, where a plain badge takes one",
-     "Somebody has to answer a question after each order",
-     "Takes a panel, not a table cell: in a list only the badge fits"
+     "Three answers to set it, where a plain badge takes one",
+     "The software has to count the orders and the problems",
+     "Says nothing about work that is stuck today"
     ]
    },
    "seenIn": [
@@ -837,51 +842,51 @@
    ],
    "spec": {
     "anatomy": [
-     "Badge with an eye icon: Watching, 3 of 5 orders",
-     "The condition as one sentence: After 5 orders, or on Thursday 28 January if that comes first, decide whether to call the customer",
-     "One square per order: dashed is still to come, a tick had no problem, a filled one had it. Below in words: Complaints on 1 of 3 orders so far",
-     "The question for the next order: Any complaints on order 1058? Yes, No",
-     "When it is time: the badge turns amber, Decide now, with three answers"
+     "One row per customer: name, and under it in small text what is watched for, such as Complaints",
+     "The badge at the right is a button: eye, Watching, 3 of 5 orders, arrow. With a date only: Watching until 11 January",
+     "When it is time: amber, a flag, Decide now",
+     "A customer who is not watched has a quiet dot with the state, Active, and a small button Watch",
+     "Panel on press: Watching for complaints, the plan in one sentence, So far, Watched since, then Change plan and Stop watching"
     ],
     "flow": [
-     "Press Watch this customer. Say what to watch for, after how many orders to look again, the latest date, and what there is to decide. The condition is read back as a sentence",
-     "After each order one question is answered with one press, and a square is filled",
-     "After the last order, or on the latest date, the badge changes to Decide now",
-     "Choose: do what was planned, It is fine, or Watch 5 more orders. The result says what the evidence was"
+     "Press Watch. Say what to watch for, when to look again, and what there is to decide then",
+     "The badge appears in the row and counts the orders by itself",
+     "After the last order, or on the latest date, it changes to Decide now",
+     "Press it. Do what was planned, or press It is fine or Watch longer",
+     "The badge goes away. The row keeps the new state and what was seen: Pays up front, Card disputes on 1 of 2 orders"
     ],
     "behaviour": [
      "It cannot be set without saying what to watch for",
-     "There is always a latest date, so a customer who never orders again still comes back",
-     "Default: 5 orders, one month, call the customer. From 1 to 20 orders",
+     "Look again is one list: after 3, 5 or 10 orders, or in two weeks, a month or three months. After 5 orders is chosen at first",
+     "A number of orders always has a latest date too, a month away, so a customer who never orders again still comes back",
      "If the problem was seen at least once, the planned step is the main button. If never, It is fine is",
-     "A Yes never decides by itself. The decision comes after the last order or on the date, with all the answers beside it",
-     "Watch more keeps the earlier answers and adds to them",
-     "If the date came first, the text says so: Sunday 27 December has passed with 1 of 5 orders, so there is less to go on",
-     "The condition can be changed at any time without losing the answers",
-     "A second press within 400 ms is ignored, so a double click does not answer for the next order",
-     "If the system already knows the answer, such as paid late, fill the square without asking"
+     "Reaching the end never decides anything by itself",
+     "Changing the plan keeps the count. Another subject, or Watch longer after the end, starts it again",
+     "A panel closed half way through a change shows the plan the next time, not the form",
+     "Only the last change can be undone from the message"
     ],
     "states": [
-     "Setting: form with the condition as a sentence. Without a subject it says what is missing",
-     "Watching: count, evidence and the question",
+     "Watching: with a count, or with a date",
+     "Open: the plan in one sentence and what was seen so far",
+     "Setting: three fields. Without a subject the message sits under the field",
      "Decide now: amber badge and three answers",
-     "Date passed: the same, and it says how thin the evidence is",
-     "Over: the new status and Complaints on 2 of 5 orders"
+     "Over: the new state and what was seen"
     ],
     "keyboard": [
-     "Tab: through the condition, then the question",
+     "Tab: one stop per row",
+     "Enter or Space: opens the panel, focus goes to its first control",
      "Enter in the form: saves",
-     "After an answer focus stays on the same answer for the next order, and moves to the decision when it is time"
+     "Escape: closes, focus goes back to the badge"
     ],
-    "phone": "One column. The badge goes under the name, the number and the date under each other, and buttons share the width.",
+    "phone": "The badge goes under the name, full width and 44 px high. The panel is almost as wide as the screen.",
     "a11y": [
-     "Each square has words: Order 1027, 9 December: yes",
-     "The sentence with the condition is announced when it changes",
-     "When the decision appears focus goes to its heading"
+     "The button is named in full: Thornbury School, complaints: Watching, 3 of 5 orders",
+     "aria-expanded on the button, the panel is named after the customer",
+     "After a change focus returns to the row and the result is announced"
     ],
     "copy": [
      "Name the thing: Watching for complaints, not Under observation",
-     "The decision is a question that names the step: Complaints: call the customer?",
+     "The decision is a question that names the step: Ask for payment up front?",
      "It is fine, not Dismiss"
     ]
    },
@@ -889,22 +894,22 @@
     {
      "formFactor": "phone",
      "ref": "",
-     "how": "The question comes as a notification with Yes and No as buttons"
+     "how": "On the day, a notification with the decision as buttons"
     },
     {
      "formFactor": "watch",
      "ref": "",
-     "how": "One question with Yes and No when the order is closed"
+     "how": "Only what must be decided today, one line each"
     },
     {
      "formFactor": "email",
      "ref": "",
-     "how": "On the day of the decision: one message with the evidence and three links"
+     "how": "On the day of the decision: one message with what was seen and three links"
     },
     {
      "formFactor": "voice",
      "ref": "",
-     "how": "Any complaints on order 1058? Yes or no is enough"
+     "how": "Say the exception: Hana Takahashi is due for a decision, card disputes on 1 of 2 orders"
     }
    ],
    "alternatives": [
@@ -914,11 +919,11 @@
    ],
    "states": [
     "default",
+    "open",
     "setting",
-    "decide",
-    "date-passed"
+    "decide"
    ],
-   "height": 600,
+   "height": 560,
    "width": "small",
    "apps": [
     "support",
@@ -931,7 +936,7 @@
    "preview": "web/foundations-elements/status-labels/previews/watching-with-a-plan.jpg",
    "previewSize": [
     688,
-    508
+    560
    ],
    "previewPhone": "web/foundations-elements/status-labels/previews/watching-with-a-plan-phone.jpg"
   }
@@ -941,28 +946,226 @@
  "doc": "index/types/status-labels.md",
  "devices": [],
  "review": {
-  "method": "agent-driven browser session, same goals on every option. Presses count clicks and taps, not typing or scrolling; 0 means it could be read without a press. Goals were done in the demo state that shows them. Numbers are for the version after the fixes.",
+  "method": "agent-driven browser session, same goals on every option. Presses count clicks and taps, not typing; 0 means it could be read without a press. The status badge was tested in its list state. Numbers are for the version after the fixes.",
   "date": "2026-12-28",
-  "tester": "web-test agent, not the builder",
+  "tester": "second web-test agent, not the builder",
   "goals": [
-   "Which customer do I ring first, and what went wrong there?",
-   "Aroha rang: why is hers not moving, and how long has that been so?",
-   "Aroha’s parcel has just left the building. Make the screen agree.",
-   "Does anybody have to come back to this one, and on which day?",
-   "Hard: one of these cannot be explained, or does not add up. Find it and sort it out."
+   "Which one is in the most trouble? I want to go there first.",
+   "Why is this one not moving, and how long has that been so?",
+   "That parcel has just left the building. Make the screen agree. Wrong one, take it back.",
+   "Somebody has to come back to this one. On what day?",
+   "Hard: one of them looks fine at first, but something in it is wrong. Find it and put it right."
   ],
   "options": {
    "quiet-dot-and-word": {
-    "feel": "Read in a moment. The one filled badge pulls the eye, the rest stays calm.",
+    "feel": "Nothing to learn. The two filled badges stand out in a column of quiet dots.",
     "easy": [
-     "The late order is found without reading",
-     "All usual forms are named and side by side"
+     "Late 2 days was found without a press, among 6 orders",
+     "The button in the row settles it in one press, and Undo in a second"
     ],
     "hard": [
-     "Why, since when and what next are not there"
+     "Says that something is late, never why",
+     "No day to come back to, and no way to show a problem inside an order"
     ],
     "verdict": "ship",
     "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 0.4,
+     "wrongTurns": 0,
+     "firstPressRight": 4,
+     "ease": 3,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 3
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 3
+      }
+     }
+    }
+   },
+   "state-with-reason": {
+    "feel": "Answers the question before it is asked. The panel then offers exactly the next step.",
+    "easy": [
+     "Why and since when were read in the list, without a press",
+     "An order on hold without a reason stands out in red, and its panel asks for one"
+    ],
+    "hard": [
+     "The day to come back is only in the panel, and only for orders with an expected date",
+     "Two or three lines per order, so a long list gets long"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 1.2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "change-from-the-label": {
+    "feel": "Quick and safe. The menu says what else will happen before you pick.",
+    "easy": [
+     "Two presses to change, a third to undo",
+     "The blocked change says what is missing"
+    ],
+    "hard": [
+     "Every row is filled with colour, so the late one stands out less than in the other lists",
+     "A tab stop on every row"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 0.6,
+     "wrongTurns": 0,
+     "firstPressRight": 4,
+     "ease": 3,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 3
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 3
+      }
+     }
+    }
+   },
+   "worst-one-speaks": {
+    "feel": "One line says how bad it is, and opening it shows only the items that matter.",
+    "easy": [
+     "The late item among five was already open, with its button beside it",
+     "Items that are fine stay folded into a number"
+    ],
+    "hard": [
+     "Two orders are red at once, and only the words say which is worse",
+     "The note says why an item waits, but not since when"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 0.6,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 4.4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.4
+      }
+     }
+    }
+   },
+   "several-parts-of-one-state": {
+    "feel": "Calm for two statuses at once. The sentence under a pair that does not add up is the best part.",
+    "easy": [
+     "Refunded, but still being packed was found without a press and settled with two",
+     "Each half has its own explanation and its own step"
+    ],
+    "hard": [
+     "Two halves are red, and nothing says whether the payment or the delivery comes first",
+     "On a phone the panel can cover most of the list"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 1.2,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 4.4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.4
+      }
+     }
+    }
+   },
+   "watching-with-a-plan": {
+    "feel": "The only list that says when to look again. Decide now stands out and offers three clear answers.",
+    "easy": [
+     "Until 11 January was read in the list, without a press",
+     "The decision shows what was seen: card disputes on 1 of 2 orders"
+    ],
+    "hard": [
+     "Not for work that is stuck or has just been done: it reached two of the five goals",
+     "The latest date behind a count of orders is one press away"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "Only for things that are not wrong yet. Use it beside a plain badge, not in its place."
+    ],
     "tested": {
      "goals": 10,
      "reached": 4,
@@ -989,241 +1192,38 @@
       }
      }
     }
-   },
-   "state-with-reason": {
-    "feel": "The question in your head is answered before you press anything.",
-    "easy": [
-     "Why and since when with no press",
-     "A missing reason is as visible as a late one"
-    ],
-    "hard": [
-     "Taller rows, so fewer fit on a phone",
-     "On a wide screen the panel covers the rows below it"
-    ],
-    "verdict": "ship",
-    "openIssues": [
-     "Focus starts on the next step, so pressing Enter twice does it. Undo is offered"
-    ],
-    "tested": {
-     "goals": 10,
-     "reached": 10,
-     "presses": 1.4,
-     "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 6,
-     "byWidth": {
-      "390": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 1.4,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6
-      },
-      "1280": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 1.4,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6
-      }
-     }
-    }
-   },
-   "change-from-the-label": {
-    "feel": "Fast. The next status is the first entry, and a blocked one says what is missing.",
-    "easy": [
-     "Two presses to change a status",
-     "Undo, saving and not saved all stay in the row"
-    ],
-    "hard": [
-     "Nothing on the badge says why an order is on hold",
-     "With a colour on most rows, the late one stands out less"
-    ],
-    "verdict": "ship",
-    "openIssues": [],
-    "tested": {
-     "goals": 10,
-     "reached": 4,
-     "presses": 0.6,
-     "wrongTurns": 0,
-     "firstPressRight": 4,
-     "ease": 3.4,
-     "byWidth": {
-      "390": {
-       "goals": 5,
-       "reached": 2,
-       "presses": 0.6,
-       "wrongTurns": 0,
-       "firstPressRight": 2,
-       "ease": 3.4
-      },
-      "1280": {
-       "goals": 5,
-       "reached": 2,
-       "presses": 0.6,
-       "wrongTurns": 0,
-       "firstPressRight": 2,
-       "ease": 3.4
-      }
-     }
-    }
-   },
-   "worst-one-speaks": {
-    "feel": "Twenty-two items in four words. You open only the red ones.",
-    "easy": [
-     "A problem in one item shows on the whole order",
-     "The group is worked out again as each item is settled"
-    ],
-    "hard": [
-     "The reason takes a press, and since when is not always there",
-     "Two red groups do not say which is worse"
-    ],
-    "verdict": "ship",
-    "openIssues": [
-     "An item that is out of stock can also be marked shipped"
-    ],
-    "tested": {
-     "goals": 10,
-     "reached": 6,
-     "presses": 1.2,
-     "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 4.4,
-     "byWidth": {
-      "390": {
-       "goals": 5,
-       "reached": 3,
-       "presses": 1.2,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 4.4
-      },
-      "1280": {
-       "goals": 5,
-       "reached": 3,
-       "presses": 1.2,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 4.4
-      }
-     }
-    }
-   },
-   "several-parts-of-one-state": {
-    "feel": "Money and goods are read apart, and a pair that does not add up says so.",
-    "easy": [
-     "The contradiction is found without searching",
-     "Each side has its own next step"
-    ],
-    "hard": [
-     "Four presses from not shipped to shipped",
-     "On a phone the two headings scroll away with the first row"
-    ],
-    "verdict": "ship",
-    "openIssues": [
-     "On a phone, further down the list, only the words tell payment from delivery"
-    ],
-    "tested": {
-     "goals": 10,
-     "reached": 10,
-     "presses": 1.6,
-     "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 5.6,
-     "byWidth": {
-      "390": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 1.6,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 5.6
-      },
-      "1280": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 1.6,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 5.6
-      }
-     }
-    }
-   },
-   "watching-with-a-plan": {
-    "feel": "Calm and clear for one customer, but it is a panel with a badge, not a badge for a list.",
-    "easy": [
-     "Says when to come back, with no press",
-     "A double press does not answer for the next order"
-    ],
-    "hard": [
-     "No help with any other goal",
-     "A question to answer after every order"
-    ],
-    "verdict": "ship-with-caveats",
-    "openIssues": [
-     "Needs somebody to answer after each order, or it only ends on the date"
-    ],
-    "tested": {
-     "goals": 10,
-     "reached": 2,
-     "presses": 0,
-     "wrongTurns": 0,
-     "firstPressRight": 2,
-     "ease": 2.2,
-     "byWidth": {
-      "390": {
-       "goals": 5,
-       "reached": 1,
-       "presses": 0,
-       "wrongTurns": 0,
-       "firstPressRight": 1,
-       "ease": 2.2
-      },
-      "1280": {
-       "goals": 5,
-       "reached": 1,
-       "presses": 0,
-       "wrongTurns": 0,
-       "firstPressRight": 1,
-       "ease": 2.2
-      }
-     }
-    }
    }
   },
   "best": [
    {
-    "for": "Any status in a list, a table or a page title",
+    "for": "Any list or page that shows a status",
     "option": "quiet-dot-and-word",
-    "why": "The late order was found with no press and ease 7 of 7, because it was the only filled badge. It answers nothing else."
+    "why": "The late order was found with no press, and it takes the least room."
    },
    {
-    "for": "Work that waits, when people ask why",
+    "for": "People keep asking why something waits",
     "option": "state-with-reason",
-    "why": "The only option that gave both why and since when without a press, and it reached all five goals."
+    "why": "Reason and date were read with no press. It is the only option that reached all five goals."
    },
    {
-    "for": "People who move orders along all day",
+    "for": "The people who read the list also change the status",
     "option": "change-from-the-label",
-    "why": "Two presses to mark an order shipped. The others that could do it needed three or four."
+    "why": "Shipped in two presses, back in one more, and the menu says what else happens."
    },
    {
-    "for": "One row that stands for many items",
+    "for": "One row stands for many items",
     "option": "worst-one-speaks",
-    "why": "One late item out of five showed on the closed order, and settling all four items of another took three presses."
+    "why": "The one late item among five was put right with one press."
    },
    {
-    "for": "Payment and delivery that move separately",
+    "for": "Payment and delivery move separately",
     "option": "several-parts-of-one-state",
-    "why": "Refunded, but still being packed was found with no press and stopped with two, ease 7 of 7. No other option shows a contradiction."
+    "why": "It names the pair that does not add up, and two presses settled it."
    },
    {
-    "for": "Something to look at again later",
+    "for": "Not wrong yet, but somebody must look again",
     "option": "watching-with-a-plan",
-    "why": "It said when to come back with no press, ease 7 of 7. It reached none of the other goals, so use it beside a normal badge."
+    "why": "The only one that shows the day in the list. The badge with reason needed a press for it."
    }
   ],
   "fixed": [
@@ -1292,6 +1292,42 @@
     "severity": "minor",
     "what": "In the list the row buttons almost touched the edge of the table.",
     "fix": "They keep the same distance as the text on the left."
+   },
+   {
+    "option": "watching-with-a-plan",
+    "severity": "blocker",
+    "what": "A customer card and a question about complaints filled the picture. The badge was a corner of it and did nothing when pressed.",
+    "fix": "Rebuilt as a list of customers. The badge is the button, the panel holds the plan, and the software counts instead of asking."
+   },
+   {
+    "option": "watching-with-a-plan",
+    "severity": "major",
+    "what": "The day to look again could only be read in the panel.",
+    "fix": "With a date only, the badge says it: Watching until 11 January."
+   },
+   {
+    "option": "watching-with-a-plan",
+    "severity": "minor",
+    "what": "Setting it up took four fields and a sentence that repeated them. A very long subject squeezed the facts in the panel.",
+    "fix": "Three fields, and the subject is on the wide side of the panel."
+   },
+   {
+    "option": "state-with-reason",
+    "severity": "major",
+    "what": "An order ten days over its date was amber and On hold, while one two days over was red and Late.",
+    "fix": "A broken promise wins. Both are red and count the days: Late 10 days, Late 2 days."
+   },
+   {
+    "option": "worst-one-speaks",
+    "severity": "major",
+    "what": "Items that were out of stock or on hold could be marked as shipped.",
+    "fix": "They now have Start packing. Mark shipped comes after that, and a double click does not do both."
+   },
+   {
+    "option": "state-with-reason",
+    "severity": "minor",
+    "what": "After a change it read: Released, since 2:40 pm.",
+    "fix": "Released at 2:40 pm."
    }
   ]
  }

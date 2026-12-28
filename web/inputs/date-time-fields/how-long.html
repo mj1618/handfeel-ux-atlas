@@ -18,7 +18,7 @@
   @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
 
   .field { display: grid; gap: 6px; } .field .ui-input { font-variant-numeric: tabular-nums; }
-  .field .ui-btn--link { height: auto; outline-offset: 0; font-size: var(--fs-13); }
+  .field .ui-btn--link { height: auto; padding: 0; margin: 0; outline-offset: 0; font-size: var(--fs-13); }
   .add { display: flex; flex-wrap: wrap; gap: 8px; }
   .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); } .try > span { margin-right: 4px; }
   .try .ui-btn { font-variant-numeric: tabular-nums; }
@@ -28,7 +28,7 @@
 <main class="wrap">
   <div class="ui-card card" id="card">
     <div class="field"><label class="ui-label" for="spent">Time spent</label><input class="ui-input" id="spent" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="spent-back"><p class="back" id="spent-back"></p></div>
-    <div class="add" role="group" aria-label="Add to the time spent"><button type="button" class="ui-btn ui-btn--sm" data-add="5">+5 min</button><button type="button" class="ui-btn ui-btn--sm" data-add="15">+15 min</button><button type="button" class="ui-btn ui-btn--sm" data-add="60">+1 h</button></div>
+    <div class="add" role="group" aria-label="Change the time spent"><button type="button" class="ui-btn ui-btn--sm" data-add="-15" aria-label="Take off 15 min">−15 min</button><button type="button" class="ui-btn ui-btn--sm" data-add="15">+15 min</button><button type="button" class="ui-btn ui-btn--sm" data-add="60">+1 h</button></div>
     <div class="try" role="group" aria-label="Examples to try"><span>Type it any way</span><button type="button" class="ui-btn ui-btn--sm" data-try="1h 30">1h 30</button><button type="button" class="ui-btn ui-btn--sm" data-try="90m">90m</button><button type="button" class="ui-btn ui-btn--sm" data-try="1.5">1.5</button><button type="button" class="ui-btn ui-btn--sm" data-try="1:30">1:30</button></div>
   </div>
 </main>
@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#card').addEventListener('pointerdown', (e) => { if (e.target.closest('button')) e.preventDefault(); }); // the box keeps the focus
   $('#card').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return; const { add, min: to, try: t } = b.dataset;
-    if (add) { settle(); if (wrong) return; put(Math.min(DAY, (min ?? 0) + +add)); input.select(); say(length(min)); }
+    if (add) { settle(); if (wrong) return; if (min === null && add < 0) return; put(clamp((min ?? 0) + +add, 0, DAY)); input.select(); say(length(min)); }
     if (to) { touched = false; put(+to); input.focus(); input.select(); say(length(min)); }
     if (t) { input.focus(); input.value = t; live(); say(`${t} is ${length(min)}`); }
   });

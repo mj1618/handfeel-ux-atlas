@@ -83,5 +83,6 @@ The new collection fills the first screen: picture, name, line, button, then the
 ## Also consider
 
 - [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md): Shows every category with its count. Pick one to see the entries.
+- [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
 - [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md) in Shop home pages: One big offer on top, then rows of products you can add straight away.
 - [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.

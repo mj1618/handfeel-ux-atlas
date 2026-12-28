@@ -155,7 +155,7 @@ function readAddress() { const q = new URLSearchParams(location.hash.slice(1)); 
 /* set({ max: 600 }) asks again. why tells the layout what changed: filter, place, box, sort. */
 function set(change, { push = false, why = 'filter' } = {}) { if (why === 'place') change = { box: '', ...change }; Object.assign(S, change); try { history[push ? 'pushState' : 'replaceState'](push ? { inside: 1 } : history.state, '', address()); } catch (e) { /* the address is a comfort, not a must */ } draw(why); if (['filter', 'place', 'box'].includes(why)) ui.say(count()); }
 function draw(why) { find(); bar(); APP.draw(why); detail(); }
-const count = () => `${many(ALL.length)} ${S.box ? 'in this part of the map' : S.place && !area(S.place) ? 'within 2 km of ' + placeName() : 'in ' + placeName()}`;
+const count = () => `${many(ALL.length)} ${S.box ? 'in this part of the map' : S.place && !area(S.place) ? 'within 2 km of ' + placeName().replace('Your', 'your') : 'in ' + placeName()}`;
 addEventListener('popstate', () => { readAddress(); draw('back'); });
 
 /* ---------- The bar: place and filters ---------- */
@@ -269,7 +269,7 @@ class CityMap {
 /* The offer that appears after the map was moved */
 let live = false, liveWait;
 const offer = (map) => { const t = map.$('.m-offer'); if (!t) return; t.innerHTML = map.touched && !live && !map.quiet ? `<button class="ui-btn" type="button" data-here>${ic('search')}Search this area</button>` : ''; };
-function searchHere(map) { map.touched = false; set({ box: map.box().join(','), place: '' }, { why: 'box' }); }
+function searchHere(map) { map.touched = false; set({ box: map.box().join(','), place: '' }, { why: 'box' }); if (!live) map.el.focus({ preventScroll: true }); }
 function movedMap(map) { if (live) { clearTimeout(liveWait); liveWait = setTimeout(() => searchHere(map), 350); } else offer(map); }
 
 /* ---------- Presses that mean the same everywhere ---------- */
@@ -300,7 +300,7 @@ const map = new CityMap($('#map'), { pick, move: () => movedMap(map), blank: () 
 map.el.insertAdjacentHTML('beforeend', `<div class="m-top"><span class="m-offer"></span></div><div class="m-card card dock" id="card" hidden></div>`);
 let limit = 20, chosen = '', stay = 0, refused = ui.state === 'no-location', fresh = true;
 const distance = (h) => `<div class="way"><b>${far(km(h, spot(from()).p))}</b><span>from ${spotName()}</span><span class="extra">${h.size} m², ${free(h).replace('Free', 'free').replace('From', 'from')}</span>${h.pets ? '<span class="extra">Pets allowed</span>' : ''}</div>`;
-function list() { $('#count').textContent = count().replace('within 2 km of Your location', 'within 2 km of you'); $('#from').innerHTML = `<span id="sort">${sortBox()}</span><span class="from__p">Distance from <b>${spotName()}</b></span>${from() === 'me' ? `<span id="near"><button class="ui-btn ui-btn--sm" type="button" data-whole>${ic('x', 'sm')}Near me</button></span>` : `<span id="near"><button class="ui-btn ui-btn--sm" type="button" id="me">${ic('send', 'sm')}Near me</button></span>`}`;
+function list() { $('#count').textContent = count().replace('within 2 km of your location', 'within 2 km of you'); $('#from').innerHTML = `<span id="sort">${sortBox()}</span><span class="from__p">Distance from <b>${spotName()}</b></span>${from() === 'me' ? `<span id="near"><button class="ui-btn ui-btn--sm" type="button" data-whole>${ic('x', 'sm')}Near me</button></span>` : `<span id="near"><button class="ui-btn ui-btn--sm" type="button" id="me">${ic('send', 'sm')}Near me</button></span>`}`;
   $('#refused').innerHTML = refused ? `<div class="ui-alert ui-alert--info">${ic('info')}<div class="ui-alert__body"><p class="ui-alert__title">We cannot see where you are</p><p>Location is turned off for this site in your browser. Type a station, a place or an area instead.</p></div><button class="ui-btn ui-btn--sm" type="button" id="type">Type a place</button></div>` : '';
   $('#list').innerHTML = ALL.length ? `<ol class="homes">${ALL.slice(0, limit).map((h) => row(h, { side: distance(h) })).join('')}</ol><div class="more">${ALL.length > limit ? `<button class="ui-btn" type="button" id="more-homes">Show 20 more</button>` : ''}<span>${ALL.length > limit ? `${limit} of ${num(ALL.length)}` : `That is all ${num(ALL.length)}`}</span></div>` : nothing(); mark(); }
 const mark = () => $$('.listbox [data-row]').forEach((r) => r.classList.toggle('is-on', r.dataset.row === chosen));

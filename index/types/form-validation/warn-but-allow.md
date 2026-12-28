@@ -92,8 +92,7 @@ The last bills come above the form. The box is as wide as the field and its two 
 ## Tested by agents, not by people
 
 - Feel: It asks a fair question, shows the usual figure, and takes yes for an answer.
-- Reached 8 of 8 goals, 1.3 presses on average, ease 7 of 7
-- Easy: Both buttons name the amount, so the choice is read off the button; The last bills are beside the question; An amount over the limit looks clearly different and has no Keep
-- Hard: Save does not go through while a question is open, so it is not free of friction; On the phone the form moves up after Keep, and a second quick tap landed in the date field
-- Still open: Phone: a double tap on Keep puts the cursor in the next field. Nothing is changed by it.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 6.8 of 7
+- Easy: Both buttons name the amount, so the choice is read off the button; The last bills are beside the question; A true error looks clearly different and has no Keep
+- Hard: Save does not go through while a question is open, so it is not free of friction; The product has to know what is usual
 - Verdict: ship

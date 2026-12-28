@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The bar of the current minute is an outline until the minute is full
 - "Right now" is any visit that started in the last 5 minutes
 - No sound, no counting animation. Only new orders are tinted
-- A conversion rate on fewer than 100 visits is not shown. It says "Too few"
+- A conversion rate on fewer than 100 visits is not shown. It says "Too few". A point in a chart needs 20 visits, and when most points have fewer, a sentence stands in place of the line
 - If no data comes, the figures stay, the status says "Not live" and it tries again every 30 seconds
 - Period and comparison cannot be chosen: always today, always the same weekday last week
 

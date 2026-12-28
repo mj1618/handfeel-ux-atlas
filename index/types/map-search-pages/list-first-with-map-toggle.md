@@ -10,7 +10,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Avoid when: People choose by neighbourhood and would switch back and forth all the time
 - Gains: Room for more facts per result than any other layout; No map to fight with while scrolling; Fast on a slow line: the map is not drawn until somebody asks; The easiest one to use without seeing or pointing
 - Costs: On a computer many people never press Map; You have to remember what was where; Two homes 400 m away can lie in opposite directions, and the list does not show it
-- Seen in: Store locators, Most hotel search sites (list by default), Zoopla (list or map of the same results)
+- Seen in: Store locators, Hotel and holiday home sites that open as a list
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/list-first-with-map-toggle.html (add `?state=map`, `?state=no-location`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/list-first-with-map-toggle.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/list-first-with-map-toggle-phone.jpg)
 

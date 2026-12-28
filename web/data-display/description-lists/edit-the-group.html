@@ -81,10 +81,16 @@ function problem(f, v) {
   if (f.type === 'date' && !D.fromIso(v)) return 'Write a date like 17 Jan 2028.';
   if (f.type === 'num' && !/^\d+(\.\d+)?$/.test(v)) return `Write a number of ${f.unit}, such as ${read(f).split(' ')[0]}.`;
   if (f.id === 'seats' && +v < USED) return `At least ${USED}. That many people have a login.`;
+  if (['phone', 'mobile'].includes(f.id) && !/^\+?[\d\s().-]{6,}(\s*(ext|x)\.?\s*\d+)?$/i.test(v)) return 'Write a phone number, such as (02) 5550 0142.';
   if (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) return 'Write an address like name@company.com.';
   if (f.type === 'pick' && !f.opts.some(([o]) => o === v)) return `Choose a ${f.label.toLowerCase()} from the list.`;
   return '';
 }
+/* Typed "Vic" and went on without Enter: when only one choice starts like that, it is taken. The list alone would put the old answer back. */
+document.addEventListener('blur', (e) => {
+  const box = e.target.closest?.('[data-ui-combo]'), q = e.target.value?.trim().toLowerCase(); if (!box || !q) return;
+  const fits = $$('[role=option]', box).map((o) => o.dataset.value).filter((o) => o.toLowerCase().startsWith(q)); if (fits.length === 1) [e.target.value] = fits;
+}, true);
 const seatLimit = (plan) => ({ Starter: 10, Team: 50 })[plan] ?? Infinity;
 const SECTIONS = [
   { id: 'contact', name: 'Contact', ids: ['contact', 'email', 'phone'], check: () => ({}) },

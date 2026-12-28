@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Period, comparison and limits stay on when another report is opened. A saved report brings its own period and limits
 - A press on a column head sorts, a second press turns it round. The total stays at the bottom
 - A saved report keeps the question, not the figures: the period moves on with the calendar
-- A conversion rate on fewer than 100 visits is not shown. It says "Too few"
+- A conversion rate on fewer than 100 visits is not shown. It says "Too few". A point in a chart needs 20 visits, and when most points have fewer, a sentence stands in place of the line
 
 ## States
 
@@ -81,4 +81,5 @@ The report comes first with "All reports" above its title, which opens the list 
 
 - [Metric explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-explorer.md): Pick a measure, a split and limits at the side. One large chart answers.
 - [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- [Reports by category](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/reports-by-category.md) in Report library pages: Every report is a line of text under a heading such as Sales or Money.
 - [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.

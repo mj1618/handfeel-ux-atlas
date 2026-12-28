@@ -90,9 +90,8 @@ The two fields stay side by side, so the bracket still joins them. The box is un
 
 ## Tested by agents, not by people
 
-- Feel: The bracket shows at once which two answers belong together, and one press settles it.
-- Reached 8 of 8 goals, 1.5 presses on average, ease 6.8 of 7
-- Easy: Either side can be changed, and the change can be undone; The quiet line under each good pair confirms the result: $3,600 is left to pay
-- Hard: A one-press repair makes the pair agree, but not always with what was meant; Uses a line of space under every pair, also when all is well
-- Still open: Making the deposit equal to the total is allowed by the rule but seldom what somebody wants.
+- Feel: The bracket shows at once which two answers belong together, and one press usually settles it.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 6.7 of 7
+- Easy: Repairs show the value they put in, and can be undone; The quiet line under a good pair confirms the result: $3,600 is left to pay
+- Hard: When neither value can be worked out, you still pick or type one yourself; Uses a line of space under every pair, also when all is well
 - Verdict: ship

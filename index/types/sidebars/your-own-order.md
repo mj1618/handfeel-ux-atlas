@@ -90,8 +90,8 @@ The menu is a drawer without the three dots: there is no hover, and a wrong pres
 
 ## Tested by agents, not by people
 
-- Feel: Pinned pages are the fastest to reach of all options. What is hidden costs one press more, and you must know it is under More.
-- Reached 10 of 10 goals, 1.7 presses on average, ease 6.3 of 7
-- Easy: Invoices, pinned, was the first row, also on the phone; A hidden page shows its own row while you are on it; Undo after saving, and Escape while editing, both put the old menu back
-- Hard: Refunds is hidden here, and nothing in the menu says so except the word More
+- Feel: A pinned page is the fastest to reach of all options. A hidden one costs a press more, and you must think of More.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 6 of 7
+- Easy: Invoices, pinned, was the first row on both widths; Dragging, Cancel, Escape and Reset did what they say, and a saved menu survived a reload
+- Hard: Refunds is hidden here, and only the word More hints at it: 19 keys, or 3 taps
 - Verdict: ship

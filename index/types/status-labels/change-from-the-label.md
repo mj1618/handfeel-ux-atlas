@@ -87,8 +87,8 @@ The badge sits at the right of the row, 44 px high. The menu comes up from the b
 
 ## Tested by agents, not by people
 
-- Feel: Fast. The next status is the first entry, and a blocked one says what is missing.
-- Reached 4 of 10 goals, 0.6 presses on average, ease 3.4 of 7
-- Easy: Two presses to change a status; Undo, saving and not saved all stay in the row
-- Hard: Nothing on the badge says why an order is on hold; With a colour on most rows, the late one stands out less
+- Feel: Quick and safe. The menu says what else will happen before you pick.
+- Reached 4 of 10 goals, 0.6 presses on average, ease 3 of 7
+- Easy: Two presses to change, a third to undo; The blocked change says what is missing
+- Hard: Every row is filled with colour, so the late one stands out less than in the other lists; A tab stop on every row
 - Verdict: ship

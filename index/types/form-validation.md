@@ -51,7 +51,7 @@ An unusual value gets a warning with two buttons: change it or keep it. Best for
 
 ### 5. Cross-field validation (`rules-between-fields`)
 
-When two fields clash, one message joins both and offers ways to settle it. Best for: Start and end dates, a deposit and its total, shares that must add up. Avoid when: Each field stands alone, or more than three answers are involved. Then show a running total or the rules in a list. In the test: The bracket shows at once which two answers belong together, and one press settles it.
+When two fields clash, one message joins both and offers ways to settle it. Best for: Start and end dates, a deposit and its total, shares that must add up. Avoid when: Each field stands alone, or more than three answers are involved. Then show a running total or the rules in a list. In the test: The bracket shows at once which two answers belong together, and one press usually settles it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-between-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-between-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-between-fields.html)
 
 ### 6. Partial submit with held rows (`hold-only-the-doubtful`)
@@ -77,27 +77,28 @@ Good rows are sent; the few that look wrong wait in a list for your answer. Best
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for An ordinary form that fits on one or two screens: **Inline validation on blur**. The fault was read without a press and repaired in two. With four faults it took seven presses and some looking around.
-- Best for A long form, or one with parts that fold: **Error summary with links**. Three faults, one in a closed part, were cleared in six presses including Save, and none was missed. Hard-case ease was 7 on desktop, against 5 for inline messages alone.
-- Best for A new password, or one value with several rules: **Requirements checklist**. Two missed rules were solved with one new value, because each rule said what was missing.
-- Best for An amount, date or quantity that is odd but possible: **Non-blocking warning**. One press to change it or to keep it, and a true error had no way past.
-- Best for Two answers that must agree, such as start and end date: **Cross-field validation**. Swapping the dates took one press and could be undone. Three clashing pairs took three presses plus Create.
-- Best for Sending many invoices or payments at once: **Partial submit with held rows**. One press sent 197 of 200. The other three needed four presses and stopped nobody else.
+- Best for An ordinary form that fits on one or two screens: **Inline validation on blur**. The fault was read without a press and repaired with one. An own mistake was named on leaving the field, where the summary said nothing until Save.
+- Best for A long form, or one with parts that fold: **Error summary with links**. Three faults, one in a closed part, were cleared in four presses on a desktop and five on a phone, all but one from the same corner. Hard-case ease was 7, against 5 to 6 for inline messages alone.
+- Best for A new password, or one value with several rules: **Requirements checklist**. Every goal was reached with at most two presses and an ease of 7. Two missed rules were solved with one new value, because each said what was missing.
+- Best for An amount, date or quantity that is odd but possible: **Non-blocking warning**. One press to change it or to keep it, and letters or a value over the limit had no way past.
+- Best for Two answers that must agree, such as start and end date: **Cross-field validation**. Swapping the dates took one press and could be undone. Three clashes took four presses including Create, and one typed value on the desktop.
+- Best for Sending many invoices or payments at once: **Partial submit with held rows**. One press sent 197 of 200. The other three needed four more and stopped nobody else.
 
 Goals:
-1. Something here is off. Find out what, and where.
-2. Put the first one right with as little typing as possible.
-3. Finish, and be certain it went through.
-4. Hard case: several things are off at once. Clear every one without missing any.
+1. Something about what I put in is off. What is it, and what am I meant to do?
+2. Get that sorted with as little work as possible, and know that it is sorted.
+3. Try to finish too early. I must not lose anything I typed.
+4. Slip up myself with a silly value, and get out of it again.
+5. Hard case: several things are off at once. Clear them all, miss none, and know it went through.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Inline validation on blur | 4/4 | 3 | 4/4 | 6.3 | 4/4 | 3 | 4/4 | 6 | 0 |
-| Error summary with links | 4/4 | 2.3 | 4/4 | 7 | 4/4 | 2.3 | 4/4 | 6.5 | 0 |
-| Requirements checklist | 4/4 | 1.5 | 4/4 | 6.8 | 4/4 | 1.5 | 4/4 | 6.8 | 0 |
-| Non-blocking warning | 4/4 | 1.3 | 4/4 | 7 | 4/4 | 1.3 | 4/4 | 7 | 0 |
-| Cross-field validation | 4/4 | 1.5 | 4/4 | 6.8 | 4/4 | 1.5 | 4/4 | 6.8 | 0 |
-| Partial submit with held rows | 4/4 | 1.5 | 4/4 | 6.8 | 4/4 | 1.5 | 4/4 | 6.5 | 0 |
+| Inline validation on blur | 5/5 | 1.8 | 3/5 | 6.2 | 5/5 | 2 | 5/5 | 6.6 | 2 |
+| Error summary with links | 5/5 | 2 | 5/5 | 6.6 | 5/5 | 2.2 | 5/5 | 6.4 | 0 |
+| Requirements checklist | 5/5 | 1 | 5/5 | 7 | 5/5 | 1 | 5/5 | 7 | 0 |
+| Non-blocking warning | 5/5 | 1.4 | 5/5 | 6.8 | 5/5 | 1.6 | 5/5 | 6.8 | 0 |
+| Cross-field validation | 5/5 | 1.8 | 5/5 | 6.8 | 5/5 | 2 | 5/5 | 6.6 | 0 |
+| Partial submit with held rows | 5/5 | 2 | 5/5 | 6.6 | 5/5 | 1.8 | 5/5 | 6.4 | 0 |
 
 ## Often used with it
 

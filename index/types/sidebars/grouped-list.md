@@ -90,8 +90,8 @@ Below 768 px a 56 px bar holds a menu button and the shop name. The button opens
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to work out: every page is a word in view, and one press opens it. In a low window it needs scrolling.
-- Reached 10 of 10 goals, 1.5 presses on average, ease 6.2 of 7
-- Easy: Every goal took one press at 1280 px; The marked row is scrolled into view when somebody arrives by a link
-- Hard: At 1280 x 560, on Refunds, Home was scrolled out of view, and the shop name opens a list of shops and not Home; On the phone the Finance group starts below the edge of the drawer
+- Feel: Nothing to work out: every page is a word in view and one press away. On a phone the last group has to be scrolled to.
+- Reached 10 of 10 goals, 3.3 presses on average, ease 5.9 of 7
+- Easy: Four of five goals took one or two presses at 1280 px; On Shipping, Settings stays marked and the breadcrumb says Settings / Shipping
+- Hard: With Tab alone Refunds is 17 keys away. Tab into the menu, End, Arrow up and Enter needs 6; On the phone Finance starts below the edge of the drawer
 - Verdict: ship

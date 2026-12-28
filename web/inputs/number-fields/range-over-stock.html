@@ -17,13 +17,15 @@
   .stage { max-width: 420px; }
   .filter { display: grid; gap: var(--sp-4); }
   .top { display: flex; align-items: center; justify-content: space-between; min-height: 28px; }
-  .top .ui-btn { margin: -8px -10px -8px 0; } /* keeps the row the same height when it goes */
+  .top .ui-btn { margin-block: -8px; } /* keeps the row the same height when it goes */
   .top h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); }
   /* Bars are inset by half a thumb, so a bar stands exactly above the place that selects it */
   .sky { --half: 9px; --a: 0%; --b: 100%; }
   .sky svg { display: block; width: calc(100% - var(--half) * 2); height: 72px; margin: 0 var(--half) -11px; overflow: visible; }
   .sky .all { fill: var(--wash-3); }
-  .sky .in { fill: var(--primary); clip-path: inset(0 calc(100% - var(--b)) 0 var(--a)); transform-box: view-box; }
+  .sky .in { fill: var(--primary); clip-path: inset(0 calc(100% - var(--b)) 0 var(--a)); }
+  .sky .edge { fill: none; }
+  .sky { cursor: pointer; }
   .sky .ui-range2 { position: relative; }
   .ends { display: flex; justify-content: space-between; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
@@ -39,7 +41,7 @@
 <body>
 <main class="stage">
   <form class="filter" id="form" novalidate>
-    <div class="top"><h2 id="h">Price</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="reset" hidden>Any price</button></div>
+    <div class="top"><h2 id="h">Price</h2><button class="ui-btn ui-btn--link ui-btn--sm" type="button" id="reset" hidden>Reset</button></div>
     <div class="sky" id="sky" role="group" aria-labelledby="h">
       <svg id="bars" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="ui-range2" data-ui-range2><input class="ui-range" type="range" id="lo" min="0" max="200" value="0" aria-label="Lowest price"><input class="ui-range" type="range" id="hi" min="0" max="200" value="200" aria-label="Highest price"></div>
@@ -76,11 +78,18 @@
     return { on, flush };
   })();
 
-  /** The first press in a field selects the number, so typing replaces it. The next press puts the cursor where it lands. */
+  /** The first press on a finished number selects it all, so typing replaces it. The next press puts the cursor where it lands.
+      Finished means: before going in, and again after Enter or Escape. */
   const pickAll = (el) => {
-    let fresh = false;
-    el.addEventListener('pointerdown', () => { fresh = document.activeElement !== el; });
-    el.addEventListener('click', () => { if (fresh && el.selectionStart === el.selectionEnd) el.select(); fresh = false; });
+    let fresh = true;
+    el.addEventListener('blur', () => { fresh = true; });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') fresh = true; });
+    el.addEventListener('input', () => { fresh = false; });
+    // Browsers drop a selection only after the click when the press lands on it, so select once that is over. A part picked by dragging stays.
+    el.addEventListener('click', () => {
+      const all = el.selectionStart === el.selectionEnd || (!el.selectionStart && el.selectionEnd === el.value.length);
+      if (fresh && all) { el.select(); setTimeout(() => el.select()); } fresh = false;
+    });
   };
 
   /** The one line under a field: help, a doubt or what is wrong, with the ways out as buttons. */
@@ -98,6 +107,8 @@
     if (kind === 'bad') $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
     if (kind !== 'help') hf.announce(text);
   }
+  /** "$40.00", "1,240", "12 pcs" and "2,75" are all numbers. A comma groups thousands only where three digits follow. */
+  const digits = (text) => text.replace(/[\s$]/g, '').replace(/[−–]/g, '-').replace(/[a-z]+\.?$/i, '').replace(/,(?=\d{3}(\D|$))/g, '').replace(/^(-?\d+),(\d{1,2})$/, '$1.$2');
   const MIN = 0, MAX = 200, BIN = 5;
   /* 248 products: most cost $15 to $70, a few cost much more */
   let seed = 7; const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -115,7 +126,8 @@
     const n = (MAX - MIN) / BIN, count = Array.from({ length: n }, (_, i) => products.filter((s) => s.price >= MIN + i * BIN && (s.price < MIN + (i + 1) * BIN || i === n - 1)).length), top = Math.max(...count);
     const draw = count.map((c, i) => (c ? `<rect x="${i * 10 + 1}" y="${72 - Math.max(3, (c / top) * 72)}" width="8" height="${Math.max(3, (c / top) * 72)}"/>` : '')).join('');
     $('bars').setAttribute('viewBox', `0 0 ${n * 10} 72`);
-    $('bars').innerHTML = `<g class="all">${draw}</g><g class="in">${draw}</g>`;
+    // The clear rectangle makes the painted group as wide as the track. Without it the paint is measured from the first bar and starts too far right.
+    $('bars').innerHTML = `<g class="all">${draw}</g><g class="in"><rect class="edge" width="${n * 10}" height="72"/>${draw}</g>`;
   }
   /** Bars, handles, fields, count and button all say the same range. */
   function draw() {
@@ -146,9 +158,18 @@
       draw(); tell();
     });
   }
+  /** A press on the bars or the line brings the nearest handle there. A drag that ends there does not. */
+  let from = null;
+  $('sky').addEventListener('pointerdown', (e) => { from = e.target.closest('input') ? null : { x: e.clientX, y: e.clientY }; });
+  $('sky').addEventListener('click', (e) => {
+    if (!from || Math.hypot(e.clientX - from.x, e.clientY - from.y) > 6) return;
+    const box = $('bars').getBoundingClientRect(), v = Math.round(Math.min(MAX, Math.max(MIN, MIN + ((e.clientX - box.left) / box.width) * (MAX - MIN))));
+    const low = v < now.lo || (v <= now.hi && v - now.lo < now.hi - v), id = low ? 'lo' : 'hi';
+    leaving.flush(); calm(); now[id] = v; draw(); tell(); $(id).focus();
+  });
   /** Fields are read when they are left, because 1 on the way to 15 is not a range. */
   function settle(id) {
-    const other = id === 'from' ? 'to' : 'from', num = (x) => { const t = $(x).value.replace(/[$\s,]/g, ''); return t ? Number(t) : x === 'from' ? MIN : MAX; }, a = num('from'), b = num('to');
+    const other = id === 'from' ? 'to' : 'from', num = (x) => { const t = digits($(x).value); return t ? Number(t) : x === 'from' ? MIN : MAX; }, a = num('from'), b = num('to');
     if (a === now.lo && b === now.hi && !wrong) { $('from').value = $('from').value.trim() ? $('from').value : MIN; return draw(); }
     // The message stays until there is another one: a press on its button may be what left the field
     wrong = false; for (const x of ['from', 'to']) $(x).removeAttribute('aria-invalid');

@@ -72,7 +72,8 @@ function counter(at, id) {
   const $ = (s) => at.querySelector(s), area = $('textarea'), copy = $('.grow > div'), out = $('.below p'), msg = $(`#${id}-m`);
   const fits = new Text(), extra = new Text(), mark = document.createElement('mark'); mark.append(extra); copy.append(fits, mark, '\u200b');
   let timer, said = '', shown = '', refused = false;
-  const selectExtra = () => { area.focus(); area.setSelectionRange(cutAt(area.value, LIMIT), area.value.length); };
+  /* From the start of the word where it stops fitting, so that deleting never leaves half a word */
+  const selectExtra = () => { const v = area.value, cut = cutAt(v, LIMIT), word = /\S/.test(v[cut] ?? ' ') ? v.slice(0, cut).search(/\s+\S{0,30}$/) : -1; area.focus(); area.setSelectionRange(word > 0 ? word : cut, v.length); };
   function note(error) { refused = !!error; msg.className = error ? 'ui-error' : 'ui-help'; if (error) msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${error}</span>`; else msg.textContent = HINT; }
   function paint() {
     const v = area.value, cut = cutAt(v, LIMIT), used = count(v), left = LIMIT - used, over = left < 0;

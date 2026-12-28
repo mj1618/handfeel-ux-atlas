@@ -4,12 +4,12 @@
 A countdown asks if you are still there before it signs you out.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Banking, health, government and staff systems, where an open page on a shared computer is a real risk.
 - Avoid when: Nothing on the page is private, or people read for a long time without touching anything. Keep them signed in.
 - Gains: An abandoned page closes itself; One press or Escape to stay; Missing it costs a password, not the work; Meets the accessibility rule on time limits
-- Costs: Interrupts people who were only reading; Needs a server draft of everything they type; The warning is easily missed in another tab; Every tab has to agree on the time
+- Costs: Interrupts people who read one screen for long; Needs a server draft of everything they type; The warning is easily missed in another tab; Every tab has to agree on the time
 - Seen in: HMRC online services, DWP: Apply for Access to Work, Pension Credit and Carer's Allowance
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/about-to-sign-out.html (add `?state=filling-in`, `?state=signed-out`, `?state=restored`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/about-to-sign-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/about-to-sign-out-phone.jpg)
@@ -23,16 +23,16 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Nothing is pressed or typed for 13 minutes. The dialog opens at 2:00.
+1. Nothing is pressed, typed or scrolled for 13 minutes. The dialog opens at 2:00.
 2. Stay: the dialog closes, the focus is back in the same field, a toast says they are still signed in, and the 15 minutes start again.
 3. No answer: at 0:00 the page is emptied and replaced by "We signed you out at 2:42 pm".
 4. They type the password and are back in the same field of the same form, with a toast that gives the time of the last save.
-5. Someone else signs in with another account and sees only their own things. The first person's draft stays with its own account.
+5. Someone else gets an empty form, also when a password was half typed, signs in with another account and sees only their own things. The first person's draft stays with its own account.
 
 ## Behaviour
 
 - The session ends after 15 quiet minutes. The warning comes 2 minutes before.
-- Pressing and typing count as being there. Moving the pointer and an open video do not.
+- Pressing, typing and scrolling count as being there. Moving the pointer and an open video do not.
 - Once the dialog is open only an answer counts, so a stray key does not keep it alive.
 - Escape means stay. A press outside does nothing.
 - Count against the clock, not with a timer. A laptop that wakes after an hour goes straight to the signed-out page.
@@ -85,3 +85,12 @@ A sheet from the bottom with two wide buttons. Phones lock themselves, so many p
 
 - [Session expired dialog](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/sign-in-again-in-place.md): Your session ended: sign in again in a dialog, and nothing you typed is lost.
 - [Screen lock with PIN](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/quick-lock.md): Lock a shared screen, and unlock it or switch person with four digits.
+
+## Tested by agents, not by people
+
+- Feel: Polite but firm. You always know how long is left, and missing it costs one password.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.2 of 7
+- Easy: Staying takes one key; Nothing private is left on the screen after the time is up; The half-written note comes back, with the cursor in it
+- Hard: The countdown covers the page of somebody who is sitting and reading; A lost password means a trip through the email
+- Still open: In another tab only the page title counts down, so the warning is easy to miss
+- Verdict: ship

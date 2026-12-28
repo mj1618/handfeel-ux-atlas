@@ -46,6 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 - On the day: a line at the current time, “On now, until 1:45 pm” in the running talks, past ones quiet
 - On the day the phone list opens at now, with the past folded away
 - A change of room or time is shown in the talk, and people who marked it get a message
+- Messages stand above the bar at the bottom, never on it
 - More than five rooms: choose rooms, or group them into tracks
 
 ## States

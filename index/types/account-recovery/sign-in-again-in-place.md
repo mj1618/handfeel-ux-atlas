@@ -4,12 +4,12 @@
 Your session ended: sign in again in a dialog, and nothing you typed is lost.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Editors, long forms, admin screens and any page that stays open for hours or days.
 - Avoid when: What is on the page must be hidden from the next person at the computer. Then clear the page as well.
 - Gains: Nothing typed is lost, and nobody has to find their place again; One field, because the account is known; The press that was interrupted finishes by itself; Covers every reason a session ends, not only time
-- Costs: The page stays readable while signed out; Everything that talks to the server must be able to wait and try again; What is not saved lives only in this tab until they sign in; Company sign-in needs a small window of its own
+- Costs: The page stays readable while signed out, until somebody closes the dialog and signs out from the menu; Everything that talks to the server must be able to wait and try again; What is not saved lives only in this tab until they sign in; Company sign-in needs a small window of its own
 - Seen in: WordPress admin
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/sign-in-again-in-place.html (add `?state=still-typing`, `?state=wrong-password`, `?state=by-code`, `?state=saved`, `?state=signed-in`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/sign-in-again-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/sign-in-again-in-place-phone.jpg)
@@ -37,14 +37,14 @@ Rebuild it with the product's own components. Not tested yet.
 - The account is fixed: this work belongs to one person, so there is no way to change it in the dialog.
 - A press outside does not close the dialog. Escape and "Not now" do. The page stays editable, the bar stays, and the next save asks again.
 - The code route works in the same dialog: six digits, 10 minutes, five tries, a new one after 30 seconds. The sixth right digit signs in without a press.
-- After signing in say so once in a toast. Do not reload the page.
+- After signing in say so once in a toast that does not cover the page's own button. Do not reload the page.
 
 ## States
 
 - signed in: "Saved 2:02 pm" beside the button
 - signed out, still typing: bar, and "Not saved"
 - dialog with the password, and with the code
-- wrong password: says that it was changed, if that is why the session ended
+- wrong password: "That is not the password for this account". If a changed password is why the session ended, say that instead
 - saved: dialog gone, toast, and the next step or the same field
 
 ## Keyboard
@@ -66,7 +66,7 @@ The dialog is a sheet from the bottom with its two buttons side by side. The pag
 
 ## Wording
 
-- Time and reason, never "Session expired": "You were signed out at 2:09 pm, because your password was changed on another device."
+- Time and reason, not only "Session expired": "You were signed out at 2:09 pm, because sessions end after 12 hours."
 - Say what is safe: "What you typed is still here."
 - Name the button after both things it does: "Sign in and save".
 
@@ -81,3 +81,12 @@ The dialog is a sheet from the bottom with its two buttons side by side. The pag
 - [Session timeout warning](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/about-to-sign-out.md): A countdown asks if you are still there before it signs you out.
 - [Step-up authentication](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
 - [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+
+## Tested by agents, not by people
+
+- Feel: Hardly an interruption. The page never moves, and the press you made still counts.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6 of 7
+- Easy: One field, because the account is known; Not now and Escape are safe: the page and the text stay; A code by email is one press away
+- Hard: Leaving for good is three presses, and the page can be read all that time
+- Still open: The page stays readable while signed out. On shared computers use the session timeout warning, which hides it
+- Verdict: ship-with-caveats

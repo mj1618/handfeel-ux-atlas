@@ -82,7 +82,7 @@
   @container en (max-width: 680px) {
     .en__head { padding-left: 16px; padding-right: 12px; } .en__facts { margin-inline: 16px; grid-template-columns: 1fr 1fr; }
     .en__facts > div:nth-child(odd) { padding-left: 0; border-left: 0; } .en__facts > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
-    .en__thread, .en__stop { padding-inline: 16px; } .sent > p { flex-basis: 100%; min-height: 24px; } .sent > .ui-icon { position: absolute; } .sent > p { padding-left: 28px; } .sent > p + .ui-btn { margin-left: auto; } .reply, .sent { margin-inline: 12px; margin-bottom: 12px; } .en__note { padding-left: 16px; }
+    .en__thread, .en__stop { padding-inline: 16px; } .sent > p { flex-basis: 100%; min-height: 24px; } .sent > .ui-icon { position: absolute; } .sent > p { padding-left: 28px; } .sent > p + .ui-btn { margin-left: auto; } .sent:not(:has(.ui-btn + .ui-btn)) { > p { flex-basis: 0; padding-left: 0; } > .ui-icon { position: static; } } .reply, .sent { margin-inline: 12px; margin-bottom: 12px; } .en__note { padding-left: 16px; }
   }
   @media (max-width: 640px) { .reply textarea { font-size: 16px; } }
 
@@ -134,7 +134,7 @@
   .month .is-first > span { border-radius: var(--r-md) 0 0 var(--r-md); } .month .is-last > span { border-radius: 0 var(--r-md) var(--r-md) 0; } .month .is-first.is-last > span { border-radius: var(--r-md); }
   .keys { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); } .keys li { display: flex; align-items: center; gap: 6px; } .keys i { width: 16px; height: 12px; border-radius: 3px; background: var(--wash-3); } .keys .k-asked { background: color-mix(in oklab, var(--accent) 24%, var(--bg)); } .keys .k-both { background: color-mix(in oklab, var(--bad) 30%, var(--bg)); }
   .near h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .near button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 36px; align-items: center; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer; } .near button:hover b { text-decoration: underline; text-underline-offset: 3px; } .near b { font-weight: var(--fw-regular); } .near small { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
-  .pocket { display: none; }
+  .pocket, .steps { display: none; }
 
   /* Narrow: no dividers. The list is one screen; message and dates take turns on the next. */
   @media (max-width: 719px) {
@@ -144,7 +144,7 @@
     [data-view="item"] .side { visibility: hidden; } [data-view="item"] .pocket { display: flex; } .pocket { grid-area: 1 / 1; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px 0 6px; }
     [data-tab="message"] .cot, [data-tab="dates"] .thing { visibility: hidden; }
     .find { padding-inline: 16px; } .side .panetop h2 { font-size: 22px; line-height: 28px; } .panetop { padding-top: 14px; } .cot { background: var(--surface); } .month { max-width: none; } .month td { height: 44px; }
-    .en__head { flex-wrap: wrap; padding: 10px 8px 10px 16px; } .en__title { flex: 1 1 100%; }
+    .en__head { flex-wrap: wrap; padding: 10px 8px 10px 16px; } .en__title, .en__acts { flex: 1 1 100%; } .steps { order: 1; display: flex; margin-left: auto; }
   }
 </style>
 </head>
@@ -314,7 +314,7 @@ function List(el, { onOpen, empty }) {
     if (n) { ev.preventDefault(); if (!at) select(items[0].id, { open: 'keys', focus: true }); else step(n); }
     else if (ev.key === 'Enter' || ev.key === ' ') { const r = ev.target.closest('.erow'); if (r) { ev.preventDefault(); select(r.dataset.id, { open: 'press' }); } }
   });
-  return { el, step, select, render, row, get at() { return at; }, set at(v) { at = v; mark(); }, get items() { return items; }, set(next, o = {}) { items = next; q = o.q ?? q; sort = o.sort ?? sort; render(); },
+  return { el, step, select, render, row, get at() { return at; }, set at(v) { at = v; mark(); }, get items() { return items; }, set(next, o = {}) { const cleared = q && o.q === ''; items = next; q = o.q ?? q; sort = o.sort ?? sort; render(); if (cleared) row(at)?.scrollIntoView({ block: 'nearest' }); },
     update(e) { const r = row(e.id); if (!r || !el.contains(r)) return; const had = document.activeElement === r; r.outerHTML = rowHTML(e, q); mark(); if (had) row(e.id).focus({ preventScroll: true }); } };
 }
 
@@ -349,7 +349,7 @@ function Enquiry(host, o = {}) {
     if (e.gone?.known) { host.innerHTML = `<section class="en" aria-label="Enquiry from ${esc(e.guest)}"><header class="en__head">${o.lead?.(e) ?? ''}<div class="en__title"><${H} tabindex="-1">${esc(e.guest)}</${H}><p>${e.id}</p></div></header><div class="en__stop"><h2>This enquiry was merged into ${e.gone.into}</h2><p>${e.gone.by} did it at ${e.gone.at}, while your list was open. ${esc(e.first)} had asked twice, on the website and by phone. Nothing is lost.</p><div class="ui-row"><button class="ui-btn ui-btn--primary" data-do="into">Open ${e.gone.into}</button><button class="ui-btn" data-do="drop">Take it off my list</button></div></div></section>`; return; }
     const ok = seen.has(e.id), broke = e.broke;
     host.innerHTML = `<section class="en" aria-label="Enquiry from ${esc(e.guest)}">${head()}${note}<div class="en__scroll" tabindex="-1">${factsHTML(e)}${broke ? `<div class="en__stop"><h2>The messages did not load</h2><p>The dates and the quote above are right. The connection dropped before the messages arrived.</p><div class="ui-row"><button class="ui-btn" data-do="retry">${ico('refresh')}Try again</button></div></div>` : ok ? `<div class="en__thread">${threadHTML(e)}</div>` : waitHTML}</div>${broke || o.reply === false ? '' : foot()}</section>`;
-    $('.en__scroll', host).scrollTop = scrolls.get(e.id) ?? 0;
+    $('.en__scroll', host).scrollTop = scrolls.get(e.id) ?? 0; const t = $('textarea', host); t?.setSelectionRange(t.value.length, t.value.length); // go on after the last word
   }
   function load() {
     clearTimeout(timer); if (!e || seen.has(e.id) || e.gone?.known || e.broke) return;
@@ -503,7 +503,9 @@ const focusList = () => { const r = list.row(list.at) ?? $('.erow', list.el); r?
 const find = Finder($('#find'), { apply(items, f) { list.set(items, f); if (item.e) item.draw(); } });
 const openIt = (id) => { if (!list.items.some((e) => e.id === id)) find.clear(); list.select(id, { open: 'keys', focus: !phone() && !now.fl }); };
 const goNew = () => { const e = nextNew(list.items, item.e?.id) ?? nextNew(E); if (e) openIt(e.id); else ui.toast('Every enquiry has been read'); };
+const edge = (n, e) => { const i = list.items.indexOf(e); return i >= 0 && !list.items[i + n] ? ' aria-disabled="true"' : ''; };
 const item = Enquiry($('#item'), {
+  acts: (e) => `<span class="steps"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="-1"${edge(-1, e)} aria-label="Previous enquiry">${ico('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="1"${edge(1, e)} aria-label="Next enquiry">${ico('chevron-down')}</button></span>`,
   onChange(e, what) { list.update(e); if (what !== 'draft' && what !== 'read') dates(); }, onNext: goNew, onLeave: () => (phone() || now.fl ? document.activeElement.blur() : focusList()?.focus()),
   note: (e) => (!phone() && !list.items.includes(e) ? '<div class="en__note"><span>Still open, but not in the list as it is filtered now.</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-clear>Show all enquiries</button></div>' : ''),
   onMissing(what, e) { if (what === 'into') return openIt(e.gone.into); const i = list.items.indexOf(e), next = list.items[i + 1] ?? list.items[i - 1]; E.splice(E.indexOf(e), 1); find.run(); if (next) openIt(next.id); },
@@ -535,11 +537,12 @@ function dates(stay_) {
 const tab = (t) => { desk.dataset.tab = t; $$('.pocket .ui-segment button').forEach((b) => b.setAttribute('aria-pressed', b.value === t)); };
 $('.pocket').addEventListener('ui:change', (ev) => tab(ev.detail.value));
 document.addEventListener('click', (ev) => {
-  const t = ev.target.closest('[data-fold-it], [data-unfold], [data-layout], [data-month], [data-offer], [data-near], [data-clear], [data-home], #back'); if (!t) return;
+  const t = ev.target.closest('[data-fold-it], [data-unfold], [data-layout], [data-month], [data-offer], [data-near], [data-clear], [data-home], [data-step], #back'); if (!t) return;
   if (t.dataset.foldIt) fold(t.dataset.foldIt, true); else if (t.dataset.unfold) fold(t.dataset.unfold, false); else if (t.dataset.layout) layout(t.dataset.layout, { glide: true });
   else if (t.dataset.month) { month = +t.dataset.month ? month + +t.dataset.month : 0; const m = t.dataset.month; dates(true); ($(`[data-month="${m}"]:not([hidden])`) ?? $('[data-month="1"]')).focus(); }
   else if (t.dataset.offer) { const a = +t.dataset.offer, e = item.e; if (phone()) tab('message'); item.write(`I am sorry, ${e.cottage.name} is taken for part of those dates. ${span(a, a + e.nights * DAYMS)} is free, for the same ${gbp(e.quote)}. Would that suit you?`); }
   else if (t.dataset.near) { openIt(t.dataset.near); if (phone()) tab('message'); } else if (t.matches('[data-clear]')) { find.clear(); find.input.focus(); if (item.e) list.select(item.e.id); } else if (t.matches('[data-home]')) ev.preventDefault();
+  else if (t.dataset.step) { list.step(+t.dataset.step, { focus: false, wait: 0 }); $(`[data-step="${t.dataset.step}"]`)?.focus(); }
   else if (t.id === 'back') { if (over) history.back(); else { address(''); toList(); } }
 });
 document.addEventListener('keydown', (ev) => {

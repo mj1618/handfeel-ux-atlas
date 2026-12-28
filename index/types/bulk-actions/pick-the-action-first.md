@@ -4,12 +4,12 @@
 Choose a job and get only the records that are ready for it, already ticked.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Jobs that come back: invoicing shipped orders, paying bills, sending reminders, printing labels.
 - Avoid when: What to do differs from one time to the next. Then start from the table with an action bar.
 - Gains: Nobody hunts for the right rows, and nothing is forgotten; No wrong records: those not ready are not there; Shows what comes out: 8 invoices from 24 orders; One press when everything is right
-- Costs: Each job is its own page to build; Only for jobs known in advance; A wrong "ready" rule hides records, so the ones left out must be findable
+- Costs: Each job is its own page to build; Only for jobs known in advance; Slow for picking just a few: untick all, then tick. A wrong "ready" rule hides records, so the ones left out must be findable
 - Seen in: Jobber
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/pick-the-action-first.html (add `?state=some-out`, `?state=result`, `?state=nothing-ready`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/pick-the-action-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/pick-the-action-first-phone.jpg)
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Untick all of a group: its row goes quiet and says "Not this time". It is back in the list for the next run
 - Changing "one invoice per" changes the result count at once, not the ticks
 - Numbers on the jobs count ready records only, and go down when a run is finished
-- Two people at once: a record already done by the other is dropped from the run and named in the result
+- Opening "3 orders are not in this list" scrolls it into view, so the reasons are not hidden behind the bar
 - Changing the job starts fresh: nothing is remembered from the last one
 
 ## States
@@ -87,3 +87,12 @@ The jobs stay in one row on top. Run choices stand under each other. Each group 
 
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md): Before it runs, it shows which records will go, which will not, and why.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md): Similar requests are grouped for one decision; unusual ones are listed separately.
+
+## Tested by agents, not by people
+
+- Feel: The work is laid out ready. You check a list, not hunt for rows, and press once.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.3 of 7
+- Easy: 24 orders became 8 invoices with one press; The button counts what comes out: "Create 7 invoices" after one customer was unticked; The result lists every invoice, with Undo this run below it
+- Hard: Taking just a few means unticking everything first; The three orders that are not ready can be read, but not put right there; On a phone a message can cover the main button for a few seconds when the list is short
+- Still open: Reasons for orders that are not ready have no link to put them right
+- Verdict: ship

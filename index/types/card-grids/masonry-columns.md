@@ -75,8 +75,9 @@ Two columns, 12 px apart. The photo in full fills the screen, with previous and 
 - phone: Two columns that go on while you scroll. See [Masonry picture feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/masonry-picture-feed.md) in Feed pages: A wall of pictures in columns; press one to read it, or save it for later.
 - tablet: Three or four columns; pinch to change their number.
 - tv: Rows of equal height instead, because arrow keys need rows.
-- desktop: Rows of equal height grouped by day, when people look for a date.
+- desktop: Rows of equal height grouped by day, when people look for a date. See [Photo timeline by date](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/photo-timeline-by-date.md) in Media library pages: All pictures in the order they were taken, day by day, with a year rail to jump along.
 
 ## Also consider
 
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
+- [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.

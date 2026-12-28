@@ -66,11 +66,18 @@
     return { on, flush };
   })();
 
-  /** The first press in a field selects the number, so typing replaces it. The next press puts the cursor where it lands. */
+  /** The first press on a finished number selects it all, so typing replaces it. The next press puts the cursor where it lands.
+      Finished means: before going in, and again after Enter or Escape. */
   const pickAll = (el) => {
-    let fresh = false;
-    el.addEventListener('pointerdown', () => { fresh = document.activeElement !== el; });
-    el.addEventListener('click', () => { if (fresh && el.selectionStart === el.selectionEnd) el.select(); fresh = false; });
+    let fresh = true;
+    el.addEventListener('blur', () => { fresh = true; });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') fresh = true; });
+    el.addEventListener('input', () => { fresh = false; });
+    // Browsers drop a selection only after the click when the press lands on it, so select once that is over. A part picked by dragging stays.
+    el.addEventListener('click', () => {
+      const all = el.selectionStart === el.selectionEnd || (!el.selectionStart && el.selectionEnd === el.value.length);
+      if (fresh && all) { el.select(); setTimeout(() => el.select()); } fresh = false;
+    });
   };
 
   /** The one line under a field: help, a doubt or what is wrong, with the ways out as buttons. */
@@ -88,6 +95,8 @@
     if (kind === 'bad') $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
     if (kind !== 'help') hf.announce(text);
   }
+  /** "$40.00", "1,240", "12 pcs" and "2,75" are all numbers. A comma groups thousands only where three digits follow. */
+  const digits = (text) => text.replace(/[\s$]/g, '').replace(/[−–]/g, '-').replace(/[a-z]+\.?$/i, '').replace(/,(?=\d{3}(\D|$))/g, '').replace(/^(-?\d+),(\d{1,2})$/, '$1.$2');
   const LO = 1, HI = 50, ROOF = 1000, EACH = 12;
   const el = $('team'), r = $('roughly'); let n = 24, kept = 24;
   $('marks').innerHTML = [1, 10, 20, 30, 40, 50].map((v) => `<span style="--at:${((v - LO) / (HI - LO)) * 100}%">${v}</span>`).join('');
@@ -100,7 +109,7 @@
   function setTo(v) { n = kept = v; el.value = plain(v); slide(); answer(); past(); }
   /** While typing: follow every number that works and stay quiet about the rest. On leaving: say what is wrong. */
   function typed(done) {
-    const text = el.value.replace(/[\s,]/g, ''), v = Number(text);
+    const text = digits(el.value), v = Number(text);
     const wrong = !text ? 'Enter the number of people.' : !/^-?(\d+\.?\d*|\.\d+)$/.test(text) ? 'Enter a number.' : v % 1 ? 'Whole people only.' : v < LO ? 'You need at least 1 person.' : v > ROOF ? 'Over 1,000 people? Call us for a price.' : '';
     if (!wrong) { if (done) setTo(v); else { n = v; el.removeAttribute('aria-invalid'); slide(); answer(); past(); } return; }
     answer(false); if (!done) put('team', 'help', 'Drag, or type the exact number'); if (done) { clearTimeout(quiet); n = kept; slide(); put('team', 'bad', wrong, [[`Go back to ${plain(kept)}`, () => setTo(kept)]]); }

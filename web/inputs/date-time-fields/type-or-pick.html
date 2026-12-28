@@ -19,7 +19,7 @@
 
   .wrap { --w: 760px; }
   .forms { grid-template-columns: 300px minmax(0, 1fr); gap: 0 40px; padding: 24px 28px 28px; }
-  .big.has-room { min-height: 452px; } .rest { display: grid; gap: 14px; align-content: space-between; }
+  .big { transition: min-height var(--dur-3) var(--ease-out) .4s; } .big.has-room { min-height: 452px; } .rest { display: grid; gap: 14px; align-content: space-between; }
   .rest > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 12px; }
   .cap { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .big > .cap { margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
   .which { display: grid; gap: 8px; padding-top: 2px; } .which > p { margin: 0; } .which > div { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -162,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
       date = null; const r = readDate(input.value, { last });
       if (r.either) { ask(r.either); cal.set(null); cal.move(r.either[0]); return; }
       if (!r.d) { line(hint); cal.set(null); if (r.month && gap(r.month, last) > 0) cal.move(gap(r.month, today) > 0 ? today : r.month); return; }
-      const no = outside(r.d); line(no || `<b>${long(r.d)}</b>, ${away(r.d)}`); if (!no) cal.set(r.d);
+      const no = outside(r.d); line(no || `<b>${long(r.d)}</b>, ${away(r.d)}`); if (!no) cal.set(r.d); else { cal.set(null); cal.move(gap(r.d, last) < 0 ? last : today); }
     }
     /* On Enter or when leaving: take it, ask, or say what is wrong. */
     function settle() {
@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const isOpen = () => pop.matches(':popover-open'), ours = (t) => pop.contains(t) || root.contains(t);
     function open(focus = true) { ui.show(pop, input.parentElement, { align: 'start', manual: true }); btn.setAttribute('aria-expanded', true); note.textContent = rest(); if (focus) cal.focus(); }
-    function shut() { ui.hide(pop); btn.setAttribute('aria-expanded', false); }
+    function shut() { root.closest('.has-room')?.classList.remove('has-room'); ui.hide(pop); btn.setAttribute('aria-expanded', false); }
     btn.addEventListener('click', () => { if (isOpen()) shut(); else { const r = readDate(input.value, { last }); if (r.d && !outside(r.d)) cal.set(r.d); open(); } });
     /* The calendar stays while the box is used, so it follows the typing. A press anywhere else closes it. */
     document.addEventListener('pointerdown', (e) => { if (isOpen() && !ours(e.target)) shut(); });
@@ -190,10 +190,10 @@ document.addEventListener('DOMContentLoaded', () => {
     pop.addEventListener('keydown', (e) => { if (e.key !== 'Tab') return; const all = $$('button:not([tabindex="-1"])', pop), i = all.indexOf(document.activeElement); if ((e.shiftKey && i === 0) || (!e.shiftKey && i === all.length - 1)) { e.preventDefault(); (e.shiftKey ? input : all[0]).focus(); } });
 
     input.addEventListener('input', () => { live(); if (isOpen()) note.textContent = $('p', back)?.textContent || hint; }); // the calendar covers the line, so it says it too
-    input.addEventListener('focus', () => { if (date) input.select(); });
+    input.addEventListener('focus', () => { if (date || input.hasAttribute('aria-invalid')) input.select(); }); // the next try replaces a finished date, and a refused one
     input.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown') { e.preventDefault(); if (!isOpen()) btn.click(); else cal.focus(); }
-      if (e.key === 'Enter') { e.preventDefault(); if (settle()) { shut(); input.select(); } else if (asking) $('.which button', root).focus(); else input.select(); }
+      if (e.key === 'Enter') { e.preventDefault(); if (settle()) { shut(); input.select(); } else if (asking) $('.which button', root).focus(); else { if (isOpen() && !readDate(input.value, { last }).month) shut(); input.select(); } } // out of the way: the reason stands under the box
     });
     input.addEventListener('blur', (e) => { const t = e.relatedTarget; if (!t || !ours(t) || t === x) settle(); });
     back.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) e.preventDefault(); }); // leaving the box must not redraw the choice under the press

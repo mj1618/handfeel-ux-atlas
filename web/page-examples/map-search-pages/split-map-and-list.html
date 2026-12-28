@@ -59,7 +59,7 @@
   .duo .m-top { left: var(--sp-4); justify-content: flex-start; } .auto { padding: 0 12px; min-height: 36px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); font-size: var(--fs-13); display: flex; align-items: center; cursor: pointer; } .auto .ui-choice { min-height: 0; }
   .m-card { position: absolute; z-index: 8; width: 348px; } .m-card .ui-btn[data-shut] { position: absolute; right: 4px; top: 4px; z-index: 2; } .m-card .home:first-child .heart { right: 38px; } .m-card .home__rent { padding-right: 70px; } .m-card ul { max-height: 280px; overflow: auto; }
   .m-msg { position: absolute; inset: 0; z-index: 9; display: grid; place-content: center; justify-items: center; gap: var(--sp-2); padding: var(--sp-6); background: var(--surface-2); text-align: center; cursor: default; } .m-msg h2 { font-size: var(--fs-16); }
-  @media (min-width: 1500px) { .duo { grid-template-columns: 760px minmax(0, 1fr); } .homes { display: grid; grid-template-columns: 1fr 1fr; } .homes .home { grid-template-columns: 140px minmax(0, 1fr); } .homes .home:nth-child(2)::before { display: none; } }
+  @media (min-width: 1500px) { .duo { grid-template-columns: 760px minmax(0, 1fr); } .homes { display: grid; grid-template-columns: 1fr 1fr; } .homes .home { grid-template-columns: 112px minmax(0, 1fr); gap: var(--sp-3); } .homes .home:nth-child(2)::before { display: none; } }
   @media (max-width: 859px) { .duo { grid-template-columns: minmax(0, 1fr); grid-template-rows: 38dvh minmax(0, 1fr); height: calc(100dvh - 60px); } .duo.is-map { grid-template-rows: minmax(0, 1fr) 0; } .duo.is-map .left { visibility: hidden; } .duo > .map { order: -1; } .left { border: 0; } .left .listhead { padding: var(--sp-2) var(--sp-4); } .listhead h1 { font-size: var(--fs-16); line-height: 22px; } .auto { display: none; } .grow { position: absolute; z-index: 6; left: var(--sp-3); top: var(--sp-3); background: var(--surface-float); box-shadow: var(--shadow); border-color: transparent; } .m-ctl { display: none; } .is-map .m-ctl { display: grid; } .m-card { position: fixed; left: var(--sp-3) !important; right: var(--sp-3); top: auto !important; bottom: var(--sp-3); width: auto; } .duo:not(.is-map) .m-card { top: calc(60px + 38dvh + 6px) !important; bottom: auto; } .duo > .map { isolation: auto; } .m-scale { display: none; } .duo .m-top { justify-content: flex-end; right: var(--sp-3); } }
 </style>
 </head>
@@ -150,7 +150,7 @@ function readAddress() { const q = new URLSearchParams(location.hash.slice(1)); 
 /* set({ max: 600 }) asks again. why tells the layout what changed: filter, place, box, sort. */
 function set(change, { push = false, why = 'filter' } = {}) { if (why === 'place') change = { box: '', ...change }; Object.assign(S, change); try { history[push ? 'pushState' : 'replaceState'](push ? { inside: 1 } : history.state, '', address()); } catch (e) { /* the address is a comfort, not a must */ } draw(why); if (['filter', 'place', 'box'].includes(why)) ui.say(count()); }
 function draw(why) { find(); bar(); APP.draw(why); detail(); }
-const count = () => `${many(ALL.length)} ${S.box ? 'in this part of the map' : S.place && !area(S.place) ? 'within 2 km of ' + placeName() : 'in ' + placeName()}`;
+const count = () => `${many(ALL.length)} ${S.box ? 'in this part of the map' : S.place && !area(S.place) ? 'within 2 km of ' + placeName().replace('Your', 'your') : 'in ' + placeName()}`;
 addEventListener('popstate', () => { readAddress(); draw('back'); });
 
 /* ---------- The bar: place and filters ---------- */
@@ -264,7 +264,7 @@ class CityMap {
 /* The offer that appears after the map was moved */
 let live = false, liveWait;
 const offer = (map) => { const t = map.$('.m-offer'); if (!t) return; t.innerHTML = map.touched && !live && !map.quiet ? `<button class="ui-btn" type="button" data-here>${ic('search')}Search this area</button>` : ''; };
-function searchHere(map) { map.touched = false; set({ box: map.box().join(','), place: '' }, { why: 'box' }); }
+function searchHere(map) { map.touched = false; set({ box: map.box().join(','), place: '' }, { why: 'box' }); if (!live) map.el.focus({ preventScroll: true }); }
 function movedMap(map) { if (live) { clearTimeout(liveWait); liveWait = setTimeout(() => searchHere(map), 350); } else offer(map); }
 
 /* ---------- Presses that mean the same everywhere ---------- */

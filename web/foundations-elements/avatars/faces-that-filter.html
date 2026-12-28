@@ -20,9 +20,10 @@
   .faces { display: flex; justify-content: space-between; gap: 2px; margin-inline: -8px; }
   .face { position: relative; display: grid; justify-items: center; align-content: start; gap: 8px; width: 80px; padding: 8px 2px; border: 0; border-radius: var(--r-md); background: none; color: inherit; cursor: pointer; line-height: 18px; }
   .face:hover { background: var(--wash-1); } .face > span:last-child { max-width: 78px; } .face > .ui-avatar { --_s: 48px; } .face .face--none .ui-icon--sm { width: 20px; height: 20px; }
-  .face > .ui-avatar { outline: 2px solid transparent; outline-offset: 2px; } .face .n { color: var(--text-muted); font-variant-numeric: tabular-nums; }
-  .face[aria-pressed="true"] { font-weight: var(--fw-strong); } .face[aria-pressed="true"] > .ui-avatar { outline-color: var(--accent); } .face[aria-pressed="true"] .n { color: inherit; }
+  .ring { position: absolute; inset: -4px; display: none; border: 2px solid var(--accent); border-radius: 50%; }   .face__name { display: flex; gap: 4px; } .face .n { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .face[aria-pressed="true"] { font-weight: var(--fw-strong); } .face[aria-pressed="true"] .ring { display: block; } .face[aria-pressed="true"] .n { color: inherit; }
   .tick { position: absolute; right: -5px; bottom: -4px; display: none; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 2px var(--surface); } .tick .ui-icon { width: 14px; height: 14px; stroke-width: 2.4; } .face[aria-pressed="true"] .tick { display: grid; }
+  .is-gone { color: var(--bad); }
   .more { background: var(--surface-2); color: var(--text); }
   .said { display: flex; align-items: center; flex-wrap: wrap; gap: 4px var(--sp-3); min-height: 32px; } .said p { margin: 0; }
   .tasks { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .tasks li { display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 264px); gap: var(--sp-4); align-items: center; min-height: 48px; padding-block: 6px; border-bottom: 1px solid var(--line); }
@@ -105,20 +106,23 @@
   const people = [...new Set(JOBS.map(key))].sort((a, b) => (b === YOU) - (a === YOU) || (b === NOBODY) - (a === NOBODY) || n(b) - n(a) || name(a).localeCompare(name(b)));
   const ROOM = 7, row = people.slice(0, ROOM), wide = matchMedia('(min-width: 641px)');
   const on = new Set((new URLSearchParams(location.search).get('who') ?? '').split(',').filter((x) => people.includes(x)));
-  const tick = `<span class="tick">${ui.icon('check')}</span>`;
+  const tick = `<span class="ring"></span><span class="tick">${ui.icon('check')}</span>`;
+
+  // Work under the name of somebody who has left is stuck, so it says so. Away and your own name are only a note.
+  const sign = (p) => (p.left ? '<span class="is-gone">, left</span>' : p.away ? '<span class="ui-muted">, away</span>' : p.id === YOU ? ' <span class="ui-muted">(you)</span>' : '');
 
   function drawFaces() {
     const shown = wide.matches ? row : people, rest = people.length - shown.length, had = document.activeElement?.dataset?.who;
-    $('faces').innerHTML = shown.map((id) => { const p = PEOPLE[id]; return `<button class="face" type="button" data-who="${id}" aria-pressed="${on.has(id)}" aria-label="${ui.escape(id === NOBODY ? 'Nobody yet' : id === YOU ? 'You' : p.name)}, ${n(id)} ${n(id) > 1 ? 'tasks' : 'task'}" ${p && p.name !== name(id) && id !== YOU ? `data-ui-tip="${ui.escape(p.name)}${p.left ? `, ${p.left.toLowerCase()}` : ''}"` : ''}>${p ? face(p, '', tick) : `<span class="ui-avatar face--none" aria-hidden="true">${ui.icon('user', 'sm')}${tick}</span>`}<span class="ui-truncate">${ui.escape(name(id))} <span class="n">${n(id)}</span></span></button>`; }).join('')
+    $('faces').innerHTML = shown.map((id) => { const p = PEOPLE[id]; return `<button class="face" type="button" data-who="${id}" aria-pressed="${on.has(id)}" aria-label="${ui.escape(id === NOBODY ? 'Nobody yet' : id === YOU ? 'You' : p.name)}, ${n(id)} ${n(id) > 1 ? 'tasks' : 'task'}" ${p && p.name !== name(id) && id !== YOU ? `data-ui-tip="${ui.escape(p.name)}${p.left ? `, ${p.left.toLowerCase()}` : p.away ? `, ${p.away.toLowerCase()}` : ''}"` : ''}>${p ? face(p, '', tick) : `<span class="ui-avatar face--none" aria-hidden="true">${ui.icon('user', 'sm')}${tick}</span>`}<span class="face__name"><span class="ui-truncate">${ui.escape(name(id))}</span> <span class="n">${n(id)}</span></span></button>`; }).join('')
       + (rest > 0 ? `<button class="face is-more" type="button" data-ui-menu="more" data-ui-align="end" aria-label="${rest} more people"><span class="ui-avatar more">+${rest}</span><span>More</span></button>` : '');
     const all = [...$('faces').children]; all.forEach((b, i) => { b.tabIndex = (had ? b.dataset.who === had : !i) ? 0 : -1; }); if (had) all.find((b) => b.dataset.who === had)?.focus();
   }
-  const drawMore = () => { $('more').innerHTML = people.filter((id) => !row.includes(id)).map((id) => `<button class="ui-menu__item" type="button" role="menuitemcheckbox" aria-checked="${on.has(id)}" data-more="${id}">${ui.icon('check')}${face(PEOPLE[id], 'ui-avatar--sm')}<span>${ui.escape(PEOPLE[id].name)}</span><kbd>${n(id)}</kbd></button>`).join(''); };
+  const drawMore = () => { $('more').innerHTML = people.filter((id) => !row.includes(id)).map((id) => `<button class="ui-menu__item" type="button" role="menuitemcheckbox" aria-checked="${on.has(id)}" data-more="${id}">${ui.icon('check')}${face(PEOPLE[id], 'ui-avatar--sm')}<span>${ui.escape(PEOPLE[id].name)}${sign(PEOPLE[id])}</span><kbd>${n(id)}</kbd></button>`).join(''); };
 
   function draw() {
     const hits = JOBS.filter((j) => !on.size || on.has(key(j))), names = people.filter((id) => on.has(id) && id !== NOBODY).map((id) => `<b>${ui.escape(full(id))}</b>`), list = names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names.at(-1)}` : names[0];
     $('said').innerHTML = `${hits.length} ${hits.length === 1 ? 'task' : 'tasks'}${list ? ` for ${list}` : ''}${on.has(NOBODY) ? `${list ? ' or' : ''} with <b>nobody</b>` : ''}`; $('all').hidden = !on.size;
-    $('tasks').innerHTML = hits.map((j) => { const p = PEOPLE[j.who]; return `<li><span>${j.job}</span><span class="ui-num ui-muted">${day(j.due)}</span><span class="ui-person">${face(p, 'ui-avatar--sm')}<span class="ui-truncate ${p ? '' : 'ui-muted'}">${p ? ui.escape(p.name) : 'Nobody yet'}</span></span></li>`; }).join('');
+    $('tasks').innerHTML = hits.map((j) => { const p = PEOPLE[j.who]; return `<li><span>${j.job}</span><span class="ui-num ui-muted">${day(j.due)}</span><span class="ui-person">${face(p, 'ui-avatar--sm')}<span class="ui-truncate ${p ? '' : 'ui-muted'}">${p ? ui.escape(p.name) + sign(p) : 'Nobody yet'}</span></span></li>`; }).join('');
     const u = new URL(location.href); on.size ? u.searchParams.set('who', [...on].join(',')) : u.searchParams.delete('who'); history.replaceState(null, '', u);
   }
   const flip = (id) => { on.has(id) ? on.delete(id) : on.add(id); draw(); };

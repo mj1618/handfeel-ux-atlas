@@ -75,6 +75,6 @@ Uploads run in a small corner panel while you keep working on other pages. Best 
 
 ## Often used with it
 
-[Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
+[Media library pages](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=uploads. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.json

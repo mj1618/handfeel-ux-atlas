@@ -21,7 +21,7 @@
   .pop { width: min(368px, calc(100vw - 32px)); }
   .pop h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
   .pop p:not(.ui-error) { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; }
-  .pop .ui-dl { margin-top: var(--sp-3); } .pop .ui-dl dd { text-align: left; }
+  .pop .ui-dl { margin-top: var(--sp-3); } .pop .ui-dl dd { text-align: left; min-width: 0; overflow-wrap: anywhere; }
   .pop form { display: grid; gap: var(--sp-4); }
   .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); } form .acts { margin-top: 0; }
   @media (max-width: 640px) {
@@ -53,7 +53,7 @@
     { n: 5, name: 'Thornbury School', state: 'Active', watch: { what: 'complaints', again: 'o5', by: MONTH, then: 'call', since: '1 December', done: 3, seen: 1 } },
   ];
   const by = (n) => customers.find((c) => c.n === n), cap = (s) => s[0].toUpperCase() + s.slice(1);
-  const orders = (n) => `${n} ${n === 1 ? 'order' : 'orders'}`, found = (w) => (w.done ? `On ${w.seen} of ${orders(w.done)}` : 'No orders yet');
+  const orders = (n) => `${n} ${n === 1 ? 'order' : 'orders'}`;
   const says = (w) => (w.up ? 'Decide now' : AGAIN[w.again][1] ? `Watching, ${w.done} of ${orders(AGAIN[w.again][1])}` : `Watching until ${w.by.replace(/^\w+ /, '')}`);
 
   function row(c) {
@@ -69,7 +69,7 @@
       <div class="ui-field"><label class="ui-label" for="what-${c.n}">What to watch for</label><input class="ui-input" id="what-${c.n}" autocomplete="off" maxlength="40" placeholder="Such as complaints" value="${e(w?.what ?? '')}"><p class="ui-error" id="err-${c.n}" hidden>Say what to watch for, such as complaints.</p></div>
       ${pick(`again-${c.n}`, 'Look again', AGAIN, w?.again ?? 'o5')}${pick(`then-${c.n}`, 'Then decide whether to', THEN, w?.then ?? 'call')}
       <div class="acts"><button class="ui-btn ui-btn--primary">${w ? 'Save plan' : 'Start watching'}</button><button type="button" class="ui-btn" data-do="${w ? 'back' : 'close'}">Cancel</button></div></form>`;
-    const [step] = THEN[w.then], many = AGAIN[w.again][1], facts = `<dl class="ui-dl"><dt>${cap(e(w.what))}</dt><dd>${found(w)}</dd><dt>Watched since</dt><dd>${w.since}</dd></dl>`;
+    const [step] = THEN[w.then], many = AGAIN[w.again][1], facts = `<dl class="ui-dl"><dt>So far</dt><dd>${w.done ? `${cap(e(w.what))} on ${w.seen} of ${orders(w.done)}` : 'No orders yet'}</dd><dt>Watched since</dt><dd>${cap(w.since)}</dd></dl>`;
     if (w.up) return `<h2>${step}?</h2><p>${many && w.done >= many ? `The ${orders(many)} are done.` : `${w.by} has passed${many ? `, with ${w.done} of ${orders(many)}` : ''}.`} Time to decide.</p>${facts}<div class="acts"><button type="button" class="ui-btn${w.seen ? ' ui-btn--primary' : ''}" data-do="then">${step}</button><button type="button" class="ui-btn${w.seen ? '' : ' ui-btn--primary'}" data-do="fine">It is fine</button><button type="button" class="ui-btn" data-do="form">Watch longer</button></div>`;
     return `<h2>Watching for ${e(w.what)}</h2><p>${many ? `After ${orders(many)}, or on ${w.by} at the latest,` : `On ${w.by},`} decide whether to ${step.toLowerCase()}.</p>${facts}<div class="acts"><button type="button" class="ui-btn" data-do="form">Change plan</button><button type="button" class="ui-btn" data-do="fine">Stop watching</button></div>`;
   }

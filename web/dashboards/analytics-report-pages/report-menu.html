@@ -159,6 +159,11 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-ho
 function lineChart(el, o) {
   el.classList.add('chart'); el.tabIndex = 0; el.setAttribute('role', 'slider'); el.setAttribute('aria-valuemin', 1); el.setAttribute('aria-valuemax', o.points.length);
   el.setAttribute('aria-label', o.name + ', arrow keys move through it');
+  el._ro?.disconnect();
+  if (!o.lines.some((l) => l.values.filter((v) => v != null).length >= l.values.length / 2)) { // an empty frame would look broken
+    ['tabindex', 'role', 'aria-valuemin', 'aria-valuemax', 'aria-valuenow', 'aria-valuetext', 'aria-label'].forEach((k) => el.removeAttribute(k)); el.onpointermove = el.onpointerdown = el.onpointerleave = el.onblur = el.onkeydown = null;
+    el.innerHTML = o.lines.length ? `<p class="ui-muted" style="margin:0;min-height:${o.height || 240}px;display:grid;place-items:center;padding:0 16px;text-align:center">Too few visits at each point to draw a line. The figure for the whole period still counts.</p>` : ''; return;
+  }
   const n = o.points.length, fmt = o.fmt, all = o.lines.flatMap((l) => l.values).concat(o.then ? o.then.values : [], o.goal || []).filter((v) => v != null), top = Math.max(...all, 0) || 1;
   const raw = top * 1.06 / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((k) => k >= raw), max = Math.ceil(top * 1.02 / step) * step;
   let on = null, W, geo;
@@ -213,7 +218,7 @@ const drawList = () => { $('list').innerHTML = listHtml($('find').value); };
 function drawAll() {
   const r = find(S.report), m = r.m, M = METRICS[m], R = range(S), now = count(R.all, S.only), then = R.then && count(R.allThen, S.only), c = change(m, now, then); keep(S);
   $('title').textContent = r.name; $('scope').textContent = scopeText(R); $('what').textContent = M.line; $('howat').innerHTML = howButton(m);
-  $('only').innerHTML = Object.entries(S.only).map(([k, i]) => `<span class="ui-chip"><button type="button" tabindex="-1">${DIMS[k].name} <b>${DIMS[k].parts[i]}</b></button><button type="button" data-off="${k}" aria-label="Remove ${DIMS[k].parts[i]}">${ui.icon('x', 'sm')}</button></span>`).join('');
+  $('only').innerHTML = Object.entries(S.only).map(([k, i]) => `<span class="ui-chip"><button type="button" tabindex="-1" data-off="${k}">${DIMS[k].name} <b>${DIMS[k].parts[i]}</b></button><button type="button" data-off="${k}" aria-label="Remove ${DIMS[k].parts[i]}">${ui.icon('x', 'sm')}</button></span>`).join('');
   $('total').innerHTML = `<b>${show(m, now)}</b><span class="chg ${c.cls}">${then ? `${c.text}, was ${show(m, then)}` : ''}</span><span class="key"><li class="ui-row"><i></i>${R.text}</li>${R.then ? `<li class="was ui-row"><i></i>${R.thenText}</li>` : ''}</span>`;
   trend($('line'), R, m, S.only, { height: 190 });
   const cols = ['visits', 'orders', 'rate', 'basket', 'sales'], by = r.by, parts = by && count(R.all, S.only, by), before = by && R.then && count(R.allThen, S.only, by);

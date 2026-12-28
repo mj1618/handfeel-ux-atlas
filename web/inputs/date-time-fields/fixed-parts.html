@@ -14,7 +14,7 @@
   .card { margin: 0; padding: 24px; display: grid; gap: 16px; align-content: start; }
   .back { margin: 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
   .back b { color: var(--text); font-weight: var(--fw-strong); }
-  .back.is-bad { color: var(--bad); display: flex; gap: 6px; } .back.is-bad > .ui-icon { margin-top: 2px; }
+  .back.is-warn { color: var(--warn); } .back.is-bad { color: var(--bad); display: flex; gap: 6px; } .back.is-bad > .ui-icon { margin-top: 2px; }
   @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
 
   .wrap { --w: 420px; }
@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* One box made of six small ones. Each holds a number and nothing else, so what is in the box is always a date and a time. */
   function field(id, value) {
     const el = $(`#${id}`), v = { ...value }, before = { ...value }; let buffer = '', note = '';
-    el.innerHTML = PARTS.map(([k, name, hint, n], i) => `${['', '/', '/', '   ', ':', ''][i] ? `<span aria-hidden="true">${['', '/', '/', '   ', ':', ''][i]}</span>` : ''}<input id="${id}-${k}" data-k="${k}" role="spinbutton" aria-label="${name}" inputmode="${k === 'p' ? 'text' : 'numeric'}" autocomplete="off" spellcheck="false" placeholder="${hint}" style="--n:${n}"${i ? ' tabindex="0"' : ''}>`).join('') + '<span class="gap"></span>';
+    el.innerHTML = PARTS.map(([k, name, hint, n], i) => `${['', '/', '/', '   ', ':', ''][i] ? `<span aria-hidden="true">${['', '/', '/', '   ', ':', ''][i]}</span>` : ''}<input id="${id}-${k}" data-k="${k}" role="spinbutton" aria-label="${name}" inputmode="${k === 'p' ? 'text' : 'numeric'}" autocomplete="off" spellcheck="false" placeholder="${hint}" style="--n:${k === 'm' ? 2.8 : n}"${i ? ' tabindex="0"' : ''}>`).join('') + '<span class="gap"></span>';
     const inputs = $$('input', el), spec = (k) => PARTS.find((x) => x[0] === k), days = () => (v.m ? make(v.y ?? 2024, v.m, 0).getDate() : 31);
     const text = (k) => (v[k] == null ? '' : k === 'p' ? ['am', 'pm'][v[k]] : k === 'y' ? String(v[k]) : k === 'h' ? String(v[k]) : pad(v[k]));
     const time = () => (PARTS.every(([k]) => v[k] != null) && v.d <= days() ? new Date(v.y, v.m - 1, v.d, (v.h % 12) + v.p * 12, v.i) : null);
@@ -110,7 +110,8 @@ document.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('beforeinput', (e) => { if (!e.target.dataset.k) return; e.preventDefault(); if (e.data) [...e.data].forEach((c) => digit(document.activeElement, c)); else if (e.inputType.startsWith('delete')) { v[e.target.dataset.k] = null; buffer = ''; draw(); } });
     el.addEventListener('focusin', (e) => { buffer = ''; e.target.select?.(); });
     el.addEventListener('focusout', (e) => { buffer = ''; if (!el.contains(e.relatedTarget)) { fit(); draw(); } });
-    el.addEventListener('pointerdown', (e) => { if (!e.target.dataset.k) { e.preventDefault(); const x = e.clientX, near = inputs.map((i) => { const r = i.getBoundingClientRect(); return [Math.abs((r.left + r.right) / 2 - x), i]; }).sort((a, b) => a[0] - b[0])[0][1]; near.focus(); } });
+    let again = null; el.addEventListener('click', (e) => { if (again && e.target === again) { v.p = v.p ? 0 : 1; note = ''; draw(); again.select(); say(text('p')); } }); // am and pm: once chosen, each press turns it over
+    el.addEventListener('pointerdown', (e) => { again = e.target.dataset.k === 'p' && e.target === document.activeElement ? e.target : null; if (!e.target.dataset.k) { e.preventDefault(); const x = e.clientX, near = inputs.map((i) => { const r = i.getBoundingClientRect(); return [Math.abs((r.left + r.right) / 2 - x), i]; }).sort((a, b) => a[0] - b[0])[0][1]; near.focus(); } });
     el.addEventListener('paste', (e) => {
       const t = e.clipboardData.getData('text').trim(), m = /^(\d{1,2})[/. -](\d{1,2})[/. -](\d{4})(?:[ ,T]+(.+))?$/.exec(t), n = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ ,T]+(.+))?$/.exec(t); e.preventDefault(); const a = m ? [m[1], m[2], m[3], m[4]] : n ? [n[3], n[2], n[1], n[4]] : null, at = readTime(a ? a[3] ?? '' : t.slice(0, 8));
       if (a && +a[1] >= 1 && +a[1] <= 12 && +a[0] >= 1 && +a[0] <= 31) [v.d, v.m, v.y] = a.slice(0, 3).map(Number); if (at !== null) { v.h = Math.floor(at / 60) % 12 || 12; v.i = at % 60; v.p = at < 720 ? 0 : 1; }
@@ -121,10 +122,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const A = field('in', stamp(new Date(YEAR, 4, 10, 8, 52))), B = field('out', stamp(new Date(YEAR, 4, 10, 17, 40)));
   const when = (t) => `${long(t)}, ${clock(t.getHours() * 60 + t.getMinutes())}`;
+  const need = (m) => (m.length === PARTS.length ? 'the date and time' : m.length > 1 ? `${m.slice(0, -1).join(', ')} and ${m.at(-1)}` : m[0]);
   function judge() {
     if (!A || !B) return; const a = A.time(), b = B.time(), miss = (f) => PARTS.filter(([k]) => f.v[k] == null).map(([k, n]) => (k === 'p' ? 'am or pm' : `the ${n.toLowerCase()}`));
-    const put = (f, id, html, bad) => { f.bad = bad; const p = $(`#b-${id}`), inside = f.el.contains(document.activeElement), show = bad && !inside; p.className = `back${show ? ' is-bad' : ''}`; const h = show ? `${icon('alert', 'sm')}<span>${f.note ? `${f.note} ` : ''}${html}</span>` : bad ? f.note : html; if (p.innerHTML !== h) p.innerHTML = h; for (const i of $$('input', f.el)) { if (show) i.setAttribute('aria-invalid', true); else i.removeAttribute('aria-invalid'); } };
-    const line = (f, id, t, extra) => (!t ? put(f, id, `Add ${miss(f).join(' and ')}.`, true) : t > NOW ? put(f, id, `${when(t)} is still to come.`, true) : put(f, id, `${f.note ? `${f.note} ` : ''}${when(t)}${extra ?? ''}`, false));
+    const put = (f, id, html, bad, warn) => { f.bad = bad; const p = $(`#b-${id}`), inside = f.el.contains(document.activeElement), show = bad && !inside; p.className = `back${show ? ' is-bad' : warn ? ' is-warn' : ''}`; const h = show ? `${icon('alert', 'sm')}<span>${f.note ? `${f.note} ` : ''}${html}</span>` : bad ? f.note : html; if (p.innerHTML !== h) p.innerHTML = h; for (const i of $$('input', f.el)) { if (show) i.setAttribute('aria-invalid', true); else i.removeAttribute('aria-invalid'); } };
+    const line = (f, id, t, extra) => (!t ? put(f, id, `Add ${need(miss(f))}.`, true) : t > NOW ? put(f, id, `${when(t)} is still to come.`, true) : put(f, id, `${f.note ? `${f.note} ` : ''}${when(t)}${extra ?? ''}`, false, extra?.endsWith('Check the dates.')));
     line(A, 'in', a); if (a && b && b <= a) put(B, 'out', `That is before the clock-in, ${when(a)}.`, true); else line(B, 'out', b, a && b && !A.bad ? b - a > 864e5 ? `. That is ${Math.round((b - a) / 864e5)} ${b - a < 129.6e6 ? 'day' : 'days'} after the clock-in. Check the dates.` : `. ${length((b - a) / 6e4)} worked.` : '');
   }
   if (S === 'part-missing') { B.v.i = null; B.v.p = null; }

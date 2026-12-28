@@ -4,12 +4,12 @@
 One form for many records. Only the fields you touch are changed.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Changing several facts of many records: owners, dates, categories, tags, notes.
 - Avoid when: One fact changes (put it in the action bar), or every record needs its own value (use an editable grid).
 - Gains: Several changes in one save, and one Undo; Mixed values are shown as mixed, so nobody overwrites blindly; Can calculate: 2 days later, add to the end; The exact result is visible before saving
-- Costs: A screen away from the list; Each field needs its own verbs: set, later, add, replace, remove; Long on a phone, with the preview below the form; Useless when each record needs a different value
+- Costs: A screen away from the list, and no way to add more records there; Each field needs its own verbs: set, later, add, replace, remove; Long on a phone, with the preview below the form; Useless when each record needs a different value
 - Seen in: WooCommerce, HubSpot, Zendesk
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/change-many-at-once.html (add `?state=changed`, `?state=refused`, `?state=saved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/change-many-at-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/change-many-at-once-phone.jpg)
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Read what the records hold now, on each field
 3. Choose a new value. The field gets an accent line, "Changes 6 of 8" and its own "Leave as it is" to go back
 4. The records on the right change at the same moment
-5. Leave out a record that should not change with its cross
+5. Leave out a record that should not change with its cross. It moves to the end of the list, marked "left out", with Put back
 6. Press "Change 7 orders". The form goes back to "Leave as it is" everywhere, with "Changed 7 orders. Undo" on top
 
 ## Behaviour
@@ -40,19 +40,19 @@ Rebuild it with the product's own components. Not tested yet.
 - Nothing is changed by leaving a field alone. To empty a value there is a choice with that name: Nobody yet, Remove the notes
 - The button counts records that really change, not records selected. A record that has the value already counts as unchanged
 - Tag checkbox that starts as a dash: first press adds it to all, second takes it off all, third goes back to the dash. It says which: "Added to 5", "Taken off 3"
-- Later and earlier count from each record's own date. For money, raise and lower work on each record's own amount, rounded to the cent
+- Later and earlier count from each record's own date. Do the same for money: raise and lower work on each record's own amount, rounded to the cent
 - A result that makes no sense, such as a date before today, is refused in the field with the number of records it hits, and nothing is saved
 - A field that is locked for one record (label printed, so the date stays) is said on the field before and on the record after. Its other fields still change
-- Choosing a verb puts the focus into the number, date or text
-- Leaving out a record and discarding both offer a way back in a toast. The last record cannot be left out
-- Saving is all or nothing for the form. If a record was changed by somebody else meanwhile, keep theirs and name it
-- Above about 20 records show the first 10 with "and 40 more like these", and always every record that is an exception
+- Choosing a verb with a mouse or a finger puts the focus into the number, date or text. With the keyboard the focus stays, and Tab goes there: arrow keys pass through every choice
+- A record that was left out can be put back at any time. A double press on a cross takes out one record, not two. Discarding offers a way back in a toast. The last record cannot be left out
+- Not in the demo: if a record was changed by somebody else meanwhile, keep theirs and name it
+- Not in the demo: above about 20 records show the first 10 with "and 40 more like these", and always every record that is an exception
 
 ## States
 
 - Untouched: "Nothing changed yet", the button is off, the right side shows current values
 - Changed: old and new, counts on fields and in the bar
-- Same already: "These orders are like that already"
+- Same already: "These orders are like that already". Verb chosen but nothing typed: "Type how many days"
 - One record locked: "Stays, the label is printed"
 - Refused: red line under the number, focus goes there on save
 - Saving: spinner in the button
@@ -62,11 +62,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: field to field, "Leave as it is" comes before the control once it is set
 - Space on a tag: add, take off, back
-- Enter in a text field: save
+- Enter in the number or date: save. Enter in a select or on a checkbox never saves
 
 ## On a phone
 
-One column: fields first, then "What will change". The bar at the bottom always shows the count and the button, so the preview can be skipped. The verb and the number stay side by side.
+One column: fields first, then "What will change". The bar at the bottom always shows the count and the button, so the preview can be skipped. It starts about 1,000 px down. The verb and the number stay side by side.
 
 ## Accessibility
 
@@ -95,3 +95,12 @@ One column: fields first, then "What will change". The bar at the bottom always 
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md): Tick rows, and the table head turns into a bar with the count and the actions.
 - [Batch edits with review](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/change-now-apply-later.md) in Editable tables: Changes are collected and marked, reviewed as old and new, then applied together.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+
+## Tested by agents, not by people
+
+- Feel: Careful and exact. You read what each order has now, and what it will have, before anything is saved.
+- Reached 8 of 10 goals, 2 presses on average, ease 5.3 of 7
+- Easy: "2 days later" moved every order from its own date; Old and new values stood side by side for each order; The button counted 7 orders, not the 8 selected, because one had its label printed; The Undo message stayed on top until the next change
+- Hard: More records cannot be taken in here: that has to happen in the list before; On a phone the preview is far below the fields; Three presses for a change that takes one in a bar
+- Still open: Shown with 8 orders only: how it looks with 200 was not tested
+- Verdict: ship

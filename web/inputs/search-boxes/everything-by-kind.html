@@ -10,6 +10,7 @@
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
+  :is(.ui-empty, h1, .hint, .line, .out, .panel p, [role="search"], .field, .top) { overflow-wrap: anywhere; min-width: 0; } .ui-empty { grid-template-columns: minmax(0, 1fr); } .ui-empty__actions { flex-wrap: wrap; justify-content: center; } /* a pasted word without a space must not widen the page */
   body { background: var(--surface); }
   .find { position: sticky; top: 0; z-index: 4; padding: 12px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); } .find > div { max-width: 880px; margin-inline: auto; } .find .ui-control { height: 48px; font-size: 16px; }
   .page { max-width: 944px; margin-inline: auto; padding: 0 var(--sp-8) var(--sp-12); outline: 0; }
@@ -73,10 +74,12 @@
 
   /* ---- finding: every word must be there, small slips are forgiven ---- */
   const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const split = (s) => norm(s).split(/[^a-z0-9]+/).filter(Boolean);
+  const split = (s) => norm(s).replace(/\bpart[\s-]paid\b/g, 'partpaid').split(/[^a-z0-9]+/).filter(Boolean);
   const stem = (w) => (w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
-  const has = (hay, w) => (w.length < 3 ? (' ' + hay).includes(' ' + w) : hay.includes(stem(w)));
-  const index = (list, text) => { const vocab = new Map(); for (const r of list) { const w = split(text(r)); r.hay = w.join(' '); for (const x of new Set(w)) vocab.set(x, (vocab.get(x) ?? 0) + 1); } list.vocab = vocab; };
+  const digits = (w) => /^\d+$/.test(w), has = (hay, w) => (w.length < 3 || digits(w) ? (' ' + hay).includes(' ' + w) : hay.includes(stem(w)));
+  const index = (list, text) => { const vocab = new Map(); for (const r of list) { const w = split(text(r)); r.hay = w.join(' '); for (const x of new Set([...w, ...(r.tags ?? [])])) vocab.set(x, (vocab.get(x) ?? 0) + 1); } list.vocab = vocab; };
+  /** A number means that number: 100 is not 1008 and not 2100. Only when nothing has it whole is it the start of one. */
+  const match = (list, words) => { const ok = (r, w) => has(r.hay, w) || (w.length > 2 && r.tags?.some((t) => t.startsWith(w))), code = words.some((w, i) => digits(w) && /^(pa|pe|nb|fi|da|el|in|fu)$/.test(words[i - 1])), l = !code && words.some(digits) ? list.filter((r) => words.every((w) => (digits(w) ? ` ${r.hay} `.includes(` ${w} `) : ok(r, w)))) : []; return l.length ? l : list.filter((r) => words.every((w) => ok(r, w))); };
   const apart = (a, b, max) => { if (Math.abs(a.length - b.length) > max) return 9; let p2, p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1); } p2 = p; p = c; } return p.at(-1); };
   /** The words, with a slip put right when nothing in the list contains the word as typed. */
   const mend = (list, words) => words.map((w) => {
@@ -87,11 +90,11 @@
   });
   const search = (list, q, { exact } = {}) => {
     const typed = split(q), words = exact ? typed : mend(list, typed), fixed = words.some((w, i) => w !== typed[i]);
-    return { words, fixed, asked: q.trim(), used: fixed ? words.join(' ') : q.trim(), hits: words.length ? list.filter((r) => words.every((w) => has(r.hay, w))) : list };
+    return { words, fixed, asked: q.trim(), used: fixed ? words.join(' ') : q.trim(), hits: words.length ? match(list, words) : list };
   };
   /** Marks the words. One or two letters count only at the start of a word. */
   const hi = (text, words) => {
-    const list = (words ?? []).filter(Boolean).sort((a, b) => b.length - a.length).map((w) => (w.length < 3 ? `(?<![a-z0-9])${w}` : stem(w) === w ? w : `${stem(w)}s?`)); if (!list.length) return ui.escape(text);
+    const list = (words ?? []).filter(Boolean).sort((a, b) => b.length - a.length).map((w) => (w.length < 3 || digits(w) ? `(?<![a-z0-9])${w}` : stem(w) === w ? w : `${stem(w)}s?`)); if (!list.length) return ui.escape(text);
     const plain = [...text].map((c) => norm(c)[0] ?? c).join(''), re = new RegExp(list.join('|'), 'gi'); let out = '', at = 0;
     for (const m of plain.matchAll(re)) { out += ui.escape(text.slice(at, m.index)) + `<mark>${ui.escape(text.slice(m.index, m.index + m[0].length))}</mark>`; at = m.index + m[0].length; }
     return out + ui.escape(text.slice(at));
@@ -137,6 +140,7 @@
   const pic = (it, cls = '') => `<svg class="pic pic--${it.hue} ${cls}" viewBox="0 0 64 64" aria-hidden="true">${PIC[it.pic]}</svg>`;
 
   const $ = (id) => document.getElementById(id), q = $('q'), main = $('main'), FEW = 4, LOT = 30;
+  const TAGS = { unpaid: ['unpaid'], 'part-paid': ['partpaid'], refunded: ['refunded'], paid: ['paid'] }; for (const o of ORDERS) o.tags = [...TAGS[o.pay], ...(o.late ? ['overdue'] : [])]; // words you see on the row find it too
   index(CUSTOMERS, (c) => `${c.name} ${c.contact} ${c.email} ${c.town}`); index(ORDERS, (o) => `${o.no} ${o.c.name} ${o.c.contact} ${o.to} ${o.note}`); index(SUPPLIERS, (s) => `${s.name} ${s.contact} ${s.town}`); index(ITEMS, (r) => `${r.name} ${r.code} ${r.code.replace('-', '')}`);
   /* Each kind: what it is called, its list, what counts as its name, how it is ordered, and one row */
   const KINDS = {
@@ -153,7 +157,7 @@
 
   function find() {
     const text = q.value.trim(), typed = split(text), code = norm(text).replace(/[^a-z0-9]/g, '');
-    groups = Object.keys(KINDS).filter((k) => !(state === 'no-access' && k === 'suppliers')).map((k) => { const K = KINDS[k], hits = typed.every((w) => w) && typed.length ? K.list.filter((r) => typed.every((w) => has(r.hay, w))) : []; return { k, hits, words: typed }; });
+    groups = Object.keys(KINDS).filter((k) => !(state === 'no-access' && k === 'suppliers')).map((k) => { const K = KINDS[k], hits = typed.length ? match(K.list, typed) : []; return { k, hits, words: typed }; });
     let fixed = ''; words = typed;
     if (typed.length && !groups.some((g) => g.hits.length)) { // nobody spelt it like that: try the nearest word in every kind
       groups = groups.map((g) => { const r = search(KINDS[g.k].list, text); return { ...g, hits: r.fixed ? r.hits : [], words: r.words }; }); fixed = groups.find((g) => g.hits.length)?.words.join(' ') ?? '';
@@ -163,7 +167,7 @@
   }
   function draw() {
     opened = null; const f = find(), total = groups.reduce((n, g) => n + g.hits.length, 0); if (tab !== 'all' && !groups.find((g) => g.k === tab)?.hits.length) tab = 'all';
-    if (!f.text) { main.innerHTML = `<section class="group"><h2>Opened lately</h2><ul class="ui-list">${lastSeen.map(([k, id]) => link(k, pickRec(k, id), [])).join('')}</ul></section><p class="hint ui-muted">Search by name, order number, item code, town or a word from a note.</p>`; return; }
+    if (!f.text) { main.innerHTML = `<section class="group"><h2>Opened lately</h2><ul class="ui-list">${lastSeen.map(([k, id]) => link(k, pickRec(k, id), [])).join('')}</ul></section><p class="hint ui-muted">Search by name, order number, item code, town, a word from a note, or unpaid.</p>`; return; }
     const cap = (k) => k[0].toUpperCase() + k.slice(1), limits = state === 'no-access' ? `<p class="aside">${ui.icon('lock')}<span>Suppliers are not searched, because your role cannot see them. Imogen Kerr can change that.</span></p>` : '';
     if (!total) { main.innerHTML = `<div class="ui-empty">${ui.art('search')}<h3>Nothing matches “${ui.escape(f.text)}”</h3><p>We looked at ${groups.map((g) => g.k).join(', ').replace(/, (\w+)$/, ' and $1')}.${f.text.length > 2 && split(f.text).length > 1 ? ' Every word has to match, so fewer words find more.' : ''}</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-do="clear">Clear search</button><button class="ui-btn" data-do="new">Add as a customer</button></div></div>${limits}`; return; }
     /* The kind you meant comes first: the one whose name matches. A late kind keeps the usual order, so nothing jumps. */

@@ -20,6 +20,8 @@
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
   .split.is-one { grid-template-columns: minmax(0, 1fr); }
   .part > h3 { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  #split { padding-top: var(--sp-2); }
+  .part li > label { grid-column: 1 / -1; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 40px; cursor: pointer; } .part li.is-off { color: var(--text-muted); }
   .part ul { list-style: none; margin: 0; padding: 0; }
   .part li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); }
   .why { margin: var(--sp-4) 0 0; font-weight: var(--fw-medium); } .part > h3 + .why { margin-top: var(--sp-3); }
@@ -83,7 +85,7 @@ const packed = ORDERS.filter((t) => t.state === 'Packed' && !t.customer.startsWi
 const noPost = packed[3], away = packed[8], fine = packed.filter((t) => t !== noPost && t !== away); noPost.noPost = true; away.wh = 'Brisbane';
 fine[1].customer = 'St Mary’s Primary School Parents and Friends Association';
 const LIST = [...packed, ...todo, ...gone].sort((a, b) => b.day - a.day || b.mins - a.mins);
-let sel = new Set(), last = null, asked = new Set(), full = new Set(), fresh = null, current = 'ship';
+let sel = new Set(), last = null, asked = new Set(), full = new Set(), seen = new Set(), fresh = null, current = 'ship';
 // Why an order cannot take an action: the first rule that applies. No rule: it can.
 const JOBS = {
   ship: { verb: 'Ship', none: 'shipped', state: 'Shipped', will: 'Will be shipped', why: (t) => t.state === 'Shipped' ? { k: 'Shipped already', s: 'handed to the courier' } : t.wh === 'Brisbane' ? { k: 'Brisbane warehouse ships it', s: 'you can view it, not ship it', ask: true } : t.state === 'To pack' ? { k: 'Not packed yet', s: `ship by ${dayText(t.ship)}` } : t.noPost ? { k: 'No postcode', s: 'the courier needs one', post: true } : null },
@@ -105,25 +107,25 @@ function bar() {
   document.querySelectorAll('[data-page]').forEach((c) => { c.checked = n === LIST.length; c.indeterminate = n > 0 && n < LIST.length; });
   if (had) by(had)?.focus();
 }
-const name = (t, small) => `<span class="ui-two"><span title="${esc(t.customer)}">${esc(t.customer)}</span><small>#${t.id}, ${small}</small></span>`;
+const name = (t, small) => `<span class="ui-two ui-two--wrap"><span title="${esc(t.customer)}">${esc(t.customer)}</span><small>#${t.id}, ${small}</small></span>`;
 const some = (key, l, row) => { const all = full.has(key) || l.length <= 7; return `<ul>${(all ? l : l.slice(0, 5)).map(row).join('')}</ul>${all ? '' : `<button class="ui-btn ui-btn--link more" data-full="${esc(key)}">Show ${l.length - 5} more</button>`}`; };
 function draw() {
-  const j = JOBS[current], l = picked(), yes = can(current), no = l.filter((t) => j.why(t)), groups = new Map(); no.forEach((t) => { const k = j.why(t).k; groups.set(k, [...(groups.get(k) ?? []), t]); });
+  const j = JOBS[current], l = LIST.filter((t) => seen.has(t.id)), fit = l.filter((t) => !j.why(t)), yes = fit.filter((t) => sel.has(t.id)), all = sel.size, no = l.filter((t) => j.why(t)), groups = new Map(); no.forEach((t) => { const k = j.why(t).k; groups.set(k, [...(groups.get(k) ?? []), t]); });
   const order = [...groups].sort(([, a], [, b]) => (j.why(b[0]).post ? 1 : 0) - (j.why(a[0]).post ? 1 : 0));   // what you can put right here comes first
-  by('ct').textContent = yes.length ? (no.length ? `${j.verb} ${yes.length} of ${l.length} orders` : `${j.verb} ${orders(l.length)}`) : l.length === 1 ? `This order cannot be ${j.none}` : `None of these ${l.length} can be ${j.none}`;
-  by('split').className = `split${yes.length && no.length ? '' : ' is-one'}`;
-  by('split').innerHTML = (yes.length ? `<section class="part"><h3><span>${j.will}: ${yes.length}</span><span class="ui-num">${ui.money(sum(yes))}</span></h3>${some('yes', yes, (t) => `<li${fresh === t.id ? ' class="is-new"' : ''}>${name(t, pieces(t))}<span class="ui-num">${ui.money(t.total)}</span></li>`)}</section>` : '')
-    + (no.length ? `<section class="part is-out">${yes.length ? `<h3><span>Left out: ${no.length}</span></h3>` : ''}${order.map(([k, g]) => `<p class="why">${k}</p>${some(k, g, (t) => { const w = j.why(t); return `<li>${name(t, w.s || dayText(t.date))}${w.ask ? (asked.has(t.id) ? '<span class="ui-small ui-muted">Asked</span>' : `<button class="ui-btn ui-btn--sm" data-ask="${t.id}">Ask them</button>`) : ''}${w.post ? `<form class="fix" data-post="${t.id}" novalidate><div class="ui-control ui-control--sm"><input class="ui-input" inputmode="numeric" maxlength="4" placeholder="2000" id="p${t.id}" aria-label="Postcode for order ${t.id}"></div><button class="ui-btn ui-btn--sm">Add postcode</button><p class="ui-error" hidden></p></form>` : ''}</li>`; })}`).join('')}</section>` : '');
+  by('ct').textContent = fit.length ? (no.length ? `${j.verb} ${yes.length} of ${orders(all)}` : `${j.verb} ${orders(all)}`) : l.length === 1 ? `This order cannot be ${j.none}` : `None of these ${l.length} can be ${j.none}`;
+  by('split').className = `split${fit.length && no.length ? '' : ' is-one'}`;
+  by('split').innerHTML = (fit.length ? `<section class="part"><h3><span>${j.will}: ${yes.length}</span><span class="ui-num">${ui.money(sum(yes))}</span></h3>${some('yes', fit, (t) => `<li class="${fresh === t.id ? 'is-new' : sel.has(t.id) ? '' : 'is-off'}"><label><input class="ui-check" type="checkbox" data-go="${t.id}"${sel.has(t.id) ? ' checked' : ''} aria-label="${j.verb} order ${t.id}, ${esc(t.customer)}">${name(t, pieces(t))}<span class="ui-num">${ui.money(t.total)}</span></label></li>`)}</section>` : '')
+    + (no.length ? `<section class="part is-out">${fit.length ? `<h3><span>Left out: ${no.length}</span></h3>` : ''}${order.map(([k, g]) => `<p class="why">${k}</p>${some(k, g, (t) => { const w = j.why(t); return `<li>${name(t, w.s || dayText(t.date))}${w.ask ? (asked.has(t.id) ? '<span class="ui-small ui-muted">Asked</span>' : `<button class="ui-btn ui-btn--sm" data-ask="${t.id}">Ask them</button>`) : ''}${w.post ? `<form class="fix" data-post="${t.id}" novalidate><div class="ui-control ui-control--sm"><input class="ui-input" inputmode="numeric" maxlength="4" placeholder="2000" id="p${t.id}" aria-label="Postcode for order ${t.id}"></div><button class="ui-btn ui-btn--sm">Add postcode</button><p class="ui-error" hidden></p></form>` : ''}</li>`; })}`).join('')}</section>` : '');
   by('stay').textContent = yes.length && no.length ? (no.length === 1 ? 'The one left out stays selected.' : `The ${no.length} left out stay selected.`) : '';
-  by('go').hidden = !yes.length; by('go').textContent = `${j.verb} ${orders(yes.length)}`; by('no').textContent = yes.length ? 'Not now' : 'Close'; ui.enhance(by('split')); fresh = null;
+  by('go').hidden = !fit.length; by('go').disabled = !yes.length; by('go').textContent = `${j.verb} ${yes.length ? orders(yes.length) : 'orders'}`; by('no').textContent = fit.length ? 'Not now' : 'Close'; ui.enhance(by('split')); fresh = null;
 }
 function run(j) {
   const l = can(j), was = l.map((t) => [t, t.state]), all = new Set(sel); l.forEach((t) => { t.state = JOBS[j].state; });
   sel = new Set([...sel].filter((id) => !l.some((t) => t.id === id))); rows();
-  ui.toast(`${orders(l.length)} marked as ${JOBS[j].state.toLowerCase()}`, { kind: 'good', action: 'Undo', onAction() { was.forEach(([t, s]) => { t.state = s; }); sel = all; rows(); } });
+  ui.toast(`${orders(l.length)} marked as ${JOBS[j].state.toLowerCase()}`, { kind: 'good', action: 'Undo', ms: 12000, onAction() { was.forEach(([t, s]) => { t.state = s; }); sel = all; rows(); } });
   requestAnimationFrame(() => (sel.size ? by(`b-${j}`) : document.querySelector(matchMedia('(max-width: 672px)').matches ? '.pageall input' : 'thead [data-page]'))?.focus({ focusVisible: false }));
 }
-const press = (j) => { current = j; full = new Set(); if (can(j).length === sel.size) return run(j); draw(); ui.open('check', by(`b-${j}`)); };
+const press = (j) => { current = j; full = new Set(); seen = new Set(sel); if (can(j).length === sel.size) return run(j); draw(); ui.open('check', by(`b-${j}`)); };
 document.addEventListener('DOMContentLoaded', () => {
   const say = () => ui.say(sel.size ? `${orders(sel.size)} selected, ${can('ship').length} can be shipped` : 'Nothing selected');
   const clear = () => { sel.clear(); bar(); say(); document.querySelector(matchMedia('(max-width: 672px)').matches ? '.pageall input' : 'thead [data-page]').focus(); };
@@ -136,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (b.matches('[data-clear]')) clear();
     else if (b.dataset.job) press(b.dataset.job);
     else if (b.id === 'b-export') ui.toast(`${orders(sel.size)} saved as orders.csv`, { kind: 'good' });
+    else if (b.dataset.go) { const id = +b.dataset.go; if (b.checked) sel.add(id); else sel.delete(id); draw(); bar(); document.querySelector(`[data-go="${id}"]`).focus(); ui.say(`${can(current).length} of ${sel.size} will be ${JOBS[current].none}`); }
     else if (b.dataset.full) { full.add(b.dataset.full); draw(); by('go').focus({ focusVisible: false }); }
     else if (b.dataset.ask) { asked.add(+b.dataset.ask); draw(); (by('go').hidden ? by('no') : by('go')).focus({ focusVisible: false }); ui.say('The Brisbane warehouse has been asked to ship it'); }
     else if (b.id === 'go') { ui.close('check'); run(current); }
@@ -146,10 +149,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!/^\d{4}$/.test(i.value.trim())) { i.setAttribute('aria-invalid', 'true'); err.hidden = false; err.textContent = 'Type 4 digits'; return i.focus(); }
     const t = LIST.find((y) => y.id === +f.dataset.post); t.noPost = false; fresh = t.id; draw(); bar(); by('go').focus({ focusVisible: false }); ui.say(`Postcode added. ${can(current).length} of ${sel.size} will be shipped`);
   });
+  by('check').addEventListener('close', () => requestAnimationFrame(() => { if (document.activeElement === document.body) by(`b-${current}`)?.focus({ focusVisible: false }); }));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented && sel.size && !document.querySelector('dialog[open], :popover-open:not(.ui-toasts)')) clear(); });
   [todo[1], noPost, away, gone[0], ...fine.filter((t, i) => ![0, 4, 6].includes(i))].forEach((t) => sel.add(t.id));
   if (ui.state === 'none-can') sel = new Set([todo[1].id, away.id, gone[0].id]);
-  rows(); if (ui.state === 'done') run('ship'); else if (ui.state !== 'before') { draw(); requestAnimationFrame(() => ui.open('check', by('b-ship'))); }
+  rows(); seen = new Set(sel); if (ui.state === 'done') run('ship'); else if (ui.state !== 'before') { draw(); requestAnimationFrame(() => ui.open('check', by('b-ship'))); }
 });
 </script>
 </body>

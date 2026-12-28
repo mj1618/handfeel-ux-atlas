@@ -14,7 +14,8 @@
   .list .ui-table thead th { height: 44px; }
   .dock { position: sticky; top: 0; z-index: 4; height: 0; }
   .bar { height: 44px; padding-right: 4px; gap: 4px; }
-  .bar > b { font-weight: var(--fw-strong); white-space: nowrap; font-variant-numeric: tabular-nums; margin-left: 10px; }
+  .bar > b { font-weight: var(--fw-strong); white-space: nowrap; font-variant-numeric: tabular-nums; margin: 0 4px 0 10px; }
+  .list th:nth-child(2) { width: 34%; }
   .bar__more { white-space: nowrap; }
   .bar .ui-btn--link { text-decoration: underline; text-underline-offset: 3px; }
   .bar__end { margin-left: auto; }
@@ -24,12 +25,12 @@
   .is-date { white-space: nowrap; }
   .pageall, .only-phone { display: none; }
   .foot { min-height: 40px; }
-  .none { padding: 48px 16px; text-align: center; border-bottom: 1px solid var(--line); } .none p { margin: 0 0 12px; }
+  .none { padding: 92px 16px 48px; text-align: center; border-bottom: 1px solid var(--line); } .none p { margin: 0 0 12px; }
   .ui-toolbar .ui-control { max-width: 300px; }
   @media (max-width: 860px) { .hide-mid { display: none; } }
   @media (max-width: 672px) {
     .pageall { display: flex; align-items: center; gap: 14px; padding: 0 16px; min-height: 44px; border-block: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
-    .list { margin-inline: -16px; }
+    .list { margin-inline: -16px; } .none { padding-top: 48px; }
     .only-phone { display: flex; } .hide-phone { display: none !important; }
     .dock { position: fixed; inset: auto 0 0; height: auto; padding: 8px; }
     .bar { height: auto; flex-wrap: wrap; padding: 4px; gap: 0; box-shadow: var(--shadow); border-radius: var(--r-lg); }
@@ -143,7 +144,7 @@ function ticks() {
   }
   ui.enhance(bar);
   document.querySelectorAll('[data-page]').forEach((c) => { c.checked = on > 0 && on === now.length; c.indeterminate = on > 0 && on < now.length; c.disabled = !!job; });
-  if (had) (by(had) ?? bar.querySelector('button'))?.focus();
+  if (had) (by(had) ?? by('pack') ?? [...bar.querySelectorAll('button')].find((b) => b.offsetParent))?.focus();
 }
 let saying; const say = () => { clearTimeout(saying); saying = setTimeout(() => ui.say(sel.size ? `${orders(sel.size)} selected` : 'Nothing selected'), 300); };
 const change = () => { result = null; ticks(); say(); };
@@ -165,7 +166,7 @@ async function run({ field, value, doing, done, already, title }) {
   const before = new Map(todo.map((t) => [t.id, t[field]])), put = (l) => l.forEach((t) => { t[field] = before.get(t.id); });
   if (todo.length <= BIG) {
     todo.forEach((t) => { t[field] = value; }); rows();
-    return ui.toast(`${done} ${orders(todo.length)}.${tail}`, { kind: 'good', action: 'Undo', onAction() { put(todo); rows(); } });
+    return ui.toast(`${done} ${orders(todo.length)}.${tail}`, { kind: 'good', action: 'Undo', ms: 12000, onAction() { put(todo); rows(); } });
   }
   if (!(await ask(title(todo.length), `${skip ? `Of the ${list.length} you selected, ${skip} ${already}. ` : ''}You can stop it part way and undo it afterwards.`, title(todo.length).replace('?', '')))) return;
   work({ todo, value, field, doing, done, put, tail });

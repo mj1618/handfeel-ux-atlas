@@ -4,12 +4,12 @@
 Press the avatar to search people and give the task to somebody else.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Task lists, tickets, deals and orders that change hands often
 - Avoid when: Few people may change the owner, or a change needs a reason and an approval
 - Gains: Two presses, or one key and three letters, without leaving the list; Shows who is away and how much each person has before you choose; Undo makes a wrong choice cheap
-- Costs: The name no longer leads to the page of that person; Easy to change by mistake, so Undo is not optional; Every row carries a control, which makes a read-only list busier than it needs to be
+- Costs: The name no longer leads to the person: no role, phone or message from the row; Easy to change by mistake, so Undo is not optional; Every row carries a control, which makes a read-only list busier than it needs to be
 - Seen in: Linear
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/assignee-picker.html (add `?state=closed`, `?state=nobody-found`, `?state=view-only`, `?state=cannot-save`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/assignee-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/assignee-picker-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. In the row: picture 32 px, name, and a small down arrow. A second line only when the person is away or has left. A border shows when the pointer is on the row; the button is 48 px high; on a phone it is always there
-2. Panel, 336 px wide and always 416 px high or as high as fits: a search field on top, a list under it
+2. Panel, 336 px wide and always 416 px high or as high as fits: a search field with a cross to clear it on top, a list under it
 3. List in this order: "Has it now" with a tick; you; Nobody; the team this task belongs to, people who are away last; everyone else, A to Z
 4. Each person: picture, name, role or "Away, back Monday 4 January", and at the right how many tasks they have
 
@@ -37,8 +37,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Search looks at name, role and team, in any order of words
 - People who left are not in the list. If one still has the work, that name is on top, greyed, so it is clear what you replace
 - Somebody who is away can be chosen: the row then says until when
-- I gives the row under the pointer or focus to yourself, without a panel
+- I gives the row to yourself, without a panel. A and I act on the row used last: the one the pointer moved onto, or the one that got the focus after that
 - The change shows before it is saved. If saving fails the old name comes back, and a message that stays says so, with Try again
+- A second press on the name closes the panel. The second half of a double press does not
 
 ## States
 
@@ -87,3 +88,12 @@ The name is a bordered 44 px button across the row. The panel comes from the bot
 - [Assignee picker with availability](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/who-is-free.md) in Search and pick fields: People listed with status and workload, best choice suggested first.
 - [Searchable menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
 - [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
+
+## Tested by agents, not by people
+
+- Feel: The fastest hand-over of the six. Seeing who is away and how much each person has helps before choosing.
+- Reached 6 of 10 goals, 1 presses on average, ease 4.4 of 7
+- Easy: Two presses to hand over, and the focus stays on the row; The right team comes first; Undo in the message puts the old name back
+- Hard: The role is hidden until the list is open; No way from the name to the person; With one or two matches most of the panel is empty, because it keeps its height
+- Still open: A very long name is cut in the row; screen readers get it in full
+- Verdict: ship

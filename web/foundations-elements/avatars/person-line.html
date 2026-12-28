@@ -27,7 +27,7 @@
   .in-line { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; color: inherit; text-decoration: none; vertical-align: middle; font-weight: var(--fw-medium); } .in-line:hover { text-decoration: underline; text-underline-offset: 3px; }
   .page { max-width: 480px; display: grid; gap: var(--sp-5); } .big { display: flex; align-items: center; gap: var(--sp-4); min-width: 0; } .big > .ui-avatar { flex: none; } .big h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); text-wrap: balance; overflow-wrap: anywhere; } .big p, .page p { margin: 0; } .big .ui-icon { width: 24px; height: 24px; } .back { justify-self: start; margin-left: -10px; }
   @media (max-width: 860px) { .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4); gap: var(--sp-6); } .kinds { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .kinds > li { gap: 4px; } .more { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .more .cap:not(:first-child) { margin-top: var(--sp-3); } .in-line { min-height: 44px; } }
+  @media (max-width: 640px) { .reach { display: inline-flex; align-items: center; min-height: 44px; } .demo { padding: var(--sp-5) var(--sp-4); gap: var(--sp-6); } .kinds { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .kinds > li { gap: 4px; } .more { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .more .cap:not(:first-child) { margin-top: var(--sp-3); } .in-line { min-height: 44px; } }
 </style>
 </head>
 <body>
@@ -94,22 +94,22 @@
 
   function list() {
     $('page').innerHTML = `<h1 class="ui-sr" tabindex="-1" id="top">Avatar with name and detail</h1>
-      <ul class="kinds">${KINDS.map(([id, cap, on]) => `<li><p class="cap">${cap}</p><div ${id ? '' : 'id="nobody"'}>${id ? line(PEOPLE[id], on) : nobody()}</div></li>`).join('')}</ul>
+      <ul class="kinds">${KINDS.map(([id, cap, on]) => `<li><p class="cap" ${id ? '' : 'id="cap"'}>${id || !taker ? cap : 'Just assigned'}</p><div ${id ? '' : 'id="nobody"'}>${id ? line(PEOPLE[id], on) : nobody()}</div></li>`).join('')}</ul>
       <div class="more"><p class="cap">Sizes</p><div class="sizes">${['xs', 'sm', 'md', 'lg', 'xl'].map((s) => face(PEOPLE.saoirse, `ui-avatar--${s}`)).join('')}</div><p class="cap">In a sentence</p><p>Approved by ${inline(PEOPLE.saoirse)} at 2:32 pm</p></div>`;
   }
-  const CONTACT = { maya: '0491 570 006', linnea: '0491 570 156', wil: '0491 570 157', timber: '5550 0142', milo: '0491 570 158', kwame: '0491 570 159', otis: '0491 570 110' };
+  const CONTACT = { maya: '0491 570 006', linnea: '0491 570 737', wil: '0491 570 157', timber: '5550 0142', milo: '0491 570 158', kwame: '0491 570 159', otis: '0491 570 110' };
   function person(p) {
-    const mail = `${latin(p).split(' ')[0].toLowerCase()}@${p.kind ? 'harbourtimber' : 'company'}.example`;
+    const mail = `${latin(p).split(' ')[0].toLowerCase()}@${p.kind ? 'harbourtimber' : 'company'}.example`, phone = CONTACT[p.id] ?? '0491 570 313';
     $('page').innerHTML = `<div class="page"><button class="ui-btn ui-btn--ghost back" type="button" id="back">${ui.icon('arrow-left', 'sm')}Back</button>
       <div class="big">${face(p, 'ui-avatar--xl')}<div><h2 tabindex="-1" id="top">${ui.escape(p.name)}</h2><p class="ui-muted">${p.role}${p.kind ? '' : `, ${p.team.toLowerCase()}`}</p></div></div>
-      ${p.left ? `<div class="ui-alert ui-alert--warn">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">${p.left}</p><p>Ask ${inline(PEOPLE.maya)} about open work.</p></div></div>` : p.kind === 'agent' ? `<p>Nobody reads messages here. Ask ${inline(PEOPLE.colette)} about it.</p>` : `<dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd class="ui-num">${CONTACT[p.id] ?? '0491 570 313'}</dd></div><div><dt>Email</dt><dd>${mail}</dd></div>${p.away ? `<div><dt>Now</dt><dd>${p.away}</dd></div>` : ''}</dl>`}</div>`;
+      ${p.left ? `<div class="ui-alert ui-alert--warn">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">${p.left}</p><p>Ask ${inline(PEOPLE.linnea)} about open work.</p></div></div>` : p.kind === 'agent' ? `<p>Nobody reads messages here. Ask ${inline(PEOPLE.colette)} about it.</p>` : `<dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd class="ui-num"><a class="ui-link reach" href="tel:${phone.replaceAll(' ', '')}">${phone}</a></dd></div><div><dt>Email</dt><dd><a class="ui-link reach" href="mailto:${mail}">${mail}</a></dd></div>${p.away ? `<div><dt>Now</dt><dd>${p.away}</dd></div>` : ''}</dl>`}</div>`;
   }
   let from;
   document.addEventListener('click', (e) => {
     const go = e.target.closest('[data-go]'), to = e.target.closest('[data-to]');
     if (go) { e.preventDefault(); if (!go.closest('.page')) from = go.dataset.go; person(PEOPLE[go.dataset.go]); $('top').focus({ focusVisible: false }); scrollTo(0, 0); }
     if (e.target.closest('#back')) { list(); (document.querySelector(`[data-go="${from}"]`) ?? $('top')).focus(); }
-    if (to) { const set = (id, sel) => { taker = id; $('nobody').innerHTML = nobody(); $('nobody').querySelector(sel).focus(); }; set(to.dataset.to, '.who'); ui.toast(`Assigned to ${PEOPLE[taker].name}`, { action: 'Undo', onAction: () => { if ($('nobody')) set(null, 'button'); else taker = null; } }); }
+    if (to) { const set = (id, sel) => { taker = id; $('nobody').innerHTML = nobody(); $('cap').textContent = id ? 'Just assigned' : 'Nobody'; $('nobody').querySelector(sel).focus(); }; set(to.dataset.to, '.who'); ui.toast(`Assigned to ${PEOPLE[taker].name}`, { action: 'Undo', onAction: () => { if ($('nobody')) set(null, 'button'); else taker = null; } }); }
   });
   list();
   if (ui.state === 'person-page') { from = 'wil'; person(PEOPLE.wil); }

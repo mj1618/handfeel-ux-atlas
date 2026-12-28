@@ -174,9 +174,10 @@
   function enter(c, focus, push) { last = c; id('in-t').textContent = c.name; id('in-l').textContent = c.fresh ? 'You created it, so you decide who can join.' : `You are in, as ${person}. Pick something to start with.`; id('in-list').hidden = !!c.fresh; id('in-empty').hidden = !c.fresh; id('in-back').hidden = !some(); id('in-back-t').textContent = home() ? 'Back to your account' : 'See the other teams'; drawJobs(); view('v-in', focus, push); }
   id('in-back').addEventListener('click', () => { draw(); view('v-found'); });
 
-  /* A quick second press lands on the backdrop: it must not close what the first one opened */
-  document.addEventListener('ui:open', (e) => { const d = e.target; if (!d.matches('dialog')) return; d.toggleAttribute('data-ui-strict', true); setTimeout(() => d.removeAttribute('data-ui-strict'), 500); });
-  document.addEventListener('mousedown', (e) => { if (e.target.matches('dialog[data-ui-strict]')) e.preventDefault(); });
+  /* A quick second press lands on what the first one opened, or behind it. It must not close it again */
+  let opened = 0;
+  document.addEventListener('ui:open', (e) => { if (e.target.matches('dialog')) opened = performance.now(); });
+  for (const t of ['pointerdown', 'mousedown', 'click']) window.addEventListener(t, (e) => { if (performance.now() - opened < 400 && (e.detail || t === 'pointerdown') && e.target.closest?.('dialog')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 
   document.addEventListener('DOMContentLoaded', () => {
     const s = new URLSearchParams(location.search).get('state');

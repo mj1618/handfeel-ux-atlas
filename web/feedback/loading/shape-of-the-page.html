@@ -98,8 +98,8 @@ const get = loader({ box,
 const load = (q, o) => { asked = q; get.ask(q, o); };
 $('.ui-segment', card).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.value !== asked.show) load({ ...asked, show: b.value }); });
 $('[data-refresh]').addEventListener('click', () => { if (box.getAttribute('aria-busy') !== 'true') load({ ...asked, fresh: true }); });
-/* In this demo a second try works. The button goes away, so focus moves to the heading. */
-box.addEventListener('click', (e) => { if (e.target.closest('[data-retry]')) { if (failing()) setSpeed('2000'); title.focus({ preventScroll: true }); load(asked);  } });
+/* In this demo a second try works. The button goes away, so focus moves to the heading. A press needs an answer at once, so here the 300 ms are skipped. */
+box.addEventListener('click', (e) => { if (e.target.closest('[data-retry]')) { if (failing()) setSpeed('2000'); title.focus({ preventScroll: true }); load(asked, { ran: QUIET }); } });
 
 function replay(o) { press('All'); shown = null; box.innerHTML = ''; load({ show: 'All', fresh: false }, o); }
 if (ui.state === 'loaded') { setSpeed('200'); box.innerHTML = orders(shown = asked); }

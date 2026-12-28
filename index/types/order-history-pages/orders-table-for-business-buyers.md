@@ -89,3 +89,4 @@ Rows turn into two-line entries: number and total, then date, buyer and invoice,
 - [Orders by month with totals](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/order-history-by-month-with-totals.md): Months fold open to their orders; each shows a bar and what was spent, refunds off.
 - [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
 - [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
+- [Transaction history pages](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.

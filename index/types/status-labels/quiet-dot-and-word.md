@@ -91,8 +91,8 @@ The badge sits at the right end of the first line of the row, with the row butto
 
 ## Tested by agents, not by people
 
-- Feel: Read in a moment. The one filled badge pulls the eye, the rest stays calm.
-- Reached 4 of 10 goals, 0 presses on average, ease 3.2 of 7
-- Easy: The late order is found without reading; All usual forms are named and side by side
-- Hard: Why, since when and what next are not there
+- Feel: Nothing to learn. The two filled badges stand out in a column of quiet dots.
+- Reached 4 of 10 goals, 0.4 presses on average, ease 3 of 7
+- Easy: Late 2 days was found without a press, among 6 orders; The button in the row settles it in one press, and Undo in a second
+- Hard: Says that something is late, never why; No day to come back to, and no way to show a problem inside an order
 - Verdict: ship

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transactions by merchant</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { max-width: 1344px; width: 100%; gap: var(--sp-4); }
+  #body:not([hidden]) { display: grid; gap: var(--sp-4); min-width: 0; } #body > * { min-width: 0; }
+  .lead.lead { padding-right: 0; } .lead { display: flex; flex-wrap: wrap; gap: 2px var(--sp-5); } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .bar .ui-control { width: 340px; } .bar .slash { display: none; } @media (min-width: 861px) { .bar .ui-control:has(input:placeholder-shown):not(:focus-within) > .slash { display: inline-flex; margin-right: -5px; } }
+  .say { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 32px; } .say:empty { display: none; } .say b { font-weight: var(--fw-strong); }
+  .step { display: inline-flex; align-items: center; } .step select { font-weight: var(--fw-medium); }
+  /* who: a quiet sign for the category in front of the name */
+  .sign { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); } .sign .ui-icon { width: 18px; height: 18px; } .sign--none { background: none; box-shadow: inset 0 0 0 1px var(--line-field); }
+  .sum { font-variant-numeric: tabular-nums; white-space: nowrap; } .sum--in { font-weight: var(--fw-strong); } .sum--wait { color: var(--text-muted); }
+  .flag { color: var(--text-muted); } .flag--warn { color: var(--warn); } .flag--bad { color: var(--bad); }
+  .gone { opacity: 1; } .linkish { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; border-radius: 2px; } .linkish:hover { text-decoration-color: currentColor; }
+  /* one payment, everywhere the same */
+  .tx { display: grid; gap: var(--sp-6); align-content: start; }
+  .tx__head { display: grid; gap: var(--sp-1); } .tx__head h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; outline: 0; overflow-wrap: anywhere; } .tx__sum { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; font-variant-numeric: tabular-nums; } .tx__head p { margin: 0; color: var(--text-muted); }
+  .tx__state { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; } .tx__state:empty { display: none; }
+  .tx__part { display: grid; gap: var(--sp-2); min-width: 0; } .tx__part > h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .tx__part > p { margin: 0; }
+  .tx__col { display: grid; gap: var(--sp-6); align-content: start; min-width: 0; }
+  .tx .ui-alert { align-items: flex-start; } .tx .ui-alert p { margin: 0; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+  .tx .ui-dl--rows > div { padding: 8px 0; grid-template-columns: 104px minmax(0, 1fr) auto; align-items: center; } .bank { font-family: var(--font-mono); font-size: var(--fs-12); overflow-wrap: anywhere; }
+  .file { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; padding: 6px 6px 6px 12px; border: 1px solid var(--line); border-radius: var(--r-md); } .file > .ui-two { flex: 1; min-width: 0; } .file > .ui-icon { color: var(--text-muted); flex: none; }
+  .file--offer { border-color: var(--line-press); } .like { width: 100%; border-collapse: collapse; } .like td { padding: 7px 0; border-bottom: 1px solid var(--line); } .like td:last-child { text-align: right; } .parts { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; } .parts li { display: flex; justify-content: space-between; gap: 12px; }
+  .givename { display: flex; gap: var(--sp-2); margin-top: var(--sp-2); } .givename .ui-input { flex: 1; min-width: 0; }
+  .split { display: grid; gap: var(--sp-2); } .split__row { display: grid; grid-template-columns: minmax(0, 1fr) 132px 32px; gap: var(--sp-2); align-items: center; } .split__left { display: flex; justify-content: space-between; padding-top: var(--sp-2); border-top: 1px solid var(--line); }
+  .fpanel { width: 320px; } .fpanel__foot { display: flex; justify-content: space-between; gap: 8px; } .proof { padding: var(--sp-8); } .proof .ui-dl { margin-top: var(--sp-5); }
+  .gate { padding-block: var(--sp-10); } .skels { display: grid; gap: 18px; padding-block: var(--sp-4); } .skels > span { display: grid; grid-template-columns: 36px 220px 1fr 80px; gap: 16px; align-items: center; } .skels .ui-skel--circle { width: 36px; height: 36px; }
+  .is-hit { animation: hit 2.4s var(--ease-out); } @keyframes hit { 0%, 60% { background: var(--wash-accent); } }
+  @media print { body:has(#proof[open]) > :not(#proof), #proof > :not(.ui-dialog__body) { display: none !important; } #proof { position: static; width: auto; max-width: none; box-shadow: none; } }
+  @media (max-width: 860px) { .page { padding-bottom: var(--sp-12); } }
+  @media (max-width: 640px) {
+    .page { gap: var(--sp-3); } .bar { flex-wrap: nowrap; } .bar .ui-control { flex: 1; width: auto; min-width: 0; } .bar .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .bar .ui-btn:has(> .lbl) { width: 40px; padding: 0; flex: none; } .bar .ui-btn:has(> .lbl) > .ui-icon { margin: 0; }
+    .ui-pagehead__actions { flex: none; } #body:not([hidden]) { gap: var(--sp-3); } #tx.ui-dialog--drawer { width: 100vw; } .tx .ui-dl--rows > div { grid-template-columns: 96px minmax(0, 1fr) auto; } .tx .ui-dl--rows dt { grid-column: auto; }
+    .linkish { min-height: 44px; margin-block: -12px; } .like td { padding: 12px 0; } .skels > span { grid-template-columns: 36px 1fr 60px; } .skels > span > :nth-child(3) { display: none; } .ui-chip { height: 40px; } .ui-chip > button { min-width: 36px; }
+    .split__row { grid-template-columns: minmax(0, 1fr) 112px 40px; } .ui-legend { font-size: var(--fs-13); } .step { flex: 1; } .step .ui-select { flex: 1; }
+  }
+  /* ---- this layout ---- */
+  .bar .ui-toolbar__end { display: flex; align-items: center; gap: var(--sp-2); }
+  .news { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--r-lg); } .news li { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; padding: 4px 8px 4px 16px; } .news li + li { border-top: 1px solid var(--line); } .news li > .ui-icon { color: var(--warn); flex: none; } .news li > span { flex: 1; min-width: 0; } .news b { font-weight: var(--fw-medium); }
+  .payees { display: grid; gap: var(--sp-8); } .payees h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--sp-3); margin: 0 0 var(--sp-1); font-size: var(--fs-16); line-height: 24px; } .payees h2 small { color: var(--text-muted); font-size: var(--fs-14); font-weight: var(--fw-regular); }
+  .pt { table-layout: fixed; } .pt .w-often { width: 140px; } .pt .w-usual { width: 196px; } .pt .w-year { width: 148px; } .pt .w-next { width: 128px; } .pt .w-sum { width: 128px; } .pt .w-open { width: 40px; } .pt tbody tr[data-payee] { cursor: pointer; } .pt td { height: 56px; } .pt .nm { display: flex; align-items: center; gap: 12px; min-width: 0; } .pt .nm > button { min-width: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: 2px; } .pt .nm .ui-two { min-width: 0; } .pt .is-open > td { border-bottom-color: transparent; } .pt .is-open .nm .ui-two > span { font-weight: var(--fw-strong); } .pt .chev { display: inline-block; color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); } .pt .is-open .chev { rotate: 180deg; } .pt .is-num .ui-two { justify-items: end; } .pt .up small, .pt .late small, .pt .late > span { color: var(--warn); }
+  .strip { display: inline-flex; align-items: flex-end; gap: 2px; height: 24px; vertical-align: middle; } .strip i { width: 7px; height: max(2px, calc(var(--v) * 24px)); border-radius: 1px; background: var(--c1); } .strip i.no { background: var(--line-field); height: 2px; }
+  .ui-table .payee > td { height: auto; padding: 4px 0 var(--sp-8) 48px; } .payee:hover > td { background: none; } .payee__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5) var(--sp-10); } .payee__in > div { min-width: 0; display: grid; gap: var(--sp-5); align-content: start; } .plist { margin: 0; padding: 0; list-style: none; } .plist li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line); } .plist li > .ui-num:first-child { color: var(--text-muted); } .plist small { color: var(--text-muted); font-size: var(--fs-13); } .payee h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .payee .ui-dl--rows > div { padding: 8px 0; grid-template-columns: 112px minmax(0, 1fr); align-items: center; } .payee .givename { margin: 0; }
+  .pt .phone { display: none; } .sortby { display: inline-flex; }
+  @media (max-width: 1080px) { .pt .w-year, .pt .yr { display: none; } } @media (max-width: 860px) { .pt .w-often, .pt .often { display: none; } .payee__in { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .payee .ui-dl--rows > div { grid-template-columns: 96px minmax(0, 1fr); } .payee .ui-dl--rows dt { grid-column: auto; } }
+  @media (max-width: 640px) { .bar { flex-wrap: wrap !important; } .bar .ui-control { flex: 1 1 200px; } .bar .ui-toolbar__end { flex: 1 0 100%; margin: 0; } .bar .ui-segment { flex: 1; } .bar .ui-segment > button { flex: 1; } .pt .phone { display: block; } .pt tbody tr[data-payee] { grid-template-columns: 0 minmax(0, 1fr) auto !important; column-gap: 0 !important; padding: 10px 0 !important; } .pt [data-m="title"] .ui-two small { display: none; } .pt [data-m="meta"] { padding-left: 48px !important; margin-top: -10px; } .pt [data-m="end"] { padding-left: 10px !important; font-weight: var(--fw-medium); } .pt [data-m="meta-end"] { margin-top: -10px; } .pt .nm > button { min-height: 44px; margin-block: -6px; display: grid; align-content: center; } .ui-table--reflow tbody tr.payee { display: block !important; padding: 8px 0 24px !important; } .ui-table--reflow tbody tr.payee > td { padding-left: 0; } .ui-table--reflow tbody tr.payee > td { display: block; } .news li { padding-block: 8px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top" data-home><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">F</span>Fernway Design Studio</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-away>Home</a><a class="ui-tab" href="#x" data-away>Invoices</a><a class="ui-tab" href="#x" data-away>Bills</a><a class="ui-tab" href="#top" data-home aria-current="page">Transactions</a><a class="ui-tab" href="#x" data-away>Reports</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">PN</span><span>Priya</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Fernway Design Studio</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="file"></i><span>Invoices</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="receipt"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" data-home data-ui-close aria-current="page"><i data-ui-icon="list"></i><span>Transactions</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="chart"></i><span>Reports</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top"></main>
+<dialog class="ui-dialog ui-dialog--drawer" id="tx" aria-label="Transaction"><div class="ui-dialog__head"><span class="ui-small ui-muted" style="flex:1">Transaction</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="txBody"></div></dialog>
+<div class="ui-popover fpanel" id="filters" popover aria-label="Filter"><div class="ui-stack">
+  <div class="ui-field"><label class="ui-label" for="fDir">Direction</label><span class="ui-select"><select id="fDir" data-f="dir"><option value="">Money in and out</option><option value="out">Money out</option><option value="in">Money in</option></select></span></div>
+  <div class="ui-field"><label class="ui-label" for="fCat">Category</label><span class="ui-select"><select id="fCat" data-f="cat"></select></span></div>
+  <div class="ui-field"><label class="ui-label" for="fWho">Paid by</label><span class="ui-select"><select id="fWho" data-f="who"></select></span></div>
+  <label class="ui-choice"><input class="ui-check" type="checkbox" data-f="missing"><span>Receipt missing</span></label>
+  <div class="fpanel__foot"><button class="ui-btn ui-btn--ghost" type="button" data-do="clear">Clear</button><button class="ui-btn" type="button" data-ui-close id="fDone">Show</button></div></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="report" aria-labelledby="rT"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rT">What is wrong with it?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="reportForm"><div class="ui-dialog__body ui-stack"><p class="ui-muted" id="rWhat" style="margin:0"></p><div class="ui-choices" role="radiogroup" aria-label="Reason"><label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="Nobody here made this payment" checked><span>Nobody here made this payment</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="Charged twice"><span>We were charged twice</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="The amount is wrong"><span>The amount is wrong</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="Goods never came"><span>We paid, but nothing came</span></label></div><p class="ui-help" id="rCard" style="margin:0"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send report</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="split" aria-labelledby="sT" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sT">Split this payment</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="splitForm" novalidate><div class="ui-dialog__body"><div class="split" id="splitRows"></div></div><div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" data-do="addpart">Add a part</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="splitSave">Save split</button></div></form></dialog>
+<dialog class="ui-dialog" id="proof" aria-label="Proof of payment"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Proof of payment</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><article class="ui-paper proof" id="proofBody"></article></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" type="button" data-do="print">Print or save as PDF</button></div></dialog>
+<script>
+/* ---------- The scenario: one business account, all of 2026. Every layout of this type shows the same payments. ---------- */
+const TODAY = ui.date.today(), ISO = ui.date.iso(TODAY), D = (iso) => ui.date.fromIso(iso), pad = (n) => String(n).padStart(2, '0');
+const CATS = { sales: ['Client payments', 'wallet'], wages: ['Wages and super', 'users'], rent: ['Rent and utilities', 'building'], help: ['Freelancers', 'user'], equip: ['Equipment', 'laptop'], soft: ['Software', 'cloud'], print: ['Printing', 'printer'], office: ['Office supplies', 'box'], travel: ['Travel', 'map-pin'], food: ['Food and coffee', 'cup'], tax: ['Tax', 'percent'], fees: ['Insurance and fees', 'shield'], move: ['Own transfers', 'refresh'], '': ['Not sorted', 'help'] };
+const CARDS = { P: ['Priya Nair', '4471'], T: ['Tom Achterberg', '6120'], E: ['Elodie Marsh', '9034'] };
+/* key: name | what the bank writes | category | place | how: card, debit, transfer, in */
+const WHO = Object.fromEntries(`linden|Linden Street Property|LINDEN ST PROPERTY MGMT RENT|rent||debit
+payroll|Payroll, 5 people|FERNWAY DESIGN PAYROLL BATCH|wages||transfer
+super|Super Fund Clearing House|SFCH CONTRIBUTIONS|wages||debit
+energy|Harbour Energy|HARBOUR ENERGY RETAIL DD|rent||debit
+deskline|Deskline Phone and Internet|DESKLINE TELECOM DD|rent||debit
+quayside|Quayside Insurance|QUAYSIDE INS PREMIUM|fees||debit
+saltbush|Saltbush Accounting|SALTBUSH ACCTG PTY LTD|fees||transfer
+bank|Account fee|MONTHLY ACCOUNT FEE|fees||debit
+taxo|Tax Office|TAX OFFICE PAYMENTS|tax||transfer
+clean|Brightside Cleaning|BRIGHTSIDE CLEANING CO|rent||transfer
+pixel|Pixelform|PIXELFORM SUBSCR 8842|soft|Online|card
+mailroom|Mailroom Pro|MAILROOM*PRO PLAN|soft|Online|card
+cloud|Cloudshelf Storage|CLOUDSHELF 2TB MONTHLY|soft|Online|card
+plan|Planboard|PLANBOARD TEAM|soft|Online|card
+type|Typeset Fonts|TYPESET FONTS NEW YORK US|soft|Online, United States|card
+fx|Foreign payment fee|INTL TRANSACTION FEE|fees||debit
+frame|Frameline Images|FRAMELINE IMG CREDITS|soft|Online|card
+cafe|Corner Press Cafe|CORNER PRESS CAFE FITZROY|food|Fitzroy|card
+deli|Basil and Rye Deli|BASIL N RYE COLLINGWOOD|food|Collingwood|card
+transit|Metro Transit|METRO TRANSIT TOP UP|travel|Online|card
+taxi|Cityhop Taxis|CITYHOP TRIP MELBOURNE|travel|Melbourne|card
+park|CityPark Garages|CITYPARK 0117 CARLTON|travel|Carlton|card
+air|Skyhopper Air|SKYHOPPER AIR WEB BKG|travel|Online|card
+hotel|Harbour View Hotel|HARBOUR VIEW HTL SYDNEY|travel|Sydney|card
+alder|Alder Office Supply|ALDER OFFICE SUPPLY GEELONG|office|Online|card
+parcel|Parcel Point|PARCEL POINT 3065|office|Fitzroy|card
+paper|Paperhouse Print|PAPERHOUSE PRINT BRUNSWICK|print|Brunswick|card
+volt|Volt Electronics|VOLT ELECTRONICS RICHMOND|equip|Richmond|card
+maren|Maren Holt, illustrator|M HOLT ILLUSTRATION|help||transfer
+jonas|Jonas Okoro, web developer|J OKORO DEV SERVICES|help||transfer
+savings|Tax savings account|TFR TO 2216 TAX SAVINGS|move||transfer
+mrw||TPX*MRW HOLDINGS PTY LTD|-|Carlton|card
+kt|KT Event Hire|KT EVENT HIRE|-|Preston|card
+hallam|Hallam St Kiosk|HALLAM ST KIOSK|-|Carlton|card
+green|Greenline Hire|GREENLINE HIRE VIC|-|Northcote|card
+kestrel|Kestrel Dental|KESTREL DENTAL PTY|sales||in
+bell|Bellbird Primary School|BELLBIRD PRIMARY SCH|sales||in
+quay|North Quay Hotel|NORTH QUAY HOTEL OPS|sales||in
+region|Regional Institute for Adult Education and Training|REGIONAL INST ADULT ED TRNG|sales||in
+tern|Tern Travel|TERN TRAVEL GROUP|sales||in
+curlew|Curlew Media|CURLEW MEDIA PL|sales||in
+sand|Sandpiper Real Estate|SANDPIPER RE TRUST|sales||in
+pelican|Pelican Books|PELICAN BOOKS AP|sales||in`.split('\n').map((l) => { const [k, name, code, cat, place, how] = l.split('|'); return [k, { k, name, code, cat: cat === '-' ? '' : cat, place, how }]; }));
+const TX = [];
+{ let seed = 41; const rnd = (n) => { seed = (seed * 16807) % 2147483647; return seed % n; }; let inv = 2210;
+  const add = (date, time, k, amt, more = {}) => TX.push({ date, time, k, amt, cat: WHO[k].cat, by: WHO[k].how === 'card' ? 'P' : '', status: 'booked', note: '', ...more });
+  const near = (m, d) => { const x = new Date(2026, m, d); while (x.getDay() % 6 === 0) x.setDate(x.getDate() + 1); return ui.date.iso(x); };
+  const until = '2026-12-14';                                     // from here on the days are written by hand
+  const put = (date, ...a) => { if (date < until) add(date, ...a); };
+  for (let m = 0; m < 12; m++) {
+    put(near(m, 1), '03:10', 'linden', -385000); put(near(m, 1), '03:12', 'bank', -1000); put(near(m, 3), '04:02', 'mailroom', -4200); put(near(m, 5), '04:15', 'plan', -7500, { by: 'E' });
+    put(near(m, 14), '03:30', 'super', -(248000 + rnd(9) * 1500)); put(near(m, 15), '03:31', 'deskline', -12900); put(near(m, 16), '03:33', 'energy', -(24100 + [98, 91, 60, 20, 15, 70, 90, 84, 40, 12, 30, 78][m] * 100 + rnd(90))); put(near(m, 19), '04:20', 'pixel', m >= 10 ? -10400 : -8900, { by: 'E' });
+    put(near(m, 21), '03:40', 'quayside', -21650); put(near(m, 21), '10:05', 'saltbush', -44000); put(near(m, 27), '04:44', 'cloud', -2400, { by: 'T' });
+    if (m % 3 === 0) put(near(m, 25), '11:20', 'taxo', -(612000 + rnd(80) * 1000));
+    put(near(m, 20), '11:30', 'savings', -200000);
+    for (let i = 0; i < 9; i++) { const c = ['kestrel', 'bell', 'quay', 'region', 'tern', 'curlew', 'sand', 'pelican'][rnd(8)]; put(near(m, 1 + rnd(27)), `${pad(8 + rnd(8))}:${pad(rnd(60))}`, c, (24 + rnd(52)) * 11000 + (rnd(4) * 5500), { note: `Invoice INV-${inv++}` }); }
+    const some = (n, k, lo, hi, step, who = 'PTE') => { for (let i = 0; i < n; i++) { const d = near(m, 1 + rnd(27)); put(d, `${pad(8 + rnd(10))}:${pad(rnd(60))}`, k, -(lo + rnd(Math.floor((hi - lo) / step) + 1) * step), { by: who[rnd(who.length)] }); } };
+    some(16, 'cafe', 480, 2300, 10); some(8, 'deli', 1450, 6800, 10); some(9, 'transit', 2000, 2000, 1); some(7, 'taxi', 1420, 5200, 10); some(6, 'park', 800, 2400, 400, 'PT'); some(4, 'alder', 1890, 21000, 5, 'PE'); some(5, 'parcel', 960, 3400, 5, 'TE');
+    some(4, 'paper', 6400, 48000, 50, 'E'); some(3, 'frame', 1900, 5700, 1900, 'E'); if (rnd(2)) some(1, 'volt', 4900, 64000, 100, 'T'); if (m % 2) some(1, 'air', 18900, 42000, 100, 'P'); if (m % 3 === 1) some(1, 'hotel', 24000, 52000, 500, 'P');
+    for (const k of ['maren', 'jonas', 'jonas']) if (rnd(3)) put(near(m, 2 + rnd(25)), '14:10', k, -(60000 + rnd(12) * 15000), { note: k === 'maren' ? 'Illustrations' : 'Website work' });
+    if (m % 2 === 0) { const d = near(m, 22), usd = 2900 + rnd(4) * 1000, rate = 1.49 + rnd(60) / 1000; put(d, '02:15', 'type', -Math.round(usd * rate), { by: 'E', fx: { sum: usd, rate: rate.toFixed(4) } }); put(d, '02:16', 'fx', -Math.round(usd * rate * .03)); }
+  }
+  for (let d = new Date(2026, 0, 7); ui.date.iso(d) < until; d = ui.date.addDays(d, 14)) put(ui.date.iso(d), '09:00', 'payroll', -1184000);
+  add('2026-06-08', '12:40', 'mrw', -4120, { by: 'E' }); add('2026-12-10', '09:20', 'green', -9600, { by: 'T' });
+  /* The last two weeks, with every awkward case */
+  const wait = { status: 'waiting' };
+  add('2026-12-28', '11:42', 'taxi', -3420, { by: 'T', ...wait }); add('2026-12-28', '10:05', 'hotel', -64000, { ...wait, hold: true }); add('2026-12-28', '09:31', 'cafe', -980, { by: 'E', ...wait }); add('2026-12-28', '09:02', 'kestrel', 429000, { note: 'Invoice INV-2341' });
+  add('2026-12-27', '04:44', 'cloud', -2400, { by: 'T' }); add('2026-12-26', '13:18', 'park', -1200, { by: 'P' });
+  add('2026-12-24', '19:20', 'mrw', -6490, { by: 'E', r: 0 }); add('2026-12-24', '14:06', 'alder', -41860, { r: 0, offer: 'alder-invoice-7731.pdf', parts: [['office', -26860], ['equip', -15000]], note: 'Desk lamp for the new meeting room' }); add('2026-12-24', '10:30', 'air', 28600, { cat: 'travel', refund: true }); add('2026-12-24', '08:54', 'cafe', -1850, { by: 'T', r: 0 }); add('2026-12-24', '08:52', 'cafe', -1850, { by: 'T' });
+  add('2026-12-23', '16:12', 'parcel', -2245, { by: 'T' }); add('2026-12-23', '12:48', 'deli', -8640, { by: 'E', note: 'Team lunch before the break' }); add('2026-12-23', '10:15', 'tern', 286000, { note: 'Invoice INV-2338' }); add('2026-12-23', '09:00', 'payroll', -1184000); add('2026-12-23', '02:16', 'fx', -223); add('2026-12-23', '02:15', 'type', -7440, { by: 'E', fx: { sum: 4900, rate: '1.5184' } });
+  add('2026-12-22', '15:27', 'volt', -124900, { by: 'T', cat: 'office', r: 0, offer: 'volt-receipt-22-dec.pdf', note: 'Monitor for Tom' }); add('2026-12-22', '11:04', 'paper', -21200, { by: 'E', r: 0, offer: 'paperhouse-INV-5520.pdf' }); add('2026-12-22', '09:40', 'region', 935000, { note: 'Invoice INV-2335' }); add('2026-12-22', '08:41', 'cafe', -1420, { by: 'P' });
+  add('2026-12-21', '11:30', 'savings', -200000); add('2026-12-21', '10:05', 'saltbush', -44000); add('2026-12-21', '08:20', 'transit', -2000, { by: 'E' });
+  add('2026-12-19', '04:20', 'pixel', -10400, { by: 'E' }); add('2026-12-18', '17:55', 'kt', -19000, { by: 'E', r: 0 }); add('2026-12-18', '14:10', 'maren', -165000, { note: 'Illustrations for North Quay' }); add('2026-12-18', '14:02', 'clean', -36000); add('2026-12-18', '12:31', 'deli', -4280, { by: 'P' }); add('2026-12-18', '08:15', 'taxi', -2750, { by: 'T' });
+  add('2026-12-17', '16:20', 'hallam', -750, { by: 'P' }); add('2026-12-17', '13:44', 'quay', 512000, { note: 'Invoice INV-2331' }); add('2026-12-17', '11:12', 'frame', -3900, { by: 'E' }); add('2026-12-17', '09:26', 'park', -1200, { by: 'P' });
+  add('2026-12-16', '15:08', 'parcel', -1690, { by: 'T' }); add('2026-12-16', '08:47', 'cafe', -980, { by: 'P' }); add('2026-12-16', '03:33', 'energy', -31877);
+  add('2026-12-15', '16:32', 'air', -28600, { by: 'P', note: 'Flight to Sydney, cancelled' }); add('2026-12-15', '12:04', 'bell', 330000, { note: 'Invoice INV-2329' }); add('2026-12-15', '03:31', 'deskline', -12900);
+  add('2026-12-14', '13:15', 'alder', -5735, { by: 'P' }); add('2026-12-14', '08:30', 'cafe', -1420, { by: 'E' }); add('2026-12-14', '08:22', 'transit', -2000, { by: 'P' }); add('2026-12-14', '03:30', 'super', -254000);
+  for (let m = 0; m < 12; m++) for (const d of [4, 18]) put(near(m, d), '14:02', 'clean', -36000);
+  TX.sort((a, b) => (a.date + a.time < b.date + b.time ? -1 : a.date + a.time > b.date + b.time ? 1 : 0));
+  TX.forEach((t, i) => { t.id = i + 1; t.m = +t.date.slice(5, 7) - 1; const w = WHO[t.k];
+    t.needs = w.how === 'card' && t.amt < 0; const lost = t.r === 0 || (t.r === undefined && t.date < '2026-12-14' && t.date > '2026-10-01' && t.cat !== 'soft' && rnd(9) === 0);
+    t.receipt = t.needs && !lost && t.status === 'booked' ? { name: t.cat === 'soft' ? `${t.k}-${t.date.slice(0, 7)}.pdf` : `photo-${t.date.slice(8)}-${t.date.slice(5, 7)}-${t.time.replace(':', '')}.jpg`, from: t.cat === 'soft' ? 'Came by email' : `Photo by ${CARDS[t.by][0].split(' ')[0]}` } : null; });
+  TX.filter((t) => t.k === 'alder' && t.m < 7).forEach((t) => { t.code = 'ALDER OFC SUP ONLINE'; });          // the same shop, written two ways
+  const a = TX.find((t) => t.k === 'air' && t.refund), b = TX.find((t) => t.k === 'air' && t.amt === -28600 && t.date === '2026-12-15'); a.pair = b.id; b.pair = a.id;
+  const c = TX.filter((t) => t.k === 'cafe' && t.date === '2026-12-24'); c[0].twin = c[1].id; c[1].twin = c[0].id;
+}
+const OPENING = 3846215; const byId = new Map(TX.map((t) => [t.id, t]));
+{ let b = OPENING; for (const t of TX) if (t.status === 'booked') { b += t.amt; t.bal = b; } }
+const BALANCE = TX.filter((t) => t.bal !== undefined).at(-1).bal, WAITING = -TX.filter((t) => t.status === 'waiting').reduce((n, t) => n + t.amt, 0);
+</script>
+<script>
+/* ---------- What every layout shares: words, search, filters, and one payment with everything you can do to it ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const CUP = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM14 8h1.2a2.3 2.3 0 0 1 0 4.6H14M7 2.5v2M11 2.5v2"/></svg>';
+const I = (n, sm = 'sm') => (n === 'cup' ? CUP : ui.icon(n, sm)), MON = ui.date.MONTHS, DAYN = ui.date.DAYS;
+const cash = (c, sign = false) => (sign && c > 0 ? '+' : '') + ui.money(c / 100), plain = (c) => ui.money(Math.abs(c) / 100);
+const plural = (n, one = 'transaction', many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const YESTERDAY = ui.date.iso(ui.date.addDays(TODAY, -1)), short = (iso) => { const d = D(iso); return `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`; };
+const dayName = (iso) => { const d = D(iso); return `${iso === ISO ? 'Today, ' : iso === YESTERDAY ? 'Yesterday, ' : ''}${DAYN[d.getDay()].slice(0, 3)} ${short(iso)}`; };
+const clock = (t) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${pad(m)} ${h < 12 ? 'am' : 'pm'}`; };
+const who = (t) => WHO[t.k], nameOf = (t) => who(t).alias || (t.k === 'mrw' ? 'MRW Holdings' : who(t).name), first = (by) => (by ? CARDS[by][0].split(' ')[0] : '');
+const unknown = (t) => t.k === 'mrw' && !who(t).alias && !t.known, noReceipt = (t) => t.needs && !t.receipt && t.status === 'booked';
+const bankText = (t) => (t.code ?? who(t).code) + (who(t).how === 'card' ? ` CARD ${CARDS[t.by][1]}` : t.note.startsWith('Invoice') ? ` ${t.note.slice(8)}` : '');
+const partsOf = (t) => t.parts ?? [[t.cat, t.amt]], catName = (t) => (t.parts ? `Split: ${t.parts.map((p) => CATS[p[0]][0]).join(', ')}` : CATS[t.cat][0]);
+const sign = (t) => `<span class="sign${t.cat ? '' : ' sign--none'}">${I(CATS[t.cat][1], '')}</span>`;
+const sumHtml = (t) => `<span class="sum${t.amt > 0 ? ' sum--in' : ''}${t.status === 'waiting' ? ' sum--wait' : ''}">${cash(t.amt, true)}</span>`;
+/* The one thing worth saying about a line, worst first */
+const flag = (t) => (t.reported ? ['Reported', 'warn'] : t.twin && !t.fine ? ['Charged twice?', 'warn'] : unknown(t) ? ['Unknown name', 'warn'] : t.refund ? [`Money back for ${short(byId.get(t.pair).date)}`, ''] : t.pair ? ['Paid back in full', ''] : noReceipt(t) ? ['Receipt missing', ''] : null);
+const flagHtml = (t) => { const f = flag(t); return f ? `<span class="flag${f[1] ? ` flag--${f[1]}` : ''}">${f[0]}</span>` : ''; };
+
+/* Search: a sum, a day, a month or any words. It says how it understood them. */
+const monthNo = (w) => MON.findIndex((x) => x.toLowerCase() === w || (w.length === 3 && x.toLowerCase().startsWith(w)) || (w === 'sept' && x === 'September'));
+function ask(q) {
+  const s = q.trim().toLowerCase(); let m; if (!s) return null;
+  const sums = (t) => [t.amt, ...(t.parts ?? []).map((p) => p[1]), ...(t.fx ? [t.fx.sum] : [])].map((c) => Math.abs(c)), cents = (x) => Math.round(parseFloat(x.replace(/,/g, '')) * 100);
+  if ((m = s.match(/^[+\-−]?\s*\$?\s*(\d[\d,]*(?:\.\d{0,2})?)$/))) { const x = m[1].replace(/,/g, ''), full = /\.\d\d$/.test(x); return { sum: cents(x), says: full ? `of ${plain(cents(x))}` : /\.\d/.test(x) ? `starting with $${x}` : `of $${x.replace(/\.$/, '')} and some cents`, test: (t) => sums(t).some((c) => (full ? c === cents(x) : (c / 100).toFixed(2).startsWith(x.includes('.') ? x : `${x}.`))) }; }
+  if ((m = s.match(/^(over|under|>|<)\s*\$?(\d[\d,.]*)$/))) { const c = cents(m[2]), up = m[1] === 'over' || m[1] === '>'; return { says: `${up ? 'over' : 'under'} ${plain(c)}`, test: (t) => (up ? Math.abs(t.amt) > c : Math.abs(t.amt) < c) }; }
+  if ((m = s.match(/^\$?(\d[\d,.]*)\s*(?:-|–|to)\s*\$?(\d[\d,.]*)$/))) { const a = cents(m[1]), b = cents(m[2]); return { says: `from ${plain(a)} to ${plain(b)}`, test: (t) => Math.abs(t.amt) >= a && Math.abs(t.amt) <= b }; }
+  if (s === 'today' || s === 'yesterday') { const d = s === 'today' ? ISO : YESTERDAY; return { says: `on ${dayName(d)}`, test: (t) => t.date === d }; }
+  if ((m = s.match(/^(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]+)$/)) && monthNo(m[2]) >= 0) { const d = `2026-${pad(monthNo(m[2]) + 1)}-${pad(m[1])}`; return { says: `on ${short(d)}`, test: (t) => t.date === d }; }
+  if ((m = s.match(/^(\d{1,2})\/(\d{1,2})$/))) { const d = `2026-${pad(m[2])}-${pad(m[1])}`; return { says: `on ${m[1]} ${(MON[m[2] - 1] ?? '').slice(0, 3)}`, test: (t) => t.date === d }; }
+  if (monthNo(s) >= 0) return { says: `in ${MON[monthNo(s)]}`, test: (t) => t.m === monthNo(s) };
+  return { words: true, says: `with “${q.trim()}”`, test: (t) => ui.matches(`${nameOf(t)} ${who(t).name} ${bankText(t)} ${t.note} ${catName(t)} ${t.by ? CARDS[t.by][0] : ''} ${t.receipt?.name ?? ''}`, q) };
+}
+const mark = (text) => (Q?.words ? ui.mark(text, F.q) : esc(text));
+const NONE = { q: '', dir: '', cat: 'any', who: '', missing: false }; let F = { ...NONE }, Q = null, ROWS = TX, limited = false;
+const passes = (t, f = F, q = Q) => (!q || q.test(t)) && (!f.dir || (f.dir === 'in') === (t.amt > 0)) && (f.cat === 'any' || partsOf(t).some((p) => p[0] === f.cat)) && (!f.who || t.by === f.who) && (!f.missing || noReceipt(t));
+const narrowed = () => !!Q || F.dir !== '' || F.cat !== 'any' || F.who !== '' || F.missing, hits = () => ROWS.filter((t) => passes(t)), total = (list) => list.reduce((n, t) => n + t.amt, 0);
+const inOut = (list) => { const i = total(list.filter((t) => t.amt > 0)), o = total(list.filter((t) => t.amt < 0)); return [i ? `In <b class="ui-num">${plain(i)}</b>` : '', o ? `Out <b class="ui-num">${plain(o)}</b>` : ''].filter(Boolean).join(' &nbsp; '); };
+const chip = (k, label, value) => `<span class="ui-chip"><button type="button" data-ui-popover="filters">${label} <b>${esc(value)}</b></button><button type="button" data-drop="${k}" aria-label="Remove ${label.toLowerCase()}">${I('x')}</button></span>`;
+const chips = () => [F.dir && chip('dir', 'Direction', F.dir === 'in' ? 'Money in' : 'Money out'), F.cat !== 'any' && chip('cat', 'Category', CATS[F.cat][0]), F.who && chip('who', 'Paid by', CARDS[F.who][0]), F.missing && chip('missing', 'Receipt', 'Missing')].filter(Boolean).join('');
+/* The line that says what you are looking at */
+const say = (list) => (narrowed() && !list.length ? chips() : narrowed() ? `<span role="status"><b>${plural(list.length)}</b> ${Q ? esc(Q.says) : ''} in 2026</span><span class="ui-muted">${inOut(list)}</span>${chips()}<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-do="clear">Show all</button>` : '');
+function nothing() {
+  let near = ''; if (Q?.sum) { const best = [...ROWS].filter((t) => !F.dir || (F.dir === 'in') === (t.amt > 0)).sort((a, b) => Math.abs(Math.abs(a.amt) - Q.sum) - Math.abs(Math.abs(b.amt) - Q.sum))[0]; if (best) near = `<p>The nearest is <button type="button" class="linkish" data-open="${best.id}">${plain(best.amt)} ${best.amt > 0 ? 'from' : 'to'} ${esc(nameOf(best))}</button>, ${short(best.date)}.</p>`; }
+  const loose = Q && ROWS.some((t) => Q.test(t));
+  return `<div class="ui-empty">${I('search', '')}<h3>No transaction ${Q ? esc(Q.says) : 'fits these filters'}</h3>${near || '<p>Search by name, bank text, note, card holder, sum or day: “deli”, “418.60”, “24 dec”.</p>'}<div class="ui-empty__actions">${loose ? '<button type="button" class="ui-btn" data-do="nofilters">Search without the filters</button>' : ''}<button type="button" class="ui-btn" data-do="clear">Show all transactions</button></div></div>`;
+}
+
+/* ---------- One payment ---------- */
+const paper = (t) => `<article class="ui-paper proof"><h4 style="margin:0;font-size:16px">${esc(who(t).name)}</h4><p class="ui-small ui-muted" style="margin:2px 0 0">${esc(who(t).place || '')} ${ui.date.text(D(t.date))}, ${clock(t.time)}</p><dl class="ui-totals" style="margin-top:20px"><dt>${esc(t.note || CATS[t.cat][0])}</dt><dd>${(Math.abs(t.amt) / 110).toFixed(2)}</dd><dt>GST</dt><dd>${(Math.abs(t.amt) / 100 - Math.abs(t.amt) / 110).toFixed(2)}</dd><div class="ui-totals__sum"><dt>Total</dt><dd>${(Math.abs(t.amt) / 100).toLocaleString('en-AU', { minimumFractionDigits: 2 })}</dd></div></dl></article>`;
+const alertBox = (kind, icon, title, text, acts = '') => `<div class="ui-alert ui-alert--${kind}">${I(icon, '')}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p>${text ? `<p>${text}</p>` : ''}${acts ? `<div class="acts">${acts}</div>` : ''}</div></div>`;
+const sbtn = (does, words, more = '') => `<button type="button" class="ui-btn ui-btn--sm" data-tx="${does}" ${more}>${words}</button>`;
+function alerts(t) {
+  if (t.reported) return alertBox('warn', 'flag', `Reported today: ${esc(t.reported.toLowerCase())}`, 'The bank answers within 10 days, by 7 January. Nothing more to do until then.', sbtn('unreport', 'Take the report back'));
+  if (t.twin && !t.fine) { const o = byId.get(t.twin); return alertBox('warn', 'alert', `Two payments of ${plain(t.amt)} within 2 minutes`, `The other one was at ${clock(o.time)} on the same card.`, sbtn('fine', 'Both are right') + sbtn('twice', 'Report the second one') + `<button type="button" class="ui-btn ui-btn--sm ui-btn--ghost" data-open="${o.id}">See the other</button>`); }
+  if (unknown(t)) { const last = TX.find((x) => x.k === 'mrw' && x.id !== t.id && x.amt === -4120), t2 = t.date === '2026-06-08'; return alertBox('info', 'help', 'We do not know this name', `Paid in ${esc(who(t).place)} at ${clock(t.time)} with ${first(t.by)}'s card. ${t2 ? '' : `There was one more, on ${short(last.date)}.`}`, sbtn('ask', `Ask ${first(t.by)}`) + sbtn('name', 'Give it a name') + sbtn('report', 'Report it')) + (naming ? `<form class="givename" data-tx-form="name"><input class="ui-input" id="gname" aria-label="Name for this payee" placeholder="Name, for example Lantern Bar" autocomplete="off"><button class="ui-btn">Save name</button></form>` : ''); }
+  if (t.hold && t.status === 'waiting') return alertBox('info', 'clock', 'The hotel has only reserved this', 'The final sum comes after the stay, 12 to 14 January, and can be different.');
+  if (t.status === 'waiting') return alertBox('info', 'clock', 'Waiting', 'Not taken from the balance yet. The name and the sum can still change, usually within 3 days.');
+  if (t.pair) { const o = byId.get(t.pair); return alertBox('info', 'undo', t.refund ? `Money back for the payment of ${short(o.date)}` : `Paid back in full on ${short(o.date)}`, '', `<button type="button" class="ui-btn ui-btn--sm" data-open="${o.id}">${t.refund ? 'See that payment' : 'See the money coming back'}</button>`); }
+  if (t.k === 'pixel' && t.m === 10) return alertBox('info', 'trend-up', 'It went up by $15.00', 'It was $89.00 a month until October.');
+  return '';
+}
+const catOptions = (now, none = true) => Object.entries(CATS).filter(([k]) => none || k).map(([k, [n]]) => `<option value="${k}" ${k === now ? 'selected' : ''}>${n}</option>`).join('');
+function receiptPart(t, big) {
+  if (t.receipt) return `<div class="tx__part"><h3>Receipt</h3><div class="file">${I('paperclip', '')}<span class="ui-two"><span>${esc(t.receipt.name)}</span><small>${esc(t.receipt.from)}</small></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-tx="noreceipt" aria-label="Remove this receipt">${I('trash', '')}</button></div>${big ? (t.receipt.url ? `<img src="${t.receipt.url}" alt="The receipt" style="max-width:100%;border:1px solid var(--line)">` : t.receipt.own ? '' : paper(t)) : ''}</div>`;
+  if (t.status === 'waiting') return '';
+  const offer = t.offer && !t.receipt ? `<div class="file file--offer">${I('mail', '')}<span class="ui-two"><span>${esc(t.offer)}</span><small>Came by email on ${short(t.date)}, same sum</small></span><button type="button" class="ui-btn ui-btn--sm" data-tx="offer">Attach</button></div>` : '';
+  return `<div class="tx__part"><h3>Receipt</h3>${offer}<label class="ui-drop ui-drop--sm">${I('upload', '')}<span>${t.needs ? (offer ? 'Or add another file' : 'Add a photo or PDF') : 'Not needed here. Add one anyway'}</span><input type="file" accept="image/*,.pdf" data-tx-file aria-label="Add a receipt"></label></div>`;
+}
+let naming = false, current = null;
+function txHtml(t, big = false) {
+  const w = who(t), same = ROWS.filter((x) => x.k === t.k && x.id !== t.id && x.id < t.id).slice(-3).reverse(), all = ROWS.filter((x) => x.k === t.k).length;
+  const head = `<header class="tx__head"><h2 tabindex="-1">${esc(nameOf(t))}</h2><span class="tx__sum">${cash(t.amt, true)}</span><p>${dayName(t.date)}, ${clock(t.time)}</p></header>`;
+  const cat = `<div class="tx__part"><div class="ui-field"><label class="ui-label" for="txCat">Category</label>${t.parts ? `<ul class="parts">${t.parts.map((p) => `<li><span>${CATS[p[0]][0]}</span><span class="ui-num">${plain(p[1])}</span></li>`).join('')}</ul>` : `<span class="ui-select"><select id="txCat" data-tx-cat>${catOptions(t.cat)}</select></span>`}</div>${t.amt < 0 && t.status === 'booked' ? `<div><button type="button" class="ui-btn ui-btn--sm" data-tx="split">${t.parts ? 'Change the split' : 'Split'}</button></div>` : ''}</div>`;
+  const note = `<div class="ui-field"><label class="ui-label" for="txNote">Note</label><textarea class="ui-textarea" id="txNote" rows="2" data-tx-note placeholder="What was it for?">${esc(t.note)}</textarea></div>`;
+  const row = (k, v, end = '') => `<div><dt>${k}</dt><dd>${v}</dd>${end}</div>`;
+  const facts = `<div class="tx__part"><h3>From the bank</h3><dl class="ui-dl ui-dl--rows">${row('Bank text', `<span class="bank">${esc(bankText(t))}</span>`, `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-copy="${esc(bankText(t))}" aria-label="Copy the bank text">${I('copy')}</button>`)}${row(t.amt > 0 ? (w.how === 'card' ? 'Back to' : 'Came by') : 'Paid with', w.how === 'card' ? `Card ${CARDS[t.by][1]}, ${CARDS[t.by][0]}` : { debit: 'Direct debit', transfer: 'Bank transfer', in: 'Bank transfer' }[w.how])}${w.place ? row('Place', esc(w.place)) : ''}${t.fx ? row('Original sum', `US${plain(t.fx.sum)} at ${t.fx.rate}`) : ''}${limited || t.bal === undefined ? '' : row('Balance after', `<span class="ui-num">${cash(t.bal)}</span>`)}${row('Reference', `<span class="ui-num">2026-${String(t.id).padStart(5, '0')}</span>`)}</dl></div>`;
+  const like = same.length ? `<div class="tx__part"><h3>Before this one</h3><table class="like"><tbody>${same.map((x) => `<tr><td>${short(x.date)}</td><td><button type="button" class="linkish sum" data-open="${x.id}" aria-label="${cash(x.amt, true)} on ${short(x.date)}">${cash(x.amt, true)}</button></td></tr>`).join('')}</tbody></table><div><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-tx="all">See all ${all} ${t.amt > 0 ? 'from' : 'to'} this name</button></div></div>` : '';
+  const acts = `<div class="acts" style="margin:0"><button type="button" class="ui-btn" data-tx="proof">${I('file', '')}Proof of payment</button>${t.amt < 0 && !t.reported && !unknown(t) && !(t.twin && !t.fine) ? `<button type="button" class="ui-btn" data-tx="report">${I('flag', '')}Report a problem</button>` : ''}</div>`;
+  const a = alerts(t);
+  return big ? `<div class="tx tx--big">${head}${a}${acts}<div class="tx__two"><div class="tx__col">${receiptPart(t, true)}${cat}${note}</div><div class="tx__col">${facts}${like}</div></div></div>` : `<div class="tx">${head}${a}${acts}${receiptPart(t)}${cat}${note}${facts}${like}</div>`;
+}
+/* A layout sets Page: render() draws the page, and it may replace open() */
+const Page = { render() {}, open(t) { $('#txBody').innerHTML = txHtml(t); if (!$('#tx').open) ui.open('tx'); $('#txBody').scrollTop = 0; $('#txBody h2').focus(); }, redraw(t) { if ($('#tx').open) $('#txBody').innerHTML = txHtml(t); }, all(t) { ui.close('tx'); setQuery(nameOf(t)); } };
+function keepFocus(fn) { const a = document.activeElement, k = a?.dataset?.k, id = a?.id, inTx = !!a?.closest?.('.tx'); fn(); if (document.activeElement === document.body) { const n = (k && $(`[data-k="${k}"]`)) || (id && document.getElementById(id)); if (n) n.focus({ preventScroll: true }); else if (inTx) $('.tx h2')?.focus({ preventScroll: true }); } }
+function openTx(id) { const t = byId.get(+id); if (!t) return; current = t; naming = false; Page.open(t); }
+function draw() { keepFocus(() => { Page.render(); if (current) Page.redraw(current); }); }
+/* Change something, say it, and offer the way back */
+function change(list, edit, words, undoWords = 'Undone') {
+  const before = list.map((t) => [t, { ...t }]); list.forEach(edit); draw();
+  if (words) ui.toast(words, { action: 'Undo', onAction() { before.forEach(([t, old]) => { for (const k of Object.keys(t)) if (!(k in old)) delete t[k]; Object.assign(t, old); }); draw(); ui.say(undoWords); } });
+}
+const setCat = (t, cat, words = true) => change([t], (x) => { x.cat = cat; delete x.parts; }, words ? `${nameOf(t)} is now in ${CATS[cat][0]}` : '');
+function setQuery(q) { F.q = q; Q = ask(q); const box = $('#q'); if (box && box.value !== q) box.value = q; draw(); }
+function report(t, why) { change([t], (x) => { x.reported = why; }, `${plain(t.amt)} to ${nameOf(t)} is reported`); }
+
+/* ---------- Split: the parts always have to come to the whole ---------- */
+let parts = [];
+function splitRows() { const left = Math.abs(current.amt) - parts.reduce((n, p) => n + (p[1] || 0), 0);
+  $('#splitRows').innerHTML = `<p class="ui-muted" style="margin:0 0 8px">${plain(current.amt)} to ${esc(nameOf(current))}</p>${parts.map((p, i) => `<div class="split__row"><span class="ui-select"><select data-part="${i}" aria-label="Category of part ${i + 1}">${catOptions(p[0])}</select></span><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" data-partsum="${i}" value="${p[1] ? (p[1] / 100).toFixed(2) : ''}" aria-label="Sum of part ${i + 1}"></div><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-partgone="${i}" aria-label="Remove part ${i + 1}" ${parts.length < 3 ? 'disabled' : ''}>${I('x')}</button></div>`).join('')}<div class="split__left"><span>${left === 0 ? 'Adds up' : left > 0 ? 'Still to give out' : 'Too much'}</span><b class="ui-num" id="splitLeft">${plain(left)}</b></div><p class="ui-error" id="splitError" role="alert" hidden></p>`; }
+document.addEventListener('input', (e) => { const i = e.target.dataset?.partsum; if (i === undefined) return; parts[i][1] = Math.round((parseFloat(e.target.value.replace(/[^\d.]/g, '')) || 0) * 100);
+  /* Two parts: the other one always takes the rest */
+  if (parts.length === 2) { const o = 1 - i, rest = Math.abs(current.amt) - parts[i][1]; if (rest >= 0) { parts[o][1] = rest; $(`[data-partsum="${o}"]`).value = rest ? (rest / 100).toFixed(2) : ''; } }
+  const left = Math.abs(current.amt) - parts.reduce((n, p) => n + p[1], 0); $('#splitLeft').textContent = plain(left); $('#splitLeft').previousSibling.textContent = left === 0 ? 'Adds up' : left > 0 ? 'Still to give out' : 'Too much'; });
+$('#splitForm').addEventListener('submit', (e) => { e.preventDefault(); const sum = parts.reduce((n, p) => n + p[1], 0), err = $('#splitError'); if (sum !== Math.abs(current.amt) || parts.some((p) => !p[1])) { err.hidden = false; err.innerHTML = `${I('alert')}<span>${sum === Math.abs(current.amt) ? 'Every part needs a sum' : `The parts must add up to ${plain(current.amt)}`}</span>`; return; } ui.close('split'); const kept = parts.map((p) => [p[0], -p[1]]); change([current], (x) => { x.parts = kept; x.cat = kept[0][0]; }, `Split into ${kept.length} parts`); });
+
+/* ---------- Presses ---------- */
+const ACTS = {
+  offer: (t) => change([t], (x) => { x.receipt = { name: x.offer, from: 'Came by email' }; }, 'Receipt attached'),
+  noreceipt: (t) => change([t], (x) => { x.receipt = null; }, 'Receipt removed'), unreport: (t) => change([t], (x) => { delete x.reported; }, 'Report taken back'),
+  fine: (t) => change([t, byId.get(t.twin)], (x) => { x.fine = true; }, 'Both payments marked as right'), twice: (t) => { const last = [t, byId.get(t.twin)].sort((a, b) => b.id - a.id)[0]; change([last, byId.get(last.twin)], (x) => { if (x === last) x.reported = 'Charged twice'; else x.fine = true; }, `The payment at ${clock(last.time)} is reported`); if (last !== t) openTx(last.id); },
+  ask: (t) => ui.toast(`${first(t.by)} got a message with the day, the place and the sum`), name: () => { naming = !naming; Page.redraw(current); $('#gname')?.focus(); },
+  report: (t) => { $('#rWhat').textContent = `${plain(t.amt)} to ${nameOf(t)}, ${short(t.date)}`; $('#rCard').textContent = who(t).how === 'card' ? `The card ending ${CARDS[t.by][1]} keeps working. Block it under Cards if it is lost.` : ''; ui.open('report'); },
+  split: (t) => { parts = t.parts ? t.parts.map((p) => [p[0], -p[1]]) : [[t.cat, 0], [t.cat === 'equip' ? 'office' : 'equip', 0]]; splitRows(); ui.open('split'); $('[data-partsum="0"]').focus(); },
+  proof: (t) => { $('#proofBody').innerHTML = `<h3 class="ui-title" style="margin:0">${t.amt > 0 ? 'Money received' : t.status === 'waiting' ? 'Payment on its way' : 'Payment made'}</h3><p class="ui-muted" style="margin:4px 0 0">${t.status === 'waiting' ? 'Not booked yet on' : 'Written on'} 28 December 2026</p><dl class="ui-dl ui-dl--rows">${[['Sum', plain(t.amt)], [t.amt > 0 ? 'From' : 'To', esc(who(t).name)], [t.amt > 0 ? 'To' : 'From', 'Fernway Design Studio, account ending 2208'], ['Day', `${ui.date.text(D(t.date))}, ${clock(t.time)}`], ['Bank text', `<span class="bank">${esc(bankText(t))}</span>`], ['Reference', `2026-${String(t.id).padStart(5, '0')}`], ['Status', t.status === 'waiting' ? 'Waiting' : 'Booked']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`; ui.open('proof'); },
+  all: (t) => Page.all(t)
+};
+function exportCsv() { const list = Page.shown ? Page.shown() : hits(), cell = (x) => `"${String(x).replaceAll('"', '""')}"`; const rows = [['Date', 'Name', 'Bank text', 'Category', 'Amount', 'Balance', 'Receipt', 'Note'], ...list.flatMap((t) => partsOf(t).map((p, i, a) => [t.date, nameOf(t), bankText(t), CATS[p[0]][0], (p[1] / 100).toFixed(2), i === a.length - 1 && t.bal !== undefined ? (t.bal / 100).toFixed(2) : '', t.receipt?.name ?? '', t.note]))];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(cell).join(',')).join('\n')], { type: 'text/csv' })); a.download = 'transactions-2026.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); ui.toast(`${plural(list.length)} saved as transactions-2026.csv`); }
+document.addEventListener('click', (e) => {
+  const at = (s) => e.target.closest(s); let b;
+  if ((b = at('[data-away]'))) { e.preventDefault(); ui.toast('This example has the Transactions page only'); return; }
+  if ((b = at('[data-home]'))) { e.preventDefault(); clearAll(); return; }
+  if ((b = at('[data-open]'))) { openTx(b.dataset.open); return; }
+  if ((b = at('[data-tx]'))) { if (current) ACTS[b.dataset.tx](current); return; }
+  if ((b = at('[data-drop]'))) { F[b.dataset.drop] = NONE[b.dataset.drop]; draw(); $('#q').focus({ preventScroll: true }); return; }
+  if ((b = at('[data-partgone]'))) { parts.splice(+b.dataset.partgone, 1); splitRows(); return; }
+  if ((b = at('[data-do]'))) ({ clear: clearAll, nofilters: () => { F = { ...NONE, q: F.q }; draw(); }, addpart: () => { parts.push(['', 0]); splitRows(); $(`[data-part="${parts.length - 1}"]`).focus(); }, print: () => window.print(), export: exportCsv, retry: () => { gate('loading'); setTimeout(() => gate(''), 900); }, askpriya: () => ui.toast('Priya got your request') })[b.dataset.do]?.();
+});
+function clearAll() { F = { ...NONE }; Q = null; $('#q').value = ''; Page.cleared?.(); draw(); }
+document.addEventListener('change', (e) => { const el = e.target;
+  if (el.dataset.f) { F[el.dataset.f] = el.type === 'checkbox' ? el.checked : el.value; draw(); $('#fDone').textContent = `Show ${plural(hits().length)}`; }
+  else if (el.dataset.txCat !== undefined) setCat(current, el.value);
+  else if (el.dataset.txNote !== undefined) { const v = el.value.trim(); if (v !== current.note) { current.note = v; ui.toast('Note saved'); Page.render(); } }
+  else if (el.dataset.part !== undefined) parts[el.dataset.part][0] = el.value;
+  else if (el.dataset.txFile !== undefined && el.files[0]) { const f = el.files[0]; change([current], (x) => { x.receipt = { name: f.name, from: 'Added today', own: true, url: f.type.startsWith('image/') ? URL.createObjectURL(f) : '' }; }, 'Receipt attached'); } });
+document.addEventListener('submit', (e) => { if (e.target.dataset.txForm !== 'name') return; e.preventDefault(); const v = $('#gname').value.trim(); if (!v) return $('#gname').focus(); const w = who(current); w.alias = v; naming = false; draw(); $('.tx h2').focus(); ui.toast(`${plural(ROWS.filter((t) => t.k === w.k).length, 'payment')} now called ${v}`, { action: 'Undo', onAction() { delete w.alias; draw(); } }); });
+$('#reportForm').addEventListener('submit', (e) => { e.preventDefault(); const why = new FormData(e.target).get('why'); ui.close('report'); report(current, why); });
+$('#filters').addEventListener('toggle', (e) => { if (e.newState !== 'open') return; $('#fCat').innerHTML = `<option value="any">Any category</option>${catOptions(F.cat === 'any' ? null : F.cat)}`; $('#fWho').innerHTML = `<option value="">Anybody</option>${Object.entries(CARDS).map(([k, c]) => `<option value="${k}">${c[0]}, card ${c[1]}</option>`).join('')}`; for (const el of $$('#filters [data-f]')) el.type === 'checkbox' ? (el.checked = F[el.dataset.f]) : (el.value = F[el.dataset.f]); $('#fDone').textContent = `Show ${plural(hits().length)}`; });
+let typing; document.addEventListener('input', (e) => { if (e.target.id !== 'q') return; clearTimeout(typing); typing = setTimeout(() => { F.q = e.target.value; Q = ask(F.q); draw(); }, 120); });
+/* Up and down move through any list of payments; Escape in the search box empties it */
+document.addEventListener('keydown', (e) => { if (e.target.id === 'q' && e.key === 'Escape' && e.target.value) { e.preventDefault(); setQuery(''); return; } if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; const row = e.target.closest('[data-row]'), first1 = e.target.id === 'q' && e.key === 'ArrowDown'; if (!row && !first1) return; const all = $$('[data-row]').filter((x) => x.offsetParent), next = first1 ? all[0] : all[all.indexOf(row) + (e.key === 'ArrowDown' ? 1 : -1)]; if (!next) return; e.preventDefault(); next.focus(); if (Page.follow) Page.follow(next); });
+
+/* ---------- The page's frame, and what it says when there is nothing to show ---------- */
+const tools = (more = '', end = '') => `<div class="ui-toolbar bar"><div class="ui-control ui-control--sm"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Search transactions" placeholder="Name, sum or day" data-ui-key="/" autocomplete="off"><kbd class="ui-kbd slash" aria-hidden="true">/</kbd></div><button type="button" class="ui-btn" data-ui-popover="filters" aria-label="Filter"><i data-ui-icon="filter"></i><span class="lbl">Filter</span></button>${more}${end ? `<div class="ui-toolbar__end">${end}</div>` : ''}</div>`;
+const lead = () => (limited ? 'You see the payments on your own card, ending 9034.' : `<span>Account 2208</span><span><b class="ui-num">${cash(BALANCE)}</b> in the account</span><span><b class="ui-num">${plain(WAITING)}</b> waiting to be taken</span>`);
+const months = () => MON.map((n, i) => ({ i, n, list: ROWS.filter((t) => t.m === i && t.status === 'booked') })).reverse();
+function gate(kind) { const g = $('#gate'), body = $('#body'); limited = kind === 'own-card'; ROWS = limited ? TX.filter((t) => t.by === 'E') : TX; $('.ui-navbar .ui-person').innerHTML = limited ? '<span class="ui-avatar ui-avatar--sm ui-avatar--5">EM</span><span>Elodie</span>' : '<span class="ui-avatar ui-avatar--sm ui-avatar--3">PN</span><span>Priya</span>'; $('#lead').innerHTML = ['empty', 'failed', 'loading'].includes(kind) ? 'Account 2208' : lead(); const shut = ['loading', 'failed', 'empty'].includes(kind); g.hidden = !shut; body.hidden = shut; $('#exportBtn').hidden = shut;
+  if (shut) g.innerHTML = { loading: `<div class="skels" role="status" aria-label="Loading transactions">${'<span><span class="ui-skel ui-skel--circle"></span><span class="ui-skel"></span><span></span><span class="ui-skel"></span></span>'.repeat(8)}</div>`,
+    failed: alertBox('bad', 'cloud', 'The bank did not answer', 'Your transactions could not be loaded. Nothing is lost. It last worked today at 11:45 am, with $106,262.57 in the account.', '<button type="button" class="ui-btn ui-btn--sm" data-do="retry">Try again</button>'),
+    empty: `<div class="ui-empty">${ui.art('money')}<h3>No transactions yet</h3><p>The account was opened today. The first payment in or out shows up here within minutes.</p><div class="ui-empty__actions"><button type="button" class="ui-btn ui-btn--primary" data-ui-copy="Fernway Design Studio, account 0010 2208">Copy account details</button></div></div>` }[kind]; else draw(); }
+const frame = (inner) => `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Transactions</h1></div><div class="ui-pagehead__actions"><button type="button" class="ui-btn" id="exportBtn" data-do="export"><i data-ui-icon="download"></i>Export</button></div><p class="ui-pagehead__lead lead" id="lead"></p></header><div id="gate" class="gate" hidden></div><div id="body">${inner}</div>`;
+</script>
+<script>
+/* ---------- This layout ---------- */
+document.getElementById('top').innerHTML = frame(`${tools('', `<span class="ui-segment" role="group" aria-label="Direction" id="ways"><button type="button" value="out" aria-pressed="true">Paid out</button><button type="button" value="in" aria-pressed="false">Paid in</button></span><span class="ui-select ui-select--sm sortby"><select id="by" aria-label="Order"><option value="sum">Most money</option><option value="n">Most often</option><option value="last">Latest</option><option value="name">Name</option></select></span>`)}<div class="say" id="say"></div><ul class="news" id="news" aria-label="Worth a look"></ul><div class="payees" id="payees"></div>`);
+let way = 'out', by = 'sum', open = new Set(), full = new Set(), renaming = '', seenNews = new Set();
+const days = (a, b) => Math.round((D(b) - D(a)) / 864e5), mid = (x) => [...x].sort((a, b) => a - b)[Math.floor(x.length / 2)];
+const BEATS = [[13, 15, 4, 'Every 2 weeks', 26, 0], [27, 34, 4, 'Monthly', 12, 1], [55, 66, 6, 'Every 2 months', 6, 2], [84, 98, 9, 'Every 3 months', 4, 3]];
+/* A payee repeats when at least 4 payments come at an even distance. Then the next one can be expected, and its absence noticed. */
+function study(k) { const all = ROWS.filter((t) => t.k === k), list = all.filter((t) => t.status === 'booked' && !t.refund), gaps = list.slice(1).map((t, i) => days(list[i].date, t.date)), g = gaps.length >= 3 ? mid(gaps) : 0, beat = BEATS.find(([lo, hi, off]) => g >= lo && g <= hi && gaps.filter((x) => Math.abs(x - g) <= off).length >= gaps.length * .8);
+  const sums = list.map((t) => Math.abs(t.amt)), last = list.at(-1) ?? all.at(-1), lo = Math.min(...sums), hi = Math.max(...sums), p = { k, all, list, beat, last, lo, hi, sum: Math.abs(total(all.filter((t) => t.status === 'booked'))), year: Array.from({ length: 12 }, (_, m) => Math.abs(total(list.filter((t) => t.m === m)))) };
+  if (beat) { const next = ui.date.iso(beat[5] ? ui.date.addMonths(D(last.date), beat[5]) : ui.date.addDays(D(last.date), 14)); p.next = next; p.late = days(next, ISO) > 3; const i = sums.findLastIndex((s) => s !== sums.at(-1)); if (i > 3 && sums.slice(0, i + 1).every((s) => s === sums[0]) && sums.at(-1) > sums[0]) p.up = { by: sums.at(-1) - sums[0], from: sums[0], since: list[i + 1].date }; } return p; }
+const strip = (p) => { const max = Math.max(...p.year, 1); return `<span class="strip" role="img" aria-label="By month, January to December: ${p.year.map((v) => Math.round(v / 100)).join(', ')} dollars">${p.year.map((v) => `<i class="${v ? '' : 'no'}" style="--v:${(v / max).toFixed(3)}"></i>`).join('')}</span>`; };
+const range = (p) => (!p.list.length ? 'None booked' : p.lo === p.hi ? plain(p.lo) : p.beat && !p.up ? `${plain(p.lo)} to ${(p.hi / 100).toLocaleString('en-AU', { minimumFractionDigits: 2 })}` : p.up ? plain(p.hi) : `${plain(p.lo)} to ${(p.hi / 100).toLocaleString('en-AU', { minimumFractionDigits: 2 })}`);
+const label = (k) => nameOf({ k });
+function payeeHtml(p, match) { const w = WHO[p.k], list = [...(match ? p.all.filter((t) => match.has(t.id)) : p.all)].reverse(), show = full.has(p.k) ? list : list.slice(0, 8), codes = [...new Set(p.all.map((t) => t.code ?? w.code))], cats = [...new Set(p.all.map((t) => t.cat))];
+  return `<tr class="payee"><td colspan="7"><div class="payee__in"><div><figure class="ui-chart" id="ch-${p.k}"><figcaption>${way === 'in' ? 'Received' : 'Paid'} each month in 2026</figcaption></figure><dl class="ui-dl ui-dl--rows"><div><dt>Bank writes</dt><dd class="bank">${codes.map(esc).join('<br>')}</dd></div><div><dt>Name here</dt><dd>${renaming === p.k ? `<form class="givename" data-rename="${p.k}"><input class="ui-input ui-input--sm" id="newname" aria-label="Name" value="${esc(label(p.k))}"><button class="ui-btn ui-btn--sm">Save</button></form>` : `${esc(label(p.k))} <button type="button" class="linkish" data-askname="${p.k}" data-k="r${p.k}">Change</button>`}</dd></div><div><dt><label for="pc-${p.k}">Category</label></dt><dd><span class="ui-select ui-select--sm"><select id="pc-${p.k}" data-pcat="${p.k}">${cats.length > 1 ? '<option value="mix" selected>More than one</option>' : ''}${catOptions(cats.length > 1 ? null : cats[0], cats.includes(''))}</select></span></dd></div></dl></div>
+    <div><section><h3>${match ? `${plural(list.length, 'payment')} found` : plural(list.length, 'payment')}</h3><ul class="plist">${show.map((t) => `<li><span class="ui-num">${short(t.date)}</span><small class="ui-truncate">${t.status === 'waiting' ? 'Waiting, not counted yet' : flagHtml(t) || esc(t.note || (t.by ? first(t.by) : ''))}</small><button type="button" class="linkish sum" data-row data-open="${t.id}" data-k="t${t.id}" aria-label="${cash(t.amt, true)} on ${short(t.date)}">${t.refund ? `${plain(t.amt)} back` : plain(t.amt)}</button></li>`).join('')}</ul>${list.length > show.length ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-full="${p.k}" style="margin-top:8px">Show all ${list.length}</button>` : ''}</section></div></div></td></tr>`; }
+function rowHtml(p, match) { const on = open.has(p.k) !== !!(match && auto), w = WHO[p.k], cat = [...new Set(p.all.map((t) => t.cat))], note = p.up ? `Up ${plain(p.up.by)} since ${short(p.up.since)}` : '', next = p.late ? `<span class="ui-two"><span>${short(p.next)}</span><small>Has not come</small></span>` : p.beat ? `About ${short(p.next)}` : short(p.last.date), n = match ? p.all.filter((t) => match.has(t.id)).length : p.all.length;
+  return `<tr data-payee="${p.k}" class="${on ? 'is-open' : ''}"><td data-m="title"><span class="nm"><span class="sign${cat[0] ? '' : ' sign--none'}">${I(CATS[cat[0]][1], '')}</span><button type="button" data-toggle="${p.k}" data-k="p${p.k}" aria-expanded="${on}"><span class="ui-two"><span>${mark(label(p.k))}</span><small>${cat.length > 1 ? 'More than one category' : CATS[cat[0]][0]}</small></span></button></span></td>
+    <td class="often">${p.beat ? p.beat[3] : plural(n, 'time')}</td><td class="is-num ${note ? 'up' : ''}">${note ? `<span class="ui-two"><span>${range(p)}</span><small>${note}</small></span>` : range(p)}</td><td class="yr">${strip(p)}</td><td class="${p.late ? 'late' : ''}">${next}</td><td class="is-num" data-m="end"><b style="font-weight:500">${plain(match ? total(p.all.filter((t) => match.has(t.id))) : p.sum)}</b></td><td class="phone" data-m="meta"><span class="${note || p.late ? 'flag--warn' : ''}">${note || (p.late ? `Expected ${short(p.next)}, has not come` : p.beat ? `${p.beat[3]}, ${range(p)}` : `${plural(n, 'time')}, last ${short(p.last.date)}`)}</span></td><td><i class="chev">${I('chevron-down')}</i></td></tr>${on ? payeeHtml(p, match) : ''}`; }
+let auto = false;
+Page.shown = () => hits().filter((t) => (WHO[t.k].how === 'in') === (way === 'in'));
+Page.render = () => {
+  const found = hits(), all = narrowed(), match = all ? new Set(found.map((t) => t.id)) : null; if (all && found.length && !found.some((t) => (WHO[t.k].how === 'in') === (way === 'in'))) way = way === 'in' ? 'out' : 'in';
+  $$('#ways button').forEach((b) => b.setAttribute('aria-pressed', b.value === way)); $('#say').innerHTML = say(found);
+  const keys = [...new Set(found.filter((t) => (WHO[t.k].how === 'in') === (way === 'in')).map((t) => t.k))], sorters = { sum: (a, b) => b.sum - a.sum, n: (a, b) => b.all.length - a.all.length, last: (a, b) => b.last.id - a.last.id, name: (a, b) => label(a.k).localeCompare(label(b.k)) }, list = keys.map(study).sort(sorters[by]); auto = all && list.length <= 3;
+  if (!list.length) { $('#payees').innerHTML = nothing(); $('#news').hidden = true; return; }
+  const up = list.filter((p) => p.up && !seenNews.has(p.k)), late = list.filter((p) => p.late && way === 'out' && !seenNews.has(p.k)), odd = list.filter((p) => p.all.some((t) => unknown(t)) && !seenNews.has(p.k)), line = (p, icon, text) => `<li>${I(icon, '')}<span>${text}</span><button type="button" class="ui-btn ui-btn--sm" data-see="${p.k}">Look</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-hush="${p.k}" aria-label="Hide this line about ${esc(label(p.k))}">${I('x')}</button></li>`;
+  $('#news').innerHTML = [...up.map((p) => line(p, 'trend-up', `<b>${esc(label(p.k))}</b> went up from ${plain(p.up.from)} to ${plain(p.hi)} a month, ${plain(p.up.by * p.beat[4])} more a year`)), ...late.map((p) => line(p, 'clock', `<b>${esc(label(p.k))}</b> was expected about ${short(p.next)} and has not come`)), ...odd.map((p) => line(p, 'help', `<b>${esc(label(p.k))}</b> is a name we do not know, paid ${p.all.length === 1 ? 'once' : p.all.length === 2 ? 'twice' : `${p.all.length} times`}`))].join(''); $('#news').hidden = all || limited || !$('#news').innerHTML;
+  const regular = list.filter((p) => p.beat), rest = list.filter((p) => !p.beat), cost = regular.filter((p) => WHO[p.k].cat !== 'move').reduce((n, p) => n + p.sum, 0) / 12, table = (x, rep) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow pt"><thead><tr><th>${way === 'in' ? 'Client' : 'Paid to'}</th><th class="w-often">${rep ? 'Repeats' : 'How often'}</th><th class="is-num w-usual">${rep ? 'Usual sum' : 'From, to'}</th><th class="w-year">Jan to Dec</th><th class="w-next">${rep ? 'Next' : 'Last'}</th><th class="is-num w-sum">${all ? 'Found' : '2026'}</th><th class="w-open"><span class="ui-sr">Open</span></th></tr></thead><tbody>${x.map((p) => rowHtml(p, match)).join('')}</tbody></table></div>`;
+  $('#payees').innerHTML = `${regular.length ? `<section><h2>Repeats${all ? '' : ` <small>${plural(regular.length, 'payee')}${limited ? '' : `, about ${ui.money(Math.round(cost / 100)).replace('.00', '')} a month`}</small>`}</h2>${table(regular, true)}</section>` : ''}${rest.length ? `<section><h2>${way === 'in' ? 'Clients' : regular.length ? 'Everybody else' : 'Payees'}${all ? '' : ` <small>${way === 'in' ? `${rest.length} in 2026` : plural(rest.length, 'payee')}</small>`}</h2>${table(rest, false)}</section>` : ''}`;
+  for (const p of list) { const f = document.getElementById(`ch-${p.k}`); if (f) ui.chart(f, { type: 'bar', format: 'money', height: 150, labels: MON.map((m) => m.slice(0, 3)), series: [{ name: label(p.k), values: p.year.map((v) => v / 100) }] }); }
+};
+Page.all = (t) => { ui.close('tx'); way = who(t).how === 'in' ? 'in' : 'out'; clearAll(); open.add(t.k); full.add(t.k); draw(); show(t.k); }; Page.cleared = () => { open.clear(); full.clear(); };
+function show(k) { const b = $(`[data-toggle="${k}"]`); b.scrollIntoView({ block: 'start' }); scrollBy(0, innerWidth <= 860 ? -72 : -16); b.focus({ preventScroll: true }); }
+document.addEventListener('click', (e) => { let b;
+  if ((b = e.target.closest('[data-see]'))) { open.add(b.dataset.see); draw(); show(b.dataset.see); }
+  else if ((b = e.target.closest('[data-hush]'))) { const k = b.dataset.hush; seenNews.add(k); draw(); ui.toast('Line hidden', { action: 'Undo', onAction() { seenNews.delete(k); draw(); } }); $('#q').focus({ preventScroll: true }); }
+  else if ((b = e.target.closest('[data-full]'))) { full.add(b.dataset.full); draw(); $(`[data-toggle="${b.dataset.full}"]`).closest('tr').nextElementSibling.querySelectorAll('[data-row]')[8]?.focus({ preventScroll: true }); }
+  else if ((b = e.target.closest('[data-askname]'))) { renaming = b.dataset.askname; draw(); $('#newname').select(); }
+  else if ((b = e.target.closest('[data-payee]')) && !e.target.closest('.payee')) { const k = b.dataset.payee; open.has(k) ? open.delete(k) : open.add(k); draw(); } });
+document.addEventListener('submit', (e) => { const k = e.target.dataset.rename; if (!k) return; e.preventDefault(); const v = $('#newname').value.trim(), old = WHO[k].alias; renaming = ''; if (v && v !== label(k)) { WHO[k].alias = v; ui.toast(`Now called ${v} everywhere`, { action: 'Undo', onAction() { WHO[k].alias = old; draw(); } }); } draw(); $(`[data-askname="${k}"]`)?.focus(); });
+document.addEventListener('change', (e) => { const k = e.target.dataset?.pcat; if (k && e.target.value !== 'mix') { const v = e.target.value, old = WHO[k].cat; WHO[k].cat = v; change(ROWS.filter((t) => t.k === k), (t) => { t.cat = v; delete t.parts; }, `All payments to ${label(k)}, and new ones, are in ${CATS[v][0]}`); } });
+$('#ways').addEventListener('ui:change', (e) => { way = e.detail.value; open.clear(); draw(); });
+$('#by').addEventListener('change', (e) => { by = e.target.value; draw(); });
+gate(['empty', 'failed', 'loading', 'own-card'].includes(ui.state) ? ui.state : '');
+if (ui.state === 'payee-open') { open.add('cafe'); by = 'n'; $('#by').value = 'n'; draw(); show('cafe'); document.activeElement.blur(); } if (ui.state === 'price-went-up') { open.add('pixel'); draw(); show('pixel'); document.activeElement.blur(); } if (ui.state === 'searched') setQuery('18.50');
+</script>
+</body>
+</html>

@@ -88,7 +88,7 @@ The same order. The rules sit right under the field, so both are in view above t
 ## Tested by agents, not by people
 
 - Feel: You know the rules before you start and watch them get done as you type.
-- Reached 8 of 8 goals, 1.5 presses on average, ease 6.8 of 7
-- Easy: The distance to each rule is spelled out, also what to take out; No red while still typing the first time
-- Hard: Takes about half the first phone screen for one field; Only works when one value has several rules
+- Reached 10 of 10 goals, 1 presses on average, ease 7 of 7
+- Easy: What is still missing is counted, and what must go is named; No red while still typing the first time; The box keeps one height, so Save never moved
+- Hard: The rules take about a quarter of a phone screen for one field; Only works when one value has several rules
 - Verdict: ship

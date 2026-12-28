@@ -82,7 +82,7 @@
   @container en (max-width: 680px) {
     .en__head { padding-left: 16px; padding-right: 12px; } .en__facts { margin-inline: 16px; grid-template-columns: 1fr 1fr; }
     .en__facts > div:nth-child(odd) { padding-left: 0; border-left: 0; } .en__facts > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
-    .en__thread, .en__stop { padding-inline: 16px; } .sent > p { flex-basis: 100%; min-height: 24px; } .sent > .ui-icon { position: absolute; } .sent > p { padding-left: 28px; } .sent > p + .ui-btn { margin-left: auto; } .reply, .sent { margin-inline: 12px; margin-bottom: 12px; } .en__note { padding-left: 16px; }
+    .en__thread, .en__stop { padding-inline: 16px; } .sent > p { flex-basis: 100%; min-height: 24px; } .sent > .ui-icon { position: absolute; } .sent > p { padding-left: 28px; } .sent > p + .ui-btn { margin-left: auto; } .sent:not(:has(.ui-btn + .ui-btn)) { > p { flex-basis: 0; padding-left: 0; } > .ui-icon { position: static; } } .reply, .sent { margin-inline: 12px; margin-bottom: 12px; } .en__note { padding-left: 16px; }
   }
   @media (max-width: 640px) { .reply textarea { font-size: 16px; } }
 
@@ -291,7 +291,7 @@ function List(el, { onOpen, empty }) {
     if (n) { ev.preventDefault(); if (!at) select(items[0].id, { open: 'keys', focus: true }); else step(n); }
     else if (ev.key === 'Enter' || ev.key === ' ') { const r = ev.target.closest('.erow'); if (r) { ev.preventDefault(); select(r.dataset.id, { open: 'press' }); } }
   });
-  return { el, step, select, render, row, get at() { return at; }, set at(v) { at = v; mark(); }, get items() { return items; }, set(next, o = {}) { items = next; q = o.q ?? q; sort = o.sort ?? sort; render(); },
+  return { el, step, select, render, row, get at() { return at; }, set at(v) { at = v; mark(); }, get items() { return items; }, set(next, o = {}) { const cleared = q && o.q === ''; items = next; q = o.q ?? q; sort = o.sort ?? sort; render(); if (cleared) row(at)?.scrollIntoView({ block: 'nearest' }); },
     update(e) { const r = row(e.id); if (!r || !el.contains(r)) return; const had = document.activeElement === r; r.outerHTML = rowHTML(e, q); mark(); if (had) row(e.id).focus({ preventScroll: true }); } };
 }
 
@@ -326,7 +326,7 @@ function Enquiry(host, o = {}) {
     if (e.gone?.known) { host.innerHTML = `<section class="en" aria-label="Enquiry from ${esc(e.guest)}"><header class="en__head">${o.lead?.(e) ?? ''}<div class="en__title"><${H} tabindex="-1">${esc(e.guest)}</${H}><p>${e.id}</p></div></header><div class="en__stop"><h2>This enquiry was merged into ${e.gone.into}</h2><p>${e.gone.by} did it at ${e.gone.at}, while your list was open. ${esc(e.first)} had asked twice, on the website and by phone. Nothing is lost.</p><div class="ui-row"><button class="ui-btn ui-btn--primary" data-do="into">Open ${e.gone.into}</button><button class="ui-btn" data-do="drop">Take it off my list</button></div></div></section>`; return; }
     const ok = seen.has(e.id), broke = e.broke;
     host.innerHTML = `<section class="en" aria-label="Enquiry from ${esc(e.guest)}">${head()}${note}<div class="en__scroll" tabindex="-1">${factsHTML(e)}${broke ? `<div class="en__stop"><h2>The messages did not load</h2><p>The dates and the quote above are right. The connection dropped before the messages arrived.</p><div class="ui-row"><button class="ui-btn" data-do="retry">${ico('refresh')}Try again</button></div></div>` : ok ? `<div class="en__thread">${threadHTML(e)}</div>` : waitHTML}</div>${broke || o.reply === false ? '' : foot()}</section>`;
-    $('.en__scroll', host).scrollTop = scrolls.get(e.id) ?? 0;
+    $('.en__scroll', host).scrollTop = scrolls.get(e.id) ?? 0; const t = $('textarea', host); t?.setSelectionRange(t.value.length, t.value.length); // go on after the last word
   }
   function load() {
     clearTimeout(timer); if (!e || seen.has(e.id) || e.gone?.known || e.broke) return;
@@ -438,17 +438,20 @@ const goto = (id, push) => address(id ? `${at}/${id}` : at, push);
 /** Phone: an open enquiry is a step in the history, so the phone's own Back shows the list again. */
 let over = false;
 const toList = () => { if (leaving) { leaving = ''; find.run(); } where('list'); (list.row(list.at) ?? $('[data-where-to="folders"]'))?.focus({ preventScroll: true }); };
-addEventListener('popstate', () => { if (over) { over = false; toList(); } });
+let deep = false; // the list was reached from the folders
+const toFolders = () => { where('folders'); $('#nav [aria-current]')?.focus({ preventScroll: true }); };
+addEventListener('popstate', () => { if (over) { over = false; toList(); } else if (deep) { deep = false; if (phone()) toFolders(); } });
 /** Something you have just answered stays until you go on, then it is in its new folder. */
 function onOpen(id, by) { if (leaving && leaving !== id) { leaving = ''; find.run(); } const step = phone() && by === 'press' && !over; goto(id, step); if (step) over = true; been[at] = { ...been[at], id }; if (phone() && by === 'press') { where('item'); item.show(id, { focus: true }); } else item.show(id); }
 function enter(id, { focus } = {}) {
   been[at] = { ...been[at], top: $('#list').scrollTop }; leaving = ''; at = id; find.input.value = ''; find.q = ''; counts(); find.run();
-  const was = been[id]?.id, open = was && list.items.some((e) => e.id === was) ? was : ''; list.at = open; $('#list').scrollTop = been[id]?.top ?? 0; item.show(open); goto(open); if (phone()) { where('list'); requestAnimationFrame(() => $('[data-where-to]').focus({ preventScroll: true })); } else if (focus) focusList(); ui.say(`${folder(id).name}, ${many(list.items.length, 'enquiry', 'enquiries')}`);
+  const was = been[id]?.id, open = was && list.items.some((e) => e.id === was) ? was : ''; list.at = open; $('#list').scrollTop = been[id]?.top ?? 0; item.show(open); const step = phone() && desk.dataset.where === 'folders' && !deep; goto(open, step); if (step) deep = true; if (phone()) { where('list'); requestAnimationFrame(() => $('[data-where-to]').focus({ preventScroll: true })); } else if (focus) focusList(); ui.say(`${folder(id).name}, ${many(list.items.length, 'enquiry', 'enquiries')}`);
 }
 const focusList = () => (list.row(list.at) ?? $('.erow', list.el))?.focus();
+const edge = (n, e) => { const i = list.items.indexOf(e); return i >= 0 && !list.items[i + n] ? ' aria-disabled="true"' : ''; };
 const item = Enquiry($('#item'), {
   lead: () => `<div class="en__lead shows-1"><button class="ui-btn ui-btn--ghost" data-panes-to="back">${ico('chevron-left')}${folder(at).name}</button></div><div class="en__lead shows-0"><button class="ui-btn ui-btn--ghost" data-where-to="list">${ico('chevron-left')}${STAGES[at]?.short ?? folder(at).name}</button></div>`,
-  acts: () => { const step = (n) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="${n}" ${n < 0 ? `aria-label="Previous enquiry">${ico('chevron-up')}` : `aria-label="Next enquiry">${ico('chevron-down')}`}</button>`; return `<span class="shows-0">${step(-1)}${step(1)}</span><span class="shows-1">${step(-1)}${step(1)}</span><span class="shows-3">${alone}</span><span class="shows-2">${alone}</span>`; },
+  acts: (e) => { const step = (n) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="${n}"${edge(n, e)} ${n < 0 ? `aria-label="Previous enquiry">${ico('chevron-up')}` : `aria-label="Next enquiry">${ico('chevron-down')}`}</button>`; return `<span class="shows-0">${step(-1)}${step(1)}</span><span class="shows-1">${step(-1)}${step(1)}</span><span class="shows-3">${alone}</span><span class="shows-2">${alone}</span>`; },
   none: () => (list.items.length ? `<div class="none"><h2>${many(list.items.length, 'enquiry', 'enquiries')} in ${folder(at).name}</h2><p>Choose one to read it here.</p></div>` : ''),
   onChange(e, what) { if (what === 'stage') return; if (what === 'sent' && !inside(folder(at), e)) leaving = e.id; if (what === 'undo') leaving = ''; list.update(e); counts(); },
   onNext: () => nextOne(),
@@ -478,7 +481,7 @@ document.addEventListener('click', (ev) => {
   if (t.matches('[data-widen]')) { const words = find.input.value; enter('all'); find.input.value = words; find.input.dispatchEvent(new Event('input', { bubbles: true })); if (!phone()) $('.erow', list.el)?.focus(); return; }
   if (t.dataset.folder) enter(t.dataset.folder, { focus: !!t.closest('.ui-menu') });
   else if (t.dataset.panesTo) setPanes(+t.dataset.panesTo || 'back');
-  else if (t.dataset.whereTo) { const w = t.dataset.whereTo; if (w === 'list') { if (over) history.back(); else { toList(); goto(''); } return; } where(w); $('#nav [aria-current]')?.focus({ preventScroll: true }); }
+  else if (t.dataset.whereTo) { const w = t.dataset.whereTo; if (w === 'list') { if (over) history.back(); else { toList(); goto(''); } return; } if (deep) history.back(); else toFolders(); }
   else if (t.dataset.step) { if (leaving) { const n = after(get(leaving)); leaving = ''; find.run(); return show(n, false); } list.step(+t.dataset.step, { focus: false, wait: 0 }); $$(`[data-step="${t.dataset.step}"]`).find((b) => b.offsetParent)?.focus(); }
   else if (t.matches('[data-clear]')) { find.clear(); find.input.focus(); } else if (t.matches('[data-home]')) ev.preventDefault();
 });

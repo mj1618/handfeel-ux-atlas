@@ -10,11 +10,12 @@
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
+  :is(.ui-empty, h1, .hint, .line, .out, .panel p, [role="search"], .field, .top) { overflow-wrap: anywhere; min-width: 0; } .ui-empty { grid-template-columns: minmax(0, 1fr); } .ui-empty__actions { flex-wrap: wrap; justify-content: center; } /* a pasted word without a space must not widen the page */
   body { background: var(--surface); }
   .ui-page { max-width: 1120px; margin-inline: auto; gap: var(--sp-4); }
-  .field { position: relative; } .box { height: auto; min-height: 44px; flex-wrap: nowrap; align-items: flex-start; padding: 0 7px 0 11px; cursor: text; } .box > .ui-icon { margin-top: 11px; } .box > .ui-btn { margin: 7px 0 0; --_h: 28px; }
+  .ui-stack:has(> .field) { grid-template-columns: minmax(0, 1fr); } .field { position: relative; } .box { height: auto; min-height: 44px; flex-wrap: nowrap; align-items: flex-start; padding: 0 7px 0 11px; cursor: text; } .box > .ui-icon { margin-top: 11px; } .box > .ui-btn { margin: 7px 0 0; --_h: 28px; }
   .line { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 0; } .line input { flex: 1 1 60px; width: 60px; min-width: 60px; height: 28px; padding: 0 2px; border: 0; outline: 0; background: none; color: inherit; font-size: inherit; } .line input::placeholder { color: var(--text-muted); opacity: 1; } .line input.is-mid { flex: 0 0 auto; } .line .tok ~ input:placeholder-shown, .line .tok ~ input.is-empty { flex-basis: 24px; min-width: 24px; }
-  .tok { display: inline-flex; max-width: 100%; height: 28px; border-radius: var(--r-sm); background: var(--surface-2); font-size: var(--fs-13); } .tok > button { min-width: 0; padding: 0 2px 0 8px; border: 0; border-radius: var(--r-sm); background: none; cursor: text; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tok > button:hover { background: var(--wash-1); } .tok span { color: var(--text-muted); } .tok b { font-weight: var(--fw-medium); } .tok .x { flex: none; display: grid; place-items: center; width: 24px; padding: 0; color: var(--text-muted); cursor: pointer; } .tok .x:hover { color: var(--text); background: var(--wash-2); }
+  .tok { display: inline-flex; max-width: 100%; height: 28px; border-radius: var(--r-sm); background: var(--surface-2); font-size: var(--fs-13); } .tok > button { min-width: 0; flex: 0 1 auto; padding: 0 2px 0 8px; border: 0; border-radius: var(--r-sm); background: none; cursor: text; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tok > button:hover { background: var(--wash-1); } .tok span { color: var(--text-muted); } .tok b { font-weight: var(--fw-medium); } .tok .x { flex: none; display: grid; place-items: center; width: 24px; padding: 0; color: var(--text-muted); cursor: pointer; } .tok .x:hover { color: var(--text); background: var(--wash-2); }
   .tok--bad { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); color: var(--bad); } .tok--bad span { color: inherit; } .tok--bad b { text-decoration: underline wavy 1px; text-underline-offset: 3px; }
   .panel { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; width: min(560px, 100%); max-height: 384px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .panel .ui-option > .key { flex: 0 0 96px; font-weight: var(--fw-medium); } .panel .ui-option > .say { flex: 1; min-width: 0; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .panel .ui-option > .val { flex: 1; min-width: 0; } .panel mark { text-decoration: none; } .panel p { margin: 0; padding: 8px; color: var(--text-muted); }
   .bad { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .bad li { display: grid; grid-template-columns: 16px auto auto; justify-content: start; align-items: center; gap: 4px 10px; } .bad li > .ui-icon { color: var(--bad); }
@@ -75,10 +76,12 @@
 
   /* ---- finding: every word must be there, small slips are forgiven ---- */
   const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const split = (s) => norm(s).split(/[^a-z0-9]+/).filter(Boolean);
+  const split = (s) => norm(s).replace(/\bpart[\s-]paid\b/g, 'partpaid').split(/[^a-z0-9]+/).filter(Boolean);
   const stem = (w) => (w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
-  const has = (hay, w) => (w.length < 3 ? (' ' + hay).includes(' ' + w) : hay.includes(stem(w)));
-  const index = (list, text) => { const vocab = new Map(); for (const r of list) { const w = split(text(r)); r.hay = w.join(' '); for (const x of new Set(w)) vocab.set(x, (vocab.get(x) ?? 0) + 1); } list.vocab = vocab; };
+  const digits = (w) => /^\d+$/.test(w), has = (hay, w) => (w.length < 3 || digits(w) ? (' ' + hay).includes(' ' + w) : hay.includes(stem(w)));
+  const index = (list, text) => { const vocab = new Map(); for (const r of list) { const w = split(text(r)); r.hay = w.join(' '); for (const x of new Set([...w, ...(r.tags ?? [])])) vocab.set(x, (vocab.get(x) ?? 0) + 1); } list.vocab = vocab; };
+  /** A number means that number: 100 is not 1008 and not 2100. Only when nothing has it whole is it the start of one. */
+  const match = (list, words) => { const ok = (r, w) => has(r.hay, w) || (w.length > 2 && r.tags?.some((t) => t.startsWith(w))), code = words.some((w, i) => digits(w) && /^(pa|pe|nb|fi|da|el|in|fu)$/.test(words[i - 1])), l = !code && words.some(digits) ? list.filter((r) => words.every((w) => (digits(w) ? ` ${r.hay} `.includes(` ${w} `) : ok(r, w)))) : []; return l.length ? l : list.filter((r) => words.every((w) => ok(r, w))); };
   const apart = (a, b, max) => { if (Math.abs(a.length - b.length) > max) return 9; let p2, p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1); } p2 = p; p = c; } return p.at(-1); };
   /** The words, with a slip put right when nothing in the list contains the word as typed. */
   const mend = (list, words) => words.map((w) => {
@@ -89,11 +92,11 @@
   });
   const search = (list, q, { exact } = {}) => {
     const typed = split(q), words = exact ? typed : mend(list, typed), fixed = words.some((w, i) => w !== typed[i]);
-    return { words, fixed, asked: q.trim(), used: fixed ? words.join(' ') : q.trim(), hits: words.length ? list.filter((r) => words.every((w) => has(r.hay, w))) : list };
+    return { words, fixed, asked: q.trim(), used: fixed ? words.join(' ') : q.trim(), hits: words.length ? match(list, words) : list };
   };
   /** Marks the words. One or two letters count only at the start of a word. */
   const hi = (text, words) => {
-    const list = (words ?? []).filter(Boolean).sort((a, b) => b.length - a.length).map((w) => (w.length < 3 ? `(?<![a-z0-9])${w}` : stem(w) === w ? w : `${stem(w)}s?`)); if (!list.length) return ui.escape(text);
+    const list = (words ?? []).filter(Boolean).sort((a, b) => b.length - a.length).map((w) => (w.length < 3 || digits(w) ? `(?<![a-z0-9])${w}` : stem(w) === w ? w : `${stem(w)}s?`)); if (!list.length) return ui.escape(text);
     const plain = [...text].map((c) => norm(c)[0] ?? c).join(''), re = new RegExp(list.join('|'), 'gi'); let out = '', at = 0;
     for (const m of plain.matchAll(re)) { out += ui.escape(text.slice(at, m.index)) + `<mark>${ui.escape(text.slice(m.index, m.index + m[0].length))}</mark>`; at = m.index + m[0].length; }
     return out + ui.escape(text.slice(at));
@@ -133,6 +136,7 @@
     packing: { say: 'to-pack, part-sent, on-hold, sent', values: ['to-pack', 'part-sent', 'on-hold', 'sent'], test: (o, v) => dash(o.pack) === v },
     from: { say: 'online, trade or shop', values: ['online', 'trade', 'shop'], test: (o, v) => o.from === v },
   };
+  const TAGS = { unpaid: ['unpaid'], 'part-paid': ['partpaid'], refunded: ['refunded'], paid: ['paid'] }; for (const o of ORDERS) o.tags = [...TAGS[o.pay], ...(o.late ? ['overdue'] : [])]; // words you see on the row find it too
   index(ORDERS, (o) => `${o.no} ${o.c.name} ${o.c.contact} ${o.to} ${o.note}`);
   const near = (w, list) => { let b = null, s = 9; for (const x of list) { const d = x.startsWith(w) || w.startsWith(x) ? 1 : apart(w, x, 2); if (d < s && d <= 2) { s = d; b = x; } } return b; };
 
@@ -159,7 +163,7 @@
   function hits(all, text = '') {
     const good = all.filter((t) => !t.bad), by = {}; for (const t of good) (by[`${t.not ? '-' : ''}${t.key}`] ??= []).push(t);
     const w = [...good.filter((t) => t.key === 'text').flatMap((t) => split(t.value)), ...split(text)];
-    return ORDERS.filter((o) => w.every((x) => has(o.hay, x)) && Object.entries(by).every(([k, l]) => k === 'text' || (k[0] === '-' ? l.every((t) => !KEYS[t.key].test(o, t.value)) : l.some((t) => KEYS[t.key].test(o, t.value)))));
+    return (w.length ? match(ORDERS, w) : ORDERS).filter((o) => Object.entries(by).every(([k, l]) => k === 'text' || (k[0] === '-' ? l.every((t) => !KEYS[t.key].test(o, t.value)) : l.some((t) => KEYS[t.key].test(o, t.value)))));
   }
 
   /* ---- drawing ---- */
@@ -184,10 +188,11 @@
   /* Nothing left: say which one to take away, with what that would bring back */
   /* The nearest word that does find orders, for plain words only */
   const nearest = (text) => { const w = split(text), m = mend(ORDERS, w); return m.join() !== w.join() && hits(toks.filter((t) => t.key !== 'text'), m.join(' ')).length ? m.join(' ') : ''; };
+  const short = (s) => (s.length > 32 ? `${s.slice(0, 30).trim()}...` : s);
   function nothing() {
     const near = nearest([...toks.filter((t) => t.key === 'text').map((t) => t.value), live()].join(' '));
     const text = input.value.trim(), open = toks.map((t, i) => [i, t, hits(toks.filter((x) => x !== t), live()).length]).filter(([, t, n]) => !t.bad && n).sort((a, b) => b[2] - a[2]).slice(0, 3);
-    return `<div class="ui-empty">${ui.art('search')}<h3>No order fits ${toks.length + !!text > 1 ? 'all of that' : `“${ui.escape(text || label(toks[0] ?? { value: '' }))}”`}</h3><p>${open.length ? 'Take one away to see more.' : near ? 'Nothing is spelt like that.' : 'We looked at order numbers, customers, addresses and notes.'}</p><div class="ui-empty__actions" style="flex-wrap:wrap;justify-content:center">${near ? `<button type="button" class="ui-btn ui-btn--primary" data-near="${ui.escape(near)}">Search for “${ui.escape(near)}”</button>` : ''}${open.map(([i, t, n]) => `<button type="button" class="ui-btn" data-drop="${i}">Without ${ui.escape(raw(t))} <span class="ui-count">${n}</span></button>`).join('') || '<button type="button" class="ui-btn" data-clear>Clear search</button>'}</div></div>`;
+    return `<div class="ui-empty">${ui.art('search')}<h3>No order fits ${toks.length + !!text > 1 ? 'all of that' : `“${ui.escape(short(text || label(toks[0] ?? { value: '' })))}”`}</h3><p>${open.length ? 'Take one away to see more.' : near ? 'Nothing is spelt like that.' : 'We looked at order numbers, customers, addresses, notes and payment.'}</p><div class="ui-empty__actions" style="flex-wrap:wrap;justify-content:center">${near ? `<button type="button" class="ui-btn ui-btn--primary" data-near="${ui.escape(near)}">Search for “${ui.escape(short(near))}”</button>` : ''}${open.map(([i, t, n]) => `<button type="button" class="ui-btn" data-drop="${i}">Without ${ui.escape(short(raw(t)))} <span class="ui-count">${n}</span></button>`).join('') || '<button type="button" class="ui-btn" data-clear>Clear search</button>'}</div></div>`;
   }
 
   /* ---- suggestions ---- */
@@ -207,14 +212,14 @@
       const names = Object.entries(KEYS).filter(([k]) => !w || k.startsWith(w)), vals = w.length > 1 ? Object.entries(KEYS).filter(([, K]) => !K.read && !K.any).flatMap(([k, K]) => K.values.filter((x) => has(split(x).join(' '), split(w).join(' '))).slice(0, 4).map((x) => [k, x])).slice(0, 5) : [];
       const byName = names.length ? `<div class="ui-listbox__label">${toks.length || w ? 'Narrow by' : 'Type a name or number, or narrow by'}</div>` + names.map(([k, K]) => row(`${minus}${k}:`, `<span class="key">${minus}${k}:</span><span class="say">${K.say}</span>`, '', 'data-name')).join('') : '';
       const byValue = vals.map(([k, x]) => row(`${minus}${k}:${x}`, `<span class="key">${k}</span><span class="val">${hi(x, split(w))}</span>`, n({ key: k, value: x, not: !!minus }))).join('');
-      out = naming(v) ? byName + byValue + plain : plain + byValue + byName;
+      out = naming(v) ? byName + byValue + plain : vals.some(([, x]) => x === dash(w)) ? byValue + plain + byName : byValue || byName ? plain + byValue + byName : ''; // alone it would only repeat the list below
       first = !!w;
     }
     list.innerHTML = out; list.hidden = !out; input.setAttribute('aria-expanded', !!out); nav.set(first ? nav.all()[0] : null, false); list.scrollTop = 0;
   }
   const shut = () => { list.hidden = true; input.setAttribute('aria-expanded', false); nav.set(null); };
   function choose(o) { const put = o.dataset.put; if ('name' in o.dataset) { input.value = put; fit(); suggest(); drawRows(); input.focus(); return; } commit('text' in o.dataset ? { key: 'text', value: put.replace(/^"|"$/g, '') } : token(put)); }
-  function commit(...t) { t = t.filter((x) => x.key !== 'text' || x.value).filter((x) => !toks.some((y) => raw(y) === raw(x))); toks.splice(pos, 0, ...t); pos = toks.length; input.value = ''; show = LOT; drawLine(); drawRows(); shut(); const b = t.find((x) => x.bad); ui.say(b ? b.bad : `${t.map(raw).join(' ')}: ${many(hits(toks).length, 'order')}`); }
+  function commit(...t) { t = t.filter((x) => x.key !== 'text' || x.value).filter((x) => !toks.some((y) => raw(y) === raw(x))); toks.splice(pos, 0, ...t); pos = toks.length; input.value = ''; show = LOT; drawLine(); drawRows(); shut(); const b = t.find((x) => x.bad); ui.say(b ? b.bad : !t.length ? 'That filter is already on' : `${t.map(raw).join(' ')}: ${many(hits(toks).length, 'order')}`); }
   function edit(i) { let n = i; if (input.value.trim()) { const p = pos; commit(token(input.value)); if (p <= i) n = i + 1; } const [t] = toks.splice(n, 1); pos = n; input.value = raw(t).replace(/"/g, ''); drawLine(); input.focus(); const c = input.value.indexOf(':') + 1; input.setSelectionRange(c, input.value.length); drawRows(); suggest(); }
   function drop(i) { const [t] = toks.splice(i, 1); if (pos > i) pos--; show = LOT; drawLine(); drawRows(); quiet(); ui.say(`${raw(t)} removed. ${many(hits(toks).length, 'order')}`); }
   const quiet = () => { input.focus(); shut(); }; // the results are what you want to see now

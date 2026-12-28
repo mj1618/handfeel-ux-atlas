@@ -116,12 +116,13 @@
   const doing = (x) => (x.idle ? `idle for ${x.idle} min, last on line ${x.no}` : `${x.typing ? 'changing' : 'on'} line ${x.no}`);
 
   function drawHere() {
-    const had = document.activeElement?.dataset?.id;
+    const at = document.activeElement, had = $('here').contains(at) ? (at.id === 'group' ? '#group' : `[data-id="${at.dataset.id}"]`) : ''; // only a focus that was in this row is put back
     if (!live) $('here').innerHTML = '<p class="ui-small ui-muted">Nobody to show</p>';
     else if (!here.length) $('here').innerHTML = '<p class="ui-small ui-muted">Only you here</p>';
     else if (small.matches) $('here').innerHTML = `<button class="group" type="button" id="group" aria-haspopup="dialog" aria-label="${here.length} others here. Show who">${`<span class="ui-avatars">${here.slice(0, 3).map((x) => face(PEOPLE[x.id], 'ui-avatar--sm')).join('')}</span>`}${here.length} here</button>`;
-    else { const show = here.length > 5 ? here.slice(0, 4) : here; if (follow && !show.some((x) => x.id === follow)) show[3] = who(follow); $('here').innerHTML = show.map((x) => `<button class="p p${hue(PEOPLE[x.id])} ${x.idle ? 'is-idle' : ''} ${x.fresh ? 'is-new' : ''}" type="button" data-id="${x.id}" aria-pressed="${follow === x.id}" aria-label="${ui.escape(PEOPLE[x.id].name)}, ${doing(x)}. Follow" data-ui-tip="${first(PEOPLE[x.id])}, ${doing(x)}">${face(PEOPLE[x.id])}</button>`).join('') + (here.length > 5 ? `<button class="group" type="button" id="group" aria-haspopup="dialog" aria-label="${here.length - 4} more here. Show who">+${here.length - 4}</button>` : ''); }
-    here.forEach((x) => { x.fresh = false; }); if (had) $('here').querySelector(`[data-id="${had}"]`)?.focus({ focusVisible: false });
+    else { const show = here.length > 5 ? here.slice(0, 4) : here; if (follow && !show.some((x) => x.id === follow)) show[3] = who(follow); $('here').innerHTML = show.map((x) => `<button class="p p${hue(PEOPLE[x.id])} ${x.idle ? 'is-idle' : ''} ${x.fresh ? 'is-new' : ''}" type="button" data-id="${x.id}" aria-pressed="${follow === x.id}" aria-label="${ui.escape(PEOPLE[x.id].name)}, ${doing(x)}. Follow" ${follow === x.id ? '' : `data-ui-tip="${first(PEOPLE[x.id])}, ${doing(x)}"`}>${face(PEOPLE[x.id])}</button>`).join('') + (here.length > 5 ? `<button class="group" type="button" id="group" aria-haspopup="dialog" aria-label="${here.length - 4} more here. Show who">+${here.length - 4}</button>` : ''); }
+    here.forEach((x) => { x.fresh = false; }); if (had) $('here').querySelector(had)?.focus({ focusVisible: false });
+    if ($('list').matches(':popover-open')) { const id = $('list').contains(at) && at.dataset.id, top = $('list').scrollTop; drawList(); $('list').scrollTop = top; if (id) ($('list').querySelector(`[data-id="${id}"]`) ?? $('list').querySelector('button'))?.focus({ focusVisible: false, preventScroll: true }); } // an open list keeps up with who is where
   }
   function drawPlaces() {
     sheet.querySelectorAll('.with').forEach((w) => { w.innerHTML = ''; }); sheet.querySelectorAll('.tag').forEach((t) => t.remove());

@@ -32,6 +32,9 @@
   .going .ui-alert + .ui-alert { margin-top: var(--sp-2); }
   .going .ui-alert__body { flex: 1 1 300px; } .going .ui-alert__body p + p { color: var(--text-muted); }
   .going__do { display: flex; gap: var(--sp-2); } .going__sent { display: flex; align-items: center; gap: 6px; padding: 0 8px; color: var(--text-muted); }
+  /* From three on: one notice with a line each. */
+  .going__list { flex: 1 1 100%; margin: 0; padding: 0; list-style: none; } .going__list li { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px 0; border-top: 1px solid var(--line); } .going__list li:last-child { padding-bottom: 0; }
+  .going__list .ui-two { flex: 1; min-width: 0; } .going__list b { font-weight: var(--fw-medium); } .going__list li.is-soon small { color: var(--warn); } .going__list .ui-btn--icon { margin: 0; }
   .projects tr.is-going .ui-two > span { color: var(--text-muted); }
   .day { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); align-items: end; } .day output { display: grid; min-height: var(--h-lg); align-content: center; font-weight: var(--fw-medium); }
   .plan { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); } .plan li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: var(--sp-3); padding: 10px 0; } .plan li + li { border-top: 1px solid var(--line); } .plan b { font-weight: var(--fw-medium); }
@@ -105,11 +108,18 @@
     waiting.sort((a, b) => a.day - b.day);
     $('#rows').innerHTML = PROJECTS.filter((s) => !gone.some((g) => g.s === s)).map((s) => {
       const w = waiting.find((x) => x.s === s && !x.kept);
-      return `<tr data-id="${s.id}" ${w ? 'class="is-going"' : ''}>${w ? cells(s, { due: `<span class="ui-badge${left(w.day) < 3 ? ' ui-badge--warn' : ''}">Goes ${left(w.day) < 2 ? inDays(w.day) : `on ${short(w.day)}`}</span>`, act: `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-keep="${s.id}" data-ui-tip="Keep the project" aria-label="Keep ${esc(s.name)}">${ui.icon('undo')}</button>` }) : cells(s)}</tr>`;
+      return `<tr data-id="${s.id}" ${w ? 'class="is-going"' : ''}>${w ? cells(s, { due: `<span class="ui-badge${left(w.day) < 3 ? ' ui-badge--warn' : ''}">Deletes ${left(w.day) < 2 ? inDays(w.day) : `on ${short(w.day)}`}</span>`, act: `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-keep="${s.id}" data-ui-tip="Keep the project" aria-label="Keep ${esc(s.name)}">${ui.icon('undo')}</button>` }) : cells(s)}</tr>`;
     }).join('');
     $('#going').innerHTML = gone.map((g) => `<div class="ui-alert ui-alert--info" data-w="${g.s.id}">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(g.s.name)} was erased on ${short(g.day)}, as planned</p><p>Its ${count(g.s.tasks, 'task')} cannot be brought back.</p></div><button type="button" class="ui-btn" data-ui-dismiss>Close</button></div>`).join('')
-      + waiting.map((w) => { if (w.kept) return kept(w.s); const soon = left(w.day) < 3, s = w.s; return `<div class="ui-alert ui-alert--${soon ? 'warn' : 'info'}" data-w="${s.id}">${ui.icon(soon ? 'alert' : 'clock')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(s.name)} will be erased ${soon ? inDays(w.day) : `on ${long(w.day)}`}</p><p>${soon ? `On ${long(w.day)} at 9:00 am. It is read-only until then.` : `That is ${inDays(w.day)}. It is read-only until then.`}</p></div>
-        <div class="going__do">${s.tasks ? (w.sent ? `<span class="going__sent">${ui.icon('check', 'sm')}Copy on its way</span>` : `<button type="button" class="ui-btn" data-copy="${s.id}"><span>Email me a copy</span></button>`) : ''}<button type="button" class="ui-btn ui-btn--primary" data-keep="${s.id}">Keep the project</button></div></div>`; }).join('');
+      + (waiting.length > 2 ? together() : waiting.map((w) => { if (w.kept) return kept(w.s); const soon = left(w.day) < 3, s = w.s; return `<div class="ui-alert ui-alert--${soon ? 'warn' : 'info'}" data-w="${s.id}">${ui.icon(soon ? 'alert' : 'clock')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(s.name)} will be erased ${soon ? inDays(w.day) : `on ${long(w.day)}`}</p><p>${soon ? `On ${long(w.day)} at 9:00 am. It is read-only until then.` : `That is ${inDays(w.day)}. It is read-only until then.`}</p></div>
+        <div class="going__do">${s.tasks ? (w.sent ? `<span class="going__sent">${ui.icon('check', 'sm')}Copy on its way</span>` : `<button type="button" class="ui-btn" data-copy="${s.id}"><span>Email me a copy</span></button>`) : ''}<button type="button" class="ui-btn ui-btn--primary" data-keep="${s.id}">Keep the project</button></div></div>`; }).join(''));
+  }
+  function together() {
+    const n = waiting.filter((w) => !w.kept).length;
+    return `<div class="ui-alert ui-alert--info">${ui.icon(n ? 'clock' : 'check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${n ? `${count(n, 'project')} will be erased` : 'Nothing will be erased'}</p><p>${n ? `${n === 1 ? 'It is' : 'They are'} read-only until then.` : 'All of them are open again.'}</p></div>
+      <ul class="going__list">${waiting.map(({ s, day, sent, kept }) => (kept
+        ? `<li data-w="${s.id}"><span class="ui-two ui-two--wrap"><b>${esc(s.name)} stays</b><small>It is open again. The team has been told.</small></span><button type="button" class="ui-btn" data-gone>Close</button></li>`
+        : `<li data-w="${s.id}" ${left(day) < 3 ? 'class="is-soon"' : ''}><span class="ui-two ui-two--wrap"><b>${esc(s.name)}</b><small>${long(day)}, ${inDays(day)}</small></span>${s.tasks ? (sent ? `<span class="going__sent">${ui.icon('check', 'sm')}Copy on its way</span>` : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-copy="${s.id}" data-ui-tip="Email me a copy" aria-label="Email me a copy of ${esc(s.name)}">${ui.icon('mail')}</button>`) : ''}<button type="button" class="ui-btn" data-keep="${s.id}" aria-label="Keep ${esc(s.name)}">Keep</button></li>`)).join('')}</ul></div>`;
   }
   function ask(id, by) {
     const s = now = project(id);
@@ -124,7 +134,7 @@
   function paintDay() {
     const d = dayOf(), warn = D.addDays(d, +$('#days').value > 7 ? -7 : -1), s = now;
     $('#on').textContent = long(d); $('#go span').textContent = `Erase on ${short(d)}`;
-    $('#plan').innerHTML = [['Today', `It is closed to changes and the team is told.${s.meeting?.guests.length ? ` ${s.meeting.guests.join(' and ')} ${s.meeting.guests.length > 1 ? 'get' : 'gets'} an email that the meeting is off.` : ''}`], [short(warn), 'The team gets a reminder.'], [short(d), s.tasks ? `The project and its ${count(s.tasks, 'task')} are erased for good.` : 'The project is erased for good.']].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
+    $('#plan').innerHTML = [['Today', `It is closed to changes${s.people ? ` and its ${count(s.people, 'member')} ${s.people === 1 ? 'is' : 'are'} told` : ''}.${s.meeting?.guests.length ? ` ${s.meeting.guests.join(' and ')} ${s.meeting.guests.length > 1 ? 'get' : 'gets'} an email that the meeting is cancelled.` : ''}`], [short(warn), s.people ? 'The team gets a reminder.' : 'You get a reminder.'], [short(d), s.tasks ? `The project and its ${count(s.tasks, 'task')} are erased for good.` : 'The project is erased for good.']].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
   }
   async function go() {
     if (working || !settled()) return;
@@ -136,13 +146,13 @@
   function keep(id) {
     if (performance.now() - acted < 400) return;
     const s = project(id); waiting.find((w) => w.s === s && !w.kept).kept = true; paint(); // the news stands where the notice stood, so nothing below it moves
-    $(`[data-w="${id}"] [data-ui-dismiss]`).focus({ focusVisible: false }); ui.say(`${s.name} stays.`); acted = performance.now();
+    $(`[data-w="${id}"] :is([data-ui-dismiss], [data-gone])`).focus({ focusVisible: false }); ui.say(`${s.name} stays.`); acted = performance.now();
   }
   /* The second half of a double-click must not close the news it just brought, open the bin that came back in the row, or select a word. */
   document.addEventListener('click', (e) => {
-    if (performance.now() - acted < 400) { if (e.target.closest('[data-ui-dismiss], [data-delete]')) e.stopPropagation(); return; }
-    const box = e.target.closest('[data-ui-dismiss]')?.closest('[data-w]'); if (!box) return;
-    waiting = waiting.filter((w) => !(w.kept && w.s.id === box.dataset.w)); gone = gone.filter((g) => g.s.id !== box.dataset.w); $('h1').focus({ focusVisible: false }); acted = performance.now();
+    if (performance.now() - acted < 400) { if (e.target.closest('[data-ui-dismiss], [data-gone], [data-delete]')) e.stopPropagation(); return; }
+    const box = e.target.closest('[data-ui-dismiss], [data-gone]')?.closest('[data-w]'); if (!box) return; const list = waiting.length > 2;
+    waiting = waiting.filter((w) => !(w.kept && w.s.id === box.dataset.w)); gone = gone.filter((g) => g.s.id !== box.dataset.w); if (list) paint(); $('h1').focus({ focusVisible: false }); acted = performance.now();
   }, true);
   document.addEventListener('mousedown', (e) => { if (performance.now() - acted < 400) e.preventDefault(); });
   const kept = (s) => `<div class="ui-alert ui-alert--good" data-w="${s.id}">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(s.name)} stays</p><p>It is open again. The team has been told.</p></div><button type="button" class="ui-btn" data-ui-dismiss>Close</button></div>`;
@@ -155,7 +165,7 @@
   /* ---- States ---- */
   const app = project('app'), end = D.fromIso('2027-01-27');
   if (['default', 'scheduled', 'last-day', 'several'].includes(state)) waiting = [{ s: app, day: end }];
-  if (state === 'several') waiting.push({ s: project('survey'), day: D.fromIso('2027-01-04') });
+  if (state === 'several') waiting.push({ s: project('survey'), day: D.fromIso('2027-01-04') }, { s: project('translation'), day: D.fromIso('2027-03-28') });
   if (state === 'final') gone = [{ s: app, day: end }];
   if (state === 'cancelled') waiting = [{ s: app, day: end, kept: true }];
   paint();

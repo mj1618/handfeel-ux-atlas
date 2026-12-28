@@ -16,18 +16,20 @@
   .g__head { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto; gap: 0 var(--sp-4); align-items: center; padding: 14px var(--sp-4) 14px 10px; min-height: 76px; }
   .g__head > .is-sum { text-align: right; } .g__head .ui-num { font-weight: var(--fw-strong); } .g__go .ui-btn { min-width: 128px; }
   .g__name { display: grid; gap: 2px; min-width: 0; } .g__name > b { font-weight: var(--fw-strong); } .g__name > span { color: var(--text-muted); font-size: var(--fs-13); text-wrap: pretty; }
+  .g__head { position: relative; } .g__head > .g__go { position: relative; z-index: 1; } .g__open { position: static; } .g__open::after { content: ''; position: absolute; inset: 0; cursor: pointer; }   /* the whole row opens, the button keeps its own press */
   .g__open .ui-icon { transition: rotate var(--dur-1); } .g__open[aria-expanded="true"] .ui-icon { rotate: 90deg; }
   .g__body { padding: 0 var(--sp-4) var(--sp-4) 62px; }
   .g__limit { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: var(--sp-3); } .g__limit .ui-control { width: 96px; }
   .g.is-done .g__head { grid-template-columns: 36px minmax(0, 1fr) auto; } .g.is-done .g__head > .ui-icon { color: var(--good); justify-self: center; }
-  .o { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px var(--sp-6); padding: 14px var(--sp-4); align-items: start; }
-  .o__why { display: flex; gap: 8px; margin: 0; align-items: flex-start; } .o__why > .ui-icon { color: var(--warn); flex: none; margin-top: 1px; } .o__why span { color: var(--text-muted); } .o__why b { font-weight: var(--fw-strong); }
+  .o { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px var(--sp-6); padding: 14px var(--sp-4) 14px 18px; align-items: start; }
+  .o__why { display: flex; gap: 24px; margin: 0; align-items: flex-start; } .o__why > .ui-icon { color: var(--warn); flex: none; margin-top: 1px; } .o__why span { color: var(--text-muted); } .o__why b { font-weight: var(--fw-strong); }
   .o__text { display: grid; gap: 8px; min-width: 0; } .o__end { display: grid; gap: 10px; justify-items: end; } .o__end > .ui-num { font-weight: var(--fw-strong); }
-  .o.is-done { align-items: center; } .o.is-done p { margin: 0; }
+  .o__who { padding-left: 44px; } .o.is-done { align-items: center; padding-left: 62px; } .o.is-done p { margin: 0; }
   .ui-heading > small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
   @media (max-width: 672px) {
     .g__head { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px 4px; padding: 12px 12px 12px 4px; } .g__head > .g__go { grid-column: 2 / -1; } .g__head > .g__go .ui-btn { width: 100%; }
     .g__body { padding: 0 0 12px; } .g__limit { padding: 0 16px 12px; }
+    .g.is-done .g__head { grid-template-columns: 44px minmax(0, 1fr) auto; } .o { padding-left: 16px; } .o__why { gap: 16px; } .o__who { padding-left: 36px; } .o.is-done { padding-left: 52px; }
     .o__end { display: contents; } .o__end .ui-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); }
   }
 </style>
@@ -99,13 +101,13 @@ function draw(focus) {
     return `<div class="g" data-g="${k}"><div class="g__head"><button class="ui-btn ui-btn--ghost ui-btn--icon g__open" data-open="${k}" aria-expanded="${is}" aria-controls="b-${k}" aria-label="See the ${n(l.length)} in ${name()}">${ui.icon('chevron-right')}</button>
       <span class="g__name"><b>${name()}</b><span>${rule}</span></span><span class="is-sum"><span class="ui-num">${ui.money(sum(left))}</span><br><span class="ui-small ui-muted">${n(left.length)}</span></span>
       <span class="g__go"><button class="ui-btn${k === first ? ' ui-btn--primary' : ''}" data-yes="${k}"${left.length ? '' : ' disabled'}>Approve ${left.length}</button></span></div>
-      ${is ? `<div class="g__body" id="b-${k}">${k === 'returned' ? `<form class="g__limit" novalidate><label for="limit">Group returns up to</label><div class="ui-control ui-control--sm"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="limit" inputmode="numeric" value="${limit}"></div><button class="ui-btn ui-btn--sm">Set</button><span class="ui-small ui-muted">Higher amounts move to the list below</span></form>` : ''}
+      ${is ? `<div class="g__body" id="b-${k}">${k === 'returned' ? `<form class="g__limit" novalidate><label for="limit">Group returns up to</label><div class="ui-control ui-control--sm"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="limit" inputmode="numeric" aria-describedby="limit-h" value="${limit}"></div><button class="ui-btn ui-btn--sm">Set</button><span class="ui-small ui-muted" id="limit-h">Higher amounts move to the list below</span></form>` : ''}
         <div class="ui-tablewrap"><table class="ui-table ui-table--reflow ui-table--compact" aria-label="${name()}"><thead><tr><th class="is-check"><span class="ui-sr">In the group</span></th><th>Customer</th><th>Order</th><th>Placed</th><th class="is-num">Amount</th></tr></thead><tbody>${l.map((c) => `<tr${c.held ? '' : ' class="is-in"'}><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" data-c="${c.id}"${c.held ? '' : ' checked'} aria-label="Approve ${c.id}, ${esc(c.order.customer)}, ${ui.money(c.amount)}"></td><td data-m="title">${esc(c.order.customer)}</td><td data-m="meta">#${c.order.id}, ${pieces(c.order)}</td><td data-m="meta-end" style="white-space: nowrap">${dayText(c.order.date)}</td><td class="is-num" data-m="end">${ui.money(c.amount)}</td></tr>`).join('')}</tbody></table></div>
         ${l.length > left.length ? `<p class="ui-small ui-muted" style="margin: 12px 16px 0 0">${n(l.length - left.length)} unticked. It goes to the list below when you approve the rest.</p>`.replace('It goes', l.length - left.length === 1 ? 'It goes' : 'They go') : ''}</div>` : ''}</div>`;
   }).join('');
   const o = odds(); by('odds').innerHTML = o.length ? o.map((c) => {
     if (c.state) return `<div class="o is-done" data-o="${c.id}"><p><b>${{ yes: 'Refunded', declined: `Declined: ${c.because}`, asked: 'Asked the customer' }[c.state]}</b> <span class="ui-muted">${KIND[c.kind]} ${ui.money(c.amount)}, ${esc(c.order.customer)}</span></p><button class="ui-btn ui-btn--sm" data-back="${c.id}">Undo</button></div>`;
-    const [a, b] = why(c); return `<div class="o" data-o="${c.id}"><div class="o__text"><p class="o__why">${ui.icon('alert')}<span><b style="color: var(--text)">${a}</b>${b ? `<br>${esc(b)}` : ''}</span></p><span class="ui-small ui-muted" style="padding-left: 28px">${KIND[c.kind]}, ${esc(c.order.customer)}, order <span class="ui-num">#${c.order.id}</span></span></div>
+    const [a, b] = why(c); return `<div class="o" data-o="${c.id}"><div class="o__text"><p class="o__why">${ui.icon('alert')}<span><b style="color: var(--text)">${a}</b>${b ? `<br>${esc(b)}` : ''}</span></p><span class="ui-small ui-muted o__who">${KIND[c.kind]}, ${esc(c.order.customer)}, order <span class="ui-num">#${c.order.id}</span></span></div>
       <div class="o__end"><span class="ui-num">${ui.money(c.amount)}</span><span class="ui-row"><button class="ui-btn ui-btn--sm" data-one="${c.id}" aria-label="Approve ${c.id}">Approve</button><button class="ui-btn ui-btn--sm" data-ui-menu="no" data-ui-align="end" data-dec="${c.id}" aria-label="Decline ${c.id}">Decline</button><button class="ui-btn ui-btn--sm" data-ask="${c.id}" aria-label="Ask the customer about ${c.id}">Ask</button></span></div></div>`;
   }).join('') : '<p class="ui-muted" style="margin: 0; padding: 16px">Nothing odd. Every request fits a group.</p>';
   ui.enhance(by('groups')); ui.enhance(by('odds')); if (focus) document.querySelector(focus)?.focus({ focusVisible: false });
@@ -127,8 +129,8 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (d.back) { const c = find(d.back); c.state = null; draw(`[data-one="${c.id}"]`); ui.say('Undone'); }
     else if (b.id === 'again') { review = true; draw('[data-undo]'); }
   });
-  document.addEventListener('submit', (e) => { e.preventDefault(); const x = Math.round(+by('limit').value.replace(/[$,\s]/g, '')); if (!x || x < 1) { by('limit').setAttribute('aria-invalid', 'true'); return by('limit').focus(); }
-    const was = inGroup('returned').length; limit = Math.min(x, 200); draw('#limit'); const now = inGroup('returned').length; if (!now) document.querySelector('[data-limit]').focus(); ui.say(now === was ? 'No request moved' : `${n(now)} in the group now`); });
+  document.addEventListener('submit', (e) => { e.preventDefault(); const x = Math.round(+by('limit').value.replace(/[$,\s]/g, '')); if (!x || x < 1 || x > 200) { by('limit').setAttribute('aria-invalid', 'true'); by('limit-h').className = 'ui-error'; by('limit-h').textContent = 'Type an amount from 1 to 200'; return by('limit').focus(); }
+    const was = inGroup('returned').length; limit = x; draw('#limit'); const now = inGroup('returned').length; if (!now) document.querySelector('[data-limit]').focus(); ui.say(now === was ? 'No request moved' : `${n(now)} in the group now`); });
   const s = ui.state; if (s === 'open') openG = 'returned';
   if (s === 'odd-ones' || s === 'done') GROUPS.forEach(([k]) => inGroup(k).forEach((c) => { c.state = 'group'; }));
   if (s === 'done') REFUNDS.filter((c) => c.odd).forEach((c, i) => { c.state = ['asked', 'declined', 'yes', 'yes'][i]; c.because = 'refunded already'; });

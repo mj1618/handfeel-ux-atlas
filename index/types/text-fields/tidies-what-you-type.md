@@ -4,7 +4,7 @@
 Type or paste it any way you like. When you leave the box, it is written neatly.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Phone numbers, invoice, tax and bank numbers, web addresses: a known shape that people write in ten ways.
 - Avoid when: The exact text matters (passwords, names, free text), or you cannot tell the kind with certainty.
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Label
 2. A box about as wide as the answer: 220 px for a phone number
-3. Beside the box: a tick, what it was read as where that is news ("Australian mobile"), and "You typed +61 (0)491-570.006" with Undo
+3. Beside the box: a tick, what it was read as where that is news ("Australian mobile"), and "You typed +61 (0)491-570.006" with Undo, on one line; a long original is cut with dots there
 4. Hint below: any form is fine, and the one rule that matters ("Outside Australia, start with +.")
 
 ## Flow
@@ -37,7 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A missing first 0 is put back, and the field says so
 - Known countries are written +64 21 234 5678 and read as "Number in New Zealand". An unknown country code is not an error: the text is kept as typed
 - Invoice number: 2046, inv2046 and "Invoice no. 2046" all become INV-2046
-- Website: https://, www. and the last slash are dropped, capitals become small
+- Website: https://, www. and the last slash are dropped. Capitals become small in the name of the site only, because after the first slash they can matter
 - Numbers with check digits (tax, bank) are tested with them
 - Store both: the clean form for machines, the original for support
 
@@ -84,3 +84,11 @@ Telephone keyboard for the number. The result goes under the box instead of besi
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md): Let someone give a correct address with little typing.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+
+## Tested by agents, not by people
+
+- Feel: You stop thinking about spaces and brackets. Seeing your own words beside the result keeps it trustworthy.
+- Reached 9 of 9 goals, 3.6 presses on average, ease 5.4 of 7
+- Easy: Entering a number in any form; Learning that a digit is missing or extra
+- Hard: Checking a very long web address; Reaching Undo by keyboard from the last field
+- Verdict: ship

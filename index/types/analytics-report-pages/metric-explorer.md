@@ -36,19 +36,19 @@ Rebuild it with the product's own components. Not tested yet.
 - A change is written as a percentage of the earlier value plus the earlier value itself. Only a fall of 10% or more, on at least 300 earlier visits, is red
 - At most five lines and "Everything else" in grey. "Show" lists what is in it
 - Parts are ranked by the measure, rates by visits
-- One point per day. Weekly at 12 weeks, and as the start value for a rate or average split into more than three parts, because thin parts jump from day to day
+- One point per day. Weekly at 12 weeks, and as the start value for a rate or average split into more than three parts, because thin parts jump from day to day. The same when a limit leaves fewer than 100 visits a day
 - A new split or limit brings all lines back
 - At least one line stays in the chart
 - With a split the period before is only in the table, not in the chart
 - All choices are kept in the address
-- A conversion rate on fewer than 100 visits is not shown. It says "Too few"
+- A conversion rate on fewer than 100 visits is not shown. It says "Too few". A point in a chart needs 20 visits, and when most points have fewer, a sentence stands in place of the line
 
 ## States
 
 - Default: conversion by device
 - One line: no split, period before dashed, table by day
 - Many parts: visits by first page, five lines and "Everything else (5)"
-- Too few: "Too few visits", "Only 20 visits match", why no rate is shown, and one button per limit to take it off
+- Too few: "Too few visits", "Only 23 visits match", why no rate is shown, and one button per limit to take it off
 
 ## Keyboard
 

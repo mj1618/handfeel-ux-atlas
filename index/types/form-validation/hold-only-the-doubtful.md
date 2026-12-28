@@ -91,8 +91,8 @@ One column. Each held row has customer and amount on one line, then the question
 ## Tested by agents, not by people
 
 - Feel: The bulk is gone in seconds and only three clear questions are left.
-- Reached 8 of 8 goals, 1.5 presses on average, ease 6.6 of 7
-- Easy: Each question has the figure to compare with and answers with the value in the button; Questions can be answered while the rest is still going; A double press on Send, Leave out or an answer did no harm
+- Reached 10 of 10 goals, 1.9 presses on average, ease 6.5 of 7
+- Easy: Each question has the figure to compare with, and the value is in the button; Questions can be answered while the rest is still going; Worked from start to end with the keyboard alone
 - Hard: For six seconds an answer is given but not sent, which has to be read; Answered rows keep an empty gap until the last question is done
 - Still open: Answered rows keep their height until all are answered, which leaves gaps on a phone.
 - Verdict: ship

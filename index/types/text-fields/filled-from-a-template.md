@@ -4,12 +4,12 @@
 Pick a ready-made text, then press Tab to jump from blank to blank.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The same kind of message written many times a day: replies, reminders, visit reports, handovers.
 - Avoid when: Every text is different, or all of it is known. Then send it without asking for any typing.
 - Gains: A full, polite note in a few key presses; Nobody forgets a part, and no "Dear [name]" goes out; The text stays free: every word can still be changed
-- Costs: Somebody has to write and look after the templates; Notes start to sound alike; Tab does something else inside this box until the blanks are done
+- Costs: The most presses for one message: 5 for a refund note, plus a few typed words; Somebody has to write and look after the templates; Notes start to sound alike; Tab does something else inside this box until the blanks are done
 - Seen in: TextExpander (single-line, multi-line, date and pop-up menu fill-ins in snippets; there every one is optional)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/filled-from-a-template.html (add `?state=empty`, `?state=blank-left`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/filled-from-a-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/filled-from-a-template-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Label on the left, a "Templates" menu button on the right
-2. The menu: name of each template and a few words on what is in it
+2. The menu: name of each template, and under it the blanks you will have to fill
 3. A growing text box. Blanks stand in the sentence as [new date], tinted and underlined
 4. Line under the box: the number of blanks left with "Next blank", or ready answers for the blank you are in
 5. Send button
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Type: it replaces the blank. Or press one of the ready answers ("bad weather"), which also moves on
 3. Tab goes to the next blank, Shift+Tab to the one before
 4. After the last blank Tab leaves the box as usual
-5. Send with a blank left is refused: "1 blank left to fill: what we offer." and that blank is selected
+5. Send with a blank left is refused: "Not sent. Fill in: what we offer." and that blank is selected
 
 ## Behaviour
 
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A click inside a blank selects all of it
 - Only blanks from templates count. Brackets that somebody types are left alone
 - A blank that does not apply is deleted like any other text
-- Undo takes back the template and each answer, step by step
+- Undo takes back the template and each answer, step by step. On a phone nothing on the screen offers this
 - Write in only what is certain: the customer, the order, who is writing
 - "Next blank" starts again at the top after the last one
 
@@ -81,3 +81,12 @@ No Tab key there, so "Next blank" under the box does that job. Ready answers wra
 ## Also consider
 
 - [Textarea with counter](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/grows-and-counts.md): The box grows as you type and counts. Text over the limit is marked, not cut off.
+
+## Tested by agents, not by people
+
+- Feel: Most of the message is there before you start. The gaps ask, you answer, and none can slip through.
+- Reached 8 of 9 goals, 4.2 presses on average, ease 5.6 of 7
+- Easy: Writing a complete message with hardly any typing; Noticing a gap that was forgotten
+- Hard: Taking a wrong template out again on a phone; The menu covers the box while you choose, so there is no preview
+- Still open: On a phone nothing on the screen takes a template out again
+- Verdict: ship

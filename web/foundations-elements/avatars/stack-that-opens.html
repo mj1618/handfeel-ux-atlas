@@ -28,7 +28,7 @@
   .who__list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 8px; } .who__list ul { margin: 0; padding: 0; list-style: none; }
   .who__list h3 { position: sticky; top: -4px; z-index: 1; display: flex; justify-content: space-between; margin: 0; padding: 10px 16px 4px; background: var(--surface-float); color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-medium); }
   .one { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 4px 8px 4px 16px; } .one > .ui-avatar { flex: none; } .one > .ui-two { flex: 1; } .one > .ui-btn { margin-right: 4px; }
-  .who__none { padding: var(--sp-3) var(--sp-4); } .who__none p { margin: 0 0 var(--sp-3); }
+  .who__none { padding: var(--sp-3) var(--sp-4); } .who__none p { margin: 0 0 var(--sp-3); overflow-wrap: anywhere; }
   .phone-only { display: none; }
   @media (max-width: 640px) {
     .demo { padding: var(--sp-4); } .call { grid-template-columns: minmax(0, 1fr); gap: 2px; padding-block: var(--sp-3) var(--sp-2); } .call__who { justify-content: flex-start; margin-left: -9px; } .stack { margin: 0; } .call__who > .ui-btn, .call__who > p { margin: 6px 0 4px 9px; }
@@ -45,7 +45,7 @@
 </main>
 <div class="ui-popover ui-popover--flush who" id="who" popover role="dialog" tabindex="-1" aria-labelledby="whoTitle">
   <div class="who__head"><div class="who__title"><div><h2 id="whoTitle"></h2><span class="ui-small ui-muted" id="whoCount"></span></div><button class="ui-btn ui-btn--ghost ui-btn--icon phone-only" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
-    <div class="ui-control" id="findBox"><i data-ui-icon="search sm"></i><input class="ui-input" id="find" type="search" autocomplete="off" spellcheck="false"></div></div>
+    <div class="ui-control" id="findBox"><i data-ui-icon="search sm"></i><input class="ui-input" id="find" type="search" autocomplete="off" spellcheck="false"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-clear hidden aria-label="Clear the search"><i data-ui-icon="x sm"></i></button></div></div>
   <div class="who__list" id="list"></div>
 </div>
 <script>
@@ -123,17 +123,19 @@
   const buttonOf = (c) => document.querySelector(`[data-call="${c.id}"]`);
   const row = (p) => { const inCall = call.who.includes(p.id), was = start.includes(p.id);
     const said = inCall === was ? p.away && inCall ? p.away : p.role : inCall ? 'Added' : 'Removed';
-    const act = !may ? '' : inCall === was ? (was ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-flip="${p.id}" aria-label="Remove ${ui.escape(latin(p))}">${ui.icon('x', 'sm')}</button>` : `<button class="ui-btn ui-btn--sm" type="button" data-flip="${p.id}" aria-label="Add ${ui.escape(latin(p))}">Add</button>`) : `<button class="ui-btn ui-btn--sm" type="button" data-flip="${p.id}" aria-label="Undo for ${ui.escape(latin(p))}">Undo</button>`;
+    const act = !may || (was && p.id === start[0] && start.length > 1) ? '' : inCall === was ? (was ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-flip="${p.id}" aria-label="Remove ${ui.escape(latin(p))}">${ui.icon('x', 'sm')}</button>` : `<button class="ui-btn ui-btn--sm" type="button" data-flip="${p.id}" aria-label="Add ${ui.escape(latin(p))}">Add</button>`) : `<button class="ui-btn ui-btn--sm" type="button" data-flip="${p.id}" aria-label="Undo for ${ui.escape(latin(p))}">Undo</button>`;
     return `${face(p, 'ui-avatar--sm')}<span class="ui-two"><span>${ui.mark(p.name, $('find').value.trim())}${you(p)}</span><small>${said}</small></span>${act}`; };
   function fill() {
     const q = $('find').value.trim(), hit = (p) => !q || ui.matches(`${p.name} ${p.role} ${p.team}`, q), byName = (a, b) => latin(a).localeCompare(latin(b));
     const inside = start.map((id) => PEOPLE[id]).filter(hit), out = may ? ALL.filter((p) => !start.includes(p.id) && hit(p)).sort(byName) : [];
-    const groups = q || inside.length <= 8 ? (inside.length ? [[out.length || q ? 'In this project' : '', inside]] : []) : [['Leads it', [inside[0]]], ...[...new Set(ALL.map((p) => p.team))].map((t) => [t, inside.slice(1).filter((p) => p.team === t).sort(byName)])].filter((g) => g[1].length);
-    if (out.length) groups.push(['Not in it', out]);
-    $('list').innerHTML = groups.map(([name, l]) => `${name ? `<h3>${name}<span class="ui-num">${l.length}</span></h3>` : ''}<ul>${l.map((p) => `<li class="one" data-p="${p.id}">${row(p)}</li>`).join('')}</ul>`).join('') || `<div class="who__none"><p>Nobody ${may ? 'in the company' : 'in this project'} matches “${ui.escape(q)}”.</p><button class="ui-btn ui-btn--sm" type="button" id="clear">Show everyone</button></div>`;
-    $('list').scrollTop = 0;
+    const groups = q || inside.length <= 8 ? (inside.length ? [[out.length || q ? 'In it' : '', inside]] : []) : [['Leads it', [inside[0]]], ...[...new Set(ALL.map((p) => p.team))].map((t) => [t, inside.slice(1).filter((p) => p.team === t).sort(byName)])].filter((g) => g[1].length);
+    if (out.length) groups.push(['Not in it', out, true]);
+    $('list').innerHTML = groups.map(([name, l, o]) => `${name ? `<h3>${name}<span class="ui-num">${l.length}</span></h3>` : ''}<ul${o ? ' data-out' : ''}>${l.map((p) => `<li class="one" data-p="${p.id}">${row(p)}</li>`).join('')}</ul>`).join('') || `<div class="who__none"><p>Nobody ${may ? 'in the company' : 'in this project'} matches “${ui.escape(q)}”.</p><button class="ui-btn ui-btn--sm" type="button" id="clear">Show everyone</button></div>`;
+    $('list').scrollTop = 0; count(); const x = $('who').querySelector('[data-ui-clear]'); if (x) x.hidden = !$('find').value;
   }
-  const count = () => { $('whoCount').textContent = call.who.length ? many(call.who.length) : 'Nobody yet'; };
+  const count = () => { $('whoCount').textContent = call.who.length ? many(call.who.length) : 'Nobody yet';
+    // The number of each group follows at once, although the rows keep their places.
+    for (const ul of $('list').querySelectorAll('ul')) { const n = ul.previousElementSibling?.querySelector('.ui-num'); if (n) n.textContent = [...ul.children].filter((li) => call.who.includes(li.dataset.p) !== ('out' in ul.dataset)).length; } };
   function openFor(c) {
     call = c; start = order(c); $('find').value = ''; $('whoTitle').textContent = c.what; count();
     const long = may || c.who.length > 8; $('findBox').hidden = !long; $('who').classList.toggle('is-long', long); $('find').placeholder = may ? 'Find or add people' : 'Find a person'; $('find').setAttribute('aria-label', $('find').placeholder);
@@ -151,6 +153,8 @@
   });
   $('find').oninput = fill;
   $('who').addEventListener('keydown', (e) => {
+    // Enter after typing: the only match is added if it is not in yet. With more matches it goes to the first button.
+    if (e.key === 'Enter' && e.target === $('find') && $('find').value.trim()) { e.preventDefault(); const l = $('list').querySelectorAll('.one'), b = l[0]?.querySelector('button'); return l.length === 1 && l[0].closest('[data-out]') && !call.who.includes(l[0].dataset.p) ? b.click() : b?.focus(); }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; const l = [...$('list').querySelectorAll('[data-flip]')], i = l.indexOf(document.activeElement); if (!l.length) return; e.preventDefault();
     const to = i + (e.key === 'ArrowDown' ? 1 : -1); (to < 0 ? $('find') : l[Math.min(to, l.length - 1)]).focus();
   });
@@ -158,8 +162,9 @@
     if (e.newState !== 'closed') return; const mine = document.activeElement === document.body || document.activeElement.closest(`#who, #w-${call.id}`);
     $(`w-${call.id}`).innerHTML = whoCell(call); if (mine) buttonOf(call).focus();
   });
+  // A second press closes it; the second half of a double press does not.
   let again = false; document.addEventListener('pointerdown', (e) => { again = $('who').matches(':popover-open') && e.target.closest('[data-call]')?.dataset.call === call.id; }, true);
-  $('calls').addEventListener('click', (e) => { const b = e.target.closest('[data-call]'); if (b && !(again && e.detail)) openFor(CALLS.find((c) => c.id === b.dataset.call)); again = false; });
+  $('calls').addEventListener('click', (e) => { const b = e.target.closest('[data-call]'); if (b && !(again && e.detail === 1)) openFor(CALLS.find((c) => c.id === b.dataset.call)); again = false; });
   const story = { default: () => openFor(CALLS[1]), open: () => openFor(CALLS[1]), 'nobody-matches': () => { openFor(CALLS[1]); $('find').value = 'plumber'; fill(); } }[ui.state]; if (story) addEventListener('load', story);
 </script>
 </body>

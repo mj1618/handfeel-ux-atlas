@@ -148,7 +148,7 @@ function readAddress() { const q = new URLSearchParams(location.hash.slice(1)); 
 /* set({ max: 600 }) asks again. why tells the layout what changed: filter, place, box, sort. */
 function set(change, { push = false, why = 'filter' } = {}) { if (why === 'place') change = { box: '', ...change }; Object.assign(S, change); try { history[push ? 'pushState' : 'replaceState'](push ? { inside: 1 } : history.state, '', address()); } catch (e) { /* the address is a comfort, not a must */ } draw(why); if (['filter', 'place', 'box'].includes(why)) ui.say(count()); }
 function draw(why) { find(); bar(); APP.draw(why); detail(); }
-const count = () => `${many(ALL.length)} ${S.box ? 'in this part of the map' : S.place && !area(S.place) ? 'within 2 km of ' + placeName() : 'in ' + placeName()}`;
+const count = () => `${many(ALL.length)} ${S.box ? 'in this part of the map' : S.place && !area(S.place) ? 'within 2 km of ' + placeName().replace('Your', 'your') : 'in ' + placeName()}`;
 addEventListener('popstate', () => { readAddress(); draw('back'); });
 
 /* ---------- The bar: place and filters ---------- */
@@ -262,7 +262,7 @@ class CityMap {
 /* The offer that appears after the map was moved */
 let live = false, liveWait;
 const offer = (map) => { const t = map.$('.m-offer'); if (!t) return; t.innerHTML = map.touched && !live && !map.quiet ? `<button class="ui-btn" type="button" data-here>${ic('search')}Search this area</button>` : ''; };
-function searchHere(map) { map.touched = false; set({ box: map.box().join(','), place: '' }, { why: 'box' }); }
+function searchHere(map) { map.touched = false; set({ box: map.box().join(','), place: '' }, { why: 'box' }); if (!live) map.el.focus({ preventScroll: true }); }
 function movedMap(map) { if (live) { clearTimeout(liveWait); liveWait = setTimeout(() => searchHere(map), 350); } else offer(map); }
 
 /* ---------- Presses that mean the same everywhere ---------- */
@@ -290,7 +290,7 @@ document.body.insertAdjacentHTML('beforeend', `<div id="page"><header class="bar
 const map = new CityMap($('#map'), { pick, move: () => movedMap(map), after: hang, blank: () => choose(''), pins: 90, label: 'Map of Ellery. Arrow keys move it, plus and minus zoom, Tab goes to the prices. The List button has the same homes.', whole: () => { if (S.box) set({ box: '' }, { why: 'place' }); offer(map); } });
 map.el.insertAdjacentHTML('beforeend', `<div class="m-top"><span class="m-offer"></span></div><div class="m-card card" id="card" hidden></div><div class="tell m-msg" id="tell"></div>`);
 let chosen = '', trail = [], limit = 20; const edge = () => { map.pad = phone.matches ? { l: 0, r: 0, t: 74, b: chosen ? 330 : 90 } : { l: 0, r: 0, t: 76, b: 24 }; };
-function draw1(why) { if (why === 'home') { map.paint(); return; } $$('.n').forEach((n) => { n.textContent = `List of ${num(ALL.length)}`; }); if (chosen && !ALL.some((h) => h.id === chosen)) choose(''); limit = 20; twin(); map.set(ALL, { on: chosen }); $('#tell').innerHTML = ALL.length ? (chosen ? '' : `<b>${count()}</b>${phone.matches ? '' : `, ${wants().join(', ')}`}`) : nothing(); $('#tell').hidden = !!chosen; edge(); if (why === 'place' || why === 'start') map.fitItems({ now: why === 'start' }); offer(map); }
+function draw1(why) { if (why === 'home') { map.paint(); return; } $$('.n').forEach((n) => { n.textContent = `List of ${num(ALL.length)}`; n.closest('button').hidden = !ALL.length; }); if (chosen && !ALL.some((h) => h.id === chosen)) choose(''); limit = 20; twin(); map.set(ALL, { on: chosen }); $('#tell').innerHTML = ALL.length ? (chosen ? '' : `<b>${count()}</b>${phone.matches ? '' : `, ${wants().join(', ')}`}`) : nothing(); $('#tell').hidden = !!chosen; edge(); if (why === 'place' || why === 'start') map.fitItems({ now: why === 'start' }); offer(map); }
 function pick(ids) { trail = []; choose(ids.includes(chosen) ? ids[(ids.indexOf(chosen) + 1) % ids.length] : ids[0]); }
 /* The nearest home that was not in this walk yet. Homes in the same building come first, at distance 0. */
 const nextOne = () => { const h = HOME[chosen]; return ALL.filter((x) => x.id !== chosen && !trail.includes(x.id)).sort((a, b) => km(a, [h.x, h.y]) - km(b, [h.x, h.y]))[0]; };

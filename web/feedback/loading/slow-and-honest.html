@@ -24,6 +24,8 @@
   /* The spinner has a fixed place, so it does not move when the words below it change. */
   .wait { display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 308px; padding: 56px 16px 16px; text-align: center; } .wait p { margin: 0; } .wait p:focus { outline: 0; } .wait .ui-spinner { width: 32px; height: 32px; border-width: 3px; margin-bottom: 12px; }
   .wait__acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 16px; min-height: 32px; }
+  /* The answer has the size of the button it replaces. If Cancel moved, the second press of a double press would land on it. */
+  .told { display: flex; align-items: center; justify-content: center; gap: 6px; } .told .ui-icon { color: var(--good); }
   @media (max-width: 640px) {
     main { padding: 16px 12px 24px; }
     .panel .ui-card__head { flex-wrap: wrap; padding: 8px 12px 12px 16px; gap: 8px; } .panel .ui-card__head .ui-segment { order: 3; flex: 1 0 100%; margin-left: -4px; width: 100%; } .panel .ui-segment > button { flex: 1; height: 44px; } .panel .ui-btn, .small .ui-btn, .part .ui-btn { min-width: 44px; min-height: 44px; } .small .ui-control { min-height: 44px; } .small .ui-input { height: 42px; }
@@ -89,13 +91,13 @@ $('#demo').addEventListener('click', (e) => { const b = e.target.closest('button
 let shown = null, asked = { show: 'All', fresh: false };
 const get = loader({ box, later: [[5000, (q, ran) => phase(q, 1, ran)], [30000, (q, ran) => phase(q, 2, ran)]],
   wait(q, ran) { phase(q, 0, ran); },
-  done(q) { shown = q; box.innerHTML = orders(q); hf.announce(`${rowsOf(q).length} ${named(q)} loaded`); if (told) ui.toast('Your orders are ready', { kind: 'good' }); told = false; clearInterval(clock); },
-  failed(q) { told = false; clearInterval(clock); shown = null; box.innerHTML = miss(big(named(q))); hf.announce(`${big(named(q))} did not load`); } });
+  done(q) { const in_ = box.contains(document.activeElement); shown = q; box.innerHTML = orders(q); if (in_) title.focus({ preventScroll: true }); hf.announce(`${rowsOf(q).length} ${named(q)} loaded`); if (told) ui.toast('Your orders are ready', { kind: 'good' }); told = false; clearInterval(clock); },
+  failed(q) { told = false; clearInterval(clock); const in_ = box.contains(document.activeElement); shown = null; box.innerHTML = miss(big(named(q))); if (in_) title.focus({ preventScroll: true }); hf.announce(`${big(named(q))} did not load`); } });
 const load = (q, o) => { asked = q; get.ask(q, o); };
 $('.ui-segment', card).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.value !== asked.show) load({ ...asked, show: b.value }); });
 $('[data-refresh]').addEventListener('click', () => { if (box.getAttribute('aria-busy') !== 'true') load({ ...asked, fresh: true }); });
-/* In this demo a second try works. The button goes away, so focus moves to the heading. */
-box.addEventListener('click', (e) => { if (e.target.closest('[data-retry]')) { if (failing()) setSpeed('2000'); title.focus({ preventScroll: true }); load(asked);  } });
+/* In this demo a second try works. The button goes away, so focus moves to the heading. A press needs an answer at once, so here the 300 ms are skipped. */
+box.addEventListener('click', (e) => { if (e.target.closest('[data-retry]')) { if (failing()) setSpeed('2000'); title.focus({ preventScroll: true }); load(asked, { ran: QUIET }); } });
 
 /* ---- Three steps: a spinner, then words and two ways out after 5 s, then "longer than usual" after 30 s ---- */
 let clock, told = false, before = null, started = 0;
@@ -120,7 +122,7 @@ function cancel() {
 }
 box.addEventListener('click', (e) => {
   if (e.target.closest('#cancel')) cancel();
-  if (e.target.closest('#tell')) { told = true; $('#tell').outerHTML = '<p tabindex="-1" id="ok">We’ll notify you. You can leave this page.</p>'; $('#ok').focus({ preventScroll: true }); hf.announce('We’ll notify you when it’s ready'); }
+  if (e.target.closest('#tell')) { told = true; const { offsetWidth: w, offsetHeight: h } = $('#tell'); $('#tell').outerHTML = `<p tabindex="-1" id="ok" class="told" style="width:${w}px;height:${h}px">${ui.icon('check')}We’ll notify you</p>`; $('#acts').insertAdjacentHTML('afterend', '<p class="ui-muted" style="margin-top:8px">You can leave this page.</p>'); $('#ok').focus({ preventScroll: true }); hf.announce('We’ll notify you when it’s ready. You can leave this page.'); }
 });
 function replay(o) { press('All'); shown = null; told = false; clearInterval(clock); box.innerHTML = ''; load({ show: 'All', fresh: false }, o); }
 if (ui.state === 'loaded') { setSpeed('2000'); box.innerHTML = orders(shown = asked); }

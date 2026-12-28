@@ -87,9 +87,9 @@ The same tree in a drawer, with rows of 44 px and arrows that can be pressed on 
 
 ## Tested by agents, not by people
 
-- Feel: Reads like a table of contents. Fast while the right branch is open, one press more when it is closed.
-- Reached 10 of 10 goals, 1.5 presses on average, ease 6.1 of 7
-- Easy: A closed branch shows the sum of what waits inside; Folding the branch you are in still marks where you are
-- Hard: Opening Kitchen pushes the end of Finance below the edge at 800 px height; On the phone Refunds needed scrolling
-- Still open: These goals start with Products and Finance open, the default. A page in Customers or Marketing takes one press more.
+- Feel: Reads like a table of contents. Quick while the right branch is open, slower when it is closed or far down.
+- Reached 10 of 10 goals, 4 presses on average, ease 5.7 of 7
+- Easy: Low stock shows on Products, Kitchen and Bedroom even when they are closed; Folding the branch you are in still marks where you are
+- Hard: 24 keys to Refunds: the arrows of the categories are stops of their own; With Customers open, Refunds slid below the edge at 800 px height
+- Still open: The goals start with Products and Finance open, the default. A page in Customers or Marketing takes one press more.
 - Verdict: ship

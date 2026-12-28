@@ -4,12 +4,12 @@
 Pause typing and the field says "free" or "taken", and offers free ones.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Answers that must be free or must exist: usernames, web addresses, workspace names, coupon codes.
 - Avoid when: The rule can be told in a hint, or the answer would reveal who has an account, as with email addresses at sign-up.
 - Gains: No round trip through Save to learn that a name is gone; Free suggestions turn a dead end into one press; The rest of the form stays usable during the check
-- Costs: Needs a fast, rate-limited endpoint, and still a second check on save; Anyone can use it to find out which names exist; Five states to design, two of which are about a bad connection
+- Costs: Needs a fast, rate-limited endpoint, and still a second check on save; Anyone can use it to find out which names exist; Five states to design, two of which are about a bad connection; Swapping the answer on every key can cut browser undo into single letters, so only draw it when it changes
 - Seen in: GitHub (its public auto-check element validates an input against a server)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/checks-while-you-type.html (add `?state=try-it`, `?state=taken-on-save`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/checks-while-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/checks-while-you-type-phone.jpg)
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Type. 400 ms after the last key the field asks the server and shows a small spinner with "Checking"
 2. The answer replaces it: "priya.raghunathan is free" with a tick, or "priya is taken" with two free names
 3. Pressing a free name fills it in at once; the caret stays in the box
-4. Save checks once more. If the name went in the meantime: "Somebody just took priya.r", with new names
+4. Save checks once more, and "is free" becomes "is yours". If the name went in the meantime: "Somebody just took priya.r", with new names
 
 ## Behaviour
 
@@ -82,3 +82,12 @@ The same at full width. Free names wrap, each 36 px high with a 44 px target. No
 - [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+
+## Tested by agents, not by people
+
+- Feel: Being told no costs nothing, because the way out stands right under it.
+- Reached 8 of 9 goals, 2.7 presses on average, ease 5.6 of 7
+- Easy: Getting from a taken name to a free one; Knowing before saving that it will work
+- Hard: Shortening a name that is far too long; Spaces and capitals change under your fingers, with no word about it
+- Still open: Nothing explains why a space turns into a dot
+- Verdict: ship

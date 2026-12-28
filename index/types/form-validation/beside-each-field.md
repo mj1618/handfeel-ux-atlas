@@ -97,7 +97,8 @@ One column, message under its field. Short fields such as postcode may stay two 
 ## Tested by agents, not by people
 
 - Feel: Quiet until you leave a field, then one plain sentence right where you are looking.
-- Reached 8 of 8 goals, 3 presses on average, ease 6.1 of 7
-- Easy: The message says what to add, so nothing has to be worked out; One press turned 300 days into 30; Pressing Save straight from a wrong field worked the first time, with mouse and touch
-- Hard: With four faults you hunt down the form yourself, there is no list; Nothing says a field is needed until Save; only the optional one is labelled
+- Reached 10 of 10 goals, 1.9 presses on average, ease 6.4 of 7
+- Easy: The message says what to add, so nothing has to be worked out; One press turned 300 days into 30; Save pressed straight from a wrong field worked the first time, with mouse and touch
+- Hard: Save moves by a line whenever a message comes or goes. Two presses aimed at its old place missed; With four faults you go down the form yourself, there is no list; After Save the cursor goes to the first fault, which may not be the field you were in
+- Still open: The form grows and shrinks by one line per message. Reserving that line in every field would hold it still, at the price of a taller form.
 - Verdict: ship

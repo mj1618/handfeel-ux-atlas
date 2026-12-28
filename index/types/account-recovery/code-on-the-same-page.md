@@ -4,7 +4,7 @@
 Type a six-digit code and a new password without leaving the page.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Forgetting in the middle of a checkout, and in mobile and desktop apps.
 - Avoid when: People come back days later or start the reset for later. A link in the email waits better than a code that is gone in ten minutes.
@@ -35,10 +35,11 @@ Rebuild it with the product's own components. Not tested yet.
 - One field for the code, not six boxes. Spaces and other characters are dropped, so "418 206" can be pasted.
 - The code works for 10 minutes and once. Five wrong tries switch it off. Say how many are left.
 - "Send again" is off for 30 seconds with the time in its label. A new code ends the old one, and typing the old one says so.
+- "Use another one" turns the same section into one email field with "Email me a code". It does not send people back through the sign-in form.
 - When the code is dead, by tries or by time, the field is switched off and the focus moves to "Send again".
 - The new password can be typed before the code. It is kept when the code turns out wrong.
 - The same line for every address. An unknown one gets an email that says there is no account.
-- The basket is held on the server for the whole reset, and the time it is held until stays in view.
+- The basket is held on the server for the whole reset. Each new code and the sign-in extend the time, which stays in view.
 - Saving signs them in here and out everywhere else.
 
 ## States
@@ -49,6 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - switched off, or too old: says which, Send again has the focus
 - code right: only the password is left to do
 - no email: after 30 seconds a line with the spam folder, another address and a phone number
+- another address: one email field, and the code form again after sending
 - signed in: section folded, Payment open
 
 ## Keyboard
@@ -84,3 +86,11 @@ The basket becomes one line on top: the total and how long it is held. The code 
 - [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md): Give your email, open the link, choose a new password, and you are signed in.
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
 - [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
+
+## Tested by agents, not by people
+
+- Feel: Quick and in one place. The total never leaves the screen while you fix the password.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6 of 7
+- Easy: Nothing to find again afterwards: payment opens on the same page; A code with a space in it works; Five wrong codes switch it off and put focus on Send again
+- Hard: Six digits to read in one place and type in another; Ten minutes go by quickly if the email is slow
+- Verdict: ship

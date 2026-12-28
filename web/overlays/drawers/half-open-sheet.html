@@ -46,7 +46,7 @@ html, body { height: 100%; } body { display: flex; flex-direction: column; min-h
 @media (max-width: 860px) {
   .sheet { left: 0; right: 0; bottom: 0; width: auto; max-width: 560px; margin-inline: auto; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; }
   .is-full .dim { opacity: 1; pointer-events: auto; } .is-full .tools { visibility: hidden; }
-  .ui-toasts { inset: auto 16px calc(var(--sheet, 0px) + 12px); } body:has(.is-full) .ui-toasts { inset: 72px 16px auto; }
+  .ui-toasts { inset: auto 16px calc(var(--sheet, 0px) + 12px); } body:has(.is-full) .ui-toasts { bottom: 16px; }
 }
 </style>
 </head>
@@ -121,15 +121,15 @@ const stepper = (id, label, n, extra = '') => `<div class="ui-stepper"><button c
 const stage = $('#stage'), map = $('#map'), sheet = $('#sheet'), body = $('#body'), head = $('#head'), grip = $('#grip');
 const phone = matchMedia('(max-width: 860px)');
 const STOPS = ORDERS.filter((o) => o.drop);
-const AT = { '4187': [180, 770], '4186': [450, 440], '4185': [720, 220], '4184': [990, 440], '4183': [360, 660], '4182': [810, 880] }, HOME = [630, 550];
-const WAY = { '4187': 'H360V770H180', '4186': 'H450V440', '4185': 'V220H720', '4184': 'H990V440', '4183': 'H360V660', '4182': 'V880H810' };
+const AT = { '4187': [180, 770], '4186': [450, 550], '4185': [720, 220], '4184': [990, 440], '4183': [360, 660], '4182': [810, 880] }, HOME = [630, 550];
+const WAY = { '4187': 'H360V770H180', '4186': 'H450', '4185': 'V220H720', '4184': 'H990V440', '4183': 'H360V660', '4182': 'V880H810' };
 const turn = ([u, v]) => { const a = -10 * Math.PI / 180, x = u - 600, y = v - 600; return [600 + x * Math.cos(a) - y * Math.sin(a), 600 + x * Math.sin(a) + y * Math.cos(a)]; };
 const grid = Array.from({ length: 34 }, (_, i) => `M${-810 + i * 90} -900V2100`).join('') + Array.from({ length: 28 }, (_, i) => `M-900 ${-880 + i * 110}H2300`).join('');
 const roads = 'M250 550H2300M630 -900V2100M180 770V2100M-60 220H2300M990 -900V2100M360 550V2100M180 770H2300';
 $('#land').innerHTML = `<path class="street" d="${grid}"/><rect class="park" x="455" y="665" width="170" height="100" rx="14"/><rect class="park" x="725" y="335" width="80" height="210" rx="14"/><rect class="park" x="1085" y="665" width="260" height="210" rx="20"/><rect class="park" x="275" y="5" width="260" height="100" rx="18"/>
   <path class="water" d="M-1400 -1200H40C130 0 20 260 90 470C130 590 250 570 285 640C320 720 170 690 140 780C100 920 190 1100 150 1300C130 1500 160 1900 150 2400H-1400Z"/><path class="river" d="M1120 -900C1080 0 900 300 868 640C846 900 1000 1000 1040 2200"/>
   <path class="edge" d="${roads}"/><path class="road" d="${roads}"/><path class="way" id="way"/>`;
-const PLACES = [['Beach Road', [120, 960]], ['Church Street', [1120, 580]], ['Bridge Road', [630, 60]], ['River', [905, 1000]], ['Bay', [-20, 640]]];
+const PLACES = [['Lake Road', [180, 900]], ['Church Street', [895, 550]], ['High Street', [630, 60]], ['Bridge Road', [990, 660]], ['King Street', [470, 220]], ['Queen Street', [360, 860]], ['Lake', [0, 560]]];
 $('#marks').innerHTML = `${PLACES.map(([t], i) => `<span class="place" data-place="${i}">${t}</span>`).join('')}<span class="place place--home">${icon('store')}Shop</span>`
   + STOPS.map((e, i) => `<button type="button" class="pin" data-id="${e.id}" aria-pressed="false"><b>${i + 1}</b><span>${esc(e.name)}</span></button>`).join('');
 const view = { x: 0, y: 0, s: .5 }; let moved = false, chosen = null;
@@ -137,7 +137,7 @@ const doneAt = {}; if (ui.state === 'all-delivered') STOPS.forEach((e) => { done
 function paint() {
   $('.world').style.transform = `translate(${view.x}px,${view.y}px) scale(${view.s})`;
   const put = (el, p) => { const [x, y] = turn(p); el.style.transform = `translate(${x * view.s + view.x}px,${y * view.s + view.y}px)`; };
-  $$('.pin').forEach((p) => put(p, AT[p.dataset.id])); $$('[data-place]').forEach((p) => put(p, PLACES[p.dataset.place][1])); put($('.place--home'), HOME);
+  $$('.pin').forEach((p) => put(p, AT[p.dataset.id])); $$('[data-place]').forEach((p) => { const where = PLACES[p.dataset.place][1]; put(p, where); const x = turn(where)[0] * view.s + view.x, w = p.offsetWidth / 2 + 4; p.style.visibility = x < w || x > stage.clientWidth - w ? 'hidden' : ''; }); /* no half names at the edge */ put($('.place--home'), HOME);
 }
 /* The free part of the map: above the sheet on a phone, to the right of it on a wide screen. */
 const free = () => { const W = stage.clientWidth, H = stage.clientHeight; return phone.matches ? { x: 0, y: 0, w: W, h: H - Math.min(target, H * .62) } : { x: 416, y: 0, w: W - 416, h: H }; };

@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function result(note = '') {
     const bad = end - start > MOST; boxes.forEach((b) => b.input.removeAttribute('aria-invalid'));
     if (bad) { boxes[1].input.setAttribute('aria-invalid', true); return tell(end >= 1440 ? `<span>That is before the start, or ${length(end - start)} if it ends the next day. The longest is ${length(MOST)}.</span>` : `<b>${length(end - start)}</b> <span>is too long. The longest is ${length(MOST)}.</span>`, true); }
-    tell(`<b>${length(end - start)}</b> <span>${[end >= 1440 && `ends ${long(day(end))}`, note].filter(Boolean).join(', ')}</span>`);
+    tell(`<b>${length(end - start)}</b><span>${end >= 1440 ? `, ends ${long(day(end))}` : ''}${note ? `. ${note}` : ''}</span>`);
   }
 
   /* One box with its list. Typing never filters: it moves to that time, and puts it in the list when it is not there. */
@@ -110,7 +110,8 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (/^(Arrow|Page)(Down|Up)$/.test(e.key)) setTimeout(() => { if (nav.active) { typed = input.value = clock(+nav.active.dataset.m); input.select(); } }); // the box shows the row in focus, so Tab takes it too
       else if (e.key === 'Enter' && typed !== null && !(isOpen() && nav.active)) { e.preventDefault(); settle(); shut(); input.select(); }
     }, true);
-    holder.addEventListener('click', (e) => { const was = isOpen(); input.focus(); if (was && e.target !== input) shut(); else show(); if (e.target !== input || typed === null) input.select(); });
+    let fresh = false; holder.addEventListener('pointerdown', () => { fresh = document.activeElement !== input; }); // the first press selects, also after an error; the next one places the cursor
+    holder.addEventListener('click', (e) => { const was = isOpen(); input.focus(); if (was && e.target !== input) shut(); else show(); if (e.target !== input || typed === null || fresh) input.select(); });
     input.addEventListener('blur', () => { settle(); shut(); });
     return { input, show, shut, holds: (t) => holder.contains(t) || list.contains(t), draw: () => { input.value = clock(value()); }, type(t) { input.value = t; input.dispatchEvent(new Event('input')); } };
   }
@@ -119,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const boxes = [
     box('start', {
       times: () => steps([...Array(96).keys()]), value: () => start, bad: 'Try 9, 9.10am or 14:30.', read: (t) => readTime(t),
-      set(m) { const moved = m !== start; end += m - start; start = m; boxes.forEach((b) => b.draw()); result(moved ? 'the end moved with the start' : ''); },
+      set(m) { const moved = m !== start; end += m - start; start = m; boxes.forEach((b) => b.draw()); result(moved ? 'The end moved with the start.' : ''); },
     }),
     box('end', {
       times: () => steps([1, 2, 3, ...Array.from({ length: 23 }, (_, i) => 4 + i * 2)]).map((n) => start + n), value: () => end, bad: 'Try 11, 1.30pm, or a length such as 2h.',

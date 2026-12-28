@@ -230,6 +230,7 @@
     const [t, p, l, go] = want.ask; id('named-t').textContent = t; id('named-p').textContent = p; $('label[for=name]').textContent = l; id('book-it').textContent = go; id('name').value = ''; clear(id('name'), id('name-e')); ui.open('named', b); id('name').focus(); });
   id('nameform').addEventListener('submit', (e) => { e.preventDefault(); const v = id('name').value.trim(), t = want; if (!v) { fail(id('name'), id('name-e'), 'Type a name.'); return id('name').focus(); } t.value = v; ui.close(id('named')); draw(); ($('[data-book]', id('list')) ?? id('in-title')).focus(); ui.toast(t.said(v), { action: 'Undo', onAction: () => { t.value = ''; draw(); $(`[data-book="${TASKS.indexOf(t)}"]`)?.focus(); } }); });
   id('again').addEventListener('click', () => ui.toast(`Sent again to ${me.email}`));
+  id('fixmail').addEventListener('toggle', (e) => { if (e.newState === 'open') setTimeout(() => id('mail3').select()); });
   id('fix').addEventListener('submit', (e) => { e.preventDefault(); if (!checkMail(id('mail3'), id('mail3-e'))) return id('mail3').focus(); me.email = id('mail3').value.trim(); id('sent-to').innerHTML = mailHtml(me.email); id('me-mail').textContent = me.email; ui.close(id('fixmail')); ui.toast(`Link sent to ${me.email}`); });
   id('out').addEventListener('click', () => { me.name = ''; me.known = false; id('join').reset(); clear(id('email'), id('email-e')); paintPw(); TASKS.forEach((s) => { s.value = ''; }); view('v-join'); });
 
@@ -240,9 +241,10 @@
   function remember(v) { if (!asked) try { if (v) sessionStorage.setItem(STORE, v); else sessionStorage.removeItem(STORE); } catch { /* private window */ } }
   id('email').addEventListener('input', () => remember(id('email').value.trim()));
 
-  /* A quick second press lands on the backdrop: it must not close what the first one opened */
-  document.addEventListener('ui:open', (e) => { const d = e.target; if (!d.matches('dialog')) return; d.toggleAttribute('data-ui-strict', true); setTimeout(() => d.removeAttribute('data-ui-strict'), 500); });
-  document.addEventListener('mousedown', (e) => { if (e.target.matches('dialog[data-ui-strict]')) e.preventDefault(); });
+  /* A quick second press lands on what the first one opened, or behind it. It must not close it again */
+  let opened = 0;
+  document.addEventListener('ui:open', (e) => { if (e.target.matches('dialog')) opened = performance.now(); });
+  for (const t of ['pointerdown', 'mousedown', 'click']) window.addEventListener(t, (e) => { if (performance.now() - opened < 400 && (e.detail || t === 'pointerdown') && e.target.closest?.('dialog')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   const MAIL = 'emma.walsh@brightside.example';
   document.addEventListener('DOMContentLoaded', () => {
     const s = asked; history.replaceState({ v: 'v-join' }, '');

@@ -56,7 +56,7 @@
 </style>
 </head>
 <body>
-<header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>Northfield<span class="bar__more"> Business Accounts</span></span></span></header>
+<header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>Northfield<span class="bar__more"> Business Accounts</span></span></span><div class="bar__end"><button class="ui-btn ui-btn--ghost" type="button" id="leave">Save and leave</button></div></header>
 <main><div class="col" id="col"></div></main>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
     call: { label: 'When can we call you?', row: 'Video call', list: true, opts: [['tue10', 'Tue 29 December, 10:00 am'], ['tue14', 'Tue 29 December, 2:30 pm'], ['wed9', 'Wed 30 December, 9:15 am'], ['mon11', 'Mon 4 January, 11:15 am']], none: 'Choose a time for the call', ask: 'When can we call you to check your ID?', why: 'A video call of about 10 minutes. Have your passport or driver licence with you.', help: 'About 10 minutes, on video. Have your passport or driver licence with you.' },
     note: { label: 'Anything we should know before the call?', row: 'Note', area: true, optional: true },
   };
-  const ORDER = Object.keys(Q);
+  const ORDER = Object.keys(Q), KEPT = 'Mon 25 January 2027';
   const ME = { name: 'Dana Whitlock', email: 'dana@whitlockdesign.example', phone: '0491 570 156', company: 'Whitlock Design Studio', place: 'au', others: 'yes', oname: 'Rafael Moreno', omail: 'rafael@whitlockdesign.example', volume: 'low', abroad: 'no', team: ['accountant'], rights: 'view', plan: 'business', call: 'tue10', note: 'Rafael can join the call from 10:15.' };
   const some = (...ids) => Object.fromEntries(ids.map((id) => [id, ME[id]]));
   /* Some questions only exist because of another answer. */
@@ -88,12 +88,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const clash = (a) => a.plan === 'starter' && a.volume && a.volume !== 'low' ? 'Starter takes up to $10,000 a month, and you expect ' + (a.volume === 'mid' ? '$10,000 to $50,000' : 'more than $50,000') + '. Choose another plan, or change the amount.' : '';
   const has = (v) => Array.isArray(v) ? v.length > 0 : !!v;
   const mailOk = (v) => /^\S+@\S+\.[a-z]{2,}$/i.test(v);
+  const mailSays = (v) => !v.includes('@') ? 'An email address has an @ in it' : /@[^.\s]/.test(v) ? 'Add the ending, such as .com' : 'Add the part after the @, such as company.com';
   const digits = (v) => v.replace(/\D/g, '').replace(/^61/, '0');
   function fault(id, a) {
     const v = a[id], q = Q[id];
     if (!shown(id, a)) return '';
     if (!has(v)) return q.optional ? '' : q.none;
-    if (q.type === 'email' && !mailOk(v)) return v.includes('@') ? 'Add the ending, such as .com' : 'An email address has an @ in it';
+    if (q.type === 'email' && !mailOk(v)) return mailSays(v);
     if (q.type === 'tel' && !/^0\d{9}$/.test(digits(v))) return 'A phone number has 10 digits, such as 0491 570 156';
     if (id === 'place' && v === 'other') return 'We can only open accounts in Australia and New Zealand for now';
     return id === 'plan' ? clash(a) : '';
@@ -135,12 +136,28 @@ document.addEventListener('DOMContentLoaded', () => {
       if (q.type && a[id]) mark(id, fault(id, a), root);
     });
   }
+  /* A double press counts once. And a press on a button lands, even when leaving the field makes a message above it come or go. */
+  let press = { t: -1e4, x: 0, y: 0 };
+  const again = (e) => performance.now() - press.t < 500 && (e.detail > 1 || Math.hypot(e.clientX - press.x, e.clientY - press.y) < 24);
+  document.addEventListener('mousedown', (e) => { if (e.target.closest('.ui-btn') || again(e)) e.preventDefault(); });
+  document.addEventListener('click', (e) => {
+    if (!e.detail) return;
+    if (again(e)) { e.preventDefault(); return e.stopImmediatePropagation(); }
+    if (!e.target.closest('button')) return;
+    press = { t: performance.now(), x: e.clientX, y: e.clientY };
+    const f = document.activeElement; if (f?.matches('input:not([type=radio]):not([type=checkbox]), textarea')) f.blur();
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.repeat && !e.target.matches('textarea')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   const land = (el) => { scrollTo(0, 0); el?.focus({ preventScroll: true, focusVisible: false }); };
   /* The browser's Back button walks through the steps, never out of them with the answers lost. */
   const past = { go(s, swap) { try { history[swap ? 'replaceState' : 'pushState'](s, ''); } catch { } } };
   const callDay = (a) => says('call', a) || 'Tue 29 December, 10:00 am';
   function sentPage(a) {
     return '<div class="over"><div class="over__say">' + ui.icon('check-circle').replace('ui-icon', 'ui-icon is-good') + '<div><h1 tabindex="-1">We have your application</h1><p class="lead">Your number is <b class="ui-num">NB-2046</b>. A copy is on its way to ' + esc(a.email || ME.email) + '.</p></div></div><section><div class="ui-heading"><h2>What happens now</h2></div><ol class="ui-timeline" style="margin-top:12px"><li class="is-done"><span>You sent it</span><time>Today, Mon 28 December</time></li><li class="is-next"><span>ID check on a video call</span><time>' + esc(callDay(a)) + '</time></li><li class="is-next"><span>Your account opens</span><time>Within 2 working days after the call</time></li></ol></section><p class="ui-muted" style="margin:0">Something changed? Reply to the email. You do not need to apply again.</p></div>';
+  }
+
+  function awayPage(a, where, line) {
+    return '<div class="over"><div class="over__say">' + ui.icon('clock') + '<div><h1 tabindex="-1">Your answers are kept until ' + KEPT + '</h1><p class="lead">' + (a.email && mailOk(a.email) ? 'The link we sent to ' + esc(a.email) + ' brings you back here, on any device.' : 'Come back to this page on this device. Add your email in the form and we send you a link for any other.') + ' ' + esc(line) + '</p></div></div><div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="resume">Carry on with ' + esc(where) + '</button></div></div>';
   }
 
   /* ---------- This option ---------- */
@@ -162,17 +179,17 @@ document.addEventListener('DOMContentLoaded', () => {
       if (bad(s).length && !(clash(a) && s.f.includes('plan'))) return '<li class="is-later" id="s-' + s.id + '"><span class="mark" aria-hidden="true">' + no(s) + '</span><h2>' + s.name + '</h2><p class="sum"><span></span><span>Not finished, ' + bad(s).length + ' to answer</span></p><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-to="' + s.id + '" aria-label="Carry on with ' + s.name.toLowerCase() + '">Carry on</button></li>';
       const b = bad(s), sum = b.length && !(b.length === 1 && b[0] === 'plan' && has(a.plan)) ? ['', ''] : s.sum();
       return '<li class="' + (b.length ? 'is-bad' : 'is-done') + '" id="s-' + s.id + '"><span class="mark">' + ICON(b.length ? 'alert' : 'check') + '<span class="ui-sr">' + (b.length ? 'needs another look' : 'done') + '</span></span><h2>' + s.name + '</h2><p class="sum">' + sum.filter(Boolean).map((x) => '<span>' + esc(x) + '</span>').join('') + (b.length ? '<span class="ui-error"><span>' + esc(b.includes('plan') && clash(a) ? clash(a) : b.length + ' to answer') + '</span></span>' : '') + '</p><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-to="' + s.id + '" aria-label="Change ' + s.name.toLowerCase() + '">Change</button></li>';
-    }).join('') + '</ol>' + (all ? '<div class="end"><p>We call you on ' + esc(callDay(a)) + '. You can still move the call after this.</p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send">Send application</button></div>' : '');
+    }).join('') + '</ol>' + (all ? '<div class="end"><h2 tabindex="-1">Check and send</h2><p>We call you on ' + esc(callDay(a)) + '. You can still move the call after this.</p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send">Send application</button></div>' : '');
     words(); if (at === 'plan' && clash(a)) mark('plan', clash(a));
     if (focus) {
-      const el = all ? by('send') : $('.is-open h2'), box = all ? $('.end') : $('.is-open'), top = box.getBoundingClientRect().top;
+      const el = all ? $('.end h2') : $('.is-open h2'), box = all ? $('.end') : $('.is-open'), top = box.getBoundingClientRect().top;
       /* The open part stays in sight: the page moves only when its title is off the screen or low on it. */
       if (top < 0 || top > innerHeight * .4) scrollTo({ top: Math.max(0, scrollY + top - (all ? innerHeight * .6 : 16)), behavior: hf.reducedMotion ? 'auto' : 'smooth' });
       el.focus({ preventScroll: true, focusVisible: false });
     }
   }
   function words() {
-    const n = by('next'); if (!n) return; const nx = nextOf(); n.textContent = before && !(nx && clash(a)) ? 'Save' : nx ? 'Next: ' + nx.name : 'Save';
+    const n = by('next'); if (!n) return; const nx = nextOf(); n.textContent = before && !(nx && clash(a)) ? 'Save' : nx ? 'Next: ' + nx.name : 'Next: Check and send';
     const t = $('.tell'); if (t) t.innerHTML = seen.has('plan') && has(a.plan) && clash(a) ? '<p class="ui-help">You chose Starter, and it takes up to $10,000 a month. We ask you about the plan again.</p>' : '';
   }
   function to(id, push = true) { before = id && ok(S(id)) ? structuredClone(a) : null; at = id; if (id) seen.add(id); if (push) past.go({ at }); draw(true); }
@@ -184,10 +201,11 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-to]'); if (b) return to(b.dataset.to);
     if (e.target.closest('#cancel')) { const id = at; restore(); before = null; const nx = nextOf(); at = ''; to(nx && nx.id !== id ? nx.id : ''); $('[data-to="' + id + '"]')?.focus({ focusVisible: false }); }
-    if (e.target.closest('#send')) { at = 'sent'; past.go({ at }); by('col').innerHTML = sentPage(a); land($('h1')); }
+    if (e.target.closest('#send')) { at = 'sent'; by('leave').hidden = true; past.go({ at }); by('col').innerHTML = sentPage(a); land($('h1')); }
   });
+  by('leave').onclick = () => { by('leave').hidden = true; const n = STEPS.filter(ok).length; by('col').innerHTML = awayPage(a, at ? S(at).name : 'your answers', n + ' of ' + STEPS.length + ' parts are done.'); land($('h1')); by('resume').onclick = () => { by('leave').hidden = false; scrollTo(0, 0); draw(true); }; };
   listen(by('col'), a, words);
-  addEventListener('popstate', (e) => { if (at === 'sent') return past.go({ at }); to(e.state?.at ?? 'you', false); });
+  addEventListener('popstate', (e) => { if (at === 'sent') return past.go({ at }); by('leave').hidden = false; to(e.state?.at ?? 'you', false); });
 
   const st = ui.state;
   if (st === 'default' || st === 'middle') { Object.assign(a, some('name', 'email', 'phone')); at = 'biz'; seen = new Set(['you', 'biz']); }

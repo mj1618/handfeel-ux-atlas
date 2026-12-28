@@ -80,9 +80,8 @@ The badge goes under the name across the full width, two equal halves of 44 px. 
 
 ## Tested by agents, not by people
 
-- Feel: Money and goods are read apart, and a pair that does not add up says so.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 5.6 of 7
-- Easy: The contradiction is found without searching; Each side has its own next step
-- Hard: Four presses from not shipped to shipped; On a phone the two headings scroll away with the first row
-- Still open: On a phone, further down the list, only the words tell payment from delivery
+- Feel: Calm for two statuses at once. The sentence under a pair that does not add up is the best part.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 4.4 of 7
+- Easy: Refunded, but still being packed was found without a press and settled with two; Each half has its own explanation and its own step
+- Hard: Two halves are red, and nothing says whether the payment or the delivery comes first; On a phone the panel can cover most of the list
 - Verdict: ship

@@ -88,12 +88,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const clash = (a) => a.plan === 'starter' && a.volume && a.volume !== 'low' ? 'Starter takes up to $10,000 a month, and you expect ' + (a.volume === 'mid' ? '$10,000 to $50,000' : 'more than $50,000') + '. Choose another plan, or change the amount.' : '';
   const has = (v) => Array.isArray(v) ? v.length > 0 : !!v;
   const mailOk = (v) => /^\S+@\S+\.[a-z]{2,}$/i.test(v);
+  const mailSays = (v) => !v.includes('@') ? 'An email address has an @ in it' : /@[^.\s]/.test(v) ? 'Add the ending, such as .com' : 'Add the part after the @, such as company.com';
   const digits = (v) => v.replace(/\D/g, '').replace(/^61/, '0');
   function fault(id, a) {
     const v = a[id], q = Q[id];
     if (!shown(id, a)) return '';
     if (!has(v)) return q.optional ? '' : q.none;
-    if (q.type === 'email' && !mailOk(v)) return v.includes('@') ? 'Add the ending, such as .com' : 'An email address has an @ in it';
+    if (q.type === 'email' && !mailOk(v)) return mailSays(v);
     if (q.type === 'tel' && !/^0\d{9}$/.test(digits(v))) return 'A phone number has 10 digits, such as 0491 570 156';
     if (id === 'place' && v === 'other') return 'We can only open accounts in Australia and New Zealand for now';
     return id === 'plan' ? clash(a) : '';
@@ -135,6 +136,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (q.type && a[id]) mark(id, fault(id, a), root);
     });
   }
+  /* A double press counts once. And a press on a button lands, even when leaving the field makes a message above it come or go. */
+  let press = { t: -1e4, x: 0, y: 0 };
+  const again = (e) => performance.now() - press.t < 500 && (e.detail > 1 || Math.hypot(e.clientX - press.x, e.clientY - press.y) < 24);
+  document.addEventListener('mousedown', (e) => { if (e.target.closest('.ui-btn') || again(e)) e.preventDefault(); });
+  document.addEventListener('click', (e) => {
+    if (!e.detail) return;
+    if (again(e)) { e.preventDefault(); return e.stopImmediatePropagation(); }
+    if (!e.target.closest('button')) return;
+    press = { t: performance.now(), x: e.clientX, y: e.clientY };
+    const f = document.activeElement; if (f?.matches('input:not([type=radio]):not([type=checkbox]), textarea')) f.blur();
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.repeat && !e.target.matches('textarea')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   const land = (el) => { scrollTo(0, 0); el?.focus({ preventScroll: true, focusVisible: false }); };
   /* The browser's Back button walks through the steps, never out of them with the answers lost. */
   const past = { go(s, swap) { try { history[swap ? 'replaceState' : 'pushState'](s, ''); } catch { } } };

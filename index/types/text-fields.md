@@ -3,13 +3,13 @@
 
 Let someone type text, with help and clear errors.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 99 of 100, which is how likely a normal product needs this. Also called: input, text box, text input, textarea, form field, input group, prefix and suffix, password field, character counter, inline edit, click to edit, input mask, floating label, username check.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+7 options, most useful first. Usefulness 99 of 100, which is how likely a normal product needs this. Also called: input, text box, text input, textarea, form field, input group, prefix and suffix, password field, character counter, inline edit, click to edit, input mask, floating label, username check, username availability, autosize textarea, canned response.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If it is an ordinary question on a form: **Text field** (`hint-then-error`). Everybody knows it, and the label stays visible. Take the floating label only if height is scarce.
+- If it is an ordinary question on a form: **Text field** (`hint-then-error`). Everybody knows it, and the label stays visible. A floating label saves only 6 to 14 px per field.
 - If the answer is longer than a line, or has a limit: **Textarea with counter** (`grows-and-counts`). A long paste stays whole and can be shortened on the spot.
 - If people mostly read the value and change it now and then: **Inline edit** (`edits-in-place`). One press and Enter instead of a trip to an edit page.
 - If it has a fixed shape that everybody writes differently, such as a phone number: **Auto-formatting field** (`tidies-what-you-type`). Accept every form, then show what you understood. Masks fight with paste and autofill.
@@ -25,44 +25,44 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Inline edit | Beside the text | On Enter or leaving | Kept, with Undo | Records, one change | Medium |
 | Auto-formatting field | Above the box | After you leave the box | Rewritten, with Undo | Phone numbers and codes | High: rules per kind |
 | Live availability check | Above the box | After a pause of 0.4 s | Only wrong characters changed | Names that must be free | High: needs a server |
-| Floating label | Inside, then at the top | After you leave the box | Kept exactly | Short forms, little height | Low |
+| Floating label | Inside, then at the top | After you leave the box | Kept exactly | Short labels, few fields | Low |
 | Textarea with templates | Above the box | When you send | Yours once inserted | Messages you repeat | Medium |
 
 ## Options
 
 ### 1. Text field (`hint-then-error`)
 
-A label, a box and a hint. If the answer is wrong, the error replaces the hint. Best for: Nearly every field on every form. Start here and only move on for a reason. Avoid when: Only a server knows whether the answer is good (live availability check), or the text is read often and rarely changed (inline edit).
+A label, a box and a hint. If the answer is wrong, the error replaces the hint. Best for: Nearly every field on every form. Start here and only move on for a reason. Avoid when: Only a server knows whether the answer is good (live availability check), or the text is read often and rarely changed (inline edit). In the test: Nothing to learn. The line under the box is a hint until it has to be a reason, and nothing jumps.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/hint-then-error.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/hint-then-error-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/hint-then-error.html)
 
 ### 2. Textarea with counter (`grows-and-counts`)
 
-The box grows as you type and counts. Text over the limit is marked, not cut off. Best for: Messages, descriptions, notes and bios of one to twenty lines, above all where people paste. Avoid when: The text needs headings or bold (use a text editor), or the answer is always one line.
+The box grows as you type and counts. Text over the limit is marked, not cut off. Best for: Messages, descriptions, notes and bios of one to twenty lines, above all where people paste. Avoid when: The text needs headings or bold (use a text editor), or the answer is always one line. In the test: Pasting too much is no accident here: you see all of it, and exactly where it stops fitting.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/grows-and-counts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/grows-and-counts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/grows-and-counts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/grows-and-counts.html)
 
 ### 3. Inline edit (`edits-in-place`)
 
-Looks like text. Click it and it becomes a box, with Save and Cancel beside it. Best for: Records that are read many times and changed now and then: customers, products, tasks, settings. Avoid when: Somebody fills in many fields in one go, or several values must be saved together. Then a form is faster and safer.
+Looks like text. Click it and it becomes a box, with Save and Cancel beside it. Best for: Records that are read many times and changed now and then: customers, products, tasks, settings. Avoid when: Somebody fills in many fields in one go, or several values must be saved together. Then a form is faster and safer. In the test: Like correcting a word on paper. The row says it is saved, and Undo is there when it was the wrong row.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/edits-in-place.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/edits-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/edits-in-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/edits-in-place.html)
 
 ### 4. Auto-formatting field (`tidies-what-you-type`)
 
-Type or paste it any way you like. When you leave the box, it is written neatly. Best for: Phone numbers, invoice, tax and bank numbers, web addresses: a known shape that people write in ten ways. Avoid when: The exact text matters (passwords, names, free text), or you cannot tell the kind with certainty.
+Type or paste it any way you like. When you leave the box, it is written neatly. Best for: Phone numbers, invoice, tax and bank numbers, web addresses: a known shape that people write in ten ways. Avoid when: The exact text matters (passwords, names, free text), or you cannot tell the kind with certainty. In the test: You stop thinking about spaces and brackets. Seeing your own words beside the result keeps it trustworthy.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/tidies-what-you-type.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/tidies-what-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/tidies-what-you-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/tidies-what-you-type.html)
 
 ### 5. Live availability check (`checks-while-you-type`)
 
-Pause typing and the field says "free" or "taken", and offers free ones. Best for: Answers that must be free or must exist: usernames, web addresses, workspace names, coupon codes. Avoid when: The rule can be told in a hint, or the answer would reveal who has an account, as with email addresses at sign-up.
+Pause typing and the field says "free" or "taken", and offers free ones. Best for: Answers that must be free or must exist: usernames, web addresses, workspace names, coupon codes. Avoid when: The rule can be told in a hint, or the answer would reveal who has an account, as with email addresses at sign-up. In the test: Being told no costs nothing, because the way out stands right under it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/checks-while-you-type.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/checks-while-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/checks-while-you-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/checks-while-you-type.html)
 
 ### 6. Floating label (`floating-label`)
 
-The label sits in the empty box and moves to its top edge when you type. Best for: Short forms with well-known fields where height is scarce, or a design system that already works this way. Avoid when: Labels are long, forms are long, or many people use the form once. The label above the box is easier to read.
+The label sits in the empty box and moves to its top edge when you type. Best for: Short forms with well-known fields, such as sign-in, or a design system that already works this way. Avoid when: Labels are long, forms are long, or many people use the form once. The label above the box is easier to read. In the test: The same as a plain field once you type. Before that, empty and filled boxes look alike at a glance.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/floating-label.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/floating-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/floating-label-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/floating-label.html)
 
 ### 7. Textarea with templates (`filled-from-a-template`)
 
-Pick a ready-made text, then press Tab to jump from blank to blank. Best for: The same kind of message written many times a day: replies, reminders, visit reports, handovers. Avoid when: Every text is different, or all of it is known. Then send it without asking for any typing.
+Pick a ready-made text, then press Tab to jump from blank to blank. Best for: The same kind of message written many times a day: replies, reminders, visit reports, handovers. Avoid when: Every text is different, or all of it is known. Then send it without asking for any typing. In the test: Most of the message is there before you start. The gaps ask, you answer, and none can slip through.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/filled-from-a-template.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/filled-from-a-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/filled-from-a-template-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/filled-from-a-template.html)
 
 ## Pitfalls
@@ -72,11 +72,41 @@ Pick a ready-made text, then press Tab to jump from blank to blank. Best for: Th
 - An error that stays after the mistake is fixed, because it is only checked on leaving
 - maxlength on free text: a pasted text loses its end and nobody notices
 - Emptying the box after an error
+- Rebuilding the elements round a box on every key: the browser then undoes one letter at a time
 - Blocking paste, or a mask that rejects a pasted number
 - Read-only shown as disabled: it can no longer be read well, focused or copied
 - A country code added silently to a phone number
 - A failed server check shown as if the answer were wrong
 - Boxes all of one width, so a postcode looks as if a sentence were expected
+
+## Test results
+
+Agent-driven browser session, the same goals on every option, at 1280 and 390 px. Presses count clicks, taps and named keys, not typed letters; for goal 3 they count from the slip on. Keyboard only was done at 1280. The long text went in with one insert command instead of a real paste. Numbers are for the version after the fixes., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Nearly every field on a form: **Text field**. All goals worked at 1280 with nothing to learn, a mistake included in 4 key presses by keyboard. It lost only on long text.
+- Best for Text of more than a line, or with a limit: **Textarea with counter**. Fewest presses to mend a refusal: 3, against 4 to 7 elsewhere. 695 characters stayed whole with the extra marked.
+- Best for Changing one value on a record: **Inline edit**. 2 presses to change and save, 1 to take it back. The only one that offers the earlier value back on the screen of a phone.
+- Best for Phone numbers, codes and web addresses: **Auto-formatting field**. A number with +61, brackets and hyphens went in as it was and was read back as "Australian mobile". A wrong code was told how many digits it has.
+- Best for Names that must be free: **Live availability check**. From a taken name to a saved one in 2 presses after typing, because free names are offered on the spot.
+- Best for Messages that are sent again and again: **Textarea with templates**. A complete refund message took 5 presses and 6 typed characters, and one with gaps could not be sent.
+- Best for A design system that already uses it: **Floating label**. It behaved like the plain field and saved 6 px a field at 1280 and 14 px at 390. That is no reason to switch to it.
+
+Goals:
+1. Put in what you are asked for and be sure it is right.
+2. What you put in is refused. Find out why and mend it.
+3. That was a slip. Get back what stood there before.
+4. Do it again with your hands on the keys, no mouse.
+5. Hard: put in far more than fits, and lose none of it.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Text field | 5/5 | 2.8 | 5/5 | 5.4 | 3/4 | 2.3 | 3/4 | 4.3 | 0 |
+| Textarea with counter | 5/5 | 2.8 | 5/5 | 6 | 3/4 | 2 | 3/4 | 5.3 | 0 |
+| Inline edit | 5/5 | 3.2 | 5/5 | 6.4 | 4/4 | 2.5 | 4/4 | 6.5 | 0 |
+| Auto-formatting field | 5/5 | 3.6 | 5/5 | 5.4 | 4/4 | 3.5 | 4/4 | 5.5 | 0 |
+| Live availability check | 5/5 | 3 | 5/5 | 6 | 3/4 | 2.3 | 3/4 | 5 | 0 |
+| Floating label | 5/5 | 3.8 | 5/5 | 5.2 | 3/4 | 2.3 | 3/4 | 4.5 | 0 |
+| Textarea with templates | 5/5 | 4.8 | 5/5 | 6 | 3/4 | 3.5 | 3/4 | 5 | 0 |
 
 ## Often used with it
 

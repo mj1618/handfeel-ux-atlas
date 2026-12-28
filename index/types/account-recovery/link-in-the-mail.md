@@ -4,14 +4,14 @@
 Give your email, open the link, choose a new password, and you are signed in.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Nearly every product with passwords. The default, and the one to build first.
 - Avoid when: People are in the middle of a checkout, use an app where links open the wrong place, or share a mailbox.
 - Gains: Everybody has done it before; Nothing to copy or type from the email; The link opens on any device and from any page; One page per question, so little can go wrong on each
 - Costs: You leave the page, and often end up with two tabs; Hangs on the email arriving; Work mail filters sometimes open the link first and use it up; Four screens for one new password
 - Seen in: Account services that follow OWASP's advice, where the emailed URL token is called the simplest and fastest way, Ready-made forgot-password pages in Mantine UI and Untitled UI
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/link-in-the-mail.html (add `?state=sent`, `?state=no-email`, `?state=used`, `?state=expired`, `?state=new-password`, `?state=back-in`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/link-in-the-mail.html (add `?state=sent`, `?state=no-email`, `?state=used`, `?state=expired`, `?state=new-password`, `?state=back-in`, `?state=sign-in`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/link-in-the-mail.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/link-in-the-mail-phone.jpg)
 
 ## Anatomy
@@ -43,12 +43,13 @@ Rebuild it with the product's own components. Not tested yet.
 - One password field, with a show button and paste allowed. At least 10 characters, no rules about kinds of characters, and common passwords are refused.
 - Typing the current password is not an error to scold: say that it still works, and offer to keep it and sign in.
 - Saving ends all other sessions, uses up the link, and signs this browser in. If the account has a second step, ask for it first.
+- Signing out empties the email field, so the next person at the computer sees no address. Going back to sign in from the reset keeps it.
 - The link carries the page they came from, so the return works on another device too.
 
 ## States
 
 - ask: the email is filled in when it is known
-- wrong address format: "That is not a whole address. It looks like name@example.com"
+- wrong address format: "That is not a whole address. It looks like name@example.com". It goes away as soon as the address is whole
 - sent: address, end time, Send again counting down
 - no email: Send again is on, three things to try
 - used, too old, replaced: one page with three texts and one button
@@ -64,7 +65,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column. The picture becomes a strip on top, and goes away once the email is on its way. Buttons fill the width and are 48 px high. In the real thing the email opens in the mail app and its link comes back to the browser.
+One column. The picture becomes a strip on top, and goes away once the email is on its way, at any width. Buttons fill the width and are 48 px high. In the real thing the email opens in the mail app and its link comes back to the browser.
 
 ## Accessibility
 
@@ -91,3 +92,11 @@ One column. The picture becomes a strip on top, and goes away once the email is 
 
 - [Password reset by code](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/code-on-the-same-page.md): Type a six-digit code and a new password without leaving the page.
 - [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
+
+## Tested by agents, not by people
+
+- Feel: Calm and known. One question per page, and the order is still there at the end.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6 of 7
+- Easy: No screen asks for more than one thing; Old, used and lost links each have a page that says what to do next; After saving you are signed in and back on the order
+- Hard: The email interrupts: it was the most presses for the plain case, three; After an hour it takes a second email
+- Verdict: ship

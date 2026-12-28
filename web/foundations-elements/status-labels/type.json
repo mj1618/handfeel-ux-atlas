@@ -53,7 +53,7 @@
     {
       "if": "Something is not wrong yet, but must be looked at again",
       "use": "watching-with-a-plan",
-      "because": "The badge has an end: after a number of orders or on a date, it asks for a decision."
+      "because": "The list shows the day to look again, and then the badge asks for a decision."
     }
   ],
   "compare": {
@@ -68,7 +68,7 @@
       "quiet-dot-and-word": [
         "The state",
         "One word",
-        "None, it only shows",
+        "None, or a button beside it",
         "Best",
         "Too many colours at once"
       ],
@@ -89,7 +89,7 @@
       "worst-one-speaks": [
         "The worst state, and how many",
         "A few words per group",
-        "2",
+        "1 per item, once open",
         "Best, it folds them",
         "Old problem keeps it red"
       ],
@@ -101,11 +101,11 @@
         "Wider than one badge"
       ],
       "watching-with-a-plan": [
-        "What to check, and until when",
-        "A badge and a panel",
-        "1 per order, 1 to decide",
-        "For a few rows only",
-        "Nobody answers the question"
+        "What is watched, and until when",
+        "A few words",
+        "2",
+        "Good, stop watching clears them",
+        "Forgotten if nobody opens the list"
       ]
     }
   },
@@ -353,7 +353,8 @@
         ],
         "costs": [
           "Takes two lines, so fewer rows fit",
-          "Somebody has to give the reason: ask for it when the status is set"
+          "Somebody has to give the reason: ask for it when the status is set",
+          "The day to come back is in the panel, not in the list"
         ]
       },
       "seenIn": [
@@ -361,9 +362,9 @@
       ],
       "spec": {
         "anatomy": [
-          "Badge with icon first: On hold in amber, Late in red",
+          "Badge with icon first: On hold in amber, Late 10 days in red",
           "Under it the reason in normal text: what it waits for, a comma, since when",
-          "If a promise was broken: that date in red after the reason, Promised by 18 December",
+          "If a promised date has gone by, the badge is red and counts the days. The date itself is in the panel",
           "A small arrow at the right. Badge, reason and arrow are one button",
           "Panel on press: the reason as the title, one more sentence, up to three facts (Since, Expected, Looking after it), then one or two buttons for the next step"
         ],
@@ -374,7 +375,8 @@
           "If the next step needs a fact, the panel asks for that one fact: Purchase order number"
         ],
         "behaviour": [
-          "Since is a time for today, a weekday for the last six days, then a date",
+          "Since is a weekday for the last six days, then a date. A change made just now has its time instead: Released at 2:40 pm",
+          "A broken promise wins over On hold: an order that waits for the supplier and is ten days over reads Late 10 days",
           "Every change of reason starts Since again",
           "A reason over about 84 characters is cut at a word. The date after it never is. The full text is the title of the panel",
           "A missing reason is shown as No reason given, in red. Its panel asks why and offers the three usual answers",
@@ -386,7 +388,7 @@
           "Normal: badge and reason",
           "Open: panel with facts and next step",
           "No reason: No reason given, since 14 December, and the panel asks",
-          "Promise broken: Promised by 18 December in red",
+          "Promise broken: Late 10 days in red, the reason stays under it",
           "Long reason: cut with three dots, the date stays",
           "Error in the panel: the message sits under the field and focus goes back to it"
         ],
@@ -586,7 +588,7 @@
           "One row per group: arrow, name, number of items",
           "One badge for the group: 1 of 5 late. Filled if somebody must act, a quiet dot otherwise",
           "Next to it in small text the other problems: and 1 on hold",
-          "Opened: each problem on its own line, worst first, with a note and a button",
+          "Opened: each problem on its own line, worst first, with a note and a button for the next step: Mark shipped, or Start packing for what is on hold or out of stock",
           "Last line: all the parts that are fine, as a number: 3 more items, Shipped. If they are still being packed, one button settles them together: Mark 3 shipped"
         ],
         "flow": [
@@ -600,10 +602,12 @@
           "Order from worst: out of stock, late, not known, on hold, packing, shipped",
           "The first state in that order with at least one item is shown. The number is how many are in it",
           "If all are in the same state it reads All 5 shipped",
+          "What is on hold or out of stock cannot be marked as shipped. It has to be packed first",
           "Not known ranks above every normal state, so silence is never shown as fine",
           "An item that was settled keeps its line until the group is closed, so the list does not jump",
           "Groups keep their order when their status changes",
-          "Parts that are fine are never listed one by one"
+          "Parts that are fine are never listed one by one",
+          "A second press within 400 ms is ignored, so a double click does not pack and ship"
         ],
         "states": [
           "A problem: filled badge with count, other problems in small text",
@@ -776,20 +780,21 @@
     },
     {
       "id": "watching-with-a-plan",
-      "name": "Watch status with condition",
+      "name": "Watch status with review date",
       "usefulness": 44,
-      "idea": "Shows that something is being watched, and when somebody must decide.",
-      "bestFor": "Cases to keep an eye on: a customer with complaints, a shaky deal, a returning fault",
-      "avoidWhen": "Fine and not fine are enough, or nobody will record what happens in between",
+      "idea": "Says what is watched and until when. Then it changes to Decide now.",
+      "bestFor": "Things to keep an eye on: a customer with complaints, a shaky deal, a returning fault",
+      "avoidWhen": "Something is already wrong, or nobody has to look at it again",
       "tradeoffs": {
         "gains": [
-          "Watched things cannot be forgotten: it always ends in a decision",
-          "The decision comes with its evidence"
+          "The day to look again is in the list, without a press",
+          "Watched things cannot be forgotten: each one ends in a decision",
+          "The decision comes with what was seen"
         ],
         "costs": [
-          "Four answers to set it, where a plain badge takes one",
-          "Somebody has to answer a question after each order",
-          "Takes a panel, not a table cell: in a list only the badge fits"
+          "Three answers to set it, where a plain badge takes one",
+          "The software has to count the orders and the problems",
+          "Says nothing about work that is stuck today"
         ]
       },
       "seenIn": [
@@ -797,51 +802,51 @@
       ],
       "spec": {
         "anatomy": [
-          "Badge with an eye icon: Watching, 3 of 5 orders",
-          "The condition as one sentence: After 5 orders, or on Thursday 28 January if that comes first, decide whether to call the customer",
-          "One square per order: dashed is still to come, a tick had no problem, a filled one had it. Below in words: Complaints on 1 of 3 orders so far",
-          "The question for the next order: Any complaints on order 1058? Yes, No",
-          "When it is time: the badge turns amber, Decide now, with three answers"
+          "One row per customer: name, and under it in small text what is watched for, such as Complaints",
+          "The badge at the right is a button: eye, Watching, 3 of 5 orders, arrow. With a date only: Watching until 11 January",
+          "When it is time: amber, a flag, Decide now",
+          "A customer who is not watched has a quiet dot with the state, Active, and a small button Watch",
+          "Panel on press: Watching for complaints, the plan in one sentence, So far, Watched since, then Change plan and Stop watching"
         ],
         "flow": [
-          "Press Watch this customer. Say what to watch for, after how many orders to look again, the latest date, and what there is to decide. The condition is read back as a sentence",
-          "After each order one question is answered with one press, and a square is filled",
-          "After the last order, or on the latest date, the badge changes to Decide now",
-          "Choose: do what was planned, It is fine, or Watch 5 more orders. The result says what the evidence was"
+          "Press Watch. Say what to watch for, when to look again, and what there is to decide then",
+          "The badge appears in the row and counts the orders by itself",
+          "After the last order, or on the latest date, it changes to Decide now",
+          "Press it. Do what was planned, or press It is fine or Watch longer",
+          "The badge goes away. The row keeps the new state and what was seen: Pays up front, Card disputes on 1 of 2 orders"
         ],
         "behaviour": [
           "It cannot be set without saying what to watch for",
-          "There is always a latest date, so a customer who never orders again still comes back",
-          "Default: 5 orders, one month, call the customer. From 1 to 20 orders",
+          "Look again is one list: after 3, 5 or 10 orders, or in two weeks, a month or three months. After 5 orders is chosen at first",
+          "A number of orders always has a latest date too, a month away, so a customer who never orders again still comes back",
           "If the problem was seen at least once, the planned step is the main button. If never, It is fine is",
-          "A Yes never decides by itself. The decision comes after the last order or on the date, with all the answers beside it",
-          "Watch more keeps the earlier answers and adds to them",
-          "If the date came first, the text says so: Sunday 27 December has passed with 1 of 5 orders, so there is less to go on",
-          "The condition can be changed at any time without losing the answers",
-          "A second press within 400 ms is ignored, so a double click does not answer for the next order",
-          "If the system already knows the answer, such as paid late, fill the square without asking"
+          "Reaching the end never decides anything by itself",
+          "Changing the plan keeps the count. Another subject, or Watch longer after the end, starts it again",
+          "A panel closed half way through a change shows the plan the next time, not the form",
+          "Only the last change can be undone from the message"
         ],
         "states": [
-          "Setting: form with the condition as a sentence. Without a subject it says what is missing",
-          "Watching: count, evidence and the question",
+          "Watching: with a count, or with a date",
+          "Open: the plan in one sentence and what was seen so far",
+          "Setting: three fields. Without a subject the message sits under the field",
           "Decide now: amber badge and three answers",
-          "Date passed: the same, and it says how thin the evidence is",
-          "Over: the new status and Complaints on 2 of 5 orders"
+          "Over: the new state and what was seen"
         ],
         "keyboard": [
-          "Tab: through the condition, then the question",
+          "Tab: one stop per row",
+          "Enter or Space: opens the panel, focus goes to its first control",
           "Enter in the form: saves",
-          "After an answer focus stays on the same answer for the next order, and moves to the decision when it is time"
+          "Escape: closes, focus goes back to the badge"
         ],
-        "phone": "One column. The badge goes under the name, the number and the date under each other, and buttons share the width.",
+        "phone": "The badge goes under the name, full width and 44 px high. The panel is almost as wide as the screen.",
         "a11y": [
-          "Each square has words: Order 1027, 9 December: yes",
-          "The sentence with the condition is announced when it changes",
-          "When the decision appears focus goes to its heading"
+          "The button is named in full: Thornbury School, complaints: Watching, 3 of 5 orders",
+          "aria-expanded on the button, the panel is named after the customer",
+          "After a change focus returns to the row and the result is announced"
         ],
         "copy": [
           "Name the thing: Watching for complaints, not Under observation",
-          "The decision is a question that names the step: Complaints: call the customer?",
+          "The decision is a question that names the step: Ask for payment up front?",
           "It is fine, not Dismiss"
         ]
       },
@@ -849,22 +854,22 @@
         {
           "formFactor": "phone",
           "ref": "",
-          "how": "The question comes as a notification with Yes and No as buttons"
+          "how": "On the day, a notification with the decision as buttons"
         },
         {
           "formFactor": "watch",
           "ref": "",
-          "how": "One question with Yes and No when the order is closed"
+          "how": "Only what must be decided today, one line each"
         },
         {
           "formFactor": "email",
           "ref": "",
-          "how": "On the day of the decision: one message with the evidence and three links"
+          "how": "On the day of the decision: one message with what was seen and three links"
         },
         {
           "formFactor": "voice",
           "ref": "",
-          "how": "Any complaints on order 1058? Yes or no is enough"
+          "how": "Say the exception: Hana Takahashi is due for a decision, card disputes on 1 of 2 orders"
         }
       ],
       "alternatives": [
@@ -874,11 +879,11 @@
       ],
       "states": [
         "default",
+        "open",
         "setting",
-        "decide",
-        "date-passed"
+        "decide"
       ],
-      "height": 600,
+      "height": 560,
       "width": "small",
       "apps": [
         "support",

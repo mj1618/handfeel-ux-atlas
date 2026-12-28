@@ -90,9 +90,9 @@ Never collapsed: there is nowhere to rest a pointer. Below 768 px it is a drawer
 
 ## Tested by agents, not by people
 
-- Feel: Wide it is the grouped list. As icons it wins 191 px, but most pages take two presses and you rest on icons to read their names.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 5.7 of 7
-- Easy: Names and fly-out lists open without a press; The choice was still there after a reload; The whole menu fits a window 560 px high
-- Hard: As icons only the group is marked, not the page: on Refunds you see the bank icon; The tag, bank and paper-plane icons are guesses until you hover
+- Feel: Wide it is the grouped list. As icons the table gets 191 px more, but you rest on icons to read their names first.
+- Reached 10 of 10 goals, 3.1 presses on average, ease 5.4 of 7
+- Easy: Names and the pages of a group show without a press; The icon form was still there after a reload; As icons the groups are single stops, so Refunds took 13 keys and not 17
+- Hard: The tag, bank and paper-plane icons are guesses until you rest on them; As icons only the group is marked, not the page
 - Still open: Results at 1280 px are for the icon form. The wide form behaves as the grouped sidebar.
 - Verdict: ship

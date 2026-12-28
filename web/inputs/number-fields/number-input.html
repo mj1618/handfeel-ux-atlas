@@ -47,11 +47,18 @@
     return { on, flush };
   })();
 
-  /** The first press in a field selects the number, so typing replaces it. The next press puts the cursor where it lands. */
+  /** The first press on a finished number selects it all, so typing replaces it. The next press puts the cursor where it lands.
+      Finished means: before going in, and again after Enter or Escape. */
   const pickAll = (el) => {
-    let fresh = false;
-    el.addEventListener('pointerdown', () => { fresh = document.activeElement !== el; });
-    el.addEventListener('click', () => { if (fresh && el.selectionStart === el.selectionEnd) el.select(); fresh = false; });
+    let fresh = true;
+    el.addEventListener('blur', () => { fresh = true; });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') fresh = true; });
+    el.addEventListener('input', () => { fresh = false; });
+    // Browsers drop a selection only after the click when the press lands on it, so select once that is over. A part picked by dragging stays.
+    el.addEventListener('click', () => {
+      const all = el.selectionStart === el.selectionEnd || (!el.selectionStart && el.selectionEnd === el.value.length);
+      if (fresh && all) { el.select(); setTimeout(() => el.select()); } fresh = false;
+    });
   };
 
   /** The one line under a field: help, a doubt or what is wrong, with the ways out as buttons. */
@@ -69,11 +76,13 @@
     if (kind === 'bad') $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
     if (kind !== 'help') hf.announce(text);
   }
+  /** "$40.00", "1,240", "12 pcs" and "2,75" are all numbers. A comma groups thousands only where three digits follow. */
+  const digits = (text) => text.replace(/[\s$]/g, '').replace(/[−–]/g, '-').replace(/[a-z]+\.?$/i, '').replace(/,(?=\d{3}(\D|$))/g, '').replace(/^(-?\d+),(\d{1,2})$/, '$1.$2');
   const fields = [
     { id: 'empty', cap: 'Empty', label: 'Quantity', help: 'Whole number, 1 to 500', min: 1, max: 500 },
     { id: 'filled', cap: 'Filled', label: 'Quantity', value: '24', help: 'Whole number, 1 to 500', min: 1, max: 500 },
     { id: 'focus', cap: 'Focus', label: 'Quantity', value: '24', help: 'Whole number, 1 to 500', min: 1, max: 500, look: true },
-    { id: 'wrong', cap: 'Error', label: 'Payment terms', value: '120', after: 'days', help: '1 to 90 days', min: 1, max: 90 },
+    { id: 'wrong', cap: 'Error', label: 'Payment terms', value: '120', eg: 30, after: 'days', help: '1 to 90 days', min: 1, max: 90 },
     { id: 'off', cap: 'Disabled', label: 'Seats in your plan', value: '10', help: 'Only the account owner can change this', off: true },
     { id: 'unit', cap: 'With a unit', label: 'Parcel weight', value: '2.5', after: 'kg', help: 'Up to 30 kg', min: 0.1, max: 30, places: 2 },
     { id: 'prefix', cap: 'With a prefix', label: 'Hourly rate', value: '95', before: '$', help: 'Before GST', min: 0, max: 1000, places: 2 },
@@ -89,10 +98,10 @@
   const unit = (f, n) => `${f.before ?? ''}${show(f, n)}${f.after ? ` ${f.after}` : ''}`;
   /** Checked when the field is left. What was typed stays; the line says what is wrong and offers the nearest number. */
   function check(f) {
-    const el = $(f.id), raw = el.value.trim(), text = raw.replace(/[\s$,]/g, '').replace('−', '-').replace(/[a-z]+$/i, ''), n = Number(text);
+    const el = $(f.id), raw = el.value.trim(), text = digits(raw), n = Number(text);
     const use = (v) => [`Use ${unit(f, v)}`, () => { el.value = show(f, v); check(f); }];
     if (!raw) return put(f.id, 'help', f.help);
-    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(text)) return put(f.id, 'bad', 'Enter a number, such as 24.');
+    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(text)) return put(f.id, 'bad', `Enter a number, such as ${f.eg ?? f.value ?? 24}.`);
     if (n < f.min) return put(f.id, 'bad', n < 0 && !f.min ? 'Enter zero or more.' : `Enter ${unit(f, f.min)} or more.`, [use(f.min)]);
     if (n > f.max) return put(f.id, 'bad', `Enter ${unit(f, f.max)} or less.`, [use(f.max)]);
     if (round(n, f.places ?? 0) !== round(n, 9)) return put(f.id, 'bad', f.places ? 'Two decimal places at most.' : 'Enter a whole number.', [use(round(n, f.places ?? 0))]);
@@ -105,9 +114,9 @@
       let start = null; el.addEventListener('focus', () => { if (!el.hasAttribute('aria-invalid')) start = el.value; });
       leaving.on(el, () => check(f)); pickAll(el);
       // An error goes as soon as the number is allowed, not only on leaving
-      el.addEventListener('input', () => { const n = Number(el.value.replace(/[\s$,]/g, '') || NaN); if (el.hasAttribute('aria-invalid') && n >= f.min && n <= f.max && round(n, f.places ?? 0) === round(n, 9)) put(f.id, 'help', f.help); });
+      el.addEventListener('input', () => { const n = Number(digits(el.value) || NaN); if (el.hasAttribute('aria-invalid') && n >= f.min && n <= f.max && round(n, f.places ?? 0) === round(n, 9)) put(f.id, 'help', f.help); });
       el.addEventListener('keydown', (e) => {
-        const by = { ArrowUp: 1, ArrowDown: -1 }[e.key], n = Number(el.value.replace(/[\s$,]/g, ''));
+        const by = { ArrowUp: 1, ArrowDown: -1 }[e.key], n = Number(digits(el.value));
         if (by && Number.isFinite(n)) { e.preventDefault(); el.value = show(f, Math.min(f.max, Math.max(f.min, round(n + by, 2)))); put(f.id, 'help', f.help); }
         else if (e.key === 'Enter') { check(f); el.select(); } else if (e.key === 'Escape' && start !== null && el.value !== start) { e.preventDefault(); el.value = start; check(f); }
       });

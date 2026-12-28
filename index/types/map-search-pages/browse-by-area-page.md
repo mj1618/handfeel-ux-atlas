@@ -10,7 +10,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Avoid when: Locals who know where they want to be, or fewer than about five areas
 - Gains: Answers "where should I look", which a map of pins does not; Every area is a page with its own address, to share and to be found by; Quiet and simple on a phone: links and one still map
 - Costs: One step more before the first home; Somebody has to write the areas and keep them true; Borders are arguable, and a home across the street belongs to another page
-- Seen in: Trulia Neighborhoods, Marshall White suburb profiles, Domain suburb profiles
+- Seen in: Trulia Neighborhoods, Marshall White suburb profiles
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/browse-by-area-page.html (add `?state=area-open`, `?state=empty-area`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/browse-by-area-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/browse-by-area-page-phone.jpg)
 

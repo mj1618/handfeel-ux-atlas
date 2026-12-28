@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic rich text field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by the text editor options: how the article itself looks, in every editor */
+  .doc { font-size: var(--fs-16); line-height: 26px; overflow-wrap: anywhere; outline: 0; }
+  .doc > :first-child { margin-top: 0; } .doc > :last-child { margin-bottom: 0; }
+  .doc p, .doc ul, .doc ol, .doc blockquote, .doc pre, .doc figure, .doc .tw { margin: 0 0 16px; }
+  .doc h2 { margin: 32px 0 8px; font-size: 20px; line-height: 28px; font-weight: var(--fw-strong); }
+  .doc h3 { margin: 24px 0 4px; font-size: var(--fs-16); line-height: 26px; font-weight: var(--fw-strong); }
+  .doc ul, .doc ol { padding-left: 24px; } .doc ul { list-style: disc; } .doc ol { list-style: decimal; } .doc li { padding-left: 4px; margin: 0 0 4px; } .doc li > ul, .doc li > ol { margin: 4px 0 0; }
+  .doc b, .doc strong { font-weight: var(--fw-strong); } .doc a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .doc blockquote { padding-left: 16px; border-left: 2px solid var(--line-press); color: var(--text-muted); }
+  .doc hr { margin: 24px 0; border: 0; border-top: 1px solid var(--line-press); }
+  .doc pre, .doc code { font-family: var(--font-mono); font-size: 14px; } .doc pre { padding: 12px 16px; background: var(--surface-2); border-radius: var(--r-md); white-space: pre-wrap; }
+  .doc .tw { overflow-x: auto; } .doc table { width: 100%; min-width: 320px; border-collapse: collapse; font-size: 15px; line-height: 24px; }
+  .doc th, .doc td { padding: 8px 12px; border: 1px solid var(--line-press); text-align: start; vertical-align: top; min-width: 88px; } .doc th { font-weight: var(--fw-strong); background: var(--bg); }
+  .doc figure { padding: 0; } .doc .pic { display: grid; place-items: center; min-height: 168px; background: var(--surface-2); border-radius: var(--r-lg); overflow: hidden; } .doc .pic img { max-width: 100%; display: block; }
+  .doc figcaption { margin-top: 6px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .doc [data-hint]:empty::before, .doc .is-blank::before { content: attr(data-hint); color: var(--text-muted); float: left; height: 0; pointer-events: none; }
+  ::highlight(held) { background-color: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
+  .title { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.01em; outline: 0; overflow-wrap: anywhere; }
+  .title:empty::before { content: attr(data-hint); color: var(--text-muted); }
+/* This option */
+  body { background: var(--surface); }
+  .stage { max-width: 1040px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 32px 40px; align-items: start; } .stage.is-one { max-width: 688px; }
+  .cap { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .rich { border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); } .rich:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .rich.is-bad { border-color: var(--bad); } .rich.is-bad:focus-within { box-shadow: 0 0 0 1px var(--bad); } .rich.is-read { background: var(--bg); border-color: var(--line); box-shadow: none; }
+  .rich__bar { display: flex; gap: 2px; padding: 4px; border-bottom: 1px solid var(--line); } .rich__bar .ui-btn { min-height: 32px; } .rich__bar .gap { width: 1px; margin: 6px 4px; background: var(--line); }
+  .rich .doc { min-height: 132px; max-height: 340px; overflow-y: auto; padding: 12px; font-size: var(--fs-14); line-height: 22px; } .rich .doc p, .rich .doc ul, .rich .doc ol { margin-bottom: 10px; }
+  .foot { display: flex; justify-content: space-between; gap: 16px; min-height: 20px; } .foot > * { margin: 0; } .count { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; } .count.is-over { color: var(--bad); }
+  ::highlight(over) { background-color: color-mix(in oklab, var(--bad) 18%, var(--surface)); }
+  @media (max-width: 640px) { .stage { padding: 20px 16px; } .rich__bar .ui-btn { min-height: 44px; min-width: 44px; } .rich .doc { font-size: 16px; line-height: 24px; } .grid { gap: 28px; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage"></main>
+<script>
+/* ---- Shared by the text editor options: the same article everywhere ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui, phone = () => matchMedia('(max-width: 860px)').matches;
+let PUBLISH; const label = () => { const p = $('#publish'), was = PUBLISH; PUBLISH = phone() ? 'Publish' : 'Publish changes'; if (p && !p.disabled && was !== PUBLISH) p.textContent = PUBLISH; }; label(); addEventListener('resize', label);
+const picture = (art, alt) => `<figure contenteditable="false"><div class="pic" role="img" aria-label="${esc(alt)}">${ui.art(art)}</div><figcaption>${esc(alt)}</figcaption></figure>`;
+const SHOP = `${'https:'}//northline.example`;
+const ARTICLE = `<p>You can return most items within <b>30 days</b> of delivery. This page explains how to send something back and when the money is in your account again.</p>
+<h2>Before you start</h2><p>Items must be unused and in their original packaging. Have these ready:</p>
+<ul><li>your order number, from the confirmation email</li><li>the item, with its labels still on</li><li>a photo, if something arrived damaged</li></ul>
+<h2>How to return an item</h2>
+<ol><li>Sign in and open <a href="${SHOP}/orders">Your orders</a>.</li><li>Choose the item and say why it is going back.</li><li>Print the label, or show the code at the counter.</li><li>Drop the parcel off within 7 days.</li></ol>
+${picture('box', 'The return label goes over the old one, on top of the box')}
+<h2>When you get your money</h2><p>We check the parcel within two working days of its arrival. After that it depends on how you paid.</p>
+<div class="tw"><table><tbody><tr><th>Paid with</th><th>Money is back in</th></tr><tr><td>Card</td><td>3 to 5 working days</td></tr><tr><td>Bank transfer</td><td>1 to 2 working days</td></tr><tr><td>Gift card</td><td>The same day</td></tr></tbody></table></div>
+<h2>What we cannot take back</h2><p>Gift cards, opened cosmetics and anything made to order. If one of these arrived damaged, <a href="mailto:help@northline.example">write to us</a> and we will put it right.</p>`.replace(/>\n</g, '><');
+const words = (el) => (el.innerHTML.replace(/<\/?(b|i|u|s|a|code)\b[^>]*>/g, '').replace(/<[^>]+>|&\w+;/g, ' ').match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? []).length;
+/* "Saving", then "Saved": quiet, and only after a pause */
+let saveTimer; const savedAt = () => $$('.saved');
+function saving() { savedAt().forEach((s) => { s.textContent = 'Saving'; }); clearTimeout(saveTimer); saveTimer = setTimeout(() => savedAt().forEach((s) => { s.textContent = 'Saved'; }), 900); const p = $('#publish'); if (p?.disabled) { p.disabled = false; p.textContent = PUBLISH; } }
+$('#publish')?.addEventListener('click', (e) => { if (e.defaultPrevented) return; const b = e.currentTarget; b.disabled = true; b.textContent = 'Published'; ui.toast('The article is live', { kind: 'good', action: 'Undo', onAction() { b.disabled = false; b.textContent = PUBLISH; } }); });
+/* a bar of buttons is one stop for Tab; the arrow keys move inside it */
+function rove(bar) {
+  const all = () => $$('button', bar).filter((b) => b.offsetParent && !b.disabled); const set = (b) => $$('button', bar).forEach((x) => { x.tabIndex = x === b ? 0 : -1; });
+  set($('button', bar)); bar.addEventListener('focusin', (e) => e.target.closest('button') && set(e.target.closest('button')));
+  bar.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) e.preventDefault(); }); // the words stay selected
+  bar.addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
+  bar.addEventListener('keydown', (e) => { const list = all(), i = list.indexOf(document.activeElement); const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: -1 }[e.key]; if (n === undefined || i < 0) return; e.preventDefault(); list.at(n % list.length).focus(); });
+}
+/* bars at the bottom of a phone sit on top of the on-screen keyboard */
+const lift = () => document.documentElement.style.setProperty('--kb', `${Math.max(0, innerHeight - (visualViewport?.height ?? innerHeight) - (visualViewport?.offsetTop ?? 0))}px`);
+visualViewport?.addEventListener('resize', lift); visualViewport?.addEventListener('scroll', lift);
+/* ---- Pasting: structure stays (headings, lists, links, tables, bold), looks go (fonts, sizes, colours) ---- */
+const TAGS = { B: 'b', STRONG: 'b', I: 'i', EM: 'i', U: 'u', S: 's', DEL: 's', STRIKE: 's', CODE: 'code', A: 'a', BR: 'br', P: 'p', DIV: 'p', H1: 'h2', H2: 'h2', H3: 'h3', H4: 'h3', H5: 'h3', UL: 'ul', OL: 'ol', LI: 'li', BLOCKQUOTE: 'blockquote', PRE: 'pre', TR: 'tr', TD: 'td', TH: 'th' };
+const BLOCKS = 'p,h2,h3,ul,ol,blockquote,pre,hr,figure,.tw';
+function address(text) { const t = text.trim(); if (/^(https?:\/\/|mailto:)\S+$/i.test(t)) return t; if (/^[^\s@/]+@[^\s@/]+\.[a-z]{2,}$/i.test(t)) return `mailto:${t}`; if (/^[\w-]+(\.[\w-]+)+([/?#]\S*)?$/.test(t)) return `https://${t}`; return ''; }
+function clean(html) {
+  const body = new DOMParser().parseFromString(html, 'text/html').body;
+  const walk = (from, to) => { for (const n of from.childNodes) {
+    if (n.nodeType === 3) { to.append(n.data.replace(/[\s\u00a0]+/g, ' ')); continue; } if (n.nodeType !== 1 || /^(STYLE|SCRIPT|META|LINK|TITLE|O:P)$/.test(n.nodeName)) continue;
+    if (n.nodeName === 'TABLE') { const w = document.createElement('div'); w.className = 'tw'; w.innerHTML = '<table><tbody></tbody></table>'; [...n.rows].forEach((row, i) => { const tr = document.createElement('tr'); [...row.cells].forEach((c) => { const td = document.createElement(i ? 'td' : 'th'); td.textContent = c.textContent.replace(/\s+/g, ' ').trim(); tr.append(td); }); $('tbody', w).append(tr); }); to.append(w); continue; }
+    if (/MsoList/.test(n.className)) { // a word processor writes lists as paragraphs with a sign in front
+      const raw = n.textContent.replace(/[\s\u00a0]+/g, ' ').trim(), kind = /^\d+[.)]/.test(raw) ? 'ol' : 'ul'; let list = to.lastElementChild; if (list?.localName !== kind) { list = document.createElement(kind); to.append(list); }
+      const li = document.createElement('li'); li.textContent = raw.replace(/^(\d+[.)]|[·•o§-])\s*/, ''); list.append(li); continue; }
+    const style = n.getAttribute('style') ?? ''; let tag = TAGS[n.nodeName] ?? (/font-weight:\s*(bold|[6-9]00)/.test(style) ? 'b' : /font-style:\s*italic/.test(style) ? 'i' : null);
+    if (tag === 'p' && $(':scope > p, :scope > div, :scope > ul, :scope > ol, :scope > table, :scope > h1, :scope > h2, :scope > h3', n)) tag = null; if (tag === 'b' && /font-weight:\s*normal/.test(style)) tag = null;
+    if (tag === 'a') { const href = address(n.getAttribute('href') ?? ''); if (!href) tag = null; else { const a = document.createElement('a'); a.href = href; walk(n, a); to.append(a); continue; } }
+    if (!tag) { walk(n, to); continue; } const el = document.createElement(tag); walk(n, el); if (tag === 'br' || el.textContent.trim()) to.append(el);
+  } };
+  const out = document.createElement('div'); walk(body, out);
+  if (![...out.children].some((c) => c.matches(BLOCKS))) return out; // only words: goes into the line
+  let line = null; for (const n of [...out.childNodes]) { if (n.nodeType === 1 && n.matches(BLOCKS)) { line = null; continue; } if (!n.textContent.trim()) { n.remove(); continue; } if (!line) { line = document.createElement('p'); n.before(line); } line.append(n); }
+  return out;
+}
+function plain(text) { const url = address(text); if (url) return `<a href="${esc(url)}">${esc(text.trim())}</a>`; const lines = text.replace(/\r/g, '').split(/\n+/).filter((l) => l.trim()); return lines.length < 2 ? esc(text.replace(/\n/g, '')) : lines.map((l) => (/^\s*([-*•])\s+/.test(l) ? `<ul><li>${esc(l.replace(/^\s*[-*•]\s+/, ''))}</li></ul>` : `<p>${esc(l)}</p>`)).join('').replace(/<\/ul><ul>/g, ''); }
+/* what a word processor really puts on the clipboard */
+const FROM_WORD = `<style>p.MsoNormal{font-family:Calibri}</style><h1 style="mso-style-link:Heading;font-family:'Calibri Light'">Exchanges</h1><p class="MsoNormal" style="font-size:11pt"><span style="font-family:Calibri">Want another size? <b style="font-size:14pt">Exchanges are free</b> within 30 days.</span></p><p class="MsoListParagraph"><span>·<span style="font:7pt Times">&nbsp;&nbsp;&nbsp; </span></span>Choose the new size first</p><p class="MsoListParagraph"><span>·<span style="font:7pt Times">&nbsp;&nbsp;&nbsp; </span></span>We keep it aside for 7 days</p>`;
+/* ---- The editing engine: headings are h2 and h3, lists are lists, and every step can be undone ---- */
+function Editor(root, o = {}) {
+  let past = [], future = [], group = '', at = 0, last = null; document.execCommand('defaultParagraphSeparator', false, 'p'); document.execCommand('styleWithCSS', false, false);
+  const range = () => { const s = getSelection(); return s.rangeCount && root.contains(s.anchorNode) && root.contains(s.focusNode) ? s.getRangeAt(0) : null; };
+  const select = (a, i = 0, b = a, j = i) => { const r = new Range(); r.setStart(a, i); r.setEnd(b, j); const s = getSelection(); s.removeAllRanges(); s.addRange(r); last = r.cloneRange(); };
+  const path = (n, i) => { const p = [i]; while (n && n !== root) { p.unshift([...n.parentNode.childNodes].indexOf(n)); n = n.parentNode; } return p; };
+  const size = (n) => (n.nodeType === 3 ? n.length : n.childNodes.length), find = (p) => { let n = root; for (const i of p.slice(0, -1)) n = n.childNodes[i] ?? n; return [n, Math.min(p.at(-1), size(n))]; };
+  const live = () => range() ?? (last && root.contains(last.startContainer) ? last : null);
+  const wake = () => { const away = document.activeElement !== root, keep = last && root.contains(last.startContainer) ? last.cloneRange() : null; if (away) root.focus({ preventScroll: true }); if (away || !range()) { if (keep) select(keep.startContainer, keep.startOffset, keep.endContainer, keep.endOffset); else end(); } };
+  const shot = () => { const r = live(); return { html: root.innerHTML, sel: r && [path(r.startContainer, r.startOffset), path(r.endContainer, r.endOffset)] }; };
+  const back = (s) => { root.innerHTML = s.html; if (s.sel) { const [a, i] = find(s.sel[0]), [b, j] = find(s.sel[1]); root.focus({ preventScroll: true }); select(a, i, b, j); } group = ''; done(); };
+  const mark = () => { past.push(shot()); if (past.length > 200) past.shift(); future = []; };
+  const undo = () => { if (past.length) { future.push(shot()); back(past.pop()); } }, redo = () => { if (future.length) { past.push(shot()); back(future.pop()); } };
+  const done = () => { tidy(); o.change?.(); o.look?.(); };
+  const step = (fn) => { wake(); mark(); group = ''; fn(); done(); };
+  function end() { let n = root.lastElementChild ?? root; if (n.matches?.('figure, hr')) { n = document.createElement('p'); n.innerHTML = '<br>'; root.append(n); } const r = new Range(); r.selectNodeContents(n); r.collapse(false); select(r.startContainer, r.startOffset); }
+  const top = (n, i = 0) => { if (n === root) return root.childNodes[Math.min(i, root.childNodes.length - 1)]; while (n && n.parentNode !== root) n = n.parentNode; return n; };
+  const make = (tag, kids) => { const e = document.createElement(tag); e.append(...kids); if (!e.childNodes.length) e.innerHTML = '<br>'; return e; };
+  function tidy() { // a browser leaves loose words and styled spans behind
+    const r = range(), keep = r && [r.startContainer, r.startOffset, r.endContainer, r.endOffset]; let moved = false;
+    $$('span[style], font', root).forEach((s) => { s.replaceWith(...s.childNodes); moved = true; }); $$('[style]', root).forEach((s) => s.closest('figure') || s.removeAttribute('style'));
+    for (const n of [...root.childNodes]) if (n.nodeType === 3 || (n.nodeType === 1 && !n.matches(BLOCKS))) { if (n.nodeType === 3 && !n.data.trim()) { n.remove(); continue; } if (n.localName === 'div') { const p = make('p', n.childNodes); if (keep?.[0] === n) keep[0] = keep[2] = p; n.replaceWith(p); } else { const p = document.createElement('p'); n.before(p); p.append(n); } moved = true; }
+    if (!root.firstElementChild) { root.innerHTML = '<p><br></p>'; if (r) select(root.firstChild, 0); return; } if (moved && keep && root.contains(keep[0]) && root.contains(keep[2])) select(keep[0], Math.min(keep[1], size(keep[0])), keep[2], Math.min(keep[3], size(keep[2])));
+  }
+  const own = (r, li) => [...li.childNodes].some((c) => !/^[OU]L$/.test(c.nodeName) && r.intersectsNode(c)) || r.startContainer === li;
+  function units() { const r = live(); if (!r) return []; const a = top(r.startContainer, r.startOffset), z = top(r.endContainer, Math.max(0, r.endOffset - 1)), out = []; for (let n = a; n; n = n.nextSibling) { if (/^[OU]L$/.test(n.nodeName)) out.push(...$$('li', n).filter((li) => own(r, li))); else if (n.nodeType === 1) out.push(n); if (n === z) break; } return out; }
+  const outdent = (li) => { const list = li.parentNode, up = list.parentNode; if (up.localName !== 'li') return false; const rest = [...list.children].slice([...list.children].indexOf(li) + 1); if (rest.length) li.append(make(list.localName, rest)); up.after(li); if (!list.children.length) list.remove(); return true; };
+  const indent = (li) => { const p = li.previousElementSibling; if (!p) return false; let l = p.lastElementChild; if (!l?.matches('ul, ol')) { l = document.createElement(li.parentNode.localName); p.append(l); } l.append(li); return true; };
+  const lift = (li, swap) => { while (outdent(li)); const list = li.parentNode, rest = [...list.children].slice([...list.children].indexOf(li) + 1), sub = [...li.children].filter((c) => c.matches('ul, ol')); sub.forEach((s) => s.remove()); const p = make('p', li.childNodes); swap.set(li, p); list.after(p); if (sub.length || rest.length) { const l = sub[0] ?? make(list.localName, []); if (!sub.length) l.replaceChildren(); l.append(...rest); p.after(l); } li.remove(); if (!list.children.length) list.remove(); return p; };
+  function reshape(fn) { step(() => { const r = live(), k = [r.startContainer, r.startOffset, r.endContainer, r.endOffset], swap = new Map(); fn(units(), swap); const to = (n) => { while (swap.has(n)) n = swap.get(n); return n; }; const a = to(k[0]), b = to(k[2]); if (root.contains(a) && root.contains(b)) select(a, Math.min(k[1], size(a)), b, Math.min(k[3], size(b))); }); }
+  const setBlock = (tag, toggle) => reshape((list, swap) => { const off = toggle && list.every((u) => u.localName === tag); list.map((u) => (u.localName === 'li' ? lift(u, swap) : u)).forEach((u) => { if (!u.matches('p,h2,h3,blockquote,pre')) return; const n = make(off ? 'p' : tag, u.childNodes); swap.set(u, n); u.replaceWith(n); }); });
+  const setList = (tag) => reshape((list, swap) => { if (list.every((u) => u.localName === 'li' && u.parentNode.localName === tag)) return list.forEach((u) => lift(u, swap));
+    list.forEach((u) => { if (u.localName === 'li') { const l = u.parentNode; if (l.localName !== tag) l.replaceWith(make(tag, l.childNodes)); return; } if (!u.matches('p,h2,h3,blockquote')) return; const li = make('li', u.childNodes), prev = u.previousElementSibling; swap.set(u, li); if (prev?.localName === tag) { prev.append(li); u.remove(); } else u.replaceWith(make(tag, [li])); });
+    const l = units()[0]?.closest(tag); if (l?.nextElementSibling?.localName === tag) { const n = l.nextElementSibling; l.append(...n.children); n.remove(); } });
+  const inHead = () => { const n = live()?.startContainer; return !!(n?.nodeType === 1 ? n : n?.parentElement)?.closest('h2, h3, th'); };
+  const here = (sel) => { const n = live()?.startContainer; return (n?.nodeType === 1 ? n : n?.parentElement)?.closest(sel); };
+  function word() { const r = range(); if (!r?.collapsed || r.startContainer.nodeType !== 3) return false; const t = r.startContainer, i = r.startOffset, a = /[\p{L}\p{N}'’-]*$/u.exec(t.data.slice(0, i))[0].length, b = /^[\p{L}\p{N}'’-]*/u.exec(t.data.slice(i))[0].length; if (!a || !b) return false; select(t, i - a, t, i + b); return true; }
+  const inline = (cmd) => { if (inHead() && cmd === 'bold') return; step(() => { word(); document.execCommand(cmd); }); }; // the cursor in a word is enough: no need to select it
+  function link(url, text) { step(() => { const a = here('a'); if (a) { a.href = url; if (text) a.textContent = text; select(a, 0, a, size(a)); return; } const r = live(); if (r.collapsed) { const n = document.createElement('a'); n.href = url; n.textContent = text || url.replace(/^(https?:\/\/|mailto:)/, ''); r.insertNode(n); select(n, size(n)); } else document.execCommand('createLink', false, url); }); }
+  const unlink = () => step(() => { const a = here('a'); if (a) { const f = a.firstChild, l = a.lastChild; a.replaceWith(...a.childNodes); select(f, 0, l, size(l)); } });
+  const plainText = () => step(() => { document.execCommand('removeFormat'); $$('a', root).filter((a) => live().intersectsNode(a) && !live().collapsed).forEach((a) => a.replaceWith(...a.childNodes)); });
+  /* puts whole blocks after the line the cursor is in, or in its place when it is empty */
+  function insert(html, into) { step(() => { const r = live(), cur = top(r.startContainer, r.startOffset), box = document.createElement('div'); box.innerHTML = html; const kids = [...box.children]; if (cur.localName === 'p' && !cur.textContent.trim()) cur.replaceWith(...kids); else cur.after(...kids); const z = kids.at(-1); if (!z.nextElementSibling || z.matches('hr, figure')) { if (z.nextElementSibling?.localName !== 'p') z.after(make('p', [])); } const goal = into ? $(into, kids[0]) : z.nextElementSibling; select(goal, 0); }); }
+  function paste(html) { const box = clean(html); if (o.few) $$('h2, h3', box).forEach((h) => { const p = make('p', [make('b', h.childNodes)]); h.replaceWith(p); }); const kids = [...box.childNodes], blocky = kids.some((k) => k.nodeType === 1 && k.matches(BLOCKS));
+    step(() => { const r = live(); r.deleteContents(); const cell = here('td, th, pre, blockquote'), li = here('li'); const put = (nodes) => { const z = nodes.at(-1); if (!z) return; const f = document.createDocumentFragment(); f.append(...nodes); r.insertNode(f); select(z.nodeType === 3 ? z : z.parentNode, z.nodeType === 3 ? z.length : [...z.parentNode.childNodes].indexOf(z) + 1); };
+      if (!blocky) return put(kids); if (cell) return put([document.createTextNode(kids.map((k) => k.textContent.trim()).join(' '))]);
+      if (li) { let z = li; kids.flatMap((k) => (k.matches?.('ul, ol') ? [...k.children] : [make('li', k.childNodes)])).forEach((n) => { z.after(n); z = n; }); if (!li.textContent.trim()) li.remove(); return select(z, size(z)); }
+      const cur = top(r.startContainer, r.startOffset), t = new Range(); t.setStart(r.startContainer, r.startOffset); t.setEnd(cur, size(cur)); const tail = t.extractContents(); cur.after(...kids); const z = kids.at(-1); if (tail.textContent.trim()) z.after(make(cur.localName, [tail])); if (!cur.textContent.trim()) cur.remove(); const q = z.matches('ul, ol') ? z.lastElementChild : z.matches('.tw') ? $('td, th', z) : z; select(q, size(q)); });
+    if (blocky || /style=/.test(html)) o.pasted?.(); }
+  root.addEventListener('paste', (e) => { e.preventDefault(); const d = e.clipboardData, html = d.getData('text/html'), text = d.getData('text/plain'), url = address(text); if (url && !live()?.collapsed && !here('a')) return link(url); paste(html || plain(text)); });
+  root.addEventListener('drop', (e) => { const h = e.dataTransfer.getData('text/html') || plain(e.dataTransfer.getData('text/plain')); if (h) { e.preventDefault(); const p = document.caretRangeFromPoint?.(e.clientX, e.clientY); if (p && root.contains(p.startContainer)) select(p.startContainer, p.startOffset); paste(h); } });
+  root.addEventListener('beforeinput', (e) => { if (e.inputType === 'historyUndo') { e.preventDefault(); return undo(); } if (e.inputType === 'historyRedo') { e.preventDefault(); return redo(); } const now = Date.now(); if (e.inputType !== group || now - at > 900 || e.inputType === 'insertParagraph') mark(); group = e.inputType; at = now; });
+  /* "# ", "- ", "1. " and "> " at the start of a line. Undo once and the signs are back as typed. */
+  const SIGNS = { '#': ['h2'], '##': ['h2'], '###': ['h3'], '-': ['ul'], '*': ['ul'], '1.': ['ol'], '>': ['blockquote'] };
+  root.addEventListener('input', (e) => { if (o.signs && e.inputType === 'insertText' && e.data === ' ') { const r = range(), p = r && top(r.startContainer, r.startOffset); if (p?.localName === 'p') { const before = p.textContent.replace(/\u00a0/g, ' '), hit = Object.keys(SIGNS).find((k) => before.startsWith(`${k} `)); if (hit && r.startOffset === hit.length + 1 && r.startContainer.data?.length >= r.startOffset) { mark(); group = ''; r.startContainer.deleteData(0, hit.length + 1); if (!p.textContent) p.innerHTML = '<br>'; select(p, 0); const [t] = SIGNS[hit], keep = past; (/l$/.test(t) ? setList : setBlock)(t); past = keep; past.splice(-1, 1); return; } } } done(); });
+  root.addEventListener('keydown', (e) => {
+    const k = (s) => ui.isKey(e, s), go = (fn, ...a) => { e.preventDefault(); fn(...a); };
+    if (k('mod+z')) return go(undo); if (k('mod+shift+z') || k('mod+y')) return go(redo); if (k('mod+b')) return go(inline, 'bold'); if (k('mod+i')) return go(inline, 'italic'); if (k('mod+u')) return go(inline, 'underline'); if (k('mod+k')) { e.stopPropagation(); return go(() => o.link?.()); }
+    if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.code === 'Digit8') return go(setList, 'ul'); if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.code === 'Digit7') return go(setList, 'ol'); if ((e.metaKey || e.ctrlKey) && e.altKey && /^Digit[012]$/.test(e.code) && !o.few) return go(setBlock, { 0: 'p', 1: 'h2', 2: 'h3' }[e.code.at(-1)]);
+    if (e.altKey && e.key === 'F10' && o.bar) return go(() => ($('button[tabindex="0"]', o.bar()) ?? $('button', o.bar()))?.focus());
+    const r = range(); if (!r) return; const b = top(r.startContainer, r.startOffset), li = here('li'), atStart = r.collapsed && (() => { const t = new Range(); t.selectNodeContents(li ?? b); t.setEnd(r.startContainer, r.startOffset); return !t.toString(); })();
+    if (e.key === 'Enter' && !e.shiftKey && li && !li.textContent.trim()) return go(() => (li.parentNode.parentNode.localName === 'li' ? step(() => { outdent(li); select(li, 0); }) : setBlock('p'))); // an empty point ends the list
+    if (e.key === 'Enter' && !e.shiftKey && b?.localName === 'blockquote') return go(() => step(() => { r.deleteContents(); const t = new Range(); t.setStart(r.startContainer, r.startOffset); t.setEnd(b, size(b)); const p = make('p', [t.extractContents()]); if (!p.textContent) p.innerHTML = '<br>'; b.after(p); select(p, 0); }));
+    if (e.key === 'Enter' && here('td, th')) return go(() => { const c = here('td, th'), next = c.parentNode.nextElementSibling?.cells[c.cellIndex]; if (next) select(next, 0, next, size(next)); });
+    if (e.key === 'Backspace' && atStart && ((li && !li.previousElementSibling) || b?.matches('h2, h3, blockquote'))) return go(setBlock, 'p'); // first the look goes, then the line
+    if (e.key === 'Tab' && li && o.nest) return go(() => { const deep = e.shiftKey ? li.parentNode.parentNode.localName === 'li' : li.previousElementSibling; if (deep) reshape(() => (e.shiftKey ? outdent : indent)(li)); });
+    if (e.key === 'Tab' && here('td, th')) { const all = $$('td, th', here('table')), i = all.indexOf(here('td, th')) + (e.shiftKey ? -1 : 1); if (all[i]) return go(() => select(all[i], 0, all[i], size(all[i]))); if (!e.shiftKey) return go(() => step(() => { const row = here('tr').cloneNode(true); $$('td, th', row).forEach((c) => { c.innerHTML = '<br>'; }); here('tbody').append(row); select(row.cells[0], 0); })); }
+  });
+  document.addEventListener('selectionchange', () => { const r = range(); if (r) { last = r.cloneRange(); o.look?.(); } });
+  const active = () => { const r = live(); if (!r) return {}; const b = top(r.startContainer, r.startOffset), head = inHead(), on = (c) => { try { return document.queryCommandState(c); } catch { return false; } }; return { block: here('li') ? here('li').parentNode.localName : b?.localName, bold: !head && on('bold'), italic: on('italic'), underline: !here('a') && on('underline'), strike: on('strikeThrough'), link: !!here('a'), table: here('table'), head, undo: past.length > 0, redo: future.length > 0 }; };
+  root.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); if (e.metaKey || e.ctrlKey) ui.toast(`Would open ${a.href.replace(/^(https?:\/\/|mailto:)/, '')}`); } });
+  tidy();
+  return { root, range, live, select, wake, end, undo, redo, step, inline, setBlock, setList, link, unlink, plainText, insert, paste, active, here, top, tidy, focus: wake };
+}
+/* any button with data-do works on the editor; pressed means "the cursor is in one" */
+const DO = { bold: (e) => e.inline('bold'), italic: (e) => e.inline('italic'), underline: (e) => e.inline('underline'), strike: (e) => e.inline('strikeThrough'), ul: (e) => e.setList('ul'), ol: (e) => e.setList('ol'), h2: (e, t) => e.setBlock('h2', t), h3: (e, t) => e.setBlock('h3', t), p: (e) => e.setBlock('p'), quote: (e, t) => e.setBlock('blockquote', t), undo: (e) => e.undo(), redo: (e) => e.redo(), clear: (e) => e.plainText(), line: (e) => e.insert('<hr>'), table: (e) => e.insert(`<div class="tw"><table><tbody>${'<tr><td><br></td><td><br></td><td><br></td></tr>'.repeat(3).replace(/<(\/?)td>(?=.*?<\/tr><tr>.*?<\/tr><tr>)/g, '<$1td>')}</tbody></table></div>`, 'td') };
+function show(bar, ed) { const a = ed.active(), on = { bold: a.bold, italic: a.italic, underline: a.underline, strike: a.strike, link: a.link, ul: a.block === 'ul', ol: a.block === 'ol', h2: a.block === 'h2', h3: a.block === 'h3', quote: a.block === 'blockquote' }; $$('[data-do]', bar).forEach((b) => { const k = b.dataset.do; if (k in on && b.getAttribute('role') !== 'menuitem') b.setAttribute('aria-pressed', !!on[k]); if (k === 'undo' || k === 'redo') b.disabled = !a[k]; if (k === 'bold') b.disabled = !!a.head; }); return a; }
+/* ---- Adding a link: the chosen words stay marked while the address is typed ---- */
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-popover" id="linkbox" popover="manual" role="dialog" aria-label="Link"><form class="ui-stack" style="width:min(320px,calc(100vw - 48px))" novalidate>
+  <div class="ui-field" id="lt"><label class="ui-label" for="l-text">Words to show</label><input class="ui-input" id="l-text" autocomplete="off"></div>
+  <div class="ui-field"><label class="ui-label" for="l-url">Web or email address</label><input class="ui-input" id="l-url" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="northline.example/orders" aria-describedby="l-err"><p class="ui-error" id="l-err" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+  <div class="ui-row"><button class="ui-btn ui-btn--soft" type="submit">Add link</button><button class="ui-btn ui-btn--ghost" type="button" id="l-off">Remove link</button><button class="ui-btn ui-btn--ghost" type="button" id="l-no">Cancel</button></div></form></div>`);
+function askLink(ed) {
+  const box = $('#linkbox'), form = $('form', box), r = ed.live() ?? (ed.focus(), ed.live()), a = ed.here('a'), url = $('#l-url'), text = $('#l-text'), err = $('#l-err'); const on = a ?? r; const rect = (r.collapsed && !a ? null : on.getBoundingClientRect()) ?? r.getClientRects()[0] ?? ed.top(r.startContainer, r.startOffset).getBoundingClientRect();
+  if (globalThis.Highlight && CSS.highlights) { const h = r.cloneRange(); if (a) h.selectNodeContents(a); CSS.highlights.set('held', new Highlight(h)); }
+  $('#lt').hidden = !a && !r.collapsed; text.value = a?.textContent ?? ''; url.value = a ? a.getAttribute('href').replace(/^(https:\/\/|mailto:)/, '') : ''; $('[type=submit]', box).textContent = a ? 'Save link' : 'Add link'; $('#l-off').hidden = !a; err.hidden = true; url.removeAttribute('aria-invalid');
+  ui.show(box, ed.root, { manual: true, at: { x: rect.left, y: rect.bottom + 6 } }); url.focus(); url.select();
+  const shut = () => { if (box.matches(':popover-open')) ui.hide(box); CSS.highlights?.delete('held'); document.removeEventListener('pointerdown', away, true); ed.focus(); }, away = (e) => { if (!box.contains(e.target)) shut(); }; document.addEventListener('pointerdown', away, true);
+  form.onsubmit = (e) => { e.preventDefault(); const href = address(url.value); if (!href) { err.hidden = false; $('span', err).textContent = url.value.trim() ? 'Add the ending, such as .com' : 'Type an address, such as northline.example'; url.setAttribute('aria-invalid', true); return url.focus(); } shut(); ed.link(href, text.value.trim()); ui.say('Link added'); };
+  $('#l-off').onclick = () => { shut(); ed.unlink(); }; $('#l-no').onclick = shut; box.onkeydown = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shut(); } };
+}
+
+/* ---- This option: five tools, a box that grows, and a count that never cuts words off ---- */
+const TEXT = `<p>Send it back within <b>30 days</b> of delivery, unused and in its original packaging.</p><ul><li>Print the label from <a href="${SHOP}/orders">Your orders</a></li><li>Put the packing slip in the box</li></ul><p>We refund you within 5 working days.</p>`;
+const LONG = `<p>Send it back within <b>30 days</b> of delivery, unused and in its original packaging. Print the label from <a href="${SHOP}/orders">Your orders</a> and put the packing slip in the box.</p><p>We refund you within 5 working days. Gift cards, earrings and opened cosmetics cannot come back, and items made to order can only come back when they arrived damaged.</p>`;
+const LIMIT = 300, overs = new Map(); let serial = 0;
+const TOOLS = [['bold', 'Bold', 'bold', 'mod+b'], ['italic', 'Italic', 'italic', 'mod+i'], 0, ['ul', 'Bulleted list', 'list', 'mod+shift+8'], ['ol', 'Numbered list', 'list-number', 'mod+shift+7'], 0, ['link', 'Link', 'link', 'mod+k']];
+function paintOver() { if (globalThis.Highlight && CSS.highlights) CSS.highlights.set('over', new Highlight(...[...overs.values()].filter(Boolean))); }
+function Field(cap, html, o = {}) {
+  const id = `f${++serial}`, box = document.createElement('section'); if (cap) box.innerHTML = `<h2 class="cap">${cap}</h2>`;
+  box.insertAdjacentHTML('beforeend', `<div class="ui-field"><span class="ui-label" id="${id}-l">Return instructions</span><div class="rich${o.read ? ' is-read' : ''}">${o.read ? '' : `<div class="rich__bar" role="toolbar" aria-label="Format" aria-controls="${id}">${TOOLS.map((t) => (t ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="${t[0]}" aria-pressed="false" data-ui-tip="${t[1]}" data-ui-tip-key="${t[3]}">${icon(t[2])}</button>` : '<span class="gap"></span>')).join('')}</div>`}<div class="doc" id="${id}" ${o.read ? 'tabindex="0" role="group"' : 'contenteditable="true" role="textbox" aria-multiline="true"'} aria-labelledby="${id}-l" aria-describedby="${id}-h" dir="auto">${html}</div></div><div class="foot"><p class="ui-help" id="${id}-h">${o.read ? 'Only an owner can change this.' : 'Printed on the packing slip.'}</p><span class="count" id="${id}-c"></span></div></div>`);
+  $('#grid').append(box); const root = $('.doc', box), bar = $('.rich__bar', box), help = $(`#${id}-h`), count = $(`#${id}-c`); if (o.read) return { root };
+  let told = false; const look = () => { const a = show(bar, ed); return a; };
+  const check = (first) => {
+    const text = root.textContent, n = text.length, over = n - LIMIT; const blank = !text.trim() && root.children.length < 2 && !$('ul, ol', root); root.firstElementChild?.classList.toggle('is-blank', blank); if (blank) root.firstElementChild.dataset.hint = 'How should people send things back?';
+    count.textContent = over > 0 ? '' : n > LIMIT * .8 ? `${-over} left` : ''; $('.rich', box).classList.toggle('is-bad', over > 0); root.setAttribute('aria-invalid', over > 0); help.className = over > 0 ? 'ui-error' : 'ui-help'; if (over > 0 || told) help.innerHTML = over > 0 ? `${icon('alert', 'sm')}<span>${over} ${over === 1 ? 'character' : 'characters'} too long to print. Shorten the marked part.</span>` : 'Printed on the packing slip.'; told = over > 0;
+    let r = null; if (over > 0) { let left = LIMIT; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { if (t.length > left) { r = new Range(); r.setStart(t, left); r.setEndAfter(root.lastChild); break; } left -= t.length; } } overs.set(root, r); paintOver();
+    if (!first && over === 1) ui.say(`Limit of ${LIMIT} reached`);
+  };
+  const ed = Editor(root, { few: true, signs: true, look, change: () => check(), link: () => askLink(ed), bar: () => bar, pasted: () => { if (root.textContent.length > LIMIT) return; help.className = 'ui-help'; help.innerHTML = 'Pasted without its fonts and colours. Lists and links stay.'; told = true; } });
+  rove(bar); bar.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; if (b.dataset.do === 'link') return askLink(ed); DO[b.dataset.do](ed); if (e.detail === 0) b.focus(); }); $(`#${id}-l`).addEventListener('click', () => ed.focus()); check(true); return ed;
+}
+addEventListener('DOMContentLoaded', () => {
+  const s = ui.state, one = s !== 'default'; $('#stage').classList.toggle('is-one', one); $('#stage').innerHTML = '<h1 class="ui-sr">Rich text field</h1><div class="grid" id="grid"></div>';
+  if (!one) { const ed = Field('Being written', TEXT); Field('Empty', ''); Field('Too long', LONG); Field('Read-only', TEXT, { read: true }); ed.end(); const li = $$('li', ed.root)[0]; ed.focus(); ed.select(li.firstChild, 5); return; }
+  const ed = Field('', { empty: '', 'too-long': LONG }[s] ?? TEXT); ed.focus?.(); if (s === 'empty') ed.select(ed.root.firstChild, 0); if (s === 'too-long') ed.end();
+  if (s === 'link') { const t = $$('p', ed.root)[1].firstChild; ed.select(t, 21, t, 35); askLink(ed); } if (s === 'pasted') { ed.end(); ed.paste(FROM_WORD); }
+});
+</script>
+
+</body>
+</html>

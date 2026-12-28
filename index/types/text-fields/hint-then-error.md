@@ -4,12 +4,12 @@
 A label, a box and a hint. If the answer is wrong, the error replaces the hint.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Nearly every field on every form. Start here and only move on for a reason.
 - Avoid when: Only a server knows whether the answer is good (live availability check), or the text is read often and rarely changed (inline edit).
 - Gains: Everybody knows it, and the label is always visible; Works with autofill, paste and password managers, and without a server; Hint and error share one place, so an ordinary error moves nothing
-- Costs: Takes the most height: three lines for each field; A mistake is only seen after leaving the box; The hint is gone while the error shows, so the error has to repeat the rule
+- Costs: Takes the most height: three lines for each field; A mistake is only seen after leaving the box; The hint is gone while the error shows, so the error has to repeat the rule; Long text runs out of sight: a box 268 px wide showed 34 characters
 - Seen in: GOV.UK Design System (visible label, hint, specific errors), Base UI (label, description and error tied to one control), Fluent 2 (input matched to the expected answer)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/hint-then-error.html (add `?state=in-a-form`, `?state=with-errors`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/hint-then-error.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/hint-then-error-phone.jpg)
@@ -89,3 +89,11 @@ Same order at full width, one field in a row. 16 px text so the page does not zo
 - [Auto-formatting field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/tidies-what-you-type.md): Type or paste it any way you like. When you leave the box, it is written neatly.
 - [Inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/edits-in-place.md): Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn. The line under the box is a hint until it has to be a reason, and nothing jumps.
+- Reached 8 of 9 goals, 2.6 presses on average, ease 4.9 of 7
+- Easy: Finding out what is wrong and putting it right without rereading the form; Whole form by keyboard with 4 presses
+- Hard: Reading back a long text: it runs out of the box; Getting an earlier answer back on a phone
+- Verdict: ship

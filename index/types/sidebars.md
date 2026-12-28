@@ -32,37 +32,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Grouped sidebar (`grouped-list`)
 
-Every page in a few named groups, always open. Best for: Most business applications with up to about 18 pages, and people who do not come every day. Avoid when: The list no longer fits a normal window, or the work needs every pixel of width. In the test: Nothing to work out: every page is a word in view, and one press opens it. In a low window it needs scrolling.
+Every page in a few named groups, always open. Best for: Most business applications with up to about 18 pages, and people who do not come every day. Avoid when: The list no longer fits a normal window, or the work needs every pixel of width. In the test: Nothing to work out: every page is a word in view and one press away. On a phone the last group has to be scrolled to.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/grouped-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/grouped-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/grouped-list.html)
 
 ### 2. Collapsible icon sidebar (`folds-to-icons`)
 
-One click shrinks the menu to icons. Hover an icon to see its name. Best for: Tools that the same people use all day, next to wide tables, schedules or a canvas. Avoid when: People visit now and then. They have to rest on icon after icon to find anything. In the test: Wide it is the grouped list. As icons it wins 191 px, but most pages take two presses and you rest on icons to read their names.
+One click shrinks the menu to icons. Hover an icon to see its name. Best for: Tools that the same people use all day, next to wide tables, schedules or a canvas. Avoid when: People visit now and then. They have to rest on icon after icon to find anything. In the test: Wide it is the grouped list. As icons the table gets 191 px more, but you rest on icons to read their names first.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folds-to-icons.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folds-to-icons.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folds-to-icons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folds-to-icons.html)
 
 ### 3. Expandable tree sidebar (`folding-tree`)
 
-Sections open in place to show the pages inside them, up to three levels deep. Best for: Pages that really sit inside each other: types in categories, pages in projects, accounts in regions. Avoid when: There is only one level. Folding headings over three links each only hides them. In the test: Reads like a table of contents. Fast while the right branch is open, one press more when it is closed.
+Sections open in place to show the pages inside them, up to three levels deep. Best for: Pages that really sit inside each other: types in categories, pages in projects, accounts in regions. Avoid when: There is only one level. Folding headings over three links each only hides them. In the test: Reads like a table of contents. Quick while the right branch is open, slower when it is closed or far down.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folding-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folding-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folding-tree.html)
 
 ### 4. Icon rail with second panel (`rail-and-panel`)
 
-A narrow strip picks the area, and a second column lists its pages. Best for: Products with four to seven large areas that each have their own lists and queues. Avoid when: There are fewer than about 20 pages: two columns of menu for a small product only cost width. In the test: Two short lists instead of a long one. You must first think which area a page is in, then it is quick.
+A narrow strip picks the area, and a second column lists its pages. Best for: Products with four to seven large areas that each have their own lists and queues. Avoid when: There are fewer than about 20 pages: two columns of menu for a small product only cost width. In the test: Two short lists instead of one long one. You first think which area a page is in, then it is quick.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/rail-and-panel.html)
 
 ### 5. Customizable sidebar (`your-own-order`)
 
-Pin, reorder and hide items. Hidden ones move under More. Best for: Large products that many roles share, where each uses a different eight of thirty pages. Avoid when: Everybody needs the same six pages, or people help each other by phone: "third from the top" stops working. In the test: Pinned pages are the fastest to reach of all options. What is hidden costs one press more, and you must know it is under More.
+Pin, reorder and hide items. Hidden ones move under More. Best for: Large products that many roles share, where each uses a different eight of thirty pages. Avoid when: Everybody needs the same six pages, or people help each other by phone: "third from the top" stops working. In the test: A pinned page is the fastest to reach of all options. A hidden one costs a press more, and you must think of More.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/your-own-order.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/your-own-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/your-own-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/your-own-order.html)
 
 ### 6. Drill-down sidebar (`drill-in`)
 
-Opening a section replaces the whole menu with its pages, with a way back on top. Best for: Settings, and single things with their own set of pages: one category, one shop, one project. Avoid when: People jump between sections all the time: each jump is back, across, and in again. In the test: Calm inside one section. Going across to another part means stepping out first, through a link that is named after a page.
+Opening a section replaces the whole menu with its pages, with a way back on top. Best for: Settings, and single things with their own set of pages: one category, one shop, one project. Avoid when: People jump between sections all the time: each jump is back, across, and in again. In the test: Calm inside one section, and Settings has room for everything. Going across means out to the main menu first.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/drill-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/drill-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/drill-in.html)
 
 ### 7. Contextual sidebar items (`there-when-needed`)
 
-An item appears in the menu only while something is waiting in it. Best for: Rare things that must be noticed, such as failed payments, and tasks people snoozed. Avoid when: People go there out of habit, or need the page while it is empty, for example to add something. In the test: The shortest and quietest menu. Pages outside the seven take a search, and you have to know they exist.
+An item appears in the menu only while something is waiting in it. Best for: Rare things that must be noticed, such as failed payments, and tasks people snoozed. Avoid when: People go there out of habit, or need the page while it is empty, for example to add something. In the test: The shortest and quietest menu. Pages outside the seven need All pages, and you have to know they exist.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/there-when-needed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/there-when-needed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/there-when-needed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/there-when-needed.html)
 
 ## Pitfalls
@@ -82,30 +82,30 @@ An item appears in the menu only while something is waiting in it. Best for: Rar
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Most business apps with up to about 18 pages: **Grouped sidebar**. Every goal took one press at 1280 px, with no wrong turn and nothing to open first.
-- Best for All-day work beside wide tables: **Collapsible icon sidebar**. Gives 191 px back to the page and stays folded after a reload. As icons, three of five goals took two presses instead of one.
-- Best for Pages inside pages, such as product categories: **Expandable tree sidebar**. The only option that showed three levels at once, with the current page marked and sums on closed branches.
-- Best for Several large areas, or a product used a lot on phones: **Icon rail with second panel**. No goal needed scrolling. On a phone the areas stay in view, so no drawer has to be opened.
-- Best for One product, many roles: **Customizable sidebar**. A pinned page took one press and was the first row. A hidden one took two.
-- Best for Settings, or a section with about ten pages: **Drill-down sidebar**. Nine settings pages fit without touching the main menu. Crossing from one section to another scored lowest, ease 4.
-- Best for Rare things that must be noticed: **Contextual sidebar items**. A failed payment added a red row and a message at once. Combine it with a fuller menu: finding low stock took three presses and a wrong turn.
+- Best for Most business apps with up to about 18 pages: **Grouped sidebar**. At 1280 px three goals took one press and the buried one two, without a wrong turn, and nothing had to be opened or learned.
+- Best for All-day work beside wide tables: **Collapsible icon sidebar**. Gives 191 px back to the page and stays collapsed after a reload. As icons, unpaid invoices and low stock took two presses instead of one.
+- Best for Pages inside pages, such as product categories: **Expandable tree sidebar**. The only option that showed three levels at once, with sums on closed branches. It is the slowest by keyboard: 24 keys to the last page.
+- Best for Several large areas, or a product used a lot on phones: **Icon rail with second panel**. No goal needed scrolling, and it had the best ease on the phone: 6 or 7 in every goal, because no drawer has to be opened.
+- Best for One product, many roles: **Customizable sidebar**. A pinned page was the first row and took one press. A hidden one took two, or three on a phone.
+- Best for Settings, or a section with about ten pages: **Drill-down sidebar**. The buried price was easiest here at 1280 px, ease 7: Settings, then a row named Shipping. Going from section to section costs a step more each time.
+- Best for Rare things that must be noticed: **Contextual sidebar items**. A failed payment added a red row and a message at once. Combine it with a fuller menu: low stock took three presses and a wrong turn.
 
 Goals:
-1. Who still owes us money?
-2. What are we about to run short of?
-3. Somebody was given their money back. See if it has gone out.
-4. Which money do we sell in, dollars or euros?
-5. Hard: a link took you straight to the list of money sent back, in a low window (1280 x 560). Say which part you are in, and get back to the start.
+1. See who has not paid us yet.
+2. Find out what the shelves are nearly empty of.
+3. Hard, buried: look up what somebody abroad pays to have a parcel sent.
+4. Come back to that same page after closing it. Say where you are, then return to what came in today.
+5. Did a buyer get their money returned? At 1280 px without touching the mouse (keys counted), on the phone by tapping.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Grouped sidebar | 5/5 | 1 | 5/5 | 6.6 | 5/5 | 2 | 5/5 | 5.8 | 0 |
-| Collapsible icon sidebar | 5/5 | 1.6 | 5/5 | 5.4 | 5/5 | 2 | 5/5 | 6 | 0 |
-| Expandable tree sidebar | 5/5 | 1 | 5/5 | 6.2 | 5/5 | 2 | 5/5 | 6 | 0 |
-| Icon rail with second panel | 5/5 | 1.4 | 5/5 | 5.8 | 5/5 | 2.2 | 5/5 | 6 | 0 |
-| Customizable sidebar | 5/5 | 1.2 | 5/5 | 6.4 | 5/5 | 2.2 | 5/5 | 6.2 | 0 |
-| Drill-down sidebar | 5/5 | 1.4 | 5/5 | 5.8 | 5/5 | 2.6 | 5/5 | 5.8 | 0 |
-| Contextual sidebar items | 5/5 | 1.6 | 4/5 | 6 | 5/5 | 2.4 | 5/5 | 5.8 | 1 |
+| Grouped sidebar | 5/5 | 4.4 | 5/5 | 6.4 | 5/5 | 2.2 | 5/5 | 5.4 | 0 |
+| Collapsible icon sidebar | 5/5 | 4 | 5/5 | 5.4 | 5/5 | 2.2 | 5/5 | 5.4 | 0 |
+| Expandable tree sidebar | 5/5 | 5.8 | 5/5 | 5.8 | 5/5 | 2.2 | 5/5 | 5.6 | 0 |
+| Icon rail with second panel | 5/5 | 3.6 | 5/5 | 6.4 | 5/5 | 2.2 | 5/5 | 6.8 | 0 |
+| Customizable sidebar | 5/5 | 4.8 | 5/5 | 6.2 | 5/5 | 2.4 | 5/5 | 5.8 | 0 |
+| Drill-down sidebar | 5/5 | 2 | 5/5 | 6.6 | 5/5 | 2.6 | 5/5 | 5.8 | 0 |
+| Contextual sidebar items | 5/5 | 3.8 | 4/5 | 5.8 | 5/5 | 2.6 | 5/5 | 5.4 | 1 |
 
 ## Often used with it
 

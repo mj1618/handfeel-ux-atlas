@@ -82,7 +82,7 @@
   @container en (max-width: 680px) {
     .en__head { padding-left: 16px; padding-right: 12px; } .en__facts { margin-inline: 16px; grid-template-columns: 1fr 1fr; }
     .en__facts > div:nth-child(odd) { padding-left: 0; border-left: 0; } .en__facts > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
-    .en__thread, .en__stop { padding-inline: 16px; } .sent > p { flex-basis: 100%; min-height: 24px; } .sent > .ui-icon { position: absolute; } .sent > p { padding-left: 28px; } .sent > p + .ui-btn { margin-left: auto; } .reply, .sent { margin-inline: 12px; margin-bottom: 12px; } .en__note { padding-left: 16px; }
+    .en__thread, .en__stop { padding-inline: 16px; } .sent > p { flex-basis: 100%; min-height: 24px; } .sent > .ui-icon { position: absolute; } .sent > p { padding-left: 28px; } .sent > p + .ui-btn { margin-left: auto; } .sent:not(:has(.ui-btn + .ui-btn)) { > p { flex-basis: 0; padding-left: 0; } > .ui-icon { position: static; } } .reply, .sent { margin-inline: 12px; margin-bottom: 12px; } .en__note { padding-left: 16px; }
   }
   @media (max-width: 640px) { .reply textarea { font-size: 16px; } }
 
@@ -268,7 +268,7 @@ function List(el, { onOpen, empty }) {
     if (n) { ev.preventDefault(); if (!at) select(items[0].id, { open: 'keys', focus: true }); else step(n); }
     else if (ev.key === 'Enter' || ev.key === ' ') { const r = ev.target.closest('.erow'); if (r) { ev.preventDefault(); select(r.dataset.id, { open: 'press' }); } }
   });
-  return { el, step, select, render, row, get at() { return at; }, set at(v) { at = v; mark(); }, get items() { return items; }, set(next, o = {}) { items = next; q = o.q ?? q; sort = o.sort ?? sort; render(); },
+  return { el, step, select, render, row, get at() { return at; }, set at(v) { at = v; mark(); }, get items() { return items; }, set(next, o = {}) { const cleared = q && o.q === ''; items = next; q = o.q ?? q; sort = o.sort ?? sort; render(); if (cleared) row(at)?.scrollIntoView({ block: 'nearest' }); },
     update(e) { const r = row(e.id); if (!r || !el.contains(r)) return; const had = document.activeElement === r; r.outerHTML = rowHTML(e, q); mark(); if (had) row(e.id).focus({ preventScroll: true }); } };
 }
 
@@ -303,7 +303,7 @@ function Enquiry(host, o = {}) {
     if (e.gone?.known) { host.innerHTML = `<section class="en" aria-label="Enquiry from ${esc(e.guest)}"><header class="en__head">${o.lead?.(e) ?? ''}<div class="en__title"><${H} tabindex="-1">${esc(e.guest)}</${H}><p>${e.id}</p></div></header><div class="en__stop"><h2>This enquiry was merged into ${e.gone.into}</h2><p>${e.gone.by} did it at ${e.gone.at}, while your list was open. ${esc(e.first)} had asked twice, on the website and by phone. Nothing is lost.</p><div class="ui-row"><button class="ui-btn ui-btn--primary" data-do="into">Open ${e.gone.into}</button><button class="ui-btn" data-do="drop">Take it off my list</button></div></div></section>`; return; }
     const ok = seen.has(e.id), broke = e.broke;
     host.innerHTML = `<section class="en" aria-label="Enquiry from ${esc(e.guest)}">${head()}${note}<div class="en__scroll" tabindex="-1">${factsHTML(e)}${broke ? `<div class="en__stop"><h2>The messages did not load</h2><p>The dates and the quote above are right. The connection dropped before the messages arrived.</p><div class="ui-row"><button class="ui-btn" data-do="retry">${ico('refresh')}Try again</button></div></div>` : ok ? `<div class="en__thread">${threadHTML(e)}</div>` : waitHTML}</div>${broke || o.reply === false ? '' : foot()}</section>`;
-    $('.en__scroll', host).scrollTop = scrolls.get(e.id) ?? 0;
+    $('.en__scroll', host).scrollTop = scrolls.get(e.id) ?? 0; const t = $('textarea', host); t?.setSelectionRange(t.value.length, t.value.length); // go on after the last word
   }
   function load() {
     clearTimeout(timer); if (!e || seen.has(e.id) || e.gone?.known || e.broke) return;
@@ -398,9 +398,10 @@ const list = List($('#list'), { empty: (el, q) => nothing(el, q, { place: STAGES
 } });
 const find = Finder($('#find'), { apply(items, f) { list.set(items, f); if (item.e) item.draw(); } });
 const goNew = () => { const e = nextNew(list.items, item.e?.id) ?? nextNew(E); if (!e) return ui.toast('Every enquiry has been read'); if (!list.items.includes(e)) find.clear(); if (side()) list.select(e.id, { open: 'keys', focus: true }); else { list.select(e.id); address(e.id); item.show(e.id, { focus: true }); } };
+const edge = (n, e) => { const i = list.items.indexOf(e); return i >= 0 && !list.items[i + n] ? ' aria-disabled="true"' : ''; };
 const item = Enquiry($('#item'), {
   lead: () => `<div class="en__lead only-phone"><button class="ui-btn ui-btn--ghost" data-back>${ico('chevron-left')}Enquiries</button></div>`,
-  acts: () => `<span class="only-phone ui-row" style="gap:0"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="-1" aria-label="Previous enquiry">${ico('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="1" aria-label="Next enquiry">${ico('chevron-down')}</button></span>`,
+  acts: (e) => `<span class="only-phone ui-row" style="gap:0"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="-1"${edge(-1, e)} aria-label="Previous enquiry">${ico('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="1"${edge(1, e)} aria-label="Next enquiry">${ico('chevron-down')}</button></span>`,
   note: (e) => (side() && !list.items.includes(e) ? '<div class="en__note"><span>Still open, but not in the list as it is filtered now.</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-clear>Show all enquiries</button></div>' : ''),
   none() { const n = E.filter((e) => e.unread), old = n.at(-1); return `<div class="none"><h1>${n.length} enquiries are waiting for a first answer</h1><p>The oldest came ${long(old.at).replace(/ at .*/, '')}, from ${esc(old.guest)}.</p><button class="ui-btn ui-btn--primary" data-oldest="${old.id}">Open the oldest</button></div>`; },
   onChange: (e) => list.update(e), onNext: goNew, onLeave: (e) => (side() ? (list.row(e.id) ?? list.el).focus() : document.activeElement.blur()),

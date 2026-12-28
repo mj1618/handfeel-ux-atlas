@@ -97,12 +97,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const clash = (a) => a.plan === 'starter' && a.volume && a.volume !== 'low' ? 'Starter takes up to $10,000 a month, and you expect ' + (a.volume === 'mid' ? '$10,000 to $50,000' : 'more than $50,000') + '. Choose another plan, or change the amount.' : '';
   const has = (v) => Array.isArray(v) ? v.length > 0 : !!v;
   const mailOk = (v) => /^\S+@\S+\.[a-z]{2,}$/i.test(v);
+  const mailSays = (v) => !v.includes('@') ? 'An email address has an @ in it' : /@[^.\s]/.test(v) ? 'Add the ending, such as .com' : 'Add the part after the @, such as company.com';
   const digits = (v) => v.replace(/\D/g, '').replace(/^61/, '0');
   function fault(id, a) {
     const v = a[id], q = Q[id];
     if (!shown(id, a)) return '';
     if (!has(v)) return q.optional ? '' : q.none;
-    if (q.type === 'email' && !mailOk(v)) return v.includes('@') ? 'Add the ending, such as .com' : 'An email address has an @ in it';
+    if (q.type === 'email' && !mailOk(v)) return mailSays(v);
     if (q.type === 'tel' && !/^0\d{9}$/.test(digits(v))) return 'A phone number has 10 digits, such as 0491 570 156';
     if (id === 'place' && v === 'other') return 'We can only open accounts in Australia and New Zealand for now';
     return id === 'plan' ? clash(a) : '';
@@ -144,6 +145,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (q.type && a[id]) mark(id, fault(id, a), root);
     });
   }
+  /* A double press counts once. And a press on a button lands, even when leaving the field makes a message above it come or go. */
+  let press = { t: -1e4, x: 0, y: 0 };
+  const again = (e) => performance.now() - press.t < 500 && (e.detail > 1 || Math.hypot(e.clientX - press.x, e.clientY - press.y) < 24);
+  document.addEventListener('mousedown', (e) => { if (e.target.closest('.ui-btn') || again(e)) e.preventDefault(); });
+  document.addEventListener('click', (e) => {
+    if (!e.detail) return;
+    if (again(e)) { e.preventDefault(); return e.stopImmediatePropagation(); }
+    if (!e.target.closest('button')) return;
+    press = { t: performance.now(), x: e.clientX, y: e.clientY };
+    const f = document.activeElement; if (f?.matches('input:not([type=radio]):not([type=checkbox]), textarea')) f.blur();
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.repeat && !e.target.matches('textarea')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   const land = (el) => { scrollTo(0, 0); el?.focus({ preventScroll: true, focusVisible: false }); };
   /* The browser's Back button walks through the steps, never out of them with the answers lost. */
   const past = { go(s, swap) { try { history[swap ? 'replaceState' : 'pushState'](s, ''); } catch { } } };
@@ -158,12 +171,14 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- This option ---------- */
   /* The order never changes. Which questions are on the path does. */
   const PATH = ['place', 'others', 'oname', 'omail', 'volume', 'abroad', 'plan', 'team', 'rights', 'call', 'company', 'name', 'email', 'phone'];
-  let a = {}, at = 'place', left = [], why = '';
+  let a = {}, at = 'place', why = '', ended = false;
   const path = () => PATH.filter((id) => shown(id, a)), open = () => path().filter((id) => fault(id, a)), stuck = () => a.place === 'other';
   const cleaned = () => { for (const id of PATH) if (!shown(id, a)) delete a[id]; };
   /* Fewest and most questions still to come, counted from the answers and not guessed. */
   const range = () => { const n = open().filter((id) => id !== at).length, more = (a.others ? 0 : 2) + (a.team?.length ? 0 : 1); return [n, n + more]; };
-  const total = () => { const lo = path().length, [n, m] = range(), hi = lo + m - n; return lo === hi ? lo : lo + ' to ' + hi; };
+  const total = () => { const lo = path().length, [n, m] = range(), hi = lo + m - n; return lo === hi ? lo : 'at most ' + hi; };
+  /* Once the end has been seen, the button says that it goes straight back there. */
+  const words = () => { const n = by('next'); if (n) n.textContent = ended && !stuck() && !open().some((id) => id !== at) ? 'Save and see your answers' : 'Continue'; };
   const nth = () => path().indexOf(at) + 1;
   const rows = () => path().filter((id) => has(a[id]) && !fault(id, a)).map((id) => '<div><dt>' + (Q[id].row ?? Q[id].label) + '</dt><dd>' + esc(says(id, a)) + '</dd><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-to="' + id + '" aria-label="Change ' + (Q[id].row ?? Q[id].label).toLowerCase() + '">Change</button></div>').join('');
   const back = (label = 'Back') => '<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="back">' + ICON('arrow-left') + label + '</button>';
@@ -171,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function draw(focus = true) {
     by('leave').hidden = false; by('rail').hidden = false; const c = by('col'); rail();
     if (at === 'end') {
-      c.innerHTML = '<div class="top">' + back() + '</div><h1 tabindex="-1">That was the last question</h1><p class="lead">Read your answers once more. Nothing has been sent yet.</p><dl class="ui-dl ui-dl--rows rows">' + rows() + '</dl><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="send">Send application</button></div>';
+      ended = true; c.innerHTML = '<div class="top">' + back() + '</div><h1 tabindex="-1">That was the last question</h1><p class="lead">Read your answers once more. Nothing has been sent yet.</p><dl class="ui-dl ui-dl--rows rows">' + rows() + '</dl><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="send">Send application</button></div>';
       if (focus) land($('h1')); return;
     }
     if (at === 'stop') {
@@ -183,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
     c.innerHTML = '<form id="form" novalidate><div class="top">' + (path().indexOf(at) ? back() : '') + '<span>Question ' + nth() + ' of ' + total() + '</span>' + (done ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-dialog="answers">Your answers</button>' : '') + '</div>' + (why ? '<p class="added" role="status">' + ICON('info') + '<span>' + why + '</span></p>' : '') +
       '<h1 id="ask" tabindex="-1">' + (q.ask ?? q.label) + '</h1><p class="lead" id="why">' + q.why + '</p>' + field(at, a, { bare: true }) + '<div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl" id="next">Continue</button><span class="ui-small ui-muted">or press Enter</span></div></form>';
     $$('.ui-choice', c).forEach((l, i) => l.insertAdjacentHTML('beforeend', '<kbd class="ui-kbd" aria-hidden="true">' + (i + 1) + '</kbd>'));
-    if (clash(a) && at === 'plan') mark(at, clash(a));
+    words(); if (clash(a) && at === 'plan') mark(at, clash(a));
     if (focus) { land($('h1')); if (!q.opts && matchMedia('(pointer: fine)').matches) $('.ui-input', c).focus({ preventScroll: true }); }
   }
   function to(id, push = true) { ui.close('answers'); at = id; if (push) past.go({ at }); draw(); why = ''; }
@@ -220,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (e.key === 'Enter' && !e.target.closest('button, a')) { e.preventDefault(); by('form').requestSubmit(); }
   });
   by('answers').addEventListener('ui:open', () => { by('sofar').innerHTML = rows(); });
-  listen(by('col'), a, () => {});
+  listen(by('col'), a, words);
   function send() { at = 'sent'; past.go({ at }); by('leave').hidden = true; by('rail').hidden = true; by('col').innerHTML = sentPage(a); land($('h1')); }
   by('leave').onclick = () => { by('leave').hidden = true; by('rail').hidden = true; const n = nth(); by('col').innerHTML = awayPage(a, at === 'end' ? 'your answers' : at === 'stop' ? 'where you are registered' : 'question ' + n, path().filter((id) => !fault(id, a)).length + ' answers so far.'); land($('h1')); by('resume').onclick = () => draw(); };
   addEventListener('popstate', (e) => { if (at === 'sent') return past.go({ at }); const id = e.state?.at ?? 'place'; if (id === 'end' || id === 'stop' ? id === 'end' ? !open().length : stuck() : path().includes(id)) to(id, false); });

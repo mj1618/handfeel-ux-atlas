@@ -14,49 +14,49 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the people who read the list also move the work along: **Status dropdown badge** (`change-from-the-label`). Two presses in place. Leave it out for people who may only look.
 - If one row stands for many things, such as an order with 12 items: **Combined status badge** (`worst-one-speaks`). One problem cannot hide behind eleven items that are fine.
 - If payment and delivery move separately: **Two-part status badge** (`several-parts-of-one-state`). Two plain words beat one made-up word for every combination.
-- If something is not wrong yet, but must be looked at again: **Watch status with condition** (`watching-with-a-plan`). The badge has an end: after a number of orders or on a date, it asks for a decision.
+- If something is not wrong yet, but must be looked at again: **Watch status with review date** (`watching-with-a-plan`). The list shows the day to look again, and then the badge asks for a decision.
 
 ## Compare
 
 | Option | What it tells | Room it needs | Presses to change it | In a list of 100 rows | Main risk |
 |---|---|---|---|---|---|
-| Status badge | The state | One word | None, it only shows | Best | Too many colours at once |
+| Status badge | The state | One word | None, or a button beside it | Best | Too many colours at once |
 | Status badge with reason | State, reason and since when | Two lines | 2 | Fair, more to read | Reasons get out of date |
 | Status dropdown badge | The state and what can follow | One word and an arrow | 2 | Good, but many tab stops | A slip changes real data |
-| Combined status badge | The worst state, and how many | A few words per group | 2 | Best, it folds them | Old problem keeps it red |
+| Combined status badge | The worst state, and how many | A few words per group | 1 per item, once open | Best, it folds them | Old problem keeps it red |
 | Two-part status badge | Two states | Two words | 2 for each half | Good | Wider than one badge |
-| Watch status with condition | What to check, and until when | A badge and a panel | 1 per order, 1 to decide | For a few rows only | Nobody answers the question |
+| Watch status with review date | What is watched, and until when | A few words | 2 | Good, stop watching clears them | Forgotten if nobody opens the list |
 
 ## Options
 
 ### 1. Status badge (`quiet-dot-and-word`)
 
-A small coloured label, or a dot and a word, that says what state something is in. Best for: Any status in a list, a table or a page title. Avoid when: People need to know why, or want to change it on the spot. In the test: Read in a moment. The one filled badge pulls the eye, the rest stays calm.
+A small coloured label, or a dot and a word, that says what state something is in. Best for: Any status in a list, a table or a page title. Avoid when: People need to know why, or want to change it on the spot. In the test: Nothing to learn. The two filled badges stand out in a column of quiet dots.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/quiet-dot-and-word.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/quiet-dot-and-word-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/quiet-dot-and-word.html)
 
 ### 2. Status badge with reason (`state-with-reason`)
 
-Shows why and since when under the badge. Press it for details and the next step. Best for: Anything that waits: orders on hold, tickets, approvals. Avoid when: The reason is private, always the same, or nobody will keep it up to date. In the test: The question in your head is answered before you press anything.
+Shows why and since when under the badge. Press it for details and the next step. Best for: Anything that waits: orders on hold, tickets, approvals. Avoid when: The reason is private, always the same, or nobody will keep it up to date. In the test: Answers the question before it is asked. The panel then offers exactly the next step.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/state-with-reason.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/state-with-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/state-with-reason-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/state-with-reason.html)
 
 ### 3. Status dropdown badge (`change-from-the-label`)
 
-The badge is a menu button: press it and pick the next status. Best for: People who own the status and change it many times a day. Avoid when: The status follows from other facts, such as paid, or most viewers may not change it. In the test: Fast. The next status is the first entry, and a blocked one says what is missing.
+The badge is a menu button: press it and pick the next status. Best for: People who own the status and change it many times a day. Avoid when: The status follows from other facts, such as paid, or most viewers may not change it. In the test: Quick and safe. The menu says what else will happen before you pick.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/change-from-the-label.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/change-from-the-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/change-from-the-label-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/change-from-the-label.html)
 
 ### 4. Combined status badge (`worst-one-speaks`)
 
-One badge for a whole group: the worst status inside it, and how many have it. Best for: Things made of parts: orders with many items, checks before a release, shipments. Avoid when: There are only two parts, or people care about each one. In the test: Twenty-two items in four words. You open only the red ones.
+One badge for a whole group: the worst status inside it, and how many have it. Best for: Things made of parts: orders with many items, checks before a release, shipments. Avoid when: There are only two parts, or people care about each one. In the test: One line says how bad it is, and opening it shows only the items that matter.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/worst-one-speaks.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/worst-one-speaks.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/worst-one-speaks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/worst-one-speaks.html)
 
 ### 5. Two-part status badge (`several-parts-of-one-state`)
 
-Two statuses in one badge: payment on the left, delivery on the right. Best for: Orders and bookings where money and goods move separately. Avoid when: One status always follows the other: use one badge or steps. In the test: Money and goods are read apart, and a pair that does not add up says so.
+Two statuses in one badge: payment on the left, delivery on the right. Best for: Orders and bookings where money and goods move separately. Avoid when: One status always follows the other: use one badge or steps. In the test: Calm for two statuses at once. The sentence under a pair that does not add up is the best part.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/several-parts-of-one-state.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/several-parts-of-one-state.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/several-parts-of-one-state-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/several-parts-of-one-state.html)
 
-### 6. Watch status with condition (`watching-with-a-plan`)
+### 6. Watch status with review date (`watching-with-a-plan`)
 
-Shows that something is being watched, and when somebody must decide. Best for: Cases to keep an eye on: a customer with complaints, a shaky deal, a returning fault. Avoid when: Fine and not fine are enough, or nobody will record what happens in between. In the test: Calm and clear for one customer, but it is a panel with a badge, not a badge for a list.
+Says what is watched and until when. Then it changes to Decide now. Best for: Things to keep an eye on: a customer with complaints, a shaky deal, a returning fault. Avoid when: Something is already wrong, or nobody has to look at it again. In the test: The only list that says when to look again. Decide now stands out and offers three clear answers.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/watching-with-a-plan.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/watching-with-a-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/watching-with-a-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/watching-with-a-plan.html)
 
 ## Pitfalls
@@ -72,30 +72,30 @@ Shows that something is being watched, and when somebody must decide. Best for: 
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses count clicks and taps, not typing or scrolling; 0 means it could be read without a press. Goals were done in the demo state that shows them. Numbers are for the version after the fixes., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses count clicks and taps, not typing; 0 means it could be read without a press. The status badge was tested in its list state. Numbers are for the version after the fixes., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Any status in a list, a table or a page title: **Status badge**. The late order was found with no press and ease 7 of 7, because it was the only filled badge. It answers nothing else.
-- Best for Work that waits, when people ask why: **Status badge with reason**. The only option that gave both why and since when without a press, and it reached all five goals.
-- Best for People who move orders along all day: **Status dropdown badge**. Two presses to mark an order shipped. The others that could do it needed three or four.
-- Best for One row that stands for many items: **Combined status badge**. One late item out of five showed on the closed order, and settling all four items of another took three presses.
-- Best for Payment and delivery that move separately: **Two-part status badge**. Refunded, but still being packed was found with no press and stopped with two, ease 7 of 7. No other option shows a contradiction.
-- Best for Something to look at again later: **Watch status with condition**. It said when to come back with no press, ease 7 of 7. It reached none of the other goals, so use it beside a normal badge.
+- Best for Any list or page that shows a status: **Status badge**. The late order was found with no press, and it takes the least room.
+- Best for People keep asking why something waits: **Status badge with reason**. Reason and date were read with no press. It is the only option that reached all five goals.
+- Best for The people who read the list also change the status: **Status dropdown badge**. Shipped in two presses, back in one more, and the menu says what else happens.
+- Best for One row stands for many items: **Combined status badge**. The one late item among five was put right with one press.
+- Best for Payment and delivery move separately: **Two-part status badge**. It names the pair that does not add up, and two presses settled it.
+- Best for Not wrong yet, but somebody must look again: **Watch status with review date**. The only one that shows the day in the list. The badge with reason needed a press for it.
 
 Goals:
-1. Which customer do I ring first, and what went wrong there?
-2. Aroha rang: why is hers not moving, and how long has that been so?
-3. Aroha’s parcel has just left the building. Make the screen agree.
-4. Does anybody have to come back to this one, and on which day?
-5. Hard: one of these cannot be explained, or does not add up. Find it and sort it out.
+1. Which one is in the most trouble? I want to go there first.
+2. Why is this one not moving, and how long has that been so?
+3. That parcel has just left the building. Make the screen agree. Wrong one, take it back.
+4. Somebody has to come back to this one. On what day?
+5. Hard: one of them looks fine at first, but something in it is wrong. Find it and put it right.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Status badge | 2/5 | 0 | 2/5 | 3.2 | 2/5 | 0 | 2/5 | 3.2 | 0 |
-| Status badge with reason | 5/5 | 1.4 | 5/5 | 6 | 5/5 | 1.4 | 5/5 | 6 | 0 |
-| Status dropdown badge | 2/5 | 0.6 | 2/5 | 3.4 | 2/5 | 0.6 | 2/5 | 3.4 | 0 |
-| Combined status badge | 3/5 | 1.2 | 5/5 | 4.4 | 3/5 | 1.2 | 5/5 | 4.4 | 0 |
-| Two-part status badge | 5/5 | 1.6 | 5/5 | 5.6 | 5/5 | 1.6 | 5/5 | 5.6 | 0 |
-| Watch status with condition | 1/5 | 0 | 1/5 | 2.2 | 1/5 | 0 | 1/5 | 2.2 | 0 |
+| Status badge | 2/5 | 0.4 | 2/5 | 3 | 2/5 | 0.4 | 2/5 | 3 | 0 |
+| Status badge with reason | 5/5 | 1.2 | 5/5 | 6 | 5/5 | 1.2 | 5/5 | 6 | 0 |
+| Status dropdown badge | 2/5 | 0.6 | 2/5 | 3 | 2/5 | 0.6 | 2/5 | 3 | 0 |
+| Combined status badge | 3/5 | 0.6 | 4/5 | 4.4 | 3/5 | 0.6 | 4/5 | 4.4 | 0 |
+| Two-part status badge | 4/5 | 1.2 | 4/5 | 4.4 | 4/5 | 1.2 | 4/5 | 4.4 | 0 |
+| Watch status with review date | 2/5 | 0 | 2/5 | 3.2 | 2/5 | 0 | 2/5 | 3.2 | 0 |
 
 ## Often used with it
 

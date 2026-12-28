@@ -4,12 +4,12 @@
 A row of avatars above a list; press one to show only that person’s items.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Task lists and boards of one team of up to about 15 people
 - Avoid when: Hundreds of people can own rows, or people mostly filter by something else
 - Gains: One press for "what does Maya have?", no menu; Shows who has work and how much, before any filtering; Finds the work that nobody has
-- Costs: Takes 90 px over every list; Only answers one question: who; Does not grow: from about 15 people a search box is faster
+- Costs: Takes 90 px over every list; Only answers one question, who. It does not say what people do or how to reach them; Does not grow: from about 15 people a search box is faster
 - Seen in: Jira
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/faces-that-filter.html (add `?state=all`, `?state=nobody`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/faces-that-filter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/faces-that-filter-phone.jpg)
@@ -37,7 +37,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Faces that are not chosen stay in full colour: they can still be pressed
 - The choice is in the address, so a link shows the same view, and it is there on the next visit
 - The number is all the work of that person here. It does not change with the filter
-- Somebody who left keeps a face as long as work is waiting under that name
+- Somebody who left keeps a face as long as work is waiting under that name. In the list and in More the name reads "Tobias Renn, left" with the last word in the colour for wrong, or "Maya Okonkwo, away" in grey
+- A long first name is cut with dots; the number after it is not
 
 ## States
 
@@ -81,3 +82,12 @@ The faces are one strip from edge to edge that slides sideways, cut in the middl
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
+
+## Tested by agents, not by people
+
+- Feel: Very quick for what somebody has on the plate. It is a filter with faces, not a way to learn about a person.
+- Reached 4 of 10 goals, 0.5 presses on average, ease 3.5 of 7
+- Easy: One press per person, a second face adds to the first; The sentence with the count confirms what is shown; Nobody is a face too, so work without an owner is one press away
+- Hard: No role and no way to reach a person; On a phone the last people are three swipes away
+- Still open: A long first name is cut with dots under the face
+- Verdict: ship

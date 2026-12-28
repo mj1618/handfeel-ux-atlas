@@ -171,6 +171,11 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-ho
 function lineChart(el, o) {
   el.classList.add('chart'); el.tabIndex = 0; el.setAttribute('role', 'slider'); el.setAttribute('aria-valuemin', 1); el.setAttribute('aria-valuemax', o.points.length);
   el.setAttribute('aria-label', o.name + ', arrow keys move through it');
+  el._ro?.disconnect();
+  if (!o.lines.some((l) => l.values.filter((v) => v != null).length >= l.values.length / 2)) { // an empty frame would look broken
+    ['tabindex', 'role', 'aria-valuemin', 'aria-valuemax', 'aria-valuenow', 'aria-valuetext', 'aria-label'].forEach((k) => el.removeAttribute(k)); el.onpointermove = el.onpointerdown = el.onpointerleave = el.onblur = el.onkeydown = null;
+    el.innerHTML = o.lines.length ? `<p class="ui-muted" style="margin:0;min-height:${o.height || 240}px;display:grid;place-items:center;padding:0 16px;text-align:center">Too few visits at each point to draw a line. The figure for the whole period still counts.</p>` : ''; return;
+  }
   const n = o.points.length, fmt = o.fmt, all = o.lines.flatMap((l) => l.values).concat(o.then ? o.then.values : [], o.goal || []).filter((v) => v != null), top = Math.max(...all, 0) || 1;
   const raw = top * 1.06 / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((k) => k >= raw), max = Math.ceil(top * 1.02 / step) * step;
   let on = null, W, geo;
@@ -216,7 +221,7 @@ $('by').innerHTML = '<option value="">Nothing, one line</option>' + KEYS.map((k)
 $('limits').innerHTML = KEYS.map((k) => `<label><span>${DIMS[k].name}</span><span class="ui-select ui-select--sm"><select data-limit="${k}"><option value="">All</option>${DIMS[k].parts.map((p, i) => `<option value="${i}">${p}</option>`).join('')}</select></span></label>`).join('');
 const minus = (o, k) => { const c = { ...o }; delete c[k]; return c; };
 function drawAll() {
-  const m = S.metric, M = METRICS[m]; const crowded = M.ratio && S.by && DIMS[S.by].parts.length > 3 && S.only[S.by] == null; // thin parts jump about from day to day, so start with weeks
+  const m = S.metric, M = METRICS[m]; const crowded = M.ratio && (S.by && DIMS[S.by].parts.length > 3 && S.only[S.by] == null || S.period !== 'today' && count(range(S).all, S.only).v < 2800); // thin parts jump about from day to day, so start with weeks
   const R = range({ ...S, grain: S.period === '7' ? 'day' : S.grain || (S.period === '84' || crowded ? 'week' : 'day') }), now = count(R.all, S.only), then = R.then && count(R.allThen, S.only), by = S.by; keep(S);
   document.querySelectorAll('[name=m]').forEach((r) => r.checked = r.value === m); $('by').value = by;
   document.querySelectorAll('[data-limit]').forEach((s) => { s.value = S.only[s.dataset.limit] ?? ''; s.closest('label').classList.toggle('is-on', s.value !== ''); });

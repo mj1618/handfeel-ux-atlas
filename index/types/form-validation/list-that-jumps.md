@@ -96,8 +96,8 @@ The list fills the width and each line is at least 40 px high with a rule betwee
 ## Tested by agents, not by people
 
 - Feel: You see the whole job first, then get walked from one problem to the next.
-- Reached 8 of 8 goals, 2.3 presses on average, ease 6.8 of 7
-- Easy: Next one in the bottom bar never left a problem out and opened the closed part; Struck-out lines and the count show how far you are
-- Hard: After the first jump the list is off the screen, so the bar has to carry the rest; Nothing is said before Save, so every slip is found late
+- Reached 10 of 10 goals, 2.1 presses on average, ease 6.5 of 7
+- Easy: Next one never left a problem out and opened the closed part; Next one and Save stay in one place, so three problems were three presses in the same corner; Struck-out lines and the count show how far you are
+- Hard: After the first jump the list is off the screen, so the bar has to carry the rest; A new mistake in another field is only found by the next Save
 - Still open: A double press on Save after a failed check takes the focus off the list. The list stays on the screen.
 - Verdict: ship

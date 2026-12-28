@@ -87,8 +87,8 @@ The same thing in a drawer with rows of 44 px. Going into a section and back kee
 
 ## Tested by agents, not by people
 
-- Feel: Calm inside one section. Going across to another part means stepping out first, through a link that is named after a page.
-- Reached 10 of 10 goals, 2 presses on average, ease 5.8 of 7
-- Easy: Settings opens nine pages without making the main menu longer; Search finds a page by an everyday word: "money back" gives Refunds
-- Hard: From Stock, the way to Refunds is "Back to Invoices", which does not say that the main menu is there; On a phone the drawer covers the first page of a section, so it takes a press to close it
+- Feel: Calm inside one section, and Settings has room for everything. Going across means out to the main menu first.
+- Reached 10 of 10 goals, 2.3 presses on average, ease 6.2 of 7
+- Easy: Typing "money back" in the search box and Enter opened Refunds: 4 keys and the words; Shipping is a row of its own, so the parcel price was the easiest to find here; Main menu brought back the page left before, also after a reload
+- Hard: From Stock to Refunds takes two presses, out and in again; On a phone the drawer stays open on the way back, so returning to Orders took one tap more than in the others
 - Verdict: ship

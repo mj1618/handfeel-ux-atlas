@@ -4,11 +4,11 @@
 The label sits in the empty box and moves to its top edge when you type.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
-- Best for: Short forms with well-known fields where height is scarce, or a design system that already works this way.
+- Best for: Short forms with well-known fields, such as sign-in, or a design system that already works this way.
 - Avoid when: Labels are long, forms are long, or many people use the form once. The label above the box is easier to read.
-- Gains: Saves the line above the box: 56 px for label and box together; The label stays visible after typing, unlike a plain placeholder; Works without script
+- Gains: Saves the line above the box: 56 px instead of 62, and instead of 70 on a phone; The label stays visible after typing, unlike a plain placeholder; Works without script
 - Costs: An empty field looks filled in, so it is easier to miss; The label is small once it has moved, and long ones are cut off; No example text in the box: the label is in the way
 - Seen in: Bootstrap (form-floating), MUI Text Field (label that shrinks into the border)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/floating-label.html (add `?state=all-filled`)
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Reduced motion: it jumps
 - A label that is too long is cut off with dots, so keep labels to about 25 characters
 - A press on the label focuses the box
-- In a box of several lines the label sits on the first line and stays at the top
+- In a box of several lines the label keeps a strip of its own at the top, and long text scrolls away below it, never under it
 - Do not mix with fields that have the label above: a form has one kind
 
 ## States
@@ -52,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The same at full width. This is where it earns its place: about 20 px less for each field.
+The same at full width. It saves 14 px for each field here, because a plain box is 44 px high on a phone.
 
 ## Accessibility
 
@@ -74,3 +74,12 @@ The same at full width. This is where it earns its place: about 20 px less for e
 
 - [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
 - [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
+
+## Tested by agents, not by people
+
+- Feel: The same as a plain field once you type. Before that, empty and filled boxes look alike at a glance.
+- Reached 8 of 9 goals, 3.1 presses on average, ease 4.9 of 7
+- Easy: Seeing what a filled box is about; Everything the plain field does
+- Hard: Spotting which boxes are still empty; Reading a long label: it is cut off
+- Still open: A label over about 25 characters is cut off, and the box offers no way to read it in full
+- Verdict: ship-with-caveats

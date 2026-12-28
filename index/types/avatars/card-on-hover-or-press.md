@@ -4,12 +4,12 @@
 Hover or press a name to see a small card with role, local time and contact buttons.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Comments, messages and documents in companies where people do not all know each other
 - Avoid when: Everybody knows everybody, or your contact facts are out of date
 - Gains: Answers "who is this?" in half a second and keeps your place in the text; Prevents a call at 3:41 in the morning; A short message can be sent from the card
-- Costs: Hidden: people find it by accident; Opens when nobody asked if the wait is too short; Needs its own form for touch and keyboard
+- Costs: Hidden: nothing in the text says that somebody has left or is away until the card is open; Opens when nobody asked if the wait is too short; Needs its own form for touch and keyboard
 - Seen in: GitHub, Microsoft Teams
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/card-on-hover-or-press.html (add `?state=closed`, `?state=loading`, `?state=failed`, `?state=restricted`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/card-on-hover-or-press.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/card-on-hover-or-press-phone.jpg)
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Any press inside the card pins it: from then on only the cross, Escape or a press outside closes it
 - It never covers the name. It sits under it, or above when there is no room
 - Name, role and picture are there at once, because the page knows them. The rest shows grey bars at the same height until it arrives, and is kept for the next time
-- Only one card at a time
+- Only one card at a time. A second press on the name closes it; the second half of a double press does not
 - Text you typed is kept if you go back or close, until the page closes
 - If the name is a link to a page in your product, keep the link and open the card with Alt and Up instead of a press
 
@@ -46,7 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Loading: name and role, three grey bars, Message already works
 - Failed: "The rest did not load." with Try again
 - Restricted: a reason and the person to ask, "Contact details are private. Kwame Adjei can pass on a message." with Message Kwame
-- Left: date and who looks after the work now
+- Left: date, who looks after the work now, and a button that writes to that person. Name somebody who is not away
 - Automation: what it does, when, that it cannot read replies, and who set it up
 
 ## Keyboard
@@ -85,3 +85,12 @@ A press opens the card as a sheet at the bottom with a cross and the two buttons
 - [Avatar with name and detail](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/person-line.md): A picture or initials, the name beside it, and one detail under it.
 - [Link preview hover card](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/preview-the-link.md) in Tooltips and popovers: Rest on a link to a record and a small card shows its main facts.
 - [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
+
+## Tested by agents, not by people
+
+- Feel: Answers who, where and what time it is there, and lets you write at once. You only have to know the name can be pressed.
+- Reached 6 of 10 goals, 1.2 presses on average, ease 4.4 of 7
+- Easy: Message sent without leaving the text; Local time and the difference are both given; For somebody who left it names the person to ask, with the button
+- Hard: Names in the text give no sign that somebody is away or gone; The card covers the comments under it
+- Still open: The names of authors look like plain bold text until the pointer is on them
+- Verdict: ship

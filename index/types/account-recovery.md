@@ -3,7 +3,7 @@
 
 Get back in after forgetting your password or being signed out.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: forgot password, reset password, password recovery, reset link, reset code, session timeout, session expired, idle timeout, auto sign-out, re-authentication, sign in again, lock screen, PIN lock, switch user.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -11,7 +11,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If people sign in with a password: **Password reset by email link** (`link-in-the-mail`). Somebody forgets every day, and everybody knows this flow. Build it first.
 - If people fill in or write things that take a while: **Session expired dialog** (`sign-in-again-in-place`). Sessions end for many reasons. Signing in over the page keeps what they typed. Build it beside the reset.
-- If they forget in the middle of a checkout, or you make an app: **Password reset by code** (`code-on-the-same-page`). The order stays in view, and there is no second tab or deep link.
+- If they forget in the middle of a checkout, or you make an app: **Password reset by code** (`code-on-the-same-page`). The order stays in view, and it took one press less than the link.
 - If the page shows money, health or addresses on shared computers: **Session timeout warning** (`about-to-sign-out`). An open page is the risk, so quiet time has to end it. The warning and the saved draft make that bearable.
 - If several people take turns at one till or counter: **Screen lock with PIN** (`quick-lock`). Four digits are quick enough that people really lock, and everybody works under their own name.
 
@@ -20,36 +20,36 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | When it appears | Do you leave the page? | What proves it is you | Work left open | Main weakness | On a phone |
 |---|---|---|---|---|---|---|
 | Password reset by email link | You press Forgot password | Yes, through your email | Access to your email | Opens again after the reset | The email can be slow | Good |
-| Session expired dialog | Session gone, and you press Save | No, a dialog over it | Password or emailed code | Stays on screen, then saves | Page stays readable while signed out | Very good, a sheet |
+| Session expired dialog | Session gone, and you press Save | No, a dialog over it | Password or emailed code | Stays on screen, then saves | Page stays readable until sign-out | Very good, a sheet |
 | Password reset by code | You press Forgot password | No | Access to your email | Stays beside the form | Six digits to copy over | Very good, code is offered |
-| Session timeout warning | After 13 quiet minutes | Only if you do not answer | One press, or your password | Saved, hidden, then restored | Interrupts people who are reading | Fair, phones lock themselves |
+| Session timeout warning | After 13 quiet minutes | Only if you do not answer | One press, or your password | Saved, hidden, then restored | Interrupts people who sit and read | Fair, phones lock themselves |
 | Screen lock with PIN | Lock button, or 2 quiet minutes | It is hidden, not closed | Four digits or a fingerprint | Everybody keeps their own | PINs get shared | Fair, made for shared screens |
 
 ## Options
 
 ### 1. Password reset by email link (`link-in-the-mail`)
 
-Give your email, open the link, choose a new password, and you are signed in. Best for: Nearly every product with passwords. The default, and the one to build first. Avoid when: People are in the middle of a checkout, use an app where links open the wrong place, or share a mailbox.
+Give your email, open the link, choose a new password, and you are signed in. Best for: Nearly every product with passwords. The default, and the one to build first. Avoid when: People are in the middle of a checkout, use an app where links open the wrong place, or share a mailbox. In the test: Calm and known. One question per page, and the order is still there at the end.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/link-in-the-mail.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/link-in-the-mail-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/link-in-the-mail.html)
 
 ### 2. Session expired dialog (`sign-in-again-in-place`)
 
-Your session ended: sign in again in a dialog, and nothing you typed is lost. Best for: Editors, long forms, admin screens and any page that stays open for hours or days. Avoid when: What is on the page must be hidden from the next person at the computer. Then clear the page as well.
+Your session ended: sign in again in a dialog, and nothing you typed is lost. Best for: Editors, long forms, admin screens and any page that stays open for hours or days. Avoid when: What is on the page must be hidden from the next person at the computer. Then clear the page as well. In the test: Hardly an interruption. The page never moves, and the press you made still counts.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/sign-in-again-in-place.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/sign-in-again-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/sign-in-again-in-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/sign-in-again-in-place.html)
 
 ### 3. Password reset by code (`code-on-the-same-page`)
 
-Type a six-digit code and a new password without leaving the page. Best for: Forgetting in the middle of a checkout, and in mobile and desktop apps. Avoid when: People come back days later or start the reset for later. A link in the email waits better than a code that is gone in ten minutes.
+Type a six-digit code and a new password without leaving the page. Best for: Forgetting in the middle of a checkout, and in mobile and desktop apps. Avoid when: People come back days later or start the reset for later. A link in the email waits better than a code that is gone in ten minutes. In the test: Quick and in one place. The total never leaves the screen while you fix the password.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/code-on-the-same-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/code-on-the-same-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/code-on-the-same-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/code-on-the-same-page.html)
 
 ### 4. Session timeout warning (`about-to-sign-out`)
 
-A countdown asks if you are still there before it signs you out. Best for: Banking, health, government and staff systems, where an open page on a shared computer is a real risk. Avoid when: Nothing on the page is private, or people read for a long time without touching anything. Keep them signed in.
+A countdown asks if you are still there before it signs you out. Best for: Banking, health, government and staff systems, where an open page on a shared computer is a real risk. Avoid when: Nothing on the page is private, or people read for a long time without touching anything. Keep them signed in. In the test: Polite but firm. You always know how long is left, and missing it costs one password.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/about-to-sign-out.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/about-to-sign-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/about-to-sign-out-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/about-to-sign-out.html)
 
 ### 5. Screen lock with PIN (`quick-lock`)
 
-Lock a shared screen, and unlock it or switch person with four digits. Best for: Tills, front desks, wards and workshops, where several people share one signed-in computer. Avoid when: Everybody has a device of their own. The system's lock does this already.
+Lock a shared screen, and unlock it or switch person with four digits. Best for: Tills, front desks, wards and workshops, where several people share one signed-in computer. Avoid when: Everybody has a device of their own. The system's lock does this already. In the test: The fastest of the five. Four digits and the half-done refund is there again.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/quick-lock.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/quick-lock.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/quick-lock-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/quick-lock.html)
 
 ## Pitfalls
@@ -60,11 +60,38 @@ Lock a shared screen, and unlock it or switch person with four digits. Best for:
 - Silence when the email does not come. Offer to send again after 30 seconds, name the sender to look for, and give a way in for somebody who has lost the mailbox.
 - Leaving other sessions open after a reset. End them, and say so.
 - Signing people in after a reset without thinking about it. It is the kinder flow and the one shown here, but security guidance such as OWASP's prefers a normal sign-in afterwards. If the account has a second step, ask for it before you let anybody in.
+- A lock screen where the only way past a forgotten PIN is to fail five times. Offer the password from the start.
 - Sending people to the sign-in page when a save fails with "not signed in". Whatever they wrote is gone.
 - A dialog that opens on top of somebody who is typing. Their next words go into it. Use a bar, and wait for them to press something.
 - Counting time in the browser with a timer. It stops when the laptop sleeps. Compare against the clock.
+- Leaving the last person's email or half-typed password in the form after they sign out or press "Someone else".
 - Keeping the draft only in the browser of a shared computer. The next person can open it.
 - A timeout on a product that holds nothing private. It only teaches people to resent you.
+
+## Test results
+
+agent-driven browser session, same goals on every option at both widths. Presses are clicks, taps and Enter. Typing on the keyboard is not counted, taps on an on-screen number pad are. Waiting was simulated with the clock buttons in the demo bar, which are not counted. The numbers are from the last run, after the fixes, when the way was already known, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A forgotten password in almost any product: **Password reset by email link**. Every goal was reached, also with a lost email and an hour-old link. It is what people expect, so build it first.
+- Best for A session that ends while somebody fills in a form: **Session expired dialog**. One press and the page carries on. Nothing typed was lost, not even after Not now.
+- Best for A forgotten password in a checkout or an app: **Password reset by code**. Two presses against three for the link, and the total stays on the screen.
+- Best for Private pages on computers that others use: **Session timeout warning**. The page hides itself when nobody is there. Coming back took one password, with the text and the cursor in place.
+- Best for One till or counter with several people: **Screen lock with PIN**. Four digits to get back in, one press to lock, and each person finds their own open work.
+
+Goals:
+1. I am shut out. Let me get going where I stopped
+2. I mistype at the first attempt. Let me recover
+3. I cannot remember the secret I normally need, or nothing turns up. Find me an alternative route
+4. I walked off for ages. Let me resume without redoing anything
+5. This is a borrowed computer. Make sure a stranger cannot see my stuff
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Password reset by email link | 5/5 | 3.2 | 5/5 | 6 | 5/5 | 3.2 | 5/5 | 6 | 0 |
+| Session expired dialog | 5/5 | 1.8 | 5/5 | 6 | 5/5 | 1.8 | 5/5 | 6 | 0 |
+| Password reset by code | 5/5 | 2.2 | 5/5 | 6 | 5/5 | 2.2 | 5/5 | 6 | 0 |
+| Session timeout warning | 5/5 | 1.8 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 6.2 | 0 |
+| Screen lock with PIN | 5/5 | 0.6 | 5/5 | 6.8 | 5/5 | 3.8 | 5/5 | 6.8 | 0 |
 
 ## Often used with it
 
