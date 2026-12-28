@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind interview scorecards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all hiring options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .say { display: flex; gap: var(--sp-2); margin: 0; line-height: 21px; text-wrap: pretty; } .say > .ui-icon { flex: none; margin-top: 1px; } .say--warn > .ui-icon { color: var(--warn); } .say--good > .ui-icon { color: var(--good); }
+  .mail { margin: 0; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); white-space: pre-line; line-height: 21px; }
+  .ui-textarea { field-sizing: content; min-height: 64px; }
+  /* one answer out of a few, all words visible; real radio buttons underneath */
+  .scale { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); }
+  .scale label { position: relative; display: grid; align-content: center; justify-items: center; min-height: 34px; padding: 5px 4px; text-align: center; line-height: 18px; cursor: pointer; overflow-wrap: anywhere; } .scale label + label { border-left: 1px solid var(--line); }
+  .scale input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .scale label:hover { background: var(--wash-1); } .scale label:first-child { border-radius: 7px 0 0 7px; } .scale label:last-child { border-radius: 0 7px 7px 0; }
+  .scale label:has(:checked) { background: var(--wash-accent); box-shadow: inset 0 0 0 1.5px var(--accent); font-weight: var(--fw-strong); }
+  .scale label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 1; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 120px; } .h1 { font-size: 22px; line-height: 29px; } .scale label { min-height: 44px; } }
+
+  /* ---- this option ---- */
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line); } .head > div { flex: 1 1 260px; min-width: 0; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-10); align-items: start; padding-top: var(--sp-6); } .side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-6); padding-left: var(--sp-8); border-left: 1px solid var(--line); }
+  .form { display: grid; gap: var(--sp-8); } .crit { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: var(--sp-3); } .crit legend { padding: 0 0 var(--sp-3); } .crit legend b { display: block; font-size: var(--fs-16); line-height: 24px; } .crit .ui-textarea { min-height: 64px; }
+  .crit legend span { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .rater { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .raters { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } .rater .ui-status { justify-self: end; } .rater .ui-btn { grid-column: 2 / -1; justify-self: start; margin-top: 6px; }
+  .board { display: grid; gap: 0; } .axis, .row { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); } .axis span { padding: 0 4px 8px; text-align: center; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .axis { border-bottom: 1px solid var(--line-press); }
+  .line { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; } .row { align-items: center; } .row h3 { margin: 0; padding-right: var(--sp-3); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .row h3 small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .row h3 small.is-far { color: var(--warn); font-weight: var(--fw-medium); }
+  .cell { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 7px; min-height: 44px; position: relative; } .cell::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--line); } .cell .ui-avatar { position: relative; box-shadow: 0 0 0 2px var(--surface); } .cell.is-me .ui-avatar--6 { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .notes { display: grid; gap: var(--sp-3); margin: var(--sp-3) 0 var(--sp-2); padding: var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); list-style: none; } .notes li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--sp-3); } .notes p { margin: 0; line-height: 21px; } .notes .ui-avatar { margin-top: 2px; } .notes small { color: var(--text-muted); font-size: var(--fs-13); }
+  .notes button.ui-link { padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-13); cursor: pointer; } .fold { margin: 4px 0 0 -10px; }
+  .calls { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); margin: 0 0 var(--sp-6); padding: 0; list-style: none; } .calls li { display: flex; align-items: center; gap: var(--sp-2); }
+  .hush { display: flex; gap: var(--sp-3); align-items: flex-start; } .hush .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  @media (max-width: 1000px) and (min-width: 861px) { .cols { grid-template-columns: minmax(0, 1fr) 272px; gap: var(--sp-6); } .side { padding-left: var(--sp-6); } }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .side { position: static; padding: var(--sp-6) 0 0; border: 0; border-top: 1px solid var(--line); } .is-form .side { order: -1; border: 0; padding: 0; } .is-form .side > div { display: none; } }
+  @media (max-width: 640px) {
+    .axis { grid-template-columns: repeat(4, minmax(0, 1fr)); position: sticky; top: 0; z-index: 2; background: var(--surface); padding-top: 8px; } .axis span:first-child { display: none; } .axis span { font-size: 12px; } .row { grid-template-columns: repeat(4, minmax(0, 1fr)); } .row h3 { grid-column: 1 / -1; padding: 0; } .row h3 small { display: inline; margin-left: 6px; }
+    .levels .scale { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr 1fr 1fr 1fr; } .levels .scale label:nth-child(5) { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); border-radius: 0 0 7px 7px; min-height: 40px; } .levels .scale label:nth-child(1) { border-radius: 7px 0 0 0; } .levels .scale label:nth-child(4) { border-radius: 0 7px 0 0; } .send .ui-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><span class="ui-avatar ui-avatar--lg ui-avatar--5" aria-hidden="true">NR</span><div><h1 class="h1">Nadia Rahman</h1><p class="quiet">Interview for Customer support specialist, Wed 23 Dec</p></div><button class="ui-btn" id="papers"><i data-ui-icon="file"></i>Application</button></header>
+  <div class="cols" id="cols"><section id="main"></section><aside class="side" id="side" aria-label="Interviewers and decision"></aside></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="mod" data-ui-strict aria-labelledby="mod-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mod-t">Change my score</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack levels"><p class="quiet">The others see that you changed it, and what it was before.</p><div id="mod-s"></div><div class="ui-field"><label class="ui-label" for="mod-why">What changed your mind?</label><textarea class="ui-textarea" id="mod-why" rows="2"></textarea></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="mod-go">Save score</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="cv" aria-labelledby="cv-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cv-t">Nadia Rahman’s application</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows"><div><dt>Now</dt><dd>Support agent, online bookshop, since 2023</dd></div><div><dt>Before</dt><dd>Call centre, energy company, 2021 to 2023</dd></div><div><dt>Lives in</dt><dd>Melbourne</dd></div><div><dt>Saturdays</dt><dd>Yes, every second one</dd></div><div><dt>Can start</dt><dd>1 February 2027</dd></div></dl></div></dialog>
+<script>
+/* ---- the same job, people and answers in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, TODAY = D.iso(D.today());
+const JOB = 'Customer support specialist', KEEP = '28 June 2027';
+const STAFF = { grace: { name: 'Grace Nakamura', av: 6 }, tom: { name: 'Tom Abernathy', av: 2 }, aisha: { name: 'Aisha Bello', av: 3 }, luca: { name: 'Luca Ferrante', av: 1 } };
+const first = (p) => p.name.split(' ')[0], initials = (n) => { const w = n.split(' '); return w[0][0] + w[w.length - 1][0].toUpperCase(); };
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+const say = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const daysAgo = (s) => Math.round((D.fromIso(TODAY) - D.fromIso(s)) / 864e5), count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+
+/* ---- this option ---- */
+const LEVEL = ['', 'No sign', 'Some', 'Good', 'Strong'], CALL = { nope: 'Definitely not', no: 'No', yes: 'Yes', sure: 'Definitely' };
+const CRIT = [
+  { id: 'calm', name: 'Stays calm with upset customers', ask: 'Ask: “Tell me about a customer who shouted at you. What did you do first?”' },
+  { id: 'solves', name: 'Solves problems', ask: 'Ask: “What went wrong again and again in your last job? What did you change?”' },
+  { id: 'writes', name: 'Writes clearly', ask: 'Look at the email that Nadia wrote during the interview.' },
+  { id: 'team', name: 'Works well with others', ask: 'Ask: “When did a colleague disagree with you? How did it end?”' }];
+const FULL = { calm: [4, 'Let the man finish, repeated what he wanted, then gave him two choices. He wrote to thank her a week later.'], solves: [3, 'Found out why gift cards failed and wrote it up. Others had to push it through.'], writes: [3, 'Short and friendly. Forgot to say when she will write again.'], team: [3, 'Told her lead that the late shift was unfair, and brought a new plan with her.'], call: 'yes' };
+const START = { calm: FULL.calm, solves: [3, ''] };
+const TOM = { calm: [4, 'Stayed friendly when I played the angry customer, also the third time.'], solves: [3, 'The gift card story: a real cause, a real fix.'], writes: [3, 'Clear. One sentence too long.'], team: [0, ''], call: 'yes' };
+const AISHA = { calm: [2, 'When I pressed her on refunds she got short with me: “That is just the rule.”'], solves: [4, 'Two good examples, and she knew the figures by heart.'], writes: [3, 'Easy to read, warm.'], team: [3, 'Speaks well of people she disagreed with.'], call: 'yes' };
+let mine, phase, inn, folds, was, dec, changing, reminded;
+const has = (id) => id === 'grace' ? mine : id === 'tom' ? TOM : AISHA, who = () => ['grace', 'tom', 'aisha'].filter((x) => x === 'grace' || inn.includes(x));
+const scale = (name, v, mod) => `<div class="scale" role="radiogroup" aria-label="Score">${[1, 2, 3, 4, 0].map((n) => `<label><input type="radio" name="${name}" value="${n}" ${v === n ? 'checked' : ''}><span>${n ? `${n} ${LEVEL[n]}` : 'Did not come up'}</span></label>`).join('')}</div>`;
+const doneN = () => CRIT.filter((c) => mine[c.id]?.[0] != null).length;
+const raters = () => `<ul class="raters">${['grace', 'tom', 'aisha'].map((id) => `<li class="rater" data-r="${id}">${face(STAFF[id])}<span>${id === 'grace' ? 'You' : STAFF[id].name}</span>${id === 'grace' ? (phase === 'form' ? `<span class="ui-status ui-status--part" id="me-n">${doneN()} of 4</span>` : '<span class="ui-status ui-status--done">In</span>') : inn.includes(id) ? '<span class="ui-status ui-status--done">In</span>' : '<span class="ui-status">Not in yet</span>'}${phase !== 'form' && !inn.includes(id) && id !== 'grace' ? `<button class="ui-btn ui-btn--sm" id="remind" ${reminded ? 'aria-disabled="true"' : ''}>${reminded ? 'Reminder sent' : `Remind ${first(STAFF[id])}`}</button>` : ''}</li>`).join('')}</ul>`;
+function drawForm() {
+  $('main').innerHTML = `<form class="form levels" id="form" novalidate><div><h2 class="h2">Your scorecard</h2><p class="quiet">1 no example, 2 a vague one, 3 a clear example with a result, 4 several, also from a hard case.</p></div>
+    ${CRIT.map((c) => `<fieldset class="crit" data-c="${c.id}"><legend><b>${c.name}</b><span>${c.ask}</span></legend>${scale(`s-${c.id}`, mine[c.id]?.[0])}
+      <p class="ui-error" id="e-${c.id}" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+      <div class="ui-field"><label class="ui-label" for="w-${c.id}">What did you hear or see?</label><textarea class="ui-textarea" id="w-${c.id}" rows="2" aria-describedby="e-${c.id}">${esc(mine[c.id]?.[1] || '')}</textarea></div></fieldset>`).join('')}
+    <fieldset class="crit" data-c="call"><legend><b>Would you hire Nadia for this job?</b></legend><div class="scale" role="radiogroup" aria-label="Would you hire Nadia">${Object.entries(CALL).map(([k, t]) => `<label><input type="radio" name="call" value="${k}" ${mine.call === k ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div><p class="ui-error" id="e-call" hidden><i data-ui-icon="alert sm"></i><span></span></p></fieldset>
+    <div class="send ui-stack ui-stack--sm"><div><button class="ui-btn ui-btn--primary ui-btn--lg">Hand in my scorecard</button></div><p class="quiet">Saved as you type. After you hand it in you see the others’, and they see yours.</p></div></form>`;
+  $('side').innerHTML = `<div><h2 class="h2">Interviewers</h2>${raters()}</div><p class="hush"><i data-ui-icon="eye-off"></i><span>Tom’s and Aisha’s scores are hidden until yours are in, so that they do not change your mind.</span></p>`;
+}
+const spread = (c) => { const v = who().map((x) => has(x)[c][0]).filter(Boolean); return v.length > 1 ? Math.max(...v) - Math.min(...v) : 0; };
+function note(id, c) {
+  const [s, t] = has(id)[c], w = id === 'grace' && was[c];
+  return `<li>${face(STAFF[id])}<div><p><b>${id === 'grace' ? 'You' : first(STAFF[id])}: ${s ? `${s} ${LEVEL[s]}` : 'did not come up'}</b>${w ? ` <small>was ${w[0] ? `${w[0]} ${LEVEL[w[0]]}` : 'not scored'}, changed after seeing the others</small>` : ''}</p><p>${t ? esc(t) : '<span class="ui-muted">No note</span>'}</p>${id === 'grace' && phase !== 'decided' ? `<button class="ui-link" data-mod="${c}">Change my score</button>` : ''}</div></li>`;
+}
+function lineHtml(c) {
+  const d = spread(c.id), open = folds[c.id] ?? d >= 2, miss = who().filter((x) => !has(x)[c.id][0]);
+  return `<div class="line" id="l-${c.id}"><div class="row"><h3>${c.name}<small class="${d >= 2 ? 'is-far' : ''}">${d >= 2 ? `${d} apart: talk about this` : d ? '1 apart' : miss.length === who().length - 1 ? 'Only one score' : 'You agree'}${miss.length ? `. ${list(miss.map((x) => x === 'grace' ? 'You' : first(STAFF[x])))} did not ask` : ''}</small></h3>${[1, 2, 3, 4].map((n) => { const f = who().filter((x) => has(x)[c.id][0] === n); return `<div class="cell ${f.includes('grace') ? 'is-me' : ''}">${f.map((x) => face(STAFF[x])).join('')}<span class="ui-sr">${LEVEL[n]}: ${f.length ? list(f.map((x) => x === 'grace' ? 'you' : first(STAFF[x]))) : 'nobody'}</span></div>`; }).join('')}</div>
+    ${open ? `<ul class="notes">${who().map((x) => note(x, c.id)).join('')}</ul>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--sm fold ui-btn--fold" data-fold="${c.id}" aria-expanded="${open}">${open ? 'Hide notes' : `Show ${who().length} notes`}<span class="ui-sr"> on ${c.name}</span></button></div>`;
+}
+function drawAll() {
+  const far = CRIT.filter((c) => spread(c.id) >= 2), order = [...CRIT].sort((a, b) => spread(b.id) - spread(a.id)), miss = ['tom', 'aisha'].filter((x) => !inn.includes(x));
+  $('main').innerHTML = `<h2 class="h2" id="all-t" tabindex="-1">${miss.length ? `${who().length} of 3 scorecards are in` : far.length ? `All three are in. Talk about ${far.length === 1 ? 'one point' : `${far.length} points`}` : 'All three are in, and nobody is far apart'}</h2><p class="quiet" style="margin-bottom:var(--sp-5)">Points where you are furthest apart come first.</p>
+    <div class="board"><div class="axis" aria-hidden="true"><span></span>${[1, 2, 3, 4].map((n) => `<span>${n} ${LEVEL[n]}</span>`).join('')}</div>${order.map(lineHtml).join('')}</div>`;
+  drawSide();
+}
+function drawSide() {
+  const miss = ['tom', 'aisha'].filter((x) => !inn.includes(x));
+  const calls = `<div><h2 class="h2">Would you hire Nadia?</h2><ul class="raters">${['grace', 'tom', 'aisha'].map((id) => who().includes(id) ? `<li class="rater">${face(STAFF[id])}<span>${id === 'grace' ? 'You' : STAFF[id].name}</span><b>${CALL[has(id).call]}</b></li>` : `<li class="rater">${face(STAFF[id])}<span>${STAFF[id].name}</span><span class="ui-status">Not in yet</span><button class="ui-btn ui-btn--sm" id="remind" ${reminded ? 'aria-disabled="true"' : ''}>${reminded ? 'Reminder sent' : `Remind ${first(STAFF[id])}`}</button></li>`).join('')}</ul></div>`;
+  $('side').innerHTML = calls + (phase === 'decided' ? `<div class="ui-stack ui-stack--sm"><h2 class="h2" id="dec-t" tabindex="-1">Decided: ${DEC[dec.what].done}</h2><p>${esc(dec.why)}</p><p class="quiet">Grace Nakamura, today. Kept with the application until 28 June 2027.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="step">${DEC[dec.what].next}</button><button class="ui-btn" id="undec">Change</button></div></div>`
+    : `<form class="ui-stack" id="dec" novalidate><div><h2 class="h2">Decision</h2><p class="quiet">${miss.length ? `${list(miss.map((x) => first(STAFF[x])))} has not scored yet. Wait, or decide without.` : 'You lead this hire, so you decide. Talk with Tom and Aisha first.'}</p></div><div class="ui-choices" role="radiogroup" aria-label="Decision">${Object.entries(DEC).map(([k, v]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="dec" value="${k}"><span>${v.label}</span></label>`).join('')}</div><p class="ui-error" id="e-dec" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+      <div class="ui-field"><label class="ui-label" for="why">Why</label><textarea class="ui-textarea" id="why" rows="3" aria-describedby="why-h"></textarea><p class="ui-help" id="why-h">About the job, not the person. Nadia may ask to see it.</p></div><div><button class="ui-btn ui-btn--primary">Save decision</button></div></form>`);
+}
+const DEC = { offer: { label: 'Make an offer', done: 'make an offer', next: 'Write the offer' }, again: { label: 'One more interview', done: 'one more interview', next: 'Plan the interview' }, no: { label: 'Say no', done: 'say no', next: 'Write to Nadia' } };
+function draw() { $('cols').classList.toggle('is-form', phase === 'form'); phase === 'form' ? drawForm() : drawAll(); }
+const err = (id, t) => { const e = $(`e-${id}`); e.hidden = !t; if (t) e.querySelector('span').textContent = t; return t; };
+const wrong = (c) => { const m = mine[c.id]; return m?.[0] == null ? 'Choose a score, or “Did not come up”.' : (m[0] === 1 || m[0] === 4) && !m[1].trim() ? `Write one sentence on why it is ${LEVEL[m[0]] === 'Strong' ? 'strong' : 'a 1'}.` : ''; };
+document.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (e.target.id === 'form') {
+    const bad = CRIT.filter((c) => err(c.id, wrong(c))).map((c) => c.id); if (err('call', mine.call ? '' : 'Choose one of the four.')) bad.push('call');
+    if (bad.length) { const f = document.querySelector(`[data-c="${bad[0]}"]`), m = mine[bad[0]]; (m?.[0] != null && bad[0] !== 'call' ? f.querySelector('textarea') : f.querySelector('input')).focus(); return; }
+    phase = 'all'; draw(); scrollTo(0, 0); $('all-t').focus({ preventScroll: true });
+  } else if (e.target.id === 'dec') {
+    const w = document.querySelector('[name="dec"]:checked'), t = $('why').value.trim();
+    if (err('dec', !w ? 'Choose one of the three.' : !t ? 'Write one sentence on why.' : '')) { (w ? $('why') : document.querySelector('[name="dec"]')).focus(); return; }
+    dec = { what: w.value, why: t }; phase = 'decided'; drawAll(); $('dec-t').focus();
+  }
+});
+document.addEventListener('change', (e) => {
+  const t = e.target; if (t.name?.startsWith('s-')) { const c = t.name.slice(2); mine[c] = [+t.value, mine[c]?.[1] || $(`w-${c}`).value]; $('me-n').textContent = `${doneN()} of 4`; if (!$(`e-${c}`).hidden) err(c, wrong(CRIT.find((x) => x.id === c))); }
+  if (t.name === 'call') { mine.call = t.value; err('call', ''); }
+});
+document.addEventListener('input', (e) => { const t = e.target; if (t.id.startsWith('w-')) { const c = t.id.slice(2); (mine[c] ??= [null, ''])[1] = t.value; if (!$(`e-${c}`).hidden) err(c, wrong(CRIT.find((x) => x.id === c))); } });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.fold) { const c = b.dataset.fold; folds[c] = b.getAttribute('aria-expanded') !== 'true'; $(`l-${c}`).outerHTML = lineHtml(CRIT.find((x) => x.id === c)); document.querySelector(`[data-fold="${c}"]`).focus(); }
+  if (b.dataset.mod) { changing = b.dataset.mod; $('mod-t').textContent = CRIT.find((c) => c.id === changing).name; $('mod-s').innerHTML = scale('mod-n', mine[changing][0]); $('mod-why').value = ''; ui.open('mod', b); }
+  if (b.id === 'mod-go') { const n = +document.querySelector('[name="mod-n"]:checked').value, t = $('mod-why').value.trim(), c = changing; if (n !== mine[c][0]) was[c] ??= [...mine[c]]; if (was[c]?.[0] === n) delete was[c]; mine[c] = [n, t || mine[c][1]]; folds[c] = true; ui.close('mod'); drawAll(); document.querySelector(`[data-mod="${c}"]`).focus(); }
+  if (b.id === 'remind' && !reminded) { reminded = true; b.textContent = 'Reminder sent'; b.setAttribute('aria-disabled', 'true'); ui.say('Reminder sent to Aisha'); }
+  if (b.id === 'papers') ui.open('cv', b);
+  if (b.id === 'undec') { phase = 'all'; const d = dec; drawSide(); document.querySelector(`[name="dec"][value="${d.what}"]`).checked = true; $('why').value = d.why; $('why').focus(); drawNotes(); }
+  if (b.id === 'step') ui.toast(`${DEC[dec.what].next}: opens on Nadia’s page`);
+});
+const drawNotes = () => CRIT.forEach((c) => { $(`l-${c.id}`).outerHTML = lineHtml(c); });
+document.addEventListener('ui:state', ({ detail: { state: s } }) => {
+  mine = structuredClone(s === 'default' ? START : FULL); inn = ['tom', 'aisha']; folds = {}; was = {}; dec = null; reminded = false; phase = 'form';
+  if (s === 'not-complete') { mine = { calm: [4, ''], solves: [3, 'Found out why gift cards failed.'], writes: [3, ''] }; }
+  if (s === 'one-missing') { inn = ['tom']; phase = 'all'; }
+  if (s === 'all-in') phase = 'all';
+  if (s === 'score-changed') { phase = 'all'; was.calm = FULL.calm; mine.calm = [3, 'Aisha is right about the refund question. The rest was strong.']; folds.calm = true; }
+  if (s === 'decided') { phase = 'decided'; dec = { what: 'offer', why: 'Clear examples on all four points. She gets short when pressed about rules: Tom practises refund calls with her in the first month.' }; }
+  draw();
+  if (s === 'not-complete') { CRIT.forEach((c) => err(c.id, wrong(c))); err('call', 'Choose one of the four.'); }
+});
+</script>
+</body>
+</html>

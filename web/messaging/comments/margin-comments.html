@@ -19,7 +19,7 @@
   .cm .ui-comment__head { flex-wrap: wrap; gap: 0 8px; min-height: 28px; padding-right: 32px; align-items: center; position: relative; } .cm .ui-comment__head > b { overflow-wrap: anywhere; } .cm .ui-comment__head > time, .cm .ui-comment__head > small { font-size: var(--fs-13); color: var(--text-muted); }
   .cm__more { position: absolute; right: -4px; top: 0; } .cm__more.ui-btn { --_h: 28px; color: var(--text-muted); }
   .cm .ui-comment__body { margin: 0; line-height: 21px; overflow-wrap: anywhere; white-space: pre-line; text-wrap: pretty; } .cm .ui-mention { white-space: normal; }
-  .cm.is-gone .ui-comment__body { color: var(--text-muted); font-style: italic; } .cm.is-lit { animation: lit 1.8s var(--ease-out); } @keyframes lit { 0%, 60% { background: var(--wash-accent); } }
+  .cm.is-gone .ui-comment__body { color: var(--text-muted); font-style: italic; } .cm.is-lit { animation: lit-cm 1.8s var(--ease-out); } @keyframes lit { 0%, 60% { background: var(--wash-accent); } } @keyframes lit-cm { 0%, 60% { background: var(--wash-accent); box-shadow: 0 0 0 6px var(--wash-accent); } }
   .cm > .wr { grid-column: 2; }
   .cm__bad { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; grid-column: 2; font-size: var(--fs-13); color: var(--bad); } .cm__bad > span { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); }
   .fold { margin-left: 38px; }
@@ -198,7 +198,7 @@ function card(t) {
 }
 function box(t) {
   if (t === draft) return writer({ label: 'New comment', placeholder: 'What about these words?', draft: 'new', onCancel: () => { DRAFTS.delete('new'); drop(); draw(); }, onSend(text) { const n = { id: newId(), on: draft.on, items: [{ id: newId(), by: 'me', at: now(), text }] }; THREADS.push(n); drop(); draw(); if (!small.matches) light(cards.get(n.id)); $(`.hl[data-t="${n.id}"]`)?.focus({ preventScroll: true }); ui.say('Comment added'); } });
-  const w = writer({ label: `Reply to ${full(head(t).by)}`, placeholder: 'Reply', send: 'Reply', idle: true, draft: t.id, onSend(text) { const c = { id: newId(), by: 'me', at: now(), text }; t.items.push(c); draw(); const n = $(`[data-item="${c.id}"]`); n?.scrollIntoView({ block: 'nearest' }); light(n); w.input.focus({ preventScroll: true }); ui.say('Reply added'); } }); if (w.input.value) w.classList.remove('is-idle'); return w;
+  const w = writer({ label: `Reply to ${full(head(t).by)}`, placeholder: 'Reply', send: 'Reply', idle: true, draft: t.id, onSend(text) { const c = { id: newId(), by: 'me', at: now(), text }; t.items.push(c); draw(); const n = $(`[data-item="${c.id}"]`); n?.scrollIntoView({ block: 'nearest' }); light(n); w.input.focus({ preventScroll: true }); w.scrollIntoView({ block: 'nearest' }); ui.say('Reply added'); } }); if (w.input.value) w.classList.remove('is-idle'); return w;
 }
 const drop = () => { if (draft) { cards.get(draft.id)?.remove(); cards.delete(draft.id); draft = null; } };
 /* Cards stand level with their words. The open one always does; the others make room above and below it. */
@@ -220,7 +220,7 @@ function changed(t) { if (sel === t && !THREADS.includes(t)) sel = null; draw();
 /* Selecting words shows one button, at the end of the selection. On a phone it stands at the bottom, clear of the system's own menu. */
 function anchors() {
   const s = getSelection(); if (!s.rangeCount || s.isCollapsed) return null; const r = s.getRangeAt(0), out = [];
-  for (const b of $$('.blk', doc)) { const n = b.firstElementChild; if (!r.intersectsNode(n)) continue; const len = (node, off) => { const x = document.createRange(); x.selectNodeContents(n); x.setEnd(node, off); return x.toString().length; }, all = n.textContent; let a = n.contains(r.startContainer) ? len(r.startContainer, r.startOffset) : 0, z = n.contains(r.endContainer) ? len(r.endContainer, r.endOffset) : all.length; while (a < z && /\s/.test(all[a])) a++; while (z > a && /\s/.test(all[z - 1])) z--; if (z > a) out.push({ block: b.dataset.b, start: a, end: z }); }
+  for (const b of $$('.blk', doc)) { const n = b.firstElementChild; if (!r.intersectsNode(n)) continue; const len = (node, off) => { const x = document.createRange(); x.selectNodeContents(n); x.setEnd(node, off); return x.toString().length; }, all = n.textContent; let a = n.contains(r.startContainer) ? len(r.startContainer, r.startOffset) : 0, z = n.contains(r.endContainer) ? len(r.endContainer, r.endOffset) : all.length; while (a < z && /\s/.test(all[a])) a++; while (z > a && /\s/.test(all[z - 1])) z--; const letter = (i) => /[\p{L}\p{N}]/u.test(all[i] ?? ''); if (z > a) { while (letter(a) && letter(a - 1)) a--; while (letter(z - 1) && letter(z)) z++; } if (z > a) out.push({ block: b.dataset.b, start: a, end: z }); }
   return out.length ? { out, r } : null;
 }
 let wait; document.addEventListener('selectionchange', () => { clearTimeout(wait); wait = setTimeout(offer, 120); });

@@ -100,7 +100,7 @@ One column: title, invoice, then payment. A bar at the bottom shows the amount, 
 - [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
 - Alternative to [Record a payment on an invoice](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/record-payment-on-invoice.md) in Payments in and reminders: A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
 - Alternative to [Payment method list](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
-- Alternative to [Statement with several invoices](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/statement-pick-invoices.md): All open invoices with tick boxes. Pay one, some or all of them in one payment.
+- Alternative to [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 
 ## Tested by agents, not by people
 

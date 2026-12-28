@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners with uneven income: invoices paid late, stock orders, tax days and wages that fall together
-- Avoid when: Income and costs are the same each month, or bills and invoices are not kept in the product
+- Avoid when: Income and costs are the same each month, or bills and invoices are not kept in the product. Take accounting-screen/cash-flow-planner when people decide which bill to pay in which week and save it, and bank-overview-pages/business-cash-overview when it is the first page of a bank; this one when people try what-ifs and only want to know if the money lasts
 - Gains: One day and one figure to remember; Every what-if says its effect before you switch it on; Seen weeks before the bank would tell you
 - Costs: Needs bills, wages and invoices with dates; Takings are a guess, and a small change in them moves the line a lot; A line hides which payments are behind it until you press
 - Seen in: Float

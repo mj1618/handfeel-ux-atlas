@@ -31,8 +31,8 @@ Rebuild it with the product's own components.
 1. Land on a page: its topic and every branch above it are open, its row is on a grey bar
 2. Press another title: the page changes, the tree stays where it was
 3. Press a chevron: only the branch opens, the page stays
-4. Press Edit: title and text turn into fields in the same place, with a small format bar above and Save below
-5. Save: "Saved. Priya is asked to look at your change." with Undo
+4. Press Edit: title and text turn into fields in the same place. The format bar is a strip above the text that stays under the top bar, and Save stays at the bottom edge
+5. Save: "Saved. Priya is asked to look at your change." with Undo. After the message is gone, "Put the old text back" stays in the line of facts
 6. Drag a page onto another to put it inside, or between two to give it that place. Or use Move to in its menu
 7. A message says where it went and offers Undo
 
@@ -44,6 +44,7 @@ Rebuild it with the product's own components.
 - Dragging starts after 6 px. Upper third of a row: before it. Lower third: after it. Middle: inside it. A shut branch opens after 0.6 seconds. The column scrolls near its ends. Escape cancels
 - Pages inside a moved page go along. Links keep working because they point at the page
 - Your own save counts as a check. Somebody else's save is live at once and asks the owner to look
+- Save without a change says "Nothing was changed" and does not count as a check
 - Leaving while writing keeps a draft and says so. The page offers "Go on writing"
 - Checked means: not older than the interval of the page. From 14 days before the date it counts as due
 - New page looks for a page with that name while you type and links to it
@@ -68,7 +69,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One column with the page. The tree is behind the menu button at the top left and opens as a drawer from the left, with rows of 44 px and the menu button always visible. Choosing a page shuts it. No dragging: Move to asks for the topic and the page to put it in. The trail above the title leads back up and leaves out the open page.
+One column with the page. The tree is behind the menu button at the top left and opens as a drawer from the left, at the open page, with rows of 44 px and the menu button always visible. Choosing a page shuts it. No dragging: Move to asks for the topic and the page to put it in. The trail above the title leads back up and leaves out the open page.
 
 ## Accessibility
 
@@ -103,9 +104,9 @@ One column with the page. The tree is behind the menu button at the top left and
 
 ## Tested by agents, not by people
 
-- Feel: Familiar at once. You always see where you are and what stands beside it.
-- Reached 8 of 10 goals, 1.5 presses on average, ease 5.1 of 7
-- Easy: One press to any page in an open branch; Editing happens in the same place, and Undo works; A mark in the tree shows pages without an owner
-- Hard: Pages in shut branches stay unseen, also their warnings; On a phone every change of page starts with the menu; Nothing says what changed
-- Still open: The page has no version history, so "what is different" stays open
+- Feel: You always see where you are, and mistakes are put right where you find them. Trouble in a shut branch stays out of sight.
+- Reached 10 of 12 goals, 2.2 presses on average, ease 4.9 of 7
+- Easy: The line about approval links straight to the page on large refunds; Correcting the open page took three presses, and the old text can be put back later; Warnings show in the tree without opening a page
+- Hard: Two of the three pages without an owner were in shut branches; On a phone each change of page starts with the menu or the search
+- Still open: Nothing shows what changed while you were away. A page history would be a separate piece
 - Verdict: ship

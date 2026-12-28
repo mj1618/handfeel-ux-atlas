@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who call, write and visit all day, with 5 to 40 contacts to handle
-- Avoid when: Managers want totals, or hundreds of equal calls have to be made: use a call queue
+- Avoid when: Managers want totals, or hundreds of equal calls have to be made: use a call queue. Take pipelines/list-by-next-step when the list is about deals and a short form in the row is enough; this one when people need the customer's history beside each task
 - Gains: No searching: the reason and the last words stand beside the button; Result and next step are one short form; Deals with nothing planned show up by themselves
 - Costs: No totals and no pipeline; Only as good as the tasks and the connected mailbox; Two panes need about 900 px
 - Seen in: HubSpot, Pipedrive

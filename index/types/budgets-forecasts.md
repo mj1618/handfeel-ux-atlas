@@ -38,7 +38,7 @@ Each line shows budget, spent so far and where it ends in June; the worst gaps c
 
 ### 2. Cash flow forecast (`cash-flow-forecast`)
 
-The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on. Best for: Owners with uneven income: invoices paid late, stock orders, tax days and wages that fall together. Avoid when: Income and costs are the same each month, or bills and invoices are not kept in the product.
+The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on. Best for: Owners with uneven income: invoices paid late, stock orders, tax days and wages that fall together. Avoid when: Income and costs are the same each month, or bills and invoices are not kept in the product. Take accounting-screen/cash-flow-planner when people decide which bill to pay in which week and save it, and bank-overview-pages/business-cash-overview when it is the first page of a bank; this one when people try what-ifs and only want to know if the money lasts.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/cash-flow-forecast.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/budgets-forecasts/previews/cash-flow-forecast.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/budgets-forecasts/previews/cash-flow-forecast-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/budgets-forecasts/cash-flow-forecast.html)
 
 ### 3. Monthly budget grid (`monthly-budget-grid`)
@@ -58,7 +58,7 @@ Share out the money you have into named envelopes; cover one that is over from a
 
 ### 6. 13-week cash flow table (`thirteen-week-table`)
 
-Weeks across, money in and out down the side; press a figure to see or move its payments. Best for: Bookkeepers, finance people and lenders who go through the weeks figure by figure. Avoid when: An owner only wants to know whether it will be all right: use the line.
+Weeks across, money in and out down the side; press a figure to see or move its payments. Best for: Bookkeepers, finance people and lenders who go through the weeks figure by figure. Avoid when: An owner only wants to know whether it will be all right: use the line. Take accounting-screen/cash-flow-planner when an owner moves single bills between weeks; this one when somebody checks every kind of payment and the sums must add up.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/thirteen-week-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/budgets-forecasts/previews/thirteen-week-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/budgets-forecasts/previews/thirteen-week-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/budgets-forecasts/thirteen-week-table.html)
 
 ### 7. Affordability check (`affordability-check`)

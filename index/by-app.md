@@ -41,7 +41,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## HR: staff, leave, rosters, pay
 
 - Screens: app-home-pages, team-wiki-pages, social-feeds, people-directories, hr-screen, job-board-pages, course-home-pages, lesson-pages
-- Parts: pipelines, change-history, working-hours, time-tracking, leave, rosters, pay-runs, quizzes
+- Parts: pipelines, change-history, working-hours, leave, rosters, pay-runs, hiring, quizzes
 
 ## Analytics: reports, charts, metrics
 
@@ -61,7 +61,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Education: courses, lessons, students
 
 - Screens: directory-pages, social-feeds, people-directories, video-pages, discussion-pages, course-home-pages, forum-home-pages, lesson-pages
-- Parts: text-editors, share-dialogs, comments, getting-paid, event-editors, working-hours, campaigns, quizzes
+- Parts: text-editors, share-dialogs, comments, getting-paid, working-hours, campaigns, hiring, quizzes
 
 ## Property: listings, tenants, viewings
 

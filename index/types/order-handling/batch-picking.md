@@ -76,6 +76,7 @@ Made for it. The shelf code, the number and the cart fill one screen without scr
 ## The same job elsewhere
 
 - watch: Shelf code and number on the wrist, with both hands free. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
+- Equivalent to [Pick list to tick off](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/pick-list.md) in Printed documents and PDFs: Place first, large quantities, a box to tick and room to write, in the order you walk.
 - Equivalent to [Full-screen packing mode](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/full-screen-packing-mode.md) in Shop admin order pages: One box fills the screen; press each item as it goes in, print, next box.
 
 ## Also consider

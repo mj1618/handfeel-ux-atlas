@@ -86,9 +86,10 @@
       <section class="blk" id="steps" aria-label="Steps"><h3 id="steps-h"></h3><div id="steps-l"></div><form class="plus" id="plus"><i data-ui-icon="plus sm"></i><input id="step" aria-label="Add a step" placeholder="Add a step" autocomplete="off"></form></section>
       <section class="blk" id="chat" aria-label="Comments"><h3 id="chat-h"></h3><div id="talk"></div></section>
     </div>
-    <form class="say" id="say" data-ui-foot><textarea class="ui-textarea" id="words" rows="1" aria-label="Comment" aria-keyshortcuts="c"></textarea><button class="ui-btn" id="send" hidden>Comment</button></form>
+    <form class="say" id="say" data-ui-foot><textarea class="ui-textarea" id="words" rows="1" aria-label="Comment" aria-keyshortcuts="c" aria-expanded="false" aria-controls="team" aria-autocomplete="list" role="combobox"></textarea><button class="ui-btn" id="send" hidden>Comment</button></form>
   </section>
 </div>
+<div class="ui-listbox" id="team" role="listbox" aria-label="People" popover="manual"></div>
 <script>
 {
   /* ---- the same team in every option of this type ---- */
@@ -191,6 +192,7 @@
   const val = (k, label, inner, cls = '') => (READ ? `<span class="v ${cls}">${inner}</span>` : `<button class="v ${cls}" data-fill="${k}" data-ui-menu="x" data-k="v-${k}" data-id="${cur}"${{ who: ' data-ui-key="a"', due: ' data-ui-key="d"' }[k] ?? ''} aria-label="${h(label)}">${inner}</button>`);
   function paintFacts() {
     const t = find(cur); if (!t) return; const w = t.waits && find(t.waits), after = tasks.filter((x) => x.waits === t.id && !t.done), l = seen(), nx = l.slice(l.indexOf(cur) + 1).map(find).find((x) => !x.done), left = t.steps.filter((s) => !s.done).length;
+    $('#words').placeholder = t.who && t.who !== ME ? `Write to ${first(t.who)} and the others` : 'Write a comment';
     const link = (x) => `<button class="ui-link" data-act="go" data-v="${x.id}">${h(x.title)}</button><small>${x.done ? 'Done' : `${h(full(x.who))}${x.due ? `, due ${day(x.due)}${late(x) ? `, <span class="late">${ago(x)}</span>` : ''}` : ''}`}</small>`;
     keep(() => {
       $('#finish').innerHTML = READ ? '' : t.done ? `<button class="ui-btn" data-act="done" data-ui-key="x" data-k="finish">Reopen</button>` : `<button class="ui-btn ui-btn--primary" data-act="done" data-ui-key="x" data-k="finish">${icon('check')}Mark as done</button>`;
@@ -209,7 +211,7 @@
   function paintTask() {
     const t = find(cur); $('#app').classList.toggle('has-task', shown && !!t); $('#task').hidden = !shown || !t; if (!t) return;
     $('#task').setAttribute('aria-label', `Task: ${t.title}`); $('#title').value = t.title; $('#title').readOnly = $('#notes').readOnly = READ; $('#notes').value = t.notes; $('#notes').hidden = SLOW || (READ && !t.notes);
-    $('#words').value = t.draft; $('#words').placeholder = t.who && t.who !== ME ? `Write to ${first(t.who)} and the others` : 'Write a comment'; $('#send').hidden = !t.draft.trim(); $('#step').value = '';
+    $('#words').value = t.draft; $('#send').hidden = !t.draft.trim(); $('#step').value = '';
     $('#grey').hidden = !SLOW; $('#steps').hidden = SLOW || (READ && !t.steps.length); $('#plus').hidden = READ; paintFacts(); paintSteps(); paintTalk(); steps();
   }
   const address = (push) => { const u = shown && cur ? `#${cur}` : location.pathname + location.search; try { push ? history.pushState({ task: 1 }, '', u) : history.replaceState(history.state, '', u); } catch { /* a page opened from disk may not change its address */ } };
@@ -222,14 +224,14 @@
     const li = $(`.t[data-id="${n}"]`); if (!phone()) li?.scrollIntoView({ block: 'nearest' });
     if (phone()) { if (!was) $('#task').focus({ preventScroll: true, focusVisible: false }); } else if (focus || inList) $('.t__name', li)?.focus({ preventScroll: true });
   }
-  function shut(back) { saveTitle(); shown = false; if (phone() && pushed && !back) { pushed = false; history.back(); } else address(); paintTask(); paintList(); const li = $(`.t[data-id="${cur}"]`); $('.t__name', li ?? document)?.focus({ preventScroll: true }); li?.scrollIntoView({ block: 'nearest' }); settle(); }
+  function shut(back) { saveTitle(); shown = false; if (phone() && pushed && !back) { pushed = false; history.back(); } else address(); if (changed.size) { fresh = [...changed]; arrange(); } paintTask(); paintList(); const li = $(`.t[data-id="${cur}"]`); $('.t__name', li ?? document)?.focus({ preventScroll: true }); li?.scrollIntoView({ block: 'nearest' }); settle(); }
   addEventListener('popstate', () => { if (shown && phone()) { pushed = false; shut(true); } });
   /* holding an arrow key down runs through the list without drawing every task on the way */
   let stepT; const step = (by) => { const l = seen(), n = l[l.indexOf(cur) + by] ?? (cur && l.includes(cur) ? null : l[0]); if (n) open(n); };
 
-  /* A changed task moves to its new place 4 seconds after people left it, and never under the pointer. */
-  let timer; function settle() { clearTimeout(timer); if (!changed.size) return; timer = setTimeout(() => {
-    if ((shown && changed.has(cur)) || (matchMedia('(hover: hover)').matches && $('#list:hover')) || $('.float:popover-open')) return settle();
+  /* A changed task moves to its new place 4 seconds after people left it, and never under a pointer that moves. */
+  let timer, moved = 0; $('#list').addEventListener('pointermove', () => { moved = Date.now(); }); function settle() { clearTimeout(timer); if (!changed.size) return; timer = setTimeout(() => {
+    if ((shown && changed.has(cur)) || (matchMedia('(hover: hover)').matches && $('#list:hover') && Date.now() - moved < 3000) || $('.float:popover-open')) return settle();
     fresh = [...changed]; arrange(); paintList(); }, 4000); }
   const redraw = (t) => { paintRow(t); if (t.id === cur) paintFacts(); steps(); $$('.g__head').forEach((x) => { const g = plan.find((y) => y.name === x.parentElement.getAttribute('aria-label')); if (g && g.id !== 'done') $('.ui-num', x).textContent = g.rows.map(find).filter((y) => y && !y.done).length; }); };
   function set(t, k, v) {
@@ -238,7 +240,8 @@
   }
   function finish(t, is) {
     t.done = is; t.doneBy = 'You finished this just now'; changed.add(t.id); redraw(t); for (const x of tasks) if (x.waits === t.id) paintRow(x); settle();
-    if (is) toast(`Done: ${short(t.title)}`, { action: 'Undo', onAction: () => { t.done = false; const g = plan.find((x) => x.rows.includes(t.id)); if (g && g.id !== 'done') { redraw(t); for (const x of tasks) if (x.waits === t.id) paintRow(x); } else { arrange(); fresh = [t.id]; paintList(); } if (cur) paintFacts(); } }); // still in its place: nothing else moves else toast(`Open again: ${short(t.title)}`, { replace: true });
+    /* Undo while it is still in its place: nothing else moves */
+    if (is) toast(`Done: ${short(t.title)}`, { action: 'Undo', onAction: () => { t.done = false; const g = plan.find((x) => x.rows.includes(t.id)); if (g && g.id !== 'done') { redraw(t); for (const x of tasks) if (x.waits === t.id) paintRow(x); } else { arrange(); fresh = [t.id]; paintList(); } if (cur) paintFacts(); } }); else toast(`Open again: ${short(t.title)}`, { replace: true });
   }
   MENU.who = (n) => whoItems(find(n).who); MENU.due = (n) => dayItems(find(n).due); MENU.pr = (n) => ['1', '2', '3', '4', '0'].map((k) => item('pr', k, PRIO[k], { on: String(find(n).pr) === k })).join('');
   MENU.more = () => `${item('link', '', 'Copy link', { icon: 'link' })}${READ ? '' : `<div class="ui-menu__sep"></div>${item('delete', '', 'Delete', { icon: 'trash', danger: true })}`}`;
@@ -276,6 +279,18 @@
   const draft = () => { const t = find(cur), had = !!t.draft; t.draft = $('#words').value; $('#send').hidden = !t.draft.trim(); if (had !== !!t.draft) paintRow(t); dispatchEvent(new Event('resize')); };
   $('#words').addEventListener('input', draft);
   $('#words').addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('#say').requestSubmit(); } });
+  /* "@" opens the team above the box, letters narrow it. The box keeps the focus and its undo. */
+  const box = $('#words'), team = $('#team'), typing = () => /(?:^|\s)@([\p{L}-]*)$/u.exec(box.value.slice(0, box.selectionStart));
+  const shutTeam = () => { ui.hide(team); box.setAttribute('aria-expanded', false); box.removeAttribute('aria-activedescendant'); };
+  const put = (words, from, to) => { box.focus({ preventScroll: true }); box.setSelectionRange(from, to); if (!document.execCommand('insertText', false, words)) { box.setRangeText(words, from, to, 'end'); box.dispatchEvent(new Event('input', { bubbles: true })); } };
+  const teamNav = ui.listbox(box, team, { pick(o) { const m = typing(), to = box.selectionStart; put(`${first(o.dataset.who)} `, to - m[1].length, to); shutTeam(); } });
+  box.addEventListener('input', () => {
+    const m = typing(), hits = m ? Object.keys(PEOPLE).filter((p) => p !== ME && full(p).toLowerCase().split(' ').some((w) => w.startsWith(m[1].toLowerCase()))) : []; if (!hits.length) return shutTeam();
+    team.innerHTML = hits.map((p) => `<div class="ui-option" role="option" data-who="${p}">${face(p)}<span class="ui-option__text">${h(full(p))}</span></div>`).join('');
+    ui.show(team, box, { manual: true }); box.setAttribute('aria-expanded', true); teamNav.refresh();
+  });
+  box.addEventListener('blur', shutTeam);
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && team.matches(':popover-open')) { e.preventDefault(); e.stopPropagation(); shutTeam(); } });
   /* a day at the end of the words becomes the date: "Call the bank thursday" */
   const END = /\s+(?:(?:on|by|due)\s+)?(today|tonight|tomorrow|next week|(?:next )?(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day|mon|tue|wed|thu|fri|sat|sun)|\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)$/i;
   const dated = (v) => { const m = END.exec(v), w = m?.[1].toLowerCase(), d = !m ? null : w === 'tonight' ? D.today() : w === 'next week' ? D.addDays(D.today(), 7) : D.parse(w); return d ? [v.slice(0, m.index).trim(), D.iso(d)] : [v, '']; };

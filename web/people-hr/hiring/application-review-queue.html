@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application review queue</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all hiring options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .say { display: flex; gap: var(--sp-2); margin: 0; line-height: 21px; text-wrap: pretty; } .say > .ui-icon { flex: none; margin-top: 1px; } .say--warn > .ui-icon { color: var(--warn); } .say--good > .ui-icon { color: var(--good); }
+  .mail { margin: 0; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); white-space: pre-line; line-height: 21px; }
+  .ui-textarea { field-sizing: content; min-height: 64px; }
+  /* one answer out of a few, all words visible; real radio buttons underneath */
+  .scale { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); }
+  .scale label { position: relative; display: grid; align-content: center; justify-items: center; min-height: 34px; padding: 5px 4px; text-align: center; line-height: 18px; cursor: pointer; overflow-wrap: anywhere; } .scale label + label { border-left: 1px solid var(--line); }
+  .scale input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .scale label:hover { background: var(--wash-1); } .scale label:first-child { border-radius: 7px 0 0 7px; } .scale label:last-child { border-radius: 0 7px 7px 0; }
+  .scale label:has(:checked) { background: var(--wash-accent); box-shadow: inset 0 0 0 1.5px var(--accent); font-weight: var(--fw-strong); }
+  .scale label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 1; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 120px; } .h1 { font-size: 22px; line-height: 29px; } .scale label { min-height: 44px; } }
+
+  /* ---- this option ---- */
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); } .top > div:first-child { flex: 1 1 260px; min-width: 0; } .top h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin: 0; }
+  .pos { display: flex; align-items: center; gap: var(--sp-1); } .pos b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; min-width: 52px; text-align: center; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: var(--sp-10); align-items: start; padding-top: var(--sp-6); }
+  .app { display: grid; gap: var(--sp-6); min-width: 0; } .who { display: flex; gap: var(--sp-4); align-items: flex-start; } .who > div { flex: 1; min-width: 0; } .who .h1 { font-size: var(--fs-20); line-height: 28px; }
+  .qa { display: grid; gap: var(--sp-2); max-width: 68ch; } .qa h3 { margin: 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); text-wrap: pretty; } .qa p { margin: 0; font-size: var(--fs-16); line-height: 26px; text-wrap: pretty; }
+  .was { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .was p { font-size: var(--fs-14); line-height: 21px; }
+  .work { margin: 0; padding: 0; list-style: none; max-width: 68ch; } .work li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-4); padding: 7px 0; border-top: 1px solid var(--line); } .work span:last-child { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .gone { padding: 0 5px; border-radius: 4px; background: var(--surface-2); color: var(--text-muted); font-size: .88em; }
+  .panel { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-5); padding-left: var(--sp-8); border-left: 1px solid var(--line); }
+  .points { display: grid; gap: var(--sp-4); } .point { margin: 0; padding: 0; border: 0; min-width: 0; } .point legend { padding: 0 0 6px; font-weight: var(--fw-medium); line-height: 20px; } .point legend small { display: block; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+  .acts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); } .acts .is-main { grid-column: 1 / -1; order: -1; }
+  .acts kbd { margin-left: 2px; } .acts .ui-btn--primary kbd { background: none; color: inherit; border-color: color-mix(in oklab, var(--on-primary) 55%, transparent); }
+  .letter { min-height: 268px; field-sizing: content; } .noacts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .done { display: grid; gap: var(--sp-8); max-width: 720px; margin: var(--sp-8) auto 0; } .done h3 { margin: 0 0 var(--sp-1); } .done .ui-list__row { align-items: center; }
+  .back { display: none; }
+  @media (max-width: 1000px) and (min-width: 861px) { .cols { grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-6); } .panel { padding-left: var(--sp-6); } }
+  @media (max-width: 860px) {
+    .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .panel { position: static; padding: var(--sp-6) 0 0; border: 0; border-top: 1px solid var(--line); } .is-no .app { display: none; } .is-no .panel { border: 0; padding-top: 0; }
+    .acts, .noacts { position: fixed; inset: auto 0 0; z-index: 7; padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .acts { grid-template-columns: auto auto minmax(0, 1fr); } .acts .is-main { grid-column: auto; order: 9; } .acts kbd, .noacts kbd { display: none; } .noacts .ui-btn--primary { flex: 1; order: 9; }
+    .top .hide { order: 9; }
+  }
+  @media (max-width: 640px) { .who .ui-avatar { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top" id="top">
+    <div><h1>Review applications</h1><p class="quiet" id="left"></p></div>
+    <label class="ui-choice hide"><input class="ui-switch" type="checkbox" role="switch" id="hide"><span>Hide names</span></label>
+    <div class="pos" id="pos"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" data-ui-key="k" data-ui-tip="Previous application" data-ui-tip-key="k"><i data-ui-icon="chevron-left"></i></button><b id="n"></b><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" data-ui-key="j" data-ui-tip="Next application" data-ui-tip-key="j"><i data-ui-icon="chevron-right"></i></button></div>
+  </div>
+  <div class="cols" id="cols"><article class="app" id="app" aria-labelledby="who"></article><aside class="panel" id="panel" aria-label="Your decision"></aside></div>
+  <div class="done" id="done" hidden></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover>
+  <button class="ui-menu__item" id="know"><i data-ui-icon="users"></i><span>I know this person</span></button>
+  <button class="ui-menu__item" id="cv"><i data-ui-icon="download"></i><span>Download CV</span></button>
+</div>
+<script>
+/* ---- the same job, people and answers in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, TODAY = D.iso(D.today());
+const JOB = 'Customer support specialist', KEEP = '28 June 2027';
+const STAFF = { grace: { name: 'Grace Nakamura', av: 6 }, tom: { name: 'Tom Abernathy', av: 2 }, aisha: { name: 'Aisha Bello', av: 3 }, luca: { name: 'Luca Ferrante', av: 1 } };
+const first = (p) => p.name.split(' ')[0], initials = (n) => { const w = n.split(' '); return w[0][0] + w[w.length - 1][0].toUpperCase(); };
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+const say = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const daysAgo = (s) => Math.round((D.fromIso(TODAY) - D.fromIso(s)) / 864e5), count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const QUESTIONS = [
+  { id: 'calm', short: 'Upset customer', skill: 'Stays calm with upset customers', q: 'Dana’s parcel never came and she is furious. What do you write back?' },
+  { id: 'solves', short: 'Solving a problem', skill: 'Solves problems', q: 'Tell us about something that kept going wrong, and how you fixed it.' },
+  { id: 'writes', short: 'Explaining', skill: 'Writes clearly', q: 'A customer sees two charges for one order. The second is only a hold by the bank. Explain it.' }];
+const PEOPLE = [
+  { id: 'oliver', name: 'Oliver Brandt', av: 1, now: 'Barista and shift trainer', where: 'Geelong', applied: '2026-12-18', sat: 'Yes, every second Saturday', work: [['Barista and shift trainer, café', '2022 to now'], ['Waiter, bistro', '2020 to 2022']],
+    a: ['Hi Dana, I am sorry, that is the last thing you want to hear in December. I have checked with the courier: the parcel has not moved since Thursday. I am sending a new one today by express, at no cost to you. It should be there on Wednesday, and I will write again tomorrow with the tracking number.',
+      'Our milk order was wrong about once a week. I wrote down what was ordered and what came, and saw that it only happened when two people had closed. Now whoever locks the door sends the order. We have had one mistake since August.',
+      'You were only charged once. The second line is a hold: your bank sets the money aside while it checks the card, and lets go of it within five days. If it is still there next Monday, send me a picture and I will call them.'] },
+  { id: 'chloe', name: 'Chloe Nguyen', av: 3, now: 'IT help desk, university', where: 'Melbourne', applied: '2026-12-19', sat: 'No, weekdays only', work: [['IT help desk, university', '2023 to now'], ['Library assistant', '2021 to 2023']],
+    a: ['I would apologise and ask for the order number so that I can look into it. I would tell the customer that it can take up to three working days to ask the courier, and that I will write as soon as I have more information.',
+      'Students kept losing access to the printers at the start of term. I went through 140 tickets and found that all of them had changed their password in the same week. We now send a short guide with the password email, and the tickets dropped to a handful.',
+      'The second charge is a pre-authorisation. It is not a real charge and drops off automatically in three to five business days, depending on your bank.'] },
+  { id: 'samuel', name: 'Samuel Adeyemi', av: 4, now: 'Team leader, homeware shop', where: 'Melbourne', applied: '2026-12-20', sat: 'Yes, every second Saturday', work: [['Team leader, homeware shop', '2020 to now'], ['Shop assistant, same shop', '2018 to 2020']],
+    a: ['My name is Samuel and I will stay with this until you have your parcel. Here is what I know: the driver marked it as delivered at 4:12 pm on Friday, but there is no photo. Could it be with a neighbour? If you have not found it by tonight, answer this email and I will send a new one first thing tomorrow.',
+      'Returns without a receipt always ended in an argument at the counter. I asked head office if we could look them up by card, and they said yes. It took a few weeks to get everybody used to it.',
+      'Sorry about this! One of the two is not real. Your bank puts it there first and removes it later, normally in a few days. You do not need to do anything.'] },
+  { id: 'ingrid', name: 'Ingrid Solberg', av: 5, now: 'Customer success manager, software', where: 'Hobart, wants to work from home', applied: '2026-12-21', sat: 'Yes, every second Saturday', work: [['Customer success manager, software', '2021 to now'], ['Account manager, software', '2018 to 2021']],
+    a: ['Thank you for reaching out. We understand your frustration and take this matter very seriously. Your case has been escalated to the relevant team, who will be in contact in due course.',
+      'In my current role I own the full customer lifecycle and have driven a 30% improvement in retention by building scalable processes across several teams.',
+      'Please be advised that the additional transaction is a temporary authorisation, which will be reversed in accordance with the policy of your issuing bank.'] },
+  { id: 'marcus', name: 'Marcus Whitfield', av: 2, now: 'Delivery driver', where: 'Ballarat', applied: '2026-12-22', sat: 'Yes, every second Saturday', knows: 'tom', work: [['Delivery driver, parcel service', '2024 to now'], ['Bicycle mechanic', '2021 to 2024']],
+    a: ['I drove for a courier, so I know what usually happened: it is on the wrong van. I would ring the depot first and then tell her the truth, even if the truth is that I do not know yet. I would say when I will write again, and then really do it.',
+      'The scanner froze on cold mornings and we all lost half an hour. I found out that it was the battery and started to keep it inside my jacket. After that the depot bought sleeves for everybody.',
+      'It is only a hold, like at a petrol pump, where they block more than you fill up. It goes away by itself. You paid once.'] },
+  { id: 'maria', name: 'Maria-Fernanda Echeverría de la Torre', av: 6, now: 'Hotel reception, night shift', where: 'Melbourne', applied: '2026-12-23', sat: 'Yes, every second Saturday', work: [['Hotel reception, night shift', '2021 to now'], ['Tour guide', '2017 to 2021']],
+    a: ['Dear Dana, what a disappointment, and just before the holidays. I can offer you two things right now: a new parcel that leaves today, or your money back within the hour. Tell me which one you prefer and I will do the rest.',
+      'Guests were locked out at night when the card reader lost its connection. I kept a list of the times and saw that it was always during the backup at 2 am. The technician moved the backup to noon, when nobody checks in.',
+      'There are two lines, but only one payment. The other one is a reservation by your bank, which disappears after three to five days. I have checked on our side: we have received $84.50 from you, once.'] },
+  { id: 'ravi', name: 'Ravi Menon', av: 3, now: 'Warehouse picker, part-time', where: 'Sunshine', applied: '2026-12-26', sat: 'Yes, every second Saturday', before: { on: '2026-12-22', q: 1, a: 'I always try my best to fix problems quickly.' }, work: [['Warehouse picker, part-time', '2025 to now']],
+    a: ['I will say sorry and send the parcel again.',
+      'The labels often came out crooked, so the scanner could not read them. I cleaned the roller every morning and showed the others how. Now it is on the opening list.',
+      'One is a test by the bank. It goes back to you in some days.'] },
+  { id: 'yuki', name: 'Yuki Tanabe', av: 4, now: 'Office assistant, dental practice', where: 'Footscray', applied: '2026-12-27', sat: 'Once a month at most', also: 'Office coordinator', work: [['Office assistant, dental practice', '2022 to now'], ['Receptionist, gym', '2020 to 2022']],
+    a: ['Hi Dana, I can see that your order left us on 18 December and should have arrived on the 22nd. That is not good enough. I have asked the courier to look for it, and they have until noon tomorrow. If they cannot find it I will send another one, and you will have the tracking number by 1 pm.',
+      'People missed their appointments because the reminder went out at 6 am and got lost among other messages. I asked if we could send it at lunch instead. We went from about nine missed appointments a week to four.',
+      'You have paid once. What you see twice is the same payment: first the hold, then the real one. The hold disappears when your bank clears it, usually by Friday.'] }];
+const REASONS = [
+  { id: 'saturday', label: 'Cannot work the Saturdays', line: 'This job needs somebody every second Saturday, and you told us that you cannot.' },
+  { id: 'answers', label: 'Answers did not show what the job needs', line: 'Other applicants’ answers showed more of what this job needs.' },
+  { id: 'experience', label: 'Too little work with customers', line: 'We chose people who have worked with customers for longer.' },
+  { id: 'other', label: 'Another reason, not in the email', line: '' }];
+const letterNo = (p, r) => [`Hi ${first(p)},`, `Thank you for applying to be our customer support specialist, and for the time you put into it.`, `We are not going further with your application. ${r ? REASONS.find((x) => x.id === r).line : ''}`.trim(), `We keep it until ${KEEP}, in case another job fits you. Answer this email if you want it deleted sooner.`, `Kind regards\nGrace Nakamura`].join('\n\n');
+
+/* ---- this option ---- */
+const POINTS = QUESTIONS.map((q) => ({ id: q.id, text: q.skill })).concat({ id: 'sat', text: 'Can work every second Saturday' });
+const OUT = 'Wed 30 December, 9:00 am';
+let ids = PEOPLE.map((p) => p.id), at = 0, no = false, old = false, moved = 0;
+const marks = {}, notes = {}, reason = {}, letters = {}, said = {}, hide = $('hide');
+const P = (id) => PEOPLE.find((p) => p.id === id), now = () => P(ids[at]);
+const label = (p) => hide.checked ? `Applicant ${ids.indexOf(p.id) + 1}` : p.name, short = (p) => hide.checked ? label(p) : first(p);
+const clean = (p, t) => { let s = esc(t); if (hide.checked) p.name.split(' ').forEach((w) => { if (w.length > 3) s = s.replaceAll(w, '<span class="gone">name removed</span>'); }); return s; };
+const WORDS = { yes: 'Invited to a call', no: 'Not going further', later: 'Decide later', passed: 'Aisha decides' };
+
+function drawTop() {
+  const left = ids.filter((id) => !said[id]).length, later = ids.filter((id) => said[id] === 'later').length;
+  $('left').textContent = `${JOB}. ${left ? `${left} of ${ids.length} still to read` : later ? `${count(later, 'application')} to decide later` : 'All read'}`;
+  $('n').textContent = `${at + 1} of ${ids.length}`;
+}
+function drawApp() {
+  const p = now(), tell = [];
+  if (p.before) tell.push(`<div class="ui-alert"><i data-ui-icon="copy"></i><div class="ui-alert__body"><p class="ui-alert__title">${esc(short(p))} applied twice</p><p>This is the newer one, from ${say(p.applied)}. Only the answer to question 2 is different. Your decision counts for both.</p></div><button class="ui-btn ui-btn--sm" id="old" aria-expanded="${old}">${old ? 'Hide' : 'Show'} the old answer</button></div>`);
+  if (p.also) tell.push(`<div class="ui-alert"><i data-ui-icon="briefcase"></i><div class="ui-alert__body"><p class="ui-alert__title">Also applied for ${esc(p.also)}</p><p>Aisha Bello decides that one. Your answer is only for this job.</p></div></div>`);
+  if (p.knows) tell.push(`<div class="ui-alert"><i data-ui-icon="users"></i><div class="ui-alert__body"><p class="ui-alert__title">Knows ${STAFF[p.knows].name}</p><p>Tom said so himself. He does not see this application and does not interview ${esc(short(p))}.</p></div></div>`);
+  $('app').innerHTML = `<header class="who">${hide.checked ? '' : face(p, 'lg')}<div><h2 class="h1" id="who" tabindex="-1">${esc(label(p))}</h2><p class="quiet">${esc(p.now)}${hide.checked ? '' : `, ${esc(p.where)}`}. Applied ${say(p.applied)}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for ${esc(label(p))}"><i data-ui-icon="more"></i></button></header>
+    ${tell.join('')}
+    ${QUESTIONS.map((q, i) => `<section class="qa"><h3>${i + 1}. ${esc(q.q)}</h3><p>${clean(p, p.a[i])}</p>${old && p.before?.q === i ? `<div class="was"><h3>On ${say(p.before.on)}</h3><p>${esc(p.before.a)}</p></div>` : ''}</section>`).join('')}
+    <section class="qa"><h3>Work</h3><ul class="work">${p.work.map((w) => `<li><span>${esc(w[0])}</span><span>${w[1]}</span></li>`).join('')}</ul></section>`;
+}
+const mail = (p, r) => hide.checked ? letterNo(p, r).replace(`Hi ${first(p)},`, 'Hi [first name],') : letterNo(p, r);
+const why = (p) => reason[p.id] || (marks[p.id]?.sat === 'no' ? 'saturday' : QUESTIONS.some((q) => marks[p.id]?.[q.id] === 'no') ? 'answers' : '');
+function drawPanel() {
+  const p = now(), m = marks[p.id] || {}, s = said[p.id];
+  $('cols').classList.toggle('is-no', no);
+  if (no) {
+    const r = why(p); if (r) reason[p.id] = r;
+    $('panel').innerHTML = `<div><h2 class="h2" id="no-t" tabindex="-1">Say no to ${esc(short(p))}</h2><p class="quiet">The email goes out ${OUT}. Until then you can change your mind.</p></div>
+      <fieldset class="ui-choices" id="why"><legend>Reason</legend>${REASONS.map((x) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="${x.id}" ${x.id === r ? 'checked' : ''}><span>${x.label}</span></label>`).join('')}</fieldset>
+      <p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a reason. It is kept with the application.</span></p>
+      <div class="ui-field"><label class="ui-label" for="letter">Email to ${esc(short(p))}</label><textarea class="ui-textarea letter" id="letter">${esc(letters[p.id] ?? mail(p, r))}</textarea></div>
+      <div class="noacts"><button class="ui-btn ui-btn--primary" id="no-go" data-ui-key="mod+enter">Say no, go to next</button><button class="ui-btn" id="no-back">Back</button></div>`;
+    return;
+  }
+  $('panel').innerHTML = `<div><h2 class="h2">What this job needs</h2><p class="quiet">The same four points for everyone who applies.</p></div>
+    <div class="points">${POINTS.map((x) => `<fieldset class="point"><legend>${x.text}${x.id === 'sat' ? `<small>Answered: ${p.sat}</small>` : ''}</legend><div class="scale">${[['yes', 'Yes'], ['unsure', 'Unsure'], ['no', 'No']].map((o) => `<label><input type="radio" name="m-${x.id}" value="${o[0]}" ${m[x.id] === o[0] ? 'checked' : ''}><span>${o[1]}</span></label>`).join('')}</div></fieldset>`).join('')}</div>
+    <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Only for the hiring team</span></label><textarea class="ui-textarea" id="note" rows="2">${esc(notes[p.id] || '')}</textarea></div>
+    ${s ? `<div class="ui-alert ${s === 'yes' ? 'ui-alert--good' : ''}"><i data-ui-icon="${s === 'yes' ? 'check-circle' : s === 'later' ? 'clock' : 'mail'}"></i><div class="ui-alert__body"><p class="ui-alert__title">${WORDS[s]}</p>${s === 'no' ? `<p>The email goes out ${OUT}.</p>` : ''}</div><button class="ui-btn ui-btn--sm" id="change">Change</button></div>`
+      : `<div class="acts"><button class="ui-btn ui-btn--primary is-main" data-do="yes" data-ui-key="i">Invite to a call<kbd class="ui-kbd">I</kbd></button><button class="ui-btn" data-do="no" data-ui-key="n">Say no<kbd class="ui-kbd">N</kbd></button><button class="ui-btn" data-do="later" data-ui-key="l">Later<kbd class="ui-kbd">L</kbd></button></div>`}`;
+}
+function draw(focus) {
+  const fin = at < 0; $('cols').hidden = fin; $('done').hidden = !fin; $('pos').hidden = fin; document.querySelector('.hide').hidden = fin;
+  if (fin) { drawTopDone(); return; }
+  drawTop(); drawApp(); drawPanel();
+  document.documentElement.style.setProperty('--bar-bottom', innerWidth <= 860 ? '72px' : '0px');
+  if (focus) { scrollTo(0, 0); $(focus).focus({ preventScroll: true }); }
+}
+function drawTopDone() {
+  const g = (k) => ids.filter((id) => said[id] === k), later = g('later'), nos = g('no'), yes = g('yes'), passed = g('passed');
+  $('left').textContent = JOB;
+  const rows = (a, sub) => `<ul class="ui-list ui-list--flush">${a.map((id) => `<li class="ui-list__row">${face(P(id))}<span class="ui-two ui-two--wrap ui-list__main"><span>${esc(P(id).name)}</span><small>${sub(P(id))}</small></span><span class="ui-list__end"><button class="ui-btn ui-btn--sm" data-open="${id}" aria-label="Open ${esc(P(id).name)}">Open</button></span></li>`).join('')}</ul>`;
+  $('done').innerHTML = `<header><h2 class="h1" id="done-t" tabindex="-1">${later.length ? `${count(ids.length - later.length, 'application')} decided, ${later.length} for later` : `All ${ids.length} applications are decided`}</h2><p class="quiet">Everyone hears from us. You can still change anything until the emails go out.</p></header>
+    ${later.length ? `<section><div class="ui-spread"><h3 class="h2">Decide later (${later.length})</h3><button class="ui-btn ui-btn--primary" id="again">Decide now</button></div>${rows(later, (p) => notes[p.id] ? esc(notes[p.id]) : esc(p.now))}</section>` : ''}
+    ${yes.length ? `<section><h3 class="h2">Invited to a call (${yes.length})</h3><p class="quiet">Each has an email with your free times to choose from.</p>${rows(yes, (p) => esc(p.now))}</section>` : ''}
+    ${nos.length ? `<section><h3 class="h2">Not going further (${nos.length})</h3><p class="quiet">Emails go out ${OUT}.</p>${rows(nos, (p) => REASONS.find((r) => r.id === reason[p.id]).label)}</section>` : ''}
+    ${passed.length ? `<section><h3 class="h2">Passed on (${passed.length})</h3>${rows(passed, () => 'Aisha Bello decides, because you know each other')}</section>` : ''}`;
+}
+function go(i, focus = 'who') { at = i; no = false; old = false; draw(at < 0 ? '' : focus); if (at < 0) { scrollTo(0, 0); $('done-t').focus({ preventScroll: true }); } }
+function decide(what) {
+  if (Date.now() - moved < 500) return;               /* the second press of a double-click must not decide the next person */
+  const p = now(), was = at, id = p.id; said[id] = what; moved = Date.now();
+  let n = ids.findIndex((x, i) => i > at && !said[x]); if (n < 0) n = ids.findIndex((x) => !said[x]);
+  go(n);
+  const text = { yes: `${short(p)} gets an email to choose a time for a call`, no: `${short(p)}: the email goes out on Wednesday`, later: `${short(p)} is put aside for later`, passed: `Aisha now decides about ${short(p)}` }[what];
+  ui.toast(text, { action: 'Undo', at: innerWidth > 860 ? 'left' : undefined, onAction() { delete said[id]; go(was); } });
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.do === 'no') { if (Date.now() - moved < 500) return; no = true; drawPanel(); if (innerWidth <= 860) scrollTo(0, 0); $('no-t').focus({ preventScroll: true }); }
+  else if (b.dataset.do) decide(b.dataset.do);
+  else if (b.id === 'no-back') { no = false; drawPanel(); document.querySelector('[data-do="no"]').focus(); }
+  else if (b.id === 'no-go') { const r = document.querySelector('[name="why"]:checked'); if (!r) { $('why-e').hidden = false; document.querySelector('[name="why"]').focus(); return; } decide('no'); }
+  else if (b.id === 'change') { delete said[now().id]; drawTop(); drawPanel(); document.querySelector('[data-do="yes"]').focus(); }
+  else if (b.id === 'prev') go((at - 1 + ids.length) % ids.length, 'prev');
+  else if (b.id === 'next') go((at + 1) % ids.length, 'next');
+  else if (b.id === 'old') { old = !old; drawApp(); $('old').focus(); }
+  else if (b.id === 'know') { ui.hide($('more')); decide('passed'); }
+  else if (b.id === 'cv') ui.toast(`${short(now())}’s CV is downloading`);
+  else if (b.id === 'again') { ids.forEach((id) => { if (said[id] === 'later') delete said[id]; }); go(ids.findIndex((id) => !said[id])); }
+  else if (b.dataset.open) go(ids.indexOf(b.dataset.open));
+});
+document.addEventListener('change', (e) => {
+  const t = e.target, id = at >= 0 && now().id;
+  if (t.name?.startsWith('m-')) (marks[id] ??= {})[t.name.slice(2)] = t.value;
+  if (t.name === 'why') { reason[id] = t.value; $('why-e').hidden = true; if (letters[id] == null) $('letter').value = mail(now(), t.value); }
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'note') notes[now().id] = e.target.value; if (e.target.id === 'letter') letters[now().id] = e.target.value; });
+hide.addEventListener('change', () => { drawApp(); drawPanel(); });
+document.addEventListener('ui:state', ({ detail }) => {
+  const s = detail.state; for (const o of [marks, notes, reason, letters, said]) for (const k in o) delete o[k]; no = old = false; at = 0; hide.checked = false; moved = 0;
+  const all = { oliver: 'yes', chloe: 'no', samuel: 'yes', ingrid: 'no', marcus: 'yes', maria: 'yes', ravi: 'later', yuki: 'later' };
+  marks.oliver = { calm: 'yes', solves: 'yes' };
+  if (s === 'saying-no') { Object.assign(said, { oliver: 'yes' }); at = 1; no = true; marks.chloe = { calm: 'unsure', solves: 'yes', writes: 'yes', sat: 'no' }; }
+  if (s === 'applied-twice') { ['oliver', 'chloe', 'samuel', 'ingrid', 'marcus', 'maria'].forEach((k) => { said[k] = all[k]; }); reason.chloe = 'saturday'; reason.ingrid = 'answers'; at = 6; old = true; }
+  if (s === 'names-hidden') { said.oliver = 'yes'; said.chloe = 'no'; reason.chloe = 'saturday'; hide.checked = true; at = 2; }
+  if (s === 'all-read') { Object.assign(said, all); reason.chloe = 'saturday'; reason.ingrid = 'answers'; notes.ravi = 'Short answers, but the fix with the labels is good. Ask Tom.'; at = -1; }
+  if (s === 'knows-a-colleague') { ['oliver', 'chloe', 'samuel', 'ingrid'].forEach((k) => { said[k] = all[k]; }); reason.chloe = 'saturday'; reason.ingrid = 'answers'; at = 4; }
+  draw();
+});
+</script>
+</body>
+</html>

@@ -47,7 +47,7 @@
   :is(.posts, .cs, .talk, .pane__list, .in, .sub, .node) > .post.is-lit::after { inset: 1px -12px 0; }
   @keyframes lit { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
   /* writing */
-  .comp { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .comp { scroll-margin-block: 72px 12px; display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
   .comp__to { display: flex; align-items: center; gap: 8px; min-height: 28px; margin: -4px 0 -4px; font-size: var(--fs-13); } .comp__to b { font-weight: var(--fw-strong); } .comp__to .ui-btn { margin-left: auto; }
   .comp .ui-textarea { width: 100%; min-height: 88px; max-height: 40vh; field-sizing: content; resize: vertical; } .comp__foot { display: flex; align-items: center; gap: 8px; } .comp__foot .hint { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); }
   [data-slot]:not(:empty) { padding: 10px 0 6px; }
@@ -74,8 +74,8 @@
   .part { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 20px 0 8px; padding: 10px 12px 10px 16px; border-radius: var(--r-md); background: var(--surface-2); } .part p { flex: 1; margin: 0; min-width: 200px; }
   @media (max-width: 859px) { .page { padding: 12px 16px 72px; } }
   .wide { white-space: pre; margin-left: calc(-1 * var(--btn-gap, 6px)); }
-  @media (max-width: 639px) { .wide { display: none; } .node .post__foot .ui-btn { padding-inline: 7px; } .kids { padding-left: 16px; } .kids__line { width: 16px; } .kids__line::before { left: 3px; } .fold { margin-left: 26px; min-height: 44px; } .node .post__x, .node .post__foot { margin-left: -34px; } .node .post__foot { margin-left: -42px; } .node .to, .node [data-slot] { margin-left: -34px; } .low { min-height: 44px; } .bar h2 { flex-basis: 100%; } }
-  .end { display: flex; justify-content: center; padding: 20px 0 0; border-top: 1px solid var(--line); }
+  @media (max-width: 639px) { .wide { display: none; } .node .post__foot .ui-btn { padding-inline: 7px; } .kids { padding-left: 16px; } .kids__line { width: 16px; } .kids__line::before { left: 3px; } .fold { margin-left: 26px; min-height: 44px; } .node .post__x, .node .post__foot { margin-left: -34px; } .node .post__foot { margin-left: -42px; } .node .to, .node .result, .node [data-slot] { margin-left: -34px; } .low { min-height: 44px; } .bar h2 { flex-basis: 100%; } }
+  .end { display: grid; justify-items: center; padding: 20px 0 0; border-top: 1px solid var(--line); } .end [data-slot] { width: 100%; }
 </style>
 </head>
 <body>
@@ -212,7 +212,7 @@ function write(n, o = {}) {
 }
 function keep() { const ta = $('#ct', comp); if (!writing || !ta) return; const key = editing ? 'e' + editing : writing; if (ta.value.trim()) S.drafts[key] = ta.value; else delete S.drafts[key]; }
 const sending = () => !!writing && $('[type=submit]', comp)?.getAttribute('aria-busy') === 'true';
-function shut(back = true) { if (sending()) return; const n = editing || writing, was = editing ? 'm' : 'r'; keep(); writing = editing = 0; paint(); if (back) $(`[data-f="${was}${n}"]`)?.focus({ preventScroll: true }); }
+function shut(back = true) { if (sending()) return; const n = editing || writing, was = editing ? 'm' : 'r'; keep(); writing = editing = 0; paint(); if (back) { const l = $$(was === 'r' ? `[data-f="r${n}"], [data-reply="${n}"]` : `[data-f="m${n}"]`); (l.find((x) => { const r = x.getBoundingClientRect(); return r.height && r.top > 40 && r.bottom < innerHeight; }) || l[0])?.focus({ preventScroll: true }); } }
 let failed = STATE === 'not-sent' ? 1 : 0;
 function send() {
   const ta = $('#ct', comp), btn = $('[type=submit]', comp), err = $('#ce', comp), say = (t) => { err.hidden = !t; $('span', err).textContent = t; ta.toggleAttribute('aria-invalid', false); if (t) { ta.setAttribute('aria-invalid', 'true'); ta.setAttribute('aria-describedby', 'ce'); } else ta.removeAttribute('aria-invalid'); };
@@ -327,7 +327,7 @@ function node(p) {
 V.draw = () => {
   const l = root ? [at(root)] : sorted(kids(1)), anyOpen = kids(1).some((p) => under(p.n).length && !folded(p));
   $('#main').innerHTML = head() + (root ? `<div class="part"><p>You see one branch: ${esc(name(at(root)))} and ${many(under(root).length, 'reply', 'replies')}.</p><button class="ui-btn ui-btn--sm" data-whole data-f="whole">Show the whole discussion</button></div>` : `<section class="q" aria-label="Question">${post(at(1), { big: true, num: false })}</section>`)
-    + (replies() ? (root ? '' : `<div class="bar"><h2>${many(replies(), 'reply', 'replies')}</h2><button class="ui-btn" data-all data-f="all">${anyOpen ? 'Fold all' : 'Unfold all'}</button><span class="ui-segment" role="group" aria-label="Order">${[['top', 'Most helpful'], ['new', 'Newest']].map(([v, t]) => `<button data-ord="${v}" data-f="o${v}" aria-pressed="${order === v}">${t}</button>`).join('')}</span></div>`) + `<div class="tree">${l.map(node).join('')}</div>${S.closed || root ? '' : `<div class="end"><button class="ui-btn" data-reply="1">${S.drafts[1] ? 'Go on writing' : 'Reply to the question'}</button></div>`}` : nobody('replied'));
+    + (replies() ? (root ? '' : `<div class="bar"><h2>${many(replies(), 'reply', 'replies')}</h2><button class="ui-btn" data-all data-f="all">${anyOpen ? 'Fold all' : 'Unfold all'}</button><span class="ui-segment" role="group" aria-label="Order">${[['top', 'Most helpful'], ['new', 'Newest']].map(([v, t]) => `<button data-ord="${v}" data-f="o${v}" aria-pressed="${order === v}">${t}</button>`).join('')}</span></div>`) + `<div class="tree">${l.map(node).join('')}</div>${S.closed || root ? '' : `<div class="end"><div data-slot="end"></div>${writing === 1 && atEnd ? '' : `<button class="ui-btn" data-reply="1" data-end>${S.drafts[1] ? 'Go on writing' : 'Reply to the question'}</button>`}</div>`}` : nobody('replied'));
 };
 if (STATE === 'folded') kids(1).forEach((p) => shut0.set(p.n, true));
 const seen = (n) => { const e = document.getElementById('p' + n); return e; };
@@ -340,6 +340,8 @@ V.added = (p) => { score.set(p.n, p.p === 1 ? 1e6 : 1e6); if (p.p > 1) shut0.set
 V.order = (l) => { const o = []; const walk = (x) => { o.push(x.n); sorted(kids(x.n)).forEach(walk); }; sorted(kids(1)).forEach(walk); return [...l].sort((a, b) => o.indexOf(a.n) - o.indexOf(b.n)); };
 V.menu = (p, item) => (p.n > 1 && under(p.n).length ? item('branch', 'maximize', 'Show only this branch') : '');
 /* A branch is a page of its own: the browser's back button leaves it. */
+let atEnd = false; document.addEventListener('click', (e) => { const b = e.target.closest('[data-reply]'); if (b) atEnd = 'end' in b.dataset; }, true);
+V.slot = (n) => (n === 1 && !editing && (atEnd && $('[data-slot="end"]') || $('.nobody [data-slot]'))) || $(`[data-slot="${editing || n}"]`);
 const openBranch = (n, push = true) => { if (push) try { history.pushState({ branch: n }, '', `#${n}`); } catch (e) { /* opened from disk */ } root = n; paint(); scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('p' + n).focus({ preventScroll: true }); };
 const whole = () => { const n = root; root = 0; paint(); go(n, { back: false }); };
 addEventListener('popstate', (e) => { const b = e.state?.branch; if (b && at(b)) openBranch(b, false); else if (root) whole(); });

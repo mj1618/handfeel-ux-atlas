@@ -31,7 +31,7 @@
   .cmp .names > * { position: sticky; top: 0; z-index: 3; padding-block: var(--sp-2) var(--sp-3); background: var(--surface); border-bottom: 1px solid var(--line-press); }
   .names b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .names .cost { display: block; margin-bottom: var(--sp-2); }
   .cmp .group th { padding-top: var(--sp-6); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); border-bottom-color: var(--line-press); }
-  .cmp tbody th[scope="row"] { color: var(--text-muted); } .cmp tbody tr:not(.group):hover > * { background: var(--wash-1); }
+  .cmp tbody th[scope="row"] { color: var(--text-muted); } @media (hover: hover) { .cmp tbody tr:not(.group):hover > * { background: var(--wash-1); } }
   .cmp td b { font-weight: var(--fw-strong); }
   .tip { display: inline-grid; place-items: center; width: 24px; height: 24px; margin: -2px 0 -2px 2px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); vertical-align: top; cursor: pointer; } .tip:hover { background: var(--wash-2); color: var(--text); }
   .slot { display: grid; place-content: center; justify-items: center; gap: 4px; width: 100%; aspect-ratio: 240 / 166; border: 1px dashed var(--line-field); border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .slot:hover { background: var(--wash-1); }
@@ -41,7 +41,7 @@
   .hush { border: 0 !important; }
   @media (max-width: 760px) {
     /* The fact stands above its values. The desks slide sideways, and their names stay in a bar on top. */
-    .tools .key { margin: 0; } .tools .ui-choice { min-height: 44px; }
+    .tools { column-gap: var(--sp-3); } .tools > .ui-choice { flex: 1 1 100%; } .tools .key { margin: 0; } #hid { order: 1; } .tools .ui-choice { min-height: 44px; }
     .slide { overflow-x: auto; margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); scroll-snap-type: x proximity; scroll-padding-left: var(--sp-4); scrollbar-width: none; }
     .cmp, .cmp :is(thead, tbody, tfoot) { display: block; width: max-content; } .cmp colgroup, .cmp thead :is(td.head0) { display: none; }
     .cmp tr { display: grid; grid-template-columns: repeat(var(--n), 156px); gap: 0 var(--sp-3); border-bottom: 1px solid var(--line); padding: 10px 0; } .cmp tr[hidden] { display: none; }
@@ -157,14 +157,14 @@ function draw(focus) {
     <tfoot><tr>${ds.map((d) => `<td>${buy(d)}</td>`).join('')}${end}</tr></tfoot>`;
   $('#bar').style.setProperty('--n', n);
   $('#bar > div').innerHTML = `<ul>${ds.map((d) => `<li><b>${d.name}</b>${dollars(d.price)}</li>`).join('')}</ul>`;
-  $('#hid').textContent = !diff ? '' : hidden ? `${hidden} of ${ALL.length} lines are the same and hidden` : 'Every line differs';
+  $('#hid').textContent = !diff ? '' : hidden ? `${hidden} of ${ALL.length} lines hidden` : 'Every line differs';
   $('#diff').checked = diff;
   if (focus) document.getElementById(focus)?.focus();
 }
 function choose(i, by) {
   slot = i; const old = list[i];
   $('#choose-h').textContent = old ? `Swap ${desk(old).name} for` : 'Add a desk';
-  $('#choose-list').innerHTML = DESKS.filter((d) => !list.includes(d.id)).map((d) => `<button class="pick" data-pick="${d.id}">${deskPic(d)}<span class="ui-two"><span>${d.name}</span><small>${d.w} × ${d.d} cm, ${d.load} kg</small></span><span class="ui-num">${dollars(d.price)}</span></button>`).join('');
+  $('#choose-list').innerHTML = DESKS.filter((d) => !list.includes(d.id)).map((d, k) => `<button class="pick" data-pick="${d.id}"${k ? '' : ' autofocus'}>${deskPic(d)}<span class="ui-two"><span>${d.name}</span><small>${d.w} × ${d.d} cm, ${d.load} kg</small></span><span class="ui-num">${dollars(d.price)}</span></button>`).join('');
   ui.open('choose', by);
 }
 $('#cmp').addEventListener('click', (e) => {
@@ -172,7 +172,7 @@ $('#cmp').addEventListener('click', (e) => {
   if (b.dataset.tip) { $('#tip p').textContent = b.dataset.tip; ui.show($('#tip'), b); }
   else if (b.dataset.swap) choose(+b.dataset.swap, b);
   else if (b.id === 'slot') choose(list.length, b);
-  else if (b.dataset.drop) { const i = +b.dataset.drop, gone = list[i]; list.splice(i, 1); draw('slot'); ui.toast(`${desk(gone).name} removed`, { action: 'Undo', onAction() { list.splice(i, 0, gone); draw(`swap-${i}`); } }); }
+  else if (b.dataset.drop) { const i = +b.dataset.drop, gone = list[i]; list.splice(i, 1); draw(); document.getElementById(`swap-${Math.min(i, list.length - 1)}`).focus({ preventScroll: true }); ui.toast(`${desk(gone).name} removed`, { action: 'Undo', onAction() { list.splice(i, 0, gone); draw(`swap-${i}`); } }); }
   else if (b.dataset.buy) {
     const d = desk(b.dataset.buy), foot = !!b.closest('tfoot'); if (cart.has(d.id)) return ui.toast(`${d.name} is already in your cart`, { action: 'Remove', onAction() { cart.delete(d.id); draw(); } });
     cart.add(d.id); draw(); $(`${foot ? 'tfoot' : 'thead'} [data-buy="${d.id}"]`).focus({ preventScroll: true });

@@ -22,7 +22,7 @@ Rebuild it with the product's own components.
 4. Page: title, one line, Edit and Something wrong?
 5. Trust bar under the title: mark, one bold line with date and name, one line with the next date, and the button that fits. It is gone while you edit
 6. The text, short
-7. "Earlier checks": the last three, with name and date
+7. "Earlier checks": up to five, with name and date, the newest first. A new owner does not change who checked before
 
 ## Flow
 
@@ -43,7 +43,7 @@ Rebuild it with the product's own components.
 - The owner gets one message a week with everything that is due, not one per page
 - All is in the order of use, the two other tabs by date with the longest overdue first
 - Out of date pages stay readable and stay in search, further down. Hiding them only makes people ask each other
-- Undo after every check, hand-over and edit, for 6 seconds
+- Undo after every check, hand-over and edit, for 6 seconds. After an edit "Put the old text back" stays in the trust bar
 
 ## States
 
@@ -97,9 +97,9 @@ First the list with its three tabs, then the page over the full width with a way
 
 ## Tested by agents, not by people
 
-- Feel: You trust the page before you read it, and clearing your own queue has a good rhythm.
-- Reached 8 of 10 goals, 1.5 presses on average, ease 5.6 of 7
-- Easy: Name and date above the text; Still right opens the next page, and a double press checks only one; Pages without an owner are in one tab
-- Hard: A flat list of 37 is long already, there is no way to browse by topic; Still right can be pressed without reading; Nothing says what changed
-- Still open: With hundreds of pages the first tab needs a filter or topics
+- Feel: The bar above the text settles whether to trust it before you read a word. Clearing your own queue has a good rhythm.
+- Reached 10 of 12 goals, 2.3 presses on average, ease 5.7 of 7
+- Easy: "Not checked since 22 June" with the name to ask, two presses from the start; The tab for old pages lists those without an owner first; Three presses on Still right in a row checked three pages, each one Undo away
+- Hard: A flat list of 37 pages is long, and there are no topics to browse; Still right can be pressed without reading
+- Still open: With hundreds of pages the first tab needs a filter or topics; "Changed since the last check" says that a page changed, not what
 - Verdict: ship

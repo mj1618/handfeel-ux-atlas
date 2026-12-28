@@ -149,7 +149,7 @@
       ${c ? `<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The dates clash</p><p>It waits for “${h(c.title)}”, which is due ${day(c.due)}.</p></div><button class="ui-btn ui-btn--sm" data-act="later">Move to ${D.text(D.fromIso(plus(7, c.due)), false)}</button></div>` : ''}
       <section><h3>Waits for</h3>${t.after.length ? `<ul>${t.after.map((x) => line(get(x), true)).join('')}</ul>` : '<p>Nothing</p>'}${t.done ? '' : `<button class="ui-btn ui-btn--sm" data-fill="after" data-ui-menu="x" data-k="after">${icon('plus', 'sm')}Add</button>`}</section>
       <section><h3>Others wait for it</h3>${b.length ? `<ul>${b.map((x) => line(x)).join('')}</ul>` : '<p>Nobody</p>'}</section>
-      ${t.done ? `<button class="ui-btn" data-act="reopen" data-k="fin">Not done after all</button>` : `<button class="ui-btn" data-act="done" data-k="fin"${ready(t) ? '' : ' disabled'}>${icon('check')}Mark as done</button>${ready(t) ? '' : '<p class="ui-small ui-muted">First finish what it waits for, or take it off.</p>'}`}`;
+      ${t.done ? `<button class="ui-btn" data-act="reopen" data-k="fin">Reopen</button>` : `<button class="ui-btn" data-act="done" data-k="fin"${ready(t) ? '' : ' disabled'}>${icon('check')}Mark as done</button>${ready(t) ? '' : '<p class="ui-small ui-muted">First finish what it waits for, or take it off.</p>'}`}`;
   }
   function paint() {
     const w = worst(), all = tasks.every((t) => t.done), linked = tasks.some((t) => t.after.length), startable = tasks.filter(ready);
@@ -167,7 +167,7 @@
   MENU.who = () => whoItems(get(on).who).replace(/<div class="ui-menu__sep.*$/s, '');
   MENU.due = () => dayItems(get(on).due).replace(/<button[^>]*data-act="due" data-v="">.*?<\/button>/s, '');
   /* a task that already waits for this one cannot be added: that would go in a circle */
-  MENU.after = () => { const t = get(on), later = behind(on); const l = tasks.filter((x) => x.id !== on && !t.after.includes(x.id)); return `<div class="ui-menu__label">It waits for</div>${l.map((x) => (later.has(x.id) ? `<button class="ui-menu__item" aria-disabled="true"><span class="ui-two"><span>${h(x.title)}</span><small>Would go in a circle: it already waits for this one</small></span></button>` : `<button class="ui-menu__item" data-act="after" data-v="${x.id}"><span>${h(x.title)}</span></button>`)).join('')}`; };
+  MENU.after = () => { const t = get(on), later = behind(on); const l = tasks.filter((x) => x.id !== on && !x.done && !t.after.includes(x.id)); return `<div class="ui-menu__label">It waits for</div>${l.map((x) => (later.has(x.id) ? `<button class="ui-menu__item" aria-disabled="true"><span class="ui-two"><span>${h(x.title)}</span><small>Would go in a circle: it already waits for this one</small></span></button>` : `<button class="ui-menu__item" data-act="after" data-v="${x.id}"><span>${h(x.title)}</span></button>`)).join('')}`; };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act, v = b.dataset.v, t = get(on);
     if (a === 'pick') { on = v; paint(); ui.say(`${get(v).title}: ${stateText(get(v))}`); }

@@ -89,6 +89,7 @@ This is its home. The button is fixed at the bottom, under the thumb, and the wa
 - tablet: The same narrow column in the middle, for example handed over after a job at the door.
 - tv: A code to scan. The payment itself happens on the phone.
 - voice: Reads out sender, amount and due day, and sends the link to the phone. It does not take card numbers.
+- Equivalent to [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 
 ## Also consider
 

@@ -141,7 +141,7 @@
               ${!rows.length && g.id === 'today' ? '<p class="quiet">Nothing left for today.</p>' : ''}${g.id === 'late' ? '' : adding === g.id ? `<form class="add">${icon('plus', 'sm')}<input class="ui-input" aria-label="New task, ${g.name}" placeholder="${g.due ? `Due ${when(g.due).replace('Tom', 'tom').replace('Tod', 'tod')}` : 'Without a date'}"></form>` : `<div class="add"><button data-act="add" data-v="${g.id}" data-k="add-${g.id}">${icon('plus', 'sm')}Add a task</button></div>`}` : ''}</section>`;
         }).join('');
     });
-    fresh = []; const i = $('.t__edit') ?? $('.add input'); if (i && document.activeElement !== i) { i.focus(); if (i.matches('.t__edit')) i.select(); }
+    fresh = []; const i = $('.t__edit') ?? $('.add input'); if (i && document.activeElement !== i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
   }
   const find = (n) => tasks.find((t) => t.id === +n);
   const short = (s) => (s.length > 48 ? `${s.slice(0, 46).trimEnd()}…` : s);
@@ -165,7 +165,7 @@
     settle();
   }
   MENU.due = (n) => dayItems(find(n).due);
-  MENU.more = (n, m) => `${item('edit', '', 'Change the words', { icon: 'edit' })}${item('', '', 'Give to', { icon: 'user', sub: `${m}-w` })}<div class="ui-menu__sep"></div>${item('delete', '', 'Delete', { icon: 'trash', danger: true })}<div class="ui-menu ui-menu--sheet" id="${m}-w" popover aria-label="Give to">${whoItems('', Object.keys(PEOPLE).filter((p) => p !== ME)).replace(/<div class="ui-menu__sep.*$/s, '')}</div>`;
+  MENU.more = (n, m) => `${item('edit', '', 'Rename', { icon: 'edit' })}${item('', '', 'Due', { icon: 'calendar', sub: `${m}-d` })}${item('', '', 'Give to', { icon: 'user', sub: `${m}-w` })}<div class="ui-menu__sep"></div>${item('delete', '', 'Delete', { icon: 'trash', danger: true })}<div class="ui-menu ui-menu--sheet" id="${m}-d" popover aria-label="Due">${dayItems(find(n).due)}</div><div class="ui-menu ui-menu--sheet" id="${m}-w" popover aria-label="Give to">${whoItems('', Object.keys(PEOPLE).filter((p) => p !== ME)).replace(/<div class="ui-menu__sep.*$/s, '')}</div>`;
   /* what is given away or deleted leaves this list, and Undo brings it back */
   function leave(t, text) { const next = stepOff(t); change(text, () => { tasks = tasks.filter((x) => x !== t); }); $(`[data-k="c${next}"]`)?.focus({ preventScroll: true, focusVisible: true }); }
   document.addEventListener('click', (e) => {
@@ -182,7 +182,8 @@
   });
   $('#scope').addEventListener('ui:change', () => { scope = $('#scope [aria-pressed="true"]').value; paint(); });
   document.addEventListener('change', (e) => { if (e.target.matches('.t .ui-check')) tick(find(e.target.closest('.t').dataset.id), e.target.checked); });
-  const save = (i, ok) => { const t = find(i.closest('.t').dataset.id), v = i.value.trim(); if (edit !== t.id) return; edit = null; if (ok && v) t.title = v; paint(); };
+  const save = (i, ok) => { const t = find(i.closest('.t').dataset.id), v = i.value.trim(); if (edit !== t.id) return; edit = null; if (!ok || !v) return paint(); const [words, own] = dated(v), was = t.title; if (!own || dated(was)[1] || own === t.due) { t.title = own && !dated(was)[1] ? words : v; return paint(); }
+    paint(); fresh = [t.id]; change(`Moved to ${when(own).replace(/^To/, 'to')}`, () => { t.title = words; t.due = own; }); };
   $('#list').addEventListener('focusout', (e) => { if (e.target.matches('.t__edit') && e.target.isConnected) save(e.target, true); });
   /* a day at the end of the words wins over the group: "Ring the bank thursday" */
   const END = /\s+(?:(?:on|by|due)\s+)?(today|tonight|tomorrow|next week|(?:next )?(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day|mon|tue|wed|thu|fri|sat|sun)|\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)$/i;

@@ -23,7 +23,7 @@
   .none { color: var(--text-muted); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   .job { box-sizing: border-box; width: 100%; max-width: 980px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
-  .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-6); align-items: end; } .top p { color: var(--text-muted); } .top .all { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-6); align-items: end; } .top p { margin-top: 4px; color: var(--text-muted); } .top .all { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
   .cols, .q { display: grid; grid-template-columns: minmax(0, 220px) repeat(2, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-4); }
   .cols { margin-top: var(--sp-6); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line-press); } .cols b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .cols span { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
   .q { margin: 0; padding: var(--sp-4) 0; border: 0; border-bottom: 1px solid var(--line); min-width: 0; } .q legend { float: left; } .q__name { padding: 10px 0 0; } .q__name b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .q__name small { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; display: block; }
@@ -110,28 +110,37 @@ const QS = [
   { id: 'years', name: 'Warranty', where: 'Customers see this', ours: '10 years', oursBy: 'Set when the product was added', theirs: '10 years on the frame, 5 years on motors and control panel', theirsBy: 'More exact', unit: '', kind: 'text',
     then: { ours: '', theirs: 'The product page will show both periods.' } },
 ];
-const halden = desk('halden'); let ans = {}, own = null;
+const halden = desk('halden'); let ans = {}, own = null, draft = '';
 const value = (q) => (ans[q.id] === 'own' ? q.own : ans[q.id] ? q[ans[q.id]] : '');
 $('#alike').innerHTML = [['Name', halden.name], ['Shop price', dollars(halden.price)], ...ALL.filter((f) => !['load', 'build', 'years'].includes(f.key)).map((f) => [f.name, shown(f, halden)])].slice(0, 18).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 const card = (q, s, who) => `<label class="a"><input class="ui-radio" type="radio" name="${q.id}" value="${s}" id="${q.id}-${s}"${ans[q.id] === s ? ' checked' : ''}><span><small class="who">${who}</small><b>${q[s]}</b><small>${q[`${s}By`]}</small></span></label>`;
 function row(q) {
   const a = ans[q.id], note = a ? q.then[a] ?? '' : '';
   return `<fieldset class="q" data-q="${q.id}"><legend class="q__name"><b>${q.name}</b><small>${q.where}</small></legend>${card(q, 'ours', 'Our record')}${card(q, 'theirs', 'Supplier')}
-    ${own === q.id ? `<div class="q__own"><div class="ui-control ui-control--sm">${q.unit === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input" id="own-in" aria-label="${q.name}, the right value" inputmode="${q.kind}" value="${ui.escape((q.own || '').replace(/[$]|\s(kg|min)$/g, ''))}">${q.unit && q.unit !== '$' ? `<span class="ui-control__affix">${q.unit}</span>` : ''}</div><button class="ui-btn ui-btn--sm" type="button" data-own-ok>Use this</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-own-no>Cancel</button><p class="ui-error" id="own-e" hidden></p></div>`
+    ${own === q.id ? `<div class="q__own"><div class="ui-control ui-control--sm">${q.unit === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input" id="own-in" aria-label="${q.name}, the right value" inputmode="${q.kind}" value="${ui.escape(draft)}">${q.unit && q.unit !== '$' ? `<span class="ui-control__affix">${q.unit}</span>` : ''}</div><button class="ui-btn ui-btn--sm" type="button" data-own-ok>Use this</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-own-no>Cancel</button><p class="ui-error" id="own-e" hidden></p></div>`
       : a === 'own' ? `<div class="a is-own">${ui.icon('check')}<span><b>${ui.escape(q.own)}</b><small>Typed by you. Neither record had it.</small></span><button class="ui-btn ui-btn--sm" type="button" data-own="${q.id}">Change</button></div>`
       : `<div class="q__foot"><p id="${q.id}-note">${note}</p><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-own="${q.id}">Both are wrong</button></div>`}</fieldset>`;
 }
 function foot() {
-  const n = Object.keys(ans).length, left = QS.length - n;
+  const n = Object.keys(ans).length + (own && !ans[own] && draft.trim() ? 1 : 0), left = QS.length - n;
   $('#count').textContent = n ? `${n} of ${QS.length} answered` : 'Nothing changes until you save';
   $('#save').disabled = !n; $('#save span').textContent = !n ? 'Save' : left ? `Save ${n}, leave ${left} open` : `Save ${n} answers`;
 }
 function draw(focus) { $('#list').innerHTML = QS.map(row).join(''); foot(); if (focus) document.getElementById(focus)?.focus({ preventScroll: true }); }
-$('#list').addEventListener('change', (e) => { if (e.target.type !== 'radio') return; const id = e.target.name, el = e.target.id; ans[id] = e.target.value; if (own === id) own = null; draw(el); });
-const useOwn = () => { const q = QS.find((x) => x.id === own), v = $('#own-in').value.trim(), bad = !v ? 'Type a value first.' : q.unit && !/^\d+([.,]\d+)?$/.test(v) ? 'Use a number, such as 110.' : ''; if (bad) { $('#own-e').hidden = false; $('#own-e').textContent = bad; $('#own-in').setAttribute('aria-invalid', 'true'); $('#own-in').setAttribute('aria-describedby', 'own-e'); return $('#own-in').focus(); }
-  q.own = q.unit === '$' ? ui.money(+v.replace(',', '.')) : q.unit ? `${v} ${q.unit}` : v; ans[q.id] = 'own'; const id = q.id; own = null; draw(); $(`[data-own="${id}"]`).focus({ preventScroll: true }); };
+$('#list').addEventListener('change', (e) => { if (e.target.type !== 'radio') return; const id = e.target.name, el = e.target.id; ans[id] = e.target.value; if (own === id) own = null; else keepOwn(); draw(el); });
+$('#list').addEventListener('input', (e) => { if (e.target.id === 'own-in') { draft = e.target.value; foot(); } });
+/* What somebody typed is never lost: it counts when they press Use this, answer another line or save. With the unit or without it. */
+const bare = (v) => v.trim().replace(/^\$\s*|\s*(kg|min)$/gi, '');
+const fault = () => { const q = QS.find((x) => x.id === own), v = q.unit ? bare(draft) : draft.trim(); return !v ? 'Type a value first.' : q.unit && !/^\d+([.,]\d+)?$/.test(v) ? 'Use a number, such as 110.' : ''; };
+function keepOwn() {
+  if (!own) return true; if (!draft.trim()) { own = null; return true; } if (fault()) return false;
+  const q = QS.find((x) => x.id === own), v = q.unit ? bare(draft) : draft.trim();
+  q.own = q.unit === '$' ? ui.money(+v.replace(',', '.')) : q.unit ? `${v} ${q.unit}` : v; ans[q.id] = 'own'; own = null; draft = ''; return true;
+}
+function wrong() { $('#own-e').hidden = false; $('#own-e').textContent = fault(); $('#own-in').setAttribute('aria-invalid', 'true'); $('#own-in').setAttribute('aria-describedby', 'own-e'); $('#own-in').focus(); }
+const useOwn = () => { if (fault()) return wrong(); const id = own; keepOwn(); draw(); $(`[data-own="${id}"]`).focus({ preventScroll: true }); };
 $('#list').addEventListener('keydown', (e) => { if (e.target.id !== 'own-in') return; if (e.key === 'Enter') { e.preventDefault(); useOwn(); } if (e.key === 'Escape') { const id = own; own = null; draw(); $(`[data-own="${id}"]`).focus(); } });
-$('#list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.own) { own = b.dataset.own; draw('own-in'); } else if ('ownOk' in b.dataset) useOwn(); else if ('ownNo' in b.dataset) { const id = own; own = null; draw(); $(`[data-own="${id}"]`).focus(); } });
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.own) { if (own && !keepOwn()) return wrong(); own = b.dataset.own; draft = bare(QS.find((q) => q.id === own).own || ''); draw('own-in'); } else if ('ownOk' in b.dataset) useOwn(); else if ('ownNo' in b.dataset) { const id = own; own = null; draw(); $(`[data-own="${id}"]`).focus(); } });
 $$('[data-every]').forEach((b) => b.addEventListener('click', () => { const was = { ...ans }; ans = Object.fromEntries(QS.map((q) => [q.id, b.dataset.every])); own = null; draw(); ui.toast(b.dataset.every === 'ours' ? 'All 4 answered with our values. Not saved yet' : 'All 4 answered with the supplier’s values. Not saved yet', { action: 'Undo', onAction() { ans = was; draw(); } }); }));
 $('#later').addEventListener('click', () => { ui.toast('Kept for later. Halden 140 stays under “To check”.'); });
 function finish() {
@@ -145,7 +154,7 @@ function finish() {
   $('#undo').onclick = () => { $('#done').hidden = true; $('#ask').hidden = false; draw(); $('#save').focus(); ui.say('Undone. Your answers are still here.'); };
   $('#next').onclick = () => ui.toast('The next product with differences opens here.');
 }
-$('#save').addEventListener('click', (e) => { const b = e.currentTarget; if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); finish(); }, 500); });
+$('#save').addEventListener('click', (e) => { const b = e.currentTarget; if (b.getAttribute('aria-busy') === 'true') return; if (own) { if (draft.trim() && !keepOwn()) return wrong(); own = null; draw(); } b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); finish(); }, 500); });
 document.addEventListener('ui:state', () => { ans = { chosen: { cost: 'theirs', load: 'ours' }, saved: { cost: 'theirs', load: 'ours', years: 'theirs' } }[ui.state] ?? {}; own = null; $('#done').hidden = true; $('#ask').hidden = false; draw(); if (ui.state === 'saved') finish(); });
 draw();
 </script>

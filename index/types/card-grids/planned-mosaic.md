@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Overviews, feature sections and front pages with four to nine different things
-- Avoid when: The items are all of one kind, or the number of items changes
+- Avoid when: The items are all of one kind, or the number of items changes. Take feature-sections/bento-feature-grid when the tiles sell a product on a public page; this one when the tiles show live content, such as figures and lists
 - Gains: Shows what matters before reading; Picture, figure, chart and quote fit together; Fills one screen with clean edges
 - Costs: Must be planned by hand for every width; Breaks when a tile is added or taken away; Hard to scan for one fact
 - Seen in: Apple product summaries, Tabler
@@ -84,8 +84,9 @@ Two columns. The large and wide tiles take the full width, the two number tiles 
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
 - [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
+- [Bento feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/bento-feature-grid.md) in Feature sections: Tiles of different sizes, each with a cropped picture; the biggest matters most.
 - Alternative to [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
-- Alternative to [Bento feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/bento-feature-grid.md) in Feature sections: Tiles of different sizes, each with a cropped picture; the biggest matters most.
+- Alternative to [News front page](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newspaper-front-page.md) in Blog and news front pages: Stories in different sizes, placed by an editor: the biggest matters most.
 
 ## Tested by agents, not by people
 

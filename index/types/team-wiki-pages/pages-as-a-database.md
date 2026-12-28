@@ -22,14 +22,15 @@ Rebuild it with the product's own components.
 4. Table: check box, Page, Kind, Topic, Owner with picture, State, Next check, Reads
 5. Board: one column per state, with a number. Cards with title, owner and next date. On the board a Columns menu changes what the columns stand for
 6. Side panel for the open page: page before, next page, "24 of 37", close. Then title, Edit, the fields, and the text under them
+7. With rows ticked: a dark bar at the bottom edge, over the table, with the number, Change owner, Mark as checked and a cross that clears the ticks
 
 ## Flow
 
 1. Choose a saved view, or set a filter. The filter shows its value in the button
-2. Press a title: the panel opens at the right, the table keeps Page, Owner and State
+2. Press a row, or its title: the panel opens at the right, the table keeps Page, Owner and State
 3. Go through the list with the arrows in the panel
 4. Change a field in the panel: it is saved at once, with Undo
-5. Tick several rows: a bar appears with Change owner and Mark as checked
+5. Tick several rows: the bar appears at the bottom edge and no row moves. Change owner or Mark as checked applies to all of them
 6. On the board, drag a card into another column: that changes the field. Or use the menu on the card
 
 ## Behaviour
@@ -37,6 +38,8 @@ Rebuild it with the product's own components.
 - Starts by title. A press on a column sorts it, a second press turns it round. Reads starts with the most
 - State sorts by urgency: no owner, out of date, check soon, checked
 - Filters add up. They and the order stay while you change the view
+- The word field keeps the pages that have every word. When there are none, a line says so and the pages with some of the words stay
+- A page without an owner has "No date" under Next check
 - Page before and next follow the list as it is filtered and sorted
 - On the board by state a card can only go to Checked, because the others come from the date. By owner, topic or kind every column takes cards
 - Pages without an owner cannot be marked as checked. The message says to give them an owner first
@@ -50,7 +53,7 @@ Rebuild it with the product's own components.
 - Board: by state, owner, topic or kind
 - Filtered: values in the buttons, Clear filters beside them
 - Nothing matches: in which view you are, and a button that shows all
-- Some ticked: number and actions above the table
+- Some ticked: number and actions in a bar at the bottom edge
 - Open page: panel at the right, its row in colour
 - Private page: a row like any other, and the panel says whom to ask
 
@@ -64,7 +67,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Each row becomes two lines: title and state, the owner under it. Filters stand in one strip that scrolls sideways, with Table and Board first. The panel fills the screen under the top bar. The board shows one column at 80% of the width and the edge of the next. Cards move with their menu, not by dragging.
+Each row becomes two lines: title and state, the owner under it. A press anywhere on the row opens the page. Filters stand in one strip that scrolls sideways, with Table and Board first. The panel fills the screen under the top bar. The board shows one column at 80% of the width and the edge of the next. Cards move with their menu, not by dragging.
 
 ## Accessibility
 
@@ -96,8 +99,8 @@ Each row becomes two lines: title and state, the owner under it. Filters stand i
 
 ## Tested by agents, not by people
 
-- Feel: A good workbench for the person who looks after the wiki, a cold welcome for a reader.
-- Reached 8 of 10 goals, 2.1 presses on average, ease 4.7 of 7
-- Easy: Every page of one person in two presses; Change many pages at once, with one Undo; State sorts by what is urgent
-- Hard: 37 rows by letter say little to a reader; Half the width is left for the text; On a phone it is a long list
+- Feel: A good workbench for whoever keeps the wiki in order, and a cold welcome for somebody with a question.
+- Reached 10 of 12 goals, 3.1 presses on average, ease 4.6 of 7
+- Easy: All three pages of the person who left changed hands in one go, with one Undo; State and owner are on every row; The bar for the ticked rows is always in view and moves nothing
+- Hard: A reader meets 37 rows by letter; The text gets half the width at 1280 px; No select-all on a phone: rows are ticked one by one
 - Verdict: ship

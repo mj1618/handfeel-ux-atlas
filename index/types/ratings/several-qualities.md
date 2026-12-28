@@ -84,6 +84,7 @@ Each quality is a block: the name at the left, the chosen word at the right, and
 - [Star rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/star-rating.md): Five stars in a row. Press one to give your score, press another to change it.
 - [Star rating with follow-up](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- Alternative to [Blind interview scorecards](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/blind-interview-scorecards.md) in Hiring and performance reviews: Each interviewer scores alone; the others’ scores show only after yours is in.
 
 ## Tested by agents, not by people
 

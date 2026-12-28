@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Eight to thirty questions with answers of two to five sentences, on nearly any site.
-- Avoid when: People read most of the answers, or a typical answer is longer than half a screen.
+- Avoid when: People read most of the answers, or a typical answer is longer than half a screen. Take accordions/questions-that-open when you only need the folding part, or a few questions at the end of a page; this one when the questions are a page of their own.
 - Gains: Thirty questions fit in about three screens; The answer opens where the eye already is: no new page, no way back to find; Several can stay open, so answers can be compared; Everybody knows it, and it is the same on a phone
 - Costs: One press for every answer; With closed lines people may not notice how short the answers are, and give up early; A long answer pushes the next questions off the screen; Finding a word and printing depend on extra care
 - Seen in: Zoho One, HatchBridge Incubator, IRS frequently asked questions

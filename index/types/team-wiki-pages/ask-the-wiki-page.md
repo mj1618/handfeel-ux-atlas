@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Hundreds of pages, people in a hurry, and questions whose answer is spread over two or three pages
 - Avoid when: Pages are old or contradict each other, or a wrong answer would be dangerous and nobody reads the source
 - Gains: Nobody has to know where something is written; Joins lines from several pages into one answer; The source stands beside it, with the line marked; Questions without an answer show what is missing in the wiki
-- Costs: Only as good as the pages behind it; People stop reading the page, and miss the exception below it; A wait of a second or more, and a cost for each question; You learn nothing about what else is there, and questions about owners or changes get no answer
+- Costs: Only as good as the pages behind it; People stop reading the page, and miss the exception below it; A wait of a second or more, and a cost for each question; You learn nothing about what else is there, and questions about changes get no answer
 - Seen in: Notion, Guru
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/ask-the-wiki-page.html (add `?state=two-pages-disagree`, `?state=nothing-written`, `?state=start`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/ask-the-wiki-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/ask-the-wiki-page-phone.jpg)
@@ -39,11 +39,12 @@ Rebuild it with the product's own components.
 - Every sentence has a source. A sentence without one is left out
 - At most five steps or three sentences. The rest is in the page
 - When two pages say different things, both stand side by side with their figure, date and mark. The answer says which one to go by and why, and offers to tell the owner
-- When nothing fits, it says so in the first line, without a guess, and shows up to three closest pages
+- When no page has the answer in one line, it says so and quotes the lines that come closest. When no page is about it, it says that nothing is written, without a guess, and shows up to three closest pages
+- When the source is past its check or has no owner, a warning stands under the answer: "This may be out of date", with the name to ask
 - A question that was passed on goes to the owner of the first source, or to the keeper of the closest topic. The answer is added to the wiki
 - When a source is edited, its row says "Changed after this answer"
 - Every question has its own address, so it can be sent to somebody and Back works. A new question replaces the old one, it is not a chat
-- Closest pages also match the owner and "no owner", so a question about somebody who left leads to their pages
+- Closest pages also match the owner and "nobody looks after", so a question about somebody who left leads to their pages
 
 ## States
 
@@ -51,7 +52,9 @@ Rebuild it with the product's own components.
 - Looking: the question and three grey lines, for as long as it takes
 - Answered: answer, sources, page beside it
 - Two pages disagree: two boxes with figure, title and date. Pressing one opens its page
-- Nothing written: "Nothing in the handbook answers this", then Ask Sofia Marchetti, Write the page, and the closest pages
+- Only close: "No page answers this in one line. These lines come closest.", then the quoted lines with their source
+- Old source: the answer, and under it "This may be out of date"
+- Nothing written: "Nothing in the handbook answers this", then Ask Sofia Marchetti, Write the page, and the closest pages if there are any
 - Passed on: "Your question went to ...", in place of the buttons
 - Source shut: the answer takes the middle of the page
 
@@ -99,9 +102,9 @@ Only the answer. A number or a source row opens the page over the full width at 
 
 ## Tested by agents, not by people
 
-- Feel: The shortest way from a question to a rule, and the marked line makes it believable.
-- Reached 8 of 10 goals, 2.6 presses on average, ease 4.9 of 7
-- Easy: No need to know where it is written; The page stands beside the answer and can be corrected there; Two pages that disagree are shown side by side
-- Hard: Questions about owners and changes have no answer; After a correction the old answer stays until you ask again, with a note at the source; On a phone the source is a step further
-- Still open: The demo answers twelve prepared questions and finds the closest pages for the rest. How good real answers are was not tested; After an edit the answer still gives the old figure. Ask again by itself in a real product
+- Feel: Ask as you would ask a colleague, and see the line it comes from. The shortest way in when you do not know the words.
+- Reached 10 of 12 goals, 2.7 presses on average, ease 5.3 of 7
+- Easy: "My notebook was stolen on the train" gave the steps with one Enter; An answer from an old page says so and names whom to ask; When nothing is written it says so and offers a person
+- Hard: Finding what somebody left behind works only through the closest pages, under "Nothing in the handbook answers this"; What changed is not answered; The answer keeps the old figure after a correction, with a note at the source
+- Still open: The demo has 21 prepared answers and quotes the closest lines for the rest. How good real answers are was not tested; After an edit the answer should be made again
 - Verdict: ship-with-caveats

@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Up to about two hundred people, newcomers, schools, clinics and offices where people meet in the corridor
-- Avoid when: Thousands of people, many without a photo, or people who mostly want to call or write
+- Avoid when: Thousands of people, many without a photo, or people who mostly want to call or write. Take about-pages/team-page when customers look at it on the public site; this one when only colleagues use it
 - Gains: Finds somebody whose name you forgot; Shows a newcomer the whole team in one look; Going from face to face helps to learn names
 - Costs: Few facts per screen, slow to compare; Photos are personal: some people do not want one; Half the photos missing makes it useless
 - Seen in: Pingboard

@@ -87,6 +87,7 @@ Only the form. A bar at the bottom holds the amount due, Preview and Review and 
 - [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
 - [Product editor with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/beside-the-shop-page.md) in Product and variant editors: The form on the left, the shop page on the right. It changes while you type.
 - Alternative to [Invoice list with detail](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/invoice-list-with-detail.md) in Accounting screens: Invoices on the left; the chosen one beside it, with what is owed and what happened.
+- Alternative to [Print template editor](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/template-editor.md) in Printed documents and PDFs: Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
 
 ## Tested by agents, not by people
 

@@ -83,6 +83,7 @@ The open ticket is the page, the others follow under it. A press on one brings i
 - watch: The code alone, as large as the face allows, bright, one person per turn.
 - kiosk: The other side: a reader at the gate that says the name, green or red, and how many of the group are through.
 - print: One ticket per person, four on a sheet, each with its code in letters.
+- Equivalent to [Certificate with a check code](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/certificate-with-code.md) in Printed documents and PDFs: One page with a name, a date and a code. Anybody can scan it and see if it is real.
 
 ## Also consider
 

@@ -89,6 +89,7 @@ Each deal is a short row: tick box, company and what they want, value at the rig
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
+- Alternative to [Candidate pipeline board](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/candidate-pipeline-board.md) in Hiring and performance reviews: A column for each stage; moving a card also decides what the candidate is told.
 
 ## Tested by agents, not by people
 

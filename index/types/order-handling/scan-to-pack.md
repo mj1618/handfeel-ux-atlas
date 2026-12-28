@@ -79,6 +79,7 @@ The scan field and its message stay on top, the order below. The camera or a sma
 
 - phone: The camera reads a code and opens the matching thing. See [Barcode and code lookup field](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
 - tablet: Codes scanned one after the other become counted lines. See [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- Equivalent to [Pick list to tick off](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/pick-list.md) in Printed documents and PDFs: Place first, large quantities, a box to tick and room to write, in the order you walk.
 
 ## Also consider
 
@@ -88,7 +89,6 @@ The scan field and its message stay on top, the order below. The camera or a sma
 - [Full-screen packing mode](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/full-screen-packing-mode.md) in Shop admin order pages: One box fills the screen; press each item as it goes in, print, next box.
 - Alternative to [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
 - Alternative to [Bulk shipping labels](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/bulk-labels.md): Buy and print all labels at once; only orders with a problem ask you something.
-- Alternative to [Return inspection](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/return-inspection.md) in Returns and refunds: Compare each item with what was announced; its condition sets refund and shelf.
 
 ## Tested by agents, not by people
 

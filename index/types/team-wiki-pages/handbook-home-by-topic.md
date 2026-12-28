@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Companies of 50 people and more, where most only read, and everybody's first weeks
-- Avoid when: There are fewer than about 25 pages, or a team works in the wiki all day and wants its tree
+- Avoid when: There are fewer than about 25 pages, or a team works in the wiki all day and wants its tree. Take help-centres/help-topics-grid when customers read it and need a way to contact you; this one when only your own staff read it
 - Gains: Works for somebody who has never seen it; The whole wiki on one screen; The most-read pages are one press away; Room for one notice that everybody must see
 - Costs: Every page is one or two presses further than in a tree; Somebody must own the topics and their names; No sight of the neighbours while you read, except at the foot; Pages that fit no topic get lost
 - Seen in: GOV.UK, Slab, GitLab Handbook
@@ -40,8 +40,9 @@ Rebuild it with the product's own components.
 - The number behind a topic counts every page in it, also those inside other pages
 - On the topic page the most read stand first, and pages inside another page stand under it, further in
 - Results show title, the line where the word was found and the topic. A question in whole sentences works too: small words are dropped, and pages with only some of the words stand under their own heading. With more than five results the last row opens all of them
+- There is no list of pages without an owner. The search finds them with "no owner" or "nobody looks after"
 - One notice at a time. Hide hides it for you only, with Undo
-- Editing, asking for a check, taking over and new pages work in the page, as in a wiki with a tree
+- Editing, asking for a check, taking over, putting the old text back and new pages work in the page, as in a wiki with a tree
 - Between 860 and 1,280 px the number of pages stands without the word "pages", so that long topic names stay on one line
 
 ## States
@@ -95,9 +96,9 @@ One column, everything left-aligned. Heading, field and the most-read links fit 
 
 ## Tested by agents, not by people
 
-- Feel: Calm and obvious. It answers "where do I start" better than any other option here.
-- Reached 8 of 10 goals, 1.8 presses on average, ease 5.1 of 7
-- Easy: The common pages are one press away; The search field is the first thing you see; Topics read like a list of contents, also on a phone
-- Hard: Rare pages take a topic page first; Warnings do not show on the front page; A question in whole sentences depends on how good the search is
-- Still open: Search is by words: "how late can I send a parcel" puts the page on late parcels first
+- Feel: Calm. The front page answers "where do I start", and the search forgives other words.
+- Reached 10 of 12 goals, 2.3 presses on average, ease 5 of 7
+- Easy: The page on a lost laptop was on the front page, one press away; Search found Parental leave for "baby"; The topics read like a list of contents at both widths
+- Hard: No overview of pages without an owner: only a search for "nobody looks after" or topic by topic; The front page shows no warnings
+- Still open: Whoever looks after the whole wiki needs a second view, such as the table
 - Verdict: ship

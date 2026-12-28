@@ -83,6 +83,7 @@ Each row becomes a card: tick and number, what for, due, what is left, and the a
 - tablet: Upright the list with the bar, sideways the list with the panel.
 - paper: A statement with a slip: the list, the sum, the account and one reference.
 - desktop: The other side of the same work: a table where the customer pays all bills of the week, to many suppliers. See [Batch bill payment](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
+- Equivalent to [Account statement](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/account-statement.md) in Printed documents and PDFs: Opening balance, every invoice and payment, closing balance, and a slip to cut off and pay with.
 
 ## Also consider
 

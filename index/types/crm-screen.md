@@ -29,7 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Sales task list with contact panel (`task-list-with-contact-panel`)
 
-Today’s calls, emails and visits on the left; the person, the reason and the form beside them. Best for: People who call, write and visit all day, with 5 to 40 contacts to handle. Avoid when: Managers want totals, or hundreds of equal calls have to be made: use a call queue.
+Today’s calls, emails and visits on the left; the person, the reason and the form beside them. Best for: People who call, write and visit all day, with 5 to 40 contacts to handle. Avoid when: Managers want totals, or hundreds of equal calls have to be made: use a call queue. Take pipelines/list-by-next-step when the list is about deals and a short form in the row is enough; this one when people need the customer's history beside each task.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/task-list-with-contact-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/task-list-with-contact-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/task-list-with-contact-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/task-list-with-contact-panel.html)
 
 ### 2. Account record page (`account-record-page`)

@@ -41,7 +41,7 @@ A chat panel beside your app knows the open record and can change it. Best for: 
 
 ### 3. Chat beside a document canvas (`chat-with-document-canvas`)
 
-The text it writes opens beside the chat, and you can edit it there yourself. Best for: A text, table, page or program that goes through many small changes before it is used. Avoid when: Most questions are short and the answers are read once. In the test: The text has a place of its own. A word was changed by typing it, and a figure by pressing it.
+The text it writes opens beside the chat, and you can edit it there yourself. Best for: A text, table, page or program that goes through many small changes before it is used. Avoid when: Most questions are short and the answers are read once. Take ai-screen/chat-with-document-canvas when a person must say yes to each change, as in a contract or a quote; this one when changes should go straight in, with older versions to go back to. In the test: The text has a place of its own. A word was changed by typing it, and a figure by pressing it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-document-canvas.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/chat-with-document-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/chat-with-document-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/chat-with-document-canvas.html)
 
 ### 4. Prompt home with templates (`prompt-home-with-templates`)

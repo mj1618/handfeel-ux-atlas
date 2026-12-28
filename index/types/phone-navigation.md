@@ -29,7 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Bottom tab bar (`bottom-bar`)
 
-Three to five main places in a fixed bar at the bottom, always in view. Best for: Apps people open many times a day and that have three to five main places. Avoid when: There are more than five main places, or people visit once to read. Then the bar takes space without paying for it. In the test: Calm and quick. Nothing moves, and going away and coming back costs nothing.
+Three to five main places in a fixed bar at the bottom, always in view. Best for: Apps people open many times a day and that have three to five main places. Avoid when: There are more than five main places, or people visit once to read. Then the bar takes space without paying for it. Take app-shells/tabs-below-on-phone when you need one frame for computer, tablet and phone; this one when you only need the bar on the phone. In the test: Calm and quick. Nothing moves, and going away and coming back costs nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bottom-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bottom-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bottom-bar.html)
 
 ### 2. Hamburger menu (`menu-drawer`)

@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bookkeepers, finance people and lenders who go through the weeks figure by figure
-- Avoid when: An owner only wants to know whether it will be all right: use the line
+- Avoid when: An owner only wants to know whether it will be all right: use the line. Take accounting-screen/cash-flow-planner when an owner moves single bills between weeks; this one when somebody checks every kind of payment and the sums must add up
 - Gains: Adds up from start to end, so it can be checked; Shows which kind of payment makes a week bad; The form that banks ask for
 - Costs: Over 150 figures at once; The end of a week hides a bad day inside it; Needs a wide screen
 - Seen in: QuickBooks Online, Float

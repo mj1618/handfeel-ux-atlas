@@ -123,21 +123,22 @@
   /* a task with tasks under it is done when all of them are */
   function roll() { for (let i = a.length - 1; i >= 0; i--) { const k = kids(i); if (k.length) a[i].done = k.every((t) => t.done); } }
   const shown = () => { const r = root ? at(root) : -1, from = r + 1, to = r < 0 ? a.length : end(r), out = []; let cut = 99; for (let i = from; i < to; i++) { const t = a[i]; if (t.d > cut) continue; cut = 99; if (hide && t.done) { cut = t.d; continue; } out.push(i); if (t.shut && end(i) > i + 1) cut = t.d; } return out; };
+  const dateCell = (t) => (!t.done && t.due ? `<button class="n n--d${gap(t.due) < 0 ? ' late' : ''}" data-fill="due" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="d${t.id}" aria-label="Due ${when(t.due)}${gap(t.due) < 0 ? ', late' : ''}. Change" title="${day(t.due)}">${t.who ? `<span class="n__who">${h(first(t.who))}</span>` : ''}<span>${gap(t.due) < 0 ? 'Late' : gap(t.due) < 2 ? when(t.due) : D.text(D.fromIso(t.due), false)}</span></button>` : `<span class="n n--d">${!t.done && t.who ? `<span class="n__who">${h(first(t.who))}</span>` : ''}</span>`);
   function paint(focus, caret) {
     roll(); const r = root ? at(root) : -1, base = r < 0 ? 0 : a[r].d + 1, list = shown(), leaves = (r < 0 ? a : a.slice(r + 1, end(r))).filter((t) => t.title && !kids(at(t.id)).length), done = leaves.filter((t) => t.done).length;
     $('#name').textContent = r < 0 ? 'New website' : a[r].title; $('#sum').textContent = leaves.length ? `${done} of ${leaves.length} done` : '';
     $('#path').hidden = r < 0; if (r >= 0) { const up = []; for (let j = parent(r); j >= 0; j = parent(j)) up.unshift(a[j]); $('#path').innerHTML = `<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><button class="ui-link ui-link--quiet" data-act="zoom" data-v="">New website</button></li>${up.map((t) => `<li><button class="ui-link ui-link--quiet" data-act="zoom" data-v="${t.id}">${h(t.title)}</button></li>`).join('')}<li aria-current="page">${h(a[r].title)}</li></ol></nav>`; }
     $('#hide').textContent = hide ? 'Show done' : 'Hide done'; $('#hide').hidden = !hide && !a.some((t) => t.done);
     keep(() => {
-      $('#tree').innerHTML = list.map((i) => { const t = a[i], k = kids(i), n = k.filter((x) => x.done).length;
+      $('#tree').innerHTML = list.map((i) => { const t = a[i], k = kids(i), parts = a.slice(i + 1, end(i)).filter((x) => !kids(at(x.id)).length), n = parts.filter((x) => x.done).length;
         return `<div class="r${t.done ? ' is-done' : ''}" role="row" aria-level="${t.d - base + 1}"${k.length ? ` aria-expanded="${!t.shut}"` : ''} data-id="${t.id}" style="--d:${t.d - base}"><button class="grip" tabindex="-1" aria-hidden="true">${icon('grip', 'sm')}</button>${k.length ? `<button class="fold" data-act="fold" data-k="f${t.id}" aria-label="${t.shut ? 'Open' : 'Fold'} ${h(t.title)}">${icon('chevron-right', 'sm')}</button>` : '<span></span>'}
-        <input class="ui-check" type="checkbox" data-k="c${t.id}" aria-label="Done: ${h(t.title || 'new task')}"${t.done ? ' checked' : ''}${n && n < k.length || (!t.done && k.some((x) => kids(at(x.id)).some((y) => y.done))) ? ' data-ui-some' : ''}><textarea class="r__t" rows="1" data-k="t${t.id}" aria-label="Task" placeholder="What has to be done?">${h(t.title)}</textarea>
-        <span class="n">${k.length ? `<span class="ui-sr">Done: </span>${n}/${k.length}` : ''}</span><span class="n r__who">${t.who ? face(t.who, 'xs', true) : ''}</span>${!t.done && t.due ? `<button class="n n--d${gap(t.due) < 0 ? ' late' : ''}" data-fill="due" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="d${t.id}" aria-label="Due ${when(t.due)}${gap(t.due) < 0 ? ', late' : ''}. Change" title="${day(t.due)}">${t.who ? `<span class="n__who">${h(first(t.who))}</span>` : ''}<span>${gap(t.due) < 0 ? 'Late' : gap(t.due) < 2 ? when(t.due) : D.text(D.fromIso(t.due), false)}</span></button>` : `<span class="n n--d">${!t.done && t.who ? `<span class="n__who">${h(first(t.who))}</span>` : ''}</span>`}
+        <input class="ui-check" type="checkbox" data-k="c${t.id}" aria-label="Done: ${h(t.title || 'new task')}"${t.done ? ' checked' : ''}${n && n < parts.length ? ' data-ui-some' : ''}><textarea class="r__t" rows="1" data-k="t${t.id}" aria-label="Task" placeholder="What has to be done?">${h(t.title)}</textarea>
+        <span class="n">${k.length ? `<span class="ui-sr">Done: </span>${n}/${parts.length}` : ''}</span><span class="n r__who">${t.who ? face(t.who, 'xs', true) : ''}</span>${dateCell(t)}
         <button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-fill="row" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="m${t.id}" aria-label="More for ${h(t.title || 'new task')}">${icon('more')}</button></div>`; }).join('') || `<p class="ui-muted" style="padding:16px 4px">${hide && leaves.length ? 'Everything here is done.' : 'Nothing under this yet.'}</p>`;
     });
     if (focus) { const x = $(`[data-k="t${focus}"]`); if (x) { x.focus({ preventScroll: true }); x.scrollIntoView({ block: 'nearest' }); const c = caret ?? x.value.length; x.setSelectionRange(c, c); } }
   }
-  const fail = (text) => { ui.say(text); toast(text, { kind: 'info', ms: 3500 }); };
+  const fail = (text) => { ui.say(text); toast(text, { kind: 'info', ms: 3500, replace: 'level' }); };
   function indent(i, by) {
     const t = a[i], e = end(i), deepest = Math.max(...a.slice(i, e).map((x) => x.d));
     if (by > 0) { const p = prev(i); if (p < 0) return fail('There is no task above to put it under'); if (deepest + 1 >= DEEP) return fail(`${DEEP} levels is the most`); a[p].shut = false; }
@@ -150,6 +151,14 @@
     const block = a.splice(i, e - i); a.splice(by < 0 ? j : i + end2(i), 0, ...block); return true;
   }
   const end2 = (i) => end(i) - i; // after the splice, the neighbour below now starts at i
+  /* a day at the end of the words becomes the date: "Ring the bank thursday". Only this row changes, so a press on its way elsewhere still lands. */
+  const END = /\s+(?:(?:on|by|due)\s+)?(today|tonight|tomorrow|next week|(?:next )?(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day|mon|tue|wed|thu|fri|sat|sun)|\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)$/i;
+  function dated(t) {
+    if (t.asWords || kids(at(t.id)).length) return; const v = t.title.trimEnd(), m = END.exec(v), w = m?.[1].toLowerCase(), d = !m ? null : w === 'tonight' ? D.today() : w === 'next week' ? D.addDays(D.today(), 7) : D.parse(w); if (!d) return;
+    const old = t.due, show = () => { const x = $(`[data-k="t${t.id}"]`); if (!x) return; x.value = t.title; x.closest('.r').querySelector('.n--d').outerHTML = dateCell(t); };
+    t.title = v.slice(0, m.index).trim(); t.due = D.iso(d); show();
+    toast(`Due ${when(t.due).replace(/^To/, 'to')}`, { action: 'Keep the words', onAction: () => { t.title = v; t.due = old; t.asWords = true; show(); } });
+  }
   const structure = (fn, n, box) => { const c = box?.selectionStart; if (fn(at(n))) paint(box ? n : null, c); else box?.focus(); ui.say(`Level ${a[at(n)].d + 1}`); };
   const add = (i, d, title = '') => { const t = T(d, title); a.splice(i, 0, t); return t.id; };
   function drop(n) { const i = at(n), gone = a.splice(i, end(i) - i); const p = root ? at(root) : -1; if (!a.length) add(0, 0); paint(); if (gone.some((t) => t.title)) toast(`${many(gone.length, 'task')} deleted`, { action: 'Undo', onAction: () => { a = a.filter((t) => t.title); a.splice(Math.min(i, a.length), 0, ...gone); paint(); } }); return p; }
@@ -175,6 +184,7 @@
   $('#tree').addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement.matches('.r__t')) $('#dock').hidden = true; }, 60));
   $('#tree').addEventListener('input', (e) => { if (!e.target.matches('.r__t')) return; if (e.target.value.includes('\n')) e.target.value = e.target.value.replace(/\n+/g, ' '); a[at(e.target.closest('.r').dataset.id)].title = e.target.value; });
   $('#tree').addEventListener('change', (e) => {
+    if (e.target.matches('.r__t')) return dated(a[at(e.target.closest('.r').dataset.id)]);
     if (!e.target.matches('.ui-check')) return; const i = at(e.target.closest('.r').dataset.id), list = a.slice(i, end(i)), was = list.map((t) => t.done), is = !a[i].done; list.forEach((t) => { t.done = is; }); paint();
     const n = list.filter((t, k) => was[k] !== is && !kids(at(t.id)).length).length; if (list.length > 1) toast(`${many(n, 'task')} ${is ? 'done' : 'open again'}`, { action: 'Undo', onAction: () => { list.forEach((t, k) => { t.done = was[k]; }); paint(); } });
   });
@@ -189,7 +199,7 @@
       if (!x.value && t.d > (root ? a[at(root)].d + 1 : 0)) return structure(DO.out, n, x); // Enter in an empty row goes one level out
       if (!x.value) return;
       if (c === 0) { add(i, t.d); return paint(n, 0); }
-      t.title = x.value.slice(0, c).trimEnd(); const open = kids(i).length && !t.shut; return paint(add(open ? i + 1 : end(i), t.d + (open ? 1 : 0), rest.trimStart()), 0);
+      t.title = x.value.slice(0, c).trimEnd(); if (!rest.trim() && x.value !== x.defaultValue) dated(t); const open = kids(i).length && !t.shut; return paint(add(open ? i + 1 : end(i), t.d + (open ? 1 : 0), rest.trimStart()), 0);
     }
     if (e.key === 'Backspace' && !x.value && a.length > 1) { e.preventDefault(); if (kids(i).length) return; a.splice(i, 1); return paint(all[k - 1] ?? all[k + 1]); }
     if (e.key === 'ArrowUp' && k > 0 && x.selectionStart === 0 | !x.value.slice(0, x.selectionStart).includes(' ') | x.clientHeight < 34) { e.preventDefault(); $(`[data-k="t${all[k - 1]}"]`)?.focus(); }

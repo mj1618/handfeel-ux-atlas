@@ -140,7 +140,7 @@
   const GROUPS = { status: () => Object.keys(STATUS).map((k) => [k, STATUS[k][0], stMark(k)]), who: () => [...Object.keys(PEOPLE), ''].map((k) => [k, k ? full(k) : 'Nobody yet', k ? face(k) : '<span class="none"></span>']), pr: () => ['1', '2', '3', '4', '0'].map((k) => [k, PRIO[k], prMark(k)]) };
   const late = (t) => t.due && gap(t.due) < 0 && t.status !== 'done';
   const find = (n) => tasks.find((t) => t.id === n), seen = () => $$('.r').map((r) => r.dataset.id);
-  const order = (a, b) => (fresh.indexOf(b.id) - fresh.indexOf(a.id)) || ((+a.pr || 9) - (+b.pr || 9)) || ((a.due || '9') < (b.due || '9') ? -1 : 1);
+  const order = (a, b) => ((a.status === 'done') - (b.status === 'done')) || (fresh.indexOf(b.id) - fresh.indexOf(a.id)) || ((+a.pr || 9) - (+b.pr || 9)) || ((a.due || '9') < (b.due || '9') ? -1 : 1);
   const row = (t) => `<div class="r${on.has(t.id) ? ' is-on' : ''}${t.status === 'done' ? ' is-done' : ''}${fresh.at(-1) === t.id ? ' is-new' : ''}" role="row" tabindex="${t.id === here ? 0 : -1}" data-id="${t.id}" data-k="r${t.id}" aria-selected="${on.has(t.id)}" aria-label="${h(`${t.id}, ${t.title}, ${STATUS[t.status][0]}, ${PRIO[t.pr]}, ${t.who ? full(t.who) : 'nobody yet'}${t.due ? `, due ${when(t.due)}` : ''}${t.waits ? `, waits for ${t.waits}` : ''}`)}">
     <input class="ui-check" type="checkbox" tabindex="-1" aria-label="Select ${t.id}"${on.has(t.id) ? ' checked' : ''}>
     <button class="p r__pr" tabindex="-1" data-fill="pr" data-ui-menu="x" data-id="${t.id}" data-k="p${t.id}" aria-label="Priority: ${PRIO[t.pr]}" title="${PRIO[t.pr]}">${prMark(t.pr)}</button><span class="r__id">${t.id}</span>
@@ -160,7 +160,7 @@
         return `<div role="rowgroup" aria-label="${h(g.name)}"><div class="g__head" role="row"><span role="gridcell"><button class="g__fold" data-act="fold" data-v="${g.k}" data-k="f-${g.k}" aria-expanded="${!!open}">${icon('chevron-right', 'sm')}${g.mark}<span>${h(g.name)}</span><span class="ui-num">${g.rows.length}</span></button></span>${by === 'status' && g.k === 'done' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-act="new" data-v="${g.k}" data-k="n-${g.k}" aria-label="New task: ${h(g.name)}">${icon('plus', 'sm')}</button>`}</div>
         ${adding === g.k ? `<form class="new"><input class="ui-input" aria-label="New task: ${h(g.name)}" placeholder="What has to be done?"></form>` : ''}${open ? g.rows.slice(0, max).map(row).join('') + (g.rows.length > max ? `<div class="more"><button class="ui-link" data-act="more" data-v="${g.k}" data-k="more-${g.k}">Show ${g.rows.length - max} more</button></div>` : '') : ''}</div>`; }).join('')
         : `<div class="ui-empty">${icon('search')}<h3>No task with “${h(q)}”</h3><p>Titles, numbers, labels and names were searched.</p><div class="ui-empty__actions"><button class="ui-btn" data-act="wipe">Clear the search</button></div></div>`;
-      $('#bulk').hidden = !on.size; $('#bulk [data-n]').textContent = `${on.size} selected`;
+      $('#bulk').hidden = !on.size; const away = [...on].filter((n) => !hits.some((t) => t.id === n)).length; $('#bulk [data-n]').textContent = `${on.size} selected${away ? `, ${away} not in this search` : ''}`;
     });
     const i = $('.new input'); if (i && document.activeElement !== i) { i.focus({ preventScroll: true }); i.scrollIntoView({ block: 'nearest' }); }
     if (open && $('#peek').open) keep(fillPeek);
@@ -225,6 +225,7 @@
     if (key === 'Escape' && on.size) { on.clear(); paint(); }
     if (key === 'Enter' && e.target === r) { e.preventDefault(); peek(find(n)); }
   });
+  $('#bulk').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('.float:popover-open')) { e.preventDefault(); $('#bulk [data-act="clear"]').click(); } });
   $('#list').addEventListener('focusin', (e) => { const r = e.target.closest('.r'); if (r && r.dataset.id !== here) go(r.dataset.id, false); });
 
   if (ui.state === 'by-person') $$('#by button').forEach((b) => b.setAttribute('aria-pressed', b.value === 'who'));

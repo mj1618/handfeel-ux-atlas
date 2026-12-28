@@ -19,7 +19,7 @@
   .cm .ui-comment__head { flex-wrap: wrap; gap: 0 8px; min-height: 28px; padding-right: 32px; align-items: center; position: relative; } .cm .ui-comment__head > b { overflow-wrap: anywhere; } .cm .ui-comment__head > time, .cm .ui-comment__head > small { font-size: var(--fs-13); color: var(--text-muted); }
   .cm__more { position: absolute; right: -4px; top: 0; } .cm__more.ui-btn { --_h: 28px; color: var(--text-muted); }
   .cm .ui-comment__body { margin: 0; line-height: 21px; overflow-wrap: anywhere; white-space: pre-line; text-wrap: pretty; } .cm .ui-mention { white-space: normal; }
-  .cm.is-gone .ui-comment__body { color: var(--text-muted); font-style: italic; } .cm.is-lit { animation: lit 1.8s var(--ease-out); } @keyframes lit { 0%, 60% { background: var(--wash-accent); } }
+  .cm.is-gone .ui-comment__body { color: var(--text-muted); font-style: italic; } .cm.is-lit { animation: lit-cm 1.8s var(--ease-out); } @keyframes lit { 0%, 60% { background: var(--wash-accent); } } @keyframes lit-cm { 0%, 60% { background: var(--wash-accent); box-shadow: 0 0 0 6px var(--wash-accent); } }
   .cm > .wr { grid-column: 2; }
   .cm__bad { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; grid-column: 2; font-size: var(--fs-13); color: var(--bad); } .cm__bad > span { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); }
   .fold { margin-left: 38px; }
@@ -200,7 +200,7 @@ function node(t) {
     const on = (s) => e.target.closest(s);
     if (on('[data-v]')) { t.v = on('[data-v]').dataset.v; draw(); end(); (t.v === 'no' ? $('[data-say]', f) : $('[data-undo]', f)).focus({ preventScroll: true }); ui.say($('.verdict', f).textContent); }
     if (on('[data-undo]')) { t.v = t.note = null; draw(); end(); $('[data-v]', f).focus({ preventScroll: true }); }
-    if (on('[data-say]')) { const back = () => { draw(); $('[data-say]', f).focus({ preventScroll: true }); }, ask = t.id[0] === 'x' ? 'Why put it back?' : 'What is still missing?', w = writer({ label: ask, placeholder: ask, send: 'Add note', value: t.note ?? '', onCancel: back, onSend(text) { t.note = text; back(); } }); on('[data-say]').hidden = true; $('.item__note', f)?.remove(); f.append(w); w.input.focus({ preventScroll: true }); w.scrollIntoView({ block: 'nearest' }); }
+    if (on('[data-say]')) { const back = () => { draw(); $('[data-say]', f).focus({ preventScroll: true }); }, ask = t.id[0] === 'x' ? 'Why put it back?' : 'What is still missing?', was = t.note, w = writer({ label: ask, placeholder: ask, send: 'Add note', value: t.note ?? '', onType(text) { t.note = text.trim() || null; }, onCancel() { t.note = was; back(); }, onSend(text) { t.note = text; back(); } }); on('[data-say]').hidden = true; $('.item__note', f)?.remove(); f.append(w); w.input.focus({ preventScroll: true }); w.scrollIntoView({ block: 'nearest' }); }
     if (on('[data-whole]')) { whole(t); }
   }); return n;
 }

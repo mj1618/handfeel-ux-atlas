@@ -33,6 +33,7 @@
   .t__name { min-height: 32px; padding: 6px 0; border: 0; background: none; color: inherit; text-align: left; line-height: 20px; cursor: text; border-radius: 3px; overflow-wrap: anywhere; }
   .t__edit { height: 32px; margin-left: -9px; padding-inline: 8px; }
   .t__who { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+  button.t__who { min-height: 28px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 3px; } button.t__who:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
   .t__due { justify-self: end; display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; min-height: 28px; padding: 0; border: 0; background: none; color: var(--text-muted); font-size: var(--fs-13); text-align: right; cursor: pointer; white-space: nowrap; border-radius: 3px; font-variant-numeric: tabular-nums; }
   .t__due:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; } .t__due.late { color: var(--bad); }
   .t.is-done .t__name { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--line-field); } .t.is-done .t__due { color: var(--text-muted); }
@@ -45,7 +46,7 @@
     .t { grid-template-columns: 20px auto minmax(0, 1fr) 40px; padding: 6px 0; min-height: 60px; }
     .t__name, .t__edit { grid-column: 2 / 4; min-height: 28px; padding: 4px 0; } .t__edit { height: 40px; padding-inline: 8px; }
     .t > .ui-check { grid-row: 1 / span 2; align-self: start; margin-top: 8px; } .t__more { grid-area: 1 / 4 / span 2; }
-    .t__due { grid-area: 2 / 2; justify-self: start; text-align: left; min-width: 0; min-height: 44px; margin-block: -10px; } .t__who { grid-area: 2 / 3; } .t__who .ui-avatar { display: none; } .t:not(:has(.t__due)) .t__who { grid-column: 2 / 4; }
+    .t__due { grid-area: 2 / 2; justify-self: start; text-align: left; min-width: 0; min-height: 44px; margin-block: -10px; } .t__who { grid-area: 2 / 3; } button.t__who { min-height: 44px; margin-block: -10px; justify-self: start; } .t__who .ui-avatar { display: none; } .t:not(:has(.t__due)) .t__who { grid-column: 2 / 4; }
     .t:not(:has(.t__due)):has(.t__who:empty) :is(.t__name, .t__edit) { min-height: 40px; } .t:not(:has(.t__due)):has(.t__who:empty) > .ui-check { margin-top: 12px; } .t:not(:has(.t__due)):has(.t__who:empty) > .t__more { grid-row: 1; }
     [data-act="move"] > kbd { display: none; }
     .read { min-height: 40px; } .fold { min-height: 44px; }
@@ -177,7 +178,7 @@
 
   /* ---- the list ---- */
   const row = (t) => `<li class="t${t.done ? ' is-done' : ''}${fresh?.includes(t.id) ? ' is-new' : ''}" data-id="${t.id}"><input class="ui-check" type="checkbox" data-k="c${t.id}" aria-label="${h(t.title)}"${t.done ? ' checked' : ''}>${edit === t.id
-    ? `<input class="ui-input t__edit" value="${h(t.title)}" aria-label="Task">` : `<button class="t__name" data-act="edit" data-k="n${t.id}">${h(t.title)}</button>`}${t.who ? `<span class="t__who">${face(t.who)}${h(first(t.who))}</span>` : '<span class="t__who"></span>'}${t.on
+    ? `<input class="ui-input t__edit" value="${h(t.title)}" aria-label="Task">` : `<button class="t__name" data-act="edit" data-k="n${t.id}">${h(t.title)}</button>`}${!t.who ? '<span class="t__who"></span>' : t.on ? `<span class="t__who">${face(t.who)}${h(first(t.who))}</span>` : `<button class="t__who" data-fill="who" data-ui-menu="x" data-id="${t.id}" data-k="w${t.id}" aria-label="Given to ${h(full(t.who))}. Change">${face(t.who)}${h(first(t.who))}</button>`}${t.on
     ? `<span class="t__due">${t.on}</span>` : t.due ? `<button class="t__due${!t.done && gap(t.due) < 0 ? ' late' : ''}" data-fill="due" data-ui-menu="x" data-id="${t.id}" data-k="d${t.id}" aria-label="Due ${when(t.due)}${t.every ? `, every ${t.every}` : ''}${gap(t.due) < 0 ? ', late' : ''}. Change">${t.every ? icon('refresh', 'sm') : ''}${gap(t.due) < 0 ? 'Late, ' : ''}${gap(t.due) < 0 ? D.text(D.fromIso(t.due), false) : when(t.due)}</button>` : '<span></span>'}
     <button class="ui-btn ui-btn--ghost ui-btn--icon t__more" data-fill="more" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="m${t.id}" aria-label="More for ${h(t.title)}">${icon('more')}</button></li>`;
   function paint() {
@@ -188,7 +189,7 @@
         : done.length ? '<div class="none"><b>All done</b><span>New tasks go in the box above.</span></div>' : `<div class="ui-empty">${ui.art('done')}<h3>Nothing to do yet</h3><p>Write your first task above and press Enter.</p></div>`)
         + (done.length ? `<div style="padding-top:12px"><button class="fold" data-act="fold" data-k="fold" aria-expanded="${doneOpen}">${icon('chevron-right', 'sm')}Done <span class="ui-num">${done.length}</span></button>${doneOpen ? `<ul aria-label="Done">${done.map(row).join('')}</ul>` : ''}</div>` : '');
     });
-    fresh = null; const i = $('.t__edit'); if (i && document.activeElement !== i) { i.focus(); i.select(); }
+    fresh = null; const i = $('.t__edit'); if (i && document.activeElement !== i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
   }
   const find = (n) => tasks.find((t) => t.id === +n) ?? done.find((t) => t.id === +n);
 
@@ -207,9 +208,9 @@
   }
   function back(t) { if (t.again) { tasks = tasks.filter((x) => x !== t.again); t.again = null; } if (done.includes(t)) { done = done.filter((x) => x !== t); tasks.splice(Math.min(t.at ?? 0, tasks.length), 0, t); } t.done = false; t.on = ''; paint(); }
 
-  MENU.due = (n) => dayItems(find(n).due);
-  MENU.more = (n, m) => { const t = find(n), i = tasks.indexOf(t); return t.on ? item('back', '', 'Not done after all', { icon: 'undo' }) + item('delete', '', 'Delete', { icon: 'trash', danger: true })
-    : `${item('edit', '', 'Change the words', { icon: 'edit' })}${item('', '', 'Due', { icon: 'calendar', sub: `${m}-d` })}${item('', '', 'Give to', { icon: 'user', sub: `${m}-w` })}<div class="ui-menu__sep"></div>${i ? item('move', -1, 'Move up', { icon: 'arrow-up', end: ui.keyText('alt+up') }) : ''}${i < tasks.length - 1 ? item('move', 1, 'Move down', { icon: 'arrow-down', end: ui.keyText('alt+down') }) : ''}<div class="ui-menu__sep"></div>${item('delete', '', 'Delete', { icon: 'trash', danger: true })}
+  MENU.due = (n) => dayItems(find(n).due); MENU.who = (n) => whoItems(find(n).who);
+  MENU.more = (n, m) => { const t = find(n), i = tasks.indexOf(t); return t.on ? item('back', '', 'Reopen', { icon: 'undo' }) + item('delete', '', 'Delete', { icon: 'trash', danger: true })
+    : `${item('edit', '', 'Rename', { icon: 'edit' })}${item('', '', 'Due', { icon: 'calendar', sub: `${m}-d` })}${item('', '', 'Give to', { icon: 'user', sub: `${m}-w` })}<div class="ui-menu__sep"></div>${i ? item('move', -1, 'Move up', { icon: 'arrow-up', end: ui.keyText('alt+up') }) : ''}${i < tasks.length - 1 ? item('move', 1, 'Move down', { icon: 'arrow-down', end: ui.keyText('alt+down') }) : ''}<div class="ui-menu__sep"></div>${item('delete', '', 'Delete', { icon: 'trash', danger: true })}
       <div class="ui-menu ui-menu--sheet" id="${m}-d" popover aria-label="Due">${dayItems(t.due)}</div><div class="ui-menu ui-menu--sheet" id="${m}-w" popover aria-label="Give to">${whoItems(t.who)}</div>`; };
   const move = (t, n) => { const i = tasks.indexOf(t), to = i + n; if (i < 0 || to < 0 || to >= tasks.length) return; tasks.splice(i, 1); tasks.splice(to, 0, t); paint(); ui.say(`Now number ${to + 1} of ${tasks.length}`); };
   document.addEventListener('click', (e) => {
@@ -225,7 +226,14 @@
     if (b.dataset.act === 'delete') { const old = done.includes(t), i = (old ? done : tasks).indexOf(t); (old ? done : tasks).splice(i, 1); paint(); toast('Task deleted', { action: 'Undo', onAction: () => { (old ? done : tasks).splice(i, 0, t); paint(); } }); }
   });
   document.addEventListener('change', (e) => { if (!e.target.matches('.t .ui-check')) return; const t = find(e.target.closest('.t').dataset.id); if (tasks.includes(t)) t.at = tasks.indexOf(t); tick(t, e.target.checked); });
-  const save = (i, ok) => { const t = find(i.closest('.t').dataset.id), v = i.value.trim(); if (edit !== t.id) return; edit = null; if (ok && v) t.title = v; paint(); };
+  const save = (i, ok) => { const t = find(i.closest('.t').dataset.id), v = i.value.trim(); if (edit !== t.id) return; edit = null; if (ok && v && v !== t.title) reword(t, v); paint(); };
+  /* a date or a name that was added to the words counts here too; words that stood there before stay words */
+  function reword(t, v) {
+    const was = { title: t.title, due: t.due, who: t.who, every: t.every }, kept = plain; plain = new Set(understand(t.title).bits.map((b) => b.word.toLowerCase())); const u = understand(v); plain = kept;
+    if (!u.bits.length || !u.title) { t.title = v; return; }
+    t.title = u.title; if (u.due) { t.due = u.due; t.every = u.every; } if (u.who) t.who = u.who;
+    toast(u.bits.map((b) => (b.kind === 'who' ? `Given to ${b.says}` : b.kind === 'due' ? `Due ${b.says.replace(/^To/, 'to')}` : b.says)).join('. '), { action: 'Undo', onAction: () => { Object.assign(t, was); paint(); } });
+  }
   $('#list').addEventListener('focusout', (e) => { if (e.target.matches('.t__edit') && e.target.isConnected) save(e.target, true); });
   $('#list').addEventListener('keydown', (e) => {
     const li = e.target.closest('.t'); if (!li) return; const t = find(li.dataset.id);

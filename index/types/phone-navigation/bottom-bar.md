@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Apps people open many times a day and that have three to five main places.
-- Avoid when: There are more than five main places, or people visit once to read. Then the bar takes space without paying for it.
+- Avoid when: There are more than five main places, or people visit once to read. Then the bar takes space without paying for it. Take app-shells/tabs-below-on-phone when you need one frame for computer, tablet and phone; this one when you only need the bar on the phone.
 - Gains: Every main place is one press away and near the thumb; You always see where you are and what is new; Each place keeps its page and scroll position
 - Costs: Holds five places at most; the rest need a home inside them; Takes 56 px of every screen, plus the phone's safe area; Less used pages are harder to find: here payouts sit behind the initials
 - Seen in: iOS apps with a system tab bar, Flowbite, the bottom navigation examples

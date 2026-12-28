@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice PDF</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The desk and its sheets. A sheet has the real size of the paper; on screen it is only scaled with zoom, so what you see is what prints. */
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); }
+.pd { display: flex; flex-direction: column; min-height: 100dvh; }
+.pd-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px var(--sp-3); padding: 10px var(--sp-6); background: var(--surface); border-bottom: 1px solid var(--line); }
+.pd-bar h1 { margin: 0; font-size: 16px; line-height: 24px; font-weight: var(--fw-strong); min-width: 0; }
+.pd-bar__end { display: flex; align-items: center; flex-wrap: wrap; gap: 8px var(--sp-3); margin-left: auto; }
+.pd-note { padding: var(--sp-4) var(--sp-6) 0; }
+.pd-note > .ui-alert { max-width: 1160px; margin-inline: auto; }
+.desk { flex: 1; min-width: 0; padding: var(--sp-6); overflow-x: auto; display: flex; flex-wrap: wrap; justify-content: safe center; align-content: flex-start; align-items: flex-start; gap: var(--sp-6); }
+.desk[data-view="real"] { flex-wrap: nowrap; flex-direction: column; align-items: safe center; }
+.ui-paper.sheet { zoom: var(--z, 1); flex: none; box-sizing: border-box; max-width: none; margin: 0; padding: 0; width: var(--w); height: var(--h); border-radius: 0; overflow: hidden; position: relative; font-size: 9.5pt; line-height: 1.42; text-align: left; }
+.sheet *, .measure * { box-sizing: border-box; }
+.sheet__in { display: flex; flex-direction: column; height: 100%; padding: 14mm 16mm 10mm 20mm; }
+.ui-paper.measure { zoom: 1; position: absolute; left: 0; top: 0; visibility: hidden; height: auto; pointer-events: none; }
+.measure .sheet__in { height: auto; display: block; }
+.measure-box { position: absolute; width: 0; height: 0; overflow: hidden; left: 0; top: 0; }
+.s-foot { margin-top: auto; padding-top: 3mm; display: flex; justify-content: space-between; gap: 6mm; font-size: 7.5pt; line-height: 1.4; color: var(--text-muted); }
+.s-foot span:last-child { white-space: nowrap; }
+.s-next { display: flex; justify-content: space-between; gap: 6mm; padding-bottom: 4mm; font-size: 8.5pt; }
+.t { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.t th { padding: 0 0 1.6mm; font-size: 8pt; font-weight: 400; color: var(--text-muted); text-align: left; vertical-align: bottom; border-bottom: .35mm solid var(--text); overflow-wrap: anywhere; }
+.t td { padding: 1.7mm 3mm 1.7mm 0; vertical-align: top; border-bottom: .2mm solid var(--line-field); overflow-wrap: anywhere; }
+.t .n { text-align: right; padding-right: 0; padding-left: 2mm; font-variant-numeric: tabular-nums; overflow-wrap: normal; }
+.t td.n { white-space: nowrap; }
+.t small { display: block; font-size: 8pt; line-height: 1.35; color: var(--text-muted); }
+.t .t-carry td { border-bottom: 0; color: var(--text-muted); font-size: 8.5pt; }
+.t .t-carry--in td { border-bottom: .2mm solid var(--line-field); }
+.sheet--tight .t td { padding-block: .85mm; }
+.sheet--tight .t { line-height: 1.3; }
+@media (max-width: 640px) {
+  .pd-bar { padding: 8px var(--sp-4); } .pd-bar__end { width: 100%; margin: 0; }
+  .pd-note { padding: var(--sp-3) var(--sp-3) 0; }
+  .desk { padding: var(--sp-3); gap: var(--sp-3); padding-bottom: 88px; }
+  .pd-print { position: fixed; z-index: 4; inset: auto 0 0; padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .pd-print .ui-btn { width: 100%; min-height: 48px; }
+}
+@media print {
+  html, body { height: auto; background: none !important; }
+  .pd, .desk { display: block; min-height: 0; padding: 0; overflow: visible; }
+  .ui-noprint, .measure-box { display: none !important; }
+  .ui-paper.sheet { zoom: 1 !important; box-shadow: none; margin: 0; break-after: page; break-inside: avoid; height: calc(var(--h) - .4mm); }
+  .ui-paper.sheet:last-child { break-after: auto; }
+  .sheet svg, .sheet .ink { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+.s-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; height: 24mm; }
+.s-us { display: flex; gap: 3.5mm; align-items: center; font-size: 13pt; font-weight: 600; line-height: 1.2; } .s-us svg { width: 11mm; height: 11mm; flex: none; }
+.s-kind { text-align: right; } .s-kind b { display: block; font-size: 17pt; line-height: 1.2; font-weight: 600; } .s-kind span { font-size: 9.5pt; }
+.s-who { display: grid; grid-template-columns: minmax(0, 85mm) minmax(0, 1fr); column-gap: 8mm; align-items: start; min-height: 34mm; padding-top: 6mm; padding-bottom: 8mm; overflow-wrap: anywhere; }
+.s-who p { margin: 0; } .s-lab { color: var(--text-muted); font-size: 8pt; }
+.s-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1mm 5mm; margin: 0; } .s-dl dt { color: var(--text-muted); } .s-dl dd { margin: 0; text-align: right; }
+.s-end { display: grid; grid-template-columns: minmax(0, 1fr) 72mm; column-gap: 10mm; padding-top: 5mm; align-items: start; }
+.s-sum { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 1.2mm 6mm; } .s-sum dt, .s-sum dd { margin: 0; } .s-sum dd { text-align: right; font-variant-numeric: tabular-nums; }
+.s-sum .big { font-size: 12pt; font-weight: 600; border-top: .35mm solid var(--text); padding-top: 1.8mm; margin-top: 1mm; }
+.s-sum .big + .big { margin-left: -6mm; }
+.s-pay { font-size: 9pt; } .s-pay b { display: block; } .s-pay table { border-collapse: collapse; } .s-pay td { padding: 0 5mm 0 0; } .s-pay p { margin: 0 0 2mm; }
+.s-mark { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; } .s-mark span { transform: rotate(-32deg); font-size: 76pt; font-weight: 600; color: transparent; -webkit-text-stroke: .5mm var(--line-field); white-space: nowrap; line-height: 1; }
+.pick { width: 300px; max-width: 100%; }
+.fail { margin: 12vh auto 0; }
+@media (max-width: 640px) { .pick { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="pd">
+  <header class="pd-bar ui-noprint">
+    <h1 id="title">Invoice INV-2046</h1>
+    <div class="pd-bar__end">
+      <span class="ui-select pick"><select id="which" aria-label="Invoice">
+        <option value="4181">INV-2046, 30 lines</option><option value="4186">INV-2051, 3 lines</option><option value="4185">INV-2050, very long names</option><option value="4189">INV-2045, total slips to page 2</option><option value="draft">Draft for Laneway Coffee</option>
+      </select></span>
+      <span class="ui-segment" role="group" aria-label="Paper" id="paper"><button aria-pressed="true" data-value="a4">A4</button><button aria-pressed="false" data-value="letter">Letter</button></span>
+      <span class="ui-segment" role="group" aria-label="Size on screen" id="view"><button aria-pressed="true" data-value="whole">Whole page</button><button aria-pressed="false" data-value="real">Real size</button></span>
+      <div class="pd-print" data-ui-foot><button class="ui-btn ui-btn--primary" id="print"><i data-ui-icon="printer"></i>Print or save PDF</button></div>
+    </div>
+  </header>
+  <div class="pd-note ui-noprint" id="note" hidden></div>
+  <main class="desk" id="desk" data-view="whole" tabindex="0" aria-label="Pages of the invoice"></main>
+</div>
+<script>
+/* ---------- Paper: sizes, measuring, splitting over pages ---------- */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const PAPER = { a4: { w: 210, h: 297, css: 'A4' }, letter: { w: 215.9, h: 279.4, css: 'letter' } };
+const pageRule = document.head.appendChild(document.createElement('style'));
+let paper = 'a4', turned = false;
+function setPaper(name, landscape = false) {
+  paper = name; turned = landscape;
+  const p = PAPER[name], w = landscape ? p.h : p.w, h = landscape ? p.w : p.h;
+  pageRule.textContent = `:root { --w: ${w}mm; --h: ${h}mm; } @page { size: ${p.css} ${landscape ? 'landscape' : 'portrait'}; margin: 0; }`;
+}
+const MM = 96 / 25.4;
+const sheetPx = () => { const p = PAPER[paper]; return { w: (turned ? p.h : p.w) * MM, h: (turned ? p.w : p.h) * MM }; };
+const box = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'measure-box ui-noprint', ariaHidden: 'true' }));
+/** Draws parts at real size, out of sight, and gives their heights. */
+function heights(parts, cls = '') {
+  box.innerHTML = `<div class="ui-paper sheet measure ${cls}"><div class="sheet__in">${parts.map((p) => `<div style="display:flow-root">${p}</div>`).join('')}</div></div>`;
+  const all = [...box.querySelectorAll('.sheet__in > div')];
+  const out = all.map((d) => ({ h: d.getBoundingClientRect().height, rows: [...d.querySelectorAll('tbody > tr')].map((r) => r.getBoundingClientRect().height), head: d.querySelector('thead')?.getBoundingClientRect().height ?? 0 }));
+  box.replaceChildren();
+  return out;
+}
+/** Splits rows over pages. first/next: heads. rows: [{ html, keep, sum }]. tail stays whole and takes two rows with it. */
+function paginate({ first, next, table, thead, rows, tail = '', foot, cls = '', carry }) {
+  const wrap = (body) => `<table class="t">${table}<thead>${thead}</thead><tbody>${body}</tbody></table>`;
+  const [f, n, t, e, ft, c] = heights([first, next, wrap(rows.map((r) => r.html).join('')), tail, foot(1, 1), wrap(carry ? carry.out(0, 2) + carry.in(0) : '')], cls);
+  const room = sheetPx().h - 24 * MM - 3, cOut = c.rows[0] ?? 0, cIn = c.rows[1] ?? 0;
+  const start = (i) => room - (i ? n.h + cIn : f.h) - t.head - ft.h;
+  const pages = [[]];
+  let left = start(0);
+  rows.forEach((r, i) => {
+    let need = t.rows[i]; for (let k = i; rows[k]?.keep && rows[k + 1]; k++) need += t.rows[k + 1];
+    if (need + cOut > left && pages.at(-1).length && !(i === rows.length - 1 && !tail && t.rows[i] <= left)) { pages.push([]); left = start(pages.length - 1); }
+    pages.at(-1).push(i); left -= t.rows[i];
+  });
+  if (tail && e.h > left) { const last = pages.at(-1), take = Math.min(2, last.length - 1); pages.push(take > 0 ? last.splice(-take) : []); }
+  else if (tail && pages.length > 1 && pages.at(-1).length === 1 && pages.at(-2).length > 2 && !rows[pages.at(-2).at(-1)].keep && e.h + t.rows[pages.at(-2).at(-1)] <= left) pages.at(-1).unshift(pages.at(-2).pop()); // never one lonely line
+  let sum = 0;
+  return pages.map((list, p) => {
+    const before = sum; list.forEach((i) => { sum += rows[i].sum ?? 0; });
+    const body = (p && carry ? carry.in(before) : '') + list.map((i) => rows[i].html).join('') + (p < pages.length - 1 && carry ? carry.out(sum, p + 2) : '');
+    return { html: (p ? next : first) + (list.length ? wrap(body) : '') + (p === pages.length - 1 ? tail : '') + foot(p + 1, pages.length), rows: list.length, cls, n: p + 1, of: pages.length };
+  });
+}
+const sheet = (pg, label) => `<article class="ui-paper sheet ${pg.cls ?? ''}" aria-label="${esc(label ?? `Page ${pg.n} of ${pg.of}`)}"><div class="sheet__in">${pg.html}</div></article>`;
+const pagesWord = (n) => `${n} ${n === 1 ? 'page' : 'pages'}`;
+/** Whole pages side by side, or real size. */
+const desk = $('desk');
+function fit() {
+  if (desk.dataset.view === 'thumbs') return;
+  const n = desk.querySelectorAll('.sheet').length || 1, s = sheetPx(), cs = getComputedStyle(desk);
+  const w = desk.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), gap = parseFloat(cs.columnGap) || 0;
+  const cols = Math.min(n, turned ? 1 : w >= 1500 ? 3 : w >= 900 ? 2 : 1);
+  const port = desk.closest('.right'), high = port ? port.clientHeight - (desk.getBoundingClientRect().top - port.getBoundingClientRect().top + port.scrollTop) : innerHeight - desk.offsetTop;
+  const tall = innerWidth > 900 && desk.dataset.view !== 'width' ? Math.max(.62, (high - parseFloat(cs.paddingTop) * 2) / s.h) : 9; // the whole page, not only its width
+  desk.style.setProperty('--z', desk.dataset.view === 'real' ? 1 : Math.max(.2, Math.floor(Math.min(1, tall, (w - gap * (cols - 1)) / cols / s.w) * 1000 - 1) / 1000));
+}
+{
+  new ResizeObserver(fit).observe(desk); addEventListener('resize', fit);
+  $('view')?.addEventListener('ui:change', (e) => { desk.dataset.view = e.detail.value; fit(); });
+  desk.addEventListener('click', (e) => { // press the page: closer, at the spot that was pressed
+    const s = e.target.closest('.sheet'); if (!s || !$('view') || e.target.closest('button') || String(getSelection())) return;
+    const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    $('view').querySelector(`[data-value="${desk.dataset.view === 'real' ? 'whole' : 'real'}"]`).click();
+    const q = s.getBoundingClientRect();
+    desk.scrollLeft += q.left + x * q.width - innerWidth / 2; scrollBy(0, q.top + y * q.height - innerHeight / 2);
+  });
+}
+/* ---------- One invented business: Brightwell Safety Supply. The same in every option of this type ---------- */
+const US = { name: 'Brightwell Safety Supply', abn: 'ABN 00 123 456 789', street: '48 Tennyson Road', town: 'Yarraville VIC 3013', phone: '(03) 5550 0148', mail: 'accounts@brightwell.example', web: 'brightwell.example' };
+const ITEMS = [ // code, name, detail, place, price without GST
+  ['FA-110', 'First aid kit, workplace', 'Up to 25 people, wall case', 'B-02-1', 89], ['FA-120', 'First aid kit, vehicle', 'Soft case', 'B-02-2', 42.5], ['FA-131', 'Sterile gauze swabs 7.5 cm', 'Pack of 100', 'B-03-1', 11.2],
+  ['FA-134', 'Adhesive dressings, blue', 'Box of 50', 'B-03-2', 6.9], ['FA-138', 'Crepe bandage 10 cm', 'Pack of 12', 'B-03-3', 18.4], ['FA-142', 'Triangular bandage', 'Pack of 10', 'B-03-4', 14.6],
+  ['FA-150', 'Instant cold pack', 'Pack of 20', 'B-04-1', 31], ['FA-155', 'Saline eyewash 500 ml', 'Use by 09/2028', 'B-04-2', 12.75], ['FA-160', 'Burn gel sachets', 'Box of 25', 'B-04-3', 27.3], ['FA-171', 'Resuscitation face shield', 'Key ring pouch', 'B-04-4', 5.8],
+  ['HV-201', 'Hi-vis vest, orange', 'Size M', 'C-01-1', 9.9], ['HV-202', 'Hi-vis vest, orange', 'Size L', 'C-01-2', 9.9], ['HV-203', 'Hi-vis vest, orange', 'Size XL', 'C-01-3', 9.9], ['HV-220', 'Rain jacket, yellow', 'Size L, taped seams', 'C-02-1', 58],
+  ['GL-301', 'Nitrile gloves, blue', 'Size M, box of 100', 'C-04-1', 16.5], ['GL-302', 'Nitrile gloves, blue', 'Size L, box of 100', 'C-04-2', 16.5], ['GL-320', 'Cut-resistant gloves', 'Size 9, pair', 'C-05-1', 13.8],
+  ['EY-401', 'Safety glasses, clear', 'Anti-fog', 'D-01-1', 7.4], ['EY-410', 'Safety goggles, sealed', 'Fits over glasses', 'D-01-3', 15.9], ['HE-420', 'Ear muffs, class 5', 'Folding', 'D-02-1', 34.5], ['HE-425', 'Ear plugs, corded', 'Box of 100 pairs', 'D-02-2', 39], ['RE-430', 'Dust mask P2', 'Box of 20', 'D-03-1', 28.6],
+  ['HD-440', 'Hard hat, white', 'Vented, with chin strap', 'D-04-1', 19.5], ['SG-501', 'Sign: Fire exit, arrow left', '450 x 150 mm, photoluminescent, self-adhesive', 'E-01-2', 21.7], ['SG-504', 'Sign: First aid', '300 x 225 mm', 'E-01-3', 12.4], ['SG-511', 'Sign: Caution, wet floor', 'Folding stand', 'E-02-1', 17.9],
+  ['SG-520', 'Floor tape, yellow and black', '50 mm x 33 m', 'E-02-4', 14.2], ['FI-601', 'Fire extinguisher, dry powder 2.5 kg', 'With wall bracket', 'F-01-1', 64], ['FI-610', 'Fire blanket 1.2 x 1.8 m', 'Wall case', 'F-01-3', 26.8], ['FI-620', 'Extinguisher cabinet', 'Up to 4.5 kg', 'F-02-1', 72.5],
+  ['SP-701', 'Spill kit, general purpose 50 L', 'Wheeled bin', 'F-03-1', 148], ['SP-705', 'Absorbent pads', 'Pack of 100', 'F-03-2', 61], ['LK-801', 'Lockout padlock, red', 'Keyed to differ', '', 18.9],
+].map(([code, name, detail, place, price]) => ({ code, name, detail, place, price }));
+const item = (code) => ITEMS.find((i) => i.code === code);
+const CUST = {
+  green: { name: 'Greenhill Primary School', who: 'Dana Whitlock', street: '14 Wingrove Street', town: 'Fairfield VIC 3078', no: 'C-1042' },
+  harb: { name: 'Harbour Bakery', who: 'Tom Achterberg', street: '3 Beach Street', town: 'Port Melbourne VIC 3207', no: 'C-1017' },
+  north: { name: 'Northgate Dental', who: 'Priya Raghunathan', street: 'Level 2, 210 High Street', town: 'Northcote VIC 3070', no: 'C-1088' },
+  well: { name: 'Wellington Point Community Aged Care and Rehabilitation Services Incorporated', who: 'Maximiliane Featherstonehaugh-Oyelaran', street: 'Building C, Loading Dock 4, 1187 Mount Dandenong Tourist Road', town: 'Kalorama VIC 3766', no: 'C-1103' },
+  okaf: { name: 'Okafor and Daughters', who: 'Chidi Okafor', street: '77 Union Road', town: 'Ascot Vale VIC 3032', no: 'C-1009' },
+  pell: { name: 'Pell and Rowe Builders', who: 'Malik Osei', street: '9 Foundry Lane', town: 'Brunswick VIC 3056', no: 'C-1064' },
+  river: { name: 'Riverside Swim Centre', who: 'Ailsa McKinnon', street: '', town: 'Footscray VIC 3011', no: 'C-1071' },
+  lane: { name: 'Laneway Coffee', who: 'Rosa Marchetti', street: '21 Degraves Street', town: 'Melbourne VIC 3000', no: 'C-1115' },
+};
+const big = ITEMS.filter((i) => !['HV-203', 'RE-430', 'LK-801'].includes(i.code)).map((i, k) => [i.code, [2, 1, 6, 4, 3, 3, 1, 4, 2, 10, 12, 8, 2, 6, 6, 1, 20, 4, 6, 2, 5, 3, 2, 4, 3, 2, 4, 2, 1, 2][k]]);
+const ORDERS = [
+  { no: 4181, inv: 'INV-2046', cust: 'green', ref: 'PO 7731', lines: big }, { no: 4182, inv: 'INV-2047', cust: 'harb', ref: '', lines: [['GL-301', 6], ['GL-302', 6], ['FA-134', 4], ['FA-160', 1]] },
+  { no: 4183, inv: 'INV-2048', cust: 'north', ref: 'Rm 4 restock', lines: [['GL-301', 10], ['EY-401', 4], ['FA-155', 2]] }, { no: 4184, inv: 'INV-2049', cust: 'river', ref: '', lines: [['FA-110', 1], ['FA-150', 2], ['SG-511', 3], ['FA-171', 6]] },
+  { no: 4185, inv: 'INV-2050', cust: 'well', ref: 'WPCAC-2026-0098841-REHAB-WEST', lines: [['FI-601', 4], ['SG-501', 12], ['SP-701', 1], ['FA-110', 3], ['LK-801', 2]] }, { no: 4186, inv: 'INV-2051', cust: 'okaf', ref: '', lines: [['FA-110', 1], ['FA-120', 2], ['HV-202', 4]] },
+  { no: 4187, inv: 'INV-2052', cust: 'pell', ref: 'Site 12', lines: [['HD-440', 6], ['HV-202', 6], ['HV-203', 4], ['GL-320', 10], ['HE-420', 2], ['RE-430', 3], ['LK-801', 6]] }, { no: 4188, inv: 'INV-2053', cust: 'lane', ref: '', lines: [['FI-610', 1], ['FA-120', 1], ['SG-511', 2]] },
+];
+const money = (n) => ui.money(n, ''), day = (iso) => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const lines = (o) => o.lines.map(([code, qty]) => { const i = item(code); return { ...i, qty, sum: Math.round(i.price * qty * 100) / 100 }; });
+const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="currentColor"/><path d="M20 8v24M8 20h24" stroke="var(--surface)" stroke-width="7"/></svg>';
+/* ---------- The invoice, as pages ---------- */
+const T0 = { logo: true, code: false, detail: true, unit: true, ref: true, ship: false, pay: true, note: '', kind: 'Tax invoice', item: 'Item', qty: 'Qty', price: 'Price', amount: 'Amount', qtyW: 16, priceW: 26, amountW: 28 };
+function invoicePages(o, T = T0, { tight = false, draft = false, date = '2026-12-28', due = '2027-01-27' } = {}) {
+  const c = CUST[o.cust], L = lines(o), sub = L.reduce((s, l) => s + l.sum, 0), gst = Math.round(sub * 10) / 100, no = draft ? 'Number when sent' : o.inv;
+  const kind = draft ? 'Draft' : T.kind, address = `${esc(c.street)}${c.street ? '<br>' : ''}${esc(c.town)}`;
+  const mark = draft ? '<div class="s-mark" aria-hidden="true"><span>Draft</span></div>' : '';
+  const first = `${mark}<div class="s-top"><div class="s-us">${T.logo ? LOGO : ''}<span>${US.name}</span></div><div class="s-kind"><b>${esc(kind)}</b><span>${no}</span></div></div>
+    <div class="s-who"><div><p><b>${esc(c.name)}</b><br>${esc(c.who)}<br>${address}</p></div>
+    <dl class="s-dl"><dt>Date</dt><dd>${day(date)}</dd><dt>Due</dt><dd><b>${day(due)}</b></dd>${T.ref && o.ref ? `<dt>Your reference</dt><dd>${esc(o.ref)}</dd>` : ''}<dt>Order</dt><dd>#${o.no}</dd>${T.ship ? `<dt>Delivered to</dt><dd>${address}</dd>` : ''}</dl></div>`;
+  const next = `${mark}<div class="s-next"><span><b>${US.name}</b></span><span>${esc(kind)} ${draft ? '' : no}, ${esc(c.name)}</span></div>`;
+  const cols = [T.code ? 20 : 0, null, T.qtyW, T.unit ? T.priceW : 0, T.amountW].filter((w) => w !== 0);
+  const table = `<colgroup>${cols.map((w) => `<col${w ? ` style="width:${w}mm"` : ''}>`).join('')}</colgroup>`;
+  const thead = `<tr>${T.code ? '<th scope="col">Code</th>' : ''}<th scope="col">${esc(T.item)}</th><th scope="col" class="n">${esc(T.qty)}</th>${T.unit ? `<th scope="col" class="n">${esc(T.price)}</th>` : ''}<th scope="col" class="n">${esc(T.amount)}</th></tr>`;
+  const rows = L.map((l) => ({ sum: l.sum, html: `<tr>${T.code ? `<td>${l.code}</td>` : ''}<td>${esc(l.name)}${T.detail ? `<small>${esc(l.detail)}</small>` : ''}</td><td class="n">${l.qty}</td>${T.unit ? `<td class="n">${money(l.price)}</td>` : ''}<td class="n">${money(l.sum)}</td></tr>` }));
+  const span = cols.length - 1, carry = { out: (s, p) => `<tr class="t-carry"><td colspan="${span}" class="n">Carried to page ${p}</td><td class="n">${money(s)}</td></tr>`, in: (s) => `<tr class="t-carry t-carry--in"><td colspan="${span}">Brought forward</td><td class="n">${money(s)}</td></tr>` };
+  const tail = `<div class="s-end"><div class="s-pay">${T.pay && !draft ? `<b>Pay by bank transfer</b><table><tr><td class="s-lab">Account name</td><td>${US.name}</td></tr><tr><td class="s-lab">BSB</td><td>000-000</td></tr><tr><td class="s-lab">Account</td><td>1234 5678</td></tr><tr><td class="s-lab">Reference</td><td><b>${no}</b></td></tr></table>` : ''}${T.note ? `<p style="padding-top:3mm">${esc(T.note)}</p>` : ''}</div>
+    <dl class="s-sum"><dt>Subtotal</dt><dd>${money(sub)}</dd><dt>GST 10%</dt><dd>${money(gst)}</dd><dt class="big">Total AUD</dt><dd class="big">${money(sub + gst)}</dd></dl></div>`;
+  const foot = (n, of) => `<footer class="s-foot"><span>${US.name}, ${US.abn}. ${US.street}, ${US.town}. ${US.phone}</span><span>Page ${n} of ${of}</span></footer>`;
+  return paginate({ first, next, table, thead, rows, tail, foot, carry, cls: tight ? 'sheet--tight' : '' });
+}
+ORDERS.push({ no: 4176, inv: 'INV-2045', cust: 'pell', ref: 'Site 9', lines: big.slice(0, 15) });
+const byNo = (n) => ORDERS.find((o) => o.no === n);
+let which = '4181', tight = false, failed = false;
+const alertBox = (kind, icon, title, text, button) => `<div class="ui-alert ${kind}">${ui.icon(icon)}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div>${button}</div>`;
+function draw() {
+  const draft = which === 'draft', o = draft ? byNo(4188) : which === '4189' ? byNo(4176) : byNo(+which), opt = { draft };
+  const c = CUST[o.cust], note = $('note');
+  $('title').textContent = draft ? 'Draft invoice' : `Invoice ${o.inv}`; $('which').value = which;
+  document.title = draft ? `Draft invoice, ${c.name}` : `${o.inv} ${c.name}`; // the browser offers this as the name of the PDF
+  $('print').disabled = failed;
+  if (failed) {
+    note.hidden = true; desk.innerHTML = `<div class="ui-empty fail">${ui.icon('alert')}<h2 class="ui-title">The PDF could not be made</h2><p>${o.inv} itself is saved, and nothing was sent. This is usually over in a minute.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="again">Try again</button></div></div>`;
+    $('again').onclick = () => { failed = false; draw(); ui.say('The invoice is ready'); desk.focus(); }; return;
+  }
+  const plain = invoicePages(o, T0, opt), close = invoicePages(o, T0, { ...opt, tight: true });
+  const gain = close.length < plain.length && plain.at(-1).rows <= 3, pages = tight && gain ? close : plain;
+  desk.innerHTML = pages.map((p) => sheet(p)).join(''); fit();
+  note.hidden = !(gain || draft);
+  if (draft) note.innerHTML = alertBox('', 'info', 'This is a draft', 'It says Draft on every page and has no number or bank details, so nobody pays it by mistake.', '');
+  else if (gain && !tight) note.innerHTML = alertBox('ui-alert--warn', 'alert', `Page ${plain.length} holds only ${plain.at(-1).rows === 1 ? '1 line' : `${plain.at(-1).rows} lines`} and the total`, `The lines fit on ${pagesWord(close.length)} when the rows stand closer. The letters stay the same size.`, `<button class="ui-btn ui-btn--sm" id="tight">Fit on ${pagesWord(close.length)}</button>`);
+  else if (gain) note.innerHTML = alertBox('', 'check', `Fits on ${pagesWord(close.length)}`, 'The rows stand closer. The letters are the same size.', '<button class="ui-btn ui-btn--sm" id="tight">Undo</button>');
+  if ($('tight')) $('tight').onclick = () => { tight = !tight; draw(); $('tight').focus(); ui.say(`${pagesWord(desk.children.length)} now`); };
+}
+$('which').onchange = (e) => { which = e.target.value; tight = false; failed = false; draw(); };
+$('paper').addEventListener('ui:change', (e) => { setPaper(e.detail.value); draw(); });
+$('print').onclick = () => print();
+document.addEventListener('ui:state', () => {
+  which = { short: '4186', 'long-names': '4185', 'total-slips': '4189', draft: 'draft' }[ui.state] ?? '4181'; failed = ui.state === 'error'; tight = false; draw();
+});
+setPaper('a4');
+</script>
+</body>
+</html>

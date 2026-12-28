@@ -102,9 +102,9 @@ The same column over the full width: it is the best of all the layouts on a phon
 
 ## Tested by agents, not by people
 
-- Feel: A minute of reading and you are up to date. Old and new beside each other correct the habit.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 6 of 7
-- Easy: The change is on the screen before any press; Got it moves nothing and can be undone, a double press marks only one; The same column works on a phone
-- Hard: A page that did not change is only in search or a folded topic; Of no use to somebody who has read nothing yet
-- Still open: Works as an addition: it needs one of the other layouts, or good search, for finding pages
+- Feel: A minute of reading and you are up to date. Old and new side by side correct the habit.
+- Reached 12 of 12 goals, 2.2 presses on average, ease 5.3 of 7
+- Easy: The five changed pages with the changed lines were there before any press; Got it moves nothing, can be undone, and the heading counts down; The same marks are in the whole page, with arrows from change to change
+- Hard: A page that did not change is only in the search or a folded topic; Of no use to somebody who has read nothing yet
+- Still open: An addition: it needs one of the other layouts, or a good search, for finding pages
 - Verdict: ship-with-caveats

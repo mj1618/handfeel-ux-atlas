@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: A text, table, page or program that goes through many small changes before it is used
-- Avoid when: Most questions are short and the answers are read once
+- Avoid when: Most questions are short and the answers are read once. Take ai-screen/chat-with-document-canvas when a person must say yes to each change, as in a contract or a quote; this one when changes should go straight in, with older versions to go back to
 - Gains: There is one newest version and it is always in the same place; Change a word by typing it, not by describing it; Versions can be compared and taken back, so trying costs nothing
 - Costs: Two places to look at while an answer comes; On a phone only one of the two fits; The hardest to build: versions, comparing, and what happens to your own words when the machine writes again
 - Seen in: Claude (artifacts), ChatGPT (canvas; since replaced by writing blocks in the answer)
@@ -102,9 +102,10 @@ One at a time, with a switch at the top: Chat, Document. Finishing a version nev
 - [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md): Let someone get help with words or form fields right where they type, and stay in charge of the result.
 - [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
 - [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+- [Chat with document canvas](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/chat-with-document-canvas.md) in AI product pages: Talk at the left, the document grows at the right, and every change is marked until you keep it.
 - Alternative to [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
 - Alternative to [Rewrite selected text](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
-- Alternative to [Chat with document canvas](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/chat-with-document-canvas.md) in AI product pages: Talk at the left, the document grows at the right, and every change is marked until you keep it.
+- Alternative to [Select and request a change](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/select-and-request-change.md) in Versions and suggested changes: Select words, say what should change, and see old and new right there before you use it.
 
 ## Tested by agents, not by people
 

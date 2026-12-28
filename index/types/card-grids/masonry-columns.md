@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Photo libraries, mood boards, notes and inspiration, where the picture is the point
-- Avoid when: Order matters or facts are compared: rows do not line up
+- Avoid when: Order matters or facts are compared: rows do not line up. Take social-feeds/masonry-picture-feed when members post the pictures and people save them; this one when you only need the grid for your own pictures
 - Gains: Nothing is cropped; No empty space under short pictures; Pleasant for looking around
 - Costs: No rows, so it is unclear what comes next; Slow for finding one item; Placing needs a script until browsers can do it
 - Seen in: Pinterest, Adobe React Spectrum
@@ -83,6 +83,7 @@ Two columns, 12 px apart. The photo in full fills the screen and stands in its m
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
 - [Carousel](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/row-that-slides.md) in File viewers, galleries and players: A row of cards that slides sideways; the last one is cut off to show there is more.
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
+- [Masonry picture feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/masonry-picture-feed.md) in Feed pages: A wall of pictures in columns; press one to read it, or save it for later.
 - Alternative to [Project thumbnail grid](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md) in Portfolio pages: All projects as pictures of one size, each opening its own page.
 - Alternative to [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/many-voices.md) in Testimonials and social proof: Many short quotes in columns; press a topic to read only those, problems included.
 

@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Texts with one owner and several people who know better: prices, dates, legal lines, translations.
-- Avoid when: It is about an opinion or a question, or everybody may simply edit.
+- Avoid when: It is about an opinion or a question, or everybody may simply edit. Take versions-suggestions/track-changes when several people work on the exact words of a whole document; this one when readers send a few corrections to a page with one owner.
 - Gains: The better wording is there, ready to take; One press for each decision, or one for all; You see exactly which words change
 - Costs: Heavy rewriting turns into a patchwork of crossed-out words; No room for "I am not sure about this"; Accept all is quickly pressed without reading
 - Seen in: Google Docs (suggesting), GitHub (suggested changes in a review), Notion (suggested edits)
@@ -85,4 +85,4 @@ The card stands under its paragraph, full width, with Accept and Decline side by
 - [Visible corrections](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/visible-corrections.md) in Change history and audit logs: The wrong figure stays, struck through, beside the new one, with the reason under it.
 - [Before and after for each comment](https://mj1618.github.io/handfeel-ui-library/index/types/comments/before-and-after-check.md): A new version comes back: each comment shows its spot before and after. Say right or not yet.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
-- Alternative to [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+- [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.

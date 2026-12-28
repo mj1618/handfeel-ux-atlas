@@ -90,6 +90,7 @@ Odd ones become cards with their buttons across the full width. The table become
 - [Recurring invoice](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/by-itself-every-month.md): Set the lines and the rhythm once, and see the real dates and amounts, sent and to come.
 - [Exceptions-only review](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
 - [Invoice from unbilled work](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/from-work-done.md): Tick the hours, products and costs not billed yet, and the invoice writes itself.
+- Alternative to [Batch print](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/batch-print.md) in Printed documents and PDFs: Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
 
 ## Tested by agents, not by people
 

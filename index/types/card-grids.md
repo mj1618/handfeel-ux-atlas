@@ -51,12 +51,12 @@ Tick several cards, then use one bar to change them all. Best for: Products, pho
 
 ### 5. Bento grid (`planned-mosaic`)
 
-A few tiles of different sizes; the biggest one matters most. Best for: Overviews, feature sections and front pages with four to nine different things. Avoid when: The items are all of one kind, or the number of items changes. In the test: Six different things are taken in at one look, the biggest first. It shows; it is not a place to search.
+A few tiles of different sizes; the biggest one matters most. Best for: Overviews, feature sections and front pages with four to nine different things. Avoid when: The items are all of one kind, or the number of items changes. Take feature-sections/bento-feature-grid when the tiles sell a product on a public page; this one when the tiles show live content, such as figures and lists. In the test: Six different things are taken in at one look, the biggest first. It shows; it is not a place to search.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/planned-mosaic.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/planned-mosaic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/planned-mosaic-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/planned-mosaic.html)
 
 ### 6. Masonry grid (`masonry-columns`)
 
-Uncropped pictures of any height fill columns without gaps. Best for: Photo libraries, mood boards, notes and inspiration, where the picture is the point. Avoid when: Order matters or facts are compared: rows do not line up. In the test: Pleasant to look around in. Nothing is cropped, but the eye has no row to follow.
+Uncropped pictures of any height fill columns without gaps. Best for: Photo libraries, mood boards, notes and inspiration, where the picture is the point. Avoid when: Order matters or facts are compared: rows do not line up. Take social-feeds/masonry-picture-feed when members post the pictures and people save them; this one when you only need the grid for your own pictures. In the test: Pleasant to look around in. Nothing is cropped, but the eye has no row to follow.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/masonry-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/masonry-columns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/masonry-columns.html)
 
 ## Pitfalls

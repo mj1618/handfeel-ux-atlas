@@ -47,7 +47,7 @@
   :is(.posts, .cs, .talk, .pane__list, .in, .sub, .node) > .post.is-lit::after { inset: 1px -12px 0; }
   @keyframes lit { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
   /* writing */
-  .comp { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .comp { scroll-margin-block: 72px 12px; display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
   .comp__to { display: flex; align-items: center; gap: 8px; min-height: 28px; margin: -4px 0 -4px; font-size: var(--fs-13); } .comp__to b { font-weight: var(--fw-strong); } .comp__to .ui-btn { margin-left: auto; }
   .comp .ui-textarea { width: 100%; min-height: 88px; max-height: 40vh; field-sizing: content; resize: vertical; } .comp__foot { display: flex; align-items: center; gap: 8px; } .comp__foot .hint { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); }
   [data-slot]:not(:empty) { padding: 10px 0 6px; }
@@ -219,7 +219,7 @@ function write(n, o = {}) {
 }
 function keep() { const ta = $('#ct', comp); if (!writing || !ta) return; const key = editing ? 'e' + editing : writing; if (ta.value.trim()) S.drafts[key] = ta.value; else delete S.drafts[key]; }
 const sending = () => !!writing && $('[type=submit]', comp)?.getAttribute('aria-busy') === 'true';
-function shut(back = true) { if (sending()) return; const n = editing || writing, was = editing ? 'm' : 'r'; keep(); writing = editing = 0; paint(); if (back) $(`[data-f="${was}${n}"]`)?.focus({ preventScroll: true }); }
+function shut(back = true) { if (sending()) return; const n = editing || writing, was = editing ? 'm' : 'r'; keep(); writing = editing = 0; paint(); if (back) { const l = $$(was === 'r' ? `[data-f="r${n}"], [data-reply="${n}"]` : `[data-f="m${n}"]`); (l.find((x) => { const r = x.getBoundingClientRect(); return r.height && r.top > 40 && r.bottom < innerHeight; }) || l[0])?.focus({ preventScroll: true }); } }
 let failed = STATE === 'not-sent' ? 1 : 0;
 function send() {
   const ta = $('#ct', comp), btn = $('[type=submit]', comp), err = $('#ce', comp), say = (t) => { err.hidden = !t; $('span', err).textContent = t; ta.toggleAttribute('aria-invalid', false); if (t) { ta.setAttribute('aria-invalid', 'true'); ta.setAttribute('aria-describedby', 'ce'); } else ta.removeAttribute('aria-invalid'); };

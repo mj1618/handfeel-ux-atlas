@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidate pipeline board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all hiring options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .say { display: flex; gap: var(--sp-2); margin: 0; line-height: 21px; text-wrap: pretty; } .say > .ui-icon { flex: none; margin-top: 1px; } .say--warn > .ui-icon { color: var(--warn); } .say--good > .ui-icon { color: var(--good); }
+  .mail { margin: 0; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); white-space: pre-line; line-height: 21px; }
+  .ui-textarea { field-sizing: content; min-height: 64px; }
+  /* one answer out of a few, all words visible; real radio buttons underneath */
+  .scale { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); }
+  .scale label { position: relative; display: grid; align-content: center; justify-items: center; min-height: 34px; padding: 5px 4px; text-align: center; line-height: 18px; cursor: pointer; overflow-wrap: anywhere; } .scale label + label { border-left: 1px solid var(--line); }
+  .scale input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .scale label:hover { background: var(--wash-1); } .scale label:first-child { border-radius: 7px 0 0 7px; } .scale label:last-child { border-radius: 0 7px 7px 0; }
+  .scale label:has(:checked) { background: var(--wash-accent); box-shadow: inset 0 0 0 1.5px var(--accent); font-weight: var(--fw-strong); }
+  .scale label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 1; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 120px; } .h1 { font-size: 22px; line-height: 29px; } .scale label { min-height: 44px; } }
+
+  /* ---- this option ---- */
+  .wrap { max-width: none; padding-bottom: 40px; } .head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .head > div:first-child { flex: 1 1 280px; min-width: 0; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: var(--sp-5) 0 var(--sp-4); } .bar .ui-control { flex: 0 1 260px; }
+  .tabs { display: none; } .board { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: var(--sp-3); align-items: stretch; overflow-x: auto; padding-bottom: var(--sp-3); }
+  .col { min-width: 0; min-height: 440px; padding: var(--sp-2); border-radius: var(--r-lg); background: var(--surface-2); } .col > header { display: flex; align-items: center; gap: var(--sp-2); min-height: 36px; padding: 0 var(--sp-2) 4px; } .col h2 { margin: 0; flex: 1; min-width: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .col h2 span { margin-left: 4px; color: var(--text-muted); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+  .col.is-over { box-shadow: inset 0 0 0 2px var(--accent); background: var(--wash-accent); } .col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); } .col .none { margin: var(--sp-4) var(--sp-2); }
+  .card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 4px; padding: 10px 6px 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); touch-action: pan-y; } .card:hover { border-color: var(--line-press); } .card.is-up { opacity: .35; }
+  .card__open { grid-column: 1; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); line-height: 20px; text-align: left; overflow-wrap: anywhere; cursor: pointer; } .card__open::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-md); } .card__open:focus-visible { outline: 0; } .card__open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .card .ui-btn--icon { position: relative; z-index: 1; grid-column: 2; grid-row: 1 / 3; margin: -6px 0 0; width: 28px; min-height: 28px; height: 28px; } .card small { grid-column: 1; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .card .nx { grid-column: 1 / -1; display: flex; gap: 6px; margin: 8px 6px 0 0; font-size: var(--fs-13); line-height: 18px; } .nx .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); } .nx.is-late { font-weight: var(--fw-medium); } .nx.is-late .ui-icon { color: var(--warn); }
+  .ghost { position: fixed; z-index: 60; width: var(--w); pointer-events: none; transform: rotate(1.5deg); box-shadow: var(--shadow); margin: 0; }
+  .outs { position: fixed; inset: auto 0 0; z-index: 50; display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); padding: var(--sp-4) var(--sp-8); background: var(--surface); border-top: 1px solid var(--line-press); } .out { display: grid; place-items: center; min-height: 64px; border: 1.5px dashed var(--line-field); border-radius: var(--r-lg); font-weight: var(--fw-medium); } .out.is-over { border-style: solid; border-color: var(--accent); background: var(--wash-accent); }
+  .dw { display: grid; gap: var(--sp-6); } .dw h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .dw p { margin: 0; line-height: 21px; } .dw .qa { display: grid; gap: 2px; margin-bottom: var(--sp-3); } .dw .qa span { color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; }
+  .dw .ui-timeline { margin: 0; } .mailbox { display: grid; gap: var(--sp-2); padding-left: 28px; } .mailbox .ui-textarea { min-height: 170px; } #text { field-sizing: content; }
+  @media (max-width: 860px) { .tabs { display: flex; margin-bottom: var(--sp-3); } .board { display: block; overflow: visible; } .col { display: none; background: none; padding: 0; min-height: 0; } .col.is-tab { display: block; } .col > header { display: none; } .card { padding: 14px 6px 14px 14px; } .card .ui-btn--icon { width: 44px; height: 44px; margin-top: -8px; } .bar .ui-control { flex: 1 1 100%; } .head > .ui-btn { flex: 1 1 100%; } .mailbox { padding-left: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Customer support specialist</h1><p class="quiet" id="lead"></p></div><button class="ui-btn ui-btn--primary" id="review"></button></header>
+  <div id="full"><div class="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a candidate" placeholder="Find a candidate" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><button class="ui-btn ui-btn--toggle" id="late" aria-pressed="false"></button></div>
+    <div class="ui-tabs tabs" role="tablist" aria-label="Stages" id="tabs"></div>
+    <div class="board" id="board"></div><div id="nohit" hidden></div></div>
+  <div id="empty" class="ui-empty" hidden><i data-ui-art="people"></i><h2 class="h2">Nobody has applied yet</h2><p>The job is on your careers page since this morning. New applications turn up in the first column.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-copy="https://jobs.example/customer-support-specialist">Copy link to the job</button></div></div>
+</main>
+<div class="outs" id="outs" hidden><div class="out" data-out="no">Say no</div><div class="out" data-out="left">Withdrew</div></div>
+<div class="ui-menu ui-menu--sheet" id="menu" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="mv" data-ui-strict aria-labelledby="mv-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mv-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack" id="mv-b"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="mv-go"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body dw" id="one-b"></div><div class="ui-dialog__foot" id="one-f"></div></dialog>
+<script>
+/* ---- the same job, people and answers in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, TODAY = D.iso(D.today());
+const JOB = 'Customer support specialist', KEEP = '28 June 2027';
+const STAFF = { grace: { name: 'Grace Nakamura', av: 6 }, tom: { name: 'Tom Abernathy', av: 2 }, aisha: { name: 'Aisha Bello', av: 3 }, luca: { name: 'Luca Ferrante', av: 1 } };
+const first = (p) => p.name.split(' ')[0], initials = (n) => { const w = n.split(' '); return w[0][0] + w[w.length - 1][0].toUpperCase(); };
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+const say = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const daysAgo = (s) => Math.round((D.fromIso(TODAY) - D.fromIso(s)) / 864e5), count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const QUESTIONS = [
+  { id: 'calm', short: 'Upset customer', skill: 'Stays calm with upset customers', q: 'Dana’s parcel never came and she is furious. What do you write back?' },
+  { id: 'solves', short: 'Solving a problem', skill: 'Solves problems', q: 'Tell us about something that kept going wrong, and how you fixed it.' },
+  { id: 'writes', short: 'Explaining', skill: 'Writes clearly', q: 'A customer sees two charges for one order. The second is only a hold by the bank. Explain it.' }];
+const PEOPLE = [
+  { id: 'oliver', name: 'Oliver Brandt', av: 1, now: 'Barista and shift trainer', where: 'Geelong', applied: '2026-12-18', sat: 'Yes, every second Saturday', work: [['Barista and shift trainer, café', '2022 to now'], ['Waiter, bistro', '2020 to 2022']],
+    a: ['Hi Dana, I am sorry, that is the last thing you want to hear in December. I have checked with the courier: the parcel has not moved since Thursday. I am sending a new one today by express, at no cost to you. It should be there on Wednesday, and I will write again tomorrow with the tracking number.',
+      'Our milk order was wrong about once a week. I wrote down what was ordered and what came, and saw that it only happened when two people had closed. Now whoever locks the door sends the order. We have had one mistake since August.',
+      'You were only charged once. The second line is a hold: your bank sets the money aside while it checks the card, and lets go of it within five days. If it is still there next Monday, send me a picture and I will call them.'] },
+  { id: 'chloe', name: 'Chloe Nguyen', av: 3, now: 'IT help desk, university', where: 'Melbourne', applied: '2026-12-19', sat: 'No, weekdays only', work: [['IT help desk, university', '2023 to now'], ['Library assistant', '2021 to 2023']],
+    a: ['I would apologise and ask for the order number so that I can look into it. I would tell the customer that it can take up to three working days to ask the courier, and that I will write as soon as I have more information.',
+      'Students kept losing access to the printers at the start of term. I went through 140 tickets and found that all of them had changed their password in the same week. We now send a short guide with the password email, and the tickets dropped to a handful.',
+      'The second charge is a pre-authorisation. It is not a real charge and drops off automatically in three to five business days, depending on your bank.'] },
+  { id: 'samuel', name: 'Samuel Adeyemi', av: 4, now: 'Team leader, homeware shop', where: 'Melbourne', applied: '2026-12-20', sat: 'Yes, every second Saturday', work: [['Team leader, homeware shop', '2020 to now'], ['Shop assistant, same shop', '2018 to 2020']],
+    a: ['My name is Samuel and I will stay with this until you have your parcel. Here is what I know: the driver marked it as delivered at 4:12 pm on Friday, but there is no photo. Could it be with a neighbour? If you have not found it by tonight, answer this email and I will send a new one first thing tomorrow.',
+      'Returns without a receipt always ended in an argument at the counter. I asked head office if we could look them up by card, and they said yes. It took a few weeks to get everybody used to it.',
+      'Sorry about this! One of the two is not real. Your bank puts it there first and removes it later, normally in a few days. You do not need to do anything.'] },
+  { id: 'ingrid', name: 'Ingrid Solberg', av: 5, now: 'Customer success manager, software', where: 'Hobart, wants to work from home', applied: '2026-12-21', sat: 'Yes, every second Saturday', work: [['Customer success manager, software', '2021 to now'], ['Account manager, software', '2018 to 2021']],
+    a: ['Thank you for reaching out. We understand your frustration and take this matter very seriously. Your case has been escalated to the relevant team, who will be in contact in due course.',
+      'In my current role I own the full customer lifecycle and have driven a 30% improvement in retention by building scalable processes across several teams.',
+      'Please be advised that the additional transaction is a temporary authorisation, which will be reversed in accordance with the policy of your issuing bank.'] },
+  { id: 'marcus', name: 'Marcus Whitfield', av: 2, now: 'Delivery driver', where: 'Ballarat', applied: '2026-12-22', sat: 'Yes, every second Saturday', knows: 'tom', work: [['Delivery driver, parcel service', '2024 to now'], ['Bicycle mechanic', '2021 to 2024']],
+    a: ['I drove for a courier, so I know what usually happened: it is on the wrong van. I would ring the depot first and then tell her the truth, even if the truth is that I do not know yet. I would say when I will write again, and then really do it.',
+      'The scanner froze on cold mornings and we all lost half an hour. I found out that it was the battery and started to keep it inside my jacket. After that the depot bought sleeves for everybody.',
+      'It is only a hold, like at a petrol pump, where they block more than you fill up. It goes away by itself. You paid once.'] },
+  { id: 'maria', name: 'Maria-Fernanda Echeverría de la Torre', av: 6, now: 'Hotel reception, night shift', where: 'Melbourne', applied: '2026-12-23', sat: 'Yes, every second Saturday', work: [['Hotel reception, night shift', '2021 to now'], ['Tour guide', '2017 to 2021']],
+    a: ['Dear Dana, what a disappointment, and just before the holidays. I can offer you two things right now: a new parcel that leaves today, or your money back within the hour. Tell me which one you prefer and I will do the rest.',
+      'Guests were locked out at night when the card reader lost its connection. I kept a list of the times and saw that it was always during the backup at 2 am. The technician moved the backup to noon, when nobody checks in.',
+      'There are two lines, but only one payment. The other one is a reservation by your bank, which disappears after three to five days. I have checked on our side: we have received $84.50 from you, once.'] },
+  { id: 'ravi', name: 'Ravi Menon', av: 3, now: 'Warehouse picker, part-time', where: 'Sunshine', applied: '2026-12-26', sat: 'Yes, every second Saturday', before: { on: '2026-12-22', q: 1, a: 'I always try my best to fix problems quickly.' }, work: [['Warehouse picker, part-time', '2025 to now']],
+    a: ['I will say sorry and send the parcel again.',
+      'The labels often came out crooked, so the scanner could not read them. I cleaned the roller every morning and showed the others how. Now it is on the opening list.',
+      'One is a test by the bank. It goes back to you in some days.'] },
+  { id: 'yuki', name: 'Yuki Tanabe', av: 4, now: 'Office assistant, dental practice', where: 'Footscray', applied: '2026-12-27', sat: 'Once a month at most', also: 'Office coordinator', work: [['Office assistant, dental practice', '2022 to now'], ['Receptionist, gym', '2020 to 2022']],
+    a: ['Hi Dana, I can see that your order left us on 18 December and should have arrived on the 22nd. That is not good enough. I have asked the courier to look for it, and they have until noon tomorrow. If they cannot find it I will send another one, and you will have the tracking number by 1 pm.',
+      'People missed their appointments because the reminder went out at 6 am and got lost among other messages. I asked if we could send it at lunch instead. We went from about nine missed appointments a week to four.',
+      'You have paid once. What you see twice is the same payment: first the hold, then the real one. The hold disappears when your bank clears it, usually by Friday.'] }];
+const REASONS = [
+  { id: 'saturday', label: 'Cannot work the Saturdays', line: 'This job needs somebody every second Saturday, and you told us that you cannot.' },
+  { id: 'answers', label: 'Answers did not show what the job needs', line: 'Other applicants’ answers showed more of what this job needs.' },
+  { id: 'experience', label: 'Too little work with customers', line: 'We chose people who have worked with customers for longer.' },
+  { id: 'other', label: 'Another reason, not in the email', line: '' }];
+const letterNo = (p, r) => [`Hi ${first(p)},`, `Thank you for applying to be our customer support specialist, and for the time you put into it.`, `We are not going further with your application. ${r ? REASONS.find((x) => x.id === r).line : ''}`.trim(), `We keep it until ${KEEP}, in case another job fits you. Answer this email if you want it deleted sooner.`, `Kind regards\nGrace Nakamura`].join('\n\n');
+
+/* ---- this option ---- */
+const STAGES = [['new', 'New'], ['call', 'Phone call'], ['interview', 'Interview'], ['final', 'Final interview'], ['offer', 'Offer']], SN = Object.fromEntries(STAGES), LIMIT = 7;
+/* told = the last day this person heard from us; next = what happens next, or nothing */
+const more = (id, name, av, now, stage, told, next, icon = 'calendar') => ({ id, name, av, now, stage, told, next, icon, applied: '2026-12-08', where: 'Melbourne' });
+const LATER = [more('hannah', 'Hannah Lindqvist', 5, 'Shop assistant, pharmacy', 'call', '2026-12-23', 'Call today, 2:30 pm', 'phone'), more('emma', 'Emma Fitzgerald', 1, 'Flight attendant', 'call', '2026-12-22', 'Has not chosen a time', 'clock'), more('jack', 'Jack O’Sullivan', 4, 'Call centre, insurance', 'call', '2026-12-17', '', ''), more('priyanka', 'Priyanka Desai', 6, 'Receptionist, hotel', 'call', '2026-12-23', 'Call Tue 29 Dec, 10:00 am', 'phone'),
+  more('nadia', 'Nadia Rahman', 5, 'Support agent, online bookshop', 'interview', '2026-12-23', '2 of 3 scorecards in', 'list-check'), more('ben', 'Ben Castellano', 2, 'Bank teller', 'interview', '2026-12-22', 'Interview Wed 30 Dec, 11:00 am'), more('leila', 'Leila Haddad', 3, 'Support agent, telecoms', 'interview', '2026-12-16', '', ''), more('connor', 'Connor Reid', 1, 'Teacher', 'interview', '2026-12-22', 'Interview Tue 5 Jan, 2:00 pm'),
+  more('zoe', 'Zoe Papadakis', 4, 'Support lead, ticket shop', 'final', '2026-12-22', 'Final interview Mon 4 Jan, 3:00 pm'), more('mateus', 'Mateus Oliveira', 6, 'Support agent, software', 'final', '2026-12-18', '', ''), more('isabel', 'Isabel Moreau', 3, 'Support agent, online bank', 'offer', '2026-12-24', 'Offer sent, answer by Mon 4 Jan', 'mail')];
+let all, stage, query, late, pend, openId, gone;
+const P = (id) => all.find((p) => p.id === id), wait = (p) => daysAgo(p.told), isLate = (p) => !p.next && wait(p) > LIMIT;
+const lateText = (p) => `No news for ${wait(p)} days`;
+const shown = (p) => (!late || isLate(p)) && (!query || ui.matches(`${p.name} ${p.now}`, query));
+const cardHtml = (p) => `<li class="card" data-id="${p.id}"><button class="card__open" data-one="${p.id}">${ui.mark(p.name, query)}</button><small>${ui.mark(p.now, query)}</small><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="menu" data-ui-align="end" data-more="${p.id}" aria-label="Move ${esc(p.name)}"><i data-ui-icon="more sm"></i></button><p class="nx ${isLate(p) ? 'is-late' : ''}"><i data-ui-icon="${isLate(p) ? 'alert' : p.next ? p.icon : 'mail'} sm"></i><span>${isLate(p) ? lateText(p) : p.next || `Applied ${say(p.applied)}`}</span></p></li>`;
+const inStage = (s) => all.filter((p) => p.stage === s && shown(p)).sort((a, b) => isLate(b) - isLate(a) || (isLate(a) ? wait(b) - wait(a) : 0));
+function draw() {
+  const n = all.length, l = all.filter(isLate).length, fresh = all.filter((p) => p.stage === 'new').length;
+  $('empty').hidden = n > 0 || gone > 0; $('full').hidden = !$('empty').hidden;
+  $('lead').textContent = n || gone ? `${n + gone} applied, ${n} still in. 1 job to fill, start in February.` : 'Published today. 1 job to fill, start in February.';
+  $('review').hidden = !fresh; $('review').textContent = `Review ${fresh} new`; if (!l) late = false; $('late').hidden = !l; $('late').setAttribute('aria-pressed', late); $('late').innerHTML = `Waiting too long <b class="ui-num">${l}</b>`;
+  const hits = all.filter(shown).length; $('nohit').hidden = !!hits || !n; $('board').hidden = !hits; $('tabs').hidden = !hits;
+  if (!hits) { $('nohit').innerHTML = `<div class="ui-empty"><h2 class="h2">${late ? `Nobody called “${esc(query)}” has waited too long` : `Nobody here is called “${esc(query)}”`}</h2><p>${late ? 'You are only looking at people without news for more than a week.' : 'People who were turned down or withdrew are not on the board.'}</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show everyone</button></div></div>`; return; }
+  if (!inStage(stage).length && (late || query)) stage = STAGES.find(([s]) => inStage(s).length)[0];
+  $('tabs').innerHTML = STAGES.map(([s, t]) => `<button class="ui-tab" role="tab" data-value="${s}" aria-controls="board" aria-selected="${s === stage}" tabindex="${s === stage ? 0 : -1}">${t} <span class="ui-tab__n">${inStage(s).length}</span></button>`).join('');
+  $('board').innerHTML = STAGES.map(([s, t]) => { const a = inStage(s), of = all.filter((p) => p.stage === s).length; return `<section class="col ${s === stage ? 'is-tab' : ''}" id="col-${s}" data-stage="${s}" aria-label="${t}"><header><h2>${t}<span>${a.length < of ? `${a.length} of ${of}` : of}</span></h2></header>${a.length ? `<ul>${a.map(cardHtml).join('')}</ul>` : `<p class="quiet none">${late || query ? 'Nothing here matches' : 'Nobody here now'}</p>`}</section>`; }).join('');
+}
+/* what the candidate is told when they move */
+const hi = (p) => `Hi ${first(p)},\n\n`, bye = '\n\nKind regards\nGrace Nakamura';
+const MAIL = {
+  call: (p) => hi(p) + 'Thank you for your application. We would like to talk to you on the phone for 20 minutes. Choose a time here: [link to free times]' + bye,
+  interview: (p) => hi(p) + 'We enjoyed talking to you and would like to invite you to an interview with Grace, Tom and Aisha. It takes an hour. Choose a time here: [link to free times]' + bye,
+  final: (p) => hi(p) + 'Your interview went well. The last step is a talk with our director. Choose a time here: [link to free times]' + bye,
+  offer: (p) => hi(p) + 'We would like you to join us. You get the offer in writing tomorrow, and I will call you before that.' + bye };
+const order = (s) => STAGES.findIndex((x) => x[0] === s);
+function ask(id, to, by) {
+  const p = P(id); if (!p || p.stage === to) return; pend = { id, to }; const back = STAGES.some((x) => x[0] === to) && order(to) < order(p.stage), f = esc(first(p));
+  $('mv-t').textContent = to === 'no' ? `Say no to ${p.name}` : to === 'left' ? `${p.name} withdrew` : `Move ${p.name} to ${SN[to]}`;
+  $('mv-b').innerHTML = to === 'left' ? `<p>${f} leaves the board and gets no more emails about this job. Everything stays on file until ${KEEP}.</p>`
+    : to === 'no' ? `<div class="ui-choices" role="radiogroup" aria-label="Reason" id="why">${REASONS.map((r, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" ${i ? '' : 'autofocus'} name="why" value="${r.id}"><span>${r.label}</span></label>`).join('')}</div><p class="ui-error" id="mv-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a reason. It is kept with the application.</span></p><div class="ui-field"><label class="ui-label" for="text">Email to ${f}</label><textarea class="ui-textarea" id="text" rows="9">${esc(letterNo(p, ''))}</textarea><p class="ui-help">Goes out Wed 30 December, 9:00 am. Until then you can take it back.</p></div>`
+    : `<div class="ui-choices" role="radiogroup" aria-label="Tell ${f}"><label class="ui-choice"><input class="ui-radio" type="radio" name="tell" value="yes" ${back ? '' : 'checked autofocus'}><span>Email ${f} now</span></label><div class="mailbox" id="mb" ${back ? 'hidden' : ''}><textarea class="ui-textarea" id="text" rows="8" aria-label="Email to ${f}">${esc(MAIL[to] ? MAIL[to](p) : hi(p) + 'Your application is with us again.' + bye)}</textarea></div><label class="ui-choice"><input class="ui-radio" type="radio" name="tell" value="no" ${back ? 'checked autofocus' : ''}><span>Move without an email</span></label></div>`;
+  words(); ui.open('mv', by);
+}
+const words = () => { const tell = document.querySelector('[name="tell"]:checked')?.value === 'yes'; $('mv-go').textContent = pend.to === 'no' ? 'Say no' : pend.to === 'left' ? 'Take off the board' : tell ? 'Move and send' : 'Move'; };
+function commit() {
+  const { id, to } = pend, p = P(id), old = { ...p }, i = all.indexOf(p), tell = document.querySelector('[name="tell"]:checked')?.value === 'yes', was = stage;
+  if (to === 'no' && !document.querySelector('[name="why"]:checked')) { $('mv-e').hidden = false; document.querySelector('[name="why"]').focus(); return; }
+  const out = to === 'no' || to === 'left';
+  if (out) { all.splice(i, 1); gone++; } else { p.stage = to; stage = to; if (tell) { p.told = TODAY; p.next = to === 'offer' ? 'Offer goes out tomorrow' : 'Asked to choose a time today'; p.icon = 'mail'; } else { p.next = ''; } }
+  ui.close('mv', 'done'); if (openId === id) ui.close('one'); draw();
+  requestAnimationFrame(() => (document.querySelector(`[data-one="${id}"]`) || document.querySelector('.col.is-tab .card__open') || document.querySelector('.card__open') || $('find')).focus({ preventScroll: true }));
+  ui.toast(to === 'no' ? `${p.name}: the email goes out on Wednesday` : to === 'left' ? `${p.name} is off the board` : `${p.name} is now in ${SN[to]}${tell ? ' and has an email' : '. No email sent'}`, { action: 'Undo', ms: 10000, onAction() { if (out) { all.splice(i, 0, p); gone--; } Object.assign(p, old); stage = was; draw(); document.querySelector(`[data-one="${id}"]`)?.focus({ preventScroll: true }); } });
+}
+function openOne(id, by) {
+  const p = P(id), full = PEOPLE.find((x) => x.id === id), nx = STAGES[order(p.stage) + 1]; openId = id; $('one-t').textContent = p.name;
+  const steps = STAGES.slice(1, order(p.stage) + 1).map(([s, t], i, a) => `<li class="${i < a.length - 1 ? 'is-done' : 'is-now'}"><span>${t}</span>${i === a.length - 1 && p.next ? `<time>${p.next}</time>` : ''}</li>`).join('');
+  $('one-b').innerHTML = `<div><p>${esc(p.now)}, ${esc(p.where)}</p></div>
+    ${isLate(p) ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${lateText(p)}</p><p>${first(p)} last heard from us on ${say(p.told)}. We promise an answer within ${LIMIT} days.</p></div><button class="ui-btn ui-btn--sm" id="news">Send news</button></div>` : ''}
+    <section><h3>So far</h3><ol class="ui-timeline"><li class="${p.stage === 'new' ? 'is-now' : 'is-done'}"><span>Applied</span><time>${say(p.applied)}</time></li>${steps}</ol></section>
+    ${full ? `<section><h3>Answers</h3>${QUESTIONS.map((q, i) => `<div class="qa"><span>${q.q}</span><p>${esc(full.a[i])}</p></div>`).join('')}</section>` : `<section><h3>What we know</h3><dl class="ui-dl ui-dl--rows"><div><dt>Saturdays</dt><dd>Yes, every second one</dd></div><div><dt>Can start</dt><dd>1 February 2027</dd></div><div><dt>Last email from us</dt><dd>${say(p.told)}</dd></div></dl></section>`}`;
+  $('one-f').innerHTML = `<button class="ui-btn is-start" data-to="no">Say no</button>${nx ? `<button class="ui-btn ui-btn--primary" data-to="${nx[0]}">Move to ${nx[1]}</button>` : '<button class="ui-btn ui-btn--primary" id="hired">Mark as hired</button>'}`;
+  ui.open('one', by);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || dragged) return;
+  if (b.dataset.one) openOne(b.dataset.one, b);
+  if (b.dataset.more) { const p = P(b.dataset.more); $('menu').innerHTML = `<div class="ui-menu__label">${esc(p.name)}</div>${STAGES.map(([s, t]) => s === p.stage ? '' : `<button class="ui-menu__item" data-mv="${s}"><span>${order(s) < order(p.stage) ? 'Back to' : 'Move to'} ${t}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-mv="no"><span>Say no</span></button><button class="ui-menu__item" data-mv="left"><span>Withdrew</span></button>`; $('menu').dataset.id = p.id; }
+  if (b.dataset.mv) { const id = $('menu').dataset.id; ui.hide($('menu')); ask(id, b.dataset.mv, document.querySelector(`[data-more="${id}"]`)); }
+  if (b.dataset.to) { ui.close('one'); ask(openId, b.dataset.to, document.querySelector(`[data-one="${openId}"]`)); }
+  if (b.id === 'mv-go') commit();
+  if (b.id === 'late') { late = !late; draw(); }
+  if (b.id === 'clear') { query = ''; late = false; $('find').value = ''; draw(); $('find').focus(); }
+  if (b.id === 'review') { stage = 'new'; draw(); openOne(inStage('new')[0].id, b); }
+  if (b.id === 'news') { const p = P(openId); p.told = TODAY; p.next = ''; draw(); openOne(p.id, document.querySelector(`[data-one="${p.id}"]`)); ui.toast(`${first(p)} knows that you decide next week`); }
+  if (b.id === 'hired') { ui.close('one'); ui.toast('Isabel Moreau is hired. Tell the others who are still waiting next.'); }
+});
+$('find').addEventListener('input', (e) => { query = e.target.value.trim(); draw(); });
+document.addEventListener('change', (e) => { const t = e.target; if (t.name === 'tell') { $('mb').hidden = t.value !== 'yes'; words(); } if (t.name === 'why') { $('mv-e').hidden = true; const p = P(pend.id); if (!$('text').dataset.own) $('text').value = letterNo(p, t.value); } });
+document.addEventListener('input', (e) => { if (e.target.id === 'text') e.target.dataset.own = '1'; });
+$('tabs').addEventListener('ui:change', (e) => { stage = e.detail.value; document.querySelectorAll('.col').forEach((c) => c.classList.toggle('is-tab', c.dataset.stage === stage)); });
+/* drag with the mouse or pen; the menu does the same for fingers and keys */
+let drag = null, dragged = false;
+document.addEventListener('pointerdown', (e) => { const c = e.target.closest('.card'); if (!c || e.button || e.pointerType === 'touch' || e.target.closest('[data-more]') || innerWidth <= 860) return; const r = c.getBoundingClientRect(); drag = { c, x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width }; });
+const over = (e) => { const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.col, .out'); return el; };
+document.addEventListener('pointermove', (e) => {
+  if (!drag) return; if (!drag.g) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return; e.preventDefault(); getSelection().removeAllRanges(); drag.g = drag.c.cloneNode(true); drag.g.classList.add('ghost'); drag.g.setAttribute('aria-hidden', 'true'); drag.g.style.setProperty('--w', `${drag.w}px`); document.body.append(drag.g); drag.c.classList.add('is-up'); $('outs').hidden = false; document.body.style.userSelect = 'none'; }
+  drag.g.style.left = `${e.clientX - drag.dx}px`; drag.g.style.top = `${e.clientY - drag.dy}px`; const o = over(e); document.querySelectorAll('.col, .out').forEach((x) => x.classList.toggle('is-over', x === o && x.dataset.stage !== P(drag.c.dataset.id).stage));
+});
+function drop(e) {
+  if (!drag) return; const d = drag; drag = null; if (!d.g) return; const o = e && over(e); d.g.remove(); d.c.classList.remove('is-up'); $('outs').hidden = true; document.body.style.userSelect = ''; document.querySelectorAll('.is-over').forEach((x) => x.classList.remove('is-over'));
+  dragged = true; setTimeout(() => { dragged = false; }, 0); if (o) ask(d.c.dataset.id, o.dataset.stage || o.dataset.out, d.c.querySelector('.card__open'));
+}
+document.addEventListener('pointerup', drop); document.addEventListener('pointercancel', () => drop()); document.addEventListener('dragstart', (e) => e.preventDefault());
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && drag) drop();
+  const id = e.target.dataset?.one; if (!id) return; const s = order(P(id).stage);
+  if (e.shiftKey && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); const t = STAGES[s + (e.key === 'ArrowRight' ? 1 : -1)]; if (t) ask(id, t[0], e.target); }
+  else if (/^Arrow/.test(e.key) && !e.shiftKey) { e.preventDefault(); const col = [...e.target.closest('.col').querySelectorAll('.card__open')], i = col.indexOf(e.target); if (e.key === 'ArrowDown') col[i + 1]?.focus(); else if (e.key === 'ArrowUp') col[i - 1]?.focus(); else for (let k = s + (e.key === 'ArrowRight' ? 1 : -1); STAGES[k]; k += e.key === 'ArrowRight' ? 1 : -1) { const c = document.querySelectorAll(`#col-${STAGES[k][0]} .card__open`); if (c.length && c[0].offsetParent) { c[Math.min(i, c.length - 1)].focus(); break; } } }
+});
+document.addEventListener('ui:state', ({ detail: { state: s } }) => {
+  all = PEOPLE.map((p) => ({ ...p, stage: 'new', told: p.applied, next: '', icon: '' })).concat(LATER.map((p) => ({ ...p }))); stage = 'new'; query = ''; late = false; gone = 42; openId = null; ui.close('mv'); ui.close('one'); $('find').value = '';
+  if (s === 'nobody-applied') { all = []; gone = 0; }
+  if (s === 'waiting-too-long') late = true;
+  if (s === 'nobody-found') { query = 'Nadja'; $('find').value = query; }
+  draw(); queueMicrotask(() => { if (s === 'moving-with-an-email') ask('hannah', 'interview'); if (s === 'saying-no') ask('leila', 'no'); if (s === 'candidate-open') openOne('oliver'); if (s === 'candidate-waiting') openOne('leila'); });
+});
+</script>
+</body>
+</html>

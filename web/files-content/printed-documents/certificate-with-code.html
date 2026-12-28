@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate with a check code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The desk and its sheets. A sheet has the real size of the paper; on screen it is only scaled with zoom, so what you see is what prints. */
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); }
+.pd { display: flex; flex-direction: column; min-height: 100dvh; }
+.pd-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px var(--sp-3); padding: 10px var(--sp-6); background: var(--surface); border-bottom: 1px solid var(--line); }
+.pd-bar h1 { margin: 0; font-size: 16px; line-height: 24px; font-weight: var(--fw-strong); min-width: 0; }
+.pd-bar__end { display: flex; align-items: center; flex-wrap: wrap; gap: 8px var(--sp-3); margin-left: auto; }
+.pd-note { padding: var(--sp-4) var(--sp-6) 0; }
+.pd-note > .ui-alert { max-width: 1160px; margin-inline: auto; }
+.desk { flex: 1; min-width: 0; padding: var(--sp-6); overflow-x: auto; display: flex; flex-wrap: wrap; justify-content: safe center; align-content: flex-start; align-items: flex-start; gap: var(--sp-6); }
+.desk[data-view="real"] { flex-wrap: nowrap; flex-direction: column; align-items: safe center; }
+.ui-paper.sheet { zoom: var(--z, 1); flex: none; box-sizing: border-box; max-width: none; margin: 0; padding: 0; width: var(--w); height: var(--h); border-radius: 0; overflow: hidden; position: relative; font-size: 9.5pt; line-height: 1.42; text-align: left; }
+.sheet *, .measure * { box-sizing: border-box; }
+.sheet__in { display: flex; flex-direction: column; height: 100%; padding: 14mm 16mm 10mm 20mm; }
+.ui-paper.measure { zoom: 1; position: absolute; left: 0; top: 0; visibility: hidden; height: auto; pointer-events: none; }
+.measure .sheet__in { height: auto; display: block; }
+.measure-box { position: absolute; width: 0; height: 0; overflow: hidden; left: 0; top: 0; }
+.s-foot { margin-top: auto; padding-top: 3mm; display: flex; justify-content: space-between; gap: 6mm; font-size: 7.5pt; line-height: 1.4; color: var(--text-muted); }
+.s-foot span:last-child { white-space: nowrap; }
+.s-next { display: flex; justify-content: space-between; gap: 6mm; padding-bottom: 4mm; font-size: 8.5pt; }
+.t { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.t th { padding: 0 0 1.6mm; font-size: 8pt; font-weight: 400; color: var(--text-muted); text-align: left; vertical-align: bottom; border-bottom: .35mm solid var(--text); overflow-wrap: anywhere; }
+.t td { padding: 1.7mm 3mm 1.7mm 0; vertical-align: top; border-bottom: .2mm solid var(--line-field); overflow-wrap: anywhere; }
+.t .n { text-align: right; padding-right: 0; padding-left: 2mm; font-variant-numeric: tabular-nums; overflow-wrap: normal; }
+.t td.n { white-space: nowrap; }
+.t small { display: block; font-size: 8pt; line-height: 1.35; color: var(--text-muted); }
+.t .t-carry td { border-bottom: 0; color: var(--text-muted); font-size: 8.5pt; }
+.t .t-carry--in td { border-bottom: .2mm solid var(--line-field); }
+.sheet--tight .t td { padding-block: .85mm; }
+.sheet--tight .t { line-height: 1.3; }
+@media (max-width: 640px) {
+  .pd-bar { padding: 8px var(--sp-4); } .pd-bar__end { width: 100%; margin: 0; }
+  .pd-note { padding: var(--sp-3) var(--sp-3) 0; }
+  .desk { padding: var(--sp-3); gap: var(--sp-3); padding-bottom: 88px; }
+  .pd-print { position: fixed; z-index: 4; inset: auto 0 0; padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .pd-print .ui-btn { width: 100%; min-height: 48px; }
+}
+@media print {
+  html, body { height: auto; background: none !important; }
+  .pd, .desk { display: block; min-height: 0; padding: 0; overflow: visible; }
+  .ui-noprint, .measure-box { display: none !important; }
+  .ui-paper.sheet { zoom: 1 !important; box-shadow: none; margin: 0; break-after: page; break-inside: avoid; height: calc(var(--h) - .4mm); }
+  .ui-paper.sheet:last-child { break-after: auto; }
+  .sheet svg, .sheet .ink { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+.pick { width: 250px; max-width: 100%; }
+.two { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 348px; align-items: stretch; }
+.two__left { min-width: 0; }
+.chk { background: var(--surface); border-left: 1px solid var(--line); padding: var(--sp-6); }
+.chk h2 { margin: 0 0 var(--sp-1); font-size: 16px; line-height: 24px; } .chk form { margin: var(--sp-5) 0; }
+.chk .ui-control { flex: 1; min-width: 0; } .chk__row { display: flex; gap: var(--sp-2); }
+.res { border-top: 1px solid var(--line); padding-top: var(--sp-5); } .res__top { display: flex; gap: var(--sp-3); align-items: flex-start; margin-bottom: var(--sp-4); } .res__top b { display: block; font-size: 16px; line-height: 24px; } .res__top .ui-icon { flex: none; margin-top: 2px; } .is-good .res__top .ui-icon, .is-good .res__top b { color: var(--good); } .is-bad .res__top .ui-icon, .is-bad .res__top b { color: var(--bad); }
+.res dl { margin: 0 0 var(--sp-4); }
+/* the certificate */
+.cert { padding: 9mm; } .cert__in { position: relative; border: .35mm solid var(--text); outline: .2mm solid var(--text); outline-offset: -2mm; height: 100%; padding: 15mm 18mm 13mm; display: flex; flex-direction: column; }
+.c-top { display: flex; justify-content: space-between; align-items: center; gap: 10mm; font-size: 12pt; font-weight: 600; } .c-top span { display: flex; gap: 3.5mm; align-items: center; } .c-top svg { width: 11mm; height: 11mm; } .c-top small { font-size: 9pt; font-weight: 400; }
+.c-mid { margin: auto 0; } .c-mid p { margin: 0; font-size: 13pt; line-height: 1.5; } .c-name { margin: 1.5mm 0 3mm !important; line-height: 1.12 !important; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; } .c-mid h2 { margin: 1mm 0 4mm; font-size: 21pt; line-height: 1.2; font-weight: 600; }
+.c-end { display: grid; grid-template-columns: 62mm 1fr auto; gap: 10mm; align-items: end; font-size: 9pt; line-height: 1.45; } .c-sign svg { display: block; width: 46mm; height: 15mm; } .c-sign span { display: block; border-top: .2mm solid var(--text); padding-top: 1.5mm; } .c-code { text-align: right; } .c-code b { display: block; font-size: 13pt; line-height: 1.4; font-family: var(--font-mono); } .c-end .qr { width: 32mm; height: 32mm; display: block; margin: -3mm; } .c-pair { display: flex; gap: 6mm; align-items: center; }
+/* the ticket */
+.tk { display: flex; flex-direction: column; height: 100%; } .tk__a { height: 50%; padding: 13mm 16mm 10mm 18mm; display: grid; grid-template-columns: minmax(0, 1fr) 62mm; gap: 10mm; border-bottom: .3mm dashed var(--text); position: relative; } .tk__a > div { min-width: 0; overflow-wrap: anywhere; } .tk__a h2 { font-size: 21pt; line-height: 1.15; margin: 9mm 0 5mm; } .tk__a p { margin: 0 0 4mm; font-size: 12pt; line-height: 1.4; } .tk__a small { display: block; font-size: 8.5pt; color: var(--text-muted); } .tk .c-top { justify-content: flex-start; } .tk .qr { width: 66mm; height: 66mm; margin: -5mm -2mm 0; display: block; } .tk__c { text-align: center; font-size: 9pt; } .tk__c b { display: block; font-family: var(--font-mono); font-size: 14pt; }
+.tk__fold { position: absolute; left: 18mm; bottom: 0; transform: translateY(50%); background: var(--surface); padding: 0 2mm; margin-left: -2mm; font-size: 8pt; } .tk__b { flex: 1; min-height: 0; padding: 12mm 16mm 10mm 18mm; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 12mm; align-content: start; font-size: 10.5pt; line-height: 1.5; } .tk__b h3 { margin: 0 0 1mm; font-size: 10.5pt; } .tk__b p { margin: 0; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } .chk { border-left: 0; border-top: 1px solid var(--line); } .desk { flex: none; } }
+@media (max-width: 640px) { .pick { width: 100%; } .desk { padding-bottom: var(--sp-3); } .chk { padding: var(--sp-5) var(--sp-4) 96px; } }
+@media print { .two { display: block; } }
+</style>
+</head>
+<body>
+<div class="pd">
+  <header class="pd-bar ui-noprint">
+    <h1 id="title">Certificate</h1>
+    <div class="pd-bar__end">
+      <span class="ui-segment" role="group" aria-label="Document" id="kind"><button aria-pressed="true" data-value="cert">Certificate</button><button aria-pressed="false" data-value="ticket">Ticket</button></span>
+      <span class="ui-select pick"><select id="who" aria-label="Person"></select></span>
+      <span class="ui-segment" role="group" aria-label="Paper" id="paper"><button aria-pressed="true" data-value="a4">A4</button><button aria-pressed="false" data-value="letter">Letter</button></span>
+      <span class="ui-segment" role="group" aria-label="Size on screen" id="view"><button aria-pressed="true" data-value="whole">Whole page</button><button aria-pressed="false" data-value="real">Real size</button></span>
+      <div class="pd-print" data-ui-foot><button class="ui-btn ui-btn--primary" id="print"><i data-ui-icon="printer"></i>Print or save PDF</button></div>
+    </div>
+  </header>
+  <div class="two">
+    <div class="two__left"><div class="pd-note ui-noprint" id="note" hidden></div>
+      <main class="desk" id="desk" data-view="whole" tabindex="0" aria-label="The page"></main></div>
+    <aside class="chk ui-noprint" aria-labelledby="chk-h">
+      <h2 id="chk-h">What the code opens</h2>
+      <p class="ui-small ui-muted" style="margin:0">Anybody with the paper sees this at brightwell.example/check. No account needed.</p>
+      <form id="form" novalidate><div class="ui-field"><label class="ui-label" for="code">Code on the paper</label><div class="chk__row"><input class="ui-input ui-mono" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"><button class="ui-btn ui-btn--lg">Check</button></div></div></form>
+      <div class="res" id="res" role="status"></div>
+    </aside>
+  </div>
+</div>
+<script>
+/* ---------- Paper: sizes, measuring, splitting over pages ---------- */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const PAPER = { a4: { w: 210, h: 297, css: 'A4' }, letter: { w: 215.9, h: 279.4, css: 'letter' } };
+const pageRule = document.head.appendChild(document.createElement('style'));
+let paper = 'a4', turned = false;
+function setPaper(name, landscape = false) {
+  paper = name; turned = landscape;
+  const p = PAPER[name], w = landscape ? p.h : p.w, h = landscape ? p.w : p.h;
+  pageRule.textContent = `:root { --w: ${w}mm; --h: ${h}mm; } @page { size: ${p.css} ${landscape ? 'landscape' : 'portrait'}; margin: 0; }`;
+}
+const MM = 96 / 25.4;
+const sheetPx = () => { const p = PAPER[paper]; return { w: (turned ? p.h : p.w) * MM, h: (turned ? p.w : p.h) * MM }; };
+const box = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'measure-box ui-noprint', ariaHidden: 'true' }));
+/** Draws parts at real size, out of sight, and gives their heights. */
+function heights(parts, cls = '') {
+  box.innerHTML = `<div class="ui-paper sheet measure ${cls}"><div class="sheet__in">${parts.map((p) => `<div style="display:flow-root">${p}</div>`).join('')}</div></div>`;
+  const all = [...box.querySelectorAll('.sheet__in > div')];
+  const out = all.map((d) => ({ h: d.getBoundingClientRect().height, rows: [...d.querySelectorAll('tbody > tr')].map((r) => r.getBoundingClientRect().height), head: d.querySelector('thead')?.getBoundingClientRect().height ?? 0 }));
+  box.replaceChildren();
+  return out;
+}
+/** Splits rows over pages. first/next: heads. rows: [{ html, keep, sum }]. tail stays whole and takes two rows with it. */
+function paginate({ first, next, table, thead, rows, tail = '', foot, cls = '', carry }) {
+  const wrap = (body) => `<table class="t">${table}<thead>${thead}</thead><tbody>${body}</tbody></table>`;
+  const [f, n, t, e, ft, c] = heights([first, next, wrap(rows.map((r) => r.html).join('')), tail, foot(1, 1), wrap(carry ? carry.out(0, 2) + carry.in(0) : '')], cls);
+  const room = sheetPx().h - 24 * MM - 3, cOut = c.rows[0] ?? 0, cIn = c.rows[1] ?? 0;
+  const start = (i) => room - (i ? n.h + cIn : f.h) - t.head - ft.h;
+  const pages = [[]];
+  let left = start(0);
+  rows.forEach((r, i) => {
+    let need = t.rows[i]; for (let k = i; rows[k]?.keep && rows[k + 1]; k++) need += t.rows[k + 1];
+    if (need + cOut > left && pages.at(-1).length && !(i === rows.length - 1 && !tail && t.rows[i] <= left)) { pages.push([]); left = start(pages.length - 1); }
+    pages.at(-1).push(i); left -= t.rows[i];
+  });
+  if (tail && e.h > left) { const last = pages.at(-1), take = Math.min(2, last.length - 1); pages.push(take > 0 ? last.splice(-take) : []); }
+  else if (tail && pages.length > 1 && pages.at(-1).length === 1 && pages.at(-2).length > 2 && !rows[pages.at(-2).at(-1)].keep && e.h + t.rows[pages.at(-2).at(-1)] <= left) pages.at(-1).unshift(pages.at(-2).pop()); // never one lonely line
+  let sum = 0;
+  return pages.map((list, p) => {
+    const before = sum; list.forEach((i) => { sum += rows[i].sum ?? 0; });
+    const body = (p && carry ? carry.in(before) : '') + list.map((i) => rows[i].html).join('') + (p < pages.length - 1 && carry ? carry.out(sum, p + 2) : '');
+    return { html: (p ? next : first) + (list.length ? wrap(body) : '') + (p === pages.length - 1 ? tail : '') + foot(p + 1, pages.length), rows: list.length, cls, n: p + 1, of: pages.length };
+  });
+}
+const sheet = (pg, label) => `<article class="ui-paper sheet ${pg.cls ?? ''}" aria-label="${esc(label ?? `Page ${pg.n} of ${pg.of}`)}"><div class="sheet__in">${pg.html}</div></article>`;
+const pagesWord = (n) => `${n} ${n === 1 ? 'page' : 'pages'}`;
+/** Whole pages side by side, or real size. */
+const desk = $('desk');
+function fit() {
+  if (desk.dataset.view === 'thumbs') return;
+  const n = desk.querySelectorAll('.sheet').length || 1, s = sheetPx(), cs = getComputedStyle(desk);
+  const w = desk.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), gap = parseFloat(cs.columnGap) || 0;
+  const cols = Math.min(n, turned ? 1 : w >= 1500 ? 3 : w >= 900 ? 2 : 1);
+  const port = desk.closest('.right'), high = port ? port.clientHeight - (desk.getBoundingClientRect().top - port.getBoundingClientRect().top + port.scrollTop) : innerHeight - desk.offsetTop;
+  const tall = innerWidth > 900 && desk.dataset.view !== 'width' ? Math.max(.62, (high - parseFloat(cs.paddingTop) * 2) / s.h) : 9; // the whole page, not only its width
+  desk.style.setProperty('--z', desk.dataset.view === 'real' ? 1 : Math.max(.2, Math.floor(Math.min(1, tall, (w - gap * (cols - 1)) / cols / s.w) * 1000 - 1) / 1000));
+}
+{
+  new ResizeObserver(fit).observe(desk); addEventListener('resize', fit);
+  $('view')?.addEventListener('ui:change', (e) => { desk.dataset.view = e.detail.value; fit(); });
+  desk.addEventListener('click', (e) => { // press the page: closer, at the spot that was pressed
+    const s = e.target.closest('.sheet'); if (!s || !$('view') || e.target.closest('button') || String(getSelection())) return;
+    const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    $('view').querySelector(`[data-value="${desk.dataset.view === 'real' ? 'whole' : 'real'}"]`).click();
+    const q = s.getBoundingClientRect();
+    desk.scrollLeft += q.left + x * q.width - innerWidth / 2; scrollBy(0, q.top + y * q.height - innerHeight / 2);
+  });
+}
+/* ---------- Codes: a QR code (versions 1 to 4, level M) and Code 128, drawn as SVG so that they print sharp ---------- */
+function qr(text) {
+  const bytes = [...new TextEncoder().encode(text)], V = [[16, 10, 1], [28, 16, 1], [44, 26, 1], [32, 18, 2]];
+  const v = V.findIndex(([d, , b]) => bytes.length <= d * b - 2) + 1, [dl, el, nb] = V[v - 1], total = dl * nb, N = 17 + 4 * v;
+  const bits = []; const put = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push((x >> i) & 1); };
+  put(4, 4); put(bytes.length, 8); bytes.forEach((b) => put(b, 8)); put(0, Math.min(4, total * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 0; data.length < total; p++) data.push(p % 2 ? 17 : 236);
+  const exp = [], log = []; for (let i = 0, x = 1; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x > 255) x ^= 285; }
+  const mul = (a, b) => (a && b ? exp[(log[a] + log[b]) % 255] : 0);
+  let gen = [1]; for (let i = 0; i < el; i++) { const g = [...gen, 0]; gen.forEach((c, k) => { g[k + 1] ^= mul(c, exp[i]); }); gen = g; }
+  const ecc = (d) => { const r = [...d, ...Array(el).fill(0)]; for (let i = 0; i < d.length; i++) { const f = r[i]; if (f) gen.forEach((c, k) => { r[i + k] ^= mul(c, f); }); } return r.slice(d.length); };
+  const blocks = Array.from({ length: nb }, (_, i) => data.slice(i * dl, (i + 1) * dl)), eccs = blocks.map(ecc), out = [];
+  for (let i = 0; i < dl; i++) blocks.forEach((b) => out.push(b[i])); for (let i = 0; i < el; i++) eccs.forEach((b) => out.push(b[i]));
+  const m = Array.from({ length: N }, () => Array(N).fill(null)), set = (r, c, x) => { if (r >= 0 && c >= 0 && r < N && c < N) m[r][c] = x; };
+  [[0, 0], [0, N - 7], [N - 7, 0]].forEach(([r, c]) => { for (let i = -1; i < 8; i++) for (let k = -1; k < 8; k++) set(r + i, c + k, +((i >= 0 && i < 7 && (k === 0 || k === 6)) || (k >= 0 && k < 7 && (i === 0 || i === 6)) || (i > 1 && i < 5 && k > 1 && k < 5))); });
+  for (let i = 8; i < N - 8; i++) { m[6][i] = m[i][6] = +(i % 2 === 0); }
+  if (v > 1) for (let i = -2; i < 3; i++) for (let k = -2; k < 3; k++) set(N - 7 + i, N - 7 + k, +(Math.max(Math.abs(i), Math.abs(k)) !== 1));
+  const bit = (i) => (0x5412 >> i) & 1; // the format bits for level M with mask 0
+  for (let i = 0; i < 15; i++) { const a = i < 6 ? i : i < 8 ? i + 1 : N - 15 + i; set(a, 8, bit(i)); const b = i < 8 ? N - 1 - i : i < 9 ? 7 : 14 - i; set(8, b, bit(i)); }
+  set(N - 8, 8, 1);
+  const stream = out.flatMap((b) => Array.from({ length: 8 }, (_, i) => (b >> (7 - i)) & 1)); let at = 0, up = true;
+  for (let c = N - 1; c > 0; c -= 2) { if (c === 6) c--; for (let i = 0; i < N; i++) { const r = up ? N - 1 - i : i; for (const k of [c, c - 1]) if (m[r][k] === null) m[r][k] = (stream[at++] ?? 0) ^ +((r + k) % 2 === 0); } up = !up; }
+  let d = ''; m.forEach((row, r) => { for (let c = 0; c < N; c++) if (row[c]) { let w = 1; while (row[c + w]) w++; d += `M${c + 4} ${r + 4}h${w}v1h-${w}z`; c += w; } });
+  return `<svg class="qr" viewBox="0 0 ${N + 8} ${N + 8}" role="img" aria-label="QR code: ${esc(text)}" shape-rendering="crispEdges"><path fill="currentColor" d="${d}"/></svg>`;
+}
+const C128 = '212222222122222221121223121322131222122213122312132212221213221312231212112232122132122231113222123122123221223211221132221231213212223112312131311222321122321221312212322112322211212123212321232121111323131123131321112313132113132311211313231113231311112133112331132131113123113321133121313121211331231131213113213311213131311123311321331121312113312311332111314111221411431111111224111422121124121421141122141221112214112412122114122411142112142211241211221114413111241112134111111242121142121241114212124112124211411212421112421211212141214121412121111143111341131141114113114311411113411311113141114131311141411131211412211214211232';
+function code128(text) {
+  const v = [104, ...[...text].map((c) => c.charCodeAt(0) - 32)]; v.push(v.reduce((s, x, i) => s + x * (i || 1), 0) % 103);
+  let x = 10, d = ''; for (const w of [...v.map((k) => C128.slice(k * 6, k * 6 + 6)), '2331112']) [...w].forEach((n, i) => { if (i % 2 === 0) d += `M${x} 0h${n}v10h-${n}z`; x += +n; });
+  return `<svg class="bar" viewBox="0 0 ${x + 10} 10" preserveAspectRatio="none" role="img" aria-label="Barcode ${esc(text)}" shape-rendering="crispEdges"><path fill="currentColor" d="${d}"/></svg>`;
+}
+/* ---------- One invented business: Brightwell Safety Supply. The same in every option of this type ---------- */
+const US = { name: 'Brightwell Safety Supply', abn: 'ABN 00 123 456 789', street: '48 Tennyson Road', town: 'Yarraville VIC 3013', phone: '(03) 5550 0148', mail: 'accounts@brightwell.example', web: 'brightwell.example' };
+const ITEMS = [ // code, name, detail, place, price without GST
+  ['FA-110', 'First aid kit, workplace', 'Up to 25 people, wall case', 'B-02-1', 89], ['FA-120', 'First aid kit, vehicle', 'Soft case', 'B-02-2', 42.5], ['FA-131', 'Sterile gauze swabs 7.5 cm', 'Pack of 100', 'B-03-1', 11.2],
+  ['FA-134', 'Adhesive dressings, blue', 'Box of 50', 'B-03-2', 6.9], ['FA-138', 'Crepe bandage 10 cm', 'Pack of 12', 'B-03-3', 18.4], ['FA-142', 'Triangular bandage', 'Pack of 10', 'B-03-4', 14.6],
+  ['FA-150', 'Instant cold pack', 'Pack of 20', 'B-04-1', 31], ['FA-155', 'Saline eyewash 500 ml', 'Use by 09/2028', 'B-04-2', 12.75], ['FA-160', 'Burn gel sachets', 'Box of 25', 'B-04-3', 27.3], ['FA-171', 'Resuscitation face shield', 'Key ring pouch', 'B-04-4', 5.8],
+  ['HV-201', 'Hi-vis vest, orange', 'Size M', 'C-01-1', 9.9], ['HV-202', 'Hi-vis vest, orange', 'Size L', 'C-01-2', 9.9], ['HV-203', 'Hi-vis vest, orange', 'Size XL', 'C-01-3', 9.9], ['HV-220', 'Rain jacket, yellow', 'Size L, taped seams', 'C-02-1', 58],
+  ['GL-301', 'Nitrile gloves, blue', 'Size M, box of 100', 'C-04-1', 16.5], ['GL-302', 'Nitrile gloves, blue', 'Size L, box of 100', 'C-04-2', 16.5], ['GL-320', 'Cut-resistant gloves', 'Size 9, pair', 'C-05-1', 13.8],
+  ['EY-401', 'Safety glasses, clear', 'Anti-fog', 'D-01-1', 7.4], ['EY-410', 'Safety goggles, sealed', 'Fits over glasses', 'D-01-3', 15.9], ['HE-420', 'Ear muffs, class 5', 'Folding', 'D-02-1', 34.5], ['HE-425', 'Ear plugs, corded', 'Box of 100 pairs', 'D-02-2', 39], ['RE-430', 'Dust mask P2', 'Box of 20', 'D-03-1', 28.6],
+  ['HD-440', 'Hard hat, white', 'Vented, with chin strap', 'D-04-1', 19.5], ['SG-501', 'Sign: Fire exit, arrow left', '450 x 150 mm, photoluminescent, self-adhesive', 'E-01-2', 21.7], ['SG-504', 'Sign: First aid', '300 x 225 mm', 'E-01-3', 12.4], ['SG-511', 'Sign: Caution, wet floor', 'Folding stand', 'E-02-1', 17.9],
+  ['SG-520', 'Floor tape, yellow and black', '50 mm x 33 m', 'E-02-4', 14.2], ['FI-601', 'Fire extinguisher, dry powder 2.5 kg', 'With wall bracket', 'F-01-1', 64], ['FI-610', 'Fire blanket 1.2 x 1.8 m', 'Wall case', 'F-01-3', 26.8], ['FI-620', 'Extinguisher cabinet', 'Up to 4.5 kg', 'F-02-1', 72.5],
+  ['SP-701', 'Spill kit, general purpose 50 L', 'Wheeled bin', 'F-03-1', 148], ['SP-705', 'Absorbent pads', 'Pack of 100', 'F-03-2', 61], ['LK-801', 'Lockout padlock, red', 'Keyed to differ', '', 18.9],
+].map(([code, name, detail, place, price]) => ({ code, name, detail, place, price }));
+const item = (code) => ITEMS.find((i) => i.code === code);
+const CUST = {
+  green: { name: 'Greenhill Primary School', who: 'Dana Whitlock', street: '14 Wingrove Street', town: 'Fairfield VIC 3078', no: 'C-1042' },
+  harb: { name: 'Harbour Bakery', who: 'Tom Achterberg', street: '3 Beach Street', town: 'Port Melbourne VIC 3207', no: 'C-1017' },
+  north: { name: 'Northgate Dental', who: 'Priya Raghunathan', street: 'Level 2, 210 High Street', town: 'Northcote VIC 3070', no: 'C-1088' },
+  well: { name: 'Wellington Point Community Aged Care and Rehabilitation Services Incorporated', who: 'Maximiliane Featherstonehaugh-Oyelaran', street: 'Building C, Loading Dock 4, 1187 Mount Dandenong Tourist Road', town: 'Kalorama VIC 3766', no: 'C-1103' },
+  okaf: { name: 'Okafor and Daughters', who: 'Chidi Okafor', street: '77 Union Road', town: 'Ascot Vale VIC 3032', no: 'C-1009' },
+  pell: { name: 'Pell and Rowe Builders', who: 'Malik Osei', street: '9 Foundry Lane', town: 'Brunswick VIC 3056', no: 'C-1064' },
+  river: { name: 'Riverside Swim Centre', who: 'Ailsa McKinnon', street: '', town: 'Footscray VIC 3011', no: 'C-1071' },
+  lane: { name: 'Laneway Coffee', who: 'Rosa Marchetti', street: '21 Degraves Street', town: 'Melbourne VIC 3000', no: 'C-1115' },
+};
+const big = ITEMS.filter((i) => !['HV-203', 'RE-430', 'LK-801'].includes(i.code)).map((i, k) => [i.code, [2, 1, 6, 4, 3, 3, 1, 4, 2, 10, 12, 8, 2, 6, 6, 1, 20, 4, 6, 2, 5, 3, 2, 4, 3, 2, 4, 2, 1, 2][k]]);
+const ORDERS = [
+  { no: 4181, inv: 'INV-2046', cust: 'green', ref: 'PO 7731', lines: big }, { no: 4182, inv: 'INV-2047', cust: 'harb', ref: '', lines: [['GL-301', 6], ['GL-302', 6], ['FA-134', 4], ['FA-160', 1]] },
+  { no: 4183, inv: 'INV-2048', cust: 'north', ref: 'Rm 4 restock', lines: [['GL-301', 10], ['EY-401', 4], ['FA-155', 2]] }, { no: 4184, inv: 'INV-2049', cust: 'river', ref: '', lines: [['FA-110', 1], ['FA-150', 2], ['SG-511', 3], ['FA-171', 6]] },
+  { no: 4185, inv: 'INV-2050', cust: 'well', ref: 'WPCAC-2026-0098841-REHAB-WEST', lines: [['FI-601', 4], ['SG-501', 12], ['SP-701', 1], ['FA-110', 3], ['LK-801', 2]] }, { no: 4186, inv: 'INV-2051', cust: 'okaf', ref: '', lines: [['FA-110', 1], ['FA-120', 2], ['HV-202', 4]] },
+  { no: 4187, inv: 'INV-2052', cust: 'pell', ref: 'Site 12', lines: [['HD-440', 6], ['HV-202', 6], ['HV-203', 4], ['GL-320', 10], ['HE-420', 2], ['RE-430', 3], ['LK-801', 6]] }, { no: 4188, inv: 'INV-2053', cust: 'lane', ref: '', lines: [['FI-610', 1], ['FA-120', 1], ['SG-511', 2]] },
+];
+const money = (n) => ui.money(n, ''), day = (iso) => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const lines = (o) => o.lines.map(([code, qty]) => { const i = item(code); return { ...i, qty, sum: Math.round(i.price * qty * 100) / 100 }; });
+const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="currentColor"/><path d="M20 8v24M8 20h24" stroke="var(--surface)" stroke-width="7"/></svg>';
+const COURSE = 'First aid at work, level 2';
+const PEOPLE = {
+  dana: { name: 'Dana Whitlock', cert: '7K4M-2QXD', no: 'FA-2026-0413', passed: '2026-12-14', until: '2029-12-14', ticket: 'T4HN-6RWC', seat: '#4181' },
+  max: { name: 'Maximiliane Alexandrina Featherstonehaugh-Oyelaran', cert: '9RTH-4WCP', no: 'FA-2026-0414', passed: '2026-12-14', until: '2029-12-14', ticket: 'M7XK-3PFD', seat: '#4185' },
+  tom: { name: 'Tom Achterberg', cert: '3FDA-8NYE', no: 'FA-2023-0077', passed: '2023-11-20', until: '2026-11-20', ticket: 'C9WY-5THE', seat: '#4182' },
+  malik: { name: 'Malik Osie', cert: '6PHC-7DKR', no: 'FA-2026-0398', passed: '2026-12-02', until: '2029-12-02', gone: '2026-12-20', ticket: 'R3EF-8MKA', seat: '#4187' },
+};
+let kind = 'cert', who = 'dana', unknown = false; const used = {};
+const tidy = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const SIGN = '<svg viewBox="0 0 184 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 44C18 18 30 6 35 11c6 7-18 34-14 38 5 4 20-26 27-24 5 2-8 19-2 20 7 1 12-17 19-17 4 0-4 15 2 15 7 0 10-13 16-13 5 0 0 12 6 12 9 0 13-32 22-34 7-1-10 32-3 33 8 1 13-14 19-13 4 1-1 10 4 11 9 1 22-9 47-13"/></svg>';
+/** The largest letters with which the name stands on one line. A very long name gets two lines. */
+function nameSize(name) {
+  box.innerHTML = '<div class="ui-paper sheet measure" style="width:auto"><span style="white-space:nowrap;font-weight:600"></span></div>'; const s = box.querySelector('span'); s.textContent = name;
+  const room = sheetPx().w - (18 + 36) * MM - 8, size = [40, 36, 32, 28].find((n) => { s.style.fontSize = `${n}pt`; return s.getBoundingClientRect().width <= room; }) ?? 28; box.replaceChildren(); return size;
+}
+function certificate(p) {
+  return `<div class="cert" style="height:100%"><div class="cert__in"><div class="c-top"><span>${LOGO}${US.name}</span><small>Certificate ${p.no}</small></div>
+    <div class="c-mid"><p>This certifies that</p><p class="c-name" style="font-size:${nameSize(p.name)}pt">${esc(p.name)}</p><p>completed the course and passed the test</p><h2>${COURSE}</h2><p>Passed on <b>${day(p.passed)}</b>. Valid until <b>${day(p.until)}</b>.</p></div>
+    <div class="c-end"><div class="c-sign">${SIGN}<span>Ines Calloway, trainer<br>${US.name}<br>${US.abn}</span></div><span></span><div class="c-pair"><div class="c-code">Is it real? Scan, or go to<br>${US.web}/check<b>${p.cert}</b></div>${qr(`https://${US.web}/check/${tidy(p.cert)}`)}</div></div></div></div>`;
+}
+function ticket(p) {
+  return `<div class="tk"><div class="tk__a"><div><div class="c-top"><span>${LOGO}${US.name}</span></div><h2>${COURSE}</h2><p><small>When</small><b>Thu 14 January 2027</b><br>9:00 am to 4:30 pm, doors 8:45 am</p><p><small>Where</small>Training room, ${US.street}, ${US.town}</p><p><small>For</small><b>${esc(p.name)}</b></p></div><div class="tk__c">${qr(`https://${US.web}/t/${tidy(p.ticket)}`)}Show this at the door<b>${p.ticket}</b>Order ${p.seat}</div><span class="tk__fold">Fold here</span></div>
+    <div class="tk__b"><div><h3>Bring</h3><p>This page, or the same code on your phone. Clothes you can kneel in.</p></div><div><h3>Get there</h3><p>Yarraville station, then 6 minutes on foot. Parking behind the building.</p></div><div><h3>Cannot come?</h3><p>Change the day for free until 7 January: <span style="white-space:nowrap">${US.phone}</span>.</p></div><div><h3>One code, one person</h3><p>The code works once. If somebody copies it, the first one in gets the place.</p></div></div></div>`;
+}
+function result(code) {
+  const c = tidy(code), p = Object.values(PEOPLE).find((x) => tidy(x.cert) === c), t = Object.values(PEOPLE).find((x) => tidy(x.ticket) === c), r = $('res');
+  const show = (cls, icon, title, text, rows = [], end = '') => { r.className = `res ${cls}`; r.innerHTML = `<div class="res__top">${ui.icon(icon)}<div><b>${title}</b><span>${text}</span></div></div>${rows.length ? `<dl class="ui-dl ui-dl--start">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}${end}`; };
+  if (!c) return show('is-bad', 'x-circle', 'Type the code first', 'It stands under the web address on the paper.');
+  if (p) {
+    const rows = [['Name', p.name], ['Course', COURSE], ['Passed', day(p.passed)], ['Valid until', day(p.until)], ['Number', p.no]], same = '<p class="ui-small ui-muted" style="margin:0">Compare the name and the dates with the paper. If they differ, the paper was changed.</p>';
+    if (p.gone) return show('is-bad', 'x-circle', 'Not valid any more', `Withdrawn on ${day(p.gone)}, because the name was spelt wrong. Ask for the new certificate.`, rows);
+    if (p.until < '2026-12-28') return show('is-bad', 'x-circle', `Ended on ${day(p.until)}`, 'It was real. The course has to be repeated every 3 years.', rows);
+    return show('is-good', 'check-circle', 'Valid certificate', `Issued by ${US.name}`, rows, same);
+  }
+  if (t) {
+    const rows = [['Name', t.name], ['Course', COURSE], ['Day', 'Thu 14 January 2027'], ['Order', t.seat]];
+    if (used[c]) return show('is-bad', 'x-circle', `Already used at ${used[c]}`, 'Somebody came in with this code. Ask for a name and the order number.', rows);
+    show('is-good', 'check-circle', 'Valid ticket', 'Not used yet', rows, '<button class="ui-btn ui-btn--block" id="in">Let in</button>');
+    $('in').onclick = () => { used[c] = '8:52 am'; show('is-good', 'check-circle', `${esc(t.name)} is in`, 'The same code does not work a second time.', [], '<button class="ui-btn ui-btn--block" id="re">Scan it again</button>'); $('re').onclick = () => result(c); $('re').focus(); };
+    return;
+  }
+  show('is-bad', 'x-circle', 'No paper has this code', 'Look at it again: codes never have the letters I or O, or the numbers 0 or 1. If it is typed right, the paper is not from us.');
+}
+function draw() {
+  const p = PEOPLE[who], cert = kind === 'cert', gone = cert && p.gone;
+  setPaper(paper, cert); $('title').textContent = cert ? 'Certificate' : 'Ticket'; document.title = `${cert ? 'Certificate' : 'Ticket'} ${p.name}`;
+  $('kind').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === kind)); $('who').value = who;
+  desk.innerHTML = `<article class="ui-paper sheet" aria-label="${cert ? 'Certificate' : 'Ticket'} for ${esc(p.name)}">${cert ? certificate(p) : ticket(p)}</article>`; fit();
+  $('print').disabled = !!gone; $('note').hidden = !gone;
+  $('note').innerHTML = `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Withdrawn on 20 December 2026</p><p>It cannot be printed again. Copies that are already on paper say so when their code is checked.</p></div></div>`;
+  $('code').value = unknown ? '7K4M-2QXB' : cert ? p.cert : p.ticket; result($('code').value);
+}
+$('who').innerHTML = [['dana', 'Dana Whitlock'], ['max', 'Maximiliane, very long name'], ['tom', 'Tom Achterberg, ended'], ['malik', 'Malik Osie, withdrawn']].map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+$('who').onchange = (e) => { who = e.target.value; unknown = false; draw(); };
+$('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; unknown = false; draw(); });
+$('paper').addEventListener('ui:change', (e) => { paper = e.detail.value; draw(); });
+$('form').onsubmit = (e) => { e.preventDefault(); result($('code').value); };
+$('print').onclick = () => print();
+document.addEventListener('ui:state', () => { kind = ui.state === 'ticket' ? 'ticket' : 'cert'; who = { 'long-name': 'max', withdrawn: 'malik' }[ui.state] ?? 'dana'; unknown = ui.state === 'code-not-found'; draw(); });
+</script>
+</body>
+</html>

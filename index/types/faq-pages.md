@@ -30,7 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. FAQ accordion (`faq-accordion`)
 
-Questions are closed lines; press one and its answer opens right below. Best for: Eight to thirty questions with answers of two to five sentences, on nearly any site. Avoid when: People read most of the answers, or a typical answer is longer than half a screen. In the test: Nothing to learn: read down, press, read. All the effort is in scrolling past topics you do not need.
+Questions are closed lines; press one and its answer opens right below. Best for: Eight to thirty questions with answers of two to five sentences, on nearly any site. Avoid when: People read most of the answers, or a typical answer is longer than half a screen. Take accordions/questions-that-open when you only need the folding part, or a few questions at the end of a page; this one when the questions are a page of their own. In the test: Nothing to learn: read down, press, read. All the effort is in scrolling past topics you do not need.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-accordion.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-accordion.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-accordion-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/faq-accordion.html)
 
 ### 2. FAQ with all answers open (`open-question-list`)
