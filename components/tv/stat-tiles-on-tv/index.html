@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fov { position: relative; height: 100%; min-height: 720px; padding: 36px 48px 40px; display: grid; grid-template-rows: 44px minmax(0, 1fr); gap: 20px; background: var(--bg); color: var(--text); overflow: hidden; }
+  .fov-top { display: flex; justify-content: space-between; align-items: center; font-size: 28px; font-weight: 600; } .fov-top time { font-variant-numeric: tabular-nums; } .fov-top .stale { padding: 4px 18px; border-radius: 10px; background: var(--warn); color: var(--bg); }
+  .fov-wall { position: relative; display: grid; grid-template-columns: 1.55fr 1fr; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 20px; min-height: 0; }
+  .fov-t { position: relative; min-width: 0; padding: 14px 30px; border: 0; border-radius: 20px; background: var(--surface); color: var(--text); text-align: left; display: grid; grid-template-columns: 1fr auto; align-content: center; cursor: pointer; }
+  .fov-t:first-child { grid-row: 1 / -1; display: flex; flex-direction: column; padding: 26px 40px; }
+  .fov-t.bad { background: var(--bad); color: var(--bg); }
+  .fov-t:focus { outline: none; } .fov.nav .fov-t:focus { box-shadow: 0 0 0 5px var(--bg), 0 0 0 12px var(--text); z-index: 2; }
+  .fov-name { grid-column: 1 / -1; font-size: 28px; line-height: 34px; font-weight: 600; } .fov-t:first-child .fov-name { font-size: 40px; line-height: 48px; }
+  .fov-num { font-size: 92px; line-height: 96px; font-weight: 750; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; } .fov-t:first-child .fov-num { margin-top: auto; font-size: 178px; line-height: 170px; }
+  .fov-word { align-self: center; font-size: 30px; line-height: 36px; font-weight: 750; text-align: right; } .fov-word small { display: block; font-size: 24px; line-height: 30px; font-weight: 550; } .fov-t:first-child .fov-word { align-self: flex-start; margin-top: 18px; text-align: left; font-size: 52px; line-height: 60px; } .fov-t:first-child .fov-word small { font-size: 32px; line-height: 42px; } .good .fov-word { color: var(--good); } .good .fov-word small { color: var(--text); }
+  .fov-road { position: relative; height: 34px; margin: auto 0 44px; border-radius: 17px; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--border); } .fov-road i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 17px; background: var(--good); transition: width var(--dur-3) var(--ease-out); } .fov-road b { position: absolute; top: -10px; height: 54px; width: 5px; background: var(--text); } .fov-road span { position: absolute; top: 48px; transform: translateX(-50%); font-size: 24px; line-height: 30px; font-weight: 550; white-space: nowrap; }
+  .fov-t.hit .fov-num { animation: fov-hit .9s var(--ease-out); } @keyframes fov-hit { 25% { transform: scale(1.06); } }
+  .fov-full { position: absolute; inset: 0; z-index: 5; padding: 44px 64px; background: var(--surface); display: grid; grid-template-rows: auto 1fr auto; transition: opacity var(--dur-2), transform var(--dur-2) var(--ease-out), visibility var(--dur-2); } .fov-full.shut { opacity: 0; transform: scale(.97); visibility: hidden; }
+  .fov-full header { display: flex; align-items: baseline; justify-content: space-between; } .fov-full h2 { margin: 0; font-size: 44px; } .fov-full strong { font-size: 84px; line-height: 90px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .fov-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 26px; padding-top: 10px; } .fov-bars div { display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 28px; line-height: 38px; font-weight: 600; font-variant-numeric: tabular-nums; } .fov-bars i { display: block; min-height: 5px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 50%, var(--surface)); } .fov-bars div:last-child i { background: repeating-linear-gradient(-45deg, var(--accent) 0 8px, transparent 8px 16px); outline: 4px solid var(--accent); outline-offset: -4px; }
+  .fov-full footer { margin-top: 18px; font-size: 26px; display: flex; justify-content: space-between; } .fov-full button { border: 0; border-radius: 14px; padding: 8px 26px; background: var(--text); color: var(--bg); font-size: 26px; font-weight: 650; cursor: pointer; } .fov-full button:focus { outline: 5px solid var(--accent); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .fov * { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="fov" id="fov">
+  <header class="fov-top"><span id="fov-day">Monday 28 December</span><time id="fov-time"></time></header>
+  <section class="fov-wall" id="fov-wall" aria-label="Today’s figures"></section>
+  <section class="fov-full shut" id="fov-full" role="dialog" aria-modal="true" aria-label="Last 7 days" inert></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('fov-' + id), root = document.getElementById('fov');
+  const n0 = (n) => n.toLocaleString('en-AU'), DAYS = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Today'];
+  /* Quiet unless something is wrong: only a tile that needs somebody is a solid block. */
+  const F = [
+    { name: 'Sales today', now: 814, money: 1, goal: 1200, byNow: 700, days: [2170, 1654, 1523, 166, 1257, 1342, 814] },
+    { name: 'Orders today', now: 9, days: [27, 21, 19, 2, 16, 20, 9], usual: 14, good: 1 },
+    { name: 'Waiting to be sent', now: 31, days: [12, 9, 14, 14, 25, 38, 31], usual: 12, good: -1 },
+    { name: 'Time to dispatch', now: 1.2, unit: 'days', days: [1.6, 1.5, 1.9, 2.2, 1.8, 1.4, 1.2], usual: 1.9, good: -1 }
+  ];
+  const val = (f, n) => (f.money ? '$' : '') + n0(n);
+  let at = 0, mins = 14 * 60 + 40, open = false, stale = false, idle;
+  function judge(f) {
+    if (f.goal) return f.now >= f.goal ? ['good', 'Target reached', `$${n0(f.goal)} by 6 pm`] : f.now >= f.byNow ? ['good', 'Ahead', `Usually $${n0(f.byNow)} by now`] : ['bad', 'Behind', `Usually $${n0(f.byNow)} by now`];
+    const d = f.now - f.usual, ok = d * f.good >= 0; if (Math.abs(d) / f.usual < .4 && !ok) return ['', 'A little low', `Usually ${f.usual}`];
+    return Math.abs(d) / f.usual < .1 ? ['', 'As usual', `Usually ${f.usual}`] : [ok ? 'good' : 'bad', ok ? 'Better' : f.good < 0 ? 'Too many' : 'Low', `Usually ${f.usual}`];
+  }
+  const inner = (f) => { const [, w, u] = judge(f); return `<span class="fov-name">${f.name}</span><span class="fov-num">${val(f, f.now)}${f.unit ? `<small style="font-size:.34em;letter-spacing:0"> ${f.unit}</small>` : ''}</span><span class="fov-word">${w}<small>${u}</small></span>${f.goal ? `<span class="fov-road" aria-hidden="true"><i style="width:${Math.min(100, f.now / f.goal * 100)}%"></i><b style="left:${f.byNow / f.goal * 100}%"></b><span style="left:${f.byNow / f.goal * 100}%">Usual by now</span><span style="left:100%;transform:translateX(-100%)">$${n0(f.goal)}</span></span>` : ''}`; };
+  function draw(hit) {
+    if (!$('wall').children.length) $('wall').innerHTML = F.map((f, i) => `<button type="button" class="fov-t" data-i="${i}" tabindex="${i ? -1 : 0}"></button>`).join('');
+    F.forEach((f, i) => { const t = $('wall').children[i]; t.innerHTML = inner(f); t.className = `fov-t ${judge(f)[0]} ${hit?.includes(i) ? 'hit' : ''}`; });
+    const h = Math.floor(mins / 60) - 12, t = `${h}:${String(mins % 60).padStart(2, '0')} pm`;
+    $('time').textContent = t;
+    if (!stale) seen = t;
+    $('day').innerHTML = stale ? `<span class="stale">No connection. Figures from ${seen}</span>` : 'Monday 28 December';
+  }
+  let seen = '';
+  function focus(i) { at = i; [...$('wall').children].forEach((t, k) => { t.tabIndex = k === i ? 0 : -1; }); $('wall').children[i].focus({ preventScroll: true }); }
+  /* The ring goes away again: most of the time this is a wall, not an app. */
+  function wake() { root.classList.add('nav'); clearTimeout(idle); idle = setTimeout(() => { if (!open) root.classList.remove('nav'); }, 12000); }
+  function full(on) {
+    open = on; const f = F[at];
+    if (on) { const top = Math.max(...f.days); $('full').innerHTML = `<header><h2>${f.name}</h2><strong>${val(f, f.now)}${f.unit ? ` <small style="font-size:.4em">${f.unit}</small>` : ''}</strong></header><div class="fov-bars">${f.days.map((d, i) => `<div>${val(f, d)}<i style="height:${d / top * 78}%"></i>${DAYS[i]}</div>`).join('')}</div><footer><span>${judge(f)[1]}. ${judge(f)[2]}</span><button type="button">Back to all figures</button></footer>`; }
+    $('full').classList.toggle('shut', !on); $('full').inert = !on; $('wall').inert = on;
+    if (on) $('full').querySelector('button').focus({ preventScroll: true }); else focus(at);
+    wake();
+  }
+  $('wall').addEventListener('click', (e) => { const t = e.target.closest('[data-i]'); if (t) { at = +t.dataset.i; full(true); } });
+  $('full').addEventListener('click', (e) => { if (e.target.closest('button')) full(false); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (open) full(false); else root.classList.remove('nav'); return; }
+    if (e.key.toLowerCase() === 'n') { stale = !stale; draw(); hf.announce(stale ? 'No connection' : 'Connected'); return; }
+    const arrow = /^Arrow/.test(e.key);
+    if (!arrow && e.key !== 'Enter') return;
+    if (open) { if (arrow) e.preventDefault(); return; }
+    if (!root.classList.contains('nav')) { e.preventDefault(); e.stopPropagation(); wake(); focus(at); return; } // the first press only shows where you are
+    wake(); if (!arrow) { if (document.activeElement === document.body) full(true); return; }
+    e.preventDefault();
+    focus({ ArrowRight: at || 1, ArrowLeft: 0, ArrowUp: at > 1 ? at - 1 : at, ArrowDown: at ? Math.min(3, at + 1) : 0 }[e.key]);
+  }, true);
+  hf.on('voice', (t) => { const i = [/sale|money/, /order/, /wait|sent|send|pack/, /time|long|dispatch/].findIndex((r) => r.test(t.toLowerCase())); if (/back|all|close/i.test(t)) { if (open) full(false); } else if (i >= 0) { at = i; full(true); } else hf.announce('Say sales, orders, waiting or dispatch'); });
+  draw();
+  /* An order comes in now and then. The number moves once, softly. */
+  let t; const orders = [42, 118, 65, 80, 104]; let k = 0;
+  const run = () => { t = setInterval(() => { mins += 1; if (mins % 2 || stale || k > 40) return draw(); const v = orders[k++ % 5]; F[0].now += v; F[0].days[6] = F[0].now; F[1].now++; F[1].days[6]++; draw([0, 1]); }, hf.preview ? 1600 : 6000); };
+  hf.on('pause', () => clearInterval(t)); hf.on('resume', run); if (!hf.paused) run();
+  root.addEventListener('focusin', (e) => { const i = e.target.dataset?.i; if (i) at = +i; });
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

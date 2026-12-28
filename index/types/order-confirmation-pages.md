@@ -75,6 +75,6 @@ After the order facts comes one extra that you add or decline with one press. Be
 
 ## Often used with it
 
-[Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
+[Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=order-confirmation-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.json

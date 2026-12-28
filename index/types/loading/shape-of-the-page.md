@@ -4,12 +4,12 @@
 Grey bars in the shape of the content, until the content takes their place.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The first opening of a page, table, list or card with a known layout
 - Avoid when: Old content is on the screen already, or the wait is often over 10 seconds
 - Gains: Nothing jumps when the content arrives; Title and column names can be read from the start; People see what kind of content is coming
-- Costs: Every layout needs its own outline, kept in step with the design; Does not say how long it takes; On a filter or refresh it hides rows that people were reading
+- Costs: Every layout needs its own outline, kept in step with the design; Does not say how long it takes; On a filter or refresh it hides rows people were reading, and going back means a full new wait
 - Seen in: IBM Carbon (skeleton states), Atlassian Design System (skeleton)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/shape-of-the-page.html (add `?state=loaded`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/shape-of-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/shape-of-the-page-phone.jpg)
@@ -78,3 +78,11 @@ The outline is made of the phone rows: name and total on the first line, number 
 - [Stale content while refreshing](https://mj1618.github.io/handfeel-ui-library/index/types/loading/keep-the-old.md): The old rows stay on screen, greyed out, until the new rows replace them.
 - [Progressive loading](https://mj1618.github.io/handfeel-ui-library/index/types/loading/piece-by-piece.md): Each part of the page appears as soon as it is ready, without waiting for the rest.
 - [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
+
+## Tested by agents, not by people
+
+- Feel: Calm: rows land exactly where the bars were, but a long wait says nothing.
+- Reached 6 of 10 goals, 1 presses on average, ease 3.2 of 7
+- Easy: All six rows had the same position before and after; Title and column names can be read at once
+- Hard: No way out of a long wait; With a filter, six outlined rows can turn into two real ones
+- Verdict: ship

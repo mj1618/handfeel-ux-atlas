@@ -77,4 +77,5 @@ One list at a time with a switch for Backlog and Sprint. The bar stays at the bo
 
 ## Also consider
 
+- [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.

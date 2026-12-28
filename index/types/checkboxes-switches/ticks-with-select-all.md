@@ -8,8 +8,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists of about 6 to 40 choices where people take most or all, sent with one button
 - Avoid when: There are only a few choices, or hundreds that need a search
-- Gains: A whole group in one press; The counts show what is chosen without reading the list; A second press brings back your own picks
-- Costs: The dash is less familiar than a tick; Unsaved ticks are lost if the page is left; Takes a lot of height on a phone
+- Gains: A whole group in one press; The counts show what is chosen without reading the list; A third press brings back your own picks
+- Costs: From a dash, the first press ticks all, so clearing takes two; Unsaved ticks are lost if the page is left; Takes a lot of height on a phone
 - Seen in: Carbon Design System (parent checkbox)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/ticks-with-select-all.html (add `?state=all`, `?state=none`, `?state=saved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/ticks-with-select-all-phone.jpg)
@@ -24,16 +24,16 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Tick single choices. The group count and the total follow at once
-2. Press a parent that shows a dash: everything under it is ticked, and its line says 8 of 8 chosen. Press again for your 4
-3. Press it again: your own picks are back
-4. Press a parent that shows nothing: all. Press again: none
-5. Press Save: progress in the button, then Saved. You get 4 kinds of email. The line goes with the next change
+2. Press a parent that shows a dash: everything under it is ticked, and its line says 8 of 8 chosen
+3. Press it again: everything is unticked, and the line says 0 of 8 chosen. Press again for your 4
+4. A third press brings your own picks back. Without earlier picks a parent only goes between all and none
+5. Press Save: progress in the button, then Saved. You get 4 kinds of email. The line goes with the next change or save
 
 ## Behaviour
 
 - A parent shows a tick when all choices are ticked, a dash when some are, and nothing when none are
 - Disabled choices are not counted, and a parent never ticks them
-- Only the last parent pressed remembers your picks, until something else is pressed. After that a full parent goes to none
+- Only the last parent pressed remembers your picks, until something else is pressed or saved. After that a full parent goes to none, and an empty one to all
 - Shift and a click gives everything between the last choice pressed and this one the same state
 - Choices keep their order, so nothing moves while ticking
 - None at all can be saved. If that makes no sense, refuse it with Tick at least one
@@ -41,9 +41,9 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## States
 
-- None: empty boxes and 0 of 8 chosen
+- None: empty boxes and 0 of 8 chosen, with the way back to your own picks after a parent was pressed
 - Some: a dash and 4 of 8 chosen
-- All: a tick, and the way back to your own picks
+- All: a tick and 8 of 8 chosen
 - Disabled: a grey box with the reason: Part of the Pro plan
 - Saving: a spinner in the button
 - Saved: the result beside the button
@@ -63,7 +63,7 @@ Groups stack, with full-width rows of at least 44 px. The foot with Save sticks 
 
 - Native checkboxes. A parent uses the indeterminate state and is described by its count
 - Each group is a fieldset with a legend, and its parent is named All of Orders
-- Pressing a parent announces the new count and the way back
+- Pressing a parent announces the new count, and the way back when there is one
 
 ## Wording
 
@@ -75,7 +75,7 @@ Groups stack, with full-width rows of at least 44 px. The foot with Save sticks 
 - phone: The same list on a full screen. Groups longer than eight fold to their parent row, which still shows the count.
 - tablet: Two columns of groups. Drag down over the boxes to tick a run of them.
 - kiosk: Large rows, no parent tick, and a clear message when a limit is reached. See [Ballot Contest Marker](https://mj1618.github.io/handfeel-ui-library/components/kiosk/ballot-contest-marker/component.json): Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/ballot-contest-marker/)
-- terminal: A list with [x], [ ] and [-]. Space ticks, a takes all, a again brings back your picks, Enter sends.
+- terminal: A list with [x], [ ] and [-]. Space ticks; a takes all, then none, then brings back your picks; Enter sends.
 
 ## Also consider
 

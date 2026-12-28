@@ -100,5 +100,5 @@ Checkboxes stay on every row and a line 'All 25 on this page' stands above the l
 - Reached 6 of 10 goals, 1.6 presses on average, ease 4.2 of 7
 - Easy: The only option that finished the retire-everything goal; Search and filter keep the selection, and the bar says how many are out of sight
 - Hard: A selection left from before is easily carried into the next job
-- Still open: No sorting by column, so the most and the least cannot be found; The box in the header is 24 by 16 px in the check; the cell around it ticks too
+- Still open: No sorting by column, so the most and the least cannot be found
 - Verdict: ship

@@ -95,8 +95,8 @@ The same list in one column. Rows grow from 34 to 44 px and marks from 16 to 20 
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to learn and nothing to wait for. The labels alone left me guessing what Express would cost.
-- Reached 7 of 9 goals, 1.9 presses on average, ease 5.9 of 7
-- Easy: The whole row can be pressed, not only the circle; Arrow keys go round from the first option to the last
-- Hard: No price or date without hint text
+- Feel: Two presses and done. The bare labels left me guessing what each one costs, and Other let me say something that was not listed.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 6 of 7
+- Easy: The whole row can be pressed, not only the circle; Pressing Other puts the cursor in its field; Arrow keys go round the ends and skip the option that is off
+- Hard: No price or date without hint text; After an error is solved an empty line stays under the question until the next submit
 - Verdict: ship

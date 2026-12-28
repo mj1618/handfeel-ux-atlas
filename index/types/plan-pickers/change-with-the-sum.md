@@ -88,6 +88,7 @@ One column: list, projects, panel. A bar at the bottom always shows the amount t
 
 ## Also consider
 
+- [Cancel subscription flow](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
 - [Base plan plus add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/base-plus-add-ons.md): Tick the features you want and watch the total add up.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.

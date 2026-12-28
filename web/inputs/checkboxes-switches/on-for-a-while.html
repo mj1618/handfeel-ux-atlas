@@ -22,7 +22,7 @@
   .temp { border-bottom: 1px solid var(--line); } .temp:last-child { border-bottom: 0; }
   .stage .ui-card { overflow: clip; }
   .temp__main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; padding: 16px var(--sp-5); cursor: pointer; }
-  @media (hover: hover) { .temp__main:hover { background: var(--wash-1); } }
+  @media (hover: hover) { .temp:has(> .temp__main:hover) { background: var(--wash-1); } }
   .temp__text { display: grid; min-width: 0; } .temp__name { font-weight: var(--fw-medium); }
   .temp.is-on .temp__until { color: var(--text); font-size: var(--fs-16); line-height: 24px; }
   .temp__more { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 0 var(--sp-5) 14px; font-size: var(--fs-14); color: var(--text-muted); }
@@ -41,7 +41,8 @@
   const clock = (t) => { const d = new Date(t), h = d.getHours(); return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
   const far = (t) => Math.round((fromIso(iso(new Date(t))) - today()) / 864e5);
   const when = (t) => { const n = far(t), d = new Date(t); return `${n === 0 ? 'today' : n === 1 ? 'tomorrow' : `${DAYS[d.getDay()]} ${text(d, false)}`}, ${clock(t)}`; };
-  const left = (t) => { const m = Math.max(1, Math.round((t - now()) / 6e4)), h = Math.floor(m / 60); return m >= 2880 ? `${Math.round(m / 1440)} days left` : h ? `${h} h${m % 60 ? ` ${m % 60} min` : ''} left` : `${m} min left`; };
+  const until = (t) => far(t) ? when(t) : `${clock(t)} today`;
+  const left = (t) => { const m = Math.max(1, Math.round((t - now()) / 6e4)), h = Math.floor(m / 60); return m >= 2880 ? `${Math.round(m / 1440)} days left` : h > 5 ? `${Math.round(m / 60)} hours left` : h ? `${h} hour${h === 1 ? '' : 's'}${m % 60 ? ` ${m % 60} min` : ''} left` : `${m} min left`; };
 
   const ROWS = [
     { id: 'away', name: 'Out of office reply', off: 'Off', on: 'On until', ask: 'Reply automatically', undone: 'Off', ended: 'Turned itself off', choice: 'Until Monday', until: at(7, 8),
@@ -78,7 +79,7 @@
   }
   function pickDay(r) {
     const picked = r.choice === 'day' && r.until ? iso(new Date(r.until)) : '';
-    r.cal.innerHTML = `<div class="ui-stack ui-stack--sm"><div class="ui-cal" data-ui-calendar data-min="${iso(addDays(today(), 1))}" data-value="${picked}"></div><p class="ui-help">Turns itself off at 8:00 am on that day.</p></div>`;
+    r.cal.innerHTML = `<div class="ui-stack ui-stack--sm"><div class="ui-cal" data-ui-calendar data-min="${iso(addDays(today(), 1))}" data-value="${picked}"></div><p class="ui-help">From tomorrow on. It ends at 8:00 am on that day.</p></div>`;
     ui.enhance(r.cal); ui.show(r.cal, r.by.isConnected ? r.by : r.input, { align: 'end' });
     r.cal.querySelector('.ui-cal').addEventListener('ui:change', (e) => { const d = fromIso(e.detail.from); d.setHours(8); ui.hide(r.cal); start(r, 'day', d.getTime()); });
     /* Today cannot be picked: step on to the first day that can, so focus lands in the calendar */
@@ -90,7 +91,7 @@
   function end(r) { r.until = null; r.note = 'ended'; r.endedAt = now(); draw(r); hf.announce(`${r.name}: ${r.line.textContent}`); }
   function draw(r) {
     const on = !!r.until, open = r.until === 'open'; r.input.checked = on; r.el.classList.toggle('is-on', on);
-    r.line.textContent = open ? r.forever : on ? `${r.on} ${when(r.until)}` : r.note === 'ended' ? `${r.ended} ${when(r.endedAt)}` : r.off;
+    r.line.textContent = open ? r.forever : on ? `${r.on} ${until(r.until)}` : r.note === 'ended' ? `${r.ended} ${when(r.endedAt)}` : r.off;
     const html = on ? `<div class="temp__more"><span>${open ? 'No end date' : `${ui.icon('clock', 'sm')}${left(r.until)}`}</span><button type="button" class="ui-btn ui-btn--link" data-do="change" aria-haspopup="menu" aria-label="Change when ${r.name.toLowerCase()} ends">Change</button></div>`
       : r.note === 'undo' ? `<div class="temp__more"><span>Turned off</span><button type="button" class="ui-btn ui-btn--link" data-do="undo" aria-label="Undo, turn ${r.name.toLowerCase()} on again">Undo</button></div>` : '';
     if (r.html !== html) r.more.innerHTML = r.html = html;

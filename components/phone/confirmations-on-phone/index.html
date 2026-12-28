@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide to confirm on a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cop { position: relative; width: 100%; height: 100%; min-height: 640px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 16px; line-height: 22px; }
+  .cop [hidden] { display: none !important; }
+  .cop button { border: 0; margin: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .cop svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; flex: none; }
+  .cop-page { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 52px 20px 0; }
+  .cop h1 { margin: 10px 0 14px; font-size: 32px; line-height: 38px; font-weight: 700; }
+
+  .cop-orders { margin: 0 -20px; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+  .cop-orders button { width: 100%; min-height: 72px; padding: 12px 20px; display: grid; grid-template-columns: 1fr auto; gap: 0 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  .cop-orders button:focus-visible { outline-offset: -3px; }
+  .cop-orders b { font-weight: 600; overflow-wrap: anywhere; } .cop-orders span { font-variant-numeric: tabular-nums; }
+  .cop-orders small { grid-column: 1 / -1; font-size: 14px; color: var(--text-muted); }
+  .cop-orders .is-done small { color: var(--good); font-weight: 600; }
+
+  .cop-back { align-self: flex-start; display: flex; align-items: center; gap: 2px; min-height: 44px; margin-left: -8px !important; padding-right: 12px !important; color: var(--accent) !important; font-size: 17px; }
+  .cop-sum { flex: 1; min-height: 0; overflow: auto; margin: 0 -20px; padding: 6px 20px 12px; }
+  .cop-label { margin: 0; font-size: 17px; color: var(--text-muted); }
+  .cop-amount { margin: 2px 0 20px; font-size: 56px; line-height: 62px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .cop dl { margin: 0; border-top: 1px solid var(--border); }
+  .cop dl div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border); }
+  .cop dt { color: var(--text-muted); } .cop dd { margin: 0; overflow-wrap: anywhere; font-weight: 500; }
+
+  .cop-foot { padding: 12px 0 30px; }
+  .cop-note { display: flex; gap: 10px; margin: 0 0 14px; font-size: 15px; line-height: 20px; }
+  .cop-note svg { width: 20px; height: 20px; color: var(--warn); }
+  .cop-note.is-bad svg { color: var(--bad); }
+  /* The slide: the act is the length of the screen, so a pocket, a knock or a double tap cannot do it. */
+  .cop-track { position: relative; height: 72px; border-radius: 36px; background: var(--surface-2); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: inset 0 0 0 1px var(--border); }
+  .cop-fill { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--x, 0px) + 68px); border-radius: 36px; background: color-mix(in srgb, var(--accent) 24%, var(--surface-2)); }
+  .cop-word { position: absolute; inset: 0 24px 0 76px; display: grid; place-items: center; text-align: center; font-size: 18px; font-weight: 600; }
+  .cop-word.is-late { inset: 0 76px 0 24px; }
+  .cop-knob { position: absolute !important; left: 4px; top: 4px; width: 64px; height: 64px; border-radius: 32px; display: grid; place-items: center; background: var(--accent) !important; color: var(--on-accent) !important; transform: translateX(var(--x, 0px)); touch-action: none !important; cursor: grab !important; }
+  .cop-knob svg { width: 30px; height: 30px; stroke-width: 2.2; }
+  .cop-track.is-free .cop-knob { transition: transform 380ms var(--ease-out); } .cop-track.is-free .cop-fill { transition: width 380ms var(--ease-out); }
+  .cop-track.is-nudge .cop-knob { animation: cop-nudge 700ms var(--ease-out); }
+  @keyframes cop-nudge { 35% { transform: translateX(46px); } 65% { transform: translateX(0); } 80% { transform: translateX(14px); } }
+  .cop-knob:focus-visible { outline: 3px solid var(--text); outline-offset: -5px; }
+  .cop-spin { animation: cop-spin 900ms linear infinite; } @keyframes cop-spin { to { rotate: 360deg; } }
+  .cop-alt { display: block; width: 100%; min-height: 48px; margin-top: 6px !important; color: var(--accent) !important; font-weight: 500; }
+  .cop-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cop-two button, .cop-wide { min-height: 56px; border-radius: 28px; font-weight: 600; font-size: 17px; background: var(--surface-2) !important; }
+  .cop .cop-two .is-go { background: var(--accent) !important; color: var(--on-accent); }
+  .cop-wide { width: 100%; }
+  .cop-ok { width: 72px; height: 72px; margin: 26px 0 18px; border-radius: 50%; display: grid; place-items: center; background: var(--good); color: var(--bg); }
+  .cop-ok svg { width: 40px; height: 40px; stroke-width: 2.2; }
+  @media (prefers-reduced-motion: reduce) { .cop * { transition: none !important; } .cop-track.is-nudge .cop-knob { animation: none; } .cop-spin { animation-duration: 3s; } }
+</style>
+
+<main class="cop" id="cop"></main>
+
+<script>
+(() => {
+  const root = document.getElementById('cop');
+  const S = (d, c = '') => `<svg viewBox="0 0 20 20" aria-hidden="true" class="${c}">${d}</svg>`;
+  const RIGHT = '<path d="M8 4.5 13.5 10 8 15.5"/>', LEFT = '<path d="M12.5 4.5 7 10l5.5 5.5"/>', TICK = '<path d="m4.5 10.5 3.75 3.75 7.25-8.5"/>',
+    WARN = '<path d="M10 3.25 17.75 16.5H2.25z"/><path d="M10 8.25v3.75M10 14.2v.1"/>', WORK = '<path d="M10 3.5a6.5 6.5 0 1 0 6.5 6.5"/>';
+  const orders = [
+    { no: 1042, name: 'Priya Shah', amount: '$84.00', card: 'Visa ending 4242', what: 'Desk lamp, 2 items' },
+    { no: 1038, name: 'Marcus Lindqvist', amount: '$1,250.00', card: 'Mastercard ending 0077', what: 'Standing desk, 1 item', failsOnce: true },
+    { no: 1031, name: 'The Harbour Street Community Kitchen and Bakery Cooperative', amount: '$19.50', card: 'Visa ending 9310', what: 'Tea towels, 3 items' },
+  ];
+  let now = null, plain = false;
+  const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: false }); };
+
+  function home() {
+    now = null;
+    const left = orders.filter((o) => !o.done).length;
+    root.innerHTML = `<div class="cop-page"><h1>Refunds</h1><ul class="cop-orders"></ul></div>`;
+    root.querySelector('h1').insertAdjacentHTML('afterend', `<p class="cop-label" style="margin:-8px 0 14px">${left ? left + ' to send' : 'All refunds are sent'}</p>`);
+    orders.forEach((o) => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.innerHTML = '<b></b><span></span><small></small>';
+      b.children[0].textContent = o.name; b.children[1].textContent = o.amount;
+      b.children[2].textContent = o.done ? 'Refunded today' : `Order ${o.no}`;
+      if (o.done) b.className = 'is-done';
+      b.onclick = () => (o.done ? done(o) : page(o));
+      li.append(b); root.querySelector('ul').append(li);
+    });
+  }
+
+  function shell(o, head) {
+    root.innerHTML = `<div class="cop-page"><button type="button" class="cop-back">${S(LEFT)}Refunds</button><div class="cop-sum">${head}<dl>
+      <div><dt>To</dt><dd></dd></div><div><dt>Card</dt><dd>${o.card}</dd></div><div><dt>Order</dt><dd>${o.no}, ${o.what}</dd></div></dl></div><div class="cop-foot"></div></div>`;
+    root.querySelector('dd').textContent = o.name;
+    root.querySelector('.cop-back').onclick = home;
+    return root.querySelector('.cop-foot');
+  }
+
+  function page(o, failed) {
+    now = o;
+    const foot = shell(o, `<p class="cop-label">Refund</p><p class="cop-amount">${o.amount}</p>`);
+    foot.innerHTML = `<p class="cop-note ${failed ? 'is-bad' : ''}" ${failed ? 'role="alert"' : ''}>${S(WARN)}<span>${failed ? '<b>Not refunded.</b> The connection dropped before it reached the bank. Try again.' : 'Money you refund cannot be taken back.'}</span></p>`;
+    if (plain) {
+      foot.insertAdjacentHTML('beforeend', `<div class="cop-two"><button type="button">Not now</button><button type="button" class="is-go">Refund ${o.amount}</button></div><button type="button" class="cop-alt">Slide instead</button>`);
+      const [no, go] = foot.querySelectorAll('.cop-two button');
+      no.onclick = home; go.onclick = () => { slider(foot, o); send(foot, o); };
+      foot.querySelector('.cop-alt').onclick = () => { plain = false; page(o); focus(root.querySelector('.cop-knob')); };
+      focus(no);
+    } else {
+      slider(foot, o);
+      foot.insertAdjacentHTML('beforeend', '<button type="button" class="cop-alt">Use buttons instead</button>');
+      foot.querySelector('.cop-alt').onclick = () => { plain = true; page(o); };
+    }
+  }
+
+  function slider(foot, o) {
+    foot.querySelector('.cop-two')?.remove(); foot.querySelector('.cop-alt')?.remove();
+    foot.insertAdjacentHTML('beforeend', `<div class="cop-track"><div class="cop-fill"></div><div class="cop-word" aria-hidden="true">Slide to refund ${o.amount}</div>
+      <button type="button" class="cop-knob" role="slider" aria-label="Slide to refund ${o.amount}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Not started">${S(RIGHT)}</button></div>`);
+    const track = foot.querySelector('.cop-track'), knob = foot.querySelector('.cop-knob'), word = foot.querySelector('.cop-word');
+    const far = () => track.clientWidth - 72;
+    let x = 0, from = null, id = null;
+    const put = (v) => {
+      x = Math.max(0, Math.min(far(), v));
+      const p = Math.round(x / far() * 100);
+      track.style.setProperty('--x', x + 'px');
+      knob.setAttribute('aria-valuenow', p); knob.setAttribute('aria-valuetext', p ? `${p} percent. 100 refunds ${o.amount}` : 'Not started');
+      const late = p > 45, text = p >= 98 ? 'Let go to refund' : late ? 'Keep sliding' : `Slide to refund ${o.amount}`;
+      if (word.textContent !== text) word.textContent = text;
+      word.classList.toggle('is-late', late);
+    };
+    const reset = () => { track.classList.add('is-free'); put(0); };
+    knob.addEventListener('pointerdown', (e) => {
+      if (track.dataset.busy) return;
+      from = e.clientX - x; id = e.pointerId; knob.setPointerCapture(id); track.classList.remove('is-free', 'is-nudge');
+    });
+    knob.addEventListener('pointermove', (e) => { if (from !== null && e.pointerId === id) put(e.clientX - from); });
+    const up = (e) => {
+      if (from === null) return;
+      from = null;
+      if (e.type === 'pointerup' && x >= far() * .98) send(foot, o);
+      else if (x < 8) hint(); else { reset(); hf.announce('Nothing was refunded.'); }
+    };
+    knob.addEventListener('pointerup', up); knob.addEventListener('pointercancel', up);
+    function hint() { reset(); track.classList.remove('is-nudge'); void track.offsetWidth; track.classList.add('is-nudge'); hf.announce('Slide all the way to the right to refund.'); }
+    track.addEventListener('click', (e) => { if (!track.dataset.busy && e.target !== knob && !knob.contains(e.target)) hint(); });
+    knob.addEventListener('keydown', (e) => {
+      if (track.dataset.busy) return;
+      const s = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 }[e.key];
+      if (s) { e.preventDefault(); track.classList.add('is-free'); put(x + far() * s / 100); }
+      else if (e.key === 'Home') reset();
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (e.repeat) return; if (x >= far() * .98) send(foot, o); else hint(); }
+    });
+    knob.addEventListener('blur', () => { if (!track.dataset.busy && from === null && x) reset(); });
+    slider.put = put; slider.far = far; slider.reset = reset;
+  }
+
+  function send(foot, o) {
+    const track = foot.querySelector('.cop-track'), knob = foot.querySelector('.cop-knob');
+    if (track.dataset.busy) return;
+    track.dataset.busy = 1; slider.put(slider.far());
+    knob.innerHTML = S(WORK, 'cop-spin'); foot.querySelector('.cop-word').textContent = 'Refunding…';
+    knob.setAttribute('aria-valuetext', 'Refunding'); knob.setAttribute('aria-disabled', 'true');
+    foot.querySelector('.cop-alt')?.style.setProperty('visibility', 'hidden');
+    root.querySelector('.cop-back').style.visibility = 'hidden'; // it cannot be stopped from here on, so nothing pretends to
+    setTimeout(() => {
+      if (now !== o) return;
+      if (o.failsOnce) { o.failsOnce = false; page(o, true); focus(root.querySelector('.cop-knob, .cop-two button')); return; }
+      o.done = true; done(o); hf.announce(`Refunded ${o.amount} to ${o.name}.`);
+    }, 1300);
+  }
+
+  function done(o) {
+    now = o;
+    const foot = shell(o, `<div class="cop-ok">${S(TICK)}</div><p class="cop-label">Refunded</p><p class="cop-amount">${o.amount}</p>`);
+    foot.innerHTML = '<p class="cop-note"><span>The bank has it. It shows on the card in 5 to 10 days.</span></p><button type="button" class="cop-wide">Done</button>';
+    foot.querySelector('.cop-wide').onclick = home;
+    focus(foot.querySelector('.cop-wide'));
+  }
+
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && now && !root.querySelector('[data-busy]')) home(); });
+  page(orders[0]);
+
+  if (hf.preview) {
+    let on = !hf.reducedMotion, t = 0, last = 0;
+    slider.put(slider.far() * .36);
+    requestAnimationFrame(function run(at) {
+      requestAnimationFrame(run);
+      if (on) t += Math.min(50, at - last);
+      last = at;
+      if (!on) return;
+      const p = (t / 5200) % 1, v = p < .25 ? .36 + p * 1.6 : p < .5 ? .76 - (p - .25) * 1.6 : .36; // to and fro, never all the way
+      slider.put(slider.far() * v);
+    });
+    hf.on('pause', () => { on = false; }); hf.on('resume', () => { on = !hf.reducedMotion; });
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+
+</body>
+</html>

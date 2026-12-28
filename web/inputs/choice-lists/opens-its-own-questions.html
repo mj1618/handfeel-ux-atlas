@@ -21,7 +21,8 @@
   .opt:first-child { border-radius: calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0; } .opt:last-child { border-radius: 0 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px); }
   .opt:has(> .ui-choice :checked) { background: var(--wash-accent); }
   .opt > .ui-choice { padding: 12px 14px; border-radius: inherit; }
-  .opt > .ui-choice:hover { background: var(--wash-1); }
+  @media (hover: hover) { .opt > .ui-choice:not(:has(:checked)):hover { background: var(--wash-1); } }
+  .is-bad .ui-radio { border-color: var(--bad); }
   .opt > .ui-choice:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .opt > .ui-choice > .ui-radio:focus-visible { outline: 0; }
   .opt .ui-choice__text { flex: 1; } .opt .ui-choice__text > :first-child { font-weight: var(--fw-medium); }
   .kept { color: var(--text); overflow-wrap: anywhere; }
@@ -55,7 +56,7 @@
             <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="express"><span class="ui-choice__text"><span>Express delivery</span><span class="ui-small ui-muted">Arrives tomorrow, 29 December</span><span class="ui-small kept" data-kept="express" hidden></span></span><span class="ui-num">$12.00</span></label>
             <div class="own" role="group" aria-label="Express delivery details"><div><div class="ui-stack">
               <div class="ui-field half"><label class="ui-label" for="slot"><span>Delivery time</span></label><span class="ui-select"><select id="slot" aria-describedby="slot-error"><option value="">Select a time</option><option>8 am to 12 pm</option><option>12 pm to 5 pm</option><option>5 pm to 8 pm</option></select></span><p class="ui-error" id="slot-error" hidden><i data-ui-icon="alert sm"></i><span>Select a delivery time</span></p></div>
-              <div class="ui-field half"><label class="ui-label" for="phone"><span>Mobile for the driver</span><span class="ui-label__hint">Optional</span></label><input class="ui-input" id="phone" type="tel" autocomplete="tel"></div>
+              <div class="ui-field half"><label class="ui-label" for="phone"><span>Mobile for the driver</span><span class="ui-label__hint">Optional</span></label><input class="ui-input" id="phone" type="tel" maxlength="20" autocomplete="tel" aria-describedby="phone-error"><p class="ui-error" id="phone-error" hidden><i data-ui-icon="alert sm"></i><span>Enter a full mobile number</span></p></div>
             </div></div></div>
           </div>
           <div class="opt">
@@ -78,6 +79,7 @@
   const NEEDED = { express: 'slot', pickup: 'store' };
   const HAS = { standard: [], express: ['slot', 'phone'], pickup: ['store', 'who'] };
   const details = (id) => HAS[id].map(val).filter(Boolean).join(', ');
+  const phoneOk = () => !val('phone') || (/^[+\d\s()-]+$/.test(val('phone')) && val('phone').replace(/\D/g, '').length >= 8);
   const chosen = () => $('[name="how"]:checked')?.value;
 
   /* An option you left says what it still holds, so changing your mind never looks like losing work */
@@ -86,14 +88,16 @@
 
   $('.list').addEventListener('input', () => { $('#saved').textContent = ''; });
   $('.list').addEventListener('change', (e) => {
-    if (e.target.name === 'how') { $('#error').style.visibility = 'hidden'; /* it keeps its room, so nothing jumps under a second press */ Object.values(NEEDED).forEach((id) => fieldError(id, false)); sync(); }
+    if (e.target.name === 'how') { $('#error').style.visibility = 'hidden'; /* it keeps its room, so nothing jumps under a second press */ $('.how').classList.remove('is-bad'); [...Object.values(NEEDED), 'phone'].forEach((id) => fieldError(id, false)); sync(); }
     else if (e.target.matches('select') && e.target.value) fieldError(e.target.id, false);
   });
+  $('#phone').addEventListener('input', () => { if (phoneOk()) fieldError('phone', false); });
   $('#form').addEventListener('submit', (e) => {
     e.preventDefault();
     const c = chosen(), need = NEEDED[c];
-    if (!c) { $('#error').hidden = false; hf.announce('Select a delivery method'); $('[name="how"]').focus(); return; }
+    if (!c) { $('#error').hidden = false; $('.how').classList.add('is-bad'); hf.announce('Select a delivery method'); $('[name="how"]').focus(); return; }
     if (need && !val(need)) { fieldError(need, true); $(`#${need}`).focus(); return; }
+    if (c === 'express' && !phoneOk()) { fieldError('phone', true); $('#phone').focus(); return; }
     $('#saved').textContent = `Saved: ${[NAMES[c], details(c)].filter(Boolean).join(', ')}`;
   });
 

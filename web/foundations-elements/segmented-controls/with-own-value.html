@@ -48,19 +48,21 @@ const wrong = (n) => Number.isNaN(n) ? 'Type a number of days, such as 45' : n <
 let count = 0;
 function terms(root, start) {
   const id = ++count; root.innerHTML = `<figcaption>${start.cap}</figcaption><p class="q" id="q${id}">Payment due in</p><div class="ui-segment" role="radiogroup" aria-labelledby="q${id}">${PRESETS.map((n) => `<button type="button" role="radio" data-value="${n}">${days(n)}</button>`).join('')}<span class="own" role="presentation"><button type="button" role="radio" data-own></button><span class="type" hidden><input id="f${id}" aria-labelledby="q${id} u${id}" aria-describedby="d${id}" inputmode="numeric" autocomplete="off" maxlength="9"><span id="u${id}">days</span></span></span></div><div class="under" id="d${id}"></div>`;
-  const q = (s) => root.querySelector(s), group = q('.ui-segment'), ownPart = q('[data-own]'), type = q('.type'), field = q('input'), under = q('.under'), radios = () => [...group.querySelectorAll('[role="radio"]')];
+  const q = (s) => root.querySelector(s), group = q('.ui-segment'), ownPart = q('[data-own]'), type = q('.type'), field = q('input'), under = q('.under'), unit = q(`#u${id}`), radios = () => [...group.querySelectorAll('[role="radio"]')];
   let value = start.value ?? 14, own = start.own ?? null, editing = false, bad = false;
+  /* While typing, the line answers for what is in the field, so the two never disagree */
+  const line = () => { const n = editing ? read(field.value) : value; return wrong(n) ? `Still set to ${days(value)}` : `Due ${day(ui.date.addDays(today, n), true)}`; };
   function paint(error = '') {
     bad = !!error; ownPart.innerHTML = own === null ? 'Custom' : `${days(own)}${ui.icon('edit', 'sm')}`; ownPart.setAttribute('aria-label', own === null ? 'Custom, type your own' : `${days(own)}, your own`);
     radios().forEach((p) => { const is = p === ownPart ? !PRESETS.includes(value) : +p.dataset.value === value; p.setAttribute('aria-checked', is && !editing); p.tabIndex = is ? 0 : -1; });
-    ownPart.style.visibility = editing ? 'hidden' : ''; type.hidden = !editing; type.classList.toggle('is-bad', bad); field.setAttribute('aria-invalid', bad);
-    under.innerHTML = error ? `<p class="ui-error"><i data-ui-icon="alert sm"></i><span>${error}</span></p><p class="ui-small ui-muted">Still set to ${days(value)}.</p>` : `<p class="ui-muted">Due ${day(ui.date.addDays(today, value), true)}</p>`;
+    ownPart.style.visibility = editing ? 'hidden' : ''; type.hidden = !editing; unit.hidden = /[a-z]/i.test(field.value); type.classList.toggle('is-bad', bad); field.setAttribute('aria-invalid', bad);
+    under.innerHTML = error ? `<p class="ui-error"><i data-ui-icon="alert sm"></i><span>${error}</span></p><p class="ui-small ui-muted">Still set to ${days(value)}.</p>` : `<p class="ui-muted">${line()}</p>`;
   }
   const told = () => ui.say([...under.children].map((p) => p.textContent).join('. '));
   const open = (focus = true) => { editing = true; field.value = own ?? ''; paint(); if (focus) { field.focus(); field.select(); } };
   const cancel = (stay) => { editing = false; paint(); if (stay) ownPart.focus(); };
   function apply(text, stay) {
-    if (!text.trim()) return cancel(stay); const n = read(text), e = wrong(n); if (e) { paint(e); told(); return; }
+    if (!text.trim()) return cancel(stay); const n = read(text), e = wrong(n); if (e) { paint(e); told(); if (stay) field.select(); return; }
     editing = false; if (!PRESETS.includes(n)) own = n; value = n; paint(); told(); if (stay) group.querySelector('[aria-checked="true"]').focus();
   }
   const set = (n) => { editing = false; value = n; paint(); told(); };
@@ -71,8 +73,8 @@ function terms(root, start) {
     const l = radios(), i = l.indexOf(e.target), to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: l.length - 1 }[e.key]; if (i < 0 || to === undefined) return;
     e.preventDefault(); const p = l[(to + l.length) % l.length]; if (p !== ownPart) set(+p.dataset.value); else if (own !== null) set(own); p.focus();
   });
-  field.addEventListener('input', () => bad && paint()); field.addEventListener('blur', () => { type.classList.remove('is-shown'); if (editing && !leaving && document.hasFocus()) apply(field.value); });
-  paint(); if (start.typing !== undefined) { open(false); field.value = start.typing; if (start.typing && wrong(read(start.typing))) paint(wrong(read(start.typing))); else type.classList.add('is-shown'); }
+  field.addEventListener('input', () => paint()); field.addEventListener('blur', () => { type.classList.remove('is-shown'); if (editing && !leaving && document.hasFocus()) apply(field.value); });
+  paint(); if (start.typing !== undefined) { open(false); field.value = start.typing; if (start.typing && wrong(read(start.typing))) paint(wrong(read(start.typing))); else { paint(); type.classList.add('is-shown'); } }
   return { open };
 }
 const FORMS = [{ cap: 'A preset is chosen' }, { cap: 'Custom turns into a field', typing: '45' }, { cap: 'Your own value is chosen', value: 45, own: 45 }, { cap: 'Not allowed', typing: '365' }], box = document.getElementById('forms');

@@ -89,12 +89,13 @@ The switch takes the full width under the search box. Table: cards of three line
 
 ## The same job elsewhere
 
-- phone: One column at a time with the states as tabs; the calendar as small month plus the list of a day.
+- phone: One column at a time with the states as tabs; the calendar as small month plus the list of a day. See [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
 - tablet: All three shapes. Two or three columns fit, the rest scrolls sideways. A long press lifts a card.
 - watch: Only the calendar, as today's list.
 - tv: The board on the warehouse wall, without controls, refreshed by itself. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 
 ## Also consider
 
+- [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - [Grid and list toggle](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/grid-or-list.md) in Card grids: One button switches the same items between picture cards and rows.
 - [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md): Rows grouped under their status, each with a button for the next step.

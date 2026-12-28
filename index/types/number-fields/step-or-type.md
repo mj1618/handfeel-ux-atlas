@@ -4,7 +4,7 @@
 Minus and plus buttons around a number you can also type.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Quantities, guests and copies: small whole numbers with a sensible start.
 - Avoid when: Numbers differ by hundreds, or there is no usual number to start from.
@@ -30,6 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
+- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press
 - The step is one, or one pack. From an odd number, the buttons go to the next whole pack in that direction
 - A number that breaks a rule stays exactly as typed. The line below says the rule and offers the nearest allowed number as a button. Nothing is rounded, capped or cleared silently
 - Holding stops at the limits. A press that became a hold does not count once more on release
@@ -37,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The button at its limit looks inactive but can still be reached by keyboard
 - The scroll wheel never changes the number
 - Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field
+- Blank is not allowed: "Enter a number." with the last good number as a button
 
 ## States
 
@@ -51,8 +53,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: minus, number, plus
 - Up and Down in the number: one step
 - Page Up and Page Down: five steps
-- Enter: checks and tidies the number, and sends the form where there is one
-- Escape: puts back what was there when the field was entered
+- Enter: checks and tidies the number, selects it, and sends the form where there is one
+- Escape: puts back the last number that was allowed
 
 ## On a phone
 
@@ -63,6 +65,7 @@ The same control with larger buttons. The number keypad opens only when the numb
 - The number is a spinbutton with its lowest, highest and current value
 - Buttons are named "One more" and "One fewer", or "6 more" for packs
 - The new number is announced once, half a second after the last step
+- A number that is not allowed is read out as typed, not as the last good one
 
 ## Wording
 
@@ -81,3 +84,11 @@ The same control with larger buttons. The number keypad opens only when the numb
 - [Number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
 - [Preset amounts](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
 - [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
+
+## Tested by agents, not by people
+
+- Feel: The quickest for one more or one fewer, and typing works as in any box.
+- Reached 6 of 10 goals, 2.6 presses on average, ease 5 of 7
+- Easy: One press for one more; The limit gives its reason where the number is
+- Hard: It cannot be left empty; Holding a button is imprecise: 99 went to 83 in 1.8 seconds
+- Verdict: ship

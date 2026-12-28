@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm on a foldable</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cof { position: relative; width: 100%; height: 100%; min-height: 560px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 16px; line-height: 22px; --hinge: 28px; }
+  .cof [hidden] { display: none !important; }
+  .cof button { border: 0; margin: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .cof svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block; flex: none; }
+  /* The fold. Two halves with the crease kept free of anything to read or press. */
+  .cof-crease { position: absolute; z-index: 4; pointer-events: none; }
+  .cof[data-pose=book] .cof-crease { left: calc(50% - 14px); width: 28px; top: 0; bottom: 0; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 16%, transparent) 49%, color-mix(in srgb, var(--text) 26%, transparent) 50%, transparent); }
+  .cof[data-pose=table] .cof-crease { top: calc(50% - 14px); height: 28px; left: 0; right: 0; background: linear-gradient(transparent, color-mix(in srgb, var(--text) 16%, transparent) 49%, color-mix(in srgb, var(--text) 26%, transparent) 50%, transparent); }
+  .cof[data-pose=flat] .cof-crease { display: none; }
+
+  .cof-files, .cof-side { position: absolute; padding: 26px 22px 20px; overflow: auto; }
+  .cof-files { left: 0; top: 0; bottom: 0; width: calc(50% - 14px); }
+  .cof-side { right: 0; top: 0; bottom: 0; width: calc(50% - 14px); display: flex; flex-direction: column; }
+  .cof[data-pose=table] .cof-files { right: 0; width: auto; bottom: calc(50% + 14px); }
+  .cof[data-pose=table] .cof-side { left: 0; width: auto; top: calc(50% + 14px); }
+  .cof-files h1 { margin: 0 0 2px; font-size: 24px; line-height: 30px; }
+  .cof-sub { margin: 0 0 14px; color: var(--text-muted); font-size: 15px; }
+  .cof-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .cof[data-pose=table] .cof-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cof-file { width: 100%; min-height: 58px; display: flex; align-items: center; gap: 12px; padding: 8px 12px; text-align: left; border-radius: var(--radius); background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--border); }
+  .cof-file span { min-width: 0; flex: 1; } .cof-file b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cof-file small { display: block; font-size: 14px; line-height: 18px; color: var(--text-muted); }
+  .cof-file i { width: 24px; height: 24px; flex: none; border-radius: 50%; border: 2px solid var(--text-muted); display: grid; place-items: center; }
+  .cof-file i svg { width: 16px; height: 16px; stroke-width: 2.6; visibility: hidden; }
+  .cof-file[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)) !important; }
+  .cof-file[aria-pressed=true] i { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } .cof-file[aria-pressed=true] i svg { visibility: visible; }
+  .cof.is-asking .cof-file[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--surface)) !important; }
+  .cof.is-asking .cof-file[aria-pressed=true] i { background: var(--bad); border-color: var(--bad); color: var(--bg); }
+  .cof.is-asking .cof-file[aria-pressed=false] { background: none !important; }
+
+  .cof-idle { margin: auto 0; text-align: center; color: var(--text-muted); }
+  .cof-idle p { margin: 0 0 14px; font-size: 18px; color: var(--text); font-weight: 600; }
+  .cof-btn { min-height: 52px; padding: 0 22px !important; border-radius: 26px; font-size: 17px; font-weight: 600; background: var(--surface-2) !important; color: var(--text) !important; }
+  .cof-btn.is-bad { background: var(--bad) !important; color: var(--bg) !important; }
+  .cof-btn[aria-disabled=true] { cursor: default; }
+  .cof-ask { position: relative; z-index: 6; flex: 1; display: flex; flex-direction: column; }
+  .cof-ask h2 { margin: 0 0 8px; font-size: 26px; line-height: 32px; text-wrap: balance; }
+  .cof-ask p { margin: 0 0 14px; font-size: 17px; line-height: 24px; }
+  .cof-ask ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; } .cof-ask li { display: flex; gap: 12px; } .cof-ask li svg { color: var(--text-muted); }
+  .cof-act { margin-top: auto; padding-top: 16px; display: grid; gap: 10px; }
+  .cof[data-pose=table] .cof-act { grid-template-columns: 1fr 1fr; } .cof[data-pose=table] .cof-act :first-child { order: 2; }
+  .cof[data-pose=table] .cof-ask ul { grid-template-columns: 1fr 1fr; }
+  .cof-err { color: var(--bad); font-weight: 600; }
+  /* Flat: no separate halves, so the question is an ordinary window in the middle. */
+  .cof[data-pose=flat] .cof-files { width: auto; right: 0; } .cof[data-pose=flat] .cof-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cof[data-pose=flat] .cof-side { inset: auto 0 0; width: auto; top: auto; }
+  .cof[data-pose=flat] .cof-side.is-ask { inset: 0; padding: 0; background: color-mix(in srgb, var(--text) 45%, transparent); }
+  .cof[data-pose=flat] .cof-ask { flex: none; width: 440px; max-width: 90%; margin: auto; padding: 26px; background: var(--surface); border-radius: calc(var(--radius) * 1.6); box-shadow: var(--shadow); }
+  .cof[data-pose=flat] .cof-idle { margin: 0 0 30px; }
+  .cof-ask { animation: cof-in var(--dur-2) var(--ease-out); } @keyframes cof-in { from { transform: translateY(16px); } }
+  @media (prefers-reduced-motion: reduce) { .cof * { animation: none !important; } }
+</style>
+<main class="cof" id="cof" data-pose="book">
+  <section class="cof-files" id="cof-files" aria-label="Files"><h1>Shared files</h1><p class="cof-sub" id="cof-sub"></p><ul class="cof-list" id="cof-list"></ul></section>
+  <div class="cof-crease" aria-hidden="true"></div>
+  <section class="cof-side" id="cof-side"></section>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById(i), root = $('cof'), list = $('cof-list'), side = $('cof-side');
+  const S = (d) => `<svg viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`;
+  const I = { file: '<path d="M5 2.75h6.5L15.5 6.75v10.5H5z"/><path d="M11.25 3v4h4"/>', tick: '<path d="m4.5 10.5 3.75 3.75 7.25-8.5"/>', users: '<circle cx="7.5" cy="7" r="2.75"/><path d="M2.5 16c.3-3 2.3-4.6 5-4.6s4.700 1.600 5 4.600M13 4.500a2.600 2.600 0 0 1 0 5M14.500 11.800c1.800.6 2.800 2.100 3 4.200"/>', link: '<path d="M8.500 11.500 11.500 8.500M9 6.500l1.700-1.700a3.200 3.200 0 0 1 4.500 4.500L13.500 11M11 13.500l-1.700 1.700a3.200 3.200 0 0 1-4.500-4.500L6.500 9"/>' };
+  let files = [['Budget 2027.xlsx', 'Edited today', 5], ['Office lease.pdf', 'Edited 12 Dec', 3], ['Supplier contract, Harbour Bakery, signed copy.pdf', 'Edited 4 Dec', 5], ['Team photo.jpg', 'Edited 28 Nov', 8], ['Price list.docx', 'Edited 21 Nov', 8], ['Floor plan.png', 'Edited 2 Nov', 3]]
+    .map(([name, when, people], id) => ({ id, name, when, people, on: id === 1 || id === 2 }));
+  let asking = false, busy = false, fails = true, last = '';
+  const picked = () => files.filter((f) => f.on), word = (n) => n === 1 ? '1 file' : `${n} files`;
+  const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: false }); };
+
+  function drawList() {
+    $('cof-sub').textContent = files.length ? word(files.length) : '';
+    list.innerHTML = files.length ? '' : '<li style="color:var(--text-muted)">No shared files.</li>';
+    files.forEach((f) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<button type="button" class="cof-file" aria-pressed="${f.on}">${S(I.file)}<span><b></b><small></small></span><i>${S(I.tick)}</i></button>`;
+      const b = li.firstChild; b.title = f.name; b.querySelector('b').textContent = f.name; b.querySelector('small').textContent = f.when;
+      b.onclick = () => { if (asking) return; f.on = !f.on; last = ''; b.setAttribute('aria-pressed', f.on); drawSide(); };
+      list.append(li);
+    });
+  }
+  function drawSide(error) {
+    const p = picked();
+    root.classList.toggle('is-asking', asking); side.classList.toggle('is-ask', asking); $('cof-files').inert = asking;
+    if (!asking) {
+      side.innerHTML = `<div class="cof-idle"><p>${last || (p.length ? word(p.length) + ' selected' : 'Select files')}</p>${p.length ? '<button type="button" class="cof-btn">Delete…</button>' : ''}</div>`;
+      side.querySelector('button')?.addEventListener('click', () => { asking = true; drawSide(); focus(side.querySelector('.is-keep')); });
+      return;
+    }
+    const people = Math.max(...p.map((f) => f.people));
+    side.innerHTML = `<div class="cof-ask" role="alertdialog" aria-modal="true" aria-labelledby="cof-h" aria-describedby="cof-d"><h2 id="cof-h">Delete ${word(p.length)} for everyone?</h2>
+      <p id="cof-d"${error ? ' class="cof-err"' : ''}>${error ? 'Nothing was deleted. The connection dropped.' : 'Shared files have no bin. They cannot be brought back.'}</p>
+      <ul><li>${S(I.users)}<span>${people} people lose access</span></li><li>${S(I.link)}<span>Links to ${p.length === 1 ? 'it' : 'them'} stop working</span></li></ul>
+      <div class="cof-act"><button type="button" class="cof-btn is-bad">${error ? 'Try again' : 'Delete ' + word(p.length)}</button><button type="button" class="cof-btn is-keep">Keep ${p.length === 1 ? 'it' : 'them'}</button></div></div>`;
+    const [go, keep] = side.querySelectorAll('.cof-act button');
+    keep.onclick = close;
+    go.onclick = () => {
+      if (busy) return;
+      busy = true; go.textContent = 'Deleting…'; go.setAttribute('aria-disabled', 'true'); keep.style.visibility = 'hidden';
+      setTimeout(() => {
+        busy = false;
+        if (fails && p.length > 2) { fails = false; drawSide(true); hf.announce('Nothing was deleted. The connection dropped.'); focus(side.querySelector('.is-keep')); return; }
+        files = files.filter((f) => !f.on); asking = false; last = word(p.length) + ' deleted';
+        drawList(); drawSide(); hf.announce(last); focus(list.querySelector('button'));
+      }, 1000);
+    };
+  }
+  function close() { if (busy || !asking) return; asking = false; drawSide(); focus(side.querySelector('button')); }
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab' && asking) { const b = [...side.querySelectorAll('.cof-act button')]; const i = b.indexOf(document.activeElement); e.preventDefault(); b[(i + 1) % b.length].focus({ focusVisible: true }); }
+  });
+  /* The posture comes from the hardware. Whatever is open stays open and moves. */
+  addEventListener('cof:pose', (e) => { root.dataset.pose = e.detail; });
+  drawList(); if (hf.preview) asking = true; drawSide();
+})();
+</script>
+<!-- handfeel:component:end -->
+<style>
+  .pose { position: fixed; z-index: 20; right: 14px; top: 14px; display: flex; gap: 2px; margin: 0; padding: 3px; border: 0; border-radius: 25px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--border); }
+  .pose legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pose button { min-width: 62px; height: 44px; border: 0; border-radius: 22px; background: none; font-size: 14px; cursor: pointer; }
+  .pose button[aria-pressed=true] { background: var(--text); color: var(--bg); font-weight: 600; }
+  [data-preview] .pose { display: none; }
+  .cof[data-pose=book] .cof-side { padding-top: 84px; } [data-preview] .cof[data-pose=book] .cof-side { padding-top: 26px; }
+</style>
+<fieldset class="pose"><legend>How the phone is folded</legend><button type="button" data-p="flat">Flat</button><button type="button" data-p="book" aria-pressed="true">Book</button><button type="button" data-p="table">Table</button></fieldset>
+<script>
+  document.querySelectorAll('.pose button').forEach((b, _, all) => b.addEventListener('click', () => {
+    all.forEach((o) => o.setAttribute('aria-pressed', o === b));
+    dispatchEvent(new CustomEvent('cof:pose', { detail: b.dataset.p }));
+  }));
+  if (hf.preview && !hf.reducedMotion) { let n = 0, on = true; hf.on('pause', () => { on = false; }); hf.on('resume', () => { on = true; });
+    setInterval(() => { if (on) dispatchEvent(new CustomEvent('cof:pose', { detail: ['table', 'book'][n++ % 2] })); }, 4500); }
+</script>
+</body>
+</html>

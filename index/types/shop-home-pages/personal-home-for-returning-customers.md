@@ -92,4 +92,5 @@ The running-low box with its full-width button fills the first screen. The parce
 
 ## Also consider
 
+- [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 - [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md): One big offer on top, then rows of products you can add straight away.

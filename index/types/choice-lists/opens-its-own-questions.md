@@ -33,12 +33,12 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Exactly one option is open. Clicking the open one again does not close it
+- Exactly one option is open. Clicking the open one again does not close it. Only rows that are not selected react to the pointer, so the open part stays one surface
 - The fields open in 180 ms, at once with reduced motion
 - Focus stays on the radio. Moving it into the first field would trap people who use the arrow keys, and open the keyboard on a phone
 - Only the fields of the selected option are checked and sent
 - Changing the option clears errors, not text
-- Continue with a required detail missing: error under that field, focus on it
+- Continue with a required detail missing: error under that field, focus on it. An optional field is checked only when something is typed in it: a mobile needs at least 8 digits
 - An option without extra fields opens nothing: Standard delivery
 - At most three fields. More means a step of its own
 
@@ -47,7 +47,7 @@ Rebuild it with the product's own components.
 - Nothing selected: no fields visible
 - Open: tint on the option and its fields together
 - Switched: the option you left shows what it kept
-- Error: nothing selected, a line under the legend. Detail missing, a line under the field
+- Error: nothing selected, a line under the legend and red marks. Detail missing or wrong, a line under the field
 
 ## Keyboard
 
@@ -70,7 +70,7 @@ The same list. Fields take the full width left after the indent, 44 px high, wit
 ## Wording
 
 - Say Optional beside the label. Leave required fields unmarked
-- The error names the missing thing: Select a store
+- The error names the thing: Select a store. Enter a full mobile number
 - The muted line says what the option means for the customer: Ready today from 5 pm
 
 ## The same job elsewhere
@@ -88,8 +88,8 @@ The same list. Fields take the full width left after the indent, 44 px high, wit
 
 ## Tested by agents, not by people
 
-- Feel: Only the fields I needed appeared, exactly where I had pressed, and nothing I typed got lost.
-- Reached 9 of 9 goals, 3.2 presses on average, ease 6.3 of 7
-- Easy: Kept, with the old details, shows that changing your mind costs nothing; The error lands under the one field that is missing
-- Hard: The button moves down when fields open; You cannot see in advance which option asks for more
+- Feel: Only the fields I needed opened, right where I had pressed, and what I typed was still there when I came back.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 5.6 of 7
+- Easy: Kept, with the old details, shows that looking at another option costs nothing; The error sits under the one field that is missing, and focus goes there
+- Hard: The button and the options below move when fields open; You cannot see in advance which option asks for more
 - Verdict: ship

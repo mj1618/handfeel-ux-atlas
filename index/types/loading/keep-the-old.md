@@ -4,7 +4,7 @@
 The old rows stay on screen, greyed out, until the new rows replace them.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Filters, sorting, search, paging and Refresh
 - Avoid when: A first opening, or when old content could be mistaken for the new, such as another patient
@@ -46,7 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 - filtering: old rows in grey, with the text that says so
 - refreshing: rows unchanged, "Checking for new orders"
 - loaded: the new rows and the time
-- failed: "Unpaid orders did not load. Still showing all orders from 9:10 am." with Try again, and the old rows in full colour
+- failed: "Unpaid orders did not load. Still showing all orders from 9:10 am." with Try again, and the old rows in full colour. After a refresh: "Refresh did not work."
 - quick answer: the rows just change
 
 ## Keyboard
@@ -81,3 +81,11 @@ The same. The filters take the full width and the line of text has room for two 
 
 - [Spinner](https://mj1618.github.io/handfeel-ui-library/index/types/loading/spinner.md): A small turning circle where the content or the result will appear.
 - [Skeleton screen](https://mj1618.github.io/handfeel-ui-library/index/types/loading/shape-of-the-page.md): Grey bars in the shape of the content, until the content takes their place.
+
+## Tested by agents, not by people
+
+- Feel: The easiest one to work with: there is always something to read.
+- Reached 10 of 10 goals, 1 presses on average, ease 6.6 of 7
+- Easy: Changing your mind is instant; A failure takes nothing away; A refresh says what is new
+- Hard: For a moment the filter and the rows do not match, so the line above has to be read; It does not say that pressing the old filter stops the wait
+- Verdict: ship

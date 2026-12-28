@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The last choice is kept per person, not per team. Always say so and offer the way back
 - Do not keep a last choice for actions that cost money: there the usual version always returns
 - The menu opens upwards when there is no room below
-- No Undo for something already sent
+- No Undo for something already sent. Undo also puts the version from before back on the button
 - A second press within half a second does nothing. A held key counts once
 
 ## States
@@ -45,7 +45,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Open: list with a tick at the one on the button
 - Last choice kept: another version on the button, link to go back
 - After a press: the button is gone, result in words
-- Disabled: both parts together, with the reason
+- Disabled: both parts together, with the reason below: "No orders to export yet."
 
 ## Keyboard
 

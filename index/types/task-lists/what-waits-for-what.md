@@ -76,3 +76,4 @@ No map. Three groups instead: Can start now, Waiting (with what for), Done. A ta
 ## Also consider
 
 - [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md): One page for one task: description, subtasks, files, comments and history.
+- [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.

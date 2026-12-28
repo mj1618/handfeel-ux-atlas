@@ -84,6 +84,6 @@ Move tasks from the backlog into the next two weeks until the days are full. Bes
 
 ## Often used with it
 
-[Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
+[Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=task-lists. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.json

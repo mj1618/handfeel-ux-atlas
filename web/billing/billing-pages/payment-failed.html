@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment failed</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  h1 > .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 8px; }
+  .ui-crumbs { margin-bottom: 4px; } .ui-crumbs a { display: inline-block; padding: 2px 0; }
+  .lead { margin-top: var(--sp-1); color: var(--text-muted); max-width: 64ch; text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-strong); }
+  :is(h1, h2)[tabindex="-1"]:focus { outline: 0; }
+  @media (max-width: 640px) { .ui-alert:has(> .ui-btn) { flex-wrap: wrap; } .ui-alert:has(> .ui-btn) > .ui-alert__body { flex: 1 1 calc(100% - 40px); } .ui-alert > .ui-btn { margin-left: 32px; } }
+  @media (max-width: 860px) { .ui-crumbs { margin: -12px 0 0; } .ui-crumbs a { padding: 12px 0; } }
+  /* Number, date and code in one box */
+  .cc.cc { gap: 0; padding-right: 0; } .cc > .ui-icon { margin-right: 8px; }
+  .cc > .ui-input.ui-input.ui-input.cc-exp, .cc > .ui-input.ui-input.ui-input.cc-code { flex: 0 0 84px; width: 84px; padding: 0 12px; border-left: 1px solid var(--line-press); } .cc > .ui-input.ui-input.ui-input.cc-code { flex-basis: 76px; width: 76px; }
+  .cc > .ui-input { min-width: 0; font-variant-numeric: tabular-nums; }
+  .cc > .ui-input[aria-invalid="true"] { color: var(--bad); }
+  @media (max-width: 480px) {
+    .cc.cc { display: grid; grid-template-columns: 28px 1fr 1fr; height: auto; } .cc > .ui-icon { margin: 0; }
+    .cc > .ui-input.ui-input.ui-input { height: 46px; width: 100%; } .cc > .cc-num { grid-column: 2 / -1; }
+    .cc > .ui-input.ui-input.ui-input.cc-exp { grid-column: 1 / 3; width: auto; margin-left: -12px; border: 0; border-top: 1px solid var(--line-press); }
+    .cc > .ui-input.ui-input.ui-input.cc-code { width: auto; border-top: 1px solid var(--line-press); }
+  }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); } .try button { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .try button:hover { color: var(--text); }
+  @media (max-width: 640px) { .try > span { flex-basis: 100%; } .try button { min-height: 44px; } }
+  .ui-page { max-width: 1000px; margin-inline: auto; width: 100%; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 432px; gap: var(--sp-10); align-items: start; }
+.say { display: grid; gap: var(--sp-8); } .say h2 { margin-bottom: var(--sp-4); } .say h1 .ok { color: var(--good); }
+.ui-timeline b { font-weight: var(--fw-strong); } .ui-timeline p { color: var(--text-muted); } .ui-timeline li:last-child { padding-bottom: 0; }
+.pay { border: 1px solid var(--line-press); border-radius: var(--r-lg); } .pay > * { padding: var(--sp-5) var(--sp-6); } .pay > * + * { border-top: 1px solid var(--line); }
+.due { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-4); } .due strong { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; font-variant-numeric: tabular-nums; } .due p { color: var(--text-muted); }
+.ways { display: grid; gap: var(--sp-4); } .ways .ui-choices--list { width: 100%; } .ways .bad { color: var(--bad); } .ways .ui-choice__text { min-width: 0; }
+.fresh { padding: 4px 12px var(--sp-4); } .fresh:empty { display: none; }
+.act { display: grid; gap: var(--sp-3); } .act p { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-align: center; }
+.check { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-3); } .check p { color: var(--text-muted); }
+.apphead { display: flex; align-items: center; } .proj .ui-list__row { min-height: 52px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .say { display: contents; } .say > header { order: 0; } .pay { order: 1; } .say > section { order: 2; } .pay > * { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<div id="app" data-ui-when="banner" hidden>
+  <div class="ui-banner ui-banner--bad" role="status"><p>Your payment of $48.00 failed. Everything works until 8 January.</p><button class="ui-btn ui-btn--sm" data-act="open">Pay now</button></div>
+  <div class="ui-page"><div class="ui-pagehead"><div class="ui-pagehead__title"><h1>Projects</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" onclick="ui.toast('Projects still work as usual')">New project</button></div></div>
+  <div class="ui-card proj"><ul class="ui-list" id="proj"></ul></div></div>
+</div>
+<main class="ui-page" id="page">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li><a href="#billing" data-to="Billing">Billing</a></li><li aria-current="page">Payment failed</li></ol></nav>
+  <div class="cols"><div class="say"><header id="head"></header><section id="dates" aria-labelledby="dates-t"></section></div><section class="pay" id="pay" aria-label="Pay"></section></div>
+</main>
+<dialog class="ui-dialog" id="ask" data-ui-strict><form><div class="ui-dialog__head"><h2 class="ui-dialog__title">Ask somebody else to pay</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="a1">Their email</label><input class="ui-input" id="a1" type="email" value="accounts@harrowfinch.example" autofocus aria-describedby="a1-h a1-e"><p class="ui-help" id="a1-h">They get a page with this $48.00 invoice and a card field. They need no account and see nothing else.</p><p class="ui-error" id="a1-e" hidden><i data-ui-icon="alert sm"></i><span>This address is not complete. It needs an @ and an ending, such as .com</span></p></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary"><span>Send payment page</span></button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const today = ui.date.today(), { addDays, addMonths, fromIso } = ui.date, M = ui.date.MONTHS;
+// The year is said only when it could be mistaken: more than half a year away.
+const day = (d) => `${d.getDate()} ${M[d.getMonth()]}${Math.abs(d - today) > 180 * 864e5 ? ` ${d.getFullYear()}` : ''}`;
+const money = (n) => ui.money(n), count = (n, one, many) => `${n} ${n === 1 ? one : many || `${one}s`}`;
+const icon = (n, s = '') => ui.icon(n, s);
+// One job at a time: the button turns, then the answer comes.
+function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, 800); }
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); if (a.dataset.to) ui.toast(`This opens ${a.dataset.to}`); } });
+// Number, date and code in one box. Moves on by itself, and back with Backspace.
+const TRY = { works: '4242424242424242', refused: '4000000000000002', bank: '4000002760003184' };
+function cardField(host, { last4 = '', name = 'Card details' } = {}) {
+  const id = host.id;
+  host.innerHTML = `<div class="ui-field" role="group" aria-labelledby="${id}-l"><span class="ui-label" id="${id}-l">${name} <span class="ui-label__hint" data-brand></span></span>
+    <div class="ui-control cc">${icon('card')}<input class="ui-input cc-num" id="${id}-n" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" aria-label="Card number" aria-describedby="${id}-e"${last4 ? ` value="•••• •••• •••• ${last4}"` : ''}><input class="ui-input cc-exp" id="${id}-x" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" aria-label="Expiry date, month and year" aria-describedby="${id}-e"><input class="ui-input cc-code" id="${id}-c" inputmode="numeric" autocomplete="cc-csc" placeholder="Code" aria-label="Security code" aria-describedby="${id}-e"></div>
+    <p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span></span></p></div>
+    <p class="try"><span>Demo: fill in a card that</span><button type="button" data-try="works">works</button><button type="button" data-try="refused">is refused</button><button type="button" data-try="bank">the bank checks</button></p>`;
+  const num = $('.cc-num', host), exp = $('.cc-exp', host), code = $('.cc-code', host), err = $('.ui-error', host);
+  const digits = (el) => el.value.replace(/\D/g, ''), kept = () => last4 && num.value.startsWith('•');
+  const brand = () => { const d = digits(num); return /^3[47]/.test(d) ? 'Amex' : /^4/.test(d) ? 'Visa' : /^(5[1-5]|2[2-7])/.test(d) ? 'Mastercard' : ''; };
+  const long = () => (brand() === 'Amex' ? 15 : 16), codeLong = () => (brand() === 'Amex' ? 4 : 3);
+  const luhn = (d) => [...d].reverse().reduce((s, c, i) => { let n = +c; if (i % 2) { n *= 2; if (n > 9) n -= 9; } return s + n; }, 0) % 10 === 0;
+  const say = (el, text) => { [num, exp, code].forEach((x) => x.removeAttribute('aria-invalid')); err.hidden = !text; $('span', err).textContent = text || ''; if (text) { el.setAttribute('aria-invalid', 'true'); ui.say(text); } };
+  const wrong = {
+    num: () => { if (kept()) return ''; const d = digits(num); return !d ? 'Enter the card number' : d.length < long() ? `The card number is ${count(long() - d.length, 'digit')} short` : luhn(d) ? '' : 'Check the card number: one digit is wrong'; },
+    exp: () => { const d = digits(exp), m = +d.slice(0, 2), y = 2000 + +d.slice(2); if (d.length < 4) return 'Enter the expiry date as month and year, such as 08/29'; if (m < 1 || m > 12) return 'The month goes from 01 to 12'; return new Date(y, m, 1) <= today ? `This card expired in ${M[m - 1]} ${y}` : ''; },
+    code: () => (digits(code).length < codeLong() ? `Enter the ${codeLong()} digits ${codeLong() === 4 ? 'on the front' : 'on the back'} of the card` : ''),
+  };
+  const put = (el, text) => { const at = el.value.slice(0, el.selectionStart).replace(/\D/g, '').length, end = el.selectionStart === el.value.length; el.value = text; if (!end) { let i = 0, n = 0; while (n < at && i < text.length) if (/\d/.test(text[i++])) n++; el.setSelectionRange(i, i); } };
+  num.addEventListener('focus', () => { if (kept()) num.select(); });
+  num.addEventListener('beforeinput', () => { if (kept()) num.value = ''; });
+  num.addEventListener('input', (e) => {
+    const d = digits(num).slice(0, long()); put(num, brand() === 'Amex' ? d.replace(/^(\d{4})(\d{0,6})(\d*)$/, (_, a, b, c) => [a, b, c].filter(Boolean).join(' ')) : d.replace(/(\d{4})(?=\d)/g, '$1 '));
+    $('[data-brand]', host).textContent = brand(); say();
+    if (d.length === long() && !e.inputType?.startsWith('delete')) { const w = wrong.num(); if (w) say(num, w); else if (document.activeElement === num) exp.focus(); }
+  });
+  exp.addEventListener('input', (e) => {
+    const del = e.inputType?.startsWith('delete'); let d = digits(exp); if (d.length === 1 && +d > 1 && !del) d = `0${d}`; if (d.length === 6) d = d.slice(0, 2) + d.slice(4); d = d.slice(0, 4);
+    put(exp, d.length > 2 || (d.length === 2 && !del) ? `${d.slice(0, 2)}/${d.slice(2)}` : d); say();
+    if (d.length === 4 && !del) { const w = wrong.exp(); if (w) say(exp, w); else if (document.activeElement === exp) code.focus(); }
+  });
+  code.addEventListener('input', () => { code.value = digits(code).slice(0, codeLong()); say(); });
+  [[exp, num], [code, exp]].forEach(([el, before]) => el.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !el.value && !(before === num && kept())) { e.preventDefault(); before.focus(); before.setSelectionRange(before.value.length, before.value.length); } }));
+  host.addEventListener('focusout', (e) => { if (host.contains(e.relatedTarget) || !err.hidden) return; for (const [el, k] of [[num, 'num'], [exp, 'exp'], [code, 'code']]) if (el.value && !(k === 'num' && kept()) && wrong[k]()) return say(el, wrong[k]()); });
+  $('.try', host).addEventListener('click', (e) => { const k = e.target.dataset.try; if (!k) return; num.value = TRY[k].replace(/(\d{4})(?=\d)/g, '$1 '); exp.value = '08/29'; code.value = '318'; $('[data-brand]', host).textContent = brand(); say(); });
+  return { num, exp, code, focus: () => (last4 ? exp : num).focus(), refuse: (t) => { say(num, t); num.focus(); num.select(); },
+    read() { for (const [el, k] of [[num, 'num'], [exp, 'exp'], [code, 'code']]) { const w = wrong[k](); if (w) { say(el, w); el.focus(); return null; } }
+      const d = digits(num), x = digits(exp); return { brand: kept() ? '' : brand() || 'Card', last4: kept() ? last4 : d.slice(-4), m: +x.slice(0, 2), y: 2000 + +x.slice(2), answer: d === TRY.refused ? 'refused' : d === TRY.bank ? 'bank' : 'works' }; } };
+}
+const NEXT = fromIso('2027-01-09'), UNTIL = addDays(NEXT, -1), VISA = 'Visa ending 4471', MC = 'Mastercard ending 8820';
+let S, pick, refused, paid, bank, cf, keep;
+const step = (kind, when, what, more = '') => `<li class="${kind}"><b>${what}</b><time>${when}</time>${more ? `<p>${more}</p>` : ''}</li>`;
+// Why it failed decides what happens next: a card that is out of money is tried again, a card that has expired is not.
+const WHY = {
+  default: { why: `The bank said there was not enough money on ${VISA}.`, tag: 'Not enough money on 9 December' },
+  expired: { why: `${VISA} expired in November, so we cannot use it again.`, tag: 'Expired in November' },
+  limited: { why: `The payment of 9 November was refused four times.`, tag: 'Not enough money, 30 November' },
+};
+function head() {
+  const w = WHY[S] || WHY.default;
+  $('#head').innerHTML = paid ? `<h1 tabindex="-1">${icon('check-circle').replace('ui-icon', 'ui-icon ok')}Paid. ${S === 'limited' ? 'Everything works again.' : 'Nothing was interrupted.'}</h1><p class="lead">$48.00 with ${paid}. The receipt went to accounts@harrowfinch.example.</p>`
+    : S === 'limited' ? `<h1 tabindex="-1">Worklist is read only until $48.00 is paid</h1><p class="lead">${w.why} <b>Nothing was deleted</b>, and everything works again a few seconds after you pay.</p>`
+    : S === 'member' ? `<h1 tabindex="-1">Your team’s payment did not go through</h1><p class="lead"><b>Everything works until ${day(UNTIL)}.</b> Two people can fix it.</p>`
+    : `<h1 tabindex="-1">Your payment of $48.00 did not go through</h1><p class="lead">${w.why} <b>Everything works until ${day(UNTIL)}.</b></p>`;
+}
+function dates() {
+  const w = WHY[S] || WHY.default;
+  const rows = paid ? [step('is-done', 'Today', 'Paid $48.00', S === 'limited' ? 'For 9 November to 8 December.' : ''), step('is-next', day(NEXT), 'Next payment, $48.00', `With ${keep ? paid : VISA}.`)]
+    : S === 'limited' ? [step('is-bad', '9 November', 'Payment refused', 'Tried again on 12, 19 and 30 November.'), step('is-now', 'Since 9 December', 'Read only', '12 members can read and export, not change.'), step('is-next', '9 March', 'Projects are deleted', 'We write to you twice before that.')]
+    : [step('is-bad', '9 December', 'Payment refused', S === 'expired' ? '' : 'Tried again on 12 and 19 December.'), S === 'expired' ? '' : step('is-next', 'Wednesday 30 December', `We try ${VISA} once more`, 'If it works, you need to do nothing.'), step('is-next', `From ${day(NEXT)}`, 'Read only', '12 members can read and export, not change. Nothing is deleted before 9 April.')];
+  $('#dates').innerHTML = `<h2 id="dates-t">${paid ? 'What comes next' : S === 'limited' ? 'What happened' : 'If you do nothing'}</h2><ol class="ui-timeline">${rows.join('')}</ol>`;
+}
+function pay() {
+  const el = $('#pay'), w = WHY[S] || WHY.default; el.hidden = false;
+  if (paid) { el.innerHTML = `<div class="due"><div><h2>To pay</h2><p>Nothing is open</p></div><strong>$0.00</strong></div><div class="act"><button class="ui-btn ui-btn--block" data-act="receipt">${icon('download')}Download receipt</button><a class="ui-btn ui-btn--block" href="#projects" data-to="Projects">Back to projects</a></div>`; return; }
+  if (S === 'member') { el.innerHTML = `<div class="ways"><h2>Who can pay</h2>${[['Imogen Kaur', 'Owner', 'IK', 3], ['Malik Osei', 'Billing admin', 'MO', 2]].map(([n, r, i, c]) => `<div class="ui-spread"><span class="ui-person"><span class="ui-avatar ui-avatar--${c}">${i}</span><span class="ui-two"><span>${n}</span><small>${r}</small></span></span><button class="ui-btn ui-btn--sm" data-tell="${n}">Tell ${n.split(' ')[0]}</button></div>`).join('')}</div>`; return; }
+  const due = `<div class="due"><div><h2>To pay</h2><p>Invoice ${S === 'limited' ? 'INV-1121, 9 November' : 'INV-1187, 9 December'}</p></div><strong>$48.00</strong></div>`;
+  if (bank) { el.innerHTML = `${due}<div class="check"><span class="ui-spinner" role="img" aria-label="Waiting"></span><div><h2 id="bk" tabindex="-1">Your bank wants to be sure it is you</h2><p>Open the bank’s app and approve $48.00 for Worklist. Nothing is charged before you do.</p></div></div><div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-act="approved"><span>I have approved it</span></button><button class="ui-btn ui-btn--block" data-act="other">Use another card</button></div>`; return; }
+  const opt = (id, name, note, bad) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${id}"${pick === id ? ' checked' : ''}><span class="ui-choice__text"><span>${name}</span>${note ? `<span class="ui-small ${bad ? 'bad' : 'ui-muted'}">${note}</span>` : ''}</span></label>`;
+  el.innerHTML = `${due}<div class="ways">${refused ? `<div class="ui-alert ui-alert--bad" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${refused} was refused</p><p>Nothing was charged. Use another card, or ask your bank.</p></div></div>` : ''}
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Pay with">${opt('mc', MC, 'Expires January 2027')}${S === 'expired' ? '' : opt('visa', VISA, w.tag, true)}${opt('new', 'Another card')}<div class="fresh" id="cf"></div></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="keep"${keep ? ' checked' : ''}><span>Use this card for the next payments too</span></label></div>
+    <div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-act="pay"><span>Pay $48.00 now</span></button><button class="ui-btn ui-btn--ghost ui-btn--block" data-ui-dialog="ask">Ask somebody else to pay</button><p>The next payment ${S === 'limited' ? 'is' : 'stays'} on ${day(NEXT)}.${S === 'limited' ? ' The weeks it was read only are free.' : ''}</p></div>`;
+  if (pick === 'new') cf = cardField($('#cf'));
+}
+const draw = () => { const app = S === 'banner'; $('#app').hidden = !app; $('#page').hidden = app; if (!app) { head(); dates(); pay(); } };
+function done(card) { paid = card; bank = null; refused = ''; draw(); $('#head h1').focus({ preventScroll: true }); $('#head').scrollIntoView({ block: 'nearest' }); ui.say(`Paid $48.00 with ${card}`); }
+const fail = (card) => { refused = card; pay(); $('#pay [role=alert]').scrollIntoView({ block: 'nearest' }); };
+document.addEventListener('change', (e) => { if (e.target.name === 'way') { pick = e.target.value; refused = ''; pay(); $(`[value=${pick}]`).focus(); } if (e.target.id === 'keep') keep = e.target.checked; });
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-tell]'), b = e.target.closest('[data-act]');
+  if (t) { t.disabled = true; t.textContent = 'Told'; ui.toast(`${t.dataset.tell} got an email with a link to this page`, { kind: 'good' }); return; }
+  if (!b) return;
+  ({ open() { S = 'default'; draw(); $('#head h1').focus(); },
+    pay() { if (pick === 'new') { const c = cf.read(); if (!c) return; const n = `${c.brand} ending ${c.last4}`; return busy(b, () => { if (c.answer === 'refused') return cf.refuse('The bank refused this card. Nothing was charged. Try another one, or ask your bank.'); if (c.answer === 'bank') { bank = n; pay(); $('#bk').focus(); return; } done(n); }); }
+      $$('[name=way]').forEach((x) => { x.disabled = true; }); busy(b, () => (pick === 'visa' ? fail(VISA) : done(MC))); },
+    approved() { busy(b, () => done(bank)); }, other() { bank = null; pick = 'new'; pay(); cf.focus(); }, receipt() { ui.toast('Receipt for $48.00 downloaded', { kind: 'good' }); } })[b.dataset.act]?.();
+});
+$('#ask form').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#a1'), ok = /^\S+@\S+\.\S{2,}$/.test(i.value.trim()); $('#a1-e').hidden = ok; ok ? i.removeAttribute('aria-invalid') : i.setAttribute('aria-invalid', 'true'); if (!ok) return i.focus(); busy($('.ui-btn--primary', e.target), () => { ui.close('ask'); ui.toast(`Payment page sent to ${i.value.trim()}. We tell you when it is paid.`, { kind: 'good' }); }); });
+$('#proj').innerHTML = [['Website relaunch', '48 open tasks', 'Changed today'], ['Bellbird Primary School signage', '21 open tasks', 'Changed today'], ['Spring catalogue', '9 open tasks', 'Changed 23 December'], ['Office move to Collins Street, stage 2', '14 open tasks', 'Changed 22 December'], ['Hiring: senior designer', '3 open tasks', 'Changed 11 December'], ['Brand guidelines', '1 open task', 'Changed 2 October']].map(([n, t, c]) => `<li><a class="ui-list__row" href="#project"><span class="ui-two"><span>${n}</span><small>${t}</small></span><span class="ui-list__end ui-small ui-muted">${c}</span></a></li>`).join('');
+document.addEventListener('ui:state', () => {
+  const s = ui.state; S = ['expired', 'limited', 'member', 'banner'].includes(s) ? s : 'default'; paid = s === 'solved' ? MC : ''; refused = s === 'refused' ? VISA : ''; pick = s === 'refused' ? 'visa' : 'mc'; bank = s === 'bank-check' ? 'Visa ending 3184' : null; keep = true;
+  draw();
+});
+</script>
+</body>
+</html>

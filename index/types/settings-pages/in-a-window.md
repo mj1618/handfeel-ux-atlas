@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - It opens on the topic you used last.
 - The dialog has its own address (#my-settings/tables). Opening adds one step to the history, changing the topic none, so one Back closes it.
 - “Reset to defaults” covers the open topic only and turns into a note with Undo.
-- While it waits for a key, Escape cancels that and does not close the dialog. Only one letter, number or symbol is taken; with Ctrl, Cmd or Alt it asks for another, because the browser owns most of those.
+- While it waits for a key, or asks about a taken one, Escape cancels that and does not close the dialog. Only one letter, number or symbol is taken; with Ctrl, Cmd or Alt it asks for another, because the browser owns most of those.
 - Taking a key from another command leaves that one with “None”.
 - Store settings are a separate line in the same menu and open as a page.
 
@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-It fills the screen. First the four topics as rows with the line “Only for you. Changes save automatically.”, then one topic with an arrow back and a close button that closes everything. Choices of two or three are full width under their name. Row height and columns are left out, because the orders are a list there.
+It fills the screen. First the topics as rows with the line “Only for you. Changes save automatically.”, then one topic with an arrow back, a close button that closes everything, and at the bottom “Changes save automatically.”, because the page behind cannot show the effect. Shortcuts are left out: a phone has no keys. Choices of two or three are full width under their name. Row height and columns are left out, because the orders are a list there.
 
 ## Accessibility
 

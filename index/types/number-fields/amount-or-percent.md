@@ -4,7 +4,7 @@
 One field with a $ and % switch that always shows the other value.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Discounts, deposits, tips and commission.
 - Avoid when: Only one form is ever used, or the total is not known yet.
@@ -30,6 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
+- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press
 - Store what was typed, not what it came to. The other value is worked out from it, rounded to the cent
 - Pressing the switch converts. Typing a sign does not: it says what was meant
 - An inexact value says so: "$50.00 is about 10.42% off."
@@ -39,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - While the discount is wrong, the total reads "No total yet"
 - Blank means no discount
 - Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field
+- While too much is typed, the line gives the limit: "Up to $480.00." It never keeps the text of the number before
 
 ## States
 
@@ -50,10 +52,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: number, $, %
+- Tab: number, $, %, then the buttons under an error
 - Typing $ or % in the number sets the switch
-- Enter: checks and tidies the number, and sends the form where there is one
-- Escape: puts back the number and the switch
+- Enter: checks and tidies the number, selects it, and sends the form where there is one
+- Escape: puts back the last good number and the switch
 
 ## On a phone
 
@@ -80,3 +82,11 @@ Each half of the switch is 44 px wide. The decimal keypad has no $ or %, so the 
 - [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md): Type or paste an amount any way; it is formatted as money when you leave.
 - [Preset amounts](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
 - [Preset values with custom option](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/with-own-value.md) in Segmented controls and toggles: Usual values are one click; “Custom” turns into a field for any other.
+
+## Tested by agents, not by people
+
+- Feel: Clear: whichever way you say it, the other way and the total stand below at once.
+- Reached 10 of 10 goals, 3.4 presses on average, ease 6.6 of 7
+- Easy: The switch converts and selects, so typing goes straight on; Typing $50 sets the switch
+- Hard: Switching an amount to percent rounds: $50.00 became 10.42%, which is $50.02
+- Verdict: ship

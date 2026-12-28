@@ -49,7 +49,7 @@
 <!-- handfeel:component:end -->
 </main>
 <script>
-const LIMIT = 180, HINT = `Up to ${LIMIT} characters.`;
+const LIMIT = 180, HINT = 'Printed at the bottom of the invoice.';
 const FULL = 'Thank you for your order. Please pay by bank transfer and put the invoice number in the reference. Questions? Reply to this email or call us on (02) 5550 0142, Monday to Friday from 9 am to 5 pm.';
 const TEXTS = {
   short: 'Thank you for your order.',
@@ -84,13 +84,13 @@ function counter(at, id) {
     if (over && !$('.below .ui-btn')) { $('.below').insertAdjacentHTML('beforeend', '<button type="button" class="ui-btn ui-btn--link">Select the extra</button>'); $('.below .ui-btn').onclick = selectExtra; }
     if (!over) $('.below .ui-btn')?.remove();
     if (over) area.setAttribute('aria-invalid', 'true'); else area.removeAttribute('aria-invalid');
-    if (refused) note(over ? `Take out ${chars(-left)} to save.` : '');
+    if (refused && !over) note('');
     // Read aloud once the typing pauses, never on each key
     clearTimeout(timer); timer = setTimeout(() => { if (near && text !== said && document.activeElement === area) ui.say(over ? `${text}. The extra is marked at the end.` : text); said = text; }, 1000);
   }
   area.oninput = paint; area.onscroll = () => { copy.scrollTop = area.scrollTop; };
   new ResizeObserver(paint).observe($('.grow')); paint();
-  return { area, set(v) { area.value = v; paint(); }, refuse() { const n = count(area.value) - LIMIT; if (n <= 0) return false; note(`Take out ${chars(n)} to save.`); ui.say(`Not saved. Take out ${chars(n)}.`); selectExtra(); return true; } };
+  return { area, set(v) { area.value = v; paint(); }, refuse() { const n = count(area.value) - LIMIT; if (n <= 0) return false; note('Not saved. Shorten the text first.'); ui.say(`Not saved. Take out ${chars(n)}.`); selectExtra(); return true; } };
 }
 const all = Object.fromEntries([...document.querySelectorAll('[data-text]')].map((at) => { const key = at.dataset.text, c = counter(at, `msg-${key}`); c.set(TEXTS[key]); return [key, c]; }));
 const form = document.querySelector('form'), done = document.getElementById('done');

@@ -18,14 +18,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Compare
 
-| Option | Takes effect | Save button | How many choices | To take them all | Extra states to build |
+| Option | Takes effect | Save button | How many choices | To take or clear them all | Extra states to build |
 |---|---|---|---|---|---|
 | Checkbox | On Save | Yes | 1 to about 7 | One press each | Error if required |
 | Toggle switch | At once | No | Any, one row each | One press each | Saving, saved, not saved |
-| Checkbox group with select all | On Save | Yes | About 6 to 40 | One press | Some ticked |
+| Checkbox group with select all | On Save | Yes | About 6 to 40 | All in one, none in two | Some ticked |
 | Switch that reveals settings | At once | No | A few features | One press each | Open, kept values, field error |
 | Timed switch | When an end is chosen | No | One or two | Not needed | On until, ended by itself |
-| Checkbox group with None of these | On Continue | Yes | 3 to 7, plus None | One each, None in one | Not answered, None |
+| Checkbox group with None of these | On Continue | Yes | 3 to 7, plus None | One each, none in one | Not answered, None |
 
 ## Options
 

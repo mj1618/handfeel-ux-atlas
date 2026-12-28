@@ -4,7 +4,7 @@
 A few ready amounts to press, and Other to type your own.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Credit, donations, tips and deposits, where most people take one of a few amounts.
 - Avoid when: The amounts people want are spread evenly, so no short list fits.
@@ -31,12 +31,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
+- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press
 - Order by size. Four amounts are enough, six are the most
 - The box appears only for Other, and keeps what was typed when another amount is chosen
 - Limits stand below the box: "From $5 to $1,000"
 - A number that breaks a rule stays exactly as typed. The line below says the rule and offers the nearest allowed number as a button. Nothing is rounded, capped or cleared silently
 - A blank box keeps the button inactive
 - Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field
+- A double press on the button adds the amount once
 
 ## States
 
@@ -79,3 +81,11 @@ Two amounts per row, Other across the full width below them.
 - [Number stepper](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/step-or-type.md): Minus and plus buttons around a number you can also type.
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
 - [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
+
+## Tested by agents, not by people
+
+- Feel: No thinking for the usual amounts. Anything else costs three steps.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5.2 of 7
+- Easy: One press to choose, one to add; The button always says what will be added
+- Hard: A small change to an amount means starting again under Other; Nothing can be unchosen
+- Verdict: ship

@@ -1,0 +1,950 @@
+{
+  "id": "billing-pages",
+  "name": "Billing, payment methods and cancelling",
+  "section": "billing",
+  "job": "See what you pay, fix a failed payment, get an invoice, or leave.",
+  "summary": "Billing overview, saved cards, failed payment, cancelling, usage bill and account statement.",
+  "usefulness": 74,
+  "aka": [
+    "subscription management",
+    "invoices",
+    "payment method",
+    "card on file",
+    "failed payment",
+    "dunning",
+    "past due",
+    "cancel subscription",
+    "customer portal",
+    "billing history",
+    "usage billing",
+    "statement of account"
+  ],
+  "tags": [
+    "subscription",
+    "invoices",
+    "cards",
+    "refund",
+    "pause",
+    "credit",
+    "receipts"
+  ],
+  "decide": [
+    {
+      "if": "Your product charges a card every month or year",
+      "use": "next-charge-on-top",
+      "because": "It answers what, when and with which card, and holds the invoices. Build it first."
+    },
+    {
+      "if": "Customers keep more than one card, or a card and a bank account",
+      "use": "cards-on-file",
+      "because": "It shows which one is charged and which one is tried if that fails."
+    },
+    {
+      "if": "You charge without the customer being there",
+      "use": "payment-failed",
+      "because": "Some charges always fail. One page with a date and a card field settles most of them."
+    },
+    {
+      "if": "Somebody can subscribe, so somebody must be able to leave",
+      "use": "leave-without-a-fight",
+      "because": "It shows the end date, what is kept and a pause, on one page."
+    },
+    {
+      "if": "The amount changes with use",
+      "use": "bill-so-far",
+      "because": "People need to see why the bill is this much before it is charged."
+    },
+    {
+      "if": "Customers are businesses that pay by invoice",
+      "use": "several-to-pay",
+      "because": "They pay several at once, in part, or less a credit, and must match their books."
+    }
+  ],
+  "compare": {
+    "criteria": [
+      "Question it answers",
+      "Opened when",
+      "Main action",
+      "Needs a saved card",
+      "On a phone",
+      "Work to build"
+    ],
+    "rows": {
+      "next-charge-on-top": [
+        "What do I pay, and when?",
+        "A few times a year",
+        "Get an invoice",
+        "Yes",
+        "Good: invoices become cards",
+        "Low"
+      ],
+      "cards-on-file": [
+        "Which card is charged?",
+        "A card is new or expires",
+        "Add or switch",
+        "It is where they live",
+        "Good: actions move into menus",
+        "Medium: bank checks, refusals"
+      ],
+      "payment-failed": [
+        "What failed, and until when?",
+        "From the email or banner",
+        "Pay now",
+        "Takes a new one",
+        "Good: pay box comes first",
+        "High: retries, dates, access"
+      ],
+      "leave-without-a-fight": [
+        "What ends, and when?",
+        "Once",
+        "Cancel or pause",
+        "No",
+        "Good: one short column",
+        "Medium: end dates, refunds"
+      ],
+      "bill-so-far": [
+        "Why is it this much?",
+        "Monthly, or after a jump",
+        "Open an item",
+        "Usually",
+        "Fair: five facts per row",
+        "High: metering, estimates"
+      ],
+      "several-to-pay": [
+        "What do we still owe?",
+        "Monthly, by bookkeepers",
+        "Pay several at once",
+        "No, transfer works",
+        "Fair: long list",
+        "High: part payments, credit"
+      ]
+    }
+  },
+  "smallVariations": [
+    "Billing as one page, or split into tabs for plan, payment and invoices",
+    "Invoice columns, and whether six or twelve show before \"Show all\"",
+    "Card pictures or a plain card icon beside \"Visa ending 4471\"",
+    "The add-card form in a dialog, in a drawer, or opened in the list",
+    "Monthly or yearly plan: the same page with another date, plus a refund choice when cancelling",
+    "The reason question as chips, radio buttons or one text field, always after cancelling",
+    "The whole set hosted on a separate page that a link in an email opens, for people without an account",
+    "Bill grouped by item, by project or by member",
+    "Seats or usage meters beside the next payment, when they decide the price"
+  ],
+  "pitfalls": [
+    "The next payment shown without its date, or the date without its amount",
+    "\"Payment failed\" with no word on until when things work. People expect to lose their data that minute",
+    "Trying an expired card again and again. Only a refusal that can pass by itself is worth another try",
+    "Changing the default card while the open invoice still tries the old one",
+    "Card fields emptied after a refusal. Keep them, mark the number and say nothing was charged",
+    "Cancelling by phone or email only, behind a survey, or after three offers in a row",
+    "\"Cancel\" as a button that could mean cancel the plan or close the page. Name the plan and the date",
+    "Invoices that carry the wrong company name, with no way to correct the last one",
+    "Invoices locked away after the plan ends. The tax office asks years later",
+    "Half a month compared with a whole one, so every bill looks as if it went down",
+    "Billing problems shown to members who can do nothing about them"
+  ],
+  "usedIn": [
+    "settings-pages",
+    "customer-account-pages"
+  ],
+  "goesWith": [
+    "plan-pickers",
+    "usage-limits",
+    "settings-pages",
+    "banners",
+    "confirmations",
+    "data-tables",
+    "inline-messages"
+  ],
+  "sources": [
+    {
+      "title": "Provide a customer portal to your customers",
+      "url": "https://docs.stripe.com/customer-management",
+      "publisher": "Stripe",
+      "howUsed": "One place where customers change billing details, tax numbers and payment methods, pause or cancel, and pay, download and view invoices. Basis for the overview.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Add a cancellation page to the customer portal",
+      "url": "https://docs.stripe.com/customer-management/cancellation-page",
+      "publisher": "Stripe",
+      "howUsed": "A reason can be asked but people may cancel without giving one. Lost benefits are listed first, and alternatives can be offered. Basis for the cancel page.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Automate payment retries",
+      "url": "https://docs.stripe.com/billing/revenue-recovery/smart-retries",
+      "publisher": "Stripe",
+      "howUsed": "Retries within a set number of weeks, none after a hard refusal or without a card, and the order in which saved methods are tried. The rules in the failed payment and saved cards options follow it.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Recovering failed payments",
+      "url": "https://polar.sh/docs/features/subscriptions/failed-payments",
+      "publisher": "Polar",
+      "howUsed": "A fixed list of retry days, a grace period that keeps access, a link in the email to change the card, and an immediate retry of open orders with the new card.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Troubleshooting failed payments",
+      "url": "https://help.descript.com/hc/en-us/articles/13818835164813-Troubleshooting-failed-payments",
+      "publisher": "Descript",
+      "howUsed": "Shows the customer side: a grace period, emails with a link, the payment is retried after the card is changed, and the account moves to the free plan if nothing happens.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Card Element",
+      "url": "https://docs.stripe.com/payments/card-element",
+      "publisher": "Stripe",
+      "howUsed": "One input that takes number, expiry date, security code and postcode. Basis for the joined card field.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Staying at the Roach Motel: Cross-Country Analysis of Manipulative Subscription and Cancellation Flows",
+      "url": "https://arxiv.org/abs/2309.17145",
+      "publisher": "arXiv",
+      "howUsed": "Study of news sites in four countries that found barriers such as typing a phrase or calling somebody to cancel. The reason for one page and one press.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Understanding your bill",
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/getting-viewing-bill.html",
+      "publisher": "AWS",
+      "howUsed": "A period is chosen, the open month shows estimated charges by service and closed months are final with an invoice. Basis for the usage bill.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "View remaining invoices, unapplied funds, and payment history",
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/view-payment-info.html",
+      "publisher": "AWS",
+      "howUsed": "Total owed, unused credit, invoices with total and remaining balance, and one list of invoices, payments and credits. Basis for the statement.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Viewing your transaction history, payments, and credits",
+      "url": "https://help.one.kaseya.com/help/Content/2_Features/billing/transaction-history.htm",
+      "publisher": "Kaseya",
+      "howUsed": "Several invoices are ticked and paid together, the amount can be changed, and open credit is ticked by default and can be left out.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Statement of account",
+      "url": "https://support.google.com/paymentscenter/answer/7520537?hl=en",
+      "publisher": "Google",
+      "howUsed": "A live page with what is owed, split by age, and the billing documents below with filters.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Tremor Blocks: billing usage",
+      "url": "https://blocks.tremor.so/blocks/billing-usage",
+      "publisher": "Tremor Labs",
+      "howUsed": "Opened in the survey. Shows usage, plan and seats, payment history, a cost breakdown and saved cards as blocks.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "variants": [
+    {
+      "id": "next-charge-on-top",
+      "name": "Billing overview",
+      "usefulness": 74,
+      "idea": "Your next payment in large type, who pays and how beside it, and all invoices below.",
+      "bestFor": "Every product with a subscription. It is the page behind \"Billing\" in settings.",
+      "avoidWhen": "People buy once and never again. Then an order page with a receipt is enough.",
+      "tradeoffs": {
+        "gains": [
+          "The three usual questions are answered without a press",
+          "Bookkeepers get invoices without asking anybody",
+          "Change and cancel are equally easy to find"
+        ],
+        "costs": [
+          "Too much on one page once there are several plans or many cards",
+          "An amount that depends on use needs its own page",
+          "Says little about problems, apart from a notice on top"
+        ]
+      },
+      "seenIn": [
+        "Stripe customer portal",
+        "Tremor billing blocks"
+      ],
+      "spec": {
+        "anatomy": [
+          "Breadcrumb and the title \"Billing\"",
+          "Only when something is wrong: a notice with what failed, until when everything works, and a button that pays",
+          "One box, left half: \"Next payment\", the amount in 32 px, \"on 9 January\", then plan, members, rhythm and tax in one line",
+          "Under it \"Change plan\" and, right beside it, \"Cancel plan\"",
+          "Right half, three rows with a Change button each: paid with (card and expiry), invoices go to (email, purchase order), made out to (company, tax number, address)",
+          "Invoices: year filter, \"Send all 14\", \"Download all 14\"",
+          "Table: date, number, what for, status, amount, download"
+        ],
+        "flow": [
+          "Open Billing. Read amount, date and card",
+          "Change on the card row opens a menu of saved cards with expiry dates. Picking one counts at once, with Undo",
+          "\"Add a card\" in that menu opens a dialog with one joined card field",
+          "Press an invoice number: the invoice opens as a sheet with Send and Download PDF",
+          "\"Send all 14\" asks only for an email address, already filled with the invoice address",
+          "\"Made out to\" has a tick for also correcting the last invoice"
+        ],
+        "behaviour": [
+          "Newest invoice first. Six rows, then \"Show all 14\"",
+          "The year filter also changes the count on Send and Download",
+          "Refunds are rows of their own with a minus sign and their own number",
+          "Amounts keep the currency they were billed in: \"US$16.00\" beside \"$48.00\"",
+          "New company details count from the next invoice. Old ones stay as sent, except the last one when that is ticked: it is replaced and sent again",
+          "Changes to email and company wait for Save. Changing the card does not",
+          "The year is written only when a date is more than half a year away; invoices always have it"
+        ],
+        "states": [
+          "Active: next payment",
+          "Trial without a card: \"First payment $48.00 on 9 January, when the free trial ends\", that nothing can be charged yet, and \"Add a card\". No table, only when the first invoice comes",
+          "Paused: \"$0.00 until 9 March\", what happens then, \"Resume now\"",
+          "Ended: nothing more is charged, how long projects are kept, \"Start Pro again\". Invoices stay",
+          "Payment failed: notice on top, and \"Not paid\" on that invoice",
+          "Not allowed: everything can be read, no Change buttons, and the names of those who can",
+          "Card refused in the dialog: the number is marked, nothing is lost"
+        ],
+        "keyboard": [
+          "Tab: plan buttons, the three Change buttons, filter, send, download, then row by row",
+          "Enter on a number: open the invoice",
+          "Up, Down, Enter in the card menu",
+          "Escape: close menu or dialog, focus goes back to the button"
+        ],
+        "phone": "One column: payment, the three rows, invoices as cards with number and amount on the first line. Send and Download share a row. The invoice fills the screen.",
+        "a11y": [
+          "Each Change button is named with its row: \"Change: paid with\"",
+          "Status is always a word, never only a colour",
+          "Field errors are linked to the field and focus goes there",
+          "The menu marks the current card as checked"
+        ],
+        "copy": [
+          "\"$48.00 on 9 January\", not \"Your subscription renews soon\"",
+          "\"Made out to\" and \"Invoices go to\" instead of \"Billing entity\" and \"Billing contact\"",
+          "\"Saved. It counts from the next invoice.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same order as a settings screen. Invoices open in the system viewer, with its share button."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Same page. The box stays in two halves down to 860 px."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The receipt: amount, period, card, the PDF attached, and the next date."
+        }
+      ],
+      "alternatives": [
+        "billing-pages/several-to-pay",
+        "billing-pages/bill-so-far",
+        "customer-account-pages/subscription-control-page",
+        "plan-pickers/change-with-the-sum"
+      ],
+      "states": [
+        "active",
+        "trial",
+        "paused",
+        "ended",
+        "failed",
+        "member",
+        "all-invoices"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "cards-on-file",
+      "name": "Payment method manager",
+      "usefulness": 62,
+      "idea": "A list of saved cards that says which one is charged next and which one is the backup.",
+      "bestFor": "Products that charge again and again, and customers with more than one card or a bank account.",
+      "avoidWhen": "Customers pay each invoice by transfer. One card only: the Change menu in the overview is enough.",
+      "tradeoffs": {
+        "gains": [
+          "A backup card saves many payments before anybody notices",
+          "A card that expires is seen weeks before it matters",
+          "Nothing leaves the page: adding and updating happen in the list"
+        ],
+        "costs": [
+          "Default and backup are two ideas to explain",
+          "Bank checks and refusals need their own steps",
+          "The card fields usually sit in the payment provider’s frame, which limits the design"
+        ]
+      },
+      "seenIn": [
+        "Stripe customer portal",
+        "Stripe retries, which follow an order of saved methods"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title, then one sentence: amount, date, the card that pays, and what is tried if that fails",
+          "One list. Each row: icon, \"Visa ending 4471\", a badge \"In use\" or \"Backup\", expiry, and a More button",
+          "A row that needs something has an Update button, and its second line says why, in the warning colour",
+          "Last row: \"Add a payment method\"",
+          "The form opens in the list: Card or Bank account, one joined field for number, date and code, a tick \"Use this card for the payment on 9 January\", Add and Cancel"
+        ],
+        "flow": [
+          "Read the sentence. Usually that is all",
+          "Update on a card: its row opens with the old number shown as dots and focus on the date. Type date and code. Save",
+          "A replacement with another number: type over the dots",
+          "Add: number, date and code follow on without Tab. Press Add card",
+          "If the bank wants proof, the form turns into \"Your bank wants to be sure it is you\" and waits",
+          "More, then \"Use for payments\": counts at once, with Undo. The former one becomes the backup"
+        ],
+        "behaviour": [
+          "The card kind is read from the first digits and shown above the field",
+          "The number is checked as soon as it is complete. A typing mistake is told at once, a short number when leaving the field",
+          "Date: \"8\" becomes \"08/\", a pasted 08/2029 becomes 08/29. A date in the past is refused with the month in words",
+          "Backspace in an empty part goes back to the part before, but not into the dots of a saved number",
+          "A card is \"expiring\" when it ends before the next payment but one",
+          "If the card in use ends before the next payment, the sentence on top says so and names the card that is tried instead",
+          "Removing is instant with Undo. If the card in use goes, the backup takes over and the message says so",
+          "The only usable method cannot be removed: the menu says to add another one first",
+          "A bank account shows the day it can be used and cannot be chosen before",
+          "Only brand, last four digits and expiry are ever shown"
+        ],
+        "states": [
+          "Several: one in use, one backup, one bank account being checked",
+          "One: no backup, and the sentence says \"If that fails, we write to you\"",
+          "None: what is due and when, and one button",
+          "Expiring: warning line and Update on the row",
+          "Adding: the form open in the list",
+          "Refused: the number is marked and selected, \"Nothing was saved\"",
+          "Bank check: waiting, with \"I have approved it\" and \"Use another card\""
+        ],
+        "keyboard": [
+          "Tab: row by row, Update then More",
+          "Up, Down, Enter in the menu",
+          "Typing moves on by itself; Shift+Tab or Backspace goes back",
+          "Enter in the form: add or save",
+          "After closing the form, focus returns to the row or the add button"
+        ],
+        "phone": "Update goes under the text of its row and \"Use for payments\" lives in the menu, which comes up from the bottom. The joined field becomes two lines: number, then date and code. The number keypad opens.",
+        "a11y": [
+          "The joined field is a group with a name, and each part has its own label",
+          "Errors are text under the field, linked to all three parts and read out",
+          "The sentence on top is a status region, so a switch is read out",
+          "Correct autofill names for number, date and code"
+        ],
+        "copy": [
+          "\"$48.00 on 9 January is paid with Visa ending 4471. If that fails, we try Mastercard ending 8820.\"",
+          "\"The bank refused this card. Nothing was saved. Try another one, or ask your bank.\"",
+          "\"In use\", not \"Default\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "single-line-card-field",
+          "how": "Number, date, code and postcode in one field that slides on by itself."
+        },
+        {
+          "formFactor": "phone",
+          "ref": "wallet-card-stack",
+          "how": "Cards as a stack. The one in front is the one that pays."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Same list. The form opens in the row that was pressed."
+        }
+      ],
+      "alternatives": [
+        "billing-pages/next-charge-on-top",
+        "billing-pages/payment-failed",
+        "choice-lists/opens-its-own-questions",
+        "checkouts/all-on-one-page"
+      ],
+      "states": [
+        "several",
+        "one",
+        "expiring",
+        "adding",
+        "refused",
+        "bank-check",
+        "none"
+      ],
+      "height": 620,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "payment-failed",
+      "name": "Failed payment recovery",
+      "usefulness": 60,
+      "idea": "Says what failed and until when all works, with a box beside it to pay right there.",
+      "bestFor": "Every product that charges a card by itself. The email and the banner in the product both lead here.",
+      "avoidWhen": "Customers pay before each use, or pay invoices by themselves. Then an unpaid invoice is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Reason, deadline and fix are on one screen",
+          "A second saved card is chosen already, so it is often one press",
+          "Somebody without access to billing can pass it on"
+        ],
+        "costs": [
+          "Dates must match the real retry plan and the real access rules",
+          "The bank’s reason is often vague",
+          "Needs a version for members, for expired cards and for the time after the deadline"
+        ]
+      },
+      "seenIn": [
+        "Polar customer portal",
+        "Descript",
+        "Stripe Billing"
+      ],
+      "spec": {
+        "anatomy": [
+          "On every other page: a bar on top with the amount, \"Everything works until 8 January\" and \"Pay now\". Only for people who can pay",
+          "Title: \"Your payment of $48.00 did not go through\"",
+          "One line with the reason, and the date until which nothing changes, in bold",
+          "Left, \"If you do nothing\": refused on, next try on, read only from",
+          "Right: a box with amount and invoice, the ways to pay, a tick to use this card from now on, and \"Pay $48.00 now\"",
+          "Below the button: \"Ask somebody else to pay\" and when the next payment is"
+        ],
+        "flow": [
+          "Arrive from the email or the bar",
+          "The backup card is chosen already. Press Pay",
+          "Or choose Another card: the joined field opens inside the choice",
+          "Refused again: a notice says nothing was charged, the choices stay",
+          "Bank asks for proof: the box waits for the approval",
+          "Paid: the title says so, the dates change to the next payment, the receipt can be downloaded",
+          "\"Ask somebody else to pay\" sends a page with this one invoice that needs no account"
+        ],
+        "behaviour": [
+          "Paying uses the open invoice at once and does not wait for the next retry",
+          "The card that failed is listed second, with the reason beside it. An expired card is not offered at all",
+          "Not enough money: tried again after 3, 10 and 21 days. Expired, lost or closed: not tried again, and the page says so",
+          "Access: full until the end of the paid period, then read only and export, then deletion after three more months with two emails",
+          "The tick for future payments is on by default and can be seen before paying",
+          "Double presses are ignored while a payment runs, and the choices are locked",
+          "The date of the next payment does not move"
+        ],
+        "states": [
+          "Failed: the next try is listed with its day",
+          "Expired card: no next try",
+          "Refused again: notice above the choices",
+          "Bank check",
+          "Read only: what happened, since when, when things are deleted, and that everything returns within seconds",
+          "Paid",
+          "Bar on another page",
+          "Member: who can pay, and a button that tells them"
+        ],
+        "keyboard": [
+          "Tab: the group of cards, the tick, Pay, Ask somebody",
+          "Up and Down: choose a card. Another card opens the field but focus stays on the choice",
+          "Enter in the card field does not pay: press the button, because it moves money"
+        ],
+        "phone": "Title and reason, then the pay box, then the dates. The button is on the first screen.",
+        "a11y": [
+          "The refusal is an alert",
+          "After paying, focus goes to the new title",
+          "The dates are an ordered list with words, not only coloured dots",
+          "The bar is a status region, not an alert: it is not urgent this second"
+        ],
+        "copy": [
+          "Say what the bank said: \"There was not enough money on Visa ending 4471\"",
+          "\"Everything works until 8 January\", before anything about losing access",
+          "\"We try once more on Wednesday 30 December\", not \"soon\"",
+          "No blame and no exclamation marks"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Reason, date and one button that opens the pay box without the usual sign-in, for this invoice only."
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A notification that opens the pay sheet with the backup card or the wallet on the device."
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "A line on the home screen and a square code: the payment happens on the phone."
+        }
+      ],
+      "alternatives": [
+        "billing-pages/cards-on-file",
+        "getting-paid/page-to-pay",
+        "order-confirmation-pages/payment-pending-page"
+      ],
+      "states": [
+        "failed",
+        "expired",
+        "refused",
+        "bank-check",
+        "limited",
+        "solved",
+        "banner",
+        "member"
+      ],
+      "height": 640,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "leave-without-a-fight",
+      "name": "Cancel subscription flow",
+      "usefulness": 52,
+      "idea": "One page with the end date, what changes, a pause as the other choice, and the button.",
+      "bestFor": "Every subscription that is sold online. In many countries leaving must be as easy as joining.",
+      "avoidWhen": "Contracts with a notice period or a named account manager. Show the date and the contact instead.",
+      "tradeoffs": {
+        "gains": [
+          "Done in one press, without a survey or a call",
+          "The end date and what is kept are known before pressing",
+          "A pause keeps people who only need a break"
+        ],
+        "costs": [
+          "Fewer reasons are collected, because the question is optional",
+          "What is lost must be counted from the real account",
+          "A pause needs its own billing rules"
+        ]
+      },
+      "seenIn": [
+        "Stripe customer portal: optional reason, lost benefits, pause"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title \"Cancel your Pro plan\", then what is paid and until when",
+          "Two equal choices: cancel on the last paid day, or pause for 1, 2 or 3 months",
+          "\"What changes on 9 January\": four lines with this account’s own numbers, members, projects, automations, invoices",
+          "\"Take your work with you\" with one export button",
+          "Right: amounts by date, one button that names the act and the date, and \"Keep Pro\""
+        ],
+        "flow": [
+          "Open from \"Cancel plan\" on the billing page",
+          "Cancel is chosen already: that is what the person came for",
+          "Read what changes. Export if wanted",
+          "Press \"Cancel plan on 8 January\"",
+          "The page says it is done, when it ends, and that an email is on its way",
+          "\"Keep Pro after all\" takes it back until that date",
+          "Then, and only then, the optional reason: press one, add a line if you like"
+        ],
+        "behaviour": [
+          "Cancelling never takes effect before the paid time is over, unless the person asks for it",
+          "Yearly plan: a second choice \"End today\" with the refund, by days: 480.00 × 255 / 365 = 335.34",
+          "A pause starts at the next payment date and ends by itself. An email comes a week before",
+          "After the end, projects can be read and exported for three months. Invoices stay for good",
+          "Changing the choice changes the list, the amounts and the button at once. Nothing happens before the button",
+          "At most one other offer, on the same page. No second page, no typing \"CANCEL\"",
+          "One email confirms it, with the date"
+        ],
+        "states": [
+          "Choose",
+          "Pause chosen: length, start and restart date with amount",
+          "Yearly: end later or end today with a refund",
+          "Cancelled: end date, next payment none, how long data stays, way back, reason",
+          "Paused: next payment and date, \"Do not pause\"",
+          "Not allowed: who can cancel, a button to ask them, and leaving the team as the thing the person can do alone"
+        ],
+        "keyboard": [
+          "Up and Down: cancel or pause",
+          "Tab, then Enter: length of the pause",
+          "Tab: export, then the button, then Keep Pro",
+          "After confirming, focus goes to the new title"
+        ],
+        "phone": "One column: choices, what changes, amounts with both buttons, export last.",
+        "a11y": [
+          "The choices are a radio group, and the amount is part of each label",
+          "A new choice reads out the dates and amounts",
+          "The result is a heading that takes the focus"
+        ],
+        "copy": [
+          "\"Cancel plan on 8 January\" and \"Keep Pro\", never \"Cancel\" and \"Continue\"",
+          "No guilt: not \"We are sad to see you go\", not \"No, I do not want to save money\"",
+          "\"Only if you want to. It changes nothing about your plan.\"",
+          "Say what stays as well as what goes"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page. For plans bought through an app store: a button that opens the store’s own page, and what ends when."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The confirmation: end date, export link and a link that takes it back."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Cancel my plan\": says the end date and the amount, asks once for a yes."
+        }
+      ],
+      "alternatives": [
+        "plan-pickers/change-with-the-sum",
+        "confirmations/say-what-it-does",
+        "customer-account-pages/subscription-control-page"
+      ],
+      "states": [
+        "choose",
+        "pause",
+        "yearly",
+        "cancelled",
+        "paused",
+        "member"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "bill-so-far",
+      "name": "Itemised usage bill",
+      "usefulness": 49,
+      "idea": "The bill of the running month, item by item, with an estimate of where it will end.",
+      "bestFor": "Prices by use: messages, storage, runs, orders, seats that come and go.",
+      "avoidWhen": "The amount is the same every month. A list of three unchanging lines only raises questions.",
+      "tradeoffs": {
+        "gains": [
+          "A high bill is seen while it can still be changed",
+          "Each amount can be followed to the project that caused it",
+          "One page for the running month and for finished ones"
+        ],
+        "costs": [
+          "Counting must be close to live, and say how old it is",
+          "An estimate can be wrong and must look like one",
+          "Many figures: too much for people who only want the total"
+        ]
+      },
+      "seenIn": [
+        "AWS Bills page"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title \"Your bill so far\", or \"Bill for 9 November to 8 December\"",
+          "Billing month with arrows for the one before and after",
+          "Three figures: so far, about how much by the end, and when it is paid with which card",
+          "Only when something jumped: a notice that names the cause, with a button that stops it",
+          "Table: item with what is included and its price, used, the same days last month, amount. The total at the foot",
+          "Bars by month, the fixed plan and the use on top of it"
+        ],
+        "flow": [
+          "Read the three figures",
+          "Look down the amounts for the one that grew",
+          "Press the arrow of an item: the projects behind it, with use and amount",
+          "Pause what runs away, or go to the limits",
+          "Switch the month to compare, and download that invoice"
+        ],
+        "behaviour": [
+          "The running month is compared with the same number of days of the month before, a finished month with the whole one",
+          "Estimate = fixed part + use so far ÷ days so far × days in the month. Storage is not multiplied. Rounded to whole dollars and called \"about\"",
+          "Says until when it was counted: \"Counted until yesterday, 27 December\"",
+          "An item that costs more than twice as much as before, and at least $10 more, has its earlier amount in the warning colour",
+          "What is included is shown before the price, and shared out by use between projects",
+          "One item open at a time",
+          "Credits are lines in the table with a minus sign",
+          "Months follow the billing day, not the calendar, and are named by both dates"
+        ],
+        "states": [
+          "So far",
+          "An item open",
+          "Jump: notice, and the item that caused it is open",
+          "Finished month: total with tax, difference to the month before, invoice",
+          "First month: no comparison and no bars",
+          "Nothing used: \"All included\" and $0.00, the line stays"
+        ],
+        "keyboard": [
+          "Tab: month arrows and list, then the items",
+          "Enter or Space on an item: open or close it",
+          "Arrow keys in the month list"
+        ],
+        "phone": "Each item is a block: name and amount, then what is included, used and what it was. The three figures become two and one.",
+        "a11y": [
+          "Open and close buttons say what they show and whether it is open",
+          "The bars have a table for screen readers",
+          "The jump is told in words, not only by colour"
+        ],
+        "copy": [
+          "\"About $106\", never \"$105.92 projected\"",
+          "\"1,000 runs included, then 1 cent each\"",
+          "\"Same days last month\" as the column head"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The three figures and the items as blocks. The chart comes last."
+        },
+        {
+          "formFactor": "phone widget",
+          "ref": "",
+          "how": "So far, and about how much by which date."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "One message when an item runs far above usual, with its name, the amount and the link that pauses it."
+        }
+      ],
+      "alternatives": [
+        "usage-limits/meters-with-a-date",
+        "usage-limits/your-own-ceiling",
+        "plan-pickers/say-how-much-you-use",
+        "billing-pages/next-charge-on-top"
+      ],
+      "states": [
+        "so-far",
+        "itemised",
+        "spike",
+        "final",
+        "first-month"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any",
+        "analytics",
+        "logistics"
+      ]
+    },
+    {
+      "id": "several-to-pay",
+      "name": "Account statement",
+      "usefulness": 41,
+      "idea": "All open invoices to tick and pay together, and a running balance of everything below.",
+      "bestFor": "Business customers who pay by invoice: wholesale, agencies, schools, property.",
+      "avoidWhen": "A card is charged by itself each month. There is never anything open, and the overview is shorter.",
+      "tradeoffs": {
+        "gains": [
+          "Several invoices in one payment, less the credit",
+          "Part payments work, and show where the money goes",
+          "The running balance can be checked against the customer’s own books"
+        ],
+        "costs": [
+          "Credits, part payments and transfers must be matched on your side",
+          "Words such as balance and credit need care for people outside accounting",
+          "A long table on a phone"
+        ]
+      },
+      "seenIn": [
+        "AWS Payments",
+        "Google payments center",
+        "Kaseya billing portal"
+      ],
+      "spec": {
+        "anatomy": [
+          "The title is the answer: \"You owe $496.00\", \"Nothing to pay\" or \"You have $60.00 in credit\"",
+          "One line: how many are open, less which credit, how many are overdue and since when",
+          "Open invoices with a tick, number, what for, due date with days late, and what is left \"of $660.00\"",
+          "Beside them the pay box: sum, credit, to pay, another amount, card or bank transfer, one button with the amount",
+          "Statement: period and download. Date, item, for, billed, paid or credited, balance"
+        ],
+        "flow": [
+          "Read the title",
+          "All open invoices are ticked. Untick what is not to be paid now",
+          "Press \"Pay $496.00\". The rows go, the title changes, the payment is the first line of the statement",
+          "To pay less: \"Pay a different amount\". Each invoice shows what it gets",
+          "Bank transfer: amount, account and reference, each with Copy"
+        ],
+        "behaviour": [
+          "Open invoices: the oldest due date first. Statement: newest first",
+          "Credit is used by default and can be left out. It never exceeds what is ticked",
+          "A smaller amount goes to the oldest invoice first. More than what is due is refused, with the sum",
+          "The balance on each line is the one after it. The last line is the balance before the period",
+          "90 days at first, then 30 days or everything",
+          "Changing the ticks clears a typed amount",
+          "A bank transfer changes nothing until the money is there. The page does not claim it was paid"
+        ],
+        "states": [
+          "Open, two overdue",
+          "Some chosen",
+          "Part payment: \"gets $312.00\"",
+          "After paying: what was paid with what and for which, receipt, and \"Pay the rest\" if something is left",
+          "Nothing to pay: when the next invoice comes",
+          "In credit: what happens with it",
+          "Nothing ticked: the button is off"
+        ],
+        "keyboard": [
+          "Tab: select all, then ticks and numbers",
+          "Space: tick",
+          "Enter in the pay box button: pay",
+          "After paying, focus goes to the result"
+        ],
+        "phone": "Invoices as cards with ticks, then the pay box, then the statement as cards: amount on the first line, balance under it.",
+        "a11y": [
+          "Each tick is named with number and amount",
+          "A changed selection reads out \"To pay $96.00\"",
+          "Late is written as days, not only red",
+          "The select all box shows \"some\" when some are ticked"
+        ],
+        "copy": [
+          "\"You owe $496.00\", not \"Outstanding balance\"",
+          "\"19 days late\", not \"Overdue: critical\"",
+          "\"The oldest invoice is paid first.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Open invoices and one pay button. The statement is a PDF to share."
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "The monthly statement: opening balance, lines, closing balance, bank details and reference."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The statement as a PDF, with a link to this page that needs no account."
+        }
+      ],
+      "alternatives": [
+        "getting-paid/page-to-pay",
+        "getting-paid/who-owes-by-age",
+        "billing-pages/next-charge-on-top",
+        "transaction-history-pages"
+      ],
+      "states": [
+        "open",
+        "choose",
+        "part-payment",
+        "nothing-open",
+        "credit"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "property",
+        "education",
+        "commerce"
+      ]
+    }
+  ],
+  "created": "2026-12-28"
+}

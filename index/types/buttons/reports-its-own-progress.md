@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Saves, sends and payments that take half a second to ten seconds
 - Avoid when: The job runs for minutes. Give it its own progress place outside the button
 - Gains: No doubt whether the press worked; A second press does nothing; A failure is shown beside the way to try again
-- Costs: Three or four labels for each button; Useless once the person has left the page; No room in the button for Undo
+- Costs: Three or four labels for each button; Useless once the person has left the page; No way to stop or undo from the button
 - Seen in: GitHub Primer
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/reports-its-own-progress.html (add `?state=working`, `?state=done`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/reports-its-own-progress.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/reports-its-own-progress-phone.jpg)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- The width is that of the longest label and never changes
+- The width is that of the longest label and never changes. With a count, leave room for the longest count
 - The spinner appears with the press, before any answer from the server
 - Presses while it works or once it is done are ignored. A held key counts once
 - Something that happens once (send, pay) stays on done

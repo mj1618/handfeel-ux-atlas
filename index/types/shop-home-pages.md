@@ -73,6 +73,6 @@ A large search box and a size finder take the place of the banner. Best for: Par
 
 ## Often used with it
 
-[Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
+[Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=shop-home-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.json

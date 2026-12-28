@@ -27,7 +27,7 @@
   .slot { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
   .slot--warn { color: var(--warn); }
   .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  form > .between { margin-top: -8px; }
+  form > .between { margin-top: -4px; }
   .foot { color: var(--text-muted); }
   .textbtn { position: relative; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
   .textbtn::before { content: ""; position: absolute; inset: -4px -2px; }
@@ -94,11 +94,14 @@
 
   /** Puts a step on the page. Focus goes to the field to fill in, otherwise to the title. */
   function show(name, data = {}) {
-    calm(); Object.assign(now, data); now.view = name;
+    calm(); deeper(name); Object.assign(now, data); now.view = name;
     $('#inside').hidden = true; $('#away').hidden = true; $('#door').hidden = false;
     $('#step').innerHTML = views[name](); land($('#step'));
   }
-  let first = true;
+  let first = true, deep = false;
+  /** Back in the browser goes to the first step, instead of off the page halfway. */
+  function deeper(name) { if (first || deep || name === START || name === 'one') return; deep = true; history.pushState({ step: 1 }, ''); }
+  window.addEventListener('popstate', () => { deep = false; if (!$('#inside').hidden) return; if (typeof stepBack === 'function') stepBack(); else if (typeof leaving === 'function') leaving(); else show(START); });
   function land(at) {
     window.scrollTo(0, 0);
     if (first && window.parent !== window) { first = false; return; } // never take focus from the page around the demo
@@ -185,8 +188,9 @@
     <p class="foot">The link works once, for 15 minutes. New to Plainbook? The same link creates your account.</p>`;
   acts.ask = (form, b) => { if (readEmail($('#email'))) work(b, send, 600); };
   function send() { now.sent += 1; now.badCodes = 0; now.at = clock(); wait(); }
+  const enter = () => { const isNew = !known[now.email]; known[now.email] ??= { name: nameOf(now.email) }; arrive({ email: now.email, note: isNew ? 'Your new account is ready.' : '' }); };
   function wait() { show('sent'); tick(); letter(); }
-  function letter() { post({ subject: 'Your link to sign in', button: 'Sign in to Plainbook', code: code(), more: '<button type="button" class="textbtn ui-link" data-letter="phone">See what happens on another device</button>', act: (a) => (a === 'phone' ? show('other-device') : arrive({ email: now.email })) }); }
+  function letter() { const isNew = !known[now.email]; post({ subject: isNew ? 'Your link to join Plainbook' : 'Your link to sign in', button: isNew ? 'Create your account' : 'Sign in to Plainbook', code: code(), more: '<button type="button" class="textbtn ui-link" data-letter="phone">See what happens on another device</button>', act: (a) => (a === 'phone' ? show('other-device') : enter()) }); }
 
   views.sent = () => `${title('Check your mail', `We sent a link to <b class="long">${esc(now.email)}</b>. <button type="button" class="textbtn ui-link" data-do="change">Change the address</button>`)}
     <p class="wait" role="status"><i></i>${now.sent > 1 ? `Sent again at ${now.at}. Only the newest mail works.` : 'Open it on this device and this page moves on by itself.'}</p>
@@ -202,7 +206,7 @@
   acts.code = () => {
     const i = $('#code'), d = digits(i.value); if (d.length < 6) { complain(i, `The code has six digits${d.length ? `, this has ${d.length}` : ''}.`); return; }
     i.readOnly = true; later(() => {
-      if (d === digits(code())) { arrive({ email: now.email }); return; }
+      if (d === digits(code())) { enter(); return; }
       i.readOnly = false; now.badCodes += 1; if (now.badCodes >= 5) { show('used-up'); return; }
       i.select(); complain(i, CODES.slice(0, now.sent - 1).some((c) => digits(c) === d) ? 'That code is from an older mail. Use the newest one.' : 'That code does not match. Copy it from the newest mail.');
     }, 500);

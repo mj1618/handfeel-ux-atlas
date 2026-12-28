@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures on a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fop { position: relative; height: 100%; min-height: 640px; overflow: hidden; color: var(--text); user-select: none; -webkit-user-select: none;
+    background: radial-gradient(120% 60% at 100% 0, color-mix(in srgb, var(--accent) 34%, var(--bg)), transparent), linear-gradient(200deg, color-mix(in srgb, var(--accent) 22%, var(--bg)), color-mix(in srgb, var(--accent-2) 24%, var(--bg))); }
+  .fop-home { position: absolute; inset: 0; padding: 14px 20px 20px; display: flex; flex-direction: column; transition: filter var(--dur-2), transform var(--dur-3) var(--ease-out); }
+  .fop.dim .fop-home { filter: brightness(.62); }
+  .fop-bar { display: flex; justify-content: space-between; align-items: center; height: 26px; padding: 0 12px; font-size: 15px; font-weight: 650; }
+  .fop-wids { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+  .fop-w { position: relative; min-width: 0; height: 164px; padding: 14px 15px; border: 0; border-radius: 24px; background: var(--surface); color: var(--text); text-align: left; display: flex; flex-direction: column; cursor: pointer; touch-action: manipulation; -webkit-touch-callout: none; transition: transform var(--dur-2) var(--ease-out); }
+  .fop-w.wide { grid-column: 1 / -1; }
+  .fop-w.held { transform: scale(.955); } .fop-w.up { filter: none; }
+  .fop-name { font-size: 15px; line-height: 20px; font-weight: 650; }
+  .fop-num { margin-top: 1px; font-size: 38px; line-height: 44px; font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; } .fop-num small { font-size: 16px; font-weight: 600; letter-spacing: 0; margin-left: 4px; }
+  .fop-word { display: flex; align-items: center; gap: 5px; margin-top: auto; font-size: 16px; line-height: 21px; font-weight: 700; } .fop-why { font-size: 13px; line-height: 17px; color: var(--text-muted); }
+  .good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .fop-chart { position: absolute; right: 16px; top: 18px; bottom: 18px; width: 116px; display: flex; align-items: flex-end; gap: 5px; }
+  .fop-chart i { flex: 1; min-height: 3px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 42%, var(--surface)); } .fop-chart i:last-child { background: repeating-linear-gradient(-45deg, var(--accent) 0 3px, transparent 3px 6px); outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
+  .fop-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 0; margin-top: 26px; justify-items: center; font-size: 12px; font-weight: 550; text-align: center; }
+  .fop-apps i { display: grid; place-items: center; width: 60px; height: 60px; margin: 0 auto 5px; border-radius: 15px; background: var(--surface); color: var(--c); } .fop-dock { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: auto; padding: 13px 0 8px; border-radius: 30px; background: color-mix(in srgb, var(--surface) 55%, transparent); } .fop-dock i { margin-bottom: 0; } .fop-dock { justify-items: center; font-size: 0; padding: 12px 0; }
+  .fop-menu { position: absolute; z-index: 3; left: 20px; width: 240px; padding: 6px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+  .fop-menu button { display: block; width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: none; text-align: left; font-size: 16px; font-weight: 550; cursor: pointer; } .fop-menu button:active { background: var(--surface-2); }
+  .fop-scrim { position: absolute; inset: 0; z-index: 2; border: 0; background: none; }
+  .fop-sheet { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; max-height: 92%; overflow: auto; padding: 10px 20px 26px; border-radius: 28px 28px 0 0; background: var(--surface); box-shadow: var(--shadow); transition: transform var(--dur-3) var(--ease-out), visibility var(--dur-3); }
+  .fop-sheet.shut { transform: translateY(102%); visibility: hidden; }
+  .fop-grab { display: block; width: 100%; height: 22px; margin-top: -8px; cursor: grab; touch-action: none; } .fop-grab::after { content: ""; display: block; width: 40px; height: 5px; margin: 8px auto; border-radius: 3px; background: color-mix(in srgb, var(--text) 35%, var(--surface)); }
+  .fop-top { display: flex; align-items: center; justify-content: space-between; } .fop-top h1 { margin: 0; font-size: 22px; } .fop-top button, .fop-link { min-height: 44px; border: 0; background: none; color: var(--accent); font-size: 16px; font-weight: 650; cursor: pointer; padding: 0 4px; }
+  .fop-sheet .fop-num { font-size: 52px; line-height: 58px; } .fop-sheet .fop-word { font-size: 18px; margin-top: 2px; } .fop-sheet .fop-why { font-size: 15px; line-height: 20px; }
+  .fop-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 20px 0 4px; } .fop-week div { display: flex; flex-direction: column; justify-content: flex-end; height: 128px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; } .fop-week i { display: block; margin: 3px 0 5px; min-height: 3px; border-radius: 6px; background: color-mix(in srgb, var(--accent) 45%, var(--surface)); } .fop-week div:last-child i { background: repeating-linear-gradient(-45deg, var(--accent) 0 3px, transparent 3px 6px); outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
+  .fop-how { margin: 14px 0; font-size: 15px; line-height: 21px; } .fop-age { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--border); font-size: 14px; }
+  .fop-main { width: 100%; min-height: 50px; margin-top: 10px; border: 0; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 650; cursor: pointer; }
+  .fop fieldset { margin: 12px 0 0; padding: 0; border: 0; } .fop legend { padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 650; }
+  .fop-opt { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0 2px; border-bottom: 1px solid var(--border); font-size: 16px; cursor: pointer; } .fop-opt input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+  .fop [hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .fop * { transition: none !important; } }
+</style>
+
+<main class="fop" id="fop">
+  <div class="fop-home" id="fop-home">
+    <div class="fop-bar"><span>2:41</span><svg width="58" height="16" viewBox="0 0 58 16" aria-hidden="true" fill="currentColor"><path d="M0 11h3v4H0zM5 8h3v7H5zM10 5h3v10h-3zM15 2h3v13h-3z"/><rect x="28" y="2.5" width="25" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="30.500" y="5" width="15" height="7" rx="1.500"/><path d="M55 6.500v4c1.500-.3 2-1 2-2s-.5-1.700-2-2z"/></svg></div>
+    <div class="fop-wids" id="fop-wids"></div>
+    <div class="fop-apps" id="fop-apps" aria-hidden="true"></div>
+    <div class="fop-dock" id="fop-dock" aria-hidden="true"></div>
+  </div>
+  <button type="button" class="fop-scrim" id="fop-scrim" aria-label="Close" tabindex="-1" hidden></button>
+  <div class="fop-menu" id="fop-menu" role="menu" aria-label="Widget" hidden><button type="button" role="menuitem" data-do="edit">Change this widget</button><button type="button" role="menuitem" data-do="open">Open the figure</button></div>
+  <section class="fop-sheet shut" id="fop-sheet" role="dialog" aria-modal="true" aria-label="Figure" tabindex="-1" inert><span class="fop-grab" id="fop-grab" aria-hidden="true"></span><div id="fop-body"></div></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('fop-' + id), root = document.getElementById('fop');
+  const n0 = (n, d = 0) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+  /* The same shop, 1 to 28 December, up to 2:40 pm. good: which direction is better. */
+  const FIGS = {
+    sales: { name: 'Sales', money: 1, good: 1, now: 48316, was: { last: 43905, usual: 41870, nov: 35240 }, days: [2170, 1654, 1523, 166, 1257, 1342, 814], how: 'Orders less returns and discounts, without tax.' },
+    orders: { name: 'Orders', good: 1, now: 612, was: { last: 655, usual: 604, nov: 498 }, days: [27, 21, 19, 2, 16, 20, 9], how: 'Every order placed. Cancelled orders are left out.' },
+    returns: { name: 'Returns', good: -1, now: 27, was: { last: 18, usual: 19, nov: 15 }, days: [1, 2, 1, 0, 0, 1, 1], how: 'Parcels that came back, counted on the day they were opened.' },
+    dispatch: { name: 'Time to dispatch', unit: 'days', dec: 1, good: -1, now: 1.4, was: { last: 2, usual: 1.9, nov: 1.4 }, days: [1.6, 1.5, 1.9, 2.2, 1.8, 1.4, 1.2], how: 'From payment to the courier’s first scan.' },
+    signups: { name: 'Sign-ups', good: 1, now: 61, was: { last: null, usual: null, nov: 44 }, days: [3, 4, 2, 0, 1, 3, 1], how: 'New addresses this month. The newsletter started in March.' }
+  };
+  const REF = { last: 'last December', usual: 'a usual December', nov: 'November' }, REFNAME = { last: 'Last December', usual: 'A usual December', nov: 'November' };
+  const DAYS = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Today'];
+  let wids = [{ fig: 'sales', ref: 'last', wide: 1 }, { fig: 'orders', ref: 'last' }, { fig: 'returns', ref: 'last' }];
+  let cur = 0, clock = '2:40', net = 'ok', tries = 0;
+
+  const val = (f, n) => `${f.money ? '$' : ''}${n0(n, f.dec)}`;
+  function verdict(f, ref) {
+    const was = f.was[ref];
+    if (was === null) return { tone: '', word: 'New', why: `Nothing to compare with yet` };
+    const d = f.now - was, share = Math.abs(d) / was, more = d > 0;
+    if (share < .02) return { tone: '', word: 'About the same', why: `as ${REF[ref]}` };
+    const amount = f.dec ? `${n0(Math.abs(d), 1)} ${f.unit} ${more ? 'more' : 'less'}` : was < 20 ? `${Math.abs(d)} ${more ? 'more' : 'fewer'}` : `${Math.round(share * 100)}% ${more ? 'more' : f.money ? 'less' : 'fewer'}`;
+    const ok = more === f.good > 0;
+    return { tone: ok ? 'good' : 'bad', up: more, word: ok ? 'Better' : 'Worse', why: `${amount} than ${REF[ref]}` };
+  }
+  const arrow = (up) => `<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="${up ? 'M9 15V3.5M4 8.200 9 3.200l5 5' : 'M9 3v11.500M4 9.800l5 5 5-5'}" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const face = (f, v) => `<span class="fop-num">${val(f, f.now)}${f.unit ? `<small>${f.unit}</small>` : ''}</span><span class="fop-word ${v.tone}">${v.tone ? arrow(v.up) : ''}${v.word}</span><span class="fop-why">${v.why}</span>`;
+  const h = (f, d) => Math.max(3, d / Math.max(...f.days, 1) * 100);
+
+  function drawWids() {
+    $('wids').innerHTML = wids.map((w, i) => { const f = FIGS[w.fig], v = verdict(f, w.ref);
+      return `<button type="button" class="fop-w ${w.wide ? 'wide' : ''}" data-w="${i}" aria-haspopup="menu"><span class="fop-name">${f.name}</span>${face(f, v)}${w.wide ? `<span class="fop-chart" aria-hidden="true">${f.days.map((d) => `<i style="height:${h(f, d)}%"></i>`).join('')}</span>` : ''}</button>`; }).join('');
+  }
+  const age = () => ({ ok: `<span>Counted at ${clock} pm</span><button type="button" class="fop-link" data-do="check">Check now</button>`, wait: `<span>Checking. Still showing ${clock} pm</span>`, fail: `<span><b class="bad">No connection.</b> Still showing ${clock} pm</span><button type="button" class="fop-link" data-do="check">Try again</button>` })[net];
+  function drawFigure() {
+    const w = wids[cur], f = FIGS[w.fig];
+    $('sheet').setAttribute('aria-label', f.name);
+    $('body').innerHTML = `<div class="fop-top"><h1>${f.name}</h1><button type="button" data-do="close">Done</button></div><span class="fop-why">December so far</span><div>${face(f, verdict(f, w.ref)).replace(/<span/g, '<span style="display:flex;align-items:center"').replace(/<small>/, '<small style="margin-left:6px">')}</div>
+      <div class="fop-week" role="img" aria-label="Last 7 days: ${f.days.map((d, i) => `${DAYS[i]} ${val(f, d)}`).join(', ')}">${f.days.map((d, i) => `<div>${val(f, d)}<i style="height:${h(f, d) * .68}%"></i>${DAYS[i]}</div>`).join('')}</div>
+      <p class="fop-how">${f.how}</p><div class="fop-age" id="fop-age">${age()}</div><button type="button" class="fop-main" data-do="edit">Change this widget</button>`;
+  }
+  function drawEdit() {
+    const w = wids[cur];
+    $('sheet').setAttribute('aria-label', 'Change this widget');
+    const list = (name, all, on) => Object.entries(all).map(([k, t]) => `<label class="fop-opt"><span>${t}</span><input type="radio" name="${name}" value="${k}" ${k === on ? 'checked' : ''}></label>`).join('');
+    $('body').innerHTML = `<div class="fop-top"><h1>Change this widget</h1><button type="button" data-do="close">Done</button></div>
+      <fieldset><legend>Show</legend>${list('fig', Object.fromEntries(Object.entries(FIGS).map(([k, f]) => [k, f.name])), w.fig)}</fieldset><fieldset style="margin-top:20px"><legend>Compare with</legend>${list('ref', REFNAME, w.ref)}</fieldset>`;
+  }
+  $('body').addEventListener('change', (e) => { wids[cur][e.target.name] = e.target.value; drawWids(); const w = wids[cur], f = FIGS[w.fig], v = verdict(f, w.ref); hf.announce(`${f.name} ${val(f, f.now)}. ${v.word}, ${v.why}`); });
+
+  function sheet(kind) {
+    menu(false); (kind === 'edit' ? drawEdit : drawFigure)();
+    $('sheet').classList.remove('shut'); $('sheet').inert = false; $('sheet').style.transform = ''; $('sheet').scrollTop = 0;
+    root.classList.toggle('dim', kind !== 'edit'); lift(kind === 'edit'); $('home').inert = true; $('scrim').hidden = false;
+    if (!hf.preview) $('sheet').focus({ preventScroll: true });
+  }
+  /* While a widget is being changed it slides up above the sheet, so every choice shows at once. */
+  function lift(on) { const w = $('wids').children[cur]; $('home').style.transform = on ? `translateY(${Math.min(0, root.clientHeight - $('sheet').offsetHeight - w.offsetTop - w.offsetHeight - 14)}px)` : ''; }
+  const back = () => { $('home').inert = false; $('wids').children[cur].focus({ preventScroll: true }); };
+  function close() {
+    if (!$('menu').hidden) { menu(false); return back(); }
+    if ($('sheet').inert) return;
+    $('sheet').style.transform = ''; $('sheet').classList.add('shut'); $('sheet').inert = true; $('scrim').hidden = true; root.classList.remove('dim'); lift(false); back();
+  }
+  function menu(on) {
+    $('menu').hidden = !on; $('scrim').hidden = !on; root.classList.toggle('dim', on);
+    if (!on) return;
+    const r = $('wids').children[cur].getBoundingClientRect(), o = root.getBoundingClientRect();
+    $('menu').style.top = r.bottom - o.top + 10 + 'px'; $('menu').style.left = Math.min(r.left - o.left, o.width - 260) + 'px';
+    $('home').inert = true; if (!hf.preview) $('menu').firstChild.focus();
+  }
+  let upAt = 0; // the finger that opened the menu also lands on the scrim when it lifts
+  addEventListener('pointerdown', () => { held = false; }, true);
+  addEventListener('pointerup', () => { if (held) upAt = performance.now(); }, true);
+  $('scrim').addEventListener('click', () => { if (performance.now() - upAt > 80) close(); });
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'); if (!b) return;
+    const what = b.dataset.do;
+    if (what === 'close') close(); else if (what !== 'check') sheet(what); else check();
+  });
+  function check() {
+    net = 'wait'; hf.announce('Checking'); $('age').innerHTML = age(); $('sheet').focus({ preventScroll: true });
+    setTimeout(() => {
+      if (++tries === 1) net = 'fail'; else { net = 'ok'; clock = '2:52'; if (tries === 2) { FIGS.sales.now += 85; FIGS.sales.days[6] += 85; FIGS.orders.now++; FIGS.orders.days[6]++; } }
+      drawWids(); hf.announce(net === 'fail' ? `No connection. Still showing ${clock} pm` : `Counted at ${clock} pm`); if ($('age')) drawFigure();
+    }, 1000);
+  }
+
+  /* A tap opens the figure. Holding offers to change the widget. */
+  let hold, held = false, at;
+  $('wids').addEventListener('pointerdown', (e) => {
+    const w = e.target.closest('[data-w]'); if (!w || e.button) return;
+    held = false; at = [e.clientX, e.clientY]; w.classList.add('held');
+    hold = setTimeout(() => { held = true; cur = +w.dataset.w; w.classList.remove('held'); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(12); menu(true); }, 450);
+  });
+  const let_go = () => { clearTimeout(hold); $('wids').querySelector('.held')?.classList.remove('held'); };
+  addEventListener('pointerup', let_go); addEventListener('pointercancel', let_go);
+  $('wids').addEventListener('pointermove', (e) => { if (at && Math.hypot(e.clientX - at[0], e.clientY - at[1]) > 10) let_go(); });
+  $('wids').addEventListener('click', (e) => { const w = e.target.closest('[data-w]'); if (!w || held) { held = false; return; } cur = +w.dataset.w; sheet('open'); });
+  $('wids').addEventListener('contextmenu', (e) => { const w = e.target.closest('[data-w]'); if (!w) return; e.preventDefault(); clearTimeout(hold); cur = +w.dataset.w; menu(true); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+    if (!$('menu').hidden && /Arrow(Up|Down)/.test(e.key)) { e.preventDefault(); const b = [...$('menu').children]; b[(b.indexOf(document.activeElement) + 1) % 2].focus(); }
+    if (e.key === 'Tab' && !$('sheet').inert) { const all = [...$('sheet').querySelectorAll('button, input:checked')], first = all[0], end = all.at(-1); if (e.shiftKey && (document.activeElement === first || document.activeElement === $('sheet'))) { e.preventDefault(); end.focus(); } else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); first.focus(); } }
+  });
+  /* Pull the sheet down to close it. */
+  let y0 = null;
+  $('grab').addEventListener('pointerdown', (e) => { y0 = e.clientY; $('grab').setPointerCapture(e.pointerId); $('sheet').style.transition = 'none'; });
+  $('grab').addEventListener('pointermove', (e) => { if (y0 !== null) $('sheet').style.transform = `translateY(${Math.max(0, e.clientY - y0)}px)`; });
+  const drop = (e) => { if (y0 === null) return; const far = e.type === 'pointerup' && e.clientY - y0 > 90; y0 = null; $('sheet').style.transition = ''; $('sheet').offsetWidth; $('sheet').style.transform = ''; if (far) close(); };
+  $('grab').addEventListener('pointerup', drop); $('grab').addEventListener('pointercancel', drop);
+
+  /* The rest of the home screen is only there to show where this lives. */
+  const app = ([name, c, path]) => `<div><i style="--c:var(--${c})"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg></i>${name}</div>`;
+  $('apps').innerHTML = [['Calendar', 'bad', '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>'], ['Photos', 'c4', '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 17 5-5 4 4 3-3 4 4"/>'], ['Maps', 'c6', '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>'], ['Clock', 'c3', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'], ['Notes', 'c4', '<path d="M6 3h9l4 4v14H6zM9 11h6M9 15h6"/>'], ['Weather', 'c1', '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M6 6l1 1M17 17l1 1M6 18l1-1M17 7l1-1"/>'], ['Wallet', 'c2', '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M15 12h6"/>'], ['Settings', 'c5', '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>']].map(app).join('');
+  $('dock').innerHTML = [['', 'good', '<path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3z"/>'], ['', 'c1', '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>'], ['', 'c6', '<path d="M4 5h16v11H9l-5 4z"/>'], ['', 'c5', '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>']].map(app).join('');
+
+  drawWids();
+  if (hf.preview && !hf.reducedMotion) {
+    let i = 0, t; const refs = ['usual', 'nov', 'last'];
+    const play = () => { t = setInterval(() => { const r = refs[i++ % 3]; wids.forEach((w) => { w.ref = r; }); drawWids(); }, 3200); };
+    hf.on('pause', () => clearInterval(t)); hf.on('resume', play); if (!hf.paused) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

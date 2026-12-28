@@ -24,7 +24,7 @@
   .answers button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 12px 8px 16px; border: 0; background: none; text-align: left; font-weight: var(--fw-medium); cursor: pointer; touch-action: manipulation; }
   .answers > li:first-child button { border-radius: calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0; } .answers > li:last-child button { border-radius: 0 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px); }
   .answers button > span { flex: 1; } .answers .ui-icon { color: var(--text-muted); }
-  .answers button:hover { background: var(--wash-1); } .answers button:active { background: var(--wash-2); }
+  @media (hover: hover) { .ask:not(.is-still) .answers button:hover { background: var(--wash-1); } } .answers button:active { background: var(--wash-2); }
   .answers button:focus-visible { outline-offset: -2px; }
   .answers button.is-chosen { background: var(--wash-accent); } .answers .is-chosen .ui-icon { color: var(--accent); }
   .was { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); flex: none !important; }
@@ -45,7 +45,7 @@
   const box = $('#ask');
   const METHOD = { id: 'how', short: 'Delivery method', ask: 'How should we deliver your order?', answers: [['Standard delivery', 'Free'], ['Express delivery', '$12.00'], ['Pick up in store', 'Free']] };
   const PLACE = { id: 'place', short: 'If you are out', ask: 'Where should we leave it if you are out?', answers: [['Front door'], ['Reception or front desk'], ['With a neighbour'], ['Do not leave it']] };
-  const STORE = { id: 'store', short: 'Store', ask: 'Which store will you pick it up from?', answers: [['Newtown', 'Today'], ['Parramatta', 'Today'], ['Bondi Junction', 'Tomorrow']] };
+  const STORE = { id: 'store', short: 'Store', ask: 'Which store will you pick it up from?', answers: [['Newtown'], ['Parramatta'], ['Bondi Junction']] };
   const NEWS = { id: 'news', short: 'Updates', ask: 'How should we send you updates?', answers: [['Text message'], ['Email'], ['Do not send updates']] };
   /* The second question depends on the first */
   const list = () => [METHOD, given.how === 'Pick up in store' ? STORE : PLACE, NEWS];
@@ -59,7 +59,18 @@
     return done.length ? `<ul class="far" aria-label="Your answers">${done.map((q) => `<li><span><small>${q.short}</small>${given[q.id]}</span><button class="ui-btn ui-btn--sm" type="button" data-change="${q.id}" aria-label="Change ${q.short}: ${given[q.id]}">Change</button></li>`).join('')}</ul>` : '';
   };
   const back = () => step ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-back>${icon('arrow-left')}Back</button>` : '<span>Delivery details</span>';
+  /* Every question is a step in the browser's history, so its Back button goes to the previous question.
+     Inside a frame the history belongs to the page around it, so there only our own Back is used. */
+  const alone = window === window.parent;
+  let trail = []; // the steps before this one
+  function go(to) { trail = [...trail, step]; step = to; if (alone) history.pushState({ step, trail }, ''); draw(); }
+  function goBack() {
+    if (alone && trail.length) { history.back(); return; }
+    step = trail.length ? trail.at(-1) : step - 1; trail = trail.slice(0, -1); dropped = ''; if (step === 3) step = next(); draw();
+  }
+  addEventListener('popstate', (e) => { if (!e.state || !('step' in e.state)) return; ({ step, trail } = e.state); if (step === 3) step = next(); dropped = ''; draw(); });
   function draw(focus = true) {
+    box.classList.add('is-still'); // the pointer has not moved yet: the answer that happens to be under it must not look chosen
     if (step < 3) {
       const q = list()[step];
       box.innerHTML = `<div class="top">${back()}<span class="ui-num">Question ${step + 1} of 3</span></div>
@@ -80,15 +91,16 @@
     box.querySelectorAll('.is-chosen').forEach((x) => { x.classList.remove('is-chosen'); x.querySelector('.was')?.remove(); x.querySelector('.ui-icon').outerHTML = icon('chevron-right'); });
     b.classList.add('is-chosen'); b.querySelector('.ui-icon').outerHTML = icon('check');
     waiting = true;
-    setTimeout(() => { step = next(); draw(); setTimeout(() => { waiting = false; }, 350); }, 180);
+    setTimeout(() => { go(next()); setTimeout(() => { waiting = false; }, 350); }, 180);
   }
   box.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || waiting) return;
     if (b.dataset.answer) answer(b);
-    else if ('back' in b.dataset) { step -= 1; dropped = ''; draw(); }
-    else if (b.dataset.change) { step = list().findIndex((q) => q.id === b.dataset.change); dropped = ''; draw(); }
+    else if ('back' in b.dataset) goBack();
+    else if (b.dataset.change) { const to = list().findIndex((q) => q.id === b.dataset.change); dropped = ''; go(to); }
     else if ('save' in b.dataset) $('#saved').textContent = 'Saved';
   });
+  box.addEventListener('pointermove', () => box.classList.remove('is-still'));
   /* Up and down walk the answers without choosing. Enter chooses. */
   box.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
@@ -101,6 +113,7 @@
   if (ui.state !== 'first-question') given.how = 'Express delivery';
   if (ui.state === 'finished') Object.assign(given, { place: 'Front door', news: 'Text message' });
   step = ui.state === 'changing' ? 0 : next();
+  if (alone) history.replaceState({ step, trail }, '');
   draw(false);
 </script>
 </body>

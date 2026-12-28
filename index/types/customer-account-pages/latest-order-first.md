@@ -89,4 +89,5 @@ One column: line, title, steps from top to bottom, actions, goods, then earlier 
 ## Also consider
 
 - [Account overview with sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/account-overview-with-side-menu.md): A sidebar lists the sections. The overview shows the current order and subscription.
+- [Open orders first, then past orders](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.

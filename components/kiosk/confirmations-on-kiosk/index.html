@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancel an order at a kiosk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cok { position: relative; width: 100%; height: 100%; min-height: 1000px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 24px; line-height: 32px; user-select: none; -webkit-user-select: none; }
+  .cok [hidden] { display: none !important; }
+  .cok button { border: 0; margin: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .cok button:focus-visible { outline: 6px solid var(--accent); outline-offset: 4px; }
+  .cok-page { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; }
+  .cok h1 { margin: 0; padding: 48px 44px 20px; font-size: 48px; line-height: 56px; font-weight: 800; }
+  .cok-list { margin: 0; padding: 0 44px; list-style: none; overflow-y: auto; }
+  .cok-list li { height: 132px; display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 20px; align-items: center; border-bottom: 2px solid var(--border); }
+  .cok-pic { width: 96px; height: 96px; border-radius: 20px; background: var(--surface-2); }
+  .cok-list b { display: block; font-size: 27px; line-height: 32px; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .cok-list small { font-size: 22px; color: var(--text-muted); }
+  .cok-qty { display: flex; align-items: center; } .cok-qty button { width: 72px; height: 72px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; } .cok-qty svg { width: 32px; height: 32px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; } .cok-qty span { width: 58px; text-align: center; font-size: 30px; font-weight: 700; }
+  .cok-list li.is-gone { grid-template-columns: minmax(0, 1fr) auto; } .cok-list .is-gone span { color: var(--text-muted); }
+  .cok-list .is-gone button { height: 76px; padding: 0 34px; border-radius: 38px; font-size: 26px; font-weight: 700; background: var(--accent); color: var(--on-accent); }
+  .cok-foot { padding: 22px 44px 48px; background: var(--surface); border-top: 2px solid var(--border); }
+  .cok-sum { display: flex; justify-content: space-between; margin: 0 0 20px; font-size: 34px; line-height: 42px; font-weight: 800; }
+  .cok-go { display: grid; grid-template-columns: 236px 1fr; gap: 20px; } .cok-go button { height: 112px; border-radius: 28px; font-size: 28px; font-weight: 700; background: var(--surface-2); } .cok-go .is-pay { background: var(--accent); color: var(--on-accent); font-size: 38px; }
+  .cok-go button[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); }
+
+  /* Takes the whole screen and puts the answers at the height of a hand, also from a wheelchair. */
+  .cok-ask { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; padding: 150px 56px 72px; background: var(--bg); text-align: center; }
+  .cok-ask h2 { margin: 0 0 18px; font-size: 64px; line-height: 72px; font-weight: 800; text-wrap: balance; } .cok-ask p { margin: 0; font-size: 34px; line-height: 44px; color: var(--text-muted); text-wrap: balance; }
+  .cok-num { margin: 34px auto 0; font-size: 150px; line-height: 160px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .cok-big { margin-top: auto; display: grid; gap: 22px; } .cok-big button { height: 150px; border-radius: 36px; font-size: 42px; font-weight: 800; background: var(--accent); color: var(--on-accent); } .cok-big .is-bad { height: 120px; font-size: 34px; background: var(--surface-2); color: var(--bad); }
+  .cok-start { position: absolute; inset: 0; z-index: 4; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; background: var(--accent) !important; color: var(--on-accent) !important; font-size: 36px; line-height: 46px; } .cok-start b { font-size: 88px; line-height: 96px; font-weight: 800; } .cok-start span { min-height: 46px; }
+</style>
+<main class="cok" id="cok">
+  <section class="cok-page" id="cok-page"><h1>Your order</h1><ul class="cok-list" id="cok-list"></ul>
+    <footer class="cok-foot"><p class="cok-sum"><span id="cok-n"></span><span id="cok-t"></span></p><div class="cok-go"><button type="button" id="cok-cancel">Cancel order</button><button type="button" class="is-pay" id="cok-pay"></button></div></footer></section>
+  <section class="cok-ask" id="cok-ask" role="alertdialog" aria-modal="true" aria-labelledby="cok-h" aria-describedby="cok-p" hidden></section>
+  <button type="button" class="cok-start" id="cok-start" hidden><b>Order here</b><span id="cok-why"></span></button>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('cok-' + i), list = $('list'), ask = $('ask');
+  const IDLE = 25000, LAST = 15;
+  const PIC = ['<path d="M22 44c0-14 12-20 26-20s26 6 26 20z" fill="var(--c4)"/><rect x="20" y="48" width="56" height="8" rx="4" fill="var(--c6)"/><rect x="20" y="60" width="56" height="14" rx="7" fill="var(--c2)"/>', '<path d="M28 40h40l-6 38H34z" fill="var(--c2)"/><path d="M34 40V22M43 40V16M53 40V18M62 40V24" stroke="var(--c4)" stroke-width="7" stroke-linecap="round"/>', '<path d="M30 26h36l-5 52H35z" fill="var(--c1)"/><path d="M52 26 58 12" stroke="var(--text)" stroke-width="4" stroke-linecap="round"/>', '<circle cx="48" cy="48" r="28" fill="var(--c4)"/><circle cx="48" cy="48" r="9" fill="var(--surface-2)"/>'].map((p) => `<svg class="cok-pic" viewBox="0 0 96 96" aria-hidden="true">${p}</svg>`);
+  const menu = () => [['Cheeseburger', 9.5, 2], ['Large fries', 4.5, 1], ['Lemonade', 4, 2], ['Cinnamon ring with extra sugar, warm', 3, 1]].map(([name, price, q], i) => ({ name, price, q, pic: PIC[i], was: q }));
+  let items = menu(), idleAt = performance.now(), countdown = null, back = null;
+  const money = (v) => '$' + v.toFixed(2), count = () => items.reduce((s, o) => s + o.q, 0), total = () => items.reduce((s, o) => s + o.q * o.price, 0);
+  const pcs = (n) => n === 1 ? '1 item' : `${n} items`, focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: false }); };
+
+  function draw() {
+    list.innerHTML = '';
+    items.forEach((o) => {
+      const li = document.createElement('li'); o.li = li;
+      if (!o.q) {
+        li.className = 'is-gone'; li.innerHTML = '<span></span><button type="button">Put back</button>'; li.firstChild.textContent = o.name + ' removed'; li.lastChild.setAttribute('aria-label', 'Put back ' + o.name);
+        li.lastChild.onclick = () => { if (performance.now() - o.t < 400) return; o.q = 1; draw(); focus(o.li.querySelector('button')); hf.announce(o.name + ' is back'); };
+      } else {
+        li.innerHTML = `${o.pic}<div><b></b><small>${money(o.price)}</small></div><div class="cok-qty"><button type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><span>${o.q}</span><button type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button></div>`;
+        li.querySelector('b').textContent = o.name; const [less, more] = li.querySelectorAll('button');
+        less.setAttribute('aria-label', (o.q === 1 ? 'Remove ' : 'One less ') + o.name); more.setAttribute('aria-label', 'One more ' + o.name);
+        less.onclick = () => { o.q--; if (!o.q) { o.t = performance.now(); hf.announce(o.name + ' removed'); } draw(); focus(o.li.querySelector('button')); };
+        more.onclick = () => { o.q = Math.min(20, o.q + 1); draw(); focus(o.li.querySelectorAll('button')[1]); };
+      }
+      list.append(li);
+    });
+    $('n').textContent = count() ? pcs(count()) : 'Nothing in your order'; $('t').textContent = money(total()); $('pay').textContent = count() ? 'Pay ' + money(total()) : 'Pay'; $('pay').setAttribute('aria-disabled', !count());
+  }
+  function screen(title, text, keepLabel, num) {
+    if (ask.hidden) back = document.activeElement;
+    ask.innerHTML = `<h2 id="cok-h"></h2><p id="cok-p"></p>${num ? `<div class="cok-num" id="cok-num" aria-hidden="true">${num}</div>` : ''}<div class="cok-big"><button type="button"></button><button type="button" class="is-bad">Cancel order</button></div>`;
+    $('h').textContent = title; $('p').textContent = text; const [keep, bad] = ask.querySelectorAll('button');
+    keep.textContent = keepLabel; keep.onclick = close; bad.onclick = () => over('Your order was cancelled. Nothing was charged.');
+    ask.hidden = false; $('page').inert = true; focus(keep);
+  }
+  function close() { clearInterval(countdown); countdown = null; ask.hidden = true; $('page').inert = false; idleAt = performance.now(); if (back?.isConnected) focus(back); }
+  /* The next customer must never find this order, whoever ended it. */
+  function over(why) { close(); $('page').inert = true; $('why').textContent = why; $('start').hidden = false; focus($('start')); hf.announce(why); clearTimeout(over.t); over.t = setTimeout(() => { $('why').textContent = 'Touch to start'; }, 5000); }
+  const ask1 = () => (count() ? screen('Cancel your order?', `All ${pcs(count())} are removed and you start again.`.replace('All 1 item are', '1 item is'), 'Keep my order') : over('Touch to start'));
+  $('cancel').onclick = ask1;
+  $('pay').onclick = () => { if (count()) over('Thank you. Your number is 47.'); };
+  $('start').onclick = () => { items = menu(); draw(); $('start').hidden = true; $('page').inert = false; idleAt = performance.now(); focus($('cancel')); };
+
+  /* Nobody there? Ask first, count down, then clear. Any touch is an answer. */
+  function still() {
+    let n = LAST;
+    screen('Are you still there?', 'Your order is cancelled when this reaches zero.', 'Yes, keep my order', n);
+    hf.announce(`Are you still there? ${LAST} seconds left.`);
+    countdown = setInterval(() => { if (hf.paused) return; n--; if (n <= 0) return over('The last order was cleared.'); $('num').textContent = n; if (n === 5) hf.announce('5 seconds left'); }, 1000);
+  }
+  setInterval(() => { if (hf.preview || hf.paused) { idleAt = performance.now(); return; } if ($('start').hidden && !countdown && performance.now() - idleAt > IDLE) still(); }, 500);
+  ['pointerdown', 'keydown'].forEach((t) => addEventListener(t, (e) => { idleAt = performance.now(); if (countdown && t === 'pointerdown' && !e.target.closest('button')) close(); }, true));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ask.hidden) close(); });
+  draw(); if (hf.preview) ask1();
+})();
+</script>
+<!-- handfeel:component:end -->
+
+</body>
+</html>

@@ -229,15 +229,15 @@ Wine glass, set of 6|Kitchen|48.95|43|
   $('#find')?.addEventListener('input', () => { shown = 25; refresh(); });
 
   /* ---- Add product: a short form, then the new row on top with a way back ---- */
-  const form = $('#add form'), need = [['a-name', 'Enter a name'], ['a-price', 'Enter a price above 0']];
+  const form = $('#add form'), need = [['a-name', 'Enter a name'], ['a-price', 'Enter a price, such as 49.95']];
   const wrong = (id, text) => { const f = document.getElementById(id), box = f.closest('.ui-field'); $('.ui-error', box)?.remove(); f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); if (text) { f.setAttribute('aria-invalid', true); f.setAttribute('aria-describedby', `${id}-e`); box.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); } return !!text; };
   form.addEventListener('input', (e) => e.target.getAttribute('aria-invalid') && wrong(e.target.id));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const price = parseFloat($('#a-price').value.replace(/[$,]/g, ''));
+    const typed = $('#a-price').value.replace(/[$,\s]/g, ''), price = /^\d*\.?\d+$/.test(typed) ? +typed : 0, stock = +$('#a-stock').value.replace(/\D/g, '');
     const bad = need.filter(([id, text]) => wrong(id, id === 'a-price' ? (price > 0 ? '' : text) : $(`#${id}`).value.trim() ? '' : text));
     if (bad.length) return document.getElementById(bad[0][0]).focus();
-    const p = { id: PRODUCTS.length, name: $('#a-name').value.trim(), sku: $('#a-sku').value.trim() || `NEW-${PRODUCTS.length + 1}`, group: $('#a-cat').value, price, stock: +$('#a-stock').value || 0, kind: +$('#a-stock').value ? '' : 'o', note: 'Added just now' };
+    const p = { id: PRODUCTS.length, name: $('#a-name').value.trim(), sku: $('#a-sku').value.trim() || `NEW-${PRODUCTS.length + 1}`, group: $('#a-cat').value, price, stock, kind: stock ? '' : 'o', note: 'Added just now' };
     PRODUCTS.unshift(p); fresh = p; if ($('#find')) $('#find').value = '';
     ui.close('add'); form.reset(); refresh();
     ui.toast(`${p.name} added`, { action: 'Undo', onAction: () => { PRODUCTS.splice(PRODUCTS.indexOf(p), 1); refresh(); hf.announce(`${p.name} removed`); } });
@@ -274,11 +274,19 @@ Wine glass, set of 6|Kitchen|48.95|43|
     if (old) $$('#list td:nth-child(3)').forEach((c) => c.classList.add('ui-muted'));
     $('#more')?.addEventListener('click', () => { shown += 25; refresh(); });
   }
+  // Rows done one after the other share one message: a pile of messages would cover the next rows.
+  let last = null;
   function order(list) {
-    const was = list.map((p) => p.note); list.forEach((p) => { p.kind = 'a'; p.note = 'Ordered just now'; }); left = due().length; refresh();
-    const next = $('[data-done]'); if (list.length === 1 && next) next.focus({ focusVisible: false }); else $('#h1').focus({ focusVisible: false });
-    ui.toast(list.length === 1 ? `${list[0].name} reordered` : `${list.length} products reordered`, { action: 'Undo', onAction: () => { list.forEach((p, i) => { p.kind = 'o'; p.note = was[i]; }); refresh(); } });
+    const at = due().indexOf(list[0]), one = list.length === 1, open = last?.note.isConnected ? last : null;
+    const all = [...(open?.all ?? []), ...list.map((p) => [p, p.note])]; open?.note.remove();
+    list.forEach((p) => { p.kind = 'a'; p.note = 'Ordered just now'; }); left = due().length; refresh();
+    const rows = $$('[data-done]'); (one && rows.length ? rows[Math.min(at, rows.length - 1)] : $('#h1')).focus({ focusVisible: false });
+    const note = ui.toast(all.length === 1 ? `${list[0].name} reordered` : `${all.length} products reordered`, { action: 'Undo', onAction: () => { all.forEach(([p, was]) => { p.kind = 'o'; p.note = was; }); refresh(); } });
+    last = { note, all };
   }
+  // The main button stands at the right edge on a desktop. On a phone the buttons start at the left, so there it comes first.
+  const small = matchMedia('(max-width: 640px)'), arrange = () => (small.matches ? $('#main').after($('#add-new')) : $('#add-new').after($('#main')));
+  small.addEventListener('change', arrange); arrange();
   const check = () => { state = 'loading'; refresh(); setTimeout(() => { state = 'known'; refresh(); $('#h1').focus({ focusVisible: false }); }, 900); };
   $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-done]'); if (b) order([PRODUCTS.find((p) => p.id === +b.dataset.done)]); });
   $('#main').addEventListener('click', () => (state === 'known' ? order(due()) : check()));

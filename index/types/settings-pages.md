@@ -4,7 +4,7 @@
 Let someone find a setting, change it, and see that it was saved.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: preferences, account settings, configuration page, options page, admin settings, control panel, workspace settings.
+5 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: preferences, account settings, configuration page, options page, admin settings, control panel, workspace settings, settings modal, settings search, inherited settings.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose

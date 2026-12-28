@@ -24,7 +24,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Press the switch. It stays off, and the menu opens with the first choice in focus
 2. Choose an end. The menu closes, the switch goes on, and the line says until when
-3. Pick a date opens a calendar from tomorrow on. It ends at 8:00 am on that day, and the calendar says so
+3. Pick a date opens a calendar with the days up to today crossed out. Under it: From tomorrow on. It ends at 8:00 am on that day.
 4. Change opens the same menu with the present choice marked
 5. Switch off early: at once, without a question. Undo brings back the same end
 6. At the end it switches itself off, and the line says when: Turned itself off today, 8:00 am
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Leave out choices that have already passed
 - Two or three ready ends, not eight: one length (For 1 hour) and one or two moments (Until tomorrow, Until Monday)
 - Leave out the open end where it would be unsafe or costly
-- Time left is in minutes and hours up to two days, then in days, and is kept up to date while the page is open
+- Time left: minutes under an hour, hours and minutes up to six hours, whole hours up to two days, then days. It is kept up to date while the page is open
 - The end is kept and carried out on the server, in the time zone of the person
 
 ## States
@@ -44,7 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Choosing: the menu is open, and the switch is still off
 - On until a time: the end, the time left, Change
 - On with no end: Paused until you turn it off, and No end date
-- Turned off early: Undo, until this switch is used again
+- Turned off early: Turned off, with Undo, until this switch is used again
 - Ended by itself: when it happened
 
 ## Keyboard
@@ -68,7 +68,7 @@ The choices come up as a sheet from the bottom edge, with rows of at least 44 px
 
 ## Wording
 
-- Always give the day and the time, never only in 3 days
+- Always give the day and the time: Paused until 4:20 pm today, On until Monday 4 Jan, 8:00 am. The time left comes second
 - The name stays the same on and off; the line under it changes
 
 ## The same job elsewhere

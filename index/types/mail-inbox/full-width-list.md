@@ -4,12 +4,12 @@
 One line per message across the page; a message opens as its own page.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Lots of mail, much of it cleared in groups without opening, and inboxes inside another product.
 - Avoid when: People read nearly every message, or need to look at the list while they read.
 - Gains: Shows about twice as many messages as three panes; Ticking many and clearing them at once is easy; The message gets the whole width and its own address
-- Costs: The list is gone while you read; Back and forth for each message, unless people use next and previous; A long line is hard to follow on a very wide screen
+- Costs: The list is gone while you read; Looking something up and returning takes 5 presses, against 2 with panes; A long line is hard to follow on a very wide screen
 - Seen in: Gmail (no split)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/full-width-list.html (add `?state=open`, `?state=empty`, `?state=loading`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/full-width-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/full-width-list-phone.jpg)
@@ -36,6 +36,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Every change shows a toast with Undo for 8 seconds. Z undoes too.
 - Later offers this afternoon 2 pm, tomorrow 8 am, Monday 8 am, or a day from a calendar.
 - A half-written reply is kept as a draft when you leave, and the row says Draft.
+- After something is put away, another press to put away is ignored for 400 ms, and holding E archives one message only.
+- Search covers all folders. Clearing it returns to the same place in the list.
 
 ## States
 
@@ -81,3 +83,11 @@ Rows get three lines: sender and time, subject, one line of text. A "Select" but
 - [Three-pane inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
 - [Split inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
 - [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+
+## Tested by agents, not by people
+
+- Feel: Fast to scan, and calm to read. Going in and out of messages is the price.
+- Reached 10 of 10 goals, 3 presses on average, ease 5.4 of 7
+- Easy: Most of what is new is in view at once; Three ticks and one press clear three messages; Back returns to the same row, marked
+- Hard: 5 presses to look something up and return; The deadline of the urgent message is only in its text
+- Verdict: ship

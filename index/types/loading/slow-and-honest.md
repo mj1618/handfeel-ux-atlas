@@ -4,12 +4,12 @@
 After 5 seconds it says how long it usually takes, with Cancel and Notify me.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Reports, searches, imports and other systems that take 5 seconds to 2 minutes
 - Avoid when: It is always quick, it takes many minutes, or you can show a real progress bar
 - Gains: People can decide to wait, stop or do something else; Slow can be told apart from broken; Cancel brings back what was there before
-- Costs: The usual time has to be measured; The server has to go on without the page, and be able to stop; More to read than a spinner
+- Costs: The usual time has to be measured; The server has to go on without the page, and be able to stop; More to read than a spinner; Nothing to read or cancel in the first 5 seconds
 - Seen in: IBM Carbon (advises a notification when a process may take minutes), Nielsen Norman Group (expected time and a way to interrupt after 10 seconds)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/slow-and-honest.html (add `?state=first-seconds`, `?state=very-slow`, `?state=cancelled`, `?state=failed`, `?state=loaded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/slow-and-honest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/slow-and-honest-phone.jpg)
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Count up, never down, and never show an invented percentage.
 - Cancel goes back to the rows and the filter from before. On a first opening it says so and offers to load again.
 - In a real product the message appears on whatever page the person is on. The demo has one page and shows it there.
+- Another filter during the wait starts again from the beginning, with a new count.
 - Over about 2 minutes, run it in the background from the start: see long-jobs.
 
 ## States
@@ -84,3 +85,12 @@ The same order in one column, with the two buttons side by side when they fit.
 ## Also consider
 
 - [Spinner](https://mj1618.github.io/handfeel-ui-library/index/types/loading/spinner.md): A small turning circle where the content or the result will appear.
+
+## Tested by agents, not by people
+
+- Feel: Honest and in control after 5 seconds; before that it is only a spinner.
+- Reached 8 of 10 goals, 1 presses on average, ease 4.2 of 7
+- Easy: Usual time and time so far stand next to each other; Cancel brought back the earlier rows and filter; The spinner does not move when the words appear
+- Hard: No Cancel in the first 5 seconds; The demo has one page, so the message arrives on the page you are on
+- Still open: Notify me cannot be tried from another page, because the demo has only one.
+- Verdict: ship

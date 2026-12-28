@@ -45,7 +45,7 @@ body { background: var(--bg); overflow: hidden; }
 
 .view { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; position: relative; scrollbar-width: none; } .view::-webkit-scrollbar { display: none; }
 .pg { display: grid; gap: var(--sp-5); align-content: start; max-width: 640px; min-height: 100%; margin: 0 auto; padding: var(--sp-2) var(--sp-4) var(--sp-6); } .pg > * { min-width: 0; }
-.pg h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .pg p { margin: 0; }
+.pg h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .pg p { margin: 0; overflow-wrap: anywhere; }
 .pg .lead { color: var(--text-muted); margin-top: -4px; } .pg .name { margin: 0; font-size: 24px; line-height: 30px; letter-spacing: -.015em; text-wrap: balance; }
 .sec { display: grid; gap: var(--sp-1); } .sec > .ui-spread { min-height: 28px; }
 .rows { list-style: none; margin: 0 calc(-1 * var(--sp-4)); padding: 0; } .rows li + li { border-top: 1px solid var(--line); } .rows.has-pic li + li { border: 0; }
@@ -88,11 +88,13 @@ a.row:hover { background: var(--wash-1); } a.row:active { background: var(--wash
 .strip__run { flex: 1; min-width: 0; display: flex; overflow: auto hidden; scrollbar-width: none; padding: 0 var(--sp-2); mask-image: linear-gradient(to left, transparent, black 28px); } .strip__run::-webkit-scrollbar { display: none; }
 .strip a { position: relative; flex: none; display: flex; align-items: center; gap: 6px; height: 52px; padding: 0 12px; color: var(--text-muted); font-size: 16px; font-weight: var(--fw-medium); text-decoration: none; } @media (hover: hover) { .strip a:hover { color: var(--text); } } .strip a:last-child { margin-right: 20px; }
 .strip a[aria-current] { color: var(--text); font-weight: var(--fw-strong); } .strip a[aria-current]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); }
-.strip__all { flex: none; width: 48px; display: grid; place-items: center; border: 0; background: none; cursor: pointer; } .strip__all:hover { background: var(--wash-1); } .strip__all .ui-icon { transition: rotate var(--dur-2); } .strip__all[aria-expanded=true] .ui-icon { rotate: 180deg; }
+.strip__all { position: relative; flex: none; width: 48px; display: grid; place-items: center; border: 0; background: none; cursor: pointer; } .strip__all:hover { background: var(--wash-1); } .strip__all .ui-icon { transition: rotate var(--dur-2); } .strip__all[aria-expanded=true] .ui-icon { rotate: 180deg; }
+.strip__all.has-new::after { content: ""; position: absolute; top: 13px; right: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface); }
+.strip a, .all a { user-select: none; } .all a .ui-count { margin-left: auto; }
 @container phone (max-height: 480px) { .strip a { height: 44px; } }
 .pager { flex: 1; min-height: 0; display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; } .pager::-webkit-scrollbar { display: none; }
 .panel { flex: 0 0 100%; min-width: 0; overflow: hidden auto; scroll-snap-align: start; scroll-snap-stop: always; scrollbar-width: none; overscroll-behavior-y: contain; } .panel::-webkit-scrollbar { display: none; } .panel > .pg { padding-top: var(--sp-4); }
-.all { position: absolute; z-index: 11; left: 0; right: 0; top: 53px; display: grid; grid-template-columns: 1fr 1fr; padding: var(--sp-2); background: var(--surface-float); border-radius: 0 0 var(--r-lg) var(--r-lg); box-shadow: 0 16px 28px -12px rgb(10 15 17 / .3); max-height: calc(100% - 60px); overflow: auto; }
+.all { position: absolute; z-index: 11; left: 0; right: 0; top: 53px; display: grid; grid-template-columns: 1fr 1fr; padding: var(--sp-2); background: var(--surface-float); border-radius: 0 0 var(--r-lg) var(--r-lg); box-shadow: 0 0 0 1px var(--line), 0 16px 28px -12px rgb(10 15 17 / .3); max-height: calc(100% - 60px); overflow: auto; }
 @media (min-width: 640px) and (min-height: 500px) { .all { top: 91px; } .is-side .all { top: 71px; } } @media (max-height: 480px) { .all { top: 45px; grid-template-columns: repeat(4, 1fr); } } @container phone (max-height: 480px) { .all { grid-template-columns: repeat(4, 1fr); } }
 .all a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 var(--sp-3); border-radius: var(--r-md); color: var(--text); font-size: 16px; text-decoration: none; } .all a:hover { background: var(--wash-1); } .all a > .ui-icon { color: var(--text-muted); } .all a[aria-current] { background: var(--wash-accent); color: var(--accent); font-weight: var(--fw-strong); } .all a[aria-current] > .ui-icon { color: inherit; }
 .is-typing .strip { display: none; }
@@ -122,7 +124,7 @@ a.row:hover { background: var(--wash-1); } a.row:active { background: var(--wash
 <script>
 /* Places side by side: press a name, or push the page sideways to the next one. Things open over the row. */
 const RUN = ['home', 'orders', 'products', 'messages', 'returns', 'discounts', 'payouts', 'settings'];
-let quiet = false;
+let quiet = false, marked, gliding = false;
 const pager = () => document.querySelector('.pager'), panel = (id) => document.querySelector(`.panel[data-p="${id}"]`), deep = () => cur.path.includes('/') || !!cur.via;
 const opt = {
   top: RUN, scroller: () => deep() ? view : panel(cur.path) ?? view,
@@ -132,14 +134,15 @@ const opt = {
     view.innerHTML = ''; draw(); slideTo(p, how === 'switch');
   },
   again() { if (deep()) view.innerHTML = page(cur.path); else { const y = panel(cur.path).scrollTop; panel(cur.path).innerHTML = inner(cur.path); panel(cur.path).scrollTop = y; } },
-  nav() {
-    const at = inPlace(cur.path), run = $('.strip__run'); if (!run.children.length) run.innerHTML = RUN.map((id) => `<a href="#/${id}" data-go="${id}">${place(id).name}<span data-n></span></a>`).join('');
-    $$('a', run).forEach((a) => { const p = place(a.dataset.go), n = p.count?.() ?? 0; if (at === p.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); $('[data-n]', a).innerHTML = n ? `<span class="ui-count${p.id === 'messages' ? ' ui-count--accent' : ''}">${n}<span class="ui-sr"> ${p.id === 'returns' ? 'to approve' : 'new'}</span></span>` : ''; });
+  nav(at = inPlace(cur.path)) {
+    marked = at; const run = $('.strip__run'); if (!run.children.length) run.innerHTML = RUN.map((id) => `<a href="#/${id}" data-go="${id}">${place(id).name}<span data-n></span></a>`).join('');
+    $$('a', run).forEach((a) => { const p = place(a.dataset.go); if (at === p.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); $('[data-n]', a).innerHTML = count(p.id); });
     const a = $('[aria-current]', run); if (a && run.offsetWidth) run.scrollTo({ left: a.offsetLeft - (run.offsetWidth - a.offsetWidth) / 2, behavior: quiet || hf.reducedMotion ? 'auto' : 'smooth' });
+    hint();
   },
   over(on) {
     $('.over').hidden = !on; pager().inert = on; $('.strip__all').setAttribute('aria-expanded', on); const box = $('.all'); box.hidden = !on;
-    if (on) { box.innerHTML = RUN.map((id) => `<a href="#/${id}" data-go="${id}"${cur.path === id ? ' aria-current="page"' : ''}>${place(id).icon}${place(id).name}</a>`).join(''); if (!arriving) $('[aria-current]', box).focus({ preventScroll: true }); } else $('.strip__all').focus({ preventScroll: true });
+    if (on) { box.innerHTML = RUN.map((id) => `<a href="#/${id}" data-go="${id}"${cur.path === id ? ' aria-current="page"' : ''}>${place(id).icon}${place(id).name}${count(id)}</a>`).join(''); if (!arriving) $('[aria-current]', box).focus({ preventScroll: true }); } else $('.strip__all').focus({ preventScroll: true });
   },
   do: { all() { cur.over ? closeOver() : openOver(); } },
   pick(id) { if (cur.over) return closeOver(cur.path === id ? null : () => beside(id)); if (cur.path === id) return visit(id); beside(id); },
@@ -147,9 +150,12 @@ const opt = {
 };
 /* Swiping past six places must not leave six steps behind: Back leads to Today, and from Today out. */
 function beside(id) { if (cur.path === 'home') go(id, { how: 'switch' }); else if (id === 'home' && cur.i && cur.prev === 'home') history.back(); else go(id, { replace: true, how: 'switch' }); }
+const count = (id) => { const n = place(id).count?.() ?? 0; return n ? `<span class="ui-count${id === 'messages' ? ' ui-count--accent' : ''}">${n}<span class="ui-sr"> ${id === 'returns' ? 'to approve' : 'new'}</span></span>` : ''; };
+/* New messages while their word is past the edge of the row: a dot on the arrow says so. */
+function hint() { const n = news(), run = $('.strip__run').getBoundingClientRect(), c = $('[data-go=messages] .ui-count', $('.strip__run'))?.getBoundingClientRect(), out = !!c && run.width > 0 && (c.right > run.right - 14 || c.left < run.left), b = $('.strip__all'); b.classList.toggle('has-new', out); b.setAttribute('aria-label', out ? `All places, ${n} new messages` : 'All places'); }
 const inner = (id) => `<h1 class="ui-sr" tabindex="-1">${place(id).name}</h1>${page(id)}`;
 function draw() { const now = pager(); if (!now.children.length) now.innerHTML = RUN.map((id) => `<section class="panel" data-p="${id}" aria-label="${place(id).name}"></section>`).join(''); RUN.forEach((id) => { panel(id).innerHTML = inner(id); panel(id).scrollTop = kept[id] ?? 0; panel(id).inert = id !== cur.path; }); }
-function slideTo(id, smooth) { const p = pager(), x = panel(id).offsetLeft - p.offsetLeft; if (Math.abs(p.scrollLeft - x) < 2) return; const near = Math.abs(p.scrollLeft - x) < p.offsetWidth * 1.5; p.scrollTo({ left: x, behavior: smooth && near && !hf.reducedMotion ? 'smooth' : 'instant' }); }
+function slideTo(id, smooth) { const p = pager(), x = panel(id).offsetLeft - p.offsetLeft; if (Math.abs(p.scrollLeft - x) < 2) return; const near = Math.abs(p.scrollLeft - x) < p.offsetWidth * 1.5; gliding = smooth && near; p.scrollTo({ left: x, behavior: smooth && near && !hf.reducedMotion ? 'smooth' : 'instant' }); }
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
 const phone = $('.phone'), view = $('.view'), framed = matchMedia('(min-width: 640px) and (min-height: 500px)');
@@ -358,11 +364,14 @@ function start() {
 document.addEventListener('ui:state', start);
 
 let still; pager().addEventListener('scroll', (e) => {
-  if (e.target !== pager() || deep()) return; clearTimeout(still); still = setTimeout(() => { const w = pager().offsetWidth; if (!w || cur.over) return; const id = RUN[Math.round(pager().scrollLeft / w)]; if (id !== cur.path) beside(id); }, 90);
+  if (e.target !== pager() || deep()) return; const wide = pager().offsetWidth, near = RUN[Math.round(pager().scrollLeft / (wide || 1))];
+  if (wide && !gliding && !cur.over && near !== marked) opt.nav(near); /* the line follows the page while it is being pushed */
+  clearTimeout(still); still = setTimeout(() => { gliding = false; const w = pager().offsetWidth; if (!w || cur.over) return; const id = RUN[Math.round(pager().scrollLeft / w)]; if (id !== cur.path) beside(id); }, 90);
 });
 new ResizeObserver(() => { if (!deep() && panel(cur.path)) { pager().scrollLeft = panel(cur.path).offsetLeft - pager().offsetLeft; } }).observe(pager());
+$('.strip__run').addEventListener('scroll', () => hint());
 $('.over').addEventListener('click', () => closeOver());
-phone.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cur.over) { e.preventDefault(); closeOver(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cur.over) { e.preventDefault(); closeOver(); } });
 /* The same push with a mouse, for whoever tries this on a computer. */
 pager().addEventListener('pointerdown', (e) => {
   if (e.pointerType !== 'mouse' || e.button || e.target.closest('input')) return; const p = pager(), x0 = e.clientX, y0 = e.clientY, from = p.scrollLeft; let dx = 0, on = false;

@@ -87,4 +87,5 @@ The panel is gone. One row under the tabs shows the state and the launch date, a
 - [Project brief with key links](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-brief-with-key-links.md): A written page: why, key links, what counts as done, the plan. Work sits in tabs.
 - [Key figures overview](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-figures-overview.md): Four big figures: done, late, launch date, budget. Press one to see what is behind it.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.

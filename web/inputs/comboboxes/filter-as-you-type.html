@@ -104,13 +104,14 @@
       let job = 0, wait, slow, speak, rows = [], pending = false, queued = false;
       const nav = ui.listbox(text, list, { first: false, pick: (el) => run(rows[+el.dataset.i]) });
       const run = (r) => r.run(me);
-      const draw = ({ groups, foot: line = '', first = true, say }) => {
+      const draw = ({ groups, foot: line = '', first = true, current, say }) => {
         rows = []; list.innerHTML = groups.map((g) => {
           const html = g.rows.map((r) => { const i = rows.push(r) - 1; return `<div class="ui-option${r.note ? ' ui-option--note' : ''}" role="option" id="${list.id}-${i}" data-i="${i}" aria-selected="${!!r.on}"${r.off || r.note ? ' aria-disabled="true"' : ''}>${r.html}</div>`; }).join('');
           return `<div role="group"${g.last ? ' class="pick__last"' : ''}${g.label ? ` aria-label="${esc(g.label)}"` : ''}>${g.label ? `<div class="ui-listbox__label" aria-hidden="true">${esc(g.label)}</div>` : ''}${html}</div>`;
         }).join('');
-        foot.textContent = line; list.scrollTop = 0; nav.set(first ? nav.all()[0] : null, false);
+        foot.textContent = line; list.scrollTop = 0; const now = current ? rows.findIndex((r) => r.record === current) : -1;
         if (me.popup) fit();
+        nav.set(now >= 0 ? list.querySelector(`[data-i="${now}"]`) : first ? nav.all()[0] : null, now >= 0);
         clearTimeout(speak); if (say) speak = setTimeout(() => hf.announce(say), 500);
         const only = nav.all(); if (queued && only.length === 1 && rows[+only[0].dataset.i].record) run(rows[+only[0].dataset.i]); queued = false;
       };
@@ -155,8 +156,10 @@
     }
     function set(record, quiet) {
       value = record; typed = false; kept = ''; input.value = record ? o.label(record) : ''; paint(); shut();
-      tell(record ? o.after(record) : o.hint); if (!quiet) o.change?.(record);
+      tell(record ? o.after(record) : o.hint); if (!quiet) o.change?.(record); rest();
     }
+    /** A chosen record is one piece: it is selected, so the next letter starts a new search instead of being added to the name. Its start stays in sight. */
+    const rest = () => { if (!value || document.activeElement !== input) return; input.setSelectionRange(0, narrow.matches ? 0 : input.value.length, 'backward'); input.scrollLeft = 0; };
     under.text.addEventListener('input', () => { typed = true; paint(); tell(o.hint); if (live) under.ask(input.value); else open(input.value); });
     over.text.addEventListener('input', () => { put(over.text.value); over.ask(kept); });
     input.addEventListener('keydown', (e) => {
@@ -181,7 +184,7 @@
     over.text.setAttribute('aria-expanded', true); input.setAttribute('aria-expanded', false);
     addEventListener('resize', () => { if (live === under) fit(); });
     narrow.addEventListener('change', setMode); setMode(); tell(o.hint); paint();
-    return { set, hold(q) { value = null; typed = true; shut(); input.value = q; paint(); }, open, shut, tell, input, box, get value() { return value; }, get narrow() { return narrow.matches; },
+    return { set, focus() { input.focus({ preventScroll: true }); rest(); }, hold(q, keep) { if (!keep) value = null; typed = true; shut(); input.value = q; paint(); }, open, shut, tell, input, box, get value() { return value; }, get narrow() { return narrow.matches; },
       /** As if somebody typed q. quiet: when the page opens with it. */
       type(q, quiet) { if (!narrow.matches) { typed = true; input.value = q; paint(); } open(q, quiet); }, patch: (record, html) => live?.patch(record, html), retype(q) { if (live === over) put(q); else { typed = true; input.value = q; } live.ask(q, true); } };
   }
@@ -189,7 +192,7 @@
   const showing = (state) => hf.preview || state !== 'default' || !matchMedia('(max-width: 640px)').matches;
 
   /* ---------- Customers: a few written by hand, the rest made up from word lists so that a long list is really long ---------- */
-  const CITIES = [['Sydney', 2000], ['Melbourne', 3000], ['Brisbane', 4000], ['Perth', 6000], ['Adelaide', 5000], ['Hobart', 7000], ['Newcastle', 2300], ['Geelong', 3220]];
+  const CITIES = [['Sydney', 2000, '02'], ['Melbourne', 3000, '03'], ['Brisbane', 4000, '07'], ['Perth', 6000, '08'], ['Adelaide', 5000, '08'], ['Hobart', 7000, '03'], ['Newcastle', 2300, '02'], ['Geelong', 3220, '03']];
   const customer = (name, company, email, phone, city, postcode, last, more) => ({ name, company, email, phone, city, postcode: String(postcode), last, ...more });
   const CUSTOMERS = [
     customer('Sarah Mitchell', 'Bright Dental', 'sarah@brightdental.example', '0491 570 156', 'Perth', 6000, '2026-12-18'),
@@ -213,8 +216,8 @@
     const last = 'Allen Anderson Baker Bennett Brown Campbell Clark Collins Cooper Davis Edwards Evans Foster Garcia Gray Green Hall Harris Hill Hughes Jackson Johnson Jones King Lewis Lopez Martin Martinez Moore Morgan Morris Murphy Nelson Nguyen Parker Phillips Price Reed Roberts Robinson Rogers Scott Shah Singh Smith Stewart Taylor Thompson Turner Walker Ward Watson White Williams Wilson Wood Wright Young'.split(' ');
     const what = 'Bakery Books Builders Catering Cleaning Clinic Coffee Consulting Dental Design Electrical Fitness Flowers Garage Gardens Homewares Hotel Kitchens Legal Logistics Painting Pharmacy Photography Plumbing Printing Roofing School Security Studio Travel'.split(' ');
     const where = 'Bayside Central City Coastal Eastside Hillside Lakeside Metro Northern Parkside Riverside Southern Station Sunrise Village Westgate'.split(' ');
-    while (CUSTOMERS.length < 12480) { const a = any(first), b = any(last), [city, code] = any(CITIES), firm = `${num(3) ? any(where) : b} ${any(what)}`;
-      CUSTOMERS.push(customer(`${a} ${b}`, firm, `${a}.${b}@${firm.replace(' ', '')}.example`.toLowerCase(), `(0${2 + num(7)}) 5550 ${String(num(1e4)).padStart(4, '0')}`, city, code + num(60), D.iso(D.addDays(D.today(), -5 - num(900))))); }
+    while (CUSTOMERS.length < 12480) { const a = any(first), b = any(last), [city, code, area] = any(CITIES), firm = `${num(3) ? any(where) : b} ${any(what)}`;
+      CUSTOMERS.push(customer(`${a} ${b}`, firm, `${a}.${b}@${firm.replace(' ', '')}.example`.toLowerCase(), `(${area}) 5550 ${String(num(1e4)).padStart(4, '0')}`, city, code + num(60), D.iso(D.addDays(D.today(), -5 - num(900))))); }
   }
   CUSTOMERS.forEach((r, i) => { r.id = i; r.no = `C-${10042 + ((i * 7919) % 89993)}`; r.text = words(`${r.name} ${r.company} ${r.city}`) + r.email; r.nums = `${digits(r.phone)}|${r.no.slice(2)}|${r.postcode}`; });
   const day = (iso) => (iso === D.iso(D.today()) ? 'Today' : D.text(D.fromIso(iso), iso.slice(0, 4) !== '2026'));
@@ -274,7 +277,7 @@
       view(q, { rows, total }) {
         if (rows.length) return { groups: [{ rows: rows.map((r) => customerRow(r, q, r === field.value, field.set)) }], foot: total > rows.length ? `First ${rows.length} of ${count(total)}. Type more to narrow it.` : people(total), say: people(total) };
         const near = meant(q);
-        return { say: `No customers match ${q}${near ? `. Did you mean ${near}?` : ''}`, groups: [{ rows: [{ note: true, html: `<span class="ui-option__text">No customers match “${esc(q.trim())}”</span>` },
+        return { say: `No customers match ${q}. ${near ? `Did you mean ${near}?` : 'Try the company or a phone number.'}`, groups: [{ rows: [{ note: true, html: `<span class="ui-two"><span>No customers match “${esc(q.trim())}”</span>${near ? '' : '<small>Try the company or a phone number</small>'}</span>` },
           ...(near ? [{ run: () => field.retype(near), html: `${ui.icon('search')}<span class="ui-option__text">Search for <b>${esc(near)}</b></span>` }] : [])] }] };
       },
       failed: (q, again) => ({ say: 'Search failed. Press Enter to try again.', groups: [{ rows: [{ note: true, html: `${ui.icon('offline')}<span class="ui-option__text">Search failed</span>` }, { run: again, html: `${ui.icon('refresh')}<span class="ui-option__text">Try again</span>` }] }] }), ...more });

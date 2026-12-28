@@ -1,0 +1,124 @@
+{
+  "id": "confirmations-on-panel",
+  "name": "Two-step command on a panel",
+  "origin": "sourced",
+  "equivalentOf": "confirmations",
+  "summary": "Choose the machine and the command, read what will happen, then press Execute within 15 seconds.",
+  "description": "The first press only prepares a command and the second, in another place, sends it. Between the two the panel names the machine, the act and its effect. A command nobody executes is dropped, and choosing another machine clears it. After Execute the panel says sent and waits: it reports stopped only when the machine confirms it, and not known when there is no answer.",
+  "level": "pattern",
+  "tier": "specialist",
+  "usefulness": 30,
+  "formFactors": [
+    "panel"
+  ],
+  "category": "controls",
+  "domains": [
+    "industrial"
+  ],
+  "styles": [
+    "industrial",
+    "dense-pro"
+  ],
+  "interactions": [
+    "tap",
+    "crown",
+    "keyboard"
+  ],
+  "aka": [
+    "select before operate",
+    "SBO",
+    "arm and execute",
+    "two-step control",
+    "HMI confirm"
+  ],
+  "tags": [
+    "interlock",
+    "timeout",
+    "feedback",
+    "machine",
+    "operator"
+  ],
+  "sources": [
+    {
+      "title": "Multilin 845 instruction manual, page 430: Select Before Operate",
+      "url": "https://www.manualslib.com/manual/1298097/Ge-845.html?page=430",
+      "product": "GE Multilin 845",
+      "publisher": "GE, on ManualsLib",
+      "howUsed": "A breaker must be selected before it can be operated. The selection is dropped after a set time or with Escape.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "FactoryPMI Two-Step Control with SQLTags: Safe HMI Output Pattern",
+      "url": "https://industrialmonitordirect.com/de/blogs/knowledgebase/factorypmi-two-step-control-with-sqltags-safe-hmi-output-pattern",
+      "product": "FactoryPMI",
+      "publisher": "Industrial Monitor Direct",
+      "howUsed": "A select button and an execute button must both be active before the output is written, and each resets by itself after a few seconds.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Best Practices for HMI Design in Industrial and Safety-Critical Applications",
+      "url": "https://automationresources.mouser.com/hmi-industrial-pc/best-practices-for-hmi-design-in-industrial-and-safety-critical-applications",
+      "product": "Industrial HMI",
+      "publisher": "Mouser Electronics",
+      "howUsed": "Confirm commands with large consequences, such as shutting down a process, and use two steps against accidental triggers.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "The written effect of each command, the reason why a command is blocked and the not known state are our additions. Times are examples, not recommendations.",
+  "whenToUse": [
+    "Starting, stopping or resetting equipment from a screen",
+    "A slip costs product, time or safety"
+  ],
+  "whenNotToUse": [
+    "Emergency stop: that is a physical button and never asks",
+    "Frequent small adjustments, such as a setpoint",
+    "As the only protection for people: interlocks belong in the controller"
+  ],
+  "a11y": "Machines and commands are buttons with a pressed state, and blocked commands can still be pressed to hear why. Preparing, sending, confirming and failing are announced. State is always written, never only coloured. Known gaps: the time left is a bar without a number, and each machine is one button with all its text as the name.",
+  "controls": [
+    {
+      "input": "Press a machine",
+      "does": "Selects it and drops any prepared command"
+    },
+    {
+      "input": "Stop or Start",
+      "does": "Prepares the command and says what will happen"
+    },
+    {
+      "input": "Execute",
+      "does": "Sends it. Off until a command is prepared"
+    },
+    {
+      "input": "Wait 15 seconds, Cancel or Escape",
+      "does": "Drops the command. Nothing was sent"
+    },
+    {
+      "input": "Stop on the cooling pump",
+      "does": "Blocked while the oven runs, and says why"
+    },
+    {
+      "input": "Start on the conveyor",
+      "does": "The first time the machine does not answer. Ask again"
+    },
+    {
+      "input": "Encoder / wheel / arrow keys, Enter",
+      "does": "Move and press"
+    }
+  ],
+  "simulates": "The encoder is a wheel event. The machines are a script that answers after about 2 seconds.",
+  "portingNotes": "Keep the selection and its timeout in the controller, not in the screen, so that two panels cannot arm the same machine (IEC 61850 select-before-operate does this). Show the state from the feedback signal, never from the command that was sent.",
+  "tasks": [
+    "Stop the mixer and say how you know that it stopped",
+    "Try to stop the cooling pump and find out why it is blocked",
+    "Prepare a command and leave it: what happens?",
+    "Start the conveyor and deal with the missing answer"
+  ],
+  "related": [
+    "manual-docking-hud",
+    "confirmations-on-terminal"
+  ],
+  "created": "2026-12-28"
+}

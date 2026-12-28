@@ -27,7 +27,7 @@
   .slot { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
   .slot--warn { color: var(--warn); }
   .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  form > .between { margin-top: -8px; }
+  form > .between { margin-top: -4px; }
   .foot { color: var(--text-muted); }
   .textbtn { position: relative; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
   .textbtn::before { content: ""; position: absolute; inset: -4px -2px; }
@@ -211,7 +211,7 @@
     const at = email.split('@')[1];
     if (companies[at]) return 'company'; if (madeWith[email]) return 'provider'; return known[email] ? 'password' : 'new-here';
   }
-  function step(name) { show(name); history.pushState({ step: name }, ''); }
+  function step(name) { show(name); history.pushState({ step: name }, ''); if (name === 'password' && now.ahead) fill('password', now.ahead); now.ahead = ''; }
   window.addEventListener('popstate', () => { if (now.view !== 'email' && $('#inside').hidden) show('email'); });
   const near = (a, b) => { // one letter off, missing, extra or swapped
     if (a === b || Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i += 1;
@@ -243,7 +243,7 @@
   views.company = () => { const c = companies[now.email.split('@')[1]]; return `${title(`Sign in with ${c.name}`, 'Your company uses its own sign-in page. Plainbook never sees that password.')}
     <div class="ui-stack">${you('building')}<button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="company" data-focus>Continue to ${c.name}${I('external')}</button><p class="ui-small foot">Opens ${c.site}</p></div>`; };
   acts.company = (b) => work(b, () => { const c = companies[now.email.split('@')[1]];
-    away({ site: c.site, card: `<div class="ui-person"><span class="ui-avatar ui-avatar--square ui-avatar--lg ui-avatar--2">HC</span><span class="ui-two"><b>${c.name} staff</b><small>Company sign-in</small></span></div><h1>Continue to Plainbook?</h1><p class="ui-muted long">You are signed in here as ${esc(now.email)}.</p><div class="away__acts"><button type="button" class="ui-btn ui-btn--primary" data-answer="yes">Continue</button><button type="button" class="ui-btn" data-answer="no">Cancel</button></div>`,
+    away({ site: c.site, card: `<div class="ui-person"><span class="ui-avatar ui-avatar--square ui-avatar--lg ui-avatar--2">NG</span><span class="ui-two"><b>${c.name} staff</b><small>Company sign-in</small></span></div><h1>Continue to Plainbook?</h1><p class="ui-muted long">You are signed in here as ${esc(now.email)}.</p><div class="away__acts"><button type="button" class="ui-btn ui-btn--primary" data-answer="yes">Continue</button><button type="button" class="ui-btn" data-answer="no">Cancel</button></div>`,
       then: (a) => (a === 'yes' ? arrive({ note: 'Northfield Group confirmed it is you.' }) : show('company')) }); }, 500);
 
   views.provider = () => { const w = madeWith[now.email]; return `${title(`Sign in with ${w.way}`, 'You used it when you created this account, so there is no password here.')}

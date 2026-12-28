@@ -21,7 +21,7 @@
   .ui-input { font-variant-numeric: tabular-nums; }
   .read { min-width: 0; font-size: var(--fs-13); line-height: 20px; }
   .read p { margin: 0; display: flex; gap: 6px; } .read .ui-icon { flex: none; margin-top: 2px; color: var(--good); } .read.is-unsure .ui-icon { color: var(--warn); }
-  .was { color: var(--text-muted); overflow-wrap: anywhere; }
+  .read p > span { min-width: 0; } .was { display: flex; align-items: center; gap: 6px; color: var(--text-muted); } .was > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .was .ui-btn { flex: none; }
   .read .ui-btn { position: relative; height: 20px; font-size: var(--fs-13); } .read .ui-btn::before { content: ""; position: absolute; inset: -4px 0; }
   @media (max-width: 560px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 8px; } .read:empty { display: none; } .read .ui-btn { height: 24px; } .read .ui-btn::before { inset: -10px -4px; } }
 </style>
@@ -101,8 +101,8 @@ function tidy(id, hint, read) {
     if (r.error) { line.replaceChildren(); say(r.error); if (!quiet) ui.say(r.error); return; }
     const before = same ? asTyped.raw : raw; el.value = r.text; asTyped = { raw: before, text: r.text }; say(); // coming back and leaving again keeps the first text
     line.className = `read${r.unsure ? ' is-unsure' : ''}`;
-    const mark = ui.icon(r.unsure ? 'info' : 'check', 'sm'), was = before === r.text ? '' : `<span class="was">You typed ${ui.escape(before)} <button type="button" class="ui-btn ui-btn--link" aria-label="Undo, put back ${ui.escape(before)}">Undo</button></span>`;
-    line.innerHTML = r.as || was ? `<p>${mark}<span>${r.as ? `${r.as}${was && '<br>'}` : ''}${was}</span></p>` : '';
+    const mark = ui.icon(r.unsure ? 'info' : 'check', 'sm'), was = before === r.text ? '' : `<span class="was"><span title="${ui.escape(before)}">You typed ${ui.escape(before)}</span><button type="button" class="ui-btn ui-btn--link" aria-label="Undo, put back ${ui.escape(before)}">Undo</button></span>`;
+    line.innerHTML = r.as || was ? `<p>${mark}<span>${r.as ?? ''}${was}</span></p>` : '';
     $('.ui-btn', line)?.addEventListener('click', () => { kept = el.value = before; asTyped = null; line.className = 'read is-unsure'; line.innerHTML = `<p>${ui.icon('info', 'sm')}<span>Kept as you typed it</span></p>`; ui.say('Put back. It stays as you typed it.'); el.focus(); });
     if (!quiet && !same) ui.say(`${r.text}. ${r.as ?? ''}`);
   }

@@ -72,6 +72,6 @@ Folders and files come first, and the readme below them explains where to start.
 
 ## Often used with it
 
-[Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
+[Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=project-home-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.json

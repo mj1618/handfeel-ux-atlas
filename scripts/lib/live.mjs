@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { stepProblem } from './steps.mjs';
+import { give as giveTurnBack } from './turns.mjs';
 
 const DIR = path.join(os.tmpdir(), `handfeel-drive-${os.userInfo().uid}`);
 const read = (file) => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return null; } };
@@ -45,6 +46,7 @@ function createQueue(recorder, idleMs, end) {
 
 /** The background process. Resolves when the session is over. */
 export function hostSession(recorder, { name, id, idleMinutes, onReady }) {
+  giveTurnBack();
   return new Promise((resolve, reject) => {
     mkdirSync(DIR, { recursive: true, mode: 0o700 });
     chmodSync(DIR, 0o700);

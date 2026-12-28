@@ -4,7 +4,7 @@
 Tabs for People, Updates, Receipts and Reading, each shown its own way.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Inboxes where automatic mail outnumbers people, or where kinds need different handling.
 - Avoid when: There are fewer than about 20 messages, or the product cannot sort them reliably.
@@ -28,6 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Press a message: it opens in a panel from the right, and the tab stays behind it.
 3. "Archive all": the tab is empty, gets a tick, and offers the next tab by name.
 4. "Wrong tab?" on a message: choose the right one. All mail from this sender moves there, now and in future.
+5. Later on an open message: the panel closes and focus is on the next line.
 
 ## Behaviour
 
@@ -35,8 +36,9 @@ Rebuild it with the product's own components. Not tested yet.
 - The warning number shows on the tab, so nothing urgent hides in a tab nobody opens.
 - "Archive all" in Updates leaves out what is under "Look at these".
 - A message you opened stays under "New" until you leave the tab.
-- Search covers all tabs and names the tab in each result.
+- Search covers all tabs and names the tab in each result. Clearing it returns to the same place in the tab.
 - Every change shows a toast with Undo for 8 seconds. Z undoes too.
+- After something is put away, another press to put away is ignored for 400 ms, and holding E archives one message only.
 
 ## States
 
@@ -80,6 +82,14 @@ The four tabs fit in one row; a fifth would scroll sideways. Receipts turn into 
 
 ## Also consider
 
-- [AI summary first](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/summary-first.md): A page of things to do and to know, each linked to its message.
+- [AI summary inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/summary-first.md): A page of things to do and to know, each linked to its message.
 - [Full-width list](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/full-width-list.md): One line per message across the page; a message opens as its own page.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+
+## Tested by agents, not by people
+
+- Feel: Tidy. What people wrote is alone on the page, the rest waits its turn.
+- Reached 10 of 10 goals, 3 presses on average, ease 5.7 of 7
+- Easy: The advert was the first thing under Reading, with Done reading beside it; A warning on the tab says that 3 updates need a look
+- Hard: Reading covers the list with a panel, so each message has to be closed; Four places to check
+- Verdict: ship

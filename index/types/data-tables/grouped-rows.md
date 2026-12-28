@@ -77,7 +77,7 @@ The four choices fill the width. Headings keep name, count, sales and stock, eac
 ## The same job elsewhere
 
 - phone: A list under headings that stick, each with its sum. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- desktop: When people move records from group to group, turn the groups into columns.
+- desktop: When people move records from group to group, turn the groups into columns. See [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - watch: Only the headings: name and total, one per screen.
 
 ## Also consider

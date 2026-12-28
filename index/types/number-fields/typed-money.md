@@ -4,7 +4,7 @@
 Type or paste an amount any way; it is formatted as money when you leave.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Prices, invoices, bills and payments.
 - Avoid when: A rough amount is enough, or most people pick one of a few amounts.
@@ -23,13 +23,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Type 1240.5 or paste "$1,240.50 AUD". Nothing changes while typing
+1. Type 1240.5 or paste "$1,240.50 AUD". The amount is left alone while typing. The line below follows it, and is empty while the text cannot be read
 2. Leave: the box shows 1,240.50 and the line says "Includes $112.77 GST."
 3. If it can mean two things, the line asks: "Read as 1.24." with "I meant 1,240.00"
 4. If it cannot be read, the text stays and the line says "Enter an amount, such as 1,240.50."
 
 ## Behaviour
 
+- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press
 - Accepted: spaces, currency signs and codes, commas or points, brackets for a negative, and k for thousand (1.2k)
 - With both a comma and a point, the last one is the decimal sign. A comma followed by three digits groups thousands, otherwise it is the decimal sign. Something like 1.2.3 is refused, not guessed
 - One point followed by exactly three digits (1.240) is read as a decimal, and asked about
@@ -52,8 +53,8 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab: into the amount with everything selected, then the currency list
-- Enter: checks and tidies the number, and sends the form where there is one
-- Escape: puts back what was there when the field was entered
+- Enter: checks and tidies the number, selects it, and sends the form where there is one
+- Escape: puts back the last number that was allowed
 - Arrow keys and the scroll wheel never change an amount
 
 ## On a phone
@@ -84,3 +85,11 @@ Full width, decimal keypad. The currency list opens as the list of the phone.
 - [Calculator field](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/sums-in-the-field.md): Type a sum such as 12*45+20 and the field works it out.
 - [Amount or percent field](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/amount-or-percent.md): One field with a $ and % switch that always shows the other value.
 - [Auto-formatting field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/tidies-what-you-type.md) in Text fields: Type or paste it any way you like. When you leave the box, it is written neatly.
+
+## Tested by agents, not by people
+
+- Feel: Relaxed: it takes messy text, tidies it on leaving and asks only when it has a doubt.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5.8 of 7
+- Easy: 1.240, euros and brackets were all read or asked about; The tax line follows while typing
+- Hard: A one dollar change means typing the amount again; A very different amount is asked about each time it is typed
+- Verdict: ship

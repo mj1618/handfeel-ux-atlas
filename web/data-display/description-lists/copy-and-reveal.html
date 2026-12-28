@@ -74,6 +74,7 @@ const SECS = [
   { id: 'keys', name: 'API keys', rows: [['Public key', 'demo_public_7f3kq0c2m9', { code: true }], ['Secret key', 'demo_secret_x81vp4tz6w5n', { secret: true, last: 'Last viewed by Daniel Ortiz, 2 December' }], ['Webhook secret', '', { secret: true, locked: true }]] },
 ].map((s) => ({ ...s, rows: s.rows.map(([label, value, o], i) => ({ key: `${s.id}${i}`, label, value, plain: o?.plain ?? value, ...o })) }));
 const ROWS = SECS.flatMap((s) => s.rows), HOLD = 30; let blocked = ui.state === 'blocked', reach = ui.state !== 'not-shown';
+const low = (label) => label.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()); // BSB stays BSB
 const DOTS = '••••••••••••'; // always twelve, whatever the length, so the dots give nothing away
 
 $('#secs').innerHTML = SECS.map((s) => `<section class="ui-card" aria-labelledby="h-${s.id}"><div class="ui-card__head"><h2 class="title" id="h-${s.id}">${s.name}</h2>${s.all ? `<button type="button" class="ui-btn ui-btn--sm copyall" data-all="${s.id}">${icon('copy', 'sm')}<span>${s.all}</span></button>` : ''}</div>
@@ -84,8 +85,8 @@ function draw(r, note = '', bad, side) { // side: beside the value, so no row mo
   $('.v', at(r)).innerHTML = `${hidden ? `<span class="dots" aria-hidden="true">${DOTS}</span><span class="ui-sr">Hidden</span>` : `<span class="val${r.secret || r.code ? ' is-code' : ''}">${esc(r.value)}</span>`}${said ? `<span class="note${bad ? ' is-bad' : ''}${side ? ' is-side' : ''}">${said}</span>` : ''}`;
 }
 function buttons(r) {
-  $('.acts', at(r)).innerHTML = r.locked ? (r.asked ? '' : `<button type="button" class="ui-btn ui-btn--sm" data-act="ask" aria-label="Request access to the ${r.label.toLowerCase()}">Request access</button>`)
-    : `${r.secret ? `<button type="button" class="ui-btn ui-btn--sm" data-act="show" aria-label="Show ${r.label.toLowerCase()}"><span>Show</span></button>` : ''}<button type="button" class="ui-btn ui-btn--sm copy" data-act="copy" aria-label="Copy ${r.label.toLowerCase()}">${icon('copy', 'sm')}<span>Copy</span></button>`;
+  $('.acts', at(r)).innerHTML = r.locked ? (r.asked ? '' : `<button type="button" class="ui-btn ui-btn--sm" data-act="ask" aria-label="Request access to the ${low(r.label)}">Request access</button>`)
+    : `${r.secret ? `<button type="button" class="ui-btn ui-btn--sm" data-act="show" aria-label="Show ${low(r.label)}"><span>Show</span></button>` : ''}<button type="button" class="ui-btn ui-btn--sm copy" data-act="copy" aria-label="Copy ${low(r.label)}">${icon('copy', 'sm')}<span>Copy</span></button>`;
 }
 ROWS.forEach((r) => { draw(r); buttons(r); });
 
@@ -105,10 +106,10 @@ async function copy(r, b) {
 async function show(r, b) {
   if (r.left) { hide(r); return; } b.setAttribute('aria-busy', true); await new Promise((yes) => setTimeout(yes, 350)); b.removeAttribute('aria-busy');
   if (!reach) { reach = true; draw(r, 'Could not load the key. Press Show to try again.', true); ui.say('Could not load the key'); return; }
-  r.left = HOLD; draw(r); $('span', b).textContent = 'Hide'; b.setAttribute('aria-label', `Hide ${r.label.toLowerCase()}`); ui.say(`${r.label}: ${r.value}. Hides in ${HOLD} seconds.`);
+  r.left = HOLD; draw(r); $('span', b).textContent = 'Hide'; b.setAttribute('aria-label', `Hide ${low(r.label)}`); ui.say(`${r.label}: ${r.value}. Hides in ${HOLD} seconds.`);
   r.clock = setInterval(() => { r.left -= 1; if (r.left <= 0) hide(r); else { const n = $('.note .ui-num', at(r)); if (n) n.textContent = r.left; } }, 1000);
 }
-function hide(r) { clearInterval(r.clock); r.left = 0; r.last = 'Last viewed by you, just now'; draw(r); const b = $('[data-act=show]', at(r)); $('span', b).textContent = 'Show'; b.setAttribute('aria-label', `Show ${r.label.toLowerCase()}`); }
+function hide(r) { clearInterval(r.clock); r.left = 0; r.last = 'Last viewed by you, just now'; draw(r); const b = $('[data-act=show]', at(r)); $('span', b).textContent = 'Show'; b.setAttribute('aria-label', `Show ${low(r.label)}`); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) ROWS.filter((r) => r.left).forEach(hide); }); // a key does not stay open in a tab people left
 
 $('#secs').addEventListener('click', async (e) => {

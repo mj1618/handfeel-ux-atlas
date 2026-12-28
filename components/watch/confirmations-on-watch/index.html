@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm and undo on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cow { position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .cow [hidden] { display: none !important; }
+  .cow button { border: 0; margin: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .cow button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .cow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+  .cow-list { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; padding: 12px 8px 34px; }
+  .cow-list::-webkit-scrollbar { display: none; }
+  .cow-list h1 { margin: 0 8px 6px; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--accent); }
+  .cow-list ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+  .cow-row { position: relative; height: 54px; border-radius: 14px; overflow: hidden; }
+  .cow-row.is-drag, .cow-row.is-open { background: var(--bad); }
+  .cow-main { position: absolute; inset: 0; width: 100%; padding: 0 12px; text-align: left; border-radius: 14px; background: var(--surface-2) !important; touch-action: pan-y !important; transition: transform var(--dur-2) var(--ease-out); }
+  .cow-row.is-drag .cow-main { transition: none; }
+  .cow-main b, .cow-main small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .cow-main b { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .cow-main small { font-size: 13px; line-height: 17px; color: var(--text-muted); }
+  .cow-bin { position: absolute; right: 0; top: 0; bottom: 0; width: 64px; display: grid; place-items: center; color: var(--bg) !important; visibility: hidden; }
+  .is-drag .cow-bin, .is-open .cow-bin { visibility: visible; }
+  .cow-gone { background: none; border: 1.5px dashed var(--border); display: flex; align-items: center; justify-content: space-between; padding-left: 11px; font-size: 14px; color: var(--text-muted); }
+  .cow-gone button { height: 100%; min-width: 88px; color: var(--accent); font-size: 16px; font-weight: 700; }
+  .cow-none { padding: 40px 16px; text-align: center; font-size: 15px; color: var(--text-muted); }
+
+  .cow-ask { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 14px 10px 14px; background: var(--bg); text-align: center; animation: cow-up var(--dur-2) var(--ease-out); }
+  @keyframes cow-up { from { transform: translateY(24px); } }
+  .cow-words { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .cow-ask h2 { margin: 0 4px 4px; font-size: 18px; line-height: 21px; font-weight: 700; text-wrap: balance; }
+  .cow-ask p { margin: 0 4px; font-size: 14px; line-height: 18px; color: var(--text-muted); text-wrap: balance; }
+  .cow-ask button { height: 46px; flex: none; border-radius: 23px; font-size: 16px; font-weight: 600; background: var(--surface-2); }
+  .cow-ask .cow-do { background: var(--bad); color: var(--bg); }
+  .cow-ask button:focus-visible { outline-offset: 2px; outline-width: 2px; }
+  .cow-ask button[aria-disabled=true] { cursor: default; }
+  .cow-tick { width: 58px; height: 58px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; background: var(--good); color: var(--bg); }
+  .cow-tick svg { width: 34px; height: 34px; stroke-width: 2.2; }
+  @media (prefers-reduced-motion: reduce) { .cow * { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="cow" id="cow">
+  <div class="cow-list" id="cow-list"><h1>Today</h1><ul id="cow-ul"></ul><div class="cow-none" id="cow-none" hidden>Nothing left today</div></div>
+  <section class="cow-ask" id="cow-ask" role="alertdialog" aria-modal="true" aria-labelledby="cow-h" aria-describedby="cow-p" hidden></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('cow-' + id);
+  const list = $('list'), ul = $('ul'), ask = $('ask');
+  const BIN = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.75h13M7.75 5.5V3.25h4.5V5.5M5 5.75l.75 11h8.5l.75-11M8.5 9v4.5M11.5 9v4.5"/></svg>';
+
+  /* mine: only I lose it, so it goes at once and can come back. people: others lose it too, so the watch asks. */
+  const items = [
+    { id: 1, name: 'Call Priya Shah', when: '9:30' },
+    { id: 2, name: 'Team meeting', when: '11:00', people: 6 },
+    { id: 3, name: 'Send invoice 1042', when: '14:00' },
+    { id: 4, name: 'Stock review', when: '15:00', people: 4, failsOnce: true },
+    { id: 5, name: 'Board call', when: '16:00', owner: 'Dana' },
+    { id: 6, name: 'Collect signed contract from Harbour Bakery', when: '17:30' },
+  ].map((o) => ({ ...o, state: 'here' }));
+  let open = null, back = null;
+
+  /* ---- the list ---- */
+  function draw() {
+    ul.innerHTML = '';
+    const left = items.filter((o) => o.state !== 'out');
+    $('none').hidden = left.length > 0;
+    left.forEach((o) => {
+      const li = document.createElement('li');
+      li.dataset.id = o.id;
+      if (o.state === 'gone') {
+        li.className = 'cow-row cow-gone';
+        li.innerHTML = '<span>Deleted</span><button type="button">Undo</button>';
+        li.lastChild.setAttribute('aria-label', 'Undo, bring back ' + o.name);
+        li.lastChild.onclick = () => { if (performance.now() - o.at > 400) restore(o); }; // the tail of a double tap is not an answer
+      } else {
+        li.className = 'cow-row';
+        li.innerHTML = `<button type="button" class="cow-bin" tabindex="-1">${BIN}</button><button type="button" class="cow-main"><b></b><small></small></button>`;
+        const [bin, main] = li.children;
+        main.firstChild.textContent = o.name;
+        main.lastChild.textContent = o.when + (o.people ? `, ${o.people} people` : o.owner ? `, set up by ${o.owner}` : '');
+        main.setAttribute('aria-expanded', 'false');
+        bin.setAttribute('aria-label', (o.people || o.owner ? 'Cancel ' : 'Delete ') + o.name);
+        bin.onclick = () => remove(o);
+        swipe(li, main, o);
+      }
+      ul.append(li);
+    });
+  }
+  const rowOf = (o) => ul.querySelector(`[data-id="${o.id}"]`);
+  const slide = (li, x) => { li.querySelector('.cow-main').style.transform = x ? `translateX(${x}px)` : ''; };
+  function reveal(li, on) {
+    if (open && open !== li && open.isConnected) reveal(open, false);
+    const [bin, main] = li.children;
+    slide(li, on ? -64 : 0); li.classList.toggle('is-open', on);
+    bin.tabIndex = on ? 0 : -1;
+    main.setAttribute('aria-expanded', on);
+    open = on ? li : null;
+  }
+
+  function swipe(li, main, o) {
+    let x0 = null, y0, dx = 0, base = 0, moved = false;
+    main.addEventListener('pointerdown', (e) => { x0 = e.clientX; y0 = e.clientY; dx = 0; moved = false; base = open === li ? -64 : 0; });
+    main.addEventListener('pointermove', (e) => {
+      if (x0 === null) return;
+      dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) < 6) return;
+      if (!moved && Math.abs(e.clientY - y0) > Math.abs(dx)) { x0 = null; return; }
+      if (!moved) { moved = true; main.setPointerCapture(e.pointerId); li.classList.add('is-drag'); }
+      slide(li, Math.min(0, base + dx));
+    });
+    const end = (e) => {
+      if (x0 === null) return;
+      x0 = null; li.classList.remove('is-drag');
+      if (!moved) return;
+      const at = base + dx;
+      if (e.type === 'pointercancel') reveal(li, base < 0);
+      else if (at < -130) remove(o);           // all the way: no second tap
+      else reveal(li, at < -32);
+    };
+    main.addEventListener('pointerup', end); main.addEventListener('pointercancel', end);
+    main.addEventListener('click', () => { if (moved) { moved = false; return; } const on = open !== li; reveal(li, on); });
+  }
+
+  /* ---- small loss: do it, offer undo in the same place ---- */
+  function remove(o) {
+    if (o.people || o.owner) { question(o); return; }
+    const keys = document.activeElement?.matches(':focus-visible');
+    o.state = 'gone'; o.at = performance.now(); open = null;
+    draw();
+    if (!hf.preview) rowOf(o).lastChild.focus({ preventScroll: true, focusVisible: keys });
+    hf.announce(o.name + ' deleted. Undo.');
+    const wait = () => { o.timer = setTimeout(() => {
+      if (o.state !== 'gone') return;
+      if (rowOf(o)?.lastChild.matches(':focus-visible')) return wait();  // still being considered
+      o.state = 'out'; draw();
+    }, 10000); };
+    wait();
+  }
+  function restore(o) {
+    clearTimeout(o.timer); o.state = 'here'; draw();
+    if (!hf.preview) rowOf(o).lastChild.focus({ preventScroll: true });
+    hf.announce(o.name + ' is back.');
+  }
+
+  /* ---- a loss that reaches other people: one full screen, one question ---- */
+  function question(o, failed) {
+    back = o;
+    if (o.owner) return screen(`Only ${o.owner} can cancel this`, `${o.owner} set up the ${o.name.toLowerCase()}.`, [['OK', close]]);
+    screen(failed ? 'Not cancelled' : `Cancel ${o.name.toLowerCase()}?`, failed ? 'No connection. Nobody was told.' : `${o.people} people get a message.`, [
+      [failed ? 'Try again' : 'Cancel meeting', () => work(o), 'cow-do'], ['Keep it', close]]);
+  }
+  function screen(title, text, buttons) {
+    ask.innerHTML = '<div class="cow-words"><h2 id="cow-h"></h2><p id="cow-p"></p></div>';
+    $('h').textContent = title; $('p').textContent = text;
+    buttons.forEach(([label, fn, cls]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label; if (cls) b.className = cls; b.onclick = fn; ask.append(b);
+    });
+    if (ask.hidden) { ask.hidden = false; }
+    list.inert = true;
+    if (!hf.preview) ask.lastChild.focus({ preventScroll: true, focusVisible: false }); // the safe one
+  }
+  function work(o) {
+    const [doIt, keep] = ask.querySelectorAll('button');
+    if (doIt.getAttribute('aria-disabled')) return;
+    doIt.setAttribute('aria-disabled', 'true'); doIt.textContent = 'Cancelling…'; keep.style.visibility = 'hidden';
+    if (!hf.preview) doIt.focus({ preventScroll: true, focusVisible: false });
+    setTimeout(() => {
+      if (o.failsOnce) { o.failsOnce = false; question(o, true); hf.announce('Not cancelled. No connection.'); return; }
+      o.state = 'out'; draw();
+      ask.innerHTML = '<div class="cow-words"><div class="cow-tick"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.75 3.75 7.25-8.5"/></svg></div><h2 id="cow-h">Cancelled</h2><p id="cow-p"></p></div>';
+      $('p').textContent = `${o.people} people were told`;
+      hf.announce(`${o.name} cancelled. ${o.people} people were told.`);
+      setTimeout(close, 1800);
+    }, 1100);
+  }
+  const busy = () => !!ask.querySelector('[aria-disabled]') || !ask.querySelector('button');
+  function close() {
+    if (ask.hidden) return;
+    ask.hidden = true; list.inert = false;
+    const li = back && rowOf(back);
+    if (li) reveal(li, false);
+    if (!hf.preview) (li?.lastChild ?? ul.querySelector('button.cow-main'))?.focus({ preventScroll: true, focusVisible: false });
+  }
+
+  /* ---- crown, keys, swipe back ---- */
+  addEventListener('wheel', (e) => { e.preventDefault(); if (ask.hidden) list.scrollTop += e.deltaY; }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (!ask.hidden) { if (!busy()) close(); } else if (open) { const m = open.lastChild; reveal(open, false); m.focus(); } return; }
+    const li = document.activeElement?.closest?.('.cow-row');
+    if (/^(Delete|Backspace)$/.test(e.key) && li && ask.hidden) { const o = items.find((i) => i.id == li.dataset.id); if (o.state === 'here') remove(o); return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    const all = [...(ask.hidden ? ul.querySelectorAll('.cow-main, .cow-gone button') : ask.querySelectorAll('button'))];
+    const at = all.indexOf(document.activeElement);
+    const next = all[Math.max(0, Math.min(all.length - 1, at < 0 ? 0 : at + (e.key === 'ArrowDown' ? 1 : -1)))];
+    next?.focus({ preventScroll: true, focusVisible: true });
+    if (ask.hidden) next?.closest('li').scrollIntoView({ block: 'nearest' });
+  });
+  let sx = null;
+  ask.addEventListener('pointerdown', (e) => { sx = e.clientX; });
+  ask.addEventListener('pointerup', (e) => { if (sx !== null && e.clientX - sx > 60 && !busy()) close(); sx = null; });
+
+  draw();
+
+  /* Card: the two weights, one after the other. */
+  if (hf.preview) {
+    let on = true, n = 0;
+    const step = () => {
+      if (!on) return;
+      if (n % 4 === 0) { items[0].state = 'here'; clearTimeout(items[0].timer); draw(); question(items[1]); }
+      if (n % 4 === 1) close();
+      if (n % 4 === 2) { reveal(ul.children[0], true); }
+      if (n % 4 === 3) remove(items[0]);
+      n++;
+    };
+    step(); setInterval(step, 2600);
+    hf.on('pause', () => { on = false; }); hf.on('resume', () => { on = true; });
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+
+</body>
+</html>

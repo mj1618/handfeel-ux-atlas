@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Delivery, plans, rooms and account types: two to four options that differ in two to four facts
 - Avoid when: The facts are the same for all, there are more than five options, or people compare more than five facts
 - Gains: People compare price and date without opening anything; Room to say why an option is not available; A large target that is hard to miss
-- Costs: Four cards fill most of a phone screen; One option with a long text stretches all the others; Every fact has to exist for every option
+- Costs: Four cards fill most of a phone screen; One option with a long text stretches all the others; Every fact has to exist for every option; No place for an answer that is not on a card
 - Seen in: Radix Themes, shadcn/ui, Checkouts with dated delivery options
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/cards-with-facts.html (add `?state=chosen`, `?state=long`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts-phone.jpg)
@@ -41,11 +41,11 @@ Rebuild it with the product's own components.
 
 ## States
 
-- Nothing selected: only the button under the cards
+- Nothing selected: only the button under the cards. On a phone the line above it says Nothing selected
 - Selected: mark, accent border, tint, name and price beside the button
 - Unavailable: grey card with the reason
 - Long: name and description wrap, and the facts still line up
-- Error: one line under the legend
+- Error: one line under the legend, and red marks on the cards that can be selected
 
 ## Keyboard
 
@@ -56,7 +56,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Cards stack. Name and price share the first line, then the description, then the three facts with their labels. The unavailable card shows only its reason. The bar with the button sticks to the bottom edge, with the selected name and price above the button. Between 640 and 960 px: two by two.
+Cards stack. Name and price share the first line, then the description, then the three facts with their labels. The unavailable card shows only its reason. The bar with the button sticks to the bottom edge, with the selected name and price above the button. That line is always there, and says Nothing selected at first, so the button does not move at the first tap. Between 640 and 960 px: two by two.
 
 ## Accessibility
 
@@ -88,8 +88,8 @@ Cards stack. Name and price share the first line, then the description, then the
 
 ## Tested by agents, not by people
 
-- Feel: I had compared all four before I pressed anything, and the grey one told me why it was out.
-- Reached 9 of 9 goals, 1.9 presses on average, ease 6.7 of 7
-- Easy: Dates and prices line up across the cards, even with a long name; The choice and its price are repeated beside the button
-- Hard: On a phone the facts are one under the other, so comparing takes a look up and down
+- Feel: I knew price and date of all four before I pressed anything, and the grey card told me what to take instead.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 5.7 of 7
+- Easy: The same fact sits on the same line in every card, also with a long name; The selected name and price are repeated beside the button
+- Hard: On a phone the facts are one card under the other, so comparing takes memory; Nowhere to ask for something that is not on a card
 - Verdict: ship

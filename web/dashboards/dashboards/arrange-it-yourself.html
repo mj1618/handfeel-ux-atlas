@@ -261,7 +261,12 @@
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (e.repeat) return; if (lifted) return drop(true); lifted = { id, before: copy(page.big) }; el.classList.add('is-lifted'); g.setAttribute('aria-pressed', true); ui.say(`${BLOCKS[id].name} lifted, ${place(id)}. Arrow keys move it, Enter puts it down, Escape puts it back.`); return; }
     if (e.key === 'Escape' && lifted) { e.preventDefault(); return drop(false); }
     if (!lifted || !e.key.startsWith('Arrow')) return; e.preventDefault(); let to = at(id) + (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0);
-    if (/Up|Down/.test(e.key)) { const down = e.key === 'ArrowDown', mid = (x) => [x.offsetLeft + x.offsetWidth / 2, x.offsetTop + x.offsetHeight / 2], [cx] = mid(el); const c = [...grid.children].filter((x) => x !== el && (down ? x.offsetTop >= el.offsetTop + el.offsetHeight : x.offsetTop + x.offsetHeight <= el.offsetTop)).map((x) => [x, Math.abs(mid(x)[0] - cx) + 3 * Math.abs(x.offsetTop - el.offsetTop)]).sort((a, b) => a[1] - b[1])[0]; if (!c) return; to = at(c[0].dataset.id); }
+    if (/Up|Down/.test(e.key)) {
+      // The grid fills gaps, so the next place in the order can look the same. Go on until the widget really stands lower or higher.
+      const down = e.key === 'ArrowDown', by = down ? 1 : -1, from = at(id), y = el.offsetTop, order = copy(page.big); to = from;
+      for (let n = from + by; n >= 0 && n < order.length; n += by) { const [b] = page.big.splice(at(id), 1); page.big.splice(n, 0, b); draw(); if ((el.offsetTop - y) * by > 0) { to = n; break; } }
+      page.big = order; draw(); if (to === from) return ui.say(`${BLOCKS[id].name} is already at the ${down ? 'bottom' : 'top'}`);
+    }
     if (move(id, to)) { ui.say(place(id)); el.scrollIntoView({ block: 'nearest' }); }
   });
   grid.addEventListener('focusout', () => setTimeout(() => { if (lifted && !els.get(lifted.id).contains(document.activeElement)) drop(true); }));

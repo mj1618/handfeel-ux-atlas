@@ -79,7 +79,7 @@ One card under the other at full width, less padding, button across the card. Si
 
 - phone: With more than six parts use rows with a value in place of cards. They need a third of the height. See [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - tv: The same cards in one row for the remote, value large, one action when a card is chosen.
-- watch: One value for each screen: next order, next delivery. Turn to go on.
+- watch: One value for each screen: next order, next delivery. Turn to go on. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
 - kiosk: Same cards, larger, after scanning a member card. Signs out by itself after a minute.
 
 ## Also consider

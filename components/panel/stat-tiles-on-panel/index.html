@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures on a control panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* Everything normal is plain. Colour is kept for a value that somebody must act on, always with a shape and a word. */
+  .foi { height: 100%; min-height: 700px; padding: 18px 22px 20px; display: grid; grid-template-rows: auto 1fr 246px; gap: 14px; background: var(--surface-2); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .foi-top { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 20px; font-weight: 650; } .foi-top time { font-variant-numeric: tabular-nums; }
+  .foi-state { display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 6px; } .foi-state.on { background: var(--bad); color: var(--bg); } .foi-state.seen { box-shadow: inset 0 0 0 3px var(--bad); }
+  .foi-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; min-height: 0; }
+  .foi-m { position: relative; min-width: 0; padding: 12px 10px 12px 14px; border: 0; border-radius: 8px; background: var(--surface); color: var(--text); text-align: left; display: grid; grid-template-rows: 44px 1fr auto; cursor: pointer; } .foi-m[aria-pressed=true] { box-shadow: 0 0 0 4px var(--text); }
+  .foi-m > span:first-child { font-size: 16px; line-height: 21px; font-weight: 650; }
+  .foi-m svg { width: 100%; height: 100%; min-height: 0; overflow: visible; } .foi-m text { font-size: 14px; font-weight: 600; fill: var(--text); font-variant-numeric: tabular-nums; }
+  .foi-v { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; font-size: 38px; line-height: 42px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .foi-v small { font-size: 16px; letter-spacing: 0; font-weight: 600; }
+  .foi-flag { grid-row: 3; margin-top: 52px; grid-column: 1; min-height: 28px; font-size: 16px; line-height: 28px; font-weight: 700; display: flex; align-items: center; gap: 6px; } .foi-m .foi-v { grid-row: 3; grid-column: 1; }
+  .foi-m.alarm .foi-flag { margin-left: -6px; padding: 0 8px; border-radius: 5px; background: var(--bad); color: var(--bg); } .foi-m.alarm.fresh .foi-flag { animation: foi-b 1s steps(2, jump-none) infinite; } @keyframes foi-b { to { box-shadow: 0 0 0 5px color-mix(in srgb, var(--bad) 45%, var(--surface)); } } /* the ring blinks, the words stay readable */ .foi-m.near .foi-flag { color: var(--warn); }
+  .foi-low { display: grid; grid-template-columns: 1fr 330px; gap: 10px; } .foi-trend, .foi-do { border-radius: 8px; background: var(--surface); padding: 14px 18px; min-width: 0; } .foi-trend h2, .foi-do h2 { margin: 0; font-size: 18px; line-height: 24px; }
+  .foi-trend svg { width: 100%; height: 176px; overflow: visible; } .foi-trend text { font-size: 14px; fill: var(--text); }
+  .foi-do { display: flex; flex-direction: column; } .foi-do p { margin: 6px 0 0; font-size: 18px; line-height: 25px; } .foi-do button { min-height: 60px; margin-top: auto; border: 0; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 19px; font-weight: 700; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .foi-m.alarm.fresh .foi-flag { animation: none; } }
+</style>
+
+<main class="foi" id="foi">
+  <header class="foi-top"><span>Bottling line 2</span><div class="foi-state" id="foi-state" role="status"></div><time id="foi-time"></time></header>
+  <section class="foi-row" id="foi-row" aria-label="Values"></section>
+  <div class="foi-low"><section class="foi-trend" id="foi-trend"></section><section class="foi-do" id="foi-do"></section></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('foi-' + id);
+  /* min..max is the scale; ok is where the value should be; alarm is where somebody must act. */
+  const M = [
+    { name: 'Line speed', unit: 'per min', v: 118, min: 0, max: 160, ok: [100, 130], alarm: [70, 145], d: 0, wob: 1.6 },
+    { name: 'Bottle fill', unit: 'ml', v: 502, min: 480, max: 520, ok: [498, 506], alarm: [490, 512], d: 0, wob: .5 },
+    { name: 'Cooler temperature', unit: '°C', v: 8.6, min: 0, max: 12, ok: [2, 5], alarm: [1, 7], d: 1, wob: .07, act: 'Check that the cooler door is shut and the pump is running.', drift: true },
+    { name: 'Air pressure', unit: 'bar', v: 6.1, min: 0, max: 10, ok: [5.5, 7], alarm: [4.5, 8], d: 1, wob: .05 },
+    { name: 'Syrup tank', unit: '%', v: 27, min: 0, max: 100, ok: [30, 90], alarm: [15, 96], d: 0, wob: 0, fall: .05, act: 'Order the next tank. About 40 minutes are left.' },
+    { name: 'Label sensor', unit: '%', v: null, min: 80, max: 100, ok: [97, 100], alarm: [90, 101], d: 1, wob: 0, lost: '2:32', act: 'No signal since 2:32 pm. The last value was 98.6. Check the cable.' }
+  ];
+  M.forEach((m, i) => { m.hist = Array.from({ length: 61 }, (_, k) => { const back = 60 - k; if (m.drift) return Math.max(3.8, 8.6 - Math.max(0, back - 1) * .3) + Math.sin(k * 1.7) * .08; if (m.fall) return 27 + back * .3; if (m.lost) return back < 8 ? null : 98.6 + Math.sin(k) * .4; return m.v + Math.sin(k * (1.1 + i * .3)) * m.wob * 2; }); });
+  let at = 2, seen = false, secs = 0;
+  const f = (m, n) => n.toFixed(m.d);
+  function state(m) { if (m.v === null) return ['near', '◇', 'No signal']; if (m.v > m.alarm[1]) return ['alarm', '▲', 'Too high']; if (m.v < m.alarm[0]) return ['alarm', '▼', 'Too low']; if (m.v > m.ok[1]) return ['near', '△', 'A little high']; if (m.v < m.ok[0]) return ['near', '▽', 'A little low']; return ['', '', 'Normal']; }
+  const H = 200;
+  function scale(m) {
+    const y = (n) => H - (Math.max(m.min, Math.min(m.max, n)) - m.min) / (m.max - m.min) * H, [s] = state(m), hot = s === 'alarm', inside = (n) => n > m.min && n < m.max;
+    const col = hot ? 'var(--bad)' : 'var(--text)';
+    return `<svg viewBox="0 -8 150 ${H + 16}" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><rect x="34" width="26" height="${H}" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.500"/><rect x="34" y="${y(m.ok[1])}" width="26" height="${y(m.ok[0]) - y(m.ok[1])}" fill="color-mix(in srgb, var(--info) 42%, var(--surface))" stroke="var(--text)" stroke-width="1.500"/>
+      ${m.alarm.filter(inside).map((a) => `<path d="M30 ${y(a)}H64" stroke="var(--text)" stroke-width="3" stroke-dasharray="4 3"/>`).join('')}
+      ${m.ok.filter((n) => n > m.min).map((n) => `<text x="68" y="${y(n) + 5}">${f(m, n).replace('.0', '')}</text>`).join('')}
+      ${m.v === null ? '<path d="M34 0 60 26M34 40l26 26M34 80l26 26M34 120l26 26M34 160l26 26" stroke="var(--text)" stroke-width="2"/>' : `<path d="M32 ${y(m.v)}l-24-13v26z" fill="${col}"/><path d="M32 ${y(m.v)}H62" stroke="${col}" stroke-width="4"/>`}</svg>`;
+  }
+  $('row').innerHTML = M.map((m, i) => `<button type="button" class="foi-m" data-i="${i}"></button>`).join('');
+  function draw() {
+    M.forEach((m, i) => { const [s, icon, w] = state(m), el = $('row').children[i]; el.className = `foi-m ${s} ${s === 'alarm' && !seen ? 'fresh' : ''}`; el.setAttribute('aria-pressed', i === at); el.setAttribute('aria-label', `${m.name}, ${m.v === null ? 'no signal' : `${f(m, m.v)} ${m.unit}, ${w}`}`); el.innerHTML = `<span>${m.name}</span>${scale(m)}<span class="foi-v">${m.v === null ? '–' : f(m, m.v)}<small>${m.v === null ? '' : m.unit}</small></span><span class="foi-flag">${icon ? icon + ' ' : ''}${w}</span>`; });
+    const bad = M.filter((m) => state(m)[0] === 'alarm'), t = bad.length ? `▲ ${bad.map((m) => `${m.name}: ${state(m)[2].toLowerCase()}`).join(', ')}` : 'No alarms';
+    $('state').className = `foi-state ${bad.length ? (seen ? 'seen' : 'on') : ''}`; if ($('state').textContent !== t) $('state').textContent = t;
+    const s = 41 * 60 + secs; $('time').textContent = `2:${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')} pm`;
+    trend();
+  }
+  function trend() {
+    const m = M[at], [s, , w] = state(m), W = 780, P = 150, y = (n) => P - (Math.max(m.min, Math.min(m.max, n)) - m.min) / (m.max - m.min) * P;
+    let pen = ''; m.hist.forEach((n, i) => { if (n !== null) pen += `${pen && m.hist[i - 1] != null ? 'L' : 'M'}${(i / 60 * W).toFixed(1)} ${y(n).toFixed(1)}`; });
+    $('trend').innerHTML = `<h2>${m.name}, last hour</h2><svg viewBox="0 -6 800 182" preserveAspectRatio="none" role="img" aria-label="${m.name} over the last hour. Should be ${f(m, m.ok[0])} to ${f(m, m.ok[1])} ${m.unit}"><rect y="${y(m.ok[1])}" width="${W}" height="${y(m.ok[0]) - y(m.ok[1])}" fill="color-mix(in srgb, var(--info) 24%, var(--surface))"/><path d="M0 ${P}H${W}" stroke="var(--text)" stroke-width="1.500"/><path d="${pen}" fill="none" stroke="${s === 'alarm' ? 'var(--bad)' : 'var(--text)'}" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div style="display:flex;justify-content:space-between;margin-top:-22px;font-size:14px;line-height:20px;font-weight:600"><span>1 hour ago</span><span>Shaded: where it should be</span><span>Now</span></div>`;
+    const key = `${at}${s}${w}${seen}`; if ($('do').dataset.key === key) return; $('do').dataset.key = key;
+    const focus = $('do').contains(document.activeElement);
+    $('do').innerHTML = s ? `<h2>${s === 'alarm' ? 'Do this now' : m.v === null ? 'Not known' : 'Do this soon'}</h2><p>${m.act || ''}</p>${s === 'alarm' ? (seen ? '<p><b>Seen by you at 2:41 pm.</b> It stays marked until it is normal.</p>' : '<button type="button" id="foi-ack">I have seen it</button>') : ''}` : `<h2>Nothing to do</h2><p>${m.name} should be ${f(m, m.ok[0]).replace('.0', '')} to ${f(m, m.ok[1]).replace('.0', '')} ${m.unit}.</p>`;
+    if (focus) $('row').children[at].focus({ preventScroll: true });
+  }
+  const pick = (i, focus) => { at = Math.max(0, Math.min(5, i)); draw(); if (focus) $('row').children[at].focus({ preventScroll: true }); };
+  function ack() { if (seen || state(M[2])[0] !== 'alarm') return; seen = true; draw(); hf.announce('Alarm seen. It stays marked until the value is normal'); }
+  $('row').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) pick(+b.dataset.i, true); });
+  $('do').addEventListener('click', (e) => { if (e.target.id === 'foi-ack') ack(); });
+  /* Encoder: a notch is the next value, pressing it says "seen". */
+  let sum = 0, last = 0, rest;
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); clearTimeout(rest); rest = setTimeout(() => { sum = 0; }, 200); sum += e.deltaY; const n = performance.now(); if (Math.abs(sum) < 36 || n - last < 110) return; last = n; pick(at + Math.sign(sum)); sum = 0; }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); pick(at + d, $('row').contains(document.activeElement)); } else if (e.key === 'Enter' && !(e.target.id === 'foi-ack')) { if (state(M[at])[0] === 'alarm') { e.preventDefault(); ack(); } } });
+  draw();
+  if (hf.preview && !hf.reducedMotion) { let p = 0; setInterval(() => { if (!hf.paused) pick([2, 4, 2, 0][++p % 4]); }, 3500); }
+  let t; const run = () => { t = setInterval(() => {
+    secs++; M.forEach((m, i) => { if (m.v === null) return; if (m.drift) m.v = seen ? Math.max(4, m.v - .22) : Math.min(8.9, m.v + .01); else if (m.fall) m.v = Math.max(16, m.v - .02); else m.v = m.hist[0] + (m.v - m.hist[0]) * .2 + Math.sin(secs * (1 + i)) * m.wob;
+      if (secs % 3 === 0 || (m.drift && seen)) { m.hist.push(m.v); m.hist.shift(); } }); draw(); }, 1000); };
+  hf.on('pause', () => clearInterval(t)); hf.on('resume', run); if (!hf.paused) run();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

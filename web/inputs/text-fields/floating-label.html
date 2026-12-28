@@ -19,10 +19,13 @@
   /* The label is drawn over the empty box and moves to the top of it, in small type, once there is a value or the focus */
   .fl { position: relative; display: block; }
   .fl > input, .fl > textarea { display: block; width: 100%; height: 56px; margin: 0; padding: 24px 13px 7px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: var(--fw-regular) var(--fs-16)/24px var(--font-ui); }
-  .fl > textarea { height: 104px; resize: vertical; }
+  /* Several lines: the wrapper draws the box and the top 24 px are border, so text that scrolls never runs under the label */
+  .fl > textarea { height: 104px; padding: 0 13px 7px; border: 0 solid transparent; border-top-width: 24px; background: none; resize: vertical; }
+  .fl:has(> textarea) { border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); } .fl:has(> textarea) > label { left: 13px; top: 15px; }
+  .fl:has(> textarea:hover) { border-color: var(--text-muted); } .fl:has(> textarea:focus) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
   .fl > :is(input, textarea)::placeholder { color: transparent; }
-  .fl > :is(input, textarea):hover { border-color: var(--text-muted); }
-  .fl > :is(input, textarea):is(:focus, .is-focus) { outline: 0; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .fl > input:hover { border-color: var(--text-muted); }
+  .fl > textarea:focus { outline: 0; } .fl > input:is(:focus, .is-focus) { outline: 0; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
   .fl > [aria-invalid="true"], .fl > [aria-invalid="true"]:hover { border-color: var(--bad); } .fl > [aria-invalid="true"]:focus { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
   .fl > :disabled, .fl > :disabled:hover { background: var(--surface-2); border-color: transparent; cursor: not-allowed; }
   .fl > label { position: absolute; left: 14px; right: 14px; top: 16px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; pointer-events: none; transform-origin: 0 0; transition: transform var(--dur-2) var(--ease-out); }
@@ -70,7 +73,7 @@ document.querySelectorAll('[data-email]').forEach((el) => {
 });
 const sample = document.getElementById('l-comp');
 addEventListener('focusin', () => sample.classList.remove('is-focus')); addEventListener('focusout', (e) => { if (!e.relatedTarget && document.hasFocus()) sample.classList.add('is-focus'); });
-if (ui.state === 'all-filled') { const v = { 'l-name': 'Priya Raghunathan', 'l-comp': 'Bellbird Trading', 'l-mail': 'priya@bellbird.example', 'l-long': 'Sam Whitlock', 'l-note': 'Deliver to the side door.\nClosed on Mondays.' }; for (const id in v) document.getElementById(id).value = v[id]; }
+if (ui.state === 'all-filled') { const v = { 'l-name': 'Priya Raghunathan', 'l-comp': 'Bellbird Trading', 'l-mail': 'priya@bellbird.example', 'l-long': 'Sam Whitlock', 'l-note': 'Deliver to the side door.\nClosed on Mondays.' }; for (const id in v) document.getElementById(id).value = v[id]; const caps = document.querySelectorAll('.cap'); caps[0].textContent = 'Filled: the label is at the top'; caps[1].textContent = 'Being typed in'; }
 </script>
 </body>
 </html>

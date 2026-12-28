@@ -4,7 +4,7 @@
 Type a sum such as 12*45+20 and the field works it out.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Invoices, expenses and quotes, where people reach for a calculator.
 - Avoid when: Public forms, where a minus or a slash is more likely a typing mistake.
@@ -30,6 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
+- Going in selects the whole sum. A digit starts a new one; a sign continues the old one, as on a calculator. This holds for typed signs and for the keys on a phone
 - Signs: + and -, * or x or ×, / or ÷ or :, brackets and %. A leading = and currency signs are ignored
 - Times and divide go first. After plus or minus, a percentage is a share of what is before it: 200+10% is 220. Anywhere else it means hundredths
 - The result is rounded to cents, and the line says so: "rounded from 33.3333"
@@ -39,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A way out where one exists: "Close it" for an open bracket, "Use $540.00" for an unfinished sum
 - Store the sum as text next to the amount
 - Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field
+- A result of $1,000,000,000 or more is refused, and the message gives the limit
 
 ## States
 
@@ -49,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Enter: works out the sum and stays in the field. In a form, a second Enter sends it
+- Enter: works out the sum, stays in the field and selects the result. In a form, a second Enter sends it
 - Tab: works it out and moves on
 - Escape: puts back the amount and sum from before
 - Everything can be typed on the number pad
@@ -80,3 +82,12 @@ The decimal keypad opens, and the row of signs appears under the field in use. P
 
 - [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md): Type or paste an amount any way; it is formatted as money when you leave.
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+
+## Tested by agents, not by people
+
+- Feel: Like a calculator that already sits in the right place, once you know that it is there.
+- Reached 10 of 10 goals, 3.8 presses on average, ease 5.9 of 7
+- Easy: The result shows while typing; Going back in and pressing + carries the sum on
+- Hard: Nothing on an untouched field says that sums work; A too large result has no button that fixes it
+- Still open: It has to be mentioned somewhere, for example in the hint on first use.
+- Verdict: ship-with-caveats

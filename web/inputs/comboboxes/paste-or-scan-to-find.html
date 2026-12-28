@@ -18,6 +18,8 @@
   .scan input { font-variant-numeric: tabular-nums; text-overflow: ellipsis; }
   /* One place for the answer. It keeps its height, so the next answer lands where the last one was. */
   .answer { min-height: 168px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; align-content: start; gap: var(--sp-3); }
+  /* The same product twice looks the same, so every find lights the frame once */
+  .answer.is-new { animation: lit .9s ease-out; } @keyframes lit { from { border-color: var(--good); box-shadow: 0 0 0 3px color-mix(in oklab, var(--good) 25%, transparent); } }
   .answer h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .answer p { margin: 0; }
   .answer .ui-empty { padding: var(--sp-4) 0; }
   .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px var(--sp-4); margin: 0; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; }
@@ -31,7 +33,7 @@
   .labels h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
   .labels ul { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
   .labels button { display: grid; gap: 4px; width: 100%; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; } .labels button:hover { background: var(--wash-1); }
-  .bars { display: block; height: 20px; width: 100%; max-width: 132px; background: repeating-linear-gradient(90deg, var(--text) 0 2px, transparent 2px 5px, var(--text) 5px 6px, transparent 6px 8px, var(--text) 8px 11px, transparent 11px 13px); }
+  .bars { display: block; height: 28px; width: 100%; max-width: 190px; } .bars path { fill: var(--text); } .bars .scratch { fill: none; stroke: var(--surface); stroke-width: 5; }
   @media (max-width: 640px) { .stage { padding: 24px 16px 40px; gap: var(--sp-5); } .near small { white-space: normal; } }
 </style>
 </head>
@@ -71,6 +73,8 @@
   }
   const own = (c, p) => (c.kind === 'ean' ? pretty(p.ean) : p.sku);
   const near = (c) => { const s = clean(c.shown); return PRODUCTS.filter((p) => { const k = clean(own(c, p)); return k.length === s.length && [...k].filter((x, i) => x !== s[i]).length === 1; }).slice(0, 3); };
+  /** A worn label or half a SKU: what starts the same. Only for SKUs, because every barcode here starts the same. */
+  const starts = (c) => { const s = clean(c.shown); return c.kind === 'sku' && s.length > 2 ? PRODUCTS.filter((p) => clean(p.sku).startsWith(s)).slice(0, 3) : []; };
   const differs = (shown, typed) => { const a = clean(typed); let i = -1; return [...shown].map((c) => (/[A-Z0-9]/.test(c) && c !== a[++i] ? `<mark>${esc(c)}</mark>` : esc(c))).join(''); };
 
   /* Two short sounds that nobody mixes up: high and single for found, low and double for not found */
@@ -93,13 +97,13 @@
       tell('Two products share this barcode', true); hf.announce('Two products share this barcode. Choose one.');
       answer.innerHTML = `<p class="ui-strong">Which one is it?</p>${options(c.found, (p) => `${esc(p.sku)} · ${p.stock ? `${p.stock} in stock` : 'Out of stock'}`)}`;
     } else {
-      const like = near(c); tell(c.why, true); hf.announce(`${c.why}${like.length ? `. ${like.length} similar ${like.length === 1 ? 'code' : 'codes'}` : ''}`);
-      answer.innerHTML = like.length ? `<p class="ui-strong">One character different</p>${options(like, (p) => differs(own(c, p), c.shown))}` : `<div class="ui-empty"><h3>Nothing found</h3><p>Check the code and correct it above.</p></div>`;
+      const off = near(c), like = off.length ? off : starts(c), why = off.length ? c.why : like.length ? 'That SKU is not complete' : /\p{L}\s+\p{L}{3}/u.test(c.shown) ? 'Use the barcode or SKU, not the name' : c.why; tell(why, true); hf.announce(`${why}${like.length ? `. ${like.length} similar ${like.length === 1 ? 'code' : 'codes'}` : ''}`);
+      answer.innerHTML = like.length ? `<p class="ui-strong">${off.length ? 'One character different' : `SKUs that start with ${esc(c.shown)}`}</p>${options(like, (p) => (off.length ? differs(own(c, p), c.shown) : esc(p.sku)))}` : `<div class="ui-empty"><h3>Nothing found</h3><p>Check the code and correct it above.</p></div>`;
     }
     $$('[data-pick]', answer).forEach((b) => { b.onclick = () => found(PRODUCTS[+b.dataset.pick]); });
   }
   function found(p) {
-    beep(true); input.value = ''; tell(READY);
+    beep(true); input.value = ''; tell('Found. Ready for the next one.'); answer.classList.remove('is-new'); void answer.offsetWidth; if (!hf.preview) answer.classList.add('is-new');
     answer.innerHTML = `<h2>${esc(p.name)}</h2><dl class="facts"><dt>Price</dt><dd class="ui-num">${ui.money(p.price)}</dd><dt>Stock</dt><dd>${p.stock ? `${p.stock} on shelf ${p.shelf}` : 'Out of stock'}</dd><dt>SKU</dt><dd class="code">${esc(p.sku)}</dd><dt>Barcode</dt><dd class="code">${pretty(p.ean)}</dd></dl>`;
     hf.announce(`Found ${p.name}, ${ui.money(p.price)}, ${p.stock ? `${p.stock} in stock` : 'out of stock'}`); if (matchMedia('(pointer: fine)').matches) { if (!hf.preview) input.focus({ preventScroll: true }); } else input.blur(); // on a phone the keyboard would cover the product
   }
@@ -125,8 +129,16 @@
   at('cam-off').onclick = () => { closeCamera(); tell(READY); at('cam').focus(); };
   at('sound').onclick = () => { sound = !sound; at('sound').setAttribute('aria-pressed', sound); $('span', at('sound')).textContent = sound ? 'Beep on' : 'Beep off'; if (sound) beep(true); };
 
+  /** The real bars of a 13-digit barcode: 95 units, each digit two bars and two gaps. */
+  const L = ['0001101', '0011001', '0010011', '0111101', '0100011', '0110001', '0101111', '0111011', '0110111', '0001011'], SIDE = ['LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG', 'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL'];
+  const flip = (s) => s.replace(/./g, (x) => 1 - x), G = (d) => [...flip(L[d])].reverse().join('');
+  function bars(code, worn) {
+    const left = [...code.slice(1, 7)].map((d, i) => (SIDE[code[0]][i] === 'L' ? L[d] : G(d))).join(''), right = [...code.slice(7)].map((d) => flip(L[d])).join('');
+    const units = `101${left}01010${right}101`; let path = ''; for (const m of units.matchAll(/1+/g)) path += `M${m.index} 0h${m[0].length}v28h-${m[0].length}z`;
+    return `<svg class="bars" viewBox="0 0 95 28" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true"><path d="${path}"/>${worn ? '<path class="scratch" shape-rendering="auto" d="M56 -2 L78 30"/>' : ''}</svg>`;
+  }
   const good = PRODUCTS[0].ean, unknown = `200000777001${check('200000777001')}`, bad = `${good.slice(0, 9)}${(+good[9] + 3) % 10}${good.slice(10)}`;
-  at('labels').innerHTML = [[good, 'Good label'], [PRODUCTS[3].ean, 'Used on two products'], [bad, 'Scratched label'], [unknown, 'Unknown product']].map(([c, n]) => `<li><button type="button" data-code="${c}"><span class="bars" aria-hidden="true"></span><span class="code">${pretty(c)}</span><span class="ui-muted">${n}</span></button></li>`).join('');
+  at('labels').innerHTML = [[good, 'Good label'], [PRODUCTS[3].ean, 'Used on two products'], [bad, 'Scratched label'], [unknown, 'Unknown product']].map(([c, n]) => `<li><button type="button" data-code="${c}">${bars(c, c === bad)}<span class="code">${pretty(c)}</span><span class="ui-muted">${n}</span></button></li>`).join('');
   $$('[data-code]').forEach((b) => { b.onclick = () => scan(b.dataset.code); });
 
   addEventListener('DOMContentLoaded', () => {

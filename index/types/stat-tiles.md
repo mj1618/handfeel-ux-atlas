@@ -97,6 +97,10 @@ Goals:
 | Stat tiles as filters | 1/5 | 0.2 | 1/5 | 3 | 1/5 | 0.2 | 1/5 | 3 | 0 |
 | Stat with breakdown | 1/5 | 0.4 | 1/5 | 2.6 | 1/5 | 0.4 | 1/5 | 2.4 | 0 |
 
+## On other devices
+
+[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json), [Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/stat-tiles-on-phone/component.json), [Tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/stat-tiles-on-tablet/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/stat-tiles-on-car/component.json), [TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/component.json), [Console](https://mj1618.github.io/handfeel-ui-library/components/console/stat-tiles-on-console/component.json), [Spatial](https://mj1618.github.io/handfeel-ui-library/components/spatial/stat-tiles-on-spatial/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stat-tiles-on-kiosk/component.json), [Home](https://mj1618.github.io/handfeel-ui-library/components/home/stat-tiles-on-home/component.json), [E-ink](https://mj1618.github.io/handfeel-ui-library/components/eink/stat-tiles-on-eink/component.json), [Terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/stat-tiles-on-terminal/component.json), [Panel](https://mj1618.github.io/handfeel-ui-library/components/panel/stat-tiles-on-panel/component.json)
+
 ## Often used with it
 
 [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)

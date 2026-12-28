@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - One draft per topic. Setting a field back to its old value removes it from the bar; when nothing is left, the bar goes.
-- Save checks the whole page and saves all or nothing. The first wrong field gets the focus and says what is allowed: “Enter a number from 0 to 40.”
+- Save checks the whole page and saves all or nothing. The first wrong field gets the focus and says what is allowed: “Enter a whole number from 0 to 40.”
 - No connection: the draft stays, the bar says that it was not saved, and Save becomes “Try again”.
 - Changed by somebody else since the page opened: an alert at the top names the person, the time and both values, with a button for each. Only fields that both changed are asked about.
 - A setting that depends on another is shown only while the other is on (“Express price” under “Express shipping”). Its value is kept for later.
@@ -61,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The menu becomes the first screen: 64 px rows with the topic, its sections as a second line, and an arrow. A topic is a screen of its own with “Settings” to go back at the top. Descriptions sit above the controls, one control per row. The bar says “2 unsaved changes” and keeps Discard and Save at the bottom. The dialog on leaving comes up as a sheet.
+The menu becomes the first screen: 64 px rows with the topic, its sections or first settings as a second line, and an arrow. A topic is a screen of its own with “Settings” to go back at the top. Descriptions sit above the controls, one control per row. The bar says “2 unsaved changes” and keeps Discard and Save at the bottom. The dialog on leaving comes up as a sheet.
 
 ## Accessibility
 

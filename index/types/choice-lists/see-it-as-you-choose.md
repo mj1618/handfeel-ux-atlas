@@ -40,7 +40,7 @@ Rebuild it with the product's own components.
 - The warning does not block saving
 - Colour code takes 3 or 6 digits, with or without #. Six digits apply while typing, three when you leave the field or save
 - Save checks the code itself. With an unfinished code it shows the error and puts focus in the field, and nothing is saved
-- Going back to a swatch and to Custom again brings back your own colour
+- The Custom swatch takes your own colour as soon as there is one. Going to another swatch and back to Custom brings that colour back
 
 ## States
 
@@ -91,9 +91,9 @@ The preview becomes a low strip that sticks to the top edge while the choices sc
 
 ## Tested by agents, not by people
 
-- Feel: I stopped reading names and just looked at the email. The warning about pale colours came at the right time.
-- Reached 9 of 9 goals, 2.3 presses on average, ease 6.6 of 7
-- Easy: The preview answers the question before anything is saved; One press fixes text that cannot be read
-- Hard: With Custom open on a phone, Save colour is near or below the bottom edge; A colour that cannot be read can still be saved, with the warning showing
+- Feel: I looked at the email, not at the swatches. The warning came as soon as white text got hard to read.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.5 of 7
+- Easy: With a mouse every colour can be tried without selecting it; Custom starts from the current colour and then keeps your own on its swatch; One press fixes text that cannot be read
+- Hard: With Custom and the warning open on a phone, Save colour is mostly below the bottom edge of 844 px; A finger cannot try a colour without selecting it
 - Still open: The warning about unreadable text does not stop saving. That is deliberate, but some products will want to block it
 - Verdict: ship

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fox { height: 100%; min-height: 420px; padding: 18px 22px; overflow: auto; background: var(--bg); color: var(--text); font: 16px/24px var(--font-mono); cursor: text; scrollbar-width: thin; }
+  .fox pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; } .fox .d { color: var(--text-muted); } .fox .g { color: var(--good); } .fox .r { color: var(--bad); } .fox .y { color: var(--warn); } .fox b { font-weight: 700; } .fox .a { color: var(--accent); }
+  .fox form { display: flex; gap: 1ch; } .fox input { flex: 1; min-width: 0; height: 24px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: inherit; caret-color: var(--accent); caret-shape: block; }
+  .fox form:focus-within label { background: var(--accent); color: var(--on-accent); } .fox label { padding: 0 .5ch; margin-left: -.5ch; color: var(--accent); font-weight: 700; }
+</style>
+
+<main class="fox" id="fox" tabindex="-1">
+  <pre id="fox-out" role="log" aria-label="Output"></pre>
+  <form id="fox-form" autocomplete="off"><label for="fox-in" aria-label="Command">$</label><input id="fox-in" spellcheck="false" autocapitalize="off" autocorrect="off"></form>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('fox-' + id), root = document.getElementById('fox');
+  const F = {
+    sales: { name: 'Sales', money: 1, good: 1, now: 48316, last: 43905, usual: 41870, days: [2170, 1654, 1523, 166, 1257, 1342, 814], parts: [['Orders', 51240], ['Returns', -1904], ['Discounts', -1020]] },
+    orders: { name: 'Orders', good: 1, now: 612, last: 655, usual: 604, days: [27, 21, 19, 2, 16, 20, 9], parts: [['Online shop', 498], ['In the store', 96], ['By phone', 18]] },
+    returns: { name: 'Returns', good: -1, now: 27, last: 18, usual: 19, days: [1, 2, 1, 0, 0, 1, 1], parts: [['Too small', 11], ['Changed their mind', 9], ['Arrived damaged', 7]] },
+    dispatch: { name: 'Time to dispatch', dec: 1, unit: ' days', good: -1, now: 1.4, last: 2, usual: 1.9, days: [1.6, 1.5, 1.9, 2.2, 1.8, 1.4, 1.2] },
+    signups: { name: 'Sign-ups', good: 1, now: 61, last: null, usual: null, days: [3, 4, 2, 0, 1, 3, 1] }
+  };
+  const DAYS = ['Tue 22', 'Wed 23', 'Thu 24', 'Fri 25', 'Sat 26', 'Sun 27', 'Today'];
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const val = (f, n) => `${n < 0 ? '-' : ''}${f.money ? '$' : ''}${Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: f.dec || 0 })}${f.unit || ''}`;
+  function judge(f, by) {
+    const was = f[by]; if (was === null) return { t: 'd', w: 'new', text: 'nothing to compare with yet' };
+    const d = +(f.now - was).toFixed(1), share = Math.abs(d) / was, than = `${val(f, was)}`;
+    if (share < .02) return { t: 'd', w: 'same', text: `as ${than}` };
+    const ok = d > 0 === f.good > 0;
+    return { t: ok ? 'g' : 'r', w: ok ? 'better' : 'worse', text: `${was < 20 ? Math.abs(d) : Math.round(share * 100) + '%'} ${d > 0 ? 'more' : f.money || f.dec ? 'less' : 'fewer'} than ${than}` };
+  }
+  const WITH = { last: 'the same days last year', usual: 'a usual December' };
+  /* One line is one figure, so it reads down like a table and works with grep. The word comes before the colour. */
+  function table(ids, by) { return `<span class="d">1 to 28 December, against ${WITH[by]}</span>\n\n` + ids.map((id) => { const f = F[id], j = judge(f, by); return `  ${f.name.padEnd(18)}<b>${val(f, f.now).padStart(9)}</b>   <span class="${j.t}">${j.w.padEnd(8)}</span>${j.text}`; }).join('\n') + '\n'; }
+  function one(id, by) {
+    const f = F[id], j = judge(f, by), top = Math.max(...f.days), bar = (n) => { const e = Math.round(n / top * 28 * 8); return '█'.repeat(e >> 3) + ['', '▏', '▎', '▍', '▌', '▋', '▊', '▉'][e & 7]; };
+    return `<b>${f.name}  ${val(f, f.now)}</b>  <span class="${j.t}">${j.w}</span>, ${j.text}\n\n` + f.days.map((n, i) => `  ${DAYS[i].padEnd(8)}${val(f, n).padStart(8)}  <span class="${i === 6 ? 'd' : 'a'}">${bar(n)}</span>${i === 6 ? ' <span class="d">so far</span>' : ''}`).join('\n') + '\n' + (f.parts ? `\n  Made up of\n` + f.parts.map(([a, n]) => `  ${a.padEnd(20)}${val(f, n).padStart(9)}`).join('\n') + '\n' : '');
+  }
+  const plain = (ids, by) => ids.map((id) => [id, F[id].now, F[id][by] ?? '-', judge(F[id], by).w].join('\t')).join('\n') + '\n';
+  const json = (ids, by) => esc(JSON.stringify(ids.map((id) => ({ id, now: F[id].now, was: F[id][by], verdict: judge(F[id], by).w })), null, 2).replace(/\n    /g, ' ').replace(/\n  \}/g, ' }')) + '\n';
+  const HELP = `<b>stats</b>                  all figures for this month
+<b>stats orders</b>           one figure, day by day
+<b>stats --usual</b>          compare with a usual December
+<b>stats --watch</b>          keep them up to date (q to stop)
+<b>stats --plain</b>          tabs and no colour, for scripts
+<b>stats --json</b>           for programs
+<b>clear</b>                  empty the screen
+
+<span class="d">Figures: ${Object.keys(F).join(', ')}</span>\n`;
+  const FLAGS = ['--usual', '--watch', '--plain', '--json', '--help'];
+  function near(w, list) { const d = (a, b) => { const m = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = m[0]; m[0] = i; for (let j = 1; j <= b.length; j++) { const q = m[j]; m[j] = Math.min(m[j] + 1, m[j - 1] + 1, p + (a[i - 1] !== b[j - 1])); p = q; } } return m[b.length]; }; const [best] = list.map((l) => [d(w, l), l]).sort((x, y) => x[0] - y[0]); return best[0] <= 3 ? best[1] : null; }
+
+  let log = '', watching = null, past = [], back = 0;
+  const show = () => { $('out').innerHTML = log + (watching ? watching.html() : ''); root.scrollTop = 1e6; };
+  function run(line) {
+    log += `<span class="a"><b>$</b></span> ${esc(line)}\n`;
+    const [cmd, ...args] = line.trim().split(/\s+/);
+    if (!cmd) return show();
+    past.push(line); back = past.length;
+    if (cmd === 'clear') { log = ''; return show(); }
+    if (cmd === 'help') { log += HELP + '\n'; return show(); }
+    if (cmd !== 'stats') { const n = near(cmd, ['stats', 'help', 'clear']); log += `<span class="r">${esc(cmd)}: not a command.</span> ${n ? `Did you mean <b>${n}</b>?` : 'Try <b>help</b>.'}\n\n`; return show(); }
+    const flags = args.filter((a) => a[0] === '-'), ids = args.filter((a) => a[0] !== '-'), badF = flags.find((f) => !FLAGS.includes(f)), bad = ids.find((i) => !F[i]);
+    if (badF || bad) { const n = near(badF || bad, badF ? FLAGS : Object.keys(F)); log += `<span class="r">stats: there is no ${badF ? 'option' : 'figure'} called "${esc(badF || bad)}".</span> ${n ? `Did you mean <b>${n}</b>?` : `Try <b>${badF ? 'stats --help' : Object.keys(F).join(', ')}</b>.`}\n\n`; return show(); }
+    const by = flags.includes('--usual') ? 'usual' : 'last', all = ids.length ? ids : Object.keys(F);
+    if (flags.includes('--help')) log += HELP; else if (flags.includes('--json')) log += json(all, by); else if (flags.includes('--plain')) log += plain(all, by);
+    else if (flags.includes('--watch')) { let s = 40 * 60, seen = 0; watching = { html: () => { const t = `2:${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} pm`; return (ids.length === 1 ? one(ids[0], by) : table(all, by)) + `\n<span class="${seen === 4 ? 'y' : 'd'}">${seen === 4 ? `No connection. Trying again. Figures from before ${t}` : `Counted ${t}`}. Press q to stop</span>`; }, tick: setInterval(() => { if (hf.paused) return; s += 5; seen = (seen + 1) % 9; if (seen % 3 === 2) { const v = [42, 118, 65][s % 3]; F.sales.now += v; F.sales.days[6] += v; F.sales.parts[0][1] += v; F.orders.now++; F.orders.days[6]++; F.orders.parts[0][1]++; } show(); }, 1500) }; $('form').style.visibility = 'hidden'; $('out').setAttribute('aria-live', 'off'); }
+    else log += ids.length === 1 ? one(ids[0], by) : table(all, by);
+    if (!watching) log += '\n'; show();
+  }
+  function stop() { log += watching.html().replace(/\. Press q to stop/, '') + '\n\n'; clearInterval(watching.tick); watching = null; $('form').style.visibility = ''; $('out').removeAttribute('aria-live'); show(); $('in').focus(); }
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); const l = $('in').value; $('in').value = ''; run(l); });
+  addEventListener('keydown', (e) => {
+    if (watching) { if (e.key === 'q' || e.key === 'Escape' || (e.ctrlKey && e.key === 'c')) { e.preventDefault(); stop(); } return; }
+    if (e.target !== $('in')) return;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); back = Math.max(0, Math.min(past.length, back + (e.key === 'ArrowUp' ? -1 : 1))); $('in').value = past[back] || ''; }
+    else if (e.key === 'Tab' && !e.shiftKey && $('in').value) { const w = $('in').value.split(' '), last = w.pop(), hit = (w.length ? [...Object.keys(F), ...FLAGS] : ['stats', 'help', 'clear']).filter((x) => x.startsWith(last) && last); if (hit.length === 1 && hit[0] !== last) { e.preventDefault(); $('in').value = [...w, hit[0]].join(' ') + ' '; } }
+    else if (e.ctrlKey && e.key === 'l') { e.preventDefault(); log = ''; show(); }
+  });
+  root.addEventListener('click', () => { if (!getSelection().toString()) $('in').focus({ preventScroll: true }); });
+  run('stats');
+  if (hf.preview) {
+    run('stats orders');
+    if (!hf.reducedMotion) { const S = ['stats --usual', 'stats orders', 'stats']; let i = 0, c = 0, t; const go = () => { t = setInterval(() => { const l = S[i % 3]; if (c < l.length) $('in').value = l.slice(0, ++c); else if (++c > l.length + 6) { $('in').value = ''; log = ''; run(l); i++; c = -22; } }, 110); }; hf.on('pause', () => clearInterval(t)); hf.on('resume', go); if (!hf.paused) go(); }
+  } else { log += `<span class="d">Try: stats orders, stats --usual, stats --watch, help</span>\n\n`; show(); $('in').focus({ preventScroll: true }); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

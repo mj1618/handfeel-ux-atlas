@@ -75,7 +75,7 @@ For checking, not for setting up. Each row is a small block, source above and an
 
 ## Wording
 
-- Reasons are facts: "44 characters, only 40 fit", "The number changed: 1.7 became 1.5"
+- Reasons are facts: "43 characters, only 40 fit", "The number changed: 1.7 became 1.5"
 - Say the cost before the run: "Every row uses 1 answer: 640 are left this month"
 - The button counts: "Fill the other 117"
 

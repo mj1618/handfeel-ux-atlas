@@ -4,12 +4,12 @@
 A small turning circle where the content or the result will appear.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Buttons, fields and small areas, and content whose layout is not known yet
 - Avoid when: A whole page or table with a known layout, or content that people are still reading
 - Gains: Fits anywhere, from a 16 px slot in a field to a whole panel; One part for the whole product; Everybody knows what it means
-- Costs: Says nothing about what is coming or how long it takes; In a panel it replaces what was there, so people lose their place; After about 5 seconds it looks stuck
+- Costs: Says nothing about what is coming or how long it takes; In a panel it replaces what was there: changing your mind means a full new wait; After about 5 seconds it looks stuck
 - Seen in: Untitled UI (loading indicators), IBM Carbon (inline loading and loading)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/spinner.html (add `?state=loaded`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/spinner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/spinner-phone.jpg)
@@ -81,3 +81,11 @@ The same sizes. The panel comes first and the small forms are stacked below it. 
 - [Skeleton screen](https://mj1618.github.io/handfeel-ui-library/index/types/loading/shape-of-the-page.md): Grey bars in the shape of the content, until the content takes their place.
 - [Stale content while refreshing](https://mj1618.github.io/handfeel-ui-library/index/types/loading/keep-the-old.md): The old rows stay on screen, greyed out, until the new rows replace them.
 - [Long-wait loading message](https://mj1618.github.io/handfeel-ui-library/index/types/loading/slow-and-honest.md): After 5 seconds it says how long it usually takes, with Cancel and Notify me.
+
+## Tested by agents, not by people
+
+- Feel: Clear and familiar, but the panel is empty until it is over.
+- Reached 6 of 10 goals, 1 presses on average, ease 3.2 of 7
+- Easy: Fits a button, a field, a line of text and a panel; A double press on a busy button does nothing; Quick answers show no spinner at all
+- Hard: Says nothing about how long it takes; A filter or refresh takes the rows away
+- Verdict: ship

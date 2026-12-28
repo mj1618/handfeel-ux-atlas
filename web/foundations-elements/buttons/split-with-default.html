@@ -22,12 +22,13 @@
   .tell button { border: 0; background: none; padding: 3px 0; margin: -3px 0; cursor: pointer; font-size: inherit; text-align: left; }
   .split > .ui-btn--icon { width: 36px; } .split > .ui-btn--xl.ui-btn--icon { width: 44px; } .split > .ui-btn--sm.ui-btn--icon { width: 28px; }
   .ways { width: 300px; max-width: calc(100vw - 16px); } .ways .ui-menu__item { align-items: flex-start; padding-block: 7px; } .ways .ui-menu__item > .ui-icon { margin-top: 1px; } .ways small { white-space: normal; }
+  #m-send { margin-left: calc(var(--face, 0px) * -1); } /* it hangs from the arrow, but lines up with the whole button */
   .split, .ways { user-select: none; } [data-preview] .ways { box-shadow: none; border: 1px solid var(--line-press); }
   @media (max-width: 860px) { main { grid-template-columns: 1fr 1fr; grid-template-rows: none; min-height: 0; align-content: start; } .cell.is-main { grid-column: 1 / -1; grid-row: auto; } }
   @media (max-width: 640px) {
     main { padding: 16px 16px 32px; gap: 24px 16px; grid-template-columns: minmax(0, 1fr); } .cell > h2 { margin-bottom: 10px; }
     .is-main .split { display: flex; } .is-main .split > :first-child { flex: 1; } .is-main .split > .ui-btn--icon { width: 56px; }
-    .ways { width: 100vw; max-width: none; }
+    .ways { width: 100vw; max-width: none; } #m-send { margin-left: 0; } .tell button { padding: 13px 0; margin: -13px 0; }
   }
 </style>
 </head>
@@ -53,14 +54,14 @@
     get: { other: 'Other file types', ways: [['Download PDF', 'For reading and printing', 'Downloading INV-2046.pdf'], ['Download CSV', 'For a spreadsheet', 'Downloading INV-2046.csv'], ['Download XML', 'For accounting software', 'Downloading INV-2046.xml']] },
     ok: { other: 'Other ways to approve', once: true, ways: [['Approve', 'You can pay it later', 'Approved.', true], ['Approve and pay', 'Pays $420.00 from Business account', 'Approved. $420.00 is on its way.'], ['Approve with a note', 'Opens a note for the team', 'Approved. Write your note.', true]] },
     last: { other: 'Other ways to send', ways: SEND, once: true, keep: true, now: 2 },
-    off: { other: 'Other file types', off: true, help: 'Both parts are off together.', ways: [['Export orders', '', ''], ['Export all', '', '']] } };
+    off: { other: 'Other file types', off: true, help: 'Both parts are off. No orders to export yet.', ways: [['Export orders', '', ''], ['Export all', '', '']] } };
   const all = {};
   for (const [id, s] of Object.entries(SETS)) {
     const cell = document.getElementById(id), kind = cell.dataset.kind, off = s.off ? ' disabled' : '';
     cell.insertAdjacentHTML('beforeend', `<span class="ui-btn-group split" role="group" aria-label="${s.ways[0][0]}"><button class="ui-btn ${kind}" data-face${off}></button><button class="ui-btn ${kind} ui-btn--icon" data-ui-menu="m-${id}" data-ui-align="${id === 'send' ? 'start' : 'end'}" aria-label="${s.other}"${off}>${ui.icon('chevron-down', 'sm')}</button></span><p class="tell" role="status" tabindex="-1"></p>`);
     document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet ways" id="m-${id}" popover aria-label="${s.other}"></div>`);
     const split = cell.querySelector('.split'), face = cell.querySelector('[data-face]'), tell = cell.querySelector('.tell'), menu = document.getElementById('m-' + id);
-    let now = s.now ?? 0, ran = -1, at = -1e3;
+    let now = s.now ?? 0, before = now, ran = -1, at = -1e3;
     const draw = () => {
       face.textContent = s.ways[now][0]; split.hidden = s.once && ran >= 0; split.style.display = split.hidden ? 'none' : '';
       const r = s.ways[ran];
@@ -69,19 +70,20 @@
     };
     const run = (i) => {
       if (performance.now() - at < 500) return; at = performance.now(); // a double-click counts once
-      ran = i; if (s.keep) now = i; draw(); if (s.once) tell.focus({ focusVisible: false });
+      ran = i; before = now; if (s.keep) now = i; draw(); if (s.once) tell.focus({ focusVisible: false });
     };
     face.onclick = () => run(now);
     menu.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) setTimeout(() => run(+b.dataset.i)); });
     tell.addEventListener('click', (e) => {
-      if (e.target.closest('[data-undo]')) { ran = -1; draw(); face.focus({ focusVisible: false }); ui.say('Undone'); }
+      if (e.target.closest('[data-undo]')) { ran = -1; now = before; draw(); face.focus({ focusVisible: false }); ui.say('Undone'); }
       if (e.target.closest('[data-back]')) { now = 0; draw(); face.focus({ focusVisible: false }); ui.say('The button says ' + s.ways[0][0]); }
     });
+    menu.addEventListener('beforetoggle', () => menu.style.setProperty('--face', face.offsetWidth + 'px'));
     draw(); all[id] = { run, menu, arrow: split.lastElementChild };
   }
   document.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter' && e.target.matches('button')) e.preventDefault(); }); // a held key counts once
   document.addEventListener('ui:state', ({ detail: { state } }) => {
-    if (hf.preview && state === 'default') setTimeout(() => { if (innerWidth > 640) ui.show(all.send.menu, all.send.arrow.parentElement, { align: 'start' }); }, 60); // no focus: this runs inside the gallery
+    if (hf.preview && state === 'default') setTimeout(() => { if (innerWidth > 640) ui.show(all.send.menu, all.send.arrow, { align: 'start' }); }, 60); // no focus: this runs inside the gallery
     if (state === 'open') setTimeout(() => all.send.arrow.click(), 60);
     if (state === 'sent') { all.send.run(0); document.activeElement.blur(); }
   });

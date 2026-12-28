@@ -17,7 +17,9 @@
   "price filter",
   "numeric input",
   "preset amounts",
-  "calculator field"
+  "calculator field",
+  "dual range slider",
+  "dollar or percent toggle"
  ],
  "tags": [
   "number",
@@ -63,6 +65,7 @@
  "compare": {
   "criteria": [
    "Exact number",
+   "Can be empty",
    "Without a keyboard",
    "Shows the result",
    "On a phone",
@@ -71,6 +74,7 @@
   "rows": {
    "number-input": [
     "Yes, fast",
+    "Yes",
     "No",
     "No",
     "Number keypad",
@@ -78,6 +82,7 @@
    ],
    "typed-money": [
     "Yes, fastest for money",
+    "Yes, and not zero",
     "No",
     "Tax or home currency",
     "Decimal keypad",
@@ -85,6 +90,7 @@
    ],
    "step-or-type": [
     "Yes, by typing",
+    "No",
     "Yes, small changes",
     "No",
     "Big buttons, very good",
@@ -92,6 +98,7 @@
    ],
    "slider-with-number": [
     "Yes, in the box",
+    "No",
     "Yes, roughly",
     "Yes, while dragging",
     "Good, number stays visible",
@@ -99,6 +106,7 @@
    ],
    "common-amounts": [
     "Under Other",
+    "No, one is chosen",
     "Yes, one press",
     "On the button",
     "Two per row, very good",
@@ -106,6 +114,7 @@
    ],
    "amount-or-percent": [
     "Yes, either way",
+    "Yes, no discount",
     "No",
     "Yes, the other form",
     "Wide switch, decimal keypad",
@@ -113,6 +122,7 @@
    ],
    "range-over-stock": [
     "Yes, in two boxes",
+    "Yes, any price",
     "Yes, roughly",
     "Yes, a live count",
     "Good, large handles",
@@ -120,6 +130,7 @@
    ],
    "sums-in-the-field": [
     "Yes, and it adds up",
+    "Yes",
     "No",
     "Yes, while typing",
     "Needs extra keys",
@@ -137,6 +148,7 @@
   "Digits that fill from the cents, as on a card terminal"
  ],
  "pitfalls": [
+  "A press that drops the cursor inside the old number: typing 389 into 1,240.50 gives 3891,240.50. Select it all on the first press",
   "Changing the number without saying so, such as cutting 60 down to 40",
   "A browser number field for money: the scroll wheel can change it, and letters give no useful message. Use a text field with a number keypad",
   "Treating blank as zero. They mean different things",
@@ -146,7 +158,8 @@
   "A slider alone for an exact number",
   "An error that appears during a press and pushes the button away from the pointer",
   "A decimal keypad where the value may be negative: some phones have no minus on it",
-  "Storing only the money when the person typed a percentage. When the order changes, the discount is wrong"
+  "Storing only the money when the person typed a percentage. When the order changes, the discount is wrong",
+  "A line of help that still belongs to the number before, such as the tax of the old amount"
  ],
  "usedIn": [
   "product-editors",
@@ -303,13 +316,15 @@
      "Press \"Use 90 days\", or correct it. The hint comes back"
     ],
     "behaviour": [
+     "The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press",
      "Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field",
      "A number that breaks a rule stays exactly as typed. The line below says the rule and offers the nearest allowed number as a button. Nothing is rounded, capped or cleared silently",
      "Spaces, commas, a currency sign and a typed unit are accepted and tidied: \"2.5kg\" is fine",
      "Limits stand in the hint before anybody meets them: \"Up to 30 kg\"",
      "Decimals only where they make sense. A whole number field offers the nearest whole number",
      "Blank is not zero. An empty box says nothing until the form is sent",
-     "The scroll wheel never changes the number"
+     "The scroll wheel never changes the number",
+     "An error goes as soon as the typed number is allowed, before the field is left"
     ],
     "states": [
      "Empty: hint with the limits",
@@ -325,8 +340,8 @@
     "keyboard": [
      "Tab: into the box with everything selected",
      "Up and Down: one more or one less, inside the limits",
-     "Enter: checks and tidies the number, and sends the form where there is one",
-     "Escape: puts back what was there when the field was entered"
+     "Enter: checks and tidies the number, selects it, and sends the form where there is one",
+     "Escape: puts back the last number that was allowed"
     ],
     "phone": "Full width with 16 px text. Whole numbers open the number keypad, decimals the one with a point.",
     "a11y": [
@@ -414,12 +429,13 @@
      "Up to two text buttons under a question or an error"
     ],
     "flow": [
-     "Type 1240.5 or paste \"$1,240.50 AUD\". Nothing changes while typing",
+     "Type 1240.5 or paste \"$1,240.50 AUD\". The amount is left alone while typing. The line below follows it, and is empty while the text cannot be read",
      "Leave: the box shows 1,240.50 and the line says \"Includes $112.77 GST.\"",
      "If it can mean two things, the line asks: \"Read as 1.24.\" with \"I meant 1,240.00\"",
      "If it cannot be read, the text stays and the line says \"Enter an amount, such as 1,240.50.\""
     ],
     "behaviour": [
+     "The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press",
      "Accepted: spaces, currency signs and codes, commas or points, brackets for a negative, and k for thousand (1.2k)",
      "With both a comma and a point, the last one is the decimal sign. A comma followed by three digits groups thousands, otherwise it is the decimal sign. Something like 1.2.3 is refused, not guessed",
      "One point followed by exactly three digits (1.240) is read as a decimal, and asked about",
@@ -440,8 +456,8 @@
     ],
     "keyboard": [
      "Tab: into the amount with everything selected, then the currency list",
-     "Enter: checks and tidies the number, and sends the form where there is one",
-     "Escape: puts back what was there when the field was entered",
+     "Enter: checks and tidies the number, selects it, and sends the form where there is one",
+     "Escape: puts back the last number that was allowed",
      "Arrow keys and the scroll wheel never change an amount"
     ],
     "phone": "Full width, decimal keypad. The currency list opens as the list of the phone.",
@@ -540,13 +556,15 @@
      "If 20 is not possible, it stays, and the line offers what is: \"Sold in packs of 6.\" with \"Use 18\" and \"Use 24\""
     ],
     "behaviour": [
+     "The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press",
      "The step is one, or one pack. From an odd number, the buttons go to the next whole pack in that direction",
      "A number that breaks a rule stays exactly as typed. The line below says the rule and offers the nearest allowed number as a button. Nothing is rounded, capped or cleared silently",
      "Holding stops at the limits. A press that became a hold does not count once more on release",
      "A press counts on release, so scrolling with a finger on a button changes nothing",
      "The button at its limit looks inactive but can still be reached by keyboard",
      "The scroll wheel never changes the number",
-     "Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field"
+     "Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field",
+     "Blank is not allowed: \"Enter a number.\" with the last good number as a button"
     ],
     "states": [
      "Ordinary: 3",
@@ -559,14 +577,15 @@
      "Tab: minus, number, plus",
      "Up and Down in the number: one step",
      "Page Up and Page Down: five steps",
-     "Enter: checks and tidies the number, and sends the form where there is one",
-     "Escape: puts back what was there when the field was entered"
+     "Enter: checks and tidies the number, selects it, and sends the form where there is one",
+     "Escape: puts back the last number that was allowed"
     ],
     "phone": "The same control with larger buttons. The number keypad opens only when the number itself is pressed.",
     "a11y": [
      "The number is a spinbutton with its lowest, highest and current value",
      "Buttons are named \"One more\" and \"One fewer\", or \"6 more\" for packs",
-     "The new number is announced once, half a second after the last step"
+     "The new number is announced once, half a second after the last step",
+     "A number that is not allowed is read out as typed, not as the last good one"
     ],
     "copy": [
      "Limits give the reason: \"Only 5 in stock.\", not \"Maximum 5\"",
@@ -658,13 +677,15 @@
      "Type 120 on a slider that ends at 50: the thumb waits at the end and the line says \"The slider stops at 50. The price is for 120.\""
     ],
     "behaviour": [
+     "The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press",
      "One value, two controls. The box is the truth, the slider shows the nearest place on the track",
      "Choose the ends so that nine in ten people fall inside. The box covers the rest",
      "The result keeps its place and size while the thumb moves",
      "While typing, unfinished numbers are not called wrong",
      "A number that cannot be used stays, with the last good one as a button: \"Go back to 24\"",
      "While the number is wrong or missing the result reads \"No price yet\". An old result never stands beside a new number",
-     "Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field"
+     "Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field",
+     "Blank is not allowed. The message goes as soon as something else is typed"
     ],
     "states": [
      "Default: 24 people, $288 a month",
@@ -675,8 +696,8 @@
     "keyboard": [
      "On the slider: arrow keys move one, Page Up and Page Down a tenth, Home and End go to the ends",
      "In the box: Up and Down change it by 1, with Shift by 10",
-     "Enter: checks and tidies the number, and sends the form where there is one",
-     "Escape: puts back what was there when the field was entered"
+     "Enter: checks and tidies the number, selects it, and sends the form where there is one",
+     "Escape: puts back the last number that was allowed"
     ],
     "phone": "The thumb grows to 24 px in a strip 44 px high. The box is above the track, so a finger never covers the number.",
     "a11y": [
@@ -773,12 +794,14 @@
      "Press the button: a message confirms it"
     ],
     "behaviour": [
+     "The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press",
      "Order by size. Four amounts are enough, six are the most",
      "The box appears only for Other, and keeps what was typed when another amount is chosen",
      "Limits stand below the box: \"From $5 to $1,000\"",
      "A number that breaks a rule stays exactly as typed. The line below says the rule and offers the nearest allowed number as a button. Nothing is rounded, capped or cleared silently",
      "A blank box keeps the button inactive",
-     "Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field"
+     "Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field",
+     "A double press on the button adds the amount once"
     ],
     "states": [
      "Default: $50 chosen",
@@ -889,6 +912,7 @@
      "Or type \"$50\": the switch goes to $ by itself"
     ],
     "behaviour": [
+     "The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press",
      "Store what was typed, not what it came to. The other value is worked out from it, rounded to the cent",
      "Pressing the switch converts. Typing a sign does not: it says what was meant",
      "An inexact value says so: \"$50.00 is about 10.42% off.\"",
@@ -897,7 +921,8 @@
      "Exactly 100% is allowed and said out loud: \"The whole order is free.\"",
      "While the discount is wrong, the total reads \"No total yet\"",
      "Blank means no discount",
-     "Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field"
+     "Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field",
+     "While too much is typed, the line gives the limit: \"Up to $480.00.\" It never keeps the text of the number before"
     ],
     "states": [
      "Percent (default): 10%",
@@ -907,10 +932,10 @@
      "Empty: \"No discount.\""
     ],
     "keyboard": [
-     "Tab: number, $, %",
+     "Tab: number, $, %, then the buttons under an error",
      "Typing $ or % in the number sets the switch",
-     "Enter: checks and tidies the number, and sends the form where there is one",
-     "Escape: puts back the number and the switch"
+     "Enter: checks and tidies the number, selects it, and sends the form where there is one",
+     "Escape: puts back the last good number and the switch"
     ],
     "phone": "Each half of the switch is 44 px wide. The decimal keypad has no $ or %, so the switch does that job.",
     "a11y": [
@@ -1006,6 +1031,7 @@
      "Press the button: the list is filtered and the button says \"Showing\" with the count"
     ],
     "behaviour": [
+     "The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press",
      "Handles move in whole dollars, boxes take cents. Both limits are included",
      "Handles stop at each other. A press on the track does nothing, because it is not clear which handle was meant",
      "Bars are inset by half a handle, so each stands above the place that selects it. The lowest bar is 3 px, so a single item can be seen",
@@ -1014,7 +1040,8 @@
      "Nothing in the range: the button says \"No products at this price\", and the line gives the nearest prices with \"Include them\"",
      "The scale here is straight. When most items crowd into a small part of the track, give each part a similar number of items and label it",
      "Bars count what the other filters leave, not what this one leaves",
-     "Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field"
+     "Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field",
+     "From above the dearest item says so: \"Nothing costs $900. The highest price is $198.95.\" with \"Go back to $20\""
     ],
     "states": [
      "Default: $20 to $80 chosen, not applied yet",
@@ -1026,7 +1053,7 @@
      "Tab: Any price, lower handle, upper handle, From, To, button. The order never changes",
      "Arrow keys on a handle: $1. Page Up and Page Down: a tenth of the range",
      "Up and Down in a box: $1",
-     "Enter in a box: reads it and applies the range",
+     "Enter in a box: reads it, applies the range and selects the number",
      "Escape in a box: back to the last good range"
     ],
     "phone": "In a sheet from the bottom with the button fixed under it. Handles are 24 px in a strip 44 px high.",
@@ -1122,6 +1149,7 @@
      "Go back in: the sum is there again, ready to change"
     ],
     "behaviour": [
+     "Going in selects the whole sum. A digit starts a new one; a sign continues the old one, as on a calculator. This holds for typed signs and for the keys on a phone",
      "Signs: + and -, * or x or ×, / or ÷ or :, brackets and %. A leading = and currency signs are ignored",
      "Times and divide go first. After plus or minus, a percentage is a share of what is before it: 200+10% is 220. Anywhere else it means hundredths",
      "The result is rounded to cents, and the line says so: \"rounded from 33.3333\"",
@@ -1130,7 +1158,8 @@
      "Mistakes are named on leaving and the text stays: \"The sum stops after +.\", \"Nothing can be divided by zero.\"",
      "A way out where one exists: \"Close it\" for an open bracket, \"Use $540.00\" for an unfinished sum",
      "Store the sum as text next to the amount",
-     "Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field"
+     "Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field",
+     "A result of $1,000,000,000 or more is refused, and the message gives the limit"
     ],
     "states": [
      "While you type and after you leave (default, side by side)",
@@ -1139,7 +1168,7 @@
      "Rounded: 100 ÷ 3"
     ],
     "keyboard": [
-     "Enter: works out the sum and stays in the field. In a form, a second Enter sends it",
+     "Enter: works out the sum, stays in the field and selects the result. In a form, a second Enter sends it",
      "Tab: works it out and moves on",
      "Escape: puts back the amount and sum from before",
      "Everything can be typed on the number pad"
@@ -1205,5 +1234,481 @@
  "path": "web/inputs/number-fields",
  "doc": "index/types/number-fields.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "Agent-driven browser session (Chromium, headless), same goals on every option, at 1280 px with a mouse and at 390 px with touch. A typed value counts as one press, and so does Tab or Enter. The numbers are from the last run on the final version by the same agent, who knew the screens by then; what went wrong in the first run is under \"fixed\". The source of typed-money, slider-with-number and common-amounts had been read before their first use, the rest was used first.",
+  "date": "2026-12-28",
+  "tester": "A fresh agent, not the builder",
+  "goals": [
+   "I know precisely what it should be. Put that in.",
+   "It is slightly off. Nudge it up by one small notch.",
+   "Clear it out completely and leave it blank.",
+   "Somebody gave me a figure that is far too big. Put it in, find out what is wrong and get to one that is accepted.",
+   "I have no figure in mind. Try two and see where each one leads."
+  ],
+  "options": {
+   "number-input": {
+    "feel": "Plain and quick. It says nothing until you leave, then names the rule and offers a number.",
+    "easy": [
+     "Replacing a number takes one press and typing",
+     "An error always comes with a button that fixes it"
+    ],
+    "hard": [
+     "Nothing helps somebody who has no number in mind",
+     "An error under one field pushes the rows below down"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 3.1,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.7,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 3.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 3,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      }
+     }
+    }
+   },
+   "typed-money": {
+    "feel": "Relaxed: it takes messy text, tidies it on leaving and asks only when it has a doubt.",
+    "easy": [
+     "1.240, euros and brackets were all read or asked about",
+     "The tax line follows while typing"
+    ],
+    "hard": [
+     "A one dollar change means typing the amount again",
+     "A very different amount is asked about each time it is typed"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 3.6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      }
+     }
+    }
+   },
+   "step-or-type": {
+    "feel": "The quickest for one more or one fewer, and typing works as in any box.",
+    "easy": [
+     "One press for one more",
+     "The limit gives its reason where the number is"
+    ],
+    "hard": [
+     "It cannot be left empty",
+     "Holding a button is imprecise: 99 went to 83 in 1.8 seconds"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 2.6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 2.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 2.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5
+      }
+     }
+    }
+   },
+   "slider-with-number": {
+    "feel": "Playful in a useful way: the price moves with the handle and the box is there for the exact number.",
+    "easy": [
+     "Two drags showed two prices",
+     "A number past the end still works in the box"
+    ],
+    "hard": [
+     "It cannot be left empty",
+     "Landing on one exact number by dragging is luck"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "In dark themes the slider handle is filled with the page colour and looks like a hole. This comes from the shared kit."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 2.9,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.7,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 3,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      }
+     }
+    }
+   },
+   "common-amounts": {
+    "feel": "No thinking for the usual amounts. Anything else costs three steps.",
+    "easy": [
+     "One press to choose, one to add",
+     "The button always says what will be added"
+    ],
+    "hard": [
+     "A small change to an amount means starting again under Other",
+     "Nothing can be unchosen"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2.8,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.2
+      }
+     }
+    }
+   },
+   "amount-or-percent": {
+    "feel": "Clear: whichever way you say it, the other way and the total stand below at once.",
+    "easy": [
+     "The switch converts and selects, so typing goes straight on",
+     "Typing $50 sets the switch"
+    ],
+    "hard": [
+     "Switching an amount to percent rounds: $50.00 became 10.42%, which is $50.02"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 3.4,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.6
+      }
+     }
+    }
+   },
+   "range-over-stock": {
+    "feel": "The bars make the first drag a sensible one, and the count on the button settles the rest.",
+    "easy": [
+     "Dragging changes bars, boxes and count together",
+     "One press goes back to any price"
+    ],
+    "hard": [
+     "The count waits until a typed box is left",
+     "Five steps for two exact limits"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "In dark themes the slider handle is filled with the page colour and looks like a hole. This comes from the shared kit."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2.9,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.4
+      }
+     }
+    }
+   },
+   "sums-in-the-field": {
+    "feel": "Like a calculator that already sits in the right place, once you know that it is there.",
+    "easy": [
+     "The result shows while typing",
+     "Going back in and pressing + carries the sum on"
+    ],
+    "hard": [
+     "Nothing on an untouched field says that sums work",
+     "A too large result has no button that fixes it"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "It has to be mentioned somewhere, for example in the hint on first use."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 3.8,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.9,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "A number that is already known",
+    "option": "number-input",
+    "why": "Three steps to put it in, two to four for everything else, ease 7. Nothing else is simpler."
+   },
+   {
+    "for": "Prices, invoices and pasted amounts",
+    "option": "typed-money",
+    "why": "It read €1.240,50, 1.2k and (50), and asked about 1.240 and an amount far from the last invoice."
+   },
+   {
+    "for": "One more or one fewer",
+    "option": "step-or-type",
+    "why": "One press for a small change. Every other option needed two to four."
+   },
+   {
+    "for": "Trying values to see the result",
+    "option": "slider-with-number",
+    "why": "Two drags showed two prices. The plain box and the stepper show no result at all."
+   },
+   {
+    "for": "Most people pick one of a few amounts",
+    "option": "common-amounts",
+    "why": "One press to choose. A slightly different amount takes three, so it only pays when the list fits."
+   },
+   {
+    "for": "Discounts and deposits",
+    "option": "amount-or-percent",
+    "why": "The other form and the total were right after every key, at both widths."
+   },
+   {
+    "for": "Narrowing a long list by price",
+    "option": "range-over-stock",
+    "why": "Two drags gave a range and its count, and one press went back to any price."
+   },
+   {
+    "for": "People who add things up before they type",
+    "option": "sums-in-the-field",
+    "why": "Adding 1 to an old sum took three steps, with the result shown on the way."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "number-input",
+    "severity": "major",
+    "what": "A press put the cursor beside the old number: typing 36 over 24 gave 2436.",
+    "fix": "The first press selects the whole number, the next one places the cursor. Enter and the \"Use ...\" buttons select it as well."
+   },
+   {
+    "option": "typed-money",
+    "severity": "major",
+    "what": "A press put the cursor in front of the old amount: typing 389 gave 3891,240.50.",
+    "fix": "The first press selects the whole number, the next one places the cursor. Enter and the \"Use ...\" buttons select it as well."
+   },
+   {
+    "option": "step-or-type",
+    "severity": "major",
+    "what": "A press put the cursor beside the old number: typing 36 over 4 gave 364.",
+    "fix": "The first press selects the whole number, the next one places the cursor. Enter and the \"Use ...\" buttons select it as well."
+   },
+   {
+    "option": "slider-with-number",
+    "severity": "major",
+    "what": "A press put the cursor beside the old number: typing 17 over 24 gave 1724.",
+    "fix": "The first press selects the whole number, the next one places the cursor. Enter and the \"Use ...\" buttons select it as well."
+   },
+   {
+    "option": "amount-or-percent",
+    "severity": "major",
+    "what": "A press put the cursor in front of the old number: typing 75 gave 7548.00.",
+    "fix": "The first press selects the whole number, the next one places the cursor. Enter and the \"Use ...\" buttons select it as well."
+   },
+   {
+    "option": "range-over-stock",
+    "severity": "major",
+    "what": "A press put the cursor behind the old limit: typing 35 over 20 gave 2035.",
+    "fix": "The first press selects the whole number, the next one places the cursor. Enter and the \"Use ...\" buttons select it as well."
+   },
+   {
+    "option": "sums-in-the-field",
+    "severity": "major",
+    "what": "On the phone, pressing + right after going in wiped the sum.",
+    "fix": "A sign after going in now continues the sum, a digit starts a new one."
+   },
+   {
+    "option": "sums-in-the-field",
+    "severity": "major",
+    "what": "A too large sum offered a number that was too large as well.",
+    "fix": "That button is gone and the message gives the limit."
+   },
+   {
+    "option": "sums-in-the-field",
+    "severity": "minor",
+    "what": "Escape in the first field emptied it, and the phone picture did not show the row of signs.",
+    "fix": "Escape goes back to 560.00, and the signs show under the field in use."
+   },
+   {
+    "option": "amount-or-percent",
+    "severity": "major",
+    "what": "While 600 was typed, the line said \"$60.00 is 12.5% off.\" above \"No total yet\".",
+    "fix": "The line gives the limit until the number is allowed."
+   },
+   {
+    "option": "typed-money",
+    "severity": "minor",
+    "what": "While typing, the line kept the tax of the amount before, or said \"No amount yet.\" under a number.",
+    "fix": "The line follows what is typed and is empty while it cannot be read."
+   },
+   {
+    "option": "slider-with-number",
+    "severity": "minor",
+    "what": "\"Enter the number of people.\" stayed under a new number, and its announcement was replaced by \"No price yet\".",
+    "fix": "The message goes with the next key, and the error is the one announced."
+   },
+   {
+    "option": "range-over-stock",
+    "severity": "minor",
+    "what": "From $900 only offered to swap the limits, and a wrong From lost its way out and marked To instead.",
+    "fix": "It names the highest price and offers the last limit. The wrong box is the one that is marked."
+   },
+   {
+    "option": "range-over-stock",
+    "severity": "minor",
+    "what": "Pressing \"Any price\" on a phone moved everything up a few pixels.",
+    "fix": "The row keeps its height."
+   },
+   {
+    "option": "common-amounts",
+    "severity": "minor",
+    "what": "Nothing stopped a double press from adding the credit twice.",
+    "fix": "A second press within a second is ignored."
+   },
+   {
+    "option": "step-or-type",
+    "severity": "minor",
+    "what": "With 900 in the box, a screen reader was still told the old number.",
+    "fix": "The typed number is what is read out."
+   },
+   {
+    "option": "slider-with-number",
+    "severity": "minor",
+    "what": "After leaving a wrong number and coming back, Escape did nothing. The same in the number input, currency input, stepper and percent field.",
+    "fix": "Escape goes back to the last number that was allowed."
+   }
+  ]
+ }
 }

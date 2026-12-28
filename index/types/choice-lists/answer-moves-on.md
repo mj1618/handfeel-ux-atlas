@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: A short run of easy questions: first set-up, triage, surveys, finding a product
 - Avoid when: The answer costs money, cannot be undone, needs typing, or stands on a page with other fields
 - Gains: One click per question instead of two; One thing to read at a time; Later questions can depend on earlier answers
-- Costs: A wrong click counts at once, so Back and Change have to be obvious; No overview of all the questions before you start; Little room to explain an answer before it is taken
+- Costs: A wrong click counts at once, so Back and Change have to be obvious; No overview of all the questions before you start; Little room to explain an answer before it is taken; No place for an answer that is not listed, unless you add Other with a step of its own
 - Seen in: Fillout
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/answer-moves-on.html (add `?state=first-question`, `?state=changing`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/answer-moves-on.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/answer-moves-on-phone.jpg)
@@ -36,7 +36,9 @@ Rebuild it with the product's own components.
 - Question and answers start at the same height every time. Answers so far are below, so they never push the question down
 - Clicks are ignored during the tick and for 350 ms after, so a double click answers one question, not two
 - Changing an early answer keeps the later ones, unless one no longer applies. Switching from delivery to pick up drops where to leave it, asks for a store, and says why
-- Back shows the previous question with its answer marked. Clicking the marked answer goes on
+- Back shows the question you came from, with its answer marked. Clicking the marked answer goes on
+- Every question is a step in the browser history, so the browser's own Back button goes one question back and keeps the answers. In the demo this works when it is open on its own, not inside a frame
+- A new question often opens right under the pointer. No row is highlighted until the pointer moves, or it would look selected
 - Two to five questions. Say how many, and keep the number
 - The last answer never buys, sends or deletes. A summary comes first, with its own button
 
@@ -52,7 +54,7 @@ Rebuild it with the product's own components.
 - After each question focus is on its heading, so it is read out and Tab goes to the first answer
 - Up, Down: move through the answers without choosing
 - Enter, Space: choose and go on
-- Tab: through the answers, then the Change buttons
+- Tab: through the answers, then the Change buttons. On the summary Save details comes after every Change button
 
 ## On a phone
 
@@ -87,8 +89,9 @@ Rows of 52 px across the full width, one question to a screen. The button at the
 
 ## Tested by agents, not by people
 
-- Feel: Fast, almost a conversation. I trusted it because my answers stayed in view with Change beside them.
-- Reached 7 of 9 goals, 2.9 presses on average, ease 5.4 of 7
-- Easy: Half the presses of radios with Continue when there are several questions; A double press answered one question, not two
-- Hard: You commit before you know what comes next; No room to explain an answer; Many Tabs to the last button
+- Feel: Fast, like a short conversation. My answers stayed below with Change beside them, so a wrong press did not worry me.
+- Reached 6 of 10 goals, 1.7 presses on average, ease 5 of 7
+- Easy: One press per question; A double click answered one question, not two; The browser's Back button goes one question back and keeps the answers
+- Hard: You commit before you know what comes next; A closed list has no room for anything unusual; From the keyboard, Save details comes after three Change buttons
+- Still open: Inside a frame, as on the index page, the browser's Back button belongs to the page around the demo
 - Verdict: ship

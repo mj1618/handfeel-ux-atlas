@@ -24,13 +24,14 @@
   .turn { width: 15px; height: 15px; flex: none; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor; animation: ui-spin .7s linear infinite; }
   @media (prefers-reduced-motion: reduce) { .turn { animation-duration: 1.6s !important; } }
   .group { display: flex; align-items: center; gap: 8px; } .group > .apart { margin-right: auto; }
-  .group [hidden] { display: none; }
+  .group [hidden] { display: none; } .group.is-sent > .ui-btn--ghost { margin-left: -14px; } /* alone on its line, its word starts where the text above does */
   #line { margin-bottom: 12px; } #line b { color: var(--text); font-weight: var(--fw-medium); }
   @media (max-width: 860px) { .c5, .c7 { grid-column: 1 / -1; } }
   @media (max-width: 640px) {
     main { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 16px 16px 32px; gap: 24px 16px; }
     .c2 { grid-column: span 2; } .c3 { grid-column: span 3; } .c5, .c6, .c7 { grid-column: 1 / -1; }
     .cell > h2 { margin-bottom: 10px; }
+    .group.is-sent > .ui-btn--ghost { margin-left: 0; }
     .group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .group > * { width: 100%; }
     .group > .ui-btn--primary { grid-column: 1 / -1; order: -1; } .group > .apart { grid-column: 1 / -1; order: 9; margin-top: 10px; }
   }
@@ -72,10 +73,17 @@
   const line = (about, focus) => { $('#line').innerHTML = `<b>INV-2046, Harbour Bakery, $420.00.</b> ${about}`; if (focus) $('#line').focus({ focusVisible: false }); };
   line('Not sent yet.');
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-say]'); if (b) ui.toast(b.dataset.say); });
+  /* The second half of a double-click lands where a button just was. It must not select the text there. */
+  document.addEventListener('mousedown', (e) => { if (e.detail > 1) e.preventDefault(); });
+  /* A double-click on Delete opens the question once. Its second half must not close it, or answer it. */
+  let asked = -1e3; for (const b of document.querySelectorAll('[data-ui-dialog]')) b.addEventListener('click', () => { asked = performance.now(); });
+  for (const t of ['pointerdown', 'click']) addEventListener(t, (e) => { if ($('#del').contains(e.target) && (t === 'pointerdown' || e.detail > 0) && performance.now() - asked < 500) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   $('#gSave').onclick = () => line('Draft saved at 2:41 pm.');
   $('#gView').onclick = () => ui.toast('Preview opened');
   /* The answer stands where the actions are, and nothing new appears under the pointer. */
-  const sent = (focus) => { $('#gSend').hidden = $('#gSave').hidden = true; $('#gDel').hidden = true; line('Sent at 2:41 pm.', focus); };
+  let changed = -1e3; // the buttons left over move up on a phone, so the group takes no press for half a second
+  $('.group').addEventListener('click', (e) => { if (performance.now() - changed < 500) e.stopImmediatePropagation(); }, true);
+  const sent = (focus) => { changed = performance.now(); $('#gSend').hidden = $('#gSave').hidden = true; $('#gDel').hidden = true; $('.group').classList.add('is-sent'); line('Sent at 2:41 pm.', focus); };
   $('#gSend').onclick = () => sent(true);
   $('#del').addEventListener('close', () => { if ($('#del').returnValue !== 'delete') return; $('.group').hidden = true; $('.group').style.display = 'none'; line('Deleted.', true); });
   document.addEventListener('ui:state', ({ detail: { state } }) => { if (state === 'sent') sent(false); if (state === 'delete') ui.open('del'); });

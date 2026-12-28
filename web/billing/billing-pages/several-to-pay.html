@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account statement</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } } @media (max-width: 480px) { .top__who { display: none; } }
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  h1 > .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 8px; }
+  .ui-crumbs { margin-bottom: 4px; } .ui-crumbs a { display: inline-block; padding: 2px 0; }
+  .lead { margin-top: var(--sp-1); color: var(--text-muted); max-width: 64ch; text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-strong); }
+  :is(h1, h2)[tabindex="-1"]:focus { outline: 0; }
+  @media (max-width: 640px) { .ui-alert:has(> .ui-btn) { flex-wrap: wrap; } .ui-alert:has(> .ui-btn) > .ui-alert__body { flex: 1 1 calc(100% - 40px); } .ui-alert > .ui-btn { margin-left: 32px; } }
+  @media (max-width: 860px) { .ui-crumbs { margin: -12px 0 0; } .ui-crumbs a { padding: 12px 0; } }
+  .ui-page { max-width: 1104px; margin-inline: auto; width: 100%; gap: var(--sp-8); }
+.owe { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: var(--sp-8); align-items: start; } .owe > div { display: grid; gap: var(--sp-3); }
+td .ui-link { display: inline-block; padding: 4px 0; margin: -4px 0; } .owe td .ui-link { font-weight: var(--fw-medium); } .owe .late { color: var(--bad); }
+.panel { border: 1px solid var(--line-press); border-radius: var(--r-lg); position: sticky; top: var(--sp-6); } .panel:focus { outline: 0; } .panel > * { padding: var(--sp-5); } .panel > * + * { border-top: 1px solid var(--line); } .panel .f { display: grid; gap: var(--sp-4); } .panel .go { display: grid; gap: var(--sp-2); }
+.panel h2 { font-size: var(--fs-14); line-height: 20px; }
+.tax { display: grid; gap: var(--sp-3); } .tax .ui-toolbar h2 { margin-right: var(--sp-2); }
+.cur { font-weight: var(--fw-strong); } .bw, td.phone.phone { display: none; }
+@media (max-width: 704px) { .cur { font-weight: var(--fw-regular); } .bw { display: inline; } td.phone.phone { display: block; } }
+.gets { color: var(--accent); }
+@media (max-width: 860px) { .owe { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .panel { position: static; } .panel > * { padding: var(--sp-4); } }
+@media (max-width: 640px) { .tax .ui-toolbar h2 { flex: 1 0 100%; } .tax .ui-toolbar .ui-select { flex: 1; } .tax .ui-toolbar__end { flex: 1; } .tax .ui-toolbar__end .ui-btn { flex: 1; } td .ui-link { display: inline-block; padding: 12px 0; margin: -12px 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page">
+  <header><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li><a href="#billing" data-to="Billing">Billing</a></li><li aria-current="page">Statement</li></ol></nav><h1 id="t"></h1><p class="lead" id="lead"></p></header>
+  <section class="owe" id="owe" aria-label="Open invoices"><div id="open"></div><aside class="panel" id="panel" tabindex="-1" aria-label="Pay"></aside></section>
+  <section class="tax" id="stmt" aria-labelledby="stmt-t"></section>
+</main>
+<dialog class="ui-dialog" id="bank"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Pay by bank transfer</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" autofocus><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows" id="bank-b"></dl><p class="ui-help" style="margin-top:var(--sp-3)">With this reference the money finds its invoices by itself. It shows here within 2 working days.</p></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const today = ui.date.today(), { addDays, addMonths, fromIso } = ui.date, M = ui.date.MONTHS;
+// The year is said only when it could be mistaken: more than half a year away.
+const day = (d) => `${d.getDate()} ${M[d.getMonth()]}${Math.abs(d - today) > 180 * 864e5 ? ` ${d.getFullYear()}` : ''}`;
+const money = (n) => ui.money(n), count = (n, one, many) => `${n} ${n === 1 ? one : many || `${one}s`}`;
+const icon = (n, s = '') => ui.icon(n, s);
+// One job at a time: the button turns, then the answer comes.
+function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, 800); }
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); if (a.dataset.to) ui.toast(`This opens ${a.dataset.to}`); } });
+// One list of everything that ever changed the balance. Open invoices and the running balance both come from it.
+const LINES = [
+  ['2026-09-09', 'INV-1009', 'Pro plan, September', 48], ['2026-09-28', 'Payment', 'Bank transfer, INV-1009', -48],
+  ['2026-10-09', 'INV-1064', 'Pro plan, October', 48], ['2026-10-16', 'INV-1071', 'Moving 6 projects from the old tool', 380], ['2026-10-30', 'Payment', 'Bank transfer, INV-1064 and INV-1071', -428],
+  ['2026-11-09', 'INV-1121', 'Pro plan, November', 48, 48, '2026-12-09'], ['2026-11-23', 'INV-1140', 'Team training, two sessions', 660, 460, '2026-12-23'], ['2026-12-04', 'Payment', 'Card, part of INV-1140', -200],
+  ['2026-12-09', 'INV-1187', 'Pro plan, December', 48, 48, '2027-01-08'], ['2026-12-14', 'CN-0045', 'Credit for a session that started late', -60],
+];
+const FULL = (d) => `${d.getDate()} ${M[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`, round = (n) => Math.round(n * 100) / 100;
+let S, lines, credit, sel, own, way, useCredit, done, range, err;
+const open = () => lines.filter((l) => l.left > 0), late = (l) => Math.round((today - l.due) / 864e5);
+const balance = () => round(open().reduce((s, l) => s + l.left, 0) - credit);
+const chosen = () => open().filter((l) => sel.has(l.no)), gross = () => round(chosen().reduce((s, l) => s + l.left, 0)), off = () => (useCredit ? Math.min(credit, gross()) : 0), full = () => round(gross() - off());
+// A smaller sum goes to the oldest invoice first.
+function spread(sum) { const got = {}; for (const l of chosen()) { const x = Math.min(l.left, round(sum)); got[l.no] = x; sum -= x; } return got; }
+const typed = () => (own === null ? full() : parseFloat(String(own).replace(/[$,\s]/g, '')) || 0);
+function head() {
+  const b = balance(), l = open().filter((x) => late(x) > 0);
+  $('#t').textContent = b > 0 ? `You owe ${money(b)}` : b < 0 ? `You have ${money(-b)} in credit` : 'Nothing to pay';
+  $('#lead').innerHTML = b < 0 ? 'It is taken off your next invoice on 9 January by itself.' : !open().length ? 'The next invoice comes on 9 January, for $48.00.' : `${count(open().length, 'open invoice')}${credit ? `, less ${money(credit)} credit` : ''}. ${l.length ? `<b>${l.length === 1 ? 'One is' : `${['', '', 'Two', 'Three', 'Four'][l.length] || l.length} are`} overdue</b>${l.length === 1 ? '' : ', the oldest'} since ${day(l[0].due)}.` : `Due by ${day(open()[0].due)}.`}`;
+}
+function rows() {
+  const o = open(), got = own !== null ? spread(typed() + off()) : null;
+  $('#owe').hidden = !o.length && !done; $('#open').hidden = !o.length; if (!o.length) return;
+  const some = chosen().length;
+  $('#open').innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="all" aria-label="Choose all invoices"${some === o.length ? ' checked' : some ? ' data-ui-some' : ''}></th><th>Invoice</th><th>Due</th><th class="is-num">Left to pay</th></tr></thead><tbody>${o.map((l) => { const d = late(l); return `<tr><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" data-no="${l.no}" aria-label="Pay ${l.no}, ${money(l.left)}"${sel.has(l.no) ? ' checked' : ''}></td><td data-m="title"><span class="ui-two ui-two--wrap"><span><a class="ui-link" href="#${l.no}" data-to="${l.no}">${l.no}</a></span><small>${l.what}</small></span></td><td data-m="status"><span class="ui-two ui-two--wrap"><span class="ui-num">${day(l.due)}</span><small class="${d > 0 ? 'late' : ''}">${d > 0 ? `${count(d, 'day')} late` : `In ${count(-d, 'day')}`}</small></span></td><td class="is-num" data-m="end"><span>${money(l.left)}</span>${l.left < l.sum ? `<small class="ui-small ui-muted" style="display:block">of ${money(l.sum)}</small>` : ''}${got && sel.has(l.no) && got[l.no] < l.left ? `<small class="ui-small gets" style="display:block">gets ${money(got[l.no])}</small>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`;
+}
+function panel() {
+  const el = $('#panel');
+  if (done) { el.innerHTML = `<div class="f"><div><h2>${done.title}</h2><p class="ui-muted">${done.text}</p></div><button class="ui-btn" data-act="receipt">${icon('download')}Download receipt</button></div>`; return; }
+  if (!open().length) { el.innerHTML = ''; return; }
+  const n = chosen().length, t = typed();
+  el.innerHTML = `<dl class="ui-totals"><dt>${n ? count(n, 'invoice') : 'No invoice chosen'}</dt><dd>${money(gross())}</dd>${credit ? `<dt><label class="ui-choice" style="min-height:0"><input class="ui-check" type="checkbox" id="uc"${useCredit ? ' checked' : ''}><span>Use credit</span></label></dt><dd>${money(-off())}</dd>` : ''}<div class="ui-totals__sum"><dt>To pay</dt><dd id="tp">${money(full())}</dd></div></dl>
+  <div class="f">${own === null ? `<button class="ui-btn ui-btn--sm" data-act="part" style="justify-self:start"${n ? '' : ' disabled'}>Pay a different amount</button>` : `<div class="ui-field"><label class="ui-label" for="own">Pay now</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="own" inputmode="decimal" value="${ui.escape(String(own))}" aria-describedby="own-h"${err ? ' aria-invalid="true"' : ''}></div>${err ? `<p class="ui-error" id="own-h">${icon('alert', 'sm')}<span>${err}</span></p>` : '<p class="ui-help" id="own-h">The oldest invoice is paid first.</p>'}</div>`}
+    <div class="ui-field"><label class="ui-label" for="way">Pay with</label><span class="ui-select"><select id="way"><option value="Visa ending 4471">Visa ending 4471</option><option value="Mastercard ending 8820">Mastercard ending 8820</option><option value="bank">Bank transfer</option></select></span></div></div>
+  <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-act="pay"${n ? '' : ' disabled'}><span id="pay-t">${way === 'bank' ? 'Show bank details' : `Pay ${money(t)}`}</span></button></div>`;
+  $('#way').value = way;
+}
+function stmt() {
+  let b = 0; const all = lines.map((l) => ({ ...l, bal: (b = round(b + l.sum)) })), from = { 90: addDays(today, -90), 30: addDays(today, -30), all: new Date(2000, 0, 1) }[range], show = all.filter((l) => l.date >= from), before = all.filter((l) => l.date < from).at(-1);
+  $('#stmt').innerHTML = `<div class="ui-toolbar"><h2 id="stmt-t">Statement</h2><span class="ui-select ui-select--sm"><select id="range" aria-label="Period"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="all">Since the start</option></select></span><div class="ui-toolbar__end"><button class="ui-btn ui-btn--sm" data-act="get">${icon('download', 'sm')}Download statement</button></div></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Date</th><th>Item</th><th>For</th><th class="is-num">Billed</th><th class="is-num">Paid or credited</th><th class="is-num">Balance</th></tr></thead><tbody>${show.slice().reverse().map((l) => `<tr><td class="ui-num" data-m="meta">${FULL(l.date)}</td><td data-m="title">${l.no.startsWith('Pay') ? l.no : `<a class="ui-link" href="#${l.no}" data-to="${l.no}">${l.no}</a>`}</td><td data-m="status">${l.what}</td><td class="is-num">${l.sum > 0 ? money(l.sum) : ''}</td><td class="is-num">${l.sum < 0 ? money(-l.sum) : ''}</td><td class="is-num cur" data-m="meta-end"><span class="bw">Balance </span>${money(l.bal)}</td><td class="phone is-num" data-m="end">${money(l.sum)}</td></tr>`).join('')}${before ? `<tr><td class="ui-num" data-m="meta">${FULL(from)}</td><td data-m="title" class="ui-muted">Balance before</td><td></td><td></td><td></td><td class="is-num cur" data-m="meta-end">${money(before.bal)}</td></tr>` : ''}</tbody></table></div>`;
+  $('#range').value = range;
+}
+const draw = () => { head(); rows(); panel(); stmt(); };
+function pay(b) {
+  err = ''; if (own !== null) { const t = typed(); if (!(t > 0)) err = 'Enter an amount above $0'; else if (t > full()) err = `That is more than the ${money(full())} to pay`; if (err) { panel(); $('#own').focus(); ui.say(err); return; } }
+  if (way === 'bank') { $('#bank-b').innerHTML = [['Amount', money(typed()), typed().toFixed(2)], ['Account name', 'Worklist Pty Ltd'], ['BSB', '063-000'], ['Account', '1049 2281'], ['Reference', 'HF-2087']].map(([k, v, c]) => `<div><dt>${k}</dt><dd class="ui-num">${v}</dd><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="${c || v}" aria-label="Copy ${k.toLowerCase()}">Copy</button></div>`).join(''); return ui.open('bank', b); }
+  busy(b, () => {
+    const t = typed(), o = off(), got = spread(t + o), names = Object.keys(got).filter((k) => got[k] > 0); lines.forEach((l) => { if (got[l.no]) l.left = round(l.left - got[l.no]); }); credit = round(credit - o);
+    lines.push({ date: today, no: 'Payment', what: `Card, ${names.join(', ').replace(/, ([^,]*)$/, ' and $1')}`, sum: -t });
+    done = { title: `Paid ${money(t)}`, text: `With ${way}, for ${names.join(', ').replace(/, ([^,]*)$/, ' and $1')}. The receipt went to accounts@harrowfinch.example.` }; own = null; sel = new Set(); const rest = open().length; draw();
+    if (rest) $('#panel .f').insertAdjacentHTML('beforeend', '<button class="ui-btn" data-act="more">Pay the rest</button>');
+    $('#panel').focus({ preventScroll: true }); if (innerWidth <= 860) $('#panel').scrollIntoView({ block: 'nearest' }); ui.say(done.title);
+  });
+}
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.id === 'all') { sel = new Set(t.checked ? open().map((l) => l.no) : []); } else if (t.dataset.no) { t.checked ? sel.add(t.dataset.no) : sel.delete(t.dataset.no); } else if (t.id === 'uc') useCredit = t.checked; else if (t.id === 'way') way = t.value; else if (t.id === 'range') { range = t.value; stmt(); $('#range').focus(); return; } else return;
+  const key = t.id ? `#${t.id}` : `[data-no="${t.dataset.no}"]`; if (t.id === 'all' || t.dataset.no) { done = null; own = null; err = ''; } rows(); panel(); $(key)?.focus(); ui.say(`To pay ${money(full())}`);
+});
+document.addEventListener('input', (e) => { if (e.target.id !== 'own') return; own = e.target.value; rows(); if (way !== 'bank') $('#pay-t').textContent = `Pay ${money(typed())}`; });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return;
+  ({ part() { own = full().toFixed(2); rows(); panel(); $('#own').focus(); $('#own').select(); }, pay() { pay(b); }, more() { done = null; sel = new Set(open().map((l) => l.no)); rows(); panel(); $('#panel').focus(); }, receipt() { ui.toast('Receipt downloaded', { kind: 'good' }); }, get() { ui.toast('Statement downloaded as PDF', { kind: 'good' }); } })[b.dataset.act]?.(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; lines = LINES.map(([d, no, what, sum, left = 0, due]) => ({ date: fromIso(d), no, what, sum, left, due: due && fromIso(due) })); credit = 60; own = null; way = 'Visa ending 4471'; useCredit = true; done = null; range = '90'; err = '';
+  const settle = () => { const t = balance(); lines.forEach((l) => { l.left = 0; }); credit = 0; lines.push({ date: fromIso('2026-12-21'), no: 'Payment', what: 'Bank transfer, INV-1121, INV-1140 and INV-1187', sum: -t }); };
+  if (s === 'nothing-open') settle(); if (s === 'credit') { settle(); credit = 60; lines.push({ date: fromIso('2026-12-22'), no: 'CN-0047', what: 'Credit for one cancelled training session', sum: -60 }); }
+  sel = new Set(open().map((l) => l.no)); if (s === 'choose') sel = new Set(['INV-1121']); if (s === 'part-payment') own = '300.00';
+  draw();
+});
+</script>
+</body>
+</html>

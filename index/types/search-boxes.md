@@ -106,7 +106,7 @@ Goals:
 | Search with autosuggest | 4/4 | 1.5 | 4/4 | 6.8 | 4/4 | 1.5 | 4/4 | 6.8 | 0 |
 | Grouped global search | 4/4 | 1.3 | 4/4 | 6.5 | 4/4 | 1.3 | 4/4 | 6.5 | 0 |
 | Search with filter tokens | 4/4 | 1.8 | 4/4 | 6 | 4/4 | 1.8 | 4/4 | 5.8 | 0 |
-| Find in page | 4/4 | 2.5 | 0/4 | 5.3 | 4/4 | 2.5 | 0/4 | 5.3 | 2 |
+| Find in page | 4/4 | 2.5 | 0/4 | 5.3 | 4/4 | 2.5 | 0/4 | 5.3 | 8 |
 
 ## Often used with it
 

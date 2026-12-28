@@ -137,18 +137,30 @@ function edit(id) {
 }
 $('#edit').onclick = () => edit();
 $('#groups').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (b) edit(b.dataset.add); if (e.target.closest('[data-retry]')) { failed = ''; draw(); $('#g-Billing').tabIndex = -1; $('#g-Billing').focus({ focusVisible: false }); ui.say('Billing loaded'); } });
+/* Checked on Save. After that a message goes as soon as its answer is right, also when another field made it right */
+const answers = () => FIELDS.map((f) => [f, typed(f, $(`#in-${f.id}`))]);
+function check(only) {
+  const now = answers(), all = Object.fromEntries(now.map(([f, v]) => [f.id, v])); let first, n = 0;
+  for (const [f, v] of now) {
+    const el = $(`#in-${f.id}`); if (only && !el.hasAttribute('aria-invalid')) continue;
+    const wrong = (v === f.value ? '' : problem(f, v)) || clash(f, all), box = el.closest('.ui-field'); $$('.ui-error', box).forEach((x) => x.remove());
+    if (!wrong) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); continue; }
+    n += 1; first ??= [el, wrong]; el.setAttribute('aria-invalid', true); el.setAttribute('aria-describedby', `e-${f.id}`); box.insertAdjacentHTML('beforeend', `<p class="ui-error" id="e-${f.id}">${icon('alert', 'sm')}<span>${esc(wrong)}</span></p>`);
+  }
+  return { now, first, n };
+}
+for (const type of ['input', 'ui:change']) $('#form').addEventListener(type, () => { if ($('[aria-invalid]', $('#form'))) check(true); });
 $('#form').addEventListener('submit', (e) => {
-  e.preventDefault(); const now = FIELDS.map((f) => [f, typed(f, $(`#in-${f.id}`))]), all = Object.fromEntries(now.map(([f, v]) => [f.id, v])); let first;
-  $$('.ui-error', e.target).forEach((x) => x.remove());
-  for (const [f, v] of now) { const el = $(`#in-${f.id}`), wrong = (v === f.value ? '' : problem(f, v)) || clash(f, all); if (!wrong) { el.removeAttribute('aria-invalid'); continue; } first ??= el; el.setAttribute('aria-invalid', true); el.setAttribute('aria-describedby', `e-${f.id}`); el.closest('.ui-field').insertAdjacentHTML('beforeend', `<p class="ui-error" id="e-${f.id}">${icon('alert', 'sm')}<span>${wrong}</span></p>`); }
-  if (first) { first.focus(); return; }
+  e.preventDefault(); const { now, first, n } = check();
+  if (first) { first[0].focus(); ui.say(n > 1 ? `${n} fields need fixing` : first[1]); return; }
+  $$('.ui-toast').forEach((t) => t.remove()); // one Undo at a time, for the last change
   const diff = now.filter(([f, v]) => v !== f.value), before = diff.map(([f]) => [f, f.value]); sent = true; ui.close('drawer'); if (!diff.length) return;
   diff.forEach(([f, v]) => { f.value = v; }); changed = diff.map(([f]) => f.id); draw(); $('#edit').focus({ focusVisible: false }); $('.is-new')?.scrollIntoView({ block: 'nearest' });
   ui.toast(diff.length === 1 ? `${diff[0][0].label} changed` : `${diff.length} details changed`, { action: 'Undo', onAction() { before.forEach(([f, v]) => { f.value = v; }); changed = []; draw(); } });
 });
 /* Closing without saving is not asked about: the words are kept, and one press brings them back */
 let sent = false;
-$('#drawer').addEventListener('close', () => { const touched = !sent && FIELDS.some((f) => typed(f, $(`#in-${f.id}`)) !== f.value); sent = false; if (touched) ui.toast('Your changes were not saved', { kind: 'info', action: 'Keep editing', onAction() { const f = FIELDS.find((x) => typed(x, $(`#in-${x.id}`)) !== x.value); ui.open('drawer', $('#edit')); $(`#in-${f?.id ?? 'contact'}`).focus(); } }); });
+$('#drawer').addEventListener('close', () => { const touched = !sent && FIELDS.some((f) => typed(f, $(`#in-${f.id}`)) !== f.value); sent = false; if (touched) $$('.ui-toast').forEach((t) => t.remove()); if (touched) ui.toast('Your changes were not saved', { kind: 'info', action: 'Keep editing', onAction() { const f = FIELDS.find((x) => typed(x, $(`#in-${x.id}`)) !== x.value); ui.open('drawer', $('#edit')); $(`#in-${f?.id ?? 'contact'}`).focus(); } }); });
 if (ui.state === 'editing') addEventListener('load', () => edit());
 </script>
 </body>

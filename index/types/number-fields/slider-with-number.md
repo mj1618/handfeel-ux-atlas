@@ -4,7 +4,7 @@
 Drag for a rough number or type the exact one; the result updates as you go.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Price calculators and estimates, where people try values to see the result.
 - Avoid when: The exact number is known already, or one pixel would be many units.
@@ -31,6 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
+- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press
 - One value, two controls. The box is the truth, the slider shows the nearest place on the track
 - Choose the ends so that nine in ten people fall inside. The box covers the rest
 - The result keeps its place and size while the thumb moves
@@ -38,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A number that cannot be used stays, with the last good one as a button: "Go back to 24"
 - While the number is wrong or missing the result reads "No price yet". An old result never stands beside a new number
 - Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field
+- Blank is not allowed. The message goes as soon as something else is typed
 
 ## States
 
@@ -50,8 +52,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 - On the slider: arrow keys move one, Page Up and Page Down a tenth, Home and End go to the ends
 - In the box: Up and Down change it by 1, with Shift by 10
-- Enter: checks and tidies the number, and sends the form where there is one
-- Escape: puts back what was there when the field was entered
+- Enter: checks and tidies the number, selects it, and sends the form where there is one
+- Escape: puts back the last number that was allowed
 
 ## On a phone
 
@@ -81,3 +83,12 @@ The thumb grows to 24 px in a strip 44 px high. The box is above the track, so a
 - [Number stepper](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/step-or-type.md): Minus and plus buttons around a number you can also type.
 - [Preset amounts](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
 - [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+
+## Tested by agents, not by people
+
+- Feel: Playful in a useful way: the price moves with the handle and the box is there for the exact number.
+- Reached 8 of 10 goals, 2.9 presses on average, ease 5.7 of 7
+- Easy: Two drags showed two prices; A number past the end still works in the box
+- Hard: It cannot be left empty; Landing on one exact number by dragging is luck
+- Still open: In dark themes the slider handle is filled with the page colour and looks like a hole. This comes from the shared kit.
+- Verdict: ship

@@ -37,7 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - None and the others are never ticked together, whichever comes first
 - Never ticked beforehand, not even from last time
 - None stands last and apart, so people pass the list on the way to it
-- Undo works until the next tick
+- Undo, or a second press on None of these, brings the others back until the next tick. So a double press loses nothing
 - The error goes with the first tick. Hint and error share one space, so no box moves
 - Store three things: what was ticked, that none was ticked, or that it was not answered
 - Change opens the question with the answer as it was
@@ -58,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column, with whole rows of at least 44 px. The line with Undo goes above a full-width Continue and keeps its height, so the button does not move.
+One column, with whole rows of at least 44 px. Continue is full width, and the line with Undo comes under it, so the button does not move.
 
 ## Accessibility
 

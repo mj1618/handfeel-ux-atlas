@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures on a console</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fog { position: relative; height: 100%; min-height: 580px; padding: 22px 34px 14px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none;
+    background: repeating-linear-gradient(100deg, color-mix(in srgb, var(--good) 11%, var(--bg)) 0 90px, color-mix(in srgb, var(--good) 18%, var(--bg)) 90px 180px); }
+  .fog-top { display: flex; align-items: center; justify-content: space-between; } .fog-top h1 { margin: 0; font-size: 40px; line-height: 46px; letter-spacing: -.03em; font-weight: 800; } .fog-top p { margin: 0; font-size: 18px; font-weight: 600; text-align: right; }
+  .fog-tabs { display: grid; grid-template-columns: 44px repeat(3, 1fr) 44px; gap: 8px; align-items: center; }
+  .fog-tabs button { min-height: 42px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--surface) 80%, transparent); font-size: 17px; font-weight: 650; cursor: pointer; } .fog-tabs button[aria-checked=true] { background: var(--text); color: var(--bg); }
+  .fog-k { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 7px; border-radius: 15px; background: var(--text); color: var(--bg); font-size: 15px; font-weight: 800; } .fog-tabs .fog-k { border-radius: 8px 8px 4px 4px; width: 44px; height: 34px; justify-self: center; }
+  .fog-mid { min-height: 0; display: grid; grid-template-columns: 1fr 292px; gap: 14px; }
+  .fog-list { display: grid; grid-auto-rows: 1fr; gap: 6px; }
+  .fog-row { display: grid; grid-template-columns: 152px 92px 1fr; align-items: center; gap: 6px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--surface); text-align: left; cursor: pointer; }
+  .fog-row[aria-selected=true] { box-shadow: 0 0 0 4px var(--accent); position: relative; z-index: 1; } .fog-row:focus { outline: none; }
+  .fog-row span { font-size: 18px; font-weight: 600; } .fog-row strong { font-size: 34px; line-height: 38px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-align: right; }
+  .fog-dev { position: relative; height: 44px; margin-left: 16px; } .fog-dev::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--text); }
+  .fog-dev i { position: absolute; top: 9px; height: 26px; transition: left var(--dur-3) var(--ease-out), width var(--dur-3) var(--ease-out); } .fog-dev i.good { background: var(--good); border-radius: 0 6px 6px 0; } .fog-dev i.bad { background: repeating-linear-gradient(-45deg, var(--bad) 0 6px, transparent 6px 9px); outline: 2px solid var(--bad); outline-offset: -2px; border-radius: 6px 0 0 6px; }
+  .fog-dev b { position: absolute; top: 11px; font-size: 16px; line-height: 22px; white-space: nowrap; font-weight: 700; }
+  .fog-heads { position: relative; }
+  .fog-side { border-radius: 14px; background: var(--surface); padding: 18px 20px; display: flex; flex-direction: column; min-height: 0; } .fog-side h2 { margin: 0; font-size: 20px; line-height: 26px; } .fog-side p { margin: 2px 0 0; font-size: 16px; line-height: 22px; font-weight: 550; } .fog-best { align-self: flex-start; margin-top: 8px; padding: 4px 12px; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 750; }
+  .fog-ten { flex: 1; min-height: 60px; display: flex; align-items: flex-end; gap: 6px; margin-top: 14px; position: relative; } .fog-ten i { flex: 1; min-height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--accent) 45%, var(--surface)); } .fog-ten i:last-of-type { background: var(--accent); } .fog-ten u { position: absolute; left: 0; right: 0; height: 0; border-top: 3px dashed var(--text); }
+  .fog-cap { display: flex; justify-content: space-between; margin-top: 6px; font-size: 14px; font-weight: 600; }
+  .fog-foot { display: flex; gap: 26px; align-items: center; font-size: 16px; font-weight: 600; } .fog-foot button { display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 4px; border: 0; background: none; font-size: 16px; font-weight: 650; cursor: pointer; } .fog-foot span:last-child { margin-left: auto; }
+  .fog-go { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 18px; background: var(--bg); font-size: 34px; font-weight: 750; } .fog-go[hidden] { display: none; } .fog-go button { display: flex; align-items: center; gap: 10px; min-height: 44px; border: 0; background: none; font-size: 18px; font-weight: 650; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .fog * { transition: none !important; } }
+</style>
+
+<main class="fog" id="fog">
+  <header class="fog-top"><h1>You won 3–1</h1><p>Ranked match<br>14 minutes ago</p></header>
+  <div class="fog-tabs" id="fog-tabs" role="radiogroup" aria-label="Compare with"><span class="fog-k" aria-hidden="true">L</span><button type="button" role="radio" data-c="0">Your average</button><button type="button" role="radio" data-c="1">Last match</button><button type="button" role="radio" data-c="2">Your opponent</button><span class="fog-k" aria-hidden="true">R</span></div>
+  <div class="fog-mid"><div class="fog-list" id="fog-list" role="listbox" aria-label="Your figures" tabindex="0"></div><section class="fog-side" id="fog-side" aria-live="off"></section></div>
+  <footer class="fog-foot"><button type="button" id="fog-play"><span class="fog-k">A</span>Play again</button><button type="button" id="fog-next"><span class="fog-k">R</span>Compare with something else</button></footer>
+  <div class="fog-go" id="fog-go" hidden><span>Finding an opponent…</span><button type="button" id="fog-cancel"><span class="fog-k">B</span>Cancel</button></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('fog-' + id);
+  /* now against [average, last match, opponent]. good -1: fewer is better. ten: the last ten matches, this one at the end. */
+  const F = [
+    { name: 'Goals', now: 3, was: [1.6, 1, 1], good: 1, ten: [1, 2, 0, 3, 1, 2, 2, 1, 1, 3] },
+    { name: 'Shots', now: 11, was: [8.4, 9, 6], good: 1, ten: [7, 9, 6, 10, 8, 8, 9, 7, 9, 11] },
+    { name: 'Passes that arrived', unit: '%', now: 84, was: [76, 79, 81], good: 1, ten: [71, 74, 72, 78, 75, 77, 76, 80, 79, 84], best: true },
+    { name: 'Tackles won', now: 5, was: [7.2, 8, 9], good: 1, ten: [8, 6, 9, 7, 7, 8, 6, 5, 8, 5] },
+    { name: 'Fouls', now: 4, was: [2.1, 2, 2], good: -1, ten: [2, 1, 3, 2, 2, 1, 3, 2, 2, 4] },
+    { name: 'Saves', now: 3, was: [3, 0, 2], good: 1, ten: [4, 2, 3, 5, 2, 3, 4, 3, 0, 3] }
+  ];
+  const WITH = ['your average', 'your last match', 'your opponent'];
+  let at = 0, cmp = 0;
+  const fmt = (n, u = '') => `${Number.isInteger(n) ? n : n.toFixed(1)}${u}`;
+  function judge(f, c = cmp) { const d = +(f.now - f.was[c]).toFixed(1); if (!d) return { tone: '', text: 'The same', d }; const ok = (d > 0) === f.good > 0; return { tone: ok ? 'good' : 'bad', d, text: `${fmt(Math.abs(d))}${f.unit ? ' points' : ''} ${d > 0 ? 'more' : f.unit ? 'less' : 'fewer'}` }; }
+  function dev(f) {
+    const j = judge(f); if (!j.d) return `<span class="fog-dev"><b style="left:calc(50% + 12px)">The same</b></span>`;
+    const w = Math.max(3, Math.min(1, Math.abs(j.d) / Math.max(f.was[cmp], 1) / .9) * 24); // half a track is 50%; the words need the rest
+    /* Better always points right, worse always left, whichever way the number went. */
+    return j.tone === 'good' ? `<span class="fog-dev"><i class="good" style="left:50%;width:${w}%"></i><b style="left:calc(${50 + w}% + 9px)">${j.text}</b></span>` : `<span class="fog-dev"><i class="bad" style="left:${50 - w}%;width:${w}%"></i><b style="right:calc(${50 + w}% + 9px)">${j.text}</b></span>`;
+  }
+  function draw() {
+    $('list').innerHTML = F.map((f, i) => { const j = judge(f); return `<div class="fog-row" role="option" id="fog-o${i}" data-i="${i}" aria-selected="${i === at}" aria-label="${f.name} ${fmt(f.now, f.unit)}. ${j.tone === 'good' ? 'Better' : j.tone ? 'Worse' : ''} ${j.text}, compared with ${WITH[cmp]}"><span>${f.name}</span><strong>${fmt(f.now, f.unit)}</strong>${dev(f)}</div>`; }).join('');
+    $('list').setAttribute('aria-activedescendant', 'fog-o' + at);
+    [...$('tabs').querySelectorAll('button')].forEach((b, i) => { b.setAttribute('aria-checked', i === cmp); b.tabIndex = i === cmp ? 0 : -1; });
+    const f = F[at], top = Math.max(...f.ten, f.was[cmp]), j = judge(f);
+    $('side').innerHTML = `<h2>${f.name}</h2><p>${fmt(f.now, f.unit)} now. ${['Your average is', 'Last match you had', 'Your opponent had'][cmp]} ${fmt(f.was[cmp], f.unit)}</p>${f.best ? '<div class="fog-best">Your best ever</div>' : ''}<div class="fog-ten" role="img" aria-label="Last ten matches: ${f.ten.join(', ')}">${f.ten.map((n) => `<i style="height:${n / top * 92}%"></i>`).join('')}<u style="bottom:${f.was[cmp] / top * 92}%"></u></div><div class="fog-cap"><span>Last 10 matches</span><span>This one</span></div>`;
+  }
+  const say = () => { if (!hf.preview) hf.announce($('list').children[at].getAttribute('aria-label')); };
+  const row = (i) => { at = (i + F.length) % F.length; draw(); };
+  const tab = (i, quiet) => { cmp = (i + 3) % 3; draw(); if (!quiet) say(); };
+  const play = (on) => { $('go').hidden = !on; if (on) $('cancel').focus(); else $('list').focus({ preventScroll: true }); };
+  $('list').addEventListener('click', (e) => { const r = e.target.closest('[data-i]'); if (r) row(+r.dataset.i); });
+  $('list').addEventListener('pointermove', (e) => { const r = e.target.closest('[data-i]'); if (r && e.pointerType === 'mouse' && +r.dataset.i !== at) row(+r.dataset.i); });
+  $('tabs').addEventListener('click', (e) => { if (e.target.dataset.c) { tab(+e.target.dataset.c); $('tabs').querySelector('[aria-checked=true]').focus(); } });
+  $('play').addEventListener('click', () => play(true)); $('next').addEventListener('click', () => tab(cmp + 1)); $('cancel').addEventListener('click', () => play(false));
+  addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase();
+    if (!$('go').hidden) { if (k === 'escape') play(false); return; }
+    const inTabs = $('tabs').contains(document.activeElement);
+    if (k === 'q' || (k === 'arrowleft')) { e.preventDefault(); tab(cmp - 1); } else if (k === 'e' || (k === 'arrowright')) { e.preventDefault(); tab(cmp + 1); }
+    else if (k === 'arrowdown' || k === 'arrowup') { e.preventDefault(); row(at + (k === 'arrowdown' ? 1 : -1)); }
+    else if (k === 'enter' && !document.activeElement?.closest('button')) { e.preventDefault(); play(true); }
+    if (inTabs && /arrow(left|right)/.test(k)) $('tabs').querySelector('[aria-checked=true]').focus();
+  });
+  draw();
+  if (hf.preview && !hf.reducedMotion) { let i = 0, t; const run = () => { t = setInterval(() => { i++; if (i % 3 === 0) tab(cmp + 1, true); else row(at + 1); }, 1500); }; hf.on('pause', () => clearInterval(t)); hf.on('resume', run); if (!hf.paused) run(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

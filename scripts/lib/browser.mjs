@@ -1,5 +1,6 @@
 import os from 'node:os';
 import { startServer } from './server.mjs';
+import { takeTurn } from './turns.mjs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -25,6 +26,7 @@ async function launch(type) {
 /** Starts a private server and browser, runs fn, always cleans up. */
 export async function withBrowser(fn, { engine = 'chromium' } = {}) {
   const type = await loadEngine(engine);
+  const give = await takeTurn();
   const server = await startServer();
   let browser;
   try {
@@ -33,6 +35,7 @@ export async function withBrowser(fn, { engine = 'chromium' } = {}) {
   } finally {
     await browser?.close().catch(() => {});
     await server.close();
+    give();
   }
 }
 
@@ -109,6 +112,7 @@ const PAGES_PER_BROWSER = 6, MAX_BROWSERS = 4;
 export async function runJobs(items, worker, { jobs = jobCount(), timeout = 45_000, onDone = () => {} } = {}) {
   if (!items.length) return [];
   const type = await loadEngine('chromium');
+  const give = await takeTurn();
   const server = await startServer();
   const slots = Array.from({ length: Math.min(MAX_BROWSERS, Math.ceil(Math.min(jobs, items.length) / PAGES_PER_BROWSER)) }, () => ({ busy: 0, browser: null }));
   const launched = [];
@@ -169,5 +173,6 @@ export async function runJobs(items, worker, { jobs = jobCount(), timeout = 45_0
   } finally {
     await Promise.all(launched.map(async (b) => (await b.catch(() => null))?.close().catch(() => {})));
     await server.close();
+    give();
   }
 }

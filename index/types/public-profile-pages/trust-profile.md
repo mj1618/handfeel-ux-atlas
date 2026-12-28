@@ -82,7 +82,7 @@ The four figures become two by two. The request box becomes a bar at the bottom,
 ## The same job elsewhere
 
 - phone: Figures two by two, and the request in a bar at the bottom that opens a sheet.
-- watch: Only for the owner: who asks, for what and when, with their rating, and Yes or No.
+- watch: Only for the owner: who asks, for what and when, with their rating, and Yes or No. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
 - email: The request mail to the owner carries the same four figures about the person who asks.
 - voice: Say rating with number of reviews, kept agreements and answer time, then offer to ask.
 - kiosk: At a reception desk: name, picture and checks, no reviews.

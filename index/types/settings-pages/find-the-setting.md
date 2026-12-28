@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: More than about 40 settings, and people who know what they want but not where it is.
 - Avoid when: All settings fit on one or two pages, where looking is quicker than typing.
 - Gains: No need to know how settings are sorted; Shows the current value without opening anything; Searches without a result tell you which names are wrong
-- Costs: Needs a list of synonyms for every setting; Every name has to make sense alone; People who do not know that a setting exists still need a list or a menu
+- Costs: Needs a list of synonyms for every setting: without “send back”, Return window was not found; Every name has to make sense alone; People who do not know that a setting exists still need a list or a menu
 - Seen in: Visual Studio Code (settings editor), SAP user settings dialog (optional search)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/find-the-setting.html (add `?state=all-settings`, `?state=found`, `?state=none`, `?state=saved`, `?state=save-failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting-phone.jpg)
@@ -25,15 +25,15 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Start typing; on a computer the box already has the focus. Results come with every letter, the first one is ready for Enter.
-2. Press Enter or a result. The topic opens with that row in view, tinted for 2.6 seconds, and the focus is on its control.
-3. Change it. “Saved” and Undo appear beside the name. There is no Save button.
+2. Press Enter or a result. The topic opens with that row in view, tinted for 2.6 seconds, and the focus is on its control. In a field the old value is selected, so typing replaces it.
+3. Change it. “Saved” and Undo appear beside the name. There is no Save button, and a line under the topic name says so: “Changes save automatically.”
 4. Go back to the results: the words are still there and the values are up to date.
 
 ## Behaviour
 
 - Searches name, synonyms, topic, section, current value, help and choices. Every word typed has to match the start of a word somewhere. Small words (how, do, I, the) are ignored.
 - Order: name first, best when it starts the name; then synonyms, topic, section and current value; then help and the choices.
-- When nothing matches, search again and allow one wrong, missing, extra or swapped letter in words of four letters or more. For a sentence of three words or more, show the settings that match most of them.
+- When nothing matches, search again and allow one wrong, missing, extra or swapped letter in words of four letters or more. If two or more words still find nothing together, show the settings that match the most of them (at least half) under “No exact match. Closest settings”.
 - Eight results, then a “Show more” row with the number left, which keeps your place.
 - Switches and lists save at once, fields when you leave them or press Enter. A wrong value is not saved; the row says what is allowed and what is still set.
 - Only the last change has an Undo. It puts back that one value.
@@ -72,7 +72,7 @@ The box stays under the top bar and does not open the keyboard by itself. The li
 
 - Every name works without its heading: “Return window”, not “Window”.
 - Nothing found: repeat the word, suggest another and offer the topics.
-- Synonyms to keep for “Return window”: refund period, how long, exchange, policy.
+- Synonyms to keep for “Return window”: refund period, how long, send back, bring back, exchange, policy.
 
 ## The same job elsewhere
 

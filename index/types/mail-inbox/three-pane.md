@@ -4,7 +4,7 @@
 Folders, message list and the open message sit side by side.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Mixed mail read at a desk all day, where people compare messages and jump between them.
 - Avoid when: Windows are narrower than about 1000 px, or the inbox sits inside another page.
@@ -24,17 +24,19 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The newest message is shown on arrival but stays unread until you press it.
 2. Press a row: it opens at the right and is marked read.
-3. Archive, delete or put off: the next older message opens, and focus moves to its row.
-4. Press the reply box: it grows and shows "Send" and "Send and archive".
+3. Archive, delete or put off the open message: the next older one opens, focus moves to its row, and it counts as read after 1 second.
+4. Archive or Later on another row, with the buttons that show on hover: the row goes, and the open message and the scroll position stay.
+5. Press the reply box: it grows and shows "Send" and "Send and archive".
 
 ## Behaviour
 
 - A press marks a message read at once. Moving with the arrow keys marks it read only after 1 second, so passing by does not count.
 - With the Unread filter on, messages you read stay in the list until you change the filter. Rows never vanish under the pointer.
-- Search covers all folders and shows the first result at the right.
+- Search covers all folders and shows the first result at the right. Clearing it brings back the message that was open and the place in the list.
 - Every change shows a toast with Undo for 8 seconds. Z undoes too.
 - Later offers this afternoon 2 pm, tomorrow 8 am, Monday 8 am, or a day from a calendar.
 - A half-written reply is kept as a draft when you leave, and the row says Draft.
+- After something is put away, another press to put away is ignored for 400 ms, and holding E archives one message only.
 
 ## States
 
@@ -62,7 +64,7 @@ One pane at a time. The list is first, folders are a menu on the title, and a me
 
 - Folders, list and message are regions with names. One row takes the Tab key, arrows move from there.
 - The open row has aria-current. Unread is said in words, not only shown by the dot.
-- After archive the focus is on the next row, never lost.
+- After archive the focus is on the next row, never lost, and that row is scrolled clear of the toast.
 
 ## Wording
 
@@ -81,3 +83,12 @@ One pane at a time. The list is first, folders are a menu on the title, and a me
 - [Full-width list](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/full-width-list.md): One line per message across the page; a message opens as its own page.
 - [Split inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
 - [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
+
+## Tested by agents, not by people
+
+- Feel: Steady. The list never leaves, so every side trip ends where it began.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 5.8 of 7
+- Easy: Looking up an old message and returning: 2 presses; Later from the row, without opening the message; Unread, open and read rows are easy to tell apart
+- Hard: The deadline of the urgent message is only in its text; Seven messages in view, the early start question was below the fold
+- Still open: A row at the bottom of the list can be under the toast for 8 seconds
+- Verdict: ship

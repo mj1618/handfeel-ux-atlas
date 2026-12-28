@@ -27,7 +27,7 @@
   .slot { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
   .slot--warn { color: var(--warn); }
   .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  form > .between { margin-top: -8px; }
+  form > .between { margin-top: -4px; }
   .foot { color: var(--text-muted); }
   .textbtn { position: relative; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
   .textbtn::before { content: ""; position: absolute; inset: -4px -2px; }
@@ -91,11 +91,14 @@
 
   /** Puts a step on the page. Focus goes to the field to fill in, otherwise to the title. */
   function show(name, data = {}) {
-    calm(); Object.assign(now, data); now.view = name;
+    calm(); deeper(name); Object.assign(now, data); now.view = name;
     $('#inside').hidden = true; $('#away').hidden = true; $('#door').hidden = false;
     $('#step').innerHTML = views[name](); land($('#step'));
   }
-  let first = true;
+  let first = true, deep = false;
+  /** Back in the browser goes to the first step, instead of off the page halfway. */
+  function deeper(name) { if (first || deep || name === START || name === 'one') return; deep = true; history.pushState({ step: 1 }, ''); }
+  window.addEventListener('popstate', () => { deep = false; if (!$('#inside').hidden) return; if (typeof stepBack === 'function') stepBack(); else if (typeof leaving === 'function') leaving(); else show(START); });
   function land(at) {
     window.scrollTo(0, 0);
     if (first && window.parent !== window) { first = false; return; } // never take focus from the page around the demo
@@ -165,18 +168,28 @@
 
   /** Somebody else's page, with its own address. `then` gets the answer that was pressed there. */
   function away({ site, card, then }) {
-    calm(); $('#door').hidden = true; $('#inside').hidden = true; const at = $('#away'); at.hidden = false;
+    calm(); deeper('away'); $('#door').hidden = true; $('#inside').hidden = true; const at = $('#away'); at.hidden = false;
     at.innerHTML = `<div class="away__bar">${I('lock', 'sm')}<span class="ui-truncate">${site}</span></div><main class="away__card">${card}</main>`;
     at.onclick = (e) => { const b = e.target.closest('[data-answer]'); if (!b || b.getAttribute('aria-busy')) return; work(b, () => then(b.dataset.answer), 500); }; land(at);
   }
   const START = 'domain', ASK = 'Laura Chen';
-  const companies = { 'northfield.example': { name: 'Northfield Group', site: 'signin.northfield.example' }, 'eastgate.example': { name: 'Eastgate Partners', site: 'login.eastgate.example', down: true } };
+  const companies = { 'northfield.example': { name: 'Northfield Group', site: 'signin.northfield.example' }, 'eastgate.example': { name: 'Eastgate Partners', site: 'login.eastgate.example', down: true, passwords: true } };
+  known['julia@eastgate.example'] = { name: 'Julia Marsh', password: 'quarterly-report' };
   const co = () => companies[now.email.split('@')[1]];
   now.remembered = false; now.asked = '';
   views.domain = () => `${title('Single sign-on (SSO)', `${PLACE}. You sign in with your company account.`)}
     <form novalidate data-do="next">${emailField({ label: 'Work email', focus: true, auto: 'email' })}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit">${now.remembered ? `Continue to ${co().name}` : 'Continue with SSO'}</button></form>
     <p class="foot">No company account? <button type="button" class="textbtn ui-link" data-do="members">Sign in with a password</button></p>`;
-  acts.members = () => ui.toast('That is another page: see Email and password.', { kind: 'info' });
+  /** For people without a company account, and for companies that allow a password when their own page is down. */
+  acts.members = () => { const i = $('#email'); if (i) now.email = i.value.trim(); show('password'); };
+  views.password = () => `${title('Sign in with a password', `${PLACE}.`)}
+    <form novalidate data-do="signin">${emailField({ focus: !now.email })}${passwordField({ focus: !!now.email })}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit">Sign in</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--lg ui-btn--block" data-do="cancel">${I('arrow-left')}Back to SSO</button></form>`;
+  acts.signin = (form, b) => {
+    const i = $('#email'), p = $('#password'), email = readEmail(i); if (!email) return;
+    if (co() && !co().passwords) { complain(i, `${co().name} signs in with SSO only. Go back to SSO.`); return; }
+    if (!p.value) { complain(p, 'Enter your password.'); return; }
+    work(b, () => { if (known[email]?.password === p.value) { arrive(); return; } b.removeAttribute('aria-busy'); form.querySelectorAll('input').forEach((x) => { x.readOnly = false; }); p.value = ''; complain(p, 'That email and password do not match.'); });
+  };
   document.addEventListener('input', (e) => { if (e.target.id === 'email' && now.remembered) { now.remembered = false; $('[type=submit]').textContent = 'Continue with SSO'; } });
   acts.next = (form, b) => { if (!readEmail($('#email'))) return; work(b, () => { if (co()) redirect(); else show('no-setup'); }, 600); };
 
@@ -197,7 +210,7 @@
   function home() { if (now.refuse) { show('refused'); return; } now.remembered = true; arrive({ note: `${co().name} confirmed it is you.` }); }
   function leaving() { show('domain'); }
 
-  views['wrong-account'] = () => `${title('That was another account', `You typed <b class="long">${esc(now.email)}</b>, but ${co().name} sent us <b class="long">frontdesk@northfield.example</b>.`)}<div class="ui-stack ui-stack--sm"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="switch" data-focus>Switch account at ${co().name}</button><button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="cancel">Use another email</button></div><p class="foot">The front desk has no Plainbook account, so nobody was signed in.</p>`;
+  views['wrong-account'] = () => `${title('That was another account', `You typed <b class="long">${esc(now.email)}</b>, but ${co().name} sent us <b class="long">frontdesk@northfield.example</b>.`)}<div class="ui-stack" style="gap: 12px"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="switch" data-focus>Switch account at ${co().name}</button><button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="cancel">Use another email</button></div><p class="foot">The front desk has no Plainbook account, so nobody was signed in.</p>`;
   acts.switch = (b) => work(b, () => { now.session = 'anna'; there(); }, 500);
 
   /** The company let them in, but nobody has added them here. Name the person who can. */
@@ -209,8 +222,8 @@
   acts.ask = (b) => work(b, () => { const t = new Date(); now.asked = `${t.getHours()}:${String(t.getMinutes()).padStart(2, '0')}`; $('#ask').innerHTML = asked(); window.hf?.announce('Asked Laura to add you'); }, 700);
 
   views['no-setup'] = () => { const at = esc(now.email.split('@')[1]); return `${title(`<span class="long">${at}</span> is not set up here`, 'We do not know a company that signs in with this address. Check it, or sign in with a password.')}
-    <div class="ui-stack ui-stack--sm"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="cancel" data-focus>Use another email</button><button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="members">Sign in with a password</button></div><p class="foot">Want this for your company? Send your IT team to plainbook.example/sso-setup.</p>`; };
-  views.down = () => `${title(`${co().name} is not answering`, 'Their sign-in page has not replied for ten seconds. Your Plainbook account is fine.')}<div class="ui-row"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="retry" data-focus>Try again</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--lg" data-do="cancel">Use another email</button></div><p class="foot">If it goes on, your own IT team can see more than we can.</p>`;
+    <div class="ui-stack" style="gap: 12px"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="cancel" data-focus>Use another email</button><button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="members">Sign in with a password</button></div><p class="foot">Want this for your company? Send your IT team to plainbook.example/sso-setup.</p>`; };
+  views.down = () => `${title(`${co().name} is not answering`, 'Their sign-in page has not replied for ten seconds. Your Plainbook account is fine.')}<div class="ui-stack" style="gap: 12px"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="retry" data-focus>Try again</button>${co().passwords ? '<button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="members">Sign in with a password</button>' : ''}<button type="button" class="ui-btn ui-btn--ghost ui-btn--lg ui-btn--block" data-do="cancel">Use another email</button></div><p class="foot">If it goes on, your own IT team can see more than we can.</p>`;
   acts.retry = (b) => work(b, () => { co().down = false; now.session = 'anna'; redirect(); }, 900);
 
   const go = (email, o) => () => { Object.assign(now, { remembered: false, refuse: false, asked: '', session: 'anna' }, o); show('domain'); fill('email', email); $('[type=submit]').focus(); };
@@ -219,9 +232,9 @@
     ['Signed in there as somebody else', 'This computer is signed in as the front desk', go('anna@northfield.example', { session: 'till' })],
     ['Not added yet', 'mark@northfield.example', go('mark@northfield.example', { refuse: true })],
     ['A company we do not know', 'anna@riverside-dental.example', go('anna@riverside-dental.example')],
-    ['Their page is down', 'julia@eastgate.example', () => { companies['eastgate.example'].down = true; go('julia@eastgate.example')(); }]]);
+    ['Their page is down', 'julia@eastgate.example, password quarterly-report', () => { companies['eastgate.example'].down = true; go('julia@eastgate.example')(); }]]);
   const anna = { email: 'anna@northfield.example', session: 'anna' };
-  const starts = { domain: () => show('domain', { session: 'anna' }), redirect: () => show('redirect', anna), refused: () => show('refused', { ...anna, email: 'mark@northfield.example' }), 'wrong-account': () => show('wrong-account', anna), 'no-account': () => show('no-setup', { email: 'anna@riverside-dental.example', session: 'anna' }), down: () => { companies['northfield.example'].down = true; show('down', anna); } };
+  const starts = { domain: () => show('domain', { session: 'anna' }), redirect: () => show('redirect', anna), refused: () => show('refused', { ...anna, email: 'mark@northfield.example' }), 'wrong-account': () => show('wrong-account', anna), 'no-account': () => show('no-setup', { email: 'anna@riverside-dental.example', session: 'anna' }), down: () => show('down', { email: 'julia@eastgate.example', session: 'anna' }) };
 
   $('#mark').innerHTML = LOGO;
   const begin = ui.state === 'default' ? Object.keys(starts)[0] : ui.state;

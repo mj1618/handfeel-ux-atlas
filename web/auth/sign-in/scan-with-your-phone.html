@@ -27,7 +27,7 @@
   .slot { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
   .slot--warn { color: var(--warn); }
   .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  form > .between { margin-top: -8px; }
+  form > .between { margin-top: -4px; }
   .foot { color: var(--text-muted); }
   .textbtn { position: relative; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
   .textbtn::before { content: ""; position: absolute; inset: -4px -2px; }
@@ -62,7 +62,7 @@
   @media (max-width: 860px) { .peek { right: 12px; left: 12px; bottom: 12px; width: auto; } }
 
   .scan { display: grid; justify-items: start; gap: 20px; }
-  .qr { position: relative; width: 224px; padding: 4px; margin: 0; border-radius: var(--r-md); } .qr svg { display: block; transition: opacity var(--dur-2); } .qr.is-off svg { opacity: .1; }
+  .qr { position: relative; width: 224px; padding: 4px; margin: 0; border-radius: var(--r-md); } .qr svg { display: block; transition: opacity var(--dur-2); } .qr.is-off > svg { opacity: .1; }
   .qr__over { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 16px; text-align: center; } .chip { display: grid; justify-items: center; gap: 4px; padding: 14px 18px; border-radius: var(--r-md); background: var(--surface); } .chip .ui-icon { width: 28px; height: 28px; }
   .how { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: h; } .how li { display: flex; gap: 10px; counter-increment: h; } .how li::before { content: counter(h); flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--surface-2); text-align: center; font-size: var(--fs-12); font-weight: var(--fw-medium); }
   .typed { font: 500 var(--fs-16)/24px var(--font-mono); letter-spacing: .04em; white-space: nowrap; }
@@ -104,11 +104,14 @@
 
   /** Puts a step on the page. Focus goes to the field to fill in, otherwise to the title. */
   function show(name, data = {}) {
-    calm(); Object.assign(now, data); now.view = name;
+    calm(); deeper(name); Object.assign(now, data); now.view = name;
     $('#inside').hidden = true; $('#away').hidden = true; $('#door').hidden = false;
     $('#step').innerHTML = views[name](); land($('#step'));
   }
-  let first = true;
+  let first = true, deep = false;
+  /** Back in the browser goes to the first step, instead of off the page halfway. */
+  function deeper(name) { if (first || deep || name === START || name === 'one') return; deep = true; history.pushState({ step: 1 }, ''); }
+  window.addEventListener('popstate', () => { deep = false; if (!$('#inside').hidden) return; if (typeof stepBack === 'function') stepBack(); else if (typeof leaving === 'function') leaving(); else show(START); });
   function land(at) {
     window.scrollTo(0, 0);
     if (first && window.parent !== window) { first = false; return; } // never take focus from the page around the demo
@@ -193,7 +196,8 @@
   function sendLink(back) { now.back = back; show('sent'); post({ subject: 'Your link to sign in', button: 'Sign in to Plainbook', act: () => (typeof linked === 'function' ? linked() : arrive()) }); }
   acts.back = () => show(now.back);
   acts.link = (b) => { const i = $('#email'); if (i && i.type !== 'hidden' && !readEmail(i)) return; const back = now.view; work(b, () => sendLink(back), 500); };
-  const START = 'code', LIVES = 120, CODE = 'RKTM-WDXB';
+  const START = 'code', LIVES = 120, CODES = ['RKTM-WDXB', 'HJPL-TQVC', 'NZGF-KDWR'];
+  let turn = 0; const letterCode = () => CODES[turn % CODES.length];
   const small = matchMedia('(max-width: 640px)');
   now.show = false; now.email = 'anna@keller.example';
   const how = `<ol class="how"><li>Open Plainbook on your phone</li><li>Go to Settings, then Sign in on a computer</li><li>Point the camera at the QR code</li></ol>`;
@@ -203,18 +207,18 @@
     if (small.matches && !now.show) return onPhone();
     phone('idle'); let s = LIVES; every((stop) => { s -= 1; const l = $('#life'); if (l) l.textContent = life(s); if (s <= 0) { stop(); show('expired'); } }, 1000);
     return `${title('Scan the QR code to sign in', `${PLACE}. Use a phone that is already signed in.`)}<div class="scan">${box()}${how}
-      <p class="foot">No camera? Go to <b class="long">plainbook.example/go</b> on your phone and type <span class="typed">${CODE}</span></p></div>
+      <p class="foot">No camera? Go to <b class="long">plainbook.example/go</b> on your phone and type <span class="typed">${letterCode()}</span></p></div>
       <div class="between"><span class="ui-small foot ui-num" id="life">${life(LIVES)}</span>${others}</div>`;
   };
   const life = (s) => `Expires in ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   /** On the phone itself there is nothing to scan: go to the app, or use a link. */
-  const onPhone = () => `<div class="on-phone" style="display: contents">${title('You are on your phone', 'Scanning is for signing in on a computer. Here it is quicker without.')}<div class="ui-stack ui-stack--sm"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="app" data-focus>${I('mobile')}Continue in the app</button><button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="bymail">${I('mail')}Email me a link</button></div><p class="foot">Signing in with a second phone? <button type="button" class="textbtn ui-link" data-do="showcode">Show the code</button></p></div>`;
+  const onPhone = () => `<div class="on-phone" style="display: contents">${title('You are on your phone', 'Scanning is for signing in on a computer. Here it is quicker without.')}<div class="ui-stack" style="gap: 12px"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="app" data-focus>${I('mobile')}Continue in the app</button><button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="bymail">${I('mail')}Email me a link</button></div><p class="foot">Signing in with a second phone? <button type="button" class="textbtn ui-link" data-do="showcode">Show the code</button></p></div>`;
   acts.app = (b) => work(b, () => arrive({ note: 'The app confirmed it is you.' })); acts.showcode = () => show('code', { show: true });
 
-  views.found = () => { phone('ask'); return `${title('Now say yes on your phone', 'Anna’s phone read the code. Check that it shows the same code.')}<div class="scan">${box(true, `<span class="chip">${I('mobile')}<b>Phone found</b><span class="typed">${CODE}</span></span>`)}<p class="foot">This page moves on by itself.</p></div><div class="ui-row"><button type="button" class="ui-btn ui-btn--lg" data-do="again">Cancel</button></div>`; };
+  views.found = () => { phone('ask'); return `${title('Now say yes on your phone', 'Anna’s phone read the code. Check that it shows the same code.')}<div class="scan">${box(true, `<span class="chip">${I('mobile')}<b>Phone found</b><span class="typed">${letterCode()}</span></span>`)}<p class="foot">This page moves on by itself.</p></div><div class="ui-row"><button type="button" class="ui-btn ui-btn--lg" data-do="again">Cancel</button></div>`; };
   views.expired = () => { phone('idle'); return `${title('This code has expired', 'Codes last two minutes, so a copied one is soon useless.')}<div class="scan">${box(true, '<button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="again" data-focus>Show a new code</button>')}</div>${others}`; };
   views.refused = () => { phone('said-no'); return `${title('Your phone said no', 'Nobody was signed in, here or anywhere else.')}<div class="scan">${box(true, '<button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="again" data-focus>Show a new code</button>')}</div>${others}`; };
-  acts.again = () => show('code', { show: true });
+  acts.again = () => { turn += 1; show('code', { show: true }); }; // a code is never shown twice
   acts.bymail = () => show('mail');
   views.mail = () => { phone('idle'); return `<div class="on-phone" style="display: contents">${title('Get a link by email', 'It signs you in on this device.')}<form novalidate data-do="link">${emailField({ focus: true })}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit">Email me a link</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--lg ui-btn--block" data-do="tocode">${I('arrow-left')}Back</button></form></div>`; };
   const viaForm = acts.link; acts.link = (el, b) => viaForm(b ?? el); acts.tocode = () => show('code');
@@ -222,7 +226,7 @@
   /* The phone's half */
   const faces = {
     idle: () => `<div><header><p class="ui-small foot">Anna's phone</p><h2>Sign in on a computer</h2><p class="foot">Point the camera at the code on the other screen.</p></header><div class="finder"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 28V14a4 4 0 0 1 4-4h14M72 10h14a4 4 0 0 1 4 4v14M90 72v14a4 4 0 0 1-4 4H72M28 90H14a4 4 0 0 1-4-4V72" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M30 30h14v14H30zM56 30h14v14H56zM30 56h14v14H30zM56 56h6v6h-6zM64 64h6v6h-6z" fill="currentColor" opacity=".35"/></svg></div><div class="acts"><button type="button" class="ui-btn ui-btn--primary" data-do="scan">Scan the code</button></div></div>`,
-    ask: () => `<div><header><p class="ui-small foot">Anna's phone</p><h2 tabindex="-1">Sign in on that computer?</h2><p class="foot">As Anna Keller, anna@keller.example</p></header><dl class="ui-dl ui-dl--start"><dt>Where</dt><dd>Near Melbourne</dd><dt>What</dt><dd>Laptop, web browser</dd><dt>When</dt><dd>Just now</dd><dt>Code</dt><dd class="typed">${CODE}</dd></dl><p class="ui-small">Is this code on the screen in front of you? If somebody sent it to you, say no.</p><div class="acts"><button type="button" class="ui-btn ui-btn--primary" data-do="yes">Yes, sign me in</button><button type="button" class="ui-btn" data-do="no">No</button></div></div>`,
+    ask: () => `<div><header><p class="ui-small foot">Anna's phone</p><h2 tabindex="-1">Sign in on that computer?</h2><p class="foot">As Anna Keller, anna@keller.example</p></header><dl class="ui-dl ui-dl--start"><dt>Where</dt><dd>Near Melbourne</dd><dt>What</dt><dd>Laptop, web browser</dd><dt>When</dt><dd>Just now</dd><dt>Code</dt><dd class="typed">${letterCode()}</dd></dl><p class="ui-small">Is this code on the screen in front of you? If somebody sent it to you, say no.</p><div class="acts"><button type="button" class="ui-btn ui-btn--primary" data-do="yes">Yes, sign me in</button><button type="button" class="ui-btn" data-do="no">No</button></div></div>`,
     'said-no': () => `<div><header><p class="ui-small foot">Anna's phone</p><h2>Stopped</h2><p class="foot">That computer was not signed in. If you did not scan anything, look at Security in your account.</p></header><div class="acts"><button type="button" class="ui-btn" data-do="ready">Done</button></div></div>`,
   };
   function phone(face) { $('#handset').innerHTML = faces[face](); }

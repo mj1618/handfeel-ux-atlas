@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Focus is a 2 px ring, 2 px outside the button. It shows for the keyboard, not after a mouse press
 - A long label takes a second line inside the button. It is never cut off. Buttons in a group wrap before they shrink
 - For a press that takes longer than half a second use the loading button
+- For half a second after a press changed the buttons, the group and the dialog take no press. A double-click on Send must not hit Preview, which moves up on a phone, and one on Delete must not close the question again
 
 ## States
 

@@ -3,7 +3,7 @@
 
 Show that content is on its way, and what to do when it is slow or fails.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 88 of 100, which is how likely a normal product needs this. Also called: spinner, loading spinner, loader, throbber, activity indicator, skeleton, skeleton screen, skeleton loader, placeholder, shimmer, content placeholder, busy indicator, loading indicator, top loading bar, indeterminate progress bar, stale while revalidate, keep previous data, refreshing state, progressive loading, lazy loading, staged loading, pending state, long wait, slow loading message.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -29,27 +29,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Spinner (`spinner`)
 
-A small turning circle where the content or the result will appear. Best for: Buttons, fields and small areas, and content whose layout is not known yet. Avoid when: A whole page or table with a known layout, or content that people are still reading.
+A small turning circle where the content or the result will appear. Best for: Buttons, fields and small areas, and content whose layout is not known yet. Avoid when: A whole page or table with a known layout, or content that people are still reading. In the test: Clear and familiar, but the panel is empty until it is over.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/loading/spinner.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/spinner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/spinner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/spinner.html)
 
 ### 2. Skeleton screen (`shape-of-the-page`)
 
-Grey bars in the shape of the content, until the content takes their place. Best for: The first opening of a page, table, list or card with a known layout. Avoid when: Old content is on the screen already, or the wait is often over 10 seconds.
+Grey bars in the shape of the content, until the content takes their place. Best for: The first opening of a page, table, list or card with a known layout. Avoid when: Old content is on the screen already, or the wait is often over 10 seconds. In the test: Calm: rows land exactly where the bars were, but a long wait says nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/loading/shape-of-the-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/shape-of-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/shape-of-the-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/shape-of-the-page.html)
 
 ### 3. Stale content while refreshing (`keep-the-old`)
 
-The old rows stay on screen, greyed out, until the new rows replace them. Best for: Filters, sorting, search, paging and Refresh. Avoid when: A first opening, or when old content could be mistaken for the new, such as another patient.
+The old rows stay on screen, greyed out, until the new rows replace them. Best for: Filters, sorting, search, paging and Refresh. Avoid when: A first opening, or when old content could be mistaken for the new, such as another patient. In the test: The easiest one to work with: there is always something to read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/loading/keep-the-old.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/keep-the-old.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/keep-the-old-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/keep-the-old.html)
 
 ### 4. Progressive loading (`piece-by-piece`)
 
-Each part of the page appears as soon as it is ready, without waiting for the rest. Best for: Dashboards, home pages and record pages fed by several sources. Avoid when: Everything comes in one answer, or the parts only make sense together.
+Each part of the page appears as soon as it is ready, without waiting for the rest. Best for: Dashboards, home pages and record pages fed by several sources. Avoid when: Everything comes in one answer, or the parts only make sense together. In the test: Work starts early, and a failure stays small.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/loading/piece-by-piece.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/piece-by-piece.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/piece-by-piece-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/piece-by-piece.html)
 
 ### 5. Long-wait loading message (`slow-and-honest`)
 
-After 5 seconds it says how long it usually takes, with Cancel and Notify me. Best for: Reports, searches, imports and other systems that take 5 seconds to 2 minutes. Avoid when: It is always quick, it takes many minutes, or you can show a real progress bar.
+After 5 seconds it says how long it usually takes, with Cancel and Notify me. Best for: Reports, searches, imports and other systems that take 5 seconds to 2 minutes. Avoid when: It is always quick, it takes many minutes, or you can show a real progress bar. In the test: Honest and in control after 5 seconds; before that it is only a spinner.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/loading/slow-and-honest.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/slow-and-honest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/slow-and-honest-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/slow-and-honest.html)
 
 ## Pitfalls
@@ -63,6 +63,31 @@ After 5 seconds it says how long it usually takes, with Cancel and Notify me. Be
 - A failure that removes content that was fine a second ago.
 - Covering the whole page for a wait that belongs to one button or one panel.
 - An invented percentage. If you know the real count, show a progress bar.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Filters, sorting and refreshing rows that are already there: **Stale content while refreshing**. The only option where the rows stayed readable during a refresh. Going back to the old filter was instant; every other option started a new 10 s wait.
+- Best for The first opening of a table or page: **Skeleton screen**. All six rows appeared exactly where their bars were, and the column names could be read from the start.
+- Best for A button, a field or a small area: **Spinner**. It worked in a button, a field, a line of text and at the end of a list, without changing their size.
+- Best for A dashboard with several sources: **Progressive loading**. The orders could be read after 1.5 s while Sales took 10 s, and only Sales went away when it failed.
+- Best for Waits of more than 5 seconds: **Long-wait loading message**. The only one that says how long it usually takes and has a Cancel button. One press ended the wait.
+
+Goals:
+1. The baker still has to pay us. How much, as early as possible?
+2. See only the people who still have to pay, then change your mind straight away.
+3. Get the newest figures, and keep reading the ones you have in the meantime.
+4. It is taking far too long. Stop waiting for it.
+5. The connection breaks half way. Get going again.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Spinner | 3/5 | 1 | 4/5 | 3.2 | 3/5 | 1 | 4/5 | 3.2 | 2 |
+| Skeleton screen | 3/5 | 1 | 4/5 | 3.2 | 3/5 | 1 | 4/5 | 3.2 | 2 |
+| Stale content while refreshing | 5/5 | 1 | 5/5 | 6.6 | 5/5 | 1 | 5/5 | 6.6 | 0 |
+| Progressive loading | 3/5 | 1 | 4/5 | 4.4 | 3/5 | 1 | 4/5 | 4.4 | 2 |
+| Long-wait loading message | 4/5 | 1 | 5/5 | 4.2 | 4/5 | 1 | 5/5 | 4.2 | 0 |
 
 ## Often used with it
 

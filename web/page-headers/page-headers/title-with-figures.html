@@ -236,15 +236,15 @@ Wine glass, set of 6|Kitchen|48.95|43|
   $('#find')?.addEventListener('input', () => { shown = 25; refresh(); });
 
   /* ---- Add product: a short form, then the new row on top with a way back ---- */
-  const form = $('#add form'), need = [['a-name', 'Enter a name'], ['a-price', 'Enter a price above 0']];
+  const form = $('#add form'), need = [['a-name', 'Enter a name'], ['a-price', 'Enter a price, such as 49.95']];
   const wrong = (id, text) => { const f = document.getElementById(id), box = f.closest('.ui-field'); $('.ui-error', box)?.remove(); f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); if (text) { f.setAttribute('aria-invalid', true); f.setAttribute('aria-describedby', `${id}-e`); box.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); } return !!text; };
   form.addEventListener('input', (e) => e.target.getAttribute('aria-invalid') && wrong(e.target.id));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const price = parseFloat($('#a-price').value.replace(/[$,]/g, ''));
+    const typed = $('#a-price').value.replace(/[$,\s]/g, ''), price = /^\d*\.?\d+$/.test(typed) ? +typed : 0, stock = +$('#a-stock').value.replace(/\D/g, '');
     const bad = need.filter(([id, text]) => wrong(id, id === 'a-price' ? (price > 0 ? '' : text) : $(`#${id}`).value.trim() ? '' : text));
     if (bad.length) return document.getElementById(bad[0][0]).focus();
-    const p = { id: PRODUCTS.length, name: $('#a-name').value.trim(), sku: $('#a-sku').value.trim() || `NEW-${PRODUCTS.length + 1}`, group: $('#a-cat').value, price, stock: +$('#a-stock').value || 0, kind: +$('#a-stock').value ? '' : 'o', note: 'Added just now' };
+    const p = { id: PRODUCTS.length, name: $('#a-name').value.trim(), sku: $('#a-sku').value.trim() || `NEW-${PRODUCTS.length + 1}`, group: $('#a-cat').value, price, stock, kind: stock ? '' : 'o', note: 'Added just now' };
     PRODUCTS.unshift(p); fresh = p; if ($('#find')) $('#find').value = '';
     ui.close('add'); form.reset(); refresh();
     ui.toast(`${p.name} added`, { action: 'Undo', onAction: () => { PRODUCTS.splice(PRODUCTS.indexOf(p), 1); refresh(); hf.announce(`${p.name} removed`); } });
@@ -274,7 +274,7 @@ Wine glass, set of 6|Kitchen|48.95|43|
     // The figure steers the work: the list it opens has the next step for exactly those products.
     const label = at === 'o' || at === 'l' ? `Reorder ${rows.length === 1 ? 'it' : `these ${rows.length}`}` : '';
     job.hidden = !label || !rows.length; job.textContent = label ?? '';
-    draw(rows, query() ? 'No product by that name here' : ordered[at] ? `${NONE[at]}. ${count(ordered[at])} reordered just now.` : NONE[at]);
+    draw(rows, query() ? 'No product by that name here' : ordered[at] ? `Nothing left to reorder. ${count(ordered[at])} now on order.` : NONE[at]);
   }
   $('#figs').addEventListener('click', (e) => {
     const b = e.target.closest('.ui-fig'); if (!b) return;

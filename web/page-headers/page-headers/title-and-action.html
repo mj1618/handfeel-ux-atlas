@@ -21,6 +21,7 @@
   @media (min-width: 641px) { .prods tr:is(:hover, .is-new) > :first-child { box-shadow: -12px 0 var(--wash-1); } .prods tr:is(:hover, .is-new) > :last-child { box-shadow: 12px 0 var(--wash-1); }
     .prods tr.is-new > :first-child { box-shadow: -12px 0 var(--wash-accent); } .prods tr.is-new > :last-child { box-shadow: 12px 0 var(--wash-accent); } }
   .sold tr.is-new > *, .answers tr.is-new > * { background: var(--wash-accent); }
+  #hits:empty { position: absolute; }
   .more { display: flex; align-items: center; justify-content: center; gap: var(--sp-3); margin: var(--sp-5) 0 0; }
   .brand { display: flex; align-items: center; gap: 10px; min-height: 40px; margin-bottom: var(--sp-3); padding: 0 6px; font-weight: var(--fw-strong); }
   @media (max-width: 640px) {
@@ -67,7 +68,7 @@
         </div>
         <p class="ui-pagehead__lead" id="lead" hidden></p>
       </header>
-      <div class="ui-toolbar"><div class="ui-control ui-control--sm"><i data-ui-icon="search sm"></i><input class="ui-input" type="search" id="find" placeholder="Find a product" aria-label="Find a product"></div></div>
+      <div class="ui-toolbar"><div class="ui-control ui-control--sm"><i data-ui-icon="search sm"></i><input class="ui-input" type="search" id="find" placeholder="Find a product" aria-label="Find a product"></div><span class="ui-muted" id="hits" role="status"></span></div>
 <div id="list"></div>
     </div>
   </main>
@@ -231,6 +232,7 @@ Wine glass, set of 6|Kitchen|48.95|43|
   const HEAD = '<thead><tr><th>Product</th><th>Category</th><th class="is-num">In stock</th><th>Status</th><th class="is-num">Price</th></tr></thead>';
   function draw(rows, none = 'No product by that name') {
     const cut = rows.slice(0, shown);
+    $('#hits').textContent = query() && rows.length ? `${rows.length} found` : '';
     $('#list').innerHTML = rows.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow prods"><caption class="ui-sr">Products</caption>${HEAD}<tbody>${cut.map(row).join('')}</tbody></table></div>
       ${rows.length > cut.length ? `<p class="more"><button type="button" class="ui-btn" id="more">Show ${Math.min(25, rows.length - cut.length)} more</button><span class="ui-muted">${cut.length} of ${n(rows.length)}</span></p>` : ''}`
       : `<div class="ui-empty"><h3>${none}</h3></div>`;
@@ -242,15 +244,15 @@ Wine glass, set of 6|Kitchen|48.95|43|
   $('#find')?.addEventListener('input', () => { shown = 25; refresh(); });
 
   /* ---- Add product: a short form, then the new row on top with a way back ---- */
-  const form = $('#add form'), need = [['a-name', 'Enter a name'], ['a-price', 'Enter a price above 0']];
+  const form = $('#add form'), need = [['a-name', 'Enter a name'], ['a-price', 'Enter a price, such as 49.95']];
   const wrong = (id, text) => { const f = document.getElementById(id), box = f.closest('.ui-field'); $('.ui-error', box)?.remove(); f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); if (text) { f.setAttribute('aria-invalid', true); f.setAttribute('aria-describedby', `${id}-e`); box.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); } return !!text; };
   form.addEventListener('input', (e) => e.target.getAttribute('aria-invalid') && wrong(e.target.id));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const price = parseFloat($('#a-price').value.replace(/[$,]/g, ''));
+    const typed = $('#a-price').value.replace(/[$,\s]/g, ''), price = /^\d*\.?\d+$/.test(typed) ? +typed : 0, stock = +$('#a-stock').value.replace(/\D/g, '');
     const bad = need.filter(([id, text]) => wrong(id, id === 'a-price' ? (price > 0 ? '' : text) : $(`#${id}`).value.trim() ? '' : text));
     if (bad.length) return document.getElementById(bad[0][0]).focus();
-    const p = { id: PRODUCTS.length, name: $('#a-name').value.trim(), sku: $('#a-sku').value.trim() || `NEW-${PRODUCTS.length + 1}`, group: $('#a-cat').value, price, stock: +$('#a-stock').value || 0, kind: +$('#a-stock').value ? '' : 'o', note: 'Added just now' };
+    const p = { id: PRODUCTS.length, name: $('#a-name').value.trim(), sku: $('#a-sku').value.trim() || `NEW-${PRODUCTS.length + 1}`, group: $('#a-cat').value, price, stock, kind: stock ? '' : 'o', note: 'Added just now' };
     PRODUCTS.unshift(p); fresh = p; if ($('#find')) $('#find').value = '';
     ui.close('add'); form.reset(); refresh();
     ui.toast(`${p.name} added`, { action: 'Undo', onAction: () => { PRODUCTS.splice(PRODUCTS.indexOf(p), 1); refresh(); hf.announce(`${p.name} removed`); } });

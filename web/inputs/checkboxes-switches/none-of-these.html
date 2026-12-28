@@ -31,7 +31,8 @@
   .ask__or { margin: var(--sp-3) 0; }
   .ask__foot { display: flex; align-items: center; gap: var(--sp-4); margin-top: var(--sp-5); min-height: 44px; font-size: var(--fs-14); } .ask__foot > p { margin: 0; }
   .ask__foot .ui-btn--link { font-size: inherit; }
-  @media (max-width: 640px) { .ask__foot { flex-direction: column-reverse; align-items: stretch; gap: var(--sp-2); } .ask__foot > p { min-height: 44px; display: flex; align-items: center; gap: var(--sp-2); } }
+  #check .ui-title { margin-bottom: var(--sp-2); } #check .ui-dl > div { align-items: center; }
+  @media (max-width: 640px) { .ask__foot { flex-direction: column; align-items: stretch; gap: var(--sp-1); } .ask__foot > p { min-height: 44px; display: flex; align-items: center; gap: var(--sp-2); } }
 </style>
 </head>
 <body>
@@ -72,9 +73,13 @@
     }
     function wrong(on) { $('#error').hidden = !on; $('.ask__q').setAttribute('aria-describedby', on ? 'error' : 'hint'); [...some, none].forEach((i) => { if (on) i.setAttribute('aria-invalid', true); else i.removeAttribute('aria-invalid'); }); }
 
-    none.addEventListener('change', () => { gone = none.checked ? picks() : []; if (none.checked) some.forEach((i) => { i.checked = false; }); draw(); if (gone.length) hf.announce(`${names(gone)} unticked.`); });
+    none.addEventListener('change', () => {
+      if (!none.checked && gone.length) { back(); return; } // a second press is the way back, so a double press loses nothing
+      gone = picks(); some.forEach((i) => { i.checked = false; }); draw(); if (gone.length) hf.announce(`${names(gone)} unticked.`);
+    });
+    function back() { const list = gone; gone = []; none.checked = false; list.forEach((i) => { i.checked = true; }); draw(); hf.announce(`${names(list)} ticked again.`); return list; }
     some.forEach((i) => i.addEventListener('change', () => { const swapped = i.checked && none.checked; if (i.checked) none.checked = false; gone = []; draw(); if (swapped) hf.announce('None of these was unticked.'); }));
-    $('#line').addEventListener('click', (e) => { if (!e.target.closest('#back')) return; const list = gone; gone = []; none.checked = false; list.forEach((i) => { i.checked = true; }); draw(); list[0].focus({ focusVisible: false }); hf.announce(`${names(list)} ticked again.`); });
+    $('#line').addEventListener('click', (e) => { if (!e.target.closest('#back')) return; back()[0].focus({ focusVisible: false }); });
     $('#ask').addEventListener('submit', (e) => {
       e.preventDefault();
       if (!picks().length && !none.checked) { wrong(true); some[0].focus(); hf.announce('Tick what applies, or tick None of these.'); return; }

@@ -31,12 +31,14 @@
   .by { position: relative; display: flex; align-items: center; height: 38px; margin-bottom: var(--sp-3); } .by > [hidden] { display: none; } .by > .ui-btn { height: 38px; max-width: 100%; }
   .hold { position: absolute; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; } .hold > * { width: max-content; }
   .rows { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; } .rows li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 9px 0; border-top: 1px solid var(--line); } .rows li > :last-child { font-variant-numeric: tabular-nums; }
+  .try.is-phone { display: none; }
   @media (max-width: 900px) { .demo { flex-direction: column; } }
-  @media (max-width: 640px) { .grip, .try.is-second { display: none; } .try { width: 100%; } .panel { padding: var(--sp-4); } .by, .by > .ui-btn { height: 48px; } }
+  @media (max-width: 640px) { .grip, .try.is-second { display: none; } .try { width: 100%; } .try.is-phone { display: grid; } .panel { padding: var(--sp-4); } .by, .by > .ui-btn { height: 48px; } }
 </style>
 </head>
 <body>
 <main class="demo"><!-- handfeel:component:start -->
+  <section class="try is-phone" id="few"></section>
   <section class="try" id="one"></section>
   <section class="try is-second" id="two" style="--w:270px"></section>
 <!-- handfeel:component:end --></main>
@@ -58,19 +60,21 @@ function oneOf(group, onPick) {
   return api;
 }
 const TEXT = {
-  en: { name: 'Group sales', fits: 'Enough room: all choices in a row', tight: 'Too narrow: the same choices in a dropdown', ways: { customer: 'By customer', product: 'By product', channel: 'By sales channel', country: 'By country' } },
-  de: { name: 'Umsatz gruppieren', fits: 'Genug Platz: alle Optionen nebeneinander', tight: 'Zu schmal: dieselben Optionen im Menü', ways: { customer: 'Nach Kundengruppe', product: 'Nach Produktkategorie', channel: 'Nach Vertriebskanal', country: 'Nach Lieferland' } } };
+  en: { name: 'Group sales', fits: 'Enough room: all choices in a row', tight: 'Too narrow: all choices in a dropdown', ways: { customer: 'By customer', product: 'By product', channel: 'By sales channel', country: 'By country' } },
+  de: { name: 'Umsatz gruppieren', fits: 'Genug Platz: alle Optionen nebeneinander', tight: 'Zu schmal: alle Optionen im Menü', ways: { customer: 'Nach Kundengruppe', product: 'Nach Produktkategorie', channel: 'Nach Vertriebskanal', country: 'Nach Lieferland' } } };
 const SALES = { customer: [['Northside Dental', 4280], ['Riverside Property Management Pty Ltd', 3650], ['Green & Co', 1920]], product: [['Office chair', 5140], ['Standing desk', 3890], ['Desk lamp', 820]], channel: [['Online shop', 6310], ['In store', 2470], ['Phone', 1070]], country: [['Australia', 8120], ['New Zealand', 1390], ['Singapore', 340]] };
 let lang = 'en', way = 'customer'; const all = [];
 /* One value behind every copy and both forms */
 function choose(v) { way = v; all.forEach((c) => c.paint()); }
-function control(root, n) {
+/* own: a control with fewer choices and a value of its own, shown on phones, where two choices still fit in a row */
+function control(root, n, own) {
+  let mine = own?.[0]; const now = () => own ? mine : way, pickOne = (v) => { if (own) { mine = v; api.paint(); } else choose(v); }, list = () => Object.entries(TEXT[lang].ways).filter(([k]) => !own || own.includes(k));
   root.innerHTML = `<p class="cap" style="margin:0"></p><div class="panel"><div class="by"><div class="hold" aria-hidden="true"><div class="ui-segment"></div></div><div class="ui-segment" role="radiogroup"></div><button class="ui-btn" type="button" data-ui-menu="ways${n}" hidden><span class="ui-truncate"></span>${ui.icon('chevron-down', 'sm')}</button></div><ul class="rows"></ul>${n === 1 ? '<div class="grip" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Width of the panel" aria-valuemin="240" aria-valuemax="540"></div>' : ''}</div><div class="ui-menu ui-menu--sheet" id="ways${n}" popover></div>`;
-  const q = (s) => root.querySelector(s), row = q('[role=radiogroup]'), copy = q('.hold .ui-segment'), fold = q('.by > .ui-btn'), menu = document.getElementById(`ways${n}`), by = q('.by'), radios = oneOf(row, choose);
+  const q = (s) => root.querySelector(s), row = q('[role=radiogroup]'), copy = q('.hold .ui-segment'), fold = q('.by > .ui-btn'), menu = document.getElementById(`ways${n}`), by = q('.by'), radios = oneOf(row, pickOne);
   const words = () => {
-    const L = TEXT[lang], list = Object.entries(L.ways); root.lang = lang === 'de' ? 'de' : 'en-AU'; row.setAttribute('aria-label', L.name); menu.setAttribute('aria-label', L.name);
-    copy.innerHTML = list.map(([, w]) => `<button type="button" tabindex="-1" disabled>${w}</button>`).join(''); row.innerHTML = list.map(([k, w]) => `<button type="button" role="radio" data-value="${k}">${w}</button>`).join('');
-    menu.innerHTML = list.map(([k, w]) => `<button class="ui-menu__item" role="menuitemradio" data-value="${k}">${ui.icon('check')}<span>${w}</span></button>`).join(''); api.paint(); fit();
+    const L = TEXT[lang]; root.lang = lang === 'de' ? 'de' : 'en-AU'; row.setAttribute('aria-label', L.name); menu.setAttribute('aria-label', L.name);
+    copy.innerHTML = list().map(([, w]) => `<button type="button" tabindex="-1" disabled>${w}</button>`).join(''); row.innerHTML = list().map(([k, w]) => `<button type="button" role="radio" data-value="${k}">${w}</button>`).join('');
+    menu.innerHTML = list().map(([k, w]) => `<button class="ui-menu__item" role="menuitemradio" data-value="${k}">${ui.icon('check')}<span>${w}</span></button>`).join(''); api.paint(); fit();
   };
   /* Fold when the parts do not all fit at their natural width, measured from a hidden copy: no fixed breakpoint, no flicker */
   function fit() {
@@ -78,11 +82,11 @@ function control(root, n) {
     fold.hidden = !small; row.hidden = small; q('.cap').textContent = small ? TEXT[lang].tight : TEXT[lang].fits;
     if (held && was !== small) (small ? fold : row.querySelector('[aria-checked="true"]')).focus({ focusVisible: false });
   }
-  const api = { fold, fit, words, paint() { const w = TEXT[lang].ways[way]; radios.set(way); fold.firstChild.textContent = w; fold.setAttribute('aria-label', `${TEXT[lang].name}: ${w}`); menu.querySelectorAll('[data-value]').forEach((m) => m.setAttribute('aria-checked', m.dataset.value === way)); q('.rows').innerHTML = SALES[way].map(([k, v]) => `<li><span class="ui-truncate">${k}</span><span>$${v.toLocaleString('en-AU')}</span></li>`).join(''); } };
-  menu.addEventListener('click', (e) => { const m = e.target.closest('[data-value]'); if (m) choose(m.dataset.value); });
+  const api = { fold, fit, words, paint() { const w = TEXT[lang].ways[now()]; radios.set(now()); fold.firstChild.textContent = w; fold.setAttribute('aria-label', `${TEXT[lang].name}: ${w}`); menu.querySelectorAll('[data-value]').forEach((m) => m.setAttribute('aria-checked', m.dataset.value === now())); q('.rows').innerHTML = SALES[now()].map(([k, v]) => `<li><span class="ui-truncate">${k}</span><span>$${v.toLocaleString('en-AU')}</span></li>`).join(''); } };
+  menu.addEventListener('click', (e) => { const m = e.target.closest('[data-value]'); if (m) pickOne(m.dataset.value); });
   new ResizeObserver(fit).observe(by); all.push(api); words(); return api;
 }
-const one = document.getElementById('one'), first = control(one, 1); control(document.getElementById('two'), 2);
+const one = document.getElementById('one'), first = control(one, 1); control(document.getElementById('two'), 2); control(document.getElementById('few'), 3, ['customer', 'product']);
 /* ---- the edge to drag ---- */
 const grip = one.querySelector('.grip'), START = 540; let width = START;
 const setWidth = (w) => { width = Math.round(Math.max(240, Math.min(540, w))); one.style.setProperty('--w', `${width}px`); grip.setAttribute('aria-valuenow', width); };

@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swimlane board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.kb { display: flex; flex-direction: column; height: 100dvh; min-height: 460px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 20px 24px 16px; }
+.top__name { flex: 1 1 200px; min-width: 0; }
+.top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+.top p { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.top__tools { display: flex; align-items: center; gap: 8px; }
+
+.board { flex: 1; min-height: 0; display: flex; gap: 12px; padding: 0 24px 24px; overflow-x: auto; overscroll-behavior-x: contain; }
+.col { flex: 1 0 256px; max-width: 400px; min-height: 0; display: flex; flex-direction: column; border-radius: var(--r-lg); background: var(--bg); transition: background var(--dur-1); }
+.col__head { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 8px 0 14px; }
+.col__head h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); white-space: nowrap; }
+.col__n { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.col__head > .ui-btn { margin-left: auto; }
+.list { list-style: none; margin: 0; padding: 4px 8px; display: flex; flex-direction: column; gap: 8px; }
+.col > .list { flex: 1; min-height: 56px; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; }
+.col__foot { padding: 4px 8px 8px; }
+.add.ui-btn { width: 100%; justify-content: flex-start; color: var(--text-muted); }
+.add.ui-btn:hover { color: var(--text); }
+.none { padding: 20px 12px; text-align: center; text-wrap: balance; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.none:has(~ .slot), .slot ~ .none { display: none; }
+
+.card { position: relative; flex: none; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.card:hover { border-color: var(--line-press); }
+.card__open { display: block; width: 100%; padding: 0 20px 0 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); line-height: 20px; text-align: left; text-wrap: pretty; overflow-wrap: anywhere; cursor: inherit; }
+.card__open::after { content: ""; position: absolute; inset: -1px; border-radius: var(--r-md); }
+.card__open:focus { outline: 0; }
+.card__open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
+.card__more.ui-btn { position: absolute; top: 5px; right: 5px; z-index: 1; opacity: 0; color: var(--text-muted); }
+.card:hover .card__more, .card:focus-within .card__more, .card__more[aria-expanded="true"] { opacity: 1; }
+.card__facts { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; height: 24px; margin-top: 6px; padding-right: 32px; overflow: hidden; /* what does not fit on the line is left out, the area first */ font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.card__facts > span { display: inline-flex; align-items: center; gap: 4px; height: 24px; white-space: nowrap; }
+.card__facts .ui-icon { width: 14px; height: 14px; }
+.card__facts > .ui-avatar, .card__facts > .nobody { position: absolute; top: 0; right: 0; }
+.card__facts > .ui-avatar { display: grid; }
+.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.is-high { color: var(--text); font-weight: var(--fw-medium); }
+.nobody { display: inline-flex; align-items: center; width: 24px; height: 24px; justify-content: center; border: 1px dashed var(--line-field); border-radius: 50%; }
+.by { margin: 8px 0 0; font-size: var(--fs-12); line-height: 16px; color: var(--info); font-weight: var(--fw-medium); }
+.card.is-new { border-color: var(--info); }
+
+.card.is-lifted { display: none !important; }
+.slot { flex: none; list-style: none; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--accent) 55%, var(--surface)); }
+.ghost.ghost { position: fixed; z-index: 60; margin: 0; pointer-events: none; list-style: none; box-shadow: var(--shadow); border-color: var(--line-press); cursor: grabbing; }
+.ghost .card__more { display: none; }
+.ghost__n { position: absolute; top: -10px; right: -10px; height: 22px; min-width: 22px; padding: 0 7px; border-radius: 11px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-12); font-weight: var(--fw-strong); line-height: 22px; text-align: center; }
+.is-over { background: color-mix(in oklab, var(--accent) 7%, var(--bg)); }
+.is-dragging, .is-dragging * { cursor: grabbing !important; }
+.is-dragging .board { scroll-snap-type: none !important; }
+.card.is-grabbed { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+.is-readonly .card { cursor: default; }
+.is-readonly .card__open { cursor: pointer; padding-right: 0; }
+
+.compose { display: grid; gap: 8px; }
+.compose .ui-textarea { min-height: 56px; height: 56px; resize: none; padding: 7px 10px; }
+.compose__row { display: flex; align-items: center; gap: 8px; }
+
+#tk-body { padding-top: 16px; gap: 24px; }
+
+@media (max-width: 640px) {
+  .top { padding: 14px 16px 12px; gap: 10px; }
+  .board { padding: 0 16px 16px; scroll-snap-type: x mandatory; scroll-padding: 0 16px; }
+  .col { flex: 0 0 84%; scroll-snap-align: start; }
+  .card { padding: 12px; }
+  .ui-toasts { bottom: 76px; } /* clear of the buttons at the bottom */
+}
+@media (max-width: 640px), (pointer: coarse) {
+  .card__more.ui-btn { opacity: 1; top: 2px; right: 2px; }
+  .card__open { padding-right: 28px; }
+}
+
+/* ---- This option ---- */
+.lanes { flex: 1; min-height: 0; overflow: auto; margin: 0 24px 24px; border: 1px solid var(--line); border-radius: var(--r-lg); --cols: 184px repeat(4, minmax(196px, 1fr)); }
+.heads { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: var(--cols); width: max(100%, 968px); min-height: 40px; align-items: center; border-bottom: 1px solid var(--line-press); background: var(--surface); }
+.heads > * { padding: 0 14px; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+.heads > :first-child { position: sticky; left: 0; align-self: stretch; display: flex; align-items: center; background: var(--surface); font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+.heads .col__n { margin-left: 6px; font-weight: var(--fw-regular); }
+.lane { display: grid; grid-template-columns: var(--cols); width: max(100%, 968px); border-bottom: 1px solid var(--line); }
+.lane:last-child { border-bottom: 0; }
+.who { position: sticky; left: 0; z-index: 2; padding: 8px 6px 8px 8px; background: var(--surface); }
+.who__b { display: grid; grid-template-columns: 24px 1fr 16px; align-items: center; gap: 0 8px; width: 100%; min-height: 40px; padding: 6px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.who__b:hover { background: var(--wash-1); }
+.who__b > b { font-weight: var(--fw-medium); overflow-wrap: anywhere; line-height: 18px; }
+.who__b > .ui-icon { color: var(--text-muted); }
+.who__b small { grid-column: 2 / -1; font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); }
+.who__b .is-late { color: var(--bad); }
+.cell { display: flex; flex-direction: column; min-width: 0; margin: 4px 4px 4px 0; border-radius: var(--r-md); background: var(--bg); transition: background var(--dur-1); }
+.cell > .list { padding: 4px 4px 0; gap: 4px; flex: 0 0 auto; }
+.cell .card { padding: 8px 10px; }
+.cell .card__open { font-size: var(--fs-13); line-height: 18px; }
+.cell .card__facts { margin-top: 2px; padding-right: 0; }
+.cell__label { display: none; }
+.cell__foot { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 2px 4px; min-height: 32px; }
+.cell .add.ui-btn { height: 28px; opacity: 0; font-size: var(--fs-13); }
+.cell:hover .add.ui-btn, .cell .add.ui-btn:focus-visible { opacity: 1; }
+.is-dragging .cell .add.ui-btn { opacity: 0; }
+.is-folded .cell { min-height: 40px; justify-content: center; }
+.sum { margin: 0; padding: 0 12px; font-size: var(--fs-13); color: var(--text-muted); }
+.more .ui-btn { width: 100%; }
+@media (hover: none) { .cell .add.ui-btn { opacity: 1; } }
+@media (max-width: 640px) {
+  .top__tools { flex: 1 0 100%; order: 3; }
+  .lanes { margin: 0; border-width: 1px 0 0; border-radius: 0; }
+  .heads { display: none; }
+  .lane { display: block; width: auto; padding-bottom: 8px; }
+  .lane.is-folded { padding-bottom: 0; }
+  .who { top: 0; left: 0; padding: 4px 8px; }
+  .who__b { min-height: 52px; padding: 6px 8px; grid-template-columns: 28px 1fr 16px; }
+  .cell { margin: 0 16px 8px; padding: 0 0 4px; }
+  .is-folded .cell { display: none; }
+  .cell__label { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 2px 0 12px; font-size: var(--fs-13); font-weight: var(--fw-medium); }
+  .cell__label .col__n { margin: 0 auto 0 6px; font-weight: var(--fw-regular); }
+  .cell > .list { padding-top: 0; }
+  .cell .card { padding: 12px; } .cell .card__open { font-size: var(--fs-14); line-height: 20px; }
+  .cell__foot { min-height: 0; padding: 0 4px; } .cell__foot > .add { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="kb">
+  <header class="top">
+    <div class="top__name"><h1>Website relaunch</h1><p>Goes live Monday 18 January</p></div>
+    <div class="top__tools"><button class="ui-btn" data-ui-menu="rows" data-ui-align="end"><span>Rows: <span data-ui-label>Person</span></span><i data-ui-icon="chevron-down sm"></i></button></div>
+    <button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>Add task</button>
+  </header>
+  <div class="lanes" id="lanes" data-scroll-x data-scroll-y></div>
+</main>
+<div class="ui-menu" id="rows" popover aria-label="Rows">
+  <button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-rows="person"><i data-ui-icon="check"></i><span>Person</span></button>
+  <button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-rows="priority"><i data-ui-icon="check"></i><span>Priority</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" data-fold="1"><span>Fold all rows</span></button>
+  <button class="ui-menu__item" data-fold=""><span>Unfold all rows</span></button>
+</div>
+<p id="card-help" hidden>Enter opens the task. Space picks it up, then arrow keys move it.</p>
+<div class="ui-menu ui-menu--sheet" id="cardmenu" popover aria-label="Task">
+  <div class="ui-menu__label ui-truncate" id="cm-title" style="max-width:260px"></div>
+  <div class="ui-menu__label">Move to</div>
+  <div role="group" aria-label="Move to" id="cm-cols"></div>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" data-act="top"><i data-ui-icon="arrow-up"></i><span>Top of the column</span></button>
+  <button class="ui-menu__item" data-act="bottom"><i data-ui-icon="arrow-down"></i><span>Bottom of the column</span></button>
+  <button class="ui-menu__item" data-ui-menu="whomenu"><i data-ui-icon="user"></i><span>Assign to</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item ui-menu__item--danger" data-act="delete"><i data-ui-icon="trash"></i><span>Delete task</span></button>
+</div>
+<div class="ui-menu ui-menu--sheet" id="whomenu" popover aria-label="Assign to"></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="task">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="tk-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" autofocus><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="tk-body"></div>
+</dialog>
+<script>
+/* ---- The project: the same tasks in every board option ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const PEOPLE = [['ik', 'Imogen Kerr', 5], ['af', 'Ana Ferreira', 1], ['jt', 'Jun Takeda', 2], ['mo', 'Malik Osei', 3], ['pr', 'Priya Raghunathan', 4], ['sw', 'Sam Whitlock', 6], ['tl', 'Tomas Lindqvist', 2]]
+  .map(([id, name, c]) => ({ id, name, c, ini: name.split(' ').map((w) => w[0]).join('') }));
+const person = (id) => PEOPLE.find((p) => p.id === id);
+const COLS = [['todo', 'To do'], ['doing', 'In progress'], ['review', 'In review'], ['done', 'Done']].map(([id, name]) => ({ id, name }));
+const colName = (id) => id === 'backlog' ? 'Backlog' : COLS.find((c) => c.id === id).name;
+let next = 1;
+const T = (col, title, area, who, due, o = {}) => ({ id: `t${next++}`, col, title, area, who, due, high: false, sub: null, days: 1, ...o });
+let tasks = [
+  T('todo', 'Agree the cookie notice wording with legal', 'Legal', 'pr', '2027-01-04', { high: true, days: 4 }),
+  T('todo', 'Write copy for the pricing page', 'Content', 'af', '2027-01-05', { days: 6 }),
+  T('todo', 'Set up redirects from the old addresses', 'Development', null, '2027-01-08', { sub: [0, 4], days: 3 }),
+  T('todo', 'Move the help articles across', 'Content', null, null, { sub: [0, 12], days: 9 }),
+  T('todo', 'Test checkout on older phones', 'Testing', 'jt', '2027-01-11', { days: 2 }),
+  T('todo', 'Compress the product images', 'Development', 'mo', null, { days: 5 }),
+  T('todo', 'Plan the launch email', 'Marketing', 'af', '2027-01-12', { days: 1 }),
+  T('todo', 'Photograph the new office', 'Content', null, '2027-01-14', { days: 7 }),
+  T('doing', 'Fix the sign-in loop on older browsers', 'Development', 'mo', '2026-12-23', { high: true, days: 9 }),
+  T('doing', 'Build the new home page', 'Development', 'mo', '2026-12-30', { sub: [6, 9], days: 6 }),
+  T('doing', 'Design the account settings screens, including billing, team members and notifications', 'Design', 'tl', '2027-01-06', { sub: [2, 5], days: 3 }),
+  T('doing', 'Rewrite the About page', 'Content', 'af', '2026-12-29', { days: 4 }),
+  T('doing', 'Update the contact form', 'Development', 'jt', '2027-01-04', { days: 1 }),
+  T('review', 'Order confirmation email', 'Content', 'pr', '2026-12-24', { days: 5 }),
+  T('review', 'Product page template', 'Design', 'tl', '2026-12-28', { sub: [5, 5], days: 2 }),
+  T('review', 'Search results page', 'Development', 'ik', '2026-12-31', { days: 1 }),
+  T('done', 'Choose a hosting plan', 'Development', 'pr', '2026-12-22', { days: 6 }),
+  T('done', 'Draw the site map', 'Design', 'ik', '2026-12-21', { days: 7 }),
+  T('done', 'Pick the typefaces', 'Design', 'tl', '2026-12-18', { days: 10 }),
+  T('done', 'Import customer reviews', 'Development', 'mo', '2026-12-17', { days: 11 }),
+  T('done', 'Approve the budget', 'Finance', 'pr', '2026-12-15', { days: 13 }),
+];
+const get = (id) => tasks.find((t) => t.id === id);
+const dueText = (iso) => {
+  const n = Math.round((ui.date.fromIso(iso) - ui.date.today()) / 864e5), d = ui.date.fromIso(iso);
+  return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+};
+const isLate = (t) => t.due && t.col !== 'done' && ui.date.fromIso(t.due) < ui.date.today();
+const avatar = (id, size = 'sm') => { const p = person(id); return p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.c}">${p.ini}</span>` : `<span class="nobody">${ui.icon('user', 'sm')}</span>`; };
+
+/* ---- What each option fills in ---- */
+const app = {
+  readonly: false,
+  hides: () => false,                              // is this task left out by a filter?
+  laneOf: () => '', setLane() {}, lanes: () => [''], laneName: () => '',
+  cols: () => COLS.map((c) => c.id),
+  stops: () => '',                                 // a reason why a card may not enter this column
+  facts: (t) => [t.due && t.col !== 'done' && `<span class="${isLate(t) ? 'is-late' : ''}">${ui.icon('calendar', 'sm')}${isLate(t) ? 'Late, ' : ''}${dueText(t.due)}</span>`,
+    t.col === 'done' && `<span>${ui.icon('check', 'sm')}${dueText(t.on ?? t.due)}</span>`, t.high && t.col !== 'done' && `<span class="is-high">${ui.icon('flag', 'sm')}High</span>`,
+    t.sub && t.col !== 'done' && `<span>${ui.icon('list-check', 'sm')}${t.sub[0]}/${t.sub[1]}</span>`, t.area && `<span>${t.area}</span>`],
+  face: (t) => avatar(t.who),
+  extra: () => '',
+  html: (t) => cardHtml(t),
+  draw() {}, reveal() {}, dragging() {}, group: (id) => [id], moved: null,
+};
+const spoken = (t) => [t.area, t.high && 'high priority', t.col === 'done' ? `done ${dueText(t.on ?? t.due)}` : t.due && (isLate(t) ? 'late, was due ' : 'due ') + dueText(t.due), t.sub && `${t.sub[0]} of ${t.sub[1]} steps done`, t.who ? `assigned to ${person(t.who).name}` : 'nobody assigned'].filter(Boolean).join(', ');
+function cardHtml(t) {
+  return `<li class="card${t.by ? ' is-new' : ''}${grab?.id === t.id ? ' is-grabbed' : ''}" data-card="${t.id}"${app.readonly ? '' : ' data-ui-context="cardmenu"'}>
+    <button type="button" class="card__open" tabindex="-1" aria-describedby="d-${t.id}${app.readonly ? '' : ' card-help'}">${ui.escape(t.title)}</button>
+    ${app.readonly ? '' : `<button type="button" class="card__more ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" tabindex="-1" data-ui-menu="cardmenu" data-ui-align="end" aria-label="More for ${ui.escape(t.title)}">${ui.icon('more', 'sm')}</button>`}
+    <span class="ui-sr" id="d-${t.id}">${spoken(t)}</span>
+    <div class="card__facts" aria-hidden="true">${app.facts(t).filter(Boolean).join('')}${app.face(t)}</div>
+    ${t.by ? `<p class="by">${t.by}</p>` : ''}${app.extra(t)}</li>`;
+}
+
+/* ---- Lists: every [data-list] shows the tasks of its column (and lane) ---- */
+const inCell = (col, lane = '') => tasks.filter((t) => t.col === col && app.laneOf(t) === lane && !app.hides(t));
+const cellOf = (el) => { const z = el.closest('[data-zone]'); return { col: z.dataset.col, lane: z.dataset.lane ?? '' }; };
+const listAt = (col, lane = '') => $(`[data-zone][data-col="${col}"]${lane ? `[data-lane="${lane}"]` : ''} [data-list]`);
+const cardEl = (id) => $(`[data-card="${id}"]:not(.ghost)`);
+const roving = {};
+function rove() {
+  $$('[data-list]').forEach((l) => {
+    const c = cellOf(l), key = c.col + c.lane, cards = $$('[data-card]', l), on = cards.find((x) => x.dataset.card === roving[key]) ?? cards[0];
+    cards.forEach((x) => $$('.card__open, .card__more', x).forEach((b) => { b.tabIndex = x === on ? 0 : -1; }));
+  });
+}
+const rects = () => new Map($$('[data-card]:not(.ghost):not(.is-lifted)').map((x) => [x.dataset.card, x.getBoundingClientRect()]));
+function glide(was) {
+  if (hf.reducedMotion) return;
+  $$('[data-card]:not(.ghost):not(.is-lifted)').forEach((x) => {
+    const a = was.get(x.dataset.card); if (!a) return;
+    const b = x.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+    if (Math.abs(dx) + Math.abs(dy) > 1 && b.bottom > 0 && b.top < innerHeight) x.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  });
+}
+function redraw({ from, focus } = {}) {
+  const was = rects(); if (from) from.forEach((r, id) => was.set(id, r));
+  const at = document.activeElement?.closest?.('.card__open, .card__more')?.closest('[data-card]'), more = document.activeElement?.matches?.('.card__more');
+  app.draw(); rove();
+  const id = focus ?? at?.dataset.card, el = id && cardEl(id);
+  if (el && (focus || !document.activeElement || document.activeElement === document.body)) { app.reveal(get(id)); $(more && !focus ? '.card__more' : '.card__open', el).focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  glide(was);
+}
+
+/* One message at a time: Undo always means the last thing you did */
+function tell(text, o) { $$('.ui-toast').forEach((x) => x.remove()); return ui.toast(text, o); }
+
+/* ---- Moving. Everything (drag, keys, menu, details) ends here ---- */
+function put(id, to, { after, before, top } = {}) {
+  const t = get(id); tasks = tasks.filter((x) => x !== t);
+  if (to.col !== t.col) { t.col = to.col; t.days = 0; t.on = to.col === 'done' ? ui.date.iso(ui.date.today()) : null; }
+  if (to.lane !== undefined) app.setLane(t, to.lane);
+  delete t.by;
+  let i = after ? tasks.findIndex((x) => x.id === after) + 1 : before ? tasks.findIndex((x) => x.id === before) : -1;
+  if (i < 0) { const same = tasks.map((x, n) => x.col === t.col ? n : -1).filter((n) => n >= 0); i = !same.length ? tasks.length : top ? same[0] : same.at(-1) + 1; }
+  tasks.splice(i, 0, t);
+}
+const snapshot = () => tasks.map((t) => ({ ...t }));
+const place = (id) => { const t = get(id), l = inCell(t.col, app.laneOf(t)); return `${colName(t.col)}${app.laneName(app.laneOf(t)) ? `, ${app.laneName(app.laneOf(t))}` : ''}, ${l.indexOf(t) + 1} of ${l.length}`; };
+function move(ids, to, at = {}, { from, focus } = {}) {
+  ids = [].concat(ids); const t = get(ids[0]), was = snapshot(), oldCol = t.col, oldLane = app.laneOf(t);
+  const why = ids.some((id) => get(id).col !== to.col) && app.stops(to.col, ids.length);
+  if (why) { tell(why, { kind: 'warn' }); redraw({ from }); return false; }
+  ids.forEach((id, n) => put(id, to, n ? { after: ids[n - 1] } : at));
+  redraw({ from, focus });
+  const lane = to.lane !== undefined && to.lane !== oldLane;
+  if (to.col !== oldCol || lane) {
+    const many = ids.length > 1 ? `${ids.length} tasks moved` : 'Moved';
+    tell(app.moved?.(t, oldCol, lane) ?? `${many} to ${colName(to.col)}`, { action: 'Undo', onAction() { tasks = was; redraw({ focus: ids[0] }); ui.say('Move undone'); } });
+  }
+  ui.say(`${t.title}: ${place(t.id)}`);
+  app.after?.(ids, oldCol, was);
+  return true;
+}
+
+/* ---- Drag: a mouse at once, a finger after holding for 0.3 s ---- */
+let drag = null, press = null, swallow = false; const waiting = [];
+document.addEventListener('pointerdown', (e) => {
+  swallow = false;
+  const card = e.target.closest?.('[data-card]');
+  if (!card || e.button || !e.isPrimary || e.target.closest('.card__more, input, label, [data-nodrag]')) return;
+  if (grab) dropGrab();
+  press = { card, x: e.clientX, y: e.clientY, touch: e.pointerType !== 'mouse' };
+  if (press.touch) press.timer = setTimeout(() => press && lift(press.x, press.y), 300);
+});
+document.addEventListener('pointermove', (e) => {
+  if (drag) { drag.x = e.clientX; drag.y = e.clientY; return follow(); }
+  if (!press) return;
+  const far = Math.hypot(e.clientX - press.x, e.clientY - press.y);
+  if (press.touch) { if (far > 8) stopPress(); } else if (far > 4) { lift(press.x, press.y); if (drag) { drag.x = e.clientX; drag.y = e.clientY; follow(); } }
+});
+const stopPress = () => { clearTimeout(press?.timer); press = null; };
+document.addEventListener('pointerup', () => { stopPress(); if (drag) land(); });
+document.addEventListener('pointercancel', () => { stopPress(); if (drag) land(true); });
+document.addEventListener('touchmove', (e) => { if (drag) e.preventDefault(); }, { passive: false });
+document.addEventListener('contextmenu', (e) => { if (drag || press?.touch) { e.preventDefault(); e.stopImmediatePropagation(); } else fillMenu(e); }, true);
+document.addEventListener('dragstart', (e) => e.preventDefault());
+document.addEventListener('click', (e) => { if (swallow) { swallow = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+function lift(x, y) {
+  const card = press.card; stopPress();
+  if (!card.isConnected) return;
+  if (app.readonly) { swallow = true; tell('You can look at this board but not change it. Ask Priya Raghunathan for access.', { kind: 'info' }); return; }
+  const r = card.getBoundingClientRect(), id = card.dataset.card, ids = app.group(id);
+  const ghost = card.cloneNode(true); ghost.classList.add('ghost'); ghost.removeAttribute('data-ui-context'); ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true;
+  $$('[id]', ghost).forEach((n) => n.removeAttribute('id'));
+  ghost.style.cssText = `left:0;top:0;width:${r.width}px;`;
+  if (ids.length > 1) ghost.insertAdjacentHTML('beforeend', `<span class="ghost__n">${ids.length}</span>`);
+  const slot = document.createElement('li'); slot.className = 'slot'; slot.style.height = `${r.height}px`; slot.setAttribute('aria-hidden', 'true');
+  card.before(slot); card.classList.add('is-lifted'); card.closest('[data-zone]').append(ghost);
+  drag = { id, ids, card, ghost, slot, x, y, dx: x - r.left, dy: y - r.top, h: r.height, zone: card.closest('[data-zone]'), start: slot.nextElementSibling };
+  document.documentElement.classList.add('is-dragging'); getSelection().removeAllRanges(); navigator.vibrate?.(12);
+  follow(); requestAnimationFrame(edge);
+}
+function follow() {
+  const d = drag; d.ghost.style.transform = `translate(${d.x - d.dx}px, ${d.y - d.dy}px)`;
+  const zone = document.elementsFromPoint(d.x, d.y).map((n) => n.closest('[data-zone]')).find(Boolean);
+  if (!zone) return;
+  if (zone !== d.zone) { d.zone?.classList.remove('is-over', 'is-stopped'); d.zone = zone; }
+  const to = cellOf(zone); d.why = get(d.id).col !== to.col && app.stops(to.col, d.ids.length);
+  zone.classList.toggle('is-over', !d.why); zone.classList.toggle('is-stopped', !!d.why);
+  const list = $('[data-list]', zone); d.into = to;
+  if (!list || d.why) { app.dragging(d.why ? null : to, d); return; }
+  const mid = d.y - d.dy + d.h / 2, under = $$('[data-card]:not(.is-lifted)', list).find((c) => { const r = c.getBoundingClientRect(); return r.top - (new DOMMatrix(getComputedStyle(c).transform)).f + r.height / 2 > mid; });
+  const spot = under ?? $$('[data-card]:not(.is-lifted)', list).at(-1)?.nextElementSibling ?? null;
+  const here = d.slot.parentNode === list && (under ? nextCard(d.slot) === under : !nextCard(d.slot));
+  if (!here) { const was = rects(); list.insertBefore(d.slot, spot); glide(was); }
+  app.dragging(to, d);
+}
+const nextCard = (n) => { do n = n.nextElementSibling; while (n && (!n.matches('[data-card]') || n.classList.contains('is-lifted'))); return n; };
+const prevCard = (n) => { do n = n.previousElementSibling; while (n && (!n.matches('[data-card]') || n.classList.contains('is-lifted'))); return n; };
+function edge() { // near an edge the column, or the board, scrolls by itself
+  if (!drag) return;
+  const run = (el, axis) => { if (!el) return; const r = el.getBoundingClientRect(), [p, a, b] = axis === 'y' ? [drag.y, r.top, r.bottom] : [drag.x, Math.max(0, r.left), Math.min(innerWidth, r.right)]; const by = p < a + 44 ? -(a + 44 - p) / 4 : p > b - 44 ? (p - b + 44) / 4 : 0; if (by) el[axis === 'y' ? 'scrollTop' : 'scrollLeft'] += Math.max(-12, Math.min(12, by)); return by; };
+  const list = drag.zone?.closest('[data-scroll-y]') ?? $('[data-list]', drag.zone ?? document);
+  const side = drag.x < 44 ? -1 : drag.x > innerWidth - 44 ? 1 : 0;
+  if (run(list, 'y') || (app.turn ? app.turn(side) : run($('[data-scroll-x]'), 'x'))) follow();
+  requestAnimationFrame(edge);
+}
+function land(cancel) {
+  const d = drag, r = d.ghost.getBoundingClientRect(); drag = null; swallow = true; setTimeout(() => { swallow = false; }, 50);
+  const a = prevCard(d.slot), b = nextCard(d.slot), noList = d.zone && !$('[data-list]', d.zone);
+  d.ghost.remove(); d.slot.remove(); d.card.classList.remove('is-lifted'); d.zone?.classList.remove('is-over', 'is-stopped');
+  document.documentElement.classList.remove('is-dragging'); app.dragging(null);
+  const from = new Map([[d.id, r]]);
+  if (cancel) { redraw({ from }); ui.say('Not moved'); } 
+  else if (d.why) { tell(d.why, { kind: 'warn' }); redraw({ from }); }
+  else {
+    const others = new Set(d.ids), A = a && !others.has(a.dataset.card) ? a.dataset.card : null, B = b && !others.has(b.dataset.card) ? b.dataset.card : null;
+    const t = get(d.id), same = t.col === d.into.col && app.laneOf(t) === d.into.lane && !noList && d.ids.length === 1 && nextCard(d.card) === b && prevCard(d.card) === a;
+    if (same) redraw({ from }); else move(d.ids, d.into, noList ? { top: true } : A ? { after: A } : { before: B }, { from });
+  }
+  waiting.splice(0).forEach((f) => f());
+}
+
+/* ---- Keys: arrows walk, Space picks up, arrows carry, Space puts down, Escape takes back ---- */
+let grab = null;
+const step = (col, by) => { const c = app.cols(); return c[c.indexOf(col) + by]; };
+function dropGrab(back) {
+  const g = grab; grab = null; if (!g) return;
+  const t = get(g.id), changed = t.col !== g.col || app.laneOf(t) !== g.lane;
+  if (back) { tasks = g.was; redraw({ focus: g.id }); return ui.say('Put back'); }
+  redraw({ focus: g.id });
+  if (changed) tell(app.moved?.(t, g.col, app.laneOf(t) !== g.lane) ?? `Moved to ${colName(t.col)}`, { action: 'Undo', onAction() { tasks = g.was; redraw({ focus: g.id }); } });
+  ui.say(`Put down. ${place(g.id)}`); if (changed) app.after?.([g.id], g.col, g.was);
+}
+document.addEventListener('keydown', (e) => {
+  if (drag && e.key === 'Escape') { e.preventDefault(); return land(true); }
+  if (!e.target.matches?.('.card__open')) return;
+  const id = e.target.closest('[data-card]').dataset.card, t = get(id), lane = app.laneOf(t), cell = inCell(t.col, lane), i = cell.indexOf(t), lanes = app.lanes(), row = lanes.indexOf(lane);
+  const arrow = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+  if (e.key === ' ') {
+    e.preventDefault(); if (app.readonly) return ui.say('You cannot change this board');
+    if (grab) return dropGrab();
+    grab = { id, col: t.col, lane, was: snapshot() }; redraw({ focus: id }); return ui.say(`Picked up ${t.title}. ${place(id)}. Arrow keys move it, Space puts it down, Escape takes it back.`);
+  }
+  if (grab && e.key === 'Enter') { e.preventDefault(); return dropGrab(); }
+  if (grab && e.key === 'Escape') { e.preventDefault(); return dropGrab(true); }
+  if (grab && e.key === 'Tab') { e.preventDefault(); return; }
+  if (!grab && (e.key === 'Home' || e.key === 'End')) { e.preventDefault(); return goTo(e.key === 'Home' ? cell[0] : cell.at(-1)); }
+  if (!arrow || e.metaKey || e.ctrlKey || e.altKey) return;
+  e.preventDefault(); const [dx, dy] = arrow;
+  if (!grab) {
+    if (dy) return goTo(cell[i + dy] ?? lanes.slice(dy > 0 ? row + 1 : 0, dy > 0 ? undefined : row)[dy > 0 ? 'find' : 'findLast']((l) => inCell(t.col, l).length && !app.folded?.(l)), dy, t.col);
+    for (let c = step(t.col, dx); c; c = step(c, dx)) { const l = inCell(c, lane); if (l.length && listAt(c, lane)) return goTo(l[Math.min(i, l.length - 1)]); }
+    return;
+  }
+  if (dy) {
+    const n = cell[i + dy];
+    if (n) put(id, { col: t.col, lane }, dy > 0 ? { after: n.id } : { before: n.id });
+    else { const l = lanes[row + dy]; if (l === undefined) return ui.say('Already at the end'); const c = inCell(t.col, l); app.unfold?.(l); put(id, { col: t.col, lane: l }, dy > 0 ? { before: c[0]?.id } : { after: c.at(-1)?.id }); }
+  } else {
+    const c = step(t.col, dx); if (!c) return ui.say('No column further that way');
+    const why = c !== grab.col && app.stops(c, 1); if (why) { tell(why, { kind: 'warn' }); return; }
+    const l = inCell(c, lane); put(id, { col: c, lane }, l[i] ? { before: l[i].id } : { after: l.at(-1)?.id });
+  }
+  redraw({ focus: id }); ui.say(place(id));
+});
+document.addEventListener('keyup', (e) => { if (e.key === ' ' && e.target.matches?.('.card__open')) e.preventDefault(); });
+function goTo(x, dy, col) {
+  const t = typeof x === 'string' ? inCell(col, x).at(dy > 0 ? 0 : -1) : x; if (!t) return;
+  app.reveal(t); const el = cardEl(t.id); if (!el) return; $('.card__open', el).focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+document.addEventListener('focusin', (e) => { const c = e.target.closest?.('[data-card]'); if (c && c.isConnected && !c.classList.contains('ghost')) { const z = cellOf(c); roving[z.col + z.lane] = c.dataset.card; rove(); } });
+document.addEventListener('focusout', (e) => { if (grab) setTimeout(() => { if (grab && !document.activeElement?.closest?.('[data-card]')) dropGrab(); }, 80); });
+
+/* ---- The menu of a card ---- */
+let menuFor = null;
+function fillMenu(e) {
+  const by = e.target.closest?.('[data-card] [data-ui-menu="cardmenu"], [data-ui-context="cardmenu"]'); if (!by) return;
+  const t = menuFor = get(by.closest('[data-card]').dataset.card);
+  $('#cm-title').textContent = t.title;
+  $('#cm-cols').innerHTML = app.cols().map((c) => { const why = c !== t.col && app.stops(c, 1); return `<button class="ui-menu__item" role="menuitemradio" aria-checked="${c === t.col}" data-to="${c}"${why ? ' disabled' : ''}>${ui.icon('check')}<span>${colName(c)}${why ? ' (full)' : ''}</span></button>`; }).join('');
+  $('#whomenu').innerHTML = [...PEOPLE.map((p) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${p.id === t.who}" data-who="${p.id}">${ui.icon('check')}<span>${p.name}</span></button>`), `<button class="ui-menu__item" role="menuitemradio" aria-checked="${!t.who}" data-who="">${ui.icon('check')}<span>Nobody</span></button>`].join('');
+}
+for (const k of ['click', 'keydown']) document.addEventListener(k, (e) => { if (e.target.closest?.('.card__more')) fillMenu(e); }, true);
+document.addEventListener('click', (e) => {
+  const it = e.target.closest?.('#cardmenu .ui-menu__item, #whomenu .ui-menu__item');
+  if (it && menuFor) {
+    const t = menuFor, d = it.dataset;
+    if (d.to && d.to !== t.col) move(t.id, { col: d.to }, { top: true }, { focus: t.id });
+    else if (d.act === 'top' || d.act === 'bottom') { const c = inCell(t.col, app.laneOf(t)).filter((x) => x !== t); if (c.length) move(t.id, { col: t.col }, d.act === 'top' ? { before: c[0].id } : { after: c.at(-1).id }, { focus: t.id }); }
+    else if (d.act === 'delete') remove(t);
+    else if (d.who !== undefined) assign(t, d.who || null);
+    return;
+  }
+  const open = e.target.closest?.('.card__open'); if (open) openTask(open.closest('[data-card]').dataset.card);
+});
+function assign(t, who) { const was = snapshot(); t.who = who; redraw({ focus: t.id }); tell(who ? `Assigned to ${person(who).name}` : 'Nobody is assigned now', { action: 'Undo', onAction() { tasks = was; redraw({ focus: t.id }); } }); }
+function remove(t) { const was = snapshot(); tasks = tasks.filter((x) => x !== t); redraw(); tell('Task deleted', { action: 'Undo', onAction() { tasks = was; redraw({ focus: t.id }); } }); }
+
+/* ---- The task itself, in a drawer ---- */
+const STEPS = ['Agree what it has to do', 'First version', 'Check on a phone', 'Check the wording', 'Fix what came up', 'Ask for a second look', 'Test with a keyboard', 'Put on the test site', 'Tell the team', 'Tidy up', 'Write it down', 'Close old version'];
+function openTask(id) {
+  const t = get(id), opt = (v, n, on) => `<option value="${v}"${on ? ' selected' : ''}>${n}</option>`, off = app.readonly ? ' disabled' : ''; delete t.by;
+  $('#tk-title').textContent = t.title;
+  $('#tk-body').innerHTML = `
+    <div class="ui-fields">
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="tk-col">Status</label><span class="ui-select"><select id="tk-col"${off}>${app.cols().map((c) => opt(c, colName(c), c === t.col)).join('')}</select></span></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="tk-who">Assigned to</label><span class="ui-select"><select id="tk-who"${off}>${opt('', 'Nobody', !t.who)}${PEOPLE.map((p) => opt(p.id, p.name, p.id === t.who)).join('')}</select></span></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="tk-due">Due</label><div class="ui-control" data-ui-date><input class="ui-input" id="tk-due" data-value="${t.due ?? ''}"${off}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"${off}>${ui.icon('calendar')}</button></div></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="tk-pri">Priority</label><span class="ui-select"><select id="tk-pri"${off}>${opt('', 'Normal', !t.high)}${opt('1', 'High', t.high)}</select></span></div>
+    </div>
+    ${t.sub ? `<fieldset class="ui-choices"><legend>Steps</legend>${STEPS.slice(0, t.sub[1]).map((s, n) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-step${n < t.sub[0] ? ' checked' : ''}${off}><span>${s}</span></label>`).join('')}</fieldset>` : ''}
+    <div class="ui-field"><label class="ui-label" for="tk-note">Notes</label><textarea class="ui-textarea" id="tk-note" rows="4"${off}>${ui.escape(t.note ?? '')}</textarea></div>`;
+  $('#tk-body').onchange = (e) => {
+    const f = e.target;
+    if (f.id === 'tk-col') { if (!move(t.id, { col: f.value }, { top: true })) f.value = t.col; }
+    if (f.id === 'tk-who') { t.who = f.value || null; redraw(); }
+    if (f.id === 'tk-pri') { t.high = !!f.value; redraw(); }
+    if (f.id === 'tk-note') t.note = f.value;
+    if (f.matches('[data-step]')) { t.sub = [$$('[data-step]:checked').length, t.sub[1]]; redraw(); }
+  };
+  $('#tk-body').querySelector('[data-ui-date]').addEventListener('ui:change', (e) => { t.due = e.detail.value || null; redraw(); });
+  ui.open('task'); $('#task').dataset.of = id;
+}
+$('#task').addEventListener('close', () => { const id = $('#task').dataset.of; redraw(); setTimeout(() => { const el = get(id) && cardEl(id); if (el) $('.card__open', el).focus({ preventScroll: true }); }); });
+
+/* ---- Add: type, Enter, the next one. Several lines make several tasks ---- */
+function openAdd(foot, to) {
+  $$('.compose').forEach((f) => f.closest('[data-foot]').uiShut?.());
+  const old = foot.innerHTML;
+  foot.innerHTML = `<form class="compose"><textarea class="ui-textarea" aria-label="New task in ${colName(to.col)}" placeholder="What needs doing?"></textarea><div class="compose__row"><button class="ui-btn ui-btn--sm" type="submit">Add task</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button">Close</button></div></form>`;
+  const form = $('form', foot), box = $('textarea', form), shut = () => { foot.uiShut = null; foot.innerHTML = old; };
+  const lines = () => box.value.split('\n').map((s) => s.trim()).filter(Boolean);
+  foot.uiShut = shut;
+  box.oninput = () => { $('[type=submit]', form).textContent = lines().length > 1 ? `Add ${lines().length} tasks` : 'Add task'; };
+  form.onsubmit = (e) => {
+    e.preventDefault(); const names = lines(); if (!names.length) return box.focus();
+    const why = app.stops(to.col, names.length); if (why) return tell(why, { kind: 'warn' });
+    names.forEach((title) => { const t = T(to.col, title.slice(0, 200), '', null, null, { days: 0 }); tasks.push(t); if (to.lane !== undefined) app.setLane(t, to.lane); app.fresh?.(t); });
+    box.value = ''; box.oninput(); redraw(); box.focus();
+    const list = listAt(to.col, to.lane); if (list) list.scrollTop = list.scrollHeight;
+    ui.say(names.length > 1 ? `${names.length} tasks added to ${colName(to.col)}` : `Added to ${colName(to.col)}`);
+  };
+  box.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } if (e.key === 'Escape') { e.preventDefault(); shut(); $('[data-add]', foot)?.focus(); } };
+  $('[type=button]', form).onclick = () => { shut(); $('[data-add]', foot)?.focus(); };
+  box.focus({ preventScroll: true }); form.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-add]'); if (b) openAdd(b.closest('[data-foot]'), cellOf(b)); });
+const addButton = `<button type="button" class="add ui-btn ui-btn--ghost" data-add>${ui.icon('plus')}Add task</button>`;
+
+/* ---- This option ---- */
+const MAX = 3, small = matchMedia('(max-width: 640px)'), foldedLanes = new Set(), all = new Set(); let rows = 'person';
+const ROWS = {
+  person: { lanes: ['nobody', ...PEOPLE.map((p) => p.id)], of: (t) => t.who ?? 'nobody', set: (t, l) => { t.who = l === 'nobody' ? null : l; }, name: (l) => l === 'nobody' ? 'Unassigned' : person(l).name, face: (l) => avatar(l === 'nobody' ? null : l), head: 'Person' },
+  priority: { lanes: ['high', 'normal'], of: (t) => t.high ? 'high' : 'normal', set: (t, l) => { t.high = l === 'high'; }, name: (l) => l === 'high' ? 'High' : 'Normal', face: (l) => ui.icon(l === 'high' ? 'flag' : 'minus'), head: 'Priority' },
+};
+app.lanes = () => ROWS[rows].lanes; app.laneOf = (t) => ROWS[rows].of(t); app.setLane = (t, l) => ROWS[rows].set(t, l); app.laneName = (l) => ROWS[rows].name(l);
+app.folded = (l) => foldedLanes.has(l); app.unfold = (l) => { if (foldedLanes.delete(l)) frame(); };
+app.face = (t) => rows === 'person' ? '' : avatar(t.who);
+const plain = app.facts; app.facts = (t) => plain(rows === 'person' ? t : { ...t, high: false });
+app.reveal = (t) => { if (!t) return; app.unfold(app.laneOf(t)); const l = inCell(t.col, app.laneOf(t)); if (l.indexOf(t) >= MAX && l.length > MAX + 1) { all.add(t.col + app.laneOf(t)); app.draw(); rove(); } };
+app.moved = (t, old, lane) => { const who = app.laneName(app.laneOf(t)), col = t.col !== old ? `Moved to ${colName(t.col)}` : ''; if (!lane) return col; const l = rows === 'person' ? (t.who ? `given to ${who}` : 'nobody assigned') : `priority ${who.toLowerCase()}`; return col ? `${col}, ${l}` : l[0].toUpperCase() + l.slice(1); };
+
+function frame() {
+  const R = ROWS[rows], at = $('#lanes'), y = at.scrollTop, x = at.scrollLeft;
+  at.innerHTML = `<div class="heads"><span>${R.head}</span>${COLS.map((c) => `<span role="heading" aria-level="2">${c.name}<span class="col__n" data-n="${c.id}"></span></span>`).join('')}</div>` + R.lanes.map((l) => {
+    const shut = foldedLanes.has(l);
+    return `<section class="lane${shut ? ' is-folded' : ''}" data-row="${l}" aria-label="${R.name(l)}"><div class="who"><button class="who__b" data-turn="${l}" aria-expanded="${!shut}">${R.face(l)}<b>${R.name(l)}</b>${ui.icon(shut ? 'chevron-right' : 'chevron-down', 'sm')}<small data-load></small></button></div>${COLS.map((c) =>
+      `<div class="cell" data-zone data-col="${c.id}" data-lane="${l}">${shut ? '<p class="sum" data-sum></p>' : `<div class="cell__label"><span>${c.name}</span><span class="col__n" data-c></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-add2 aria-label="Add to ${c.name}, ${R.name(l)}">${ui.icon('plus', 'sm')}</button></div><ul class="list" data-list aria-label="${c.name}, ${R.name(l)}"></ul><div class="cell__foot" data-foot>${addButton.replace('data-add>', `data-add aria-label="Add task to ${c.name}, ${R.name(l)}">`)}</div>`}</div>`).join('')}</section>`;
+  }).join('');
+  app.draw(); rove(); at.scrollTop = y; at.scrollLeft = x;
+}
+app.draw = () => {
+  COLS.forEach((c) => { $(`[data-n="${c.id}"]`).textContent = tasks.filter((t) => t.col === c.id).length; });
+  app.lanes().forEach((l) => {
+    const row = $(`[data-row="${l}"]`), mine = tasks.filter((t) => app.laneOf(t) === l && t.col !== 'done'), late = mine.filter(isLate).length;
+    $('[data-load]', row).innerHTML = mine.length ? `${mine.length} open${late ? `, <span class="is-late">${late} late</span>` : ''}` : 'Nothing open';
+    $$('.cell', row).forEach((cell) => {
+      const { col } = cellOf(cell), seen = inCell(col, l), sum = $('[data-sum]', cell); if (sum) { sum.textContent = seen.length || ''; return; }
+      $('[data-c]', cell).textContent = seen.length;
+      const cut = seen.length > MAX + 1 && !all.has(col + l), part = cut ? seen.slice(0, MAX) : seen;
+      $('[data-list]', cell).innerHTML = part.map(app.html).join('') + (cut ? `<li class="more"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-rest="${col}|${l}">${seen.length - MAX} more</button></li>` : '');
+    });
+  });
+};
+document.addEventListener('click', (e) => {
+  const hit = (s) => e.target.closest?.(s); let b;
+  if ((b = hit('[data-turn]'))) { const l = b.dataset.turn; if (!foldedLanes.delete(l)) foldedLanes.add(l); frame(); $(`[data-turn="${l}"]`).focus(); }
+  else if ((b = hit('[data-rows]'))) { rows = b.dataset.rows; foldedLanes.clear(); all.clear(); frame(); }
+  else if ((b = hit('[data-fold]'))) { foldedLanes.clear(); if (b.dataset.fold) app.lanes().forEach((l) => foldedLanes.add(l)); frame(); }
+  else if ((b = hit('[data-rest]'))) { const [c, l] = b.dataset.rest.split('|'); all.add(c + l); redraw(); goTo(inCell(c, l)[MAX]); }
+  else if ((b = hit('[data-add2]'))) openAdd($('[data-foot]', b.closest('.cell')), cellOf(b));
+});
+$('#new').onclick = () => { const l = app.lanes()[0]; app.unfold(l); $('#lanes').scrollTop = 0; openAdd($(`[data-row="${l}"] [data-col="todo"] [data-foot]`), { col: 'todo', lane: l }); };
+
+const setUp = {
+  folded() { PEOPLE.forEach((p) => foldedLanes.add(p.id)); },
+  'by-priority'() { rows = 'priority'; $$('[data-rows]').forEach((x) => x.setAttribute('aria-checked', x.dataset.rows === rows)); $('[data-ui-menu="rows"] [data-ui-label]').textContent = 'Priority'; },
+  'all-assigned'() { tasks.forEach((t, n) => { t.who ??= ['sw', 'ik', 'sw'][n % 3]; }); },
+};
+if (small.matches) app.lanes().slice(1).forEach((l) => foldedLanes.add(l));
+setUp[ui.state]?.(); frame();
+</script>
+</body>
+</html>

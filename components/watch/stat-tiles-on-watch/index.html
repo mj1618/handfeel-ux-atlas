@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fow { position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; touch-action: none; }
+  .fow-stack { position: absolute; inset: 0; transition: transform var(--dur-3) var(--ease-out); }
+  .fow-page { position: absolute; left: 0; right: 0; height: 100%; padding: 14px 24px 12px 16px; display: flex; flex-direction: column; }
+  .fow-page.good { background: linear-gradient(transparent 38%, color-mix(in srgb, var(--good) 20%, var(--bg))); }
+  .fow-page.bad { background: linear-gradient(transparent 38%, color-mix(in srgb, var(--bad) 20%, var(--bg))); }
+  .fow-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; line-height: 18px; font-weight: 650; }
+  .fow-head time { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .fow-span { font-size: 13px; line-height: 16px; }
+  .fow-num { margin-top: 10px; font-size: 41px; line-height: 48px; font-weight: 650; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fow-num small { font-size: 17px; letter-spacing: 0; font-weight: 550; margin-left: 3px; }
+  .fow-word { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 19px; line-height: 24px; font-weight: 700; }
+  .fow-word svg { flex: none; }
+  .fow-why { font-size: 13.5px; line-height: 17px; }
+  .fow-btn { display: block; width: 100%; min-height: 40px; margin-top: auto; border: 0; border-radius: 20px; background: var(--surface-2); color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  .fow-btn:active { filter: brightness(.92); }
+  .fow-dots { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); display: grid; gap: 5px; pointer-events: none; transition: opacity var(--dur-2); }
+  .fow-dots i { width: 6px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--text) 40%, var(--bg)); transition: height var(--dur-2), background var(--dur-2); }
+  .fow-dots i.on { height: 16px; background: var(--text); }
+  .fow-days { position: absolute; inset: 0; padding: 10px 14px 14px; background: var(--bg); display: flex; flex-direction: column; transition: transform var(--dur-2) var(--ease-out), visibility var(--dur-2); }
+  .fow-days.shut { transform: translateX(100%); visibility: hidden; }
+  .fow-back { display: flex; align-items: center; gap: 4px; align-self: flex-start; min-height: 38px; margin: -6px 0 0 -6px; padding: 0 14px 0 4px; border: 0; background: none; font-size: 15px; font-weight: 650; cursor: pointer; }
+  .fow-day b { display: block; font-size: 34px; line-height: 38px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .fow-day span { font-size: 13.5px; line-height: 18px; }
+  .fow-bars { flex: 1; min-height: 0; display: flex; align-items: flex-end; gap: 4px; margin-top: 8px; cursor: ew-resize; border-radius: 4px; }
+  .fow-bars i { flex: 1; min-height: 3px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 45%, var(--bg)); }
+  .fow-bars i.on { background: var(--accent); }
+  .fow-bars i.part { background: repeating-linear-gradient(-45deg, var(--accent) 0 3px, transparent 3px 6px); outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
+  .fow-letters { display: flex; gap: 4px; font-size: 12px; line-height: 16px; } .fow-letters span { flex: 1; text-align: center; } .fow-letters .on { font-weight: 750; }
+  .fow-good { color: var(--good); } .fow-bad { color: var(--bad); }
+  .fow-page.wait .fow-btn { opacity: .75; }
+  @media (prefers-reduced-motion: reduce) { .fow * { transition: none !important; } }
+</style>
+
+<main class="fow" id="fow">
+  <div class="fow-stack" id="fow-stack"></div>
+  <div class="fow-dots" id="fow-dots" aria-hidden="true"></div>
+  <section class="fow-days shut" id="fow-days" aria-label="Last 7 days" inert>
+    <button type="button" class="fow-back" id="fow-back"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3.5 6 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="fow-title"></span></button>
+    <div class="fow-day"><b id="fow-val"></b><span id="fow-when"></span></div>
+    <div class="fow-bars" id="fow-bars" role="slider" tabindex="0" aria-label="Day" aria-valuemin="1" aria-valuemax="7"></div>
+    <div class="fow-letters" id="fow-letters" aria-hidden="true"></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('fow-' + id), root = document.getElementById('fow');
+  const n0 = (n) => n.toLocaleString('en-AU'), money = (n) => '$' + n0(n);
+  const DAY = ['Tue 22', 'Wed 23', 'Thu 24', 'Fri 25', 'Sat 26', 'Sun 27', 'Today'];
+  /* A verdict is a word first. Colour and arrow only repeat it. */
+  const FIGS = [
+    { name: 'Sales', num: money(48316), tone: 'good', up: true, word: 'Better', why: '10% more than last December', days: [2170, 1654, 1523, 166, 1257, 1342, 814], say: money },
+    { name: 'Orders', num: '612', tone: 'bad', up: false, word: 'Worse', why: '7% fewer than last December', days: [27, 21, 19, 2, 16, 20, 9], say: (n) => `${n0(n)} order${n === 1 ? '' : 's'}` },
+    { name: 'Returns', num: '27', tone: 'bad', up: true, word: 'Worse', why: '9 more than last December', days: [1, 2, 1, 0, 0, 1, 1], say: (n) => n ? `${n} return${n === 1 ? '' : 's'}` : 'None' },
+    { name: 'Sign-ups', num: '61', tone: '', word: 'New', why: 'Started in March. Nothing to compare yet', days: [3, 4, 2, 0, 1, 3, 1], say: (n) => n ? `${n} sign-up${n === 1 ? '' : 's'}` : 'None' }
+  ];
+  const arrow = (up) => `<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="${up ? 'M9 15V3.5M4 8.2 9 3.2l5 5' : 'M9 3v11.5M4 9.8l5 5 5-5'}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  let at = 0, day = 5, open = false, tries = 0, clock = '2:40', net = 'ok';
+  const last = FIGS.length;                       // the page after the figures: how old they are
+
+  const pageHtml = (f, i) => `<section class="fow-page ${f.tone}" style="top:${i * 100}%" aria-label="${f.name}">
+    <div class="fow-head"><span>${f.name}</span><time>${clock}</time></div><div class="fow-span">December so far</div>
+    <div class="fow-num">${f.num}</div>
+    <div class="fow-word ${f.tone ? `fow-${f.tone}` : ''}">${f.tone ? arrow(f.up) : ''}${f.word}</div><div class="fow-why">${f.why}</div>
+    <button type="button" class="fow-btn" data-open="${i}">Last 7 days</button></section>`;
+  function agePage() {
+    const t = { ok: ['Up to date', `Counted at ${clock} pm`, 'Check now'], wait: ['Checking…', 'The figures stay as they are until then', 'Checking…'], fail: ['No connection', `Still showing ${clock} pm. Is your phone near?`, 'Try again'] }[net];
+    return `<section class="fow-page ${net === 'wait' ? 'wait' : ''}" style="top:${last * 100}%" aria-label="How old the figures are"><div class="fow-head"><span>Updated</span><time>${clock}</time></div>
+      <div class="fow-word ${net === 'fail' ? 'fow-bad' : ''}" style="margin-top:42px">${t[0]}</div><div class="fow-why">${t[1]}</div><button type="button" class="fow-btn" id="fow-check" ${net === 'wait' ? 'aria-disabled="true"' : ''}>${t[2]}</button></section>`;
+  }
+  function draw() {
+    const hadFocus = document.activeElement?.id === 'fow-check';
+    $('stack').innerHTML = FIGS.map(pageHtml).join('') + agePage();
+    $('dots').innerHTML = Array.from({ length: last + 1 }, () => '<i></i>').join('');
+    place();
+    if (hadFocus) $('check').focus();
+  }
+  function place() {
+    $('stack').style.transform = `translateY(${-at * 100}%)`;
+    [...$('stack').children].forEach((p, i) => { p.inert = i !== at || open; });
+    [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === at));
+  }
+  function turn(to, focus) {
+    const next = Math.max(0, Math.min(last, to));
+    if (next === at) return;
+    at = next; place();
+    const f = FIGS[at];
+    if (focus) $('stack').children[at].querySelector('button').focus({ preventScroll: true });
+    if (!hf.preview) hf.announce(f ? `${f.name}, ${f.num}. ${f.word}. ${f.why}` : `Counted at ${clock}`);
+  }
+
+  function drawDay() {
+    const f = FIGS[at], top = Math.max(...f.days, 1);
+    $('title').textContent = f.name;
+    $('val').textContent = f.say(f.days[day]);
+    $('when').textContent = day === 6 ? `Today, up to ${clock} pm` : `${DAY[day]} December`;
+    $('bars').innerHTML = f.days.map((d, i) => `<i class="${i === day ? 'on' : ''} ${i === 6 ? 'part' : ''}" style="height:${Math.max(3, d / top * 100)}%"></i>`).join('');
+    $('letters').innerHTML = [...'TWTFSSM'].map((l, i) => `<span class="${i === day ? 'on' : ''}">${l}</span>`).join('');
+    $('bars').setAttribute('aria-valuenow', day + 1);
+    $('bars').setAttribute('aria-valuetext', `${$('when').textContent}: ${$('val').textContent}`);
+  }
+  function show(on) {
+    open = on;
+    if (on) { day = 5; drawDay(); }
+    $('days').classList.toggle('shut', !on); $('days').inert = !on;
+    $('dots').style.opacity = on ? 0 : 1;
+    place();
+    if (hf.preview) return;
+    if (on) $('bars').focus({ preventScroll: true }); else $('stack').children[at].querySelector('button').focus({ preventScroll: true });
+  }
+  const pick = (d) => { day = Math.max(0, Math.min(6, d)); drawDay(); };
+  const step = (d, focus) => open ? pick(day + d) : turn(at + d, focus);
+
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || (e.detail && performance.now() - swiped < 80)) return;
+    if (b.dataset.open) return show(true);
+    if (b === $('back')) return show(false);
+    if (b.id !== 'fow-check' || net === 'wait') return;
+    net = 'wait'; draw(); hf.announce('Checking');
+    setTimeout(() => {
+      if (++tries === 1) { net = 'fail'; draw(); hf.announce('No connection. Figures are from ' + clock); return; }
+      net = 'ok'; clock = '2:52';
+      Object.assign(FIGS[0], { num: money(48401) }); FIGS[0].days[6] = 899;
+      FIGS[1].num = '613'; FIGS[1].days[6] = 10; FIGS[1].why = '6% fewer than last December';
+      draw(); hf.announce('Up to date');
+    }, 1100);
+  });
+
+  /* Crown: one notch is one page, or one day once the days are open. */
+  let sum = 0, busy = 0, rest;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; e.preventDefault();
+    clearTimeout(rest); rest = setTimeout(() => { sum = 0; }, 180);
+    sum += e.deltaY;
+    const now = performance.now();
+    if (Math.abs(sum) < 36 || now - busy < (open ? 40 : 170)) return;
+    busy = now; step(Math.sign(sum)); sum = 0;
+  }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const d = { ArrowDown: 1, ArrowUp: -1, ArrowRight: open ? 1 : 0, ArrowLeft: open ? -1 : 0 }[e.key];
+    if (d) { e.preventDefault(); step(d, true); }
+    else if (e.key === 'Escape' && open) show(false);
+  });
+  /* Finger: swipe up and down between figures, slide over the bars. */
+  let from = null, swiped = 0;
+  root.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    from = { x: e.clientX, y: e.clientY, bars: !!e.target.closest('#fow-bars') };
+    if (from.bars) { $('bars').setPointerCapture(e.pointerId); slide(e); }
+  });
+  const slide = (e) => { const r = $('bars').getBoundingClientRect(); pick(Math.floor((e.clientX - r.left) / r.width * 7)); };
+  root.addEventListener('pointermove', (e) => { if (from?.bars) slide(e); });
+  root.addEventListener('pointerup', (e) => {
+    if (from && !from.bars) {
+      const dx = e.clientX - from.x, dy = e.clientY - from.y;
+      if (!open && Math.abs(dy) > 28 && Math.abs(dy) > Math.abs(dx)) { swiped = e.timeStamp; turn(at + (dy < 0 ? 1 : -1)); }
+      if (open && dx > 40 && dx > Math.abs(dy)) show(false);
+    }
+    from = null;
+  });
+  root.addEventListener('pointercancel', () => { from = null; });
+
+  draw();
+  if (hf.preview && !hf.reducedMotion) {
+    let i = 0, timer; const play = () => { timer = setInterval(() => { i = (i + 1) % 6; turn([0, 1, 2, 3, 1, 0][i]); }, 2400); };
+    hf.on('pause', () => clearInterval(timer)); hf.on('resume', play); if (!hf.paused) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

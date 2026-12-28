@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures on a home display</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .foh { --tone: var(--good); position: relative; height: 100%; min-height: 460px; padding: 26px 36px 24px 60px; display: grid; grid-template-rows: auto 1fr auto auto; color: var(--text); overflow: hidden; background: color-mix(in srgb, var(--tone) 13%, var(--bg)); transition: background var(--dur-3); user-select: none; -webkit-user-select: none; }
+  .foh.high { --tone: var(--bad); } .foh.mid { --tone: var(--warn); }
+  .foh-light { position: absolute; left: 0; top: 0; bottom: 0; width: 26px; background: color-mix(in srgb, var(--tone) 25%, var(--bg)); } .foh-light i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--tone); transition: height var(--dur-3) var(--ease-out), background var(--dur-3); }
+  .foh-top { display: flex; align-items: center; justify-content: space-between; font-size: 22px; font-weight: 600; } .foh-top button { width: 56px; height: 56px; margin: -8px -8px -8px 0; border: 0; border-radius: 28px; background: var(--surface); display: grid; place-items: center; cursor: pointer; }
+  .foh-main { align-self: center; border: 0; padding: 0; background: none; text-align: left; cursor: pointer; border-radius: 16px; display: block; width: 100%; }
+  .foh-num { display: block; font-size: 142px; line-height: 134px; font-weight: 700; height: 134px; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; } .foh-num small { font-size: 34px; line-height: 1; letter-spacing: 0; font-weight: 600; margin-left: 12px; }
+  .foh-word { display: block; margin-top: 10px; font-size: 36px; line-height: 42px; font-weight: 750; } .foh-word b { color: var(--tone); } .foh-word span { font-size: 24px; font-weight: 500; margin-left: 8px; }
+  .foh-tip { margin: 0 0 18px; font-size: 20px; line-height: 27px; min-height: 27px; }
+  .foh-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .foh-tabs button { min-height: 60px; border: 0; border-radius: 18px; background: var(--surface); font-size: 21px; font-weight: 650; cursor: pointer; } .foh-tabs button[aria-checked=true] { background: var(--text); color: var(--bg); }
+  .foh-say { position: absolute; inset: auto 0 0 26px; min-height: 214px; display: flex; flex-direction: column; justify-content: center; padding: 26px 36px; background: var(--surface); box-shadow: var(--shadow); transition: transform var(--dur-3) var(--ease-out), visibility var(--dur-3); } .foh-say.off { transform: translateY(105%); visibility: hidden; } .foh-say p { margin: 0; font-size: 20px; } .foh-say b { display: block; margin-top: 6px; font-size: 32px; line-height: 40px; letter-spacing: -.01em; }
+  .foh :is(button):focus-visible { outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .foh, .foh * { transition: none !important; } }
+</style>
+
+<main class="foh" id="foh">
+  <div class="foh-light" aria-hidden="true"><i id="foh-fill"></i></div>
+  <header class="foh-top"><span id="foh-title"></span><button type="button" id="foh-mic" aria-label="Ask about power"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button></header>
+  <button type="button" class="foh-main" id="foh-main"></button>
+  <p class="foh-tip" id="foh-tip"></p>
+  <div class="foh-tabs" id="foh-tabs" role="radiogroup" aria-label="Power used"><button type="button" role="radio">Now</button><button type="button" role="radio">Today</button><button type="button" role="radio">December</button></div>
+  <div class="foh-say off" id="foh-say" role="status"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('foh-' + id), root = document.getElementById('foh');
+  const RATE = .32, N = (n, d) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+  /* use in kWh (or kW for now). usual: what this home normally uses by this point. */
+  const V = [
+    { title: 'Power, right now', use: .6, usual: .9, dec: 2, per: ' an hour', kw: 'kW', tip: 'Fridge, lights and one computer.' },
+    { title: 'Power, today so far', use: 10.7, usual: 13.4, dec: 2, per: '', kw: 'kWh', tip: 'Heating used the most: about half.' },
+    { title: 'Power, December so far', use: 402, usual: 381, dec: 0, per: '', kw: 'kWh', tip: 'On the way to $142 for the month. Usually $135.' }
+  ];
+  let at = 1, money = true, timer;
+  const judge = (v) => { const r = v.use / v.usual; return r < .9 ? ['low', 'Less', 'than usual'] : r <= 1.03 ? ['low', 'As usual', ''] : r < 1.35 ? ['mid', 'A bit more', 'than usual'] : ['high', 'Much more', 'than usual']; };
+  function draw() {
+    const v = V[at], [t, w, rest] = judge(v), d = money ? v.use * RATE : v.use;
+    root.className = `foh ${t}`;
+    $('title').textContent = v.title; $('tip').textContent = v.tip;
+    $('main').innerHTML = `<span class="foh-num">${money ? '$' : ''}${N(d, money ? v.dec : v.use < 100 ? 1 : 0)}${money ? (v.per ? `<small>${v.per}</small>` : '') : `<small>${v.kw}</small>`}</span><span class="foh-word"><b>${w}</b><span>${rest}${rest ? '. ' : ''}Usually ${money ? '$' + N(v.usual * RATE, v.dec) : N(v.usual, v.usual < 100 ? 1 : 0) + ' ' + v.kw}</span></span>`;
+    $('main').setAttribute('aria-label', `${$('main').textContent}. Press to show ${money ? 'kilowatt hours' : 'dollars'}`);
+    $('fill').style.height = Math.min(100, v.use / v.usual * 62) + '%';
+    [...$('tabs').children].forEach((b, i) => { b.setAttribute('aria-checked', i === at); b.tabIndex = i === at ? 0 : -1; });
+  }
+  const go = (i, focus) => { i = Math.max(0, Math.min(2, i)); if (i === at) return; at = i; draw(); if (focus && $('tabs').contains(document.activeElement)) $('tabs').children[i].focus(); };
+  function say(q, a) { clearTimeout(timer); $('say').innerHTML = `<p></p> <b></b>`; $('say').firstChild.textContent = q; $('say').lastChild.textContent = a; $('say').classList.remove('off'); timer = setTimeout(() => $('say').classList.add('off'), 7000); }
+  $('main').addEventListener('click', () => { money = !money; draw(); });
+  $('tabs').addEventListener('click', (e) => { const i = [...$('tabs').children].indexOf(e.target); if (i >= 0) { at = i; draw(); $('tabs').children[i].focus(); } });
+  $('mic').addEventListener('click', () => { if (!$('say').classList.contains('off')) { clearTimeout(timer); $('say').classList.add('off'); return; } say('Listening…', 'Ask how much power you used, and when.'); });
+  $('say').addEventListener('click', () => { clearTimeout(timer); $('say').classList.add('off'); });
+  hf.on('voice', (t) => {
+    const q = `“${t}”`; t = t.toLowerCase(); $('say').classList.add('off');
+    if (/yesterday/.test(t)) return say(q, 'Yesterday you used $5.10. That is as usual for a Sunday.');
+    if (/most|why|what.*(using|on)/.test(t)) return say(q, 'Heating uses the most: about half of today.');
+    const i = /now|moment/.test(t) ? 0 : /month|december/.test(t) ? 2 : /today|day|much|power/.test(t) ? 1 : -1;
+    if (i < 0) return say(q, 'I can tell you about power now, today, yesterday or this month.');
+    at = i; money = !/kilowatt|kwh/.test(t); draw(); const v = V[i], j = judge(v);
+    say(q, `${i ? (i === 1 ? 'So far today' : 'So far in December') : 'Right now'} $${N(v.use * RATE, v.dec)}${v.per}. ${j[1]}${j[2] ? ' ' + j[2] : ''}.`);
+  });
+  /* The dial turns between now, today and the month. */
+  let sum = 0, last = 0, rest;
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); clearTimeout(rest); rest = setTimeout(() => { sum = 0; }, 200); sum += e.deltaY; const n = performance.now(); if (Math.abs(sum) < 36 || n - last < 200) return; last = n; go(at + Math.sign(sum)); sum = 0; }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); go(at + d, true); } else if (e.key === 'Escape') $('say').classList.add('off'); else if (e.key === 'Enter' && !e.target.closest?.('button')) $('main').click(); });
+  draw();
+  /* The kettle goes on for a while, so "now" is seen to change. */
+  let t, k = 0; const script = [.6, .6, 2.8, 2.8, 2.8, 1, .6, .6];
+  const run = () => { t = setInterval(() => { k = (k + 1) % script.length; V[0].use = script[k]; V[0].tip = V[0].use > 2 ? 'The kettle has just gone on.' : V[0].use === 1 ? 'The hot water is topping up.' : 'Fridge, lights and one computer.'; V[1].use += V[0].use / 600; if (hf.preview) at = [1, 0, 0, 0, 0, 1, 2, 2][k]; draw(); }, hf.preview ? 2400 : 4000); };
+  hf.on('pause', () => clearInterval(t)); hf.on('resume', run); if (!hf.paused && !(hf.preview && hf.reducedMotion)) run();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

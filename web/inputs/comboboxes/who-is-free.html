@@ -46,7 +46,8 @@
   }
   .stage { min-height: 700px; }
   .pick[popover] { --tall: 600px; }
-  .pick .ui-option__end { justify-items: end; display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+  .pick .ui-option__end { display: flex; align-items: center; gap: var(--sp-3); font-variant-numeric: tabular-nums; }
+  .stat { display: grid; justify-items: end; gap: 4px; }
   /* Open tickets, all on the same scale of ten, so two people can be compared by eye */
   .load { display: block; width: 60px; height: 4px; border-radius: 2px; background: var(--wash-3); overflow: hidden; }
   .load > i { display: block; height: 100%; background: var(--text-muted); }
@@ -100,13 +101,14 @@
       let job = 0, wait, slow, speak, rows = [], pending = false, queued = false;
       const nav = ui.listbox(text, list, { first: false, pick: (el) => run(rows[+el.dataset.i]) });
       const run = (r) => r.run(me);
-      const draw = ({ groups, foot: line = '', first = true, say }) => {
+      const draw = ({ groups, foot: line = '', first = true, current, say }) => {
         rows = []; list.innerHTML = groups.map((g) => {
           const html = g.rows.map((r) => { const i = rows.push(r) - 1; return `<div class="ui-option${r.note ? ' ui-option--note' : ''}" role="option" id="${list.id}-${i}" data-i="${i}" aria-selected="${!!r.on}"${r.off || r.note ? ' aria-disabled="true"' : ''}>${r.html}</div>`; }).join('');
           return `<div role="group"${g.last ? ' class="pick__last"' : ''}${g.label ? ` aria-label="${esc(g.label)}"` : ''}>${g.label ? `<div class="ui-listbox__label" aria-hidden="true">${esc(g.label)}</div>` : ''}${html}</div>`;
         }).join('');
-        foot.textContent = line; list.scrollTop = 0; nav.set(first ? nav.all()[0] : null, false);
+        foot.textContent = line; list.scrollTop = 0; const now = current ? rows.findIndex((r) => r.record === current) : -1;
         if (me.popup) fit();
+        nav.set(now >= 0 ? list.querySelector(`[data-i="${now}"]`) : first ? nav.all()[0] : null, now >= 0);
         clearTimeout(speak); if (say) speak = setTimeout(() => hf.announce(say), 500);
         const only = nav.all(); if (queued && only.length === 1 && rows[+only[0].dataset.i].record) run(rows[+only[0].dataset.i]); queued = false;
       };
@@ -151,8 +153,10 @@
     }
     function set(record, quiet) {
       value = record; typed = false; kept = ''; input.value = record ? o.label(record) : ''; paint(); shut();
-      tell(record ? o.after(record) : o.hint); if (!quiet) o.change?.(record);
+      tell(record ? o.after(record) : o.hint); if (!quiet) o.change?.(record); rest();
     }
+    /** A chosen record is one piece: it is selected, so the next letter starts a new search instead of being added to the name. Its start stays in sight. */
+    const rest = () => { if (!value || document.activeElement !== input) return; input.setSelectionRange(0, narrow.matches ? 0 : input.value.length, 'backward'); input.scrollLeft = 0; };
     under.text.addEventListener('input', () => { typed = true; paint(); tell(o.hint); if (live) under.ask(input.value); else open(input.value); });
     over.text.addEventListener('input', () => { put(over.text.value); over.ask(kept); });
     input.addEventListener('keydown', (e) => {
@@ -177,7 +181,7 @@
     over.text.setAttribute('aria-expanded', true); input.setAttribute('aria-expanded', false);
     addEventListener('resize', () => { if (live === under) fit(); });
     narrow.addEventListener('change', setMode); setMode(); tell(o.hint); paint();
-    return { set, hold(q) { value = null; typed = true; shut(); input.value = q; paint(); }, open, shut, tell, input, box, get value() { return value; }, get narrow() { return narrow.matches; },
+    return { set, focus() { input.focus({ preventScroll: true }); rest(); }, hold(q, keep) { if (!keep) value = null; typed = true; shut(); input.value = q; paint(); }, open, shut, tell, input, box, get value() { return value; }, get narrow() { return narrow.matches; },
       /** As if somebody typed q. quiet: when the page opens with it. */
       type(q, quiet) { if (!narrow.matches) { typed = true; input.value = q; paint(); } open(q, quiet); }, patch: (record, html) => live?.patch(record, html), retype(q) { if (live === over) put(q); else { typed = true; input.value = q; } live.ask(q, true); } };
   }
@@ -204,7 +208,7 @@
   const load = (p) => (p.back ? esc(p.soon) : `${tickets(p.open)}<span class="load" aria-hidden="true"><i style="width:${Math.min(100, p.open * 10)}%"></i></span>`.replace('"load"', p.open > 7 ? '"load load--full"' : '"load"'));
   const face = (p) => (p.group ? `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${ui.icon('users', 'sm')}</span>` : `<span class="ui-avatar ui-avatar--${p.tint}" aria-hidden="true">${p.short}${isFree(p) ? '<i class="ui-avatar__dot"></i>' : p.back ? '<i class="ui-avatar__dot ui-avatar__dot--away"></i>' : ''}</span>`);
   const inTeam = (t) => { const all = t.who(), n = all.filter(isFree).length; return `${n || 'None'} of ${all.length} available`; };
-  const body = (p, q = '', why = '') => `${face(p)}<span class="ui-two"><span>${hit(p.name, q)}</span><small>${p.group ? esc(inTeam(p)) : why ? esc(why) : `${status(p)} · ${hit(p.team, q)}`}</small></span><span class="ui-option__end">${p.group ? '' : load(p)}${field.value === p ? ui.icon('check', 'sm') : ''}</span>`;
+  const body = (p, q = '', why = '') => `${face(p)}<span class="ui-two"><span>${hit(p.name, q)}</span><small>${p.group ? esc(inTeam(p)) : why ? esc(why) : `${status(p)} · ${hit(p.team, q)}`}</small></span><span class="ui-option__end">${field.value === p ? ui.icon('check', 'sm') : ''}${p.group ? '' : `<span class="stat">${load(p)}</span>`}</span>`;
   const row = (p, q, why) => ({ record: p, on: field.value === p, run: () => { field.set(p); check(p); }, q, why, html: body(p, q, why) });
 
   /** One name first, with the reason in words. Nobody free: the one who is free soonest. */
@@ -218,7 +222,7 @@
     unfinished: () => 'Choose a person or a team from the list',
     before() {
       const [best, why] = suggestion(), rest = STAFF.filter((p) => p !== best), now = rest.filter(isFree).sort(byFree), busy = rest.filter((p) => p.free).sort(byFree), away = rest.filter((p) => p.back);
-      return { foot: '', say: free().length ? `${free().length} available. Suggested: ${best.name}. ${why}.` : `Nobody is available. ${best.name} is free first.`, groups: [
+      return { foot: '', current: field.value, say: free().length ? `${free().length} available. Suggested: ${best.name}. ${why}.` : `Nobody is available. ${best.name} is free first.`, groups: [
         { label: free().length ? 'Suggested' : 'Nobody is available right now', rows: [row(best, '', why)] }, ...(now.length ? [{ label: 'Available', rows: now.map((p) => row(p)) }] : []),
         { label: 'Busy', rows: busy.map((p) => row(p)) }, { label: 'Away', rows: away.map((p) => row(p)) }, { label: 'Teams', rows: TEAMS.map((p) => row(p)) }] };
     },
@@ -233,9 +237,10 @@
     if (!p.back) return; ask.hidden = false; const [best] = suggestion();
     ask.innerHTML = `${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(p.name)} is away until ${p.back}</p><div class="ask__do"><button type="button" class="ui-btn" data-best>Assign ${esc(best.name)}</button><button type="button" class="ui-btn ui-btn--ghost" data-keep>Keep ${esc(p.name)}</button></div></div>`;
     field.tell('');
-    $('[data-best]', ask).onclick = () => { field.set(best); field.input.focus(); };
-    $('[data-keep]', ask).onclick = () => { ask.hidden = true; ask.textContent = ''; field.tell(`Away. Back ${p.back}.`); field.input.focus(); };
+    $('[data-best]', ask).onclick = () => { field.set(best); field.focus(); };
+    $('[data-keep]', ask).onclick = () => { ask.hidden = true; ask.textContent = ''; field.tell(`Away. Back ${p.back}.`); field.focus(); };
   }
+  field.input.addEventListener('input', () => { ask.hidden = true; }); // looking for somebody else: the question about the last one is over
 
   /* ---------- The day goes on while the list is open: the row changes where it is, nobody moves ---------- */
   let started = false;

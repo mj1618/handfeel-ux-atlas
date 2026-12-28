@@ -4,12 +4,12 @@
 People on the left, one running chat with each person on the right.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Short messages with customers or colleagues, from any channel, where the history with a person matters.
 - Avoid when: Long formal mail, many people on one message, or mostly automatic mail.
 - Gains: Everything with one person is in one place; Answering takes no step: the box is always there; Same form on phone and computer
-- Costs: Different subjects mix in one stream; Long mail and tables look bad in bubbles; Notices do not fit and need a place of their own
+- Costs: Different subjects mix in one stream; Long mail and tables look bad in bubbles; Notices do not fit and need a place of their own; Rows show the last line, not the subject, so an urgent one is hard to spot
 - Seen in: Spike (mail as chat), Shopify Inbox (customer chats)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/chat-style.html (add `?state=empty`, `?state=loading`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/chat-style.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/chat-style-phone.jpg)
@@ -36,6 +36,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Automatic mail is one list under Notices and has no reply box.
 - Unsent text is kept per person.
 - Every change shows a toast with Undo for 8 seconds. Z undoes too.
+- After something is put away, another press to put away is ignored for 400 ms, and holding E archives one message only.
+- Search looks through every message of every person. Clearing it brings back the person who was open.
 
 ## States
 
@@ -55,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The people list is the first screen, a conversation the second, with Back, Later and Done on top and the box above the keyboard. Enter makes a new line there, and only the button sends.
+The people list is the first screen, a conversation the second, with Back, Later and Done on top and the box above the keyboard. Enter makes a new line there, and only the button sends. The toast shows at the top, so it never covers the answer just sent.
 
 ## Accessibility
 
@@ -78,5 +80,14 @@ The people list is the first screen, a conversation the second, with Back, Later
 ## Also consider
 
 - [Three-pane inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
-- [Board by stage](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/board-by-stage.md): Messages are cards in columns: New, To answer, Waiting, Done.
+- [Kanban inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/board-by-stage.md): Messages are cards in columns: New, To answer, Waiting, Done.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+
+## Tested by agents, not by people
+
+- Feel: Answering feels like a messenger: press a person, type, Enter.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5.3 of 7
+- Easy: Everything a person wrote is there, with the subject above each part; The box to answer is always open
+- Hard: The urgent row reads "The panel saw stopped halfw…", so its subject and deadline are hidden; An advert as a chat with a shop looks odd
+- Still open: After Done the next person is shown but still counts as unread until pressed
+- Verdict: ship

@@ -33,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Everything is saved the same way, on and off included: On and Off are two choices, with what they mean where that helps (“Products show “Sold out” at zero”).
-- One row is open at a time. With an unsaved choice, pressing another row does not open it: the open one says “Save or cancel this change first.” and Save gets the focus.
+- A field opens with its old value selected, so typing replaces it. One row is open at a time. With an unsaved choice, pressing another row does not open it: the open one says “Save or cancel this change first.” and Save gets the focus.
 - Save without a change just closes the row.
 - For 400 ms after a row closes, presses on rows are ignored, so the second press of a double-click cannot open the row that moved up.
 - The saved note and its Undo stay until another row is opened or the topic is left.
@@ -58,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Name and value on two lines, an arrow at the right, rows at least 64 px. The row does not open in place: a sheet comes up with the choices, Save and Cancel. Closing it changes nothing. The note with Undo is in the row afterwards.
+Name and value on two lines, an arrow at the right, rows at least 64 px. The row does not open in place: a sheet comes up with the choices, Save and Cancel. Cancel or the close button changes nothing. After you have typed or chosen something, a press outside no longer closes it. The note with Undo is in the row afterwards.
 
 ## Accessibility
 

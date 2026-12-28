@@ -24,7 +24,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. On a store press Change. The row opens with the shared value filled in, and says “Applies to Sydney only. All stores: 30 days.”
+1. On a store press Change. The row opens with the shared value filled in and selected, and says “Applies to Sydney only. All stores: 30 days.”
 2. Choose and press “Save for Sydney”. The row closes, is marked, and the tab counts one more.
 3. Go back to the shared value: Change, then “Reset to 30 days”. The mark goes: “Reset. Same as all stores.”
 4. On All stores press Change. The open row says “Applies to Sydney and Brisbane. Melbourne keeps 60 days.”

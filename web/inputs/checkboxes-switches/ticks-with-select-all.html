@@ -64,6 +64,7 @@
     const items = $$('[data-item]:not(:disabled)'), parents = $$('[data-parent]');
     const under = (p) => p.dataset.parent === 'all' ? items : items.filter((d) => d.dataset.item === p.dataset.parent);
     const hint = (p) => document.getElementById(`h-${p.dataset.parent}`), now = () => items.map((d) => +d.checked).join('');
+    /* A parent goes some, all, none, and back to your own picks */
     let own = null;      // { parent, picks }: what a parent wrote over, until something else is pressed
     let saved = null, last = null;
 
@@ -71,7 +72,7 @@
       for (const p of parents) {
         const list = under(p), n = list.filter((d) => d.checked).length, whole = n === list.length;
         p.checked = whole; p.indeterminate = n > 0 && !whole;
-        const kept = own?.parent === p && whole ? own.picks.length : 0;
+        const kept = own?.parent === p && !n ? own.picks.length : 0;
         hint(p).textContent = `${n} of ${list.length}${p === parents[0] ? ' chosen' : ''}${kept ? `. Press again for your ${kept}` : ''}`;
       }
       const n = items.filter((d) => d.checked).length;
@@ -81,7 +82,8 @@
 
     function pressParent(p) {
       const list = under(p), picks = list.filter((d) => d.checked);
-      if (picks.length === list.length) { set(list, own?.parent === p ? own.picks : []); own = null; }
+      if (picks.length === list.length) { set(list, []); if (own?.parent !== p) own = null; }
+      else if (!picks.length && own?.parent === p) { set(list, own.picks); own = null; }
       else { own = picks.length ? { parent: p, picks } : null; set(list, list); }
       draw(); hf.announce(hint(p).textContent);
     }
@@ -92,7 +94,7 @@
     }));
     $('form').addEventListener('submit', async (e) => {
       e.preventDefault(); const btn = $('#save'); if (btn.ariaBusy === 'true') return;
-      btn.setAttribute('aria-busy', true); const sent = now();
+      btn.setAttribute('aria-busy', true); $('#foot').innerHTML = ''; const sent = now();
       await new Promise((r) => setTimeout(r, 600)); btn.removeAttribute('aria-busy');
       saved = sent; own = null; draw(); hf.announce($('#foot').textContent);
     });

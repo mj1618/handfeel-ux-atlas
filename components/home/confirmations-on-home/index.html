@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undo by voice at home</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .coh { position: relative; width: 100%; height: 100%; min-height: 480px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 20px; line-height: 28px; display: grid; grid-template-rows: 1fr 92px; user-select: none; -webkit-user-select: none; }
+  .coh [hidden] { display: none !important; }
+  .coh button { border: 0; margin: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .coh button:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+  .coh-stage { position: relative; min-height: 0; padding: 30px 40px 0; display: flex; flex-direction: column; justify-content: center; }
+  .coh-clock { margin-left: -9px; font-size: 132px; line-height: 132px; font-weight: 300; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .coh-day { margin: 8px 0 0; font-size: 24px; color: var(--text-muted); }
+  .coh-quote { margin: 0 0 12px; font-size: 22px; color: var(--text-muted); }
+  .coh h2 { margin: 0; font-size: 46px; line-height: 54px; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+  .coh-more { margin: 10px 0 0; font-size: 24px; line-height: 32px; }
+  .coh-acts { display: flex; gap: 14px; margin-top: 26px; }
+  .coh-acts button { min-height: 76px; padding: 0 34px; border-radius: 38px; font-size: 25px; font-weight: 700; background: var(--surface-2); } .coh-acts .is-main { background: var(--accent); color: var(--on-accent); } .coh-acts .is-bad { background: var(--bad); color: var(--bg); }
+  .coh-gone { margin: 14px 0 0; font-size: 21px; line-height: 30px; color: var(--text-muted); text-decoration: line-through; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .coh-bar { display: flex; align-items: center; gap: 12px; padding: 0 24px 16px; min-width: 0; }
+  .coh-mic { flex: none; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--accent) !important; color: var(--on-accent) !important; } .coh-mic svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  .coh-mic.is-open { animation: coh-ring 1.6s ease-in-out infinite; } @keyframes coh-ring { 50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 28%, transparent); } }
+  .coh-say { height: 56px; padding: 0 20px !important; border-radius: 28px; font-size: 18px; white-space: nowrap; background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--border); }
+  @media (prefers-reduced-motion: reduce) { .coh-mic.is-open { animation: none; box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 28%, transparent); } }
+</style>
+<main class="coh" id="coh">
+  <section class="coh-stage" id="coh-stage" aria-live="polite"></section>
+  <div class="coh-bar"><button type="button" class="coh-mic" id="coh-mic" aria-label="Speak"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7.500" y="2.750" width="5" height="9" rx="2.500"/><path d="M4.500 9.500a5.500 5.500 0 0 0 11 0M10 15v2.250"/></svg></button><div id="coh-says" style="display:flex;gap:10px"></div></div>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('coh-' + i), stage = $('stage'), mic = $('mic');
+  const FOOD = ['Milk', 'Bread', 'Eggs', 'Coffee', 'Washing powder', 'Apples', 'Rice', 'Olive oil', 'Batteries'];
+  let list = FOOD.slice(), kept = null, alarms = [['6:30', 'Sam'], ['7:15', 'Weekdays'], ['21:00', 'Pills']], keptAlarm = null, open = null, timer, undoable = null, choosing = false;
+  const n = (k, w) => k === 1 ? `1 ${w}` : `${k} ${w}s`;
+  function show({ heard, title, more = '', gone = '', acts = [], wait = 0, then, asks = false, which = false }) {
+    clearTimeout(timer); choosing = which; open = asks ? { acts } : null; mic.classList.toggle('is-open', asks);
+    stage.innerHTML = (heard ? '<p class="coh-quote"></p>' : '') + '<h2></h2>' + (more ? '<p class="coh-more"></p>' : '') + (gone ? '<p class="coh-gone"></p>' : '') + '<div class="coh-acts"></div>';
+    if (heard) stage.querySelector('.coh-quote').textContent = `“${heard}”`; stage.querySelector('h2').textContent = title;
+    if (more) stage.querySelector('.coh-more').textContent = more; if (gone) stage.querySelector('.coh-gone').textContent = gone;
+    acts.forEach(([t, fn, cls]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (cls) b.className = cls; b.onclick = fn; stage.querySelector('.coh-acts').append(b); });
+    if (!acts.length) stage.querySelector('.coh-acts').remove();
+    if (!hf.preview && document.activeElement !== document.body && !document.activeElement?.isConnected) stage.querySelector('button')?.focus({ preventScroll: true });
+    if (wait && !hf.preview) timer = setTimeout(then ?? idle, wait);
+    says();
+  }
+  function idle() {
+    clearTimeout(timer); open = null; mic.classList.remove('is-open');
+    stage.innerHTML = `<div class="coh-clock">18:42</div><p class="coh-day">${list.length ? n(list.length, 'thing') + ' to buy' : 'Nothing to buy'}, ${alarms.length ? n(alarms.length, 'alarm') + ' on' : 'no alarms'}</p>`; says();
+  }
+  function says() {
+    const opts = open ? open.acts.map((a) => a[0]) : [kept && !list.length ? 'Bring back the shopping list' : 'Clear the shopping list', keptAlarm ? 'Bring back the 7:15 alarm' : 'Delete the 7:15 alarm', 'Delete all alarms'];
+    $('says').innerHTML = '';
+    if (open || stage.querySelector('.is-main')) return; // the answers are already on the screen
+    opts.forEach((t) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'coh-say'; b.textContent = `“${t}”`; b.onclick = () => hear(t); $('says').append(b); });
+  }
+  const undo = (fn) => { undoable = fn; return [['Undo', () => { undoable = null; fn(); }, 'is-main']]; };
+
+  function clearList(heard) {
+    if (!list.length) return show({ heard, title: 'The list is already empty', wait: 6000 });
+    const had = kept = list; list = [];
+    show({ heard, title: 'Shopping list cleared', more: 'Wrong? Say “undo”.', gone: had.join(', '), acts: undo(() => backList()), wait: 15000 });
+  }
+  function backList(heard) { if (!kept) return show({ heard, title: 'There is nothing to bring back', wait: 6000 }); list = kept.concat(list); kept = null; undoable = null; show({ heard, title: 'The list is back', more: n(list.length, 'thing') + ' to buy', wait: 6000 }); }
+  function one(heard, a) {
+    keptAlarm = a; alarms = alarms.filter((x) => x !== a);
+    show({ heard, title: `${a[0]} alarm deleted`, more: alarms.length ? `Still on: ${alarms.map((x) => x[0]).join(' and ')}` : 'No alarms are on now', acts: undo(() => backAlarm()), wait: 15000 });
+  }
+  function backAlarm(heard) { if (!keptAlarm) return show({ heard, title: 'There is nothing to bring back', wait: 6000 }); alarms = [...alarms, keptAlarm].sort((a, b) => parseFloat(a[0]) - parseFloat(b[0])); const t = keptAlarm[0]; keptAlarm = null; undoable = null; show({ heard, title: `The ${t} alarm is back on`, wait: 6000 }); }
+  /* Missing an alarm shows only the next morning, and one of them is somebody else's. So this one is asked. */
+  function all(heard) {
+    if (!alarms.length) return show({ heard, title: 'No alarms are on', wait: 6000 });
+    const keep = () => show({ title: 'Kept. Nothing was deleted', more: alarms.map((a) => a[0]).join(', '), wait: 6000 });
+    show({ heard, title: alarms.length === 1 ? `Delete the ${alarms[0][0]} alarm?` : `Delete all ${alarms.length} alarms?`, more: alarms.map((a) => `${a[0]} ${a[1]}`).join(', '), asks: true,
+      acts: [['Keep them', keep], ['Delete all', () => { const had = alarms; alarms = []; keptAlarm = null; show({ title: 'All alarms are off', more: 'Nothing will wake you tomorrow.', acts: undo(() => { alarms = had; show({ title: `All ${had.length} alarms are back on`, more: had.map((a) => a[0]).join(', '), wait: 6000 }); }), wait: 15000 }); }, 'is-bad']],
+      wait: 14000, then: () => show({ title: 'No answer, so I kept them', more: alarms.map((a) => a[0]).join(', '), wait: 6000 }) });
+  }
+  function hear(text) {
+    const w = text.toLowerCase();
+    if (open) {
+      const [keep, go] = open.acts;
+      if (/\b(keep|no|don.?t|stop|cancel)\b/.test(w)) return keep[1]();
+      if (/\b(delete|yes)\b/.test(w)) return go[1]();
+    }
+    if (/undo/.test(w)) { const f = undoable; undoable = null; return f ? f() : show({ heard: text, title: 'There is nothing to undo', wait: 6000 }); }
+    if (/bring back|put back/.test(w)) return /alarm/.test(w) ? backAlarm(text) : backList(text);
+    if (/(clear|delete|empty).*(list|shopping)/.test(w)) return clearList(text);
+    if (choosing || /(delete|cancel|turn off|remove).*alarm/.test(w)) {
+      if (/\ball\b|every/.test(w)) return all(text);
+      const a = alarms.find((x) => w.includes(x[0]) || w.includes(x[1].toLowerCase()));
+      return a ? one(text, a) : show({ heard: text, title: 'Which alarm?', which: true, acts: alarms.map((x) => [x[0], () => one('', x)]), wait: 14000 });
+    }
+    show({ heard: text, title: 'I did not get that', more: 'Nothing was changed.', wait: 6000 });
+  }
+  hf.on('voice', hear);
+  mic.onclick = () => { mic.classList.add('is-open'); clearTimeout(mic.t); mic.t = setTimeout(() => { if (!open) mic.classList.remove('is-open'); }, 5000); hf.announce('Listening'); };
+  function move(d) { const b = [...stage.querySelectorAll('button'), ...document.querySelectorAll('.coh-bar button')], i = b.indexOf(document.activeElement); b[(i + d + b.length) % b.length]?.focus({ preventScroll: true, focusVisible: true }); }
+  addEventListener('wheel', (e) => { e.preventDefault(); if (e.deltaY) move(Math.sign(e.deltaY)); }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') open ? open.acts[0][1]() : idle(); });
+  idle();
+  if (hf.preview) { let on = true, k = 0; hf.on('pause', () => { on = false; }); hf.on('resume', () => { on = true; });
+    const step = () => { if (!on) return; [() => { list = FOOD.slice(); clearList('Clear the shopping list'); }, () => backList('Undo'), () => all('Delete all alarms'), idle][k++ % 4](); }; step(); setInterval(step, 3400); }
+})();
+</script>
+<!-- handfeel:component:end -->
+
+</body>
+</html>

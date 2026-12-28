@@ -10,6 +10,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If the labels explain themselves: **Radio button list** (`plain-list`). Fastest to read, and the browser does the work. Start here.
+- If some people will want something that is not listed: **Radio button list** (`plain-list`). Other as the last option opens a text field under it.
 - If people need price, date or limits to decide: **Radio cards** (`cards-with-facts`). The same facts sit on the same line in every card.
 - If an option needs a detail the others do not: **Radio with conditional fields** (`opens-its-own-questions`). The extra fields open right under it, and only when they apply.
 - If there are two to five short questions in a row: **Auto-advance choices** (`answer-moves-on`). One click per question instead of two, with one question on screen.
@@ -29,27 +30,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Radio button list (`plain-list`)
 
-Labels under a question, one line each. Click a line to select it. Best for: Two to seven options with labels that need no explaining. Avoid when: People need prices, dates or a picture to decide, or there are more than seven options. In the test: Nothing to learn and nothing to wait for. The labels alone left me guessing what Express would cost.
+Labels under a question, one line each. Click a line to select it. Best for: Two to seven options with labels that need no explaining. Avoid when: People need prices, dates or a picture to decide, or there are more than seven options. In the test: Two presses and done. The bare labels left me guessing what each one costs, and Other let me say something that was not listed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/plain-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/plain-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/plain-list.html)
 
 ### 2. Radio cards (`cards-with-facts`)
 
-Each option is a card with its price and details, side by side. Best for: Delivery, plans, rooms and account types: two to four options that differ in two to four facts. Avoid when: The facts are the same for all, there are more than five options, or people compare more than five facts. In the test: I had compared all four before I pressed anything, and the grey one told me why it was out.
+Each option is a card with its price and details, side by side. Best for: Delivery, plans, rooms and account types: two to four options that differ in two to four facts. Avoid when: The facts are the same for all, there are more than five options, or people compare more than five facts. In the test: I knew price and date of all four before I pressed anything, and the grey card told me what to take instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/cards-with-facts.html)
 
 ### 3. Radio with conditional fields (`opens-its-own-questions`)
 
-Selecting an option opens the extra fields it needs, right under it. Best for: Payment, delivery and contact methods, where each option needs a different detail. Avoid when: An option needs more than three details: make them the next step. In the test: Only the fields I needed appeared, exactly where I had pressed, and nothing I typed got lost.
+Selecting an option opens the extra fields it needs, right under it. Best for: Payment, delivery and contact methods, where each option needs a different detail. Avoid when: An option needs more than three details: make them the next step. In the test: Only the fields I needed opened, right where I had pressed, and what I typed was still there when I came back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/opens-its-own-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/opens-its-own-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/opens-its-own-questions.html)
 
 ### 4. Auto-advance choices (`answer-moves-on`)
 
-Click an answer and the next question appears. No Continue button. Best for: A short run of easy questions: first set-up, triage, surveys, finding a product. Avoid when: The answer costs money, cannot be undone, needs typing, or stands on a page with other fields. In the test: Fast, almost a conversation. I trusted it because my answers stayed in view with Change beside them.
+Click an answer and the next question appears. No Continue button. Best for: A short run of easy questions: first set-up, triage, surveys, finding a product. Avoid when: The answer costs money, cannot be undone, needs typing, or stands on a page with other fields. In the test: Fast, like a short conversation. My answers stayed below with Change beside them, so a wrong press did not worry me.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/answer-moves-on.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/answer-moves-on.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/answer-moves-on-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/answer-moves-on.html)
 
 ### 5. Swatch picker with live preview (`see-it-as-you-choose`)
 
-Click a colour and a preview of the real thing changes at once. Best for: Colours, themes and layouts: brand settings, email design, product colours. Avoid when: The difference cannot be seen, or the preview would need seconds to load. In the test: I stopped reading names and just looked at the email. The warning about pale colours came at the right time.
+Click a colour and a preview of the real thing changes at once. Best for: Colours, themes and layouts: brand settings, email design, product colours. Avoid when: The difference cannot be seen, or the preview would need seconds to load. In the test: I looked at the email, not at the swatches. The warning came as soon as white text got hard to read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/see-it-as-you-choose.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/see-it-as-you-choose-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/see-it-as-you-choose.html)
 
 ## Pitfalls
@@ -59,6 +60,7 @@ Click a colour and a preview of the real thing changes at once. Best for: Colour
 - Only the small circle can be clicked. The whole row or card has to work.
 - The selected card differs only by a pale tint. Keep a real radio mark and thicken the border.
 - An unavailable option that is hidden, or grey without a reason. Say why, and name the nearest one that works.
+- One question per screen without browser history. The Back button then leaves the form and every answer is lost.
 - A radio that moves to the next page. Arrow keys select as they pass, so a keyboard user is thrown forward. Use buttons.
 - Clearing what somebody typed when they look at another option.
 - An error that disappears and lets the list jump up while somebody is clicking. Keep its space until the next submit.
@@ -69,26 +71,27 @@ Click a colour and a preview of the real thing changes at once. Best for: Colour
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for An ordinary form field with clear labels: **Radio button list**. Two presses, no wrong turns at either width, and three keys without a mouse. It failed only when the labels had to explain themselves.
-- Best for Choosing by price, date or limits: **Radio cards**. All four options were compared with no press at all, at both widths. The plain list and auto-advance could not answer that goal.
-- Best for Options that each need a different detail: **Radio with conditional fields**. Going to another option and back took two presses and kept the time and mobile number.
-- Best for Several short questions in a row: **Auto-advance choices**. Three questions took four presses including the final save. With radios and Continue it would be two per question.
-- Best for Colours and anything judged by eye: **Swatch picker with live preview**. With a mouse every colour could be tried on the real email with no press. On a phone it takes one tap each.
+- Best for An ordinary form field with clear labels: **Radio button list**. Two presses and no wrong turns at either width. It failed only when the labels had to explain themselves.
+- Best for Some people will want something that is not listed: **Radio button list**. Other took one press and then typing. Cards, conditional fields and auto-advance had no place to say it.
+- Best for Choosing by price, date or limits: **Radio cards**. All four options were compared with no press at all, at both widths. The plain labels and auto-advance could not answer that goal.
+- Best for Options that each need a different detail: **Radio with conditional fields**. Only the needed fields opened, and going to another option and back kept what was filled in.
+- Best for Several short questions in a row: **Auto-advance choices**. Three questions took four presses including the final save. With a Continue button after each it would be two per question.
+- Best for Colours and anything judged by eye: **Swatch picker with live preview**. With a mouse every colour could be seen on the real email with no press, on a phone with one tap each.
 
 Goals:
-1. Find out what each one would get you before you commit
-2. Say what you want and get on with it
-3. You took the wrong one: put it right without losing the rest
-4. Hard: try to get on with nothing given, or with half of it, and recover
-5. Say what you want without touching the mouse
+1. Take the one that suits me and get on with it
+2. I got it wrong. Swap it before it goes through, without redoing the rest
+3. Know what I am getting before I commit to it
+4. I hurried past and left it blank. Get me back on track
+5. Hard: none of the usual ones is right for me. Ask for what I really want
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Radio button list | 4/5 | 2 | 5/5 | 6 | 3/4 | 1.8 | 4/4 | 5.8 | 0 |
-| Radio cards | 5/5 | 2 | 5/5 | 6.8 | 4/4 | 1.8 | 4/4 | 6.5 | 0 |
-| Radio with conditional fields | 5/5 | 4.4 | 5/5 | 6.2 | 4/4 | 1.8 | 4/4 | 6.5 | 0 |
-| Auto-advance choices | 4/5 | 4 | 5/5 | 5.2 | 3/4 | 1.5 | 4/4 | 5.8 | 0 |
-| Swatch picker with live preview | 5/5 | 2.4 | 5/5 | 6.8 | 4/4 | 2.3 | 4/4 | 6.3 | 0 |
+| Radio button list | 4/5 | 1.6 | 5/5 | 6 | 4/5 | 1.6 | 5/5 | 6 | 0 |
+| Radio cards | 4/5 | 1.4 | 5/5 | 5.8 | 4/5 | 1.4 | 5/5 | 5.6 | 0 |
+| Radio with conditional fields | 4/5 | 1.8 | 5/5 | 5.6 | 4/5 | 1.8 | 5/5 | 5.6 | 0 |
+| Auto-advance choices | 3/5 | 1.8 | 5/5 | 4.8 | 3/5 | 1.6 | 5/5 | 5.2 | 0 |
+| Swatch picker with live preview | 5/5 | 1.6 | 5/5 | 6.6 | 5/5 | 2 | 5/5 | 6.4 | 0 |
 
 ## Often used with it
 

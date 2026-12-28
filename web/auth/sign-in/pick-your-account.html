@@ -27,7 +27,7 @@
   .slot { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
   .slot--warn { color: var(--warn); }
   .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  form > .between { margin-top: -8px; }
+  form > .between { margin-top: -4px; }
   .foot { color: var(--text-muted); }
   .textbtn { position: relative; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
   .textbtn::before { content: ""; position: absolute; inset: -4px -2px; }
@@ -104,11 +104,14 @@
 
   /** Puts a step on the page. Focus goes to the field to fill in, otherwise to the title. */
   function show(name, data = {}) {
-    calm(); Object.assign(now, data); now.view = name;
+    calm(); deeper(name); Object.assign(now, data); now.view = name;
     $('#inside').hidden = true; $('#away').hidden = true; $('#door').hidden = false;
     $('#step').innerHTML = views[name](); land($('#step'));
   }
-  let first = true;
+  let first = true, deep = false;
+  /** Back in the browser goes to the first step, instead of off the page halfway. */
+  function deeper(name) { if (first || deep || name === START || name === 'one') return; deep = true; history.pushState({ step: 1 }, ''); }
+  window.addEventListener('popstate', () => { deep = false; if (!$('#inside').hidden) return; if (typeof stepBack === 'function') stepBack(); else if (typeof leaving === 'function') leaving(); else show(START); });
   function land(at) {
     window.scrollTo(0, 0);
     if (first && window.parent !== window) { first = false; return; } // never take focus from the page around the demo

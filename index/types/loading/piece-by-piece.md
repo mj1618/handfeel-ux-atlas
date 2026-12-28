@@ -4,7 +4,7 @@
 Each part of the page appears as soon as it is ready, without waiting for the rest.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Dashboards, home pages and record pages fed by several sources
 - Avoid when: Everything comes in one answer, or the parts only make sense together
@@ -78,3 +78,11 @@ One column in order of importance: Orders, Sales, Low stock. Heights are kept, s
 - [Skeleton screen](https://mj1618.github.io/handfeel-ui-library/index/types/loading/shape-of-the-page.md): Grey bars in the shape of the content, until the content takes their place.
 - [Stale content while refreshing](https://mj1618.github.io/handfeel-ui-library/index/types/loading/keep-the-old.md): The old rows stay on screen, greyed out, until the new rows replace them.
 - [Error and no-access pages](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md): Understand why this page did not come, and get on with what I was doing.
+
+## Tested by agents, not by people
+
+- Feel: Work starts early, and a failure stays small.
+- Reached 6 of 10 goals, 1 presses on average, ease 4.4 of 7
+- Easy: Orders can be read while Sales is still loading; Try again loads only the failed part
+- Hard: A filter inside a part empties that part; On a phone the last part is below the first screen
+- Verdict: ship

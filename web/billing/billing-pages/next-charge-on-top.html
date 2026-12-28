@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } } @media (max-width: 480px) { .top__who { display: none; } }
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  h1 > .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 8px; }
+  .ui-crumbs { margin-bottom: 4px; } .ui-crumbs a { display: inline-block; padding: 2px 0; }
+  .lead { margin-top: var(--sp-1); color: var(--text-muted); max-width: 64ch; text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-strong); }
+  :is(h1, h2)[tabindex="-1"]:focus { outline: 0; }
+  @media (max-width: 640px) { .ui-alert:has(> .ui-btn) { flex-wrap: wrap; } .ui-alert:has(> .ui-btn) > .ui-alert__body { flex: 1 1 calc(100% - 40px); } .ui-alert > .ui-btn { margin-left: 32px; } }
+  @media (max-width: 860px) { .ui-crumbs { margin: -12px 0 0; } .ui-crumbs a { padding: 12px 0; } }
+  /* Number, date and code in one box */
+  .cc.cc { gap: 0; padding-right: 0; } .cc > .ui-icon { margin-right: 8px; }
+  .cc > .ui-input.ui-input.ui-input.cc-exp, .cc > .ui-input.ui-input.ui-input.cc-code { flex: 0 0 84px; width: 84px; padding: 0 12px; border-left: 1px solid var(--line-press); } .cc > .ui-input.ui-input.ui-input.cc-code { flex-basis: 76px; width: 76px; }
+  .cc > .ui-input { min-width: 0; font-variant-numeric: tabular-nums; }
+  .cc > .ui-input[aria-invalid="true"] { color: var(--bad); }
+  @media (max-width: 480px) {
+    .cc.cc { display: grid; grid-template-columns: 28px 1fr 1fr; height: auto; } .cc > .ui-icon { margin: 0; }
+    .cc > .ui-input.ui-input.ui-input { height: 46px; width: 100%; } .cc > .cc-num { grid-column: 2 / -1; }
+    .cc > .ui-input.ui-input.ui-input.cc-exp { grid-column: 1 / 3; width: auto; margin-left: -12px; border: 0; border-top: 1px solid var(--line-press); }
+    .cc > .ui-input.ui-input.ui-input.cc-code { width: auto; border-top: 1px solid var(--line-press); }
+  }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); } .try button { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .try button:hover { color: var(--text); }
+  @media (max-width: 640px) { .try > span { flex-basis: 100%; } .try button { min-height: 44px; } }
+  .ui-page { max-width: 1104px; margin-inline: auto; width: 100%; gap: var(--sp-8); }
+.now { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.next { padding: var(--sp-6); display: grid; align-content: start; gap: var(--sp-1); border-right: 1px solid var(--line); }
+.next h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.next .sum { font-family: var(--font-display); font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; }
+.next .on { font-size: var(--fs-16); line-height: 24px; } .next .why { color: var(--text-muted); margin-top: var(--sp-2); text-wrap: pretty; }
+.next .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); }
+.how { padding: var(--sp-3) var(--sp-6); } .how > div { align-items: start; padding: 12px 0; } .how .ui-btn { margin: -4px -8px -4px 0; }
+.how dd small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .how dd .warn { color: var(--warn); }
+.bills { display: grid; gap: var(--sp-3); } .bills .ui-toolbar h2 { margin-right: var(--sp-2); }
+.bills td .ui-link { font-weight: var(--fw-medium); display: inline-block; padding: 4px 0; margin: -4px 0; } .bills .ui-btn--icon { margin: -4px -6px -4px 0; }
+.more { justify-self: start; }
+.paper { padding: var(--sp-6); display: grid; gap: var(--sp-5); } .paper h2 { font-size: var(--fs-20); line-height: 28px; } .paper header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3); } .paper .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); } .paper .two b { display: block; font-weight: var(--fw-medium); }
+.fields { display: grid; gap: var(--sp-5); }
+@media (max-width: 860px) { .now { grid-template-columns: minmax(0, 1fr); } .next { border-right: 0; border-bottom: 1px solid var(--line); padding: var(--sp-5) var(--sp-4); } .how { padding: 0 var(--sp-4); } .ui-page { gap: var(--sp-6); } }
+@media (max-width: 640px) { .next .acts .ui-btn { flex: 1; } .bills .ui-toolbar h2 { flex: 1; } .bills .ui-toolbar__end { margin: 0; flex: 1 0 100%; } .bills .ui-toolbar__end .ui-btn { flex: 1; } .bills .ui-toolbar .ui-select { flex: 0 0 128px; } .more { justify-self: stretch; } .paper { padding: var(--sp-4); } .bills td .ui-link { display: inline-block; padding: 12px 0; margin: -12px 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page">
+  <header><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li aria-current="page">Billing</li></ol></nav><h1>Billing</h1></header>
+  <div id="fail" hidden></div>
+  <section class="now" aria-label="What you pay"><div class="next" id="next"></div><dl class="ui-dl ui-dl--rows how" id="how"></dl></section>
+  <section class="bills" id="bills" aria-labelledby="bills-t"></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="cards" popover></div>
+<dialog class="ui-dialog" id="add" data-ui-strict><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a card</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="fields" id="cf"></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="add-go"><span>Add and use this card</span></button></div></form></dialog>
+<dialog class="ui-dialog" id="mail" data-ui-strict><form><div class="ui-dialog__head"><h2 class="ui-dialog__title">Where invoices go</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body fields"><div class="ui-field"><label class="ui-label" for="m1">Email</label><input class="ui-input" id="m1" type="email" autocomplete="email" aria-describedby="m1-h m1-e" autofocus><p class="ui-help" id="m1-h">Each invoice is sent as a PDF on the day it is paid. This person needs no account.</p><p class="ui-error" id="m1-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+  <div class="ui-field"><label class="ui-label" for="m2">Purchase order number <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="m2" aria-describedby="m2-h"><p class="ui-help" id="m2-h">Printed on every invoice from now on.</p></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<dialog class="ui-dialog" id="who" data-ui-strict><form><div class="ui-dialog__head"><h2 class="ui-dialog__title">Who the invoice is made out to</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body fields"><div class="ui-field"><label class="ui-label" for="w1">Company</label><input class="ui-input" id="w1" autocomplete="organization" autofocus aria-describedby="w1-e"><p class="ui-error" id="w1-e" hidden><i data-ui-icon="alert sm"></i><span>Enter the company or person who pays</span></p></div><div class="ui-field"><label class="ui-label" for="w2">ABN <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="w2"></div><div class="ui-field"><label class="ui-label" for="w3">Address</label><textarea class="ui-textarea" id="w3" rows="2"></textarea></div>
+  <label class="ui-choice"><input class="ui-check" type="checkbox" id="w4"><span class="ui-choice__text"><span>Also correct the last invoice</span><span class="ui-small ui-muted">INV-1187 is replaced by one with these details. Older invoices stay as they were sent.</span></span></label></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<dialog class="ui-dialog" id="send" data-ui-strict><form><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="send-t"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="s1">Email</label><input class="ui-input" id="s1" type="email" autofocus aria-describedby="s1-h s1-e"><p class="ui-help" id="s1-h">They get the PDFs, not a sign-in.</p><p class="ui-error" id="s1-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send-go"><span>Send</span></button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="inv" aria-labelledby="inv-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="inv-t"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" autofocus><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="inv-b"></div><div class="ui-dialog__foot"><button class="ui-btn" id="inv-send"><i data-ui-icon="mail"></i>Send</button><button class="ui-btn ui-btn--primary" id="inv-get"><i data-ui-icon="download"></i>Download PDF</button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const today = ui.date.today(), { addDays, addMonths, fromIso } = ui.date, M = ui.date.MONTHS;
+// The year is said only when it could be mistaken: more than half a year away.
+const day = (d) => `${d.getDate()} ${M[d.getMonth()]}${Math.abs(d - today) > 180 * 864e5 ? ` ${d.getFullYear()}` : ''}`;
+const money = (n) => ui.money(n), count = (n, one, many) => `${n} ${n === 1 ? one : many || `${one}s`}`;
+const icon = (n, s = '') => ui.icon(n, s);
+// One job at a time: the button turns, then the answer comes.
+function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, 800); }
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); if (a.dataset.to) ui.toast(`This opens ${a.dataset.to}`); } });
+// Number, date and code in one box. Moves on by itself, and back with Backspace.
+const TRY = { works: '4242424242424242', refused: '4000000000000002', bank: '4000002760003184' };
+function cardField(host, { last4 = '', name = 'Card details' } = {}) {
+  const id = host.id;
+  host.innerHTML = `<div class="ui-field" role="group" aria-labelledby="${id}-l"><span class="ui-label" id="${id}-l">${name} <span class="ui-label__hint" data-brand></span></span>
+    <div class="ui-control cc">${icon('card')}<input class="ui-input cc-num" id="${id}-n" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" aria-label="Card number" aria-describedby="${id}-e"${last4 ? ` value="•••• •••• •••• ${last4}"` : ''}><input class="ui-input cc-exp" id="${id}-x" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" aria-label="Expiry date, month and year" aria-describedby="${id}-e"><input class="ui-input cc-code" id="${id}-c" inputmode="numeric" autocomplete="cc-csc" placeholder="Code" aria-label="Security code" aria-describedby="${id}-e"></div>
+    <p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span></span></p></div>
+    <p class="try"><span>Demo: fill in a card that</span><button type="button" data-try="works">works</button><button type="button" data-try="refused">is refused</button><button type="button" data-try="bank">the bank checks</button></p>`;
+  const num = $('.cc-num', host), exp = $('.cc-exp', host), code = $('.cc-code', host), err = $('.ui-error', host);
+  const digits = (el) => el.value.replace(/\D/g, ''), kept = () => last4 && num.value.startsWith('•');
+  const brand = () => { const d = digits(num); return /^3[47]/.test(d) ? 'Amex' : /^4/.test(d) ? 'Visa' : /^(5[1-5]|2[2-7])/.test(d) ? 'Mastercard' : ''; };
+  const long = () => (brand() === 'Amex' ? 15 : 16), codeLong = () => (brand() === 'Amex' ? 4 : 3);
+  const luhn = (d) => [...d].reverse().reduce((s, c, i) => { let n = +c; if (i % 2) { n *= 2; if (n > 9) n -= 9; } return s + n; }, 0) % 10 === 0;
+  const say = (el, text) => { [num, exp, code].forEach((x) => x.removeAttribute('aria-invalid')); err.hidden = !text; $('span', err).textContent = text || ''; if (text) { el.setAttribute('aria-invalid', 'true'); ui.say(text); } };
+  const wrong = {
+    num: () => { if (kept()) return ''; const d = digits(num); return !d ? 'Enter the card number' : d.length < long() ? `The card number is ${count(long() - d.length, 'digit')} short` : luhn(d) ? '' : 'Check the card number: one digit is wrong'; },
+    exp: () => { const d = digits(exp), m = +d.slice(0, 2), y = 2000 + +d.slice(2); if (d.length < 4) return 'Enter the expiry date as month and year, such as 08/29'; if (m < 1 || m > 12) return 'The month goes from 01 to 12'; return new Date(y, m, 1) <= today ? `This card expired in ${M[m - 1]} ${y}` : ''; },
+    code: () => (digits(code).length < codeLong() ? `Enter the ${codeLong()} digits ${codeLong() === 4 ? 'on the front' : 'on the back'} of the card` : ''),
+  };
+  const put = (el, text) => { const at = el.value.slice(0, el.selectionStart).replace(/\D/g, '').length, end = el.selectionStart === el.value.length; el.value = text; if (!end) { let i = 0, n = 0; while (n < at && i < text.length) if (/\d/.test(text[i++])) n++; el.setSelectionRange(i, i); } };
+  num.addEventListener('focus', () => { if (kept()) num.select(); });
+  num.addEventListener('beforeinput', () => { if (kept()) num.value = ''; });
+  num.addEventListener('input', (e) => {
+    const d = digits(num).slice(0, long()); put(num, brand() === 'Amex' ? d.replace(/^(\d{4})(\d{0,6})(\d*)$/, (_, a, b, c) => [a, b, c].filter(Boolean).join(' ')) : d.replace(/(\d{4})(?=\d)/g, '$1 '));
+    $('[data-brand]', host).textContent = brand(); say();
+    if (d.length === long() && !e.inputType?.startsWith('delete')) { const w = wrong.num(); if (w) say(num, w); else if (document.activeElement === num) exp.focus(); }
+  });
+  exp.addEventListener('input', (e) => {
+    const del = e.inputType?.startsWith('delete'); let d = digits(exp); if (d.length === 1 && +d > 1 && !del) d = `0${d}`; if (d.length === 6) d = d.slice(0, 2) + d.slice(4); d = d.slice(0, 4);
+    put(exp, d.length > 2 || (d.length === 2 && !del) ? `${d.slice(0, 2)}/${d.slice(2)}` : d); say();
+    if (d.length === 4 && !del) { const w = wrong.exp(); if (w) say(exp, w); else if (document.activeElement === exp) code.focus(); }
+  });
+  code.addEventListener('input', () => { code.value = digits(code).slice(0, codeLong()); say(); });
+  [[exp, num], [code, exp]].forEach(([el, before]) => el.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !el.value && !(before === num && kept())) { e.preventDefault(); before.focus(); before.setSelectionRange(before.value.length, before.value.length); } }));
+  host.addEventListener('focusout', (e) => { if (host.contains(e.relatedTarget) || !err.hidden) return; for (const [el, k] of [[num, 'num'], [exp, 'exp'], [code, 'code']]) if (el.value && !(k === 'num' && kept()) && wrong[k]()) return say(el, wrong[k]()); });
+  $('.try', host).addEventListener('click', (e) => { const k = e.target.dataset.try; if (!k) return; num.value = TRY[k].replace(/(\d{4})(?=\d)/g, '$1 '); exp.value = '08/29'; code.value = '318'; $('[data-brand]', host).textContent = brand(); say(); });
+  return { num, exp, code, focus: () => (last4 ? exp : num).focus(), refuse: (t) => { say(num, t); num.focus(); num.select(); },
+    read() { for (const [el, k] of [[num, 'num'], [exp, 'exp'], [code, 'code']]) { const w = wrong[k](); if (w) { say(el, w); el.focus(); return null; } }
+      const d = digits(num), x = digits(exp); return { brand: kept() ? '' : brand() || 'Card', last4: kept() ? last4 : d.slice(-4), m: +x.slice(0, 2), y: 2000 + +x.slice(2), answer: d === TRY.refused ? 'refused' : d === TRY.bank ? 'bank' : 'works' }; } };
+}
+const NEXT = fromIso('2027-01-09'), PAID_TO = addDays(NEXT, -1), VISA = 'Visa ending 4471', MC = 'Mastercard ending 8820';
+// Newest first. Two currencies, a refund and a plan change in the middle of a month are ordinary things to find here.
+const INVOICES = [
+  ['2026-12-09', 'INV-1187', 'Pro, 9 December to 8 January', 48], ['2026-11-09', 'INV-1121', 'Pro, 9 November to 8 December', 48], ['2026-10-27', 'CN-0042', 'Refund for the outage on 21 October', -6],
+  ['2026-10-09', 'INV-1064', 'Pro, 9 October to 8 November', 48], ['2026-09-09', 'INV-1009', 'Pro, 9 September to 8 October', 48], ['2026-08-09', 'INV-0951', 'Pro, 9 August to 8 September', 48], ['2026-07-09', 'INV-0896', 'Pro, 9 July to 8 August', 48],
+  ['2026-06-17', 'INV-0862', 'Change from Starter to Pro, 22 days', 17.6], ['2026-06-09', 'INV-0840', 'Starter, 9 June to 8 July', 24], ['2026-05-09', 'INV-0788', 'Starter, 9 May to 8 June', 24], ['2026-04-09', 'INV-0731', 'Starter, 9 April to 8 May', 24],
+  ['2026-03-09', 'INV-0680', 'Starter, 9 March to 8 April', 16, 'US'], ['2026-02-09', 'INV-0627', 'Starter, 9 February to 8 March', 16, 'US'], ['2025-12-09', 'INV-0519', 'Starter, 9 December to 8 February', 32, 'US'],
+].map(([iso, no, what, sum, cur]) => ({ date: fromIso(iso), no, what, sum, cur, card: MC.replace('8820', '8820') }));
+INVOICES.forEach((v, i) => { v.card = i < 7 ? VISA : MC; });
+const full = (d) => `${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`, amount = (v) => (v.cur ? money(v.sum).replace('$', `${v.cur}$`) : money(v.sum));
+let S, all, year, sending, cur;
+const row = (label, value, note, act, id) => `<div><dt>${label}</dt><dd>${value}${note ? `<small>${note}</small>` : ''}</dd>${act && S !== 'member' ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" ${id} aria-label="${act}: ${label.toLowerCase()}">${act}</button>` : ''}</div>`;
+const acc = { card: VISA, exp: 'Expires June 2027', mail: '', po: '', company: '', abn: '', street: '' };
+function account() {
+  const change = `<a class="ui-btn" href="#plan" data-to="Change plan">Change plan</a>`, leave = `<a class="ui-btn ui-btn--ghost" href="#cancel" data-to="Cancel plan">Cancel plan</a>`;
+  const T = {
+    trial: ['First payment', '$48.00', `on ${day(NEXT)}, when the free trial ends`, acc.card ? `Then $48.00 each month for Pro. We write to you on 6 January. Cancel before ${day(NEXT)} and you pay nothing.` : `There is no card yet, so nothing can be charged. Without one, Worklist becomes read only on ${day(NEXT)}.`, (acc.card ? change : '<button class="ui-btn ui-btn--primary" data-ui-dialog="add">Add a card</button>') + leave],
+    paused: ['Paused', '$0.00', `until ${day(addMonths(NEXT, 2))}`, `Then Pro starts again at $48.00 a month. Your projects can be read, not changed.`, '<button class="ui-btn ui-btn--primary" data-act="resume"><span>Resume now</span></button>' + leave],
+    ended: ['Pro has ended', '$0.00', 'Nothing more is charged', 'It ended on 8 December. Your 6 projects are kept until 8 March and can be exported.', '<button class="ui-btn ui-btn--primary" data-act="restart"><span>Start Pro again</span></button><a class="ui-btn" href="#export" data-to="Export">Export projects</a>'],
+  }[S] || ['Next payment', '$48.00', `on ${day(NEXT)}`, 'Pro for 12 members, every month. Includes $4.36 GST.', S === 'member' ? '' : change + leave];
+  $('#next').innerHTML = `<h2>${T[0]}</h2><p class="sum">${T[1]}</p><p class="on">${T[2]}</p><p class="why">${T[3]}</p>${T[4] ? `<div class="acts">${T[4]}</div>` : '<p class="why">Only Imogen Kaur and Malik Osei can change this.</p>'}`;
+  $('#how').innerHTML = row('Paid with', acc.card || 'No card yet', acc.card && acc.exp, acc.card ? 'Change' : 'Add', acc.card ? 'data-ui-menu="cards" data-ui-align="end"' : 'data-ui-dialog="add"')
+    + row('Invoices go to', ui.escape(acc.mail), acc.po ? `Purchase order ${ui.escape(acc.po)}` : 'By email, as a PDF', 'Change', 'data-ui-dialog="mail"')
+    + row('Made out to', ui.escape(acc.company), [acc.abn && `ABN ${ui.escape(acc.abn)}`, ui.escape(acc.street).replace(/\n/g, ', ')].filter(Boolean).join('<br>'), 'Change', 'data-ui-dialog="who"');
+  const f = $('#fail'); f.hidden = S !== 'failed';
+  if (S === 'failed') f.innerHTML = `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The payment of 9 December did not go through</p><p>Everything works until ${day(PAID_TO)}. We try ${acc.card} again on 30 December.</p></div><button class="ui-btn ui-btn--sm" data-act="pay"><span>Pay $48.00</span></button></div>`;
+  $('#cards').innerHTML = `<div class="ui-menu__label">Pay with</div>${[[VISA, 'Expires June 2027'], [MC, 'Expires January 2027'], ...(acc.added ? [acc.added] : [])].map(([n, x]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${n === acc.card}" data-card="${n}" data-exp="${x}">${icon('check')}<span class="ui-two"><span>${n}</span><small>${x}</small></span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-ui-dialog="add">${icon('plus')}<span>Add a card</span></button>`;
+}
+function bills() {
+  const list = S === 'trial' ? [] : S === 'ended' ? INVOICES.slice(1) : INVOICES, some = list.filter((v) => year === 'all' || v.date.getFullYear() === +year), show = all ? some : some.slice(0, 6);
+  if (!list.length) { $('#bills').innerHTML = `<h2 id="bills-t">Invoices</h2><p class="ui-muted">The first invoice arrives on ${day(NEXT)}, here and at ${ui.escape(acc.mail)}.</p>`; return; }
+  $('#bills').innerHTML = `<div class="ui-toolbar"><h2 id="bills-t">Invoices</h2><span class="ui-select ui-select--sm"><select id="year" aria-label="Year"><option value="all">All years</option><option>2026</option><option>2025</option></select></span><div class="ui-toolbar__end"><button class="ui-btn ui-btn--sm" data-act="send-all">${icon('mail', 'sm')}Send ${some.length > 1 ? `all ${some.length}` : some.length}</button><button class="ui-btn ui-btn--sm" data-act="get-all">${icon('download', 'sm')}<span>Download ${some.length > 1 ? `all ${some.length}` : some.length}</span></button></div></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Date</th><th>Invoice</th><th>For</th><th>Status</th><th class="is-num">Amount</th><th><span class="ui-sr">Download</span></th></tr></thead><tbody>${show.map((v) => { const open = S === 'failed' && v.no === 'INV-1187'; return `<tr><td data-m="meta" class="ui-num">${full(v.date)}</td><td data-m="title"><a class="ui-link" href="#${v.no}" data-inv="${v.no}">${v.no}</a></td><td data-m="status">${v.what}</td><td data-m="meta-end"><span class="ui-badge${open ? ' ui-badge--bad' : ''}">${open ? 'Not paid' : v.sum < 0 ? 'Refunded' : 'Paid'}</span></td><td class="is-num" data-m="end">${amount(v)}</td><td data-m="status-end" class="is-num"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-get="${v.no}" aria-label="Download ${v.no}" data-ui-tip="Download PDF">${icon('download')}</button></td></tr>`; }).join('')}</tbody></table></div>
+  ${some.length > show.length ? `<button class="ui-btn more" data-act="all">Show all ${some.length}</button>` : ''}`;
+  $('#year').value = year;
+}
+const got = (what) => ui.toast(`${what} downloaded`, { kind: 'good' });
+function openInvoice(no, by) {
+  cur = INVOICES.find((v) => v.no === no); const back = cur.sum < 0, gst = cur.cur ? 0 : Math.round(cur.sum / 11 * 100) / 100, open = S === 'failed' && no === 'INV-1187';
+  $('#inv-t').textContent = no;
+  $('#inv-b').innerHTML = `<article class="ui-paper paper"><header><div><h2>${back ? 'Credit note' : cur.cur ? 'Invoice' : 'Tax invoice'}</h2><p class="ui-muted">${no}, ${full(cur.date)}</p></div><p><b>Worklist Pty Ltd</b><br><span class="ui-muted">ABN 83 610 442 907</span></p></header>
+    <div class="two"><p><span class="ui-small ui-muted">Made out to</span><b>${ui.escape(cur.company || acc.company)}</b>${acc.abn ? `ABN ${ui.escape(acc.abn)}<br>` : ''}${ui.escape(acc.street).replace(/\n/g, '<br>')}</p>${acc.po ? `<p><span class="ui-small ui-muted">Purchase order</span><b>${ui.escape(acc.po)}</b></p>` : ''}</div>
+    <dl class="ui-totals"><dt>${cur.what}</dt><dd>${amount(cur)}</dd>${gst ? `<dt>GST included</dt><dd>${money(gst)}</dd>` : ''}<div class="ui-totals__sum"><dt>${back ? 'Paid back' : 'Total'} ${cur.cur ? 'USD' : 'AUD'}</dt><dd>${amount(cur)}</dd></div></dl>
+    <p class="ui-muted">${open ? `Not paid. ${VISA} was refused on 9 December.` : `${back ? 'Returned to' : 'Paid with'} ${cur.card} on ${full(cur.date)}.`}</p></article>`;
+  ui.open('inv', by);
+}
+const mailOk = (el) => { const e = $(`#${el.id}-e`), ok = /^\S+@\S+\.\S{2,}$/.test(el.value.trim()); e.hidden = ok; $('span', e).textContent = el.value.trim() ? 'This address is not complete. It needs an @ and an ending, such as .com' : 'Enter an email address'; ok ? el.removeAttribute('aria-invalid') : el.setAttribute('aria-invalid', 'true'); if (!ok) el.focus(); return ok; };
+let cf;
+$('#add').addEventListener('ui:open', () => { cf = cardField($('#cf')); setTimeout(() => cf.focus()); });
+$('#add form').addEventListener('submit', (e) => { e.preventDefault(); const c = cf.read(); if (!c) return; busy($('#add-go'), () => {
+  if (c.answer === 'refused') return cf.refuse('The bank refused this card. Nothing was saved. Try another one.');
+  acc.card = `${c.brand} ending ${c.last4}`; acc.exp = `Expires ${M[c.m - 1]} ${c.y}`; acc.added = [acc.card, acc.exp]; ui.close('add'); account(); ui.toast(`${acc.card} is used from ${day(NEXT)}`, { kind: 'good' }); }); });
+$('#cards').addEventListener('click', (e) => { const b = e.target.closest('[data-card]'); if (!b || b.dataset.card === acc.card) return; const was = [acc.card, acc.exp]; acc.card = b.dataset.card; acc.exp = b.dataset.exp; account(); ui.toast(`The payment on ${day(NEXT)} uses ${acc.card}`, { action: 'Undo', onAction() { [acc.card, acc.exp] = was; account(); } }); });
+$('#mail').addEventListener('ui:open', () => { $('#m1').value = acc.mail; $('#m2').value = acc.po; $('#m1-e').hidden = true; $('#m1').removeAttribute('aria-invalid'); });
+$('#mail form').addEventListener('submit', (e) => { e.preventDefault(); if (!mailOk($('#m1'))) return; acc.mail = $('#m1').value.trim(); acc.po = $('#m2').value.trim(); ui.close('mail'); account(); bills(); ui.toast('Saved. It counts from the next invoice.', { kind: 'good' }); });
+$('#who').addEventListener('ui:open', () => { $('#w1').value = acc.company; $('#w2').value = acc.abn; $('#w3').value = acc.street; $('#w4').checked = false; $('#w1-e').hidden = true; $('#w1').removeAttribute('aria-invalid'); });
+$('#who form').addEventListener('submit', (e) => { e.preventDefault(); const n = $('#w1').value.trim(); if (!n) { $('#w1-e').hidden = false; $('#w1').setAttribute('aria-invalid', 'true'); $('#w1').focus(); return; } const fix = $('#w4').checked; INVOICES.forEach((v) => { if (!v.company) v.company = acc.company; }); if (fix) INVOICES[0].company = n; acc.company = n; acc.abn = $('#w2').value.trim(); acc.street = $('#w3').value.trim(); ui.close('who'); account(); ui.toast(fix ? `INV-1187 was corrected and sent to ${acc.mail}` : 'Saved. It counts from the next invoice.', { kind: 'good' }); });
+$('#send').addEventListener('ui:open', () => { $('#send-t').textContent = `Send ${sending}`; $('#s1').value = acc.mail; $('#s1-e').hidden = true; $('#s1').removeAttribute('aria-invalid'); });
+$('#send form').addEventListener('submit', (e) => { e.preventDefault(); if (!mailOk($('#s1'))) return; const to = $('#s1').value.trim(); busy($('#send-go'), () => { ui.close('send'); ui.toast(`Sent ${sending} to ${to}`, { kind: 'good' }); }); });
+$('#inv-get').onclick = () => got(`${cur.no}.pdf`); $('#inv-send').onclick = () => { sending = cur.no; ui.close('inv'); ui.open('send'); };
+document.addEventListener('change', (e) => { if (e.target.id === 'year') { year = e.target.value; all = false; bills(); $('#year').focus(); } });
+document.addEventListener('click', (e) => {
+  const inv = e.target.closest('[data-inv]'), get = e.target.closest('[data-get]'), b = e.target.closest('[data-act]');
+  if (inv) return openInvoice(inv.dataset.inv, inv); if (get) return got(`${get.dataset.get}.pdf`); if (!b) return;
+  const n = () => $$('option', $('#year')) && INVOICES.filter((v) => year === 'all' || v.date.getFullYear() === +year).length;
+  ({ all() { all = true; bills(); $$('#bills [data-inv]')[6]?.focus(); }, 'send-all'() { sending = `${count(n(), 'invoice')}`; ui.open('send', b); }, 'get-all'() { busy(b, () => got(`${count(n(), 'invoice')} in one file`)); },
+    resume() { busy(b, () => { S = 'default'; account(); ui.toast('Pro is on again. The next payment is on 9 January.', { kind: 'good' }); }); },
+    restart() { busy(b, () => { S = 'default'; account(); bills(); ui.toast(`Pro is on again, paid with ${acc.card}`, { kind: 'good' }); }); },
+    pay() { busy(b, () => { S = 'default'; account(); bills(); ui.toast(`Paid $48.00 with ${acc.card}`, { kind: 'good' }); }); } })[b.dataset.act]?.();
+});
+document.addEventListener('ui:state', () => {
+  S = ui.state; all = S === 'all-invoices'; year = 'all';
+  Object.assign(acc, { card: S === 'trial' ? '' : VISA, exp: 'Expires June 2027', mail: 'accounts@harrowfinch.example', po: '', company: 'Harrow and Finch Pty Ltd', abn: '45 600 123 987', street: '14 Harrow Street\nFitzroy VIC 3065', added: null });
+  account(); bills();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures on a tablet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fot { height: 100%; min-height: 640px; padding: 26px 32px 28px; display: grid; grid-template-rows: auto auto 1fr; gap: 20px; background: var(--surface); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .fot-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; } .fot-top h1 { margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -.02em; } .fot-top p { margin: 0; font-size: 16px; color: var(--text-muted); }
+  .fot-quick { display: flex; padding: 3px; border-radius: 14px; background: var(--surface-2); }
+  .fot-quick button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 11px; background: none; font-size: 16px; font-weight: 600; cursor: pointer; } .fot-quick button[aria-pressed=true] { background: var(--surface); box-shadow: 0 0 0 1px var(--border), 0 1px 3px rgb(0 0 0 / .14); }
+  .fot-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .fot-tile { min-width: 0; min-height: 148px; padding: 14px 16px; border: 0; border-radius: 18px; background: var(--surface-2); text-align: left; display: flex; flex-direction: column; cursor: pointer; touch-action: manipulation; }
+  .fot-tile[aria-pressed=true] { background: var(--surface); box-shadow: inset 0 0 0 3px var(--accent); }
+  .fot-tile span { font-size: 16px; font-weight: 600; } .fot-tile strong { font-size: 39px; line-height: 46px; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fot-tile em { margin-top: auto; display: flex; gap: 6px; align-items: center; font-style: normal; font-size: 17px; line-height: 22px; font-weight: 700; } .fot-tile small { font-size: 14px; line-height: 19px; }
+  .good { color: var(--good); } .bad { color: var(--bad); }
+  .fot-chart { position: relative; min-height: 0; display: grid; grid-template-rows: 60px 1fr 26px; }
+  .fot-plot { position: relative; cursor: crosshair; touch-action: none; border-bottom: 1.5px solid var(--text); }
+  .fot-cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(28, 1fr); align-items: end; }
+  .fot-cols div { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+  .fot-cols i { width: 64%; min-height: 2px; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--text) 24%, var(--surface)); transition: background var(--dur-1), height var(--dur-2) var(--ease-out); }
+  .fot-cols .in i { background: var(--accent); } .fot-cols .now i { background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--text) 34%, var(--surface)) 0 4px, transparent 4px 8px); } .fot-cols .now.in i { background: repeating-linear-gradient(-45deg, var(--accent) 0 4px, transparent 4px 8px); }
+  .fot-cols b { position: absolute; left: 6%; right: 6%; height: 3px; border-radius: 2px; background: var(--accent-2); }
+  .fot-band { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 11%, transparent); pointer-events: none; }
+  .fot-end { position: absolute; top: 0; bottom: -10px; width: 44px; margin-left: -22px; border-radius: 10px; cursor: ew-resize; touch-action: none; } .fot-end::before { content: ""; position: absolute; left: 20.5px; top: 0; bottom: 10px; width: 3px; background: var(--accent); } .fot-end::after { content: ""; position: absolute; left: 11px; top: 42%; width: 22px; height: 44px; border-radius: 11px; background: var(--accent); box-shadow: 0 0 0 3px var(--surface); }
+  .fot-grip { position: absolute; top: 4px; transform: translateX(-50%); min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 650; white-space: nowrap; cursor: grab; touch-action: none; } 
+  .fot-axis { position: relative; font-size: 13px; line-height: 26px; } .fot-axis span { position: absolute; transform: translateX(-50%); }
+  .fot-key { position: absolute; right: 0; top: 14px; font-size: 14px; } .fot-key i { display: inline-block; width: 18px; height: 3px; margin-right: 7px; vertical-align: middle; border-radius: 2px; background: var(--accent-2); }
+  @media (prefers-reduced-motion: reduce) { .fot * { transition: none !important; } }
+</style>
+
+<main class="fot" id="fot">
+  <header class="fot-top"><div><h1 id="fot-title"></h1><p>Compared with the same days last year</p></div>
+    <div class="fot-quick" id="fot-quick" role="group" aria-label="Days to count"><button type="button" data-s="0,27">December so far</button><button type="button" data-s="21,27">Last 7 days</button><button type="button" data-s="26,26">Yesterday</button></div></header>
+  <div class="fot-tiles" id="fot-tiles" role="group" aria-label="Figures. Press one to draw it"></div>
+  <section class="fot-chart" aria-label="Day by day">
+    <div style="position:relative"><button type="button" class="fot-grip" id="fot-grip" aria-label="Move all chosen days"></button></div>
+    <div class="fot-plot" id="fot-plot"><div class="fot-band" id="fot-band"></div><div class="fot-cols" id="fot-cols" role="img"></div>
+      <div class="fot-end" id="fot-a" role="slider" tabindex="0" aria-label="First day" aria-valuemin="1" aria-valuemax="28"></div><div class="fot-end" id="fot-b" role="slider" tabindex="0" aria-label="Last day" aria-valuemin="1" aria-valuemax="28"></div></div>
+    <div class="fot-axis" id="fot-axis" aria-hidden="true"></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('fot-' + id);
+  const D = {
+    sales: [[822,1002,1121,1748,1983,1747,958,1194,1503,1603,2183,2878,2155,1295,1364,2124,2493,2641,3856,2871,1849,2170,1654,1523,166,1257,1342,814], [731,939,912,937,2039,1850,1632,921,1094,1130,1344,2257,2840,2185,1092,1629,1943,1974,2475,3238,2817,1322,1559,985,129,954,2025,952]],
+    orders: [[10,14,15,21,28,22,13,15,17,19,28,33,28,15,17,25,30,36,49,38,25,27,21,19,2,16,20,9], [13,14,14,17,26,28,22,14,16,17,23,30,37,31,16,23,26,31,43,50,45,23,22,16,2,15,27,14]],
+    returns: [[0,1,0,0,2,1,0,1,0,1,2,6,1,0,1,1,0,2,1,1,0,1,2,1,0,0,1,1], [1,0,0,1,0,1,1,0,1,0,1,1,2,0,0,1,1,0,1,2,1,0,1,0,0,1,1,0]]
+  };
+  D.average = [0, 1].map((y) => D.sales[y].map((s, i) => s / D.orders[y][i]));
+  const N = 28, WD = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon'];
+  const n0 = (n, d = 0) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const FIGS = [{ id: 'sales', name: 'Sales', money: 1, good: 1 }, { id: 'orders', name: 'Orders', good: 1 }, { id: 'returns', name: 'Returns', good: -1 }, { id: 'average', name: 'Average order', money: 1, dec: 2, good: 1 }];
+  let a = 0, b = 27, shown = 'sales';
+  const sum = (arr) => arr.slice(a, b + 1).reduce((t, n) => t + n, 0);
+  const total = (id, y) => id === 'average' ? sum(D.sales[y]) / sum(D.orders[y]) : sum(D[id][y]);
+  const arrow = (up) => `<svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path d="${up ? 'M9 15V3.5M4 8.2 9 3.2l5 5' : 'M9 3v11.5M4 9.8l5 5 5-5'}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  function verdict(f, now, was) {
+    const val = `${f.money ? '$' : ''}${n0(was, f.dec)}`, d = now - was;
+    if (!d) return { word: 'The same', why: was ? `${val} then too` : 'None then either' };
+    if (was && Math.abs(d) / was < .02) return { word: 'About the same', why: `${val} then` };
+    const more = d > 0, ok = more === f.good > 0;
+    return { tone: ok ? 'good' : 'bad', up: more, word: ok ? 'Better' : 'Worse', why: was < 20 ? `${n0(Math.abs(d))} ${more ? 'more' : 'fewer'} than ${was || 'none'}` : `${Math.round(Math.abs(d) / was * 100)}% ${more ? 'more' : f.money ? 'less' : 'fewer'} than ${val}` };
+  }
+  const span = () => a === b ? `${WD[a % 7]} ${a + 1} December${a === 27 ? ', until 2:40 pm' : ''}` : `${a + 1} to ${b + 1} December`;
+
+  function tiles() {
+    $('tiles').innerHTML = FIGS.map((f) => { const now = total(f.id, 0), v = verdict(f, now, total(f.id, 1)); return `<button type="button" class="fot-tile" data-f="${f.id}" aria-pressed="${f.id === shown}"><span>${f.name}</span><strong>${f.money ? '$' : ''}${n0(now, f.dec)}</strong><em class="${v.tone || ''}">${v.tone ? arrow(v.up) : ''}${v.word}</em><small>${v.why}</small></button>`; }).join('');
+  }
+  function bars() {
+    const [now, was] = D[shown], top = Math.max(...now, ...was) * 1.06, f = FIGS.find((x) => x.id === shown);
+    $('cols').innerHTML = now.map((n, i) => `<div><i style="height:${n / top * 100}%"></i><b style="bottom:calc(${was[i] / top * 100}% - 1.5px)"></b></div>`).join('');
+    $('cols').setAttribute('aria-label', `${f.name} for each day from 1 to 28 December, with last year as a line on each bar`);
+  }
+  function place() {
+    const p = (i) => i / N * 100;
+    [...$('cols').children].forEach((c, i) => { c.className = `${i >= a && i <= b ? 'in' : ''} ${i === 27 ? 'now' : ''}`; });
+    $('band').style.left = p(a) + '%'; $('band').style.width = p(b - a + 1) + '%'; $('a').style.left = p(a) + '%'; $('b').style.left = p(b + 1) + '%';
+    const days = b - a + 1;
+    $('title').textContent = span(); $('grip').textContent = `${days} day${days === 1 ? '' : 's'}`;
+    $('grip').style.left = `clamp(46px, ${p((a + b + 1) / 2)}%, calc(100% - 200px))`;
+    $('a').setAttribute('aria-valuenow', a + 1); $('b').setAttribute('aria-valuenow', b + 1); $('a').setAttribute('aria-valuetext', `${a + 1} December`); $('b').setAttribute('aria-valuetext', `${b + 1} December`);
+    [...$('quick').children].forEach((q) => q.setAttribute('aria-pressed', q.dataset.s === `${a},${b}`));
+  }
+  let talk;
+  function set(x, y, quiet) {
+    [x, y] = [x, y].map((v) => Math.max(0, Math.min(N - 1, v)));
+    a = Math.min(x, y); b = Math.max(x, y); const f = document.activeElement?.dataset?.f;
+    tiles(); place(); if (f) $('tiles').querySelector(`[data-f=${f}]`).focus();
+    clearTimeout(talk); if (!quiet && !hf.preview) talk = setTimeout(() => { const g = FIGS.find((q) => q.id === shown), v = verdict(g, total(shown, 0), total(shown, 1)); hf.announce(`${span()}. ${g.name} ${g.money ? '$' : ''}${n0(total(shown, 0), g.dec)}. ${v.word}, ${v.why}`); }, 500);
+  }
+
+  /* Drawing over the days: one finger or the pencil from day to day, or two fingers as the two ends. */
+  const fingers = new Map();
+  const dayAt = (e) => { const r = $('plot').getBoundingClientRect(); return Math.max(0, Math.min(N - 1, Math.floor((e.clientX - r.left) / r.width * N))); };
+  const edgeAt = (e) => { const r = $('plot').getBoundingClientRect(); return Math.round((e.clientX - r.left) / r.width * N); };
+  const ends = () => { const [p, q] = [...fingers.values()]; set(p.to, q.to); };
+  $('plot').addEventListener('pointerdown', (e) => {
+    if (e.button || fingers.size > 1) return;
+    e.preventDefault(); $('plot').setPointerCapture(e.pointerId);
+    const held = e.target === $('a') ? 'a' : e.target === $('b') ? 'b' : null, day = held === 'a' ? a : held === 'b' ? b : dayAt(e);
+    if (held) e.target.focus({ preventScroll: true });
+    fingers.set(e.pointerId, { held, from: day, to: day, before: [a, b], x: e.clientX });
+    if (fingers.size === 2) ends(); else if (!held) set(day, day);
+  });
+  $('plot').addEventListener('pointermove', (e) => {
+    const f = fingers.get(e.pointerId); if (!f || Math.abs(e.clientX - f.x) < 4) return;
+    f.x = -999; f.to = dayAt(e);
+    if (fingers.size === 2) ends();
+    else if (f.held === 'a') set(Math.min(edgeAt(e), b), b);
+    else if (f.held === 'b') set(a, Math.max(edgeAt(e) - 1, a));
+    else set(f.from, f.to);
+  });
+  const up = (e) => {
+    const f = fingers.get(e.pointerId); if (!f) return; fingers.delete(e.pointerId);
+    if (e.type === 'pointercancel') set(...f.before);
+    for (const g of fingers.values()) { g.held = null; g.from = g.to === a ? b : a; } // the finger that stays keeps its end
+  };
+  $('plot').addEventListener('pointerup', up); $('plot').addEventListener('pointercancel', up);
+  /* The label above the band moves all the days together. */
+  let slide = null;
+  const move = (d, [x, y] = [a, b]) => { d = Math.max(-x, Math.min(N - 1 - y, d)); set(x + d, y + d); };
+  $('grip').addEventListener('pointerdown', (e) => { if (e.button) return; slide = { x: e.clientX, at: [a, b] }; $('grip').setPointerCapture(e.pointerId); });
+  $('grip').addEventListener('pointermove', (e) => { if (slide) move(Math.round((e.clientX - slide.x) / $('plot').clientWidth * N), slide.at); });
+  $('grip').addEventListener('pointerup', () => { slide = null; }); $('grip').addEventListener('pointercancel', () => { if (slide) set(...slide.at); slide = null; });
+  addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageUp: 7, PageDown: -7 }[e.key], el = document.activeElement;
+    if (!d) return;
+    if (el === $('a')) set(Math.min(b, a + d), b); else if (el === $('b')) set(a, Math.max(a, b + d)); else if (el === $('grip')) move(d); else return;
+    e.preventDefault();
+  });
+  $('quick').addEventListener('click', (e) => { const s = e.target.dataset.s; if (s) set(...s.split(',').map(Number)); });
+  $('tiles').addEventListener('click', (e) => { const t = e.target.closest('[data-f]'); if (!t) return; shown = t.dataset.f; bars(); tiles(); place(); $('tiles').querySelector(`[data-f=${shown}]`).focus({ preventScroll: true }); });
+
+  $('plot').parentNode.insertAdjacentHTML('beforeend', '<div class="fot-key"><i></i>Last year</div>');
+  $('axis').innerHTML = [0, 6, 13, 20, 27].map((i) => `<span style="left:${(i + .5) / N * 100}%">${i === 27 ? 'Today' : `${i + 1} Dec`}</span>`).join('');
+  bars(); set(hf.preview ? 7 : 0, hf.preview ? 13 : 27, true);
+  if (hf.preview && !hf.reducedMotion) {
+    let i = 0, t; const play = () => { t = setInterval(() => { i = (i + 1) % 28; const d = i < 14 ? i : 28 - i; set(7 + d, 13 + d, true); }, 420); };
+    hf.on('pause', () => clearInterval(t)); hf.on('resume', play); if (!hf.paused) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

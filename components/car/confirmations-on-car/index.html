@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm in a car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .coc { position: relative; width: 100%; height: 100%; min-height: 540px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 24px; line-height: 30px; user-select: none; -webkit-user-select: none; }
+  .coc [hidden] { display: none !important; }
+  .coc button { border: 0; margin: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .coc button:focus-visible { outline: 5px solid var(--accent); outline-offset: 3px; }
+  .coc svg.i { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; display: block; }
+  .coc-main { position: absolute; inset: 0; padding: 22px 24px 24px; display: grid; grid-template-rows: 60px 1fr; }
+  .coc-top { display: flex; align-items: center; justify-content: space-between; }
+  .coc-top h1 { margin: 0; font-size: 32px; font-weight: 700; }
+  .coc-mic { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 24px 0 18px !important; border-radius: 30px; background: var(--surface-2) !important; font-size: 22px; font-weight: 600; }
+  .coc-list { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; align-content: start; }
+  .coc-list li { display: grid; grid-template-columns: 1fr auto; align-items: center; height: 106px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); padding: 0 16px 0 24px; }
+  .coc-who { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; }
+  .coc-who time { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .coc-who b, .coc-who small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .coc-who b { font-size: 28px; line-height: 36px; font-weight: 600; } .coc-who small { font-size: 22px; color: var(--text-muted); }
+  .coc-x { height: 74px; min-width: 168px; padding: 0 22px !important; border-radius: 37px; background: var(--surface-2) !important; font-weight: 600; }
+  .coc-list li.is-off { background: none; }
+  .coc-list li.is-off .coc-who b { text-decoration: line-through; } .coc-list .is-off time { color: var(--text-muted); }
+  .coc-list .is-undo { background: var(--accent) !important; color: var(--on-accent); }
+  .coc-none { margin-top: 90px; text-align: center; font-size: 30px; }
+
+  /* One question on the whole screen. Read at a glance, answered with a thumb, a knob or a word. */
+  .coc-ask { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-rows: 1fr 118px 62px; gap: 14px; padding: 24px 32px 18px; background: var(--bg); text-align: center; }
+  .coc-words { align-self: center; } .coc-ask h2 { margin: 0 0 10px; font-size: 46px; line-height: 54px; font-weight: 700; text-wrap: balance; } .coc-ask p { margin: 0; font-size: 28px; line-height: 36px; color: var(--text-muted); }
+  .coc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .coc-two.is-one { grid-template-columns: 420px; justify-content: center; }
+  .coc-two button { position: relative; overflow: hidden; border-radius: 28px; font-size: 32px; font-weight: 700; background: var(--surface-2); }
+  .coc-two .is-bad { background: var(--bad); color: var(--bg); }
+  .coc-left { position: absolute; left: 0; bottom: 0; height: 10px; width: 100%; background: var(--text); transform-origin: left; }
+  .coc-say { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 24px; } .coc-say svg { color: var(--accent); }
+  .coc-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); animation: coc-dot 1.4s ease-in-out infinite; } @keyframes coc-dot { 50% { transform: scale(.5); } }
+  .coc-heard { position: absolute; z-index: 4; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: 880px; padding: 16px 28px; border-radius: 34px; background: var(--text); color: var(--bg); font-size: 25px; font-weight: 600; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { .coc-dot { animation: none; } }
+</style>
+<main class="coc" id="coc">
+  <section class="coc-main" id="coc-main"><header class="coc-top"><h1>Visits today</h1><button type="button" class="coc-mic" id="coc-mic"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><rect x="7.5" y="2.75" width="5" height="9" rx="2.5"/><path d="M4.500 9.500a5.500 5.500 0 0 0 11 0M10 15v2.250"/></svg><span>Speak</span></button></header><ul class="coc-list" id="coc-list"></ul></section>
+  <section class="coc-ask" id="coc-ask" role="alertdialog" aria-modal="true" aria-labelledby="coc-h" aria-describedby="coc-p" hidden></section>
+  <div class="coc-heard" id="coc-heard" hidden></div>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('coc-' + i), ask = $('ask'), list = $('list'), heard = $('heard');
+  const MIC = '<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><rect x="7.5" y="2.75" width="5" height="9" rx="2.5"/><path d="M4.500 9.500a5.500 5.500 0 0 0 11 0M10 15v2.250"/></svg>';
+  const ANSWER = 10000, HOLD = 10000; // time to answer; time the text message waits, so that Undo is true
+  let visits = [{ t: '1:00', name: 'Harbour Bakery', first: 'Harbour Bakery', far: '4 km' }, { t: '2:30', name: 'Priya Shah', first: 'Priya', far: '12 km' }, { t: '4:15', name: 'Lindqvist and Daughters Joinery', first: 'Lindqvist', far: '21 km' }].map((v) => ({ ...v, s: 'on' }));
+  let now = null, paused = hf.paused, t0, left, raf;
+  hf.on('pause', () => { paused = true; }); hf.on('resume', () => { paused = false; });
+  const focus = (el, ring) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: !!ring }); };
+  function toast(text) { heard.textContent = text; heard.hidden = false; hf.announce(text); clearTimeout(toast.t); toast.t = setTimeout(() => { heard.hidden = true; }, 4000); }
+
+  function draw() {
+    list.innerHTML = '';
+    visits.forEach((v) => {
+      const li = document.createElement('li'); if (v.s !== 'on') li.className = 'is-off';
+      li.innerHTML = '<div class="coc-who"><time></time><div><b></b><small></small></div></div>';
+      li.querySelector('time').textContent = v.t; li.querySelector('b').textContent = v.name;
+      li.querySelector('small').textContent = v.s === 'on' ? v.far + ' away' : v.s === 'held' ? 'Cancelled. Text goes in a moment' : 'Cancelled. Text sent';
+      if (v.s !== 'sent') {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'coc-x' + (v.s === 'held' ? ' is-undo' : '');
+        b.textContent = v.s === 'on' ? 'Cancel visit' : 'Undo'; b.setAttribute('aria-label', (v.s === 'on' ? 'Cancel visit, ' : 'Undo, keep ') + v.t + ' ' + v.name);
+        b.onclick = () => { if (v.s === 'on') question(v); else if (performance.now() - v.at > 400) undo(v); }; li.append(b); v.b = b;
+      }
+      list.append(li);
+    });
+  }
+  function screen(title, text, buttons, say) {
+    ask.innerHTML = '<div class="coc-words"><h2 id="coc-h"></h2><p id="coc-p"></p></div><div class="coc-two"></div><div class="coc-say"></div>';
+    $('h').textContent = title; $('p').textContent = text;
+    const two = ask.querySelector('.coc-two'); two.classList.toggle('is-one', buttons.length === 1);
+    buttons.forEach(([label, fn, bad]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (bad) b.className = 'is-bad'; else b.insertAdjacentHTML('beforeend', '<i class="coc-left"></i>'); b.onclick = fn; two.append(b); });
+    if (say) ask.querySelector('.coc-say').innerHTML = `${MIC}<span>${say}</span><i class="coc-dot"></i>`;
+    ask.hidden = false; $('main').inert = true; heard.hidden = true;
+    focus(two.firstChild);
+    left = ANSWER; t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+  }
+  function tick(t) {
+    if (ask.hidden) return;
+    if (!paused && !hf.preview) left -= Math.min(100, t - t0); t0 = t;
+    const bar = ask.querySelector('.coc-left'); if (bar) bar.style.transform = `scaleX(${Math.max(0, hf.preview ? .6 : left / ANSWER)})`;
+    if (left <= 0) { const v = now; close(); if (v) toast(`No answer. ${v.name} stays at ${v.t}`); return; }
+    raf = requestAnimationFrame(tick);
+  }
+  function question(v) {
+    now = v;
+    screen(`Cancel ${v.t} with ${v.name}?`, `${v.first} gets a text.`, [['Keep visit', close], ['Cancel visit', () => cancel(v), true]], 'Say “keep” or “cancel it”');
+  }
+  function close() { const v = now; now = null; ask.hidden = true; $('main').inert = false; focus(v?.b ?? $('mic')); }
+  function cancel(v) {
+    v.s = 'held'; v.at = performance.now(); close(); draw(); focus(v.b); hf.announce(`${v.t} cancelled. Say undo to keep it.`);
+    v.timer = setTimeout(() => { const had = v.b === document.activeElement; v.s = 'sent'; draw(); if (had) focus($('mic')); hf.announce(`Text sent to ${v.first}.`); }, HOLD);
+  }
+  function undo(v) { clearTimeout(v.timer); v.s = 'on'; draw(); focus(v.b); toast(`${v.t} with ${v.name} is back. No text was sent`); }
+
+  hf.on('voice', (said) => {
+    const w = said.toLowerCase();
+    if (now) {
+      if (/\b(keep|no|don.?t|leave|stop)\b/.test(w)) { const v = now; close(); toast(`Kept. ${v.t} with ${v.name}`); }
+      else if (/\b(cancel|yes|do it)\b/.test(w)) cancel(now);
+      else { left = ANSWER; toast('Say “keep” or “cancel it”'); }
+      return;
+    }
+    if (!ask.hidden) return close();
+    if (/undo|bring back/.test(w)) { const v = visits.findLast((x) => x.s === 'held'); return v ? undo(v) : toast('Nothing to undo'); }
+    if (/cancel/.test(w) && /\ball\b|every/.test(w)) return screen('Do that when you park', 'Cancelling all visits needs a proper look.', [['OK', close]]);
+    if (/cancel/.test(w)) {
+      const open = visits.filter((v) => v.s === 'on');
+      const v = open.find((x) => w.includes(x.t) || w.includes(x.first.toLowerCase()) || w.includes(x.name.toLowerCase()) || ({ '1:00': /\bone\b|\b1\b/, '2:30': /two.?thirty|half past two|\b230\b/, '4:15': /four.?fifteen|quarter past four|\b415\b/ })[x.t].test(w));
+      return v ? question(v) : toast(open.length ? 'Which visit? Say the time or the name' : 'No visits left');
+    }
+    toast('Try “cancel my 2:30”');
+  });
+  $('mic').onclick = () => toast('Listening. Try “cancel my 2:30”');
+
+  const stops = () => [...(ask.hidden ? $('main') : ask).querySelectorAll('button')];
+  function move(d) { const all = stops(), i = all.indexOf(document.activeElement); focus(all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + d))], true); left = ANSWER; }
+  addEventListener('wheel', (e) => { e.preventDefault(); if (e.deltaY) move(Math.sign(e.deltaY)); }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape' && !ask.hidden) close();
+  });
+  draw(); if (hf.preview) question(visits[1]);
+})();
+</script>
+<!-- handfeel:component:end -->
+
+</body>
+</html>

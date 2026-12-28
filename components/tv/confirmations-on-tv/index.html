@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm and undo on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cov { position: relative; width: 100%; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 26px; line-height: 34px; user-select: none; -webkit-user-select: none; }
+  .cov [hidden] { display: none !important; }
+  .cov button { border: 0; margin: 0; background: none; color: inherit; cursor: pointer; }
+  .cov button:focus, .cov button:focus-visible { outline: 0; }
+  .cov-page { position: absolute; inset: 0; padding: 46px 64px 0; }
+  .cov-page h1 { margin: 0 0 20px; font-size: 44px; line-height: 52px; font-weight: 700; }
+  .cov-rows { height: 582px; margin: 0 -24px; padding: 8px 24px 40px; overflow: hidden; display: grid; gap: 12px; align-content: start; list-style: none; scroll-padding: 10px 0 50px; }
+  .cov-row { width: 100%; height: 100px; display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 0 28px 0 10px !important; border-radius: 16px; text-align: left; background: var(--surface) !important; }
+  .cov-pic { width: 128px; height: 80px; border-radius: 9px; overflow: hidden; display: block; }
+  .cov-row b, .cov-row small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cov-row b { font-size: 30px; line-height: 38px; font-weight: 600; } .cov-row small, .cov-row em { font-size: 24px; line-height: 30px; font-style: normal; color: var(--text-muted); }
+  /* Focus is the cursor: the row turns inside out. */
+  .cov-row.is-on { background: var(--text) !important; color: var(--bg); } .cov-row.is-on small, .cov-row.is-on em { color: var(--bg); }
+  .cov-row.is-gone { grid-template-columns: minmax(0, 1fr) auto; padding-left: 28px !important; background: none !important; box-shadow: inset 0 0 0 2px var(--border); } .cov-row.is-gone b { font-weight: 500; }
+  .cov-row.is-gone em { padding: 10px 26px; border-radius: 28px; background: var(--surface-2); color: var(--text); font-weight: 600; } .cov-row.is-gone.is-on { box-shadow: inset 0 0 0 5px var(--accent); color: var(--text); } .cov-row.is-gone.is-on em { background: var(--accent); color: var(--on-accent); }
+
+  .cov-ask { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) 520px; background: var(--bg); }
+  .cov-left { padding: 0 64px; align-self: center; } .cov-left .cov-pic { width: 384px; height: 216px; border-radius: 16px; margin-bottom: 28px; }
+  .cov-left h2 { margin: 0 0 12px; font-size: 46px; line-height: 56px; font-weight: 700; text-wrap: balance; } .cov-left p { margin: 0; font-size: 28px; line-height: 38px; color: var(--text-muted); text-wrap: pretty; }
+  .cov-right { padding: 0 48px; background: var(--surface); display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .cov-act { min-height: 96px; padding: 12px 30px !important; border-radius: 18px; text-align: left; font-size: 30px; line-height: 36px; font-weight: 600; background: var(--surface-2) !important; } .cov-act small { display: block; font-size: 24px; line-height: 30px; font-weight: 400; color: var(--text-muted); }
+  .cov-act.is-on { background: var(--text) !important; color: var(--bg); transform: scale(1.04); } .cov-act.is-on small { color: var(--bg); }
+  .cov-act.is-bad.is-on { background: var(--bad) !important; }
+  .cov-act { transition: transform var(--dur-1) var(--ease-out); }
+  @media (prefers-reduced-motion: reduce) { .cov-act { transition: none; } }
+</style>
+<main class="cov" id="cov">
+  <section class="cov-page" id="cov-page"><h1 id="cov-title"></h1><div class="cov-rows" id="cov-rows" role="group" aria-labelledby="cov-title"></div></section>
+  <section class="cov-ask" id="cov-ask" role="alertdialog" aria-modal="true" aria-labelledby="cov-h" aria-describedby="cov-p" hidden></section>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('cov-' + i), rows = $('rows'), ask = $('ask'), page = $('page');
+  const pic = (h, k) => `<svg class="cov-pic" viewBox="0 0 128 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="128" height="80" fill="${h}"/>${[
+    '<circle cx="64" cy="46" r="21" fill="#fff" opacity=".9"/><circle cx="64" cy="46" r="13" fill="#e5a13c"/><path d="M22 30v34M18 30v12a4 4 0 0 0 8 0V30M106 30v34M106 30c-7 4-7 18 0 20" stroke="#fff" stroke-width="3" fill="none"/>',
+    '<path d="M0 60 34 28l22 20 24-30 48 44v18H0z" fill="#fff" opacity=".85"/><circle cx="100" cy="18" r="8" fill="#ffd76a"/>',
+    '<rect x="26" y="18" width="76" height="44" rx="4" fill="#fff" opacity=".9"/><path d="M36 30h34M36 40h52M36 50h24" stroke="#333" stroke-width="4"/>',
+    '<circle cx="64" cy="40" r="22" fill="#fff" opacity=".92"/><path d="m64 28 11 8-4 13H57l-4-13z" fill="#222"/>',
+    '<path d="M20 64V34l26-16 26 16v30zM76 64V42l16-10 16 10v22z" fill="#fff" opacity=".9"/>'][k]}</svg>`;
+  /* n: episodes, seen: watched. One recording goes at once. A whole series asks, because there is a choice to make. */
+  let items = [
+    { id: 1, name: 'Harbour Kitchen', n: 8, seen: 5, art: pic('#8a3d1f', 0) }, { id: 2, name: 'Evening News, Tuesday', n: 1, art: pic('#1d4a77', 2) },
+    { id: 3, name: 'Mountain Railways', n: 12, seen: 12, art: pic('#2f6b52', 1) }, { id: 4, name: 'Cup Final', n: 1, art: pic('#256b2c', 3) },
+    { id: 5, name: 'The House at the End of Marsh Lane, Part One', n: 1, art: pic('#5a3b7a', 4) }].map((o) => ({ ...o, s: 'here' }));
+  let bin = [], view = 'list', at = 0, choice = 0, acts = [], menuFor = null;
+  const eps = (n) => n === 1 ? '1 recording' : `${n} episodes`;
+
+  function data() {
+    if (view === 'bin') return [...bin.map((o) => ({ o, name: o.name, sub: eps(o.n), act: 'OK to bring back', art: o.art, go: () => { bin = bin.filter((b) => b !== o); bringBack(o); draw(); } })),
+      ...(bin.length ? [{ name: 'Erase all for good', sub: 'Frees the space now', act: '', art: '', go: eraseAll }] : [{ name: 'Nothing here', sub: 'Press Back to see your recordings', act: '', art: '', go: () => leave() }])];
+    return [...items.map((o) => o.s === 'gone' ? { o, gone: 1, name: o.name + ' deleted', act: 'Undo', go: () => { if (performance.now() - o.t > 400) { bin = bin.filter((b) => b !== o.binned); bringBack(o.binned); hf.announce(o.name + ' is back'); draw(); } } }
+      : { o, name: o.name, sub: o.n > 1 ? `${o.n} episodes, ${!o.seen ? 'none' : o.seen === o.n ? 'all' : o.seen} watched` : 'Recording', act: '', art: o.art, go: () => menu(o) }),
+      { name: 'Recently deleted', sub: bin.length ? 'Kept until the box is full' : 'Empty', act: String(bin.length), art: '', go: () => { items = items.filter((o) => o.s === 'here'); view = 'bin'; at = 0; draw(); } }];
+  }
+  function draw() {
+    $('title').textContent = view === 'bin' ? 'Recently deleted' : 'Recordings';
+    const d = data(); at = Math.max(0, Math.min(d.length - 1, at)); rows.innerHTML = '';
+    d.forEach((r, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cov-row' + (r.gone ? ' is-gone' : '');
+      b.innerHTML = `${r.gone ? '' : r.art || '<span></span>'}<span style="min-width:0"><b></b>${r.sub ? '<small></small>' : ''}</span><em></em>`;
+      if (!r.gone && !r.art) b.style.gridTemplateColumns = 'minmax(0,1fr) auto', b.firstChild.remove(), b.style.setProperty('padding-left', '28px', 'important');
+      b.querySelector('b').textContent = r.name; if (r.sub) b.querySelector('small').textContent = r.sub; b.querySelector('em').textContent = r.act;
+      b.onclick = () => { at = i; paint(); r.go(); }; b.onpointermove = () => { if (at !== i) { at = i; paint(); } };
+      b.onfocus = () => { if (at !== i) { at = i; paint(); } };
+      rows.append(b);
+    });
+    paint();
+  }
+  function paint() {
+    [...rows.children].forEach((b, i) => { b.classList.toggle('is-on', i === at); b.tabIndex = i === at ? 0 : -1; });
+    const b = rows.children[at]; if (!b) return;
+    if (!hf.preview && ask.hidden) b.focus({ preventScroll: true });
+    const top = b.offsetTop - rows.offsetTop, lim = rows.clientHeight - 150;
+    if (top - rows.scrollTop > lim) rows.scrollTop = top - lim; else if (top - 10 < rows.scrollTop) rows.scrollTop = Math.max(0, top - 10);
+  }
+  const leave = () => { view = 'list'; at = items.length; draw(); };
+  function bringBack(b) { const o = items.find((x) => x.id === b.id); if (o) { if (o.s === 'gone') { o.s = 'here'; o.n = b.all; o.seen = b.wasSeen; } else { o.n += b.n; o.seen += b.seen; } } else { items.push({ ...b, s: 'here' }); items.sort((x, y) => x.id - y.id); } }
+
+  function screen(art, title, text, list, start = 0) {
+    acts = list; choice = start;
+    ask.innerHTML = `<div class="cov-left">${art || ''}<h2 id="cov-h"></h2><p id="cov-p"></p></div><div class="cov-right"></div>`;
+    $('h').textContent = title; $('p').textContent = text;
+    list.forEach(([label, sub, fn, bad], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cov-act' + (bad ? ' is-bad' : ''); b.textContent = label; if (sub) { const s = document.createElement('small'); s.textContent = sub; b.append(s); } b.onclick = fn; b.onpointermove = () => { if (choice !== i) { choice = i; mark(); } }; b.onfocus = () => { if (choice !== i) { choice = i; mark(); } }; ask.lastChild.append(b); });
+    ask.hidden = false; page.inert = true; mark();
+  }
+  function mark() { [...ask.lastChild.children].forEach((b, i) => { b.classList.toggle('is-on', i === choice); b.tabIndex = i === choice ? 0 : -1; }); if (!hf.preview) ask.lastChild.children[choice].focus({ preventScroll: true }); }
+  function close() { ask.hidden = true; page.inert = false; draw(); }
+
+  function menu(o) { screen(o.art, o.name, o.n > 1 ? `${o.n} episodes, ${!o.seen ? 'none' : o.seen === o.n ? 'all' : o.seen} watched` : 'Recorded on Tuesday', [['Play', '', close], ['Delete', o.n > 1 ? 'Choose what goes' : '', () => (o.n > 1 ? series(o) : gone(o))], ['Back', '', close]]); }
+  function series(o) {
+    const left = o.n - o.seen, list = [[`Keep all ${o.n}`, '', close]];
+    if (o.seen && left) list.push([`Delete the ${o.seen} watched`, `Keeps ${eps(left)}`, () => part(o)]);
+    list.push([`Delete all ${o.n}`, left ? `${left} not watched yet` : 'You have watched them all', () => gone(o), true]);
+    screen(o.art, `Delete ${o.name}?`, `${o.n} episodes for everyone on this TV.` + (left ? ` ${left} not watched yet.` : ''), list);
+  }
+  function gone(o) { o.binned = { ...o, all: o.n, wasSeen: o.seen, seen: o.seen || 0 }; bin.unshift(o.binned); o.s = 'gone'; o.t = performance.now(); close(); hf.announce(`${o.name} deleted. Press OK to undo.`); }
+  function part(o) { bin.unshift({ ...o, n: o.seen, seen: o.seen, all: o.seen }); o.n -= o.seen; o.seen = 0; close(); hf.announce(`Watched episodes deleted. ${eps(o.n)} left.`); }
+  function eraseAll() { screen('', bin.length === 1 ? `Erase ${bin[0].name} for good?` : 'Erase everything here for good?', 'After this nobody can bring them back.', [['Keep', '', close], ['Erase for good', '', () => { bin = []; close(); hf.announce('Erased'); }, true]]); }
+
+  addEventListener('keydown', (e) => {
+    const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); if (ask.hidden) { at = Math.max(0, Math.min(rows.children.length - 1, at + d)); paint(); } else { choice = Math.max(0, Math.min(acts.length - 1, choice + d)); mark(); } }
+    else if (e.key === 'Escape') { if (!ask.hidden) close(); else if (view === 'bin') leave(); }
+    else if (e.key === 'Enter' && document.activeElement === document.body && !hf.preview) { e.preventDefault(); (ask.hidden ? rows.children[at] : ask.lastChild.children[choice]).click(); }
+  });
+  addEventListener('wheel', (e) => { if (ask.hidden && e.deltaY) { at = Math.max(0, Math.min(rows.children.length - 1, at + Math.sign(e.deltaY))); paint(); } }, { passive: true });
+  hf.on('voice', (t) => { const w = t.toLowerCase(); if (/undo|bring back/.test(w)) { const i = items.findIndex((o) => o.s === 'gone'); if (i >= 0) { at = i; rows.children[i].click(); } } else if (/keep|back|cancel/.test(w) && !ask.hidden) close(); });
+  draw();
+  if (hf.preview) {
+    series(items[0]); let on = true, n = 0;
+    hf.on('pause', () => { on = false; }); hf.on('resume', () => { on = true; });
+    setInterval(() => { if (on) { choice = [1, 2, 1, 0][n++ % 4]; mark(); } }, 1800);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+
+</body>
+</html>

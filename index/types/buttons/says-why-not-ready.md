@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Nothing to do yet: Save changes is grey until something changes. "Nothing has changed."
 - Pressing a grey button never does the action. It makes the reason stand out and reads it aloud
 - Up to about four conditions. With more, use a normal button and a list of errors
+- The list opens below the button and moves nothing beside it. A long value is cut with three dots, not wrapped
 
 ## States
 

@@ -222,3 +222,7 @@ will not move a native slider or select: a demo that relies on those must handle
 Add a block to `kit/themes.css` and an entry to `kit/themes.json`, then run `check-themes`. It covers text, muted, accent and status colours on
 `bg`, `surface` and `surface-2` at 4.5:1, text on both accents at 4.5:1, and chart colours at 3:1. `tokens.css` repeats the first theme as the default.
 Themes may change `--radius`, `--shadow` and `--font-display`, never the body font, so layouts do not reflow.
+
+## Many agents at once
+
+Scripts that open a browser take turns: at most one per CPU core hold one at the same time, the others wait up to a minute. `HF_BROWSERS=<number>` changes the limit.

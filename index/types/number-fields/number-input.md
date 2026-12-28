@@ -4,7 +4,7 @@
 A plain box for typing a number, with a unit or prefix and a short hint.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any number people already know: a quantity, a weight, a rate, a number of days.
 - Avoid when: It is money in more than one currency, a small number that changes by one, or a value to explore.
@@ -31,6 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
+- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press
 - Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field
 - A number that breaks a rule stays exactly as typed. The line below says the rule and offers the nearest allowed number as a button. Nothing is rounded, capped or cleared silently
 - Spaces, commas, a currency sign and a typed unit are accepted and tidied: "2.5kg" is fine
@@ -38,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Decimals only where they make sense. A whole number field offers the nearest whole number
 - Blank is not zero. An empty box says nothing until the form is sent
 - The scroll wheel never changes the number
+- An error goes as soon as the typed number is allowed, before the field is left
 
 ## States
 
@@ -55,8 +57,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: into the box with everything selected
 - Up and Down: one more or one less, inside the limits
-- Enter: checks and tidies the number, and sends the form where there is one
-- Escape: puts back what was there when the field was entered
+- Enter: checks and tidies the number, selects it, and sends the form where there is one
+- Escape: puts back the last number that was allowed
 
 ## On a phone
 
@@ -86,3 +88,11 @@ Full width with 16 px text. Whole numbers open the number keypad, decimals the o
 - [Number stepper](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/step-or-type.md): Minus and plus buttons around a number you can also type.
 - [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md): Type or paste an amount any way; it is formatted as money when you leave.
 - [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
+
+## Tested by agents, not by people
+
+- Feel: Plain and quick. It says nothing until you leave, then names the rule and offers a number.
+- Reached 8 of 10 goals, 3.1 presses on average, ease 5.7 of 7
+- Easy: Replacing a number takes one press and typing; An error always comes with a button that fixes it
+- Hard: Nothing helps somebody who has no number in mind; An error under one field pushes the rows below down
+- Verdict: ship

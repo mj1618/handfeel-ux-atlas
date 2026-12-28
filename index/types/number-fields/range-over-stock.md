@@ -4,7 +4,7 @@
 Two handles under a bar chart that shows how many items sit at each price.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Filtering many products, homes or bookings by price, size or date.
 - Avoid when: There are fewer than about 30 items. Two boxes or a few price bands do the job.
@@ -31,6 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
+- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press
 - Handles move in whole dollars, boxes take cents. Both limits are included
 - Handles stop at each other. A press on the track does nothing, because it is not clear which handle was meant
 - Bars are inset by half a handle, so each stands above the place that selects it. The lowest bar is 3 px, so a single item can be seen
@@ -40,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The scale here is straight. When most items crowd into a small part of the track, give each part a similar number of items and label it
 - Bars count what the other filters leave, not what this one leaves
 - Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field
+- From above the dearest item says so: "Nothing costs $900. The highest price is $198.95." with "Go back to $20"
 
 ## States
 
@@ -53,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: Any price, lower handle, upper handle, From, To, button. The order never changes
 - Arrow keys on a handle: $1. Page Up and Page Down: a tenth of the range
 - Up and Down in a box: $1
-- Enter in a box: reads it and applies the range
+- Enter in a box: reads it, applies the range and selects the number
 - Escape in a box: back to the last good range
 
 ## On a phone
@@ -82,3 +84,12 @@ In a sheet from the bottom with the button fixed under it. Handles are 24 px in 
 - [Slider with number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
 - [Quick filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/one-press-chips.md) in Filters: Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
+
+## Tested by agents, not by people
+
+- Feel: The bars make the first drag a sensible one, and the count on the button settles the rest.
+- Reached 10 of 10 goals, 2.9 presses on average, ease 6.2 of 7
+- Easy: Dragging changes bars, boxes and count together; One press goes back to any price
+- Hard: The count waits until a typed box is left; Five steps for two exact limits
+- Still open: In dark themes the slider handle is filled with the page colour and looks like a hole. This comes from the shared kit.
+- Verdict: ship

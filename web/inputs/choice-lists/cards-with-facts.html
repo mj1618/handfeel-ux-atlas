@@ -28,6 +28,7 @@
   .facts { display: grid; align-content: start; gap: 6px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; }
   .facts > div { display: flex; justify-content: space-between; gap: 8px; }
   .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-align: right; }
+  .is-bad .opt:not(.is-off) .ui-radio { border-color: var(--bad); }
   .is-off { background: var(--surface-2); border-color: var(--line); } .is-off .price, .is-off dd { color: var(--text-muted); font-weight: var(--fw-regular); } .is-off .text { color: var(--text); }
   .foot { display: flex; align-items: center; gap: 16px; margin-top: 20px; } .foot p { margin: 0; }
   @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; gap: 0 12px; } .opt { margin-bottom: 12px; } .foot { margin-top: 8px; } }
@@ -43,7 +44,7 @@
     .facts > div { justify-content: start; } .facts dt { flex: 0 0 92px; } .facts dd { text-align: left; }
     .is-off .facts { display: none; }
     .foot { position: sticky; bottom: 0; z-index: 2; flex-direction: column; align-items: stretch; gap: 8px; margin: 0 -16px; padding: 12px 16px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
-    .foot p { order: -1; } .foot p:empty { display: none; }
+    .foot p { order: -1; } .foot p:empty::before { content: "Nothing selected"; color: var(--text-muted); } /* the line is always there, so the button never moves */
   }
 </style>
 </head>
@@ -92,12 +93,12 @@
   const sync = () => { const o = chosen(); $('#picked').textContent = o ? line(o) : ''; };
 
   /* An error that is solved keeps its room, or the list would jump under a second press */
-  $('.grid').addEventListener('change', () => { $('#error').style.visibility = 'hidden'; sync(); });
+  $('.grid').addEventListener('change', () => { $('#error').style.visibility = 'hidden'; $('.how').classList.remove('is-bad'); sync(); });
   $('#form').addEventListener('submit', (e) => {
     e.preventDefault();
     const o = chosen();
     if (o) { $('#picked').textContent = `Saved: ${line(o)}`; return; }
-    $('#error').hidden = false; $('#error').style.visibility = ''; hf.announce('Select a delivery method');
+    $('#error').hidden = false; $('#error').style.visibility = ''; $('.how').classList.add('is-bad'); hf.announce('Select a delivery method');
     $('[name="how"]').focus({ preventScroll: true }); $('legend').scrollIntoView({ block: 'nearest' });
   });
 
@@ -107,7 +108,7 @@
     o.querySelector('.text').textContent = 'Brought by a courier between 8 am and 8 pm. An adult has to sign for it, and the driver may ask to see photo ID.';
   }
   if (ui.state === 'chosen') $('[value="express"]').checked = true;
-  if (ui.state === 'error') $('#error').hidden = false;
+  if (ui.state === 'error') { $('#error').hidden = false; $('.how').classList.add('is-bad'); }
   sync();
 </script>
 </body>

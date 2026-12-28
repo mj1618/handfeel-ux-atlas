@@ -24,7 +24,7 @@
   .state:empty { display: none; } .state .ui-icon { color: var(--good); }
   .state.is-bad, .state.is-bad .ui-icon { color: var(--bad); }
   .state .ui-btn { position: relative; height: 18px; font-size: var(--fs-13); } .state .ui-btn::before { content: ""; position: absolute; inset: -4px 0; }
-  .side { display: flex; flex-direction: column; }
+  .side { display: flex; flex-direction: column; } .side:has(> .state:not(:empty)) .k { padding-top: 0; } /* the label makes room, so the rows below stay put */
   .v { position: relative; min-width: 0; }
   /* The value and the box have the same type, padding and width, so opening it does not move a letter */
   .val, .box { display: block; width: 100%; margin: 0; padding: 7px 78px 7px 10px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 22px; text-align: left; white-space: pre-wrap; overflow-wrap: break-word; }
@@ -38,11 +38,11 @@
   /* An error or a hint floats under the box: nothing below is pushed down, so the next press still lands */
   .float { position: absolute; z-index: 3; top: calc(100% + 4px); left: 0; margin: 0; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); }
   @media (max-width: 640px) {
-    .row { grid-template-columns: minmax(0, 1fr); padding: 10px 0 6px; } .k { padding: 0; }
+    .row { grid-template-columns: minmax(0, 1fr); padding: 8px 0 4px; } .k { padding: 0; }
     .side { flex-direction: row; justify-content: space-between; align-items: center; min-height: 24px; }
     .state .ui-btn { height: 24px; } .state .ui-btn::before { inset: -10px -4px; }
-    .v { margin-inline: -11px; } .val, .box { font-size: 16px; line-height: 24px; padding: 9px 96px 9px 10px; } .val > .ui-icon { top: 13px; right: 14px; }
-    .acts { top: 0; right: 0; gap: 0; } .acts .ui-btn { --_h: 44px; }
+    .v { margin-inline: -11px; } .val, .box { font-size: 16px; line-height: 24px; padding: 11px 98px 11px 10px; } .val > .ui-icon { top: 15px; right: 14px; }
+    .acts { top: 2px; right: 2px; gap: 0; } .acts .ui-btn { --_h: 44px; }
   }
 </style>
 </head>
@@ -118,7 +118,7 @@ function wire(f, row) {
   function saved(old, stay) {
     const mine = f.value;
     say(`${ui.icon('check', 'sm')}<span>Saved</span><button type="button" class="ui-btn ui-btn--link" aria-label="Undo the change to ${f.label.toLowerCase()}">Undo</button>`);
-    $('.ui-btn', status).onclick = () => { f.value = old; if (!editing) read(); say('Undone'); $('button', v)?.focus(); store().catch(() => failed(mine)); timer = setTimeout(() => say(''), 4000); };
+    $('.ui-btn', status).onclick = () => { f.value = old; if (!editing) read(); say('Undone'); ui.say(`${f.label} changed back.`); $('button', v)?.focus(); store().catch(() => failed(mine)); timer = setTimeout(() => say(''), 4000); };
     if (!stay) timer = setTimeout(() => { if (!status.contains(document.activeElement)) say(''); }, 10000);
   }
   function failed(old) {

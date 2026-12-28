@@ -99,6 +99,10 @@ Goals:
 | Reassign before delete | 5/5 | 3 | 5/5 | 5.4 | 5/5 | 3 | 5/5 | 5.4 | 0 |
 | Scheduled deletion with grace period | 5/5 | 2.2 | 5/5 | 5.8 | 5/5 | 2.2 | 5/5 | 5.6 | 0 |
 
+## On other devices
+
+[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json), [Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/component.json), [Foldable](https://mj1618.github.io/handfeel-ui-library/components/foldable/confirmations-on-foldable/component.json), [Tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/confirmations-on-tablet/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/confirmations-on-car/component.json), [TV](https://mj1618.github.io/handfeel-ui-library/components/tv/confirmations-on-tv/component.json), [Spatial](https://mj1618.github.io/handfeel-ui-library/components/spatial/confirmations-on-spatial/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/confirmations-on-kiosk/component.json), [Home](https://mj1618.github.io/handfeel-ui-library/components/home/confirmations-on-home/component.json), [E-ink](https://mj1618.github.io/handfeel-ui-library/components/eink/confirmations-on-eink/component.json), [Panel](https://mj1618.github.io/handfeel-ui-library/components/panel/confirmations-on-panel/component.json)
+
 ## Often used with it
 
 [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md)
