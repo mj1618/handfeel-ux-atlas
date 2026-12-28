@@ -32,7 +32,7 @@
   .open:focus-visible { outline: 0; } .open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
   .open:hover::after { background: var(--wash-1); }
   .open b { display: block; font-weight: var(--fw-medium); line-height: 20px; }
-  .item:not([data-side]) .ui-two { white-space: normal; }
+  .open small { text-wrap: pretty; }
   .item:not([data-side]) .ui-two > * { white-space: normal; }
   .time { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .top > .ui-btn { z-index: 1; }
@@ -162,7 +162,8 @@ Walsh family|4||5|11:15 am`.trim().split('\n').map((line, i) => {
 const people = (n) => (n === 1 ? '1 person' : `${n} people`);
 /* People first in every row, so the same fact is always in the same place. The line wraps and is never cut: it holds allergies. */
 const support = (h) => [people(h.people), h.avoid && h.avoid[0].toLowerCase() + h.avoid.slice(1)].filter(Boolean).join(', ');
-const initials = (h) => h.name.replace(/[^A-Za-z]/g, '').slice(0, 2);
+const initials = (h) => { const two = h.name.replace(/[^A-Za-z]/g, '').slice(0, 2); return two[0].toUpperCase() + two.slice(1).toLowerCase(); };
+const when = (day) => (day < 2 ? DAYS[day].word.toLowerCase() : DAYS[day].short);
 const crates = (n) => (n < 3 ? '1 crate' : n < 6 ? '2 crates' : '3 crates');
 
 const $ = (id) => document.getElementById(id), state = ui.state;

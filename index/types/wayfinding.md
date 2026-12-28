@@ -6,6 +6,9 @@ Know where this page sits, step up a level or across to the next record, and jum
 6 options: Breadcrumbs with a collapsed middle, Table of contents beside the text, Back link with previous and next, Sticky section bar, Breadcrumbs with sibling menus, Guide split into pages. Most useful first. Address: `wayfinding`. Usefulness: 79 of 100. Section: Navigation. Also called: breadcrumbs, breadcrumb trail, back link, back button, table of contents, TOC, on this page, in-page navigation, anchor navigation, scrollspy, section nav, jump links, skip link, previous and next.
 Try them side by side: https://mj1618.github.io/handfeel/?type=wayfinding
 
+Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
+It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+
 ## Choose
 
 - If the product has three or more levels, and people land deep in it from search, email or a shared link: **Breadcrumbs with a collapsed middle** (`collapsed-breadcrumbs`). It is the only option that shows the whole way up, and it costs one quiet line. Leave it out of flat products.
@@ -375,7 +378,7 @@ Same bar at the top edge, scrolling sideways, with the edges fading to show ther
 **Also consider**
 
 - Table of contents beside the text (`wayfinding/sticky-contents`): All headings of a long page stay beside the text. The one being read is marked, and any is one press away. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/sticky-contents.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/sticky-contents.jpg)
-- tabs (not in the index yet)
+- Tabs (`tabs`): Switch between the parts of one thing without losing your place. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
 - product-pages (not in the index yet)
 
@@ -593,7 +596,7 @@ Not separate options. Vary these yourself.
 
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
 - sidebars (not in the index yet)
-- tabs (not in the index yet)
+- Tabs (`tabs`): Switch between the parts of one thing without losing your place. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
 - app-shells (not in the index yet)
 - launchers (not in the index yet)
 - pagination (not in the index yet)

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs with the rest under More</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The workshop record, the same in every option of this type */
+  body { background: var(--surface); }
+  .car { width: 100%; max-width: 1040px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .car__head { display: flex; align-items: center; gap: var(--sp-4); }
+  .car__pic { flex: none; width: 88px; height: 60px; border-radius: var(--r-md); background: var(--surface-2); overflow: hidden; }
+  .car__pic > svg, .shot > svg { width: 100%; height: 100%; }
+  .car__head :is(h1, h2) { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .car__head p { margin: 0; color: var(--text-muted); }
+  .sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); min-height: 36px; margin: 0 0 var(--sp-3); }
+  .sum > p { margin: 0; color: var(--text-muted); } .sum b { color: var(--text); font-weight: var(--fw-strong); }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+  .shot { display: block; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; background: color-mix(in oklab, var(--_t, var(--c1)) 14%, var(--surface)); }
+  .shots p { margin: 6px 0 0; font-size: var(--fs-13); line-height: 18px; } .shots small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .ui-table :is(th, td):first-child { padding-left: 0; } .ui-table :is(th, td):last-child { padding-right: 0; } .ui-table tbody tr:hover { background: none; }
+  .ui-table--reflow :is([data-m="title"], [data-m="meta"], [data-m="status"]) { grid-column: 1 / span 2 !important; }
+  .only-narrow { display: none; } @container ui-table (max-width: 640px) { .only-narrow { display: inline; } .ui-table--reflow tbody tr { padding-inline: 0; } }
+  .price { width: 92px; margin-left: auto; } .price .ui-input { height: 32px; }
+  .note { display: grid; gap: var(--sp-2); margin-bottom: var(--sp-6); max-width: 640px; } .note > div { display: flex; align-items: center; gap: var(--sp-3); }
+  .was { max-width: 640px; }
+  .facts { max-width: 640px; }
+  .ui-empty { padding-block: var(--sp-8); }
+  @media (max-width: 640px) {
+    .car { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+    .car__head { gap: var(--sp-3); } .car__pic { width: 64px; height: 48px; } .car__head :is(h1, h2) { font-size: 20px; line-height: 26px; }
+    .shots { grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .price .ui-input { height: 44px; }
+  }
+
+  /* This option */
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); margin-top: var(--sp-5); align-items: start; }
+  .car__head > .ui-btn { margin-left: auto; align-self: start; }
+  .side { padding-top: 10px; } .side h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .cols.has-side { grid-template-columns: minmax(0, 1fr) 296px; }
+  .strip { position: sticky; top: 0; z-index: 3; display: flex; gap: var(--sp-5); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .strip .ui-tabs { flex: 0 1 auto; margin: 0; padding: 0; background: none; overflow: visible; margin-bottom: -1px; }
+  .more { margin-bottom: -1px; } .more[aria-expanded="true"] { color: var(--text); } .more > .ui-icon:last-child { margin-left: -2px; }
+  .ui-tab > .bad, .ui-menu .bad { color: var(--bad) !important; }
+  .panel { padding-top: var(--sp-5); outline-offset: 4px; }
+  @media (max-width: 860px) { .side, #details { display: none; } .cols.has-side { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui-tab { height: 44px; } .cols { margin-top: var(--sp-3); } .ui-menu__item { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="car">
+  <header class="car__head"><div id="head" style="display:contents"></div><button type="button" class="ui-btn" id="details" aria-expanded="true" aria-controls="side"><i data-ui-icon="sidebar"></i>Details</button></header>
+  <div class="cols has-side" id="cols">
+    <div>
+      <div id="top"></div>
+      <div class="strip" id="strip"><div class="ui-tabs" role="tablist" aria-label="Parts of this record" id="tabs"></div><button type="button" class="ui-tab more" id="more" data-ui-menu="rest" data-ui-align="end"></button></div>
+      <div class="ui-menu" id="rest" popover aria-label="More parts of this record"></div>
+      <div id="panels"></div>
+    </div>
+    <aside class="side" id="side" aria-label="Details"><h2>Details</h2><dl class="ui-dl"><dt>Owner</dt><dd>Orla Tennant</dd><dt>Phone</dt><dd class="ui-num">02 5550 0142</dd><dt>Registration</dt><dd>FOX 067</dd><dt>Came in</dt><dd>30 November</dd><dt>Ready</dt><dd>22 January</dd><dt>Agreed</dt><dd class="ui-num">$5,027.00</dd></dl></aside>
+  </div>
+</main>
+
+<script>
+(() => {
+  /* ---- The record: one invented car in an invented workshop ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const money = (n) => ui.money(n);
+  const WHEEL = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--a-ink)"/><circle cx="${x}" cy="${y}" r="${r * .56}" fill="var(--a-paper)"/><circle cx="${x}" cy="${y}" r="${r * .2}" fill="var(--a-ink)"/>`;
+  const PIC = {
+    car: (c = 'var(--a-main)') => `<path d="M6 92h148" stroke="var(--a-line)" stroke-width="2" stroke-linecap="round"/><path d="M101 57c2-9 22-9 27 4z" fill="var(--a-ink)"/><path d="M83 60c0-11 11-11 12 0z" fill="var(--a-ink)"/><path d="M62 59l9-16 4 1-7 16z" fill="var(--a-line)"/><path d="M11 83C8 71 14 65 29 62l35-4h42c24 0 40 5 43 14 2 5 1 9-1 11z" fill="${c}"/><path d="M14 74h133" stroke="var(--a-paper)" stroke-width="2" opacity=".75"/><path d="M72 60v21h28V60" fill="none" stroke="var(--a-ink)" stroke-width="1.5" opacity=".45"/><circle cx="18" cy="69" r="3.500" fill="var(--a-sun)"/>${WHEEL(39, 82, 13)}${WHEEL(123, 82, 13)}`,
+    van: () => `<path d="M6 96h148" stroke="var(--a-line)" stroke-width="2" stroke-linecap="round"/><path d="M12 86V64l12-4 9-24h108a6 6 0 0 1 6 6v44z" fill="var(--a-leaf)"/><path d="M30 58l7-16h15v16z" fill="var(--a-paper)"/><path d="M60 36v50M66 46h70v20H66z" fill="none" stroke="var(--a-paper)" stroke-width="2" opacity=".8"/>${WHEEL(38, 86, 12)}${WHEEL(122, 86, 12)}`,
+    saloon: (c = 'var(--a-warm)') => `<path d="M6 93h148" stroke="var(--a-line)" stroke-width="2" stroke-linecap="round"/><path d="M10 84V70c4-6 16-8 32-9l16-18c2-2 4-3 7-3h34c4 0 7 1 9 4l13 17c14 1 27 4 29 10v13z" fill="${c}"/><path d="M50 61l12-14h17v14zM85 47h14c3 0 5 1 6 3l8 11H85z" fill="var(--a-paper)"/><path d="M82 46v37" stroke="var(--a-ink)" stroke-width="1.500" opacity=".5"/>${WHEEL(37, 83, 13)}${WHEEL(122, 83, 13)}`,
+    brake: () => `<circle cx="80" cy="60" r="44" fill="var(--a-line)"/><circle cx="80" cy="60" r="36" fill="var(--a-paper)"/><circle cx="80" cy="60" r="15" fill="var(--a-ink)"/>${[0, 72, 144, 216, 288].map((a) => `<circle cx="${80 + 25 * Math.cos(a / 57.3)}" cy="${60 + 25 * Math.sin(a / 57.3)}" r="3.500" fill="var(--a-ink)"/>`).join('')}<path d="M112 34a42 42 0 0 1 8 40l-13-4a28 28 0 0 0-5-26z" fill="var(--a-warm)"/>`,
+    loom: () => `<path d="M10 40c40 0 40 30 70 30s34-34 70-34" fill="none" stroke="var(--a-warm)" stroke-width="5"/><path d="M10 52c42 0 42 26 70 26s36-22 70-22" fill="none" stroke="var(--a-main)" stroke-width="5"/><path d="M10 64c44 0 44 22 70 22s38-12 70-8" fill="none" stroke="var(--a-leaf)" stroke-width="5"/><rect x="66" y="58" width="28" height="38" rx="5" fill="var(--a-ink)"/><path d="M72 66h16M72 74h16M72 82h16" stroke="var(--a-sun)" stroke-width="3"/>`,
+    dials: () => `<rect x="8" y="26" width="144" height="70" rx="10" fill="var(--a-ink)"/>${[44, 100].map((x) => `<circle cx="${x + 4}" cy="61" r="25" fill="var(--a-paper)"/><circle cx="${x + 4}" cy="61" r="18" fill="none" stroke="var(--a-line)" stroke-width="2" stroke-dasharray="2 5"/><path d="M${x + 4} 61l${x > 50 ? 10 : -12} -12" stroke="var(--a-warm)" stroke-width="3" stroke-linecap="round"/><circle cx="${x + 4}" cy="61" r="3" fill="var(--a-ink)"/>`).join('')}`,
+    sill: () => `<path d="M0 74h160v24H0z" fill="var(--a-main)"/><path d="M0 20h70v54H0zM76 20h84v54H76z" fill="var(--a-soft)"/><path d="M8 86h144" stroke="var(--a-ink)" stroke-width="3" stroke-dasharray="4 4"/><path d="M96 82l22-34" stroke="var(--a-ink)" stroke-width="5" stroke-linecap="round"/><path d="M94 86l-9-9M94 86l-13 2M94 86l-5 12M94 86l8 11" stroke="var(--a-sun)" stroke-width="3" stroke-linecap="round"/>`,
+    carb: () => `<rect x="20" y="70" width="120" height="26" rx="4" fill="var(--a-line)"/>${[34, 92].map((x) => `<rect x="${x}" y="46" width="34" height="28" rx="4" fill="var(--a-main)"/><rect x="${x + 5}" y="22" width="24" height="26" rx="8" fill="var(--a-sun)"/><circle cx="${x + 17}" cy="60" r="7" fill="var(--a-paper)"/>`).join('')}<path d="M51 60h58" stroke="var(--a-ink)" stroke-width="3"/>`,
+  };
+  const pic = (name, label, c) => `<svg class="ui-art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid ${/car|van|saloon/.test(name) ? 'meet' : 'slice'}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${PIC[name](c)}</svg>`;
+
+  const DONE = 'ui-status--done', PART = 'ui-status--part';
+  let work = [
+    ['Rebuild the front brakes', '6.5', DONE, 'Done 4 December'], ['Weld the nearside sill', '9', DONE, 'Done 11 December'],
+    ['Replace the wiring behind the dash', '11', PART, 'Under way'], ['Refit and balance the carburettors', '4', '', 'Waits for a part'], ['New handbrake cable', '1.5', '', 'Not started']];
+  let parts = [
+    { name: 'Brake master cylinder', from: 'Alder Brake Supplies', qty: 1, cost: 184, state: 'Fitted', done: 1 }, { name: 'Front wheel cylinders', from: 'Alder Brake Supplies', qty: 2, cost: 125, state: 'Fitted', done: 1 },
+    { name: 'Nearside sill panel', from: 'Pressed Steel Panels', qty: 1, cost: 146, state: 'Fitted', done: 1 }, { name: 'Main wiring loom, cloth covered', from: 'Tallow Lane Autoelectrics', qty: 1, cost: 412, state: 'Being fitted' },
+    { name: 'Carburettor rebuild kit', from: 'Tallow Lane Autoelectrics', qty: 2, cost: null, ask: 1, state: 'Due 7 January' }, { name: 'Handbrake cable', from: 'Alder Brake Supplies', qty: 1, cost: 39.5, state: 'On the shelf' }];
+  let shots = [['car', 'As it arrived', '30 Nov', 1], ['brake', 'Front drum before', '1 Dec', 2], ['brake', 'Front drum after', '4 Dec', 6], ['sill', 'Sill cut back', '7 Dec', 4], ['sill', 'New panel welded', '10 Dec', 1], ['sill', 'Sealed and primed', '11 Dec', 6], ['dials', 'Dash before', '14 Dec', 3], ['loom', 'Old wiring out', '14 Dec', 2], ['loom', 'New loom laid in', '16 Dec', 1], ['dials', 'Dials cleaned', '17 Dec', 4], ['carb', 'Carburettors off', '17 Dec', 1], ['carb', 'Worn needle', '18 Dec', 2], ['loom', 'Fuse box wired', '18 Dec', 6], ['car', 'Put away for the break', '18 Dec', 3]];
+  let invoices = [['INV-861', 'Deposit', 1500, 'Paid 1 December', 1], ['INV-874', 'Brakes and sill', 1640, 'Paid 18 December', 1], ['INV-881', 'Wiring, first half', 600, 'Due 11 January']];
+  let visits = [['18 March 2024', 'Service, and both carburettors balanced', '68,410 miles'], ['9 August 2022', 'Gearbox rebuilt, new clutch', '64,975 miles'], ['14 May 2019', 'Repainted in pale blue', '61,020 miles'], ['3 October 2016', 'First visit: new hood and side windows', '57,388 miles']];
+  const missing = () => parts.filter((p) => p.cost === null);
+  const spent = () => parts.reduce((n, p) => n + (p.cost ?? 0), 0);
+  const owed = () => invoices.reduce((n, i) => n + (/^Due/.test(i[3]) ? i[2] : 0), 0);
+  const facts = (rows) => `<dl class="ui-dl ui-dl--rows facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  const sum = (text, button = '') => `<div class="sum"><p>${text}</p>${button}</div>`;
+
+  /* What each part says in one line, and what it holds */
+  const LINE = {
+    work: () => { const d = work.filter((w) => w[2] === DONE), h = (l) => l.reduce((n, w) => n + +w[1], 0); return work.length > 1 ? `<b>${d.length} of ${work.length} jobs done.</b> ${h(d)} of ${h(work)} hours used.` : `<b>One job, under way.</b> ${h(work)} hours planned.`; },
+    parts: () => `<b>${money(spent())} so far.</b> ${missing().length ? 'One price is missing.' : `${parts.length > 1 ? `All ${parts.length} parts have a price.` : 'One part, with its price.'}`}`,
+    photos: () => `<b>${shots.length > 1 ? `${shots.length} photos.</b> The last on` : 'One photo.</b> Taken on'} ${shots.at(-1)[2].replace('Dec', 'December')}.`,
+    invoices: () => `<b>${money(owed())} to be paid.</b> ${invoices.some((i) => i[4]) ? `${money(invoices.reduce((n, i) => n + (i[4] ? i[2] : 0), 0))} is paid.` : 'Nothing is paid yet.'}`,
+    history: () => `<b>In our care since ${visits.at(-1)[0].slice(-4)}.</b> ${visits.length > 1 ? `${visits.length} entries` : 'One entry'}.`,
+    quote: () => '<b>$5,027.00 agreed</b> on 27 November.',
+    roadtest: () => 'Planned for Wednesday 20 January.',
+    papers: () => 'Registered until 30 June 2027.',
+    owner: () => 'Orla Tennant, prefers a phone call.',
+    insurance: () => 'Covered by our policy while it is here.',
+    warranty: () => '12 months on all we did, from the day of handover.',
+  };
+  const PANEL = {
+    work: () => `${sum(LINE.work())}<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Job</th><th>State</th><th class="is-num">Hours</th></tr></thead><tbody>${work.map(([n, h, s, t]) => `<tr><td data-m="title">${n}</td><td data-m="meta"><span class="ui-status ${s}">${t}</span></td><td class="is-num" data-m="end">${h}<span class="only-narrow"> h</span></td></tr>`).join('')}</tbody></table></div>`,
+    parts: () => `<div data-line="parts">${sum(LINE.parts())}</div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Part</th><th>From</th><th>State</th><th class="is-num">Price</th></tr></thead><tbody>${parts.map((p, i) => `<tr><td data-m="title">${p.name}${p.qty > 1 ? ` <span class="ui-muted">× ${p.qty}</span>` : ''}</td><td class="ui-muted">${p.from}</td><td data-m="meta"><span class="ui-status ${p.done ? DONE : p.state === 'Being fitted' ? PART : ''}">${p.state}</span></td><td class="is-num" data-m="end">${p.ask ? `<div class="price"><input class="ui-input ui-input--num" data-price aria-label="Price of the ${p.name.toLowerCase()}" placeholder="Price" inputmode="decimal" autocomplete="off" value="${p.cost === null ? '' : p.cost.toFixed(2)}"></div>` : money(p.cost)}</td></tr>`).join('')}</tbody></table></div>`,
+    photos: () => `${sum(LINE.photos())}<ul class="shots">${shots.map(([p, t, d, c, paint]) => `<li><span class="shot" style="--_t:var(--c${c})">${pic(p, t, paint)}</span><p>${t}<small>${d}</small></p></li>`).join('')}</ul>`,
+    invoices: () => `${sum(`<span data-line="owed">${LINE.invoices()}</span>`, '<button type="button" class="ui-btn" data-invoice>Invoice the parts</button>')}<div data-blocked></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Number</th><th>For</th><th>State</th><th class="is-num">Amount</th></tr></thead><tbody data-invoices>${invoiceRows()}</tbody></table></div>`,
+    history: () => `<form class="note" data-note><label class="ui-label" for="note">Add a note</label><textarea class="ui-textarea" id="note" rows="2" placeholder="What should the next mechanic know?"></textarea><div><button class="ui-btn">Add note</button><span class="ui-small ui-muted" role="status" data-draft></span></div></form><ol class="ui-timeline was" data-visits>${visitRows()}</ol>`,
+    quote: () => `${sum(LINE.quote())}<dl class="ui-totals facts"><dt>Labour, 32 hours at $110.00</dt><dd>${money(3520)}</dd><dt>Parts, estimated</dt><dd>${money(1050)}</dd><dt>Tax, 10%</dt><dd>${money(457)}</dd><div class="ui-totals__sum"><dt>Total</dt><dd>${money(5027)}</dd></div></dl>`,
+    roadtest: () => `<div class="ui-empty"><i data-ui-icon="calendar"></i><h3>Not driven yet</h3><p>Planned for Wednesday 20 January, once the carburettors are balanced.</p></div>`,
+    papers: () => `${sum(LINE.papers())}${facts([['Registration', 'FOX 067'], ['Chassis number', '<span class="ui-num">LR-67-01148</span>'], ['Engine number', '<span class="ui-num">16E-04417</span>'], ['Colour on the papers', 'Dark green, repainted blue in 2019'], ['Registered until', '30 June 2027']])}`,
+    owner: () => `${sum(LINE.owner())}${facts([['Name', 'Orla Tennant'], ['Phone', '<span class="ui-num">02 5550 0142</span>'], ['Email', 'orla@tennant.example'], ['Best time to call', 'Weekdays after 4 pm'], ['May approve extra work', 'Up to $250.00 without a call']])}`,
+    insurance: () => `${sum(LINE.insurance())}${facts([['Agreed value', money(68000)], ['Our cover per car', money(90000)], ['Our policy ends', '31 March 2027'], ['Owner’s own cover', 'Paused until handover']])}`,
+    warranty: () => `${sum(LINE.warranty())}${facts([['Brakes, sill, wiring', 'Starts at handover, planned for 22 January'], ['Gearbox, 2022', 'Ended 9 August 2023'], ['Paint, 2019', 'Ended 14 May 2024']])}`,
+  };
+  const invoiceRows = () => invoices.map(([n, f, a, s, paid]) => `<tr><td data-m="title" class="ui-num">${n}</td><td data-m="meta">${f}</td><td data-m="status"><span class="ui-status ${paid ? DONE : ''}">${s}</span></td><td class="is-num" data-m="end">${money(a)}</td></tr>`).join('');
+  const visitRows = () => visits.map(([d, t, m]) => `<li class="is-done"><span>${ui.escape(t)}</span><time>${d}${m ? `, ${m}` : ''}</time></li>`).join('');
+  const head = (c = { name: 'Linnet Roadster, 1967', line: 'Orla Tennant. Ready on Friday 22 January.', art: 'car' }, h = 'h1') => `<div class="car__pic">${pic(c.art, '', c.paint)}</div><div><${h}>${c.name}</${h}><p>${c.line}</p></div>`;
+
+  /* Things that can be done inside the parts. `changed` tells the tabs. */
+  const changed = (what) => document.dispatchEvent(new CustomEvent('record', { detail: what }));
+  document.addEventListener('change', (e) => {
+    if (!e.target.matches('[data-price]')) return;
+    const n = parseFloat(e.target.value.replace(/[$,\s]/g, '')), ok = n > 0;
+    parts.find((p) => p.ask).cost = ok ? n : null; if (ok) e.target.value = n.toFixed(2);
+    $$('[data-line="parts"]').forEach((l) => { l.innerHTML = sum(LINE.parts()); });
+    if (ok) { e.target.removeAttribute('aria-invalid'); $$('[data-blocked]').forEach((b) => { b.innerHTML = ''; }); }
+    changed('price');
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-price]')) e.target.blur(); });
+  const blocked = () => $$('[data-blocked]').forEach((b) => { b.innerHTML = '<div class="ui-alert ui-alert--bad" role="alert" style="margin-bottom:16px"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">One part has no price</p><p>Add the price of the carburettor rebuild kit, then make the invoice.</p></div><button type="button" class="ui-btn ui-btn--sm" data-fix>Go to the price</button></div>'; if (b.offsetParent) requestAnimationFrame(() => b.scrollIntoView({ block: 'nearest' })); });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-invoice]')) return;
+    if (missing().length) { blocked(); changed('blocked'); return; }
+    if (invoices.some((i) => i[0] === 'INV-882')) return;
+    invoices.push(['INV-882', 'Parts', spent(), 'Draft, not sent']); showInvoices();
+    ui.toast('INV-882 is made as a draft.', { action: 'Undo', onAction: () => { invoices.pop(); showInvoices(); } });
+  });
+  const showInvoices = () => { $$('[data-invoices]').forEach((t) => { t.innerHTML = invoiceRows(); }); $$('[data-line="owed"]').forEach((t) => { t.innerHTML = LINE.invoices(); }); $$('[data-invoice]').forEach((b) => { b.disabled = invoices.at(-1)[0] === 'INV-882'; }); changed('invoices'); };
+  document.addEventListener('input', (e) => { if (e.target.id === 'note') { const has = !!e.target.value.trim(); $('[data-draft]').textContent = has ? 'Kept here until you add it' : ''; changed('draft'); } });
+  document.addEventListener('submit', (e) => {
+    if (!e.target.matches('[data-note]')) return; e.preventDefault();
+    const box = $('#note'), text = box.value.trim(); if (!text) return box.focus();
+    visits.unshift(['Today', text, '']); box.value = ''; $('[data-visits]').innerHTML = visitRows(); $('[data-draft]').textContent = 'Added'; changed('note');
+  });
+  const draft = () => !!$('#note')?.value.trim();
+
+  /* ---- The rest under More ---- */
+  const state = ui.state;
+  const TABS = [['work', 'Work'], ['parts', 'Parts'], ['photos', 'Photos', 14], ['invoices', 'Invoices'], ['history', 'History'], ['quote', 'Quote'], ['roadtest', 'Road test'], ['papers', 'Papers'], ['owner', 'Owner'], ['insurance', 'Insurance'], ['warranty', 'Warranty']];
+  const list = $('#tabs'), strip = $('#strip'), more = $('#more'), menu = $('#rest'), tabOf = (id) => $(`#tab-${id}`), panelOf = (id) => $(`#part-${id}`);
+  const lapsed = state === 'problem-in-more';
+  if (lapsed) PANEL.insurance = () => `<div class="ui-alert ui-alert--bad" id="lapsed" style="margin-bottom:16px"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Our cover ended on 14 December</p><p>The car may not be driven until it is renewed.</p></div><button type="button" class="ui-btn ui-btn--sm" id="renewed">It is renewed</button></div>${facts([['Agreed value', money(68000)], ['Our cover per car', money(90000)], ['Owner’s own cover', 'Paused until handover']])}`;
+  let now, picked = null, problem = lapsed;
+  try { if (state === 'default') picked = sessionStorage.getItem('foxglove-tab'); } catch { /* no storage */ }
+  if (!TABS.some((t) => t[0] === picked)) picked = null;
+
+  $('#head').innerHTML = head();
+  list.innerHTML = TABS.map(([id]) => `<button type="button" class="ui-tab" role="tab" id="tab-${id}" data-value="${id}" aria-controls="part-${id}"></button>`).join('');
+  $('#panels').innerHTML = TABS.map(([id]) => `<section class="panel" id="part-${id}" tabindex="0" hidden>${PANEL[id]()}</section>`).join('');
+  const isBad = (id) => problem && id === 'insurance';
+  const BAD = (text) => `${ui.icon('alert', 'sm').replace('class="', 'class="bad ')}<span class="ui-sr">, ${text}</span>`;
+  const label = () => TABS.forEach(([id, name, n]) => { tabOf(id).innerHTML = `<span>${name}</span>${n ? `<span class="ui-tab__n">${n}</span>` : ''}${isBad(id) ? BAD('one problem') : ''}${id === 'history' && draft() ? '<span class="ui-sr">, note not added yet</span>' : ''}`; });
+
+  /* As many as fit, in their fixed order. If not all fit, the last place belongs to what was last picked from More. */
+  function lay() {
+    TABS.forEach(([id]) => { tabOf(id).hidden = false; }); more.hidden = false;
+    more.innerHTML = `<span>More</span>${ui.icon('chevron-down', 'sm')}`;
+    const gap = parseFloat(getComputedStyle(list).columnGap), wide = Object.fromEntries(TABS.map(([id]) => [id, tabOf(id).offsetWidth + gap])), room = strip.clientWidth + gap;
+    const all = TABS.map((t) => t[0]), len = (ids) => ids.reduce((n, id) => n + wide[id], 0);
+    let shown = all;
+    if (len(all) > room) {
+      const left = room - (more.offsetWidth + gap + (problem ? 24 : 0)), fill = (must) => { const got = []; for (const id of all) { if (id === must) continue; if (len(got) + wide[id] + (must ? wide[must] : 0) > left) break; got.push(id); } return got; };
+      shown = fill(null);
+      const must = shown.includes(now) || !now ? (shown.includes(picked) ? null : picked) : now;
+      if (must) shown = [...fill(must), must];
+    }
+    const rest = all.filter((id) => !shown.includes(id));
+    TABS.forEach(([id]) => { tabOf(id).hidden = !shown.includes(id); });
+    more.hidden = !rest.length;
+    more.innerHTML = `<span>More</span>${rest.some(isBad) ? BAD('one problem inside') : ''}${ui.icon('chevron-down', 'sm')}`;
+    if (!rest.length && ui.hide) ui.hide(menu);
+    menu.innerHTML = TABS.filter(([id]) => rest.includes(id)).map(([id, name, n]) => `<button type="button" class="ui-menu__item" data-go="${id}"><span>${name}</span>${n ? `<kbd>${n}</kbd>` : ''}${isBad(id) ? BAD('one problem') : ''}</button>`).join('');
+  }
+  let width = 0; new ResizeObserver(() => { if (strip.clientWidth !== width) { width = strip.clientWidth; lay(); } }).observe(strip);
+
+  const read = {}, topOf = () => $('#top').getBoundingClientRect().top + scrollY;
+  let y = scrollY; addEventListener('scroll', () => { y = scrollY; }, { passive: true }); // read before a shorter panel can shrink the page
+  function show(id, first) {
+    if (id === now) return;
+    const stuck = y > topOf(); if (now) read[now] = stuck ? y : 0;
+    TABS.forEach(([t]) => { const is = t === id; tabOf(t).setAttribute('aria-selected', is); tabOf(t).tabIndex = is ? 0 : -1; panelOf(t).hidden = !is; });
+    now = id; panelOf(id).style.minHeight = stuck ? `${innerHeight - strip.offsetHeight}px` : '';
+    if (stuck) scrollTo({ top: Math.max(read[id] || 0, topOf()), behavior: 'instant' });
+    if (!first) { try { history.replaceState(null, '', `#${id}`); } catch { /* opened from disk */ } }
+  }
+  function pick(id) { // from the menu, or from a link
+    if (tabOf(id).hidden) { picked = id; try { if (state === 'default') sessionStorage.setItem('foxglove-tab', id); } catch { /* no storage */ } }
+    show(id); lay(); tabOf(id).focus();
+  }
+  menu.addEventListener('click', (e) => { const it = e.target.closest('[data-go]'); if (!it) return; ui.hide(menu); pick(it.dataset.go); hf.announce(`${tabOf(it.dataset.go).firstChild.textContent} opened`); });
+  list.addEventListener('ui:change', (e) => show(e.detail.value));
+  /* Arrow keys walk the tabs that can be seen, and then More */
+  strip.addEventListener('keydown', (e) => {
+    if (e.target === more && /^Arrow(Up|Down)$/.test(e.key)) return; // the menu opens
+    const row = [...$$('[role="tab"]:not([hidden])', list), ...(more.hidden ? [] : [more])], i = row.indexOf(e.target);
+    if (/^Arrow(Up|Down)$/.test(e.key)) return e.stopPropagation();
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: row.length - 1 }[e.key]; if (to === undefined || i < 0) return;
+    e.preventDefault(); e.stopPropagation(); const n = row[(to + row.length) % row.length]; n.focus(); if (n !== more) show(n.dataset.value);
+  });
+  addEventListener('hashchange', () => { const id = location.hash.slice(1); if (tabOf(id)) pick(id); });
+
+  $('#details').addEventListener('click', () => sideOpen($('#side').hidden));
+  function sideOpen(open) { $('#side').hidden = !open; $('#cols').classList.toggle('has-side', open); $('#details').setAttribute('aria-expanded', open); }
+  document.addEventListener('record', () => { label(); lay(); });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-fix]')) { pick('parts'); $('[data-price]').focus(); }
+    if (e.target.closest('#renewed')) { problem = false; $('#lapsed').remove(); label(); lay(); panelOf('insurance').focus({ preventScroll: true }); ui.toast('Marked as renewed.', { action: 'Undo', onAction: () => { problem = true; panelOf('insurance').innerHTML = PANEL.insurance(); label(); lay(); } }); }
+  });
+
+  label(); if (state === 'all-fit') sideOpen(false);
+  const asked = location.hash.slice(1); if (state === 'picked-from-more') picked = 'warranty'; else if (tabOf(asked)) picked = asked;
+  show(state === 'picked-from-more' ? 'warranty' : tabOf(asked) ? asked : 'work', true); lay();
+})();
+</script>
+</body>
+</html>

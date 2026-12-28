@@ -156,7 +156,8 @@ Walsh family|4||5|11:15 am`.trim().split('\n').map((line, i) => {
 const people = (n) => (n === 1 ? '1 person' : `${n} people`);
 /* People first in every row, so the same fact is always in the same place. The line wraps and is never cut: it holds allergies. */
 const support = (h) => [people(h.people), h.avoid && h.avoid[0].toLowerCase() + h.avoid.slice(1)].filter(Boolean).join(', ');
-const initials = (h) => h.name.replace(/[^A-Za-z]/g, '').slice(0, 2);
+const initials = (h) => { const two = h.name.replace(/[^A-Za-z]/g, '').slice(0, 2); return two[0].toUpperCase() + two.slice(1).toLowerCase(); };
+const when = (day) => (day < 2 ? DAYS[day].word.toLowerCase() : DAYS[day].short);
 const crates = (n) => (n < 3 ? '1 crate' : n < 6 ? '2 crates' : '3 crates');
 
 const $ = (id) => document.getElementById(id);
@@ -260,9 +261,9 @@ function route() {
   if (h) {
     if (record.hidden) place = scrollY;
     lastRow = id;
-    const when = h.done ? `Collected today at ${h.time}.` : `Collects ${h.day < 2 ? DAYS[h.day].word.toLowerCase() : `${DAYS[h.day].word} ${DAYS[h.day].date}`} at ${h.time}.`;
+    const line = h.done ? `Collected today at ${h.time}.` : `Collects ${h.day < 2 ? DAYS[h.day].word.toLowerCase() : `${DAYS[h.day].word} ${DAYS[h.day].date}`} at ${h.time}.`;
     record.innerHTML = `<a class="ui-btn ui-btn--ghost back" href="#list">${ui.icon('arrow-left')}${listPage.querySelector('h1').textContent}</a>
-      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${ui.escape(h.name)}</h1></div><p class="ui-pagehead__lead">${when}</p></header>
+      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${ui.escape(h.name)}</h1></div><p class="ui-pagehead__lead">${line}</p></header>
       <div class="ui-card"><div class="ui-card__body"><dl class="ui-dl ui-dl--rows">
         <div><dt>Household</dt><dd>${people(h.people)}</dd></div>
         <div><dt>Food to avoid</dt><dd>${ui.escape(h.avoid || 'Nothing')}</dd></div>

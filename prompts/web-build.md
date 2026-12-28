@@ -18,7 +18,7 @@ cd {{REPO}} && node -e 'const c=JSON.parse(require("fs").readFileSync("research/
 ```
 
 **1. Settle the options.** Challenge the brief. Would choosing this option change how a person does the job? If not, drop it into `smallVariations`.
-Is an approach missing that good products use? Add it. Two strong options beat six thin ones. Write one shared scenario for all options of the type, with rich and awkward data.
+Is an approach missing that good products use? Add it. Two strong options beat six thin ones. Write one shared scenario for all options of the type, with realistic data from an everyday business app (spec 4.1: no quirky stories).
 
 Whole pages and layouts should offer about five truly different options: somebody building an inbox page wants to see five layouts and their strengths and weaknesses.
 Name every option with the words a designer or developer would search for ("Three-pane inbox", "Magic link", "Icon rail sidebar"), never a poetic name. The briefs often have poetic names: replace them, and put synonyms in `aka`.
@@ -26,7 +26,7 @@ Name every option with the words a designer or developer would search for ("Thre
 **2. Build each demo**, `web/<section>/<type>/<option>.html`. Shared look from `kit/ui.css`; local CSS only for what the kit lacks. Real behaviour, every state in `spec`,
 designed at 1280 and at 390. It must be beautiful in the quiet way of a top product team: alignment, rhythm, type hierarchy, tabular numbers, restraint with colour.
 Start every file from the start file in `kit/ui.md` (`data-theme="plain"`, `data-today="2026-12-28"`), and use `ui.date.today()`, not `new Date()`.
-A small control is shown in a small believable setting, never alone in a void.
+**Spec section 4.1, "Clear at a glance", wins over everything else here:** a small control fills the picture itself, the ordinary version comes first with its usual forms and states, the names are the ones everybody knows, and each option is explained in one plain sentence.
 
 **3. Write `type.json`.** The `spec` of each option is the product: exact order of parts, what happens on each press, sorting, limits, timing, wording, edge cases, phone form.
 Somebody who never saw the demo must be able to rebuild it. `decide` lines read like advice from a senior designer. `compare` uses criteria that truly separate the options.

@@ -6,8 +6,8 @@ const STORE = 'handfeel:theme';
 
 export function createThemes({ themes, button, popover, onChange }) {
   const keys = themes.map((t) => t.key);
-  const system = matchMedia('(prefers-color-scheme: dark)');
-  const systemKey = () => (themes.find((t) => t.scheme === (system.matches ? 'dark' : 'light')) ?? themes[0]).key;
+  // Light for everybody, whatever the system says. Dark only when somebody picks it.
+  const systemKey = () => (keys.includes('paper') ? 'paper' : themes[0].key);
   const saved = () => { try { return localStorage.getItem(STORE); } catch { return null; } };
   const listeners = [onChange];
   let current = keys.includes(root.dataset.theme) ? root.dataset.theme : systemKey();
@@ -58,7 +58,6 @@ export function createThemes({ themes, button, popover, onChange }) {
     document.querySelectorAll('.dye').forEach((b) => b.setAttribute('aria-expanded', e.newState === 'open'));
     if (e.newState === 'open') radios[keys.indexOf(current)].focus({ preventScroll: true });
   });
-  system.addEventListener('change', () => { if (!saved()) set(systemKey(), false); });
 
   /** Opens under a button. The popover must live inside an open modal dialog to be reachable. */
   function openFrom(anchor) {

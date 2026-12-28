@@ -39,7 +39,7 @@
   .read .ui-btn { height: 24px; font-size: var(--fs-13); margin: -3px 0 -3px 4px; }
   .w-phone { width: 210px; } .w-code { width: 120px; } .w-vat { width: 170px; }
   .ui-input { font-variant-numeric: tabular-nums; }
-  @media (max-width: 640px) { .fields { gap: 16px; } .pair { display: grid; gap: 6px; } .w-phone { width: 230px; } .read { min-height: 18px; } .read .ui-btn { height: 28px; margin-block: -5px; } .read .ui-btn::before { inset: -8px -4px; } }
+  @media (max-width: 640px) { .pair { display: grid; gap: 6px; } .w-phone { width: 230px; } .read:empty { display: none; } .read .ui-btn { height: 28px; margin-block: -5px; } .read .ui-btn::before { inset: -8px -4px; } }
 </style>
 </head>
 <body>
@@ -48,7 +48,7 @@
 <form class="ui-card" aria-labelledby="h" novalidate>
   <header class="tree">
     <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 36h28" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/><path d="M22 36V20M22 28l5-4" stroke="var(--text-muted)" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="17" r="10.5" fill="var(--c6)"/><g fill="var(--surface)"><circle cx="18" cy="14.5" r="1.7"/><circle cx="25.5" cy="13" r="1.7"/><circle cx="22.5" cy="20.5" r="1.7"/></g></svg>
-    <div><h1 id="h">How to reach you about tree 14</h1><p>Bramley apple, planted 1968, beside the beehives</p></div>
+    <div><h1 id="h">Contact for tree 14</h1><p>Bramley apple, planted 1968, beside the beehives</p></div>
   </header>
   <div class="fields">
     <div class="ui-field"><label class="ui-label" for="phone">Phone number</label><p class="ui-help" id="phone-msg"></p>
@@ -124,7 +124,7 @@ function tidy(id, hint, read) {
   /* On leaving the box, or straight after pasting into an empty one */
   function leave(quiet) {
     const raw = el.value.trim(); if (!raw) { el.value = ''; line.replaceChildren(); if (!el.hasAttribute('aria-invalid')) say(); return false; }
-    if (raw === kept) return true;
+    if (raw === kept || (asTyped && raw === asTyped.text)) return true;
     const r = read(raw);
     if (r.error) { line.replaceChildren(); const was = msg.textContent; say(r.error); if (!quiet && was !== r.error) hf.announce(r.error); return false; }
     const before = asTyped && r.text === asTyped.text ? asTyped.raw : raw; // coming back and leaving again keeps the first text

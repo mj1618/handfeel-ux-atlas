@@ -51,7 +51,7 @@
   .float { position: absolute; z-index: 3; top: calc(100% + 4px); right: 0; max-width: 100%; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: var(--r-lg); background: var(--surface-float, var(--surface)); box-shadow: var(--shadow); }
   .float .ui-error { padding: 0 6px; }
   .tree .val, .tree .box { font-size: var(--fs-20); font-weight: var(--fw-strong); line-height: 28px; letter-spacing: -.012em; padding-block: 4px; } .tree .val > .ui-icon { top: 10px; } .tree .state { min-height: 0; }
-  .tree h1 { font: inherit; }
+  .tree h1 { font: inherit; } .under { display: flex; flex-wrap: wrap; gap: 0 14px; min-height: 20px; }
   .foot { padding: 14px 24px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); margin: 0; }
   .state .ui-btn::before { content: ""; position: absolute; inset: -3px 0; }
   @media (max-width: 640px) {
@@ -97,25 +97,24 @@ const FACTS = [
 const head = $('.tree > div'); head.innerHTML = '';
 for (const f of FACTS) {
   const row = document.createElement('div'); row.className = f.head ? 'title' : 'row';
-  row.innerHTML = f.head ? `<h1 id="h"><span class="ui-sr" id="k-${f.id}">${f.label}</span><div class="v"></div></h1><div class="state"></div>`
+  row.innerHTML = f.head ? `<h1 id="h"><span class="ui-sr" id="k-${f.id}">${f.label}</span><div class="v"></div></h1><div class="under"><p>Tree 14, beside the beehives</p><div class="state"></div></div>`
     : `<div class="side"><div class="k" id="k-${f.id}">${f.label}</div><div class="state"></div></div><div class="v"></div>`;
   (f.head ? head : $('#rows')).append(row); wire(f, row);
 }
-head.insertAdjacentHTML('beforeend', '<p>Tree 14, beside the beehives</p>');
 $('#foot').textContent = canEdit ? 'Press any text with a pencil to change it. Changes show on the public page at once.' : 'Only Odile Marsh and Sam Okonedo can change these.';
 
 function wire(f, row) {
-  const v = $('.v', row), status = $('.state', row); let editing = false, timer;
+  const v = $('.v', row), status = $('.state', row); let editing = false, timer, leaving = null; v.addEventListener('focusout', (e) => leaving?.(e));
   const say = (html, bad) => { clearTimeout(timer); status.className = `state${bad ? ' is-bad' : ''}`; status.innerHTML = html; };
 
   function read() {
-    editing = false; const locked = f.fixed || !canEdit;
+    editing = false; leaving = null; const locked = f.fixed || !canEdit;
     const text = f.value || (locked ? 'Nothing yet' : f.add ?? `Add ${f.label.toLowerCase()}`), empty = f.value ? '' : ' is-empty';
     v.innerHTML = locked ? `<div class="val${empty}">${ui.escape(text)}</div>` : `<button type="button" class="val${empty}" aria-labelledby="edit k-${f.id} val-${f.id}"><span id="val-${f.id}">${ui.escape(text)}</span>${ui.icon(f.value ? 'edit' : 'plus', 'sm')}</button>`;
     if (!locked) $('button', v).onclick = () => { if (!String(getSelection())) edit(); }; // dragging over the text still selects it
   }
   function edit(draft = f.value, focus = true) {
-    editing = true; if (!status.classList.contains('is-bad')) say('');
+    editing = true; leaving = null; if (!status.classList.contains('is-bad')) say('');
     v.innerHTML = `<textarea class="box" rows="1" aria-labelledby="k-${f.id}" aria-describedby="e-${f.id}" spellcheck="${!!f.long}" autocomplete="off"${f.long ? '' : ' enterkeyhint="done"'}></textarea>
       <div class="float"><p class="ui-error" id="e-${f.id}" hidden></p><button type="button" class="ui-btn ui-btn--primary ui-btn--sm">Save</button><button type="button" class="ui-btn ui-btn--sm">Cancel</button></div>`;
     const el = $('.box', v), [save, cancel] = v.querySelectorAll('.float button'); el.value = draft;
@@ -133,7 +132,7 @@ function wire(f, row) {
     el.oninput = () => { if (!f.long && /\n/.test(el.value)) el.value = el.value.replace(/\s*\n\s*/g, ' '); size(); if (el.hasAttribute('aria-invalid')) error(f.check(el.value.trim())); };
     el.onkeydown = (e) => { if (e.isComposing) return; if (e.key === 'Escape') { e.preventDefault(); leave(); } else if (e.key === 'Enter' && (!f.long || e.metaKey || e.ctrlKey)) { e.preventDefault(); done(true); } };
     // Going elsewhere on the page keeps the change. Going to another window leaves the box open.
-    v.onfocusout = (e) => { if (editing && document.hasFocus() && !v.contains(e.relatedTarget)) done(false); };
+    leaving = (e) => { if (editing && document.hasFocus() && !v.contains(e.relatedTarget)) done(false); };
     save.onclick = () => done(true); cancel.onclick = leave;
   }
   async function keep(old) {

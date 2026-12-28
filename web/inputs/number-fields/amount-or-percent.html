@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amount or percent: a discount on an order</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .stage { max-width: 440px; margin: 0 auto; padding: 40px 20px 48px; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+  .stage > header p { margin: 2px 0 0; }
+  .sums { padding: var(--sp-5); display: grid; gap: var(--sp-3); }
+  .sums > div:not(.box) { display: flex; justify-content: space-between; gap: var(--sp-4); }
+  .sums .total { align-items: baseline; padding-top: var(--sp-3); border-top: 1px solid var(--line); font-weight: var(--fw-strong); }
+  .total b { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; }
+  .box { padding: var(--sp-4) var(--sp-5); border-block: 1px solid var(--line); background: var(--bg); }
+  .box .ui-field { grid-template-columns: minmax(0, 1fr); }
+  .box .ui-control { max-width: 260px; padding-right: 3px; }
+  .box .ui-segment { padding: 2px; flex: none; align-self: stretch; margin-block: 3px; border-radius: var(--r-sm); }
+  .box .ui-segment > button { height: auto; min-width: 32px; padding: 0 8px; font-size: var(--fs-14); }
+  .ui-control > .ui-segment > button:focus-visible { outline-offset: 0; }
+  .msg { display: flex; flex-wrap: wrap; gap: 4px 16px; min-height: 18px; }
+  .msg > p { flex: 1 0 100%; }
+  .msg .ui-btn--link { height: 24px; font-size: var(--fs-13); padding: 0; }
+  .note { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--warn); }
+  .note .ui-icon { margin-top: 1px; }
+  .ui-card__foot { padding-inline: var(--sp-5); justify-content: flex-end; }
+  @media (max-width: 480px) { .stage { padding: 20px 16px 40px; } .sums, .box { padding: var(--sp-4); } .box .ui-control { max-width: none; } .box .ui-segment > button { min-width: 44px; } .ui-card__foot { padding-inline: var(--sp-4); } .ui-card__foot > .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header><h1 class="ui-title">Order 1187</h1><p class="ui-muted">Low Meadow Farm, 12 sacks of oats and 4 of clover</p></header>
+  <form class="ui-card" id="form" novalidate>
+    <div class="sums"><div><span>Seed</span><span class="ui-num" id="seed"></span></div></div>
+    <div class="box"><div class="ui-field">
+      <label class="ui-label" for="off">Discount</label>
+      <div class="ui-control"><input class="ui-input ui-input--num" id="off" inputmode="decimal" autocomplete="off" aria-describedby="off-m"><span class="ui-segment" role="group" aria-label="Discount in"><button type="button" data-unit="$" aria-label="Dollars">$</button><button type="button" data-unit="%" aria-label="Percent">%</button></span></div>
+      <div class="msg" id="off-m"></div>
+    </div></div>
+    <div class="sums">
+      <div><span id="d-l">Discount</span><span class="ui-num" id="d-v"></span></div>
+      <div><span>Freight, not discounted</span><span class="ui-num" id="freight"></span></div>
+      <div class="total"><span>Total</span><b class="ui-num" id="total"></b></div>
+      <div class="ui-small ui-muted"><span>GST in the total</span><span class="ui-num" id="gst"></span></div>
+    </div>
+    <div class="ui-card__foot"><button class="ui-btn" type="button" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" id="go">Save discount</button></div>
+  </form>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n, places = 2) => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: places, maximumFractionDigits: places });
+  const round = (n, p = 2) => Math.round((n + Number.EPSILON) * 10 ** p) / 10 ** p;
+
+  /** Runs a field's check when it is left. With a mouse it waits until the press is over, so nothing moves between down and up. */
+  const leaving = (() => {
+    let down = false; const wait = new Map();
+    const flush = () => { for (const [el, go] of [...wait]) { wait.delete(el); go(); } };
+    addEventListener('mousedown', () => { down = true; }, true);
+    addEventListener('mouseup', () => { down = false; setTimeout(flush); }, true);
+    const on = (el, check) => el.addEventListener('blur', (e) => {
+      const to = e.relatedTarget, box = to?.closest('.msg');
+      wait.set(el, () => {
+        check(); if (!box || to.isConnected) return;
+        const next = box.querySelector('button') ?? [...document.querySelectorAll('input, select, button')].find((x) => box.compareDocumentPosition(x) & 4);
+        setTimeout(() => { if (document.activeElement === document.body) next?.focus(); });
+      });
+      if (!down) flush();
+    });
+    return { on, flush };
+  })();
+
+  /** The one line under a field: help, a doubt or what is wrong, with the ways out as buttons. */
+  function put(id, kind, text, acts = []) {
+    const box = $(id + '-m'), p = document.createElement('p'), had = [...box.querySelectorAll('button')];
+    p.className = { help: 'ui-help', note: 'note', bad: 'ui-error' }[kind];
+    p.innerHTML = kind === 'help' ? '' : ui.icon('alert', 'sm'); const span = document.createElement('span'); span.textContent = text; p.append(span);
+    // A button that stays the same stays the same element, so a press on it still counts when leaving the field redraws this line.
+    const buttons = acts.map(([label, fn]) => {
+      const b = had.find((x) => x.textContent === label) ?? Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--link ui-btn--sm', textContent: label });
+      b.act = fn; b.onclick = () => { leaving.flush(); if (b.isConnected) { b.act(); $(id).focus(); } }; return b;
+    });
+    box.firstElementChild?.tagName === 'P' ? box.firstElementChild.replaceWith(p) : box.prepend(p);
+    had.filter((b) => !buttons.includes(b)).forEach((b) => b.remove()); buttons.forEach((b, i) => { if (box.children[i + 1] !== b) box.insertBefore(b, box.children[i + 1] ?? null); });
+    if (kind === 'bad') $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
+    if (kind !== 'help') hf.announce(text);
+  }
+  const SEED = 1254, FREIGHT = 48;
+  // What was typed is what is kept: 7.5 percent stays 7.5 percent, and the other form is only worked out from it.
+  let v = { unit: '%', n: 10 }, other = null, saved = { ...v }, error = '';
+  const pc = (n, p = 4) => n.toLocaleString('en-AU', { maximumFractionDigits: p });
+  const money = (x) => (x.n === null ? 0 : x.unit === '%' ? round((SEED * x.n) / 100) : x.n);
+  const show = (x) => (x.n === null ? '' : x.unit === '%' ? pc(x.n) : fmt(x.n));
+
+  function draw() {
+    const d = error ? 0 : money(v), total = SEED - d + FREIGHT;
+    document.querySelectorAll('[data-unit]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.unit === v.unit));
+    $('d-l').textContent = !error && d && v.unit === '%' ? `Discount, ${pc(v.n)}%` : 'Discount';
+    $('d-v').textContent = error ? 'Not taken off' : d ? `−$${fmt(d)}` : '$0.00';
+    $('total').textContent = `$${fmt(total)}`; $('gst').textContent = `$${fmt(round(total / 11))}`;
+  }
+  const use = (label, n, unit = v.unit) => [label, () => { v = { unit, n }; other = null; error = ''; $('off').value = show(v); draw(); say(); }];
+  /** The line under the field always gives the other way of saying it. */
+  function say() {
+    if (error) return;
+    const d = money(v), exact = v.n !== null && round((d / SEED) * 100) === (d / SEED) * 100;
+    if (!d) return put('off', 'help', 'No discount.');
+    if (d === SEED) return put('off', 'note', `The seed is free. They still pay $${fmt(FREIGHT)} freight.`);
+    put('off', 'help', v.unit === '%' ? `${pc(v.n)}% is $${fmt(d)} off.` : `$${fmt(d)} is ${exact ? '' : 'about '}${pc((d / SEED) * 100, 2)}% off.`);
+  }
+  /** Reads the field. "15%" and "$50" say which unit they mean, whatever the switch is on. */
+  function read(done) {
+    const raw = $('off').value.trim(), unit = /%$/.test(raw) ? '%' : /^-?\$/.test(raw) ? '$' : v.unit, text = raw.replace(/[%$\s]/g, '').replace(/,(?=\d{3}(\D|$))/g, '').replace(/^(\d+),(\d{1,2})$/, '$1.$2').replace('−', '-'), n = Number(text);
+    if (done && !error && raw === show(v)) return;
+    const was = v; error = ''; if (unit !== v.unit) other = null;
+    let acts = [];
+    if (!text) v = { unit, n: null };
+    else if (!/^-?(\d+\.?\d*|\.\d+)$/.test(text)) { error = `“${raw}” is not a discount. Try 10% or $50.`; }
+    else if (n < 0) { error = 'Type the discount without a minus.'; acts = [use(unit === '%' ? `Use ${pc(-n)}%` : `Use $${fmt(-n)}`, -n, unit)]; }
+    else if (unit === '%' && n > 100) { error = `100% is the most. ${pc(n)}% would pay them to take it.`; acts = [use('Make it 100%', 100, '%'), ...(n <= SEED ? [use(`I meant $${fmt(n)}`, n, '$')] : [])]; }
+    else if (unit === '$' && n > SEED) { error = `That is more than the $${fmt(SEED)} of seed.`; acts = [use(`Make it $${fmt(SEED)}`, SEED, '$')]; }
+    else if (unit === '$' && round(n) !== round(n, 8)) { error = 'Cents have two places.'; acts = [use(`Use $${fmt(round(n))}`, round(n), '$')]; }
+    else v = { unit, n: round(n, 4) };
+    if (error) v = { unit, n: was.n };
+    if (error && !done) { draw(); return; }
+    if (error) { put('off', 'bad', error, acts); draw(); return; }
+    if (done) $('off').value = show(v);
+    draw(); say();
+  }
+  /** Switching says the same discount the other way. Going straight back gives exactly what was typed. */
+  function swap(unit) {
+    read(true); if (unit === v.unit && !error) return $('off').focus();
+    if (error || v.n === null) { v = { unit, n: v.n === null || error ? null : v.n }; error = ''; const t = $('off').value; if (t.trim()) { $('off').value = t.replace(/[%$]/g, ''); $('off').removeAttribute('aria-invalid'); read(true); } else { draw(); say(); } return $('off').focus(); }
+    const back = other; other = { ...v };
+    v = back ?? { unit, n: unit === '$' ? money(v) : round((v.n / SEED) * 100) };
+    $('off').value = show(v); draw(); say(); $('off').focus(); $('off').select();
+    hf.announce($('off-m').textContent);
+  }
+
+  const el = $('off'); let start;
+  el.addEventListener('focus', () => { start = { v: { ...v }, text: el.value }; });
+  el.addEventListener('input', () => { other = null; el.removeAttribute('aria-invalid'); read(false); });
+  leaving.on(el, () => read(true));
+  el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.value !== start.text) { e.preventDefault(); v = { ...start.v }; error = ''; el.value = show(v); draw(); say(); el.select(); } });
+  document.querySelectorAll('[data-unit]').forEach((b) => b.addEventListener('click', () => { leaving.flush(); swap(b.dataset.unit); }));
+  $('cancel').onclick = () => { v = { ...saved }; other = null; error = ''; el.value = show(v); draw(); say(); };
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault(); leaving.flush(); read(true); if (error) return el.focus();
+    const before = saved; saved = { ...v };
+    ui.toast(money(v) ? `Discount of $${fmt(money(v))} saved` : 'Saved with no discount', { action: 'Undo', onAction: () => { saved = before; $('cancel').click(); el.focus(); } });
+  });
+  addEventListener('DOMContentLoaded', () => {
+    $('seed').textContent = `$${fmt(SEED)}`; $('freight').textContent = `$${fmt(FREIGHT)}`; el.value = show(v); draw(); say();
+    const type = (t) => { el.value = t; error = ''; read(true); };
+    ({ amount: () => type('$50'), 'over-hundred': () => type('120%'), free: () => type('100%'), empty: () => type('') })[ui.state]?.();
+  });
+</script>
+</body>
+</html>

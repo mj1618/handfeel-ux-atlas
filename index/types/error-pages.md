@@ -6,6 +6,9 @@ Understand why this page did not come, and get on with what I was doing.
 5 options: 404 page with suggestions and search, 500 page with retry and saved work, No-access page with request form, Error inside one section, Maintenance page with live status. Most useful first. Address: `error-pages`. Usefulness: 80 of 100. Section: Messages and states. Also called: 404 page, 500 page, 403 page, 503 page, permission denied, access denied, request access, forbidden, maintenance page, server error page, error boundary, something went wrong, page not found, offline page.
 Try them side by side: https://mj1618.github.io/handfeel/?type=error-pages
 
+Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
+It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+
 ## Choose
 
 - If the address leads to nothing: a typing error, an old link, something removed: **404 page with suggestions and search** (`not-found-with-ways-on`). The person can still get there if you compare the address with what exists. Send moved pages straight on, without any error.
@@ -116,7 +119,7 @@ One column with 16 px edges. The header becomes a bar with a menu button. The bu
 **Also consider**
 
 - No-access page with request form (`error-pages/not-allowed-ask`): It names who can open the door, shows the account you are using, and lets you ask or switch without leaving. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/error-pages/not-allowed-ask.html), [picture](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/not-allowed-ask.jpg)
-- empty-states/nothing-matches (not in the index yet)
+- Nothing matches (`empty-states/nothing-matches`): Repeats the question in words and offers to let go of one condition at a time, with how many results each would bring. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/nothing-matches.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/nothing-matches.jpg)
 - search-boxes/suggests-as-you-type (not in the index yet)
 
 ### 2. 500 page with retry and saved work (`error-pages/broken-try-again`)
@@ -513,7 +516,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - search-boxes (not in the index yet)
-- empty-states (not in the index yet)
+- Empty states (`empty-states`): Understand why there is nothing here, and what to do about it, if anything. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
 - Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel/index/types/loading.md)
 - Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
 - banners (not in the index yet)

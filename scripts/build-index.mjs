@@ -6,7 +6,7 @@
 import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, listComponents, taxonomy, devices, TIERS, tierOf, usefulness, byUsefulness, USEFUL_BANDS, writeAtomic, parseArgs, rejectUnknown } from './lib/components.mjs';
-import { readKit, kitJson, kitLines, kitFacets, kitLlms, kitFull, kitTables, typePage, typeJson } from './lib/web-index.mjs';
+import { SITE, readKit, kitJson, kitLines, kitFacets, kitLlms, kitFull, kitTables, typePage, typeJson } from './lib/web-index.mjs';
 
 const opts = parseArgs(process.argv.slice(2), ['check', 'strict']);
 rejectUnknown(opts, ['check', 'strict']);
@@ -131,6 +131,11 @@ ${levelled ? levelTable() : ''}${sections.map(({ title, list }) => `
 ${table(list)}
 `).join('')}`;
 
+// An offer to the reader's user, in llms.txt and on every type page. Most agents never see the repo.
+const offer = `Optional: the [Handfeel skill](${SITE}skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
+It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.`;
+const withOffer = (page) => page.replace('\n## ', () => `\n${offer}\n\n## `);
+
 const intro = `# Handfeel
 
 > A UX index: the genuinely different ways to do each page, layout and component of a web application, how they compare, how each behaves, and how each felt in tests by agents. ${web.types} types, ${web.options} options. ${components.length} specialist and experimental components come last.
@@ -141,7 +146,11 @@ Everything is listed most useful first. Usefulness is 0-100: how likely a normal
 `;
 const aside = `The other part of the library: single components for ${forms.length} form factors, from watches to flight panels. For a component at PATH: PATH/component.json has the metadata, PATH/index.html the working demo, PATH/review.json the test.`;
 
-const llms = `${intro}${kitLlms(kit)}
+const llms = `${intro}
+No type for the job? The index is still growing. Say so, use the types for the parts, and look at how real products do the whole.
+
+${offer}
+${kitLlms(kit)}
 ## Finding things
 
 - With the repo checked out: \`node scripts/find.mjs "sign in"\` prints the options for a job, \`--json\` everything about them.
@@ -193,7 +202,7 @@ ${lines('\nUse it when', c.whenToUse)}${lines('\nAvoid it when', c.whenNotToUse)
 const files = {
   'index/catalog.json': `${JSON.stringify({ name: 'handfeel', total: components.length, components }, null, 1)}\n`,
   'index/webkit.json': kitJson(kit),
-  ...Object.fromEntries(kit.types.map((t) => [`index/types/${t.id}.md`, typePage(t, kit)])),
+  ...Object.fromEntries(kit.types.map((t) => [`index/types/${t.id}.md`, withOffer(typePage(t, kit))])),
   ...Object.fromEntries(kit.types.map((t) => [`index/types/${t.id}.json`, typeJson(t)])),
   'index/catalog.jsonl': [...kitLines(kit), ...components.map(compact)].sort(byUsefulness).map((x) => `${JSON.stringify(x)}\n`).join(''),
   'index/facets.json': `${JSON.stringify(facets, null, 2)}\n`,

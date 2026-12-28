@@ -175,6 +175,7 @@ if (retried) console.error(`${retried} page(s) crashed or timed out and were ope
 
 problems.sort((a, b) => a.id.localeCompare(b.id) || a.level.localeCompare(b.level));
 const fails = problems.filter((p) => p.level === 'FAIL').length;
+if (variants.length) console.log('NOTE  Read docs/webkit-spec.md section 4.1 "Clear at a glance" (new, it wins over older instructions): the component itself fills the picture, the ordinary version comes first with its usual states, everyday business content, names people know, one plain sentence each. Fix what does not meet it before you finish.');
 for (const p of problems) if (!opts.quiet || p.level === 'FAIL') console.log(`${p.level}  ${p.id}  ${p.msg}`);
 console.log(`${fails ? 'FAILED' : 'ok'}: ${components.length} component(s), ${variants.length ? `${variants.length} option(s) in ${new Set(variants.map((v) => v.type)).size} type(s), ` : ''}${fails} failure(s), ${problems.length - fails} warning(s)${opts.static ? ' [static only]' : ''}${opts.shard ? ` [shard ${opts.shard}]` : ''}`);
 process.exitCode = fails ? 1 : 0;

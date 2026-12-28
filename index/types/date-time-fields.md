@@ -6,6 +6,9 @@ Give a date, a time or a length quickly, and be sure it is the one you meant.
 8 options: Type it or pick it, Times that make sense, Three plain parts, Quick days first, One box, fixed parts, Calendar that explains itself, Length in your own words, Time with its place. Most useful first. Address: `date-time-fields`. Usefulness: 91 of 100. Section: Inputs. Also called: date picker, datepicker, calendar input, time picker, date of birth field, due date, deadline, duration field, time zone picker, datetime input, segmented date field.
 Try them side by side: https://mj1618.github.io/handfeel/?type=date-time-fields
 
+Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
+It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+
 ## Choose
 
 - If it is an ordinary date in a business form, within about a year of today: **Type it or pick it** (`type-or-pick`). People who know the date type three characters; people who need to see the week open the calendar. Neither pays for the other.
@@ -604,7 +607,7 @@ One row each, the box 148 px wide with 16 px text. The add buttons are the quick
 
 - Times that make sense (`date-time-fields/times-that-make-sense`): Type any time, or pick from a list where every end time already says how long that makes it. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/times-that-make-sense.html)
 - time-tracking/fill-in-the-week (not in the index yet)
-- number-fields/step-or-type (not in the index yet)
+- Step or type (`number-fields/step-or-type`): Plus and minus for small changes round a real field for big ones. The step follows the pack, and the limit explains itself. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/step-or-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/step-or-type.jpg)
 
 ### 8. Time with its place (`date-time-fields/time-and-place`)
 
@@ -734,7 +737,7 @@ Not separate options. Vary these yourself.
 - date-ranges (not in the index yet)
 - form-layouts (not in the index yet)
 - Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
-- number-fields (not in the index yet)
+- Number, money and slider fields (`number-fields`): Set a quantity, an amount or a range, exactly or roughly, and be sure it was understood. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
 - Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md)
 
 ## Sources

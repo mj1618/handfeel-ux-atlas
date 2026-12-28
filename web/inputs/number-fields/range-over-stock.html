@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Range over a skyline: seed by price</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .stage { max-width: 440px; margin: 0 auto; padding: 40px 20px 48px; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+  .stage > header p { margin: 2px 0 0; }
+  .stage { max-width: 960px; grid-template-columns: 340px minmax(0, 1fr); gap: var(--sp-5) var(--sp-6); align-items: start; }
+  .stage > header { grid-column: 1 / -1; }
+  .filter { padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+  .top { display: flex; align-items: center; justify-content: space-between; min-height: 28px; }
+  .top h2, .found h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  /* Bars are inset by half a thumb, so a bar stands exactly above the place that selects it */
+  .sky { --half: 9px; --a: 0%; --b: 100%; }
+  .sky svg { display: block; width: calc(100% - var(--half) * 2); height: 72px; margin: 0 var(--half) -11px; overflow: visible; }
+  .sky .all { fill: var(--wash-3); }
+  .sky .in { fill: var(--primary); clip-path: inset(0 calc(100% - var(--b)) 0 var(--a)); transform-box: view-box; }
+  .sky .ui-range2 { position: relative; }
+  .ends { display: flex; justify-content: space-between; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+  .msg { display: flex; flex-wrap: wrap; gap: 4px 16px; min-height: 18px; }
+  .msg > p { flex: 1 0 100%; }
+  .msg .ui-btn--link { height: 24px; font-size: var(--fs-13); padding: 0; }
+  .note { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--warn); }
+  .note .ui-icon { margin-top: 1px; }
+  .msg:empty { display: none; }
+  .found .ui-card__head { padding-right: var(--sp-4); }
+  .found .ui-list__row { min-height: 52px; }
+  .found > .ui-card__foot { justify-content: center; }
+  @media (pointer: coarse), (max-width: 640px) { .sky { --half: 12px; } .sky svg { margin-bottom: -21px; } }
+  @media (max-width: 760px) { .stage { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 40px; } .filter { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header><h1 class="ui-title">Seed by the kilo</h1><p class="ui-muted">Copperleaf Seed Merchants, prices including GST</p></header>
+  <form class="ui-card filter" id="form" novalidate>
+    <div class="top"><h2 id="h">Price a kilo</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="reset" hidden>Any price</button></div>
+    <div class="sky" id="sky" role="group" aria-labelledby="h">
+      <svg id="bars" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="ui-range2" data-ui-range2><input class="ui-range" type="range" id="lo" min="2" max="90" value="2" aria-label="Lowest price"><input class="ui-range" type="range" id="hi" min="2" max="90" value="90" aria-label="Highest price"></div>
+      <div class="ends" aria-hidden="true"><span>$2</span><span>$90</span></div>
+    </div>
+    <div class="two">
+      <div class="ui-field"><label class="ui-label" for="from">From</label><div class="ui-control"><span class="ui-control__affix" aria-hidden="true">$</span><input class="ui-input ui-num" id="from" inputmode="decimal" autocomplete="off" aria-describedby="from-m"></div></div>
+      <div class="ui-field"><label class="ui-label" for="to">To</label><div class="ui-control"><span class="ui-control__affix" aria-hidden="true">$</span><input class="ui-input ui-num" id="to" inputmode="decimal" autocomplete="off" aria-describedby="from-m"></div></div>
+    </div>
+    <div class="msg" id="from-m"></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button>
+  </form>
+  <section class="ui-card found" aria-labelledby="n">
+    <div class="ui-card__head"><h2 class="ui-card__title" id="n" tabindex="-1"></h2><span class="ui-small ui-muted">Cheapest first</span></div>
+    <ul class="ui-list" id="list"></ul>
+    <div class="ui-card__foot" id="foot"><button class="ui-btn ui-btn--sm" type="button" id="more"></button></div>
+  </section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n, places = 2) => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: places, maximumFractionDigits: places });
+  const round = (n, p = 2) => Math.round((n + Number.EPSILON) * 10 ** p) / 10 ** p;
+
+  /** Runs a field's check when it is left. With a mouse it waits until the press is over, so nothing moves between down and up. */
+  const leaving = (() => {
+    let down = false; const wait = new Map();
+    const flush = () => { for (const [el, go] of [...wait]) { wait.delete(el); go(); } };
+    addEventListener('mousedown', () => { down = true; }, true);
+    addEventListener('mouseup', () => { down = false; setTimeout(flush); }, true);
+    const on = (el, check) => el.addEventListener('blur', (e) => {
+      const to = e.relatedTarget, box = to?.closest('.msg');
+      wait.set(el, () => {
+        check(); if (!box || to.isConnected) return;
+        const next = box.querySelector('button') ?? [...document.querySelectorAll('input, select, button')].find((x) => box.compareDocumentPosition(x) & 4);
+        setTimeout(() => { if (document.activeElement === document.body) next?.focus(); });
+      });
+      if (!down) flush();
+    });
+    return { on, flush };
+  })();
+
+  /** The one line under a field: help, a doubt or what is wrong, with the ways out as buttons. */
+  function put(id, kind, text, acts = []) {
+    const box = $(id + '-m'), p = document.createElement('p'), had = [...box.querySelectorAll('button')];
+    p.className = { help: 'ui-help', note: 'note', bad: 'ui-error' }[kind];
+    p.innerHTML = kind === 'help' ? '' : ui.icon('alert', 'sm'); const span = document.createElement('span'); span.textContent = text; p.append(span);
+    // A button that stays the same stays the same element, so a press on it still counts when leaving the field redraws this line.
+    const buttons = acts.map(([label, fn]) => {
+      const b = had.find((x) => x.textContent === label) ?? Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--link ui-btn--sm', textContent: label });
+      b.act = fn; b.onclick = () => { leaving.flush(); if (b.isConnected) { b.act(); $(id).focus(); } }; return b;
+    });
+    box.firstElementChild?.tagName === 'P' ? box.firstElementChild.replaceWith(p) : box.prepend(p);
+    had.filter((b) => !buttons.includes(b)).forEach((b) => b.remove()); buttons.forEach((b, i) => { if (box.children[i + 1] !== b) box.insertBefore(b, box.children[i + 1] ?? null); });
+    if (kind === 'bad') $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
+    if (kind !== 'help') hf.announce(text);
+  }
+  const MIN = 2, MAX = 90, BIN = 2, PAGE = 6;
+  /* 212 seeds: most cost under $20 a kilo, a few flower seeds cost a great deal */
+  const kinds = [['barley', 2.6], ['oats', 2.9], ['peas', 3.4], ['field beans', 3.9], ['rye', 3.2], ['buckwheat', 5.2], ['mustard', 5.8], ['ryegrass', 6.4], ['linseed', 6.9], ['vetch', 7.6], ['fescue', 8.8], ['radish', 8.1], ['turnip', 9.7], ['chicory', 13.5], ['red clover', 12.2], ['lucerne', 13.8], ['crimson clover', 11.4], ['white clover', 15.6], ['kale', 17.2], ['phacelia', 21.5], ['borage', 27], ['sainfoin', 10.6], ['yarrow', 63], ['cornflower', 72]];
+  const sorts = ['Winterbourne', 'Coldbrook', 'Harrier', 'Old Mill', 'Saltmarsh', 'Early Bright', 'Tarn', 'Longacre', 'Kestrel'];
+  let seed = 11; const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const seeds = kinds.flatMap(([kind, base]) => sorts.map((s) => ({ name: `${s} ${kind}`, price: Math.min(89.5, Math.max(2.1, Math.round(base * (0.75 + chance() * 0.6) * 20) / 20)) }))).slice(0, 212).sort((a, b) => a.price - b.price || a.name.localeCompare(b.name));
+  const inside = (lo, hi) => seeds.filter((s) => s.price >= lo && s.price <= hi);
+  const cash = (n) => `$${n % 1 ? fmt(n) : n}`, many = (n) => `${n} ${n === 1 ? 'seed' : 'seeds'}`;
+
+  let now = { lo: MIN, hi: MAX }, shown = { ...now }, rows = PAGE, wrong = false;
+  const all = (r) => r.lo <= MIN && r.hi >= MAX;
+
+  function bars() {
+    const n = (MAX - MIN) / BIN, count = Array.from({ length: n }, (_, i) => seeds.filter((s) => s.price >= MIN + i * BIN && (s.price < MIN + (i + 1) * BIN || i === n - 1)).length), top = Math.max(...count);
+    const draw = count.map((c, i) => (c ? `<rect x="${i * 10 + 1}" y="${72 - Math.max(3, (c / top) * 72)}" width="8" height="${Math.max(3, (c / top) * 72)}"/>` : '')).join('');
+    $('bars').setAttribute('viewBox', `0 0 ${n * 10} 72`);
+    $('bars').innerHTML = `<g class="all">${draw}</g><g class="in">${draw}</g>`;
+  }
+  /** Bars, handles, fields, count and button all say the same range. */
+  function draw() {
+    const at = (v) => Math.min(MAX, Math.max(MIN, v)), found = inside(now.lo, now.hi), same = now.lo === shown.lo && now.hi === shown.hi;
+    // Move the handle that makes room first: the pair may not cross
+    if (at(now.lo) > Number($('hi').value)) { $('hi').value = at(now.hi); $('lo').value = at(now.lo); } else { $('lo').value = at(now.lo); $('hi').value = at(now.hi); }
+    const pct = (v) => `${((at(v) - MIN) / (MAX - MIN)) * 100}%`;
+    for (const el of [$('sky'), $('sky').querySelector('.ui-range2')]) { el.style.setProperty('--a', pct(now.lo)); el.style.setProperty('--b', pct(now.hi)); }
+    $('lo').style.zIndex = now.lo > (MIN + MAX) / 2 ? 1 : 0;
+    $('lo').setAttribute('aria-valuetext', `${cash(now.lo)} a kilo`); $('hi').setAttribute('aria-valuetext', `${cash(now.hi)} a kilo`);
+    $('from').value = now.lo % 1 ? fmt(now.lo) : now.lo; $('to').value = now.hi % 1 ? fmt(now.hi) : now.hi;
+    $('reset').hidden = all(now);
+    $('go').textContent = !found.length ? 'No seed at this price' : same ? `Showing ${many(found.length)}` : all(now) ? `Show all ${seeds.length} seeds` : `Show ${many(found.length)}`;
+    if (!found.length || same) $('go').setAttribute('aria-disabled', 'true'); else $('go').removeAttribute('aria-disabled');
+    if (!found.length) {
+      const below = seeds.filter((s) => s.price < now.lo).at(-1), above = seeds.find((s) => s.price > now.hi), near = [below, above].filter(Boolean);
+      put('from', 'help', `The nearest ${near.length > 1 ? 'are' : 'is'} ${near.map((s) => cash(s.price)).join(' and ')}.`, [[near.length > 1 ? 'Include them' : 'Include it', () => { now = { lo: Math.min(now.lo, below ? Math.floor(below.price) : now.lo), hi: Math.max(now.hi, above ? Math.ceil(above.price) : now.hi) }; draw(); }]]);
+    } else if (!wrong) { $('from-m').replaceChildren(); }
+    return found;
+  }
+  let quiet; const tell = () => { clearTimeout(quiet); quiet = setTimeout(() => hf.announce(`${many(inside(now.lo, now.hi).length)} from ${cash(now.lo)} to ${cash(now.hi)}`), 500); };
+  const calm = () => { wrong = false; $('from-m').replaceChildren(); $('from').removeAttribute('aria-invalid'); $('to').removeAttribute('aria-invalid'); };
+
+  function list() {
+    const found = inside(shown.lo, shown.hi);
+    $('n').textContent = all(shown) ? many(found.length) : `${many(found.length)}, ${cash(shown.lo)} to ${cash(shown.hi)} a kilo`;
+    $('list').innerHTML = found.slice(0, rows).map((s) => `<li class="ui-list__row"><span class="ui-list__main">${ui.escape(s.name)}</span><span class="ui-num">$${fmt(s.price)}</span></li>`).join('');
+    const left = found.length - rows; $('foot').hidden = left <= 0; $('more').textContent = `Show ${Math.min(left, 12)} more`;
+  }
+  const apply = () => { shown = { ...now }; rows = PAGE; list(); draw(); };
+
+  for (const [id, key] of [['lo', 'lo'], ['hi', 'hi']]) {
+    $(id).addEventListener('input', () => {
+      calm(); const v = Number($(id).value);
+      if (key === 'lo') now.lo = Math.min(v, now.hi); else now.hi = Math.max(v, now.lo);
+      draw(); tell();
+    });
+  }
+  /** Fields are read when they are left, because 1 on the way to 15 is not a range. */
+  function settle(id) {
+    const other = id === 'from' ? 'to' : 'from', num = (x) => { const t = $(x).value.replace(/[$\s,]/g, ''); return t ? Number(t) : x === 'from' ? MIN : MAX; }, a = num('from'), b = num('to');
+    if (a === now.lo && b === now.hi && !wrong) { $('from').value = $('from').value.trim() ? $('from').value : MIN; return draw(); }
+    // The message stays until there is another one: a press on its button may be what left the field
+    wrong = false; for (const x of ['from', 'to']) $(x).removeAttribute('aria-invalid');
+    const bad = (text, acts) => { wrong = true; put('from', 'bad', text, acts); if (id === 'to') { $('from').removeAttribute('aria-invalid'); $('to').setAttribute('aria-invalid', 'true'); } $('go').setAttribute('aria-disabled', 'true'); $('go').textContent = 'Show seeds'; };
+    if (!Number.isFinite(id === 'from' ? a : b)) return bad(`“${$(id).value.trim()}” is not a price.`, [[`Go back to ${cash(id === 'from' ? now.lo : now.hi)}`, () => { calm(); draw(); }]]);
+    if (!Number.isFinite(id === 'from' ? b : a)) return bad(`“${$(other).value.trim()}” is not a price.`);
+    if (a < 0 || b < 0) return bad('A price cannot be below zero.', [['Any price', () => { calm(); now = { lo: MIN, hi: MAX }; draw(); }]]);
+    if (a > b) return bad(`From ${cash(a)} is more than to ${cash(b)}.`, [['Swap them', () => { calm(); now = { lo: b, hi: a }; draw(); tell(); }]]);
+    now = { lo: a, hi: b }; draw(); tell();
+  }
+  for (const id of ['from', 'to']) {
+    leaving.on($(id), () => settle(id));
+    $(id).addEventListener('keydown', (e) => {
+      const by = { ArrowUp: 1, ArrowDown: -1 }[e.key], key = id === 'from' ? 'lo' : 'hi';
+      if (by && !wrong) { e.preventDefault(); const v = now[key] + by; now[key] = id === 'from' ? Math.min(now.hi, Math.max(MIN, v)) : Math.max(now.lo, Math.min(MAX, v)); draw(); tell(); $(id).select(); }
+      else if (e.key === 'Escape') { calm(); draw(); $(id).select(); }
+    });
+  }
+  $('reset').onclick = () => { calm(); now = { lo: MIN, hi: MAX }; draw(); tell(); $('lo').focus(); };
+  $('more').onclick = () => { const from = rows; rows += 12; list(); const next = $('list').children[from]; if (next) { next.tabIndex = -1; next.focus(); } };
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault(); const el = document.activeElement; if (el === $('from') || el === $('to')) settle(el.id); else leaving.flush();
+    if (wrong) return $($('to').hasAttribute('aria-invalid') ? 'to' : 'from').focus();
+    if ($('go').getAttribute('aria-disabled')) return;
+    apply(); hf.announce($('n').textContent);
+    if (matchMedia('(max-width: 760px)').matches) { $('n').focus({ preventScroll: true }); $('n').closest('section').scrollIntoView({ behavior: hf.reducedMotion ? 'auto' : 'smooth' }); }
+  });
+
+  addEventListener('DOMContentLoaded', () => {
+    let gap = 40; while (inside(gap, gap + 3).length && gap < 60) gap += 1;
+    bars(); list(); draw();
+    ({ narrowed: () => { now = { lo: 8, hi: 20 }; draw(); }, applied: () => { now = { lo: 8, hi: 20 }; apply(); }, 'none-left': () => { now = { lo: gap, hi: gap + 3 }; draw(); }, crossed: () => { $('from').value = 30; $('to').value = 20; settle('from'); } })[ui.state]?.();
+  });
+</script>
+</body>
+</html>

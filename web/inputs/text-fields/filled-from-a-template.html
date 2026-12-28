@@ -118,7 +118,9 @@ function foot() {
 function insert(text) {
   const v = area.value; let from = area.selectionStart, to = area.selectionEnd, add = text;
   if (!v.trim() || v === fresh) { from = 0; to = v.length; } // empty, or a template nobody has touched: replace it
-  else if (from && v[from - 1] !== '\n') add = `\n\n${text}`;
+  else { // among other words: only the middle part, as a paragraph of its own after the line the caret is in
+    const end = v.indexOf('\n', to); from = to = end < 0 ? v.length : end; add = `\n\n${text.replace(/^Hello.*\n\n/, '').replace(SIGN, '')}`;
+  }
   write(add, from, to); if (from === 0 && to === v.length) fresh = area.value; say(); paint();
   const first = blanks().find((b) => b.from >= from); if (first) go(first);
 }
@@ -146,7 +148,7 @@ below.onclick = (e) => {
 };
 $('#tpl').innerHTML = TEMPLATES.map(([name, what], i) => `<button type="button" class="ui-menu__item" data-i="${i}"><span>${name}<small>${what}</small></span></button>`).join('');
 $('#tpl').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { ui.hide($('#tpl')); setTimeout(() => insert(TEMPLATES[b.dataset.i][2])); } };
-function refuse() { const all = blanks(); say(all.length ? list(all) : 'Write a few words first, or start from a template.'); if (all.length) go(all[0]); else area.focus(); }
+function refuse() { const all = blanks(); say(all.length ? list(all) : 'Write something first, or pick a template.'); if (all.length) go(all[0]); else area.focus(); }
 $('form').onsubmit = (e) => {
   e.preventDefault(); if (blanks().length || !area.value.trim()) return refuse();
   area.value = ''; fresh = null; say(); paint(); $('#said').innerHTML = `${ui.icon('check-circle')}<span>Sent to Odile Marsh.</span>`; hf.announce('Sent to Odile Marsh.');

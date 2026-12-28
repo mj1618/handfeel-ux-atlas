@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-05-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System list: a select that uses the device's own list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .desk { max-width: 480px; margin: 0 auto; padding: 32px 16px 48px; }
+  .desk .ui-card__head { padding: 14px 20px; }
+  .desk h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .desk .ui-card__head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .desk .ui-card__body { display: grid; gap: 20px; padding: 20px; }
+  .desk .ui-card__foot { padding: 14px 20px; justify-content: space-between; }
+  .total { display: grid; } .total b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .total small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .line { min-height: 18px; }
+  .retry { display: inline; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
+  .retry::before { content: ""; position: absolute; inset: -4px -8px; } .retry { position: relative; }
+  .is-warn { color: var(--warn); }
+  .done { margin: 12px 4px 0; min-height: 20px; display: flex; gap: 8px; align-items: center; color: var(--text-muted); } .done .ui-icon { color: var(--good); }
+  @media (max-width: 480px) { .desk { padding: 16px 12px 32px; } .desk :is(.ui-card__head, .ui-card__body, .ui-card__foot) { padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<main class="desk">
+  <form class="ui-card" id="form" novalidate>
+    <div class="ui-card__head"><div><h1>Change booking K-4127</h1><p>Aria Lindqvist, 2 adults and a car. Night boat to Tarn Island, Saturday 12 June.</p></div></div>
+    <div class="ui-card__body">
+      <div class="ui-field">
+        <label class="ui-label" for="board">Boarding point</label>
+        <span class="ui-select"><select id="board" name="board" aria-describedby="board-line"></select></span>
+        <div class="line" id="board-line"></div>
+      </div>
+      <div class="ui-field">
+        <label class="ui-label" for="cabin">Cabin</label>
+        <span class="ui-select"><select id="cabin" name="cabin" aria-describedby="cabin-line"></select></span>
+        <div class="line" id="cabin-line"></div>
+      </div>
+    </div>
+    <div class="ui-card__foot"><div class="total"><b class="ui-num" id="sum"></b><small id="diff"></small></div><button class="ui-btn ui-btn--primary ui-btn--lg">Save changes</button></div>
+  </form>
+  <p class="done" id="done" role="status"></p>
+</main>
+
+<script>
+/* The same boarding points and cabins are used by every option of this type. */
+const COASTS = [
+  ['North coast', [
+    { id: 'ardvane', name: 'Ardvane', leaves: '7:10 pm', by: '6:20 pm', more: -14 },
+    { id: 'skellmouth', name: 'Skellmouth', leaves: '8:30 pm', by: '7:40 pm', more: 0 },
+    { id: 'harrow', name: 'Port Harrow', leaves: '9:05 pm', by: '8:15 pm', more: 22 }]],
+  ['West coast', [
+    { id: 'tarrin', name: 'Tarrin Bay', leaves: '7:45 pm', by: '6:55 pm', more: 0 },
+    { id: 'corran', name: 'Little Corran', leaves: '8:20 pm', by: '7:50 pm', more: -30, off: 'no car deck' },
+    { id: 'maren', name: 'St Maren', leaves: '10:15 pm', by: '9:25 pm', more: 38 }]],
+  ['South coast', [
+    { id: 'fenwick', name: 'Fenwick Quay', leaves: '6:50 pm', by: '6:00 pm', more: -20 },
+    { id: 'marrowby', name: 'Marrowby', leaves: '9:40 pm', by: '8:50 pm', more: 12 },
+    { id: 'eastermouth', name: 'Eastermouth and Newhithe Harbour', leaves: '11:00 pm', by: '10:10 pm', more: 46 }]],
+];
+const CABINS = [
+  { id: 'seats', name: 'Reclining seats', note: 'Two seats side by side in the quiet lounge', price: 0 },
+  { id: 'inside', name: 'Inside twin', note: '2 beds, no window', price: 84 },
+  { id: 'outside', name: 'Outside twin', note: '2 beds, window', price: 112 },
+  { id: 'access', name: 'Accessible twin', note: '2 beds, wet room, next to the lift', price: 84 },
+  { id: 'family', name: 'Family cabin', note: '4 beds, window', price: 186, off: 'full on 12 June' },
+  { id: 'suite', name: 'Deck suite', note: 'Double bed, sitting room, breakfast for two', price: 264 },
+];
+const FARE = 412;
+const PLACES = COASTS.flatMap(([, list]) => list);
+
+const $ = (id) => document.getElementById(id), board = $('board'), cabin = $('cabin');
+const state = ui.state, empty = state === 'error', gone = state === 'no-longer-offered', failed = state === 'failed-to-load';
+let saved = { board: gone ? 'dunmore' : empty ? '' : 'skellmouth', cabin: empty ? '' : 'inside' };
+const error = {};
+let was = empty ? null : FARE + 84; // what it cost before
+
+const option = (o, label, value) => `<option value="${o.id}"${o.id === value ? ' selected' : ''}${o.off ? ' disabled' : ''}>${ui.escape(label)}</option>`;
+const ask = (text) => `<option value="" disabled hidden selected>${text}</option>`;
+function fill(only) {
+  board.innerHTML = (saved.board ? '' : ask('Choose a boarding point'))
+    + (gone ? '<option value="dunmore" selected>Dunmore Slip (closed 30 April)</option>' : '')
+    + (only ? option(PLACES[1], 'Skellmouth', 'skellmouth')
+      : COASTS.map(([coast, list]) => `<optgroup label="${coast}">${list.map((p) => option(p, p.name + (p.off ? ` (${p.off})` : ''), saved.board)).join('')}</optgroup>`).join(''));
+  board.disabled = !!only;
+  cabin.innerHTML = (saved.cabin ? '' : ask('Choose a cabin')) + CABINS.map((c) => option(c, `${c.name}, ${c.off ? c.off : c.price ? ui.money(c.price) : 'included'}`, saved.cabin)).join('');
+}
+
+const bad = (text) => `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${text}</span></p>`;
+let load = failed ? 'failed' : 'ready';
+function draw() {
+  const p = PLACES.find((x) => x.id === board.value), c = CABINS.find((x) => x.id === cabin.value);
+  // One system row is one line of text, so what belongs to the choice stands under the field.
+  $('board-line').innerHTML = error.board ? bad(error.board)
+    : load === 'failed' ? `<p class="ui-help">We could not load the other boarding points. <button class="retry ui-link" type="button" id="retry">Try again</button></p>`
+    : load === 'busy' ? '<p class="ui-help">Loading boarding points</p>'
+    : board.value === 'dunmore' ? '<p class="ui-help is-warn">Dunmore Slip closed on 30 April. Choose where they board instead.</p>'
+    : p ? `<p class="ui-help">Leaves ${p.leaves}. Check in by ${p.by}.</p>` : '';
+  $('cabin-line').innerHTML = error.cabin ? bad(error.cabin) : c ? `<p class="ui-help">${c.note}.</p>` : '';
+  board.setAttribute('aria-invalid', !!error.board); cabin.setAttribute('aria-invalid', !!error.cabin);
+  const ready = (p || board.value === 'dunmore') && c, sum = ready ? FARE + (p?.more ?? 0) + c.price : null, more = sum - was;
+  $('sum').textContent = ready ? ui.money(sum) : 'No total yet';
+  $('diff').textContent = !ready ? 'Needs a boarding point and a cabin' : was === null ? 'Total for this booking' : more ? `${ui.money(Math.abs(more))} ${more > 0 ? 'more' : 'less'} than before` : 'Total, same as before';
+}
+
+fill(failed); if (empty) { error.board = 'Choose a boarding point'; error.cabin = 'Choose a cabin'; } draw();
+
+for (const s of [board, cabin]) s.addEventListener('change', () => { delete error[s.name]; $('done').textContent = ''; draw(); ui.say(`${$(`${s.name}-line`).textContent} ${$('sum').textContent}, ${$('diff').textContent}`); });
+$('board-line').addEventListener('click', (e) => {
+  if (!e.target.closest('#retry')) return;
+  load = 'busy'; draw(); ui.say('Loading boarding points');
+  setTimeout(() => { load = 'ready'; fill(); draw(); board.focus(); }, 900);
+});
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!board.value) error.board = 'Choose a boarding point';
+  if (board.value === 'dunmore') error.board = 'Dunmore Slip closed on 30 April. Choose another boarding point.';
+  if (!cabin.value) error.cabin = 'Choose a cabin';
+  draw();
+  if (error.board || error.cabin) { $('done').textContent = ''; (error.board ? board : cabin).focus(); return; }
+  const same = board.value === saved.board && cabin.value === saved.cabin; saved = { board: board.value, cabin: cabin.value };
+  was = FARE + PLACES.find((p) => p.id === board.value).more + CABINS.find((c) => c.id === cabin.value).price; board.querySelector('[value="dunmore"]')?.remove(); draw();
+  $('done').innerHTML = same ? 'Nothing has changed, so there was nothing to save.' : `${ui.icon('check-circle')}Saved. They board at ${ui.escape(PLACES.find((p) => p.id === board.value).name)}.`;
+});
+</script>
+</body>
+</html>

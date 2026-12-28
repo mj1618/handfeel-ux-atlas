@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sums in the field: extra costs on an order</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .stage { max-width: 440px; margin: 0 auto; padding: 40px 20px 48px; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+  .stage > header p { margin: 2px 0 0; }
+  .fields { display: grid; gap: var(--sp-5); padding: var(--sp-5); }
+  .msg { display: flex; flex-wrap: wrap; gap: 4px 16px; min-height: 18px; }
+  .msg > p { flex: 1 0 100%; }
+  .msg .ui-btn--link { height: 24px; font-size: var(--fs-13); padding: 0; }
+  .note { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--warn); }
+  .note .ui-icon { margin-top: 1px; }
+  .ui-help b { font-weight: var(--fw-strong); color: var(--text); font-variant-numeric: tabular-nums; }
+  /* A number pad has no signs, so a phone gets them as keys under the field in use */
+  .keys { display: none; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .keys .ui-btn { padding: 0; font-size: var(--fs-16); }
+  .total { display: flex; align-items: baseline; justify-content: space-between; padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--line); }
+  .total b { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; }
+  .ui-card__foot { padding-inline: var(--sp-5); justify-content: flex-end; }
+  @media (pointer: coarse), (max-width: 640px) { .ui-field:has(input:focus) .keys, .keys:focus-within { display: grid; } }
+  @media (max-width: 480px) { .stage { padding: 20px 16px 40px; } .fields { padding: var(--sp-4); } .total, .ui-card__foot { padding-inline: var(--sp-4); } .ui-card__foot > .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header><h1 class="ui-title">Extra costs</h1><p class="ui-muted">Order 1187, Low Meadow Farm. Type an amount, or a sum such as 12*4.5.</p></header>
+  <form class="ui-card" id="form" novalidate>
+    <div class="fields" id="fields"></div>
+    <div class="total"><span id="t-l">Extra costs, before GST</span><b class="ui-num" id="total"></b></div>
+    <div class="ui-card__foot"><button class="ui-btn ui-btn--primary" id="go">Add to order</button></div>
+  </form>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n, places = 2) => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: places, maximumFractionDigits: places });
+  const round = (n, p = 2) => Math.round((n + Number.EPSILON) * 10 ** p) / 10 ** p;
+
+  /** Runs a field's check when it is left. With a mouse it waits until the press is over, so nothing moves between down and up. */
+  const leaving = (() => {
+    let down = false; const wait = new Map();
+    const flush = () => { for (const [el, go] of [...wait]) { wait.delete(el); go(); } };
+    addEventListener('mousedown', () => { down = true; }, true);
+    addEventListener('mouseup', () => { down = false; setTimeout(flush); }, true);
+    const on = (el, check) => el.addEventListener('blur', (e) => {
+      const to = e.relatedTarget, box = to?.closest('.msg');
+      wait.set(el, () => {
+        check(); if (!box || to.isConnected) return;
+        const next = box.querySelector('button') ?? [...document.querySelectorAll('input, select, button')].find((x) => box.compareDocumentPosition(x) & 4);
+        setTimeout(() => { if (document.activeElement === document.body) next?.focus(); });
+      });
+      if (!down) flush();
+    });
+    return { on, flush };
+  })();
+
+  /** The one line under a field: help, a doubt or what is wrong, with the ways out as buttons. */
+  function put(id, kind, text, acts = []) {
+    const box = $(id + '-m'), p = document.createElement('p'), had = [...box.querySelectorAll('button')];
+    p.className = { help: 'ui-help', note: 'note', bad: 'ui-error' }[kind];
+    p.innerHTML = kind === 'help' ? '' : ui.icon('alert', 'sm'); const span = document.createElement('span'); span.textContent = text; p.append(span);
+    // A button that stays the same stays the same element, so a press on it still counts when leaving the field redraws this line.
+    const buttons = acts.map(([label, fn]) => {
+      const b = had.find((x) => x.textContent === label) ?? Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--link ui-btn--sm', textContent: label });
+      b.act = fn; b.onclick = () => { leaving.flush(); if (b.isConnected) { b.act(); $(id).focus(); } }; return b;
+    });
+    box.firstElementChild?.tagName === 'P' ? box.firstElementChild.replaceWith(p) : box.prepend(p);
+    had.filter((b) => !buttons.includes(b)).forEach((b) => b.remove()); buttons.forEach((b, i) => { if (box.children[i + 1] !== b) box.insertBefore(b, box.children[i + 1] ?? null); });
+    if (kind === 'bad') $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
+    if (kind !== 'help') hf.announce(text);
+  }
+  const rows = [{ id: 'freight', name: 'Freight', n: null, sum: '' }, { id: 'clean', name: 'Cleaning and bagging', n: 45, sum: '' }, { id: 'pallets', name: 'Pallets', n: null, sum: '' }];
+  const SIGN = { '*': '×', x: '×', X: '×', '×': '×', '·': '×', '/': '÷', ':': '÷', '÷': '÷', '+': '+', '-': '−', '−': '−', '–': '−', '(': '(', ')': ')', '%': '%' };
+  const NAME = { '×': 'times', '÷': 'divided by', '+': 'plus', '−': 'minus', '(': 'open bracket', ')': 'close bracket', '%': 'percent' };
+
+  /** Text to parts, or a message about the first thing that is not part of a sum. */
+  function split(text) {
+    const out = []; let rest = text.replace(/^\s*=/, '');
+    while ((rest = rest.trimStart())) {
+      const num = rest.match(/^\$?\s?(\d{1,3}(?:,\d{3})+(?:\.\d*)?|\d+\.?\d*|\.\d+)/);
+      if (num) { if (typeof out.at(-1) === 'number') return { error: `Put a sign between ${out.at(-1)} and ${num[1]}.` }; out.push(Number(num[1].replace(/,/g, ''))); rest = rest.slice(num[0].length); }
+      else if (SIGN[rest[0]]) { out.push(SIGN[rest[0]]); rest = rest.slice(1); }
+      else return { error: `“${rest.match(/^[a-z]+|./i)[0]}” cannot be in a sum. Use numbers and + − × ÷.` };
+    }
+    return { out };
+  }
+  /** Times and divide go before plus and minus. After + or −, 10% means 10% of what is in front: 200 + 10% is 220. */
+  function work(text) {
+    const s = split(text); if (s.error) return s;
+    const t = s.out; let i = 0; if (!t.length) return { empty: true };
+    const stop = (error, open) => { throw { error, open }; };
+    const unit = () => {
+      const x = t[i++];
+      if (x === '−') return -unit(); if (x === '+') return unit();
+      if (x === '(') { const v = plus(); if (t[i] !== ')') stop(i >= t.length ? 'A bracket is still open.' : `Something is missing before ${t[i]}.`, i >= t.length); i++; return v; }
+      if (typeof x !== 'number') stop(x === undefined ? `The sum stops after ${t[i - 2]}.` : `A number is missing before ${x}.`, false);
+      return x;
+    };
+    const times = () => {
+      let v = unit(), pct = false; if (t[i] === '%') { i++; v /= 100; pct = true; }
+      while (t[i] === '×' || t[i] === '÷') { const op = t[i++]; let w = unit(); if (t[i] === '%') { i++; w /= 100; } if (op === '÷' && !w) stop('Nothing can be divided by zero.'); v = op === '×' ? v * w : v / w; pct = false; }
+      return { v, pct };
+    };
+    const plus = () => { let v = times().v; while (t[i] === '+' || t[i] === '−') { const op = t[i++], w = times(), by = w.pct ? v * w.v : w.v; v = op === '+' ? v + by : v - by; } return v; };
+    try {
+      const v = plus(); if (i < t.length) stop(t[i] === '(' ? 'Put × in front of the bracket.' : t[i] === ')' ? 'There is a closing bracket too many.' : `Something is missing before ${t[i]}.`);
+      return { n: v, sum: t.length > 1 && !(t.length === 2 && t[0] === '−') };
+    } catch (e) { if (e.error) return e; throw e; }
+  }
+  const pretty = (text) => { const s = split(text); return s.error ? text : s.out.map((x, k, a) => (typeof x === 'number' ? x.toLocaleString('en-AU', { maximumFractionDigits: 6 }) : '(%)'.includes(x) || (x === '−' && (k === 0 || (typeof a[k - 1] !== 'number' && !')%'.includes(a[k - 1])))) ? x : ` ${x} `)).join(''); };
+  /** The part that already makes sense: "12*4.5+" is 54 so far. */
+  const soFar = (text) => { for (let k = text.length - 1; k > 0; k--) { const r = work(text.slice(0, k)); if ('n' in r) return r; } return null; };
+
+  $('fields').innerHTML = rows.map((r) => `<div class="ui-field"><label class="ui-label" for="${r.id}">${r.name}</label><div class="ui-control"><span class="ui-control__affix" aria-hidden="true">$</span><input class="ui-input ui-input--num" id="${r.id}" inputmode="decimal" autocomplete="off" aria-describedby="${r.id}-m"></div><div class="keys" role="group" aria-label="Signs">${['+', '−', '×', '÷', '%', '(', ')'].map((k) => `<button class="ui-btn" type="button" tabindex="-1" data-key="${k}" aria-label="${NAME[k]}">${k}</button>`).join('')}</div><div class="msg" id="${r.id}-m"></div></div>`).join('');
+
+  const total = () => { const bad = rows.some((r) => r.error); $('total').textContent = `$${fmt(rows.reduce((t, r) => t + (r.error ? 0 : r.n ?? 0), 0))}`; $('t-l').textContent = bad ? 'Without the one to fix' : 'Extra costs, before GST'; };
+  function answer(r, text, value) {
+    const p = Object.assign(document.createElement('p'), { className: 'ui-help' }), b = document.createElement('b');
+    b.textContent = value; p.append(text, b); $(r.id + '-m').replaceChildren(p); $(r.id).removeAttribute('aria-invalid');
+  }
+  /** At rest: where the number came from. */
+  function rest(r) {
+    const el = $(r.id); if (r.n === null) { $(r.id + '-m').replaceChildren(); return; }
+    const exact = r.sum ? work(r.sum).n : r.n, cut = round(exact) !== round(exact, 8);
+    if (r.sum) put(r.id, 'help', `From ${pretty(r.sum)}${cut ? `, rounded from ${exact.toLocaleString('en-AU', { maximumFractionDigits: 4 })}` : ''}${r.n < 0 ? '. Below zero, so it comes off the order' : ''}`);
+    else if (r.n < 0) put(r.id, 'help', 'Below zero, so it comes off the order.'); else $(r.id + '-m').replaceChildren();
+    el.removeAttribute('aria-invalid');
+  }
+  /** While typing: the result under the field. Nothing is called wrong before the person has finished. */
+  function typing(r) {
+    const text = $(r.id).value, w = work(text); r.error = false; $(r.id).removeAttribute('aria-invalid');
+    if (w.empty) return $(r.id + '-m').replaceChildren();
+    if ('n' in w) { if (w.sum) answer(r, '= ', `$${fmt(round(w.n))}`); else $(r.id + '-m').replaceChildren(); return; }
+    const s = soFar(text); if (s?.sum || (s && /[-+*/x×÷−(%]/i.test(text))) answer(r, 'So far ', `$${fmt(round(s.n))}`); else $(r.id + '-m').replaceChildren();
+  }
+  function settle(r) {
+    const el = $(r.id), text = el.value.trim(), w = work(text);
+    r.error = false;
+    if (w.empty) { r.n = null; r.sum = ''; el.value = ''; }
+    else if ('n' in w && Math.abs(w.n) < 1e9) { r.n = round(w.n); r.sum = w.sum || round(w.n) !== round(w.n, 8) ? text : ''; el.value = fmt(r.n); }
+    else {
+      r.error = true; const s = soFar(text), acts = [];
+      if (w.open) { const closed = text + ')'.repeat((text.match(/\(/g) ?? []).length - (text.match(/\)/g) ?? []).length); if ('n' in work(closed)) acts.push(['Close it', () => { el.value = closed; settle(r); }]); }
+      else if (s && !/zero/.test(w.error ?? '')) acts.push([`Use $${fmt(round(s.n))}`, () => { el.value = String(round(s.n)); settle(r); }]);
+      put(r.id, 'bad', w.error ?? 'That is too large for a cost.', acts); return total();
+    }
+    rest(r); total();
+  }
+  for (const r of rows) {
+    const el = $(r.id); let start;
+    el.addEventListener('focus', (e) => { start = { n: r.n, sum: r.sum }; if (r.sum && !r.error) { el.value = r.sum; typing(r); setTimeout(() => { if (document.activeElement === el) el.select(); }); } });
+    el.addEventListener('input', () => typing(r));
+    leaving.on(el, () => settle(r));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { // The first Enter works out the sum, the next one sends the form
+        const w = work(el.value); if (w.sum || (!w.empty && !('n' in w))) { e.preventDefault(); settle(r); if (!r.error) { el.select(); hf.announce(`${fmt(r.n)}, ${$(r.id + '-m').textContent}`); } }
+      } else if (e.key === 'Escape') { e.preventDefault(); r.n = start.n; r.sum = start.sum; r.error = false; el.value = r.n === null ? '' : fmt(r.n); rest(r); total(); el.select(); }
+    });
+  }
+  document.querySelectorAll('[data-key]').forEach((b) => {
+    b.addEventListener('pointerdown', (e) => e.preventDefault()); b.addEventListener('mousedown', (e) => e.preventDefault());
+    b.addEventListener('click', () => { const el = b.closest('.ui-field').querySelector('input'); el.focus(); el.setRangeText(b.dataset.key, el.selectionStart, el.selectionEnd, 'end'); el.dispatchEvent(new Event('input', { bubbles: true })); });
+  });
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault(); leaving.flush(); rows.forEach((r) => { if (document.activeElement === $(r.id) || r.error) settle(r); });
+    const bad = rows.find((r) => r.error); if (bad) return $(bad.id).focus();
+    ui.toast(rows.some((r) => r.n !== null) ? `${$('total').textContent} added to order 1187` : 'No extra costs added');
+  });
+  addEventListener('DOMContentLoaded', () => {
+    const [freight] = rows, type = (t) => { $('freight').value = t; }; $('clean').value = '45.00';
+    if (ui.state === 'typing') { $('freight').focus({ preventScroll: true }); type('12*4.5+20'); typing(freight); }
+    else if (ui.state === 'half-typed') { $('freight').focus({ preventScroll: true }); type('12*4.5+'); typing(freight); }
+    else if (ui.state === 'invalid') { type('(12*4.5+20'); settle(freight); }
+    else if (ui.state === 'rounded') { type('100/3'); settle(freight); }
+    else { type('12*4.5+20'); settle(freight); }
+    total();
+  });
+</script>
+</body>
+</html>

@@ -6,6 +6,9 @@ Flip one view between a few close alternatives, or switch several view options o
 5 options: Segmented control, Toggle button group, Segmented control that folds into a menu, Presets with a custom value, Cycling button. Most useful first. Address: `segmented-controls`. Usefulness: 80 of 100. Section: Elements. Also called: segmented control, toggle group, toggle button group, button group, content switcher, view switcher, pill switch, day week month switch, radio button group.
 Try them side by side: https://mj1618.github.io/handfeel/?type=segmented-controls
 
+Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
+It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+
 ## Choose
 
 - If there are two to five short choices and exactly one is always true: Day, Week, Month: **Segmented control** (`choose-one-view`). Every choice is in sight and one press away, and the chosen one doubles as the label of what is on screen.
@@ -121,9 +124,9 @@ The control goes under the title and fills the width in equal parts, 44 px high.
 **Also consider**
 
 - Segmented control that folds into a menu (`segmented-controls/folds-to-a-menu`): The same choice is a row of parts when all the words fit, and one button with a menu when they do not. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/folds-to-a-menu.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/folds-to-a-menu.jpg)
-- tabs/in-one-row (not in the index yet)
-- selects/system-list (not in the index yet)
-- Plain list (`choice-lists/plain-list`): Short labels under one question, read from top to bottom, with nothing to open and nothing chosen for you. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/plain-list.html)
+- In one row (`tabs/in-one-row`): Every part is named in one line above its content, so everything is one press away and nothing is hidden. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg)
+- System list (`selects/system-list`): The field looks like yours, the list belongs to the device: a wheel on a phone, a menu on a computer, known to everyone. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/system-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/system-list.jpg)
+- Plain list (`choice-lists/plain-list`): Short labels under one question, read from top to bottom, with nothing to open and nothing chosen for you. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/plain-list.jpg)
 
 ### 2. Toggle button group (`segmented-controls/many-on-at-once`)
 
@@ -288,7 +291,7 @@ At 390 px four choices like these are always folded: one 44 px button, and the m
 
 **The same job elsewhere**
 
-- phone: Often simply a system select, or this button with a sheet of choices. See selects/system-list (not in the index yet)
+- phone: Often simply a system select, or this button with a sheet of choices. See System list (`selects/system-list`): The field looks like yours, the list belongs to the device: a wheel on a phone, a menu on a computer, known to everyone. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/system-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/system-list.jpg)
 - tablet: A row in full screen, folded when two apps share the screen: go by the width of the panel, not by the device.
 - watch: Always folded: the title is the button and opens a full-screen list.
 - tv: There is always room: keep the row.
@@ -296,8 +299,8 @@ At 390 px four choices like these are always folded: one 44 px button, and the m
 **Also consider**
 
 - Segmented control (`segmented-controls/choose-one-view`): All choices stay side by side, one is always on, and one press swaps the view in place. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
-- selects/system-list (not in the index yet)
-- tabs/rest-under-more (not in the index yet)
+- System list (`selects/system-list`): The field looks like yours, the list belongs to the device: a wheel on a phone, a menu on a computer, known to everyone. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/system-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/system-list.jpg)
+- The rest under More (`tabs/rest-under-more`): Tabs that do not fit wait in a menu, and the one you pick moves into the row and stays there. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/rest-under-more.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/rest-under-more.jpg)
 - toolbars/folds-into-more (not in the index yet)
 
 ### 4. Presets with a custom value (`segmented-controls/with-own-value`)
@@ -386,9 +389,9 @@ Four parts across the full width, the last a little wider, 44 px high. The field
 **Also consider**
 
 - Segmented control (`segmented-controls/choose-one-view`): All choices stay side by side, one is always on, and one press swaps the view in place. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
-- number-fields/step-or-type (not in the index yet)
-- number-fields/slider-with-number (not in the index yet)
-- selects/system-list (not in the index yet)
+- Step or type (`number-fields/step-or-type`): Plus and minus for small changes round a real field for big ones. The step follows the pack, and the limit explains itself. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/step-or-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/step-or-type.jpg)
+- Slider tied to a number (`number-fields/slider-with-number`): Drag for a rough amount or type the exact one. The answer under it moves with your hand and never jumps about. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/slider-with-number.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/slider-with-number.jpg)
+- System list (`selects/system-list`): The field looks like yours, the list belongs to the device: a wheel on a phone, a menu on a computer, known to everyone. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/system-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/system-list.jpg)
 
 ### 5. Cycling button (`segmented-controls/press-to-cycle`)
 
@@ -467,7 +470,7 @@ The buttons share a row of their own above the table, 44 px high. Nothing shows 
 **Also consider**
 
 - Segmented control (`segmented-controls/choose-one-view`): All choices stay side by side, one is always on, and one press swaps the view in place. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
-- selects/quiet-in-the-sentence (not in the index yet)
+- Quiet, inside the text (`selects/quiet-in-the-sentence`): The value is part of the text you read. Press it, pick another, and it is saved, with the way back right below. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/quiet-in-the-sentence.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/quiet-in-the-sentence.jpg)
 - Switch that saves itself (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
 
 ## Pitfalls
@@ -511,8 +514,8 @@ Not separate options. Vary these yourself.
 - trend-charts (not in the index yet)
 - table-filters (not in the index yet)
 - toolbars (not in the index yet)
-- tabs (not in the index yet)
-- selects (not in the index yet)
+- Tabs (`tabs`): Switch between the parts of one thing without losing your place. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
+- Selects (`selects`): Pick exactly one thing from a list we already know, without having to spell it. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
 - calendars (not in the index yet)
 
 ## Sources

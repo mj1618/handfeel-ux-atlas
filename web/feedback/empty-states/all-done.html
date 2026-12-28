@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All done: empty states</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { gap: var(--sp-5); }
+  /* Room to scroll a button out from under a message */
+  @media (max-width: 860px) { .ui-page { padding-bottom: 104px; } }
+  .ui-input::-webkit-search-cancel-button { display: none; }
+  .ui-navbar { padding-inline: var(--sp-8); }
+  .ui-pagehead { min-height: var(--h-lg); }
+  .ui-pagehead__actions { justify-content: flex-end; }
+  .ui-pagehead__actions:not(:has(> :not([hidden]))) { display: none; }
+  .ui-navbar .ui-avatar--mark { --_s: 24px; border-radius: 50% 50% 7px 7px; }
+  /* No tick boxes in these lists: the narrow form starts at the edge */
+  @container ui-table (max-width: 640px) { .ui-table--reflow tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: 0; } .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { padding-left: 14px; } }
+  @media (min-width: 861px) { .ui-page { padding-top: var(--sp-8); } }
+  /* The empty part: as big as the space it stands in */
+  .nothing { padding: clamp(24px, 9vh, 88px) 0 var(--sp-12); gap: 6px; }
+  .nothing > .ui-art { width: 200px; height: 150px; margin-bottom: var(--sp-4); }
+  .nothing h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .nothing h2:focus { outline: 0; }
+  .nothing p { max-width: 46ch; }
+  .nothing .ui-empty__actions { flex-wrap: wrap; justify-content: center; margin-top: var(--sp-5); }
+  .nothing { padding-top: clamp(16px, 6vh, 64px); }
+  .ui-tabs { margin-bottom: var(--sp-2); }
+  .threads .ui-list__row { align-items: flex-start; padding: var(--sp-4) 0; }
+  .threads .ui-list__main { display: grid; gap: 2px; }
+  .threads .ui-list__main p { margin: 0; max-width: 68ch; text-wrap: pretty; }
+  .threads .who { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .threads .who b { font-weight: var(--fw-strong); outline: 0; }
+  .threads .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .threads form { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); max-width: 560px; }
+  .threads .mine { color: var(--text-muted); }
+  @media (max-width: 480px) { .threads .ui-avatar { --_s: 24px; font-size: 10px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#x"><span class="ui-avatar ui-avatar--mark" aria-hidden="true">C</span>Cloudberry Pottery</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#x">Classes</a><a class="ui-tab" href="#x">Students</a><a class="ui-tab" href="#x" aria-current="page">Messages</a><a class="ui-tab" href="#x">Payments</a><a class="ui-tab" href="#x">Reports</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Severin Aldous">SA</span></div>
+</header>
+<header class="ui-topbar">
+  <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="m-nav" aria-label="Menu"><i data-ui-icon="menu"></i></button>
+  <span class="ui-truncate">Cloudberry Pottery</span>
+  <span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Severin Aldous" style="margin-right:8px">SA</span>
+</header>
+<div class="ui-menu ui-menu--sheet" id="m-nav" popover aria-label="Main"><a class="ui-menu__item" href="#x"><i data-ui-icon="home"></i><span>Home</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="calendar"></i><span>Classes</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="users"></i><span>Students</span></a><a class="ui-menu__item" href="#x" aria-current="page"><i data-ui-icon="chat"></i><span>Messages</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="card"></i><span>Payments</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="chart"></i><span>Reports</span></a></div>
+
+<main class="ui-page">
+<div class="ui-pagehead"><div class="ui-pagehead__title"><h1>Messages</h1></div></div>
+<div>
+  <div class="ui-tabs" role="tablist" aria-label="Messages"><button class="ui-tab" role="tab" aria-controls="p-now" id="t-now">To answer <span class="ui-tab__n" id="n-now"></span></button><button class="ui-tab" role="tab" aria-controls="p-later" id="t-later">Later <span class="ui-tab__n" id="n-later"></span></button><button class="ui-tab" role="tab" aria-controls="p-past" id="t-past">Answered <span class="ui-tab__n" id="n-past"></span></button></div>
+  <div id="p-now">
+    <ul class="ui-list threads" id="l-now"></ul>
+    <section class="ui-empty nothing" id="done" aria-labelledby="d-title" hidden><i data-ui-art="done"></i><h2 id="d-title" tabindex="-1"></h2><p id="d-text"></p><div class="ui-empty__actions" id="back" hidden><button class="ui-btn">Show them now</button></div></section>
+  </div>
+  <div id="p-later"><ul class="ui-list threads" id="l-later"></ul><p class="ui-muted" id="no-later" style="margin:24px 0">Nothing is put off.</p></div>
+  <div id="p-past"><ul class="ui-list threads" id="l-past"></ul></div>
+</div>
+</main>
+
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+  /* One message at a time: an old Undo must not undo something newer */
+  const note = (text, options) => { $$('.ui-toasts').forEach((t) => t.replaceChildren()); ui.toast(text, options); };
+  /* place: now, later or past. A message is in one of them, never in two. */
+  const rosa = { who: 'Rosa Lindqvist', av: ['RL', 2], when: '2:12 pm', text: 'Hello, is there parking near the studio on Tuesdays? I will have a box of tiles with me.' };
+  const box = [
+    { ...rosa, place: 'past', reply: 'Yes, in the yard behind the studio. Ring the bell and I will open the gate.', at: '2:36 pm' },
+    { who: 'Tomasz Wren', av: ['TW', 1], when: '1:20 pm', text: 'Can I change from Saturday mornings to the evening course?', place: 'past', reply: 'Of course. You are on the Tuesday list now.', at: '1:48 pm' },
+    { who: 'Akosua Brandt-Villanueva', av: ['AB', 6], when: '11:05 am', text: 'My daughter is nine. Is that old enough for the owls?', place: 'past', reply: 'Nine is just right. Bring an old shirt.', at: '11:30 am' },
+  ];
+  const state = ui.state;
+  if (state === 'next-later') Object.assign(box[0], { place: 'later', reply: null, until: 'Thu 31 Dec' }), Object.assign(box[1], { place: 'later', reply: null, until: 'Thu 31 Dec' });
+  if (state === 'one-left') Object.assign(box[0], { place: 'now', reply: null });
+
+  const at = (place) => box.filter((m) => m.place === place);
+  const row = (m) => { const i = box.indexOf(m); return `<li><div class="ui-list__row"><span class="ui-avatar ui-avatar--${m.av[1]}" aria-hidden="true">${m.av[0]}</span><div class="ui-list__main"><span class="who"><b tabindex="-1" id="m${i}">${m.who}</b><span class="ui-small ui-muted">${m.place === 'later' ? `back on ${m.until}` : `today, ${m.when}`}</span></span><p>${m.text}</p>${m.reply ? `<p class="mine">You: ${ui.escape(m.reply)}</p>` : ''}${
+    m.open ? `<form data-send="${i}"><textarea class="ui-textarea" id="reply" aria-label="Reply to ${m.who}">${ui.escape(m.draft ?? '')}</textarea><div class="ui-row"><button class="ui-btn ui-btn--primary" type="submit">Send reply</button><button class="ui-btn" type="button" data-do="shut" data-i="${i}">Cancel</button></div></form>`
+    : `<div class="acts">${m.place === 'now' ? `<button class="ui-btn ui-btn--sm" data-do="open" data-i="${i}">Reply</button><button class="ui-btn ui-btn--sm" data-do="later" data-i="${i}">Until Thursday</button><button class="ui-btn ui-btn--sm" data-do="settle" data-i="${i}">Needs no answer</button>` : `<button class="ui-btn ui-btn--sm" data-do="now" data-i="${i}">${m.place === 'later' ? 'Answer now' : 'Open again'}</button>`}</div>`}</div></div></li>`; };
+  function draw() {
+    for (const p of ['now', 'later', 'past']) { $('#l-' + p).innerHTML = at(p).map(row).join(''); $('#n-' + p).textContent = p === 'past' ? at(p).length + 9 : at(p).length; }
+    $('#no-later').hidden = !!at('later').length;
+    const left = at('now').length, later = at('later'); $('#done').hidden = !!left; $('#back').hidden = !later.length; $('#back button').textContent = later.length > 1 ? 'Show them now' : 'Show it now';
+    document.title = left ? `(${left}) Messages` : 'Messages';
+    $('#d-title').textContent = later.length ? 'Nothing to answer until Thursday' : 'Everyone is answered';
+    $('#d-text').textContent = later.length ? `${later.length > 1 ? `${later.map((m) => m.who.split(' ')[0]).join(' and ')} come` : `${later[0].who.split(' ')[0]} comes`} back to this list on Thursday 31 December.` : 'Your next class is on Tuesday 12 January at 6:30 pm.';
+  }
+  /* Every move can be taken back. When the last one goes, the result takes its place and gets the focus. */
+  function move(m, to, text) {
+    const was = { ...m }; Object.assign(m, { open: false }, to); draw(); const none = !at('now').length;
+    if ($('#t-now').getAttribute('aria-selected') === 'true') (none ? $('#d-title') : $('#m' + box.indexOf(at('now')[0])))?.focus({ focusVisible: false });
+    note(text, { action: 'Undo', onAction: () => { Object.assign(m, { reply: null, until: null }, was); draw(); ($('#reply') ?? $('#m' + box.indexOf(m)))?.focus({ focusVisible: false }); } });
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'); if (!b) return; const m = box[b.dataset.i], first = m.who.split(' ')[0];
+    ({
+      open: () => { m.open = true; draw(); $('#reply').focus(); }, shut: () => { m.draft = $('#reply').value; m.open = false; draw(); $('[data-do="open"]').focus(); },
+      later: () => move(m, { place: 'later', until: 'Thu 31 Dec' }, `${first} comes back on Thursday`), settle: () => move(m, { place: 'past' }, `${first} is off the list`),
+      now: () => { move(m, { place: 'now', until: null, reply: null }, `${first} is under To answer`); $('#t-now').click(); $('#m' + box.indexOf(m)).focus({ focusVisible: false }); },
+    })[b.dataset.do]();
+  });
+  document.addEventListener('submit', (e) => { e.preventDefault(); const m = box[e.target.dataset.send], text = $('#reply').value.trim(); if (!text) return $('#reply').focus(); m.draft = text; move(m, { place: 'past', reply: text, at: '2:41 pm' }, `Reply sent to ${m.who.split(' ')[0]}`); });
+  $('#back button').onclick = () => { at('later').forEach((m) => Object.assign(m, { place: 'now', until: null })); draw(); $('#m' + box.indexOf(at('now')[0])).focus({ focusVisible: false }); };
+  /* Something new: it takes the place of the quiet, without taking the focus */
+  if (state === 'new-arrives') setTimeout(() => { box.unshift({ who: 'Jonah Petrakis', av: ['JP', 4], when: '2:41 pm', text: 'I missed the last evening. Can I come on Saturday instead?', place: 'now' }); draw(); ui.say('New message from Jonah Petrakis'); }, 2500);
+  draw(); if (state === 'new-arrives') $('#d-text').textContent += ' A message is about to arrive.';
+</script>
+</body>
+</html>

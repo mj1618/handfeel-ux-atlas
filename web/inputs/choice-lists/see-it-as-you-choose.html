@@ -18,6 +18,7 @@
   .show { display: grid; justify-items: center; align-content: start; gap: 14px; padding: 28px 24px 20px; border-right: 1px solid var(--line); background: var(--surface-2); border-radius: calc(var(--r-lg) - 1px) 0 0 calc(var(--r-lg) - 1px); }
   /* The invitation. Its colours are what is being chosen, so they are the same in every theme. */
   .invite { --paper: transparent; --ink: currentColor; display: grid; grid-template-rows: 1fr auto; width: min(100%, 304px); aspect-ratio: 5 / 7; padding: 24px; background: var(--paper); color: var(--ink); border-radius: 3px; box-shadow: var(--shadow); transition: background-color var(--dur-2), color var(--dur-2); }
+  .work:has(.sw--own :checked) .invite { transition: none; } /* while dragging the picture must not lag behind */
   .invite svg { width: 132px; height: 132px; place-self: center; }
   .invite h2 { margin: 0 0 8px; font-size: 26px; line-height: 30px; font-weight: 650; letter-spacing: -.022em; }
   .invite p { margin: 0; line-height: 20px; } .invite p + p { margin-top: 10px; font-size: var(--fs-13); line-height: 18px; }
@@ -42,7 +43,7 @@
   .area b { position: absolute; width: 18px; height: 18px; margin: -9px; border: 2px solid var(--surface); border-radius: 50%; box-shadow: 0 0 0 1px var(--text); }
   .hue { grid-column: 1; } .hue::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: var(--hues); } .hue::-moz-range-track { height: 10px; border-radius: 5px; background: var(--hues); } .hue::-webkit-slider-thumb { margin-top: -4px; }
   .own .ui-field { grid-area: 1 / 2; } .own .ui-control { font-family: var(--font-mono); }
-  .read { margin-top: 16px; min-height: 64px; }
+  .read { margin-top: 16px; }
   .read .ui-alert .ui-btn { justify-self: start; margin-top: 8px; }
   .foot { display: flex; align-items: center; gap: 12px; margin-top: 20px; } .foot p { margin: 0; }
   .foot p:focus { outline: 0; }
@@ -79,6 +80,9 @@
         <p class="tells" id="tells"></p>
       </div>
       <div class="pick">
+        <fieldset><legend>Picture</legend>
+          <div class="grid grid--3" id="pics"></div>
+        </fieldset>
         <fieldset><legend>Colour</legend>
           <div class="grid" id="colours"></div>
           <div class="own" id="own" hidden>
@@ -87,9 +91,6 @@
             <div class="ui-field"><label class="ui-label" for="code">Colour code</label><div class="ui-control"><span class="ui-control__affix">#</span><input class="ui-input" id="code" maxlength="7" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-describedby="code-error"></div><p class="ui-error" id="code-error" hidden>Use 6 letters or numbers, such as 0D6B74.</p></div>
           </div>
           <div class="read" id="read" hidden></div>
-        </fieldset>
-        <fieldset><legend>Picture</legend>
-          <div class="grid grid--3" id="pics"></div>
         </fieldset>
       </div>
     </div>
@@ -139,7 +140,7 @@
       box.dataset.key = key;
       box.innerHTML = r < 4.5 ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${own.ink === WHITE ? 'White' : 'Dark'} text is hard to read here</p><p>Contrast <span class="ui-num" data-r></span>. Small text needs 4.5.</p><button class="ui-btn ui-btn--sm" type="button" data-fix>Use ${word(other)} text</button></div></div>`
         : `<p class="ui-help">Easy to read: ${word(own.ink)} text, contrast <span class="ui-num" data-r></span>.${fixed ? ' <button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-unfix>Undo</button>' : ''}</p>`;
-      if (r < 4.5) hf.announce(`${word(own.ink)} text is hard to read on this colour. You can switch to ${word(other)} text.`);
+      if (r < 4.5) hf.announce(`${own.ink === WHITE ? 'White' : 'Dark'} text is hard to read on this colour. You can switch to ${word(other)} text.`);
     }
     box.querySelector('[data-r]').textContent = say(r);
   }
@@ -186,6 +187,8 @@
   const clean = () => { const t = $('#code').value.replace(/[^0-9a-z]/gi, ''), six = t.length === 3 ? [...t].map((x) => x + x).join('') : t; return /^[0-9a-f]{6}$/i.test(six) ? six.toUpperCase() : null; };
   $('#code').addEventListener('input', () => { const c = clean(); if (c && $('#code').value.replace('#', '').length !== 3) { codeError(false); setOwn(c, 'code'); } });
   $('#code').addEventListener('change', () => { const c = clean(); codeError(!c); if (c) { setOwn(c, 'code'); $('#code').value = c; } });
+  /* Enter takes the code. It does not send the form. */
+  $('#code').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#code').dispatchEvent(new Event('change')); } });
   $('#read').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if ('fix' in b.dataset) { fixed = own.ink; own.ink = own.ink === WHITE ? DARK : WHITE; } else { own.ink = fixed; fixed = null; }
@@ -193,8 +196,7 @@
   });
   $('#form').addEventListener('submit', (e) => {
     e.preventDefault();
-    if (e.submitter !== $('#save')) return;                      // Enter in the code field only commits the code
-    if (!$('#code-error').hidden) { $('#code').focus(); return; }
+    if (colour === own.name && !$('#code-error').hidden) { $('#code').focus(); return; }
     $('#saved').innerHTML = 'Saved. Next, who gets one.'; $('#saved').focus();
   });
 

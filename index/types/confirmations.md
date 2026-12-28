@@ -6,6 +6,9 @@ Not lose something by accident, and not be asked for nothing.
 6 options: Do it, offer undo, Say what will happen, Ask beside the button, Type its name, Give everything a new home first, Wait, then gone. Most useful first. Address: `confirmations`. Usefulness: 88 of 100. Section: Menus and overlays. Also called: delete dialog, are you sure, destructive action, confirm dialog, undo delete, type to confirm, danger zone, soft delete, popconfirm, scheduled deletion.
 Try them side by side: https://mj1618.github.io/handfeel/?type=confirmations
 
+Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
+It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+
 ## Choose
 
 - If you can really put it back, and people do it often: **Do it, offer undo** (`do-it-and-offer-undo`). A way back beats a question. Most questions get a yes without being read.

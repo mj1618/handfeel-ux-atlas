@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose how to sign in - Pebblecroft Credit Union</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h1:focus { outline: 0; }
+  p { margin: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .mark { width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
+  .nb { white-space: nowrap; }
+
+  body { background: var(--surface); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 38%); min-height: 100dvh; }
+  .split > main { width: min(520px, calc(100% - 64px)); margin: 0 auto; padding: 72px 0 var(--sp-10); display: grid; gap: var(--sp-6); align-content: start; }
+  .split > aside { border-left: 1px solid var(--line); background: var(--bg); padding: 72px var(--sp-8) var(--sp-8); }
+  .view { display: grid; gap: var(--sp-6); align-content: start; }
+
+  /* One row per way in. The row opens in place, the others stay in sight */
+  .ways { border-top: 1px solid var(--line); }
+  .way { border-bottom: 1px solid var(--line); }
+  .way > button { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 16px; gap: 0 var(--sp-3); align-items: center; width: 100%; min-height: 68px; padding: 12px 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .way > button:hover { background: var(--wash-1); }
+  .way > button > .ui-icon:first-child { color: var(--text-muted); }
+  .way > button > .ui-icon:last-child { transition: transform var(--dur-2); color: var(--text-muted); } .way > button[aria-expanded="true"] > .ui-icon:last-child { transform: rotate(180deg); }
+  .way b { font-weight: var(--fw-medium); } .way small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .way .soon { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .panel { display: grid; gap: var(--sp-4); justify-items: start; padding: 4px 8px var(--sp-6) 44px; }
+  .panel form { display: grid; gap: var(--sp-4); width: 100%; justify-items: start; } .panel .ui-field, .panel .slots { width: 100%; }
+  .none { display: grid; gap: var(--sp-1); justify-items: start; color: var(--text-muted); }
+  .places { width: 100%; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .places li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .places span:last-child { text-align: right; }
+
+  /* What Odile has with her */
+  .have { display: grid; gap: var(--sp-5); max-width: 340px; margin: 0 auto; }
+  .have > h2 { margin: 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .sheet { padding: var(--sp-5); border-radius: 4px; background: var(--surface); box-shadow: var(--shadow); }
+  .sheet h3 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); } .sheet p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .sheet ol { display: grid; grid: repeat(5, auto) / auto-flow 1fr; gap: 4px var(--sp-5); margin: var(--sp-4) 0 0; padding: 0; list-style: none; font: 500 14px/24px var(--font-mono); } .sheet s { color: var(--text-muted); }
+  .open-have { display: none; }
+
+  /* One real input, drawn as six places */
+  .slots { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 48px)) 8px repeat(3, minmax(0, 48px)); gap: 8px; max-width: 352px; }
+  .slots > input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: text; }
+  .slot { position: relative; display: grid; place-items: center; height: 56px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); font-size: 24px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .slots > i { align-self: center; height: 2px; border-radius: 1px; background: var(--line-field); }
+  .slots:focus-within .slot.is-at { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .slots:focus-within .slot.is-at:not(:empty) { background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); }
+  .slots:focus-within .slot.is-at:empty::after { content: ""; width: 2px; height: 24px; background: var(--text); animation: caret 1.1s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+  .slots[data-tone="bad"] .slot { border-color: var(--bad); }
+  .slots[data-tone="good"] .slot { border-color: var(--good); color: var(--good); }
+  .slots:has(input:disabled) .slot { background: var(--surface-2); border-color: var(--line); color: var(--text-muted); }
+  .slots > input:disabled { cursor: default; }
+
+  /* The member's own phone, drawn beside the page so the whole exchange can be tried */
+  .phone { position: relative; width: 296px; height: 584px; flex: none; padding: 10px; border-radius: 46px; background: var(--strong); }
+  .screen { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 36px; background: var(--surface); }
+  .screen--lock { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .lock-time { margin: 56px 0 28px; text-align: center; } .lock-time b { display: block; font-size: 56px; line-height: 60px; font-weight: var(--fw-medium); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .notes { display: grid; gap: 8px; padding: 0 10px; }
+  .note { display: grid; gap: 6px; padding: 12px 14px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); font-size: var(--fs-13); line-height: 19px; text-align: left; animation: note var(--dur-3) var(--ease-out); }
+  .note__top { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-12); } .note__top > :last-child { margin-left: auto; }
+  .note b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .note .ui-btn { justify-self: start; }
+  @keyframes note { from { opacity: 0; transform: translateY(-12px); } }
+  .have .note { border-radius: var(--r-lg); }
+
+  /* The account page behind the check */
+  .top { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .inside { min-height: 100dvh; background: var(--surface); }
+  .accounts { border-top: 1px solid var(--line); margin: 0; padding: 0; list-style: none; }
+  .accounts li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 64px; border-bottom: 1px solid var(--line); }
+  .accounts .ui-num { font-weight: var(--fw-medium); font-size: var(--fs-16); }
+  @media (max-width: 640px) { .top { padding: 0 var(--sp-4); } }
+  #home-lead { flex-basis: 100%; }
+  #home-note:not(:empty) { margin-bottom: calc(-1 * var(--sp-2)); }
+
+  @media (max-width: 960px) {
+    .split { grid-template-columns: minmax(0, 1fr); } .split > aside { display: none; }
+    .split > main { width: min(520px, calc(100% - 32px)); padding: var(--sp-6) 0 96px; }
+    .way > button { padding: 12px 0; } .panel { padding: 4px 0 var(--sp-6); }
+    .open-have { position: fixed; inset: auto 0 0; display: flex; justify-content: center; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface); }
+    #outside[hidden] ~ .open-have { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="split" id="outside">
+  <main>
+    <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><ellipse cx="16" cy="22.500" rx="9" ry="3.700"/><ellipse cx="15.200" cy="15.200" rx="6.400" ry="3"/><ellipse cx="16.600" cy="9.300" rx="3.800" ry="2.300"/></g></svg>Pebblecroft Credit Union</div>
+
+    <section class="view" id="v-list">
+      <div><h1 tabindex="-1">Choose how to sign in</h1><p class="lead">Your password was right. Now use one thing that only you have.</p></div>
+      <div class="ways" id="ways">
+        <div class="way"><button aria-expanded="false" aria-controls="p-app"><i data-ui-icon="mobile"></i><span><b>Code from your authenticator app</b><small>On your phone. Works without signal.</small></span><span class="soon">Used last time</span><i data-ui-icon="chevron-down sm"></i></button>
+          <div class="panel" id="p-app" hidden><form data-way="app" novalidate><div class="ui-field"><label class="ui-label" for="c-app">6-digit code</label><div class="slots"><input id="c-app" inputmode="numeric" autocomplete="one-time-code" aria-describedby="s-app"><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><i aria-hidden="true"></i><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span></div><p class="ui-help" id="s-app"></p></div><button class="ui-btn ui-btn--primary"><span>Sign in</span></button></form></div></div>
+        <div class="way"><button aria-expanded="false" aria-controls="p-text"><i data-ui-icon="chat"></i><span><b>Text to your mobile ending 41</b><small>You need that phone, and signal.</small></span><span class="soon">1 minute</span><i data-ui-icon="chevron-down sm"></i></button>
+          <div class="panel" id="p-text" hidden><button class="ui-btn ui-btn--primary" id="send">Send the text</button><form data-way="text" novalidate hidden><div class="ui-field"><label class="ui-label" for="c-text">6-digit code</label><div class="slots"><input id="c-text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="s-text"><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><i aria-hidden="true"></i><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span></div><p class="ui-help" id="s-text"></p></div><button class="ui-btn ui-btn--primary"><span>Sign in</span></button></form></div></div>
+        <div class="way"><button aria-expanded="false" aria-controls="p-printed"><i data-ui-icon="file"></i><span><b>One of your printed codes</b><small>The page of ten you saved in March. 8 are left.</small></span><span class="soon">Now</span><i data-ui-icon="chevron-down sm"></i></button>
+          <div class="panel" id="p-printed" hidden><form data-way="printed" novalidate><div class="ui-field"><label class="ui-label" for="c-printed">Printed code</label><input class="ui-input ui-input--xl ui-mono" id="c-printed" style="max-width:240px" placeholder="ABCD-1234" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="s-printed"><p class="ui-help" id="s-printed"></p></div><button class="ui-btn ui-btn--primary"><span>Sign in</span></button></form></div></div>
+        <div class="way"><button aria-expanded="false" aria-controls="p-branch"><i data-ui-icon="bank"></i><span><b>Show your ID at a branch</b><small>Passport or driver licence. No phone needed.</small></span><span class="soon">Today</span><i data-ui-icon="chevron-down sm"></i></button>
+          <div class="panel" id="p-branch" hidden><p>We check your ID and connect a new phone while you wait. It takes about 10 minutes.</p><ul class="places"><li><span class="ui-two"><span>Fitzroy</span><small>214 Brunel Street</small></span><span>Open until 4:30 pm</span></li><li><span class="ui-two"><span>Northcote</span><small>8 Tarn Road, beside the library</small></span><span>Closed today, opens Tue 9:30 am</span></li></ul></div></div>
+      </div>
+      <div class="none"><button class="ui-btn ui-btn--link" id="none" style="margin-left:-3px">I have none of these</button><p class="ui-small">You can still get back in. It takes 2 days.</p></div>
+    </section>
+
+    <section class="view" id="v-no-access" hidden>
+      <div><h1 tabindex="-1">Get back in without any of them</h1><p class="lead">It takes 2 days, on purpose. If somebody else is trying this, you have time to stop them.</p></div>
+      <ol class="ui-timeline"><li class="is-now"><b>We tell you that somebody asked</b><time>Now, to o•••@fairweather.example and your mobile ending 41</time></li><li class="is-next"><span>Anybody with those can stop it</span><time>Until Wednesday 30 December, 9:12 am</time></li><li class="is-next"><span>We email you a link</span><time>Wednesday 30 December, 9:12 am. It works for 24 hours</time></li><li class="is-next"><span>You choose a new password and connect a phone</span><time>About 3 minutes</time></li></ol>
+      <div class="ui-stack ui-stack--sm"><h2 class="ui-heading" style="margin:0;font-size:var(--fs-14)">During the 2 days</h2><p>Your card works and your bills are paid as planned. Nobody can move money online, not even you.</p></div>
+      <span class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="begin"><span>Start the 2 days</span></button><button class="ui-btn" data-back>Back to all ways</button></span>
+      <p class="ui-small ui-muted">In a hurry? With photo ID, a branch does it today.</p>
+    </section>
+
+    <section class="view" id="v-support" hidden>
+      <div><h1 tabindex="-1">Your link comes on Wednesday</h1><p class="lead">30 December at <span data-link></span>, to o•••@fairweather.example. You can close this page.</p></div>
+      <ol class="ui-timeline"><li class="is-done"><span>You asked, and we told your email and mobile</span><time>Today, <span data-asked></span></time></li><li class="is-now"><b>Waiting</b><time>2 days left</time></li><li class="is-next"><span>We email you a link</span><time>Wednesday 30 December, <span data-link></span></time></li></ol>
+      <dl class="ui-dl ui-dl--start"><dt>Your request</dt><dd class="ui-num">PC-7741</dd><dt>Can staff speed it up?</dt><dd>No, not by phone and not for anybody. Only a branch can, with your photo ID.</dd></dl>
+      <span class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-back>I found my phone or a code</button><button class="ui-btn" id="stop">Stop this request</button></span>
+      <p class="ui-small ui-muted">Email changed too? Then the link cannot reach you. Go to a branch, or call 1800 555 014.</p>
+    </section>
+  </main>
+  <aside aria-label="What you have with you"><div class="have" data-have></div></aside>
+</div>
+<div class="open-have"><button class="ui-btn" data-ui-dialog="bag"><i data-ui-icon="briefcase"></i>What you have with you</button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="bag" aria-labelledby="bag-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bag-t">What you have with you</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="have" data-have style="padding-bottom:16px"></div></div></dialog>
+<div class="inside" id="inside" hidden>
+  <header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><ellipse cx="16" cy="22.500" rx="9" ry="3.700"/><ellipse cx="15.200" cy="15.200" rx="6.400" ry="3"/><ellipse cx="16.600" cy="9.300" rx="3.800" ry="2.300"/></g></svg>Pebblecroft</div><button class="ui-btn ui-btn--ghost" id="out">Sign out</button></header>
+  <main class="ui-page ui-page--narrow">
+    <div class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="home-t">Good morning, Odile</h1></div><p class="ui-pagehead__lead" id="home-lead"></p></div>
+    <div id="home-note"></div>
+    <ul class="accounts" aria-label="Your accounts">
+      <li><span class="ui-two"><span>Everyday</span><small>Ends in 2207</small></span><span class="ui-num">$2,314.88</span></li>
+      <li><span class="ui-two"><span>Bills</span><small>3 payments due this week</small></span><span class="ui-num">$1,068.40</span></li>
+      <li><span class="ui-two"><span>Holiday saver</span><small>Earning 4.35% a year</small></span><span class="ui-num">$9,750.00</span></li></ul>
+  </main>
+</div>
+
+<script>
+  const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s);
+
+  /* ---- the time in this demo: it starts at 9:12 am and runs ---- */
+  const opened = Date.now(); let skipped = 0;
+  const now = () => 552 + skipped + Math.floor((Date.now() - opened) / 60000);
+  const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')}${m % 1440 < 720 ? ' am' : ' pm'}`.replace(' ', '\u00a0');
+
+  /* ---- the code field: one input, six places. Digits keep their place when one is taken out ---- */
+  function codeField(box, { done, edit } = {}) {
+    const input = $('input', box), slots = [...box.querySelectorAll('.slot')], N = slots.length;
+    let v = Array(N).fill(''), pos = 0, all = false;
+    const full = () => v.every(Boolean), firstGap = () => { const i = v.indexOf(''); return i < 0 ? N - 1 : i; };
+    function paint() {
+      slots.forEach((s, i) => { s.textContent = v[i]; s.classList.toggle('is-at', all ? !!v[i] : i === pos); });
+      input.value = v.map((c) => c || ' ').join('').trimEnd();
+      if (document.activeElement === input) input.setSelectionRange(all ? 0 : pos, all ? N : pos + (v[pos] ? 1 : 0));
+    }
+    function put(digits, whole) {
+      const was = full() && !all;
+      if (all || whole) { v = Array(N).fill(''); pos = 0; all = false; }
+      for (const c of digits) { if (pos >= N) break; v[pos] = c; if (pos < N - 1) pos++; else break; }
+      box.removeAttribute('data-tone'); paint(); edit?.();
+      if (full() && (!was || whole)) done?.(v.join(''));
+    }
+    const read = (text) => { const m = text.match(new RegExp(`\\d(?:[\\s-]?\\d){${N - 1}}`)); const d = (m ? m[0] : text).replace(/\D/g, ''); return [d, d.length >= N]; };
+    function erase(back) {
+      if (all) { v = Array(N).fill(''); pos = 0; all = false; }
+      else if (v[pos]) v[pos] = '';
+      else if (back && pos) { pos--; v[pos] = ''; }
+      box.removeAttribute('data-tone'); paint(); edit?.();
+    }
+    input.addEventListener('beforeinput', (e) => {
+      if (e.isComposing || !e.cancelable) return;
+      if (e.inputType.startsWith('delete')) { e.preventDefault(); erase(e.inputType !== 'deleteContentForward'); return; }
+      if (e.inputType === 'insertLineBreak') return;
+      const text = e.data ?? e.dataTransfer?.getData('text/plain'); if (text == null) return;
+      e.preventDefault(); const [d, whole] = read(text); if (d) put(d, whole); else if (text.trim()) ui.say('This code has digits only');
+    });
+    input.addEventListener('input', () => { const [d, whole] = read(input.value); if (whole) put(d.slice(0, N), true); else { v = Array.from({ length: N }, (_, i) => d[i] || ''); pos = firstGap(); all = false; paint(); edit?.(); } });
+    input.addEventListener('keydown', (e) => {
+      const go = { ArrowLeft: pos - 1, ArrowRight: pos + 1, Home: 0, End: firstGap() }[e.key];
+      if (go != null && !e.shiftKey) { e.preventDefault(); pos = all && e.key === 'ArrowLeft' ? N - 1 : Math.max(0, Math.min(go, N - 1)); all = false; paint(); }
+      if (ui.isKey(e, 'mod+a')) { e.preventDefault(); all = v.some(Boolean); paint(); }
+    });
+    input.addEventListener('focus', () => { all = full(); if (!all) pos = firstGap(); requestAnimationFrame(paint); });
+    input.addEventListener('click', (e) => {
+      if (!e.detail) return; let near = 0, best = 1e9;
+      slots.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.right) / 2); if (d < best) { best = d; near = i; } });
+      all = false; pos = v[near] ? near : firstGap(); if (v.indexOf('') < 0) pos = near; paint();
+    });
+    paint();
+    return {
+      input, full, get text() { return v.join(''); },
+      set(text, tone) { v = Array.from({ length: N }, (_, i) => text[i] || ''); pos = firstGap(); all = false; tone ? box.dataset.tone = tone : box.removeAttribute('data-tone'); paint(); },
+      fill(text) { put(text.replace(/\D/g, ''), true); },
+      tone(t) { t ? box.dataset.tone = t : box.removeAttribute('data-tone'); },
+      again() { all = full(); input.focus(); paint(); }
+    };
+  }
+
+  const CODES = ['R7WD-2XFN', 'M9GE-4TRK', 'HK4T-9QMB', 'C3VJ-8LPA', 'X2NB-7HQW', 'F6SK-3DYC', 'T8PL-5VJM', 'W4RX-9BGE', 'J7QA-2MNF', 'D5HY-6KTS'];
+  const USED = { 'R7WD-2XFN': '3 November', 'M9GE-4TRK': '19 November' }, APP = '624118', TEXT = '480216';
+  let sent = 0, left = 5, asked = 0, busy = false;
+  const bare = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, ''), pretty = (c) => c.slice(0, 3) + '\u00a0' + c.slice(3);
+
+  /* ---- what she has with her: a phone and the printed page. Only for trying the demo ---- */
+  function drawHave() {
+    const note = (icon, from, when, html) => `<div class="note"><span class="note__top">${ui.icon(icon, 'sm')}<span>${from}</span><span>${when}</span></span><span>${html}</span></div>`;
+    const html = (sent ? note('chat', 'Text from Pebblecroft', clock(sent), `<b>${pretty(TEXT)}</b> is your code to sign in. Nobody from Pebblecroft will ever ask you for it.`) : '') + note('mobile', 'Authenticator app', 'Works offline', `<b>${pretty(APP)}</b> Pebblecroft, odile`)
+      + `<div class="sheet"><h3>Pebblecroft recovery codes</h3><p>Printed 14 March 2026. Each works once.</p><ol>${CODES.map((c) => `<li>${USED[c] ? `<s>${c}</s>` : c}</li>`).join('')}</ol></div>`;
+    document.querySelectorAll('[data-have]').forEach((b) => { b.innerHTML = (b.closest('aside') ? '<h2>What you have with you</h2>' : '') + html; });
+  }
+
+  /* ---- the rows ---- */
+  const CALM = { app: 'You are signed in as soon as all six are there.', text: '', printed: 'Capitals and the dash do not matter.' };
+  function say(way, text, bad) {
+    const p = id('s-' + way), i = id('c-' + way); text ||= way === 'text' && sent ? `Sent at ${clock(sent)}. It works for 10 minutes.` : CALM[way];
+    p.className = bad ? 'ui-error' : 'ui-help'; p.innerHTML = bad ? ui.icon('alert', 'sm') + `<span>${text}</span>` : text; bad ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); if (bad) ui.say(text);
+  }
+  const fields = {}; for (const w of ['app', 'text']) fields[w] = codeField($(`[data-way=${w}] .slots`), { done: (c) => check(w, c), edit: () => say(w) });
+  const focusOn = (way) => (fields[way] ? fields[way].again() : (id('c-' + way).focus(), id('c-' + way).select()));
+  function open(button, quiet) {
+    for (const b of document.querySelectorAll('.way > button')) { const on = b === button && b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); id(b.getAttribute('aria-controls')).hidden = !on; }
+    const f = button && button.getAttribute('aria-expanded') === 'true' && $('form:not([hidden])', id(button.getAttribute('aria-controls'))); if (f && !quiet) focusOn(f.dataset.way);
+  }
+  const row = (name) => $(`[aria-controls=p-${name}]`);
+  id('ways').addEventListener('click', (e) => { const b = e.target.closest('.way > button'); if (b) open(b); });
+  id('send').onclick = () => { sent = now(); drawHave(); id('send').hidden = true; $('[data-way=text]').hidden = false; say('text'); focusOn('text'); ui.say('Text sent to your mobile ending 41'); };
+  document.querySelectorAll('form[data-way]').forEach((f) => { const w = f.dataset.way; f.onsubmit = (e) => { e.preventDefault(); check(w, fields[w] ? fields[w].text : id('c-printed').value); }; });
+
+  function check(way, code) {
+    if (busy || !left) return; const f = $(`[data-way=${way}]`), go = $('.ui-btn--primary', f), six = fields[way];
+    const no = (text) => { six?.tone('bad'); say(way, text, true); focusOn(way); };
+    if (six ? !six.full() : !bare(code)) return no(six ? (code ? 'The code has 6 digits. Fill in the rest.' : 'Enter the 6 digits.') : 'Enter a code from your page.');
+    busy = true; go.setAttribute('aria-busy', 'true');
+    setTimeout(() => {
+      busy = false; go.removeAttribute('aria-busy'); const hit = CODES.find((c) => bare(c) === bare(code));
+      if (way === 'printed' && USED[hit]) return no(`That code was used on ${USED[hit]}. Each works once, so take the next one.`);
+      if (way === 'app' ? code === APP : way === 'text' ? code === TEXT : hit) return enter(way);
+      if (!--left) { six?.tone('bad'); say(way, `5 wrong codes. Codes work again at ${clock(now() + 5)}. A branch can still help you today.`, true); document.querySelectorAll('form[data-way] input, form[data-way] button').forEach((b) => { b.disabled = true; }); return; }
+      const tries = `${left} ${left === 1 ? 'try' : 'tries'} left.`;
+      no(way === 'printed' ? `We do not know that code. Check it letter by letter. ${tries}` : way === 'app' ? `That is not the code your app shows now. ${tries}` : `That is not the code we sent. ${tries}`);
+    }, 600);
+  }
+
+  function enter(way) {
+    id('outside').hidden = true; id('inside').hidden = false; id('home-lead').textContent = `You signed in at ${clock(now())}.` + (asked ? ' The 2-day request is stopped.' : ''); asked = 0;
+    id('home-note').innerHTML = way === 'printed' ? '<div class="ui-alert ui-alert--warn">' + ui.icon('alert') + '<div class="ui-alert__body"><p class="ui-alert__title">You have 7 printed codes left</p><p>Is your phone gone? Connect another one, so you do not need them.</p></div><button class="ui-btn ui-btn--sm" id="connect">Connect a phone</button></div>' : '';
+    id('connect')?.addEventListener('click', () => ui.toast('This is where setting up another phone starts')); id('home-t').focus();
+  }
+  function show(v, quiet) {
+    for (const s of document.querySelectorAll('.view')) s.hidden = s.id !== 'v-' + v; if (!quiet) $('h1', id('v-' + v)).focus(); scrollTo(0, 0);
+    document.querySelectorAll('[data-link], [data-asked]').forEach((t) => { t.textContent = clock(asked || now()); });
+  }
+  id('none').onclick = () => show('no-access');
+  document.querySelectorAll('[data-back]').forEach((b) => { b.onclick = () => show('list'); });
+  id('begin').onclick = () => { id('begin').setAttribute('aria-busy', 'true'); setTimeout(() => { id('begin').removeAttribute('aria-busy'); asked = now(); show('support'); }, 600); };
+  id('stop').onclick = () => { asked = 0; show('list'); ui.toast('Stopped. We told your email and mobile.'); };
+
+  function start(state) {
+    sent = 0; left = 5; asked = 0; busy = false; id('outside').hidden = false; id('inside').hidden = true; id('send').hidden = false; $('[data-way=text]').hidden = true; id('c-printed').value = '';
+    document.querySelectorAll('form[data-way] input, form[data-way] button').forEach((b) => { b.disabled = false; }); for (const w in fields) fields[w].set(''); for (const w in CALM) say(w); open(null); drawHave(); show('list', true);
+    if (state === 'printed-code') { open(row('printed'), true); id('c-printed').value = 'M9GE-4TRK'; say('printed', 'That code was used on 19 November. Each works once, so take the next one.', true); }
+    if (state === 'branch') open(row('branch'), true);
+    if (state === 'no-access') show('no-access', true);
+    if (state === 'support') { asked = now(); show('support', true); }
+  }
+  id('out').onclick = () => { start(); $('h1', id('v-list')).focus(); };
+  addEventListener('DOMContentLoaded', () => start(ui.state));
+  document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

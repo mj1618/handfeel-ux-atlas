@@ -6,6 +6,9 @@ Find out what is wrong, where, and how to put it right, without losing anything 
 6 options: Beside each field, on leaving, List of problems that jumps, Rules that tick off as you type, Warn, but let it through, Rules between fields, Hold only the doubtful one. Most useful first. Address: `form-validation`. Usefulness: 90 of 100. Section: Forms. Also called: form errors, inline validation, error summary, field error, form feedback, error message, soft warning, cross-field validation, password requirements, held for review.
 Try them side by side: https://mj1618.github.io/handfeel/?type=form-validation
 
+Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
+It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+
 ## Choose
 
 - If each field has its own clear rule, as in most forms: **Beside each field, on leaving** (`beside-each-field`). The answer is still in mind when the message comes, so it is put right in one go.
@@ -116,7 +119,7 @@ One column, message under its field at full width, suggestion button 36 px high 
 
 - List of problems that jumps (`form-validation/list-that-jumps`): Nothing is said until you send; then one list names every problem and each line takes you to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html)
 - Rules that tick off as you type (`form-validation/rules-that-tick-off`): All limits are readable before you start, and each ticks itself off or says how far out you are. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/rules-that-tick-off.html)
-- Checks as you type (`text-fields/checks-while-you-type`): The field asks the server whenever you pause and answers under the box: free, or taken with free names to press. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/checks-while-you-type.html)
+- Checks as you type (`text-fields/checks-while-you-type`): The field asks the server whenever you pause and answers under the box: free, or taken with free names to press. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/checks-while-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/checks-while-you-type.jpg)
 - Warn, but let it through (`form-validation/warn-but-allow`): Something unusual is pointed out with its reason, and going on takes one deliberate press: change it or keep it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/warn-but-allow.html)
 
 ### 2. List of problems that jumps (`form-validation/list-that-jumps`)
@@ -583,7 +586,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md)
-- number-fields (not in the index yet)
+- Number, money and slider fields (`number-fields`): Set a quantity, an amount or a range, exactly or roughly, and be sure it was understood. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
 - date-ranges (not in the index yet)
 - Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
 - saving-changes (not in the index yet)

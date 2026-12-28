@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up two-step sign-in - Pebblecroft Credit Union</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h1:focus { outline: 0; }
+  p { margin: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .mark { width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
+  .nb { white-space: nowrap; }
+
+  /* One real input, drawn as six places */
+  .slots { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 48px)) 8px repeat(3, minmax(0, 48px)); gap: 8px; max-width: 352px; }
+  .slots > input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: text; }
+  .slot { position: relative; display: grid; place-items: center; height: 56px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); font-size: 24px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .slots > i { align-self: center; height: 2px; border-radius: 1px; background: var(--line-field); }
+  .slots:focus-within .slot.is-at { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .slots:focus-within .slot.is-at:not(:empty) { background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); }
+  .slots:focus-within .slot.is-at:empty::after { content: ""; width: 2px; height: 24px; background: var(--text); animation: caret 1.1s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+  .slots[data-tone="bad"] .slot { border-color: var(--bad); }
+  .slots[data-tone="good"] .slot { border-color: var(--good); color: var(--good); }
+  .slots:has(input:disabled) .slot { background: var(--surface-2); border-color: var(--line); color: var(--text-muted); }
+  .slots > input:disabled { cursor: default; }
+
+  /* The member's own phone, drawn beside the page so the whole exchange can be tried */
+  .phone { position: relative; width: 296px; height: 584px; flex: none; padding: 10px; border-radius: 46px; background: var(--strong); }
+  .screen { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 36px; background: var(--surface); }
+  .screen--lock { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .lock-time { margin: 56px 0 28px; text-align: center; } .lock-time b { display: block; font-size: 56px; line-height: 60px; font-weight: var(--fw-medium); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .notes { display: grid; gap: 8px; padding: 0 10px; }
+  .note { display: grid; gap: 6px; padding: 12px 14px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); font-size: var(--fs-13); line-height: 19px; text-align: left; animation: note var(--dur-3) var(--ease-out); }
+  .note__top { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-12); } .note__top > :last-child { margin-left: auto; }
+  .note b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .note .ui-btn { justify-self: start; }
+  @keyframes note { from { opacity: 0; transform: translateY(-12px); } }
+
+  /* Page: the steps on the left, the member's phone on the right */
+  .top { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+  body { background: var(--surface); }
+  .split { display: grid; grid-template-columns: minmax(0, 520px) 296px; justify-content: center; gap: clamp(40px, 8vw, 120px); padding: var(--sp-10) var(--sp-6); }
+  .split > main { display: grid; gap: var(--sp-8); align-content: start; }
+  .phone { position: sticky; top: 24px; }
+
+  .steps { margin: 0; padding: 0; list-style: none; }
+  .step { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 var(--sp-4); padding-bottom: var(--sp-6); }
+  .step:last-child { padding-bottom: 0; }
+  .step:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 36px; bottom: 8px; width: 1px; background: var(--line); }
+  .dot { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .step.is-now .dot { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .step.is-done .dot { background: var(--surface-2); border-color: transparent; color: var(--text); }
+  .step h2 { display: flex; align-items: center; gap: var(--sp-3); min-height: 28px; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .step h2:focus { outline: 0; }
+  .step:not(.is-now):not(.is-done) h2 { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .step.is-done h2 { font-weight: var(--fw-regular); }
+  .body { display: grid; gap: var(--sp-4); justify-items: start; padding: 4px 0 var(--sp-2); }
+  .body > p:not(.ui-error) { color: var(--text-muted); text-wrap: pretty; }
+  .body > * { max-width: 100%; } .body > .ui-btn--link { margin-left: -3px; }
+
+  .qr { display: block; width: 188px; height: 188px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-lg); color-scheme: light; background: Canvas; color: CanvasText; } /* a camera needs dark on light, in every theme */
+  .bykey { width: 100%; }
+  .key { display: flex; align-items: center; gap: var(--sp-2); padding: 6px 6px 6px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); }
+  .key code { flex: 1; padding: 0; background: none; font: 500 15px/24px var(--font-mono); letter-spacing: .04em; word-spacing: .2em; }
+  #check { display: grid; gap: var(--sp-4); width: 100%; justify-items: start; } #check .ui-field, .slots { width: 100%; }
+
+  .codes { display: grid; grid: repeat(5, auto) / auto-flow max-content; gap: 6px 48px; width: 100%; margin: 0; padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); list-style: none; counter-reset: n; font: 500 15px/24px var(--font-mono); }
+  .codes li { display: flex; gap: var(--sp-3); counter-increment: n; } .codes li::before { content: counter(n); width: 20px; text-align: right; color: var(--text-muted); font: 400 13px/24px var(--font-ui); font-variant-numeric: tabular-nums; }
+  .saved { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .saved .ui-icon { color: var(--good); }
+
+  .done { display: grid; gap: var(--sp-6); }
+  .done .ui-dl--rows > div { align-items: center; min-height: 52px; } .hand-back { align-self: flex-start; margin: -28px 0 12px -10px !important; }
+
+  /* The authenticator app */
+  .app { display: flex; flex-direction: column; height: 100%; padding: 44px 16px 20px; }
+  .app h3 { margin: 0 0 var(--sp-4); font-size: 20px; line-height: 28px; font-weight: var(--fw-strong); }
+  .view { position: relative; display: grid; place-items: center; flex: 1; border-radius: 20px; background: var(--surface-2); }
+  .view .corners { width: 168px; height: 168px; color: var(--text); }
+  .view p { position: absolute; bottom: 18px; font-size: var(--fs-13); color: var(--text-muted); }
+  .app .ui-btn { margin-top: var(--sp-3); }
+  .acc { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+  .acc small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); } .acc b { grid-column: 1; font-size: 28px; line-height: 36px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .ring { grid-row: 1 / span 2; grid-column: 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(closest-side, var(--surface) 82%, transparent 84%), conic-gradient(var(--accent) var(--t), var(--surface-2) 0); font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+  .only-phone { display: none; }
+  #pocket { padding: 0; } #pocket .app { min-height: 100dvh; }
+
+  @media (max-width: 900px) {
+    .split { grid-template-columns: minmax(0, 520px); padding: var(--sp-6) var(--sp-4) var(--sp-10); }
+    .split > aside { display: none; } .only-phone { display: inline-flex; } .body > .ui-btn--primary.only-phone { width: 100%; margin-top: var(--sp-2); }
+    .on-desk { display: none; } .show-qr .on-desk { display: block; }
+  }
+  @media (max-width: 640px) { .top { padding: 0 var(--sp-4); } .codes { gap: 6px 20px; padding: var(--sp-4) var(--sp-3); justify-content: space-between; } .step { column-gap: var(--sp-3); } }
+  @media print { .top, .split > aside, .step:not(#s3), #s3 .dot, #s3 .ui-row, .noprint { display: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><ellipse cx="16" cy="22.500" rx="9" ry="3.700"/><ellipse cx="15.200" cy="15.200" rx="6.400" ry="3"/><ellipse cx="16.600" cy="9.300" rx="3.800" ry="2.300"/></g></svg>Pebblecroft</div><a class="ui-btn ui-btn--ghost" href="#cancel" id="cancel">Cancel</a></header>
+<div class="split">
+  <main>
+    <div id="intro"><h1 tabindex="-1" id="t">Set up two-step sign-in</h1><p class="lead" id="lead"></p></div>
+    <ol class="steps" id="steps">
+      <li class="step" id="s1"><span class="dot">1</span><div><h2 tabindex="-1"><span data-now="Add Pebblecroft to your authenticator app" data-done="Pebblecroft is in your app">Add Pebblecroft to your authenticator app</span></h2>
+        <div class="body" id="b1">
+          <p class="on-desk">Open the app on your phone, choose to add an account, and point the camera at this square.</p>
+          <svg class="qr on-desk" viewBox="0 0 33 33" role="img" aria-label="Square code for your authenticator app. If you cannot scan it, use the key below." shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h7v1H0zM12 0h1v1H12zM14 0h1v1H14zM16 0h3v1H16zM20 0h1v1H20zM23 0h1v1H23zM26 0h7v1H26zM0 1h1v1H0zM6 1h1v1H6zM8 1h1v1H8zM10 1h1v1H10zM12 1h2v1H12zM15 1h2v1H15zM20 1h1v1H20zM22 1h1v1H22zM24 1h1v1H24zM26 1h1v1H26zM32 1h1v1H32zM0 2h1v1H0zM2 2h3v1H2zM6 2h1v1H6zM14 2h1v1H14zM21 2h4v1H21zM26 2h1v1H26zM28 2h3v1H28zM32 2h1v1H32zM0 3h1v1H0zM2 3h3v1H2zM6 3h1v1H6zM8 3h3v1H8zM13 3h4v1H13zM20 3h1v1H20zM22 3h2v1H22zM26 3h1v1H26zM28 3h3v1H28zM32 3h1v1H32zM0 4h1v1H0zM2 4h3v1H2zM6 4h1v1H6zM9 4h1v1H9zM11 4h1v1H11zM14 4h1v1H14zM16 4h2v1H16zM20 4h2v1H20zM23 4h2v1H23zM26 4h1v1H26zM28 4h3v1H28zM32 4h1v1H32zM0 5h1v1H0zM6 5h1v1H6zM8 5h2v1H8zM12 5h1v1H12zM14 5h3v1H14zM18 5h1v1H18zM20 5h3v1H20zM24 5h1v1H24zM26 5h1v1H26zM32 5h1v1H32zM0 6h7v1H0zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h1v1H14zM16 6h1v1H16zM18 6h1v1H18zM20 6h1v1H20zM22 6h1v1H22zM24 6h1v1H24zM26 6h7v1H26zM9 7h3v1H9zM14 7h2v1H14zM18 7h4v1H18zM0 8h5v1H0zM6 8h4v1H6zM12 8h3v1H12zM20 8h1v1H20zM22 8h1v1H22zM25 8h1v1H25zM27 8h1v1H27zM29 8h1v1H29zM31 8h1v1H31zM7 9h2v1H7zM10 9h2v1H10zM16 9h1v1H16zM19 9h1v1H19zM23 9h1v1H23zM25 9h1v1H25zM29 9h4v1H29zM6 10h1v1H6zM8 10h1v1H8zM10 10h1v1H10zM14 10h2v1H14zM17 10h2v1H17zM20 10h2v1H20zM24 10h1v1H24zM28 10h4v1H28zM0 11h1v1H0zM2 11h1v1H2zM7 11h1v1H7zM11 11h1v1H11zM14 11h1v1H14zM16 11h1v1H16zM18 11h2v1H18zM21 11h3v1H21zM28 11h4v1H28zM0 12h1v1H0zM2 12h1v1H2zM5 12h2v1H5zM9 12h7v1H9zM17 12h3v1H17zM22 12h1v1H22zM24 12h2v1H24zM27 12h3v1H27zM0 13h4v1H0zM11 13h1v1H11zM14 13h1v1H14zM20 13h1v1H20zM23 13h1v1H23zM26 13h2v1H26zM29 13h2v1H29zM32 13h1v1H32zM0 14h1v1H0zM2 14h1v1H2zM4 14h1v1H4zM6 14h3v1H6zM10 14h1v1H10zM12 14h2v1H12zM15 14h1v1H15zM17 14h2v1H17zM20 14h3v1H20zM25 14h1v1H25zM27 14h1v1H27zM30 14h2v1H30zM0 15h1v1H0zM3 15h2v1H3zM11 15h2v1H11zM15 15h2v1H15zM18 15h1v1H18zM20 15h2v1H20zM23 15h1v1H23zM25 15h1v1H25zM27 15h1v1H27zM29 15h2v1H29zM1 16h7v1H1zM13 16h1v1H13zM15 16h1v1H15zM19 16h2v1H19zM22 16h4v1H22zM28 16h1v1H28zM3 17h1v1H3zM8 17h1v1H8zM11 17h1v1H11zM13 17h4v1H13zM19 17h1v1H19zM21 17h1v1H21zM23 17h1v1H23zM26 17h1v1H26zM31 17h2v1H31zM0 18h1v1H0zM2 18h2v1H2zM6 18h2v1H6zM14 18h4v1H14zM21 18h2v1H21zM24 18h1v1H24zM27 18h1v1H27zM30 18h2v1H30zM3 19h3v1H3zM8 19h1v1H8zM10 19h3v1H10zM14 19h1v1H14zM16 19h1v1H16zM18 19h1v1H18zM20 19h5v1H20zM26 19h1v1H26zM30 19h1v1H30zM0 20h4v1H0zM5 20h3v1H5zM10 20h1v1H10zM12 20h1v1H12zM14 20h3v1H14zM20 20h1v1H20zM25 20h1v1H25zM28 20h2v1H28zM31 20h1v1H31zM0 21h3v1H0zM5 21h1v1H5zM7 21h2v1H7zM10 21h2v1H10zM14 21h7v1H14zM22 21h2v1H22zM26 21h1v1H26zM31 21h2v1H31zM0 22h1v1H0zM3 22h8v1H3zM15 22h1v1H15zM18 22h1v1H18zM20 22h1v1H20zM22 22h1v1H22zM28 22h1v1H28zM31 22h1v1H31zM0 23h1v1H0zM2 23h2v1H2zM5 23h1v1H5zM8 23h1v1H8zM10 23h1v1H10zM16 23h1v1H16zM18 23h1v1H18zM20 23h5v1H20zM26 23h1v1H26zM28 23h1v1H28zM30 23h3v1H30zM0 24h1v1H0zM3 24h1v1H3zM6 24h1v1H6zM9 24h1v1H9zM12 24h5v1H12zM22 24h1v1H22zM24 24h5v1H24zM31 24h2v1H31zM8 25h2v1H8zM11 25h1v1H11zM18 25h5v1H18zM24 25h1v1H24zM28 25h2v1H28zM32 25h1v1H32zM0 26h7v1H0zM8 26h3v1H8zM12 26h1v1H12zM14 26h2v1H14zM17 26h2v1H17zM23 26h2v1H23zM26 26h1v1H26zM28 26h2v1H28zM31 26h1v1H31zM0 27h1v1H0zM6 27h1v1H6zM9 27h2v1H9zM14 27h1v1H14zM16 27h1v1H16zM18 27h2v1H18zM21 27h4v1H21zM28 27h1v1H28zM30 27h3v1H30zM0 28h1v1H0zM2 28h3v1H2zM6 28h1v1H6zM8 28h2v1H8zM11 28h4v1H11zM17 28h2v1H17zM20 28h1v1H20zM22 28h1v1H22zM24 28h5v1H24zM32 28h1v1H32zM0 29h1v1H0zM2 29h3v1H2zM6 29h1v1H6zM8 29h1v1H8zM10 29h2v1H10zM15 29h2v1H15zM19 29h3v1H19zM23 29h3v1H23zM27 29h3v1H27zM0 30h1v1H0zM2 30h3v1H2zM6 30h1v1H6zM8 30h2v1H8zM12 30h2v1H12zM15 30h1v1H15zM20 30h5v1H20zM26 30h1v1H26zM29 30h1v1H29zM31 30h1v1H31zM0 31h1v1H0zM6 31h1v1H6zM8 31h1v1H8zM10 31h3v1H10zM15 31h2v1H15zM18 31h2v1H18zM21 31h2v1H21zM25 31h3v1H25zM29 31h2v1H29zM0 32h7v1H0zM8 32h1v1H8zM12 32h5v1H12zM22 32h3v1H22zM29 32h1v1H29zM31 32h1v1H31z"/></svg>
+          <button class="ui-btn ui-btn--primary ui-btn--lg only-phone" id="deep">Open my authenticator app</button>
+          <button class="ui-btn ui-btn--link only-phone" id="other-device">My app is on another device</button>
+          <button class="ui-btn ui-btn--link" id="nokey" aria-expanded="false" aria-controls="bykey">Cannot scan it? Type a key instead</button>
+          <div class="bykey ui-stack ui-stack--sm" id="bykey" hidden><p class="ui-small ui-muted">In the app choose “Enter a key”. Name it Pebblecroft, and keep “time based”.</p>
+            <div class="key"><code id="key">K7QM XR2V HB4T N6WD</code><button class="ui-btn ui-btn--sm" id="copykey">Copy key</button></div></div>
+          <button class="ui-btn ui-btn--primary on-desk" id="next1">I have added it</button>
+          <p class="ui-small ui-muted noprint">No app yet? Your phone may have one: look under Passwords in its settings. Any authenticator app works.</p>
+        </div></div></li>
+      <li class="step" id="s2"><span class="dot">2</span><div><h2 tabindex="-1"><span data-now="Type the code it shows now" data-done="We checked a code, and it works">Type the code it shows now</span></h2>
+        <div class="body" id="b2" hidden>
+          <p>This proves that your phone and Pebblecroft agree, before you depend on it.</p>
+          <form id="check" novalidate><div class="ui-field"><label class="ui-label" for="code">6-digit code</label><div class="slots" id="slots"><input id="code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="say"><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><i aria-hidden="true"></i><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span></div><p class="ui-help" id="say"></p></div>
+            <span class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="go"><span>Check the code</span></button><button class="ui-btn only-phone" type="button" id="see">Open my app</button><button class="ui-btn ui-btn--ghost" type="button" id="back">Back to the square</button></span></form>
+        </div></div></li>
+      <li class="step" id="s3"><span class="dot">3</span><div><h2 tabindex="-1"><span data-now="Save ten codes for a day without your phone" data-done="">Save ten codes for a day without your phone</span></h2>
+        <div class="body" id="b3" hidden>
+          <p>If your phone is lost or broken, one of these gets you in. Each works once. Keep them away from your phone.</p>
+          <ul class="codes" id="codes" aria-label="Your ten recovery codes"></ul>
+          <span class="ui-row ui-row--wrap"><button class="ui-btn" id="dl"><i data-ui-icon="download"></i>Download</button><button class="ui-btn" id="pr"><i data-ui-icon="printer"></i>Print</button><button class="ui-btn" id="cp"><i data-ui-icon="copy"></i>Copy</button></span>
+          <label class="ui-choice noprint"><input class="ui-check" type="checkbox" id="wrote"><span>I wrote them down</span></label>
+          <p class="saved" id="saved" role="status" hidden></p>
+          <p class="ui-error" id="notyet" hidden></p>
+          <button class="ui-btn ui-btn--primary noprint" id="finish"><span>Turn on two-step sign-in</span></button>
+        </div></div></li>
+    </ol>
+    <section class="done" id="done" hidden>
+      <div><h1 tabindex="-1" id="done-t">Two-step sign-in is on</h1><p class="lead">Next time you sign in we ask for your password, then a code from your app.</p></div>
+      <dl class="ui-dl ui-dl--rows">
+        <div><dt>Authenticator app</dt><dd id="d-app"></dd><button class="ui-btn ui-btn--sm" id="move">Change phone</button></div>
+        <div><dt>Recovery codes</dt><dd id="d-codes"></dd><button class="ui-btn ui-btn--sm" id="fresh">Make new ones</button></div>
+        <div><dt>Text to your mobile</dt><dd>Ending 41, if the app fails</dd></div>
+      </dl>
+      <p class="ui-small ui-muted">We emailed odile@fairweather.example that this was turned on.</p>
+    </section>
+  </main>
+  <aside aria-label="Your phone"><div class="phone"><div class="screen" id="desk"></div></div></aside>
+</div>
+<dialog class="ui-dialog ui-dialog--full" id="pocket" aria-label="Your authenticator app"><div id="hand"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="stop" aria-labelledby="stop-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="stop-t">Stop setting this up?</h2></div><div class="ui-dialog__body"><p id="stop-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep going</button><button class="ui-btn ui-btn--primary" data-ui-close="stop">Stop</button></div></dialog>
+
+<script>
+  const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s);
+
+  /* ---- the time in this demo: it starts at 9:12 am and runs ---- */
+  const opened = Date.now(); let skipped = 0;
+  const now = () => 552 + skipped + Math.floor((Date.now() - opened) / 60000);
+  const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')}${m % 1440 < 720 ? ' am' : ' pm'}`.replace(' ', '\u00a0');
+
+  /* ---- the code field: one input, six places. Digits keep their place when one is taken out ---- */
+  function codeField(box, { done, edit } = {}) {
+    const input = $('input', box), slots = [...box.querySelectorAll('.slot')], N = slots.length;
+    let v = Array(N).fill(''), pos = 0, all = false;
+    const full = () => v.every(Boolean), firstGap = () => { const i = v.indexOf(''); return i < 0 ? N - 1 : i; };
+    function paint() {
+      slots.forEach((s, i) => { s.textContent = v[i]; s.classList.toggle('is-at', all ? !!v[i] : i === pos); });
+      input.value = v.map((c) => c || ' ').join('').trimEnd();
+      if (document.activeElement === input) input.setSelectionRange(all ? 0 : pos, all ? N : pos + (v[pos] ? 1 : 0));
+    }
+    function put(digits, whole) {
+      const was = full() && !all;
+      if (all || whole) { v = Array(N).fill(''); pos = 0; all = false; }
+      for (const c of digits) { if (pos >= N) break; v[pos] = c; if (pos < N - 1) pos++; else break; }
+      box.removeAttribute('data-tone'); paint(); edit?.();
+      if (full() && (!was || whole)) done?.(v.join(''));
+    }
+    const read = (text) => { const m = text.match(new RegExp(`\\d(?:[\\s-]?\\d){${N - 1}}`)); const d = (m ? m[0] : text).replace(/\D/g, ''); return [d, d.length >= N]; };
+    function erase(back) {
+      if (all) { v = Array(N).fill(''); pos = 0; all = false; }
+      else if (v[pos]) v[pos] = '';
+      else if (back && pos) { pos--; v[pos] = ''; }
+      box.removeAttribute('data-tone'); paint(); edit?.();
+    }
+    input.addEventListener('beforeinput', (e) => {
+      if (e.isComposing || !e.cancelable) return;
+      if (e.inputType.startsWith('delete')) { e.preventDefault(); erase(e.inputType !== 'deleteContentForward'); return; }
+      if (e.inputType === 'insertLineBreak') return;
+      const text = e.data ?? e.dataTransfer?.getData('text/plain'); if (text == null) return;
+      e.preventDefault(); const [d, whole] = read(text); if (d) put(d, whole); else if (text.trim()) ui.say('This code has digits only');
+    });
+    input.addEventListener('input', () => { const [d, whole] = read(input.value); if (whole) put(d.slice(0, N), true); else { v = Array.from({ length: N }, (_, i) => d[i] || ''); pos = firstGap(); all = false; paint(); edit?.(); } });
+    input.addEventListener('keydown', (e) => {
+      const go = { ArrowLeft: pos - 1, ArrowRight: pos + 1, Home: 0, End: firstGap() }[e.key];
+      if (go != null && !e.shiftKey) { e.preventDefault(); pos = all && e.key === 'ArrowLeft' ? N - 1 : Math.max(0, Math.min(go, N - 1)); all = false; paint(); }
+      if (ui.isKey(e, 'mod+a')) { e.preventDefault(); all = v.some(Boolean); paint(); }
+    });
+    input.addEventListener('focus', () => { all = full(); if (!all) pos = firstGap(); requestAnimationFrame(paint); });
+    input.addEventListener('click', (e) => {
+      if (!e.detail) return; let near = 0, best = 1e9;
+      slots.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.right) / 2); if (d < best) { best = d; near = i; } });
+      all = false; pos = v[near] ? near : firstGap(); if (v.indexOf('') < 0) pos = near; paint();
+    });
+    paint();
+    return {
+      input, full, get text() { return v.join(''); },
+      set(text, tone) { v = Array.from({ length: N }, (_, i) => text[i] || ''); pos = firstGap(); all = false; tone ? box.dataset.tone = tone : box.removeAttribute('data-tone'); paint(); },
+      fill(text) { put(text.replace(/\D/g, ''), true); },
+      tone(t) { t ? box.dataset.tone = t : box.removeAttribute('data-tone'); },
+      again() { all = full(); input.focus(); paint(); }
+    };
+  }
+
+  const CODES = ['HK4T-9QMB', 'R7WD-2XFN', 'C3VJ-8LPA', 'M9GE-4TRK', 'X2NB-7HQW', 'F6SK-3DYC', 'T8PL-5VJM', 'W4RX-9BGE', 'J7QA-2MNF', 'D5HY-6KTS'];
+  const FRESH = ['B8NC-4WQT', 'L3XR-7GMD', 'V9KE-2JPH', 'Q6TF-8SAY', 'G2WM-5CRX', 'Y7DJ-3LNK', 'P4BV-9HTE', 'S8GQ-6XWF', 'N3MA-4KRD', 'E9CL-7YJB'];
+  let step = 1, inApp = false, saved = '', on = false, moving = false, codes = CODES, copied = '', wrong = 0;
+
+  /* ---- the authenticator app: a new code every 30 seconds, worked out from the time ---- */
+  const slice = () => Math.floor(Date.now() / 30000);
+  const codeAt = (n) => String((n * 7919 + 104729) * 48271 % 1000000).padStart(6, '0');
+  const pretty = (c) => c.slice(0, 3) + '\u00a0' + c.slice(3);
+  function drawApp() {
+    const secs = 30 - Math.floor(Date.now() / 1000) % 30;
+    const html = inApp ? `<div class="app"><h3>Codes</h3><div class="acc" style="--t:${secs / 30 * 100}%"><small>Pebblecroft, odile</small><b>${pretty(codeAt(slice()))}</b><span class="ring" aria-label="${secs} seconds left">${secs}</span></div><div class="acc"><small>Tarn Valley Library</small><span></span><b>${pretty(codeAt(slice() * 3 + 4321))}</b></div><button class="ui-btn ui-btn--lg" data-app="copy">Copy the Pebblecroft code</button></div>`
+      : `<div class="app"><h3>Add an account</h3><div class="view"><svg class="corners" viewBox="0 0 168 168" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 38V20A18 18 0 0 1 20 2h18M130 2h18a18 18 0 0 1 18 18v18M166 130v18a18 18 0 0 1-18 18h-18M38 166H20a18 18 0 0 1-18-18v-18"/></svg><p>Point it at the square</p></div><button class="ui-btn ui-btn--lg" data-app="scan">Scan the square</button><button class="ui-btn ui-btn--lg ui-btn--ghost" data-app="scan">Enter a key</button></div>`;
+    const key = inApp + String(slice()) + secs; if (drawApp.last === key) return; drawApp.last = key;
+    for (const box of [id('desk'), id('hand')]) {
+      const live = inApp && box.querySelector('.ring'); if (!live || drawApp.slice !== slice()) box.innerHTML = box.id === 'hand' ? html.replace('<h3>', '<button class="ui-btn ui-btn--ghost hand-back" data-ui-close><svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>Pebblecroft</button><h3>') : html; else { live.textContent = secs; live.parentElement.style.setProperty('--t', secs / 30 * 100 + '%'); }
+    }
+    drawApp.slice = slice();
+  }
+  setInterval(drawApp, 250);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-app]'); if (!b) return;
+    if (b.dataset.app === 'scan') { inApp = true; drawApp.last = ''; drawApp(); return; }
+    copied = codeAt(slice()); navigator.clipboard?.writeText(copied).catch(() => {});
+    if (id('pocket').open) { ui.close('pocket'); if (step === 2) setTimeout(() => field.fill(copied), 200); } else { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy the Pebblecroft code'; }, 1600); }
+  });
+
+  /* ---- the steps ---- */
+  const field = codeField(id('slots'), { done: check, edit: () => say() });
+  function say(text = 'We check it as soon as all six are there.', bad) { const p = id('say'); p.className = bad ? 'ui-error' : 'ui-help'; p.innerHTML = bad ? ui.icon('alert', 'sm') + `<span>${text}</span>` : text; bad ? field.input.setAttribute('aria-invalid', 'true') : field.input.removeAttribute('aria-invalid'); if (bad) ui.say(text); }
+  function go(n, quiet) {
+    step = n;
+    for (const i of [1, 2, 3]) {
+      const li = id('s' + i), t = $('h2 span', li); li.classList.toggle('is-now', i === n); li.classList.toggle('is-done', i < n); id('b' + i).hidden = i !== n;
+      t.textContent = i < n ? t.dataset.done : t.dataset.now; $('.dot', li).innerHTML = i < n ? ui.icon('check', 'sm') : i; i === n ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current');
+    }
+    if (n === 2) { field.set(''); say(); if (!id('pocket').open) setTimeout(() => field.input.focus(), 30); }
+    if (n === 3) { codes = moving ? FRESH : CODES; id('codes').innerHTML = codes.map((c) => `<li>${c}</li>`).join(''); mark(''); id('wrote').checked = false; if (!quiet) $('h2', id('s3')).focus(); }
+    if (n === 1 && !quiet) $('h2', id('s1')).focus();
+  }
+  id('next1').onclick = () => go(2);
+  id('back').onclick = () => { inApp = false; drawApp.last = ''; drawApp(); go(1); };
+  id('nokey').onclick = () => { const open = id('bykey').hidden; id('bykey').hidden = !open; id('nokey').setAttribute('aria-expanded', open); id('nokey').textContent = open ? 'Hide the key' : 'Cannot scan it? Type a key instead'; };
+  id('copykey').onclick = () => { navigator.clipboard?.writeText('K7QMXR2VHB4TN6WD').catch(() => {}); id('copykey').textContent = 'Copied'; setTimeout(() => { id('copykey').textContent = 'Copy key'; }, 1600); };
+  id('deep').onclick = () => { inApp = true; drawApp.last = ''; drawApp(); ui.open('pocket', id('deep')); go(2, true); };
+  id('see').onclick = () => ui.open('pocket', id('see'));
+  id('other-device').onclick = () => { id('b1').classList.add('show-qr'); id('other-device').hidden = true; };
+
+  let busy = false;
+  function check(code) {
+    if (busy) return; if (!field.full()) { say(code ? 'The code has 6 digits. Fill in the rest.' : 'Enter the 6 digits your app shows.', true); field.tone('bad'); field.input.focus(); return; }
+    busy = true; id('go').setAttribute('aria-busy', 'true');
+    setTimeout(() => {
+      busy = false; id('go').removeAttribute('aria-busy');
+      if ([0, -1].some((d) => code === codeAt(slice() + d))) { wrong = 0; field.tone('good'); ui.say('The code is right'); setTimeout(() => go(3), 450); return; }
+      wrong++; field.tone('bad'); say(wrong > 1 ? 'Still not right. Check that the clock on your phone is set by itself: the codes depend on it. Or go back and add Pebblecroft again.' : 'That is not the code your app shows now. It changes every 30 seconds, so type the newest one.', true); field.again();
+    }, 600);
+  }
+  id('check').onsubmit = (e) => { e.preventDefault(); check(field.text); };
+
+  function mark(how) { saved = how; id('saved').hidden = !how; id('saved').innerHTML = how ? ui.icon('check', 'sm') + `<span>${how}</span>` : ''; if (how) id('notyet').hidden = true; }
+  id('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([`Pebblecroft recovery codes for odile\nMade 28 December 2026. Each works once.\n\n${codes.join('\n')}\n`], { type: 'text/plain' })); a.download = 'pebblecroft-codes.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); mark(`Downloaded as pebblecroft-codes.txt at ${clock(now())}. Move it off this computer if others use it.`); };
+  id('pr').onclick = () => { print(); mark(`Sent to print at ${clock(now())}. Check that the page came out.`); };
+  id('cp').onclick = () => { navigator.clipboard?.writeText(codes.join('\n')).catch(() => {}); mark('Copied. Paste them somewhere only you can open.'); };
+  id('wrote').onchange = () => mark(id('wrote').checked ? 'Written down.' : '');
+  id('finish').onclick = () => {
+    if (!saved) { const e = id('notyet'); e.hidden = false; e.innerHTML = ui.icon('alert', 'sm') + '<span>Save the codes first: download, print or copy them, or tick that you wrote them down.</span>'; ui.say(e.textContent); id('dl').focus(); return; }
+    if (moving) ui.toast('Your new phone is ready. The old one no longer works.', { kind: 'good' });
+    finish();
+  };
+  function finish() { on = true; moving = false; id('steps').hidden = id('intro').hidden = true; id('done').hidden = false; id('cancel').textContent = 'Back to settings'; id('d-app').textContent = 'Added today, ' + clock(now()); id('d-codes').textContent = '10 of 10 left'; id('done-t').focus(); scrollTo(0, 0); }
+
+  function begin(move) {
+    moving = move; id('steps').hidden = id('intro').hidden = false; id('done').hidden = true; id('cancel').textContent = 'Cancel'; inApp = false; drawApp.last = ''; drawApp();
+    id('t').textContent = move ? 'Move your codes to another phone' : 'Set up two-step sign-in';
+    id('lead').textContent = move ? 'Three steps. Your old phone keeps working until the last one is done.' : 'Three steps, about two minutes. Nothing changes until the last one is done.';
+    id('b1').classList.remove('show-qr'); id('other-device').hidden = false; wrong = 0; go(1, true);
+  }
+  id('move').onclick = () => { begin(true); id('t').focus(); };
+  id('fresh').onclick = () => { moving = true; id('steps').hidden = id('intro').hidden = false; id('done').hidden = true; id('t').textContent = 'Make new recovery codes'; id('lead').textContent = 'The ten old codes stop working when you finish.'; go(3); };
+  id('cancel').onclick = (e) => { e.preventDefault(); if (id('steps').hidden) return ui.toast('This is where Settings opens'); id('stop-p').textContent = on ? 'Everything stays as it was. Your old phone and old codes keep working.' : 'Nothing has been turned on. You keep signing in with your password alone, and you can remove Pebblecroft from your app.'; ui.open('stop'); };
+  id('stop').addEventListener('close', () => { if (id('stop').returnValue !== 'stop') return; if (on) { moving = false; finish(); } else { begin(false); ui.toast('Stopped. Nothing was turned on.'); } });
+
+  function start(state) {
+    on = false; begin(false);
+    if (state === 'key-by-hand') { id('b1').classList.add('show-qr'); id('nokey').click(); }
+    if (['confirm', 'wrong', 'save-codes', 'codes-saved', 'on'].includes(state)) { inApp = true; drawApp.last = ''; drawApp(); go(2, true); }
+    if (state === 'wrong') { field.set('351820'); field.tone('bad'); wrong = 2; say('Still not right. Check that the clock on your phone is set by itself: the codes depend on it. Or go back and add Pebblecroft again.', true); }
+    if (['save-codes', 'codes-saved'].includes(state)) go(3, true);
+    if (state === 'codes-saved') mark(`Downloaded as pebblecroft-codes.txt at ${clock(now())}. Move it off this computer if others use it.`);
+    if (state === 'on') finish();
+  }
+  addEventListener('DOMContentLoaded', () => start(ui.state));
+  document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

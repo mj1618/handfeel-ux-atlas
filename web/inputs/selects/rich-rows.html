@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-05-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rows that explain themselves: a select with details in the list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .desk { max-width: 480px; margin: 0 auto; padding: 32px 16px 48px; }
+  .desk .ui-card__head { padding: 14px 20px; }
+  .desk h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .desk .ui-card__head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .desk .ui-card__body { display: grid; gap: 20px; padding: 20px; }
+  .desk .ui-card__foot { padding: 14px 20px; justify-content: space-between; }
+  .total { display: grid; } .total b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .total small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .done { margin: 12px 4px 0; min-height: 20px; display: flex; gap: 8px; align-items: center; color: var(--text-muted); } .done .ui-icon { color: var(--good); }
+
+  /* The closed field: name, the figure that matters, and the same arrows as every select */
+  .value { text-align: left; cursor: pointer; padding-right: 8px; }
+  .value > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .value > .ui-num { color: var(--text-muted); font-size: var(--fs-13); }
+  .value[aria-expanded="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .value.is-bad:not([aria-expanded="true"]) { border-color: var(--bad); }
+  .value .is-empty { color: var(--text-muted); }
+
+  /* The list: name and price share a baseline, so prices can be compared by running down the edge */
+  .rows > .ui-listbox { position: relative; max-height: min(400px, 60dvh); outline: 0; background: var(--surface-float); }
+  .rows .ui-option { display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; gap: 0 10px; align-items: baseline; padding: 8px; }
+  .rows .ui-option b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .rows .ui-option small { grid-column: 1 / 3; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .rows .ui-option__check { align-self: center; }
+  .rows .ui-option[aria-disabled="true"] b { font-weight: var(--fw-regular); } .rows .ui-option .why { color: var(--text); }
+  .rows .ui-option.is-active[aria-disabled="true"] { background: var(--wash-1); }
+  .rows [role="group"] { background: inherit; }
+  .rows > .ui-listbox:focus-visible .is-active { box-shadow: inset 0 0 0 2px var(--accent); }
+  .rows .trouble { padding: 16px; display: grid; gap: 12px; justify-items: start; } .rows .trouble p { margin: 0; }
+  .rows .wait { padding: 12px; display: grid; gap: 20px; } .rows .wait > div { display: grid; gap: 8px; } .rows .wait .ui-skel:last-child { width: 70%; } .rows .wait .ui-skel:first-child { width: 40%; }
+  dialog.rows[open] { display: flex; flex-direction: column; overflow: hidden; } dialog.rows > .ui-listbox { flex: 1; min-height: 0; max-height: none; padding: 4px 8px 16px; } dialog.rows .ui-option { padding: 11px 8px; }
+  @media (max-width: 480px) { .desk { padding: 16px 12px 32px; } .desk :is(.ui-card__head, .ui-card__body, .ui-card__foot) { padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<main class="desk">
+  <form class="ui-card" id="form" novalidate>
+    <div class="ui-card__head"><div><h1>Change booking K-4127</h1><p>Aria Lindqvist, 2 adults and a car. Night boat to Tarn Island, Saturday 12 June.</p></div></div>
+    <div class="ui-card__body">
+      <div class="ui-field"><span class="ui-label" id="board-label">Boarding point</span><button class="ui-control value" type="button" id="board"></button><div id="board-line"></div></div>
+      <div class="ui-field"><span class="ui-label" id="cabin-label">Cabin</span><button class="ui-control value" type="button" id="cabin"></button><div id="cabin-line"></div></div>
+    </div>
+    <div class="ui-card__foot"><div class="total"><b class="ui-num" id="sum"></b><small id="diff"></small></div><button class="ui-btn ui-btn--primary ui-btn--lg">Save changes</button></div>
+  </form>
+  <p class="done" id="done" role="status"></p>
+</main>
+
+<script>
+/* The same boarding points and cabins are used by every option of this type. */
+const COASTS = [
+  ['North coast', [
+    { id: 'ardvane', name: 'Ardvane', leaves: '7:10 pm', by: '6:20 pm', more: -14 },
+    { id: 'skellmouth', name: 'Skellmouth', leaves: '8:30 pm', by: '7:40 pm', more: 0 },
+    { id: 'harrow', name: 'Port Harrow', leaves: '9:05 pm', by: '8:15 pm', more: 22 }]],
+  ['West coast', [
+    { id: 'tarrin', name: 'Tarrin Bay', leaves: '7:45 pm', by: '6:55 pm', more: 0 },
+    { id: 'corran', name: 'Little Corran', leaves: '8:20 pm', by: '7:50 pm', more: -30, off: 'No car deck, and this booking has a car' },
+    { id: 'maren', name: 'St Maren', leaves: '10:15 pm', by: '9:25 pm', more: 38 }]],
+  ['South coast', [
+    { id: 'fenwick', name: 'Fenwick Quay', leaves: '6:50 pm', by: '6:00 pm', more: -20 },
+    { id: 'marrowby', name: 'Marrowby', leaves: '9:40 pm', by: '8:50 pm', more: 12 },
+    { id: 'eastermouth', name: 'Eastermouth and Newhithe Harbour', leaves: '11:00 pm', by: '10:10 pm', more: 46 }]],
+];
+const CABINS = [
+  { id: 'seats', name: 'Reclining seats', note: 'Two seats side by side in the quiet lounge', price: 0 },
+  { id: 'inside', name: 'Inside twin', note: '2 beds, no window', price: 84 },
+  { id: 'outside', name: 'Outside twin', note: '2 beds, window', price: 112 },
+  { id: 'access', name: 'Accessible twin', note: '2 beds, wet room, next to the lift', price: 84 },
+  { id: 'family', name: 'Family cabin', note: '4 beds, window', price: 186, off: 'Full on 12 June. Free again on 14 June.' },
+  { id: 'suite', name: 'Deck suite', note: 'Double bed, sitting room, breakfast for two', price: 264 },
+];
+const FARE = 412;
+const PLACES = COASTS.flatMap(([, list]) => list);
+const extra = (n) => (n ? `${n > 0 ? '+' : '−'}${ui.money(Math.abs(n))}` : 'Same fare');
+const price = (n) => (n ? ui.money(n) : 'Included');
+
+const $ = (id) => document.getElementById(id), make = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+const narrow = matchMedia('(max-width: 640px)');
+const state = ui.state, empty = state === 'nothing-chosen';
+const now = { board: empty ? null : 'skellmouth', cabin: empty ? null : 'inside' }, error = {};
+let saved = { ...now }, was = empty ? null : FARE + 84; // what it cost before
+
+/* A button and its list. Under the button on a wide screen, a sheet from the bottom edge on a phone.
+   groups() returns [heading or '', options { id, name, note, end, off }]. */
+function picker(by, { title, groups, get, set, load = 'ready' }) {
+  const list = make(`<div class="ui-listbox" id="${by.id}-list" role="listbox" tabindex="-1" aria-label="${title}"></div>`);
+  const other = make('<div tabindex="-1" style="outline:0"></div>'); // loading and trouble stand where the list would be
+  const pop = make('<div class="ui-popover ui-popover--flush rows" popover="auto"></div>');
+  const sheet = make(`<dialog class="ui-dialog ui-dialog--sheet rows"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">${title}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${ui.icon('x')}</button></div></dialog>`);
+  document.body.append(pop, sheet);
+  by.setAttribute('aria-haspopup', 'listbox'); by.setAttribute('aria-expanded', false);
+  const isOpen = () => sheet.open || pop.matches(':popover-open');
+  const opts = () => [...list.querySelectorAll('[role="option"]')];
+  let at = -1, was = false, typed = '', timer;
+
+  function mark(i, reveal = true) {
+    const l = opts(); l[at]?.classList.remove('is-active'); at = Math.max(0, Math.min(l.length - 1, i));
+    if (!l[at]) return list.removeAttribute('aria-activedescendant');
+    l[at].classList.add('is-active'); list.setAttribute('aria-activedescendant', l[at].id);
+    if (reveal) { const head = 32, o = l[at]; if (o.offsetTop - head < list.scrollTop) list.scrollTop = at ? o.offsetTop - head : 0; else if (o.offsetTop + o.offsetHeight + 4 > list.scrollTop + list.clientHeight) list.scrollTop = o.offsetTop + o.offsetHeight + 4 - list.clientHeight; }
+  }
+  function draw() {
+    const row = (r) => `<div class="ui-option" role="option" id="${by.id}-${r.id}" data-id="${r.id}" aria-selected="${r.id === get()}"${r.off ? ' aria-disabled="true"' : ''}><b>${ui.escape(r.name)}</b><span class="ui-option__end ui-num">${r.off ? '' : r.end}</span>${ui.icon('check').replace('ui-icon', 'ui-icon ui-option__check')}<small${r.off ? ' class="why"' : ''}>${ui.escape(r.off ?? r.note)}</small></div>`;
+    list.innerHTML = groups().map(([head, l]) => (head ? `<div role="group" aria-label="${head}"><div class="ui-listbox__label" aria-hidden="true">${head}</div>${l.map(row).join('')}</div>` : l.map(row).join(''))).join('');
+    list.hidden = load !== 'ready'; other.hidden = load === 'ready'; other.className = load === 'failed' ? 'trouble' : 'wait';
+    other.innerHTML = load === 'failed' ? `<p>We could not load the list. ${by.id === 'cabin' ? 'The cabin stays as it is.' : ''}</p><button class="ui-btn" type="button">Try again</button>` : load === 'busy' ? '<div><i class="ui-skel"></i><i class="ui-skel"></i></div>'.repeat(3) : '';
+    const again = other.querySelector('button'); if (again) again.onclick = () => { load = 'busy'; draw(); other.focus({ focusVisible: false }); ui.say('Loading'); setTimeout(() => { load = 'ready'; draw(); if (isOpen()) { if (pop.matches(':popover-open')) ui.place(pop, by, { width: true }); begin(true); } }, 900); };
+  }
+  /* Starts on the current choice, in the middle of the list if it has to scroll. */
+  function begin(focus, i) {
+    if (load !== 'ready') { if (focus) other.querySelector('button')?.focus({ ...(focus === 'quiet' && { focusVisible: false }) }); return; }
+    const l = opts(), here = i ?? Math.max(0, l.findIndex((o) => o.dataset.id === get()));
+    if (l[here]) list.scrollTop = Math.max(0, l[here].offsetTop - (list.clientHeight - l[here].offsetHeight) / 2);
+    mark(here); if (focus) list.focus({ preventScroll: true, ...(focus === 'quiet' && { focusVisible: false }) });
+  }
+  function open(focus = true, i) {
+    draw(); const host = narrow.matches ? sheet : pop; host.append(list, other);
+    if (host === sheet) sheet.showModal(); else ui.show(pop, by, { width: true });
+    by.setAttribute('aria-expanded', true); begin(focus || (host === sheet && 'quiet'), i);
+  }
+  function close(focus = true) { if (sheet.open) sheet.close(); else if (isOpen()) pop.hidePopover(); if (focus) by.focus({ preventScroll: true }); }
+  const shut = () => { if (!isOpen()) by.setAttribute('aria-expanded', false); };
+  pop.addEventListener('toggle', shut); sheet.addEventListener('close', () => { shut(); by.focus({ preventScroll: true }); });
+  narrow.addEventListener('change', () => isOpen() && close(false));
+
+  function choose(i) {
+    const o = opts()[i]; if (!o) return false;
+    if (o.ariaDisabled === 'true') { mark(i); ui.say(`${o.querySelector('b').textContent} cannot be chosen. ${o.querySelector('small').textContent}`); return false; }
+    set(o.dataset.id); close(); return true;
+  }
+  function type(key) {
+    clearTimeout(timer); timer = setTimeout(() => { typed = ''; }, 700); typed += key.toLowerCase();
+    const l = opts(), same = [...typed].every((c) => c === typed[0]), find = same ? typed[0] : typed, from = same ? at + 1 : at;
+    const i = l.findIndex((_, n) => l[(from + n) % l.length].querySelector('b').textContent.toLowerCase().startsWith(find)); if (i >= 0) mark((from + i) % l.length);
+  }
+  const letter = (e) => e.key.length === 1 && e.key !== ' ' && !e.metaKey && !e.ctrlKey && !e.altKey;
+
+  by.addEventListener('pointerdown', () => { was = isOpen(); });
+  by.addEventListener('click', (e) => { if (isOpen() || (e.detail && was)) close(); else open(); was = false; });
+  by.addEventListener('keydown', (e) => {
+    const go = { ArrowDown: undefined, ArrowUp: undefined, Home: 0, End: 99 };
+    if (e.key in go && !isOpen()) { e.preventDefault(); open(true, go[e.key]); }
+    else if (letter(e)) { e.preventDefault(); if (!isOpen()) open(); else list.focus(); type(e.key); }
+    else if (e.key in go) { e.preventDefault(); list.focus(); keys(e); }
+  });
+  const keys = (e) => {
+    const to = { ArrowDown: at + 1, ArrowUp: at - 1, PageDown: at + 5, PageUp: at - 5, Home: 0, End: opts().length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); mark(to); }
+    else if (e.key === 'Enter' || (e.key === ' ' && !typed)) { e.preventDefault(); choose(at); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+    else if (e.key === 'Tab') { if (!choose(at)) close(); }
+    else if (letter(e) || e.key === ' ') { e.preventDefault(); type(e.key); }
+  };
+  list.addEventListener('keydown', keys);
+  list.addEventListener('pointermove', (e) => { const o = e.target.closest('[role="option"]'); if (o && (e.movementX || e.movementY)) mark(opts().indexOf(o), false); });
+  list.addEventListener('click', (e) => { const o = e.target.closest('[role="option"]'); if (o) choose(opts().indexOf(o)); });
+  return { open };
+}
+
+const boards = picker($('board'), { title: 'Boarding point', get: () => now.board, set: (v) => change('board', v),
+  groups: () => COASTS.map(([coast, l]) => [coast, l.map((p) => ({ ...p, note: `Leaves ${p.leaves}, check in by ${p.by}`, end: was === null ? ui.money(FARE + p.more) : extra(p.more - PLACES.find((x) => x.id === saved.board).more) }))]) });
+const cabins = picker($('cabin'), { title: 'Cabin', get: () => now.cabin, set: (v) => change('cabin', v), load: state === 'failed-to-load' ? 'failed' : 'ready',
+  groups: () => [['', CABINS.map((c) => ({ ...c, end: price(c.price) }))]] });
+
+function change(what, value) { now[what] = value; delete error[what]; $('done').textContent = ''; draw(); ui.say(`${[...$(what).querySelectorAll('span')].map((x) => x.textContent).join(', ')}. ${$('sum').textContent}, ${$('diff').textContent}`); }
+function draw() {
+  const p = PLACES.find((x) => x.id === now.board), c = CABINS.find((x) => x.id === now.cabin);
+  for (const [k, o, ask, end] of [['board', p, 'Choose a boarding point', p && `Leaves ${p.leaves}`], ['cabin', c, 'Choose a cabin', c && price(c.price)]]) {
+    $(k).innerHTML = `<span id="${k}-value"${o ? '' : ' class="is-empty"'}>${o ? ui.escape(o.name) : ask}</span>${o ? `<span class="ui-num" id="${k}-end">${end}</span>` : ''}${ui.icon('up-down', 'sm')}`;
+    $(k).setAttribute('aria-labelledby', `${k}-label ${k}-value${o ? ` ${k}-end` : ''}`); $(k).setAttribute('aria-describedby', `${k}-line`); $(k).classList.toggle('is-bad', !!error[k]);
+    $(`${k}-line`).innerHTML = error[k] ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${error[k]}</span></p>` : '';
+  }
+  const sum = p && c ? FARE + p.more + c.price : null, more = sum - was;
+  $('sum').textContent = sum === null ? 'No total yet' : ui.money(sum);
+  $('diff').textContent = sum === null ? 'Needs a boarding point and a cabin' : was === null ? 'Total for this booking' : more ? `${ui.money(Math.abs(more))} ${more > 0 ? 'more' : 'less'} than before` : 'Total, same as before';
+}
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault(); if (!now.board) error.board = 'Choose a boarding point'; if (!now.cabin) error.cabin = 'Choose a cabin'; draw();
+  if (error.board || error.cabin) return $(error.board ? 'board' : 'cabin').focus();
+  const same = now.board === saved.board && now.cabin === saved.cabin; saved = { ...now };
+  was = FARE + PLACES.find((p) => p.id === now.board).more + CABINS.find((c) => c.id === now.cabin).price; draw();
+  $('done').innerHTML = same ? 'Nothing has changed, so there was nothing to save.' : `${ui.icon('check-circle')}Saved. They board at ${ui.escape(PLACES.find((p) => p.id === now.board).name)}.`;
+});
+draw();
+// Opens by itself so that the list can be seen at once. In a product it waits for a press.
+addEventListener('DOMContentLoaded', () => setTimeout(() => {
+  if (state === 'unavailable-reason') cabins.open(false, 4); else if (state === 'long') boards.open(false, 8); else if (!empty) cabins.open(false);
+}));
+</script>
+</body>
+</html>

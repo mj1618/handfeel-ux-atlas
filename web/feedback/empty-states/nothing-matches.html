@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nothing matches: empty states</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { gap: var(--sp-5); }
+  /* Room to scroll a button out from under a message */
+  @media (max-width: 860px) { .ui-page { padding-bottom: 104px; } }
+  .ui-input::-webkit-search-cancel-button { display: none; }
+  .ui-navbar { padding-inline: var(--sp-8); }
+  .ui-pagehead { min-height: var(--h-lg); }
+  .ui-pagehead__actions { justify-content: flex-end; }
+  .ui-pagehead__actions:not(:has(> :not([hidden]))) { display: none; }
+  .ui-navbar .ui-avatar--mark { --_s: 24px; border-radius: 50% 50% 7px 7px; }
+  /* No tick boxes in these lists: the narrow form starts at the edge */
+  @container ui-table (max-width: 640px) { .ui-table--reflow tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: 0; } .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { padding-left: 14px; } }
+  @media (min-width: 861px) { .ui-page { padding-top: var(--sp-8); } }
+  /* The empty part: as big as the space it stands in */
+  .nothing { padding: clamp(24px, 9vh, 88px) 0 var(--sp-12); gap: 6px; }
+  .nothing > .ui-art { width: 200px; height: 150px; margin-bottom: var(--sp-4); }
+  .nothing h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .nothing h2:focus { outline: 0; }
+  .nothing p { max-width: 46ch; }
+  .nothing .ui-empty__actions { flex-wrap: wrap; justify-content: center; margin-top: var(--sp-5); }
+  .nothing { padding-top: clamp(20px, 6vh, 56px); }
+  .ui-toolbar .ui-control { width: 260px; }
+  /* A filter is a plain button until it does something, then a chip that can be taken off */
+  .filter { display: inline-flex; }
+  .filter.ui-chip .off, .filter:not(.ui-chip) .on, .filter:not(.ui-chip) .away { display: none; }
+  .filter.ui-chip > :first-child .ui-icon { display: none; }
+  .filter > button:focus-visible { outline-offset: 0; }
+  /* What to let go of: each line is one press, and says what it brings */
+  .ways { width: min(440px, 100%); margin-top: var(--sp-5); text-align: left; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; }
+  .ways .ui-list__row { min-height: 60px; }
+  .ways .ui-two > :first-child { font-weight: var(--fw-medium); }
+  .ways .ui-two > * { white-space: normal; }
+  .count { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); outline: 0; }
+  .nothing > .ui-empty__actions { margin-top: var(--sp-4); }
+  @media (max-width: 480px) { .ui-toolbar .ui-control { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#x"><span class="ui-avatar ui-avatar--mark" aria-hidden="true">C</span>Cloudberry Pottery</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#x" aria-current="page">Classes</a><a class="ui-tab" href="#x">Students</a><a class="ui-tab" href="#x">Messages</a><a class="ui-tab" href="#x">Payments</a><a class="ui-tab" href="#x">Reports</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Severin Aldous">SA</span></div>
+</header>
+<header class="ui-topbar">
+  <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="m-nav" aria-label="Menu"><i data-ui-icon="menu"></i></button>
+  <span class="ui-truncate">Cloudberry Pottery</span>
+  <span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Severin Aldous" style="margin-right:8px">SA</span>
+</header>
+<div class="ui-menu ui-menu--sheet" id="m-nav" popover aria-label="Main"><a class="ui-menu__item" href="#x"><i data-ui-icon="home"></i><span>Home</span></a><a class="ui-menu__item" href="#x" aria-current="page"><i data-ui-icon="calendar"></i><span>Classes</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="users"></i><span>Students</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="chat"></i><span>Messages</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="card"></i><span>Payments</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="chart"></i><span>Reports</span></a></div>
+
+<main class="ui-page">
+<div class="ui-pagehead"><div class="ui-pagehead__title"><h1>Classes</h1></div></div>
+<div class="ui-toolbar" role="search" aria-label="Find classes">
+  <div class="ui-control ui-control--sm"><i data-ui-icon="search sm"></i><input class="ui-input" id="q" type="search" placeholder="Name or teacher" aria-label="Search classes" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-clear hidden aria-label="Clear search"><i data-ui-icon="x sm"></i></button></div>
+  <span class="filter" id="f-part"><button class="ui-btn" data-ui-menu="m-part"><span class="off">Time of day</span><span class="on">Time <b></b></span><i data-ui-icon="chevron-down sm"></i></button><button class="away" aria-label="Remove time of day"><i data-ui-icon="x sm"></i></button></span>
+  <span class="filter" id="f-month"><button class="ui-btn" data-ui-menu="m-month"><span class="off">Month</span><span class="on">Month <b></b></span><i data-ui-icon="chevron-down sm"></i></button><button class="away" aria-label="Remove month"><i data-ui-icon="x sm"></i></button></span>
+  <span class="filter" id="f-open"><button class="ui-btn" id="openb"><span class="off">With places left</span><span class="on"><b>With places left</b></span></button><button class="away" aria-label="Remove places left"><i data-ui-icon="x sm"></i></button></span>
+</div>
+<div id="found">
+  <h2 class="count" id="count" tabindex="-1"></h2>
+  <div class="ui-tablewrap" style="margin-top:8px"><table class="ui-table ui-table--reflow"><caption class="ui-sr">Classes</caption><thead><tr><th>Class</th><th>Starts</th><th class="is-num">Places left</th><th class="is-num">Price</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<section class="ui-empty nothing" id="nothing" aria-labelledby="n-title" hidden>
+  <h2 id="n-title" tabindex="-1"></h2>
+  <p id="n-text"></p>
+  <ul class="ui-list ways" id="ways" aria-label="Closest to what you asked for"></ul>
+  <div class="ui-empty__actions" id="more"></div>
+</section>
+<div class="ui-menu" id="m-part" popover aria-label="Time of day"><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-v=""><i data-ui-icon="check"></i><span>Any time</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-v="morning"><i data-ui-icon="check"></i><span>Morning</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-v="afternoon"><i data-ui-icon="check"></i><span>Afternoon</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-v="evening"><i data-ui-icon="check"></i><span>Evening</span></button></div>
+<div class="ui-menu" id="m-month" popover aria-label="Month"><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-v=""><i data-ui-icon="check"></i><span>Any month</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-v="0"><i data-ui-icon="check"></i><span>January</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-v="1"><i data-ui-icon="check"></i><span>February</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-v="2"><i data-ui-icon="check"></i><span>March</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-v="3"><i data-ui-icon="check"></i><span>April</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-v="4"><i data-ui-icon="check"></i><span>May</span></button></div>
+</main>
+
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+  /* One message at a time: an old Undo must not undo something newer */
+  const note = (text, options) => { $$('.ui-toasts').forEach((t) => t.replaceChildren()); ui.toast(text, options); };
+  /* name, teacher, day, time, part of the day, places, booked, price */
+  const CLASSES = [
+    ['Wheel for beginners, evenings', 'Severin Aldous', '2027-01-12', '6:30 pm', 'evening', 8, 8, 340],
+    ['Wheel for beginners', 'Ines Haldorsen', '2027-01-16', '10:00 am', 'morning', 8, 3, 340],
+    ['Hand-building: bowls and plates', 'Mirela Oduya', '2027-01-20', '6:30 pm', 'evening', 10, 5, 295],
+    ['Porcelain, thin and thrown', 'Severin Aldous', '2027-02-04', '7:00 pm', 'evening', 6, 4, 420],
+    ['Glazing weekend', 'Ines Haldorsen', '2027-02-06', '9:30 am', 'morning', 12, 6, 180],
+    ['Parents and children together: pinch pots, owls and other small animals', 'Mirela Oduya', '2027-02-14', '2:00 pm', 'afternoon', 12, 10, 75],
+    ['Wheel, second course', 'Severin Aldous', '2027-03-02', '6:30 pm', 'evening', 8, 6, 360],
+    ['Teapots in four weeks', 'Ines Haldorsen', '2027-03-13', '1:00 pm', 'afternoon', 8, 8, 390],
+    ['Wheel for beginners', 'Ines Haldorsen', '2027-05-01', '10:00 am', 'morning', 8, 2, 340],
+    ['Garden pots', 'Mirela Oduya', '2027-05-02', '2:00 pm', 'afternoon', 10, 4, 160],
+    ['Wheel, second course', 'Severin Aldous', '2027-05-04', '6:30 pm', 'evening', 8, 8, 360],
+    ['Hand-building: tiles for a splashback', 'Mirela Oduya', '2027-05-05', '6:30 pm', 'evening', 10, 10, 310],
+    ['Porcelain, second course', 'Severin Aldous', '2027-05-07', '10:00 am', 'morning', 6, 5, 440],
+    ['Open studio, bring your own clay', 'Ines Haldorsen', '2027-05-15', '1:00 pm', 'afternoon', 14, 9, 40],
+  ].map(([name, who, day, time, part, places, booked, price]) => ({ name, who, day: ui.date.fromIso(day), time, part, places, booked, price }));
+
+  /* ---- what is asked for ---- */
+  const START = { filters: { part: 'evening', month: '4', open: true }, search: { q: 'porcelian' }, both: { q: 'porcelain', part: 'evening', month: '4' } };
+  const NONE = { q: '', part: '', month: '', open: false };
+  let ask = { ...NONE, ...START[ui.state === 'default' ? 'filters' : ui.state] };
+  const month = (a) => ui.date.MONTHS[+a.month], cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const find = (a) => CLASSES.filter((c) => ui.matches(c.name + ' ' + c.who, a.q) && (!a.part || c.part === a.part) && (a.month === '' || c.day.getMonth() === +a.month) && (!a.open || c.booked < c.places));
+  /* One sentence for the question, whatever it is made of: "3 evening classes with places left" */
+  const say = (a, n) => `${n || 'No'} ${a.part ? a.part + ' ' : ''}${n === 1 ? 'class' : 'classes'}${a.month !== '' ? ' in ' + month(a) : ''}${a.open ? ' with places left' : ''}${a.q.trim() ? ` ${n === 1 ? 'matches' : 'match'} “${a.q.trim()}”` : ''}`;
+
+  /* A misspelt word: the nearest word that is in the list, if it is one or two letters off */
+  const WORDS = [...new Set(CLASSES.flatMap((c) => (c.name + ' ' + c.who).split(/[^\p{L}-]+/u)).filter((w) => w.length > 3))];
+  function apart(a, b) { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let up = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const was = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, up + (a[i - 1] !== b[j - 1])); up = was; } } return d[b.length]; }
+  const meant = (q) => { const w = q.trim().toLowerCase(); if (w.length < 4) return null; const [best] = WORDS.map((x) => [apart(w, x.toLowerCase()), x]).sort((a, b) => a[0] - b[0]); return best[0] > 0 && best[0] <= 2 ? best[1].toLowerCase() : null; };
+
+  const left = (c) => c.places - c.booked;
+  /* Everything one step looser, that brings something. Most first. */
+  function ways(a) {
+    const steps = [['part', 'Any time of day'], ['month', 'Any month'], ['open', 'Full classes too'], ['q', `Without “${a.q.trim()}”`]].filter(([k]) => a[k] && a[k] !== '').map(([k, label]) => ({ label, to: { ...a, [k]: NONE[k] } }));
+    const word = meant(a.q), list = steps.length > 1 ? steps : [];
+    if (word) for (const to of [{ ...a, q: word }, { ...NONE, q: word }]) if (find(to).length) { list.unshift({ label: `Did you mean “${word}”?`, to, first: true }); break; }
+    return list.map((w) => ({ ...w, n: find(w.to).length, full: a.open && !w.to.open && find(w.to).every((c) => !left(c)) })).filter((w) => w.n).sort((x, y) => !!y.first - !!x.first || y.n - x.n);
+  }
+  let offered = [];
+  function draw() {
+    const hits = find(ask), any = hits.length > 0, asks = ['q', 'part', 'month', 'open'].filter((k) => ask[k] !== NONE[k]);
+    for (const [k, text] of [['part', cap(ask.part || 'x')], ['month', ask.month !== '' ? month(ask) : ''], ['open', '']]) {
+      const f = $('#f-' + k), on = ask[k] !== NONE[k]; f.classList.toggle('ui-chip', on); f.firstElementChild.classList.toggle('ui-btn', !on); if (text) $('b', f).textContent = text;
+    }
+    for (const k of ['part', 'month']) $$('#m-' + k + ' [data-v]').forEach((x) => x.setAttribute('aria-checked', x.dataset.v === ask[k]));
+    $('#openb').setAttribute('aria-pressed', ask.open);
+    $('#found').hidden = !any; $('#nothing').hidden = any;
+    if (any) {
+      $('#count').textContent = say(ask, hits.length);
+      $('#rows').innerHTML = hits.map((c) => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${ui.mark(c.name, ask.q)}</span><small>${ui.mark(c.who, ask.q)}</small></span></td><td data-m="meta">${ui.date.DAYS[c.day.getDay()].slice(0, 3)} ${ui.date.text(c.day, false)}, ${c.time}</td><td class="is-num" data-m="meta-end">${left(c) ? `${left(c)} of ${c.places}` : 'Full'}</td><td class="is-num" data-m="end">${ui.money(c.price)}</td></tr>`).join('');
+      return;
+    }
+    offered = ways(ask);
+    $('#n-title').textContent = say(ask, 0);
+    $('#n-text').textContent = offered.some((w) => !w.first) ? 'Let go of one thing and there is something:' : offered.length ? 'We looked in the names and teachers of all 14 classes.' : asks.length > 1 ? 'Letting go of one thing is not enough here.' : 'We looked at all 14 classes.';
+    $('#ways').hidden = !offered.length;
+    $('#ways').innerHTML = offered.map((w, i) => `<li><button class="ui-list__row" data-way="${i}"><span class="ui-two"><span>${ui.escape(w.label)}</span><small>${ui.escape(say(w.to, w.n) + (w.full ? (w.n === 1 ? ', full' : ', all full') : ''))}</small></span>${ui.icon('chevron-right', 'sm')}</button></li>`).join('');
+    $('#more').innerHTML = `<button class="ui-btn" id="all">${asks.length > 1 ? `Clear ${asks.length === 2 ? 'both' : asks.length === 3 ? 'all three' : 'all four'} and show 14 classes` : ask.q ? 'Clear the search and show 14 classes' : 'Show all 14 classes'}</button>`;
+  }
+  let told; const tell = () => { clearTimeout(told); told = setTimeout(() => ui.say(say(ask, find(ask).length) + (find(ask).length || !offered.length ? '' : `. ${offered.length} suggestion${offered.length > 1 ? 's' : ''} below`)), 600); };
+  function set(next, how) {
+    const before = ask; ask = { ...ask, ...next }; if ($('#q').value !== ask.q) { $('#q').value = ask.q; $('[data-ui-clear]').hidden = !ask.q; }
+    draw(); tell(); if (!how) $('.ui-toasts')?.replaceChildren();
+    if (how) { $(find(ask).length ? '#count' : '#n-title').focus({ focusVisible: false }); note(how, { kind: 'info', action: 'Put it back', onAction: () => { ask = before; $('#q').value = ask.q; $('[data-ui-clear]').hidden = !ask.q; draw(); tell(); $(find(ask).length ? '#count' : '#n-title').focus({ focusVisible: false }); } }); }
+  }
+  $('#ways').onclick = (e) => { const b = e.target.closest('[data-way]'); if (!b) return; const w = offered[b.dataset.way]; set(w.to, w.first ? `Searching for “${w.to.q}”` : w.label); };
+  $('#more').onclick = (e) => { if (e.target.closest('#all')) set(NONE, 'Everything cleared'); };
+  let typing; $('#q').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => set({ q: $('#q').value }), 150); });
+  $('#openb').onclick = () => set({ open: !ask.open });
+  for (const k of ['part', 'month']) $('#m-' + k).addEventListener('click', (e) => { const i = e.target.closest('[data-v]'); if (i) set({ [k]: i.dataset.v }); });
+  $$('.away').forEach((x) => { x.onclick = () => { const f = x.parentElement; set({ [f.id.slice(2)]: NONE[f.id.slice(2)] }); f.firstElementChild.focus(); }; });
+  $('#q').value = ask.q; $('[data-ui-clear]').hidden = !ask.q; draw();
+</script>
+</body>
+</html>

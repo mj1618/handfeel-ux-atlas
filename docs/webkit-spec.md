@@ -89,7 +89,7 @@ projects, files-content, people-hr, ai, marketing, page-examples.
   "sources": [{ "title": "", "url": "https://", "publisher": "", "howUsed": "", "accessed": "YYYY-MM-DD", "verified": true }],
   "variants": [{                       // the options
     "id": "action-panel", "name": "Search with an action panel", "usefulness": 71,
-    "idea": "One line, max 140 chars: the UX idea that makes it different from the others.",
+    "idea": "One plain sentence, max 90 chars: what you see or do that makes it different (4.1).",
     "bestFor": "", "avoidWhen": "",
     "tradeoffs": { "gains": [""], "costs": [""] },
     "seenIn": ["Products that use this approach (facts, from sources)"],
@@ -124,6 +124,20 @@ make sense, to its real alternatives, and to the screens it belongs in. Links go
 5. Accessible, keyboard complete, 4.5:1 text, themes through tokens, no network requests, no external assets.
 6. Original work: learn which approaches exist from other products, never copy their code, text, artwork or distinctive design.
 7. `docs/PRINCIPLES.md` applies.
+
+### 4.1 Clear at a glance (this rule wins over every other demo rule)
+
+The owner opened the text fields page and wrote: "I honestly don't know what is going on with this page." Six options sat inside a story about adopting a tree, under names like "Tidies what you type". Nobody could see what was offered, and a plain text field was nowhere to be found.
+**Somebody who looks at the page for five seconds must be able to say what each option is and how it differs from its neighbour.**
+
+1. **The component is the picture.** For small components (sections foundations-elements, inputs, feedback, overlays, and single parts such as tabs, pagination, stat tiles) the demo shows the component itself, large and central, with only as much around it as it needs to make sense. No invented page header, no logo, no story, no extra fields. The difference between the options is what fills the preview picture.
+2. **Start with the ordinary one.** The first option is the standard version everybody expects (for text fields: label, hint, box). Its demo shows the usual forms and states next to each other, each with a small caption: empty, filled, focus, error, disabled, with prefix or icon, long text. The other options follow as clear departures from it.
+3. **Everyday content.** Use what every business app has: name, email, company, phone, invoice, order, customer, project, task, team member, plan. No quirky clubs, kilns, boats or trees. Whole pages use a familiar product: online shop admin, accounting, CRM, project tool, help desk, bookings. Data stays realistic, with long names and awkward cases, but the content must never need explaining.
+4. **Names people know.** "Floating label", "Input with prefix", "Inline edit", "Textarea with counter", "Split button". Suggested names are in `research/webkit-catalogue.json`.
+5. **One plain sentence.** `idea` has at most 90 characters and says what you see or do: "Looks like text; click it to edit in place." `job` is one short plain sentence: "Let someone type text, with help and clear errors." No riddles, no clever phrases, no semicolon chains.
+6. **Short tables.** `decide`: at most 6 lines. `compare`: 4 to 6 criteria, cells of at most 6 words.
+
+Test it: look only at the preview pictures and the names for five seconds. If you cannot say what each one is, redo it.
 
 ## 5. Testing: side by side
 

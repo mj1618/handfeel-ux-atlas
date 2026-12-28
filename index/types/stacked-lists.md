@@ -6,6 +6,9 @@ Scan a run of people, records or posts, recognise the right one, and open it or 
 4 options: Two-line rows, Under headings, A stream with an end, Swipe for the usual. Most useful first. Address: `stacked-lists`. Usefulness: 91 of 100. Section: Lists. Also called: list view, list group, stacked list, feed, news feed, activity stream, resource list, list item, contact list, agenda list, swipe actions.
 Try them side by side: https://mj1618.github.io/handfeel/?type=stacked-lists
 
+Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
+It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+
 ## Choose
 
 - If people look for one record and open it, and one or two facts are enough to recognise it: **Two-line rows** (`two-line-rows`). It is the default for good reason: one target per row, the same fact in the same place, and it works unchanged from a side panel to a phone.
@@ -36,6 +39,7 @@ A name, one supporting line and one fact at the end, and a press anywhere on the
 - Costs: Only three facts fit; the fourth belongs on the record; The end repeats itself when many rows share a day; Long lists need search or paging beside them
 - Seen in: Shopify Polaris resource list, Adobe React Aria
 - Live demo: https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html (add `?state=long`, `?state=no-picture`, `?state=one`, `?state=many`, `?state=empty`, `?state=loading`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/two-line-rows.jpg), [phone](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/two-line-rows-phone.jpg)
 
 **Anatomy**
 
@@ -118,7 +122,7 @@ The card runs from edge to edge and loses its corners. Search goes above the cou
 **Also consider**
 
 - data-tables/read-and-open (not in the index yet)
-- Under headings (`stacked-lists/under-headings`): Rows gather under days or letters. The heading stays while its rows pass, and an index at the side jumps to it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/under-headings.html)
+- Under headings (`stacked-lists/under-headings`): Rows gather under days or letters. The heading stays while its rows pass, and an index at the side jumps to it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/under-headings.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/under-headings.jpg)
 - card-grids/even-grid (not in the index yet)
 - list-and-detail/two-panes (not in the index yet)
 
@@ -133,6 +137,7 @@ Rows gather under days or letters. The heading stays while its rows pass, and an
 - Costs: One order only: you cannot also sort by something else; Headings take room, so few rows per group looks broken; The letter strip takes 44 px of a phone screen
 - Seen in: Android contacts example, Adobe React Aria sections
 - Live demo: https://mj1618.github.io/handfeel/web/lists/stacked-lists/under-headings.html (add `?state=by-letter`, `?state=sticky`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/under-headings.jpg), [phone](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/under-headings-phone.jpg)
 
 **Anatomy**
 
@@ -165,7 +170,7 @@ Rows gather under days or letters. The heading stays while its rows pass, and an
 **States**
 
 - By day: Today with 9 rows, 3 of them collected
-- By letter: 22 letters with rows, 4 without
+- By letter: 23 letters with rows, 3 without
 - Scrolled: the heading of the group in view is pinned
 - A closed day: one muted line under its heading
 - One group only: drop the headings and the index and use two-line rows
@@ -206,7 +211,7 @@ The card runs to the left edge, headings stay pinned. By name, the strip keeps a
 
 **Also consider**
 
-- Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html)
+- Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/two-line-rows.jpg)
 - data-tables/grouped-rows (not in the index yet)
 - timelines/newest-first-with-notes (not in the index yet)
 - calendars/plain-agenda (not in the index yet)
@@ -222,6 +227,7 @@ New posts wait behind a button until you ask for them, and the stream tells you 
 - Costs: Three or four posts per screen, so it is slow for looking something up; Important posts sink as new ones arrive; Needs a stored reading place per person
 - Seen in: Instagram, Salesforce feeds
 - Live demo: https://mj1618.github.io/handfeel/web/lists/stacked-lists/stream-with-an-end.html (add `?state=reading`, `?state=end`, `?state=loading`, `?state=offline`, `?state=empty`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/stream-with-an-end.jpg), [phone](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/stream-with-an-end-phone.jpg)
 
 **Anatomy**
 
@@ -311,6 +317,7 @@ A short swipe shows an action, a long one does it. Buttons do the same, and a fi
 - Costs: Nobody finds a swipe without being told once; Two directions are the limit, a third action needs the row to open; Can clash with the phone's own back gesture at the edges
 - Seen in: Apple Mail, Spotify, Mailbox
 - Live demo: https://mj1618.github.io/handfeel/web/lists/stacked-lists/swipe-for-the-usual.html (add `?state=swiped`, `?state=done`, `?state=undone`, `?state=not-saved`, `?state=all-done`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/swipe-for-the-usual.jpg), [phone](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/swipe-for-the-usual-phone.jpg)
 
 **Anatomy**
 
@@ -433,7 +440,7 @@ Not separate options. Vary these yourself.
 
 - pagination (not in the index yet)
 - table-filters (not in the index yet)
-- empty-states (not in the index yet)
+- Empty states (`empty-states`): Understand why there is nothing here, and what to do about it, if anything. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
 - Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel/index/types/loading.md)
 - bulk-actions (not in the index yet)
 - card-grids (not in the index yet)

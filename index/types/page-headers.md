@@ -6,6 +6,9 @@ Know which page this is, what it has to say, and what can be done here, without 
 6 options: Title and one action, Title with its sections, Title with key figures, A title that answers, Shrinks and stays, The title is the menu. Most useful first. Address: `page-headers`. Usefulness: 88 of 100. Section: Page headers. Also called: page title, page heading, title bar, page title bar, toolbar header, section header, sticky page header, view switcher in the title, KPI header.
 Try them side by side: https://mj1618.github.io/handfeel/?type=page-headers
 
+Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
+It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+
 ## Choose
 
 - If people come to find one thing in a list, or to add one: **Title and one action** (`title-and-action`). It is the lowest header and it never needs explaining. Start here and add only what the page proves it needs.
@@ -180,15 +183,15 @@ Name and main button in one row, the parts in a scrolling row below. Four short 
 
 **The same job elsewhere**
 
-- phone: Up to three parts become a segmented control under the title. More become a list you step into. See tabs/becomes-a-list-on-phone (not in the index yet)
-- tablet: In landscape the parts may stand at the side, with the content beside them. See tabs/down-the-side (not in the index yet)
-- tv: A row of words at the top. Moving onto a word shows its content, without a press. See tabs (not in the index yet)
+- phone: Up to three parts become a segmented control under the title. More become a list you step into. See Becomes a fold-out list (`tabs/becomes-a-list-on-phone`): Tabs when there is room, stacked headings that open in place when there is not, and what is open stays open. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
+- tablet: In landscape the parts may stand at the side, with the content beside them. See Down the side (`tabs/down-the-side`): Names stand under one another beside the panel, with room for long names, groups and a mark on each. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/down-the-side.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/down-the-side.jpg)
+- tv: A row of words at the top. Moving onto a word shows its content, without a press. See Tabs (`tabs`): Switch between the parts of one thing without losing your place. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
 
 **Also consider**
 
 - Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-and-action.jpg)
 - The title is the menu (`page-headers/title-is-a-menu`): The heading says which view and which period you see, and each of its two parts opens a list to change it. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-is-a-menu.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-is-a-menu.jpg)
-- tabs/in-one-row (not in the index yet)
+- In one row (`tabs/in-one-row`): Every part is named in one line above its content, so everything is one press away and nothing is hidden. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg)
 - wayfinding/parts-under-the-header (not in the index yet)
 
 ### 3. Title with key figures (`page-headers/title-with-figures`)
@@ -355,7 +358,7 @@ The heading takes the whole width and up to two lines. Reason below, then the bu
 
 - Title with key figures (`page-headers/title-with-figures`): Up to four counts under the name say where the work is. A press on one shows exactly those rows, with the next step beside them. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-figures.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-figures.jpg)
 - attention-insights/do-this-next (not in the index yet)
-- empty-states/all-done (not in the index yet)
+- All done (`empty-states/all-done`): Empty is the good result, so the page says so, says when the next thing comes, and lets people go. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/all-done.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/all-done.jpg)
 
 ### 5. Shrinks and stays (`page-headers/shrinks-and-stays`)
 
@@ -564,7 +567,7 @@ Not separate options. Vary these yourself.
 
 - record-pages (not in the index yet)
 - app-shells (not in the index yet)
-- tabs (not in the index yet)
+- Tabs (`tabs`): Switch between the parts of one thing without losing your place. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
 - Breadcrumbs and page contents (`wayfinding`): Know where this page sits, step up a level or across to the next record, and jump to a part of a long page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
 - toolbars (not in the index yet)
 - table-filters (not in the index yet)

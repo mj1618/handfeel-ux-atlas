@@ -39,7 +39,7 @@
   @media (max-width: 640px) {
     .stem.ui-control { height: auto; flex-wrap: wrap; gap: 0; padding-top: 0; }
     .stem .ui-control__addon { flex: 0 0 calc(100% + 22px); margin: 0 -11px; padding-block: 7px; border-right: 0; border-bottom: 1px solid var(--line); border-radius: calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0; }
-    .stem > .ui-input.ui-input.ui-input { height: var(--h-xl); }
+    .stem > .ui-input.ui-input.ui-input { flex: 0 0 100%; height: var(--h-xl); }
   }
 </style>
 </head>
@@ -73,7 +73,7 @@ let reach = state !== 'offline', asked = 0;
 const ask = (name, saving) => new Promise((yes, no) => setTimeout(() => {
   if (!reach || !navigator.onLine) return no(new Error('no answer'));
   if (saving && name === 'first-blossom') TAKEN.add(name);
-  const ideas = [`${name}-14`, `${name}-1968`, `${name}-by-the-hives`, `${name}-larkrise`].filter((n) => n.length <= MAX && !TAKEN.has(n)).slice(0, 2);
+  const ideas = ['14', '1968', 'by-the-hives', 'larkrise'].filter((end) => !name.includes(end)).map((end) => `${name}-${end}`).filter((n) => n.length <= MAX && !TAKEN.has(n)).slice(0, 2);
   yes({ free: !TAKEN.has(name), ideas });
 }, state === 'checking' ? 1e7 : 650 + (asked++ % 3) * 150));
 

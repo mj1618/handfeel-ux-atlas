@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First use, one step: empty states</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { gap: var(--sp-5); }
+  /* Room to scroll a button out from under a message */
+  @media (max-width: 860px) { .ui-page { padding-bottom: 104px; } }
+  .ui-input::-webkit-search-cancel-button { display: none; }
+  .ui-navbar { padding-inline: var(--sp-8); }
+  .ui-pagehead { min-height: var(--h-lg); }
+  .ui-pagehead__actions { justify-content: flex-end; }
+  .ui-pagehead__actions:not(:has(> :not([hidden]))) { display: none; }
+  .ui-navbar .ui-avatar--mark { --_s: 24px; border-radius: 50% 50% 7px 7px; }
+  /* No tick boxes in these lists: the narrow form starts at the edge */
+  @container ui-table (max-width: 640px) { .ui-table--reflow tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: 0; } .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { padding-left: 14px; } }
+  @media (min-width: 861px) { .ui-page { padding-top: var(--sp-8); } }
+  /* The empty part: as big as the space it stands in */
+  .nothing { padding: clamp(24px, 9vh, 88px) 0 var(--sp-12); gap: 6px; }
+  .nothing > .ui-art { width: 200px; height: 150px; margin-bottom: var(--sp-4); }
+  .nothing h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .nothing h2:focus { outline: 0; }
+  .nothing p { max-width: 46ch; }
+  .nothing .ui-empty__actions { flex-wrap: wrap; justify-content: center; margin-top: var(--sp-5); }
+  #rows .ui-two > :first-child { font-weight: var(--fw-medium); }
+  #rows .none { color: var(--text-muted); }
+  @container ui-table (max-width: 640px) { #rows td[data-m="more"] { width: auto; grid-column: 3; grid-row: 2 / span 2; justify-self: end; align-self: end; margin-right: -10px; } }
+  .asked { display: inline-flex; align-items: center; gap: 8px; margin-top: var(--sp-5); }
+  .asked .ui-icon { color: var(--good); }
+  .wait { display: grid; gap: 0; }
+  .wait > div { display: grid; grid-template-columns: 1.6fr 1fr 60px 90px; gap: var(--sp-8); padding: 20px 12px; border-bottom: 1px solid var(--line); }
+  @media (max-width: 640px) { .wait > div { grid-template-columns: 1.6fr 1fr; } .wait .ui-skel:nth-child(n+3) { display: none; } }
+  /* Small places: one line where the content would be, no picture */
+  .home { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+  .home .ui-card { display: flex; flex-direction: column; }
+  .home .ui-card__head { min-height: 44px; border: 0; padding-bottom: 0; }
+  .home .ui-card__body { padding-top: 4px; flex: 1; }
+  .home .ui-card__body > p { margin: 0; color: var(--text-muted); text-wrap: pretty; }
+  .home .ui-list__row { padding-inline: var(--sp-4); min-height: 52px; }
+  .home .note { white-space: pre-wrap; }
+  @media (max-width: 760px) { .home { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#x"><span class="ui-avatar ui-avatar--mark" aria-hidden="true">C</span>Cloudberry Pottery</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#x" aria-current="page">Classes</a><a class="ui-tab" href="#x">Students</a><a class="ui-tab" href="#x">Messages</a><a class="ui-tab" href="#x">Payments</a><a class="ui-tab" href="#x">Reports</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Severin Aldous">SA</span></div>
+</header>
+<header class="ui-topbar">
+  <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="m-nav" aria-label="Menu"><i data-ui-icon="menu"></i></button>
+  <span class="ui-truncate">Cloudberry Pottery</span>
+  <span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Severin Aldous" style="margin-right:8px">SA</span>
+</header>
+<div class="ui-menu ui-menu--sheet" id="m-nav" popover aria-label="Main"><a class="ui-menu__item" href="#x"><i data-ui-icon="home"></i><span>Home</span></a><a class="ui-menu__item" href="#x" aria-current="page"><i data-ui-icon="calendar"></i><span>Classes</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="users"></i><span>Students</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="chat"></i><span>Messages</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="card"></i><span>Payments</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="chart"></i><span>Reports</span></a></div>
+
+<main class="ui-page">
+<div class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h1">Classes</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="headadd" data-ui-dialog="add" hidden><i data-ui-icon="plus"></i>Add a class</button></div></div>
+
+<section class="ui-empty nothing" id="empty" aria-labelledby="e-title" hidden>
+  <i data-ui-art="calendar"></i>
+  <h2 id="e-title" tabindex="-1">No classes yet</h2>
+  <p id="e-text">Give your first class a name, a day and a number of places. Students can book it as soon as you publish it.</p>
+  <div class="ui-empty__actions" id="can"><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-dialog="add"><i data-ui-icon="plus"></i>Add a class</button></div>
+</section>
+
+<section class="ui-empty nothing" id="noright" aria-labelledby="n-title" hidden>
+  <i data-ui-art="calendar"></i>
+  <h2 id="n-title">No classes yet</h2>
+  <p>Severin Aldous, the owner, can add them. Once there is one, you will see it here.</p>
+  <div class="ui-empty__actions" id="ask"><button class="ui-btn ui-btn--lg" data-ui-dialog="asking">Ask Severin</button></div>
+  <p class="asked" id="didask" tabindex="-1" hidden><i data-ui-icon="check-circle"></i><span>You asked Severin at 2:41 pm.</span></p>
+</section>
+
+<section id="loading" hidden><p class="ui-sr">Loading classes</p><div class="wait" aria-hidden="true"><div><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel"></span></div><div><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel"></span></div><div><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel"></span></div><div><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel"></span></div><div><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel"></span></div></div></section>
+
+<section class="ui-empty nothing" id="failed" aria-labelledby="f-title" hidden>
+  <i data-ui-art="offline"></i>
+  <h2 id="f-title" tabindex="-1">Your classes did not load</h2>
+  <p>The server did not answer at 2:41 pm. That does not mean you have none.</p>
+  <div class="ui-empty__actions"><button class="ui-btn ui-btn--primary ui-btn--lg" id="again"><i data-ui-icon="refresh"></i>Try again</button></div>
+</section>
+
+<div class="home" id="home" hidden>
+  <section class="ui-card"><div class="ui-card__head"><h2 class="ui-card__title">Next classes</h2></div><ul class="ui-list"><li><div class="ui-list__row"><span class="ui-two"><span>Wheel for beginners, evenings</span><small>Tue 12 Jan, 6:30 pm</small></span><span class="ui-list__end ui-num">8 places</span></div></li><li><div class="ui-list__row"><span class="ui-two"><span>Wheel for beginners</span><small>Sat 16 Jan, 10:00 am</small></span><span class="ui-list__end ui-num">8 places</span></div></li></ul></section>
+  <section class="ui-card"><div class="ui-card__head"><h2 class="ui-card__title">New bookings</h2></div><div class="ui-card__body"><p>No bookings yet. They show here as students book.</p></div></section>
+  <section class="ui-card"><div class="ui-card__head"><h2 class="ui-card__title">Messages</h2></div><div class="ui-card__body"><p>Nobody is waiting for an answer.</p></div></section>
+  <section class="ui-card"><div class="ui-card__head"><h2 class="ui-card__title">Notes for the team</h2></div><div class="ui-card__body" id="notes"><p>No notes yet. <button class="ui-btn ui-btn--link" id="write" style="height:20px;vertical-align:baseline">Write one</button></p></div></section>
+</div>
+<div class="ui-tablewrap" id="list" hidden><table class="ui-table ui-table--reflow"><caption class="ui-sr">Classes</caption><thead><tr><th>Class</th><th>Starts</th><th class="is-num">Places</th><th class="is-num">Price</th><th class="is-tight">On your site</th><th class="is-tight"><span class="ui-sr">More</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="ui-menu" id="m-row" popover aria-label="More for this class"><button class="ui-menu__item" id="hide"><i data-ui-icon="eye-off"></i><span>Take off your site</span></button><button class="ui-menu__item ui-menu__item--danger" id="del"><i data-ui-icon="trash"></i><span>Delete class</span></button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="add">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a class</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="addform" novalidate>
+    <div class="ui-dialog__body"><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="a-name">Name</label><input class="ui-input" id="a-name" placeholder="Wheel for beginners" autocomplete="off" autofocus aria-describedby="a-err"><p class="ui-error" id="a-err" hidden><i data-ui-icon="alert sm"></i><span>Give the class a name</span></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="a-day">First day</label><div class="ui-control" data-ui-date id="a-date"><input class="ui-input" id="a-day" placeholder="12 Jan 2027"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="a-time">Starts</label><div class="ui-combo" data-ui-time="30" data-min="8am" data-max="8pm"><div class="ui-control"><input class="ui-input" id="a-time" placeholder="6:30 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="a-places">Places</label><div><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One place fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="a-places" type="number" min="1" max="40" value="8"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One place more"><i data-ui-icon="plus sm"></i></button></div></div></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="a-price">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="a-price" inputmode="decimal" placeholder="340.00"></div></div>
+    </div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Add class</button></div>
+  </form>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="asking">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Ask Severin</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" autofocus>Hi Severin, there are no classes on our site yet. Could you add the January ones, or let me do it?</textarea></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send">Send to Severin</button></div>
+</dialog>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+  /* One message at a time: an old Undo must not undo something newer */
+  const note = (text, options) => { $$('.ui-toasts').forEach((t) => t.replaceChildren()); ui.toast(text, options); };
+  /* ---- the list of classes, as soon as there is one ---- */
+  let classes = [], asked = null;
+  const when = (c) => (c.day ? `${ui.date.DAYS[c.day.getDay()].slice(0, 3)} ${c.day.getDate()} ${ui.date.MONTHS[c.day.getMonth()].slice(0, 3)}${c.time ? `, ${c.time}` : ''}` : '');
+  const none = (text) => `<span class="none">${text}</span>`;
+  function draw(focus) {
+    const any = classes.length > 0;
+    $('#empty').hidden = any; $('#list').hidden = !any; $('#headadd').hidden = !any;
+    $('#rows').innerHTML = classes.map((c, i) => `<tr>
+      <td data-m="title"><span class="ui-two"><span tabindex="-1" id="c${i}">${ui.escape(c.name)}</span></span></td>
+      <td data-m="meta">${when(c) || none('No date yet')}</td>
+      <td class="is-num">${c.places || none('Not set')}</td>
+      <td class="is-num" data-m="end">${c.price ? ui.money(c.price) : none('No price')}</td>
+      <td class="is-tight" data-m="status">${c.live ? '<span class="ui-status ui-status--done ui-status--good">Showing</span>' : !c.day ? `<button class="ui-btn ui-btn--sm" data-date="${i}" aria-label="Set a date for ${ui.escape(c.name)}">Set a date</button>` : `<button class="ui-btn ui-btn--sm" data-publish="${i}" aria-label="Publish ${ui.escape(c.name)}">Publish</button>`}</td>
+      <td class="is-tight" data-m="more"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="m-row" data-ui-align="end" data-i="${i}" aria-label="More for ${ui.escape(c.name)}"><i data-ui-icon="more"></i></button></td></tr>`).join('');
+    if (focus !== undefined) $(`#c${focus}`)?.focus({ focusVisible: false });
+  }
+  document.addEventListener('click', (e) => {
+    const p = e.target.closest('[data-publish]'), more = e.target.closest('[data-ui-menu="m-row"]'), date = e.target.closest('[data-date]');
+    /* Nobody can book a class without a day, so that comes before publishing */
+    if (date) change(classes[+date.dataset.date]);
+    if (more) { asked = +more.dataset.i; $('#hide').hidden = !classes[asked].live; }
+    if (p) { const c = classes[+p.dataset.publish]; c.live = true; draw(+p.dataset.publish); note(`${c.name} is on your site`, { action: 'Undo', onAction: () => { c.live = false; draw(classes.indexOf(c)); } }); }
+  });
+  $('#hide').onclick = () => { classes[asked].live = false; draw(asked); };
+  $('#del').onclick = () => {
+    const i = asked, [gone] = classes.splice(i, 1); draw(classes.length ? Math.max(0, i - 1) : undefined);
+    if (!classes.length) emptied();
+    note(`${gone.name} deleted`, { action: 'Undo', onAction: () => { classes.splice(i, 0, gone); draw(i); } });
+  };
+  /* ---- the form ---- */
+  const form = $('#addform'), nameBox = $('#a-name'), complain = (bad) => { $('#a-err').hidden = !bad; bad ? nameBox.setAttribute('aria-invalid', true) : nameBox.removeAttribute('aria-invalid'); };
+  nameBox.oninput = () => complain(false);
+  let editing = null;
+  const words = (title, button) => { $('#add .ui-dialog__title').textContent = title; $('#addform [type="submit"]').textContent = button; };
+  function change(c) {
+    editing = c; words('Set a date', 'Save class'); nameBox.value = c.name; $('#a-time').value = c.time || ''; $('#a-places').value = c.places || 8; $('#a-price').value = c.price ? c.price.toFixed(2) : '';
+    ui.open('add'); setTimeout(() => $('#a-day').focus(), 40);
+  }
+  $('#add').addEventListener('close', () => { if (editing) { editing = null; form.reset(); $('#a-date').uiSet?.(''); } words('Add a class', 'Add class'); complain(false); });
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    if (!nameBox.value.trim()) { complain(true); nameBox.focus(); return; }
+    const c = { name: nameBox.value.trim(), day: ui.date.parse($('#a-day').value), time: $('#a-time').value.trim(), places: +$('#a-places').value || 0, price: parseFloat($('#a-price').value.replace(/[^\d.]/g, '')) || 0 };
+    if (editing) {
+      const old = editing, was = { ...old }; Object.assign(old, c); ui.close('add'); draw(); setTimeout(() => $(`#c${classes.indexOf(old)}`)?.focus({ focusVisible: false }), 40);
+      note(`${old.name} saved`, { action: 'Undo', onAction: () => { Object.assign(old, was); draw(classes.indexOf(old)); } }); return;
+    }
+    classes.push(c); ui.close('add'); form.reset(); $('#a-date').uiSet?.(''); draw(); setTimeout(() => $(`#c${classes.indexOf(c)}`)?.focus({ focusVisible: false }), 40);
+    note(`${c.name} added. Students see it when you publish it.`, { action: 'Undo', onAction: () => { classes = classes.filter((x) => x !== c); draw(); if (!classes.length) emptied(); } });
+  };
+
+  /* The last class is gone: there were classes, so "yet" goes too */
+  function emptied() { $('#e-title').textContent = 'No classes'; $('#e-text').textContent = 'You deleted the last one. Your site shows no classes until you add and publish another.'; $('#e-title').focus({ focusVisible: false }); }
+
+  /* ---- which kind of nothing ---- */
+  const state = ui.state, only = (id) => ['empty', 'noright', 'loading', 'failed', 'home', 'list'].forEach((x) => { $('#' + x).hidden = x !== id; });
+  if (state === 'default') only('empty');
+  if (state === 'no-permission') { only('noright'); $$('.ui-navbar__end .ui-avatar, .ui-topbar .ui-avatar').forEach((a) => { a.textContent = 'IH'; a.setAttribute('aria-label', 'Signed in as Ines Haldorsen'); a.classList.replace('ui-avatar--3', 'ui-avatar--5'); }); }
+  if (state === 'small-places') {
+    only('home'); $('#h1').textContent = 'Monday 28 December'; document.title = 'Home';
+    $$('[aria-current="page"]').forEach((a) => a.removeAttribute('aria-current')); $('.ui-navbar__links .ui-tab').setAttribute('aria-current', 'page'); $('#m-nav .ui-menu__item').setAttribute('aria-current', 'page');
+  }
+  if (state === 'failed') only('failed');
+
+  $('#send').onclick = () => { ui.close('asking'); $('#ask').hidden = true; $('#didask').hidden = false; $('#didask').focus({ focusVisible: false }); ui.say('You asked Severin'); };
+  $('#again').onclick = () => {
+    only('loading'); ui.say('Loading classes');
+    setTimeout(() => { classes = [{ name: 'Wheel for beginners, evenings', day: ui.date.fromIso('2027-01-12'), time: '6:30 pm', places: 8, price: 340, live: true }, { name: 'Wheel for beginners', day: ui.date.fromIso('2027-01-16'), time: '10:00 am', places: 8, price: 340, live: true }]; only('list'); draw(0); ui.say('2 classes loaded'); }, 1100);
+  };
+
+  /* ---- a note, written where it will stand ---- */
+  const notes = $('#notes'), nothingYet = notes.innerHTML;
+  notes.addEventListener('click', (e) => {
+    if (e.target.closest('#write')) { notes.innerHTML = '<div class="ui-stack ui-stack--sm"><textarea class="ui-textarea" id="note" aria-label="Note for the team" style="min-height:60px"></textarea><div class="ui-row"><button class="ui-btn ui-btn--sm ui-btn--primary" id="keep">Save note</button><button class="ui-btn ui-btn--sm" id="drop">Cancel</button></div></div>'; $('#note').focus(); }
+    if (e.target.closest('#drop')) { notes.innerHTML = nothingYet; $('#write').focus(); }
+    if (e.target.closest('#keep')) { const text = $('#note').value.trim(); if (!text) return $('#note').focus(); notes.innerHTML = `<div class="note" tabindex="-1">${ui.escape(text)}</div><p class="ui-small" style="margin-top:4px">Severin, 2:41 pm</p>`; $('.note').focus({ focusVisible: false }); }
+  });
+</script>
+</body>
+</html>

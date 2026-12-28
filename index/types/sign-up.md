@@ -6,6 +6,9 @@ Get an account and reach the first useful thing, with as little asking as possib
 5 options: One short form, By invitation, Use it first, sign up to keep it, Finds your team, In steps, then checked. Most useful first. Address: `sign-up`. Usefulness: 90 of 100. Section: Sign-in and accounts. Also called: registration, register, create account, join, accept an invitation, waitlist, waiting list, membership application, guest to account, join a workspace.
 Try them side by side: https://mj1618.github.io/handfeel/?type=sign-up
 
+Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
+It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+
 ## Choose
 
 - If anyone may join and the product is worth little until they are in: **One short form** (`one-short-form`). Two fields and one press is the shortest honest way in, and everybody knows it. Build this first, whatever else you add.
@@ -290,7 +293,7 @@ The week becomes seven rows: day, sessions, a plus. Menus and the question are s
 **Also consider**
 
 - One short form (`sign-up/one-short-form`): Email and password, one press, and you are inside. Everything else is asked when it is used. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/one-short-form.html)
-- empty-states/example-filled-in (not in the index yet)
+- An example, filled in (`empty-states/example-filled-in`): The page works with made-up data, marked on every side, that clears in one press or leaves with the first real record. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/example-filled-in.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/example-filled-in.jpg)
 
 ### 4. Finds your team (`sign-up/finds-your-team`)
 
@@ -499,7 +502,7 @@ Not separate options. Vary these yourself.
 
 - sign-in (not in the index yet)
 - account-recovery (not in the index yet)
-- extra-checks (not in the index yet)
+- Second factor and extra checks (`extra-checks`): Prove it is really you, without getting locked out. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md)
 - first-run (not in the index yet)
 - team-members (not in the index yet)
 - multi-step-forms (not in the index yet)

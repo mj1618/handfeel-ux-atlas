@@ -6,6 +6,9 @@ Do the next thing, know which of several actions is the main one, and see that t
 6 options: Ranked actions, Reports its own progress, Usual action with an arrow for others, Says why it is not ready, Stays on until pressed again, Press again to confirm. Most useful first. Address: `buttons`. Usefulness: 100 of 100. Section: Elements. Also called: action button, call to action, CTA, submit button, primary button, icon button, split button, loading button, disabled button, follow button, toggle button, inline confirm.
 Try them side by side: https://mj1618.github.io/handfeel/?type=buttons
 
+Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
+It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+
 ## Choose
 
 - If two to four actions share a page, a dialog or a row: **Ranked actions** (`ranked-actions`). This is the base for every other option: one filled button per area, the rest step back, and the risky one stands apart.
@@ -273,7 +276,7 @@ Main part takes the full width, the arrow is 48 px wide. The list comes up as a 
 
 - Ranked actions (`buttons/ranked-actions`): Weight and place alone tell which action is the main one, so nobody has to read every label first. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/ranked-actions.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/ranked-actions.jpg)
 - menus/short-action-list (not in the index yet)
-- Plain list (`choice-lists/plain-list`): Short labels under one question, read from top to bottom, with nothing to open and nothing chosen for you. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/plain-list.html)
+- Plain list (`choice-lists/plain-list`): Short labels under one question, read from top to bottom, with nothing to open and nothing chosen for you. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/plain-list.jpg)
 
 ### 4. Says why it is not ready (`buttons/says-why-not-ready`)
 

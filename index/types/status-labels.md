@@ -6,6 +6,9 @@ Tell at a glance what state something is in and whether it needs you.
 6 options: Quiet word, loud only when needed, State with its reason, Change it from the label, The worst one speaks for all, Two states side by side, Watching, with a plan. Most useful first. Address: `status-labels`. Usefulness: 93 of 100. Section: Elements. Also called: badge, chip, pill, tag, lozenge, status indicator, status pill, state label.
 Try them side by side: https://mj1618.github.io/handfeel/?type=status-labels
 
+Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
+It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+
 ## Choose
 
 - If you show a state in a list or table and most rows are fine: **Quiet word, loud only when needed** (`quiet-dot-and-word`). Colour that is on every row says nothing. Start here, and add one of the others only where it earns its room.
@@ -101,7 +104,7 @@ The label moves to the right of the name on the first line, the row button sits 
 
 **The same job elsewhere**
 
-- phone: The label ends the first line of a two-line row. See Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html)
+- phone: The label ends the first line of a two-line row. See Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/two-line-rows.jpg)
 - watch: Show only what needs you: one line per loud item. Quiet states are left out completely.
 - tv: A wall screen lists loud items in large type and gives the quiet ones as one number per state.
 - voice: Speak the exceptions first: 3 bikes need you, then everything else is fine.
@@ -277,7 +280,7 @@ The label sits at the right of the row, 44 px high. The menu comes up from the b
 **Also consider**
 
 - State with its reason (`status-labels/state-with-reason`): The label carries why and since when, so nobody opens the record just to find out. Pressing it gives one more line and the next step. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/state-with-reason.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/state-with-reason.jpg)
-- selects/rich-rows (not in the index yet)
+- Rows that explain themselves (`selects/rich-rows`): Every row carries the facts that decide: a line of detail, a price, or the reason it is off. The choice is made inside the list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/rich-rows.jpg)
 - menus/short-action-list (not in the index yet)
 
 ### 4. The worst one speaks for all (`status-labels/worst-one-speaks`)
@@ -431,7 +434,7 @@ The label goes under the name across the full width, two equal halves of 44 px. 
 
 **The same job elsewhere**
 
-- phone: The pair takes the line under the name, across the full width. See Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html)
+- phone: The pair takes the line under the name, across the full width. See Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/two-line-rows.jpg)
 - tablet: Two narrow columns, one per fact, once there is room for headings.
 - receipt: Two printed lines: Paid $64.00. Bike 7 due back 5:00 pm.
 - voice: Say both facts in one sentence, joined with but when they contradict each other.

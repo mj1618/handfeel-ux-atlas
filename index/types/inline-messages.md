@@ -6,6 +6,9 @@ Learn what happened, or what to watch for, right where it matters, and put it ri
 4 options: At the control, Note in the section, On the thing itself, Opens to the details. Most useful first. Address: `inline-messages`. Usefulness: 89 of 100. Section: Messages and states. Also called: alert, callout, inline alert, notice, helper message, warning box, section message, message bar, status message, infobox, inline notification, problem list.
 Try them side by side: https://mj1618.github.io/handfeel/?type=inline-messages
 
+Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
+It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+
 ## Choose
 
 - If it answers a button somebody has just pressed: **At the control** (`at-the-control`). Their eyes are still on that button. An answer anywhere else is missed, and people press again.

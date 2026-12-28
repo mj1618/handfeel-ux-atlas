@@ -17,18 +17,18 @@
   .rooms > legend { padding: 0; margin-bottom: 16px; }
   .rooms > .ui-error { margin: -8px 0 16px; }
   /* Every card shares the same rows, so length sits beside length and price beside price */
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); gap: 0 16px; }
-  .room { display: grid; grid-row: span 5; grid-template-rows: subgrid; padding: 0 16px 16px; cursor: pointer; }
-  .room > .ui-art { width: calc(100% + 32px); height: auto; margin: 0 -16px 16px; border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0; background: var(--a-shade); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); gap: 0 16px; }
+  .room { display: grid; grid-row: span 4; grid-template-rows: subgrid; padding: 0 16px 16px; cursor: pointer; }
+  .room > .ui-art { width: calc(100% + 32px); height: auto; margin: 0 -16px 16px; border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0; background: var(--a-shade); --night: light-dark(var(--a-ink), var(--surface-2)); --glow: light-dark(var(--surface), var(--text)); --lamp: light-dark(var(--a-sun), var(--c4)); }
   .room .ui-choice { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
   .room .ui-choice > .ui-radio { margin-top: 4px; }
-  .room .ui-choice::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* the label covers the card; buttons sit above it */
+  .room .ui-choice::after { content: ""; position: absolute; inset: 0; border-radius: calc(var(--r-lg) - 1px); } /* the label covers the card; buttons sit above it */
   .room:has(:checked) .ui-choice::after { box-shadow: inset 0 0 0 1px var(--accent); } /* the ring stays visible over the picture */
   .room button { position: relative; z-index: 1; }
   .room:has(button:focus-visible) { outline: 0; }
   .room__text { margin: 4px 0 16px; color: var(--text-muted); }
   .room__text p { margin: 0; text-wrap: pretty; }
-  .room__text .ui-btn { height: 24px; }
+  .room__text .ui-btn { height: 24px; margin-left: -3px; }
   .is-short { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
   .facts { display: grid; gap: 6px; margin: 0; align-content: start; }
   .facts > div { display: flex; justify-content: space-between; gap: 12px; }
@@ -48,9 +48,11 @@
   .result .ui-spread { flex-wrap: nowrap; align-items: start; }
   .result p { margin: 0; }
   @media (max-width: 760px) {
+    html { scroll-padding-bottom: 104px; } /* nothing you tab to ends up under the bar */
     main { padding: 16px 16px 0; }
     #form { display: flex; flex-direction: column; min-height: calc(100dvh - 16px); }
     .grid { grid-template: none; gap: 12px; margin-bottom: 16px; }
+    .room__top { display: contents; }
     .room { grid-template: auto auto auto auto / minmax(0, 1fr) auto; grid-row: auto; padding: 14px; }
     .room > .ui-art { display: none; }
     .room .ui-choice > .ui-radio { margin-top: 2px; }
@@ -60,7 +62,7 @@
     .facts dd { text-align: left; }
     .facts > div:nth-child(2) dd::before { content: "·"; margin: 0 6px; color: var(--text-muted); }
     .facts > div:last-child { flex-basis: 100%; }
-    .price { grid-area: 1 / 2; margin: 0; padding: 0 0 0 12px; border: 0; text-align: right; }
+    .price { grid-area: 1 / 2; margin: 0; padding: 0 0 0 12px; border: 0; align-items: start; text-align: right; }
     .price b { font-size: var(--fs-16); line-height: 24px; }
     .is-full .price { display: contents; }
     .is-full .price > div { grid-area: 1 / 2; padding-left: 12px; text-align: right; }
@@ -83,11 +85,11 @@
     <path d="M160 62V38M160 62l-12-12" stroke="var(--a-ink)" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="62" r="4" fill="var(--a-warm)"/>
   </symbol>
   <symbol id="s-train" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice">
-    <rect width="320" height="120" fill="var(--a-ink)"/>
-    <circle cx="262" cy="26" r="11" fill="var(--a-sun)"/><path d="M0 74q52-34 104-12t92-10 124 8v60H0z" fill="var(--a-paper)" opacity=".12"/>
-    <g fill="var(--a-paper)" opacity=".7"><circle cx="40" cy="22" r="1.3"/><circle cx="96" cy="14" r="1.3"/><circle cx="150" cy="26" r="1.3"/><circle cx="206" cy="16" r="1.3"/><circle cx="298" cy="50" r="1.3"/></g>
-    <path d="M0 48h214q26 0 40 22l12 22q2 4-3 4H0z" fill="var(--a-warm)"/><path d="M0 82h262l4 10q1 4-3 4H0z" fill="var(--a-ink)" opacity=".28"/>
-    <g fill="var(--a-sun)"><rect x="14" y="57" width="30" height="18" rx="3"/><rect x="56" y="57" width="30" height="18" rx="3"/><rect x="98" y="57" width="30" height="18" rx="3"/><rect x="140" y="57" width="30" height="18" rx="3"/><path d="M196 57h18q16 0 25 18h-43z"/></g>
+    <rect width="320" height="120" fill="var(--night)"/>
+    <circle cx="262" cy="26" r="11" fill="var(--lamp)"/><path d="M0 74q52-34 104-12t92-10 124 8v60H0z" fill="var(--glow)" opacity=".12"/>
+    <g fill="var(--glow)" opacity=".7"><circle cx="40" cy="22" r="1.3"/><circle cx="96" cy="14" r="1.3"/><circle cx="150" cy="26" r="1.3"/><circle cx="206" cy="16" r="1.3"/><circle cx="298" cy="50" r="1.3"/></g>
+    <path d="M0 48h214q26 0 40 22l12 22q2 4-3 4H0z" fill="var(--a-warm)"/><path d="M0 82h262l4 10q1 4-3 4H0z" fill="var(--night)" opacity=".28"/>
+    <g fill="var(--lamp)"><rect x="14" y="57" width="30" height="18" rx="3"/><rect x="56" y="57" width="30" height="18" rx="3"/><rect x="98" y="57" width="30" height="18" rx="3"/><rect x="140" y="57" width="30" height="18" rx="3"/><path d="M196 57h18q16 0 25 18h-43z"/></g>
     <g fill="var(--a-line)"><circle cx="30" cy="99" r="7"/><circle cx="52" cy="99" r="7"/><circle cx="120" cy="99" r="7"/><circle cx="142" cy="99" r="7"/><circle cx="214" cy="99" r="7"/><circle cx="236" cy="99" r="7"/></g>
     <path d="M0 108h320" stroke="var(--a-line)" stroke-width="3"/>
   </symbol>
@@ -143,8 +145,8 @@
         : `<p class="is-short" id="${r.id}-text">${r.text}</p>`;
       return `<div class="ui-choice--card room${full ? ' is-full' : ''}">
         <svg class="ui-art" viewBox="0 0 320 120" aria-hidden="true"><use href="#s-${r.id}"/></svg>
-        <label class="ui-choice"><input class="ui-radio" type="radio" name="room" value="${r.id}" aria-describedby="${r.id}-text ${r.id}-facts ${r.id}-price"${full ? ' disabled' : ''}${picked === r.id ? ' checked' : ''}><span>${r.name}</span></label>
-        <div class="room__text">${text}</div>
+        <div class="room__top"><label class="ui-choice"><input class="ui-radio" type="radio" name="room" value="${r.id}" aria-describedby="${r.id}-text ${r.id}-facts ${r.id}-price"${full ? ' disabled' : ''}${picked === r.id ? ' checked' : ''}><span>${r.name}</span></label>
+        <div class="room__text">${text}</div></div>
         <dl class="facts" id="${r.id}-facts"><div><dt>Length</dt><dd>${r.length}</dd></div><div><dt>Group</dt><dd>${r.players}</dd></div><div><dt>Level</dt><dd>${r.level}</dd></div></dl>
         <div class="price"><div id="${r.id}-price"><b class="ui-num">$${r.price}</b><span class="ui-num">${each(r)} each</span></div>${full ? '<button class="ui-btn" type="button" data-move>Move to Sunday</button>' : ''}</div>
       </div>`;

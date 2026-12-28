@@ -6,6 +6,9 @@ Find one record or person in a long list by typing a little, and pick it.
 5 options: Filter as you type, Add it if it is missing, Pick by who is free, Look it up in a table, Paste, scan or type a code. Most useful first. Address: `comboboxes`. Usefulness: 90 of 100. Section: Inputs. Also called: combobox, autocomplete, typeahead, lookup, people picker, assignee picker, record picker, searchable select, creatable select, barcode field.
 Try them side by side: https://mj1618.github.io/handfeel/?type=comboboxes
 
+Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
+It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+
 ## Choose
 
 - If the list is longer than about fifteen and people know part of the name: **Filter as you type** (`filter-as-you-type`). Three letters and Enter beat any amount of scrolling. Start here and add the others only when a real need shows up.
@@ -118,7 +121,7 @@ The field opens a full screen: back arrow, the text box with the keyboard up, th
 
 **Also consider**
 
-- selects/rich-rows (not in the index yet)
+- Rows that explain themselves (`selects/rich-rows`): Every row carries the facts that decide: a line of detail, a price, or the reason it is off. The choice is made inside the list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/rich-rows.jpg)
 - Add it if it is missing (`comboboxes/create-if-missing`): The last row adds what you typed as a new record, but only after showing the names that are almost the same. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/create-if-missing.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/create-if-missing.jpg)
 - Pick by who is free (`comboboxes/who-is-free`): People are listed with their load and absence, and one is suggested with the reason, so work goes to someone who can take it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/who-is-free.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/who-is-free.jpg)
 - Look it up in a table (`comboboxes/table-lookup`): A button beside the field opens a real table with columns, sorting and filters, then brings the answer back into the form. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/table-lookup.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/table-lookup.jpg)
@@ -512,7 +515,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- selects (not in the index yet)
+- Selects (`selects`): Pick exactly one thing from a list we already know, without having to spell it. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
 - multi-selects (not in the index yet)
 - Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - dialogs (not in the index yet)

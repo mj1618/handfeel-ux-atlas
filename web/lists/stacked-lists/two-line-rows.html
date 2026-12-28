@@ -158,7 +158,8 @@ Walsh family|4||5|11:15 am`.trim().split('\n').map((line, i) => {
 const people = (n) => (n === 1 ? '1 person' : `${n} people`);
 /* People first in every row, so the same fact is always in the same place. The line wraps and is never cut: it holds allergies. */
 const support = (h) => [people(h.people), h.avoid && h.avoid[0].toLowerCase() + h.avoid.slice(1)].filter(Boolean).join(', ');
-const initials = (h) => h.name.replace(/[^A-Za-z]/g, '').slice(0, 2);
+const initials = (h) => { const two = h.name.replace(/[^A-Za-z]/g, '').slice(0, 2); return two[0].toUpperCase() + two.slice(1).toLowerCase(); };
+const when = (day) => (day < 2 ? DAYS[day].word.toLowerCase() : DAYS[day].short);
 const crates = (n) => (n < 3 ? '1 crate' : n < 6 ? '2 crates' : '3 crates');
 
 const PAGE = 20, state = ui.state;
@@ -217,15 +218,19 @@ document.addEventListener('click', (e) => { const by = e.target.closest('.row > 
 document.addEventListener('keydown', (e) => { const by = e.target.closest?.('.row > .ui-btn'); if (by) aim(by); }, true);
 function aim(by) {
   menuFor = list.find((h) => h.id === +by.closest('li').dataset.id);
-  $('days').innerHTML = DAYS.map((d, i) => (d.closed ? '' : `<button class="ui-menu__item" role="menuitemradio" aria-checked="${i === menuFor.day}" data-day="${i}">${ui.icon('check', 'sm')}<span>${d.short}</span></button>`)).join('');
+  $('days').innerHTML = '';
 }
+/* Filled as it opens: a ticked day inside the closed submenu would catch the focus meant for the first item. */
+$('days').addEventListener('beforetoggle', (e) => {
+  if (e.newState === 'open') $('days').innerHTML = DAYS.map((d, i) => (d.closed ? '' : `<button class="ui-menu__item" role="menuitemradio" aria-checked="${i === menuFor.day}" data-day="${i}">${ui.icon('check', 'sm')}<span>${d.short}</span></button>`)).join('');
+});
 $('print').onclick = () => ui.toast(`Label for ${menuFor.name} sent to the printer`);
 $('days').onclick = (e) => {
   const to = e.target.closest('[data-day]'); if (!to || +to.dataset.day === menuFor.day) return;
   const h = menuFor, was = h.day; h.day = +to.dataset.day;
   /* The row keeps its place until the list is next opened: a row that jumps away looks deleted. */
   const cell = $('card').querySelector(`[data-id="${h.id}"] .when > span`); cell.textContent = DAYS[h.day].short;
-  ui.toast(`${h.name} now collects ${h.day < 2 ? DAYS[h.day].word.toLowerCase() : DAYS[h.day].short}, ${h.time}`, { action: 'Undo', onAction: () => { h.day = was; const c = $('card').querySelector(`[data-id="${h.id}"] .when > span`); if (c) c.textContent = DAYS[was].short; } });
+  ui.toast(`${h.name} now collects ${when(h.day)}, ${h.time}`, { action: 'Undo', onAction: () => { h.day = was; const c = $('card').querySelector(`[data-id="${h.id}"] .when > span`); if (c) c.textContent = DAYS[was].short; } });
 };
 
 $('a-day').innerHTML = DAYS.map((d, i) => (d.closed ? '' : `<option value="${i}"${i === 1 ? ' selected' : ''}>${d.short}</option>`)).join('');
@@ -236,7 +241,7 @@ $('add-form').onsubmit = (e) => {
   const h = { id: Math.max(0, ...list.map((x) => x.id)) + 1, name, people: Math.max(1, +$('a-people').value || 1), avoid: $('a-avoid').value.trim(), day: +$('a-day').value, time: '12:45 pm', done: false };
   list.push(h); fresh = h.id; $('find').value = ''; shown = Math.max(shown, rows().indexOf(h) + 1); paint(); fresh = 0;
   setTimeout(() => { const a = $('card').querySelector(`a[href="#family-${h.id}"]`); a.scrollIntoView({ block: 'center' }); a.focus({ preventScroll: true }); });
-  ui.toast(`${name} added, first collection ${DAYS[h.day].short}, ${h.time}`);
+  ui.toast(`${name} added, first collection ${when(h.day)}, ${h.time}`);
 };
 
 /* A row is a real link (#family-4), so Back, a new tab and a shared address all work.
@@ -249,9 +254,9 @@ function route() {
   if (h) {
     if (record.hidden) place = scrollY;
     lastRow = id;
-    const when = h.done ? `Collected today at ${h.time}.` : `Collects ${h.day < 2 ? DAYS[h.day].word.toLowerCase() : `${DAYS[h.day].word} ${DAYS[h.day].date}`} at ${h.time}.`;
+    const line = h.done ? `Collected today at ${h.time}.` : `Collects ${h.day < 2 ? DAYS[h.day].word.toLowerCase() : `${DAYS[h.day].word} ${DAYS[h.day].date}`} at ${h.time}.`;
     record.innerHTML = `<a class="ui-btn ui-btn--ghost back" href="#list">${ui.icon('arrow-left')}${listPage.querySelector('h1').textContent}</a>
-      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${ui.escape(h.name)}</h1></div><p class="ui-pagehead__lead">${when}</p></header>
+      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${ui.escape(h.name)}</h1></div><p class="ui-pagehead__lead">${line}</p></header>
       <div class="ui-card"><div class="ui-card__body"><dl class="ui-dl ui-dl--rows">
         <div><dt>Household</dt><dd>${people(h.people)}</dd></div>
         <div><dt>Food to avoid</dt><dd>${ui.escape(h.avoid || 'Nothing')}</dd></div>

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-05-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Column by column: each choice opens the next column</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .desk { max-width: 794px; margin: 0 auto; padding: 32px 16px 48px; }
+  .desk .ui-card__head { padding: 14px 20px; }
+  .desk h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .desk .ui-card__head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .desk .ui-card__body { display: grid; gap: 20px; padding: 20px; }
+  .desk .ui-card__foot { padding: 14px 20px; justify-content: flex-end; }
+  .done { margin: 0 auto 0 0; display: flex; gap: 8px; align-items: center; color: var(--text-muted); } .done .ui-icon { color: var(--good); }
+
+  /* The closed field: the end of the path never gives way, the way there is cut first */
+  .value { text-align: left; cursor: pointer; padding-right: 8px; }
+  .value .way { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
+  .value .end { flex: none; margin-right: auto; } .value .way + .end { margin-left: -4px; }
+  .value .is-empty { color: var(--text-muted); margin-right: auto; }
+  .value[aria-expanded="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .value.is-bad:not([aria-expanded="true"]) { border-color: var(--bad); }
+
+  .panel { overflow: hidden; } .panel.ui-popover { width: min(720px, calc(100vw - 16px)); max-width: none; }
+  .find { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px 0 12px; border-bottom: 1px solid var(--line); color: var(--text-muted); flex: none; }
+  .find > input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text); appearance: none; } .find > input::placeholder { color: var(--text-muted); opacity: 1; } .find > input::-webkit-search-cancel-button { display: none; }
+  .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: 288px; }
+  .col { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .col + .col { border-left: 1px solid var(--line); }
+  .col h3 { margin: 0; padding: 10px 12px 4px; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .col .ui-listbox { flex: 1; min-height: 0; }
+  .col .ui-option { outline: 0; align-items: flex-start; padding: 6px 4px 6px 8px; } .col .ui-option > .ui-two { flex: 1; line-height: 20px; } .col .ui-option small { line-height: 18px; }
+  .col .ui-option > .ui-icon { margin-top: 2px; } .col .ui-option__check { margin-right: 4px; }
+  .col .ui-option.is-path { background: var(--wash-3); font-weight: var(--fw-medium); }
+  .col .ui-option:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+  .col .ui-option[aria-disabled="true"] small { color: var(--text); }
+  .wait { padding: 8px 12px; display: grid; gap: 12px; justify-items: start; } .wait p { margin: 0; } .wait .ui-skel { width: 70%; margin: 8px 0; } .wait .ui-skel:nth-child(2) { width: 50%; }
+  dialog.panel .wait { padding: 16px; }
+  .hits { height: 288px; } .hits .ui-option { min-height: 40px; align-items: flex-start; flex-wrap: wrap; gap: 0 8px; padding: 10px 8px; } .hits .ui-option .hit { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; color: var(--text-muted); } .hits .ui-option .hit b { font-weight: var(--fw-medium); color: var(--text); } .hits .ui-option .ui-num { font-size: var(--fs-13); color: var(--text-muted); white-space: normal; }
+  .hits .none { margin: 0; padding: 12px 8px; color: var(--text-muted); }
+
+  /* Phone: the same columns, one per screen, with the way back in the head */
+  .back { margin: -4px 0 -4px -10px !important; } .trail { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); min-height: 18px; }
+  dialog.panel { height: 74dvh; } dialog.panel[open] { display: flex; flex-direction: column; }
+  dialog.panel .find { margin: 8px 16px 0; border: 1px solid var(--line-field); border-radius: var(--r-md); } dialog.panel .find:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  dialog.panel :is(.cols, .hits) { flex: 1; min-height: 0; height: auto; } dialog.panel .cols { grid-template-columns: minmax(0, 1fr); } dialog.panel .hits { padding: 8px; }
+  dialog.panel .col:not(.is-here) { display: none; } dialog.panel .col + .col { border: 0; } dialog.panel .col h3 { display: none; }
+  dialog.panel .col .ui-listbox { padding: 8px; } dialog.panel .col .ui-option { padding: 14px 8px; }
+  dialog.panel .col .ui-option.is-path { background: var(--wash-2); }
+  @media (max-width: 640px) { .find > input { font-size: 16px; } }
+  @media (max-width: 640px) and (prefers-reduced-motion: no-preference) { .in > .is-here { animation: in var(--dur-2) var(--ease-out); } .out > .is-here { animation: out var(--dur-2) var(--ease-out); } }
+  @keyframes in { from { translate: 32px 0; opacity: 0; } } @keyframes out { from { translate: -32px 0; opacity: 0; } }
+  @media (max-width: 480px) { .desk { padding: 16px 12px 32px; } .desk :is(.ui-card__head, .ui-card__body, .ui-card__foot) { padding-inline: 16px; } .desk .ui-card__foot { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<main class="desk">
+  <form class="ui-card" id="form" novalidate>
+    <div class="ui-card__head"><div><h1>Night boat to Tarn Island</h1><p>Saturday 12 June, leaves 8:30 pm. Sula, 96 m long, 212 people and 61 cars booked.</p></div></div>
+    <div class="ui-card__body">
+      <div class="ui-field"><span class="ui-label" id="berth-label">Berth</span><button class="ui-control value" type="button" id="berth" aria-haspopup="dialog" aria-expanded="false"></button><div id="berth-line"></div></div>
+      <div class="ui-field"><label class="ui-label" for="note">Note for the harbour team <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="note" value="Two coaches to load first"></div>
+    </div>
+    <div class="ui-card__foot"><p class="done" id="done" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg">Save changes</button></div>
+  </form>
+</main>
+
+<script>
+/* The same harbours are used by every option of this type. Coast, harbour, quay, berth and the longest ship it takes, in metres. */
+const TEXT = `North coast
+ Ardvane
+  North Pier: Berth 1 110, Berth 2 84
+  Old Slip: Ramp 60
+ Skellmouth
+  Ferry Pier: Berth 1 130, Berth 2 110, Berth 3 84
+  Fish Quay: Berth 4 70, Berth 5 70
+ Port Harrow
+  Long Quay: Berth 1 120, Berth 2 120
+  Inner Basin: Berth 3 64
+West coast
+ Tarrin Bay
+  South Pier: Berth 1 115, Berth 2 100
+  Boatyard Quay: Berth 3 58
+ Little Corran
+  Passenger Pier: Berth 1 45
+  Stone Jetty: Berth 2 38
+ St Maren
+  Harbour Wall: Berth 1 140, Berth 2 125, Berth 3 90
+  Marina Quay: Berth 4 52
+South coast
+ Fenwick Quay
+  East Quay: Berth 1 105, Berth 2 80
+  West Quay: Berth 3 80
+ Marrowby
+  Town Quay: Berth 1 118, Berth 2 118
+  Coal Pier: Berth 3 150, Berth 4 150
+ Eastermouth and Newhithe Harbour
+  Commercial Wharf: Berth 11 190, Berth 12 190, Berth 14 160
+  Passenger Terminal: Berth 1 135, Berth 2 135
+  Newhithe Side: Berth 21 75`;
+const LEVELS = ['Coast', 'Harbour', 'Quay', 'Berth'], SHIP = 96;
+const state0 = ui.state, root = { kids: [], level: -1, id: '' }, leaves = [];
+{
+  const add = (up, name, more) => { const n = { name, up, level: up.level + 1, kids: [], id: `${up.id}${up.id && '-'}${name.toLowerCase().replace(/ /g, '')}`, ...more }; up.kids.push(n); return n; };
+  let coast, harbour;
+  for (const l of TEXT.split('\n')) {
+    if (l[0] !== ' ') coast = add(root, l); else if (l[1] !== ' ') harbour = add(coast, l.trim());
+    else { const [quay, berths] = l.trim().split(': '), q = add(harbour, quay); for (const b of berths.split(', ')) { const [, name, m] = /^(.*) (\d+)$/.exec(b); leaves.push(add(q, name, { m: +m })); } }
+  }
+}
+const way = (n) => { const l = []; for (; n?.up; n = n.up) l.unshift(n); return l; };
+leaves.find((n) => n.id.includes('coalpier-berth4')).closed = 'Closed for repairs until 18 June';
+if (state0 === 'branch-failed') root.kids[2].load = 'todo';
+const why = (n) => n.closed ?? (n.m < SHIP ? `${n.m} m, too short for Sula` : '');
+
+const $ = (id) => document.getElementById(id), make = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+const narrow = matchMedia('(max-width: 640px)'), state = ui.state, by = $('berth');
+let now = state === 'first' || state === 'branch-failed' ? null : leaves.find((n) => n.id === 'northcoast-skellmouth-ferrypier-berth2'), saved = now, bad = '';
+
+/* ---- the panel ---- */
+const inside = make(`<div style="display:contents">
+  <label class="find">${ui.icon('search', 'sm')}<input type="search" id="find" placeholder="Search, for example skell 2" aria-label="Search berths" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="wipe" aria-label="Clear search" hidden>${ui.icon('x', 'sm')}</button></label>
+  <div class="cols" id="cols">${LEVELS.map((l, i) => `<section class="col" data-level="${i}"><h3>${l}</h3><div class="ui-listbox" role="listbox" aria-label="${l}"></div><div class="wait" hidden></div></section>`).join('')}</div>
+  <div class="ui-listbox hits" id="hits" role="listbox" aria-label="Berths found" hidden></div></div>`);
+const pop = make('<div class="ui-popover ui-popover--flush panel" popover="auto" role="dialog" aria-label="Berth"></div>');
+const sheet = make(`<dialog class="ui-dialog ui-dialog--sheet panel"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><button class="ui-btn ui-btn--ghost ui-btn--icon back" type="button" id="back">${ui.icon('chevron-left')}</button><h2 class="ui-dialog__title"><span id="ask"></span><span class="trail" id="trail"></span></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${ui.icon('x')}</button></div></dialog>`);
+document.body.append(pop, sheet); pop.append(inside);
+const find = $('find'), cols = $('cols'), hits = $('hits'), boxes = [...cols.querySelectorAll('.ui-listbox')], waits = [...cols.querySelectorAll('.wait')];
+const isOpen = () => sheet.open || pop.matches(':popover-open');
+let path = [], view = 0; // the branches that are open, and the column the person is in
+
+const el = (n) => document.getElementById(`n-${n.id}`), nodes = new Map(); (function walk(n) { nodes.set(`n-${n.id}`, n); n.kids.forEach(walk); })(root);
+function drawColumn(i) {
+  const from = i ? path[i - 1] : root, chosen = way(now), load = from?.load;
+  boxes[i].hidden = !!load; waits[i].hidden = !load;
+  waits[i].innerHTML = load === 'failed' ? `<p>We could not load ${ui.escape(from.name)}.</p><button class="ui-btn ui-btn--sm" type="button">Try again</button>` : load ? '<i class="ui-skel"></i>'.repeat(3) : '';
+  if (load) { boxes[i].innerHTML = ''; return; }
+  boxes[i].innerHTML = (from?.kids ?? []).map((n) => {
+    const off = n.m && why(n);
+    return `<div class="ui-option${path[i] === n ? ' is-path' : ''}" role="option" id="n-${n.id}" tabindex="-1" aria-selected="${chosen.includes(n)}"${off ? ' aria-disabled="true"' : ''}><span class="ui-two ui-two--wrap"><span>${ui.escape(n.name)}</span>${n.m ? `<small>${off || `Up to ${n.m} m`}</small>` : ''}</span>${n.m ? ui.icon('check', 'sm').replace('ui-icon', 'ui-icon ui-option__check') : ui.icon('chevron-right', 'sm')}</div>`;
+  }).join('');
+  boxes[i].setAttribute('aria-label', from?.up ? `${LEVELS[i]}, in ${from.name}` : LEVELS[i]);
+}
+function see(level) { // which column is the current one: only visible on a phone
+  cols.className = `cols ${level > view ? 'in' : level < view ? 'out' : ''}`; view = level;
+  cols.querySelectorAll('.col').forEach((c, i) => c.classList.toggle('is-here', i === view));
+  $('ask').textContent = `Choose a ${LEVELS[view].toLowerCase()}`; $('trail').textContent = path.slice(0, view).map((n) => n.name).join(' / ') || 'Kestrel Ferry Company';
+  $('back').hidden = !view || !cols.checkVisibility(); if (view) $('back').setAttribute('aria-label', `Back to ${LEVELS[view - 1].toLowerCase()}`);
+}
+/* Opens a branch: the columns after it change, the ones before it stay where they were scrolled. */
+function enter(n) {
+  if (path[n.level] === n && path.length === n.level + 1) return;
+  path = way(n); boxes[n.level].querySelectorAll('.is-path').forEach((o) => o.classList.remove('is-path')); el(n).classList.add('is-path');
+  if (n.load === 'todo') fetchKids(n);
+  for (let i = n.level + 1; i < 4; i++) { drawColumn(i); boxes[i].scrollTop = 0; }
+}
+/* A branch that is not here yet. In this demo South coast fails once, then answers. */
+function fetchKids(n) {
+  const again = n.load === 'failed'; n.load = 'busy'; ui.say(`Loading ${n.name}`);
+  setTimeout(() => {
+    n.load = again ? '' : 'failed'; if (!isOpen() || path[n.level] !== n) return;
+    drawColumn(n.level + 1); ui.say(again ? `${n.name}, ${n.kids.length} to choose from` : `We could not load ${n.name}`);
+    if (again) focus(n.kids[0], { focusVisible: false }); else if (narrow.matches) waits[n.level + 1].querySelector('button').focus({ focusVisible: false });
+  }, 900);
+}
+cols.addEventListener('click', (e) => { if (!e.target.closest('.wait button')) return; const i = waits.indexOf(e.target.closest('.wait')), n = path[i - 1]; fetchKids(n); drawColumn(i); if (!narrow.matches) focus(n, { focusVisible: false }); });
+cols.addEventListener('keydown', (e) => { if (e.target.closest('.wait button') && e.key === 'ArrowLeft') focus(path[waits.indexOf(e.target.closest('.wait')) - 1]); });
+function focus(n, opt) { if (!el(n)) return; cols.querySelectorAll('[tabindex="0"]').forEach((o) => { o.tabIndex = -1; }); el(n).tabIndex = 0; el(n).focus(opt); }
+function choose(n) {
+  if (why(n)) { ui.say(`${n.name} cannot be chosen. ${why(n)}`); return; }
+  now = n; bad = ''; $('done').textContent = ''; close(); draw(); ui.say(way(n).map((x) => x.name).join(', '));
+}
+const act = (n) => { if (n.kids.length) { enter(n); see(n.level + 1); if (!n.load) ui.say(`${n.name}, ${n.kids.length} to choose from`); } else choose(n); };
+
+function open(quiet) {
+  const host = narrow.matches ? sheet : pop; host.append(inside); search(find.value = '');
+  path = now ? way(now).slice(0, 3) : []; for (let i = 0; i < 4; i++) drawColumn(i);
+  view = path.length; see(view);
+  if (host === sheet) sheet.showModal(); else ui.show(pop, by);
+  by.setAttribute('aria-expanded', true); see(view);
+  way(now).forEach((n) => el(n).scrollIntoView({ block: 'nearest' }));
+  const start = now ?? root.kids[0]; el(start).tabIndex = 0;
+  if (!quiet || host === sheet) focus(start, { preventScroll: true, ...(quiet && { focusVisible: false }) });
+}
+function close(back = true) { if (sheet.open) sheet.close(); else if (isOpen()) pop.hidePopover(); if (back) by.focus({ preventScroll: true }); }
+const shut = () => { if (!isOpen()) by.setAttribute('aria-expanded', false); };
+pop.addEventListener('toggle', shut); sheet.addEventListener('close', () => { shut(); by.focus({ preventScroll: true }); });
+narrow.addEventListener('change', () => isOpen() && close(false));
+let was = false; by.addEventListener('pointerdown', () => { was = isOpen(); });
+by.addEventListener('click', (e) => { if (isOpen() || (e.detail && was)) close(); else open(); was = false; });
+by.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && !isOpen()) { e.preventDefault(); open(); } });
+$('back').addEventListener('click', () => { const n = path[view - 1]; see(view - 1); el(n).scrollIntoView({ block: 'nearest' }); focus(n, { preventScroll: true, focusVisible: false }); });
+
+cols.addEventListener('click', (e) => { const o = e.target.closest('[role="option"]'); if (!o) return; const n = nodes.get(o.id); act(n); if (isOpen() && !narrow.matches) focus(n, { focusVisible: false }); else if (isOpen() && n.kids.length) focus(n.kids[0], { focusVisible: false }); });
+cols.addEventListener('keydown', (e) => {
+  const n = nodes.get(e.target.id); if (!n) return; const l = n.up.kids, i = l.indexOf(n);
+  const go = (x) => { if (!x) return; e.preventDefault(); if (x.kids.length && !narrow.matches) enter(x); see(x.level); focus(x); };
+  if (e.key === 'ArrowDown') { e.preventDefault(); go(l[i + 1]); } else if (e.key === 'ArrowUp') { e.preventDefault(); go(l[i - 1]); }
+  else if (e.key === 'Home') go(l[0]); else if (e.key === 'End') go(l.at(-1));
+  else if ((e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') && n.kids.length) { enter(n); if (n.load) { e.preventDefault(); see(n.level + 1); waits[n.level + 1].querySelector('button')?.focus(); } else go(way(now)[n.level + 1]?.up === n ? way(now)[n.level + 1] : n.kids[0]); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); if (n.up !== root) { see(n.level - 1); focus(n.up); } }
+  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(n); }
+  else if (e.key === 'Tab' && !e.shiftKey) close();
+  else if (/^\S$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) find.focus(); // the letter lands in the search
+});
+
+/* ---- search: every word has to be somewhere in the path ---- */
+const nav = ui.listbox(find, hits, { pick: (o) => choose(nodes.get(o.dataset.id)) });
+function search(q) {
+  q = q.trim(); const found = leaves.filter((n) => ui.matches(way(n).map((x) => x.name).join(' '), q));
+  cols.hidden = !!q; cols.style.display = q ? 'none' : ''; hits.hidden = !q; $('wipe').hidden = !q; find.setAttribute('aria-expanded', !!q);
+  if (sheet.open) { $('back').hidden = !!q || !view; $('ask').textContent = q ? `${found.length} ${found.length === 1 ? 'berth' : 'berths'} found` : `Choose a ${LEVELS[view].toLowerCase()}`; $('trail').textContent = q ? 'Showing the whole path' : path.slice(0, view).map((n) => n.name).join(' / ') || 'Kestrel Ferry Company'; }
+  if (!q) return;
+  found.sort((a, b) => !!why(a) - !!why(b)); // the ones you can choose come first
+  hits.innerHTML = found.map((n) => `<div class="ui-option" role="option" data-id="n-${n.id}" aria-selected="${n === now}"${why(n) ? ' aria-disabled="true"' : ''}><span class="hit">${way(n.up).map((x) => ui.mark(x.name, q)).join(' / ')} / <b>${ui.mark(n.name, q)}</b></span><span class="ui-num">${why(n) || `Up to ${n.m} m`}</span></div>`).join('')
+    || `<p class="none">No berth has “${ui.escape(q)}” in its path. Try a harbour or a quay.</p>`;
+  nav.refresh(); ui.say(found.length ? `${found.length} found` : 'No berth found');
+}
+find.addEventListener('input', () => search(find.value));
+find.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && find.value) { e.preventDefault(); e.stopPropagation(); find.value = ''; search(''); }
+  else if (e.key === 'ArrowDown' && !find.value) { e.preventDefault(); const o = cols.querySelector('.is-here [tabindex="0"]') ?? cols.querySelector('[tabindex="0"]'); o?.focus(); }
+  else if (e.key === 'Tab' && (e.shiftKey || find.value)) close();
+});
+$('wipe').addEventListener('click', () => { find.value = ''; search(''); find.focus(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen() && !e.defaultPrevented) { e.preventDefault(); close(); } });
+
+/* ---- the form ---- */
+function draw() {
+  const l = way(now); by.setAttribute('aria-labelledby', 'berth-label berth-value'); by.setAttribute('aria-describedby', 'berth-line'); by.classList.toggle('is-bad', !!bad);
+  by.innerHTML = `<span id="berth-value" style="display:contents">${now ? `<span class="way">${l.slice(0, 3).map((n) => ui.escape(n.name)).join(' / ')} /</span> <span class="end">${ui.escape(now.name)}</span>` : '<span class="is-empty">Choose a berth</span>'}</span>${ui.icon('up-down', 'sm')}`;
+  $('berth-line').innerHTML = bad ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${bad}</span></p>` : `<p class="ui-help">${now ? `Takes ships up to ${now.m} m. Sula is ${SHIP} m.` : `Sula needs a berth of ${SHIP} m or more.`}</p>`;
+}
+draw();
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault(); if (!now) { bad = 'Choose a berth'; draw(); return by.focus(); }
+  $('done').innerHTML = now === saved ? 'Nothing has changed, so there was nothing to save.' : `${ui.icon('check-circle')}Saved. Sula goes to ${now.name}, ${ui.escape(now.up.up.name)}.`; saved = now;
+});
+// Opens by itself so that the columns can be seen at once. In a product it waits for a press.
+addEventListener('DOMContentLoaded', () => setTimeout(() => { if (state === 'closed') return; open(true); if (state === 'branch-failed') act(root.kids[2]); if (state === 'path-search') { find.value = 'skell ferry'; search(find.value); } }));
+</script>
+</body>
+</html>

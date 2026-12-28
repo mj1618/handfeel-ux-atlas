@@ -6,6 +6,9 @@ Know that it is coming, keep your place while it does, and know what to do when 
 4 options: The shape of the page, Keep the old, mark it, Piece by piece, Slow, and honest about it. Most useful first. Address: `loading`. Usefulness: 86 of 100. Section: Messages and states. Also called: skeleton, skeleton screen, spinner, placeholder, shimmer, busy indicator, loader, stale while revalidate, progressive loading, pending state, slow search.
 Try them side by side: https://mj1618.github.io/handfeel/?type=loading
 
+Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
+It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+
 ## Choose
 
 - If A page or panel opens for the first time and you know what it will look like: **The shape of the page** (`shape-of-the-page`). The eye can settle on the right spot before the words are there, and nothing jumps when they come.
@@ -109,7 +112,7 @@ The same outline in the phone's own form: weather first, then two-line rows with
 
 - Keep the old, mark it (`loading/keep-the-old`): What was there stays readable and says it is old, until the new is ready to take its place. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/keep-the-old.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/keep-the-old.jpg)
 - Piece by piece (`loading/piece-by-piece`): The important part comes first and each part stands on its own, so one failure does not take the page. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/piece-by-piece.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/piece-by-piece.jpg)
-- empty-states (not in the index yet)
+- Empty states (`empty-states`): Understand why there is nothing here, and what to do about it, if anything. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
 - Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md)
 
 ### 2. Keep the old, mark it (`loading/keep-the-old`)
@@ -422,7 +425,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- empty-states (not in the index yet)
+- Empty states (`empty-states`): Understand why there is nothing here, and what to do about it, if anything. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
 - Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md)
 - Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
 - long-jobs (not in the index yet)
