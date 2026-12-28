@@ -114,7 +114,7 @@ function edit(s, draft = {}, focus = true) {
     <div class="rows">${s.ids.map(fact).map((f) => `<div class="row"><label class="ui-label" for="${id(f)}">${f.label}</label><div class="cell ui-field">${control(f, id(f), draft[f.id] ?? f.value, `aria-describedby="n-${f.id}"`)}<div id="n-${f.id}">${f.id === 'postcode' ? `<p class="ui-help"></p>` : ''}</div></div></div>`).join('')}</div>
     <div class="ui-alert ui-alert--bad" data-lost hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p><b>Not saved.</b> Check your connection. Your changes are still here.</p></div></div>
     <div class="foot"><button class="ui-btn ui-btn--primary" data-save><span>Save</span></button><button type="button" class="ui-btn" data-do="cancel">Cancel</button></div></form>`;
-  ui.enhance(box(s)); help(s); if (focus) $('input', box(s)).focus();
+  ui.enhance(box(s)); help(s); if (focus) { $('input', box(s)).focus({ preventScroll: true }); box(s).scrollIntoView({ block: 'nearest' }); } // the whole section, not only its first field
 }
 const values = (s) => Object.fromEntries(s.ids.map((id) => [id, typed(fact(id), $(`#in-${id}`))]));
 /* The hint under the postcode follows the state chosen above it */

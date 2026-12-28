@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Search, status filter, and at the right one button: 'Expand all', or 'Collapse all' while any row is open
 2. Header, 40 px, stays. First column: an arrow button per row, no text in the header
 3. Rows, 44 px, one line: Product, Category, Status, Supplier, In stock, Price
-4. Under an open row, on the same light band and without a line between: three parts of equal width, the first aligned with the name. Stock by size (a bar and a number per size, what is on order), Figures (SKU, cost, margin, returns, rating), Sold per week (eight bars with their numbers)
+4. Under an open row, on the same light band and without a line between: three parts of equal width, the first aligned with the name. Stock by size (a bar and a number per size, what is on order), Figures (SKU, cost, margin, returns, rating), Sold per week (eight bars with their numbers). A product in one size has no bar: it shows the number in stock and the warehouse with its bay
 5. Foot: range, Previous, Next
 
 ## Flow
@@ -37,6 +37,7 @@ Rebuild it with the product's own components.
 - Alt and a press on any row opens or closes all on the page
 - At most 20 rows a page: more, and a few open rows bury the list
 - The details hold facts and at most one or two small actions. Anything bigger links to the record's page
+- Whatever has no column at this width is in the details: below 1,024 px the supplier is the first line of Figures
 
 ## States
 
@@ -57,7 +58,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Rows are list items with the arrow at the right edge. The three parts stand under each other across the full width.
+Rows are list items with the arrow at the right edge. The three parts stand under each other across the full width. The supplier, which has no room in the row, is in the details.
 
 ## Accessibility
 
@@ -84,9 +85,9 @@ Rows are list items with the arrow at the right edge. The three parts stand unde
 
 ## Tested by agents, not by people
 
-- Feel: Reading more never costs the place in the list; a few open rows make the list long
-- Reached 4 of 10 goals, 0.7 presses on average, ease 3.5 of 7
-- Easy: The details open under the row and close with the same press; Several can be open, one below the other
-- Hard: On a phone one open row fills most of the screen
-- Still open: No sorting in this option
+- Feel: More about a row without going anywhere. Two open rows line up well at a desk, less so on a phone
+- Reached 4 of 10 goals, 1.2 presses on average, ease 3.2 of 7
+- Easy: Weekly sales of two colours, one below the other, in three presses; The list stands still above the opened row
+- Hard: Two open rows do not fit on a phone screen
+- Still open: No sorting and no actions in this option
 - Verdict: ship

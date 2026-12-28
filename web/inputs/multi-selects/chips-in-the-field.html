@@ -28,6 +28,7 @@
   .chip.is-twice { outline: 2px solid var(--accent); outline-offset: 1px; }
   .more { height: 26px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; cursor: pointer; }
   .field > .ui-btn { position: absolute; right: 4px; top: 4px; margin: 0; }
+  .field ~ .ui-listbox { max-height: 304px; max-width: calc(100vw - 32px); }
   .full { margin: 0; padding: 14px 12px; }
   @media (max-width: 640px), (pointer: coarse) { .field { padding-right: 44px; } .more, .field > .ui-input.ui-input.ui-input { height: 36px; } .ui-listbox .ui-option { min-height: 48px; } }
 </style>
@@ -56,6 +57,7 @@
   const TEN = ['Aisha Khan', 'Ben Carter', 'Maya Patel', 'Alexandria Montgomery-Fitzgerald de la Cruz', 'Sam Lee', 'Zoe Taylor', 'David Okafor', 'Laura Gomez', 'Kofi Mensah', 'Rachel Adams'];
   const START = { try: TEN.slice(0, 3), empty: [], many: TEN, limit: TEN.slice(0, 3), gone: ['Aisha Khan', 'Daniel Price'] }, MOST = { limit: 3 };
 
+  const fine = matchMedia('(pointer: fine)');   // with a finger, focus would bring up the keyboard
   function chips(el) {
     const id = el.dataset.chips, most = MOST[id] ?? 12; let sel = START[id].map(byName);
     el.className = 'ui-field';
@@ -69,7 +71,7 @@
       drawing = true;   // taking away a chip that has the focus is not the same as leaving the field
       $$('.chip, .more, .ui-btn', field).forEach((x) => x.remove());
       for (const p of sel) find.insertAdjacentHTML('beforebegin', `<span class="ui-token chip${p.gone ? ' ui-token--bad' : ''}" data-name="${esc(p.name)}" title="${esc(`${p.name}, ${p.team}`)}">${p.gone ? ui.icon('alert', 'sm') : ''}<span>${esc(p.name)}</span><button type="button" tabindex="-1" aria-label="Remove ${esc(p.name)}">${ui.icon('x', 'sm')}</button></span>`);
-      if (sel.length > 1) field.insertAdjacentHTML('beforeend', `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-x aria-label="Clear all ${sel.length}">${ui.icon('x', 'sm')}</button>`);
+      field.insertAdjacentHTML('beforeend', `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-x>${ui.icon('x', 'sm')}</button>`);
       find.placeholder = sel.length ? '' : 'Type a name';
       fold(); text(); drawing = false; if (isShown()) ui.place(list, field, { width: true });
     }
@@ -83,18 +85,19 @@
       for (let n = 1; n < all.length && (n === 1 || third()); n++) { all.at(-n).hidden = true; more.textContent = `+${n} more`; more.setAttribute('aria-label', `Show ${n} more people`); }
     }
     function text() {
+      const x = $('[data-x]', field); x.hidden = !find.value && sel.length < 2; x.setAttribute('aria-label', find.value ? 'Clear the text' : `Clear all ${sel.length}`);   // typed text goes first, so a press meant for it never empties the field
       const gone = sel.find((p) => p.gone), say = warn || (gone ? `${gone.name} left the company in November. Remove them.` : '');
-      note.innerHTML = `<span>${left() <= 0 ? `That is all ${most}. Remove one to add another.` : left() <= 2 ? `${left()} more can be added` : `Up to ${most} people`}</span>${last ? `<span>${last.list.length === 1 ? `${esc(last.list[0].name)} removed.` : `${last.list.length} removed.`}</span><button class="ui-btn ui-btn--link" type="button" data-back>Undo</button>` : ''}`;
+      note.innerHTML = `${last && left() > 2 ? '' : `<span>${left() <= 0 ? `That is all ${most}. Remove one to add another.` : left() <= 2 ? `${left()} more can be added` : `Up to ${most} people`}</span>`}${last ? `<span>${last.list.length === 1 ? `${esc(last.list[0].name)} removed.` : `${last.list.length} removed.`}</span><button class="ui-btn ui-btn--link" type="button" data-back>Undo</button>` : ''}`;
       error.hidden = !say; error.innerHTML = `${ui.icon('alert', 'sm')}<span>${esc(say)}</span>`; field.classList.toggle('is-bad', !!say);
     }
     const opt = (p, had) => `<div class="ui-option" role="option"${had ? ' aria-disabled="true"' : ` data-name="${esc(p.name)}"`}><span class="ui-option__text">${ui.mark(p.name, find.value)}</span><span class="ui-option__end"><span>${had ? 'Already added' : ui.mark(p.team, find.value)}</span></span></div>`;
     function rows() {
-      const q = find.value.trim(), free = LIVE.filter((p) => !sel.includes(p) && near(p, q)), had = q ? sel.filter((p) => ui.matches(p.name, q)) : [];
+      const q = find.value.trim(), free = LIVE.filter((p) => !sel.includes(p) && near(p, q)), had = q ? sel.filter((p) => near(p, q)) : [];
       const best = (l) => Math.min(9, ...l.map((p) => rank(p, q))), first = had.length > 0 && best(had) < best(free);   // the one typed is in already: Enter must not add the next one
       if (q) free.sort((a, b) => rank(a, q) - rank(b, q)); const recent = q ? [] : free.filter((p) => RECENT.includes(p));
       list.innerHTML = left() <= 0 ? `<p class="full">That is all ${most}. Remove one first.</p>`
         : (recent.length ? `<div class="ui-listbox__label">Recent</div>${recent.map((p) => opt(p)).join('')}<div class="ui-listbox__label">Everybody</div>` : '') + (first ? had.map((p) => opt(p, true)).join('') : '') + free.filter((p) => !recent.includes(p)).map((p) => opt(p)).join('') + (first ? '' : had.map((p) => opt(p, true)).join('')) || `<p class="full">Nobody matches “${esc(q)}”</p>`;
-      $$('.chip', field).forEach((c) => c.classList.toggle('is-twice', first && had.some((p) => p.name === c.dataset.name)));
+      $$('.chip', field).forEach((c) => c.classList.toggle('is-twice', first && had.some((p) => p.name === c.dataset.name && ui.matches(p.name, q))));
       nav.refresh(); if (q) nav.set(first ? null : nav.all()[0] ?? null, false);
     }
     function show() { if (!open) { open = true; fold(); } rows(); if (!isShown()) ui.show(list, field, { width: true, manual: true }); find.setAttribute('aria-expanded', true); ui.place(list, field, { width: true }); }
@@ -116,7 +119,7 @@
     find.addEventListener('input', () => { warn = ''; text(); show(); });
     find.addEventListener('keydown', (e) => {
       const n = sel.length, empty = !find.value;
-      if (e.key === 'Escape' && isShown()) { e.preventDefault(); shut(); }
+      if (e.key === 'Escape' && (isShown() || !empty)) { e.preventDefault(); if (isShown()) shut(); else { find.value = ''; warn = ''; text(); } }
       else if (/^Arrow(Up|Down)$/.test(e.key) && !isShown()) { e.preventDefault(); show(); }
       else if ((e.key === 'Backspace' && empty && !e.repeat || e.key === 'ArrowLeft' && find.selectionEnd === 0) && n) { e.preventDefault(); shut(); step(n - 1); }
       else if (e.key === ',' && exact()) { e.preventDefault(); add([exact()]); }
@@ -140,8 +143,9 @@
     field.addEventListener('pointerdown', (e) => { if (e.target.closest('.chip')) e.preventDefault(); });
     field.addEventListener('click', (e) => {
       const chip = e.target.closest('.chip');
-      if (chip) { if (e.target.closest('button')) { const i = $$('.chip', field).indexOf(chip); remove([sel[i]], e.detail ? undefined : i); } return; }
+      if (chip) { if (e.target.closest('button')) { const i = $$('.chip', field).indexOf(chip); shut(); remove([sel[i]], e.detail ? undefined : i); if (e.detail && fine.matches) find.focus(); return; } }
       if (e.target.closest('.more')) { const at = $$('.chip:not([hidden])', field).length; open = true; draw(); step(at); return; }
+      if (e.target.closest('[data-x]') && find.value) { find.value = ''; warn = ''; shut(); text(); find.focus(); return; }
       if (e.target.closest('[data-x]')) { remove([...sel]); $('[data-back]', el).focus({ focusVisible: false }); return; }
       find.focus(); if (e.target === find && isShown() && !find.value) shut(); else show();
     });

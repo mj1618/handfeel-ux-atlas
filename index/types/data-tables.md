@@ -12,7 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people look for one record and open it: **Simple table with clickable rows** (`read-and-open`). Few columns and a whole-row link need no learning. Start here and add only what people ask for.
 - If people do the same thing to many records: **Table with row selection and bulk actions** (`tick-and-act`). Checkboxes and one action bar turn forty visits into one. Rows can still link to the record.
 - If people compare figures over many columns: **Sortable table with sticky header** (`sort-and-compare`). Any column sorts, and the header, the names and the totals stay in view.
-- If the first question is how much per category, status or month: **Table with grouped rows** (`grouped-rows`). Each group shows its own count and sums. Collapsed, the table is a summary.
+- If the first question is how much per category, status or month: **Table with grouped rows** (`grouped-rows`). Each group shows its own count and sums. Collapsed, the table is a summary; search and sorting work inside the groups.
 - If some records need five to twenty more facts: **Table with expandable rows** (`opens-in-the-row`). The row expands in place, so nobody loses their position. With more facts, open a page or a side panel.
 - If trained staff work in one table all day: **Dense data grid with keyboard control** (`dense-for-experts`). Twice the rows and keys for everything. For figures that change every few seconds use live-rows instead.
 
@@ -20,8 +20,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | Pressing a row | Rows on a laptop screen | Comparing figures | Needs learning | On a phone |
 |---|---|---|---|---|---|
-| Simple table with clickable rows | Opens the record | About 11 | Weak, few orders to choose | No | Very good, becomes a list |
-| Table with row selection and bulk actions | Opens beside; box selects | About 13 | Weak, no sorting here | A little: Shift range | Good, actions at the bottom |
+| Simple table with clickable rows | Opens the record | About 11 | Weak: one order at a time | No | Very good, becomes a list |
+| Table with row selection and bulk actions | Opens beside; box selects | About 13 | Weak: no sorting, no totals | A little: Shift range | Good, actions at the bottom |
 | Sortable table with sticky header | Opens beside the table | About 14 | Best: sorts, totals, averages | A little | Works, scrolls sideways |
 | Table with grouped rows | Opens beside; headings collapse | About 13, or all groups | Best for totals per group | No | Good, headings stick |
 | Table with expandable rows | Expands details | About 13 | Good for two or three | No | Good, expands downward |
@@ -32,37 +32,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Simple table with clickable rows (`read-and-open`)
 
-A plain table with few columns. Click anywhere in a row to open that record. Best for: Products, orders, customers, invoices: everyday lists where people look for one thing. Avoid when: People compare more than two or three figures, or act on many records at once. In the test: Nothing to learn: every press does what it looks like, and going back lands on the row I left.
+A plain table with few columns. Click anywhere in a row to open that record. Best for: Products, orders, customers, invoices: everyday lists where people look for one thing. Avoid when: People compare more than two or three figures, or act on many records at once. In the test: The quickest way from a name to a record. I never had to think about the table itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/read-and-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/read-and-open-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/read-and-open.html)
 
 ### 2. Table with row selection and bulk actions (`tick-and-act`)
 
-Tick rows, and the header turns into a bar of actions for everything you selected. Best for: Orders to ship, invoices to send, products to discount: the same step for many records. Avoid when: People only read, or each record needs its own decision. In the test: Quick and safe for many records: the bar always says how many, and Undo takes the worry out.
+Tick rows, and the header turns into a bar of actions for everything you selected. Best for: Orders to ship, invoices to send, products to discount: the same step for many records. Avoid when: People only read, or each record needs its own decision. In the test: Bulk work feels safe: the count is always there, nothing jumps, and Undo brought the selection back too.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/tick-and-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/tick-and-act-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/tick-and-act.html)
 
 ### 3. Sortable table with sticky header (`sort-and-compare`)
 
-Click a column header to sort. Header, first column and totals stay in view. Best for: Product performance, price lists, balances: choosing by several figures. Avoid when: There are three columns, or people only look for one record by name. In the test: Figures are easy to trust: header, names and totals stay put while everything else moves.
+Click a column header to sort. Header, first column and totals stay in view. Best for: Product performance, price lists, balances: choosing by several figures. Avoid when: There are three columns, or people only look for one record by name. In the test: The one that answers questions: sort, filter and read the foot, with the names always beside the figures.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/sort-and-compare.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/sort-and-compare-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/sort-and-compare.html)
 
 ### 4. Table with grouped rows (`grouped-rows`)
 
-Rows sit under group headings that show a count and totals and can be collapsed. Best for: Work by status, category, month or person, where the total per group matters. Avoid when: There is no natural group, or nearly every row would be alone in its own. In the test: Collapsed, it answers how much per kind at a glance; hunting for one record in it is slow.
+Rows sit under group headings that show a count and totals and can be collapsed. Best for: Work by status, category, month or person, where the total per group matters. Avoid when: There is no natural group, or nearly every row would be alone in its own. In the test: Totals first, records second. With search and sorting it now also works as an everyday list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/grouped-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/grouped-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/grouped-rows.html)
 
 ### 5. Table with expandable rows (`opens-in-the-row`)
 
-Click a row to unfold its details underneath, without leaving the table. Best for: Records with five to twenty extra facts that matter for some of the rows. Avoid when: The details fill a screen or have their own actions; open a page or a side panel. In the test: Reading more never costs the place in the list; a few open rows make the list long.
+Click a row to unfold its details underneath, without leaving the table. Best for: Records with five to twenty extra facts that matter for some of the rows. Avoid when: The details fill a screen or have their own actions; open a page or a side panel. In the test: More about a row without going anywhere. Two open rows line up well at a desk, less so on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/opens-in-the-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/opens-in-the-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/opens-in-the-row.html)
 
 ### 6. Dense data grid with keyboard control (`dense-for-experts`)
 
-A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy. Best for: Trained people who work in one table all day on a large screen. Avoid when: People come now and then, or work by touch. In the test: Fast once the keys are known, and a wall of figures until then.
+A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy. Best for: Trained people who work in one table all day on a large screen. Avoid when: People come now and then, or work by touch. In the test: Very fast once the hands know it, and it answers nearly everything; the first look is still a wall.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/dense-for-experts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/dense-for-experts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/dense-for-experts.html)
 
 ### 7. Live-updating table (`live-rows`)
 
-Figures change by themselves and are marked; rows only move when you press Sort again. Best for: Sales today, support queues, deliveries, prices: figures that change every few seconds. Avoid when: Data changes a few times a day, or people come to look up any record: this list holds only what is moving. In the test: Calm for something that moves: numbers change in place and nothing jumps under the pointer.
+Figures change by themselves and are marked; rows only move when you press Sort again. Best for: Sales today, support queues, deliveries, prices: figures that change every few seconds. Avoid when: Data changes a few times a day, or people come to look up any record: this list holds only what is moving. In the test: Steady under changing figures. Pause and Resume now sit under the same finger.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/live-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/live-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/live-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/live-rows.html)
 
 ## Pitfalls
@@ -81,30 +81,30 @@ Figures change by themselves and are marked; rows only move when you press Sort 
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Everyday lists where people look one record up: **Simple table with clickable rows**. One press found the stock figure and two presses read a record and came back to the same row, at both widths. It could not say what there is most of.
-- Best for The same step for many records: **Table with row selection and bulk actions**. The only one that finished retiring everything out of stock: 21 products in 5 presses, with Undo.
-- Best for Finding the most, the least, or weighing several figures: **Sortable table with sticky header**. One press on a header gave the highest stock. A total per category took 16 presses, so use grouped rows for that.
-- Best for How much per category, status or month: **Table with grouped rows**. One press gave the category with the fewest pieces, against 16 in the sortable table and 18 in the dense one. It needs a search box if people also look records up.
-- Best for A few more facts on some rows, without leaving the list: **Table with expandable rows**. Two presses to read and close, and the pressed row never moved. It could not sort.
-- Best for Trained staff at a desk all day: **Dense data grid with keyboard control**. Did four of the five goals at a desk with keys for everything, but was the hardest to use on a phone.
-- Best for Figures that change while people watch: **Live-updating table**. Rows kept their place and Pause counted what came in. It did none of the five everyday goals, so put it beside a full table.
+- Best for Everyday lists where people look one record up: **Simple table with clickable rows**. One press gave price and supplier at a desk, and nothing had to be learned. It gave no sums and no action for several records.
+- Best for The same step for many records: **Table with row selection and bulk actions**. The only one that took three products off sale together: 4 presses at both widths, with Undo. It cannot sort.
+- Best for Finding the most, or weighing records on several figures: **Sortable table with sticky header**. Highest stock in 1 press, a category's count and sum in 2, two colours compared in 1. All but the bulk action was reached, also on a phone.
+- Best for How much per category, status or month: **Table with grouped rows**. Count and sum of a category in 1 press at both widths. With search and sorting in groups it also found one record in 2, but the highest of all means looking at every group.
+- Best for A few more facts on some rows, without leaving the list: **Table with expandable rows**. Two products' weekly sales stood under each other after 3 presses, with the list still in place. On a phone they no longer fit on one screen.
+- Best for Trained staff at a desk all day: **Dense data grid with keyboard control**. Four of the five goals at a desk, all possible by keyboard, but the sum needed a key combination that nothing on the screen mentions.
+- Best for Figures that change while people watch: **Live-updating table**. Rows kept their place and changes stayed marked. Four of the five goals could not be done, so put it beside a full table.
 
 Goals:
-1. A caller wants the green salad bowl. How many pieces can we send?
-2. What are we holding the most pieces of?
-3. Retire everything that has run out, in one go.
-4. Go well down the list, read the whole story of one thing, and get back to the same spot.
-5. Which kind of goods do we hold the fewest pieces of?
+1. A customer on the phone asks about one thing far down the range, the heavy green pan. What does it cost, and who makes it for us?
+2. Which single thing do we have the most of lying around?
+3. Stop offering three particular things, in one go.
+4. How many different things for cooking and eating are there, and how many pieces is that together?
+5. Two colours of the same thing: how have they been doing lately, one against the other, without losing the place?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Simple table with clickable rows | 2/5 | 0.8 | 2/5 | 3.6 | 2/5 | 0.8 | 2/5 | 3.6 | 2 |
-| Table with row selection and bulk actions | 3/5 | 1.6 | 3/5 | 4.2 | 3/5 | 1.6 | 3/5 | 4.2 | 0 |
-| Sortable table with sticky header | 4/5 | 4 | 4/5 | 4.8 | 4/5 | 4 | 4/5 | 3.8 | 0 |
-| Table with grouped rows | 3/5 | 1 | 3/5 | 4 | 3/5 | 1 | 3/5 | 4 | 0 |
-| Table with expandable rows | 2/5 | 0.8 | 2/5 | 3.6 | 2/5 | 0.6 | 2/5 | 3.4 | 1 |
-| Dense data grid with keyboard control | 4/5 | 4.4 | 4/5 | 4.2 | 3/5 | 1.2 | 3/5 | 2.8 | 0 |
-| Live-updating table | 0/5 | 0 | 0/5 | 1 | 0/5 | 0 | 0/5 | 1 | 0 |
+| Simple table with clickable rows | 3/5 | 1.4 | 3/5 | 4 | 3/5 | 1.6 | 3/5 | 3.8 | 0 |
+| Table with row selection and bulk actions | 3/5 | 2.4 | 3/5 | 4.2 | 3/5 | 2.4 | 3/5 | 3.8 | 0 |
+| Sortable table with sticky header | 4/5 | 1 | 4/5 | 5.6 | 4/5 | 1.2 | 4/5 | 4.4 | 0 |
+| Table with grouped rows | 4/5 | 1 | 4/5 | 5 | 3/5 | 0.8 | 3/5 | 4.4 | 0 |
+| Table with expandable rows | 2/5 | 1.2 | 2/5 | 3.6 | 2/5 | 1.2 | 2/5 | 2.8 | 1 |
+| Dense data grid with keyboard control | 4/5 | 1.2 | 4/5 | 5 | 3/5 | 1.2 | 3/5 | 3 | 0 |
+| Live-updating table | 1/5 | 0 | 1/5 | 2 | 1/5 | 0 | 1/5 | 2 | 0 |
 
 ## Often used with it
 

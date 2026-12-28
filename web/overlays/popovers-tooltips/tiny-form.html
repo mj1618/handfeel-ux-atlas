@@ -63,8 +63,8 @@
   const dateBox = (i) => i.closest('[data-ui-date]');
   let row = null;
   const draw = () => { $('#rows').innerHTML = ROWS.map((r) => `<tr data-no="${r.no}"><td data-m="title"><span class="ui-two"><span>${ui.escape(r.who)}</span><small>${r.no}</small></span></td>
-    <td data-m="meta"><span class="ui-num">${r.due}</span>${r.late && r.left ? ` <span class="late ui-small">${r.late}</span>` : ''}</td><td class="is-num" data-m="end">${ui.money(r.left)}</td>
-    <td class="act" data-m="status-end">${r.said ? `<span class="done">${ui.icon('check-circle', 'sm')}${r.said}<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-undo aria-label="Undo the payment on ${r.no}">Undo</button></span>` : `<button type="button" class="ui-btn ui-btn--sm" data-pay aria-haspopup="dialog" aria-expanded="false" aria-label="Record payment for ${r.no}">Record payment</button>`}</td></tr>`).join(''); };
+    <td data-m="meta"><span class="ui-num">${r.due}</span>${r.late && r.left ? ` <span class="late ui-small">${r.late}</span>` : ''}</td><td class="is-num" data-m="end">${r.said && r.left ? `<span class="ui-two"><span>${ui.money(r.left)}</span><small>${r.said}</small></span>` : ui.money(r.left)}</td>
+    <td class="act" data-m="status-end"><span class="done">${r.said ? `${r.left ? '' : `${ui.icon('check-circle', 'sm')}Paid in full`}<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-undo aria-label="Undo the payment on ${r.no}">Undo</button>` : ''}${r.left ? `<button type="button" class="ui-btn ui-btn--sm" data-pay aria-haspopup="dialog" aria-expanded="false" aria-label="Record payment for ${r.no}">Record payment</button>` : ''}</span></td></tr>`).join(''); };
   draw();
   /* Under the button, or above it. When neither fits, to the left of it, so the button and its row stay in view. */
   const beside = () => { if (!row || !pay.matches(':popover-open') || innerWidth <= 640) return; const b = button(row).getBoundingClientRect(), p = pay.getBoundingClientRect(); if (p.top < b.bottom && p.bottom > b.top) pay.style.left = `${Math.max(8, b.left - p.width - 8)}px`; };
@@ -76,7 +76,7 @@
   function open(r) {
     row = r; const d = drafts.get(r.no); amount.value = d?.amount ?? ui.money(r.left, ''); dateBox(on).uiSet(d?.on ?? '2026-12-28');
     $('#pay-for').textContent = `${r.no}, ${r.who}`; $('#amount-h').textContent = `${ui.money(r.left)} left to pay`; tell(''); $('#pay-fail').hidden = true;
-    ui.show(pay, button(r), { align: 'end' }); beside(); button(r).setAttribute('aria-expanded', true); amount.focus({ focusVisible: false, preventScroll: true }); if (matchMedia('(hover: hover)').matches) amount.select();
+    ui.show(pay, button(r), { align: 'end' }); beside(); button(r).setAttribute('aria-expanded', true); amount.focus({ focusVisible: false, preventScroll: true }); amount.select();
   }
   /* Closing never throws away what was typed: it is there again when the same row is opened. */
   const keep = () => { if (row) drafts.set(row.no, { amount: amount.value, on: dateBox(on).uiValue || '2026-12-28' }); };
@@ -85,8 +85,8 @@
   document.addEventListener('toggle', (e) => { if (e.newState === 'closed' && e.target.querySelector?.('.ui-cal') && (document.activeElement === document.body || e.target.contains(document.activeElement))) e.target.closest('dialog, .pay')?.querySelector('[data-ui-date] button').focus({ preventScroll: true }); }, true);
   pay.addEventListener('input', () => { tell(''); keep(); }); pay.addEventListener('ui:change', () => { if (row) keep(); });
   function record(v) {
-    const r = row; r.before = r.left; r.left = Math.round((r.left - v) * 100) / 100; r.said = r.left ? `${ui.money(v)} recorded` : 'Paid in full'; drafts.delete(r.no); row = null;
-    ui.hide(pay); if (full.open) ui.close('full'); draw(); $(`[data-no="${r.no}"] [data-undo]`).focus({ preventScroll: true, focusVisible: false });
+    const r = row; r.before = r.left; r.left = Math.round((r.left - v) * 100) / 100; r.said = `${ui.money(v)} recorded`; drafts.delete(r.no); row = null;
+    ui.hide(pay); if (full.open) ui.close('full'); draw(); $(`[data-no="${r.no}"] [data-undo]`).focus({ preventScroll: true });
     ui.say(r.left ? `${ui.money(v)} recorded. ${ui.money(r.left)} left to pay.` : `${r.no} is paid in full.`);
   }
   $('form', pay).addEventListener('submit', (e) => {
@@ -102,6 +102,8 @@
     if (p) { if (wasOpen === r) return; open(r); }
     if (u) { r.left = r.before; r.said = ''; draw(); button(r).focus({ preventScroll: true }); ui.say('Payment removed'); }
   });
+  /* Enter held down is one press. Without this it would save, land on Undo and take the payment back. */
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); }, true);
   let wasOpen = null; document.addEventListener('pointerdown', () => { wasOpen = pay.matches(':popover-open') ? row : null; }, true); document.addEventListener('keydown', () => { wasOpen = null; }, true);
   document.addEventListener('ui:state', () => setTimeout(() => {
     if (ui.state === 'closed') return ui.hide(pay);

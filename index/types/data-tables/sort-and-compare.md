@@ -30,7 +30,7 @@ Rebuild it with the product's own components.
 1. Press a column header. Figures start with the highest, text with A
 2. Press it again to turn the order around
 3. Hold Shift and press another header to sort within equal values, or use 'Then by' in the order line, which works by touch
-4. Scroll right: the names stay, a line appears beside them, and a shade at the right edge says that more follows
+4. Scroll right: the names stay, a line appears beside them, and a shade at the right edge says that more follows. A column that is half under the names fades out, so a cut figure is never read as a smaller one
 5. Search or filter: the rows and every figure in the foot change together
 6. Press a row to read the whole product at the side; closing returns to that row with the order and position kept
 
@@ -95,9 +95,9 @@ Still a table. The name column is 160 px with the name on up to two lines, the r
 
 ## Tested by agents, not by people
 
-- Feel: Figures are easy to trust: header, names and totals stay put while everything else moves
-- Reached 8 of 10 goals, 4 presses on average, ease 4.3 of 7
-- Easy: The most of anything is one press away; The order is written out in words above the table
-- Hard: A total per category means filtering eight times and remembering the numbers; On a phone only two columns fit beside the names
-- Still open: No totals per category at once
+- Feel: The one that answers questions: sort, filter and read the foot, with the names always beside the figures
+- Reached 8 of 10 goals, 1.1 presses on average, ease 5 of 7
+- Easy: Two colours compared by typing one word; Totals follow the filter, so a sum per category is two presses
+- Hard: The supplier is far to the right; On a phone every further figure costs a swipe
+- Still open: The demo has no action for several records
 - Verdict: ship

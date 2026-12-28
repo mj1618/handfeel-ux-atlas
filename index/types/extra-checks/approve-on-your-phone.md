@@ -41,6 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Everything that matters is on the phone, because the screen may be the one that lies.
 - Same device: the app is opened by a link that proves it, so there is no number, just "Pay $420.00" and "This was not me".
 - Small payments do not come here at all. The page says from what amount: "Payments over $200 are approved on your phone."
+- An answer that is still being checked does not count once the person has cancelled the payment. The server decides by what came first, and the page says which.
+- 5 wrong codes stop the payment and lock online payments, as "This was not me" does.
 
 ## States
 

@@ -22,6 +22,7 @@
   .two { display: grid; grid-template-columns: minmax(0, 1fr) 124px minmax(0, 1fr); gap: var(--sp-4); }
   .side { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
   .side__head { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 6px 6px 14px; border-bottom: 1px solid var(--line); } .side__head h2 { flex: 1; margin: 0; font-size: 14px; font-weight: var(--fw-strong); } .side__head h2 span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .side__head > .ui-check { margin: 0 4px 0 -2px; } .side .is-new { animation: new 1.8s var(--ease-out); } @keyframes new { from, 50% { background: var(--wash-accent); } to { background: transparent; } }
   .side__find { padding: 8px 8px 0; }
   .side .ui-listbox { height: 312px; outline: 0; } .side--in .ui-listbox { height: 356px; } .side .ui-listbox:focus-visible .is-active { outline: 2px solid var(--accent); outline-offset: -2px; } .side .ui-listbox:not(:focus-visible) .is-active:not(:hover) { background: none; }
   .side .ui-option { min-height: 48px; } .side .ui-option[aria-selected="true"] { background: var(--wash-accent) !important; }
@@ -35,6 +36,7 @@
   @media (max-width: 760px) {
     .demo { padding: 24px 16px 0; min-height: 100dvh; grid-template-rows: 1fr auto; } .two { display: none; } .phone { display: grid; gap: 12px; align-content: start; } .phone .ui-segment > button { flex: 1; } .phone .ui-segment { width: 100%; }
     .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .rows > li { display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+    .rows > .all > .ui-btn { flex: 1; }
     .rows .ui-two { flex: 1; min-width: 0; } .rows .n { margin-right: 6px; text-align: left; } .rows label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; min-height: 48px; }
     .end { position: sticky; bottom: 0; z-index: 2; margin: 0 -16px; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line); } .end:has(.said:empty) { visibility: hidden; } .said > .ui-btn { height: 44px; }
   }
@@ -43,11 +45,11 @@
 <body>
 <main class="demo">
   <div class="two" id="two">
-    <section class="side" aria-labelledby="h-out"><div class="side__head"><h2 id="h-out"></h2></div>
+    <section class="side" aria-labelledby="h-out"><div class="side__head"><input class="ui-check" type="checkbox" data-every="out"><h2 id="h-out"></h2></div>
       <div class="side__find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" data-find placeholder="Search by name or team" aria-label="Search the people available"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear the search"><i data-ui-icon="x sm"></i></button></div></div>
       <div class="ui-listbox" id="out" role="listbox" aria-multiselectable="true" tabindex="0" aria-labelledby="h-out"></div></section>
     <div class="mid"><button class="ui-btn" type="button" id="add"></button><button class="ui-btn" type="button" id="take"></button></div>
-    <section class="side side--in" aria-labelledby="h-in"><div class="side__head"><h2 id="h-in"></h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-move="top">To the top</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-move="up" data-ui-tip="Move up" data-ui-tip-key="alt+up"><i data-ui-icon="arrow-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-move="down" data-ui-tip="Move down" data-ui-tip-key="alt+down"><i data-ui-icon="arrow-down"></i></button></div>
+    <section class="side side--in" aria-labelledby="h-in"><div class="side__head"><input class="ui-check" type="checkbox" data-every="in"><h2 id="h-in"></h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-move="top">To the top</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-move="up" data-ui-tip="Move up" data-ui-tip-key="alt+up"><i data-ui-icon="arrow-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-move="down" data-ui-tip="Move down" data-ui-tip-key="alt+down"><i data-ui-icon="arrow-down"></i></button></div>
       <div class="ui-listbox" id="in" role="listbox" aria-multiselectable="true" tabindex="0" aria-labelledby="h-in"></div></section>
   </div>
   <div class="phone" id="phone"><span class="ui-segment" role="group" aria-label="Show"><button type="button" data-view="all" aria-pressed="false"></button><button type="button" data-view="in" aria-pressed="true"></button></span>
@@ -67,14 +69,14 @@
   const HOST = byName('Sarah Johnson'), small = matchMedia('(max-width: 760px)');
   const IN = ['Sarah Johnson', 'Maya Patel', 'Leo Fischer', 'Alexandria Montgomery-Fitzgerald de la Cruz', 'Sam Lee', 'Priya Nair'];
   let inside = ({ start: IN.slice(0, 1), everyone: [IN[0], ...LIVE.map((g) => g.name).filter((n) => n !== IN[0])] }[ui.state] ?? IN).map(byName);
-  const sel = { out: new Set(), in: new Set() }, act = { out: null, in: null }; let query = '', view = ui.state === 'start' ? 'all' : 'in', undo = null, said = '';
+  const sel = { out: new Set(), in: new Set() }, act = { out: null, in: null }; let fresh = [], query = '', view = ui.state === 'start' ? 'all' : 'in', undo = null, said = '';
   const box = { out: $('#out'), in: $('#in') }, free = () => LIVE.filter((g) => !inside.includes(g) && near(g, query)), items = (k) => (k === 'out' ? free() : inside);
   const two = (g, note) => `<span class="ui-two"><span title="${ui.escape(g.name)}">${note === undefined ? ui.mark(g.name, query) : ui.escape(g.name)}</span><small>${note ?? ui.mark(g.team, query)}</small></span>`;
 
   function draw() {
     for (const k of ['out', 'in']) {
       const el = box[k], top = el.scrollTop, now = items(k); if (!now.includes(act[k])) act[k] = null;
-      const row = (g, i) => { const lock = g === HOST && k === 'in'; return `<div class="ui-option${act[k] === g ? ' is-active' : ''}" id="${k}-${PEOPLE.indexOf(g)}" role="option" data-g="${PEOPLE.indexOf(g)}" aria-selected="${sel[k].has(g)}"${lock ? ' aria-disabled="true"' : ''}${k === 'in' && !lock ? ' draggable="true"' : ''}><span class="box">${lock ? '' : ui.icon('check')}</span>${k === 'in' ? `<span class="n">${i + 1}</span>` : ''}${lock ? two(g, 'Project owner, always included') : k === 'in' ? two(g, esc(g.team)) : two(g)}${lock ? `<span class="ui-option__end">${ui.icon('lock', 'sm')}</span>` : k === 'in' ? `<span class="grip" aria-hidden="true">${ui.icon('grip', 'sm')}</span>` : ''}</div>`; };
+      const row = (g, i) => { const lock = g === HOST && k === 'in'; return `<div class="ui-option${act[k] === g ? ' is-active' : ''}${k === 'in' && fresh.includes(g) ? ' is-new' : ''}" id="${k}-${PEOPLE.indexOf(g)}" role="option" data-g="${PEOPLE.indexOf(g)}" aria-selected="${sel[k].has(g)}"${lock ? ' aria-disabled="true"' : ''}${k === 'in' && !lock ? ' draggable="true"' : ''}><span class="box">${lock ? '' : ui.icon('check')}</span>${k === 'in' ? `<span class="n">${i + 1}</span>` : ''}${lock ? two(g, 'Project owner, always included') : k === 'in' ? two(g, esc(g.team)) : two(g)}${lock ? `<span class="ui-option__end">${ui.icon('lock', 'sm')}</span>` : k === 'in' ? `<span class="grip" aria-hidden="true">${ui.icon('grip', 'sm')}</span>` : ''}</div>`; };
       el.innerHTML = k === 'out' ? now.map(row).join('') || `<p class="side__none">${query ? `Nobody left who matches “${ui.escape(query)}”` : 'Everybody is selected'}</p>`
         : now.map(row).join('') + (now.length < 2 ? '<p class="side__none">Tick people on the left, then press Add.</p>' : '');
       el.scrollTop = top; act[k] ? el.setAttribute('aria-activedescendant', `${k}-${PEOPLE.indexOf(act[k])}`) : el.removeAttribute('aria-activedescendant');
@@ -82,16 +84,21 @@
     const n = inside.length, out = [...sel.out], ins = inside.filter((g) => sel.in.has(g)), at = ins.map((g) => inside.indexOf(g));
     $('#h-out').innerHTML = `Available <span>${LIVE.length - n}</span>`; $('#h-in').innerHTML = `Selected <span>${n}</span>`;
     $('#add').innerHTML = `Add${out.length ? ` ${out.length}` : ''}${ui.icon('arrow-right', 'sm')}`; $('#add').disabled = !out.length; $('#take').innerHTML = `${ui.icon('arrow-left', 'sm')}Remove${ins.length ? ` ${ins.length}` : ''}`; $('#take').disabled = !ins.length;
+    for (const c of $$('[data-every]')) { const k = c.dataset.every, l = can(k), on = l.filter((g) => sel[k].has(g)).length; c.checked = l.length > 0 && on === l.length; c.indeterminate = on > 0 && on < l.length; c.disabled = !l.length; c.setAttribute('aria-label', k === 'in' ? `Tick all ${l.length} selected` : query ? `Tick the ${many(l.length, 'match', 'matches')}` : `Tick all ${l.length} available`); }
     const first = at.every((x, i) => x === i + 1), end = at.every((x, i) => x === n - at.length + i);
     $$('[data-move]').forEach((b) => { b.disabled = !ins.length || (b.dataset.move === 'down' ? end : first); });
     const [a, b] = $$('[data-view]'); a.textContent = `All ${LIVE.length}`; b.textContent = `Selected ${n}`; a.setAttribute('aria-pressed', view === 'all'); b.setAttribute('aria-pressed', view === 'in'); $('#p-find').hidden = view === 'in';
-    $('#rows').innerHTML = view === 'all' ? LIVE.filter((g) => near(g, query)).map((g) => `<li><label><input class="ui-check" type="checkbox" data-t="${PEOPLE.indexOf(g)}"${inside.includes(g) ? ' checked' : ''}${g === HOST ? ' disabled' : ''}>${two(g)}</label></li>`).join('') || `<li class="ui-muted">Nobody matches “${ui.escape(query)}”</li>`
+    const hits = LIVE.filter((g) => near(g, query)), extra = hits.filter((g) => !inside.includes(g));
+    $('#rows').innerHTML = view === 'all' ? (query && hits.length > 1 ? `<li class="all"><button class="ui-btn" type="button" id="add-all"${extra.length ? '' : ' disabled'}>${extra.length ? `Add ${extra.length === hits.length ? `all ${extra.length}` : `the other ${extra.length}`}` : `All ${hits.length} are selected`}</button></li>` : '') + hits.map((g) => `<li><label><input class="ui-check" type="checkbox" data-t="${PEOPLE.indexOf(g)}"${inside.includes(g) ? ' checked' : ''}${g === HOST ? ' disabled' : ''}>${two(g)}</label></li>`).join('') || `<li class="ui-muted">Nobody matches “${ui.escape(query)}”</li>`
       : inside.map((g, i) => `<li><span class="n">${i + 1}</span>${two(g, g === HOST ? 'Project owner' : esc(g.team))}${g === HOST ? ui.icon('lock', 'sm') : [['up', 'arrow-up', 'up', i < 2], ['down', 'arrow-down', 'down', i === n - 1]].map(([d, ic, w, no]) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-p="${d}" data-t="${PEOPLE.indexOf(g)}" aria-label="Move ${ui.escape(g.name)} ${w}"${no ? ' disabled' : ''}>${ui.icon(ic)}</button>`).join('') + `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-p="off" data-t="${PEOPLE.indexOf(g)}" aria-label="Remove ${ui.escape(g.name)}">${ui.icon('x')}</button>`}</li>`).join('');
     $('#said').innerHTML = said ? `<span>${said}</span>${undo ? '<button class="ui-btn ui-btn--link" type="button" id="undo">Undo</button>' : ''}` : '';
   }
+  const can = (k) => items(k).filter((g) => !(k === 'in' && g === HOST));
   const names = (l) => (l.length === 1 ? ui.escape(l[0].name) : many(l.length));
   function change(next, text) { undo = { inside, out: new Set(sel.out), in: new Set(sel.in) }; inside = next; said = text; ui.say(text.replace(/&amp;/g, 'and')); }
-  function add(l) { if (!l.length) return; change([...inside, ...l], `${names(l)} added.`); after('out', l); sel.in = new Set(l); act.in = l[0]; draw(); reveal('in'); }
+  function add(l) { if (!l.length) return; change([...inside, ...l], `${names(l)} added.`); after('out', l); if (query && !small.matches && !free().length) empty();
+    sel.in.clear(); fresh = l; act.in = l.at(-1); draw(); reveal('in'); act.in = l[0]; draw(); reveal('in'); fresh = []; }   // shown, not ticked: Remove must never take the ones just added along with the one that was wrong
+  const empty = () => { query = ''; $$('[data-find]').forEach((x) => { x.value = ''; $('[data-ui-clear]', x.parentElement).hidden = true; }); };
   function take(l) { l = l.filter((g) => g !== HOST); if (!l.length) return; change(inside.filter((g) => !l.includes(g)), `${names(l)} removed.`); after('in', l, undo.inside); draw(); }
   // the row after the ones that left becomes the current one, so the next key works from there
   function after(k, l, was = LIVE.filter((g) => !undo.inside.includes(g) && near(g, query))) { const i = was.indexOf(l.at(-1)); act[k] = was.slice(i + 1).find((g) => !l.includes(g)) ?? was.slice(0, i).reverse().find((g) => !l.includes(g) && g !== HOST) ?? null; l.forEach((g) => sel[k].delete(g)); }
@@ -113,11 +120,13 @@
       else if (e.key === ' ' && act[k]) { e.preventDefault(); flip(act[k], e.shiftKey); }
       else if (e.key === 'Enter' && k === 'out' || (e.key === 'Delete' || e.key === 'Backspace') && k === 'in') { e.preventDefault(); const s = l.filter((g) => sel[k].has(g)), go2 = s.length ? s : act[k] ? [act[k]] : []; k === 'out' ? add(go2) : take(go2); reveal(k); }
       else if (e.key === 'Enter') e.preventDefault();
-      else if (ui.isKey(e, 'mod+a')) { e.preventDefault(); const every = l.filter((g) => !(k === 'in' && g === HOST)); sel[k] = new Set(sel[k].size === every.length ? [] : every); draw(); }
+      else if (ui.isKey(e, 'mod+a')) { e.preventDefault(); const every = can(k); sel[k] = new Set(sel[k].size === every.length ? [] : every); draw(); }
       else if (e.key === 'Escape' && sel[k].size) { e.preventDefault(); sel[k].clear(); draw(); }
       else if (ui.isKey(e, 'mod+z') && undo) { e.preventDefault(); back(); }
+      else if (k === 'out' && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { const f = $('.two [data-find]'); f.focus(); f.select(); }   // typing is searching
     });
   }
+  $$('[data-every]').forEach((c) => { c.onchange = () => { const k = c.dataset.every; for (const g of can(k)) c.checked ? sel[k].add(g) : sel[k].delete(g); draw(); }; });
   // dragging is an extra: the buttons and Alt with an arrow do the same
   let drag = null;
   box.in.addEventListener('dragstart', (e) => { const g = PEOPLE[e.target.closest?.('[role=option]')?.dataset.g]; if (!g) return; drag = sel.in.has(g) ? inside.filter((x) => sel.in.has(x)) : [g]; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', g.name); });
@@ -132,9 +141,9 @@
   $$('[data-find]').forEach((f) => { f.addEventListener('input', () => { query = f.value.trim(); $$('[data-find]').forEach((x) => { if (x !== f) x.value = f.value; }); draw(); }); f.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && !small.matches) { e.preventDefault(); act.out = free()[0] ?? null; draw(); box.out.focus({ focusVisible: true }); } if (e.key === 'Enter') { e.preventDefault(); if (query && free().length === 1 && !small.matches) { add(free()); f.value = query = ''; $('[data-ui-clear]', f.parentElement).hidden = true; draw(); } } }); });
   function back() { ({ inside, out: sel.out, in: sel.in } = undo); undo = null; said = ''; draw(); ui.say('Undone'); }
   $('#said').addEventListener('click', (e) => { if (e.target.closest('#undo')) { back(); (small.matches ? $('[data-view][aria-pressed="true"]') : box.in).focus({ focusVisible: false }); } });
-  $$('[data-view]').forEach((b) => { b.onclick = () => { view = b.dataset.view; query = ''; $$('[data-find]').forEach((x) => { x.value = ''; $('[data-ui-clear]', x.parentElement).hidden = true; }); said = ''; undo = null; draw(); }; });
+  $$('[data-view]').forEach((b) => { b.onclick = () => { view = b.dataset.view; empty(); said = ''; undo = null; draw(); }; });
   $('#rows').addEventListener('change', (e) => { const g = PEOPLE[e.target.dataset.t], id = e.target.dataset.t; e.target.checked ? add([g]) : take([g]); sel.in.clear(); $(`#rows [data-t="${id}"]`)?.focus({ focusVisible: false }); });
-  $('#rows').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; const g = PEOPLE[b.dataset.t], d = b.dataset.p, i = inside.indexOf(g); if (d === 'off') take([g]); else move([g], d);
+  $('#rows').addEventListener('click', (e) => { if (e.target.closest('#add-all')) { add(LIVE.filter((g) => near(g, query) && !inside.includes(g))); $('#undo').focus({ focusVisible: false }); return; } const b = e.target.closest('[data-p]'); if (!b) return; const g = PEOPLE[b.dataset.t], d = b.dataset.p, i = inside.indexOf(g); if (d === 'off') take([g]); else move([g], d);
     const f = d === 'off' ? $$('#rows [data-p="off"]')[Math.max(0, i - 1)] : $(`#rows [data-t="${b.dataset.t}"][data-p="${d}"]:not(:disabled)`) ?? $(`#rows [data-t="${b.dataset.t}"]:not(:disabled)`); f?.focus({ focusVisible: false }); });
   if (ui.state === 'picked' || hf.preview) { ['Ben Carter', 'Chloe Martin', 'Elena Rossi'].forEach((n) => sel.out.add(byName(n))); }
   draw();

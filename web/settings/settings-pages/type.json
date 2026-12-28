@@ -223,11 +223,11 @@
         ],
         "behaviour": [
           "One draft per topic. Setting a field back to its old value removes it from the bar; when nothing is left, the bar goes.",
-          "Save checks the whole page and saves all or nothing. The first wrong field gets the focus and says what is allowed: “Enter a whole number from 0 to 40.”",
+          "Save checks the whole page and saves all or nothing. The first wrong field gets the focus and says what is allowed: “Enter a whole number from 0 to 40.” The bar says “Not saved. Check “Tax rate”.”",
           "No connection: the draft stays, the bar says that it was not saved, and Save becomes “Try again”.",
           "Changed by somebody else since the page opened: an alert at the top names the person, the time and both values, with a button for each. Only fields that both changed are asked about.",
           "A setting that depends on another is shown only while the other is on (“Express price” under “Express shipping”). Its value is kept for later.",
-          "Undo after saving puts back the whole page as it was before that save, until the next change or another topic.",
+          "Undo after saving puts back the whole page as it was before that save, until the next change or another topic. When you saved from the leaving dialog, a note on the next page says “Returns saved” with Undo for 8 seconds.",
           "Closing the browser tab with unsaved changes should ask with the browser’s own question. The demo leaves that out.",
           "Closing the store is the last section of the last topic and never part of the save bar."
         ],
@@ -345,7 +345,7 @@
         ],
         "behaviour": [
           "Everything is saved the same way, on and off included: On and Off are two choices, with what they mean where that helps (“Products show “Sold out” at zero”).",
-          "A field opens with its old value selected, so typing replaces it. One row is open at a time. With an unsaved choice, pressing another row does not open it: the open one says “Save or cancel this change first.” and Save gets the focus.",
+          "A field opens with its old value selected, so typing replaces it. One row is open at a time. With an unsaved choice, pressing another row or the browser’s Back leaves the open one: it says “Save or cancel this change first.” and Save gets the focus.",
           "Save without a change just closes the row.",
           "For 400 ms after a row closes, presses on rows are ignored, so the second press of a double-click cannot open the row that moved up.",
           "The saved note and its Undo stay until another row is opened or the topic is left.",
@@ -366,11 +366,12 @@
           "Enter: save",
           "Escape: close without changing; the focus returns to the row"
         ],
-        "phone": "Name and value on two lines, an arrow at the right, rows at least 64 px. The row does not open in place: a sheet comes up with the choices, Save and Cancel. Cancel or the close button changes nothing. After you have typed or chosen something, a press outside no longer closes it. The note with Undo is in the row afterwards.",
+        "phone": "Name and value on two lines, an arrow at the right, rows at least 64 px. The row does not open in place: a sheet comes up with the choices, Save and Cancel. Cancel or the close button changes nothing. After you have typed or chosen something, a press outside or Back no longer closes it: the sheet says “Save or cancel this change first.” The note with Undo is in the row afterwards.",
         "a11y": [
           "A setting row is one button that reads name, value, Change; aria-expanded says whether it is open (on a phone, that it opens a dialog).",
           "Choices are a radio group named after the setting.",
-          "The new value is announced after saving, and the focus is back on the row."
+          "The new value is announced after saving, and the focus is back on the row.",
+          "A refused value is announced with the reason, and the focus goes back to the field."
         ],
         "copy": [
           "Values read as answers: “30 days”, “The customer”, “None”. Not “true” or “30”.",
@@ -446,7 +447,7 @@
         "anatomy": [
           "The word Settings and one large search box, 48 px: “Search settings”. It stays at the top while everything else scrolls.",
           "With nothing typed: 10 topics in three columns, each with all its settings as links, 56 in all.",
-          "While typing: results. Each has the name with the matching letters marked, topic and section below, and the current value at the right. A lock when it cannot be changed.",
+          "While typing: results. Each has the name with the matching letters marked, topic › section below, and the current value at the right. A lock when it cannot be changed.",
           "Below them, if there are any, “Not in settings”: things people look for here that live elsewhere, for example “Refund an order: open the order, then choose Refund”.",
           "A topic page below the same box: “Results for “refund”” to go back, topic name, then rows with name and help at the left and the control at the right."
         ],
@@ -459,12 +460,13 @@
         "behaviour": [
           "Searches name, synonyms, topic, section, current value, help and choices. Every word typed has to match the start of a word somewhere. Small words (how, do, I, the) are ignored.",
           "Order: name first, best when it starts the name; then synonyms, topic, section and current value; then help and the choices.",
-          "When nothing matches, search again and allow one wrong, missing, extra or swapped letter in words of four letters or more. If two or more words still find nothing together, show the settings that match the most of them (at least half) under “No exact match. Closest settings”.",
+          "When nothing matches, search again and allow one wrong, missing, extra or swapped letter in words of four letters or more. If two or more words still find nothing together, take the settings that match the most of them (at least half). Both kinds stand under “No exact match. Closest settings”, never as normal results.",
           "Eight results, then a “Show more” row with the number left, which keeps your place.",
           "Switches and lists save at once, fields when you leave them or press Enter. A wrong value is not saved; the row says what is allowed and what is still set.",
-          "Only the last change has an Undo. It puts back that one value.",
+          "Only the last change has an Undo. It puts back that one value. “Saved” goes as soon as you type in that field again.",
           "Each search and each setting has an address (#returns/refund-to), so help pages can link to the row, and the browser’s Back returns to the results.",
-          "Keep a list of searches without a result and add those words to the right setting."
+          "Keep a list of searches without a result and add those words to the right setting.",
+          "Pressing the box on a topic page selects the old words, so the next search replaces them."
         ],
         "states": [
           "default: “refund” typed, with settings and one thing that is not a setting.",
@@ -575,17 +577,19 @@
         "behaviour": [
           "Every change counts at once and is kept. That is why closing never asks anything.",
           "It opens on the topic you used last.",
-          "The dialog has its own address (#my-settings/tables). Opening adds one step to the history, changing the topic none, so one Back closes it.",
+          "The dialog has its own address (#my-settings/tables). Opening adds one step to the history, changing the topic none, so one Back closes it. On a phone an open topic is one more step: Back goes to the list first, then closes.",
           "“Reset to defaults” covers the open topic only and turns into a note with Undo.",
           "While it waits for a key, or asks about a taken one, Escape cancels that and does not close the dialog. Only one letter, number or symbol is taken; with Ctrl, Cmd or Alt it asks for another, because the browser owns most of those.",
           "Taking a key from another command leaves that one with “None”.",
-          "Store settings are a separate line in the same menu and open as a page."
+          "Store settings are a separate line in the same menu and open as a page.",
+          "When a change cannot be saved it stays in use, and an alert above the rows says “Not saved: no connection.” with “Try again”."
         ],
         "states": [
           "open: Appearance, over the orders.",
           "changed: compact rows, 20 per page and one column hidden; the page behind already follows.",
           "key-taken: the key belongs to another command.",
-          "closed: only the orders, with the menu under your picture."
+          "closed: only the orders, with the menu under your picture.",
+          "save-failed: the choice counts on this screen, the alert offers “Try again”."
         ],
         "keyboard": [
           ", : open (a single key; Cmd+comma belongs to the browser on a Mac and is only free in a desktop app)",
@@ -597,7 +601,7 @@
         "a11y": [
           "A modal dialog named “My settings”. The focus starts on the open topic, or on the first one on a phone.",
           "The open topic has aria-current. Choices are groups of buttons with aria-pressed, named by the row.",
-          "Waiting for a key is a status, a taken key an alert. Tab still leaves the row while it waits.",
+          "Waiting for a key is a status, a taken key an alert. Tab still leaves the row while it waits. After “Use it here” the command that lost its key is named.",
           "The small pictures are decoration; the words beside the radio buttons say it."
         ],
         "copy": [
@@ -694,8 +698,8 @@
           "Choosing the shared value in a store removes the override.",
           "When the shared value later becomes the same as an override, the override stays and says so: “Changed for Melbourne, same value as all stores”.",
           "A shared change reaches every store without an override at once. Stores with their own value keep it unless “Lock for all stores” is ticked.",
-          "Every save has an Undo in the row that also brings back overrides that were dropped.",
-          "One row is open at a time; an unsaved change has to be saved or cancelled first.",
+          "Every save has an Undo in the row that also brings back overrides that were dropped. A shared save names who does not follow: “Saved. Melbourne keeps 60 days.”",
+          "One row is open at a time. With an unsaved change, another row, another store or “Show only changed” does not take it away: the open row says “Save or cancel this change first.” and Save gets the focus.",
           "Removing the lock lets stores differ again, but does not bring back what they had.",
           "The tab is part of the address (#mel), so a store’s settings can be sent as a link."
         ],
@@ -718,7 +722,8 @@
           "Stores are a tab list; the count is read with the word “changed” even where only the number is shown.",
           "Every action names its setting: “Change: Return window”.",
           "Changed, shared or locked is always said in words. The mark and the bold type only repeat it.",
-          "After saving, the value and where it comes from are announced."
+          "After saving, the value and where it comes from are announced.",
+          "A refused value is announced with the reason, and the focus goes back to the field."
         ],
         "copy": [
           "Use the names of the places, “All stores” and “Melbourne”. Avoid inherited, override, scope and parent on the screen.",

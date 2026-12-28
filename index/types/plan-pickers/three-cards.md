@@ -4,12 +4,12 @@
 Two to four plans side by side, each with price, limits and a button.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to four plans with a flat or nearly flat price: a public pricing page, the end of a trial, an upgrade page.
 - Avoid when: The price depends mostly on use, or people need to check more than about ten features before they can say yes.
 - Gains: The whole choice is on one screen; Differences stand out because each plan lists only what it adds; Known use can point at one plan with a reason
-- Costs: Hides details that careful buyers want, so it needs a comparison table behind it; More than four cards become unreadable; Shows a list price that extras can raise
+- Costs: Hides details that careful buyers want, so it needs a comparison table behind it; More than four cards become unreadable; The marked plan is right for today only. What a larger team would pay is left to mental arithmetic
 - Seen in: Stripe pricing table, Mailchimp pricing page, Pricing sections in Preline and HyperUI
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/three-cards.html (add `?state=yearly`, `?state=current`, `?state=discount`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/three-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/three-cards-phone.jpg)
@@ -59,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The columns become one stacked frame in the same order. Name and price share the first line, limits become one sentence, features fold behind their heading, and the button closes each block. The last step comes up from the bottom.
+The columns become one stacked frame in the same order. Name and price share the first line, limits become one sentence, features fold behind their heading, and the button closes each block. The last step comes up from the bottom. A feature that only one plan has is then out of sight until its list is opened.
 
 ## Accessibility
 
@@ -90,3 +90,11 @@ The columns become one stacked frame in the same order. Name and price share the
 - [Base plan plus add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/base-plus-add-ons.md): Tick the features you want and watch the total add up.
 - [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md): Pick another plan and see what you pay today, what you pay next and what you lose.
 - [Trial timeline](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/trial-as-a-line.md): See the dates of the free days, the reminder and the first charge on one line.
+
+## Tested by agents, not by people
+
+- Feel: Quick and calm. One plan is marked with a reason, and the whole choice is one look.
+- Reached 10 of 10 goals, 0.9 presses on average, ease 5.4 of 7
+- Easy: The marked plan says why it fits, and the one that is too small says why not; Yearly changes the prices and nothing moves
+- Hard: What a larger team would pay is left to you; On a phone the features are folded, so finding one means opening lists
+- Verdict: ship

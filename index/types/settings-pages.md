@@ -39,7 +39,7 @@ Each row shows what a setting is set to now. Press it to change that one thing. 
 
 ### 3. Searchable settings (`find-the-setting`)
 
-Type a word, see matching settings with their values, and jump to the right row. Best for: More than about 40 settings, and people who know what they want but not where it is. Avoid when: All settings fit on one or two pages, where looking is quicker than typing. In the test: The quickest way when your words are in its list. When they are not, it is a dead end with topics.
+Type a word, see matching settings with their values, and jump to the right row. Best for: More than about 40 settings, and people who know what they want but not where it is. Avoid when: All settings fit on one or two pages, where looking is quicker than typing. In the test: The quickest way when your words are in its list. When they are not, it offers its closest guesses or the topics.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/find-the-setting.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/find-the-setting.html)
 
 ### 4. Settings dialog (`in-a-window`)
@@ -65,28 +65,28 @@ Each store follows the shared settings, and every row says what was changed ther
 
 ## Test results
 
-agent-driven browser session, same goals on every option. The goals were done in order in one sitting; typing is not counted as a press, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, second round with a fresh tester. Typing is not counted as a press. For the dialog of personal preferences the same goals were done with its own settings, 2026-12-28. Tests were done by agents, not by people.
 
 - Best for A normal product with many settings, set up by an admin on a computer: **Settings with side menu**. All goals reached without a wrong turn. It is the only one where several related fields are changed and saved together, and it asks before anything is lost.
-- Best for Phones, and people who mostly want to check a setting: **Settings list with current values**. The current value was visible with no press at both widths. The price is 3 presses for a change and 5 for one in another topic.
-- Best for More than about 40 settings: **Searchable settings**. From everyday words to a saved change in 2 presses. It failed only where a synonym was missing, so put it on top of a menu or list, not in place of it.
-- Best for Personal preferences in a tool that is open all day: **Settings dialog**. One press for a change and one to take it back, and on a computer the page behind showed it at once. On a phone that advantage is gone.
-- Best for Several stores, branches or teams with mostly the same settings: **Inherited settings with overrides**. It is the only one that said which places a change reaches before saving, and going back to the shared value is one button.
+- Best for Phones, and people who mostly want to check a setting: **Settings list with current values**. The current value was visible with no press at both widths. The price: 3 presses for one change and 7 for two in different topics.
+- Best for More than about 40 settings: **Searchable settings**. From everyday words to a saved change in 2 presses at 1280 px and 3 at 390. Put it on top of a menu or list, not in place of it, because it depends on its synonyms.
+- Best for Personal preferences in a tool that is open all day: **Settings dialog**. Fewest presses for two changes (4 at 1280 px), one press to take one back, and on a computer the page behind showed it at once. On a phone that advantage is gone.
+- Best for Several stores, branches or teams with mostly the same settings: **Inherited settings with overrides**. It is the only one that said which places a change reaches before saving and which keep their own value after it.
 
 Goals:
-1. See how it is set up now, without touching anything
-2. Make it different, and be sure that it stuck
-3. You regret it: put it back the way it was
-4. Hard: give it something impossible, then get out without damage
-5. Get to something when you only know what it does, not what it is called
+1. See how one thing is set right now, without altering it
+2. Alter it, go away, come back and be sure that it stuck
+3. Alter two unrelated things in one visit
+4. The last one was a mistake: put it back
+5. Hard: enter something it cannot accept, notice it, correct it and lose nothing
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Settings with side menu | 5/5 | 2 | 5/5 | 6.2 | 5/5 | 2.2 | 5/5 | 5.8 | 0 |
-| Settings list with current values | 5/5 | 2.4 | 5/5 | 6.2 | 5/5 | 2.4 | 5/5 | 6.2 | 0 |
-| Searchable settings | 5/5 | 1.6 | 5/5 | 6.6 | 5/5 | 1.8 | 5/5 | 6 | 0 |
-| Settings dialog | 5/5 | 1.6 | 5/5 | 6.6 | 4/4 | 1.5 | 4/4 | 5.8 | 0 |
-| Inherited settings with overrides | 5/5 | 2 | 5/5 | 6.4 | 5/5 | 2 | 5/5 | 6.2 | 0 |
+| Settings with side menu | 5/5 | 2.8 | 5/5 | 6.2 | 5/5 | 3 | 5/5 | 5.6 | 0 |
+| Settings list with current values | 5/5 | 2.8 | 5/5 | 6.2 | 5/5 | 2.8 | 5/5 | 6.2 | 0 |
+| Searchable settings | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.8 | 5/5 | 6.2 | 0 |
+| Settings dialog | 5/5 | 2.2 | 5/5 | 6.4 | 4/4 | 2.3 | 4/4 | 5.8 | 0 |
+| Inherited settings with overrides | 5/5 | 2.8 | 5/5 | 6.2 | 5/5 | 2.8 | 5/5 | 6 | 0 |
 
 ## On other devices
 

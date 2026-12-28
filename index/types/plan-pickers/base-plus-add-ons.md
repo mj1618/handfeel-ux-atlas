@@ -4,32 +4,34 @@
 Tick the features you want and watch the total add up.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with modules that only some customers need, such as payroll, payments or a second location.
 - Avoid when: Most customers would tick the same things. Then sell that set as a plan.
 - Gains: People pay for what they use and can see why the total is what it is; Adding one thing later is a small step, not a jump to a higher plan; The same page works for buying and for changing
-- Costs: More decisions than picking one of three; Easy to end up dearer than a plan would have been, so watch the total; Add-ons that need each other must be handled
+- Costs: More decisions than picking one of three; Easy to end up dearer than a plan would have been, so watch the total; Add-ons that need each other must be handled; The bill grows with every line, so on a wide screen the button under it moves down
 - Seen in: Tremor Blocks: add-ons with a price and activation, Intercom: add-ons next to the plan
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/base-plus-add-ons.html (add `?state=nothing-added`, `?state=needs-another`, `?state=change`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/base-plus-add-ons.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/base-plus-add-ons-phone.jpg)
 
 ## Anatomy
 
-1. "Base plan": the base with what it includes and its price
-2. "Limits": numbers with plus and minus, each with what is included and the price of one more
-3. "Add-ons": rows with a box to tick, a name, one sentence, a price
-4. All prices in one column at the right edge
-5. Right: the bill. A line for each add-on, the total for a month, the tax in it, the button
+1. Title, and pay monthly or yearly. An existing customer keeps the period and does not see this choice
+2. "Base plan": the base with what it includes and its price
+3. "Limits": numbers with plus and minus, each with what is included and the price of one more
+4. "Add-ons": rows with a box to tick, a name, one sentence, a price
+5. All prices in one column at the right edge
+6. Right: the bill. A line for each limit and add-on, the total, the tax in it, the sum over 12 months (or for each month when paid yearly), the button
 
 ## Flow
 
 1. Opens with a sensible set ticked for this customer, never with everything
-2. Ticking an add-on adds its line to the bill at once
-3. Ticking an add-on that needs another ticks both and says so under the other one
-4. Unticking an add-on that others need unticks those too, with Undo
-5. The button names the total and opens the last step
-6. For a customer the same page opens with what they have. Changes are marked in the bill, and the button is off until something differs
+2. Pay yearly changes every price in place
+3. Ticking an add-on adds its line to the bill at once
+4. Ticking an add-on that needs another ticks both and says so under the other one
+5. Unticking an add-on that others need unticks those too, with Undo
+6. The button names the total and opens the last step, which repeats every line of the bill
+7. For a customer the same page opens with what they have. Changes are marked in the bill, and the button is off until something differs
 
 ## Behaviour
 
@@ -39,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Marks in the bill: "Added", "Fewer", and a crossed-out name at 0.00 for an add-on taken off
 - Saving a change can be undone from the message
 - Keep it to about ten add-ons. Above that, group them
+- Pressing into a number selects it, so typing replaces it. Above the maximum the line says "90 is the most here. Contact sales for more." and the price is for 90
 
 ## States
 
@@ -48,6 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Change: old and new total, from which date
 - Nothing changed: the button is off and says so
 - Add-on not available in the country: shown without a box, with the reason
+- Yearly: every price is for a year, and a year costs ten months
 
 ## Keyboard
 
@@ -57,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column with the bill at the end. A bar at the bottom shows the number of add-ons, the total and the button. The price of a number moves under its name.
+One column with the bill at the end. A bar at the bottom shows the number of extras, the total and the button. The price of a number moves under its name.
 
 ## Accessibility
 
@@ -82,3 +86,12 @@ One column with the bill at the end. A bar at the bottom shows the number of add
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
 - [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md): Enter your team size and see the cheapest plan and its full price.
 - [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md): Pick another plan and see what you pay today, what you pay next and what you lose.
+
+## Tested by agents, not by people
+
+- Feel: Like a shopping list with an honest receipt. More to decide, but nothing is hidden.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 5.8 of 7
+- Easy: Every cost has its own line and the total follows at once; An add-on that needs another adds it and says so
+- Hard: Many small decisions; The button under the bill moves when a line is added on a wide screen
+- Still open: On a wide screen the button moves down as the bill grows
+- Verdict: ship

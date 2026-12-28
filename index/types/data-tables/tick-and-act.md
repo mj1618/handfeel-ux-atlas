@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Orders to ship, invoices to send, products to discount: the same step for many records
 - Avoid when: People only read, or each record needs its own decision
 - Gains: Forty records in one go, across pages and searches; No action buttons in the way until something is ticked; Undo instead of a question before every action
-- Costs: A column of checkboxes on every row, all the time; Nobody finds the Shift range without being told; Every action needs an answer for records it does not fit; A selection made before a search is easy to forget, so the bar has to say what is out of sight
+- Costs: A column of checkboxes on every row, all the time; Nobody finds the Shift range without being told; Every action needs an answer for records it does not fit; A selection made before a search is easy to forget, so the bar has to say what is out of sight; It answers nothing about the most or the total; add sorting by column when people ask that
 - Seen in: Shopify admin (Polaris index table), IBM Carbon data table
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/tick-and-act.html (add `?state=none`, `?state=all-on-page`, `?state=all-matching`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/tick-and-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/tick-and-act-phone.jpg)
@@ -42,9 +42,10 @@ Rebuild it with the product's own components.
 - The box in the header is empty, ticked, or a dash when some of the page is selected
 - Actions work on what they fit and leave the rest alone. If nothing fits, the menu says why and its items are off
 - Undo puts back both the records and the selection
-- The result line stays until it is closed or the next row is ticked
+- The result line stays until it is closed, the next row is ticked, or people search, filter or turn the page. Then the header with its checkbox is back
 - A discounted price shows the old price struck through and the new one in bold
 - Actions that cannot be undone ask first, with the number in the question
+- Between 641 and 1,023 px the supplier column gives way to the names; the panel still has it
 
 ## States
 
@@ -96,9 +97,9 @@ Checkboxes stay on every row and a line 'All 25 on this page' stands above the l
 
 ## Tested by agents, not by people
 
-- Feel: Quick and safe for many records: the bar always says how many, and Undo takes the worry out
-- Reached 6 of 10 goals, 1.6 presses on average, ease 4.2 of 7
-- Easy: The only option that finished the retire-everything goal; Search and filter keep the selection, and the bar says how many are out of sight
-- Hard: A selection left from before is easily carried into the next job
-- Still open: No sorting by column, so the most and the least cannot be found
+- Feel: Bulk work feels safe: the count is always there, nothing jumps, and Undo brought the selection back too
+- Reached 6 of 10 goals, 2.4 presses on average, ease 4 of 7
+- Easy: The only option that took three products off sale together; The selection survived searches, and the bar said how many were out of sight
+- Hard: Reading two records one against the other means opening and closing
+- Still open: No sorting by column and no totals; add them when people ask for the most or the sum
 - Verdict: ship

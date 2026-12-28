@@ -22,6 +22,7 @@
   .foot { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); }
   @media (max-width: 640px) { .top { padding: 0 8px; gap: 4px; } main { padding: 20px 16px 32px; } .head { flex-wrap: wrap; } .head h1 { flex: 1 0 100%; } .row { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 14px; min-height: 64px; } .row .due { grid-column: 3; grid-row: 2; font-size: var(--fs-13); text-align: right; } .row .mark, .row .ui-two { grid-row: 1 / span 2; } .row .left { grid-column: 3; grid-row: 1; } }
   .row.is-on { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); border-radius: 2px; } .tick { display: grid; place-items: center; width: 44px; height: 44px; margin: -12px; cursor: pointer; } .row a { color: inherit; text-decoration: none; line-height: 24px; }
+  @media (hover: none) and (pointer: coarse) { .foot { display: none; } } /* no keyboard, no list of keys */
   .card-row { display: flex; justify-content: space-between; padding: 14px 20px; }
   #keys { width: min(760px, calc(100vw - 32px)); height: min(668px, calc(100dvh - 40px)); overflow: hidden; } #keys[open] { display: flex; flex-direction: column; }
   #keys .ui-dialog__head { align-items: center; padding: 16px 16px 12px 24px; } #keys .find { padding: 0 24px 16px; border-bottom: 1px solid var(--line); }
@@ -81,7 +82,8 @@
     list.innerHTML = groups.length ? `<div class="cols">${groups.map(([name, rows]) => `<section><h3>${name}</h3><dl>${rows.map(([what, k]) => `<div${letters(k) && !k.includes('|') ? ' class="single"' : ''}><dt>${ui.mark(what, q)}</dt><dd>${kbd(k)}</dd></div>`).join('')}</dl></section>`).join('')}</div>`
       : `<div class="none"><p><b>No shortcut for “${ui.escape(q)}”</b></p><p class="ui-muted">It may still be a button on the page.</p><button type="button" class="ui-btn ui-btn--sm" id="all" style="margin-top:12px">Show all shortcuts</button></div>`;
   }
-  const open = () => { find.value = ''; drawList(); ui.open('keys'); };
+  let byKey = false;
+  const open = (key) => { byKey = !!key; find.value = ''; drawList(); ui.open('keys'); };
   const stopGoing = () => { clearTimeout(going); going = 0; $('#wait').hidden = true; };
   const row = () => ROWS[on];
   const see = () => $('.row.is-on')?.scrollIntoView({ block: 'nearest' });
@@ -105,17 +107,18 @@
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (place === 'Invoices') { e.preventDefault(); act(e.key === 'ArrowDown' ? 'j' : 'k'); } return; }
     if (e.key === 'Enter' && place === 'Invoices' && (e.target === document.body || e.target.matches('.row a'))) { e.preventDefault(); act('o'); return; }
     if (!single.checked || e.key.length > 1) return;
-    if (e.key === '?') { e.preventDefault(); open(); return; }
+    if (e.key === '?') { e.preventDefault(); open(true); return; }
     if (e.key === '/') { e.preventDefault(); ui.toast('The search opens here'); return; }
     if (e.key === 'g') { $('#wait').innerHTML = `<span>Go to</span>${Object.entries(PLACES).map(([k, p]) => `<span><kbd class="ui-kbd">${k.toUpperCase()}</kbd>${p}</span>`).join('')}`; $('#wait').hidden = false; going = setTimeout(stopGoing, 3000); return; }
     if (place === 'Invoices' && 'jkxsrn'.includes(e.key)) { e.preventDefault(); act(e.key); }
   });
   document.addEventListener('click', (e) => {
     const t = e.target.closest('#nav a'), r = e.target.closest('.row'), d = e.target.closest('[data-do]');
-    if (t) { e.preventDefault(); place = t.textContent; draw(); } if (r) { on = +r.dataset.i; if (e.target.matches('.ui-check')) { act('x'); $('.is-on .ui-check').focus({ focusVisible: false }); } else if (!e.target.closest('.tick')) { draw(); if (e.target.matches('a')) { e.preventDefault(); act('o'); } $('.row.is-on a').focus({ focusVisible: false }); } } if (d) act(d.dataset.do);
+    if (t) { e.preventDefault(); place = t.textContent; draw(); $('#nav [aria-current]').focus({ focusVisible: false }); } if (r) { on = +r.dataset.i; if (e.target.matches('.ui-check')) { act('x'); $('.is-on .ui-check').focus({ focusVisible: false }); } else if (!e.target.closest('.tick')) { draw(); if (e.target.matches('a')) { e.preventDefault(); act('o'); } $('.row.is-on a').focus({ focusVisible: false }); } } if (d) { act(d.dataset.do); $(`[data-do="${d.dataset.do}"]`).focus({ focusVisible: false }); }
     if (e.target.closest('#show')) open(); if (e.target.closest('#all')) { find.value = ''; drawList(); find.focus(); }
   });
-  find.addEventListener('input', drawList); single.addEventListener('change', drawList); keys.addEventListener('close', () => { const a = document.activeElement; if (!a || a === document.body) $('#show')?.focus({ focusVisible: false, preventScroll: true }); });
+  find.addEventListener('input', drawList); single.addEventListener('change', drawList); /* Opened with ?: back to the row, so that a key just looked up, such as Enter, works at once. */
+  keys.addEventListener('close', () => setTimeout(() => { const a = document.activeElement; if (byKey && (!a || a === document.body || a.id === 'show')) ($('.row.is-on a') ?? $('#nav [aria-current]')).focus({ focusVisible: false, preventScroll: true }); }));
   draw(); drawList();
   document.addEventListener('ui:state', () => setTimeout(() => {
     if (ui.state === 'closed') { ui.close('keys'); return; }

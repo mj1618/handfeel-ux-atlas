@@ -97,9 +97,9 @@ For looking something up only: rows 40 px high, SKU fixed, a tap puts the cursor
 
 ## Tested by agents, not by people
 
-- Feel: Fast once the keys are known, and a wall of figures until then
-- Reached 7 of 10 goals, 2.8 presses on average, ease 3.5 of 7
-- Easy: Arrows, SKU typing and copying work without leaving the keyboard; Selecting a block shows its sum at once
-- Hard: Totals per category need eight selections; On a phone the name scrolls away and only the SKU stays
+- Feel: Very fast once the hands know it, and it answers nearly everything; the first look is still a wall
+- Reached 7 of 10 goals, 1.2 presses on average, ease 4 of 7
+- Easy: Slash, a word, and the answer is there without the mouse; Any block can be summed
+- Hard: Nothing on the screen says that a block can be selected; On a phone the name scrolls away
 - Still open: On a phone the product name does not stay in view next to the figure; The keys are only listed after pressing the question mark
 - Verdict: ship-with-caveats

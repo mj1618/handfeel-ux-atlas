@@ -4,7 +4,7 @@
 All updates about one task are one row with a count. Unfold it, or mute it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products where a few busy tasks, tickets or threads make most of the noise
 - Avoid when: Events are rare and unrelated: every group would hold one line
@@ -86,3 +86,12 @@ The same list without the icon for the kind. The important update gets two lines
 
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md): A list opens under the bell, new ones first. Press one to go there.
 - [Timeline with collapsed repeats](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/repeats-folded.md) in Activity and timelines: The same event many times in a row becomes one line with a count.
+
+## Tested by agents, not by people
+
+- Feel: Calm. A noisy task takes no more room than a quiet one, and turning it down is easy.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.9 of 7
+- Easy: 312 updates were readable at a glance; Muting until the reviews close, and the muted list with Unmute; Reviews as one line: 5 approved, 1 asks for changes
+- Hard: A single request needs an extra press, because it is folded like the rest; No filter for what needs you
+- Still open: No filter for the rows that need an answer. With more than about 20 groups it would be missed
+- Verdict: ship

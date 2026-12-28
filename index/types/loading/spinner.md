@@ -34,6 +34,7 @@ Rebuild it with the product's own components.
 
 - Nothing shows for the first 300 ms, so quick answers simply appear.
 - An indicator that has appeared stays for at least 500 ms.
+- Try again skips the 300 ms: the button has to answer at once, and a double press must not send two requests.
 - The last request wins. An earlier answer that arrives late is thrown away.
 - The panel keeps its height, so nothing below it moves.
 - In a panel the old rows go away when the spinner appears. If people were reading them, use keep-the-old.
@@ -44,7 +45,7 @@ Rebuild it with the product's own components.
 
 - loading: the spinner in each of its places
 - loaded: the rows; "Saved", "1 customer found", "Payment received"
-- failed: the panel says "Orders did not load" with Try again; the small ones say it in words beside the control
+- failed: the panel says "Orders did not load" with Try again. The small ones say it beside the control: "Not saved. Try again.", "Payment not checked" with its own Try again
 - quick answer: no spinner at all
 
 ## Keyboard
@@ -62,6 +63,8 @@ The same sizes. The panel comes first and the small forms are stacked below it. 
 
 - The panel has aria-busy="true" while it waits
 - "Loading orders" is announced once, then "6 orders loaded"
+- "Saved", "1 customer found" and "Payment received" are polite status messages
+- A busy button keeps its name in aria-label, because its hidden label no longer counts
 - A spinner with words beside it is hidden from screen readers; one that stands alone has a name, such as "Searching"
 - With reduced motion it turns slowly
 
@@ -84,8 +87,8 @@ The same sizes. The panel comes first and the small forms are stacked below it. 
 
 ## Tested by agents, not by people
 
-- Feel: Clear and familiar, but the panel is empty until it is over.
-- Reached 6 of 10 goals, 1 presses on average, ease 3.2 of 7
-- Easy: Fits a button, a field, a line of text and a panel; A double press on a busy button does nothing; Quick answers show no spinner at all
-- Hard: Says nothing about how long it takes; A filter or refresh takes the rows away
+- Feel: Clear and familiar, but the panel stays empty until it is over.
+- Reached 8 of 10 goals, 0.7 presses on average, ease 3.8 of 7
+- Easy: Fits a button, a field, a line of text and a panel without changing their size; A double press on a busy button does nothing; Every small form says what failed and could be tried again
+- Hard: Says nothing about how long it takes, and offers no way out; A filter takes the rows away, and so does going back
 - Verdict: ship

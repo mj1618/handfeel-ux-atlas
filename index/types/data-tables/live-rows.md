@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Title, and at the right the order: Most sold first; Highest sales first; Lowest stock first; Name, A to Z
-2. Strip, 52 px, always there and always the same height: 'Live', time of the last sale, Pause; at the right '3 rows out of order' with 'Sort again'
+2. Strip, 52 px, always there and always the same height: Pause first, then 'Live' and the time of the last sale; at the right '3 rows out of order' with 'Sort again'
 3. Header, stays under the strip: Product, Price, Sold today, change, Sales today, In stock, Last sale
 4. Rows, 52 px: name with category below. Units sold today is the largest figure
 
@@ -31,15 +31,17 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- The tint stays 4 s and fades in 1.6 s; the size of the change stays 30 s
+- The tint stays 4 s and fades in 1.6 s; the size of the change stays 30 s, and as long as the table is paused
 - Only cells that changed are redrawn, so selected text and focus survive
 - 'Out of order' counts the fewest rows that would have to move, not every row that shifts by one
 - Choosing another order sorts at once: it was asked for
-- The button's place is kept free when there is nothing to do, so nothing jumps
+- The place of 'Sort again' is kept free when there is nothing to do, so nothing jumps
+- Pause and Resume have the same place and width, so a second press at the same spot undoes the first. 'Sort again' also works while paused
 - Stock under 10 reads '4 left' in the warning colour. At 0 the row turns grey and says 'Sold out', and stays where it is
 - New records do not push in: announce them in the strip ('2 new products, Show')
 - Several changes to one row within a second show as one
 - Nothing moves while the page is in the background; on return it catches up like Resume
+- Between 641 and 1,023 px the price column gives way to the figures that move
 
 ## States
 
@@ -56,7 +58,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Strip with 'Live', Pause, '3 out of order' and 'Sort again'. Rows are list items: name with change and units sold, sales with stock below. The whole row is tinted when it changes. While paused or cut off the strip shows only that sentence and its button.
+Strip with Pause, 'Live', '3 out of order' and 'Sort again'. While paused it says so and keeps both buttons; cut off, it shows only that sentence and 'Try again'. Rows are list items: name with change and units sold, sales with stock below. The whole row is tinted when it changes.
 
 ## Accessibility
 
@@ -84,9 +86,9 @@ Strip with 'Live', Pause, '3 out of order' and 'Sort again'. Rows are list items
 
 ## Tested by agents, not by people
 
-- Feel: Calm for something that moves: numbers change in place and nothing jumps under the pointer
-- Reached 0 of 10 goals, 0 presses on average, ease 1 of 7
-- Easy: Pause froze the figures, counted the sales that came in, and Resume marked what changed; Rows keep their place until Sort again is pressed
-- Hard: None of the five everyday goals can be done here; it stands next to a full table, not in its place
-- Still open: Rows do not open a record; The shared goals are not what this option is for, so its results say little about how well it does its own job
+- Feel: Steady under changing figures. Pause and Resume now sit under the same finger
+- Reached 2 of 10 goals, 0 presses on average, ease 2 of 7
+- Easy: What just changed is marked, and stays marked while paused; The order never changes unless asked
+- Hard: Four of the five goals cannot be done here; it belongs beside a full table
+- Still open: Rows do not open a record
 - Verdict: ship-with-caveats

@@ -33,13 +33,14 @@
   .panel__title { display: none; margin: 0; padding: 16px 16px 0; font-size: var(--fs-16); font-weight: var(--fw-strong); outline: 0; }
   .panel__top { display: grid; gap: 10px; padding: 12px 12px 10px; } .panel__top > .ui-segment { justify-self: start; }
   .panel__all { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 12px; border-block: 1px solid var(--line); cursor: pointer; } .panel__all > span:last-child { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); }
-  .panel__list { height: clamp(120px, 100dvh - 354px, 260px); } .panel__list .ui-option { min-height: 36px; }
-  .panel__none { height: clamp(120px, 100dvh - 354px, 260px); padding: 28px 16px; text-align: center; color: var(--text-muted); } .panel__none p { margin: 0 0 12px; overflow-wrap: anywhere; }
+  .panel__list { height: clamp(120px, 100dvh - 354px, 286px); } .panel__list .ui-option { min-height: 36px; }
+  .panel__all[hidden] ~ .panel__list, .panel__none { height: clamp(158px, 100dvh - 316px, 324px); }   /* the panel keeps its size without the select all row */
+  .panel__none { padding: 28px 16px; text-align: center; color: var(--text-muted); } .panel__none p { margin: 0 0 12px; overflow-wrap: anywhere; }
   .panel__foot { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 12px; border-top: 1px solid var(--line); } .panel__foot > p { flex: 1; margin: 0 0 0 -8px; }
   @media (max-width: 640px) {
     .panel[popover] { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100vw; max-width: none; height: 88dvh; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; }
     .panel::backdrop { background: color-mix(in oklab, var(--strong) 44%, transparent); }
-    .panel__title { display: block; } .panel__top { padding: 12px 16px; } .panel__all { min-height: 48px; padding-inline: 16px; } .panel__list { flex: 1; height: auto; padding-inline: 8px; } .panel__list .ui-option { min-height: 48px; } .panel__none { flex: 1; }
+    .panel__title { display: block; } .panel__top { padding: 12px 16px; } .panel__all { min-height: 48px; padding-inline: 16px; } .panel__list, .panel__all[hidden] ~ .panel__list { flex: 1; height: auto; padding-inline: 8px; } .panel__list .ui-option { min-height: 48px; } .panel__none { flex: 1; }
     .panel__foot { padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); } .panel__foot > #close { min-width: 40%; }
   }
 </style>
@@ -115,6 +116,7 @@
     cur.cleared = null; const on = !cur.sel.has(p); on ? cur.sel.add(p) : cur.sel.delete(p); if (!on && p.gone && !frozen.includes(p)) frozen.push(p);
     const o = $$('[role=option]', list).find((x) => x.dataset.name === p.name); o.setAttribute('aria-selected', on); if (p.gone) o.setAttribute('aria-disabled', !on);
     counts(); ui.say(`${p.name} ${on ? 'selected' : 'not selected'}. ${many(cur.sel.size)} in all.`);
+    if (find.value && document.activeElement === find) find.select();   // the next name replaces this one
   }
   function rows() {
     const now = shown(), q = find.value.trim(); $('[data-ui-clear]').hidden = !find.value;
@@ -126,7 +128,7 @@
     const n = cur.sel.size, live = shown().filter((p) => !p.gone), on = live.filter((p) => cur.sel.has(p)).length;
     for (const b of $$('[data-view]')) { b.textContent = b.dataset.view === 'all' ? `All ${LIVE.length}` : `Selected ${n}`; b.setAttribute('aria-pressed', view === b.dataset.view); }
     $('#all-row').hidden = !live.length || view === 'selected'; $('#all').checked = on === live.length; $('#all').indeterminate = on > 0 && on < live.length;
-    $('#all-text').textContent = find.value.trim() ? `Select the ${live.length} that match` : 'Select all'; $('#all-n').textContent = `${on} of ${live.length}`;
+    $('#all-text').textContent = find.value.trim() ? (live.length === 1 ? 'Select the only match' : `Select all ${live.length} matches`) : 'Select all'; $('#all-n').textContent = `${on} of ${live.length}`;
     $('#clear').textContent = cur.cleared ? `Bring back ${cur.cleared.length}` : 'Clear all'; $('#clear').hidden = !n && !cur.cleared;
     closed(cur);
   }
@@ -136,6 +138,7 @@
     else if (e.key === ' ' && walked && nav.active) { e.preventDefault(); flip(byName(nav.active.dataset.name)); }
     else if (e.key === 'Escape' && find.value) { e.preventDefault(); e.stopPropagation(); find.value = ''; rows(); }
   }, true);
+  panel.addEventListener('keydown', (e) => { if (e.target !== find && e.key.length === 1 && e.key !== ' ' && !e.metaKey && !e.ctrlKey && !e.altKey) { find.focus(); find.select(); } });   // typing is searching, wherever the focus is
   $('#none-btn').onclick = () => { if (find.value) find.value = ''; else view = 'all'; rows(); if (!phone.matches) find.focus(); };
   const look = (v) => { view = v; frozen = PEOPLE.filter((p) => cur.sel.has(p)); find.value = ''; rows(); };
   $$('[data-view]').forEach((b) => b.addEventListener('click', () => look(b.dataset.view)));

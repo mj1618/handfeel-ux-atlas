@@ -43,6 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - "Cancel" asks once and says what stays as it was: nothing is turned on, or the old phone keeps working. After "Stop" the page says "Two-step sign-in is off" and offers "Set it up". It does not go back to step 1.
 - Each recovery code works once. New ones end all old ones, and the page says so before.
 - The key is shown only during set-up and never again.
+- An answer that is still being checked does not count once the person has stopped.
 
 ## States
 
@@ -52,7 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Wrong code twice: error with the advice about the clock
 - Save codes: step 3 open, nothing saved yet
 - Saved: a green tick with how and when, "Move it off this computer if others use it."
-- On: the summary with the three rows
+- On: the summary with the three rows, and who helps when the phone and the codes are both gone
 - Changing phone: the same steps under the title "Move your codes to another phone"
 - Stopped: "Two-step sign-in is off", and one button to start again
 

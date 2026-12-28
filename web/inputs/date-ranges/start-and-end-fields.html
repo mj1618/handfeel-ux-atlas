@@ -32,7 +32,7 @@
 <body>
 <main class="wrap">
   <div class="ui-card card forms">
-    <div class="main"><p class="cap" id="which">Filled, calendar open</p><div id="main"></div></div>
+    <div class="main"><p class="cap" id="which">Filled</p><div id="main"></div></div>
     <div class="rest">
       <div><p class="cap">Empty</p><div id="r1"></div></div>
       <div><p class="cap">No end date</p><div id="r2"></div></div>
@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!t) { if (k === 'a') a = null; else b = null; input[k].removeAttribute('aria-invalid'); sum(); cal.set(a, b, false); return false; }
       const d = read(k); if (!d) return wrong(`Write the ${k === 'a' ? 'start' : 'end'} date like 12 Jan 2027.`);
       if (k === 'b' && a && d < a) { input.b.value = span(d, d); return wrong(`The end date is before the start, ${say1(a)}.`); }
-      if (d < MIN) return wrong(`${say1(d)}${d.getFullYear() < MIN.getFullYear() ? '' : ` ${d.getFullYear()}`} has passed. Choose today or later.`); if (d > MAX) return wrong(`Choose a day up to ${span(MAX, MAX)}.`);
+      if (d < MIN) return wrong(`${span(d, d)} has passed. Choose a later day.`); if (d > MAX) return wrong(`Choose a day up to ${span(MAX, MAX)}.`);
       if (k === 'a') start(d); else { b = d; if (a) dayCount = len(a, b); write(); sum(); } cal.set(a, b); mark(); return true;
     }
     for (const k of ['a', 'b']) {
@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const one = dateSpan($('#main'), { a: empty ? null : jan(18), b: empty ? null : mk(2027, 1, 5), open: true });
   dateSpan($('#r1')); dateSpan($('#r2'), { a: jan(11), endless: true, open: true });
   const bad = dateSpan($('#r3'), { a: jan(11) }); bad.type('b', '4 jan 2027'); dateSpan($('#r4'), { a: jan(4), b: jan(15), disabled: true });
-  $('#which').textContent = { 'choosing-the-end': 'Start chosen, end is next', typed: 'Typed: 1 feb, then 2 weeks', 'end-moved': 'Start moved past the end', closed: 'Filled' }[S] ?? 'Filled, calendar open';
+  $('#which').textContent = { 'choosing-the-end': 'Start chosen, end is next', typed: 'Typed: 1 feb, then 2 weeks', 'end-moved': 'Start moved past the end', closed: 'Filled' }[S] ?? 'Filled';
   $('.main').classList.toggle('is-open', S === 'filled' || S === 'choosing-the-end');
   if (S === 'filled') one.open('a', false);
   if (S === 'choosing-the-end') { one.type('a', '18 jan'); one.open('b', false); }

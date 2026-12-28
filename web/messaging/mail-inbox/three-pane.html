@@ -63,7 +63,7 @@
   .folders button { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; }
   .listpane { display: flex; flex-direction: column; border-right: 1px solid var(--line); }
   .listhead { display: grid; gap: 10px; padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); }
-  .listhead > div:last-child { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+  #show { display: flex; align-items: center; gap: 8px; min-height: 28px; }
   .listhead .title-btn { display: none; font-size: var(--fs-16); font-weight: var(--fw-strong); }
   .rows { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
   .dayhead { position: sticky; top: 0; z-index: 1; padding: 8px var(--sp-4) 6px; background: var(--surface); }
@@ -78,6 +78,9 @@
   .row .draft { color: var(--bad); }
   .quick { position: absolute; top: 5px; right: 8px; display: none; padding: 0; border-radius: var(--r-md); background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
   @media (hover: hover) and (min-width: 861px) { .rowwrap:hover .quick, .rowwrap:has(.quick [aria-expanded="true"]) .quick { display: flex; } }
+  .rowwrap > .ui-check { position: absolute; z-index: 1; left: 6px; top: calc(50% - 8px); display: none; } .rowwrap.is-on .row { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
+  .is-picking .rowwrap > .ui-check { display: block; } @media (hover: hover) and (min-width: 861px) { .rowwrap:hover > .ui-check { display: block; } }
+  .listhead > .ui-bulk { height: 36px; margin: -4px -8px; padding: 0 2px 0 8px; gap: 2px; } .listhead > .ui-bulk .ui-check { margin-right: 6px; }
   .readpane { display: flex; flex-direction: column; }
   .listhead #title { display: none; } .listhead #count { margin-left: auto; }
   .readbar { display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 0 var(--sp-6) 0 var(--sp-8); border-bottom: 1px solid var(--line); }
@@ -87,9 +90,10 @@
   @media (max-width: 860px) {
     .three { grid-template-columns: minmax(0, 1fr); } .listhead #title { display: none; } .listpane { border: 0; } .row[aria-current="true"] { background: none; box-shadow: none; } .readbar { display: none; }
     .three[data-show="list"] .readpane, .three[data-show="msg"] .listpane { display: none; }
-    .row { padding-block: 11px 12px; } .readscroll { padding: var(--sp-4); } .readfoot { padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); }
+    .row { padding-block: 11px 12px; } .is-picking .row { padding-left: 48px; } .is-picking .row .dot { display: none; } .rowwrap > .ui-check { left: 16px; top: calc(50% - 10px); } .listhead > .ui-bulk { height: 44px; margin: -2px 0; padding-inline: 12px 4px; } .listhead > .ui-bulk .ui-btn { width: 40px; } .readscroll { padding: var(--sp-4); } .readfoot { padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); }
   }
-  .rows { scroll-padding-bottom: 96px; }
+  .rows { padding-bottom: 88px; scroll-padding-bottom: 96px; } @media (max-width: 860px) { .rows { padding-bottom: 152px; } } /* the last lines can be scrolled clear of the toast */
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -102,7 +106,7 @@
 <div class="ui-topbar" id="top"></div>
 <main class="three" id="three" data-show="list">
   <nav class="folders" aria-label="Folders"><div class="ui-nav" id="folders"></div></nav>
-  <section class="listpane" aria-label="Messages"><div class="listhead"><div id="find"></div><div><span id="title"></span><span class="ui-segment" role="group" aria-label="Show"><button type="button" aria-pressed="true" value="all">All</button><button type="button" aria-pressed="false" value="unread">Unread</button></span><span class="ui-small ui-muted" id="count" role="status"></span></div></div><div class="rows" id="rows"></div></section>
+  <section class="listpane" aria-label="Messages"><div class="listhead"><div id="find"></div><div class="ui-bulk" id="bulk" hidden></div><div id="show"><span id="title"></span><span class="ui-segment" role="group" aria-label="Show"><button type="button" aria-pressed="true" value="all">All</button><button type="button" aria-pressed="false" value="unread">Unread</button></span><span class="ui-small ui-muted" id="count" role="status"></span></div></div><div class="rows" id="rows"></div></section>
   <section class="readpane" aria-label="Message"><div class="readbar" id="readbar"></div><div class="readscroll" id="read" tabindex="0" aria-label="Message text"></div><div class="readfoot" id="foot"></div></section>
 </main>
 </div>
@@ -199,9 +203,10 @@
   });
   items.forEach((i) => { i.role ??= items.find((o) => o.addr === i.addr && o.role)?.role; PEOPLE_COLOURS[i.addr] ??= (hue++ % 6) + 1; });
   const get = (id) => items.find((i) => i.id === id);
-  const last = (i) => i.msgs.at(-1), when = (i) => last(i).at, first = (i) => i.name.split(/[ ,]/)[0];
+  /* An answer you send now does not move the message up the list: your place stays your place. */
+  const last = (i) => i.msgs.at(-1), when = (i) => (i.msgs.findLast((m) => !m.fresh) ?? last(i)).at, first = (i) => i.name.split(/[ ,]/)[0];
   const newest = (a, b) => when(b) - when(a);
-  const inFolder = (f) => items.filter((i) => (f === 'sent' ? i.msgs.some((m) => m.me) && i.folder !== 'bin' : i.folder === f)).sort(newest);
+  const inFolder = (f) => items.filter((i) => (f === 'sent' ? i.msgs.some((m) => m.me) && i.folder !== 'bin' : i.folder === f)).sort(f === 'sent' ? (a, b) => last(b).at - last(a).at : newest);
   const find = (q) => items.filter((i) => ui.matches(`${i.name} ${i.sub} ${i.msgs.map((m) => m.body.join(' ')).join(' ')}`, q)).sort(newest);
   const FOLDERS = [['inbox', 'Inbox', 'inbox'], ['later', 'Later', 'clock'], ['sent', 'Sent', 'send'], ['archive', 'Archive', 'archive'], ['bin', 'Bin', 'trash']];
   const folderName = (f) => FOLDERS.find((x) => x[0] === f)[1];
@@ -226,13 +231,15 @@
   /* ---- parts ---- */
   const iconBtn = (ic, label, key, attrs = '', cls = 'ui-btn--ghost') => `<button type="button" class="ui-btn ui-btn--icon ${cls}" aria-label="${esc(label)}" data-ui-tip="${esc(label)}" data-f="b-${ic}" ${key ? `data-ui-tip-key="${key}"` : ''} ${attrs}>${icon(ic)}</button>`;
   const laterBtn = (id, cls, label) => (label ? `<button type="button" class="ui-btn ${cls ?? ''}" data-ui-menu="m-later" data-later="${id}">${icon('clock')}${label}</button>` : iconBtn('clock', 'Later', 'h', `data-ui-menu="m-later" data-ui-align="end" data-later="${id}"`, cls ?? 'ui-btn--ghost'));
-  const actions = (i) => iconBtn('archive', i.folder === 'inbox' ? 'Archive' : 'Move to inbox', 'e', `data-act="archive" data-id="${i.id}"`) + laterBtn(i.id) + iconBtn('mail', i.unread ? 'Mark as read' : 'Mark as unread', 'u', `data-act="unread" data-id="${i.id}"`) + iconBtn('trash', 'Move to bin', '', `data-act="bin" data-id="${i.id}"`);
+  const actions = (i) => iconBtn(i.folder === 'inbox' ? 'archive' : 'inbox', i.folder === 'inbox' ? 'Archive' : 'Move to inbox', 'e', `data-act="archive" data-id="${i.id}"`) + laterBtn(i.id) + iconBtn('mail', i.unread ? 'Mark as read' : 'Mark as unread', 'u', `data-act="unread" data-id="${i.id}"`) + iconBtn('trash', 'Move to bin', '', `data-act="bin" data-id="${i.id}"`);
   const files = (m) => (m.att ? `<ul class="files" aria-label="Attachments">${m.att.map((a) => `<li>${icon('paperclip', 'sm')}<span class="ui-truncate">${esc(a.n)}</span><small>${a.s}</small></li>`).join('')}</ul>` : '');
-  const mail = (i, m) => `<div class="mail">${m.me ? '<span class="ui-avatar ui-avatar--3" aria-hidden="true">NA</span>' : face(i)}<div><div class="mail__head"><span class="mail__who"><b>${m.me ? 'You' : esc(i.name)}</b></span><time>${fullTime(m.at)}</time></div>${m.me ? '' : `<div class="mail__addr">${esc(i.addr)}</div>`}<div class="mail__body">${m.body.map((p) => `<p>${esc(p)}</p>`).join('')}</div>${files(m)}</div></div>`;
+  const addr = (a) => esc(a).replace('@', '@<wbr>');
+  const mail = (i, m) => `<div class="mail">${m.me ? '<span class="ui-avatar ui-avatar--3" aria-hidden="true">NA</span>' : face(i)}<div><div class="mail__head"><span class="mail__who"><b>${m.me ? 'You' : esc(i.name)}</b></span><time>${fullTime(m.at)}</time></div>${m.me ? '' : `<div class="mail__addr">${addr(i.addr)}</div>`}<div class="mail__body">${m.body.map((p) => `<p>${esc(p)}</p>`).join('')}</div>${files(m)}</div></div>`;
   const opened = new Set(); // conversations whose earlier messages are unfolded
+  /* What they wrote last is always open, with your answers under it. Only what came before is folded. */
   function view(i) {
-    const n = i.msgs.length - 1, hide = n > 0 && !opened.has(i.id);
-    return `<article class="msg"><h2 tabindex="-1" class="subject">${esc(i.sub)}</h2>${hide ? `<button type="button" class="older" data-act="older" data-id="${i.id}">${icon('chevron-down', 'sm')}Show ${plural(n, 'earlier message')}</button>` : ''}${(hide ? i.msgs.slice(-1) : i.msgs).map((m) => mail(i, m)).join('')}</article>`;
+    const n = Math.max(0, i.msgs.findLastIndex((m) => !m.me)), hide = n > 0 && !opened.has(i.id);
+    return `<article class="msg"><h2 tabindex="-1" class="subject">${esc(i.sub)}</h2>${hide ? `<button type="button" class="older" data-act="older" data-id="${i.id}">${icon('chevron-down', 'sm')}Show ${plural(n, 'earlier message')}</button>` : ''}${(hide ? i.msgs.slice(n) : i.msgs).map((m) => mail(i, m)).join('')}</article>`;
   }
   function composer(i, { also = 'Send and archive' } = {}) {
     if (i.kind !== 'people') return `<p class="noreply">${esc(i.name)} does not read replies.</p>`;
@@ -240,7 +247,7 @@
   }
 
   /* ---- doing things: every change can be undone, from the toast or with Z ---- */
-  let render = () => {}, undoStep = null, hooks = {};
+  let render = () => {}, undoSteps = [], hooks = {};
   let state = ui.state;
   function act(ids, change, text) {
     const before = ids.map((id) => structuredClone(get(id)));
@@ -249,13 +256,14 @@
   }
   let toastEl = null;
   function tell(text, back, ids = []) {
-    toastEl?.remove();
-    undoStep = back ? { text, back, ids } : null;
-    toastEl = ui.toast(text, back ? { action: 'Undo', onAction: undo, ms: 8000 } : {});
+    toastEl?.remove(); if (back) undoSteps = [...undoSteps.slice(-19), { text, back, ids }];
+    toastEl = ui.toast(text, back ? { action: 'Undo', onAction: undo, ms: 8000 } : { kind: 'info' });
   }
   function undo() {
-    if (!undoStep) return;
-    const s = undoStep; undoStep = null; toastEl?.remove(); s.back(); hooks.undone?.(s.ids); render(); ui.say('Undone');
+    const s = undoSteps.pop(); if (!s) return tell('Nothing left to undo');
+    s.back(); hooks.undone?.(s.ids); render(); toastEl?.remove();
+    const before = undoSteps.at(-1); // one step further back is offered by name, because an undo cannot be undone
+    toastEl = ui.toast(before ? `Undone. Before that: “${before.text}”` : `Undone: “${s.text}”`, before ? { kind: 'info', action: 'Undo', onAction: undo, ms: 8000 } : { kind: 'info' });
   }
   const DO = {
     archive(ids) { const back = ids.every((id) => get(id).folder !== 'inbox'); act(ids, (i) => { i.folder = back ? 'inbox' : 'archive'; if (!back) i.unread = false; }, ids.length > 1 ? `${back ? 'Moved to the inbox' : 'Archived'}: ${ids.length} messages` : `${back ? 'Back in the inbox' : 'Archived'}: ${short(get(ids[0]).sub)}`); },
@@ -263,8 +271,8 @@
     bin(ids) { act(ids, (i) => { i.folder = 'bin'; }, ids.length > 1 ? `${ids.length} messages moved to the bin` : `Moved to the bin: ${short(get(ids[0]).sub)}`); },
     unread(ids, is = true) { act(ids, (i) => { i.unread = is; }, ids.length > 1 ? `${ids.length} messages marked as ${is ? 'unread' : 'read'}` : `Marked as ${is ? 'unread' : 'read'}`); },
     send(id, text, also) {
-      act([id], (i) => { i.msgs.push({ me: true, at: new Date(NOW), body: text.split(/\n+/) }); i.draft = undefined; i.unread = false; i.answered = true; if (also) i.folder = 'archive'; hooks.sent?.(i); }, hooks.sentText?.(get(id)) ?? `Reply sent to ${get(id).name}`);
-      const s = undoStep.back; undoStep.back = () => { s(); get(id).draft = text; };
+      act([id], (i) => { i.msgs.push({ me: true, fresh: true, at: new Date(NOW), body: text.split(/\n+/) }); i.draft = undefined; i.unread = false; i.answered = true; if (also) i.folder = 'archive'; hooks.sent?.(i); }, hooks.sentText?.(get(id)) ?? `Reply sent to ${get(id).name}`);
+      const step = undoSteps.at(-1), s = step.back; step.back = () => { s(); get(id).draft = text; };
     },
   };
   const lower = (t) => (/^(This|Tom)/.test(t) ? t[0].toLowerCase() + t.slice(1) : `on ${t}`).replace(/ (?=[ap]m$)/, '\u00a0');
@@ -291,7 +299,7 @@
   document.addEventListener('click', (e) => {
     if (e.target.closest('.ui-navbar a')) e.preventDefault();
     const b = e.target.closest('[data-act]'); if (!b || !H[b.dataset.act] || b.disabled) return;
-    const away = ['archive', 'bin', 'done'].includes(b.dataset.act); if (away && performance.now() < still) return;
+    const away = ['archive', 'bin', 'done', 'single'].includes(b.dataset.act); if (away && performance.now() < still) return;
     H[b.dataset.act](b.dataset.id, b, e); if (away) still = performance.now() + 400;
   });
 
@@ -306,8 +314,10 @@
   });
 
   /* ---- keys: single letters, never while typing or while something floats on top ---- */
-  let KEYS = {};
-  function setKeys(list) { KEYS = Object.fromEntries(list.flatMap(([k, , fn]) => k.split(' ').map((x) => [x, fn]))); $('#keylist').innerHTML = [...list, ['z', 'Undo the last thing'], ['mod+enter', 'Send the reply you are writing'], ['?', 'Show this list']].map(([k, what]) => `<dt>${k.split(' ').map((x) => `<kbd class="ui-kbd">${esc(ui.keyText({ arrowdown: 'down', arrowup: 'up', arrowleft: 'left', arrowright: 'right' }[x] ?? x))}</kbd>`).join('')}</dt><dd>${esc(what)}</dd>`).join(''); }
+  /* R where nobody reads replies says so, and the letters somebody goes on typing do nothing until they pause. */
+  let KEYS = {}, mute = 0;
+  const reply = (box, who) => { if (box) return box.focus(); mute = performance.now() + 700; tell(`${who} does not read replies`); };
+  function setKeys(list) { KEYS = Object.fromEntries(list.flatMap(([k, , fn]) => k.split(' ').map((x) => [x, fn]))); $('#keylist').innerHTML = [...list, ['z', 'Undo the last thing. Again: the one before it'], ['mod+enter', 'Send the reply you are writing'], ['?', 'Show this list']].map(([k, what]) => `<dt>${k.split(' ').map((x) => `<kbd class="ui-kbd">${esc(ui.keyText({ arrowdown: 'down', arrowup: 'up', arrowleft: 'left', arrowright: 'right' }[x] ?? x))}</kbd>`).join('')}</dt><dd>${esc(what)}</dd>`).join(''); }
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.isComposing) return;
     const typing = e.target.matches('input:not([type=checkbox]), textarea, select');
@@ -316,10 +326,11 @@
     if (e.metaKey || e.ctrlKey || e.altKey || $('[popover]:popover-open:not(.ui-toasts, .ui-tooltip)')) return;
     const top = $$('dialog:modal').at(-1); if (top && top.id !== 'reader') return;
     const k = e.key.toLowerCase();
+    if (k.length === 1 && performance.now() < mute) { mute = performance.now() + 700; return e.preventDefault(); }
     if (e.repeat && !/^(arrow|j$|k$)/.test(k)) return e.preventDefault(); // holding E down archives one, not all
     if (k === 'z') { e.preventDefault(); return undo(); }
     if (k === '?') { e.preventDefault(); return ui.open('keys'); }
-    if (top) { const id = top.dataset.id, b = { e: '[data-act="archive"]', h: '[data-later]', u: '[data-act="unread"]' }[k]; if (b) { e.preventDefault(); $(b, top)?.click(); } else if (k === 'r') { e.preventDefault(); $('textarea', top)?.focus(); } return id; }
+    if (top) { const id = top.dataset.id, b = { e: '[data-act="archive"]', h: '[data-later]', u: '[data-act="unread"]' }[k]; if (b) { e.preventDefault(); $(b, top)?.click(); } else if (k === 'r') { e.preventDefault(); reply($('textarea', top), get(id).name); } return id; }
     const fn = KEYS[k]; if (!fn) return;
     if ((k === 'enter' || k === ' ' || k.startsWith('arrow')) && fn(e) === false) return;
     if (!(k === 'enter' || k === ' ' || k.startsWith('arrow'))) fn(e);
@@ -356,6 +367,8 @@
 
   /* ======== Three-pane inbox: everything above is the same in all layouts ======== */
   let folder = 'inbox', only = 'all', q = '', cur = null, shown = [], stay = new Set(), timer = 0, refocus = false, touched = false;
+  const rowAt = (i) => (folder === 'sent' ? last(i).at : when(i)); // in Sent the time is that of your answer
+  let picked = new Set(), picking = false, anchor = null;
   $('#find').innerHTML = searchBox('q', 'ui-control--sm');
   const listNow = () => { const l = q ? find(q) : inFolder(folder); return only === 'unread' ? l.filter((i) => i.unread || stay.has(i.id)) : l; };
 
@@ -363,14 +376,18 @@
     const ready = state !== 'loading' && state !== 'error', was = shown;
     shown = ready ? listNow() : [];
     if (ready && !shown.some((i) => i.id === cur)) cur = shown[0]?.id ?? null;
+    picked = new Set([...picked].filter((id) => shown.some((i) => i.id === id)));
+    const many = picked.size > 0, ids = [...picked].join(' '), put = folder === 'inbox' || folder === 'later' ? 'Archive' : 'To inbox';
+    $('#bulk').hidden = !many; $('#show').hidden = many; $('#three').classList.toggle('is-picking', many || picking);
+    if (many) paint($('#bulk'), `<input type="checkbox" class="ui-check" id="all" data-f="all" aria-label="Select all ${shown.length}" ${picked.size === shown.length ? 'checked' : 'data-ui-some'}><span class="grow" role="status">${picked.size} selected</span>${[['archive', put === 'Archive' ? 'archive' : 'inbox', put, 'data-act="many" data-id="archive"'], ['later', 'clock', 'Later', `data-ui-menu="m-later" data-ui-align="end" data-later="${ids}"`], ['read', 'mail', 'Mark as read', 'data-act="many" data-id="read"'], ['bin', 'trash', 'Move to bin', 'data-act="many" data-id="bin"'], ['none', 'x', 'Clear the selection', 'data-act="many" data-id="none"']].map(([f, ic, l, a]) => `<button type="button" class="ui-btn ui-btn--sm ui-btn--icon" ${a} data-f="m-${f}" aria-label="${l}" title="${l}">${icon(ic, 'sm')}</button>`).join('')}`);
     drawFolders(folder);
     paint($('#folders'), FOLDERS.map(([f, n, ic]) => { const c = f === 'inbox' ? items.filter((i) => i.folder === f && i.unread).length : f === 'later' ? inFolder(f).length : 0; return `<button type="button" class="ui-nav__item" data-act="folder" data-id="${f}" data-f="f-${f}" ${f === folder && !q ? 'aria-current="true"' : ''}>${icon(ic)}<span>${n}</span>${c && ready ? `<span class="ui-count" aria-label="${f === 'inbox' ? `${c} unread` : c}">${c}</span>` : ''}</button>`; }).join(''));
     $('#title').innerHTML = titleBtn(folder);
     $('#count').textContent = ready ? (q ? `${shown.length} found` : plural(shown.length, 'message')) : '';
     let day = '';
     paint($('#rows'), state === 'loading' ? skeleton() : state === 'error' ? oops() : !shown.length ? (q ? noHits(q) : only === 'unread' ? `<div class="ui-empty">${ui.art('done')}<h3>Nothing unread</h3><p>You have seen everything in this folder.</p></div>` : empty(folder)) : `<ul class="plain">${shown.map((i) => {
-      const g = q ? '' : dayGroup(when(i)), head = g !== day ? `<li><h3 class="dayhead">${g}</h3></li>` : ''; day = g;
-      return `${head}<li class="rowwrap"><button type="button" class="row ${i.unread ? 'is-new' : ''}" data-act="pick" data-id="${i.id}" data-f="row-${i.id}" ${i.id === cur ? 'aria-current="true"' : ''} tabindex="${i.id === cur ? 0 : -1}">${i.unread ? '<span class="dot"></span><span class="ui-sr">Unread</span>' : ''}<b class="ui-truncate" style="grid-column:1">${ui.mark(i.name, q)}</b><time>${i.folder === 'later' ? esc(i.until.split(',')[0].replace(/^This afternoon/, 'Today')) : shortTime(when(i))}</time><span class="ui-truncate sub">${ui.mark(i.sub, q)}</span><span class="ui-truncate pre">${i.draft ? `<span class="draft">Draft:</span> ${esc(i.draft)}` : esc(snippet(i))}</span></button><span class="quick"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" tabindex="-1" aria-label="${i.folder === 'inbox' ? 'Archive' : 'Move to inbox'}: ${esc(i.sub)}" data-act="archive" data-id="${i.id}">${icon('archive', 'sm')}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" tabindex="-1" aria-label="Later: ${esc(i.sub)}" data-ui-menu="m-later" data-later="${i.id}">${icon('clock', 'sm')}</button></span></li>`; }).join('')}</ul>`);
+      const g = q ? '' : dayGroup(rowAt(i)), head = g !== day ? `<li><h3 class="dayhead">${g}</h3></li>` : ''; day = g;
+      return `${head}<li class="rowwrap ${picked.has(i.id) ? 'is-on' : ''}"><input type="checkbox" class="ui-check" tabindex="-1" data-pick="${i.id}" data-f="c-${i.id}" aria-label="Select ${esc(short(i.sub))}" ${picked.has(i.id) ? 'checked' : ''}><button type="button" class="row ${i.unread ? 'is-new' : ''}" data-act="pick" data-id="${i.id}" data-f="row-${i.id}" ${i.id === cur ? 'aria-current="true"' : ''} tabindex="${i.id === cur ? 0 : -1}">${i.unread ? '<span class="dot"></span><span class="ui-sr">Unread</span>' : ''}<b class="ui-truncate" style="grid-column:1">${ui.mark(i.name, q)}</b><time>${i.folder === 'later' ? esc(i.until.split(',')[0].replace(/^This afternoon/, 'Today')) : shortTime(rowAt(i))}</time><span class="ui-truncate sub">${ui.mark(i.sub, q)}</span><span class="ui-truncate pre">${i.draft ? `<span class="draft">Draft:</span> ${esc(i.draft)}` : esc(snippet(i))}</span></button><span class="quick"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" tabindex="-1" aria-label="${i.folder === 'inbox' ? 'Archive' : 'Move to inbox'}: ${esc(i.sub)}" data-act="archive" data-id="${i.id}">${icon(i.folder === 'inbox' ? 'archive' : 'inbox', 'sm')}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" tabindex="-1" aria-label="Later: ${esc(i.sub)}" data-ui-menu="m-later" data-later="${i.id}">${icon('clock', 'sm')}</button></span></li>`; }).join('')}</ul>`);
     const i = cur && get(cur), box = $('#read'), changed = box.dataset.id !== `${cur}`;
     if (!i) { box.innerHTML = ready ? `<div class="ui-empty">${icon('mail')}<h3>No message open</h3><p>Pick one from the list to read it here.</p></div>` : ''; $('#readbar').innerHTML = $('#foot').innerHTML = ''; }
     else {
@@ -380,7 +397,7 @@
     }
     box.dataset.id = cur;
     const inMsg = $('#three').dataset.show === 'msg' && i;
-    paint($('#top'), inMsg ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Back to the list" data-act="back" data-f="back">${icon('arrow-left')}</button><span class="grow"></span>${actions(i)}` : `<h1 class="grow" style="padding-left:16px">${titleBtn(folder)}</h1>`);
+    paint($('#top'), inMsg ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Back to the list" data-act="back" data-f="back">${icon('arrow-left')}</button><span class="grow"></span>${actions(i)}` : `<h1 class="grow" style="padding-left:16px">${titleBtn(folder)}</h1><button type="button" class="ui-btn ui-btn--ghost" data-act="picking" data-f="picking">${picking ? 'Done' : 'Select'}</button>`);
     if (refocus) { refocus = false; setTimeout(() => { if (document.activeElement === document.body || $('#rows').contains(document.activeElement)) rowOf(cur)?.focus({ focusVisible: false }); rowOf(cur)?.scrollIntoView({ block: 'nearest' }); }); }
   };
 
@@ -390,17 +407,31 @@
     cur = id; clearTimeout(timer); if (now) get(id).unread = false; else seenSoon(id);
     render(); rowOf(id)?.scrollIntoView({ block: 'nearest' });
   }
-  H.pick = (id) => { if (phone.matches) { $('#three').dataset.show = 'msg'; pick(id, { now: true }); $('.subject').focus({ preventScroll: true }); } else pick(id, { now: true }); };
+  H.pick = (id, b, e) => { if (picking || e?.metaKey || e?.ctrlKey || e?.shiftKey) toggle(id, e?.shiftKey); else if (phone.matches) { $('#three').dataset.show = 'msg'; pick(id, { now: true }); $('.subject').focus({ preventScroll: true }); } else pick(id, { now: true }); };
   H.back = () => { $('#three').dataset.show = 'list'; render(); rowOf(cur)?.scrollIntoView({ block: 'center' }); rowOf(cur)?.focus({ preventScroll: true, focusVisible: false }); };
-  H.folder = (f) => { folder = f; q = $('#q').value = ''; only = 'all'; $$('.ui-segment button').forEach((b, n) => b.setAttribute('aria-pressed', !n)); cur = null; $('#three').dataset.show = 'list'; $('#rows').scrollTop = 0; render(); };
+  /* Several at once: press the tick that shows on a row, or hold Ctrl, Cmd or Shift while pressing rows. The open message stays open. */
+  function toggle(id, range) {
+    const is = !picked.has(id), a = shown.findIndex((i) => i.id === (anchor ?? cur)), b = shown.findIndex((i) => i.id === id);
+    (range && a >= 0 ? shown.slice(Math.min(a, b), Math.max(a, b) + 1) : [shown[b]]).forEach((i) => (is ? picked.add(i.id) : picked.delete(i.id))); anchor = id; getSelection()?.removeAllRanges(); render();
+  }
+  document.addEventListener('click', (e) => { const c = e.target.closest('[data-pick]'); if (c) toggle(c.dataset.pick, e.shiftKey); });
+  document.addEventListener('change', (e) => { if (e.target.id !== 'all') return; picked = new Set(e.target.checked ? shown.map((i) => i.id) : []); render(); });
+  const clearPicks = () => { picked.clear(); anchor = null; };
+  H.picking = () => { picking = !picking; if (!picking) clearPicks(); render(); };
+  H.many = (what) => { const ids = [...picked]; clearPicks(); picking = false; if (what === 'archive') DO.archive(ids); if (what === 'bin') DO.bin(ids); if (what === 'read') DO.unread(ids, false); if (what === 'archive' || what === 'bin') hooks.gone(ids); render(); setTimeout(() => rowOf(cur)?.focus({ preventScroll: true, focusVisible: false })); };
+  /* Every folder keeps its place: a look into the archive ends where it began. */
+  const places = {};
+  H.folder = (f) => { places[folder] = { cur, top: $('#rows').scrollTop }; clearPicks(); picking = false; folder = f; q = $('#q').value = ''; only = 'all'; $$('.ui-segment button').forEach((b, n) => b.setAttribute('aria-pressed', !n)); cur = places[f]?.cur ?? null; $('#three').dataset.show = 'list'; render(); $('#rows').scrollTop = places[f]?.top ?? 0; };
   /* Putting away the open message opens the next one. Putting away another row leaves the page as it is and closes the gap. */
   let wasOpen = true;
   hooks.gone = (ids) => {
+    if (ids.some((id) => picked.has(id))) { clearPicks(); picking = false; }
     const at = shown.findIndex((i) => ids.includes(i.id)), next = [...shown.slice(at + 1), ...shown.slice(0, at).reverse()].find((i) => !ids.includes(i.id))?.id ?? null;
     wasOpen = ids.includes(cur); if (wasOpen) { cur = next; refocus = true; if (phone.matches) $('#three').dataset.show = 'list'; else if (next) seenSoon(next); }
     else setTimeout(() => { if (document.activeElement === document.body) rowOf(next)?.focus({ preventScroll: true, focusVisible: false }); });
   };
   hooks.undone = (ids) => { if (get(ids[0]).folder !== folder) return; if (wasOpen || ids[0] === cur) { cur = ids[0]; refocus = true; clearTimeout(timer); } else setTimeout(() => rowOf(ids[0])?.scrollIntoView({ block: 'nearest' })); };
+  hooks.afterSend = (id, also) => { if (also) return; if (phone.matches) setTimeout(() => $('.subject')?.focus({ preventScroll: true })); else refocus = true; };
   hooks.unread = (id) => { clearTimeout(timer); if (phone.matches) $('#three').dataset.show = 'list'; };
   /* Searching is a side trip: clearing the box brings back the place in the list and the message that was open. */
   let spot = null;
@@ -408,7 +439,7 @@
   $('.ui-segment').addEventListener('ui:change', (e) => { only = e.detail.value; stay = new Set(items.filter((i) => i.unread).map((i) => i.id)); render(); });
   const step = (n) => { const at = shown.findIndex((i) => i.id === cur), to = shown[at + n]; if (to) { pick(to.id); rowOf(to.id)?.focus(); } };
   const inList = () => $('#rows').contains(document.activeElement);
-  setKeys([['j', 'Next message', () => step(1)], ['k', 'Message before', () => step(-1)], ['arrowdown', 'Next message, when the list has the focus', () => (inList() ? step(1) : false)], ['arrowup', 'Message before, when the list has the focus', () => (inList() ? step(-1) : false)], ['r', 'Reply', () => $('#foot textarea')?.focus()], ['e', 'Archive', () => cur && H.archive(cur)], ['h', 'Later', () => $(phone.matches ? '#top [data-later]' : '#readbar [data-later]')?.click()], ['u', 'Mark as unread', () => cur && H.unread(cur)], ['/', 'Search', () => $('#q').focus()]]);
+  setKeys([['j', 'Next message', () => step(1)], ['k', 'Message before', () => step(-1)], ['arrowdown', 'Next message, when the list has the focus', () => (inList() ? step(1) : false)], ['arrowup', 'Message before, when the list has the focus', () => (inList() ? step(-1) : false)], ['r', 'Reply', () => cur && reply($('#foot textarea'), get(cur).name)], ['x', 'Select the message', () => { const id = cur; if (id) { toggle(id); rowOf(id)?.focus(); } }], ['e', 'Archive the message or the selection', () => (picked.size ? H.many('archive') : cur && H.archive(cur))], ['h', 'Later', () => $(picked.size ? '#bulk [data-later]' : phone.matches ? '#top [data-later]' : '#readbar [data-later]')?.click()], ['u', 'Mark as unread', () => cur && H.unread(cur)], ['escape', 'Clear the selection', () => { clearPicks(); picking = false; render(); }], ['/', 'Search', () => $('#q').focus()]]);
   render();
 </script>
 </body>

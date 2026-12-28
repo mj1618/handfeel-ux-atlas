@@ -4,7 +4,7 @@
 After days away, a few sentences say what changed and what needs you.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who come back after days or weeks: managers, clients, part-time staff, people back from holiday
 - Avoid when: People have the product open all day, or need every single event for the record
@@ -89,3 +89,12 @@ One column in the same order: tasks with their button at the right, sentences, t
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md): A list opens under the bell, new ones first. Press one to go there.
 - [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+
+## Tested by agents, not by people
+
+- Feel: Like a colleague telling you what you missed. Clear in seconds, and no use for anything finer.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 5.2 of 7
+- Easy: What needs you is a short list of tasks, each with one button; Each sentence opens the events it was made from; A month was hardly longer than a week
+- Hard: No way to mute, or to mark one event; The sentences have to be right: a question left out of “Needs you” is easily missed
+- Still open: Needs a bell or an inbox next to it, for single events and for muting; The sentences are written by hand in the demo. How well a system writes them was not tested
+- Verdict: ship-with-caveats

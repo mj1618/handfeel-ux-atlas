@@ -43,6 +43,7 @@ Rebuild it with the product's own components.
 ## States
 
 - Default: a possible day is shown.
+- No day chosen in this month yet: "22 days in July with room for 8".
 - Blocked day: "All 30 seats are taken."
 - Too few seats: "Only 5 seats left, and you are 8."
 - Nothing in this month: one panel for the whole month, "Closed in June", the reason and "Go to July".
@@ -54,7 +55,7 @@ Rebuild it with the product's own components.
 
 - Arrows, Home, End, Page Up and Down as in any calendar
 - Enter or Space: look at the day
-- Tab: to the button in the panel
+- Tab: through the number of guests to the buttons in the panel
 
 ## On a phone
 

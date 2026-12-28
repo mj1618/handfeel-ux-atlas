@@ -29,7 +29,7 @@
   .tags > .none { padding: 0 8px; color: var(--text-muted); }
   .panel { width: min(360px, calc(100vw - 16px)); } .panel:popover-open { display: flex; flex-direction: column; }
   .panel__title { margin: 0; padding: 12px 14px 0; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); outline: 0; } .panel__title b { color: var(--text); font-weight: var(--fw-strong); }
-  .panel__top { padding: 8px 12px 8px; } .panel__list { height: clamp(140px, 100dvh - 330px, 252px); border-top: 1px solid var(--line); } .panel__list .ui-option { min-height: 40px; }
+  .panel__top { padding: 8px 12px 8px; } .panel__list { height: clamp(140px, 100dvh - 330px, 266px); border-top: 1px solid var(--line); } .panel__list .ui-option { min-height: 40px; }
   .panel__list .is-make { margin-top: 4px; } .panel__list .is-make::before { content: ""; position: absolute; inset: -3px 4px auto; border-top: 1px solid var(--line); } .panel__list > .is-make:first-child::before { display: none; }
   .panel__foot { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 12px 8px 14px; border-top: 1px solid var(--line); } .panel__foot > p { flex: 1; min-width: 0; margin: 0; }
   .empty { margin: 0; padding: 16px 10px; color: var(--text-muted); }
@@ -83,11 +83,12 @@
       const n = (t) => f.who.filter((g) => g.tags.includes(t)).length, tags = [...new Set(f.who.flatMap((g) => g.tags))].sort((a, b) => n(b) - n(a));
       $(`#${f.id}-t`).innerHTML = tags.map((t) => `<span class="ui-token" title="${esc(t)}"><span>${esc(t)}</span>${n(t) < f.who.length ? `<small>${n(t)} of ${f.who.length}</small>` : ''}</span>`).join(' ') || '<span class="none">Add tags</span>';
     }
+    if (by && panel.matches(':popover-open')) ui.place(panel, by);   // the field may have grown a row: never cover it
   }
+  let by = null, shutAt = 0, shutBy = null;
   $$('[data-tag]').forEach((b) => { b.onclick = () => open(b, FIELDS.find((f) => f.id === b.dataset.tag)); });
 
   /* ---- the picker ---- */
-  let by = null, shutAt = 0, shutBy = null;
   function open(b, f, quiet) {
     if (shutBy === b && performance.now() - shutAt < 250) return;   // the press that closed it does not open it again
     by = b; on = f.who; may = f.id !== 'fixed'; undo = null; start = new Map(on.map((g) => [g, [...g.tags]])); find.value = ''; find.placeholder = may ? 'Find or add a tag' : 'Find a tag'; find.setAttribute('aria-label', find.placeholder);

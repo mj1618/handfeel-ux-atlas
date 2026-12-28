@@ -86,4 +86,5 @@ The stage stays. The bar with time, height and numbers goes across the top, the 
 ## Also consider
 
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
+- [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.

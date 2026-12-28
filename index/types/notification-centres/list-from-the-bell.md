@@ -4,7 +4,7 @@
 A list opens under the bell, new ones first. Press one to go there.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most products: a few notifications a day, and work that happens on other pages
 - Avoid when: Handling notifications is the work itself, or people get more than about 20 a day
@@ -94,3 +94,12 @@ The panel fills the screen, with a cross at the top right. The rows are the same
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md): All updates about one task are one row with a count. Unfold it, or mute it.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+
+## Tested by agents, not by people
+
+- Feel: Familiar and quick for a handful. With 312 waiting, the panel stops helping and the page behind it takes over.
+- Reached 10 of 10 goals, 2 presses on average, ease 6 of 7
+- Easy: The row itself said when the fix is due, and one press opened the task; Mark all as read had its Undo right in the panel; Mute sits in the same menu on every row
+- Hard: A question looks like any other row; The panel closes after each press, so the next item means opening it again
+- Still open: The panel has no mark on rows that wait for an answer. That needs the page behind “See all”
+- Verdict: ship

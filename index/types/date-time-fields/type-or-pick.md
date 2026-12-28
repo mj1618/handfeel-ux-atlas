@@ -37,9 +37,9 @@ Rebuild it with the product's own components.
 - 6/7 is read in local order. It asks only when both orders give a day that may be chosen; if one is impossible or out of range it takes the other in silence.
 - A weekday that does not match its date is refused: "14 May is a Friday."
 - Distance is exact up to 20 days, then in weeks, then in months, with "about" when it is rounded.
-- The panel never opens by itself. While it is open and the box is typed in, it turns to the date being written and repeats the reading at its foot. It closes when a question has to be asked, on Escape, and on a press elsewhere. After an error, Enter selects the text, so the next try replaces it.
+- The panel never opens by itself. While it is open and the box is typed in, it turns to the date being written, or to the last month allowed when that date is too far ahead, and repeats the reading at its foot. It closes when a question has to be asked, on Escape, on a press elsewhere, and when Enter is refused, so the reason under the box is in view.
 - Days that cannot be chosen are pale but can be reached; pressing one says why at the foot of the panel. The month arrows stop at the first and last month allowed.
-- A finished date is selected whole when the box gets focus, so typing replaces it.
+- A finished date, and one that was refused, is selected whole when the box gets focus, so the next try replaces it.
 
 ## States
 

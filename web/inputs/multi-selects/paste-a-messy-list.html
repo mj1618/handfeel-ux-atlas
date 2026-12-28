@@ -140,16 +140,16 @@ mailto:nina.novak@example.com`;
   const nav = ui.listbox(el, list, { first: false, pick: (o) => { if (document.activeElement !== el) return; el.value = ''; take(o.dataset.mail); shut(); } });
   const isShown = () => list.matches(':popover-open'), shut = () => { ui.hide(list); el.setAttribute('aria-expanded', false); nav.set(null); };
   function suggest() {
-    const q = el.value.trim(), hits = q && !at ? LIVE.filter((b) => !box.some((p) => p.mail === b.mail) && ui.matches(`${b.name} ${b.mail}`, q)).slice(0, 6) : []; if (!hits.length) return shut();
-    list.innerHTML = hits.map((b) => `<div class="ui-option" role="option" data-mail="${b.mail}"><span class="ui-two"><span>${ui.mark(b.name, q)}</span><small>${esc(b.mail)}</small></span></div>`).join('');
-    if (!isShown()) ui.show(list, field, { width: true, manual: true }); el.setAttribute('aria-expanded', true); ui.place(list, field, { width: true }); nav.refresh(); nav.set(nav.all()[0], false);
+    const q = el.value.trim(), ask = q && !at, hits = ask ? LIVE.filter((b) => !box.some((p) => p.mail === b.mail) && ui.matches(`${b.name} ${b.mail}`, q)).slice(0, 6) : [], there = ask && !hits.length && box.some((p) => ui.matches(`${p.name} ${p.mail}`, q)); if (!hits.length && (!ask || q.includes('@'))) return shut();
+    list.innerHTML = hits.map((b) => `<div class="ui-option" role="option" data-mail="${b.mail}"><span class="ui-two"><span>${ui.mark(b.name, q)}</span><small>${esc(b.mail)}</small></span></div>`).join('') || `<p class="ui-listbox__none">${there ? `“${esc(q)}” is already added` : `Nobody matches “${esc(q)}”. Type a full email address to invite somebody new.`}</p>`;
+    if (!isShown()) ui.show(list, field, { width: true, manual: true }); el.setAttribute('aria-expanded', true); ui.place(list, field, { width: true }); nav.refresh(); nav.set(nav.all()[0] ?? null, false);
   }
   const commit = () => { const t = el.value.trim(); if (!t) { at = null; return; } el.value = ''; shut(); take(t); };
   el.addEventListener('input', () => { $('#error').hidden = true; suggest(); });
   el.addEventListener('paste', (e) => { const t = e.clipboardData.getData('text'); if (!/[\n,;\t]|\S@\S+\s+\S/.test(t.trim())) return; e.preventDefault(); shut(); take(t, true); });
   el.addEventListener('keydown', (e) => {
     const empty = !el.value, n = box.length;
-    if (e.key === 'Escape' && isShown()) { e.preventDefault(); shut(); }
+    if (e.key === 'Escape' && (isShown() || !empty)) { e.preventDefault(); if (isShown()) shut(); else if (at) commit(); else el.value = ''; }
     else if (e.key === ',' || e.key === ';' || (e.key === 'Enter' && (!nav.active || !isShown())) || (e.key === ' ' && good(el.value.trim()))) { e.preventDefault(); commit(); }
     else if ((e.key === 'Backspace' && empty && !e.repeat || e.key === 'ArrowLeft' && el.selectionEnd === 0) && n) { e.preventDefault(); shut(); step(n - 1); }
     else if (ui.isKey(e, 'mod+z') && empty && undo) { e.preventDefault(); back(); }
@@ -162,7 +162,7 @@ mailto:nina.novak@example.com`;
     else if (e.key === 'Escape') { e.preventDefault(); el.focus(); } else if (ui.isKey(e, 'mod+z') && undo) { e.preventDefault(); back(); el.focus(); }
     else if (e.key.length === 1 && e.key !== ' ' && !e.metaKey && !e.ctrlKey) el.focus();
   });
-  field.addEventListener('click', (e) => { const chip = e.target.closest('.chip'); if (!chip) return el.focus(); const i = +chip.dataset.i; e.target.closest('[data-x]') ? off(i, e.detail ? undefined : i) : edit(i); });
+  field.addEventListener('click', (e) => { const chip = e.target.closest('.chip'); if (!chip) return el.focus(); const i = +chip.dataset.i; e.target.closest('[data-x]') ? (off(i, e.detail ? undefined : i), e.detail && matchMedia('(pointer: fine)').matches && el.focus()) : edit(i); });
   $('#result').addEventListener('click', (e) => { if (e.target.closest('#undo')) { back(); el.focus(); } });
   $('#clear').onclick = () => { const was = snap(), n = box.length; box = []; result = `${n} removed.`; undo = was; draw(); ui.say(result); $('#undo').focus({ focusVisible: false }); };
 
@@ -182,7 +182,8 @@ mailto:nina.novak@example.com`;
   $('#paste').onclick = async () => {
     let t = '', no = false; try { t = await navigator.clipboard.readText(); } catch { t = clip; no = true; }   // where the browser says no, use what was copied here
     if (t.trim()) return take(t, true);
-    result = no ? 'This browser does not allow that. Press in the field and paste there.' : 'Nothing is copied yet. Copy a list first.'; undo = null; draw(); ui.say(result);
+    const touch = matchMedia('(pointer: coarse)').matches;
+    result = no ? (touch ? 'This browser does not allow that. Hold a finger on the field and choose Paste.' : `This browser does not allow that. Press ${ui.keyText('mod+v')} now to paste.`) : 'Nothing is copied yet. Copy a list first.'; undo = null; draw(); if (no && !touch) el.focus(); ui.say(result);
   };
   $('#form').onsubmit = (e) => {
     e.preventDefault(); const bad = held.filter((h) => h.why !== 'sent').length;

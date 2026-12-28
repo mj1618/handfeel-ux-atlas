@@ -36,8 +36,8 @@ Rebuild it with the product's own components.
 - Choosing the shared value in a store removes the override.
 - When the shared value later becomes the same as an override, the override stays and says so: “Changed for Melbourne, same value as all stores”.
 - A shared change reaches every store without an override at once. Stores with their own value keep it unless “Lock for all stores” is ticked.
-- Every save has an Undo in the row that also brings back overrides that were dropped.
-- One row is open at a time; an unsaved change has to be saved or cancelled first.
+- Every save has an Undo in the row that also brings back overrides that were dropped. A shared save names who does not follow: “Saved. Melbourne keeps 60 days.”
+- One row is open at a time. With an unsaved change, another row, another store or “Show only changed” does not take it away: the open row says “Save or cancel this change first.” and Save gets the focus.
 - Removing the lock lets stores differ again, but does not bring back what they had.
 - The tab is part of the address (#mel), so a store’s settings can be sent as a link.
 
@@ -67,6 +67,7 @@ The tabs scroll sideways and show only the number of changes. Each row has three
 - Every action names its setting: “Change: Return window”.
 - Changed, shared or locked is always said in words. The mark and the bold type only repeat it.
 - After saving, the value and where it comes from are announced.
+- A refused value is announced with the reason, and the focus goes back to the field.
 
 ## Wording
 
@@ -88,8 +89,8 @@ The tabs scroll sideways and show only the number of changes. Each row has three
 ## Tested by agents, not by people
 
 - Feel: Clear about how far a change reaches. There is more to read in every row.
-- Reached 10 of 10 goals, 2 presses on average, ease 6.3 of 7
-- Easy: You see which stores differ and by how much without opening anything; The button says how far it goes: “Save for Melbourne”; The open row says which stores keep their own value; Reset goes back to the shared value in one press
+- Reached 10 of 10 goals, 2.8 presses on average, ease 6.1 of 7
+- Easy: You see which stores differ and by how much without opening anything; The button says how far it goes: “Save for Melbourne”; After a shared change it says who keeps another value; An unsaved change survives a press on another store
 - Hard: The page opens on one store, so a change for all needs the right tab first; Every row has a line about its origin, also when nothing is special
 - Still open: One flat list of 10 settings; with many more it needs topics or a search
 - Verdict: ship

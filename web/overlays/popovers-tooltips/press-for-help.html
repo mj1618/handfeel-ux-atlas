@@ -12,7 +12,7 @@
 <style>
   body { background: var(--surface); }
   main { display: grid; grid-template-columns: repeat(3, 312px); justify-content: center; gap: 40px 40px; padding: 40px 24px; }
-  .spec { min-width: 0; min-height: 316px; }
+  .spec { position: relative; min-width: 0; min-height: 316px; }
   .cap { margin: 0 0 20px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
   .thing { min-height: 66px; } .thing p { margin: 0; line-height: 24px; }
   .label { display: flex; align-items: center; gap: 2px; height: 20px; margin-bottom: 6px; }
@@ -23,8 +23,11 @@
   .fig { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-block: 1px solid var(--line); }
   .fig > span { display: flex; align-items: center; gap: 2px; } .fig b { font-size: var(--fs-20); font-weight: var(--fw-strong); }
   .pop { position: relative; width: 100%; max-width: none; margin-top: 10px; padding: 14px 16px 16px; z-index: 3; } .pop:focus { outline: 0; } .pop:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* In use it floats, so nothing on the page moves when it opens or closes */
+  .pop.is-live { position: absolute; left: 0; top: var(--y); } .pop.is-up { top: auto; bottom: var(--y); margin: 0 0 10px; }
   .pop[hidden] { display: none; }
   .pop::before { content: ""; position: absolute; top: -5px; left: var(--at, 24px); width: 10px; height: 10px; rotate: 45deg; background: inherit; box-shadow: -1px -1px 0 var(--line); }
+  .pop.is-up::before { top: auto; bottom: -5px; box-shadow: 1px 1px 0 var(--line); }
   .pop__head { display: flex; align-items: center; gap: 8px; } .pop h3 { flex: 1; margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
   .pop__head .ui-btn { margin: -8px -8px -8px 0; } .pop p { margin: 4px 0 0; line-height: 21px; text-wrap: pretty; } .pop p + p { margin-top: 10px; }
   .pop .ui-link { display: inline-block; min-height: 24px; } .pop .ui-totals { margin: 10px 0 0; width: 100%; }
@@ -55,8 +58,11 @@
   /* All three stand open to be compared. From the first press on, one at a time, as in a real product. */
   let live = null;
   const point = (p) => { const b = btn(p).getBoundingClientRect(), r = p.getBoundingClientRect(); p.style.setProperty('--at', `${Math.min(Math.max(12, b.left + b.width / 2 - r.left - 5), r.width - 22)}px`); };
+  /* Under the thing it explains. No room there, but room above: above it. */
+  function put(p) { const s = p.closest('.spec'), t = $('.thing', s), y = (v) => p.style.setProperty('--y', `${v}px`); p.classList.add('is-live'); p.classList.remove('is-up'); y(t.offsetTop + t.offsetHeight);
+    const r = t.getBoundingClientRect(), h = p.offsetHeight + 18; if (innerHeight - r.bottom < h && r.top >= h) { p.classList.add('is-up'); y(s.offsetHeight - t.offsetTop); } }
   function close(p, back) { if (p.hidden) return; const had = back || p.contains(document.activeElement); p.hidden = true; btn(p).setAttribute('aria-expanded', false); if (live === p) live = null; if (had) btn(p).focus({ preventScroll: true, focusVisible: back === 'key' }); }
-  function open(p) { pops.forEach((x) => x !== p && close(x)); live = p; p.hidden = false; btn(p).setAttribute('aria-expanded', true); point(p); p.focus({ focusVisible: false }); }
+  function open(p) { pops.forEach((x) => x !== p && close(x)); live = p; p.hidden = false; btn(p).setAttribute('aria-expanded', true); put(p); point(p); p.focus({ focusVisible: false, preventScroll: true }); }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[aria-controls]'), x = e.target.closest('[data-close]'); if (e.target.closest('a')) { e.preventDefault(); ui.toast('The settings page opens here'); return; }
     if (b) { const p = $(`#${b.getAttribute('aria-controls')}`); p.hidden ? open(p) : close(p, 'press'); } else if (x) close(x.closest('.pop'), 'press');
@@ -64,7 +70,7 @@
   /* A press elsewhere closes it, except in the field it explains: people read and fill in at the same time. */
   document.addEventListener('pointerdown', (e) => { if (live) { const s = live.closest('.spec'); if (!live.contains(e.target) && !btn(live).contains(e.target) && !(s.contains(e.target) && e.target.closest('[data-stays]'))) close(live); } });
   document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const p = e.target.closest?.('.pop') ?? live ?? $(`.spec:has(:focus) .pop:not([hidden])`); if (p) { e.preventDefault(); close(p, 'key'); } });
-  const all = () => pops.forEach((p) => p.hidden || point(p)); addEventListener('load', all); addEventListener('resize', all);
+  const all = () => pops.forEach((p) => { if (p.hidden) return; if (p === live) put(p); point(p); }); addEventListener('load', all); addEventListener('resize', all);
   document.addEventListener('ui:state', () => setTimeout(() => { all(); if (ui.state === 'default') return; pops.forEach((p) => close(p)); if (ui.state === 'one-open') { open(pops[0]); $('[data-close]', pops[0]).focus({ focusVisible: true }); } }));
 })();
 </script>

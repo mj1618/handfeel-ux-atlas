@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: Filters, sorting, search, paging and Refresh
 - Avoid when: A first opening, or when old content could be mistaken for the new, such as another patient
-- Gains: People can keep reading while they wait; After a failure the old rows are still there; Changing your mind costs nothing: press the old filter and it is back
+- Gains: People can keep reading while they wait; After a failure the old rows are still there; Changing your mind while it loads costs nothing: press the old filter and it is back
 - Costs: For a moment the filter and the rows do not match, so it has to be said; Needs something to keep, so a first opening needs a spinner or skeleton; Two kinds of wait to build: another filter, and a refresh
 - Seen in: React (documented pattern for search results), SWR (keepPreviousData)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/keep-the-old.html (add `?state=refreshing`, `?state=loaded`, `?state=failed`)
@@ -36,7 +36,7 @@ Rebuild it with the product's own components.
 - The last request wins. An earlier answer that arrives late is thrown away.
 - Another filter makes the old rows the wrong ones, so they turn grey and cannot be pressed.
 - A refresh leaves them right, only older, so they stay as they are and can be used.
-- Pressing the filter that is still on the screen brings it back at once, without waiting.
+- While it loads, pressing the filter whose rows are still on the screen brings them back at once and ends the wait. Once the new rows are in, going back is a new request, unless you keep recent answers.
 - Old rows use the muted text colour, not transparency, so they can still be read.
 - When it fails, the filter goes back to what the rows show.
 - A refresh that finds nothing says "Nothing new."
@@ -62,7 +62,7 @@ The same. The filters take the full width and the line of text has room for two 
 ## Accessibility
 
 - The rows have aria-busy="true" while they are old, and are inert when they belong to another filter
-- One announcement per answer: "2 unpaid orders". A failure is announced with what is still shown
+- "Loading unpaid orders" or "Checking for new orders" is announced once, then the answer: "2 unpaid orders". A failure is announced with what is still shown
 - The moving line is hidden from screen readers. With reduced motion it stands still and the text says it
 
 ## Wording
@@ -84,8 +84,8 @@ The same. The filters take the full width and the line of text has room for two 
 
 ## Tested by agents, not by people
 
-- Feel: The easiest one to work with: there is always something to read.
-- Reached 10 of 10 goals, 1 presses on average, ease 6.6 of 7
-- Easy: Changing your mind is instant; A failure takes nothing away; A refresh says what is new
-- Hard: For a moment the filter and the rows do not match, so the line above has to be read; It does not say that pressing the old filter stops the wait
+- Feel: The easiest to work with: there is always something to read.
+- Reached 8 of 10 goals, 0.7 presses on average, ease 5.8 of 7
+- Easy: Changing your mind during the wait is instant; A failure takes nothing away; A refresh kept every row usable and then said what was new
+- Hard: For a moment the filter and the rows do not match, so the line above has to be read; Nothing says that pressing the old filter ends the wait; Going back after the new rows are in is a new wait
 - Verdict: ship

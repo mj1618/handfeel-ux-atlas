@@ -155,13 +155,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const list = () => { pop.dataset.page = 'list'; pop.innerHTML = `<div role="menu" aria-label="${title}">${items().map((i) => (i ? `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${!!i.on}" data-id="${i.id}"${i.off ? ' disabled' : ''}><span>${i.name}</span><small>${i.when ?? ''}</small></button>` : '<div class="ui-menu__sep"></div>')).join('')}</div>`; };
     /* Your own dates: two days in the months, first and last. For a comparison one day is enough, because the length is already known. */
     function days() {
-      const at = start(); let a = null; pop.dataset.page = 'days'; pop.innerHTML = `<div class="days"><div class="days__head"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Back to the list">${icon('chevron-left')}</button><p role="status">${at.one ? `Choose the first day. It will take ${many(at.one, 'day')} from there.` : 'Choose the first day'}</p></div><div class="ui-cal"></div></div>`;
+      const at = start(); let a = null; pop.dataset.page = 'days'; pop.innerHTML = `<div class="days"><div class="days__head"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Back to the list">${icon('arrow-left')}</button><p role="status">${at.one ? `Choose the first day. It will take ${many(at.one, 'day')} from there.` : 'Choose the first day'}</p></div><div class="ui-cal"></div></div>`;
       const say2 = $('p', pop), cal = rangeCal($('.ui-cal', pop), {
         min: FIRST, max: at.one ? add(at.last, 1 - at.one) : today, size: at.one,
         onPick(d, r) { if (r) { say2.textContent = d > today ? 'That day has not come yet.' : d < FIRST ? `Records start on ${span(FIRST, FIRST)}.` : `From here ${many(at.one, 'day')} would run past the last day.`; return; } if (at.one) return finish(d, add(d, at.one - 1)); if (!a) { a = d; cal.set(a, null, false); say2.textContent = 'Now the last day'; } else finish(d < a ? d : a, d < a ? a : d); },
         onAim(d, r) { if (at.one) { say2.textContent = d && !r ? span(d, add(d, at.one - 1)) : `Choose the first day. It will take ${many(at.one, 'day')} from there.`; } },
       });
-      cal.set(at.a, at.b); cal.set(null, null, false); $('button', pop).onclick = () => { list(); ui.place?.(pop, btn, {}); $('[aria-checked="true"], .ui-menu__item', pop).focus(); };
+      cal.set(at.a, at.b); if (at.one) cal.set(null, null, false); $('button', pop).onclick = () => { list(); ui.place?.(pop, btn, {}); $('[aria-checked="true"], .ui-menu__item', pop).focus(); };
       ui.place(pop, btn, o()); cal.focus();
     }
     const finish = (a, b) => { ui.hide(pop); btn.focus(); onDays(a, b); }, o = () => ({ align: host.id === 'p2' ? 'end' : 'start' });

@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Page title, with the one main button (Add product) at the right
-2. Toolbar: search box, one filter as a dropdown (Any status), and at the right the order as a dropdown (Newest first; Name, A to Z; Best selling first; Lowest stock first)
+2. Toolbar: search box, one filter as a dropdown (Any status), and at the right the order as a dropdown (Newest first; Name, A to Z; Best selling first; Highest stock first; Lowest stock first)
 3. Header row, 36 px, stays at the top of the window: Product, Status, Supplier, In stock, Price
 4. Rows, 52 px. First cell: name in medium weight, category and SKU in small grey text below. Figures at the right edge
 5. Foot: '1 to 25 of 340 products', Previous, Next. With one page only the count
@@ -36,6 +36,7 @@ Rebuild it with the product's own components.
 - A press that ends a text selection, or lands on another control in the row, does not open the record
 - Hover tints the row and underlines the name, so it is clear what will open
 - Search matches every word in any order, over name, SKU, category and supplier. A new search, filter or order goes to page 1
+- Columns keep fixed widths, so they stand still from page to page. A long name ends in dots
 - 25 rows a page. After Next the focus is on the first row and the page is at its top
 - Stepping through records replaces the address instead of adding to history, so Back is always the list
 - If stepping has left the page of the list, the list returns on the page that holds the last record seen
@@ -92,9 +93,8 @@ No header and no columns. Each row is a list item: name with the price at the ri
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to learn: every press does what it looks like, and going back lands on the row I left
-- Reached 4 of 10 goals, 0.8 presses on average, ease 3.6 of 7
-- Easy: One press opens a record and one brings back the exact place; The record has Next and Previous, and going back lands on the last one read
-- Hard: Any question about the most or the total has no answer here
-- Still open: The order menu offers four fixed orders; highest stock is not among them
+- Feel: The quickest way from a name to a record. I never had to think about the table itself
+- Reached 6 of 10 goals, 1.5 presses on average, ease 3.9 of 7
+- Easy: Price and supplier are readable without opening anything at a desk; Stepping to the next record kept the place in the list
+- Hard: Two records can only be read one after the other; A sum over some of the records has no answer here
 - Verdict: ship

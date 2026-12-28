@@ -4,7 +4,7 @@
 A list with the open item beside it. Mark each one Done or Later.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who get dozens a day and answer for each one: project leads, support, editors, maintainers
 - Avoid when: People get a few a week: an empty page with three tabs is more work than a bell
@@ -43,7 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Muting: you only hear if somebody mentions you
 - Undo puts it back in its old place in the list, opens it again and restores unread
 - “Needs me” shows only questions, mentions, reviews and things assigned to you
-- Clear several at once: what you have read, what is older than a week, or everything. Each shows the number first, touch only what the filter shows, and can be undone
+- Clear several at once: what you have read, what is older than a week, or everything. Each shows the number first, touches only what the filter shows, and can be undone
 - Newest first. 50 rows at a time, with “50 of 312”
 - Done is kept for 90 days and can be moved back
 
@@ -93,3 +93,12 @@ The list is one screen, with the line under each title on two lines, the item th
 
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md): A list opens under the bell, new ones first. Press one to go there.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+
+## Tested by agents, not by people
+
+- Feel: Like good mail: it pulls you from one item to the next, and one press leaves only what needs you.
+- Reached 10 of 10 goals, 1.7 presses on average, ease 6.1 of 7
+- Easy: “Needs me” turned 312 items into 3; E, Z, H and R worked without the mouse, and did nothing while typing a reply; The next item opened by itself after Done
+- Hard: Read, Done and Later are three ideas to learn first; Approving a request leaves it in the list until Done is pressed as well
+- Still open: Something put off with Later is not shown under “Needs me” until it comes back
+- Verdict: ship

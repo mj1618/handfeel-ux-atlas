@@ -66,6 +66,7 @@ The screen shows a number; press the same number in the app on your phone. Best 
 - A check that does not say what for, and asking again a minute later.
 - Losing what was typed because the check had run out.
 - Support staff who can skip the check for a caller with a good story. Say plainly that they cannot.
+- Letting a check finish after "Cancel". Somebody cancels while the code is being checked, and the payment goes out anyway.
 
 ## Often used with it
 

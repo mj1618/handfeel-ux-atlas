@@ -116,7 +116,7 @@
     "Type it any way",
     "Minutes to a day",
     "2 to 5 keys",
-    "Good: add buttons help"
+    "Good: buttons need no keyboard"
    ],
    "time-and-place": [
     "One time, two places",
@@ -150,7 +150,8 @@
   "Storing a time without its place, or a repeating meeting as a fixed offset: it is an hour wrong after the clocks change.",
   "Disabled days that swallow the keyboard focus, so arrow keys fall into a hole.",
   "Putting a calendar under the pointer the moment a menu item is pressed: a double press then picks whatever day appears there.",
-  "Jumping to the next box while people type a date of birth: whoever wants to correct the last one is already somewhere else."
+  "Jumping to the next box while people type a date of birth: whoever wants to correct the last one is already somewhere else.",
+  "Putting the cursor into the old text after an error: the next try is added to the wrong one. Select it all."
  ],
  "usedIn": [
   "event-editors",
@@ -335,9 +336,9 @@
      "6/7 is read in local order. It asks only when both orders give a day that may be chosen; if one is impossible or out of range it takes the other in silence.",
      "A weekday that does not match its date is refused: \"14 May is a Friday.\"",
      "Distance is exact up to 20 days, then in weeks, then in months, with \"about\" when it is rounded.",
-     "The panel never opens by itself. While it is open and the box is typed in, it turns to the date being written and repeats the reading at its foot. It closes when a question has to be asked, on Escape, and on a press elsewhere. After an error, Enter selects the text, so the next try replaces it.",
+     "The panel never opens by itself. While it is open and the box is typed in, it turns to the date being written, or to the last month allowed when that date is too far ahead, and repeats the reading at its foot. It closes when a question has to be asked, on Escape, on a press elsewhere, and when Enter is refused, so the reason under the box is in view.",
      "Days that cannot be chosen are pale but can be reached; pressing one says why at the foot of the panel. The month arrows stop at the first and last month allowed.",
-     "A finished date is selected whole when the box gets focus, so typing replaces it."
+     "A finished date, and one that was refused, is selected whole when the box gets focus, so the next try replaces it."
     ],
     "states": [
      "Empty: the hint.",
@@ -445,13 +446,13 @@
      "Two boxes side by side: Starts, Ends.",
      "Each opens a list. Starts goes in steps of 15 minutes. Ends shows the time on the left and the length on the right: 15, 30 and 45 min, then every half hour up to 12 h.",
      "Headings in the list where the day changes: \"Friday 14 May\", \"Saturday 15 May\".",
-     "One line under both: the length in bold, then \"ends Saturday 15 May\" when it does."
+     "One line under both: the length in bold, then \"ends Saturday 15 May\" when it does. The open list covers part of it."
     ],
     "flow": [
      "Press a box: the text is selected and the list opens with the current time in the middle.",
      "Press a time, or type one. A typed time that is not on the list is put into it, in its place, and highlighted.",
      "Enter or leaving the box takes it, and the box shows it in the standard form.",
-     "Changing the start moves the end by the same amount. The line says \"the end moved with the start\"."
+     "Changing the start moves the end by the same amount. The line says \"1 h 30 min. The end moved with the start.\""
     ],
     "behaviour": [
      "Accepts 9, 930, 9.30, 9:30pm, 910p, 14:30, noon, midnight.",
@@ -460,14 +461,15 @@
      "Typing never filters the list. It moves to the time meant, so the neighbours stay in view.",
      "An end at or before the start on the clock means the next day, as long as that stays within the longest length. Beyond it, the message names both readings.",
      "The longest length is 12 h; set your own.",
-     "Clearing a box and leaving brings back the time that was there.",
-     "Arrow keys put the highlighted time in the box at once, so Tab takes it too."
+     "Clearing a box and leaving brings back the time that was there. If no time is a valid answer, add a clear button.",
+     "Arrow keys put the highlighted time in the box at once, so Tab takes it too.",
+     "The first press on a box selects its text, also after an error; a second press places the cursor."
     ],
     "states": [
      "Open: list with the current time marked and centred.",
      "Filled: \"1 h 30 min\".",
      "Typed: the exact time highlighted in the list.",
-     "Ends next day: \"8 h ends Saturday 15 May\".",
+     "Ends next day: \"8 h, ends Saturday 15 May\".",
      "Too long, or before the start: end box marked, \"That is before the start, or 23 h if it ends the next day. The longest is 12 h.\"",
      "Not a time: \"9x does not read as a time. Try 11, 1.30pm, or a length such as 2h.\""
     ],
@@ -477,7 +479,7 @@
      "Escape: close the list and keep the text",
      "Tab: take the time and go on"
     ],
-    "phone": "The two boxes stay side by side. The list is as wide as its box and at least 224 px, with 44 px rows; the length stays visible.",
+    "phone": "The two boxes stay side by side. The list is as wide as its box and at least 224 px, with 44 px rows; the length stays visible. Pressing a box brings up the keyboard as well, so keep the list short enough to stand above it.",
     "a11y": [
      "Each box is a combobox; the highlighted row is announced with its time and length.",
      "The line below is a polite status and describes both boxes.",
@@ -706,7 +708,7 @@
      "Late: \"Yesterday\" in red.",
      "No date: the words, in grey, never an empty space.",
      "Another day: the day understood under the box and marked in the month.",
-     "A day that has passed: \"Mon 10 May has passed.\" Enter turns the line red and selects the text; nothing is set."
+     "A day that has passed or does not exist: \"Mon 10 May has passed.\", \"June has 30 days.\" Enter turns the line red and selects the text; nothing is set."
     ],
     "keyboard": [
      "Enter or Space: open the list",
@@ -715,7 +717,7 @@
      "Down arrow in the box: into the month",
      "Escape or Tab: close, focus back on the button"
     ],
-    "phone": "The panel is a sheet at the bottom with the task as its title, a close button and 48 px rows. Another day opens in the same sheet with 44 px days.",
+    "phone": "The panel is a sheet at the bottom with the task as its title, a close button and 48 px rows. Another day opens in the same sheet with 44 px days. There the month gets the focus and not the box, so the keyboard does not come up over the days until somebody wants to write.",
     "a11y": [
      "The button is named with the task and the full date: \"Send the quote to Northgate Dental: due Wednesday 12 May. Change the day\".",
      "The menu has radio items with one ticked. The choice is announced after it closes.",
@@ -789,7 +791,8 @@
      "It looks like a text box but is not one: no words, no cursor",
      "Small targets for a finger, and nothing to browse on a phone",
      "Slower than words for a near day",
-     "Each part is a Tab stop: six per box"
+     "Each part is a Tab stop: six per box",
+     "No quick way to empty it: every part is emptied on its own"
     ]
    },
    "seenIn": [
@@ -805,7 +808,7 @@
     "flow": [
      "Press a part, or the empty space next to it, and the nearest part is chosen whole.",
      "Type its figures. When no further figure could follow, the next part is chosen by itself: 7 as a day moves on at once, 3 waits for 30 or 31.",
-     "Or press the up and down arrows to change the part by one.",
+     "Or press the up and down arrows to change the part by one. Pressing am or pm once more turns it over, so no letter has to be typed on a phone.",
      "The line below follows every key."
     ],
     "behaviour": [
@@ -821,10 +824,10 @@
     ],
     "states": [
      "Filled: the moment in words, and for the second box the hours between: \"8 h 48 min worked.\"",
-     "Part missing: dd, mm, yyyy or two dashes stand in the gap; on leaving, \"Add the minute and am or pm.\"",
+     "Part missing: dd, mm, yyyy or two dashes stand in the gap; on leaving, \"Add the minute and am or pm.\", or \"Add the date and time.\" when all is empty.",
      "Day corrected: what was changed and why.",
      "Ends before it starts: \"That is before the clock-in, Monday 10 May, 8:52 am.\"",
-     "More than a day apart: allowed, with \"Check the dates.\"",
+     "More than a day apart: allowed, with \"Check the dates.\" in the warning colour.",
      "In the future: \"is still to come.\""
     ],
     "keyboard": [
@@ -942,6 +945,7 @@
     ],
     "states": [
      "Default: a possible day is shown.",
+     "No day chosen in this month yet: \"22 days in July with room for 8\".",
      "Blocked day: \"All 30 seats are taken.\"",
      "Too few seats: \"Only 5 seats left, and you are 8.\"",
      "Nothing in this month: one panel for the whole month, \"Closed in June\", the reason and \"Go to July\".",
@@ -952,7 +956,7 @@
     "keyboard": [
      "Arrows, Home, End, Page Up and Down as in any calendar",
      "Enter or Space: look at the day",
-     "Tab: to the button in the panel"
+     "Tab: through the number of guests to the buttons in the panel"
     ],
     "phone": "The month takes the full width with 48 px days and 11 px words. The panel sticks to the bottom of the screen, so the answer to a press is always in view.",
     "a11y": [
@@ -1029,7 +1033,7 @@
     "gains": [
      "Everybody writes it their way",
      "One form everywhere after that, so columns can be compared",
-     "Add buttons need no keyboard"
+     "Buttons for more and less need no keyboard"
     ],
     "costs": [
      "A bare number is a guess that has to be shown",
@@ -1044,13 +1048,13 @@
      "Label.",
      "One text box.",
      "A line below: the length understood, a question or an error.",
-     "Three buttons that add to the length: +5 min, +15 min, +1 h.",
+     "Three buttons that change the length: −15 min, +15 min, +1 h.",
      "Optional, for newcomers: examples of what can be typed. In the demo they can be pressed."
     ],
     "flow": [
      "Type 1h 30. The line says \"1 h 30 min\" as you type.",
      "Leave the box: it now holds \"1 h 30 min\" itself.",
-     "Or press +15 min as often as needed; focus stays in the box."
+     "Or press +15 min as often as needed, and −15 min when it was once too often; focus stays in the box."
     ],
     "behaviour": [
      "Accepts 1h 30, 1h30m, 90m, 90 min, 1:30, 1.5, 1,5h, .5, 2 hours.",
@@ -1058,7 +1062,7 @@
      "Written back as 45 min, 2 h, 1 h 30 min, never as 1.5 or 01:30.",
      "Empty is not zero.",
      "More than 24 hours is refused, with the likely slip as a button: 30h gives \"Did you mean 30 min?\".",
-     "The buttons stay where they are, so a second press lands where the first did.",
+     "The buttons stay where they are, so a second press lands where the first did. They stop at 0 and at 24 h, and −15 min does nothing in an empty box.",
      "With several fields in a row, show their total beside them, also in decimal hours for whoever needs them for pay."
     ],
     "states": [
@@ -1073,10 +1077,10 @@
      "Enter: take it and write it in the clear form",
      "Tab: the same, and go on; the text is selected on arrival"
     ],
-    "phone": "Full width with 16 px text. The add buttons are the quicker way there.",
+    "phone": "Full width with 16 px text. The buttons are the quicker way there, and the only way to step without a keyboard.",
     "a11y": [
      "The box is described by its reading or error.",
-     "Lengths added with the buttons or arrows are announced."
+     "Lengths changed with the buttons or arrows are announced. \"−15 min\" is named \"Take off 15 min\"."
     ],
     "copy": [
      "h and min with a space, the same everywhere.",

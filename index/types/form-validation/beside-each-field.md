@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Most forms where every field has a clear rule of its own.
 - Avoid when: The form is much longer than the screen, or a rule needs several fields.
 - Gains: Fixed while the answer is still in mind; The message is where the eyes are; Can suggest the likely answer in one press
-- Costs: Interrupts people who fill in first and check later; The form grows a little when a message appears; Useless for a problem that is off the screen
+- Costs: Interrupts people who fill in first and check later; The form grows by a line per message, so Save moves; Useless for a problem that is off the screen
 - Seen in: Cloudscape forms (AWS): on leaving, then on each key while wrong, Shop checkouts reviewed by Baymard
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/beside-each-field.html (add `?state=clean`, `?state=fixed`, `?state=several-wrong`, `?state=server-refused`, `?state=sent`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field-phone.jpg)
@@ -97,7 +97,7 @@ One column, message under its field. Short fields such as postcode may stay two 
 ## Tested by agents, not by people
 
 - Feel: Quiet until you leave a field, then one plain sentence right where you are looking.
-- Reached 10 of 10 goals, 1.9 presses on average, ease 6.4 of 7
+- Reached 10 of 10 goals, 2.3 presses on average, ease 6.5 of 7
 - Easy: The message says what to add, so nothing has to be worked out; One press turned 300 days into 30; Save pressed straight from a wrong field worked the first time, with mouse and touch
 - Hard: Save moves by a line whenever a message comes or goes. Two presses aimed at its old place missed; With four faults you go down the form yourself, there is no list; After Save the cursor goes to the first fault, which may not be the field you were in
 - Still open: The form grows and shrinks by one line per message. Reserving that line in every field would hold it still, at the price of a taller form.

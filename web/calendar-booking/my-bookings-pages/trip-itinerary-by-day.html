@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My bookings: trip itinerary by day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ==== Shared by all options of this type: site header, small parts, booking drawer, tickets, dialogs ==== */
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.site { display: flex; align-items: center; gap: 28px; height: 60px; padding: 0 32px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.site__brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; } .site__brand svg { width: 26px; height: 26px; }
+.site nav { display: flex; gap: 20px; } .site nav a { padding: 8px 0; color: var(--text-muted); text-decoration: none; } .site nav a:hover, .site nav [aria-current] { color: var(--text); } .site nav [aria-current] { font-weight: var(--fw-medium); }
+.site__end { margin-left: auto; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; max-width: 1024px; margin: 0 auto; padding: 32px 32px 64px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .head p { color: var(--text-muted); }
+.sec { display: grid; gap: 12px; } .sec > h2, .sec__h h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .sec__h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+h1:focus, h2:focus, h3:focus { outline: none; }
+.name { min-height: 24px; padding: 2px 0; margin: -2px 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.kind { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); }
+.note { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 2px 8px; align-items: start; font-size: var(--fs-13); line-height: var(--lh-13); } .note > .ui-icon { margin-top: 1px; } .note--warn > .ui-icon { color: var(--warn); } .note--bad > .ui-icon { color: var(--bad); } .note--info > .ui-icon { color: var(--text-muted); } .note p { text-wrap: pretty; } .note b { font-weight: var(--fw-strong); } .note__a { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 0 2px; }
+/* booking drawer */
+#bk { width: min(480px, 100vw); } #bk .ui-dialog__body { display: grid; gap: 24px; align-content: start; }
+.bk__top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; } .bk__top .kind { grid-row: span 2; } .bk__top h2 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.01em; } .bk__top p { color: var(--text-muted); }
+.notes { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.bk h3, .plans h3 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.ui-dl--rows dd small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+.plans { display: grid; gap: 4px; } .plan { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .plan:last-child { border: 0; } .plan p { text-wrap: pretty; } .plan small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+/* tickets */
+.pass { container-type: inline-size; display: grid; justify-items: center; gap: 16px; text-align: center; }
+.pass__who { max-width: 100%; }
+.qr { display: block; box-sizing: border-box; width: 100%; height: auto; padding: 14px; border-radius: var(--r-md); background: var(--surface); color: var(--text); } .ui-paper.qrbox { width: min(232px, 100%); max-width: 100%; justify-self: center; padding: 0; border-radius: var(--r-md); box-shadow: none; border: 1px solid var(--line); margin: 0; }
+.pass__big { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: .04em; font-variant-numeric: tabular-nums; } .pass__say { color: var(--text-muted); text-wrap: balance; } .pass__code { font-family: var(--font-mono); font-size: var(--fs-13); color: var(--text-muted); }
+.pass__plate { display: grid; place-items: center; align-content: center; gap: 4px; min-height: 180px; width: 100%; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-md); }
+/* choices in dialogs */
+.slot { align-items: center; } .slot .ui-choice__text { flex: 1; } .slot__p { margin-left: auto; white-space: nowrap; }
+.sumline { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); }
+#ask .ui-dialog__body { display: grid; gap: 16px; } #ask .ui-segment { justify-self: center; }
+@media (max-width: 720px) {
+  .site { gap: 8px; height: 56px; padding: 0 8px 0 16px; } .site nav { display: none; } .site__end span { display: none; }
+  .wrap { padding: 20px 16px 48px; gap: 20px; } .head h1 { font-size: 22px; line-height: 28px; }
+  #bk .ui-dialog__foot .ui-btn { flex: 1; } #bk .ui-dialog__foot .ui-btn--icon { flex: none; } .note__a .ui-btn { min-height: 44px; }
+}
+
+/* ==== This layout ==== */
+.trips { border-bottom: 1px solid var(--line); } .trips .ui-tabs { background: none; } .trips .ui-tab { height: 48px; } .trips small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.trip { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 0 48px; align-items: start; }
+.rail { position: sticky; top: 24px; display: grid; gap: 2px; } .rail a { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 0 10px; padding: 8px 10px; border-radius: var(--r-md); color: var(--text); text-decoration: none; } .rail a:hover { background: var(--wash-1); } .rail a[aria-current] { background: var(--wash-2); } .rail b { font-size: 20px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .rail span { line-height: 1.25; } .rail small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .rail .ui-icon { color: var(--warn); }
+.day { scroll-margin-top: 16px; display: grid; gap: 8px; padding-bottom: 32px; } .day__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line-press); } .day__h h2 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.01em; } .day__h p { color: var(--text-muted); }
+.hours li { position: relative; display: grid; grid-template-columns: 76px 24px minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; } .hours time { text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); white-space: nowrap; } .hours time small { display: block; font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); }
+.hours li::before { content: ""; position: absolute; left: 99px; top: 0; bottom: 0; width: 2px; background: var(--line); } .hours li:first-child::before { top: 20px; } .hours li:last-child::before { bottom: calc(100% - 20px); } .hours li:only-child::before { display: none; }
+.dot { position: relative; justify-self: center; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); color: var(--text); } .hours .way .dot::before, .hours .gap .dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-field); } .hours .is-past { color: var(--text-muted); } .hours .is-past .name { color: var(--text-muted); }
+.it p { color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); text-wrap: pretty; } .it p b { color: var(--text); font-weight: var(--fw-regular); } .it .note { padding-top: 6px; max-width: 520px; } .it .note p { color: var(--text); } .it .note p b { font-weight: var(--fw-strong); }
+.way, .gap { color: var(--text-muted); font-size: var(--fs-13); line-height: 24px; } .hours .way, .hours .gap { padding: 2px 0; }
+.nowline { padding: 4px 0 !important; color: var(--accent); font-weight: var(--fw-strong); font-size: var(--fs-13); } .nowline .dot::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); } .nowline time { font-weight: var(--fw-strong); }
+.allday { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 4px 0 2px; color: var(--text-muted); font-size: var(--fs-13); } .allday span { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 860px) { .trip { grid-template-columns: minmax(0, 1fr); gap: 16px; } .rail { top: 0; z-index: 3; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--surface); padding: 8px 0; border-bottom: 1px solid var(--line); } .rail a { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; padding: 4px 0; min-height: 48px; position: relative; } .rail small { display: none; } .rail a > .ui-icon { position: absolute; top: 2px; right: 4px; } .day { scroll-margin-top: 76px; } .rail span { font-size: var(--fs-13); } }
+@media (max-width: 720px) { .head .ui-row { width: 100%; } .head .ui-row .ui-btn { flex: 1; } .hours li { grid-template-columns: 62px 24px minmax(0, 1fr); gap: 0 8px; } .hours time { font-size: var(--fs-13); line-height: 22px; } .hours li::before { left: 81px; } .it__a { grid-column: 3; padding-top: 8px; } .it__a .ui-btn { min-height: 44px; } }
+@media print { .site, .trips, .rail, .head .ui-row, .it__a, .note__a { display: none !important; } .trip { display: block; } .day { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="site__brand" href="#home" data-do="shop"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="var(--strong)"/><path d="M8.5 6.5v13h9M8.5 14l8-5" fill="none" stroke="var(--on-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Larkfield Travel</a>
+  <nav aria-label="Main"><a href="#stays" data-do="shop">Stays</a><a href="#trains" data-do="shop">Trains</a><a href="#do" data-do="shop">Things to do</a><a href="#mine" aria-current="page">My bookings</a></nav>
+  <div class="site__end"><button class="ui-btn ui-btn--ghost" data-do="account" aria-label="My account, Elena Marsh"><i data-ui-icon="user"></i><span>Elena Marsh</span></button></div>
+</header>
+<main class="wrap">
+  <nav class="trips" aria-label="Your trips"><div class="ui-tabs" id="trips"></div></nav>
+  <header class="head" id="head"></header>
+  <div class="trip" id="trip"></div>
+</main>
+<script>
+/* ==== Shared by all options of this type: the same bookings, drawer, tickets and small dialogs ==== */
+const $ = (q, el) => (el || document).querySelector(q), $$ = (q, el) => [...(el || document).querySelectorAll(q)], esc = ui.escape, money = (n) => ui.money(n), STATE = ui.state;
+/* The clock of this demo. Some states play on the day of travel. */
+const NOWT = { today: '2026-12-29T07:20', used: '2026-12-29T07:48', late: '2026-12-29T12:10' }[STATE] || '2026-12-28T10:10';
+document.documentElement.dataset.today = NOWT.slice(0, 10);
+const NOW = ui.date.today(), D = (s) => (s instanceof Date ? s : ui.date.fromIso(s)), iso = (d) => ui.date.iso(d), plus = (s, n) => iso(ui.date.addDays(D(s), n)), days = (s) => Math.round((D(s) - NOW) / 864e5);
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const wd = (s) => DAY[D(s).getDay()], date = (s) => `${D(s).getDate()} ${MON[D(s).getMonth()]}`, short = (s) => `${wd(s).slice(0, 3)} ${D(s).getDate()} ${MON[D(s).getMonth()].slice(0, 3)}`;
+const near = (s) => ({ 0: 'Today', 1: 'Tomorrow' }[days(s)]), full = (s) => (near(s) ? near(s) + ', ' : '') + `${wd(s)} ${date(s)}`;
+const t12 = (t) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, mins = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const at = (s) => { const [d, t] = s.split('T'); return `${t12(t)} ${days(d) === 0 ? 'today' : days(d) === 1 ? 'tomorrow' : 'on ' + short(d)}`; };
+const many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`, span = (m) => [m >= 60 ? `${Math.floor(m / 60)} h` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ');
+const CARD = 'the card ending 4471';
+
+/* ---- pictures ---- */
+const SVG = (p) => `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const KIND = {
+  train: SVG('<rect x="4.5" y="2.5" width="11" height="12" rx="2.5"/><path d="M4.5 9h11M10 2.5V9M6 17.5l1.5-3M14 17.5l-1.5-3M7.5 12h.01M12.5 12h.01"/>'),
+  stay: SVG('<path d="M2.5 4.5v11M2.5 13h15v2.5M17.5 13v-2a2.5 2.5 0 0 0-2.5-2.5H9V13"/><circle cx="5.7" cy="9.5" r="1.5"/>'),
+  car: SVG('<path d="M3 14.5v-4l1.7-4.6A1.5 1.5 0 0 1 6.1 5h7.8a1.5 1.5 0 0 1 1.4.9L17 10.5v4zM3 10.5h14M5 14.5v1.8M15 14.5v1.8M6 12.6h.01M14 12.6h.01"/>'),
+  visit: SVG('<path d="M3 7.5 10 3l7 4.5zM4.5 7.5V15M8.2 7.5V15M11.8 7.5V15M15.5 7.5V15M3 16.5h14"/>'),
+  boat: SVG('<path d="M10 2.5V12M10 3.5l5.5 7.5H10M8 6l-3 5h3M3 12.5h14l-2 3.5H5z"/>'),
+  table: SVG('<path d="M6 2.5v15M3.5 2.5V6a2.5 2.5 0 0 0 5 0V2.5M14 17.5v-6M14 11.5c-1.8-1-2-3-2-4.5 0-2.5 1-4.5 2-4.5z"/>'),
+  film: SVG('<rect x="2.5" y="4" width="15" height="12" rx="1.5"/><path d="M6 4v12M14 4v12M2.5 8H6M2.5 12H6M14 8h3.5M14 12h3.5"/>'),
+  own: SVG('<path d="M10 17.5s5.5-4.7 5.5-9a5.5 5.5 0 0 0-11 0c0 4.3 5.5 9 5.5 9z"/><circle cx="10" cy="8.5" r="2"/>'),
+};
+const kind = (b) => `<span class="kind">${KIND[b.kind]}</span>`;
+function qr(code, label) { /* looks like a ticket code, holds nothing */
+  let h = 2166136261; for (const c of code) h = Math.imul(h ^ c.charCodeAt(0), 16777619); const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) + 0x9e3779b9 | 0) >>> 8) & 1;
+  const N = 25, eye = (x, y) => [[0, 0], [N - 7, 0], [0, N - 7]].some(([a, b]) => x >= a - 1 && x <= a + 7 && y >= b - 1 && y <= b + 7); let p = '';
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!eye(x, y) && rnd()) p += `M${x} ${y}h1v1h-1z`;
+  for (const [a, b] of [[0, 0], [N - 7, 0], [0, N - 7]]) p += `M${a} ${b}h7v7h-7zM${a + 1} ${b + 1}v5h5v-5zM${a + 2} ${b + 2}h3v3h-3z`;
+  return `<div class="ui-paper qrbox"><svg class="qr" viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges" role="img" aria-label="${esc(label)}"><path d="${p}" fill="currentColor"/></svg></div>`;
+}
+
+/* ---- bookings ---- */
+const ALL4 = ['Elena Marsh', 'Tom Marsh', 'Ivy Marsh', 'Noah Marsh'];
+const B = [
+  { ref: 'LF7K2Q', trip: 'adelaide', kind: 'train', title: 'Train to Adelaide', d: '2026-12-29', t: '08:05', te: '18:15', place: 'Southern Cross station, platform 2', addr: 'Spencer Street, Melbourne', be: '07:45', beWhy: 'The doors close 5 minutes before', to: 'Adelaide Parklands terminal', zone: '6:15 pm in Adelaide is 6:45 pm in Melbourne', who: ALL4, seat: 'Coach 4, seats 21 to 24', seats: ['21', '22', '23', '24'], coach: 'Coach 4', bring: 'Photo ID for Elena and Tom', price: 318, paid: 318, pass: 'code',
+    fee: 24, chg: '2026-12-28T20:05', cx: [['2026-12-28T20:05', 238.5]], slots: [{ d: '2026-12-29', t: '11:20', te: '21:30' }, { d: '2026-12-30', t: '08:05', te: '18:15', diff: 32 }, { d: '2026-12-31', t: '08:05', te: '18:15', diff: -18 }] },
+  { ref: 'GV31NP', trip: 'adelaide', kind: 'stay', title: 'Gulf View Apartments', d: '2026-12-29', end: '2027-01-02', t: '15:00', te: '10:00', place: 'Glenelg, Adelaide', addr: '14 Colley Terrace, Glenelg', who: ALL4, seat: 'Apartment 9, two bedrooms', price: 856, paid: 856, pass: 'door', door: '5826', bring: 'Nothing. Towels and linen are there', chg: '2026-12-28T18:00', cx: [['2026-12-28T18:00', 856], ['2026-12-29T15:00', 642]], slots: [{ d: '2026-12-30', end: '2027-01-02', t: '15:00', te: '10:00', diff: -214 }, { d: '2026-12-29', end: '2027-01-03', t: '15:00', te: '10:00', diff: 214 }] },
+  { ref: 'CR90TB', trip: 'adelaide', kind: 'car', title: 'Family car', d: '2026-12-30', end: '2027-01-01', t: '09:00', te: '17:00', place: 'Car hire desk, Adelaide city', addr: '120 Franklin Street, Adelaide', who: ['Elena Marsh'], seat: 'Five seats, automatic, one child seat', bring: 'Driver’s licence and the card you paid with', price: 237, paid: 237, pass: 'number', chg: '2026-12-29T09:00', cx: [['2026-12-29T09:00', 237]], slots: [{ d: '2026-12-30', end: '2027-01-01', t: '11:00', te: '17:00' }, { d: '2026-12-31', end: '2027-01-01', t: '09:00', te: '17:00', diff: -79 }] },
+  { ref: 'SM55XD', trip: 'adelaide', kind: 'visit', title: 'Torrens Science Museum', d: '2026-12-30', t: '14:00', te: '16:00', place: 'North Terrace, Adelaide', addr: '88 North Terrace, Adelaide', be: '13:50', beWhy: 'Your entry lasts from 2:00 to 2:30 pm', who: ALL4, seat: '2 adults, 2 children', bring: 'Lockers take bags up to 40 cm', price: 86, paid: 86, pass: 'code', chg: '2026-12-30T13:00', cx: [], slots: [{ d: '2026-12-30', t: '11:00', te: '13:00' }, { d: '2026-12-30', t: '15:30', te: '17:30' }, { d: '2027-01-01', t: '14:00', te: '16:00' }] },
+  { ref: 'DB18WH', trip: 'adelaide', kind: 'boat', title: 'Dolphin boat trip', d: '2026-12-31', t: '10:30', te: '13:00', was: '09:00', why: 'The tide is too low at 9:00 am.', answer: '2026-12-30T18:00', place: 'Marina jetty 3, Glenelg', addr: 'Holdfast Promenade, Glenelg', be: '10:15', beWhy: 'Boarding takes 10 minutes', who: ALL4, seat: '2 adults, 2 children', bring: 'Hats, sunscreen and a warm layer', price: 196, paid: 196, pass: 'code', chg: '2026-12-30T18:00', cx: [['2026-12-30T18:00', 196]], slots: [{ d: '2026-12-31', t: '14:00', te: '16:30' }, { d: '2027-01-01', t: '09:00', te: '11:30' }] },
+  { ref: 'JK42MA', trip: 'adelaide', kind: 'table', title: 'Table at The Jetty Kitchen', d: '2026-12-31', t: '12:30', te: '14:00', place: 'Jetty Road, Glenelg', addr: '6 Jetty Road, Glenelg', who: ALL4, seat: 'Table for 4, outside', bring: '', price: 0, paid: 0, pass: 'name', chg: '2026-12-31T10:00', cx: [['2026-12-31T10:00', 0]], slots: [{ d: '2026-12-31', t: '13:30', te: '15:00' }, { d: '2026-12-31', t: '18:00', te: '19:30' }, { d: '2027-01-01', t: '12:30', te: '14:00' }] },
+  { ref: 'LF7K9R', trip: 'adelaide', kind: 'train', title: 'Train to Melbourne', d: '2027-01-02', t: '07:45', te: '18:55', place: 'Adelaide Parklands terminal, platform 1', addr: 'Richmond Road, Keswick', be: '07:25', beWhy: 'The doors close 5 minutes before', to: 'Southern Cross station', zone: '6:55 pm in Melbourne is 6:25 pm in Adelaide', who: ALL4, seat: 'Coach 2, seats 9 to 12', seats: ['9', '10', '11', '12'], coach: 'Coach 2', bring: 'Photo ID for Elena and Tom', price: 318, paid: 318, pass: 'code', fee: 24, chg: '2027-01-01T19:45', cx: [['2027-01-01T19:45', 238.5]], slots: [{ d: '2027-01-02', t: '12:10', te: '23:20' }, { d: '2027-01-03', t: '07:45', te: '18:55', diff: 46 }] },
+  { ref: 'OA77PL', kind: 'film', title: 'Open-air cinema', d: '2027-01-15', t: '20:30', te: '22:40', st: 'called-off', off: 'The organiser called it off because the park is closed.', back: 58, backOn: '2026-12-23', place: 'Princes Park, Carlton North', addr: 'Royal Parade, Carlton North', who: ALL4.slice(0, 2), seat: '2 adults', price: 58, paid: 58, cx: [] },
+  { ref: 'BN26RV', trip: 'bendigo', kind: 'train', title: 'Train from Bendigo to Melbourne', d: '2027-01-23', t: '10:12', te: '12:08', place: 'Bendigo station, platform 1', addr: 'Railway Place, Bendigo', be: '10:00', beWhy: 'A conductor helps with bags', to: 'Southern Cross station', who: ['Ruth Marsh'], forOther: true, seat: 'Coach 3, seat 14', seats: ['14'], coach: 'Coach 3', bring: 'Seniors card', price: 29.4, paid: 29.4, pass: 'code', fee: 0, chg: '2027-01-23T09:12', cx: [['2027-01-22T22:12', 22]], slots: [{ d: '2027-01-23', t: '12:12', te: '14:08' }, { d: '2027-01-24', t: '10:12', te: '12:08' }] },
+  { ref: 'QH64SY', trip: 'sydney', kind: 'stay', title: 'Quayside Hotel', d: '2027-02-18', end: '2027-02-20', t: '14:00', te: '11:00', place: 'The Rocks, Sydney', addr: '31 Harrington Street, Sydney', who: ['Elena Marsh'], seat: 'Queen room, breakfast included', bring: 'Photo ID', price: 392, paid: 100, dueBy: '2027-02-04', pass: 'number', chg: '2027-02-15T18:00', cx: [['2027-02-15T18:00', 100]], slots: [{ d: '2027-02-17', end: '2027-02-19', t: '14:00', te: '11:00' }, { d: '2027-02-25', end: '2027-02-27', t: '14:00', te: '11:00', diff: 24 }] },
+  { ref: 'CG12HD', kind: 'car', title: 'Small car', d: '2026-12-05', end: '2026-12-06', t: '09:00', te: '16:20', place: 'Geelong', who: ['Elena Marsh'], price: 148, paid: 148, bill: 14.8, billFor: 'Road tolls on Saturday 5 December' },
+  { ref: 'AQ83FM', kind: 'visit', title: 'Southbank Aquarium', d: '2026-11-22', t: '13:00', te: '15:00', place: 'Southbank, Melbourne', who: ALL4, price: 132, paid: 132 },
+  { ref: 'KY40BR', kind: 'boat', title: 'Kayak tour', d: '2026-11-21', t: '09:30', te: '12:00', st: 'cancelled', off: 'You cancelled it on Friday 20 November.', back: 40, backOn: '2026-11-24', place: 'St Kilda, Melbourne', who: ALL4.slice(0, 2), price: 120, paid: 120 },
+  { ref: 'QH29SY', kind: 'stay', title: 'Quayside Hotel', d: '2026-10-08', end: '2026-10-10', t: '14:00', te: '11:00', place: 'The Rocks, Sydney', who: ['Elena Marsh'], price: 378, paid: 378 },
+  { ref: 'MB07TT', kind: 'train', title: 'Train to Bendigo', d: '2026-09-26', t: '09:16', te: '11:12', place: 'Southern Cross station', who: ALL4, price: 88.2, paid: 88.2 },
+  { ref: 'HR61CE', kind: 'table', title: 'Table at The Harbour Room', d: '2026-08-15', t: '19:00', te: '21:00', place: 'Docklands, Melbourne', who: ALL4.slice(0, 2), price: 0, paid: 0 },
+  { ref: 'LC58HG', kind: 'stay', title: 'Lakeside Cabins, a two-bedroom cabin with a view of the water', d: '2026-07-03', end: '2026-07-06', t: '14:00', te: '10:00', place: 'Halls Gap', who: ALL4, price: 540, paid: 540 },
+  { ref: 'SM11AA', kind: 'visit', title: 'Printing workshop', d: '2026-05-16', t: '10:00', te: '13:00', place: 'Brunswick, Melbourne', who: ['Tom Marsh'], price: 75, paid: 75 },
+  { ref: 'LC20HG', kind: 'stay', title: 'Lakeside Cabins', d: '2026-04-03', end: '2026-04-06', t: '14:00', te: '10:00', place: 'Halls Gap', who: ALL4, price: 495, paid: 495 },
+];
+const ME = 'Elena Marsh', get = (ref) => B.find((b) => b.ref === ref), start = (b) => `${b.d}T${b.t}`, ends = (b) => `${b.end || b.d}T${b.te}`;
+if (STATE === 'late') Object.assign(get('LF7K2Q'), { te: '19:25', late: '18:15', lateBy: 70, lateWhy: 'Track work near Horsham.', zone: '7:25 pm in Adelaide is 7:55 pm in Melbourne' });
+const live = (b) => !b.st, soon = (b) => live(b) && ends(b) >= NOWT, sorted = (l, down) => l.sort((a, b) => (start(a) < start(b) ? -1 : 1) * (down ? -1 : 1));
+const coming = () => sorted(B.filter(soon)), past = () => sorted(B.filter((b) => live(b) && !soon(b)), true), gone = () => sorted(B.filter((b) => b.st), true);
+const nights = (b) => (b.end ? Math.round((D(b.end) - D(b.d)) / 864e5) : 0), due = (b) => (soon(b) ? b.price - b.paid : 0);
+const who = (b) => (b.forOther ? `For ${b.who[0]}` : b.who.length > 1 ? many(b.who.length, 'person', 'people') : b.who[0] === ME ? 'You' : `For ${b.who[0]}`);
+const when = (b) => (b.kind === 'stay' ? `${many(nights(b), 'night')}, from ${t12(b.t)}` : b.kind === 'car' ? `${t12(b.t)}, back ${short(b.end)} by ${t12(b.te)}` : `${t12(b.t)} to ${t12(b.te)}`);
+/* two at once: the same day and the same hour. A room or a car does not count */
+const clash = (b, s = b) => (['stay', 'car'].includes(b.kind) ? null : B.find((o) => o !== b && soon(o) && !['stay', 'car'].includes(o.kind) && o.d === s.d && o.t < s.te && s.t < o.te));
+const over = (b, o) => Math.min(mins(b.te), mins(o.te)) - Math.max(mins(b.t), mins(o.t));
+/* what cancelling costs now */
+function cost(b) {
+  const i = b.cx.findIndex(([u]) => NOWT <= u), tier = b.cx[i], next = b.cx[i + 1];
+  if (!tier) return { back: 0, say: b.paid ? `No money back. You paid ${money(b.paid)}.` : 'Too late to do it here. Please call them.', no: !b.paid };
+  if (!b.paid) return { back: 0, until: tier[0], free: true, say: `Free until ${at(tier[0])}.` };
+  const free = tier[1] === b.paid; return { back: tier[1], until: tier[0], free, say: free ? `Free until ${at(tier[0])}. ${next ? `After that ${money(next[1])} of ${money(b.paid)} comes back.` : `All ${money(b.paid)} comes back.`}` : `${money(tier[1])} of ${money(b.paid)} comes back until ${at(tier[0])}. After that ${next ? money(next[1]) : 'nothing'}.` };
+}
+const canMove = (b) => b.slots && NOWT <= b.chg, moveSay = (b) => (canMove(b) ? `${b.fee ? money(b.fee) + ' for everybody, plus any price difference,' : 'Free'} until ${at(b.chg)}.` : 'Too late to change it here.');
+
+/* ---- what somebody should know about a booking, most urgent first ---- */
+const btn = (act, b, text, o = {}) => `<button class="ui-btn ${o.cls ?? 'ui-btn--sm'}" data-do="${act}" data-ref="${b.ref}" data-fk="${act}-${b.ref}${o.fk || ''}"${o.more || ''}>${o.icon ? `<i data-ui-icon="${o.icon}"></i>` : ''}${text}</button>`;
+function notes(b) {
+  const n = [], o = soon(b) && clash(b);
+  if (b.late) n.push({ k: 'warn', t: `<b>${span(b.lateBy)} late.</b> It now arrives at ${t12(b.te)}, not ${t12(b.late)}. ${b.lateWhy}` });
+  if (b.was && soon(b)) n.push({ k: 'warn', t: `<b>Moved by the boat company to ${t12(b.t)}.</b> It was ${t12(b.was)}. ${b.why} Without an answer by ${at(b.answer)} the new time counts.`, a: [btn('keep', b, `Keep ${t12(b.t)}`), btn('move', b, 'Other times', { fk: 'n' })] });
+  if (o) n.push({ k: 'warn', t: `<b>Two at once.</b> ${span(over(b, o))} of it is at the same time as ${o.title.replace(/^Table/, 'your table').replace(/^Dolphin/, 'the dolphin')}, ${t12(o.t)} to ${t12(o.te)}.`, a: b.was ? [] : canMove(b) ? [btn('move', b, 'Change the time', { fk: 'n' })] : [] });
+  if (due(b) > 0) n.push({ k: 'info', t: `<b>${money(due(b))} to pay</b> by ${wd(b.dueBy)} ${date(b.dueBy)}. After that the hotel lets the room go.`, a: [btn('pay', b, `Pay ${money(due(b))}`)] });
+  if (b.bill) n.push({ k: 'warn', t: `<b>${money(b.bill)} still to pay.</b> ${b.billFor}.`, a: [btn('pay', b, `Pay ${money(b.bill)}`)] });
+  if (b.st) n.push({ k: 'info', t: `${b.off} <b>${money(b.back)}${b.back < b.paid ? ` of ${money(b.paid)}` : ''}</b> ${b.backOn ? `went back to ${CARD} on ${date(b.backOn)}` : `goes back to ${CARD} within 5 days`}.` });
+  return n;
+}
+const noteHtml = (n, acts = true) => `<div class="note note--${n.k}"><i data-ui-icon="${n.k === 'info' ? 'info' : 'alert'} sm"></i><p>${n.t}</p>${acts && n.a && n.a.length ? `<div class="note__a">${n.a.join('')}</div>` : ''}</div>`;
+const deadline = (b) => { const c = soon(b) && cost(b); return c && c.until && c.until.slice(0, 10) === NOWT.slice(0, 10) ? `<div class="note note--info"><i data-ui-icon="clock sm"></i><p>Last day to ${c.free ? 'cancel for free' : 'cancel with money back'}, until ${t12(c.until.slice(11))}.</p></div>` : ''; };
+const passName = (b) => (b.pass === 'code' ? (b.who.length > 1 ? `Show ${b.who.length} tickets` : 'Show ticket') : b.pass === 'door' ? 'Door code' : b.pass === 'name' ? 'What to say' : 'Booking number');
+const main = (b, cls) => (soon(b) ? btn('tickets', b, passName(b), { cls }) : b.bill ? btn('pay', b, `Pay ${money(b.bill)}`, { cls }) : btn('again', b, 'Book again', { cls }));
+/* every booking has something to show at the door: a code, a door code, a name or a number */
+function passBody(b, i) {
+  if (b.pass === 'code') { const p = b.who[i], c = `${b.ref}-${i + 1}`, used = (b.used || [])[i]; return `<div class="pass"><div class="pass__who"><h3 class="ui-title">${esc(p)}</h3><p class="pass__say">${b.seats ? `${b.coach}, seat ${b.seats[i]}` : i < 2 ? 'Adult' : 'Child'}</p></div>${qr(c, `Ticket code ${c} for ${p}`)}<p class="pass__code">${c}</p>${used ? `<p><span class="ui-status ui-status--done">Scanned at ${t12(used)}</span></p>` : ''}</div>`; }
+  const x = b.pass === 'door' ? [b.door, `Works at the front door and ${b.seat.split(',')[0].toLowerCase()} from ${t12(b.t)} on ${short(b.d)} to ${t12(b.te)} on ${short(b.end)}`] : b.pass === 'name' ? ['Marsh', `Say this name at the door. ${b.seat}, ${t12(b.t)}`] : [b.ref, 'Show this number at the desk, with your photo ID'];
+  return `<div class="pass"><div class="pass__plate"><p class="pass__say">${{ door: 'Door code', name: 'Booked for', number: 'Booking number' }[b.pass]}</p><p class="pass__big">${x[0]}</p></div><p class="pass__say">${x[1]}</p></div>`;
+}
+
+/* ---- drawer and dialogs ---- */
+document.body.insertAdjacentHTML('beforeend', '<dialog class="ui-dialog ui-dialog--drawer bk" id="bk" aria-labelledby="bk-h"></dialog><dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-h"></dialog>');
+/* the list behind the drawer may have been drawn again: find the booking, not the old button */
+$('#bk').addEventListener('close', () => setTimeout(() => { const t = $(`[data-fk^="open-${$('#bk').dataset.ref}"]`) || $('h1'); if (t && (!document.activeElement || document.activeElement === document.body)) t.focus({ preventScroll: true }); }));
+const shut = '<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button>';
+const row = (k, v, end = '') => `<div><dt>${k}</dt><dd>${v}</dd>${end}</div>`;
+function facts(b) {
+  const c = soon(b);
+  return `<dl class="ui-dl ui-dl--rows">${row(b.kind === 'stay' ? 'Arrive' : b.kind === 'car' ? 'Pick up' : b.to ? 'Leaves' : 'Starts', `${wd(b.d)} ${date(b.d)}, ${b.kind === 'stay' ? 'from ' : ''}${t12(b.t)}${b.be && c ? `<small>Be there by ${t12(b.be)}. ${b.beWhy}</small>` : ''}`)}
+  ${row(b.kind === 'stay' ? 'Leave' : b.kind === 'car' ? 'Bring it back' : b.to ? 'Arrives' : 'Ends', `${b.end ? `${wd(b.end)} ${date(b.end)}, ` : ''}${b.end ? 'by ' : ''}${t12(b.te)}${b.to ? `, ${b.to}` : ''}${b.zone && c ? `<small>${b.zone}</small>` : ''}`)}
+  ${row('Where', `${b.place}${b.addr ? `<small>${b.addr}</small>` : ''}`, c ? `<span class="ui-row"><button class="ui-btn ui-btn--sm" data-do="map" data-ref="${b.ref}">Directions</button></span>` : '')}
+  ${row('For', `${b.who.join(', ')}${b.seat ? `<small>${b.seat}</small>` : ''}`)}${b.bring && c ? row('Bring', b.bring) : ''}
+  ${row('Price', b.price ? `${money(b.price)}<small>${b.price > b.paid ? `${money(b.paid)} paid, ${money(b.price - b.paid)} open` : 'Paid'}</small>` : 'Nothing to pay now', b.price ? `<button class="ui-btn ui-btn--sm" data-do="receipt" data-ref="${b.ref}">Receipt</button>` : '')}</dl>`;
+}
+const plans = (b) => `<section class="plans"><h3>If plans change</h3><div class="plan"><p>${b.kind === 'stay' ? 'Other days' : 'Another time'}<small>${moveSay(b)}</small></p>${canMove(b) ? btn('move', b, 'Change') : ''}</div><div class="plan"><p>Cancel<small>${cost(b).say}</small></p>${cost(b).no ? '' : btn('cancel', b, 'Cancel booking')}</div></section>`;
+function openBooking(ref, by) {
+  const b = get(ref), c = soon(b), n = notes(b);
+  $('#bk').innerHTML = `<div class="ui-dialog__head"><p class="ui-dialog__title">Booking <span class="ui-num">${b.ref}</span></p>${shut}</div><div class="ui-dialog__body"><div class="bk__top">${kind(b)}<h2 id="bk-h" tabindex="-1">${esc(b.title)}</h2><p>${full(b.d)}</p></div>${n.length ? `<div class="notes">${n.map((x) => noteHtml(x)).join('')}</div>` : ''}${facts(b)}${c ? plans(b) : ''}</div>
+  <div class="ui-dialog__foot">${c ? `<button class="ui-btn is-start" data-do="ics" data-ref="${ref}">Add to calendar</button>` : ''}${main(b, 'ui-btn--primary')}</div>`;
+  $('#bk').dataset.ref = ref; ui.enhance($('#bk')); if (!$('#bk').open) ui.open('bk', by);
+}
+/* one small dialog for every question. done() returns false to keep it open */
+let from0 = null;
+function ask(title, body, [yes, no = 'Close'], done, by, kindOf = 'primary') {
+  const d = $('#ask'); if (by) from0 = by.dataset.fk || (by.dataset.ref ? `open-${by.dataset.ref}` : null); d.innerHTML = `<button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-h">${title}</h2>${shut}</div><div class="ui-dialog__body">${body}</div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close${kindOf === 'danger' ? ' autofocus' : ''}>${no}</button>${yes ? `<button class="ui-btn ui-btn--${kindOf}" id="ask-yes">${yes}</button>` : ''}</div>`;
+  ui.enhance(d); if (yes) $('#ask-yes').onclick = () => { if (done() !== false) { ui.close('ask'); redraw(from0); } }; if (!d.open) ui.open('ask', by);
+}
+/* draws the page again and puts the focus back: on the same button, else on the same booking, else on the title */
+function redraw(key) { const a = document.activeElement, fk = key || (a && a.dataset ? a.dataset.fk : null), d = $('#bk'); draw(); ui.enhance(document.body); if (d.open) openBooking(d.dataset.ref); const place = d.open ? d : document, t = (fk && ($(`[data-fk="${fk}"]`, place) || $(`[data-do="open"][data-ref="${fk.split('-')[1].slice(0, 6)}"]`, place))) || (key && (d.open ? $('#bk-h') : $('h1'))); if (t) setTimeout(() => t.focus({ preventScroll: true })); }
+const slotText = (b, s) => (s.end ? `${short(s.d)} to ${short(s.end)}${b.kind === 'stay' ? `, ${many(nights(s), 'night')}` : `, from ${t12(s.t)}`}` : `${short(s.d)}, ${t12(s.t)}`);
+const DO = {
+  open: (b, el) => openBooking(b.ref, el),
+  tickets(b, el, i = Math.max(0, (b.used || []).findIndex((u) => !u))) {
+    const paint = () => { $('#tix-in').innerHTML = passBody(b, i); ui.enhance($('#tix-in')); }, n = b.who.length;
+    ask(b.title, `<p class="ui-muted">${full(b.d)}, ${b.kind === 'stay' ? 'from ' : ''}${t12(b.t)}<br>${b.place}</p>${b.pass === 'code' && n > 1 ? `<span class="ui-segment" role="group" aria-label="Whose ticket">${b.who.map((p, x) => `<button aria-pressed="${x === i}" value="${x}">${p.split(' ')[0]}</button>`).join('')}</span>` : ''}<div id="tix-in" aria-live="polite">${passBody(b, i)}</div>`, ['', 'Close'], null, el);
+    const seg = $('#ask .ui-segment'); if (seg) seg.addEventListener('ui:change', (e) => { i = +e.detail.value; paint(); });
+  },
+  move(b, el) {
+    if (!canMove(b)) return ui.toast(moveSay(b));
+    const now = b.was ? [{ d: b.d, t: b.t, te: b.te, same: true }] : [], list = [...now, ...b.slots], pay = (s) => (s.same ? 0 : (s.diff || 0) + (b.fee || 0));
+    const line = (s, i) => { const o = clash(b, s); return `<label class="ui-choice slot"><input class="ui-radio" type="radio" name="slot" value="${i}"><span class="ui-choice__text"><span>${slotText(b, s)}${s.same ? ' <span class="ui-muted">the new time</span>' : ''}</span><span class="ui-small ui-muted">${o ? `Overlaps with ${o.title}` : s.end ? (b.kind === 'car' ? `Back by ${t12(s.te)}` : 'Same room') : `Until ${t12(s.te)}`}</span></span><span class="slot__p ui-num">${pay(s) > 0 ? '+' + money(pay(s)) : pay(s) < 0 ? money(-pay(s)) + ' back' : 'No extra cost'}</span></label>`; };
+    ask(b.kind === 'stay' ? 'Choose other days' : 'Choose another time', `<p><b>${esc(b.title)}</b>, now ${slotText(b, b)}. ${b.fee ? `Changing costs ${money(b.fee)}. It is in the prices below.` : 'Changing is free.'}</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Times">${list.map(line).join('')}</div>${b.pass === 'code' ? '<p class="ui-small ui-muted">You get new tickets. The old ones stop working.</p>' : ''}`, ['Choose a time', 'Leave it as it is'], () => {
+      const p = $('#ask [name=slot]:checked'); if (!p) { ui.toast('Choose one of the times first.'); return false; }
+      const s = list[p.value], old = { ...b }; Object.assign(b, { d: s.d, t: s.t, te: s.te, was: null }); if (s.end) b.end = s.end; if (!s.same) { const gap = Math.round((D(s.d) - D(old.d)) / 864e5), later = (u) => `${plus(u.slice(0, 10), gap)}${u.slice(10)}`; Object.assign(b, { be: null, zone: null, price: b.price + pay(s), paid: b.paid + pay(s), chg: later(b.chg), cx: b.cx.map(([u, x]) => [later(u), x === old.paid ? old.paid + pay(s) : Math.max(0, x + (s.diff || 0))]) }); }
+      ui.toast(`${b.title}: ${slotText(b, b)}.${pay(s) > 0 ? ` ${money(pay(s))} charged to ${CARD}.` : pay(s) < 0 ? ` ${money(-pay(s))} goes back to ${CARD}.` : ''}`, { action: 'Undo', onAction() { Object.assign(b, old); redraw(`open-${b.ref}`); } });
+    }, el);
+    const y = $('#ask-yes'); y.disabled = true; $$('#ask [name=slot]').forEach((r) => { r.onchange = () => { const p = pay(list[r.value]); y.disabled = false; y.textContent = p > 0 ? `Move it and pay ${money(p)}` : p < 0 ? `Move it, get ${money(-p)} back` : 'Move it'; }; });
+  },
+  cancel(b, el) {
+    const c = cost(b), one = b.who.length > 1 ? ` for all ${b.who.length} people` : '';
+    ask(`Cancel ${esc(b.title.replace(/^(Train|Table|Family|Dolphin)/, (m) => 'the ' + m.toLowerCase()))}?`, `<p>${full(b.d)}, ${t12(b.t)}${one}.</p>${b.paid ? `<dl class="ui-totals"><dt>You paid</dt><dd>${money(b.paid)}</dd><dt>We keep</dt><dd>${money(b.paid - c.back)}</dd><div class="ui-totals__sum"><dt>You get back</dt><dd>${money(c.back)}</dd></div></dl><p class="ui-small ui-muted">${c.back ? `On ${CARD}, within 5 days.` : 'Changing the time may still be free. Look there first.'}</p>` : '<p>It costs nothing.</p>'}`, [c.back ? `Cancel and get ${money(c.back)} back` : 'Cancel booking', 'Keep it'], () => {
+      const old = { ...b }; Object.assign(b, { st: 'cancelled', off: 'You cancelled it today.', back: c.back, backOn: null, was: null });
+      ui.toast(`${b.title} is cancelled.${c.back ? ` ${money(c.back)} goes back to your card.` : ''}`, { action: 'Undo', onAction() { delete b.st; Object.assign(b, old); redraw(`open-${b.ref}`); } });
+    }, el, 'danger');
+  },
+  keep(b) { const was = b.was; b.was = null; redraw(); ui.toast(`${b.title} stays at ${t12(b.t)}. We told the boat company.`, { action: 'Undo', onAction() { b.was = was; redraw(`open-${b.ref}`); } }); const t = $(`[data-do="open"][data-ref="${b.ref}"]`); if (t && !$('#bk').open) t.focus({ preventScroll: true }); },
+  pay(b, el) { const n = b.bill || due(b); ask(`Pay ${money(n)}`, `<p>${b.bill ? b.billFor : `The rest for ${b.title}, ${short(b.d)}`}.</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Pay with"><label class="ui-choice"><input class="ui-radio" type="radio" name="card" checked><span>Card ending 4471</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="card"><span>Card ending 0932</span></label></div>`, [`Pay ${money(n)}`, 'Not now'], () => { if (b.bill) b.bill = 0; else b.paid = b.price; ui.toast(`${money(n)} paid. The receipt is in the booking.`, { kind: 'good' }); }, el); },
+  again(b, el) {
+    const n = b.who.length; let d = plus(iso(NOW), 21);
+    ask('Book again', `<p><b>${esc(b.title)}</b>, ${b.place}. Last time: ${date(b.d)}, ${who(b).toLowerCase()}${b.price ? `, ${money(b.price)}` : ''}.</p><div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="ad">Day</label><div class="ui-control" data-ui-date><input class="ui-input" id="ad" data-value="${d}" data-min="${plus(iso(NOW), 1)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field is-half"><label class="ui-label" for="at-t">${b.kind === 'stay' ? 'Nights' : 'Time'}</label><span class="ui-select"><select id="at-t">${b.kind === 'stay' ? [1, 2, 3, 4, 5].map((x) => `<option${x === nights(b) ? ' selected' : ''}>${x}</option>`).join('') : [...new Set([b.t, '11:00', '15:00'])].sort().map((t) => `<option value="${t}"${t === b.t ? ' selected' : ''}>${t12(t)}</option>`).join('')}</select></span></div></div><p class="ui-small ui-muted">The next page shows today’s price before you pay.</p>`, ['See price and book', 'Not now'], () => { ui.toast(`The booking page opens with ${b.title}, ${short(d)}, filled in.`); }, el);
+    $('#ask').addEventListener('ui:change', (e) => { if (/^\d{4}-/.test(e.detail.value || '')) d = e.detail.value; });
+  },
+  map(b) { ui.toast(`Your map app opens with ${b.addr}.`); },
+  receipt(b) { ui.toast(`Receipt ${b.ref}.pdf, ${money(b.paid)}, is in your downloads.`); },
+  shop() { ui.toast('The search page opens here.'); },
+  account() { ui.toast('Your account opens here.'); },
+  ics(b) {
+    const s = (x) => x.replace(/[-:]/g, '') + '00', text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Larkfield Travel//EN', 'BEGIN:VEVENT', `UID:${b.ref}@larkfield.example`, `DTSTART:${s(start(b))}`, `DTEND:${s(ends(b))}`, `SUMMARY:${b.title}`, `LOCATION:${b.addr}`.replace(/,/g, '\\,'), `DESCRIPTION:Booking ${b.ref}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'), a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/calendar' })); a.download = `${b.ref}.ics`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e3); ui.toast(`${b.title} saved as ${b.ref}.ics. Open it to add it to your calendar.`);
+  },
+};
+document.addEventListener('click', (e) => { const x = e.target.closest('[data-do]'); if (!x || !DO[x.dataset.do]) return; e.preventDefault(); DO[x.dataset.do](get(x.dataset.ref), x); });
+const FAILED = '<div class="ui-alert ui-alert--bad"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your bookings did not load</p><p>They are safe. Check your connection and try again, or open the confirmation mail: the tickets are in it.</p></div><button class="ui-btn ui-btn--sm" id="retry">Try again</button></div>';
+const NOTHING = (again) => `<div class="ui-empty"><i data-ui-art="calendar"></i><h2 class="ui-title">Nothing booked</h2><p>${again ? `Last time: ${past()[0].title.split(',')[0]}, ${past()[0].place}. New bookings appear here as soon as you make them.` : 'Trains, places to stay and things to do appear here as soon as you book them.'}</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-do="shop">Find something</button></div></div>`;
+
+/* ==== This layout ==== */
+/* a trip is every booking of the same journey. Ways between places and own entries belong to the trip, not to a booking */
+const TRIPS = [{ id: 'adelaide', name: 'Adelaide', from: '2026-12-29', to: '2027-01-02', who: '4 people' }, { id: 'bendigo', name: 'Bendigo to Melbourne', from: '2027-01-23', to: '2027-01-23', who: 'For Ruth Marsh' }, { id: 'sydney', name: 'Sydney', from: '2027-02-18', to: '2027-02-20', who: 'You' }, { id: 'past', name: 'Past and cancelled' }];
+const DAYSAY = { '2026-12-29': 'Melbourne to Adelaide', '2026-12-30': 'Adelaide', '2026-12-31': 'Glenelg', '2027-01-01': 'Glenelg', '2027-01-02': 'Adelaide to Melbourne', '2027-01-23': 'Bendigo to Melbourne' };
+const WAYS = { 'LF7K2Q>GV31NP': [45, 'Tram to Glenelg, about 45 min with the walk'], 'CR90TB>SM55XD': [10, 'Car to North Terrace, about 10 min'], 'GV31NP>LF7K9R': [45, 'Tram and walk to the station, about 45 min'], 'DB18WH>JK42MA': [8, 'On foot to Jetty Road, 8 min'] };
+let trip = 'adelaide', OWN = STATE === 'added' ? [{ d: '2027-01-01', t: '18:00', title: 'Dinner with Aunt Carol', place: '27 Partridge Street, Glenelg' }] : [];
+function events(T, d) {
+  const E = []; for (const b of B.filter((x) => x.trip === trip && live(x))) {
+    if (b.kind === 'stay') { if (b.d === d) { const c = b.trip === 'adelaide' && get('LF7K2Q'), arr = c && live(c) && c.d === d ? mins(c.te) + 45 : 0; E.push({ b, t: arr > mins(b.t) ? `${String(arr / 60 | 0).padStart(2, '0')}:${String(arr % 60).padStart(2, '0')}` : b.t, title: `Arrive at ${b.title}`, say: arr > mins(b.t) ? `About ${t12(`${arr / 60 | 0}:${String(arr % 60).padStart(2, '0')}`)}. The door code works from ${t12(b.t)} and all night` : `Your room is ready from ${t12(b.t)}` }); } if (b.end === d) E.push({ b, t: b.te, title: `Leave ${b.title}`, say: `By ${t12(b.te)}. Leave the keys on the table`, out: true, early: true }); } 
+    else if (b.kind === 'car') { if (b.d === d) E.push({ b, t: b.t, title: `Pick up the ${b.title.toLowerCase()}`, say: `${b.place}, ${b.addr}` }); if (b.end === d) E.push({ b, t: b.te, title: `Bring back the ${b.title.toLowerCase()}`, say: `By ${t12(b.te)}, ${b.place}. Fill the tank first`, out: true }); }
+    else if (b.d === d) E.push({ b, t: b.t, te: b.te, title: b.title, say: `${b.place}${b.be ? `. Be there by ${t12(b.be)}` : ''}` });
+  }
+  OWN.filter((o) => o.d === d && trip === 'adelaide').forEach((o) => E.push({ own: o, t: o.t, title: o.title, say: `${o.place ? o.place + '. ' : ''}Added by you` }));
+  const first = E.find((e) => e.b && e.b.kind === 'train'), i = E.findIndex((e) => e.early); if (first && i >= 0 && first.t < E[i].t) { E[i].t = '06:30'; E[i].say = 'Before the train. Leave the keys on the table'; }
+  return E.sort((a, b) => (a.t < b.t ? -1 : 1));
+}
+function dayHtml(T, d, n) {
+  const E = events(T, d), stay = B.find((b) => b.trip === trip && live(b) && b.kind === 'stay' && b.d < d && b.end > d), car = B.find((b) => b.trip === trip && live(b) && b.kind === 'car' && b.d < d && b.end >= d), L = [], today = d === NOWT.slice(0, 10), nowT = NOWT.slice(11); let marked = !today;
+  const li = (cls, t, dot, html, end = '') => L.push(`<li class="${cls}"><time>${t}</time><span class="dot">${dot}</span>${html}${end}</li>`), now = () => { li('nowline', t12(nowT), '', `<span>Now${STATE === 'today' ? ', the train leaves in 45 minutes' : STATE === 'late' ? ', on the train' : ''}</span>`); marked = true; };
+  if (E.length && n && E[0].t >= '12:00' && marked) li('gap', '', '', `<span>Free until ${t12(E[0].t)}</span>`);
+  E.forEach((e, i) => {
+    const p = E[i - 1], w = p && p.b && e.b && WAYS[`${p.b.ref}>${e.b.ref}`]; if (!marked && e.t > nowT) now();
+    if (p) { const end = p.te || p.t, free = mins(e.t) - mins(end) - (w ? w[0] : 0); if (w) li('way', '', '', `<span>${w[1]}</span>`); if (free >= 90) li('gap', '', '', `<span>Free for ${span(Math.floor(free / 15) * 15)}</span>`); }
+    const x = e.b, ns = x && !e.out ? notes(x) : [], gonePast = today && (e.te || e.t) < nowT;
+    li(gonePast ? 'is-past' : '', `${t12(e.t)}${e.te ? `<small>to ${t12(e.te)}</small>` : ''}`, x ? KIND[x.kind] : KIND.own, `<div class="it">${x ? `<button class="name" data-do="open" data-ref="${x.ref}" data-fk="open-${x.ref}${e.out ? '-out' : ''}">${esc(e.title)}</button>` : `<b class="ui-strong">${esc(e.title)}</b>`}<p>${esc(e.say)}${x && x.zone && !e.out ? `<br>${x.zone}` : ''}</p>${ns.map((y) => noteHtml(y)).join('')}</div>`, x && !e.out ? `<span class="it__a">${main(x, 'ui-btn--sm')}</span>` : e.own ? `<span class="it__a"><button class="ui-btn ui-btn--sm" data-own="${OWN.indexOf(e.own)}">Remove</button></span>` : '');
+  });
+  if (!marked) now();
+  const busy = E.filter((e) => e.b || e.own); return `<section class="day" id="d-${d}" aria-labelledby="h-${d}"><div class="day__h"><h2 id="h-${d}" tabindex="-1">${full(d)}</h2><p>${T.from === T.to ? '' : `Day ${n + 1}${DAYSAY[d] ? ', ' : ''}`}${DAYSAY[d] || ''}</p></div>${stay || car ? `<p class="allday">${stay ? `<span>${KIND.stay}Staying at ${stay.title}</span>` : ''}${car ? `<span>${KIND.car}You have the ${car.title.toLowerCase()}</span>` : ''}</p>` : ''}${busy.length ? `<ol class="hours">${L.join('')}</ol>` : '<p class="ui-muted">Nothing booked. The day is free.</p>'}</section>`;
+}
+function draw() {
+  const T = TRIPS.find((t) => t.id === trip); $('#trips').innerHTML = TRIPS.map((t) => `<a class="ui-tab" href="#${t.id}" data-trip="${t.id}"${t.id === trip ? ' aria-current="page"' : ''}>${t.name}${t.from ? ` <small>${t.from === t.to ? short(t.from).slice(4) : `${short(t.from).slice(4)} to ${short(t.to).slice(4)}`}</small>` : ''}</a>`).join('');
+  if (trip === 'past') { $('#head').innerHTML = '<h1 tabindex="-1">Past and cancelled</h1>'; $('#trip').innerHTML = `<ul class="ui-list" style="grid-column:1/-1">${[...gone(), ...past()].map((b) => `<li class="ui-list__row ui-list__row--link">${kind(b)}<span class="ui-two ui-list__main"><button class="name ui-truncate" data-do="open" data-ref="${b.ref}" data-fk="open-${b.ref}">${esc(b.title)}</button><small>${date(b.d)}, ${b.place}${b.st ? ', cancelled' : ''}</small></span><span class="ui-list__end">${main(b, 'ui-btn--sm')}</span></li>`).join('')}</ul>`; return; }
+  const list = []; for (let d = T.from; d <= T.to; d = plus(d, 1)) list.push(d); B.filter((b) => b.trip === trip && live(b)).forEach((b) => [b.d, b.end].forEach((d) => { if (d && !list.includes(d)) list.push(d); })); list.sort();
+  const all = B.filter((b) => b.trip === trip && live(b)), paid = all.reduce((a, b) => a + b.price, 0), warn = (d) => events(T, d).some((e) => e.b && !e.out && notes(e.b).some((n) => n.k === 'warn'));
+  $('#head').innerHTML = `<div><h1 tabindex="-1">${T.name}</h1><p>${T.from === T.to ? full(T.from) : `${short(list[0])} to ${short(list.at(-1))}`}, ${T.who}, ${many(all.length, 'booking')}, ${money(paid)}</p></div><div class="ui-row"><button class="ui-btn" id="print">Print</button><button class="ui-btn" id="add" data-fk="add">Add your own plan</button></div>`;
+  $('#trip').innerHTML = list.length > 1 ? `<nav class="rail" aria-label="Days">${list.map((d) => { const n = events(T, d).length; return `<a href="#d-${d}" data-day="${d}"${warn(d) ? ` aria-label="${wd(d)} ${date(d)}, needs a look"` : ''}><b>${D(d).getDate()}</b><span>${wd(d).slice(0, 3)}<small>${n ? many(n, 'plan') : 'Free'}</small></span>${warn(d) ? '<i data-ui-icon="alert sm"></i>' : ''}</a>`; }).join('')}</nav><div>${list.map((d, i) => dayHtml(T, d, i)).join('')}</div>` : `<div style="grid-column:1/-1">${dayHtml(T, list[0], 0)}</div>`;
+  $('#print').onclick = () => print(); $('#add').onclick = (e) => own(T, list, e.currentTarget); spy();
+}
+function own(T, list, by) {
+  ask('Add your own plan', `<p class="ui-muted">For things you booked somewhere else, or not at all.</p><div class="ui-field"><label class="ui-label" for="o-n">What</label><input class="ui-input" id="o-n" autofocus placeholder="Dinner with Aunt Carol" aria-describedby="o-e"><p class="ui-error" id="o-e" hidden><i data-ui-icon="alert sm"></i><span>Give it a name</span></p></div><div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="o-d">Day</label><span class="ui-select"><select id="o-d">${list.map((d) => `<option value="${d}"${d === '2027-01-01' ? ' selected' : ''}>${short(d)}</option>`).join('')}</select></span></div><div class="ui-field is-half is-keep"><label class="ui-label" for="o-t">Time</label><input class="ui-input" id="o-t" type="time" value="18:00"></div></div><div class="ui-field"><label class="ui-label" for="o-p">Where <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="o-p"></div>`, ['Add to the trip', 'Not now'], () => {
+    const n = $('#o-n').value.trim(); $('#o-e').hidden = !!n; if (!n) { $('#o-n').setAttribute('aria-invalid', 'true'); $('#o-n').focus(); return false; }
+    const o = { d: $('#o-d').value, t: $('#o-t').value || '18:00', title: n, place: $('#o-p').value.trim() }; OWN.push(o); ui.toast(`${n} is on ${short(o.d)} at ${t12(o.t)}.`, { action: 'Undo', onAction() { OWN = OWN.filter((x) => x !== o); redraw(); } }); setTimeout(() => { const h = $(`#h-${o.d}`); if (h) h.scrollIntoView({ block: 'start' }); }, 50);
+  }, by);
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-trip]'), d = e.target.closest('[data-day]'), o = e.target.closest('[data-own]');
+  if (t) { e.preventDefault(); trip = t.dataset.trip; draw(); ui.enhance(document.body); $('#head h1').focus(); }
+  if (d) { e.preventDefault(); $(`#d-${d.dataset.day}`).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $(`#h-${d.dataset.day}`).focus({ preventScroll: true }); }
+  if (o) { const x = OWN[+o.dataset.own]; OWN = OWN.filter((y) => y !== x); redraw(); ui.toast(`${x.title} is removed.`, { action: 'Undo', onAction() { OWN.push(x); redraw(); } }); }
+});
+function spy() { const a = $$('.rail a'); if (!a.length) return; const s = $$('.day'), y = innerHeight * .3; let i = 0; s.forEach((el, x) => { if (el.getBoundingClientRect().top < y) i = x; }); if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4 && scrollY > 0) i = Math.max(i, s.findIndex((el) => el.getBoundingClientRect().top > 0)); a.forEach((x, n) => { if (n === i) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); }); }
+addEventListener('scroll', spy, { passive: true });
+draw();
+if (STATE === 'added') addEventListener('load', () => $('#d-2027-01-01').scrollIntoView({ block: 'center' }));
+</script>
+</body>
+</html>

@@ -65,6 +65,6 @@ A signed letter in one column says why the company exists; plain facts follow. B
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md)
+[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=about-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.json

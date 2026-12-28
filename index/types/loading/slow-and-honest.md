@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 1. For 300 ms nothing, then a spinner with "Loading orders".
 2. After 5 seconds the words and the two buttons appear below the same spinner.
 3. After 30 seconds the line changes to "This is taking longer than usual".
-4. Press Notify me: the button becomes "We'll notify you. You can leave this page."
+4. Press Notify me: the button becomes the text "We'll notify you", and "You can leave this page." appears below.
 5. When it is ready the rows appear, with a message for those who asked: "Your orders are ready".
 6. Press Cancel: it stops at once, without a question.
 
@@ -35,11 +35,13 @@ Rebuild it with the product's own components.
 
 - Nothing shows for the first 300 ms, so quick answers simply appear.
 - An indicator that has appeared stays for at least 500 ms.
+- Try again skips the 300 ms: the button has to answer at once, and a double press must not send two requests.
 - The last request wins. An earlier answer that arrives late is thrown away.
 - The steps are at 5 seconds and at one and a half times the usual time, here 30 seconds.
 - The usual time comes from recent real waits, rounded. Without figures, leave the sentence out.
+- The text that replaces Notify me keeps the size of the button. If Cancel moved, the second press of a double press would land on it and end the wait.
 - Count up, never down, and never show an invented percentage.
-- Cancel goes back to the rows and the filter from before. On a first opening it says so and offers to load again.
+- Cancel goes back to the rows and the filter from before. On a first opening there are none, so it says "You cancelled loading" and offers to load again.
 - In a real product the message appears on whatever page the person is on. The demo has one page and shows it there.
 - Another filter during the wait starts again from the beginning, with a new count.
 - Over about 2 minutes, run it in the background from the start: see long-jobs.
@@ -56,12 +58,13 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Tab: filters, Refresh, Cancel, Notify me
-- After Notify me, focus goes to the sentence that replaced it, so a second Enter does nothing
+- After Notify me, focus goes to the text that replaced it, so a second Enter does nothing
 - After Cancel, focus goes to the panel's heading
+- If focus is on Cancel or on that text when the rows arrive, it moves to the panel's heading
 
 ## On a phone
 
-The same order in one column, with the two buttons side by side when they fit.
+The same order in one column, with the two buttons side by side. Cancel stays where it is when Notify me turns into text.
 
 ## Accessibility
 
@@ -88,9 +91,9 @@ The same order in one column, with the two buttons side by side when they fit.
 
 ## Tested by agents, not by people
 
-- Feel: Honest and in control after 5 seconds; before that it is only a spinner.
-- Reached 8 of 10 goals, 1 presses on average, ease 4.2 of 7
-- Easy: Usual time and time so far stand next to each other; Cancel brought back the earlier rows and filter; The spinner does not move when the words appear
-- Hard: No Cancel in the first 5 seconds; The demo has one page, so the message arrives on the page you are on
-- Still open: Notify me cannot be tried from another page, because the demo has only one.
+- Feel: Honest and in control after 5 seconds. Before that it is only a spinner.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5 of 7
+- Easy: Usual time and time so far stand next to each other; The only option that lets you leave and be told, or stop; After Cancel the earlier rows were back
+- Hard: Nothing to stop or read in the first 5 seconds; From 20 to 30 seconds it still says "usually about 20 seconds"; The message goes away after a few seconds, so it can be missed
+- Still open: The message can only be seen on the same page, because the demo has only one.
 - Verdict: ship

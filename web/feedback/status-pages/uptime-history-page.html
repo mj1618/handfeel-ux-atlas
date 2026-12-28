@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harrow status: uptime history page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The frame and the words for each state are the same in every option of this type; only the layout changes. */
+  body { background: var(--surface); }
+  .skip { position: fixed; left: 8px; top: 8px; z-index: 20; translate: 0 -64px; } .skip:focus { translate: 0; }
+  .wrap { width: 100%; max-width: calc(var(--w, 1040px) + 64px); margin-inline: auto; padding-inline: var(--sp-8); }
+  .top { border-bottom: 1px solid var(--line); } .top .wrap { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; font-weight: var(--fw-strong); } .top__end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-2); }
+  main { display: grid; gap: var(--sp-8); padding-block: var(--sp-8) var(--sp-12); grid-template-columns: minmax(0, 1fr); } main:focus { outline: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } h1:focus { outline: 0; }
+  p { margin: 0; } main p { max-width: 68ch; text-wrap: pretty; }
+  .st { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } .st .ui-icon { width: 16px; height: 16px; flex: none; }
+  .st--ok, .st--none { color: var(--text-muted); } .st--slow { color: var(--warn); font-weight: var(--fw-medium); } .st--part, .st--down { color: var(--bad); font-weight: var(--fw-medium); } .st--work { color: var(--text); font-weight: var(--fw-medium); }
+  .foot { border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-6); padding-block: var(--sp-5) var(--sp-8); } .foot p { flex: 1 1 320px; max-width: none; } .foot a { display: inline-flex; align-items: center; min-height: 24px; }
+  /* the running problem in one line, for pages that lead with something else */
+  .nowline { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); } .nowline > .ui-icon { flex: none; } .nowline.is-bad { border-color: color-mix(in oklab, var(--bad) 28%, var(--surface)); background: color-mix(in oklab, var(--bad) 6%, var(--surface)); } .nowline.is-bad > .ui-icon { color: var(--bad); } .nowline > p { flex: 1; max-width: none; } .nowline:not(.is-bad) > .ui-icon { color: var(--text-muted); }
+  .upd { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; } .upd > li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .upd time { color: var(--text-muted); font-variant-numeric: tabular-nums; } .upd b { display: block; margin-bottom: 2px; font-weight: var(--fw-strong); }
+  .fold > summary { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 8px 0; cursor: pointer; list-style: none; border-radius: var(--r-md); } .fold > summary::-webkit-details-marker { display: none; } .fold > summary > .chev { flex: none; color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); display: inline-flex; } .fold[open] > summary > .chev { rotate: 180deg; }
+  .fold { border-bottom: 1px solid var(--line); } .fold > summary:hover { background: var(--wash-1); } .fold__main { flex: 1; min-width: 0; display: grid; gap: 1px; } .fold__main small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .fold__body { padding: 0 28px var(--sp-4) 0; color: var(--text-muted); display: grid; gap: var(--sp-2); }
+  main > p, .tail p { max-width: none; } .tail { display: grid; gap: var(--sp-2); }
+  main p .ui-link { white-space: nowrap; } main .ui-spread > .ui-link, main p > .ui-link:only-child { display: inline-flex; align-items: center; min-height: 24px; }
+  .folds { border-top: 1px solid var(--line-press); }
+  #subs .ui-dialog__body { display: grid; gap: var(--sp-5); }
+  @media (max-width: 639px) {
+    .wrap { padding-inline: var(--sp-4); } main { gap: var(--sp-6); padding-block: var(--sp-5) var(--sp-10); } h1 { font-size: 22px; line-height: 28px; }
+    .upd > li { grid-template-columns: minmax(0, 1fr); gap: 2px; } main .ui-link:not(p .ui-link), .foot a { min-height: 44px; display: inline-flex; align-items: center; } .foot p { flex-basis: 100%; } .foot .wrap { justify-content: space-between; }
+  }
+  /* this option */
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3) var(--sp-4); } .head > div:first-child { flex: 1 1 380px; display: grid; gap: 4px; } .head__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  :root { --cols: 210px minmax(0, 1fr) 112px; }
+  .hist { border-top: 1px solid var(--line-press); }
+  .hist__row { display: grid; grid-template-columns: var(--cols); gap: 0 var(--sp-6); align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .pct { text-align: right; display: grid; gap: 1px; font-variant-numeric: tabular-nums; } .pct b { font-weight: var(--fw-strong); } .pct small { color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; white-space: nowrap; }
+  .strip { position: relative; display: flex; height: 36px; cursor: pointer; border-radius: 3px; touch-action: pan-y; }
+  .strip i { flex: 1; min-width: 0; display: block; margin-right: 2px; border-radius: 1.5px; --_c: color-mix(in oklab, var(--text) 17%, var(--surface)); background: var(--_c); } .strip i:last-of-type { margin-right: 0; }
+  .strip .is-slow, .key .is-slow { background: linear-gradient(to top, var(--warn) 40%, var(--_c) 40%); } .strip .is-part, .key .is-part { background: linear-gradient(to top, var(--bad) 70%, var(--_c) 70%); } .strip .is-down, .key .is-down { background: var(--bad); }
+  .strip .is-none, .key .is-none { background: none; box-shadow: inset 0 0 0 1px var(--line-press); } .strip .is-work, .key .is-work { background: linear-gradient(to top, var(--text) 25%, var(--_c) 25%); }
+  .strip .is-at { outline: 2px solid var(--accent); outline-offset: 1px; position: relative; z-index: 1; }
+  .tip { position: absolute; bottom: calc(100% + 6px); z-index: 5; translate: -50% 0; padding: 5px 9px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); line-height: 16px; white-space: nowrap; pointer-events: none; }
+  .axis { display: grid; grid-template-columns: var(--cols); gap: 0 var(--sp-6); padding-top: 8px; color: var(--text-muted); font-size: var(--fs-13); } .axis div { grid-column: 2; display: flex; justify-content: space-between; }
+  .open { grid-column: 2 / -1; margin-top: 10px; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: start; } .open b { font-weight: var(--fw-strong); } .open p { grid-column: 1 / -1; } .open__do { display: flex; margin: -4px -8px 0 0; } .open .st { white-space: normal; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px var(--sp-5); margin: 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); } .key li { display: inline-flex; align-items: center; gap: 7px; } .key i { width: 7px; height: 18px; border-radius: 1.5px; --_c: color-mix(in oklab, var(--text) 17%, var(--surface)); background: var(--_c); }
+  .bot { display: grid; gap: var(--sp-3); }
+  .date { min-width: 92px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 859px) { .hist__row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px var(--sp-3); } .strip { grid-column: 1 / -1; grid-row: 2; height: 44px; } .open { grid-column: 1 / -1; margin-top: 4px; } .pct { grid-row: 1; grid-column: 2; } .axis { grid-template-columns: minmax(0, 1fr); } .axis div { grid-column: 1; } }
+  @media (max-width: 639px) { .probs summary { flex-wrap: wrap; gap: 0 var(--sp-3); } .probs .date, .probs .st { flex-basis: 100%; font-size: var(--fs-13); } .probs .fold__main { flex: 1 1 70%; } .probs .st { order: 3; } .head__do { width: 100%; justify-content: space-between; } }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#main">Skip to the status</a>
+<header class="top"><div class="wrap"><a class="brand" href="#home"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span>Harrow status</span></a><div class="top__end"><button class="ui-btn" data-ui-dialog="subs"><i data-ui-icon="bell"></i>Get updates</button></div></div></header>
+<main class="wrap" id="main" tabindex="-1">
+<header class="head"><div><h1>Uptime history</h1><p class="ui-muted" id="lead"></p></div><div class="head__do"><span class="ui-segment" role="group" aria-label="Period" id="range"><button aria-pressed="false" data-value="30">30 days</button><button aria-pressed="true" data-value="90">90 days</button></span><button class="ui-btn" id="csv"><i data-ui-icon="download"></i>CSV</button></div></header>
+<div class="nowline is-bad"><i data-ui-icon="alert"></i><p><b>Right now some card payments are failing</b> in Australia and New Zealand. We expect to fix it by 3:15 pm. <a class="ui-link" href="#now">Follow this problem</a></p></div>
+<section aria-label="Uptime for each service"><div class="hist" id="hist"></div><div class="axis"><div><span id="ax1"></span><span>Press a day to see what happened</span><span>Today</span></div></div></section>
+<div class="bot"><ul class="key" aria-label="What the bars mean"><li><i></i>No problems</li><li><i class="is-slow"></i>Slow</li><li><i class="is-part"></i>Partly down</li><li><i class="is-down"></i>Down</li><li><i class="is-work"></i>Planned work</li><li><i class="is-none"></i>Not measured yet</li></ul>
+<p class="ui-small ui-muted">How we count: every minute a service was down or partly down in any region is lost uptime, in full. Slow minutes and planned work do not count, but we show them.</p></div>
+<section class="probs" aria-labelledby="h-l"><div class="ui-heading"><h2 id="h-l">Days with problems</h2></div><div class="folds" id="list"></div></section>
+<p class="ui-muted">Next planned work: Sunday 3 January, 2:00 to 4:00 am, shop admin and reports. <a class="ui-link" href="#planned">See planned work</a></p>
+</main>
+<footer class="foot" id="foot"></footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="subs" aria-label="Get updates"></dialog>
+<script>
+// The same business, the same moment, the same facts in every option: Monday 28 December 2026, 2:46 pm in Sydney.
+const H = 3600e3, SYD = 11;
+const at = (y, m, d, h = 0, mi = 0) => Date.UTC(y, m - 1, d, h, mi) - SYD * H;
+const parts = (t, off = SYD) => { const x = new Date(t + off * H); return { y: x.getUTCFullYear(), m: x.getUTCMonth(), d: x.getUTCDate(), w: x.getUTCDay(), h: x.getUTCHours(), mi: x.getUTCMinutes() }; };
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const time = (t, off) => { const p = parts(t, off); return `${p.h % 12 || 12}:${String(p.mi).padStart(2, '0')}\u00a0${p.h < 12 ? 'am' : 'pm'}`; };
+const span = (a, b, off) => { const x = time(a, off), y = time(b, off); return x.slice(-2) === y.slice(-2) ? `${x.slice(0, -3)} to ${y}` : `${x} to ${y}`; };
+const day = (t, off, short) => { const p = parts(t, off); return short ? `${DAY[p.w].slice(0, 3)} ${p.d} ${MON[p.m].slice(0, 3)}` : `${DAY[p.w]} ${p.d} ${MON[p.m]}`; };
+const long = (min) => min < 60 ? `${min} min` : `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}`;
+let NOW = at(2026, 12, 28, 14, 46);
+
+const SERVICES = [
+  { id: 'store', name: 'Online stores', about: 'The shops your customers visit' },
+  { id: 'checkout', name: 'Checkout and card payments', about: 'Paying online by card, wallet or bank transfer' },
+  { id: 'pos', name: 'Point of sale', about: 'Tills and card readers in your shops' },
+  { id: 'admin', name: 'Shop admin', about: 'Where you manage products, stock and customers' },
+  { id: 'orders', name: 'Orders and shipping labels', about: 'New orders, packing slips and labels' },
+  { id: 'messages', name: 'Email and text messages', about: 'Order confirmations and delivery notices' },
+  { id: 'reports', name: 'Reports', about: 'Sales, stock and tax reports' },
+  { id: 'api', name: 'API and webhooks', about: 'Connections to your other software' },
+];
+const svc = (id) => SERVICES.find((s) => s.id === id);
+const REGIONS = ['Australia', 'New Zealand', 'United Kingdom', 'Europe', 'North America'];
+const WORD = { ok: 'Working', slow: 'Slow', part: 'Partly down', down: 'Down', work: 'Planned work', none: 'Not offered' };
+const ICON = { ok: 'check', slow: 'clock', part: 'alert', down: 'x-circle', work: 'gear', none: 'minus' };
+const st = (s, word = WORD[s]) => `<span class="st st--${s}">${ui.icon(ICON[s])}<span>${word}</span></span>`;
+
+const NOWBAD = {
+  title: 'Some card payments fail at checkout', from: at(2026, 12, 28, 13, 52),
+  updates: [
+    { t: at(2026, 12, 28, 14, 31), stage: 'Fix under way', text: 'We are moving card payments to our second data centre. Half of them run there already and go through. We expect to finish by 3:15 pm.' },
+    { t: at(2026, 12, 28, 14, 8), stage: 'Cause found', text: 'The network link between our Sydney data centre and the card processor drops about 1 in 5 connections. The processor itself works.' },
+    { t: at(2026, 12, 28, 13, 58), stage: 'Looking into it', text: 'Some card payments in Australia and New Zealand fail. We are looking for the cause. Other ways to pay work.' },
+  ],
+};
+const PAST = [
+  { id: 'dec11', s: 'admin', state: 'slow', a: at(2026, 12, 11, 10, 20), b: at(2026, 12, 11, 11, 30), title: 'Shop admin was slow to open', where: 'All regions', text: 'Pages took up to 20 seconds. A search update used too much memory. We took it back and now test updates with full-size shops first.' },
+  { id: 'nov27', s: 'store', state: 'part', a: at(2026, 11, 27, 19, 5), b: at(2026, 11, 27, 19, 43), title: 'Some online stores did not open', where: 'United Kingdom and Europe', text: 'About 1 in 8 visits ended in an error on a very busy sale day. We added servers and now keep twice the number ready for sale days.' },
+  { id: 'nov4', s: 'api', state: 'slow', a: at(2026, 11, 4, 9, 15), b: at(2026, 11, 4, 11, 20), title: 'Webhooks arrived late', where: 'All regions', text: 'Messages to other software arrived up to 40 minutes late. None were lost.' },
+  { id: 'oct19', s: 'messages', state: 'slow', a: at(2026, 10, 19, 8, 0), b: at(2026, 10, 19, 11, 20), title: 'Order emails were delayed', where: 'All regions', text: 'Confirmations arrived up to 3 hours late. All of them were delivered by 11:20 am.' },
+  { id: 'oct8', s: 'checkout', state: 'down', a: at(2026, 10, 8, 15, 31), b: at(2026, 10, 8, 15, 55), title: 'Checkout did not open', where: 'New Zealand', text: 'A wrong setting took checkout offline for shops in New Zealand. We restored the setting, and a second person now approves such changes.' },
+];
+const PLAN = [
+  { id: 'jan3', a: at(2027, 1, 3, 2), b: at(2027, 1, 3, 4), title: 'Database upgrade', off: ['admin', 'reports'], where: 'All regions', stops: 'You cannot sign in to the shop admin or open reports.', keeps: 'Online stores, checkout and tills keep selling. New orders wait for you in the admin.', tip: 'Print the packing slips you need before it starts.' },
+  { id: 'jan6', a: at(2027, 1, 6, 23), b: at(2027, 1, 6, 23, 30), title: 'New shipping label service', off: ['orders'], where: 'Australia and New Zealand', stops: 'Shipping labels cannot be printed.', keeps: 'Orders come in as usual, and labels made earlier stay valid.', tip: 'Print the labels for your next pick-up before it starts.' },
+  { id: 'jan24', a: at(2027, 1, 24, 1), b: at(2027, 1, 24, 1, 20), title: 'Payment system update', off: ['checkout'], where: 'All regions', stops: 'Checkout pauses for up to 10 minutes at some point in this window. Shoppers see a note and keep their basket.', keeps: 'Browsing, baskets and card payments in shops.', tip: 'Do not start a sale or send a campaign at this time.' },
+  { id: 'feb7', a: at(2027, 2, 7, 2), b: at(2027, 2, 7, 5), title: 'Email provider change', off: ['messages'], where: 'All regions', stops: 'Order emails and texts arrive up to 3 hours late. None are lost.', keeps: 'Everything else.', tip: 'Nothing to do.' },
+];
+const updates = (list) => `<ol class="upd">${list.map((u) => `<li><time>${time(u.t)}</time><div><b>${u.stage}</b><p>${u.text}</p></div></li>`).join('')}</ol>`;
+const names = (ids) => ids.map((i, n) => n ? svc(i).name.toLowerCase().replace(/^api/, 'API') : svc(i).name).join(' and ');
+const chev = `<span class="chev">${ui.icon('chevron-down', 'sm')}</span>`;
+const $ = (s, el = document) => el.querySelector(s);
+
+// Header end, footer and the "Get updates" dialog, the same in every option.
+document.addEventListener('DOMContentLoaded', () => {
+  $('#foot').innerHTML = `<div class="wrap"><p>This page runs on servers of its own, so it stays up when Harrow does not.</p><span>Times are for Sydney, UTC+11</span><a class="ui-link" href="#support">Contact support</a></div>`;
+  $('#subs').innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title">Get updates</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <form class="ui-dialog__body" id="subsform" novalidate><div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" autofocus type="email" autocomplete="email" placeholder="name@company.example" aria-describedby="mail-e"><p class="ui-error" id="mail-e" hidden>${ui.icon('alert', 'sm')}<span>Enter an address such as name@company.example</span></p></div>
+    <fieldset class="ui-choices"><legend>Send me news about</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="what" value="all" checked><span>Every service</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="what" value="some"><span>Only the ones I pick</span></label></fieldset>
+    <fieldset class="ui-choices" id="pick" hidden><legend>Services</legend>${SERVICES.map((s) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${s.id}"${s.id === 'checkout' ? ' checked' : ''}><span>${s.name}</span></label>`).join('')}</fieldset>
+    <p class="ui-small ui-muted">We write when something breaks, changes or is solved, and two days before planned work.</p></form>
+    <div class="ui-dialog__foot"><button class="ui-btn ui-btn--ghost is-start" data-ui-copy="https://status.harrow.example/feed">Copy feed address</button><button class="ui-btn ui-btn--primary" form="subsform">Send me updates</button></div>`;
+  const form = $('#subsform'), mail = $('#mail');
+  form.addEventListener('change', () => { $('#pick').hidden = form.what.value !== 'some'; });
+  mail.addEventListener('input', () => { if (mail.validity.valid) { mail.removeAttribute('aria-invalid'); $('#mail-e').hidden = true; } });
+  form.addEventListener('submit', (e) => { e.preventDefault();
+    const ok = /^\S+@\S+\.\S+$/.test(mail.value); $('#mail-e').hidden = ok; mail.toggleAttribute('aria-invalid', !ok); if (!ok) { mail.setAttribute('aria-invalid', 'true'); mail.focus(); return; }
+    ui.close('subs'); ui.toast(`Check ${mail.value} and press the link we sent to start the updates`, { kind: 'good' }); });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]:not(.skip, [href^="#go-"])')) e.preventDefault(); });
+});
+const download = (name, type, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+</script>
+<script>
+const D0 = at(2026, 9, 30), N = 90, idx = (t) => Math.floor((t - D0) / 864e5), today = { id: 'now', s: 'checkout', state: 'part', a: NOWBAD.from, b: NOW, title: 'Some card payments fail at checkout', where: 'Australia and New Zealand', text: 'About 1 in 5 card payments fail. A fix is under way.', open: true };
+const ALL = [today, ...PAST], SINCE = { reports: idx(at(2026, 11, 2)) };
+const WORK = [{ s: 'admin', i: idx(at(2026, 12, 13)) }, { s: 'reports', i: idx(at(2026, 12, 13)) }];
+const PHONE = matchMedia('(max-width: 639px)').matches;
+let range = PHONE ? 30 : 90, open = null, hover = null;
+const mins = (p) => Math.round((p.b - p.a) / 6e4);
+function dayOf(s, i) {
+  const p = ALL.find((x) => x.s === s && idx(x.a) === i), w = WORK.some((x) => x.s === s && x.i === i);
+  if (p) return { kind: p.state, p, say: `${WORD[p.state]} for ${long(mins(p))}` };
+  if (i < (SINCE[s] || 0)) return { kind: 'none', say: 'Not measured yet' };
+  return w ? { kind: 'work', say: 'Planned work, 2:00 to 2:50 am' } : { kind: 'ok', say: 'No problems' };
+}
+function sum(s) {
+  const from = Math.max(N - range, SINCE[s] || 0), total = (NOW - (D0 + from * 864e5)) / 6e4, mine = ALL.filter((x) => x.s === s && idx(x.a) >= from);
+  const down = mine.filter((x) => x.state !== 'slow').reduce((n, x) => n + mins(x), 0), slow = mine.filter((x) => x.state === 'slow').reduce((n, x) => n + mins(x), 0);
+  return { pct: down ? (Math.floor((1 - down / total) * 1e4) / 100).toFixed(2) : '100', down, slow };
+}
+function draw() {
+  const first = N - range, t0 = D0 + first * 864e5;
+  document.querySelectorAll('#range button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.value === range)));
+  $('#lead').textContent = `Every service, day by day, from ${day(t0).replace(/^\w+ /, '')} to today`; $('#ax1').textContent = day(t0, SYD, true).slice(4);
+  $('#hist').innerHTML = SERVICES.map((v) => { const u = sum(v.id), isOpen = open && open.s === v.id && open.i >= first, at0 = isOpen ? open.i : N - 1;
+    return `<div class="hist__row" data-s="${v.id}"><span>${v.name}</span><div class="strip" tabindex="0" role="slider" aria-label="${v.name}, day" aria-valuemin="1" aria-valuemax="${range}" aria-valuenow="${at0 - first + 1}" aria-valuetext="${day(D0 + at0 * 864e5)}: ${dayOf(v.id, at0).say}">${Array.from({ length: range }, (_, k) => { const i = first + k, d = dayOf(v.id, i); return `<i class="is-${d.kind}${isOpen && i === open.i ? ' is-at' : ''}"></i>`; }).join('')}</div>
+      <span class="pct"><b>${u.pct}%</b><small>${u.down ? `${long(u.down)} down` : u.slow ? `${long(u.slow)} slow` : 'No problems'}</small></span>${isOpen ? detail(v.id, open.i) : ''}</div>`; }).join('');
+  const list = ALL.filter((p) => idx(p.a) >= first);
+  $('#list').innerHTML = list.map((p) => `<details class="fold"><summary><span class="date">${p.open ? 'Today' : day(p.a, SYD, true)}</span><span class="fold__main"><span>${p.title}</span><small>${svc(p.s).name}, ${p.where.replace('All', 'all')}</small></span><span class="st st--${p.open ? p.state : 'ok'}">${WORD[p.state]}, ${long(mins(p))}${p.open ? ' so far' : ''}</span>${chev}</summary><div class="fold__body"><p>${p.open ? `Since ${time(p.a)}` : span(p.a, p.b)}. ${p.text}</p></div></details>`).join('');
+}
+function detail(s, i) {
+  const d = dayOf(s, i), p = d.p, near = (dir) => { for (let k = i + dir; k >= N - range && k < N; k += dir) if (['slow', 'part', 'down', 'work'].includes(dayOf(s, k).kind)) return k; return -1; };
+  const b = (dir, name, icon) => `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-go="${near(dir)}" aria-label="${name}"${near(dir) < 0 ? ' disabled' : ''}>${ui.icon(icon, 'sm')}</button>`;
+  const text = p ? `${p.title}, ${p.where.replace('All', 'all')}. ${p.open ? `Since ${time(p.a)}` : span(p.a, p.b)}. ${p.text}` : d.kind === 'none' ? 'We have measured reports since 2 November.' : d.kind === 'work' ? 'Database upgrade, part 1. The shop admin and reports were off for 50 minutes, as announced. This does not count against uptime.' : `${svc(s).name} worked all day in every region.`;
+  return `<div class="open"><span><b>${day(D0 + i * 864e5)}</b> &nbsp;<span class="st st--${d.kind}">${d.kind === 'work' ? 'Planned work' : d.say}</span></span><span class="open__do">${b(-1, 'Problem day before', 'chevron-left')}${b(1, 'Next problem day', 'chevron-right')}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-shut aria-label="Close this day">${ui.icon('x', 'sm')}</button></span><p>${text}</p></div>`;
+}
+const hist = $('#hist'), strip = (s) => $(`[data-s="${s}"] .strip`);
+const hit = (el, x, reach) => { const r = el.getBoundingClientRect(), s = el.closest('[data-s]').dataset.s, w = r.width / range, i = N - range + Math.max(0, Math.min(range - 1, Math.floor((x - r.left) / w))), n = Math.ceil(reach / w);
+  for (let k = 0; k <= n; k++) for (const j of [i - k, i + k]) if (j >= N - range && j < N && ['slow', 'part', 'down'].includes(dayOf(s, j).kind)) return { s, i: j }; return { s, i }; };
+const show = (o, focus = true) => { open = o; hideTip(); draw(); if (o && focus) strip(o.s).focus(); };
+const hideTip = () => { $('.tip')?.remove(); };
+hist.addEventListener('click', (e) => {
+  const go = e.target.closest('[data-go]'), el = e.target.closest('.strip');
+  if (e.target.closest('[data-shut]')) { const s = open.s; open = null; draw(); strip(s).focus(); } else if (go) show({ s: open.s, i: +go.dataset.go }); else if (el) { const h = hit(el, e.clientX, e.pointerType === 'touch' ? 16 : 3); show(open && open.s === h.s && open.i === h.i ? null : h); }
+});
+hist.addEventListener('pointermove', (e) => { const el = e.target.closest('.strip'); if (!el || e.pointerType === 'touch') return hideTip(); const h = hit(el, e.clientX, 3), r = el.getBoundingClientRect(); let t = $('.tip'); if (!t || t.parentNode !== el) { hideTip(); t = document.createElement('span'); t.className = 'tip'; el.append(t); }
+  t.textContent = `${day(D0 + h.i * 864e5, SYD, true)}: ${dayOf(h.s, h.i).say}`; const half = t.offsetWidth / 2; t.style.left = `${Math.max(half, Math.min(r.width - half, (h.i - N + range + .5) * r.width / range))}px`; });
+hist.addEventListener('pointerleave', hideTip);
+hist.addEventListener('keydown', (e) => { const el = e.target.closest('.strip'); if (!el) return; const s = el.closest('[data-s]').dataset.s, i = open && open.s === s ? open.i : N, lo = N - range;
+  if (e.key === 'Escape' && open) { open = null; draw(); strip(s).focus(); return; }
+  let j = { ArrowLeft: i - 1, ArrowDown: i - 1, ArrowRight: i + 1, ArrowUp: i + 1, Home: lo, End: N - 1, Enter: Math.min(i, N - 1), ' ': Math.min(i, N - 1) }[e.key];
+  if (e.key === 'PageUp' || e.key === 'PageDown') { const dir = e.key === 'PageUp' ? -1 : 1; for (j = i + dir; j >= lo && j < N && !['slow', 'part', 'down'].includes(dayOf(s, j).kind);) j += dir; if (j < lo || j >= N) { e.preventDefault(); ui.say('No more problem days this way'); return; } }
+  if (j === undefined) return; e.preventDefault(); show({ s, i: Math.max(lo, Math.min(N - 1, j)) }); });
+$('#range').addEventListener('ui:change', (e) => { range = parseInt(e.detail.value, 10); if (open && open.i < N - range) open = null; draw(); });
+$('#csv').onclick = () => { download('harrow-uptime-90-days.csv', 'text/csv', 'date,service,state,minutes\n' + SERVICES.flatMap((v) => Array.from({ length: N }, (_, i) => { const d = dayOf(v.id, i), p = parts(D0 + i * 864e5); return `${p.y}-${String(p.m + 1).padStart(2, '0')}-${String(p.d).padStart(2, '0')},${v.name},${{ ok: 'No problems', none: 'Not measured' }[d.kind] || WORD[d.kind]},${d.p ? mins(d.p) : 0}`; })).join('\n')); ui.toast('harrow-uptime-90-days.csv saved'); };
+function state() { if (ui.state === 'day-open') { open = { s: 'store', i: idx(at(2026, 11, 27)) }; range = 90; } else if (ui.state === 'thirty-days') { range = 30; open = null; } else { open = null; } draw(); }
+state(); document.addEventListener('ui:state', state);
+</script>
+</body>
+</html>

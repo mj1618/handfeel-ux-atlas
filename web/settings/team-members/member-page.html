@@ -35,6 +35,7 @@ html { scroll-padding-bottom: 150px; } html, body { height: 100%; } body { backg
 .bar .ui-savebar { position: static; border: 0; max-width: 780px; margin-inline: auto; padding: 10px 32px; } .bar p b { display: block; } .bar p small { color: var(--text-muted); font-size: var(--fs-13); }
 @media (max-width: 860px) {
   [data-at="page"] .list, [data-at="list"] .detail { display: none; } .ui-panes { height: auto; min-height: 100dvh; } .ui-panes > * { overflow: visible !important; min-height: 100dvh; }
+  .list header { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); } .list .ui-list { border-top: 0; }
   .backbar { display: flex; padding: 8px 8px 0; } .in { padding: 8px 16px 32px; gap: 24px; } .bar .ui-savebar { padding-inline: 16px; }
 }
 @media (max-width: 480px) { .acc > div { grid-template-columns: minmax(0, 1fr) 138px; gap: 4px 12px; } .bar .ui-savebar { flex-wrap: wrap; } .bar p { flex-basis: 100%; } .bar .ui-btn { flex: 1; } }
@@ -102,7 +103,7 @@ for (const p of people) {
   if (p.role === 'owner') p.saved.x.export = true;
   p.draft = structuredClone(p.saved);
 }
-let who = byId(20);
+let who = byId(20), gone = null, goneAt = 0;
 function byId(id) { return people.find((p) => p.id === +id); }
 const diffs = (p) => [...PLACES.filter(([k]) => p.draft.a[k] !== p.saved.a[k]).map(([k, n]) => `${n}: ${LEVELS[p.saved.a[k]]} to ${LEVELS[p.draft.a[k]]}`), ...EXTRAS.filter(([k]) => p.draft.x[k] !== p.saved.x[k]).map(([k, n]) => `${n}: ${p.draft.x[k] ? 'on' : 'off'}`)];
 const now = PLACES.slice(0, 4);
@@ -116,6 +117,7 @@ function drawList() {
   $('list').innerHTML = some.map((p) => `<li><button class="ui-list__row" data-id="${p.id}"${p === who ? ' aria-current="true"' : ''}>${avatar(p.name)}<span class="ui-two"><b>${ui.mark(p.name, q)}</b><small>${esc(inShort(p))}</small></span>${diffs(p).length ? '<span class="nosave">Not saved</span>' : ''}</button></li>`).join('') || '<li class="ui-empty"><h3>Nobody found</h3><p>Try part of the name or the job.</p></li>';
 }
 function drawForm() {
+  if (!who) { const n = first(gone); $('bar').hidden = true; $('form').innerHTML = `<div class="ui-empty"><h3 tabindex="-1" id="gone-h">${esc(gone.name)} was removed</h3><p>${n} is signed out everywhere. You can bring ${n} back until ${day(30)}.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-act="return">Bring ${n} back</button></div></div>`; return; }
   const p = who, own = p.role === 'owner', a = p.draft.a, vals = PLACES.map(([k]) => a[k]), same = vals.every((v) => v === vals[0]), empty = now.every(([k]) => p.saved.a[k] === 'none');
   const opts = (v, more = '') => more + Object.entries(LEVELS).map(([k, n]) => `<option value="${k}"${k === v ? ' selected' : ''}>${n}</option>`).join('');
   $('form').innerHTML = `
@@ -129,7 +131,7 @@ function drawForm() {
       <div class="all"><label for="p-all">Everywhere</label><span class="ui-select ui-select--sm"><select id="p-all"${own ? ' disabled' : ''}>${own ? '<option>Owner</option>' : opts(same ? vals[0] : '', same ? '' : '<option value="" selected>Mixed</option>')}</select></span></div>
       ${PLACES.map(([k, n, d]) => `<div><label for="p-${k}">${n}${a[k] !== p.saved.a[k] ? `<small class="was">Was ${LEVELS[p.saved.a[k]].toLowerCase()}</small>` : `<small>${d}</small>`}</label><span class="ui-select ui-select--sm"><select id="p-${k}" data-place="${k}"${own ? ' disabled' : ''}>${own ? '<option>Owner</option>' : opts(a[k])}</select></span></div>`).join('')}
     </div></section>
-  <section class="part"><div class="ui-heading"><h2>Also allowed</h2></div><p class="lead">In every location where ${first(p)} is a member or admin.</p>
+  <section class="part"><div class="ui-heading"><h2>Also allowed</h2></div><p class="lead">${vals.some((v) => v === 'member' || v === 'admin') || own ? `In every location where ${first(p)} is a member or admin.` : `Counts only once ${first(p)} is a member or admin somewhere.`}</p>
     <div class="also">${EXTRAS.map(([k, n]) => { const lock = own || k === 'bank'; return `<label class="ui-choice"><input class="ui-check" type="checkbox" data-extra="${k}"${p.draft.x[k] ? ' checked' : ''}${lock ? ' disabled' : ''}><span class="ui-choice__text"><span>${n}</span>${k === 'bank' && !own ? '<span class="ui-small ui-muted">Only owners</span>' : ''}</span></label>`; }).join('')}</div></section>
   <section class="part"><div class="ui-heading"><h2>Sign-in</h2></div>
     <dl class="ui-dl ui-dl--rows"><div><dt>Last active</dt><dd>${p.seen}</dd></div><div><dt>Two-step sign-in</dt><dd>${p.twoStep ? 'On' : 'Off'}</dd>${p.twoStep ? '' : '<button class="ui-btn ui-btn--sm" type="button" data-act="nudge">Ask to turn it on</button>'}</div><div><dt>Signed in on</dt><dd>${p.out ? 'No device' : '2 devices'}</dd>${p.out ? '' : `<button class="ui-btn ui-btn--sm" type="button" data-act="out">Sign out everywhere</button>`}</div></dl></section>`;
@@ -142,7 +144,7 @@ function draw(focus) { drawList(); drawForm(); if (focus) $(focus)?.focus(); }
 
 $('list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; who = byId(b.dataset.id); $('panes').dataset.at = 'page'; draw(); document.querySelector('.detail').scrollTop = 0; if (matchMedia('(max-width: 860px)').matches) { scrollTo(0, 0); $('detail').focus({ preventScroll: true }); } else $('list').querySelector('[aria-current]')?.focus(); });
 $('list').addEventListener('keydown', (e) => { const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!step) return; const all = [...$('list').querySelectorAll('button')], to = all[all.indexOf(document.activeElement) + step]; if (to) { e.preventDefault(); to.focus(); } });
-$('back').onclick = () => { $('panes').dataset.at = 'list'; $('list').querySelector('[aria-current]')?.focus(); };
+$('back').onclick = () => { $('panes').dataset.at = 'list'; ($('list').querySelector('[aria-current]') ?? $('q')).focus(); };
 $('q').oninput = drawList;
 $('form').addEventListener('change', (e) => {
   const t = e.target, a = who.draft.a;
@@ -156,16 +158,18 @@ $('form').addEventListener('submit', (e) => {
 $('drop').onclick = () => { who.draft = structuredClone(who.saved); draw(); $('detail').focus({ preventScroll: true }); };
 $('copy-list').onclick = (e) => { const b = e.target.closest('[data-from]'); if (!b) return; const x = byId(b.dataset.from); who.draft = structuredClone(x.saved); draw(); if (diffs(who).length) $('save').focus(); else ui.toast(`${x.name.split(' ')[0]} has the same access already`); };
 document.addEventListener('click', (e) => {
-  const act = e.target.closest('[data-act]')?.dataset.act, p = who; if (!act) return; const n = p.name.split(' ')[0];
+  const act = e.target.closest('[data-act]')?.dataset.act, p = who; if (!act) return; if (act === 'return') return comeBack(); const n = p.name.split(' ')[0];
   if (act === 'reset') ui.toast(`Password reset sent to ${p.email}`);
   if (act === 'nudge') ui.toast(`${n} got an email that explains how to turn it on`);
   if (act === 'out') { p.out = true; drawForm(); $('detail').focus({ preventScroll: true }); ui.toast(`${n} is signed out on 2 devices`); }
   if (act === 'suspend') { p.suspended = !p.suspended; draw(); $('detail').focus({ preventScroll: true }); if (!p.suspended) ui.toast(`${n} can sign in again`); }
 });
 $('d-gone').addEventListener('ui:open', () => { $('gone-t').textContent = `Remove ${who.name}?`; $('gone-p').textContent = `${who.name.split(' ')[0]} is signed out everywhere at once. The orders and notes stay. You can undo this for 30 days.`; });
-$('d-gone').addEventListener('close', (e) => { if (e.target.returnValue !== 'yes') return; e.target.returnValue = ''; const p = who, at = people.indexOf(p); people.splice(at, 1); who = people.find((x) => x.name === 'Grace Whitlock' && x !== p) ?? people[2]; $('panes').dataset.at = 'list'; draw(); ui.toast(`${p.name} was removed`, { action: 'Undo', onAction() { people.splice(at, 0, p); who = p; $('panes').dataset.at = 'page'; draw(); $('detail').focus({ preventScroll: true }); } }); });
+$('d-gone').addEventListener('close', (e) => { if (e.target.returnValue !== 'yes') return; e.target.returnValue = ''; gone = who; goneAt = people.indexOf(gone); people.splice(goneAt, 1); who = null; $('panes').dataset.at = 'list'; draw(); if (matchMedia('(max-width: 860px)').matches) { $('q').focus(); ui.toast(`${gone.name} was removed`, { action: 'Undo', onAction: comeBack }); } else $('gone-h').focus(); });
+function comeBack() { if (!gone || people.includes(gone)) return; people.splice(goneAt, 0, gone); who = gone; $('panes').dataset.at = 'page'; draw(); $('detail').focus({ preventScroll: true }); }
 
 function start() {
+  if (gone && !people.includes(gone)) people.splice(goneAt, 0, gone); gone = null;
   for (const p of people) p.draft = structuredClone(p.saved);
   who = byId({ 'new-person': 25, owner: 2 }[ui.state] ?? 20); $('panes').dataset.at = ui.state === 'list' ? 'list' : 'page';
   if (ui.state === 'changed') { who.draft.a.geelong = 'member'; who.draft.a.wholesale = 'viewer'; who.draft.x.refund = true; }

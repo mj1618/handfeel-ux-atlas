@@ -22,7 +22,8 @@
   .lane { position: relative; height: 100%; } .lane i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); } .row--axis { height: 26px; } .row--axis .lane span { position: absolute; bottom: 4px; font-size: var(--fs-12); color: var(--text-muted); padding-left: 5px; line-height: 16px; white-space: nowrap; }
   .bar { position: absolute; top: 11px; height: 18px; min-width: 4px; border-radius: 4px; background: color-mix(in oklab, var(--accent) 32%, var(--surface)); transition: left var(--dur-3) var(--ease-out), width var(--dur-3) var(--ease-out); } .row.is-now .bar { background: var(--primary); } .bar.is-open { border-radius: 0 4px 4px 0; }
   .lane .dot { position: absolute; top: 5px; bottom: 5px; width: 0; border-left: 2px dotted var(--text); transform: translateX(-1px); background: none; }
-  .lock { padding: 0 28px 20px; } 
+  .moves.is-stale :is(.bar, .dot, .when) { visibility: hidden; }
+  .lock { padding: 0 28px 20px; }
   .more { border-top: 1px solid var(--line); padding: 10px 16px 14px; } .more > p { margin: 8px 12px 4px; font-size: var(--fs-13); color: var(--text-muted); }
   .ex { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; width: 100%; min-height: 36px; padding: 6px 12px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; color: inherit; } .ex:hover { background: var(--wash-1); } .ex[aria-pressed="true"] { background: var(--wash-accent); } .ex b { font-weight: var(--fw-medium); } .ex small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   @media (max-width: 640px) {
@@ -102,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
     parts(); const good = Number.isInteger(rule.n) && rule.n >= 1 && rule.n <= MOST[rule.unit]; n.toggleAttribute('aria-invalid', false);
     $('#lockText').textContent = `Keep these dates${fixed ? '' : ', do not move'}`;
     $('#ex').innerHTML = OTHERS.map((r, i) => `<button type="button" class="ex" data-i="${i}" aria-pressed="${!fixed && same(r, rule)}"><b>${words(r)}</b><small>${text(dates(r, today))}</small></button>`).join('');
-    means.classList.toggle('is-bad', !good); lock.disabled = !good; if (!good) { n.setAttribute('aria-invalid', true); means.innerHTML = `${icon('alert', 'sm')}<span>Enter a whole number from 1 to ${MOST[rule.unit]}.</span>`; return; }
+    means.classList.toggle('is-bad', !good); $('#moves').classList.toggle('is-stale', !good); lock.disabled = !good; if (!good) { n.setAttribute('aria-invalid', true); means.innerHTML = `${icon('alert', 'sm')}<span>Enter a whole number from 1 to ${MOST[rule.unit]}.</span>`; return; }
     const now = fixed ?? dates(rule, today), count = rule.dir === 'next' ? '' : `, ${many(total(now.a ?? FIRST, now.b).n, 'booking')}`;
     means.innerHTML = fixed ? `Always <b>${text(now)}</b>${count}` : `Today that is <b>${text(now)}</b>${count}`; lock.checked = !!fixed;
     /* The same rule, read on three days, on one line of time. */

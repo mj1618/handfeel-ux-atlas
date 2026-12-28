@@ -44,6 +44,7 @@
     .grid { --cols: 44px minmax(0, 1fr) auto 44px; margin-inline: calc(var(--sp-4) * -1); } .cols { display: none; } .fold { width: 44px; min-height: 48px; } .sec__head { min-height: 56px; } .sec__head .name { display: grid; gap: 0; } .sec__head .ui-cell { min-width: 0; min-height: 28px; padding: 2px 4px; margin-left: -4px; font-size: 16px; }
     .sec__head .name small { line-height: 18px; } .tap { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 60px; padding: 8px 14px 8px 44px; border: 0; background: none; color: inherit; font: inherit; text-align: left; } .tap > .ui-two { flex: 1; } .tap .sum { padding: 0; } .tap .is-bad { color: var(--bad); } .tap .ui-icon { color: var(--text-muted); } .sum { padding: 0 4px; } .plus { min-height: 48px; padding-left: 12px; gap: 14px; } .none { padding-inline: 44px; }
   }
+  .cols { position: sticky; top: 0; z-index: 3; background: var(--surface); }
 </style>
 </head>
 <body>
@@ -248,6 +249,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
     const r = el(l); if (!r) return; const a = amount(l), f = l.seen && fault(l), extra = `${l.tax === 'none' ? 'no GST' : ''}`;
     r.classList.toggle('is-extra', !!l.opt); $('.sum', r).innerHTML = (a === null ? (blank(l) ? '' : '–') : cash(a)) + (l.opt && a !== null ? '<small>not counted</small>' : '');
     if (small.matches) { const s = $('small', r); s.className = f ? 'is-bad' : ''; s.textContent = f ? f.say : [`${l.qty} × ${l.price}`, +l.disc ? `${l.disc}% off` : '', extra, l.opt ? 'optional' : ''].filter(Boolean).join(', '); return; }
+    const who = l.name || 'new line'; $('.lmore', r).setAttribute('aria-label', `More for ${who}`); $('.grip', r).setAttribute('aria-label', `Move ${who}: arrow up or down`); [['qty', 'Quantity'], ['price', 'Price'], ['disc', 'Discount in percent']].forEach(([f, t]) => $(`[data-f=${f}]`, r).setAttribute('aria-label', `${t}, ${who}`));
     $('.item small', r).textContent = [l.unit === 'each' ? '' : l.unit, extra].filter(Boolean).join(', '); $('.ui-badge', r).hidden = !l.opt;
     $$('[data-f]', r).forEach((x) => { if (x !== document.activeElement) x.value = l[x.dataset.f]; if (f && f.field === x.dataset.f) x.setAttribute('aria-invalid', true); else x.removeAttribute('aria-invalid'); });
     let e = $('.err', r); if (f) { if (!e) { r.insertAdjacentHTML('beforeend', '<p class="err"></p>'); e = $('.err', r); } e.innerHTML = errHtml(f.say); } else e?.remove();

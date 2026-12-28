@@ -96,7 +96,7 @@ One column: a lower picture, title and lead, then the box at full width, then th
 
 ## The same job elsewhere
 
-- phone: After booking, the ticket goes to the phone’s wallet and comes up near the hall on the day.
+- phone: After booking, the ticket goes to the phone’s wallet and comes up near the hall on the day. See [Ticket wallet](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
 - watch: Only the ticket code, with hall and door time, two hours before the start.
 - email: The ticket code, date, place and calendar file in the first screen of the mail. See [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-ticket.md) in Order confirmation and thank-you pages: Your tickets with their codes, or your download, are right on the page.
 - kiosk: At the door: scan the code or say the name; buy a ticket with a card if there are places.

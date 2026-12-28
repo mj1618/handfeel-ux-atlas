@@ -186,7 +186,7 @@ function flush() {
   drawRows();
   // A second change to the same field within the toast's life joins the first, so Undo goes all the way back.
   const joins = last?.isConnected && last.lk.e === e && last.lk.f === f; if (joins) { before = last.lk.before; last.remove(); if (e[f] === before) return; }
-  last = ui.toast(f === 'note' ? `Note saved on #${e.id}` : `#${e.id}: ${NAMES[f].toLowerCase()} is now ${e[f]}`, { action: 'Undo', onAction() { e[f] = before; drawRows(); for (const [p, id, k] of [[panel, now, 'p'], [pinned, pin, 'q']]) if (id === e.id) $('.panel__body', p).innerHTML = content(e, k); ui.say(`${NAMES[f]} back to ${before || 'empty'}`); rowButton(e.id)?.focus({ preventScroll: true }); } });
+  last = ui.toast(f === 'note' ? `Note saved on #${e.id}` : `#${e.id}: ${NAMES[f].toLowerCase()} is now ${e[f]}`, { action: 'Undo', onAction() { e[f] = before; drawRows(); for (const [p, id, k] of [[panel, now, 'p'], [pinned, pin, 'q']]) if (id === e.id) $('.panel__body', p).innerHTML = content(e, k); ui.say(`${NAMES[f]} back to ${before || 'empty'}`); (narrow.matches && now ? $('h2', panel) : rowButton(e.id))?.focus({ preventScroll: true }); } });
   last.lk = { e, f, before };
 }
 $('#split').addEventListener('input', (e) => { if (e.target.matches('[data-f]')) change(e.target); });

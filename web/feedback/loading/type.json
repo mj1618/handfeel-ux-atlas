@@ -129,7 +129,9 @@
     "Fading old rows until nobody can read them. Use the muted text colour.",
     "A failure that removes content that was fine a second ago.",
     "Covering the whole page for a wait that belongs to one button or one panel.",
-    "An invented percentage. If you know the real count, show a progress bar."
+    "An invented percentage. If you know the real count, show a progress bar.",
+    "A button that moves when its neighbour changes. The second press of a double press then lands on Cancel.",
+    "A busy button whose label is hidden and leaves it without a name for screen readers."
   ],
   "usedIn": [
     "dashboards",
@@ -252,6 +254,7 @@
         "behaviour": [
           "Nothing shows for the first 300 ms, so quick answers simply appear.",
           "An indicator that has appeared stays for at least 500 ms.",
+          "Try again skips the 300 ms: the button has to answer at once, and a double press must not send two requests.",
           "The last request wins. An earlier answer that arrives late is thrown away.",
           "The panel keeps its height, so nothing below it moves.",
           "In a panel the old rows go away when the spinner appears. If people were reading them, use keep-the-old.",
@@ -261,7 +264,7 @@
         "states": [
           "loading: the spinner in each of its places",
           "loaded: the rows; \"Saved\", \"1 customer found\", \"Payment received\"",
-          "failed: the panel says \"Orders did not load\" with Try again; the small ones say it in words beside the control",
+          "failed: the panel says \"Orders did not load\" with Try again. The small ones say it beside the control: \"Not saved. Try again.\", \"Payment not checked\" with its own Try again",
           "quick answer: no spinner at all"
         ],
         "keyboard": [
@@ -274,6 +277,8 @@
         "a11y": [
           "The panel has aria-busy=\"true\" while it waits",
           "\"Loading orders\" is announced once, then \"6 orders loaded\"",
+          "\"Saved\", \"1 customer found\" and \"Payment received\" are polite status messages",
+          "A busy button keeps its name in aria-label, because its hidden label no longer counts",
           "A spinner with words beside it is hidden from screen readers; one that stands alone has a name, such as \"Searching\"",
           "With reduced motion it turns slowly"
         ],
@@ -354,6 +359,7 @@
         "behaviour": [
           "Nothing shows for the first 300 ms, so quick answers simply appear.",
           "An indicator that has appeared stays for at least 500 ms.",
+          "Try again skips the 300 ms: the button has to answer at once, and a double press must not send two requests.",
           "The last request wins. An earlier answer that arrives late is thrown away.",
           "Show as many rows as there were last time, or enough to fill the panel. Here that is six.",
           "Long names are cut with dots on one line, so no row is taller than its outline.",
@@ -427,7 +433,7 @@
         "gains": [
           "People can keep reading while they wait",
           "After a failure the old rows are still there",
-          "Changing your mind costs nothing: press the old filter and it is back"
+          "Changing your mind while it loads costs nothing: press the old filter and it is back"
         ],
         "costs": [
           "For a moment the filter and the rows do not match, so it has to be said",
@@ -459,7 +465,7 @@
           "The last request wins. An earlier answer that arrives late is thrown away.",
           "Another filter makes the old rows the wrong ones, so they turn grey and cannot be pressed.",
           "A refresh leaves them right, only older, so they stay as they are and can be used.",
-          "Pressing the filter that is still on the screen brings it back at once, without waiting.",
+          "While it loads, pressing the filter whose rows are still on the screen brings them back at once and ends the wait. Once the new rows are in, going back is a new request, unless you keep recent answers.",
           "Old rows use the muted text colour, not transparency, so they can still be read.",
           "When it fails, the filter goes back to what the rows show.",
           "A refresh that finds nothing says \"Nothing new.\""
@@ -479,7 +485,7 @@
         "phone": "The same. The filters take the full width and the line of text has room for two lines, so the rows do not move.",
         "a11y": [
           "The rows have aria-busy=\"true\" while they are old, and are inert when they belong to another filter",
-          "One announcement per answer: \"2 unpaid orders\". A failure is announced with what is still shown",
+          "\"Loading unpaid orders\" or \"Checking for new orders\" is announced once, then the answer: \"2 unpaid orders\". A failure is announced with what is still shown",
           "The moving line is hidden from screen readers. With reduced motion it stands still and the text says it"
         ],
         "copy": [
@@ -566,6 +572,7 @@
         "behaviour": [
           "Nothing shows for the first 300 ms, so quick answers simply appear.",
           "An indicator that has appeared stays for at least 500 ms.",
+          "Try again skips the 300 ms: the button has to answer at once, and a double press must not send two requests.",
           "The last request wins. An earlier answer that arrives late is thrown away.",
           "Ask for all parts at the same time, not one after the other.",
           "Every part has a fixed height while it loads, when it is there and when it failed, so no part pushes another.",
@@ -666,18 +673,20 @@
           "For 300 ms nothing, then a spinner with \"Loading orders\".",
           "After 5 seconds the words and the two buttons appear below the same spinner.",
           "After 30 seconds the line changes to \"This is taking longer than usual\".",
-          "Press Notify me: the button becomes \"We'll notify you. You can leave this page.\"",
+          "Press Notify me: the button becomes the text \"We'll notify you\", and \"You can leave this page.\" appears below.",
           "When it is ready the rows appear, with a message for those who asked: \"Your orders are ready\".",
           "Press Cancel: it stops at once, without a question."
         ],
         "behaviour": [
           "Nothing shows for the first 300 ms, so quick answers simply appear.",
           "An indicator that has appeared stays for at least 500 ms.",
+          "Try again skips the 300 ms: the button has to answer at once, and a double press must not send two requests.",
           "The last request wins. An earlier answer that arrives late is thrown away.",
           "The steps are at 5 seconds and at one and a half times the usual time, here 30 seconds.",
           "The usual time comes from recent real waits, rounded. Without figures, leave the sentence out.",
+          "The text that replaces Notify me keeps the size of the button. If Cancel moved, the second press of a double press would land on it and end the wait.",
           "Count up, never down, and never show an invented percentage.",
-          "Cancel goes back to the rows and the filter from before. On a first opening it says so and offers to load again.",
+          "Cancel goes back to the rows and the filter from before. On a first opening there are none, so it says \"You cancelled loading\" and offers to load again.",
           "In a real product the message appears on whatever page the person is on. The demo has one page and shows it there.",
           "Another filter during the wait starts again from the beginning, with a new count.",
           "Over about 2 minutes, run it in the background from the start: see long-jobs."
@@ -692,10 +701,11 @@
         ],
         "keyboard": [
           "Tab: filters, Refresh, Cancel, Notify me",
-          "After Notify me, focus goes to the sentence that replaced it, so a second Enter does nothing",
-          "After Cancel, focus goes to the panel's heading"
+          "After Notify me, focus goes to the text that replaced it, so a second Enter does nothing",
+          "After Cancel, focus goes to the panel's heading",
+          "If focus is on Cancel or on that text when the rows arrive, it moves to the panel's heading"
         ],
-        "phone": "The same order in one column, with the two buttons side by side when they fit.",
+        "phone": "The same order in one column, with the two buttons side by side. Cancel stays where it is when Notify me turns into text.",
         "a11y": [
           "Only the steps are announced, never the seconds",
           "The panel has aria-busy while it waits, and the spinner is hidden because the words say it",

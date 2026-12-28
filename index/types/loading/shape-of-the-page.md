@@ -32,6 +32,7 @@ Rebuild it with the product's own components.
 
 - Nothing shows for the first 300 ms, so quick answers simply appear.
 - An indicator that has appeared stays for at least 500 ms.
+- Try again skips the 300 ms: the button has to answer at once, and a double press must not send two requests.
 - The last request wins. An earlier answer that arrives late is thrown away.
 - Show as many rows as there were last time, or enough to fill the panel. Here that is six.
 - Long names are cut with dots on one line, so no row is taller than its outline.
@@ -81,8 +82,8 @@ The outline is made of the phone rows: name and total on the first line, number 
 
 ## Tested by agents, not by people
 
-- Feel: Calm: rows land exactly where the bars were, but a long wait says nothing.
-- Reached 6 of 10 goals, 1 presses on average, ease 3.2 of 7
-- Easy: All six rows had the same position before and after; Title and column names can be read at once
-- Hard: No way out of a long wait; With a filter, six outlined rows can turn into two real ones
+- Feel: Calm: the rows land where the bars were. A long wait says nothing.
+- Reached 8 of 10 goals, 0.7 presses on average, ease 4 of 7
+- Easy: You see what kind of content is coming before it is there; Nothing below the panel moved, also when it failed
+- Hard: With a filter, six grey rows can turn into two real ones; No way out of a long wait, and no idea of its length
 - Verdict: ship

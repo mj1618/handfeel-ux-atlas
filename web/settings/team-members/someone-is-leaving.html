@@ -40,7 +40,7 @@ body { background: var(--surface); }
   <header class="head" id="head"></header>
   <div class="ui-with-aside">
     <div class="main">
-      <section id="hand"><div class="ui-heading"><h2 id="hand-t"></h2></div><p class="lead">Choose one person for everything, then change single rows if you need to.</p><div class="give" id="give"></div></section>
+      <section id="hand"><div class="ui-heading"><h2 id="hand-t"></h2></div><p class="lead">Choose one person for all three, or change single rows.</p><div class="give" id="give"></div></section>
       <section class="when"><div class="ui-heading"><h2>When access ends</h2></div>
         <div class="ui-choices" role="radiogroup" aria-label="When access ends" style="margin-top:10px">
           <label class="ui-choice"><input class="ui-radio" type="radio" name="when" value="now"><span>Now</span></label>
@@ -89,7 +89,7 @@ const WORK = [
   { id: 'orders', what: '12 open orders', more: 'Worth $8,420.00', nobody: 'Leave without an owner' },
   { id: 'customers', what: '31 customers', more: 'Whom they call and who gets their email', nobody: 'Leave without an owner' },
   { id: 'quotes', what: '4 draft quotes', more: 'Oldest from 3 Dec', nobody: 'Delete the drafts' },
-  { id: 'mail', what: 'Order emails', more: 'Sent through Tom’s mailbox. They stop until somebody else connects theirs.', ask: true },
+  { id: 'mail', what: 'Order emails', more: 'Sent from Tom’s mailbox. They stop until a colleague connects theirs.', ask: true },
 ];
 let p, to, when, date, mode, work;
 const first = () => p.name.split(' ')[0];
@@ -102,17 +102,17 @@ const options = (value, w) => { const near = others().filter((x) => x.job.split(
 const nameOf = (id) => PEOPLE.find((x) => String(x.id) === String(id))?.name;
 
 function draw(focus) {
-  const f = first(), miss = missing(), usual = work.filter((w) => !w.ask).map((w) => to[w.id]), one = usual.every((v) => v && v === usual[0]) ? usual[0] : '';
+  const f = first(), miss = missing(), usual = work.filter((w) => !w.ask).map((w) => String(to[w.id])), one = usual.every((v) => v && v === usual[0]) ? usual[0] : '';
   $('head').innerHTML = `${avatar(p.name, 'xl')}<div><h1 tabindex="-1">Remove ${esc(p.name)}</h1><p>${p.job}, ${ROLES[p.role].name.toLowerCase()}, last active ${p.seen.replace(/^[AY]/, (c) => c.toLowerCase())}</p></div>`;
   $('hand').hidden = !work.length; $('hand-t').textContent = `Who takes over from ${f}`;
-  $('give').innerHTML = `<div class="all"><label for="w-all">All work</label><span class="ui-select"><select id="w-all">${one && one !== 'none' ? '' : `<option value="" selected>${usual.some(Boolean) ? 'Several people' : 'Choose a person'}</option>`}${options(one)}</select></span></div>` + work.map((w) => `<div><label for="w-${w.id}">${w.what}<small${w.ask && !to[w.id] ? ' class="warn"' : ''}>${w.more}</small></label><span class="ui-select"><select id="w-${w.id}" data-work="${w.id}">${to[w.id] ? '' : `<option value="" selected>${w.ask ? 'Who connects theirs?' : 'Choose a person'}</option>`}${options(to[w.id], w)}</select></span></div>`).join('');
+  $('give').innerHTML = `<div class="all"><label for="w-all">Orders, customers and quotes</label><span class="ui-select"><select id="w-all">${one && one !== 'none' ? '' : `<option value="" selected>${usual.some(Boolean) ? 'Several people' : 'Choose a person'}</option>`}${options(one)}</select></span></div>` + work.map((w) => `<div><label for="w-${w.id}">${w.what}<small${w.ask && !to[w.id] ? ' class="warn"' : ''}>${w.more}</small></label><span class="ui-select"><select id="w-${w.id}" data-work="${w.id}">${to[w.id] ? '' : `<option value="" selected>Choose a person</option>`}${options(to[w.id], w)}</select></span></div>`).join('');
   document.querySelectorAll('[name=when]').forEach((r) => { r.checked = r.value === when; }); $('pick').hidden = when !== 'date';
   $('then-t').textContent = cap(whenText().replace(/^now$/, 'when you remove ' + f));
   const li = (icon, t) => `<li>${ui.icon(icon, 'sm')}<span>${t}</span></li>`;
-  const who = [...new Set(work.map((w) => to[w.id]).filter((v) => v && v !== 'none'))];
+  const who = [...new Set(work.map((w) => String(to[w.id])).filter((v) => v && v !== 'none'))];
   $('then').innerHTML = li('logout', `${f} is signed out on 2 devices and cannot sign in`) + (work.length ? li('users', who.length ? `${who.length > 2 ? `${who.length} people` : who.map((v) => esc(nameOf(v))).join(' and ')} ${who.length === 1 ? 'takes' : 'take'} over and get${who.length === 1 ? 's' : ''} an email with the list` : 'The work moves to the people you choose') : '') + li('cash', p.role === 'viewer' ? 'Nothing changes on your bill. Viewers are free' : 'One seat is free for somebody else');
   $('stays').innerHTML = li('file', `${f}’s name on past orders, notes and messages`) + li('undo', 'For 30 days you can bring the account back');
-  $('left').innerHTML = miss.length ? `<span class="ui-muted">${miss.length === 1 ? `One thing left: ${miss[0].ask ? 'who connects the order emails' : miss[0].what}` : `${miss.length} things have no new owner yet`}</span>` : '';
+  $('left').innerHTML = miss.length ? `<span class="ui-muted">${miss.length === 1 ? `One thing left: ${miss[0].ask ? 'whose mailbox sends the order emails' : miss[0].what}` : `${miss.length} things have no new owner yet`}</span>` : '';
   $('go').querySelector('span').textContent = when === 'now' ? `Remove ${f} now` : `Remove ${f} ${whenText()}`;
   if (focus) $(focus)?.focus();
 }
@@ -120,7 +120,7 @@ $('give').addEventListener('change', (e) => { const v = e.target.value; if (!v) 
 document.querySelector('.when').addEventListener('change', (e) => { if (e.target.name !== 'when') return; when = e.target.value; draw(); document.querySelector(`[value=${when}]`).focus(); });
 document.querySelector('.when').addEventListener('ui:change', (e) => { if (e.detail.value) { date = e.detail.value; draw(); } });
 $('go').onclick = () => {
-  const m = missing()[0]; if (m) { const s = $(`w-${m.id}`); s.setAttribute('aria-invalid', 'true'); s.focus(); $('left').innerHTML = `<span class="ui-error">${ui.icon('alert', 'sm')}<span>First choose ${m.ask ? 'who connects the order emails' : `who takes the ${m.what}`}</span></span>`; return; }
+  const m = missing()[0]; if (m) { const s = $(`w-${m.id}`); s.setAttribute('aria-invalid', 'true'); s.focus(); $('left').innerHTML = `<span class="ui-error">${ui.icon('alert', 'sm')}<span>First choose ${m.ask ? 'whose mailbox sends the order emails' : `who takes the ${m.what}`}</span></span>`; return; }
   if ($('go').getAttribute('aria-busy')) return; $('go').setAttribute('aria-busy', 'true');
   setTimeout(() => { $('go').removeAttribute('aria-busy'); mode = when === 'now' ? 'done' : 'later'; after(true); }, 600);
 };

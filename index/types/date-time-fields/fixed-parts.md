@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Correcting an exact moment: timesheets, log entries, publishing times.
 - Avoid when: People would rather write "tomorrow", or the date still has to be found.
 - Gains: Only the wrong part is touched; Cannot hold something that is not a date; Compact: date and time in one line, all from the keyboard
-- Costs: It looks like a text box but is not one: no words, no cursor; Small targets for a finger, and nothing to browse on a phone; Slower than words for a near day; Each part is a Tab stop: six per box
+- Costs: It looks like a text box but is not one: no words, no cursor; Small targets for a finger, and nothing to browse on a phone; Slower than words for a near day; Each part is a Tab stop: six per box; No quick way to empty it: every part is emptied on its own
 - Seen in: Adobe React Aria, MUI X
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/fixed-parts.html (add `?state=part-missing`, `?state=day-corrected`, `?state=ends-before-start`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/fixed-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/fixed-parts-phone.jpg)
@@ -24,7 +24,7 @@ Rebuild it with the product's own components.
 
 1. Press a part, or the empty space next to it, and the nearest part is chosen whole.
 2. Type its figures. When no further figure could follow, the next part is chosen by itself: 7 as a day moves on at once, 3 waits for 30 or 31.
-3. Or press the up and down arrows to change the part by one.
+3. Or press the up and down arrows to change the part by one. Pressing am or pm once more turns it over, so no letter has to be typed on a phone.
 4. The line below follows every key.
 
 ## Behaviour
@@ -42,10 +42,10 @@ Rebuild it with the product's own components.
 ## States
 
 - Filled: the moment in words, and for the second box the hours between: "8 h 48 min worked."
-- Part missing: dd, mm, yyyy or two dashes stand in the gap; on leaving, "Add the minute and am or pm."
+- Part missing: dd, mm, yyyy or two dashes stand in the gap; on leaving, "Add the minute and am or pm.", or "Add the date and time." when all is empty.
 - Day corrected: what was changed and why.
 - Ends before it starts: "That is before the clock-in, Monday 10 May, 8:52 am."
-- More than a day apart: allowed, with "Check the dates."
+- More than a day apart: allowed, with "Check the dates." in the warning colour.
 - In the future: "is still to come."
 
 ## Keyboard

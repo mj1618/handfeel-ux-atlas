@@ -85,6 +85,7 @@ The strip shows two facts and stays at the top, with a short button "3 new" at i
 
 ## Also consider
 
+- [Service status pages](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md): Find out whether the problem is on their side or mine, and when it will work again.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.

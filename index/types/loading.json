@@ -129,7 +129,9 @@
   "Fading old rows until nobody can read them. Use the muted text colour.",
   "A failure that removes content that was fine a second ago.",
   "Covering the whole page for a wait that belongs to one button or one panel.",
-  "An invented percentage. If you know the real count, show a progress bar."
+  "An invented percentage. If you know the real count, show a progress bar.",
+  "A button that moves when its neighbour changes. The second press of a double press then lands on Cancel.",
+  "A busy button whose label is hidden and leaves it without a name for screen readers."
  ],
  "usedIn": [
   "dashboards",
@@ -252,6 +254,7 @@
     "behaviour": [
      "Nothing shows for the first 300 ms, so quick answers simply appear.",
      "An indicator that has appeared stays for at least 500 ms.",
+     "Try again skips the 300 ms: the button has to answer at once, and a double press must not send two requests.",
      "The last request wins. An earlier answer that arrives late is thrown away.",
      "The panel keeps its height, so nothing below it moves.",
      "In a panel the old rows go away when the spinner appears. If people were reading them, use keep-the-old.",
@@ -261,7 +264,7 @@
     "states": [
      "loading: the spinner in each of its places",
      "loaded: the rows; \"Saved\", \"1 customer found\", \"Payment received\"",
-     "failed: the panel says \"Orders did not load\" with Try again; the small ones say it in words beside the control",
+     "failed: the panel says \"Orders did not load\" with Try again. The small ones say it beside the control: \"Not saved. Try again.\", \"Payment not checked\" with its own Try again",
      "quick answer: no spinner at all"
     ],
     "keyboard": [
@@ -274,6 +277,8 @@
     "a11y": [
      "The panel has aria-busy=\"true\" while it waits",
      "\"Loading orders\" is announced once, then \"6 orders loaded\"",
+     "\"Saved\", \"1 customer found\" and \"Payment received\" are polite status messages",
+     "A busy button keeps its name in aria-label, because its hidden label no longer counts",
      "A spinner with words beside it is hidden from screen readers; one that stands alone has a name, such as \"Searching\"",
      "With reduced motion it turns slowly"
     ],
@@ -319,7 +324,7 @@
    "preview": "web/feedback/loading/previews/spinner.jpg",
    "previewSize": [
     1040,
-    528
+    536
    ],
    "previewPhone": "web/feedback/loading/previews/spinner-phone.jpg"
   },
@@ -362,6 +367,7 @@
     "behaviour": [
      "Nothing shows for the first 300 ms, so quick answers simply appear.",
      "An indicator that has appeared stays for at least 500 ms.",
+     "Try again skips the 300 ms: the button has to answer at once, and a double press must not send two requests.",
      "The last request wins. An earlier answer that arrives late is thrown away.",
      "Show as many rows as there were last time, or enough to fill the panel. Here that is six.",
      "Long names are cut with dots on one line, so no row is taller than its outline.",
@@ -443,7 +449,7 @@
     "gains": [
      "People can keep reading while they wait",
      "After a failure the old rows are still there",
-     "Changing your mind costs nothing: press the old filter and it is back"
+     "Changing your mind while it loads costs nothing: press the old filter and it is back"
     ],
     "costs": [
      "For a moment the filter and the rows do not match, so it has to be said",
@@ -475,7 +481,7 @@
      "The last request wins. An earlier answer that arrives late is thrown away.",
      "Another filter makes the old rows the wrong ones, so they turn grey and cannot be pressed.",
      "A refresh leaves them right, only older, so they stay as they are and can be used.",
-     "Pressing the filter that is still on the screen brings it back at once, without waiting.",
+     "While it loads, pressing the filter whose rows are still on the screen brings them back at once and ends the wait. Once the new rows are in, going back is a new request, unless you keep recent answers.",
      "Old rows use the muted text colour, not transparency, so they can still be read.",
      "When it fails, the filter goes back to what the rows show.",
      "A refresh that finds nothing says \"Nothing new.\""
@@ -495,7 +501,7 @@
     "phone": "The same. The filters take the full width and the line of text has room for two lines, so the rows do not move.",
     "a11y": [
      "The rows have aria-busy=\"true\" while they are old, and are inert when they belong to another filter",
-     "One announcement per answer: \"2 unpaid orders\". A failure is announced with what is still shown",
+     "\"Loading unpaid orders\" or \"Checking for new orders\" is announced once, then the answer: \"2 unpaid orders\". A failure is announced with what is still shown",
      "The moving line is hidden from screen readers. With reduced motion it stands still and the text says it"
     ],
     "copy": [
@@ -590,6 +596,7 @@
     "behaviour": [
      "Nothing shows for the first 300 ms, so quick answers simply appear.",
      "An indicator that has appeared stays for at least 500 ms.",
+     "Try again skips the 300 ms: the button has to answer at once, and a double press must not send two requests.",
      "The last request wins. An earlier answer that arrives late is thrown away.",
      "Ask for all parts at the same time, not one after the other.",
      "Every part has a fixed height while it loads, when it is there and when it failed, so no part pushes another.",
@@ -698,18 +705,20 @@
      "For 300 ms nothing, then a spinner with \"Loading orders\".",
      "After 5 seconds the words and the two buttons appear below the same spinner.",
      "After 30 seconds the line changes to \"This is taking longer than usual\".",
-     "Press Notify me: the button becomes \"We'll notify you. You can leave this page.\"",
+     "Press Notify me: the button becomes the text \"We'll notify you\", and \"You can leave this page.\" appears below.",
      "When it is ready the rows appear, with a message for those who asked: \"Your orders are ready\".",
      "Press Cancel: it stops at once, without a question."
     ],
     "behaviour": [
      "Nothing shows for the first 300 ms, so quick answers simply appear.",
      "An indicator that has appeared stays for at least 500 ms.",
+     "Try again skips the 300 ms: the button has to answer at once, and a double press must not send two requests.",
      "The last request wins. An earlier answer that arrives late is thrown away.",
      "The steps are at 5 seconds and at one and a half times the usual time, here 30 seconds.",
      "The usual time comes from recent real waits, rounded. Without figures, leave the sentence out.",
+     "The text that replaces Notify me keeps the size of the button. If Cancel moved, the second press of a double press would land on it and end the wait.",
      "Count up, never down, and never show an invented percentage.",
-     "Cancel goes back to the rows and the filter from before. On a first opening it says so and offers to load again.",
+     "Cancel goes back to the rows and the filter from before. On a first opening there are none, so it says \"You cancelled loading\" and offers to load again.",
      "In a real product the message appears on whatever page the person is on. The demo has one page and shows it there.",
      "Another filter during the wait starts again from the beginning, with a new count.",
      "Over about 2 minutes, run it in the background from the start: see long-jobs."
@@ -724,10 +733,11 @@
     ],
     "keyboard": [
      "Tab: filters, Refresh, Cancel, Notify me",
-     "After Notify me, focus goes to the sentence that replaced it, so a second Enter does nothing",
-     "After Cancel, focus goes to the panel's heading"
+     "After Notify me, focus goes to the text that replaced it, so a second Enter does nothing",
+     "After Cancel, focus goes to the panel's heading",
+     "If focus is on Cancel or on that text when the rows arrive, it moves to the panel's heading"
     ],
-    "phone": "The same order in one column, with the two buttons side by side when they fit.",
+    "phone": "The same order in one column, with the two buttons side by side. Cancel stays where it is when Notify me turns into text.",
     "a11y": [
      "Only the steps are announced, never the seconds",
      "The panel has aria-busy while it waits, and the spinner is hidden because the words say it",
@@ -798,130 +808,131 @@
  "review": {
   "method": "agent-driven browser session, same goals on every option",
   "date": "2026-12-28",
-  "tester": "Testing agent. It rebuilt the demos after the five-second test failed, so another fresh look is advised.",
+  "tester": "Second testing agent, fresh to the demos. It used every option before reading its code or the first results.",
   "goals": [
-   "The baker still has to pay us. How much, as early as possible?",
-   "See only the people who still have to pay, then change your mind straight away.",
-   "Get the newest figures, and keep reading the ones you have in the meantime.",
-   "It is taking far too long. Stop waiting for it.",
-   "The connection breaks half way. Get going again."
+   "I just came in. Is it working, and what am I about to get?",
+   "Only the ones who still owe me money. Who owes the most?",
+   "Oops, wrong one. Put it back the way it was, fast.",
+   "It broke. Get it going again.",
+   "It is dragging and I have a call. Walk away without losing it."
   ],
   "options": {
    "spinner": {
-    "feel": "Clear and familiar, but the panel is empty until it is over.",
+    "feel": "Clear and familiar, but the panel stays empty until it is over.",
     "easy": [
-     "Fits a button, a field, a line of text and a panel",
+     "Fits a button, a field, a line of text and a panel without changing their size",
      "A double press on a busy button does nothing",
-     "Quick answers show no spinner at all"
+     "Every small form says what failed and could be tried again"
     ],
     "hard": [
-     "Says nothing about how long it takes",
-     "A filter or refresh takes the rows away"
+     "Says nothing about how long it takes, and offers no way out",
+     "A filter takes the rows away, and so does going back"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 6,
-     "presses": 1,
-     "wrongTurns": 2,
+     "reached": 8,
+     "presses": 0.7,
+     "wrongTurns": 1,
      "firstPressRight": 8,
-     "ease": 3.2,
+     "ease": 3.8,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 3,
-       "presses": 1,
-       "wrongTurns": 1,
+       "reached": 4,
+       "presses": 0.6,
+       "wrongTurns": 0,
        "firstPressRight": 4,
-       "ease": 3.2
+       "ease": 3.8
       },
       "1280": {
        "goals": 5,
-       "reached": 3,
-       "presses": 1,
+       "reached": 4,
+       "presses": 0.8,
        "wrongTurns": 1,
        "firstPressRight": 4,
-       "ease": 3.2
+       "ease": 3.8
       }
      }
     }
    },
    "shape-of-the-page": {
-    "feel": "Calm: rows land exactly where the bars were, but a long wait says nothing.",
+    "feel": "Calm: the rows land where the bars were. A long wait says nothing.",
     "easy": [
-     "All six rows had the same position before and after",
-     "Title and column names can be read at once"
+     "You see what kind of content is coming before it is there",
+     "Nothing below the panel moved, also when it failed"
     ],
     "hard": [
-     "No way out of a long wait",
-     "With a filter, six outlined rows can turn into two real ones"
+     "With a filter, six grey rows can turn into two real ones",
+     "No way out of a long wait, and no idea of its length"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 6,
-     "presses": 1,
-     "wrongTurns": 2,
+     "reached": 8,
+     "presses": 0.7,
+     "wrongTurns": 1,
      "firstPressRight": 8,
-     "ease": 3.2,
+     "ease": 4,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 3,
-       "presses": 1,
-       "wrongTurns": 1,
+       "reached": 4,
+       "presses": 0.6,
+       "wrongTurns": 0,
        "firstPressRight": 4,
-       "ease": 3.2
+       "ease": 4
       },
       "1280": {
        "goals": 5,
-       "reached": 3,
-       "presses": 1,
+       "reached": 4,
+       "presses": 0.8,
        "wrongTurns": 1,
        "firstPressRight": 4,
-       "ease": 3.2
+       "ease": 4
       }
      }
     }
    },
    "keep-the-old": {
-    "feel": "The easiest one to work with: there is always something to read.",
+    "feel": "The easiest to work with: there is always something to read.",
     "easy": [
-     "Changing your mind is instant",
+     "Changing your mind during the wait is instant",
      "A failure takes nothing away",
-     "A refresh says what is new"
+     "A refresh kept every row usable and then said what was new"
     ],
     "hard": [
      "For a moment the filter and the rows do not match, so the line above has to be read",
-     "It does not say that pressing the old filter stops the wait"
+     "Nothing says that pressing the old filter ends the wait",
+     "Going back after the new rows are in is a new wait"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 10,
-     "presses": 1,
-     "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 6.6,
+     "reached": 8,
+     "presses": 0.7,
+     "wrongTurns": 1,
+     "firstPressRight": 8,
+     "ease": 5.8,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 5,
-       "presses": 1,
+       "reached": 4,
+       "presses": 0.6,
        "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6.6
+       "firstPressRight": 4,
+       "ease": 5.8
       },
       "1280": {
        "goals": 5,
-       "reached": 5,
-       "presses": 1,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6.6
+       "reached": 4,
+       "presses": 0.8,
+       "wrongTurns": 1,
+       "firstPressRight": 4,
+       "ease": 5.8
       }
      }
     }
@@ -929,8 +940,9 @@
    "piece-by-piece": {
     "feel": "Work starts early, and a failure stays small.",
     "easy": [
-     "Orders can be read while Sales is still loading",
-     "Try again loads only the failed part"
+     "The orders can be read while Sales is still loading",
+     "Try again loads only the failed part",
+     "No part moved when another one arrived"
     ],
     "hard": [
      "A filter inside a part empties that part",
@@ -940,24 +952,24 @@
     "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 6,
-     "presses": 1,
-     "wrongTurns": 2,
+     "reached": 8,
+     "presses": 0.7,
+     "wrongTurns": 1,
      "firstPressRight": 8,
-     "ease": 4.4,
+     "ease": 4.3,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 3,
-       "presses": 1,
-       "wrongTurns": 1,
+       "reached": 4,
+       "presses": 0.6,
+       "wrongTurns": 0,
        "firstPressRight": 4,
-       "ease": 4.4
+       "ease": 4.2
       },
       "1280": {
        "goals": 5,
-       "reached": 3,
-       "presses": 1,
+       "reached": 4,
+       "presses": 0.8,
        "wrongTurns": 1,
        "firstPressRight": 4,
        "ease": 4.4
@@ -966,43 +978,44 @@
     }
    },
    "slow-and-honest": {
-    "feel": "Honest and in control after 5 seconds; before that it is only a spinner.",
+    "feel": "Honest and in control after 5 seconds. Before that it is only a spinner.",
     "easy": [
      "Usual time and time so far stand next to each other",
-     "Cancel brought back the earlier rows and filter",
-     "The spinner does not move when the words appear"
+     "The only option that lets you leave and be told, or stop",
+     "After Cancel the earlier rows were back"
     ],
     "hard": [
-     "No Cancel in the first 5 seconds",
-     "The demo has one page, so the message arrives on the page you are on"
+     "Nothing to stop or read in the first 5 seconds",
+     "From 20 to 30 seconds it still says \"usually about 20 seconds\"",
+     "The message goes away after a few seconds, so it can be missed"
     ],
     "verdict": "ship",
     "openIssues": [
-     "Notify me cannot be tried from another page, because the demo has only one."
+     "The message can only be seen on the same page, because the demo has only one."
     ],
     "tested": {
      "goals": 10,
-     "reached": 8,
-     "presses": 1,
+     "reached": 10,
+     "presses": 0.8,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 4.2,
+     "ease": 5,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 4,
-       "presses": 1,
+       "reached": 5,
+       "presses": 0.8,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 4.2
+       "ease": 5
       },
       "1280": {
        "goals": 5,
-       "reached": 4,
-       "presses": 1,
+       "reached": 5,
+       "presses": 0.8,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 4.2
+       "ease": 5
       }
      }
     }
@@ -1010,29 +1023,29 @@
   },
   "best": [
    {
-    "for": "Filters, sorting and refreshing rows that are already there",
     "option": "keep-the-old",
-    "why": "The only option where the rows stayed readable during a refresh. Going back to the old filter was instant; every other option started a new 10 s wait."
+    "for": "Filters, sorting and refreshing rows that are already there",
+    "why": "The only option where the answer could be read during the wait. Going back while it was loading was instant; with every other option it took a new 10 s."
    },
    {
-    "for": "The first opening of a table or page",
     "option": "shape-of-the-page",
-    "why": "All six rows appeared exactly where their bars were, and the column names could be read from the start."
+    "for": "The first opening of a table or page",
+    "why": "It showed what was coming from the first moment, and nothing moved when the rows arrived. The spinner only said that something was coming."
    },
    {
-    "for": "A button, a field or a small area",
     "option": "spinner",
-    "why": "It worked in a button, a field, a line of text and at the end of a list, without changing their size."
+    "for": "A button, a field or a small area",
+    "why": "It worked in a button, a field, a line of text and at the end of a list without changing their size, and double presses did nothing."
    },
    {
-    "for": "A dashboard with several sources",
     "option": "piece-by-piece",
-    "why": "The orders could be read after 1.5 s while Sales took 10 s, and only Sales went away when it failed."
+    "for": "A dashboard with several sources",
+    "why": "The orders could be read while Sales and Low stock were still loading. When Sales failed, the rest stayed and one press loaded only Sales."
    },
    {
-    "for": "Waits of more than 5 seconds",
     "option": "slow-and-honest",
-    "why": "The only one that says how long it usually takes and has a Cancel button. One press ended the wait."
+    "for": "Waits that often take more than 5 seconds",
+    "why": "The only option where you could walk away: one press, and a message came when it was ready. None of the others offers that."
    }
   ],
   "fixed": [
@@ -1101,6 +1114,48 @@
     "severity": "minor",
     "what": "Filters and buttons were 40 px high on a phone, in all options.",
     "fix": "They are 44 px high."
+   },
+   {
+    "option": "slow-and-honest",
+    "severity": "major",
+    "what": "On a phone, pressing Notify me moved Cancel to the place that was just pressed. A double press cancelled the wait, and a third press started it again.",
+    "fix": "The text that replaces the button keeps its size, so Cancel stays where it is. The double press was done again at both widths."
+   },
+   {
+    "option": "spinner",
+    "severity": "major",
+    "what": "While a button was busy, its label was hidden and it had no name for screen readers.",
+    "fix": "The name is also in aria-label."
+   },
+   {
+    "option": "spinner",
+    "severity": "minor",
+    "what": "\"Payment could not be checked\" offered no way on, and \"Saved\", the search result and the payment result were not announced.",
+    "fix": "The failed payment has its own Try again, and the three results are status messages."
+   },
+   {
+    "option": "spinner",
+    "severity": "minor",
+    "what": "After a failure, Show more said \"No more loaded. Try again.\" in grey, which reads like the end of the list.",
+    "fix": "It says \"More customers did not load. Try again.\" in the error colour."
+   },
+   {
+    "option": "spinner",
+    "severity": "minor",
+    "what": "After Try again the failure stayed for 300 ms, as if the press had not worked. The same in the skeleton and long-wait options.",
+    "fix": "A press on Try again shows the indicator at once, in all three."
+   },
+   {
+    "option": "slow-and-honest",
+    "severity": "minor",
+    "what": "Focus was lost when the rows arrived while it was on Cancel or on the notify text.",
+    "fix": "It moves to the heading of the panel."
+   },
+   {
+    "option": "keep-the-old",
+    "severity": "minor",
+    "what": "Screen readers heard nothing during the wait, only the answer. Going back to all said \"Loading orders. Still showing unpaid orders.\"",
+    "fix": "The wait is announced once, and the line says \"Loading all orders.\""
    }
   ]
  }

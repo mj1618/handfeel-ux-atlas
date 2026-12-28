@@ -45,7 +45,7 @@ Rebuild it with the product's own components.
 - Late: "Yesterday" in red.
 - No date: the words, in grey, never an empty space.
 - Another day: the day understood under the box and marked in the month.
-- A day that has passed: "Mon 10 May has passed." Enter turns the line red and selects the text; nothing is set.
+- A day that has passed or does not exist: "Mon 10 May has passed.", "June has 30 days." Enter turns the line red and selects the text; nothing is set.
 
 ## Keyboard
 
@@ -57,7 +57,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The panel is a sheet at the bottom with the task as its title, a close button and 48 px rows. Another day opens in the same sheet with 44 px days.
+The panel is a sheet at the bottom with the task as its title, a close button and 48 px rows. Another day opens in the same sheet with 44 px days. There the month gets the focus and not the box, so the keyboard does not come up over the days until somebody wants to write.
 
 ## Accessibility
 

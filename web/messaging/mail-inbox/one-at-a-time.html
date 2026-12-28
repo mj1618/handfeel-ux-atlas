@@ -66,7 +66,7 @@
   .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); } .four .ui-btn { height: 52px; justify-content: flex-start; padding: 0 14px; } .four .ui-btn > span { flex: 1; text-align: left; } .four .ui-btn--primary .ui-kbd { background: none; border-color: color-mix(in srgb, currentColor 40%, transparent); color: inherit; }
   .next { margin: 10px 0 0; color: var(--text-muted); font-size: var(--fs-13); min-height: 20px; }
   .reply .reply__row { display: flex; } .reply .ui-textarea { min-height: 84px; height: auto; }
-  .batch { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .batch summary { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; min-height: 56px; padding: 8px 0; cursor: pointer; list-style: none; } .batch summary::-webkit-details-marker { display: none; } .batch li { border-bottom: 1px solid var(--line); } .batch p { margin: 0 0 14px; padding-left: 36px; max-width: 62ch; } .batch .t { overflow-wrap: anywhere; } .batch small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .batch .look { color: var(--warn); font-weight: var(--fw-medium); } .batch summary:hover .t { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } .batch time { color: var(--text-muted); font-size: var(--fs-13); }
+  .batch { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .batch summary { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; min-height: 56px; padding: 8px 0; cursor: pointer; list-style: none; } .batch summary::-webkit-details-marker { display: none; } .batch li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; border-bottom: 1px solid var(--line); } .batch li > .ui-btn { margin-top: 10px; } .batch p { margin: 0 0 14px; padding-left: 36px; max-width: 62ch; } .batch .t { overflow-wrap: anywhere; } .batch small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .batch .look { color: var(--warn); font-weight: var(--fw-medium); } .batch summary:hover .t { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } .batch time { color: var(--text-muted); font-size: var(--fs-13); }
   .end h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; outline: 0; } .end > p { margin: 4px 0 var(--sp-5); color: var(--text-muted); } .end .plain { border-top: 1px solid var(--line); margin: var(--sp-6) 0; } .end li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); } .end li > span:first-child { color: var(--text-muted); }
   .ui-toasts { bottom: 128px; } body:has(.verbs .reply) .ui-toasts { bottom: 176px; }
   .left { margin: 0; padding: 0; list-style: none; } .left button { width: 100%; }
@@ -181,9 +181,10 @@
   });
   items.forEach((i) => { i.role ??= items.find((o) => o.addr === i.addr && o.role)?.role; PEOPLE_COLOURS[i.addr] ??= (hue++ % 6) + 1; });
   const get = (id) => items.find((i) => i.id === id);
-  const last = (i) => i.msgs.at(-1), when = (i) => last(i).at, first = (i) => i.name.split(/[ ,]/)[0];
+  /* An answer you send now does not move the message up the list: your place stays your place. */
+  const last = (i) => i.msgs.at(-1), when = (i) => (i.msgs.findLast((m) => !m.fresh) ?? last(i)).at, first = (i) => i.name.split(/[ ,]/)[0];
   const newest = (a, b) => when(b) - when(a);
-  const inFolder = (f) => items.filter((i) => (f === 'sent' ? i.msgs.some((m) => m.me) && i.folder !== 'bin' : i.folder === f)).sort(newest);
+  const inFolder = (f) => items.filter((i) => (f === 'sent' ? i.msgs.some((m) => m.me) && i.folder !== 'bin' : i.folder === f)).sort(f === 'sent' ? (a, b) => last(b).at - last(a).at : newest);
   const find = (q) => items.filter((i) => ui.matches(`${i.name} ${i.sub} ${i.msgs.map((m) => m.body.join(' ')).join(' ')}`, q)).sort(newest);
   const FOLDERS = [['inbox', 'Inbox', 'inbox'], ['later', 'Later', 'clock'], ['sent', 'Sent', 'send'], ['archive', 'Archive', 'archive'], ['bin', 'Bin', 'trash']];
   const folderName = (f) => FOLDERS.find((x) => x[0] === f)[1];
@@ -208,13 +209,15 @@
   /* ---- parts ---- */
   const iconBtn = (ic, label, key, attrs = '', cls = 'ui-btn--ghost') => `<button type="button" class="ui-btn ui-btn--icon ${cls}" aria-label="${esc(label)}" data-ui-tip="${esc(label)}" data-f="b-${ic}" ${key ? `data-ui-tip-key="${key}"` : ''} ${attrs}>${icon(ic)}</button>`;
   const laterBtn = (id, cls, label) => (label ? `<button type="button" class="ui-btn ${cls ?? ''}" data-ui-menu="m-later" data-later="${id}">${icon('clock')}${label}</button>` : iconBtn('clock', 'Later', 'h', `data-ui-menu="m-later" data-ui-align="end" data-later="${id}"`, cls ?? 'ui-btn--ghost'));
-  const actions = (i) => iconBtn('archive', i.folder === 'inbox' ? 'Archive' : 'Move to inbox', 'e', `data-act="archive" data-id="${i.id}"`) + laterBtn(i.id) + iconBtn('mail', i.unread ? 'Mark as read' : 'Mark as unread', 'u', `data-act="unread" data-id="${i.id}"`) + iconBtn('trash', 'Move to bin', '', `data-act="bin" data-id="${i.id}"`);
+  const actions = (i) => iconBtn(i.folder === 'inbox' ? 'archive' : 'inbox', i.folder === 'inbox' ? 'Archive' : 'Move to inbox', 'e', `data-act="archive" data-id="${i.id}"`) + laterBtn(i.id) + iconBtn('mail', i.unread ? 'Mark as read' : 'Mark as unread', 'u', `data-act="unread" data-id="${i.id}"`) + iconBtn('trash', 'Move to bin', '', `data-act="bin" data-id="${i.id}"`);
   const files = (m) => (m.att ? `<ul class="files" aria-label="Attachments">${m.att.map((a) => `<li>${icon('paperclip', 'sm')}<span class="ui-truncate">${esc(a.n)}</span><small>${a.s}</small></li>`).join('')}</ul>` : '');
-  const mail = (i, m) => `<div class="mail">${m.me ? '<span class="ui-avatar ui-avatar--3" aria-hidden="true">NA</span>' : face(i)}<div><div class="mail__head"><span class="mail__who"><b>${m.me ? 'You' : esc(i.name)}</b></span><time>${fullTime(m.at)}</time></div>${m.me ? '' : `<div class="mail__addr">${esc(i.addr)}</div>`}<div class="mail__body">${m.body.map((p) => `<p>${esc(p)}</p>`).join('')}</div>${files(m)}</div></div>`;
+  const addr = (a) => esc(a).replace('@', '@<wbr>');
+  const mail = (i, m) => `<div class="mail">${m.me ? '<span class="ui-avatar ui-avatar--3" aria-hidden="true">NA</span>' : face(i)}<div><div class="mail__head"><span class="mail__who"><b>${m.me ? 'You' : esc(i.name)}</b></span><time>${fullTime(m.at)}</time></div>${m.me ? '' : `<div class="mail__addr">${addr(i.addr)}</div>`}<div class="mail__body">${m.body.map((p) => `<p>${esc(p)}</p>`).join('')}</div>${files(m)}</div></div>`;
   const opened = new Set(); // conversations whose earlier messages are unfolded
+  /* What they wrote last is always open, with your answers under it. Only what came before is folded. */
   function view(i) {
-    const n = i.msgs.length - 1, hide = n > 0 && !opened.has(i.id);
-    return `<article class="msg"><h2 tabindex="-1" class="subject">${esc(i.sub)}</h2>${hide ? `<button type="button" class="older" data-act="older" data-id="${i.id}">${icon('chevron-down', 'sm')}Show ${plural(n, 'earlier message')}</button>` : ''}${(hide ? i.msgs.slice(-1) : i.msgs).map((m) => mail(i, m)).join('')}</article>`;
+    const n = Math.max(0, i.msgs.findLastIndex((m) => !m.me)), hide = n > 0 && !opened.has(i.id);
+    return `<article class="msg"><h2 tabindex="-1" class="subject">${esc(i.sub)}</h2>${hide ? `<button type="button" class="older" data-act="older" data-id="${i.id}">${icon('chevron-down', 'sm')}Show ${plural(n, 'earlier message')}</button>` : ''}${(hide ? i.msgs.slice(n) : i.msgs).map((m) => mail(i, m)).join('')}</article>`;
   }
   function composer(i, { also = 'Send and archive' } = {}) {
     if (i.kind !== 'people') return `<p class="noreply">${esc(i.name)} does not read replies.</p>`;
@@ -222,7 +225,7 @@
   }
 
   /* ---- doing things: every change can be undone, from the toast or with Z ---- */
-  let render = () => {}, undoStep = null, hooks = {};
+  let render = () => {}, undoSteps = [], hooks = {};
   let state = ui.state;
   function act(ids, change, text) {
     const before = ids.map((id) => structuredClone(get(id)));
@@ -231,13 +234,14 @@
   }
   let toastEl = null;
   function tell(text, back, ids = []) {
-    toastEl?.remove();
-    undoStep = back ? { text, back, ids } : null;
-    toastEl = ui.toast(text, back ? { action: 'Undo', onAction: undo, ms: 8000 } : {});
+    toastEl?.remove(); if (back) undoSteps = [...undoSteps.slice(-19), { text, back, ids }];
+    toastEl = ui.toast(text, back ? { action: 'Undo', onAction: undo, ms: 8000 } : { kind: 'info' });
   }
   function undo() {
-    if (!undoStep) return;
-    const s = undoStep; undoStep = null; toastEl?.remove(); s.back(); hooks.undone?.(s.ids); render(); ui.say('Undone');
+    const s = undoSteps.pop(); if (!s) return tell('Nothing left to undo');
+    s.back(); hooks.undone?.(s.ids); render(); toastEl?.remove();
+    const before = undoSteps.at(-1); // one step further back is offered by name, because an undo cannot be undone
+    toastEl = ui.toast(before ? `Undone. Before that: “${before.text}”` : `Undone: “${s.text}”`, before ? { kind: 'info', action: 'Undo', onAction: undo, ms: 8000 } : { kind: 'info' });
   }
   const DO = {
     archive(ids) { const back = ids.every((id) => get(id).folder !== 'inbox'); act(ids, (i) => { i.folder = back ? 'inbox' : 'archive'; if (!back) i.unread = false; }, ids.length > 1 ? `${back ? 'Moved to the inbox' : 'Archived'}: ${ids.length} messages` : `${back ? 'Back in the inbox' : 'Archived'}: ${short(get(ids[0]).sub)}`); },
@@ -245,8 +249,8 @@
     bin(ids) { act(ids, (i) => { i.folder = 'bin'; }, ids.length > 1 ? `${ids.length} messages moved to the bin` : `Moved to the bin: ${short(get(ids[0]).sub)}`); },
     unread(ids, is = true) { act(ids, (i) => { i.unread = is; }, ids.length > 1 ? `${ids.length} messages marked as ${is ? 'unread' : 'read'}` : `Marked as ${is ? 'unread' : 'read'}`); },
     send(id, text, also) {
-      act([id], (i) => { i.msgs.push({ me: true, at: new Date(NOW), body: text.split(/\n+/) }); i.draft = undefined; i.unread = false; i.answered = true; if (also) i.folder = 'archive'; hooks.sent?.(i); }, hooks.sentText?.(get(id)) ?? `Reply sent to ${get(id).name}`);
-      const s = undoStep.back; undoStep.back = () => { s(); get(id).draft = text; };
+      act([id], (i) => { i.msgs.push({ me: true, fresh: true, at: new Date(NOW), body: text.split(/\n+/) }); i.draft = undefined; i.unread = false; i.answered = true; if (also) i.folder = 'archive'; hooks.sent?.(i); }, hooks.sentText?.(get(id)) ?? `Reply sent to ${get(id).name}`);
+      const step = undoSteps.at(-1), s = step.back; step.back = () => { s(); get(id).draft = text; };
     },
   };
   const lower = (t) => (/^(This|Tom)/.test(t) ? t[0].toLowerCase() + t.slice(1) : `on ${t}`).replace(/ (?=[ap]m$)/, '\u00a0');
@@ -273,7 +277,7 @@
   document.addEventListener('click', (e) => {
     if (e.target.closest('.ui-navbar a')) e.preventDefault();
     const b = e.target.closest('[data-act]'); if (!b || !H[b.dataset.act] || b.disabled) return;
-    const away = ['archive', 'bin', 'done'].includes(b.dataset.act); if (away && performance.now() < still) return;
+    const away = ['archive', 'bin', 'done', 'single'].includes(b.dataset.act); if (away && performance.now() < still) return;
     H[b.dataset.act](b.dataset.id, b, e); if (away) still = performance.now() + 400;
   });
 
@@ -288,8 +292,10 @@
   });
 
   /* ---- keys: single letters, never while typing or while something floats on top ---- */
-  let KEYS = {};
-  function setKeys(list) { KEYS = Object.fromEntries(list.flatMap(([k, , fn]) => k.split(' ').map((x) => [x, fn]))); $('#keylist').innerHTML = [...list, ['z', 'Undo the last thing'], ['mod+enter', 'Send the reply you are writing'], ['?', 'Show this list']].map(([k, what]) => `<dt>${k.split(' ').map((x) => `<kbd class="ui-kbd">${esc(ui.keyText({ arrowdown: 'down', arrowup: 'up', arrowleft: 'left', arrowright: 'right' }[x] ?? x))}</kbd>`).join('')}</dt><dd>${esc(what)}</dd>`).join(''); }
+  /* R where nobody reads replies says so, and the letters somebody goes on typing do nothing until they pause. */
+  let KEYS = {}, mute = 0;
+  const reply = (box, who) => { if (box) return box.focus(); mute = performance.now() + 700; tell(`${who} does not read replies`); };
+  function setKeys(list) { KEYS = Object.fromEntries(list.flatMap(([k, , fn]) => k.split(' ').map((x) => [x, fn]))); $('#keylist').innerHTML = [...list, ['z', 'Undo the last thing. Again: the one before it'], ['mod+enter', 'Send the reply you are writing'], ['?', 'Show this list']].map(([k, what]) => `<dt>${k.split(' ').map((x) => `<kbd class="ui-kbd">${esc(ui.keyText({ arrowdown: 'down', arrowup: 'up', arrowleft: 'left', arrowright: 'right' }[x] ?? x))}</kbd>`).join('')}</dt><dd>${esc(what)}</dd>`).join(''); }
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.isComposing) return;
     const typing = e.target.matches('input:not([type=checkbox]), textarea, select');
@@ -298,10 +304,11 @@
     if (e.metaKey || e.ctrlKey || e.altKey || $('[popover]:popover-open:not(.ui-toasts, .ui-tooltip)')) return;
     const top = $$('dialog:modal').at(-1); if (top && top.id !== 'reader') return;
     const k = e.key.toLowerCase();
+    if (k.length === 1 && performance.now() < mute) { mute = performance.now() + 700; return e.preventDefault(); }
     if (e.repeat && !/^(arrow|j$|k$)/.test(k)) return e.preventDefault(); // holding E down archives one, not all
     if (k === 'z') { e.preventDefault(); return undo(); }
     if (k === '?') { e.preventDefault(); return ui.open('keys'); }
-    if (top) { const id = top.dataset.id, b = { e: '[data-act="archive"]', h: '[data-later]', u: '[data-act="unread"]' }[k]; if (b) { e.preventDefault(); $(b, top)?.click(); } else if (k === 'r') { e.preventDefault(); $('textarea', top)?.focus(); } return id; }
+    if (top) { const id = top.dataset.id, b = { e: '[data-act="archive"]', h: '[data-later]', u: '[data-act="unread"]' }[k]; if (b) { e.preventDefault(); $(b, top)?.click(); } else if (k === 'r') { e.preventDefault(); reply($('textarea', top), get(id).name); } return id; }
     const fn = KEYS[k]; if (!fn) return;
     if ((k === 'enter' || k === ' ' || k.startsWith('arrow')) && fn(e) === false) return;
     if (!(k === 'enter' || k === ' ' || k.startsWith('arrow'))) fn(e);
@@ -340,13 +347,15 @@
   /* People first, the longest wait first. Then everything automatic, in two piles that need one decision each. */
   const queueOf = (l) => {
     const people = l.filter((i) => i.kind === 'people').sort((a, b) => when(a) - when(b)).map((i) => ({ ids: [i.id] }));
-    const pile = (title, kinds) => { const p = l.filter((i) => kinds.includes(i.kind)).sort((a, b) => !!b.look - !!a.look || newest(a, b)); return p.length ? [{ title: `${p.length} ${title}`, ids: p.map((i) => i.id), pile: true }] : []; };
-    return [...people, ...pile('notices and receipts', ['updates', 'receipts']), ...pile('things to read', ['reading'])];
+    const pile = (title, kinds) => { const p = l.filter((i) => kinds.includes(i.kind)).sort((a, b) => !!b.look - !!a.look || newest(a, b)); return p.length ? [{ words: title, ids: p.map((i) => i.id), pile: true }] : []; };
+    return [...people, ...pile(['notice or receipt', 'notices and receipts'], ['updates', 'receipts']), ...pile(['thing to read', 'things to read'], ['reading'])];
   };
+  /* A pile is one decision, but one message can also be taken off it. What was taken off no longer counts. */
+  const inPile = (s) => (s.pile ? s.ids.filter((id) => get(id).folder === 'inbox') : s.ids), titled = (s) => { if (!s.pile) return; const n = inPile(s).length || s.ids.length; return plural(n, ...s.words); };
   let queue = queueOf(inFolder('inbox').filter((i) => i.unread)), at = 0, log = [], replying = false, quiet = 0, way = 'is-in', older = false;
   if (ui.state === 'finished') { at = queue.length; log = queue.map((s, n) => ({ ids: s.ids, what: s.pile ? 'Archived' : ['Answered', 'Answered', 'Kept', 'Later', 'Answered', 'Archived'][n % 6], pile: s })); }
   if (ui.state === 'pile') { at = queue.findIndex((s) => s.pile); }
-  const name = (s) => s.title ?? `${get(s.ids[0]).name}: ${get(s.ids[0]).sub}`;
+  const name = (s) => titled(s) ?? `${get(s.ids[0]).name}: ${get(s.ids[0]).sub}`;
 
   render = () => {
     const s = queue[at], busy = state === 'loading' || state === 'error', left = queue.length - at;
@@ -359,23 +368,24 @@
     else if (!s) {
       const n = (w) => log.filter((x) => x.what === w).length, words = [['Answered', 'answered'], ['Archived', 'archived'], ['Later', 'put off'], ['Kept', 'kept in the inbox']].filter(([w]) => n(w)).map(([w, t]) => `${n(w)} ${t}`).join(', ');
       $('#stage').innerHTML = `<section class="end ${way}"><h2 tabindex="-1" class="subject">That was the last one</h2><p>${words}.</p>${goOn}<ul class="plain" aria-label="What you did">${log.map((x, k) => `<li><span>${x.what}</span><span class="ui-truncate">${esc(name(queue[k]))}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-act="again" data-id="${k}" aria-label="Go back to ${esc(short(name(queue[k])))}">Go back</button></li>`).join('')}</ul></section>`;
-    } else if (s.pile) $('#stage').innerHTML = `<section class="${way}"><p class="ctx">Automatic mail, together</p><article class="msg"><h2 tabindex="-1" class="subject" style="margin-bottom:0">${s.title}</h2><ul class="batch">${s.ids.map(get).map((i) => `<li><details><summary>${face(i, 'sm')}<span class="t">${esc(i.sub)}<small class="${i.look ? 'look' : ''}">${esc(i.look ?? i.name)}</small></span><time>${shortTime(when(i))}</time></summary>${last(i).body.map((p) => `<p>${esc(p)}</p>`).join('')}</details></li>`).join('')}</ul></article></section>`;
+    } else if (s.pile) $('#stage').innerHTML = `<section class="${way}"><p class="ctx">Automatic mail, together</p><article class="msg"><h2 tabindex="-1" class="subject" style="margin-bottom:0">${titled(s)}</h2><ul class="batch">${inPile(s).map(get).map((i) => `<li><details><summary>${face(i, 'sm')}<span class="t">${esc(i.sub)}<small class="${i.look ? 'look' : ''}">${esc(i.look ?? i.name)}</small></span><time>${shortTime(when(i))}</time></summary>${last(i).body.map((p) => `<p>${esc(p)}</p>`).join('')}</details><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-act="single" data-id="${i.id}" aria-label="Archive only ${esc(short(i.sub))}" title="Archive only this one">${icon('archive')}</button></li>`).join('')}</ul></article></section>`;
     else { const i = get(s.ids[0]), rest = items.filter((o) => o.addr === i.addr && o !== i && o.folder === 'inbox').length; $('#stage').innerHTML = `<section class="${way}"><p class="ctx">${esc(i.role ?? i.name)}${rest ? `. ${plural(rest, 'other message')} from ${esc(first(i))} in the inbox` : ''}</p>${view(i)}</section>`; }
 
     const v = $('#verbs'); v.hidden = busy || !s; if (!s) { v.innerHTML = ''; return; }
-    const i = get(s.ids[0]), all = s.ids.join(' '), k = (x) => `<kbd class="ui-kbd" aria-hidden="true">${x}</kbd>`;
+    const i = get(s.ids[0]), all = inPile(s).join(' '), k = (x) => `<kbd class="ui-kbd" aria-hidden="true">${x}</kbd>`;
     if (replying) v.innerHTML = `<div><form class="reply" data-id="${i.id}" novalidate><textarea class="ui-textarea" id="say" rows="3" aria-label="Reply to ${esc(i.name)}" placeholder="Reply to ${esc(first(i))}">${esc(i.draft ?? '')}</textarea><p class="ui-error" hidden>${icon('alert', 'sm')}Write something first.</p><div class="reply__row"><button class="ui-btn ui-btn--primary" value="also">Send and archive</button><button type="button" class="ui-btn ui-btn--ghost" data-act="cancel">Cancel</button><small class="saved">${i.draft ? 'Draft saved' : ''}</small></div></form></div>`;
-    else paint(v, `<div><div class="four">${s.pile ? '' : `<button type="button" class="ui-btn ui-btn--primary" data-act="reply" data-f="v-r">${icon('chat')}<span>Reply</span>${k('R')}</button>`}<button type="button" class="ui-btn ${s.pile ? 'ui-btn--primary' : ''}" data-act="put" data-id="archive" data-f="v-e">${icon('archive')}<span>Archive${s.pile ? ` ${s.ids.length}` : ''}</span>${k('E')}</button><button type="button" class="ui-btn" data-ui-menu="m-later" data-later="${all}" data-f="v-h">${icon('clock')}<span>Later</span>${k('H')}</button><button type="button" class="ui-btn" data-act="put" data-id="keep" data-f="v-s">${icon('inbox')}<span>Keep</span>${k('S')}</button></div><p class="next ui-truncate">${queue[at + 1] ? `<span>Next: </span>${esc(name(queue[at + 1]))}` : 'This is the last one'}</p></div>`);
+    else paint(v, `<div><div class="four">${s.pile ? '' : `<button type="button" class="ui-btn ui-btn--primary" data-act="reply" data-f="v-r">${icon('chat')}<span>Reply</span>${k('R')}</button>`}<button type="button" class="ui-btn ${s.pile ? 'ui-btn--primary' : ''}" data-act="put" data-id="archive" data-f="v-e">${icon('archive')}<span>Archive${s.pile ? ` ${inPile(s).length}` : ''}</span>${k('E')}</button><button type="button" class="ui-btn" data-ui-menu="m-later" data-later="${all}" data-f="v-h">${icon('clock')}<span>Later</span>${k('H')}</button><button type="button" class="ui-btn" data-act="put" data-id="keep" data-f="v-s">${icon('inbox')}<span>Keep</span>${k('S')}</button></div><p class="next ui-truncate">${queue[at + 1] ? `<span>Next: </span>${esc(name(queue[at + 1]))}` : 'This is the last one'}</p></div>`);
   };
 
   /* The buttons stay in the same place, so for half a second after a change they ignore presses: a double click never decides the next message. */
   const ready = () => performance.now() > quiet;
   const show = (dir) => { way = dir; quiet = performance.now() + 500; replying = false; render(); $('#stage').scrollTop = 0; way = ''; setTimeout(() => { if (!replying) $('#stage [tabindex="-1"]')?.focus({ preventScroll: true }); }); };
   const next = (what) => { log[at] = { ids: queue[at].ids, what }; queue[at].ids.forEach((id) => { get(id).unread = false; }); at++; show('is-in'); if (!queue[at]) ui.say('That was the last one'); else ui.say(`${at + 1} of ${queue.length}`); };
-  H.put = (what) => { if (!ready() || !queue[at]) return; const { ids } = queue[at]; if (what === 'archive') DO.archive(ids); else act(ids, (i) => { i.unread = false; }, ids.length > 1 ? `Kept ${ids.length} in the inbox` : `Kept in the inbox: ${short(get(ids[0]).sub)}`); next(what === 'archive' ? 'Archived' : 'Kept'); };
+  H.put = (what) => { if (!ready() || !queue[at]) return; const ids = inPile(queue[at]); if (what === 'archive') DO.archive(ids); else act(ids, (i) => { i.unread = false; }, ids.length > 1 ? `Kept ${ids.length} in the inbox` : `Kept in the inbox: ${short(get(ids[0]).sub)}`); next(what === 'archive' ? 'Archived' : 'Kept'); };
+  H.single = (id) => { const s = queue[at], n = inPile(s).indexOf(id); if (!ready() || n < 0) return; DO.archive([id]); if (!inPile(s).length) return next('Archived'); render(); ($$('.batch [data-act="single"]')[n] ?? $$('.batch [data-act="single"]').at(-1)).focus({ focusVisible: false }); };
   H.reply = () => { if (!ready()) return; replying = true; render(); const t = $('#say'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); };
   H.cancel = () => { replying = false; render(); $('[data-f="v-r"]').focus(); };
-  H.left = () => { $('#leftlist').innerHTML = `<ul class="left">${queue.map((s, n) => (n >= at ? `<li><button type="button" class="ui-list__row" data-act="jump" data-id="${n}" ${n === at ? 'aria-current="true"' : ''}><span class="ui-two"><span>${esc(s.title ?? get(s.ids[0]).name)}</span><small>${esc(s.pile ? 'Automatic mail, together' : get(s.ids[0]).sub)}</small></span><span class="ui-small ui-muted">${s.pile ? '' : shortTime(when(get(s.ids[0])))}</span></button></li>` : '')).join('')}</ul>`; ui.open('left'); };
+  H.left = () => { $('#leftlist').innerHTML = `<ul class="left">${queue.map((s, n) => (n >= at ? `<li><button type="button" class="ui-list__row" data-act="jump" data-id="${n}" ${n === at ? 'aria-current="true"' : ''}><span class="ui-two"><span>${esc(titled(s) ?? get(s.ids[0]).name)}</span><small>${esc(s.pile ? 'Automatic mail, together' : get(s.ids[0]).sub)}</small></span><span class="ui-small ui-muted">${s.pile ? '' : shortTime(when(get(s.ids[0])))}</span></button></li>` : '')).join('')}</ul>`; ui.open('left'); };
   /* Looking something up is a side trip: the message opens at the side, and closing it leaves the queue where it was. */
   $('#find').innerHTML = searchBox('q');
   $('#q').addEventListener('input', (e) => { const q = e.target.value.trim(), l = q ? find(q) : []; $('#hits').innerHTML = !q ? '' : l.length ? `<ul class="left" style="margin-top:12px">${l.map((i) => `<li><button type="button" class="ui-list__row" data-act="peek" data-id="${i.id}"><span class="ui-two"><span>${ui.mark(i.name, q)}</span><small>${ui.mark(i.sub, q)}</small></span><span class="ui-small ui-muted">${shortTime(when(i))}</span></button></li>`).join('')}</ul>` : noHits(q); });
@@ -390,7 +400,7 @@
   hooks.undone = (ids) => { const n = queue.findIndex((s) => s.ids.includes(ids[0])); if (n >= 0 && n < at) { at = n; log.length = n; const again = !!get(ids[0]).draft; way = 'is-back'; setTimeout(() => { show('is-back'); if (again) { quiet = 0; H.reply(); } }); } };
   hooks.escape = () => { if (replying) H.cancel(); };
   const press = (sel) => () => { const b = $(sel); if (b && ready() && !replying) b.click(); };
-  setKeys([['r', 'Reply', press('[data-f="v-r"]')], ['e', 'Archive', press('[data-f="v-e"]')], ['h', 'Later', press('[data-f="v-h"]')], ['s', 'Keep in the inbox', press('[data-f="v-s"]')], ['l', 'See what is left', () => queue[at] && H.left()], ['/', 'Search all messages', () => H.search()], ['escape', 'Close the reply box, the draft stays', () => replying && H.cancel()]]);
+  setKeys([['r', 'Reply', () => { if (replying || !queue[at]) return; if (queue[at].pile) reply(null, 'Automatic mail'); else press('[data-f="v-r"]')(); }], ['e', 'Archive', press('[data-f="v-e"]')], ['h', 'Later', press('[data-f="v-h"]')], ['s', 'Keep in the inbox', press('[data-f="v-s"]')], ['l', 'See what is left', () => queue[at] && H.left()], ['/', 'Search all messages', () => H.search()], ['escape', 'Close the reply box, the draft stays', () => replying && H.cancel()]]);
   render();
 </script>
 </body>

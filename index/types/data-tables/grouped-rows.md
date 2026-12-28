@@ -9,15 +9,15 @@ Rebuild it with the product's own components.
 - Best for: Work by status, category, month or person, where the total per group matters
 - Avoid when: There is no natural group, or nearly every row would be alone in its own
 - Gains: Collapsed, it is a summary; expanded, it is the detail; Totals stand in the same columns as the figures they add up; People switch the grouping without a report
-- Costs: The highest value of all cannot be found without opening every group, as order stays inside groups; Long groups push the next one away, so they have to be cut; Each record can have only one place; Finding one record means knowing its group; add a search box when people do that often
+- Costs: The highest value of all takes a look at the top row of every group, as order stays inside groups; Long groups push the next one away, so they have to be cut; Each record can have only one place; On a phone there are no headers to press, so rows cannot be sorted there
 - Seen in: Airtable, Linear
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/grouped-rows.html (add `?state=collapsed`, `?state=empty-group`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/grouped-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/grouped-rows-phone.jpg)
 
 ## Anatomy
 
-1. 'Group by' with four choices side by side: Category, Status, Supplier, Month added. At the right 'Collapse all' or 'Expand all'
-2. Header, 40 px, stays: Product, Supplier, Status, In stock, Sold (30 days), Sales
+1. Search box, then 'Group by' with four choices side by side: Category, Status, Supplier, Month added. At the right 'Collapse all' or 'Expand all'
+2. Header, 40 px, stays: Product, Supplier, Status, In stock, Sold (30 days), Sales. Product and the three figures sort, with an arrow on the current one
 3. Group heading, 44 px, on a light band: arrow, name in bold, '48 products', then the three sums in bold in their columns
 4. The first 6 rows of the group, indented to the name, then 'Show 42 more'
 5. Groups with nothing in them, as one grey line: 'Scheduled, no products'
@@ -30,22 +30,26 @@ Rebuild it with the product's own components.
 3. Press a heading to collapse the group. The heading stays under the pointer, also when it was stuck at the top
 4. Collapse all, and the table is a summary of one line per group
 5. Press 'Show 42 more' to get the whole group
-6. Press a row to read the whole product at the side; closing returns to that row
+6. Press a header to sort the rows inside every group: figures high to low first, again to turn around
+7. Type in the search box: only groups with a match stay, all expanded, and their counts and sums follow the search. Clear it and the groups are collapsed or expanded as before
+8. Press a row to read the whole product at the side; closing returns to that row
 
 ## Behaviour
 
 - Order of groups: categories by sales, highest first; statuses in the order Active, Low stock, Out of stock, Draft, Scheduled, Archived; suppliers by name; months newest first
-- Inside a group the newest product is first
+- Inside a group the rows with the highest sales are first, until another header is pressed. Sorting never moves the groups themselves
 - A group shows all its rows up to 8, otherwise 6 and the button. After the button the focus is on the first new row
 - Empty groups are shown when the list of groups is known in advance (statuses, suppliers), so a gap is visible. They cannot be expanded
 - Collapsed groups and full groups are remembered for each grouping
 - The column that repeats the heading is swapped for a more useful one: grouped by status, the Status column shows the category
 - Alt and a press on any heading collapses or expands all
+- Between 641 and 1,023 px the second column gives way to the names; the panel still has it
 
 ## States
 
 - Grouped: all expanded
 - All collapsed: one line per group and the total
+- Nothing matches: 'No product matches.' with 'Show every product'; Collapse all is off
 - Empty group: grey line, no arrow
 - One group only: still show its heading
 - Loading: keep the headings, grey rows below them
@@ -53,6 +57,8 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
+- /: search
+- Enter on a header: sort inside the groups, again to turn around
 - Tab: to a heading and to 'Show more'
 - Tab: also from product to product; Enter opens it, Esc closes it
 - Up, Down, Home, End: from heading to heading
@@ -61,11 +67,12 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The four choices fill the width. Headings keep name, count, sales and stock, each named ('$316,107 sales, 1,303 in stock'), and stick to the top until the group ends. Rows become list items with sales and stock at the right.
+The search box is on top and the four choices fill the width below it. Headings keep name, count, sales and stock, each named ('$316,107 sales, 1,303 in stock'), and stick to the top until the group ends. Rows become list items with sales and stock at the right. There are no column headers, so rows stay in order of sales; add an order menu if people need another.
 
 ## Accessibility
 
 - Each group is a tbody whose heading is th scope rowgroup with a button and aria-expanded
+- aria-sort on the current header; the change is announced as 'Inside each group: In stock, high to low'
 - Changing the grouping announces the number of groups
 - 'Show 42 more' includes the group name in hidden text
 
@@ -88,9 +95,9 @@ The four choices fill the width. Headings keep name, count, sales and stock, eac
 
 ## Tested by agents, not by people
 
-- Feel: Collapsed, it answers how much per kind at a glance; hunting for one record in it is slow
-- Reached 6 of 10 goals, 1 presses on average, ease 4 of 7
-- Easy: One press answered the question that took 16 presses in the sortable table; Totals stand under the same headers as the figures
-- Hard: Finding one record means guessing its group
-- Still open: The demo has no search box; The highest value over all groups cannot be found
+- Feel: Totals first, records second. With search and sorting it now also works as an everyday list
+- Reached 7 of 10 goals, 0.9 presses on average, ease 4.7 of 7
+- Easy: One press gave the count and the sum per category; Totals follow the search, and clearing it brings the collapsed groups back
+- Hard: The highest value of all means looking at the top of every group
+- Still open: On a phone the rows cannot be sorted
 - Verdict: ship

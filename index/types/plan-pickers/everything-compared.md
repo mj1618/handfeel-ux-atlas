@@ -4,22 +4,22 @@
 Every feature on its own row, with plan names and buttons that stay on top.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Buyers with a checklist, larger companies, and products with more than about ten features that differ.
 - Avoid when: There are fewer than ten lines, or it would be the first thing a newcomer sees.
 - Gains: Answers any question about any plan without asking you; Can be printed, linked to and shown to a manager; "Show only differences" makes it short again
-- Costs: Slow to read, and it does not say which plan to take; Every new feature needs a line with a value for each plan; On a phone only two plans fit
+- Costs: Slow to read, and it does not say which plan to take; Every new feature needs a line with a value for each plan; On a phone only two plans fit; Does not work out the price for a larger team
 - Seen in: Mailchimp full comparison
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/everything-compared.html (add `?state=differences`, `?state=folded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/everything-compared.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/everything-compared-phone.jpg)
 
 ## Anatomy
 
-1. Title and one line with currency and tax
+1. Title and one line that says what the customer has, the currency and that tax is included
 2. A row of tools: pay monthly or yearly, a switch "Show only differences", and how many lines it hides
 3. Head row that stays: plan name, "Fits you" on one, price with period, button
-4. Groups with a heading that folds: Limits, Planning, Work, Security, Support. The most asked group first
+4. Groups with a heading that folds: Limits, Planning, Work, Security, Support. The most asked group first. Limits has a line "Price for your 12 members", because the head shows the list price
 5. One line for each feature: its name, an information button where the name is not enough, then one value for each plan
 6. At the end: "Contact sales" for teams above the largest plan
 
@@ -57,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Two plans at a time. The head becomes two pickers with price and button. Picking the plan that is already on the other side swaps the two. The feature name stands above its two values, and only the head stays on top.
+Two plans at a time. The head becomes two pickers with price and button. Picking the plan that is already on the other side swaps the two. The feature name stands above its two values, and only the head stays on top. The picker says "Pro, fits you". A feature that neither of the two has, but the third one does, is marked "Only in Business". The number of hidden lines stands beside the switch, so nothing moves down.
 
 ## Accessibility
 
@@ -71,7 +71,7 @@ Two plans at a time. The head becomes two pickers with price and button. Picking
 
 - Lines name what it does for the person: "Workload by person", not "Resource module"
 - Values are exact: "2,000 runs a month", not "Limited"
-- "15 lines the same in both, hidden"
+- "13 same lines hidden"
 
 ## The same job elsewhere
 
@@ -83,3 +83,11 @@ Two plans at a time. The head becomes two pickers with price and button. Picking
 
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
 - [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md): Enter your team size and see the cheapest plan and its full price.
+
+## Tested by agents, not by people
+
+- Feel: Thorough and orderly. Good for checking one feature, slow for deciding.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 5.2 of 7
+- Easy: A feature has one place, and plan names with buttons stay on top; A line gives the price for this team, not only the list price
+- Hard: Long: a feature near the end needs a scroll; On a phone the third plan is out of sight
+- Verdict: ship

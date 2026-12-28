@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'plan', part: 'Your account', name: 'Choose a plan', short: 'your plan', f: ['plan'] },
     { id: 'call', part: 'Your account', name: 'Book your ID check', short: 'your ID check', hint: 'A video call of about 10 minutes.', f: ['call', 'note'], wait: () => a.others !== 'no' && !yes('owner') ? 'Opens when the other owner has confirmed.' : '' },
   ];
-  const a = {}, papers = { owner: {}, reg: {} }; let at = '', timer, news = '';
+  const a = {}, papers = { owner: {}, reg: {} }; let at = '', timer, news = '', had = 0;
   const TOUCH = matchMedia('(pointer: coarse)').matches;
   const T = (id) => TASKS.find((t) => t.id === id), tasks = () => TASKS.filter((t) => !t.when || t.when());
   const yes = (id) => !!(papers[id].files || papers[id].agreed);
@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const l = tasks(), n = l.filter(done).length, nx = nextTask(), parts = [...new Set(l.map((t) => t.part))], all = n === l.length, rest = l.length - n;
     const stuck = !nx && !all;
     by('col').innerHTML = '<div class="hub__top"><div><h1 tabindex="-1">Open a business account</h1><p class="lead">' + (all ? 'Everything is here. Read it once more, then send it.' : stuck ? 'There is nothing for you to do right now. We email you when somebody answers.' : 'Any order, any day. Your answers are kept until ' + KEPT + '.') + '</p></div>' + (nx ? '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-to="' + nx.id + '">' + (n || l.some(begun) ? 'Carry on with ' : 'Start with ') + nx.short + '</button>' : '') +
-      '<div class="hub__bar"><div class="ui-spread ui-small" style="margin-bottom:6px"><b>' + n + ' of ' + l.length + ' done</b></div><progress class="ui-progress" max="' + l.length + '" value="' + n + '" aria-label="' + n + ' of ' + l.length + ' done"></progress></div></div>' + (news && !all && l.some((t) => t.id === news) ? '<div class="ui-alert ui-alert--good news">' + ui.icon('check-circle') + '<div class="ui-alert__body"><p class="ui-alert__title">' + PAPER[news].news + '</p><p>' + PAPER[news].then + '</p></div></div>' : '') +
+      '<div class="hub__bar"><div class="ui-spread ui-small" style="margin-bottom:6px"><b>' + n + ' of ' + l.length + ' done</b></div><progress class="ui-progress" max="' + l.length + '" value="' + n + '" aria-label="' + n + ' of ' + l.length + ' done"></progress></div></div>' + (news && !all && l.some((t) => t.id === news) && yes(news) ? '<div class="ui-alert ui-alert--good news">' + ui.icon('check-circle') + '<div class="ui-alert__body"><p class="ui-alert__title">' + PAPER[news].news + '</p><p>' + PAPER[news].then + '</p></div></div>' : '') +
       parts.map((p) => '<section class="part"><h2>' + p + '</h2><ul class="tasks">' + l.filter((t) => t.part === p).map((t) => { const b = blocked(t), ln = line(t); return '<li><span class="task__name">' + (b ? '<span>' + t.name + '</span>' : '<button type="button" data-to="' + t.id + '" aria-describedby="s-' + t.id + '">' + t.name + '</button>') + (ln ? '<small>' + ln + '</small>' : '') + '</span><span id="s-' + t.id + '">' + state(t) + '</span></li>'; }).join('') + '</ul></section>').join('') +
       '<div class="hub__end">' + (all ? '<p>By sending it you confirm that these answers are true and that you may open an account for this business.</p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send">Send application</button>' : '<p class="ui-muted">You can send it when ' + (rest === 1 ? 'the last one is' : 'the other ' + rest + ' are') + ' done.</p>') + '</div>';
     if (focusOn) { const b = $('.tasks [data-to="' + focusOn + '"]'); if (b) { b.focus({ preventScroll: true, focusVisible: false }); b.closest('li').scrollIntoView({ block: 'nearest' }); } }
@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function files(id) { const box = $('#p-' + id + ' [data-file]'), v = papers[id]; if (!box) return; box.innerHTML = v.files ? '<div class="filed">' + ui.icon('file') + '<span class="ui-two"><span>' + esc(v.files) + '</span><small>Added today</small></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-unfile="' + id + '">Remove</button></div>' : '<label class="ui-drop">' + ui.icon('upload') + '<b>' + PAPER[id].drop[+TOUCH] + '</b><span>' + (TOUCH ? 'Take a photo or choose a PDF' : 'or choose a photo or a PDF') + ', up to 20 MB</span><input type="file" accept="image/*,.pdf" aria-label="Choose the file"></label>'; }
   const wrongPaper = (id, msg) => { const p = by('pe-' + id); p.hidden = !msg; $('span', p).textContent = msg; };
   function open(id, push = true) {
-    at = id; clearTimeout(timer); if (push) past.go({ at }); const t = T(id), nx = tasks().find((x) => x.id !== id && !blocked(x) && !done(x) && !waits(x)); by('leave').hidden = false;
+    at = id; had = tasks().length; clearTimeout(timer); if (push) past.go({ at }); const t = T(id), nx = tasks().find((x) => x.id !== id && !blocked(x) && !done(x) && !waits(x)); by('leave').hidden = false;
     const body = t.paper ? paper(id) : t.f.map((f) => field(f, a)).join('');
     by('col').innerHTML = '<form class="page" id="form" novalidate><div class="top"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="list">' + ICON('arrow-left') + 'All tasks</button></div><h1 tabindex="-1">' + t.name + '</h1>' + (t.hint ? '<p class="lead">' + t.hint + '</p>' : '') + '<div class="qs">' + body + '</div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Save and go back</button></div></form>';
     if (t.paper) files(id), words(); if (id === 'plan' && clash(a)) mark('plan', clash(a)); land($('h1'));
@@ -242,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const back = (push = true) => { const was = at; if (push) past.go({ at: '' }); scrollTo(0, 0); hub(was); };
   /* A gap is fine and shows in the list. A wrong address is not: it stops here, where it can be put right. */
   by('col').addEventListener('submit', (e) => {
-    e.preventDefault(); const t = T(at), before = tasks().length;
+    e.preventDefault(); const t = T(at), before = had;
     for (const id of t.f ?? []) if (Q[id].type && a[id] && fault(id, a)) { mark(id, fault(id, a)); return goTo(id); }
     for (const id of t.paper ? [at] : []) {
       const v = papers[id], m = by('pm-' + id)?.value.trim() ?? '';

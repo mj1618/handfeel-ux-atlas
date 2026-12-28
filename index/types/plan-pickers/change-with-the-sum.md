@@ -4,12 +4,12 @@
 Pick another plan and see what you pay today, what you pay next and what you lose.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Existing customers in billing settings: moving up, moving down, switching to yearly, cancelling.
 - Avoid when: The person has no plan yet. They need to learn what the plans are, not what a switch costs.
 - Gains: No surprise on the next statement, so fewer questions and disputes; Moving down shows its consequences with the customer's own numbers before it happens; Cancelling is an equal choice in the same list
-- Costs: The figures must come from the billing system, live, for every choice; What is lost has to be written and counted for every step down; More to read than one confirm button
+- Costs: The figures must come from the billing system, live, for every choice; What is lost has to be written and counted for every step down; More to read than one confirm button; Prices are for the team as it is now. A larger team is not priced
 - Seen in: GitHub plan changes: up at once and prorated, down at the end of the cycle, Intercom billing settings
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/change-with-the-sum.html (add `?state=over-limit`, `?state=down`, `?state=yearly`, `?state=cancel`, `?state=declined`, `?state=no-change`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/change-with-the-sum.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/change-with-the-sum-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. The last row of the same list is "Cancel the plan" with the date it would end
 4. Left, only when downgrading with too many projects: "Which projects stay active?" with open tasks and last change of each
 5. Right: a panel with a block for each date. "Today" with the amount and the two lines it is made of, then the next payment date with its amount
-6. Under the dates: "You get" or "You lose on" with the customer's own numbers
+6. Under the dates: "You get", every gain of the new plan by name, with "Everything in Pro" first when a plan is skipped. Or "You lose on" with the customer's own numbers
 7. At the foot: the card with a way to use another, and one button that names the amount or the date
 
 ## Flow
@@ -40,7 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - From monthly to yearly: starts now with a new 12 months. The unused days are taken off the first yearly payment
 - Example: Pro $48.00 to Business $78.00 with 12 of 31 days left is 30.19 minus 18.58, so 11.61 today and 78.00 on 9 January
 - The prices in the list are for what this customer has. Starter is $24.00 plus two extra members, so the list says $32.00
-- Projects that are not chosen are archived on the change date, not deleted, and come back after an upgrade. Choosing too many stops the change. Choosing too few warns once and then lets it pass
+- Projects that are not chosen are archived on the change date, not deleted, and come back after an upgrade. Choosing too many stops the change. Choosing too few warns once and passes on a second press at least 0.8 seconds later, so a double tap cannot archive everything
 - The amount on the button is the amount that is charged. If the price changed meanwhile, recalculate and ask again
 
 ## States
@@ -92,3 +92,11 @@ One column: list, projects, panel. A bar at the bottom always shows the amount t
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
 - [Base plan plus add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/base-plus-add-ons.md): Tick the features you want and watch the total add up.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+
+## Tested by agents, not by people
+
+- Feel: Trustworthy. Two dates with two amounts answer the money question before the button does.
+- Reached 10 of 10 goals, 0.6 presses on average, ease 5.5 of 7
+- Easy: The amount today is broken into two lines that add up; Going down names what stops, with the customer's own numbers; A planned change or cancellation can be taken back
+- Hard: The archive step is long on a phone; Prices only for the team as it is now
+- Verdict: ship

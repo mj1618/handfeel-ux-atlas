@@ -33,11 +33,12 @@ Rebuild it with the product's own components.
 
 - Every change counts at once and is kept. That is why closing never asks anything.
 - It opens on the topic you used last.
-- The dialog has its own address (#my-settings/tables). Opening adds one step to the history, changing the topic none, so one Back closes it.
+- The dialog has its own address (#my-settings/tables). Opening adds one step to the history, changing the topic none, so one Back closes it. On a phone an open topic is one more step: Back goes to the list first, then closes.
 - “Reset to defaults” covers the open topic only and turns into a note with Undo.
 - While it waits for a key, or asks about a taken one, Escape cancels that and does not close the dialog. Only one letter, number or symbol is taken; with Ctrl, Cmd or Alt it asks for another, because the browser owns most of those.
 - Taking a key from another command leaves that one with “None”.
 - Store settings are a separate line in the same menu and open as a page.
+- When a change cannot be saved it stays in use, and an alert above the rows says “Not saved: no connection.” with “Try again”.
 
 ## States
 
@@ -45,6 +46,7 @@ Rebuild it with the product's own components.
 - changed: compact rows, 20 per page and one column hidden; the page behind already follows.
 - key-taken: the key belongs to another command.
 - closed: only the orders, with the menu under your picture.
+- save-failed: the choice counts on this screen, the alert offers “Try again”.
 
 ## Keyboard
 
@@ -61,7 +63,7 @@ It fills the screen. First the topics as rows with the line “Only for you. Cha
 
 - A modal dialog named “My settings”. The focus starts on the open topic, or on the first one on a phone.
 - The open topic has aria-current. Choices are groups of buttons with aria-pressed, named by the row.
-- Waiting for a key is a status, a taken key an alert. Tab still leaves the row while it waits.
+- Waiting for a key is a status, a taken key an alert. Tab still leaves the row while it waits. After “Use it here” the command that lost its key is named.
 - The small pictures are decoration; the words beside the radio buttons say it.
 
 ## Wording
@@ -86,8 +88,8 @@ It fills the screen. First the topics as rows with the line “Only for you. Cha
 ## Tested by agents, not by people
 
 - Feel: Light and quick on a computer, because the page itself is the proof. On a phone that proof is hidden.
-- Reached 9 of 9 goals, 1.6 presses on average, ease 6.2 of 7
-- Easy: One press changes it and you see the result; Closing puts you back where you were, with nothing to confirm; Reset to defaults appears only when something differs
+- Reached 9 of 9 goals, 2.2 presses on average, ease 6.1 of 7
+- Easy: One press changes it and you see the result; Closing puts you back where you were, with nothing to confirm; On a phone Back goes from a topic to the list, then to the orders
 - Hard: On a phone you see the effect only after closing; No Undo for a single change, only choosing again or Reset for the topic; No search, and little room for more topics
-- Still open: Goal 4 has no result at 390 px: nothing in the phone version can be given a wrong value; The demo has no state for a change that could not be saved
+- Still open: The hard goal has no result at 390 px: nothing in the phone version can be given a wrong value
 - Verdict: ship

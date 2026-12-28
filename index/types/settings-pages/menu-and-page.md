@@ -34,11 +34,11 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - One draft per topic. Setting a field back to its old value removes it from the bar; when nothing is left, the bar goes.
-- Save checks the whole page and saves all or nothing. The first wrong field gets the focus and says what is allowed: “Enter a whole number from 0 to 40.”
+- Save checks the whole page and saves all or nothing. The first wrong field gets the focus and says what is allowed: “Enter a whole number from 0 to 40.” The bar says “Not saved. Check “Tax rate”.”
 - No connection: the draft stays, the bar says that it was not saved, and Save becomes “Try again”.
 - Changed by somebody else since the page opened: an alert at the top names the person, the time and both values, with a button for each. Only fields that both changed are asked about.
 - A setting that depends on another is shown only while the other is on (“Express price” under “Express shipping”). Its value is kept for later.
-- Undo after saving puts back the whole page as it was before that save, until the next change or another topic.
+- Undo after saving puts back the whole page as it was before that save, until the next change or another topic. When you saved from the leaving dialog, a note on the next page says “Returns saved” with Undo for 8 seconds.
 - Closing the browser tab with unsaved changes should ask with the browser’s own question. The demo leaves that out.
 - Closing the store is the last section of the last topic and never part of the save bar.
 
@@ -96,8 +96,8 @@ The menu becomes the first screen: 64 px rows with the topic, its sections or fi
 ## Tested by agents, not by people
 
 - Feel: Calm and predictable. Nothing counts until Save, and the bar always says what is waiting.
-- Reached 10 of 10 goals, 2.1 presses on average, ease 6 of 7
-- Easy: The bar names the changed setting, and the old value stands beside the label; Undo in the same bar puts the whole save back; Leaving with something unsaved shows old and new values before it asks; A double press on Save saved once and did not hit Undo
-- Hard: You have to pick the topic before you see any value; Undo is gone once you open another topic; Undo appears close to where Save was, so a slow second press takes the change back
+- Reached 10 of 10 goals, 2.9 presses on average, ease 5.9 of 7
+- Easy: The bar names the changed setting, and the old value stands beside the label; Leaving with something unsaved shows old and new values before it asks; Browser Back and a double press on Save did no harm; All fields of a topic are in view together
+- Hard: You have to pick the topic before you see any value; The old value is not selected for you: typing adds to it unless you clear the field; Undo is gone once you open another topic yourself
 - Still open: At 1280 px a long old value is cut off beside a half-width field (“was support@northfi…”)
 - Verdict: ship

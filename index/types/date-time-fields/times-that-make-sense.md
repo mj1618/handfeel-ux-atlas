@@ -19,14 +19,14 @@ Rebuild it with the product's own components.
 1. Two boxes side by side: Starts, Ends.
 2. Each opens a list. Starts goes in steps of 15 minutes. Ends shows the time on the left and the length on the right: 15, 30 and 45 min, then every half hour up to 12 h.
 3. Headings in the list where the day changes: "Friday 14 May", "Saturday 15 May".
-4. One line under both: the length in bold, then "ends Saturday 15 May" when it does.
+4. One line under both: the length in bold, then "ends Saturday 15 May" when it does. The open list covers part of it.
 
 ## Flow
 
 1. Press a box: the text is selected and the list opens with the current time in the middle.
 2. Press a time, or type one. A typed time that is not on the list is put into it, in its place, and highlighted.
 3. Enter or leaving the box takes it, and the box shows it in the standard form.
-4. Changing the start moves the end by the same amount. The line says "the end moved with the start".
+4. Changing the start moves the end by the same amount. The line says "1 h 30 min. The end moved with the start."
 
 ## Behaviour
 
@@ -36,15 +36,16 @@ Rebuild it with the product's own components.
 - Typing never filters the list. It moves to the time meant, so the neighbours stay in view.
 - An end at or before the start on the clock means the next day, as long as that stays within the longest length. Beyond it, the message names both readings.
 - The longest length is 12 h; set your own.
-- Clearing a box and leaving brings back the time that was there.
+- Clearing a box and leaving brings back the time that was there. If no time is a valid answer, add a clear button.
 - Arrow keys put the highlighted time in the box at once, so Tab takes it too.
+- The first press on a box selects its text, also after an error; a second press places the cursor.
 
 ## States
 
 - Open: list with the current time marked and centred.
 - Filled: "1 h 30 min".
 - Typed: the exact time highlighted in the list.
-- Ends next day: "8 h ends Saturday 15 May".
+- Ends next day: "8 h, ends Saturday 15 May".
 - Too long, or before the start: end box marked, "That is before the start, or 23 h if it ends the next day. The longest is 12 h."
 - Not a time: "9x does not read as a time. Try 11, 1.30pm, or a length such as 2h."
 
@@ -57,7 +58,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The two boxes stay side by side. The list is as wide as its box and at least 224 px, with 44 px rows; the length stays visible.
+The two boxes stay side by side. The list is as wide as its box and at least 224 px, with 44 px rows; the length stays visible. Pressing a box brings up the keyboard as well, so keep the list short enough to stand above it.
 
 ## Accessibility
 

@@ -4,12 +4,12 @@
 Enter your team size and see the cheapest plan and its full price.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Prices by person, record, order or volume, where the list price says little about the bill.
 - Avoid when: The price is flat, or people cannot know their numbers yet.
 - Gains: Shows what this person will pay, not a list price; People see what growth will cost before it happens; The plan is a result, so nobody has to learn the plans first
-- Costs: Useless when the unit is something people cannot count, such as requests or credits; Says little about features; The rules must match the bill exactly, also at the edges
+- Costs: Useless when the unit is something people cannot count, such as requests or credits; Does not say which plan has a feature. Somebody who must have one has to look elsewhere; The rules must match the bill exactly, also at the edges
 - Seen in: Mailchimp: number of contacts sets the price of each plan
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/say-how-much-you-use.html (add `?state=small`, `?state=cheapest-changes`, `?state=too-big`, `?state=yearly`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/say-how-much-you-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/say-how-much-you-use-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. The main number as a large field and a slider under it
 3. Under the slider a band in parts: which plan is cheapest at each size, with its range. It lines up with the slider
 4. The other limits as fields with plus and minus: active projects, workspaces
-5. Right: the answer. Plan, price, what the price is made of, one line on when the next plan is cheaper, button
+5. Right: the answer. Plan, price, what the price is made of, button, and under it one line on when the next plan is cheaper. The button stays where it is while the plan changes
 6. Below: the other plans at the same size, each with its price and the difference, or the reason why it has no room
 
 ## Flow
@@ -40,13 +40,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Empty or not a number: keep the last good price. On leaving the field the last good number comes back
 - The price is read out 0.6 seconds after the last change, not at every step
 - If prices span from 10 to 100,000, use steps that grow, not an even slider
+- Pressing into a number selects it, so typing replaces it
 
 ## States
 
 - Typical: 12 members, $48.00
 - Small: the cheapest plan has room
 - Next plan is cheaper: at 32 members the answer changes from Pro to Business, and Pro is listed as dearer
-- Too big: no made-up price. A starting price, when the answer comes, and "Contact sales"
+- Too big: "Larger than our plans", what was asked for, the price of the largest size with a price (90 members), when the answer comes, and "Contact sales"
 - Yearly: the sum for a year, the price for each month below it
 
 ## Keyboard
@@ -83,3 +84,12 @@ Numbers first, then the answer, then the other plans. A bar at the bottom keeps 
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
 - [Slider with number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-number.md) in Number, money and slider fields: Drag for a rough number or type the exact one; the result updates as you go.
 - [Base plan plus add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/base-plus-add-ons.md): Tick the features you want and watch the total add up.
+
+## Tested by agents, not by people
+
+- Feel: The most direct answer to "what will we pay?". The plan is a result, not a puzzle.
+- Reached 8 of 10 goals, 1 presses on average, ease 5.4 of 7
+- Easy: One number changes plan, price and the comparison with the others; It says at which size the next plan is cheaper
+- Hard: A feature that is a must cannot be looked up
+- Still open: No features: link to a comparison table beside it
+- Verdict: ship-with-caveats

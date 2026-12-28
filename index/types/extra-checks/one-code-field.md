@@ -47,6 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 - 5 wrong codes stop the field for 5 minutes, with the clock time when it works again. Other people's guesses must not stop payments or cards.
 - For an app code the second mistake mentions the clock of the phone, the usual cause.
 - The text itself says: "480 216 is your code to sign in. Nobody from Pebblecroft will ever ask you for it."
+- An answer that is still being checked does not count once the person has cancelled or chosen another way.
 
 ## States
 

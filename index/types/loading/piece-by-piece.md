@@ -33,6 +33,7 @@ Rebuild it with the product's own components.
 
 - Nothing shows for the first 300 ms, so quick answers simply appear.
 - An indicator that has appeared stays for at least 500 ms.
+- Try again skips the 300 ms: the button has to answer at once, and a double press must not send two requests.
 - The last request wins. An earlier answer that arrives late is thrown away.
 - Ask for all parts at the same time, not one after the other.
 - Every part has a fixed height while it loads, when it is there and when it failed, so no part pushes another.
@@ -82,7 +83,7 @@ One column in order of importance: Orders, Sales, Low stock. Heights are kept, s
 ## Tested by agents, not by people
 
 - Feel: Work starts early, and a failure stays small.
-- Reached 6 of 10 goals, 1 presses on average, ease 4.4 of 7
-- Easy: Orders can be read while Sales is still loading; Try again loads only the failed part
+- Reached 8 of 10 goals, 0.7 presses on average, ease 4.3 of 7
+- Easy: The orders can be read while Sales is still loading; Try again loads only the failed part; No part moved when another one arrived
 - Hard: A filter inside a part empties that part; On a phone the last part is below the first screen
 - Verdict: ship

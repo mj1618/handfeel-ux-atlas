@@ -26,7 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Quick date menu | One near date | Pick a named day | The next few weeks | 2 presses | Very good: bottom sheet |
 | Segmented date and time input | Exact date and time | Type or step each part | Any moment | 1 or 2 keys to correct | Fair: small parts |
 | Inline calendar with availability | One possible day | Press a day in the month | One to three months | 1 press, then Book | Good: answer at the bottom |
-| Duration field | A length | Type it any way | Minutes to a day | 2 to 5 keys | Good: add buttons help |
+| Duration field | A length | Type it any way | Minutes to a day | 2 to 5 keys | Good: buttons need no keyboard |
 | Time with time zone | One time, two places | Type on either clock | One moment or weekly | 1 to 4 keys | Good: two rows |
 
 ## Options
@@ -84,6 +84,7 @@ One row per person with their city and local time; change one and the other foll
 - Disabled days that swallow the keyboard focus, so arrow keys fall into a hole.
 - Putting a calendar under the pointer the moment a menu item is pressed: a double press then picks whatever day appears there.
 - Jumping to the next box while people type a date of birth: whoever wants to correct the last one is already somewhere else.
+- Putting the cursor into the old text after an error: the next try is added to the wrong one. Select it all.
 
 ## Test results
 

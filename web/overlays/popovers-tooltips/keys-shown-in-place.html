@@ -21,16 +21,18 @@
   .row:hover { background: var(--wash-1); } .row > .ui-num { text-align: right; } .row .due { color: var(--text-muted); } .row .late { color: var(--bad); }
   .foot { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); }
   @media (max-width: 640px) { .top { padding: 0 8px; gap: 4px; } main { padding: 20px 16px 32px; } .head { flex-wrap: wrap; } .head h1 { flex: 1 0 100%; } .row { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 14px; min-height: 64px; } .row .due { grid-column: 3; grid-row: 2; font-size: var(--fs-13); text-align: right; } .row .mark, .row .ui-two { grid-row: 1 / span 2; } .row .left { grid-column: 3; grid-row: 1; } }
-  .row { grid-template-columns: 24px minmax(0, 1fr) 104px 112px; }
+  .box { overflow: visible; } .row { grid-template-columns: minmax(0, 1fr) 104px 112px; } .rows li:first-child .row { border-radius: var(--r-lg) var(--r-lg) 0 0; } .rows li:last-child .row { border-radius: 0 0 var(--r-lg) var(--r-lg); } .rows li:only-child .row { border-radius: var(--r-lg); }
+  .none { margin: 0; padding: 18px 20px; } .card-row { display: flex; justify-content: space-between; gap: 16px; padding: 18px 20px; }
+  @media (hover: none) and (pointer: coarse) { .foot { display: none; } } /* no keyboard, no line about Alt */
   .top .ui-control { width: 220px; }
   /* The letter sits on the control, half over its lower edge. Nothing moves when it comes and goes. */
   [data-k] { position: relative; }
   .key { position: absolute; z-index: 4; left: 50%; bottom: -16px; translate: -50%; display: none; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font: 600 13px/1 var(--font-ui); box-shadow: 0 0 0 2px var(--surface); pointer-events: none; }
   .show-keys .key { display: inline-flex; } .show-keys.in-menu .key { display: none; } .show-keys.in-menu .ui-menu .key { display: inline-flex; }
-  .row .key { position: static; translate: none; box-shadow: none; } .row .slot { width: 22px; height: 22px; } .ui-tab .key { bottom: -13px; }
+  .row .key { left: -11px; top: 50%; bottom: auto; translate: 0 -50%; } .ui-tab .key { bottom: -13px; }
   .ui-menu .ui-menu__item > .key { flex: none; position: static; translate: none; margin-left: auto; box-shadow: none; } .ui-menu__item > span:not(.key) { flex: 1; }
   .top .ui-tabs { overflow: visible; } .head { margin-bottom: 8px; }
-  @media (max-width: 640px) { .top { flex-wrap: wrap; padding: 0 8px 12px; } .top .ui-tabs { flex: 1 0 100%; } .top .ui-control { width: auto; flex: 1; margin: 0 8px; } .head { row-gap: 12px; } .row { grid-template-columns: 24px minmax(0, 1fr) auto; } }
+  @media (max-width: 640px) { .top { flex-wrap: wrap; padding: 0 8px 12px; } .top .ui-tabs { flex: 1 0 100%; } .top .ui-control { width: auto; flex: 1; margin: 0 8px; } .head { row-gap: 12px; } .row { grid-template-columns: minmax(0, 1fr) auto; } .row .due, .row .left { grid-column: 2; } }
 </style>
 </head>
 <body>
@@ -56,9 +58,11 @@
   const key = (k) => `<span class="key" aria-hidden="true">${k.toUpperCase()}</span>`;
   let place = 'Invoices', way = 'All', next = 2054;
   function draw() {
-    $('#nav').innerHTML = PLACES.map(([k, p]) => `<a class="ui-tab" href="#${p}" data-k="${k}" aria-keyshortcuts="Alt+${k.toUpperCase()}"${p === place ? ' aria-current="page"' : ''}>${p}${key(k)}</a>`).join(''); $('#title').textContent = place;
+    $('#nav').innerHTML = PLACES.map(([k, p]) => `<a class="ui-tab" href="#${p}" data-k="${k}" aria-keyshortcuts="Alt+${k.toUpperCase()}"${p === place ? ' aria-current="page"' : ''}>${p}${key(k)}</a>`).join(''); $('#title').textContent = place; $('#filter').hidden = $('[data-k=n]').hidden = place !== 'Invoices';
+    if (place !== 'Invoices') { const sum = (f) => ROWS.filter(f).reduce((t, r) => t + r.left, 0), line = (a, b) => `<li class="card-row"><span>${ui.escape(a)}</span><span class="ui-num">${ui.money(b)}</span></li>`;
+      $('#rows').innerHTML = place === 'Customers' ? ROWS.map((r) => line(r.who, r.left)).join('') : line('Owed by customers', sum(() => true)) + line('Overdue', sum((r) => r.state === 'overdue')); return; }
     const q = $('#find').value, rows = ROWS.filter((r) => WAYS.find((w) => w[1] === way)[2](r) && ui.matches(`${r.no} ${r.who}`, q));
-    $('#rows').innerHTML = rows.map((r, i) => `<li><button type="button" class="row"${i < 9 ? ` data-k="${i + 1}" aria-keyshortcuts="Alt+${i + 1}"` : ''} data-no="${r.no}"><span class="slot mark">${i < 9 ? key(String(i + 1)) : ''}</span><span class="ui-two"><span>${ui.escape(r.who)}</span><small>${r.no}</small></span><span class="due ui-num${r.state === 'overdue' ? ' late' : ''}">${r.state === 'paid' ? 'Paid' : r.due}</span><span class="left ui-num">${ui.money(r.left)}</span></button></li>`).join('') || '<li class="row" style="cursor:default">No invoices match</li>';
+    $('#rows').innerHTML = rows.map((r, i) => `<li><button type="button" class="row"${i < 9 ? ` data-k="${i + 1}" aria-keyshortcuts="Alt+${i + 1}"` : ''} data-no="${r.no}">${i < 9 ? key(String(i + 1)) : ''}<span class="ui-two"><span>${ui.escape(r.who)}</span><small>${r.no}</small></span><span class="due ui-num${r.state === 'overdue' ? ' late' : ''}">${r.state === 'paid' ? 'Paid' : r.due}</span><span class="left ui-num">${ui.money(r.left)}</span></button></li>`).join('') || '<li class="none">No invoices match</li>';
   }
   $('#ways').innerHTML = WAYS.map(([k, w], i) => `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${!i}" data-k="${k}">${ui.icon('check')}<span>${w}</span>${key(k)}</button>`).join('');
   $$('[data-k]').forEach((c) => { if (!$('.key', c)) c.insertAdjacentHTML('beforeend', key(c.dataset.k)); });
@@ -70,7 +74,7 @@
   const sync = () => { root.classList.toggle('show-keys', on); root.classList.toggle('in-menu', menuOpen()); };
   const show = (v, keep = false) => { clearTimeout(timer); on = v; kept = v && keep; sync(); };
   function press(k) {
-    const within = menuOpen() ? $('#ways') : document, c = within && $$('[data-k]', within).find((x) => x.dataset.k === k && (within !== document || !x.closest('#ways'))); if (!c) return false;
+    const within = menuOpen() ? $('#ways') : document, c = within && $$('[data-k]', within).find((x) => x.dataset.k === k && !x.hidden && (within !== document || !x.closest('#ways'))); if (!c) return false;
     if (c.matches('.ui-control')) { show(false); $('input', c).focus(); $('input', c).select(); return true; }
     const opens = c.id === 'filter'; if (!c.matches('.ui-menu__item')) c.focus({ focusVisible: false, preventScroll: true }); c.click(); if (opens) show(true, true); else show(false); return true;
   }
@@ -85,16 +89,18 @@
   }, true);
   document.addEventListener('keyup', (e) => { if (e.key !== 'Alt') return; e.preventDefault(); clearTimeout(timer); if (used) { if (!kept) show(false); return; } if (performance.now() - downAt < HOLD) show(true, true); else show(false); }, true);
   addEventListener('blur', () => show(false)); document.addEventListener('pointerdown', () => { if (on) show(false); }); $('#ways').addEventListener('toggle', sync);
+  /* A new invoice is always in view, whatever was filtered or searched. */
+  const showAll = () => { way = 'All'; $('#find').value = ''; $$('#ways .ui-menu__item').forEach((m, i) => m.setAttribute('aria-checked', !i)); $('#filter [data-ui-label]').textContent = 'All'; draw(); };
   const change = (text, back) => ui.toast(text, back && { action: 'Undo', onAction: back });
   document.addEventListener('click', (e) => {
     const a = e.target.closest('#nav a'), r = e.target.closest('.row[data-no]'), w = e.target.closest('#ways .ui-menu__item'), b = e.target.closest('.head > .ui-btn');
-    if (a) { e.preventDefault(); place = a.textContent.slice(0, -1); const k = a.dataset.k; draw(); $(`#nav [data-k="${k}"]`).focus({ focusVisible: false }); }
+    if (a) { e.preventDefault(); place = a.textContent.slice(0, -1); $('#find').value = ''; const k = a.dataset.k; draw(); $(`#nav [data-k="${k}"]`).focus({ focusVisible: false }); }
     if (r) { const x = ROWS.find((y) => y.no === r.dataset.no); $('#one-t').textContent = x.no; $('#one-b').innerHTML = `<p>${ui.escape(x.who)}</p><dl class="ui-dl"><dt>Due</dt><dd>${x.due}</dd><dt>Left to pay</dt><dd class="ui-num">${ui.money(x.left)}</dd></dl>`; ui.open('one', r); }
     if (w) { way = $('span', w).textContent; draw(); }
     if (b?.dataset.k === 'e') change('invoices.csv is downloading');
-    if (b?.dataset.k === 'n') { const no = `INV-${next++}`; ROWS.unshift({ no, who: 'New customer', due: '27 Jan', state: 'open', left: 0 }); draw(); change(`${no} started`, () => { ROWS.splice(ROWS.findIndex((x) => x.no === no), 1); draw(); }); }
+    if (b?.dataset.k === 'n') { const no = `INV-${next++}`; ROWS.unshift({ no, who: 'New customer', due: '27 Jan', state: 'open', left: 0 }); showAll(); change(`${no} started`, () => { ROWS.splice(ROWS.findIndex((x) => x.no === no), 1); draw(); }); }
   });
-  $('#find').addEventListener('input', draw);
+  $('#find').addEventListener('input', () => { place = 'Invoices'; draw(); });
   document.addEventListener('ui:state', () => setTimeout(() => { if (ui.state === 'hidden') { show(false); return; } if (ui.state === 'second-level') press('f'); show(true, true); }));
 })();
 </script>

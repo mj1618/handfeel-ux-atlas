@@ -83,3 +83,4 @@ The date tile stays at the left and the text wraps next to it, with Details belo
 
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
 - [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
+- [Planned maintenance calendar](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/planned-maintenance-calendar.md) in Service status pages: Coming work in a month calendar, with what stops, how long, and Add to calendar.

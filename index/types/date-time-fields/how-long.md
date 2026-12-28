@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: Logging and planning work: tasks, timesheets, treatments.
 - Avoid when: The exact start and end matter: ask for those and show the length.
-- Gains: Everybody writes it their way; One form everywhere after that, so columns can be compared; Add buttons need no keyboard
+- Gains: Everybody writes it their way; One form everywhere after that, so columns can be compared; Buttons for more and less need no keyboard
 - Costs: A bare number is a guess that has to be shown; It records a claim, not a clock
 - Seen in: Jira
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/how-long.html (add `?state=empty`, `?state=read-back`, `?state=too-long`, `?state=not-a-length`)
@@ -19,14 +19,14 @@ Rebuild it with the product's own components.
 1. Label.
 2. One text box.
 3. A line below: the length understood, a question or an error.
-4. Three buttons that add to the length: +5 min, +15 min, +1 h.
+4. Three buttons that change the length: −15 min, +15 min, +1 h.
 5. Optional, for newcomers: examples of what can be typed. In the demo they can be pressed.
 
 ## Flow
 
 1. Type 1h 30. The line says "1 h 30 min" as you type.
 2. Leave the box: it now holds "1 h 30 min" itself.
-3. Or press +15 min as often as needed; focus stays in the box.
+3. Or press +15 min as often as needed, and −15 min when it was once too often; focus stays in the box.
 
 ## Behaviour
 
@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 - Written back as 45 min, 2 h, 1 h 30 min, never as 1.5 or 01:30.
 - Empty is not zero.
 - More than 24 hours is refused, with the likely slip as a button: 30h gives "Did you mean 30 min?".
-- The buttons stay where they are, so a second press lands where the first did.
+- The buttons stay where they are, so a second press lands where the first did. They stop at 0 and at 24 h, and −15 min does nothing in an empty box.
 - With several fields in a row, show their total beside them, also in decimal hours for whoever needs them for pay.
 
 ## States
@@ -54,12 +54,12 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Full width with 16 px text. The add buttons are the quicker way there.
+Full width with 16 px text. The buttons are the quicker way there, and the only way to step without a keyboard.
 
 ## Accessibility
 
 - The box is described by its reading or error.
-- Lengths added with the buttons or arrows are announced.
+- Lengths changed with the buttons or arrows are announced. "−15 min" is named "Take off 15 min".
 
 ## Wording
 

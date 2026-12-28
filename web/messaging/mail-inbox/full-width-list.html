@@ -79,7 +79,7 @@
   @media (max-width: 860px) {
     .tools { padding: 8px 16px; min-height: 0; } .tools h1, .tools #count { display: none; } .tools #find { flex: 1; } .tools .ui-control { width: 100%; } .tools .ui-bulk > span { white-space: nowrap; } .tools .ui-bulk { margin: 0; min-width: 0; gap: 2px; }
     .line { height: auto; min-height: 76px; padding: 10px 16px; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; } .line > .ui-check, .line > .star { display: none; }
-    .full.is-picking .line { grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 12px; } .full.is-picking .line > .ui-check { display: block; min-width: 24px; min-height: 24px; align-self: center; grid-column: 1; grid-row: 1; }
+    .full.is-picking .line { grid-template-columns: 26px minmax(0, 1fr) auto; column-gap: 12px; } .full.is-picking .line > .ui-check { display: block; width: 26px; height: 26px; flex: none; align-self: center; grid-column: 1; grid-row: 1; }
     .go { grid-column: 1 / 3; grid-template-columns: minmax(0, 1fr) auto auto; gap: 1px 8px; } .full.is-picking .go { grid-column: 2 / 4; } .line .who { grid-row: 1; } .line time { grid-column: 3; grid-row: 1; } .line .clip { grid-column: 2; grid-row: 1; }
     .txt { grid-column: 1 / -1; grid-row: 2; white-space: normal !important; } .txt > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .txt .pre { font-size: var(--fs-13); } .txt .pre::before { content: ""; }
     .open .scroll { padding: var(--sp-4); } .open .replybox { padding-left: 0; }
@@ -189,9 +189,10 @@
   });
   items.forEach((i) => { i.role ??= items.find((o) => o.addr === i.addr && o.role)?.role; PEOPLE_COLOURS[i.addr] ??= (hue++ % 6) + 1; });
   const get = (id) => items.find((i) => i.id === id);
-  const last = (i) => i.msgs.at(-1), when = (i) => last(i).at, first = (i) => i.name.split(/[ ,]/)[0];
+  /* An answer you send now does not move the message up the list: your place stays your place. */
+  const last = (i) => i.msgs.at(-1), when = (i) => (i.msgs.findLast((m) => !m.fresh) ?? last(i)).at, first = (i) => i.name.split(/[ ,]/)[0];
   const newest = (a, b) => when(b) - when(a);
-  const inFolder = (f) => items.filter((i) => (f === 'sent' ? i.msgs.some((m) => m.me) && i.folder !== 'bin' : i.folder === f)).sort(newest);
+  const inFolder = (f) => items.filter((i) => (f === 'sent' ? i.msgs.some((m) => m.me) && i.folder !== 'bin' : i.folder === f)).sort(f === 'sent' ? (a, b) => last(b).at - last(a).at : newest);
   const find = (q) => items.filter((i) => ui.matches(`${i.name} ${i.sub} ${i.msgs.map((m) => m.body.join(' ')).join(' ')}`, q)).sort(newest);
   const FOLDERS = [['inbox', 'Inbox', 'inbox'], ['later', 'Later', 'clock'], ['sent', 'Sent', 'send'], ['archive', 'Archive', 'archive'], ['bin', 'Bin', 'trash']];
   const folderName = (f) => FOLDERS.find((x) => x[0] === f)[1];
@@ -216,13 +217,15 @@
   /* ---- parts ---- */
   const iconBtn = (ic, label, key, attrs = '', cls = 'ui-btn--ghost') => `<button type="button" class="ui-btn ui-btn--icon ${cls}" aria-label="${esc(label)}" data-ui-tip="${esc(label)}" data-f="b-${ic}" ${key ? `data-ui-tip-key="${key}"` : ''} ${attrs}>${icon(ic)}</button>`;
   const laterBtn = (id, cls, label) => (label ? `<button type="button" class="ui-btn ${cls ?? ''}" data-ui-menu="m-later" data-later="${id}">${icon('clock')}${label}</button>` : iconBtn('clock', 'Later', 'h', `data-ui-menu="m-later" data-ui-align="end" data-later="${id}"`, cls ?? 'ui-btn--ghost'));
-  const actions = (i) => iconBtn('archive', i.folder === 'inbox' ? 'Archive' : 'Move to inbox', 'e', `data-act="archive" data-id="${i.id}"`) + laterBtn(i.id) + iconBtn('mail', i.unread ? 'Mark as read' : 'Mark as unread', 'u', `data-act="unread" data-id="${i.id}"`) + iconBtn('trash', 'Move to bin', '', `data-act="bin" data-id="${i.id}"`);
+  const actions = (i) => iconBtn(i.folder === 'inbox' ? 'archive' : 'inbox', i.folder === 'inbox' ? 'Archive' : 'Move to inbox', 'e', `data-act="archive" data-id="${i.id}"`) + laterBtn(i.id) + iconBtn('mail', i.unread ? 'Mark as read' : 'Mark as unread', 'u', `data-act="unread" data-id="${i.id}"`) + iconBtn('trash', 'Move to bin', '', `data-act="bin" data-id="${i.id}"`);
   const files = (m) => (m.att ? `<ul class="files" aria-label="Attachments">${m.att.map((a) => `<li>${icon('paperclip', 'sm')}<span class="ui-truncate">${esc(a.n)}</span><small>${a.s}</small></li>`).join('')}</ul>` : '');
-  const mail = (i, m) => `<div class="mail">${m.me ? '<span class="ui-avatar ui-avatar--3" aria-hidden="true">NA</span>' : face(i)}<div><div class="mail__head"><span class="mail__who"><b>${m.me ? 'You' : esc(i.name)}</b></span><time>${fullTime(m.at)}</time></div>${m.me ? '' : `<div class="mail__addr">${esc(i.addr)}</div>`}<div class="mail__body">${m.body.map((p) => `<p>${esc(p)}</p>`).join('')}</div>${files(m)}</div></div>`;
+  const addr = (a) => esc(a).replace('@', '@<wbr>');
+  const mail = (i, m) => `<div class="mail">${m.me ? '<span class="ui-avatar ui-avatar--3" aria-hidden="true">NA</span>' : face(i)}<div><div class="mail__head"><span class="mail__who"><b>${m.me ? 'You' : esc(i.name)}</b></span><time>${fullTime(m.at)}</time></div>${m.me ? '' : `<div class="mail__addr">${addr(i.addr)}</div>`}<div class="mail__body">${m.body.map((p) => `<p>${esc(p)}</p>`).join('')}</div>${files(m)}</div></div>`;
   const opened = new Set(); // conversations whose earlier messages are unfolded
+  /* What they wrote last is always open, with your answers under it. Only what came before is folded. */
   function view(i) {
-    const n = i.msgs.length - 1, hide = n > 0 && !opened.has(i.id);
-    return `<article class="msg"><h2 tabindex="-1" class="subject">${esc(i.sub)}</h2>${hide ? `<button type="button" class="older" data-act="older" data-id="${i.id}">${icon('chevron-down', 'sm')}Show ${plural(n, 'earlier message')}</button>` : ''}${(hide ? i.msgs.slice(-1) : i.msgs).map((m) => mail(i, m)).join('')}</article>`;
+    const n = Math.max(0, i.msgs.findLastIndex((m) => !m.me)), hide = n > 0 && !opened.has(i.id);
+    return `<article class="msg"><h2 tabindex="-1" class="subject">${esc(i.sub)}</h2>${hide ? `<button type="button" class="older" data-act="older" data-id="${i.id}">${icon('chevron-down', 'sm')}Show ${plural(n, 'earlier message')}</button>` : ''}${(hide ? i.msgs.slice(n) : i.msgs).map((m) => mail(i, m)).join('')}</article>`;
   }
   function composer(i, { also = 'Send and archive' } = {}) {
     if (i.kind !== 'people') return `<p class="noreply">${esc(i.name)} does not read replies.</p>`;
@@ -230,7 +233,7 @@
   }
 
   /* ---- doing things: every change can be undone, from the toast or with Z ---- */
-  let render = () => {}, undoStep = null, hooks = {};
+  let render = () => {}, undoSteps = [], hooks = {};
   let state = ui.state;
   function act(ids, change, text) {
     const before = ids.map((id) => structuredClone(get(id)));
@@ -239,13 +242,14 @@
   }
   let toastEl = null;
   function tell(text, back, ids = []) {
-    toastEl?.remove();
-    undoStep = back ? { text, back, ids } : null;
-    toastEl = ui.toast(text, back ? { action: 'Undo', onAction: undo, ms: 8000 } : {});
+    toastEl?.remove(); if (back) undoSteps = [...undoSteps.slice(-19), { text, back, ids }];
+    toastEl = ui.toast(text, back ? { action: 'Undo', onAction: undo, ms: 8000 } : { kind: 'info' });
   }
   function undo() {
-    if (!undoStep) return;
-    const s = undoStep; undoStep = null; toastEl?.remove(); s.back(); hooks.undone?.(s.ids); render(); ui.say('Undone');
+    const s = undoSteps.pop(); if (!s) return tell('Nothing left to undo');
+    s.back(); hooks.undone?.(s.ids); render(); toastEl?.remove();
+    const before = undoSteps.at(-1); // one step further back is offered by name, because an undo cannot be undone
+    toastEl = ui.toast(before ? `Undone. Before that: “${before.text}”` : `Undone: “${s.text}”`, before ? { kind: 'info', action: 'Undo', onAction: undo, ms: 8000 } : { kind: 'info' });
   }
   const DO = {
     archive(ids) { const back = ids.every((id) => get(id).folder !== 'inbox'); act(ids, (i) => { i.folder = back ? 'inbox' : 'archive'; if (!back) i.unread = false; }, ids.length > 1 ? `${back ? 'Moved to the inbox' : 'Archived'}: ${ids.length} messages` : `${back ? 'Back in the inbox' : 'Archived'}: ${short(get(ids[0]).sub)}`); },
@@ -253,8 +257,8 @@
     bin(ids) { act(ids, (i) => { i.folder = 'bin'; }, ids.length > 1 ? `${ids.length} messages moved to the bin` : `Moved to the bin: ${short(get(ids[0]).sub)}`); },
     unread(ids, is = true) { act(ids, (i) => { i.unread = is; }, ids.length > 1 ? `${ids.length} messages marked as ${is ? 'unread' : 'read'}` : `Marked as ${is ? 'unread' : 'read'}`); },
     send(id, text, also) {
-      act([id], (i) => { i.msgs.push({ me: true, at: new Date(NOW), body: text.split(/\n+/) }); i.draft = undefined; i.unread = false; i.answered = true; if (also) i.folder = 'archive'; hooks.sent?.(i); }, hooks.sentText?.(get(id)) ?? `Reply sent to ${get(id).name}`);
-      const s = undoStep.back; undoStep.back = () => { s(); get(id).draft = text; };
+      act([id], (i) => { i.msgs.push({ me: true, fresh: true, at: new Date(NOW), body: text.split(/\n+/) }); i.draft = undefined; i.unread = false; i.answered = true; if (also) i.folder = 'archive'; hooks.sent?.(i); }, hooks.sentText?.(get(id)) ?? `Reply sent to ${get(id).name}`);
+      const step = undoSteps.at(-1), s = step.back; step.back = () => { s(); get(id).draft = text; };
     },
   };
   const lower = (t) => (/^(This|Tom)/.test(t) ? t[0].toLowerCase() + t.slice(1) : `on ${t}`).replace(/ (?=[ap]m$)/, '\u00a0');
@@ -281,7 +285,7 @@
   document.addEventListener('click', (e) => {
     if (e.target.closest('.ui-navbar a')) e.preventDefault();
     const b = e.target.closest('[data-act]'); if (!b || !H[b.dataset.act] || b.disabled) return;
-    const away = ['archive', 'bin', 'done'].includes(b.dataset.act); if (away && performance.now() < still) return;
+    const away = ['archive', 'bin', 'done', 'single'].includes(b.dataset.act); if (away && performance.now() < still) return;
     H[b.dataset.act](b.dataset.id, b, e); if (away) still = performance.now() + 400;
   });
 
@@ -296,8 +300,10 @@
   });
 
   /* ---- keys: single letters, never while typing or while something floats on top ---- */
-  let KEYS = {};
-  function setKeys(list) { KEYS = Object.fromEntries(list.flatMap(([k, , fn]) => k.split(' ').map((x) => [x, fn]))); $('#keylist').innerHTML = [...list, ['z', 'Undo the last thing'], ['mod+enter', 'Send the reply you are writing'], ['?', 'Show this list']].map(([k, what]) => `<dt>${k.split(' ').map((x) => `<kbd class="ui-kbd">${esc(ui.keyText({ arrowdown: 'down', arrowup: 'up', arrowleft: 'left', arrowright: 'right' }[x] ?? x))}</kbd>`).join('')}</dt><dd>${esc(what)}</dd>`).join(''); }
+  /* R where nobody reads replies says so, and the letters somebody goes on typing do nothing until they pause. */
+  let KEYS = {}, mute = 0;
+  const reply = (box, who) => { if (box) return box.focus(); mute = performance.now() + 700; tell(`${who} does not read replies`); };
+  function setKeys(list) { KEYS = Object.fromEntries(list.flatMap(([k, , fn]) => k.split(' ').map((x) => [x, fn]))); $('#keylist').innerHTML = [...list, ['z', 'Undo the last thing. Again: the one before it'], ['mod+enter', 'Send the reply you are writing'], ['?', 'Show this list']].map(([k, what]) => `<dt>${k.split(' ').map((x) => `<kbd class="ui-kbd">${esc(ui.keyText({ arrowdown: 'down', arrowup: 'up', arrowleft: 'left', arrowright: 'right' }[x] ?? x))}</kbd>`).join('')}</dt><dd>${esc(what)}</dd>`).join(''); }
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.isComposing) return;
     const typing = e.target.matches('input:not([type=checkbox]), textarea, select');
@@ -306,10 +312,11 @@
     if (e.metaKey || e.ctrlKey || e.altKey || $('[popover]:popover-open:not(.ui-toasts, .ui-tooltip)')) return;
     const top = $$('dialog:modal').at(-1); if (top && top.id !== 'reader') return;
     const k = e.key.toLowerCase();
+    if (k.length === 1 && performance.now() < mute) { mute = performance.now() + 700; return e.preventDefault(); }
     if (e.repeat && !/^(arrow|j$|k$)/.test(k)) return e.preventDefault(); // holding E down archives one, not all
     if (k === 'z') { e.preventDefault(); return undo(); }
     if (k === '?') { e.preventDefault(); return ui.open('keys'); }
-    if (top) { const id = top.dataset.id, b = { e: '[data-act="archive"]', h: '[data-later]', u: '[data-act="unread"]' }[k]; if (b) { e.preventDefault(); $(b, top)?.click(); } else if (k === 'r') { e.preventDefault(); $('textarea', top)?.focus(); } return id; }
+    if (top) { const id = top.dataset.id, b = { e: '[data-act="archive"]', h: '[data-later]', u: '[data-act="unread"]' }[k]; if (b) { e.preventDefault(); $(b, top)?.click(); } else if (k === 'r') { e.preventDefault(); reply($('textarea', top), get(id).name); } return id; }
     const fn = KEYS[k]; if (!fn) return;
     if ((k === 'enter' || k === ' ' || k.startsWith('arrow')) && fn(e) === false) return;
     if (!(k === 'enter' || k === ' ' || k.startsWith('arrow'))) fn(e);
@@ -346,6 +353,7 @@
 
   /* ======== Full-width list inbox: everything above is the same in all layouts ======== */
   let folder = 'inbox', q = '', cur = null, shown = [], picked = new Set(), picking = false, anchor = null, keepAt = 0;
+  const rowAt = (i) => (folder === 'sent' ? last(i).at : when(i)); // in Sent the time is that of your answer
   $('#find').innerHTML = searchBox('q');
   const order = () => (q ? find(q) : inFolder(folder));
   const bulk = document.createElement('div'); bulk.className = 'ui-bulk'; bulk.hidden = true; $('#tools').append(bulk);
@@ -358,9 +366,9 @@
     const n = shown.filter((x) => x.unread).length; $('#count').textContent = ready ? `${q ? `${shown.length} found` : plural(shown.length, 'message')}${n ? `, ${n} unread` : ''}` : '';
     const many = picked.size > 0 && !i, ids = [...picked].join(' ');
     [...$('#tools').children].forEach((c) => { c.hidden = c === bulk ? !many : many || !!i; }); $('#tools').classList.toggle('is-msg', !!i); $('#full').classList.toggle('is-picking', picking);
-    if (many) paint(bulk, `<input type="checkbox" class="ui-check" id="all" data-f="all" aria-label="Select all ${shown.length}" ${picked.size === shown.length ? 'checked' : 'data-ui-some'}><span role="status" style="padding:0 8px">${picked.size} selected</span><span class="ui-bulk__sep"></span><button type="button" class="ui-btn ui-btn--sm" data-act="many" data-id="archive" data-f="m-a" aria-label="${folder === 'inbox' ? 'Archive' : 'To inbox'}">${icon('archive', 'sm')}<span class="only-desk">${folder === 'inbox' ? 'Archive' : 'To inbox'}</span></button><button type="button" class="ui-btn ui-btn--sm" data-ui-menu="m-later" data-later="${ids}" data-f="m-l" aria-label="Later">${icon('clock', 'sm')}<span class="only-desk">Later</span></button><button type="button" class="ui-btn ui-btn--sm" data-act="many" data-id="read" data-f="m-r" aria-label="Mark as read">${icon('mail', 'sm')}<span class="only-desk">Mark as read</span></button><button type="button" class="ui-btn ui-btn--sm" data-act="many" data-id="bin" data-f="m-b" aria-label="Move to bin">${icon('trash', 'sm')}<span class="only-desk">Move to bin</span></button><span class="grow"></span><button type="button" class="ui-btn ui-btn--sm" data-act="many" data-id="none" data-f="m-x" aria-label="Clear the selection">${icon('x', 'sm')}<span class="only-desk">Clear</span></button>`);
+    if (many) paint(bulk, `<input type="checkbox" class="ui-check" id="all" data-f="all" aria-label="Select all ${shown.length}" ${picked.size === shown.length ? 'checked' : 'data-ui-some'}><span role="status" style="padding:0 8px">${picked.size} selected</span><span class="ui-bulk__sep"></span><button type="button" class="ui-btn ui-btn--sm" data-act="many" data-id="archive" data-f="m-a" aria-label="${folder === 'inbox' ? 'Archive' : 'To inbox'}">${icon(folder === 'inbox' ? 'archive' : 'inbox', 'sm')}<span class="only-desk">${folder === 'inbox' ? 'Archive' : 'To inbox'}</span></button><button type="button" class="ui-btn ui-btn--sm" data-ui-menu="m-later" data-later="${ids}" data-f="m-l" aria-label="Later">${icon('clock', 'sm')}<span class="only-desk">Later</span></button><button type="button" class="ui-btn ui-btn--sm" data-act="many" data-id="read" data-f="m-r" aria-label="Mark as read">${icon('mail', 'sm')}<span class="only-desk">Mark as read</span></button><button type="button" class="ui-btn ui-btn--sm" data-act="many" data-id="bin" data-f="m-b" aria-label="Move to bin">${icon('trash', 'sm')}<span class="only-desk">Move to bin</span></button><span class="grow"></span><button type="button" class="ui-btn ui-btn--sm" data-act="many" data-id="none" data-f="m-x" aria-label="Clear the selection">${icon('x', 'sm')}<span class="only-desk">Clear</span></button>`);
     $('#list').hidden = !!i; $('#open').hidden = !i;
-    if (!i) paint($('#list'), state === 'loading' ? skeleton() : state === 'error' ? oops() : !shown.length ? (q ? noHits(q) : empty(folder)) : `<ul class="plain" aria-label="Messages">${shown.map((x) => `<li class="line ${x.unread ? 'is-new' : ''} ${picked.has(x.id) ? 'is-on' : ''}"><input type="checkbox" class="ui-check" data-pick="${x.id}" data-f="c-${x.id}" aria-label="Select ${esc(short(x.sub))}" ${picked.has(x.id) ? 'checked' : ''}><button type="button" class="star" data-act="star" data-id="${x.id}" data-f="s-${x.id}" aria-pressed="${x.star}" aria-label="Star ${esc(short(x.sub))}">${icon('star')}</button><button type="button" class="go" data-act="read" data-id="${x.id}" data-f="row-${x.id}">${x.unread ? '<span class="ui-sr">Unread</span>' : ''}<span class="who ui-truncate" title="${esc(x.name)}">${ui.mark(x.name, q)}</span><span class="txt ui-truncate"><span class="sub">${ui.mark(x.sub, q)}</span><span class="pre">${x.draft ? `<span class="draft">Draft:</span> ${esc(x.draft)}` : esc(snippet(x))}</span></span><span class="clip">${x.msgs.some((m) => m.att) ? `${icon('paperclip', 'sm')}<span class="ui-sr">Has attachments</span>` : ''}</span><time>${x.folder === 'later' ? esc(x.until.split(',')[0].replace(/^This afternoon/, 'Today').replace(/ March$/, ' Mar')) : shortTime(when(x))}</time></button><span class="hover">${[['archive', x.folder === 'inbox' ? 'Archive' : 'Move to inbox', `data-act="archive"`], ['clock', 'Later', `data-ui-menu="m-later" data-ui-align="end" data-later="${x.id}"`], ['mail', x.unread ? 'Mark as read' : 'Mark as unread', 'data-act="unread"']].map(([ic, l, a]) => `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" tabindex="-1" aria-label="${l}: ${esc(short(x.sub))}" title="${l}" ${a} data-id="${x.id}">${icon(ic)}</button>`).join('')}</span></li>`).join('')}</ul>`);
+    if (!i) paint($('#list'), state === 'loading' ? skeleton() : state === 'error' ? oops() : !shown.length ? (q ? noHits(q) : empty(folder)) : `<ul class="plain" aria-label="Messages">${shown.map((x) => `<li class="line ${x.unread ? 'is-new' : ''} ${picked.has(x.id) ? 'is-on' : ''}"><input type="checkbox" class="ui-check" data-pick="${x.id}" data-f="c-${x.id}" aria-label="Select ${esc(short(x.sub))}" ${picked.has(x.id) ? 'checked' : ''}><button type="button" class="star" data-act="star" data-id="${x.id}" data-f="s-${x.id}" aria-pressed="${x.star}" aria-label="Star ${esc(short(x.sub))}">${icon('star')}</button><button type="button" class="go" data-act="read" data-id="${x.id}" data-f="row-${x.id}">${x.unread ? '<span class="ui-sr">Unread</span>' : ''}<span class="who ui-truncate" title="${esc(x.name)}">${ui.mark(x.name, q)}</span><span class="txt ui-truncate"><span class="sub">${ui.mark(x.sub, q)}</span><span class="pre">${x.draft ? `<span class="draft">Draft:</span> ${esc(x.draft)}` : esc(snippet(x))}</span></span><span class="clip">${x.msgs.some((m) => m.att) ? `${icon('paperclip', 'sm')}<span class="ui-sr">Has attachments</span>` : ''}</span><time>${x.folder === 'later' ? esc(x.until.split(',')[0].replace(/^This afternoon/, 'Today').replace(/ March$/, ' Mar')) : shortTime(rowAt(x))}</time></button><span class="hover">${[[x.folder === 'inbox' ? 'archive' : 'inbox', x.folder === 'inbox' ? 'Archive' : 'Move to inbox', `data-act="archive"`], ['clock', 'Later', `data-ui-menu="m-later" data-ui-align="end" data-later="${x.id}"`], ['mail', x.unread ? 'Mark as read' : 'Mark as unread', 'data-act="unread"']].map(([ic, l, a]) => `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" tabindex="-1" aria-label="${l}: ${esc(short(x.sub))}" title="${l}" ${a} data-id="${x.id}">${icon(ic)}</button>`).join('')}</span></li>`).join('')}</ul>`);
     else {
       const at = shown.findIndex((x) => x.id === cur), nav = (d, l, ic, k) => iconBtn(ic, l, k, `data-act="go" data-id="${d}" ${shown[at + d] ? '' : 'disabled'}`);
       if ($('#open').dataset.id !== cur || !$('#open').innerHTML) $('#open').innerHTML = `<div class="tools only-desk" id="mt"></div><div class="scroll" tabindex="0" aria-label="Message text"><div id="mv"></div><div class="replybox"></div></div>`;
@@ -378,11 +386,13 @@
   addEventListener('popstate', () => { const id = location.hash.slice(1); if (get(id)) read(id, null); else if (cur) back(null); });
   H.read = (id) => (picking ? toggle(id) : read(id)); H.back = () => back(); H.go = (d) => { const x = shown[shown.findIndex((y) => y.id === cur) + +d]; if (x) read(x.id, 'replaceState'); };
   H.picking = () => { picking = !picking; if (!picking) picked.clear(); render(); };
-  H.folder = (f) => { folder = f; q = $('#q').value = ''; cur = null; picked.clear(); render(); $('#list').scrollTop = 0; };
+  const places = {}; // every folder keeps its place
+  H.folder = (f) => { places[folder] = $('#list').scrollTop; folder = f; q = $('#q').value = ''; cur = null; picked.clear(); render(); $('#list').scrollTop = places[f] ?? 0; };
   H.many = (what) => { const ids = [...picked]; if (what === 'archive') DO.archive(ids); if (what === 'bin') DO.bin(ids); if (what === 'read') DO.unread(ids, false); if (what !== 'read') focusAfter(ids); picked.clear(); picking = false; render(); };
   function focusAfter(ids) { const at = shown.findIndex((x) => ids.includes(x.id)), next = shown.slice(at).find((x) => !ids.includes(x.id)) ?? shown[at - 1]; setTimeout(() => rowOf(next?.id)?.focus()); }
   /* Putting an open message away shows the next older one. On the list, the line closes up. */
   hooks.gone = (ids) => { if (cur && ids.includes(cur)) { const at = shown.findIndex((x) => x.id === cur), next = shown[at + 1] ?? shown[at - 1]; shown = shown.filter((x) => !ids.includes(x.id)); cur = next?.id ?? null; if (cur) { get(cur).unread = false; setUrl(cur, 'replaceState'); setTimeout(() => $('#open .subject')?.focus({ preventScroll: true })); } else setUrl(null, 'replaceState'); } else focusAfter(ids); picked.clear(); };
+  hooks.afterSend = (id, also) => { if (!also) setTimeout(() => $('#open .subject')?.focus({ preventScroll: true })); };
   hooks.unread = () => { if (cur) setTimeout(() => back()); };
   hooks.undone = (ids) => { if (cur) { shown = order(); if (get(ids[0]).folder === folder) cur = ids[0]; } setTimeout(() => (cur ? $('#open .subject') : rowOf(ids[0]))?.focus({ preventScroll: !!cur })); };
   hooks.escape = () => { if (cur) back(); };
@@ -399,7 +409,7 @@
   const step = (n) => { if (cur) return H.go(n); const at = shown.findIndex((x) => x.id === here()); rowOf(shown[Math.max(0, Math.min(shown.length - 1, at + n))]?.id)?.focus(); };
   const mine = (fn) => () => { const id = cur ?? here(); if (picked.size && !cur) return fn([...picked]); if (id) fn([id]); };
   setKeys([['j', 'Next line, or the next older message', () => step(1)], ['k', 'Line before, or the newer message', () => step(-1)], ['arrowdown', 'Next line', () => (cur ? false : step(1))], ['arrowup', 'Line before', () => (cur ? false : step(-1))], ['x', 'Select the line', () => { const id = here(); if (!cur && id) { toggle(id); rowOf(id)?.focus(); } }],
-    ['e', 'Archive the message or the selection', mine((ids) => (ids.length > 1 ? H.many('archive') : H.archive(ids[0])))], ['h', 'Later', mine((ids) => { const b = cur ? $('#mt [data-later]') : picked.size ? $('.ui-bulk [data-later]') : null; if (b) b.click(); else { laterIds = ids; ui.show($('#m-later'), rowOf(ids[0])); $('#m-later button').focus(); } })], ['u', 'Mark as unread', mine((ids) => (ids.length > 1 ? H.many('read') : H.unread(ids[0])))], ['s', 'Star', mine((ids) => H.star(ids[0]))], ['r', 'Reply', () => { const id = cur ?? here(); if (id) { if (!cur) read(id); $('.replybox textarea')?.focus(); } }], ['escape', 'Back to the list, or clear the selection', () => (cur ? back() : (picked.clear(), render()))], ['/', 'Search', () => { if (cur) back(); $('#q').focus(); }]]);
+    ['e', 'Archive the message or the selection', mine((ids) => (ids.length > 1 ? H.many('archive') : H.archive(ids[0])))], ['h', 'Later', mine((ids) => { const b = cur ? $('#mt [data-later]') : picked.size ? $('.ui-bulk [data-later]') : null; if (b) b.click(); else { laterIds = ids; ui.show($('#m-later'), rowOf(ids[0])); $('#m-later button').focus(); } })], ['u', 'Mark as unread', mine((ids) => (ids.length > 1 ? H.many('read') : H.unread(ids[0])))], ['s', 'Star', mine((ids) => H.star(ids[0]))], ['r', 'Reply', () => { const id = cur ?? here(); if (id) { if (!cur) read(id); reply($('.replybox textarea'), get(id).name); } }], ['escape', 'Back to the list, or clear the selection', () => (cur ? back() : (picked.clear(), render()))], ['/', 'Search', () => { if (cur) back(); $('#q').focus(); }]]);
   if (ui.state === 'open') { keepAt = 0; cur = 'alex1'; shown = order(); get(cur).unread = false; }
   render();
 </script>

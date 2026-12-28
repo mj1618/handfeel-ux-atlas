@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. The word Settings and one large search box, 48 px: “Search settings”. It stays at the top while everything else scrolls.
 2. With nothing typed: 10 topics in three columns, each with all its settings as links, 56 in all.
-3. While typing: results. Each has the name with the matching letters marked, topic and section below, and the current value at the right. A lock when it cannot be changed.
+3. While typing: results. Each has the name with the matching letters marked, topic › section below, and the current value at the right. A lock when it cannot be changed.
 4. Below them, if there are any, “Not in settings”: things people look for here that live elsewhere, for example “Refund an order: open the order, then choose Refund”.
 5. A topic page below the same box: “Results for “refund”” to go back, topic name, then rows with name and help at the left and the control at the right.
 
@@ -33,12 +33,13 @@ Rebuild it with the product's own components.
 
 - Searches name, synonyms, topic, section, current value, help and choices. Every word typed has to match the start of a word somewhere. Small words (how, do, I, the) are ignored.
 - Order: name first, best when it starts the name; then synonyms, topic, section and current value; then help and the choices.
-- When nothing matches, search again and allow one wrong, missing, extra or swapped letter in words of four letters or more. If two or more words still find nothing together, show the settings that match the most of them (at least half) under “No exact match. Closest settings”.
+- When nothing matches, search again and allow one wrong, missing, extra or swapped letter in words of four letters or more. If two or more words still find nothing together, take the settings that match the most of them (at least half). Both kinds stand under “No exact match. Closest settings”, never as normal results.
 - Eight results, then a “Show more” row with the number left, which keeps your place.
 - Switches and lists save at once, fields when you leave them or press Enter. A wrong value is not saved; the row says what is allowed and what is still set.
-- Only the last change has an Undo. It puts back that one value.
+- Only the last change has an Undo. It puts back that one value. “Saved” goes as soon as you type in that field again.
 - Each search and each setting has an address (#returns/refund-to), so help pages can link to the row, and the browser’s Back returns to the results.
 - Keep a list of searches without a result and add those words to the right setting.
+- Pressing the box on a topic page selects the old words, so the next search replaces them.
 
 ## States
 
@@ -90,9 +91,9 @@ The box stays under the top bar and does not open the keyboard by itself. The li
 
 ## Tested by agents, not by people
 
-- Feel: The quickest way when your words are in its list. When they are not, it is a dead end with topics.
-- Reached 10 of 10 goals, 1.7 presses on average, ease 6.3 of 7
-- Easy: Everyday words led to the row, not only the official name; It lands on the exact row with the old value selected; A refused value says what is still set; One typo is forgiven
-- Hard: It is only as good as its synonyms: in the first round “send back”, “bring back” and “nothing left” found nothing; A field saves when you leave it, which is not obvious on a phone
-- Still open: A wrong value stays in the box after it was refused, until you type a new one
+- Feel: The quickest way when your words are in its list. When they are not, it offers its closest guesses or the topics.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6.4 of 7
+- Easy: “send back”, “running low” and “2fa” all led to the right row first; It lands on the exact row with the old value selected; A refused value says what is still set; A typo (“shiping”) is forgiven and labelled as not exact
+- Hard: It is only as good as its synonyms; A field saves on Enter or when you leave it, which is not obvious on a phone
+- Still open: A refused value stays in the box until you type a new one
 - Verdict: ship

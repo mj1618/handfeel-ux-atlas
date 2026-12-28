@@ -71,8 +71,11 @@
   @media (hover: hover) and (min-width: 861px) { .card { cursor: grab; } .card__top .ui-btn { opacity: 0; position: absolute; right: 12px; top: 10px; } .card:is(:hover, :focus-within) .card__top .ui-num, .card__top:has([aria-expanded="true"]) .ui-num { visibility: hidden; } .card:is(:hover, :focus-within) .ui-btn, .card .ui-btn[aria-expanded="true"] { opacity: 1; } }
   .nobody { margin: 0; padding: 20px 12px; text-align: center; color: var(--text-muted); font-size: var(--fs-13); text-wrap: balance; }
   .coltabs { display: none; } .notes { margin: 0; padding: 0; list-style: none; }
-  .only { grid-column: 1 / -1; }
+  .only { grid-column: 1 / -1; } .notes { padding-bottom: 88px; } @media (max-width: 860px) { .notes { padding-bottom: 152px !important; } } .notes .ui-two { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; } .notes .ui-two:hover > span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .off { flex: none; max-height: 40%; overflow-y: auto; margin: 0 var(--sp-6) var(--sp-3); } .off[hidden] { display: none; } .off h2 { margin: 0 0 6px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .off ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .off button { display: grid; grid-template-columns: 24px 180px minmax(0, 1fr) auto; align-items: center; gap: 0 12px; width: 100%; min-height: 44px; padding: 4px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; text-align: left; cursor: pointer; } .off button:hover { background: var(--wash-1); } .off small { color: var(--text-muted); font-size: var(--fs-13); }
   @media (max-width: 860px) {
+    .off { margin: 12px 16px; } .off button { grid-template-columns: 24px minmax(0, 1fr) auto; min-height: 56px; } .off button .s { grid-column: 2 / -1; grid-row: 2; }
     .btop { min-height: 0; padding: 12px 16px 0; } .btop > :is(h1, .ui-btn) { display: none; } #find, .btop .ui-control { width: 100%; } .coltabs { display: flex; flex: none; padding: 0 16px; border-bottom: 1px solid var(--line); } .coltabs .ui-tabs { background: none; } .coltabs .ui-tabs { width: 100%; justify-content: space-between; gap: 12px; } .cols { display: block; padding: 0; overflow-y: auto; } .col { border: 0; border-radius: 0; min-height: 100%; } .col:not(.is-shown) { display: none; } .col__head { padding-left: 16px; } .cards { padding: 4px 12px 24px; overflow: visible; } .col__head :is(h2, .ui-num) { display: none; } .col__head { justify-content: flex-end; min-height: 0; padding-top: 12px; } .col__head:not(:has(.ui-btn)) { padding: 6px 0 0; }
   }
 </style>
@@ -85,7 +88,7 @@
   <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-dialog="keys" type="button">Shortcuts <kbd class="ui-kbd">?</kbd></button><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Nell Arden, you">NA</span></div>
 </header>
 <div class="ui-topbar" id="top"><h1 class="grow" style="padding-left:8px">Inbox</h1><button type="button" class="ui-btn ui-btn--ghost" data-act="notices">Notices <span class="ui-count" id="nn2"></span></button></div>
-<main class="boardpage"><div class="btop"><h1>Inbox</h1><div id="find"></div><button type="button" class="ui-btn" data-act="notices">Notices <span class="ui-count" id="nn"></span></button></div><div class="coltabs"><div class="ui-tabs" role="tablist" aria-label="Stage" id="coltabs"></div></div><div class="cols" id="cols"></div></main>
+<main class="boardpage"><div class="btop"><h1>Inbox</h1><div id="find"></div><button type="button" class="ui-btn" data-act="notices">Notices <span class="ui-count" id="nn"></span></button></div><div class="coltabs"><div class="ui-tabs" role="tablist" aria-label="Stage" id="coltabs"></div></div><section class="off" id="off" aria-labelledby="off-h" hidden></section><div class="cols" id="cols"></div></main>
 <div class="ui-menu" id="m-stage" popover aria-label="Move to"></div>
 <dialog class="ui-dialog ui-dialog--drawer" id="notices"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Notices</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="noticelist"></div></dialog>
 </div>
@@ -182,9 +185,10 @@
   });
   items.forEach((i) => { i.role ??= items.find((o) => o.addr === i.addr && o.role)?.role; PEOPLE_COLOURS[i.addr] ??= (hue++ % 6) + 1; });
   const get = (id) => items.find((i) => i.id === id);
-  const last = (i) => i.msgs.at(-1), when = (i) => last(i).at, first = (i) => i.name.split(/[ ,]/)[0];
+  /* An answer you send now does not move the message up the list: your place stays your place. */
+  const last = (i) => i.msgs.at(-1), when = (i) => (i.msgs.findLast((m) => !m.fresh) ?? last(i)).at, first = (i) => i.name.split(/[ ,]/)[0];
   const newest = (a, b) => when(b) - when(a);
-  const inFolder = (f) => items.filter((i) => (f === 'sent' ? i.msgs.some((m) => m.me) && i.folder !== 'bin' : i.folder === f)).sort(newest);
+  const inFolder = (f) => items.filter((i) => (f === 'sent' ? i.msgs.some((m) => m.me) && i.folder !== 'bin' : i.folder === f)).sort(f === 'sent' ? (a, b) => last(b).at - last(a).at : newest);
   const find = (q) => items.filter((i) => ui.matches(`${i.name} ${i.sub} ${i.msgs.map((m) => m.body.join(' ')).join(' ')}`, q)).sort(newest);
   const FOLDERS = [['inbox', 'Inbox', 'inbox'], ['later', 'Later', 'clock'], ['sent', 'Sent', 'send'], ['archive', 'Archive', 'archive'], ['bin', 'Bin', 'trash']];
   const folderName = (f) => FOLDERS.find((x) => x[0] === f)[1];
@@ -209,13 +213,15 @@
   /* ---- parts ---- */
   const iconBtn = (ic, label, key, attrs = '', cls = 'ui-btn--ghost') => `<button type="button" class="ui-btn ui-btn--icon ${cls}" aria-label="${esc(label)}" data-ui-tip="${esc(label)}" data-f="b-${ic}" ${key ? `data-ui-tip-key="${key}"` : ''} ${attrs}>${icon(ic)}</button>`;
   const laterBtn = (id, cls, label) => (label ? `<button type="button" class="ui-btn ${cls ?? ''}" data-ui-menu="m-later" data-later="${id}">${icon('clock')}${label}</button>` : iconBtn('clock', 'Later', 'h', `data-ui-menu="m-later" data-ui-align="end" data-later="${id}"`, cls ?? 'ui-btn--ghost'));
-  const actions = (i) => iconBtn('archive', i.folder === 'inbox' ? 'Archive' : 'Move to inbox', 'e', `data-act="archive" data-id="${i.id}"`) + laterBtn(i.id) + iconBtn('mail', i.unread ? 'Mark as read' : 'Mark as unread', 'u', `data-act="unread" data-id="${i.id}"`) + iconBtn('trash', 'Move to bin', '', `data-act="bin" data-id="${i.id}"`);
+  const actions = (i) => iconBtn(i.folder === 'inbox' ? 'archive' : 'inbox', i.folder === 'inbox' ? 'Archive' : 'Move to inbox', 'e', `data-act="archive" data-id="${i.id}"`) + laterBtn(i.id) + iconBtn('mail', i.unread ? 'Mark as read' : 'Mark as unread', 'u', `data-act="unread" data-id="${i.id}"`) + iconBtn('trash', 'Move to bin', '', `data-act="bin" data-id="${i.id}"`);
   const files = (m) => (m.att ? `<ul class="files" aria-label="Attachments">${m.att.map((a) => `<li>${icon('paperclip', 'sm')}<span class="ui-truncate">${esc(a.n)}</span><small>${a.s}</small></li>`).join('')}</ul>` : '');
-  const mail = (i, m) => `<div class="mail">${m.me ? '<span class="ui-avatar ui-avatar--3" aria-hidden="true">NA</span>' : face(i)}<div><div class="mail__head"><span class="mail__who"><b>${m.me ? 'You' : esc(i.name)}</b></span><time>${fullTime(m.at)}</time></div>${m.me ? '' : `<div class="mail__addr">${esc(i.addr)}</div>`}<div class="mail__body">${m.body.map((p) => `<p>${esc(p)}</p>`).join('')}</div>${files(m)}</div></div>`;
+  const addr = (a) => esc(a).replace('@', '@<wbr>');
+  const mail = (i, m) => `<div class="mail">${m.me ? '<span class="ui-avatar ui-avatar--3" aria-hidden="true">NA</span>' : face(i)}<div><div class="mail__head"><span class="mail__who"><b>${m.me ? 'You' : esc(i.name)}</b></span><time>${fullTime(m.at)}</time></div>${m.me ? '' : `<div class="mail__addr">${addr(i.addr)}</div>`}<div class="mail__body">${m.body.map((p) => `<p>${esc(p)}</p>`).join('')}</div>${files(m)}</div></div>`;
   const opened = new Set(); // conversations whose earlier messages are unfolded
+  /* What they wrote last is always open, with your answers under it. Only what came before is folded. */
   function view(i) {
-    const n = i.msgs.length - 1, hide = n > 0 && !opened.has(i.id);
-    return `<article class="msg"><h2 tabindex="-1" class="subject">${esc(i.sub)}</h2>${hide ? `<button type="button" class="older" data-act="older" data-id="${i.id}">${icon('chevron-down', 'sm')}Show ${plural(n, 'earlier message')}</button>` : ''}${(hide ? i.msgs.slice(-1) : i.msgs).map((m) => mail(i, m)).join('')}</article>`;
+    const n = Math.max(0, i.msgs.findLastIndex((m) => !m.me)), hide = n > 0 && !opened.has(i.id);
+    return `<article class="msg"><h2 tabindex="-1" class="subject">${esc(i.sub)}</h2>${hide ? `<button type="button" class="older" data-act="older" data-id="${i.id}">${icon('chevron-down', 'sm')}Show ${plural(n, 'earlier message')}</button>` : ''}${(hide ? i.msgs.slice(n) : i.msgs).map((m) => mail(i, m)).join('')}</article>`;
   }
   function composer(i, { also = 'Send and archive' } = {}) {
     if (i.kind !== 'people') return `<p class="noreply">${esc(i.name)} does not read replies.</p>`;
@@ -223,7 +229,7 @@
   }
 
   /* ---- doing things: every change can be undone, from the toast or with Z ---- */
-  let render = () => {}, undoStep = null, hooks = {};
+  let render = () => {}, undoSteps = [], hooks = {};
   let state = ui.state;
   function act(ids, change, text) {
     const before = ids.map((id) => structuredClone(get(id)));
@@ -232,13 +238,14 @@
   }
   let toastEl = null;
   function tell(text, back, ids = []) {
-    toastEl?.remove();
-    undoStep = back ? { text, back, ids } : null;
-    toastEl = ui.toast(text, back ? { action: 'Undo', onAction: undo, ms: 8000 } : {});
+    toastEl?.remove(); if (back) undoSteps = [...undoSteps.slice(-19), { text, back, ids }];
+    toastEl = ui.toast(text, back ? { action: 'Undo', onAction: undo, ms: 8000 } : { kind: 'info' });
   }
   function undo() {
-    if (!undoStep) return;
-    const s = undoStep; undoStep = null; toastEl?.remove(); s.back(); hooks.undone?.(s.ids); render(); ui.say('Undone');
+    const s = undoSteps.pop(); if (!s) return tell('Nothing left to undo');
+    s.back(); hooks.undone?.(s.ids); render(); toastEl?.remove();
+    const before = undoSteps.at(-1); // one step further back is offered by name, because an undo cannot be undone
+    toastEl = ui.toast(before ? `Undone. Before that: “${before.text}”` : `Undone: “${s.text}”`, before ? { kind: 'info', action: 'Undo', onAction: undo, ms: 8000 } : { kind: 'info' });
   }
   const DO = {
     archive(ids) { const back = ids.every((id) => get(id).folder !== 'inbox'); act(ids, (i) => { i.folder = back ? 'inbox' : 'archive'; if (!back) i.unread = false; }, ids.length > 1 ? `${back ? 'Moved to the inbox' : 'Archived'}: ${ids.length} messages` : `${back ? 'Back in the inbox' : 'Archived'}: ${short(get(ids[0]).sub)}`); },
@@ -246,8 +253,8 @@
     bin(ids) { act(ids, (i) => { i.folder = 'bin'; }, ids.length > 1 ? `${ids.length} messages moved to the bin` : `Moved to the bin: ${short(get(ids[0]).sub)}`); },
     unread(ids, is = true) { act(ids, (i) => { i.unread = is; }, ids.length > 1 ? `${ids.length} messages marked as ${is ? 'unread' : 'read'}` : `Marked as ${is ? 'unread' : 'read'}`); },
     send(id, text, also) {
-      act([id], (i) => { i.msgs.push({ me: true, at: new Date(NOW), body: text.split(/\n+/) }); i.draft = undefined; i.unread = false; i.answered = true; if (also) i.folder = 'archive'; hooks.sent?.(i); }, hooks.sentText?.(get(id)) ?? `Reply sent to ${get(id).name}`);
-      const s = undoStep.back; undoStep.back = () => { s(); get(id).draft = text; };
+      act([id], (i) => { i.msgs.push({ me: true, fresh: true, at: new Date(NOW), body: text.split(/\n+/) }); i.draft = undefined; i.unread = false; i.answered = true; if (also) i.folder = 'archive'; hooks.sent?.(i); }, hooks.sentText?.(get(id)) ?? `Reply sent to ${get(id).name}`);
+      const step = undoSteps.at(-1), s = step.back; step.back = () => { s(); get(id).draft = text; };
     },
   };
   const lower = (t) => (/^(This|Tom)/.test(t) ? t[0].toLowerCase() + t.slice(1) : `on ${t}`).replace(/ (?=[ap]m$)/, '\u00a0');
@@ -274,7 +281,7 @@
   document.addEventListener('click', (e) => {
     if (e.target.closest('.ui-navbar a')) e.preventDefault();
     const b = e.target.closest('[data-act]'); if (!b || !H[b.dataset.act] || b.disabled) return;
-    const away = ['archive', 'bin', 'done'].includes(b.dataset.act); if (away && performance.now() < still) return;
+    const away = ['archive', 'bin', 'done', 'single'].includes(b.dataset.act); if (away && performance.now() < still) return;
     H[b.dataset.act](b.dataset.id, b, e); if (away) still = performance.now() + 400;
   });
 
@@ -289,8 +296,10 @@
   });
 
   /* ---- keys: single letters, never while typing or while something floats on top ---- */
-  let KEYS = {};
-  function setKeys(list) { KEYS = Object.fromEntries(list.flatMap(([k, , fn]) => k.split(' ').map((x) => [x, fn]))); $('#keylist').innerHTML = [...list, ['z', 'Undo the last thing'], ['mod+enter', 'Send the reply you are writing'], ['?', 'Show this list']].map(([k, what]) => `<dt>${k.split(' ').map((x) => `<kbd class="ui-kbd">${esc(ui.keyText({ arrowdown: 'down', arrowup: 'up', arrowleft: 'left', arrowright: 'right' }[x] ?? x))}</kbd>`).join('')}</dt><dd>${esc(what)}</dd>`).join(''); }
+  /* R where nobody reads replies says so, and the letters somebody goes on typing do nothing until they pause. */
+  let KEYS = {}, mute = 0;
+  const reply = (box, who) => { if (box) return box.focus(); mute = performance.now() + 700; tell(`${who} does not read replies`); };
+  function setKeys(list) { KEYS = Object.fromEntries(list.flatMap(([k, , fn]) => k.split(' ').map((x) => [x, fn]))); $('#keylist').innerHTML = [...list, ['z', 'Undo the last thing. Again: the one before it'], ['mod+enter', 'Send the reply you are writing'], ['?', 'Show this list']].map(([k, what]) => `<dt>${k.split(' ').map((x) => `<kbd class="ui-kbd">${esc(ui.keyText({ arrowdown: 'down', arrowup: 'up', arrowleft: 'left', arrowright: 'right' }[x] ?? x))}</kbd>`).join('')}</dt><dd>${esc(what)}</dd>`).join(''); }
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.isComposing) return;
     const typing = e.target.matches('input:not([type=checkbox]), textarea, select');
@@ -299,10 +308,11 @@
     if (e.metaKey || e.ctrlKey || e.altKey || $('[popover]:popover-open:not(.ui-toasts, .ui-tooltip)')) return;
     const top = $$('dialog:modal').at(-1); if (top && top.id !== 'reader') return;
     const k = e.key.toLowerCase();
+    if (k.length === 1 && performance.now() < mute) { mute = performance.now() + 700; return e.preventDefault(); }
     if (e.repeat && !/^(arrow|j$|k$)/.test(k)) return e.preventDefault(); // holding E down archives one, not all
     if (k === 'z') { e.preventDefault(); return undo(); }
     if (k === '?') { e.preventDefault(); return ui.open('keys'); }
-    if (top) { const id = top.dataset.id, b = { e: '[data-act="archive"]', h: '[data-later]', u: '[data-act="unread"]' }[k]; if (b) { e.preventDefault(); $(b, top)?.click(); } else if (k === 'r') { e.preventDefault(); $('textarea', top)?.focus(); } return id; }
+    if (top) { const id = top.dataset.id, b = { e: '[data-act="archive"]', h: '[data-later]', u: '[data-act="unread"]' }[k]; if (b) { e.preventDefault(); $(b, top)?.click(); } else if (k === 'r') { e.preventDefault(); reply($('textarea', top), get(id).name); } return id; }
     const fn = KEYS[k]; if (!fn) return;
     if ((k === 'enter' || k === ' ' || k.startsWith('arrow')) && fn(e) === false) return;
     if (!(k === 'enter' || k === ' ' || k.startsWith('arrow'))) fn(e);
@@ -346,36 +356,41 @@
   if (ui.state === 'answer-arrives') { const f = get('freya1'); f.msgs.push({ me: false, at: on(12, 9, 38), body: ['Steel, please. And could they be 20 mm shorter?'] }); f.stage = 'todo'; f.unread = true; f.back = true; }
   const mailCards = () => items.filter((i) => i.kind === 'people' && i.folder === 'inbox' && (!q || ui.matches(`${i.name} ${i.sub} ${i.msgs.map((m) => m.body.join(' ')).join(' ')}`, q)));
   const notes = () => items.filter((i) => i.kind !== 'people' && i.folder === 'inbox').sort((a, b) => !!b.look - !!a.look || newest(a, b));
-  const SORT = { new: newest, todo: (a, b) => !!b.back - !!a.back || byDue(a, b), waiting: (a, b) => when(a) - when(b), done: newest };
+  const SORT = { new: newest, todo: (a, b) => !!b.back - !!a.back || byDue(a, b), waiting: (a, b) => last(a).at - last(b).at, done: newest };
   const inCol = (s) => mailCards().filter((i) => i.stage === s).sort(SORT[s]);
-  const foot = (i, s) => { const d = daysAgo(when(i)); if (i.draft) return `${i.need ? dueText(i.need) : ''}<span class="state">Draft not sent</span>`; if (i.back) return `<span class="state">Answered you, ${clock(when(i))}</span>`; if (s === 'waiting') return `<span class="state">${d ? `No answer for ${plural(d, 'day')}` : 'Sent today'}</span>`; if (s === 'done') return ''; return i.need && i.need.due !== 'No date given' ? dueText(i.need) : ''; };
-  const card = (i, s) => `<li class="card ${i.unread ? 'is-new' : ''}" data-card="${i.id}"><div class="card__top">${face(i, 'sm')}<span class="ui-truncate">${ui.mark(i.name, q)}</span><span class="ui-num">${shortTime(when(i))}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-menu="m-stage" data-ui-align="end" data-stage="${i.id}" data-f="mv-${i.id}" aria-label="Move ${esc(short(i.sub))}">${icon('more', 'sm')}</button></div><button type="button" class="go" data-act="read" data-id="${i.id}" data-f="row-${i.id}">${i.unread ? '<span class="ui-sr">Unread</span>' : ''}<span>${ui.mark(i.sub, q)}</span></button>${foot(i, s)}</li>`;
+  const foot = (i, s) => { const d = daysAgo(last(i).at); if (i.draft) return `${i.need ? dueText(i.need) : ''}<span class="state">Draft not sent</span>`; if (i.back) return `<span class="state">Answered you, ${clock(when(i))}</span>`; if (s === 'waiting') return `<span class="state">${d ? `No answer for ${plural(d, 'day')}` : 'Sent today'}</span>`; if (s === 'done') return ''; return i.need && i.need.due !== 'No date given' ? dueText(i.need) : ''; };
+  const card = (i, s) => `<li class="card ${i.unread ? 'is-new' : ''}" data-card="${i.id}"><div class="card__top">${face(i, 'sm')}<span class="ui-truncate">${ui.mark(i.name, q)}</span><span class="ui-num">${shortTime(last(i).at)}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-menu="m-stage" data-ui-align="end" data-stage="${i.id}" data-f="mv-${i.id}" aria-label="Move ${esc(short(i.sub))}">${icon('more', 'sm')}</button></div><button type="button" class="go" data-act="read" data-id="${i.id}" data-f="row-${i.id}">${i.unread ? '<span class="ui-sr">Unread</span>' : ''}<span>${ui.mark(i.sub, q)}</span></button>${foot(i, s)}</li>`;
 
   render = () => {
     const ok = state !== 'loading' && state !== 'error', n = notes().length, look = notes().filter((i) => i.look).length;
     $('#nn').textContent = $('#nn2').textContent = ok ? n : ''; $$('[data-act="notices"]').forEach((b) => { b.hidden = !ok || !n; b.setAttribute('aria-label', `Notices, ${n}${look ? `, ${look} to look at` : ''}`); });
     paint($('#coltabs'), STAGES.map(([s, t]) => `<button type="button" class="ui-tab" role="tab" data-value="${s}" data-f="ct-${s}" aria-selected="${s === col}" tabindex="${s === col ? 0 : -1}">${t === 'Waiting for them' ? 'Waiting' : t} <span class="ui-tab__n">${ok ? inCol(s).length : ''}</span></button>`).join(''));
     const tops = Object.fromEntries($$('.cards').map((c) => [c.dataset.s, c.scrollTop]));
-    paint($('#cols'), state === 'error' ? `<div class="only">${oops()}</div>` : q && !mailCards().length ? `<div class="only">${noHits(q)}</div>` : STAGES.map(([s, t, none]) => { const l = ok ? inCol(s) : []; return `<section class="col ${s === col ? 'is-shown' : ''}" data-col="${s}" aria-label="${t}"><div class="col__head"><h2>${t}</h2><span class="ui-num">${ok ? l.length : ''}</span>${s === 'done' && l.length ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-act="clear" data-f="clear">Archive all</button>` : ''}</div><ul class="cards" data-s="${s}">${!ok ? Array.from({ length: 3 }, () => `<li class="card"><span class="ui-skel" style="width:50%;margin:6px 0 12px"></span><span class="ui-skel" style="width:88%;margin-bottom:8px"></span><span class="ui-skel" style="width:60%"></span></li>`).join('') : l.length ? l.map((i) => card(i, s)).join('') : `<li class="nobody">${none}</li>`}</ul></section>`; }).join(''));
+    /* The search reaches further than the board: what is archived, put off or automatic is listed above the columns. */
+    const off = ok && q ? find(q).filter((i) => i.kind !== 'people' || i.folder !== 'inbox') : [];
+    $('#off').hidden = !off.length; paint($('#off'), off.length ? `<h2 id="off-h">Found, but not on the board: ${off.length}</h2><ul>${off.map((i) => `<li><button type="button" data-act="read" data-id="${i.id}" data-f="off-${i.id}">${face(i, 'sm')}<span class="ui-truncate">${ui.mark(i.name, q)}</span><span class="ui-truncate s">${ui.mark(i.sub, q)}</span><small>${i.folder === 'inbox' ? 'Notices' : folderName(i.folder)}</small></button></li>`).join('')}</ul>` : '');
+    paint($('#cols'), state === 'error' ? `<div class="only">${oops()}</div>` : q && !mailCards().length ? (off.length ? '' : `<div class="only">${noHits(q)}</div>`) : STAGES.map(([s, t, none]) => { const l = ok ? inCol(s) : []; return `<section class="col ${s === col ? 'is-shown' : ''}" data-col="${s}" aria-label="${t}"><div class="col__head"><h2>${t}</h2><span class="ui-num">${ok ? l.length : ''}</span>${s === 'done' && l.length ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-act="clear" data-f="clear">Archive all</button>` : ''}</div><ul class="cards" data-s="${s}">${!ok ? Array.from({ length: 3 }, () => `<li class="card"><span class="ui-skel" style="width:50%;margin:6px 0 12px"></span><span class="ui-skel" style="width:88%;margin-bottom:8px"></span><span class="ui-skel" style="width:60%"></span></li>`).join('') : l.length ? l.map((i) => card(i, s)).join('') : `<li class="nobody">${q ? 'No match here.' : none}</li>`}</ul></section>`; }).join(''));
     $$('.cards').forEach((c) => { c.scrollTop = tops[c.dataset.s] ?? 0; });
     if ($('#notices').open) fillNotes();
   };
-  function move(id, s, { focus = true } = {}) { const i = get(id); if (i.stage === s) return; act([id], (x) => { x.stage = s; x.unread = false; x.back = false; }, `${i.name}: moved to ${stageName(s)}`); if (phone.matches) col = i.stage === s && !focus ? col : col; render(); if (focus) setTimeout(() => { rowOf(id)?.focus({ focusVisible: false }); rowOf(id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }); }
+  function move(id, s, { focus = true } = {}) { const i = get(id); if (i.stage === s) return; act([id], (x) => { x.stage = s; x.unread = false; x.back = false; }, `${i.name}: moved to ${stageName(s)}`); const near = aside(id); render(); if (focus && phone.matches) setTimeout(() => (rowOf(near) ?? $(`[data-f="ct-${col}"]`))?.focus({ focusVisible: false, preventScroll: true })); /* the card is behind another tab now */ else if (focus) setTimeout(() => { rowOf(id)?.focus({ focusVisible: false }); rowOf(id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }); }
 
   H.read = (id) => { openReader(id); render(); };
   H.clear = () => { const l = inCol('done').map((i) => i.id); DO.archive(l); render(); };
   H.notices = () => { fillNotes(); ui.open('notices'); };
-  H.allnotes = () => { DO.archive(notes().filter((i) => !i.look).map((i) => i.id)); render(); };
-  const fillNotes = () => { const l = notes(), rest = l.filter((i) => !i.look).length; paint($('#noticelist'), l.length ? `<p>Automatic mail does not go on the board, because there is nobody to answer.</p>${rest ? `<div><button type="button" class="ui-btn ui-btn--sm" data-act="allnotes" data-f="an">${icon('archive', 'sm')}Archive ${rest} with nothing to do</button></div>` : ''}<ul class="notes">${l.map((i) => `<li class="ui-list__row" style="padding-inline:0">${face(i, 'sm')}<span class="ui-two"><span>${esc(i.sub)}</span><small ${i.look ? 'style="color:var(--warn)"' : ''}>${esc(i.look ?? i.name)}</small></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-act="archive" data-id="${i.id}" aria-label="Archive ${esc(short(i.sub))}">${icon('archive', 'sm')}</button></li>`).join('')}</ul>` : empty('inbox')); };
+  H.allnotes = () => { DO.archive(notes().filter((i) => !i.look).map((i) => i.id)); render(); ($('#noticelist [data-act="archive"]') ?? $('#notices [data-ui-close]')).focus({ focusVisible: false }); };
+  const fillNotes = () => { const l = notes(), rest = l.filter((i) => !i.look).length; paint($('#noticelist'), l.length ? `<p>Automatic mail does not go on the board, because there is nobody to answer.</p>${rest ? `<div><button type="button" class="ui-btn ui-btn--sm" data-act="allnotes" data-f="an">${icon('archive', 'sm')}Archive ${rest} with nothing to do</button></div>` : ''}<ul class="notes">${l.map((i) => `<li class="ui-list__row" style="padding-inline:0">${face(i, 'sm')}<button type="button" class="ui-two" data-act="read" data-id="${i.id}" data-f="row-${i.id}"><span>${esc(i.sub)}</span><small ${i.look ? 'style="color:var(--warn)"' : ''}>${esc(i.look ?? i.name)}</small></button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-act="archive" data-id="${i.id}" data-f="na-${i.id}" aria-label="Archive ${esc(short(i.sub))}">${icon('archive', 'sm')}</button></li>`).join('')}</ul>` : empty('inbox')); };
   hooks.sent = (i) => { i.stage = 'waiting'; i.back = false; }; hooks.sentText = (i) => `Reply sent to ${i.name}. The card is now in Waiting for them`;
-  hooks.composer = { also: false }; hooks.afterSend = () => ui.close('reader'); let beside = null; hooks.gone = (ids) => { const c = $(`[data-card="${ids[0]}"]`), l = c ? $$('.card', c.parentElement).map((x) => x.dataset.card) : [], n = l.indexOf(ids[0]); beside = l[n + 1] ?? l[n - 1]; ui.close('reader'); setTimeout(() => { if (document.activeElement === document.body) hooks.fallbackFocus()?.focus(); }, 20); }; hooks.unread = () => ui.close('reader');
+  hooks.composer = { also: false }; let beside = null; const aside = (id) => { const l = $$('.col.is-shown .go').map((x) => x.dataset.id), n = l.indexOf(id); return l[n + 1] ?? l[n - 1]; };
+  hooks.afterSend = (id) => { beside = aside(id); ui.close('reader'); if (phone.matches) setTimeout(() => { if (document.activeElement === document.body) hooks.fallbackFocus()?.focus({ focusVisible: false }); }, 30); }; hooks.gone = (ids) => { if ($('#notices').open) { const l = $$('#noticelist [data-act="archive"]').map((x) => x.dataset.id), n = l.indexOf(ids[0]), to = l[n + 1] ?? l[n - 1]; if ($('#reader').open) { ui.close('reader'); } setTimeout(() => ($(`[data-f="na-${to}"]`) ?? $('#notices [data-ui-close]')).focus({ focusVisible: false }), 20); return; } const c = $(`[data-card="${ids[0]}"]`), l = c ? $$('.card', c.parentElement).map((x) => x.dataset.card) : [], n = l.indexOf(ids[0]); beside = l[n + 1] ?? l[n - 1]; ui.close('reader'); setTimeout(() => { if (document.activeElement === document.body) hooks.fallbackFocus()?.focus(); }, 20); }; hooks.unread = () => ui.close('reader');
   hooks.undone = (ids) => { col = get(ids[0]).stage ?? col; setTimeout(() => rowOf(ids[0])?.focus({ focusVisible: false })); };
   hooks.readerLead = (i) => (i.kind === 'people' ? `<button type="button" class="ui-btn ui-btn--sm" data-ui-menu="m-stage" data-stage="${i.id}">${stageName(i.stage)}${icon('chevron-down', 'sm')}</button>` : '');
-  hooks.fallbackFocus = () => rowOf(beside) ?? $('.go');
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-stage]'); if (!b) return; target = b.dataset.stage; $('#m-stage').innerHTML = `${STAGES.map(([s, t]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${get(target).stage === s}" data-to="${s}">${icon('check')}<span>${t}</span></button>`).join('')}<div class="ui-menu__sep" role="separator"></div><button class="ui-menu__item" data-out="1">${icon('archive')}<span>Archive</span></button>`; }, true);
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-to], [data-out]'); if (!b) return; const id = target; setTimeout(() => { if (b.dataset.out) return H.archive(id); move(id, b.dataset.to, { focus: !$('#reader').open }); if ($('#reader').open) fillReader(id); }); });
+  hooks.fallbackFocus = () => rowOf(beside) ?? $('.col.is-shown .go') ?? $('.go');
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-stage]'); if (!b) return; target = b.dataset.stage; $('#m-stage').innerHTML = `${STAGES.map(([s, t]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${get(target).stage === s}" data-to="${s}">${icon('check')}<span>${t}</span></button>`).join('')}<div class="ui-menu__sep" role="separator"></div><button class="ui-menu__item" data-out="later">${icon('clock')}<span>Later</span></button><button class="ui-menu__item" data-out="archive">${icon('archive')}<span>Archive</span></button>`; }, true);
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-to], [data-out]'); if (!b) return; const id = target; setTimeout(() => { if (b.dataset.out === 'archive') return H.archive(id); if (b.dataset.out) return later(id); move(id, b.dataset.to, { focus: !$('#reader').open }); if ($('#reader').open) fillReader(id); }); });
+  const later = (id) => { const at = $('#reader').open ? $('#reader [data-later]') : phone.matches ? $(`[data-f="mv-${id}"]`) : rowOf(id); laterIds = [id]; ui.show($('#m-later'), at); $('#m-later button').focus(); };
   $('#coltabs').addEventListener('ui:change', (e) => { col = e.detail.value; render(); $(`[data-f="ct-${col}"]`).focus({ preventScroll: true }); });
-  $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); render(); });
+  $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); if (q && !inCol(col).length) col = STAGES.map((x) => x[0]).find((s) => inCol(s).length) ?? col; /* on a phone: show a column that has a match */ render(); });
 
   /* Dragging is for a mouse. Columns sort themselves, so it only matters which column a card is dropped on. */
   $('#cols').addEventListener('pointerdown', (e) => {
@@ -394,7 +409,7 @@
   const here = () => document.activeElement?.closest?.('[data-card]')?.dataset.card;
   const near = (dx, dy) => { const id = here(); if (!id) { if (!dy) return false; $('.go')?.focus(); return; } const c = $(`[data-card="${id}"]`), l = $$('.card', c.parentElement), n = l.indexOf(c); if (dy) $('.go', l[n + dy] ?? c).focus(); else { const cols = $$('.col'); let k = cols.indexOf(c.closest('.col')) + dx; while (cols[k] && !$('.go', cols[k])) k += dx; const t = cols[k] && $$('.go', cols[k]); if (t) t[Math.min(n, t.length - 1)].focus(); } };
   const shove = (d, e) => { const id = here(); if (!id) return false; if (!e.shiftKey) return near(d, 0); const k = STAGES.findIndex((s) => s[0] === get(id).stage) + d; if (STAGES[k]) move(id, STAGES[k][0]); };
-  setKeys([['arrowdown', 'Card below', () => near(0, 1)], ['arrowup', 'Card above', () => near(0, -1)], ['arrowleft', 'Card to the left. With Shift: move this card left', (e) => shove(-1, e)], ['arrowright', 'Card to the right. With Shift: move this card right', (e) => shove(1, e)], ['e', 'Archive the card', () => here() && H.archive(here())], ['r', 'Open and reply', () => { const id = here(); if (id) { H.read(id); $('#reader textarea')?.focus(); } }], ['n', 'Notices', () => H.notices()], ['/', 'Search', () => $('#q').focus()]]);
+  setKeys([['arrowdown', 'Card below', () => near(0, 1)], ['arrowup', 'Card above', () => near(0, -1)], ['arrowleft', 'Card to the left. With Shift: move this card left', (e) => shove(-1, e)], ['arrowright', 'Card to the right. With Shift: move this card right', (e) => shove(1, e)], ['e', 'Archive the card', () => here() && H.archive(here())], ['h', 'Later', () => here() && later(here())], ['r', 'Open and reply', () => { const id = here(); if (id) { H.read(id); reply($('#reader textarea'), get(id).name); } }], ['n', 'Notices', () => H.notices()], ['/', 'Search', () => $('#q').focus()]]);
   render();
   if (ui.state === 'answer-arrives') setTimeout(() => ui.toast('Freya Holm answered. The card is back in To answer', { kind: 'info', ms: 0 }), 300);
 </script>

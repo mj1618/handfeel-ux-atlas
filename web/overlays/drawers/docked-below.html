@@ -69,7 +69,7 @@ html, body { height: 100%; } body { display: flex; flex-direction: column; min-h
   <div class="dock__bar">
     <button class="ui-btn ui-btn--ghost back" type="button" data-do="close"><i data-ui-icon="chevron-left"></i>Orders</button>
     <div class="dock__name"><h2 id="dk-name" tabindex="-1">No order chosen</h2><span class="ui-small ui-muted" id="dk-sub"></span></div>
-    <div class="ui-tabs" role="tablist" aria-label="Show"><button class="ui-tab" role="tab" aria-controls="t-order">Items</button><button class="ui-tab" role="tab" aria-controls="t-event">Customer</button></div>
+    <div class="ui-tabs" role="tablist" aria-label="Show"><button class="ui-tab" role="tab" aria-controls="t-order">Items</button><button class="ui-tab" role="tab" aria-controls="t-event">Details</button></div>
     <button class="ui-btn ui-btn--ghost ui-btn--icon step prev" type="button" data-do="prev" data-ui-tip="Previous order" data-ui-tip-key="k"><i data-ui-icon="arrow-up"></i></button>
     <button class="ui-btn ui-btn--ghost ui-btn--icon step next" type="button" data-do="next" data-ui-tip="Next order" data-ui-tip-key="j"><i data-ui-icon="arrow-down"></i></button>
     <button class="ui-btn ui-btn--ghost ui-btn--icon low" type="button" data-do="low" aria-expanded="true" aria-label="Fold the panel to its title"><i data-ui-icon="chevron-down"></i></button>
@@ -187,7 +187,7 @@ function flush() {
   if (!waiting) return; let { e, f, before, t } = waiting; clearTimeout(t); waiting = null; if (same(e[f], before)) return;
   drawRows(); if (now === e.id) $('#dk-sub').textContent = head(e);
   if (last?.isConnected && last.lk.e === e && last.lk.f === f) { before = last.lk.before; last.remove(); if (same(e[f], before)) return; }
-  last = ui.toast(f === 'note' ? `Note saved on #${e.id}` : f === 'status' ? `#${e.id}: status is now ${e[f]}` : `#${e.id}: quantity saved`, { action: 'Undo', onAction() { e[f] = before; drawRows(); if (now === e.id) show(now, { focus: false, say: false }); ui.say('Undone'); rowButton(e.id)?.focus({ preventScroll: true }); } });
+  last = ui.toast(f === 'note' ? `Note saved on #${e.id}` : f === 'status' ? `#${e.id}: status is now ${e[f]}` : `#${e.id}: quantity saved`, { action: 'Undo', onAction() { e[f] = before; drawRows(); if (now === e.id) show(now, { focus: false, say: false }); ui.say('Undone'); (narrow.matches && now ? $('#dk-name') : rowButton(e.id))?.focus({ preventScroll: true }); } });
   last.lk = { e, f, before };
 }
 $('#t-event').addEventListener('input', (e) => { if (e.target.id === 'st') change('status', e.target.value); if (e.target.id === 'note') change('note', e.target.value); });

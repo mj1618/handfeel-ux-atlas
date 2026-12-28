@@ -33,7 +33,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Everything is saved the same way, on and off included: On and Off are two choices, with what they mean where that helps (“Products show “Sold out” at zero”).
-- A field opens with its old value selected, so typing replaces it. One row is open at a time. With an unsaved choice, pressing another row does not open it: the open one says “Save or cancel this change first.” and Save gets the focus.
+- A field opens with its old value selected, so typing replaces it. One row is open at a time. With an unsaved choice, pressing another row or the browser’s Back leaves the open one: it says “Save or cancel this change first.” and Save gets the focus.
 - Save without a change just closes the row.
 - For 400 ms after a row closes, presses on rows are ignored, so the second press of a double-click cannot open the row that moved up.
 - The saved note and its Undo stay until another row is opened or the topic is left.
@@ -58,13 +58,14 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Name and value on two lines, an arrow at the right, rows at least 64 px. The row does not open in place: a sheet comes up with the choices, Save and Cancel. Cancel or the close button changes nothing. After you have typed or chosen something, a press outside no longer closes it. The note with Undo is in the row afterwards.
+Name and value on two lines, an arrow at the right, rows at least 64 px. The row does not open in place: a sheet comes up with the choices, Save and Cancel. Cancel or the close button changes nothing. After you have typed or chosen something, a press outside or Back no longer closes it: the sheet says “Save or cancel this change first.” The note with Undo is in the row afterwards.
 
 ## Accessibility
 
 - A setting row is one button that reads name, value, Change; aria-expanded says whether it is open (on a phone, that it opens a dialog).
 - Choices are a radio group named after the setting.
 - The new value is announced after saving, and the focus is back on the row.
+- A refused value is announced with the reason, and the focus goes back to the field.
 
 ## Wording
 
@@ -88,8 +89,8 @@ Name and value on two lines, an arrow at the right, rows at least 64 px. The row
 ## Tested by agents, not by people
 
 - Feel: Reads like a list of answers. Looking is instant, changing takes a few more presses.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 6.2 of 7
-- Easy: Most questions are answered on the first screen; The old value is selected when a row opens, so you type over it; “Saved. Was 30 days.” with Undo stays in the row; On and Off each say what they mean
-- Hard: Turning one thing on takes open, choose, Save, where a switch takes one press; With something typed, a press beside the sheet on a phone does nothing and does not say why
+- Reached 10 of 10 goals, 2.8 presses on average, ease 6.2 of 7
+- Easy: Most questions are answered on the first screen; The old value is selected when a row opens, so you type over it; “Saved. Was $100.” with Undo stays in the row; The same steps and number of presses on a phone
+- Hard: Turning one thing on takes open, choose, Save, where a switch takes one press; Two changes in different topics took 7 presses, the most of all options
 - Still open: An unsaved choice blocks the other rows until you save or cancel
 - Verdict: ship

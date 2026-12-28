@@ -4,7 +4,7 @@
 Approve, decline or reply with buttons in the row.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Invitations, bookings, access requests, leave, and other questions with a short answer
 - Avoid when: The answer needs proof or costs a lot: then lead to the page where the figures are
@@ -89,3 +89,12 @@ The answers are under the question, wide and 44 px high: yes and no side by side
 ## Also consider
 
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md): A list opens under the bell, new ones first. Press one to go there.
+
+## Tested by agents, not by people
+
+- Feel: The fastest yes of all: read, press, done, with Undo in the same place. News is an afterthought.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 5.3 of 7
+- Easy: One press approved the leave, and the row said so in place; A second quick press did no harm; Declining offers two usual reasons, and typed words survive Escape
+- Hard: Everything that is only news is far down, most of all on a phone; Five questions with buttons fill a screen
+- Still open: Not tried with a long list of questions: the demo has five; Pressing Enter twice slowly on Approve gives the answer and then takes it back, because focus moves to Undo
+- Verdict: ship

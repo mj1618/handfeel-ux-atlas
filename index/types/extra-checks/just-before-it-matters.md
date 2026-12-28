@@ -44,6 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - After a change of contact, the old contact is told as well.
 - The check is made on the server with the act attached. The strip only shows what the server said.
 - 5 wrong codes stop codes for 5 minutes, also when the dialog is closed and opened again. The passkey still works.
+- An answer that is still being checked does not count once the person has closed the dialog. The server must drop it too.
 
 ## States
 

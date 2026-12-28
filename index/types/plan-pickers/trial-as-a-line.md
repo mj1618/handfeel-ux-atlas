@@ -4,12 +4,12 @@
 See the dates of the free days, the reminder and the first charge on one line.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Free trials that ask for a card at the start, and introductory prices that go up later.
 - Avoid when: The trial needs no card. Then there is nothing to fear and a plain sign-up is shorter.
 - Gains: Answers "when do I pay?" before the card number is asked; The same picture works on the first day, during the trial and after cancelling; People who stay meant to stay
-- Costs: Shows the charge plainly, so some will not start; Only works if the reminder really goes out; Needs a plan to be chosen already
+- Costs: Shows the charge plainly, so some will not start; Only works if the reminder really goes out; Shows one plan only. It cannot tell whether that plan is the right one or the cheapest
 - Seen in: Blinkist trial page
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/trial-as-a-line.html (add `?state=started`, `?state=midway`, `?state=reminder`, `?state=cancelled`, `?state=refused`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/trial-as-a-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/trial-as-a-line-phone.jpg)
@@ -86,3 +86,12 @@ The line stands upright with the text to its right. Form below it in one column.
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
 - [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md) in Billing, payment methods and cancelling: Your next payment in large type, who pays and how beside it, and all invoices below.
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
+
+## Tested by agents, not by people
+
+- Feel: Reassuring. The date of the first charge is plain before a card number is asked for.
+- Reached 4 of 10 goals, 0 presses on average, ease 3.6 of 7
+- Easy: Three dates tell the whole deal; Cancelling is one press and can be taken back
+- Hard: It says nothing about other plans or features
+- Still open: Works only after a plan has been chosen elsewhere
+- Verdict: ship-with-caveats

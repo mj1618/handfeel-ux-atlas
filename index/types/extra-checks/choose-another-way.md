@@ -43,6 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - During the 2 days nobody can move money online. Cards and planned bills go on.
 - Staff cannot shorten it by phone. A branch can, with photo ID.
 - Coming back to the list, every row is closed and empty again. No old error waits there.
+- An answer that is still being checked does not count once the person has left the page.
 
 ## States
 
