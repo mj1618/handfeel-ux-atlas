@@ -1531,7 +1531,7 @@
    "origin": "sourced",
    "equivalentOf": "task-lists",
    "summary": "Type a task with its day and press Return for the next. Swipe right for done, left for another day.",
-   "description": "The plus opens a sheet that sits on the keyboard. A word such as fri or 3pm is marked in the text and appears as a date chip before anything is saved. Return adds the task and leaves the field open, so five tasks take one trip. In the list, a swipe to the right ticks a task and a swipe to the left asks for a day. Both show their word before you let go, and both can be undone.",
+   "description": "The plus opens a sheet that sits on the keyboard. A word such as fri or 3pm is marked in the text and appears as a date chip before anything is saved. Return adds the task and leaves the field open, so five tasks take one trip. In the list, a swipe to the right ticks a task and a swipe to the left asks for a day. Both show their word before you let go, and both can be undone. Text that was typed but not added is kept as a draft.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 76,
@@ -1608,6 +1608,10 @@
      "does": "Add and start the next one. Empty, it closes"
     },
     {
+     "input": "Close, Escape or a tap outside, with text typed",
+     "does": "The draft is kept. Open brings it back"
+    },
+    {
      "input": "Not a date",
      "does": "The recognised day stays a plain word"
     },
@@ -1637,7 +1641,7 @@
     },
     {
      "input": "Up / Down, Right, Escape",
-     "does": "Go through the tasks, open one, close"
+     "does": "Go through the tasks, open one, close. In the day sheet all four arrows move between the days"
     },
     {
      "input": "Start of the demo",
@@ -1667,8 +1671,49 @@
    "demo": "components/phone/task-lists-on-phone/index.html",
    "preview": "components/phone/task-lists-on-phone/preview.jpg",
    "meta": "components/phone/task-lists-on-phone/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/phone/task-lists-on-phone/review.json",
+   "review": {
+    "score": 4.2,
+    "verdict": "ship-with-caveats",
+    "feel": "I typed fri 3pm, saw it turn into a chip, pressed Return and was already on the next task. Plain times without a day were ignored.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 5,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 4
+    },
+    "easy": [
+     "Two tasks go in without closing the sheet, and the message says which day and time was understood",
+     "Closing with half a task typed keeps it as a draft, and Open brings it back",
+     "Swipe left and a tap on the title open the same day sheet, so either guess works",
+     "Move all to today and its Undo each take one press"
+    ],
+    "hard": [
+     "A time without a day (by 14:30), 25/12 and may 5 are not recognised, and nothing says so: the chip just stays on Date",
+     "The day sheet offers four days only. Any other date, or a new title, is not possible for a task that already exists",
+     "The message with Undo and the plus button cover the lowest tasks until the list is scrolled",
+     "A finished task leaves the list after a few seconds, and there is no place to look at finished tasks"
+    ],
+    "openIssues": [
+     "No blind test result was available, so first use without knowing the component is untested",
+     "Demo only: after a press on Add on the drawn keyboard, the focus stays on that key. Words then typed on a real keyboard are lost: Buy tea tomorrow became tomorrow. The round arrow button does not do this",
+     "After Move all to today by keyboard, the focus falls back to the page",
+     "Swipes near the edge can clash with the system back gesture. That was not tested on a phone"
+    ],
+    "measured": {
+     "minTargetPx": 44,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "account manager between meetings, typing fast",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 6,
+    "fixed": 6
+   }
   },
   {
    "id": "message-threads-on-phone",
@@ -15610,7 +15655,7 @@
     },
     {
      "input": "Voice: We need bread and milk",
-     "does": "Goes to Shopping. A day at the end, such as tomorrow, is kept"
+     "does": "Goes to Shopping, and a sentence with a job such as call the plumber to To do, whichever list is open. A day at the end, such as tomorrow, is kept"
     },
     {
      "input": "Voice: I watered the plants",
@@ -15622,7 +15667,7 @@
     },
     {
      "input": "Voice: undo",
-     "does": "Takes back the last change"
+     "does": "Takes back the last change, also after a sentence that was not for the list"
     },
     {
      "input": "Any other sentence",
@@ -15668,8 +15713,52 @@
    "demo": "components/home/task-lists-on-home/index.html",
    "preview": "components/home/task-lists-on-home/preview.jpg",
    "meta": "components/home/task-lists-on-home/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/home/task-lists-on-home/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship-with-caveats",
+    "feel": "Four jobs from one breath, and I could see where it had cut. But when I touched the wrong and, Undo threw away the whole sentence.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 2,
+     "delight": 4
+    },
+    "easy": [
+     "The split is shown as chips with the word and between them, so a wrong cut is seen and joined with one touch",
+     "I watered the plants ticks the right row and says so",
+     "Jobs go to To do even with Shopping open",
+     "Something that is not for the list says what was heard and adds nothing"
+    ],
+    "hard": [
+     "Undo after a join takes back all the tasks of the sentence, not only the join. There is no way to split again, so the sentence must be said again",
+     "The name of a list is not understood: Add macaroni and cheese to shopping made a task called Cheese to shopping",
+     "Add bread, milk and so on goes to To do when that list is open. Only wording such as We need sends it to Shopping",
+     "A day in the middle of a sentence stays in the title: Pay the electricity bill tomorrow got no day of its own"
+    ],
+    "openIssues": [
+     "Major: Undo after joining two parts deletes every task of the sentence, although controls say that it takes back the last change",
+     "No blind test result was available, so first use without knowing the component is untested",
+     "Milk can be on the shopping list twice when it is added again",
+     "After speaking with the microphone by keyboard, Right and Down do nothing. The word and is reached with Left, past Undo",
+     "Remove milk ticks it as done instead of removing it",
+     "The word and is 54 by 48 px, small for a wet finger on a kitchen display",
+     "Recognition across a noisy kitchen cannot be judged: the demo gets ready text"
+    ],
+    "measured": {
+     "minTargetPx": 56,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "parent unpacking shopping, hands full",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 7,
+    "fixed": 5
+   }
   },
   {
    "id": "breakpoint-widget-resizer",
@@ -17279,7 +17368,7 @@
    "origin": "sourced",
    "equivalentOf": "calendars",
    "summary": "One word in colour says if the room is free, and until when. Tap how long you need and it is yours.",
-   "description": "The screen beside a door is the calendar of one room. The upper half can be read from the end of the corridor: Free, In use, or Starts 10:45. If the room is free, the lengths that fit before the next booking are buttons, and one tap books it without a name or a sign-in. While it is in use, the same place offers more time or an early end. Below stands the rest of the day, with the free stretches as buttons for booking later. If all else fails, it shows which other rooms are free now.",
+   "description": "The screen beside a door is the calendar of one room. The upper half can be read from the end of the corridor: Free, In use, or Starts 10:45. If the room is free, the lengths that fit before the next booking are buttons, and one tap books it without a name or a sign-in. While it is in use, the same place offers more time or an early end. Below stands the rest of the day, with the free stretches as buttons for booking later. Everything done here can be undone for ten seconds. If all else fails, it shows which other rooms are free now; those open without the full colour, so that nobody takes them for the state of this door.",
    "level": "pattern",
    "tier": "specialist",
    "usefulness": 43,
@@ -17343,7 +17432,7 @@
     "Names of customers or patients in the booking: show only “In use”",
     "Planning weeks ahead"
    ],
-   "a11y": "The state is a word first and a colour second. Buttons are at least 68 px high, and those in the upper half 100 px. The state is announced when it changes. Dialogs take and return focus, and Escape closes them. Gap: the buttons for the first minutes sit in the middle of the screen, which is high for somebody in a wheelchair if the panel hangs at 1.5 m.",
+   "a11y": "The state is a word first and a colour second. Buttons are at least 68 px high, and those in the upper half 100 px. The state is announced when it changes. A second tap within half a second is ignored, for shaky or wet hands. Dialogs take and return focus, and Escape closes them. Gap: the buttons for the first minutes sit in the middle of the screen, which is high for somebody in a wheelchair if the panel hangs at 1.5 m.",
    "controls": [
     {
      "input": "15 min, 30 min, 50 min",
@@ -17351,11 +17440,11 @@
     },
     {
      "input": "Undo, End now, 15 min more",
-     "does": "Give it back or keep it longer. More time is only offered when nobody follows"
+     "does": "Take back the last booking or the early end, for ten seconds. More time is only offered when nobody follows"
     },
     {
      "input": "Tap a free stretch in the list",
-     "does": "Book it for later. The first time somebody else was faster"
+     "does": "Choose a start and a length, and it is booked. The first time somebody else was faster and you choose again"
     },
     {
      "input": "Other rooms: Small room",
@@ -17375,7 +17464,7 @@
     },
     {
      "input": "Nobody touches it for a minute",
-     "does": "Back to this room"
+     "does": "Back to this room. So does “Back to Meeting room” at the bottom"
     }
    ],
    "simulates": "",
@@ -17400,8 +17489,49 @@
    "demo": "components/kiosk/calendars-on-kiosk/index.html",
    "preview": "components/kiosk/calendars-on-kiosk/preview.jpg",
    "meta": "components/kiosk/calendars-on-kiosk/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/kiosk/calendars-on-kiosk/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship",
+    "feel": "One word told me the room was free and one tap made it mine, with Undo waiting in the same place for ten seconds.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "Free, on green, with \"until 11:30 am\" is readable before anything else on the screen.",
+     "30 min books at once. The end time is on the button, so nothing needs working out.",
+     "When Tomasz took the slot first, the sheet stayed open with the nearest free start already chosen: one more tap and it was booked.",
+     "Other rooms states each room in words. A double tap on 50 min booked once and did nothing else."
+    ],
+    "hard": [
+     "Undo for a later booking lasts ten seconds. After that nothing at the door cancels it.",
+     "There is no Undo after 15 min more. The only way back is End now, which gives up the whole room.",
+     "From one free room to a third takes the way back through Meeting room: the bottom bar no longer opens Other rooms."
+    ],
+    "openIssues": [
+     "minor: when the ten seconds of a message or Undo run out, the screen is drawn again and presses are ignored for 450 ms, even in an open booking sheet. One press on 1 h did nothing. Keyboard focus on the main screen is lost at that moment too.",
+     "minor: leave Boardroom while Try again is still trying, and \"Connected again.\" appears on Meeting room, where nothing was disconnected.",
+     "minor: a later booking can no longer be cancelled at the door after ten seconds.",
+     "minor: End now is offered for the meeting of somebody else, also from the door of another room. Undo brings it back for ten seconds.",
+     "Not testable in a browser: reading distance, glare on the panel, and reach for a wheelchair user."
+    ],
+    "measured": {
+     "minTargetPx": 68,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "team lead at the door with a colleague waiting, one finger, no time",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 12,
+    "fixed": 11
+   }
   },
   {
    "id": "task-lists-on-tablet",
@@ -21813,7 +21943,7 @@
    "origin": "sourced",
    "equivalentOf": "calendars",
    "summary": "The next stop with its drive time, and whether you will be late. Navigate or tell them with one press.",
-   "description": "The screen answers the question of a driver: where next, and will I make it? The car knows the traffic, so it works out the arrival and says \"8 min late\" or \"In good time\". One press starts the route or the call. If you are late, a second press writes the message for you, reads it out and sends it after five seconds unless you stop it. Later stops today and tomorrow are listed beside it, by name and time only. Adding and moving events is left to the phone.",
+   "description": "The screen answers the question of a driver: where next, and will I make it? The car knows the traffic, so it works out the arrival and says \"8 min late\" or \"In good time\". One press starts the route or the call. If you are late, a second press writes the message for you, reads it out and sends it after five seconds unless you stop it; until then the rest of the screen is locked. Later stops today and tomorrow are listed beside it, by name and time only. Adding and moving events is left to the phone.",
    "level": "pattern",
    "tier": "specialist",
    "usefulness": 37,
@@ -21879,7 +22009,7 @@
     "Events without place or phone number",
     "Names that passengers must not see, such as patients: show first names or only the address"
    ],
-   "a11y": "All targets are at least 60 px high, text at least 20 px. Everything can be reached with the knob, by touch and by voice, and answers are announced. Late and in time differ in words as well as colour. Gap: the voice is announced to screen readers and not spoken aloud by the demo.",
+   "a11y": "A second press within half a second is ignored. All targets are at least 60 px high, text at least 20 px. Everything can be reached with the knob, by touch and by voice, and answers are announced. Late and in time differ in words as well as colour. Gap: the voice is announced to screen readers and not spoken aloud by the demo.",
    "controls": [
     {
      "input": "Navigate",
@@ -21895,11 +22025,11 @@
     },
     {
      "input": "Tap a later stop",
-     "does": "Shows it large. A stop without an address offers Call, or nothing"
+     "does": "Shows it large, with Navigate or Call if it has an address or a number. “Back to 11:00 am” returns to the next one"
     },
     {
      "input": "Ask, or voice: “What’s next?”, “When am I free?”, “What’s on tomorrow?”",
-     "does": "Answers in one sentence"
+     "does": "Answers in one sentence. After Ask, three questions can also be tapped"
     },
     {
      "input": "Voice: “What’s on Friday?”",
@@ -21907,7 +22037,7 @@
     },
     {
      "input": "Escape",
-     "does": "Back to the stop"
+     "does": "Cancels, then goes back to the next stop"
     }
    ],
    "simulates": "The rotary knob is the mouse wheel or the arrow keys, pressing it is Enter. Voice is the text of the microphone control. Drive times are fixed numbers in the demo.",
@@ -21932,8 +22062,49 @@
    "demo": "components/car/calendars-on-car/index.html",
    "preview": "components/car/calendars-on-car/preview.jpg",
    "meta": "components/car/calendars-on-car/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/car/calendars-on-car/review.json",
+   "review": {
+    "score": 3.3,
+    "verdict": "ship-with-caveats",
+    "feel": "The buttons are calm and exact, but asking \"Am I late?\" began to send Tomasz a message instead of answering me.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 2,
+     "delight": 3
+    },
+    "easy": [
+     "\"8 min late\" with the arrival time is on the first screen, so the main question needs no press.",
+     "The late message is written out, counts down for five seconds and can be stopped. A double tap did not send it early.",
+     "No signal is stated plainly, and Try again sends the same message.",
+     "Everything was also reached with the knob or arrow keys, and focus lands on the safe button, Don’t send."
+    ],
+    "hard": [
+     "By voice a question can set off an action: words like \"late\" and \"call\" are enough. Answer questions first, and only send or ring on a clear command.",
+     "While another stop is on the screen nothing shows that a route is running. Navigate there replaces it without a word.",
+     "With the knob, Ask is the tenth stop, after both buttons and all seven appointments."
+    ],
+    "openIssues": [
+     "major: the voice question \"Am I late?\" starts the message to Tomasz. Left alone, it goes out after five seconds.",
+     "major: \"When is my call with Petrel Insurance\" rings them at once, with no countdown and nothing announced. \"Where is the call\" does the same.",
+     "minor: Navigate on a stop of tomorrow silently replaces the route that is running.",
+     "minor: long names are cut off in the list, such as \"Measure up, Bluebell E…\", until the stop is opened.",
+     "Not testable in a browser: glance time while driving, glare, the feel of the knob, and real speech recognition in a noisy car."
+    ],
+    "measured": {
+     "minTargetPx": 72,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "installer between two customers, already late, eyes mostly on the road",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 10,
+    "fixed": 9
+   }
   },
   {
    "id": "number-fields-on-terminal",
@@ -26650,7 +26821,7 @@
     "Adding or moving events: use a phone or a desktop",
     "Days with more than about seven events that all matter at once"
    ],
-   "a11y": "Text is at least 24 px on a 720-line screen. The focused day or event is filled, not only outlined. The chosen day is announced. Past events are quieter but keep 4.5:1. Gap: a day with more than six events is cut at the bottom until somebody goes in with OK.",
+   "a11y": "Text is at least 24 px on a 720-line screen. The focused day or event is filled, not only outlined. The chosen day is announced. Past events are quieter but keep 4.5:1. Gap: a day with more than six events is cut at the bottom until somebody goes in with OK; a line below says how many there are.",
    "controls": [
     {
      "input": "Up / Down",
@@ -26699,8 +26870,47 @@
    "demo": "components/tv/calendars-on-tv/index.html",
    "preview": "components/tv/calendars-on-tv/preview.jpg",
    "meta": "components/tv/calendars-on-tv/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/tv/calendars-on-tv/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship",
+    "feel": "Each press of Down opened a whole day at the left at once, so I browsed the week without opening or closing anything.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "The next event is the only marked line, with \"In 20 min\" under it.",
+     "Down goes straight to tomorrow, and Back always ends at today.",
+     "Up from Monday and Down from Friday run on into the next week, so the days never stop.",
+     "A week that fails to load says so, and OK loads it again."
+    ],
+    "hard": [
+     "Who takes part is hidden until OK, and only for one event at a time: comparing two events means moving between them.",
+     "A day with twelve events shows about five. The rest are only reached with OK and then Down one by one.",
+     "Events without a place or people show only their end time after OK, although the hint promises both."
+    ],
+    "openIssues": [
+     "minor: long names are cut off in the week column, such as \"Delivery, Halcyon Physiother…\". The day at the left shows them complete.",
+     "minor: \"Press OK for places and people\" is a promise some events do not keep: Phone interview, installer only adds its end time.",
+     "Not testable in a browser: legibility from across a real room, burn-in, and the delay of a real remote."
+    ],
+    "measured": {
+     "minTargetPx": 58,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 7.53
+    },
+    "tester": "office manager crossing the room, remote in one hand",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 11,
+    "fixed": 10
+   }
   },
   {
    "id": "notification-centres-on-car",

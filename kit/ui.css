@@ -103,7 +103,9 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .ui-btn:not(.ui-btn--icon) > .ui-icon--sm, .ui-btn--sm:not(.ui-btn--icon) > .ui-icon { width: 16px; height: 16px; stroke-width: 1.75; }
 .ui-btn > .ui-icon:first-child:not(:only-child) { margin-left: -3px; }
 .ui-btn > .ui-icon:last-child:not(:only-child) { margin-right: -4px; }
-.ui-btn:is(:hover, .is-hover) { background: color-mix(in oklab, var(--_bg) 96%, var(--_mix)); border-color: color-mix(in oklab, var(--_line) 85%, var(--_mix)); }
+/* :hover only where there is a pointer that can leave again: on a touch screen it would stay after the tap */
+.ui-btn.is-hover { background: color-mix(in oklab, var(--_bg) 96%, var(--_mix)); border-color: color-mix(in oklab, var(--_line) 85%, var(--_mix)); }
+@media (hover: hover) { .ui-btn:hover { background: color-mix(in oklab, var(--_bg) 96%, var(--_mix)); border-color: color-mix(in oklab, var(--_line) 85%, var(--_mix)); } }
 .ui-btn:is(:active, .is-active) { background: color-mix(in oklab, var(--_bg) 91%, var(--_mix)); }
 .ui-btn:is(:focus-visible, .is-focus) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ui-btn[aria-pressed="true"], .ui-btn[aria-expanded="true"] { background: color-mix(in oklab, var(--_bg) 92%, var(--_mix)); }
@@ -115,8 +117,10 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .ui-btn--danger-quiet { --_fg: var(--bad); --_mix: var(--bad); }
 .ui-btn--soft { --_bg: var(--surface-2); --_line: transparent; }
 .ui-btn--ghost { --_bg: transparent; --_line: transparent; }
-.ui-btn--ghost:is(:hover, .is-hover) { background: var(--wash-2); border-color: transparent; }
+.ui-btn--ghost.is-hover { background: var(--wash-2); border-color: transparent; }
+@media (hover: hover) { .ui-btn--ghost:hover { background: var(--wash-2); border-color: transparent; } }
 .ui-btn--ghost:is(:active, .is-active), .ui-btn--ghost[aria-expanded="true"], .ui-btn--ghost[aria-pressed="true"] { background: var(--wash-3); }
+.ui-btn--ghost.ui-btn--fold[aria-expanded="true"]:not(:hover, :active) { background: transparent; } /* Show more, Show less: the words say it, no pressed look */
 .ui-btn--soft:is(:hover, .is-hover) { border-color: transparent; }
 .ui-btn--link { --_bg: transparent; --_line: transparent; --_fg: var(--accent); padding: 0 2px; }
 .ui-btn--link:is(:active, .is-active) { background: none; --_fg: color-mix(in oklab, var(--accent) 75%, var(--text)); }
@@ -160,6 +164,8 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .ui-help { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; }
 .ui-error { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--bad); }
 .ui-error .ui-icon { margin-top: 1px; }
+.ui-error--hang { position: absolute; z-index: 5; top: calc(100% + 5px); left: 0; width: max-content; max-width: min(300px, calc(100vw - 16px)); padding: 6px 10px; border-radius: var(--r-md); background: var(--surface-float, var(--surface)); box-shadow: 0 0 0 1px var(--edge), var(--shadow); white-space: normal; } .ui-error--hang.is-end { left: auto; right: 0; } .ui-error--hang.is-up { top: auto; bottom: calc(100% + 5px); }
+:where(:has(> .ui-error--hang)) { position: relative; }
 
 .ui-input, .ui-textarea, .ui-select > select, .ui-control {
   width: 100%; min-width: 0; height: var(--h-lg); padding: 0 11px;
@@ -192,6 +198,8 @@ input.ui-input { padding-bottom: 1px; }
 .ui-control > .ui-icon:first-child { margin-left: -2px; }
 .ui-control__addon { display: flex; align-items: center; align-self: stretch; padding: 0 11px; margin-left: -11px; border-right: 1px solid var(--line); background: var(--bg); color: var(--text-muted); border-radius: calc(var(--r-md) - 1px) 0 0 calc(var(--r-md) - 1px); white-space: nowrap; }
 .ui-control__addon--end { margin: 0 -11px 0 0; border: 0; border-left: 1px solid var(--line); border-radius: 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0; }
+.ui-input::-webkit-search-cancel-button { appearance: none; flex: none; width: 16px; height: 16px; margin: 0 0 0 6px; background: var(--text-muted); cursor: pointer; /* the browser's own cross is blue in every theme */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='m5 5 10 10M15 5 5 15'/%3E%3C/svg%3E") center/16px no-repeat; }
 .ui-control:has(> [data-ui-clear]) > .ui-input::-webkit-search-cancel-button { display: none; } /* one cross is enough */
 .ui-control > .ui-btn { margin-right: -7px; --_h: calc(var(--h-lg) - 8px); border-radius: var(--r-sm); }
 
@@ -283,8 +291,12 @@ input.ui-input { padding-bottom: 1px; }
 .ui-avatar--mark { background: var(--text); color: var(--surface); }
 .ui-avatar__dot { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; background: var(--good); border: 2px solid var(--surface); }
 .ui-avatar__dot--away { background: var(--surface) radial-gradient(circle, transparent 1.5px, var(--text-muted) 2px); }
+.ui-avatar > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; } /* over the initials, which stay when it does not load */
+.ui-avatar--none { background: none; border: 1px dashed var(--line-field); color: var(--text-muted); } /* nobody yet */
 .ui-avatars { display: inline-flex; }
 .ui-avatars > * + * { margin-left: -6px; }
+/* A smaller one overlaps less, or it hides the second letter of the one before */
+.ui-avatars > * + :where(.ui-avatar:not(.ui-avatar--lg, .ui-avatar--xl)) { margin-left: -3px; } .ui-avatars > * + :where(.ui-avatar--sm) { margin-left: -1px; } .ui-avatars > * + :where(.ui-avatar--xs) { margin-left: 0; }
 .ui-avatars > * { box-shadow: 0 0 0 2px var(--surface); }
 
 /* ---------- Card, panel, description list ---------- */
@@ -372,7 +384,8 @@ input.ui-input { padding-bottom: 1px; }
 .ui-tab { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0; border: 0; background: none; color: var(--text-muted); font-weight: var(--fw-medium); white-space: nowrap; text-decoration: none; cursor: pointer; }
 .ui-tab::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: transparent; }
 .ui-tab:is(:hover, .is-hover) { color: var(--text); }
-.ui-tab:is(:hover, .is-hover)::after { background: var(--line-press); }
+.ui-tab.is-hover::after { background: var(--line-press); }
+@media (hover: hover) { .ui-tab:hover::after { background: var(--line-press); } }
 .ui-tab:is([aria-selected="true"], [aria-current]:not([aria-current="false"])) { color: var(--text); }
 .ui-tab:is([aria-selected="true"], [aria-current]:not([aria-current="false"]))::after { background: var(--text); }
 .ui-tab:is(:focus-visible, .is-focus) { outline: 0; }
@@ -396,7 +409,7 @@ input.ui-input { padding-bottom: 1px; }
 .ui-menu__item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--h-md); padding: 5px 8px; border: 0; border-radius: calc(var(--r-lg) - 3px); background: none; text-align: left; text-decoration: none; color: inherit; cursor: pointer; }
 .ui-menu__item > .ui-icon { color: var(--text-muted); }
 .ui-menu__item > span { flex: 1; min-width: 0; }
-.ui-menu__item > :is(.ui-avatar, .ui-badge, .ui-count, .ui-sr) { flex: none; }
+.ui-menu__item > :is(.ui-avatar, .ui-badge, .ui-count, .ui-sr, .ui-option__end) { flex: none; }
 .ui-menu__item > .ui-menu__end { flex: none; margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
 .ui-menu__item:is(:hover, :focus, .is-hover) { background: var(--wash-2); outline: 0; }
 .ui-menu__item:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
@@ -442,7 +455,12 @@ input.ui-input { padding-bottom: 1px; }
 .ui-pages__list { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .ui-pages__list .ui-btn { min-width: var(--_h); padding: 0 6px; font-weight: var(--fw-regular); }
 .ui-pages__list .ui-btn[aria-current="page"] { background: var(--wash-3); font-weight: var(--fw-strong); }
-@media (max-width: 480px) { .ui-pages__list > li:not(:has([aria-current])) { display: none; } }
+/* A phone has no room for the numbers: "Page 3 of 92". The last page can still be pressed */
+@media (max-width: 480px) {
+  .ui-pages__list { align-items: center; color: var(--text-muted); white-space: nowrap; }
+  .ui-pages__list > li:not(:has([aria-current]), :last-child), .ui-pages__list > .ui-pages__gap { display: none; }
+  .ui-pages__list > li { display: flex; align-items: center; } .ui-pages__list > li:has([aria-current])::before { content: "Page"; margin-right: 6px; } .ui-pages__list > li:last-child:not(:first-child, :has([aria-current]))::before { content: "of"; margin: 0 2px 0 8px; }
+}
 .ui-pages__gap { width: 24px; text-align: center; line-height: var(--h-md); color: var(--text-muted); }
 
 /* ---------- Navigation ---------- */
@@ -511,7 +529,7 @@ input.ui-input { padding-bottom: 1px; }
 .ui-cells__row { display: grid; border-top: 1px solid var(--line); }
 .ui-cells__row:first-child { border-top: 0; }
 .ui-cells__row > * { min-width: 0; }
-.ui-cells__row > * { display: grid; }
+.ui-cells__row > * { display: grid; grid-template-columns: minmax(0, 1fr); } /* a long value scrolls in its cell */
 .ui-cells__row > * + * { border-left: 1px solid var(--line); }
 .ui-cells__head { background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); }
 .ui-cells__head > * { padding: 8px 10px; }
@@ -566,6 +584,7 @@ input.ui-cell { padding-block: 9.5px 10.5px; }
 /* The handle: a button, so a sheet can be closed without dragging. ui.js adds the drag. */
 .ui-sheet__grip { place-items: center; width: 100%; height: 24px; padding: 0; border: 0; background: inherit; touch-action: none; cursor: grab; position: sticky; top: 0; z-index: 1; }
 .ui-sheet__grip::before { content: ""; width: 36px; height: 4px; border-radius: 2px; background: var(--line-field); }
+.ui-sheet__grip:focus-visible { outline: 0; } .ui-sheet__grip:focus-visible::before { outline: 2px solid var(--accent); outline-offset: 4px; } /* round the handle: round the button it is cut off by the sheet */
 .ui-sheet__grip::after { content: ""; position: absolute; inset: -11px 0; }
 .ui-sheet__grip + .ui-dialog__head > .ui-btn { z-index: 2; }
 
@@ -573,6 +592,7 @@ input.ui-cell { padding-block: 9.5px 10.5px; }
 .ui-popover { width: max-content; max-width: min(400px, calc(100vw - 16px)); margin: 0; padding: var(--sp-4); border: 0; border-radius: var(--r-lg); background: var(--surface-float); color: var(--text); box-shadow: 0 0 0 1px var(--edge), var(--shadow); }
 .ui-popover[popover] { position: fixed; inset: auto; } .ui-popover:popover-open { animation: ui-pop var(--dur-1) var(--ease-out); }
 .ui-popover--flush { padding: 0; }
+.ui-popover:where(:has(> .ui-cal[data-months]:not([data-months="1"]))) { max-width: calc(100vw - 16px); } /* two months stand beside each other */
 .ui-menu { max-width: calc(100vw - 16px); max-height: min(420px, calc(100dvh - 16px)); overflow-y: auto; overscroll-behavior: contain; }
 .ui-menu__item > .ui-two { flex: 1; } .ui-menu__item[aria-haspopup] > .ui-icon:last-child { margin-right: -4px; }
 .ui-menu__item[aria-expanded="true"] { background: var(--wash-2); }
@@ -691,7 +711,7 @@ mark { background: none; color: inherit; font-weight: var(--fw-strong); text-dec
 .ui-table__group > :is(th, td) { height: 36px; background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); } .ui-table__group b { color: var(--text); font-weight: var(--fw-strong); margin-right: 6px; } .ui-table tbody .ui-table__group:hover { background: none; }
 .ui-table__expand > td { height: auto; padding: 0 var(--_px) var(--sp-4); } .ui-tablewrap--scroll { overflow: auto; max-height: var(--max, none); border: 1px solid var(--line); border-radius: var(--r-lg); }
 .ui-table .is-pin { position: sticky; left: 0; z-index: 1; background: var(--surface); } .ui-table thead .is-pin { z-index: 3; } .ui-table tbody tr:is(:hover, [aria-selected="true"]) .is-pin { background: color-mix(in srgb, var(--text) 4%, var(--surface)); }
-.ui-table--sticky .ui-table__group > * { position: sticky; top: 36px; z-index: 1; }
+.ui-table--sticky .ui-table__group > * { position: sticky; top: 36px; z-index: 2; } /* over the pinned cells that pass under it */
 @container ui-table (max-width: 640px) { .ui-table--reflow tbody tr.ui-table__group { display: block; padding: 6px 16px; background: var(--bg); } .ui-table--reflow tbody tr.ui-table__group > * { display: block; background: none; } }
 
 /* ---------- Lists, details, history ---------- */

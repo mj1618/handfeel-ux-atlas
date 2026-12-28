@@ -22,11 +22,11 @@
   .tlp-under { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-weight: 700; font-size: 16px; background: var(--surface-2); color: var(--text-muted); visibility: hidden; }
   .tlp-row.r .tlp-under, .tlp-row.l .tlp-under { visibility: visible; } .tlp-row.r .tlp-under span:last-child, .tlp-row.l .tlp-under span:first-child { visibility: hidden; }
   .tlp-row.r.hot .tlp-under { background: var(--good); color: var(--bg); } .tlp-row.l.hot .tlp-under { background: var(--accent); color: var(--on-accent); }
-  .tlp-face { position: relative; display: grid; grid-template-columns: 56px 1fr; min-height: 58px; background: var(--bg); } .tlp-face::after { content: ""; position: absolute; left: 56px; right: 0; bottom: 0; height: 1px; background: var(--border); }
+  .tlp-face { position: relative; display: grid; grid-template-columns: 48px 1fr; min-height: 58px; background: var(--bg); } .tlp-face::after { content: ""; position: absolute; left: 56px; right: 0; bottom: 0; height: 1px; background: var(--border); }
   .tlp-row.back .tlp-face { transition: transform var(--dur-2) var(--ease-out); }
   .tlp-tick { display: grid; place-items: center; } .tlp-tick i { width: 25px; height: 25px; border-radius: 50%; border: 2px solid var(--text-muted); display: grid; place-items: center; color: transparent; }
   .tlp-row.done .tlp-tick i { background: var(--good); border-color: var(--good); color: var(--bg); } .tlp-row.done b { color: var(--text-muted); text-decoration: line-through; }
-  .tlp .tlp-open { text-align: left; min-width: 0; padding: 9px 16px 9px 0; } .tlp-open b { display: block; font-size: 17px; line-height: 22px; font-weight: 500; overflow-wrap: anywhere; } .tlp-open small { display: block; font-size: 14px; line-height: 18px; color: var(--text-muted); } .tlp-open small em { font-style: normal; color: var(--bad); }
+  .tlp .tlp-open { text-align: left; min-width: 0; padding: 9px 16px 9px 8px; } .tlp-open b { display: block; font-size: 17px; line-height: 22px; font-weight: 500; overflow-wrap: anywhere; } .tlp-open small { display: block; font-size: 14px; line-height: 18px; color: var(--text-muted); } .tlp-open small em { font-style: normal; color: var(--bad); }
   .tlp-row.new .tlp-face { animation: tlp-new 1.6s var(--ease-out); } @keyframes tlp-new { from, 50% { background: color-mix(in oklab, var(--accent) 16%, var(--bg)); } }
   .tlp button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 12px; }
   .tlp-none { padding: 12px 20px 14px; color: var(--text-muted); }
@@ -53,7 +53,7 @@
 
 <main class="tlp" id="tlp">
   <div class="tlp-page" id="tlp-page"><h1>My tasks</h1><div id="tlp-list" aria-busy="true"><div class="tlp-sk" style="width:36%"></div><div class="tlp-sk"></div><div class="tlp-sk" style="width:70%"></div><div class="tlp-sk"></div><div class="tlp-sk" style="width:58%"></div></div></div>
-  <div class="tlp-foot" id="tlp-foot"><div class="tlp-said" id="tlp-said" hidden><span id="tlp-text"></span><button id="tlp-undo">Undo</button></div><button class="tlp-plus" id="tlp-plus" aria-label="Add a task"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div>
+  <div class="tlp-foot" id="tlp-foot"><div class="tlp-said" id="tlp-said" hidden><span id="tlp-text"></span><button id="tlp-undo"></button></div><button class="tlp-plus" id="tlp-plus" aria-label="Add a task"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div>
   <div class="tlp-shade" id="tlp-shade" hidden></div>
   <section class="tlp-sheet" id="tlp-sheet" role="dialog" aria-modal="true" hidden></section>
 </main>
@@ -88,11 +88,11 @@
     if (key && !sheet && !hf.preview) app.querySelector(`[data-k="${key}"]`)?.focus({ preventScroll: true });
   }
   /* Ticked rows stay where they are until the message goes, so nothing moves under the thumb. */
-  function said(t, u) { clearTimeout(timer); undo = u; $('text').textContent = t; $('said').hidden = !t; if (!hf.preview && t) hf.announce(t); if (t) timer = setTimeout(() => { $('said').hidden = true; undo = null; tasks = tasks.filter((x) => !x.done); if (!drag) draw(); }, 6000); }
+  function said(t, u, label = 'Undo') { clearTimeout(timer); undo = u; $('text').textContent = t; $('undo').textContent = label; $('said').hidden = !t; if (!hf.preview && t) hf.announce(t); if (t) timer = setTimeout(() => { $('said').hidden = true; undo = null; tasks = tasks.filter((x) => !x.done); if (!drag) draw(); }, 6000); }
   function set(list, change, words) { const was = list.map((t) => [t, { ...t }]); list.forEach(change); draw(); said(words, () => { was.forEach(([t, o]) => { Object.assign(t, o); if (!tasks.includes(t)) tasks.push(t); }); draw(); said('', null); }); }
   const tick = (t) => set([t], (x) => { x.done = !x.done; }, t.done ? 'Not done after all' : 'Done');
-  const move = (t, d) => set([t], (x) => { x.d = d; }, d === null ? 'Date removed' : `Moved to ${name(d).replace(/^To/, 'to')}`);
-  $('undo').onclick = () => { undo?.(); $('plus').focus({ preventScroll: true }); };
+  const move = (t, d) => t.d !== d && set([t], (x) => { x.d = d; }, d === null ? 'Date removed' : `Moved to ${name(d).replace(/^To/, 'to')}`);
+  $('undo').onclick = () => { undo?.(); if (!sheet) $('plus').focus({ preventScroll: true }); };
 
   /* Swipe: right is done, left asks for a day. Only past the mark does letting go count. */
   let drag = null, justDragged = 0;
@@ -116,7 +116,7 @@
   });
 
   function open(kind, html) { const first = !sheet; sheet = kind; from = from || document.activeElement?.dataset?.k || 'plus'; $('sheet').hidden = $('shade').hidden = false; $('foot').hidden = true; $('shade').classList.toggle('thin', kind === 'add'); $('sheet').className = 'tlp-sheet' + (first ? ' in' : ''); $('sheet').innerHTML = html; }
-  function close() { if (!sheet) return; sheet = ''; $('sheet').hidden = $('shade').hidden = true; $('foot').hidden = false; const k = from; from = null; if (!hf.preview) (app.querySelector(`[data-k="${k}"]`) || $('plus')).focus({ preventScroll: true }); }
+  function close() { if (!sheet) return; const draft = sheet === 'add' && text.trim(); sheet = ''; $('sheet').hidden = $('shade').hidden = true; $('foot').hidden = false; const k = from; from = null; if (!hf.preview) (app.querySelector(`[data-k="${k}"]`) || $('plus')).focus({ preventScroll: true }); if (draft) said('Not added yet. Draft kept', () => { said('', null); add(); }, 'Open'); }
   $('shade').onclick = close; $('plus').dataset.k = 'plus';
   const CHOICES = [[0, 'Today', 'Mon'], [1, 'Tomorrow', 'Tue'], [5, 'Weekend', 'Sat 2 Jan'], [7, 'Next week', 'Mon 4 Jan']];
   function pick(t) {
@@ -136,12 +136,13 @@
   }
   const area = () => $('sheet').querySelector('textarea');
   function add() {
-    if (!sheet) { text = ''; plain = []; manual = undefined; choosing = false; just = ''; }
+    /* Text that was typed and not added is still there the next time. */
+    if (!sheet) { choosing = false; just = ''; if ($('undo').textContent === 'Open' && undo) { tasks = tasks.filter((t) => !t.done); said('', null); draw(); } if (!text.trim()) { text = ''; plain = []; manual = undefined; } }
     from = 'plus';
     open('add', `<div class="tlp-type"><div class="tlp-just" id="tlp-just"></div><div class="tlp-field"><div id="tlp-mirror" aria-hidden="true"></div><textarea rows="1" inputmode="none" enterkeyhint="done" aria-label="New task" placeholder="Call Priya tomorrow 3pm" autocomplete="off" spellcheck="false"></textarea></div><div class="tlp-bar"><div class="tlp-chips" id="tlp-chips"></div><button class="tlp-send" data-k="send" data-send aria-label="Add the task"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></div></div>
       <div class="tlp-keys" id="tlp-keys" aria-hidden="true">${['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div>${i === 2 ? '<button tabindex="-1" class="w" data-c="123">1 2 3</button>' : ''}${[...r].map((c) => `<button tabindex="-1" data-c="${c}">${c}</button>`).join('')}${i === 2 ? '<button tabindex="-1" class="w" data-c="del"><svg width="24" height="20" viewBox="0 0 24 20"><path d="M8 3h13v14H8L2 10zM12 7.5l5 5M17 7.5l-5 5"/></svg></button>' : ''}</div>`).join('')}<div><button tabindex="-1" class="w" data-c="close">Close</button><button tabindex="-1" class="sp" data-c=" ">space</button><button tabindex="-1" class="w" data-c="ok">Add</button></div></div>`);
     $('sheet').setAttribute('aria-label', 'New task'); const a = area(); a.value = text;
-    a.oninput = () => { text = a.value; if (text.includes('\n')) { const l = text.split('\n').map((x) => x.trim()).filter(Boolean); if (l.length > 1) { l.forEach((x) => { text = x; save(); }); return; } text = l[0] || ''; a.value = text; } just = ''; field(); };
+    a.oninput = () => { if (a.value === text) return; text = a.value; if (text.includes('\n')) { const l = text.split('\n').map((x) => x.trim()).filter(Boolean); if (l.length > 1) { l.forEach((x) => { text = x; save(); }); just = off ? `No signal. ${l.length} tasks saved on this phone.` : `Added ${l.length} tasks`; field(); hf.announce(just); return; } text = l[0] || ''; a.value = text; } just = ''; field(); };
     a.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); if (text.trim()) save(); else close(); } };
     $('sheet').onclick = press; field(); if (!hf.preview) a.focus({ preventScroll: true });
   }
@@ -156,7 +157,7 @@
   function save() {
     const r = read(text), d = manual !== undefined ? manual : r.d === undefined ? null : r.d, title = (manual !== undefined ? text : r.t).trim(); if (!title) return;
     const t = T(title[0].toUpperCase() + title.slice(1), 'My tasks', d, manual === undefined ? r.time : ''); tasks.push(t); fresh = t.id; added++; off = added % 3 === 0;
-    just = off ? 'No signal. Saved on this phone.' : `Added: ${name(d)}`; text = ''; plain = []; manual = undefined; choosing = false; area().value = ''; draw(); field();
+    just = off ? 'No signal. Saved on this phone.' : `Added: ${name(d)}${t.time ? ', ' + hour(t.time) : ''}`; text = ''; plain = []; manual = undefined; choosing = false; area().value = ''; draw(); field();
     const el = app.querySelector(`[data-id="${t.id}"]`); if (el) $('page').scrollTop = Math.max(0, el.offsetTop - 130); hf.announce(just + ' ' + t.t);
     if (off) setTimeout(() => { off = false; if (sheet === 'add' && just.startsWith('No signal')) { just = 'Sent. Everything is saved.'; field(); } }, 3000);
   }
@@ -174,6 +175,7 @@
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { if (sheet === 'add' && choosing) { choosing = false; field(); area().focus(); return; } return close(); }
     if (sheet && e.key === 'Tab') { const all = [...$('sheet').querySelectorAll('button:not([tabindex="-1"]):not(:disabled), textarea')], i = all.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === all.length - 1) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); } return; }
+    if (sheet === 'pick' && e.key.startsWith('Arrow')) { const all = [...$('sheet').querySelectorAll('button')], i = all.indexOf(document.activeElement), n = i + { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 2, ArrowUp: -2 }[e.key]; e.preventDefault(); all[n]?.focus({ preventScroll: true }); return; }
     if (!sheet && (e.key === 'n' || e.key === '+')) { e.preventDefault(); return add(); }
     if (!sheet && /^Arrow(Up|Down|Right)$/.test(e.key)) { const all = [...app.querySelectorAll('.tlp-open')], at = document.activeElement?.closest?.('.tlp-row')?.querySelector('.tlp-open'), i = all.indexOf(at); e.preventDefault(); if (e.key === 'ArrowRight') { if (at) at.click(); return; } const n = all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + (e.key === 'ArrowDown' ? 1 : -1)))]; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); }
   });

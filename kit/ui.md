@@ -117,7 +117,7 @@ From the kit:
 
 20px, or 16px with `sm`. Colour follows the text. The `<i>` is replaced by an `<svg class="ui-icon">`, hidden from screen readers. In script: `` `${ui.icon('check')}` ``, `ui.icon('check', 'sm')`. A name that does not exist is a console error, and `check` fails.
 
-All 131: `search plus minus check x chevron-down chevron-up chevron-right chevron-left up-down arrow-up arrow-down arrow-right external more menu home inbox box tag user users chart settings bell calendar clock mail lock key eye eye-off filter sort columns download upload file receipt paperclip printer truck card bank edit trash copy link info alert check-circle x-circle help grip store globe refresh logout pause command arrow-left chevrons-right chevrons-left enter undo redo maximize sidebar grid board table list list-number list-check bold italic underline heading quote code image video mic play stop folder folder-plus archive history calendar-check star heart flag bookmark pin map-pin phone mobile laptop chat send at hash smile thumb-up thumb-down sparkle bolt bulb sun moon shield user-plus building briefcase cash percent cart gift barcode trend-up trend-down pie layers plug cloud offline wallet scissors gear circle`
+All 134: `search plus minus check x chevron-down chevron-up chevron-right chevron-left up-down arrow-up arrow-down arrow-right external more menu home inbox box tag user users chart settings bell calendar clock mail lock key eye eye-off filter sort columns download upload file receipt paperclip printer truck card bank edit trash copy link info alert check-circle x-circle help grip store globe refresh logout pause command arrow-left chevrons-right chevrons-left enter undo redo maximize sidebar grid board table list list-number list-check bold italic underline heading quote code image video mic play stop folder folder-plus archive history calendar-check star heart flag bookmark pin map-pin phone mobile laptop chat send at hash smile thumb-up thumb-down sparkle bolt bulb sun moon shield user-plus building briefcase cash percent cart gift barcode trend-up trend-down pie layers plug cloud offline wallet scissors gear circle bell-off tablet monitor`
 
 Pictures (`data-ui-art`, `ui.art('box')`), 160 by 120, for empty states and first runs only, one per view: `box search done files calendar people offline money chat`, and `shelf` for the sign-in panel.
 Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">` with stroke paths, and tell the kit's owner.
@@ -152,7 +152,8 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 - `aria-busy="true"` swaps the words for a spinner and keeps the width and the name. A busy button takes no second press. With `ui-btn--spin` the spinner stands beside the words.
 - `ui-btn--done` is pale green, for "it worked". `ui-btn--toggle` shows `aria-pressed="true"` in the accent. A busy or done button may also have `aria-disabled="true"` and keeps its colour.
 - Text to press: `ui-btn--link` when it stands alone (44px to a finger), `ui-link` in a sentence, as `<a>` or `<button>`. Beside a field use `ui-btn--lg`: a field is `--h-lg` high.
-- An icon button needs `aria-label` or `data-ui-tip` (which names it too).
+- An icon button needs `aria-label` or `data-ui-tip` (which names it too). The tooltip opens above; `data-ui-tip-side="right"` (`left`, `bottom`) for buttons that stand above each other, where it would cover the next one. It goes with the press and stays away until the pointer has left.
+- A ghost button that unfolds something in the page (Show more, Hide) looks pressed while it is open. Add `ui-btn--fold` when its words already say so.
 - `data-ui-press` turns `aria-pressed` on and off. `ui-segment` does it for you, one at a time, and sends `ui:change` from the pressed button, with `detail.value`: its `value`, else its `data-value`, else its words.
 - `data-ui-copy="INV-2046"` or `data-ui-copy="#id"` copies, then says "Copied". `data-ui-toggle="id"` shows and hides an element.
 - `data-ui-key="mod+k"` on a button presses it with that key; on an input it focuses it. Plain letters are ignored while someone types. The tooltip shows the key. The kit does the press, so do not listen for the same key yourself. A button hidden on this screen is not pressed; an item in a closed menu is.
@@ -243,8 +244,10 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 - The clear button and the fill of a slider follow `input.value = '...'` in your script.
 - Read `el.uiValue`; set quietly with `el.uiSet(value)`. An option's value is `data-value`, or its label; `data-label` overrides the label. After you change the options yourself call `el.uiRefresh()`.
 - Options from a slow search: `data-ui-remote`. You get `ui:query` with `detail.text`, put options in the listbox, call `el.uiRefresh()`.
+- `march 2025` is its first day. In a range box `march`, `march 2025`, `march to may` and `2025` are the whole stretch, and one day is `a/a`.
+- The first press in `ui-input--num`, a stepper or a date box marks what is in it, so typing replaces it; the second press puts the cursor. Do not add your own.
 - `data-min`, `data-max`, `data-disabled="2026-12-25 2027-01-01"` limit a calendar; on a date box they go on the `<input>`. With `data-min`, a date typed without a year is the first one from that day on.
-- **Text that cannot be read is no value.** A date or time box then has an empty `uiValue`, shows "Write it like ...", keeps the text, and sends `ui:change` with `detail.bad`. Do not fall back to another day (`box.uiValue || today`) without looking: `aria-invalid="true"` on the input means stop. The kit holds back the submit of a form and puts the focus there; a plain button has to look itself.
+- **Text that cannot be read is no value.** A date or time box then has an empty `uiValue`, shows "Write it like ..." (in its `ui-field`, or hanging under the box when there is none and the page says nothing itself), keeps the text, and sends `ui:change` with `detail.bad`. Do not fall back to another day (`box.uiValue || today`) without looking: `aria-invalid="true"` on the input means stop. The kit holds back the submit of a form and puts the focus there; a plain button has to look itself.
 - Tidying what someone typed (`1250` to `$1,250.00`)? Use `ui.write(input, text)` in a `change` listener, not `input.value =`: Ctrl+Z then still brings back what they typed.
 - `data-text="{}%"` on an `<output for>` writes the slider's value. `ui-drop` sends `ui:files` with `detail.files`; `ui-drop--sm` is one row, `is-over` is the look while files hover, `is-bad` (or `aria-invalid` on the input) after a file that cannot be used.
 - `ui-token` outside a combobox: see [Labels](#labels-and-people). `ui-token--bad` for an address that is wrong.
@@ -305,7 +308,7 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 - `ui-badge`: none, `--good --warn --bad --info --accent`, `--outline`, `--plain`. At most one coloured badge per row.
 - `ui-count`: none, `--accent` (unread), `--bad`.
 - `ui-chip` is a filter with a value; `ui-token` a picked thing.
-- `ui-avatar`: `--xs --sm --lg --xl`, `--1` to `--6` for the colour (take it from the name, so it stays), `--square` for a company, `--mark` for our own logo, `__dot` and `__dot--away` for presence.
+- `ui-avatar`: `--xs --sm --lg --xl`, `--1` to `--6` for the colour (take it from the name, so it stays), `--square` for a company, `--mark` for our own logo, `__dot` and `__dot--away` for presence. A photo goes over the initials: `<span class="ui-avatar">PR<img src="..." alt=""></span>`; when it does not load, the initials show. `--none` for nobody yet, with a `user sm` icon.
 - **`ui-two` is the second quiet line** under a name: `<span class="ui-two"><span>Name</span><small>Detail</small></span>`. Both cut off with dots; `ui-two--wrap` lets them wrap. `ui-two__sub` where `<small>` does not fit.
 
 ## Moving around
@@ -327,7 +330,7 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 
 <nav class="ui-pages" aria-label="Pages"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Page before"><i data-ui-icon="chevron-left"></i></button>
   <ul class="ui-pages__list"><li><a class="ui-btn ui-btn--ghost" href="#x">1</a></li><li><a class="ui-btn ui-btn--ghost" href="#x" aria-current="page">2</a></li><li class="ui-pages__gap">...</li><li><a class="ui-btn ui-btn--ghost" href="#x">92</a></li></ul>
-  <button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Next page"><i data-ui-icon="chevron-right"></i></button></nav>
+  <button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Next page"><i data-ui-icon="chevron-right"></i></button></nav> <!-- on a phone: Page 2 of 92 -->
 
 <div class="ui-accordion"><details open><summary>When do you ship?</summary><p>Every weekday at 3 pm.</p></details><details><summary>Can I return it?</summary><p>Yes, for 30 days.</p></details></div>
 
@@ -369,7 +372,7 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 ```
 
 - Under 860px the sidebar and the navbar go away, and `ui-topbar` and `ui-tabbar` appear. **You supply the phone way in**: a drawer from the top bar, or a tab bar of 3 to 5. With a tab bar, give the page 72px of room at the bottom.
-- `ui-app--rail` is the narrow sidebar with icons only; `data-ui-rail` switches it. Give the links a `data-ui-tip` then.
+- `ui-app--rail` is the narrow sidebar with icons only; `data-ui-rail` switches it. Give the links a `data-ui-tip` then; it opens at their side.
 - `ui-app--fit` keeps the shell at the height of the window and scrolls `ui-main`: for mail, chat, boards.
 - A demo about a table does not need a sidebar. Show the shell only when it is part of the UX.
 
@@ -503,7 +506,7 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 - Several buttons may share one menu or popover: it moves to the button that is pressed. When the content changes while it is open, it finds its place again.
 - The focus goes to the first control of a popover, or to the chosen one when that is a radio, option or link of a set, or to what has `autofocus`. If that control pays or sends something, put `autofocus` on the popover itself.
 - `ui-menu__end` is for a time, a price or a count at the end of an item. `data-words="invoice bill"` on an item adds words that its search finds.
-- Arrow keys, Home, End, first letter, submenus (right and left) all work. Listen with a plain `click` on the item.
+- Arrow keys, Home, End, first letter, submenus (right and left) all work. Listen with a plain `click` on the item. A handler that draws the items again keeps the menu open, as a menu that goes a level deeper needs; when the choice is final, call `ui.hide(menu)` first.
 - `ui-menu--sheet` and `ui-popover--sheet` come up from the bottom on a phone. Use the first for menus with 4 or more actions, the second for a calendar or a small form.
 - What right-click offers must also be reachable from a visible button.
 
@@ -621,7 +624,7 @@ Each entry in `states` after the first opens with `?state=`, and must look diffe
 | `toast(text, { kind, action, onAction, ms, replace, at, width })`, `toast.clear()` | gives you the element; `.remove()` takes it away |
 | `chart(figure, spec)` | |
 | `money(1234.5)`, `money(n, '')` | `$1,234.50`, with a real minus sign |
-| `date.today() .parse(text, from) .text(d) .iso(d) .fromIso(s) .addDays(d, n) .addMonths(d, n) .MONTHS .DAYS` | days, without the time zone traps |
+| `date.today() .parse(text, from) .parseSpan(text, from) .text(d) .iso(d) .fromIso(s) .addDays(d, n) .addMonths(d, n) .MONTHS .DAYS` | days, without the time zone traps |
 | `write(input, text)` | sets a field and keeps the browser's undo |
 | `say(text)` | read out by a screen reader |
 | `emit(el, type, detail)`, `enhance(el)` | your own event; set up markup outside the page body's reach (rarely needed) |

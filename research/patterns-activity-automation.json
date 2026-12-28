@@ -1,0 +1,1691 @@
+{
+ "territory": "patterns-activity-automation",
+ "candidates": [
+  {
+   "origin": "sourced",
+   "id": "automation-list",
+   "name": "Automation List",
+   "level": "pattern",
+   "summary": "See what each automation did last, when it runs next, and switch any of them off, all on one row.",
+   "description": "A plain list of the jobs a business has handed over. Each row reads left to right: what it does, how the last run ended, when the next one is due, and an on/off switch. Results are written as outcomes, not codes, and a row that needs help says so in words. Switching one off replaces its next time straight away, so the list never promises something that will not happen.",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "data-display",
+   "domains": [
+    "food",
+    "productivity"
+   ],
+   "styles": [
+    "swiss",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "type"
+   ],
+   "aka": [
+    "workflow list",
+    "scheduled jobs list",
+    "automation dashboard",
+    "job schedule table",
+    "recurring tasks list",
+    "rules list",
+    "cron dashboard"
+   ],
+   "tags": [
+    "schedule",
+    "last-run",
+    "next-run",
+    "pause",
+    "status"
+   ],
+   "sources": [
+    {
+     "title": "UI Overview",
+     "url": "https://airflow.apache.org/docs/apache-airflow/stable/ui.html",
+     "product": "Apache Airflow",
+     "publisher": "Apache Software Foundation",
+     "howUsed": "The list of pipelines puts the schedule and next run, the latest result, a small chart of recent runs and a pause switch on the same row. Status filters sit above the list.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Switch Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/switch/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C",
+     "howUsed": "Space flips the switch and Enter may do so too. The accessible label has to stay the same whichever way the switch is set, because the state is announced separately.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Why triggers turn off",
+     "url": "https://docs.gumloop.com/help/triggers/why-triggers-turn-off.md",
+     "product": "Gumloop",
+     "publisher": "Gumloop",
+     "howUsed": "By default, a repeating trigger turns itself off once it has failed three times without a success in between. The person gets a notice, the detail screen gives the reason, and turning it on again resets the count.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Written for a shop owner instead of an engineer: outcomes replace status codes, the recent-run chart is reduced to one sentence, and nothing real is scheduled. Time is fixed.",
+   "whenToUse": [
+    "People run between three and about fifty recurring or triggered jobs",
+    "The first question is whether everything ran and what happens next",
+    "Jobs can be switched off without deleting them"
+   ],
+   "whenNotToUse": [
+    "One automation only: put its status beside the thing it affects",
+    "Thousands of machine jobs: use a searchable operations table",
+    "A switch that takes effect only after Save: use a checkbox in a form"
+   ],
+   "controls": [
+    {
+     "input": "Click a row name or Enter",
+     "does": "Open the last run and the plan underneath the row"
+    },
+    {
+     "input": "Click the switch or Space",
+     "does": "Turn that automation on or off at once"
+    },
+    {
+     "input": "Click the attention line",
+     "does": "Show only the rows that need help"
+    },
+    {
+     "input": "Type in search",
+     "does": "Narrow the list by name"
+    },
+    {
+     "input": "Escape",
+     "does": "Clear the search or close the open row"
+    }
+   ],
+   "portingNotes": "Web: a real table on wide screens with a role=switch button in the last cell; stacked list items on phones. SwiftUI: List with Toggle and labelsHidden plus an accessibility label. Compose: LazyColumn with ListItem and Switch. Calculate the next run on the server in the business's own time zone.",
+   "tasks": [
+    "You are shut for a refit. Keep regulars from being chased, but leave everything else alone",
+    "Something went wrong at the end of last week. Work out what, and whether it matters",
+    "You are about to go home. Find out what is still going to happen without you",
+    "You flipped the wrong one by mistake. Put it back how it was"
+   ],
+   "buildNotes": "Text inside curly quotes is screen text; everything else is direction for the builder and must not be printed. SCENARIO: Fennel & Rye, a small bakery that supplies cafés. Fixed time Tuesday 9 March 2027, 10:20. Heading “Automations”, one quiet line under it: “1 needs a look” (a button that filters) and a search field labelled “Find an automation”. Columns “What it does”, “Last time”, “Next time”, “On”.\nROWS: 1 “Send the bake list to the kitchen”, “Every day at 4:00 pm”, last “Sent yesterday, 4:00 pm”, next “Today, 4:00 pm”. 2 “Remind cafés to place their order”, “Monday to Friday at 2:00 pm”, last “9 reminders sent yesterday”, next “Today, 2:00 pm”. 3 “Invoice wholesale orders”, “Fridays at 5:00 pm”, last “Stopped after 6 of 11 invoices, Friday 5:02 pm” with a warning icon, next “Friday, 5:00 pm”. 4 “Reorder flour”, “When we drop below 6 sacks”, last “Ordered 20 sacks, Thu 4 Mar”, next “When it happens”. 5 “Welcome new bread club members”, switched off, last “Emailed 2 people, Sun 21 Feb”, next “Off since 22 Feb”. 6 “Ask for a review”, just made, last “Has not run yet”, next “Tomorrow, 9:00 am”. 7 currently active: “Update the shop window prices”, last “Running now, 14 of 32” . 8 a very long name: “Tell the Saturday market team which loaves, rolls and pastries were left over from Friday so they can plan the stall”, wraps to two lines, never truncated.\nBEHAVIOUR: sort by needs a look, then by soonest next time; do not re-sort while a person is switching things, only on reload. Switch acts at once. Off: next becomes “Off since today”, text stays full contrast, only the time turns muted. On again: next is the following scheduled slot, never an immediate catch-up run. If a slot passed while it was off, add “Missed 1 run while off” in the open row. Switching off a running job lets the current run finish: “Will stop after this run”. Opening a row shows three short lines: what started it, what it did, and what went wrong in ordinary words, for example “Café Lindqvist has no email address, so the last 5 invoices waited”, plus a “See the run” button that opens a small in-place detail, not a dead link.\nCONSIDERED DETAIL: past and future sit side by side and always agree with the switch.\nSTATES: loading uses 5 row outlines after 300ms; none: “Nothing is automated yet” with one “Create an automation” button; one row keeps the same layout; no search match: “No automation matches” plus “Clear”; load error: “We could not load the list. Your automations are still running.” and “Try again”. A failed switch change returns to its old position with an inline message on that row.\nKEYBOARD: ordinary Tab order, row name button then switch. Switch name is the automation's name and never changes. Changes announced politely.\nRESPONSIVE: under 640px each row becomes a block: name and switch on the first line, last and next as two labelled lines. Switch hit area 44px.\nLOOK: swiss, strict grid, hairline rules, one accent, tabular numbers. PREVIEW: list at rest with row 3 open; every few seconds one switch flips and its next time updates.",
+   "related": [
+    "automation-step-results",
+    "failed-run-retry",
+    "missed-check-in-notice"
+   ],
+   "simulates": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "automation-step-results",
+   "name": "Automation Step Results",
+   "level": "component",
+   "summary": "Put last month's numbers on each step of an automation and press a number to see who was skipped and why.",
+   "description": "The steps of an automation are listed top to bottom in plain words. One button adds results to every step: how many people reached it, how many moved on, and who was passed over. The numbers always add up from one step to the next, and each one opens the names behind it with the reason.",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "data-display",
+   "domains": [
+    "health",
+    "productivity"
+   ],
+   "styles": [
+    "material",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "scroll"
+   ],
+   "aka": [
+    "workflow analytics",
+    "flow analytics",
+    "step by step funnel",
+    "campaign results",
+    "skipped recipients",
+    "journey report",
+    "automation report"
+   ],
+   "tags": [
+    "funnel",
+    "skipped-reasons",
+    "counts",
+    "drill-down",
+    "reconciling-numbers"
+   ],
+   "sources": [
+    {
+     "title": "Understanding flow analytics",
+     "url": "https://help.klaviyo.com/hc/en-us/articles/115002779351",
+     "product": "Klaviyo flows",
+     "publisher": "Klaviyo",
+     "howUsed": "One control in the builder expands every message step to show its results for a chosen period. Skipped people are counted, and a separate activity section sorts them by reason, such as a missing phone number.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Disclosure (Show/Hide) Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C",
+     "howUsed": "A real button opens and closes the extra content with Enter or Space and reports which way it is through aria-expanded.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Progress indicator",
+     "url": "https://carbondesignsystem.com/components/progress-indicator/usage/",
+     "product": "Carbon Design System",
+     "publisher": "IBM",
+     "howUsed": "Vertical steps are easier to read, and labels work best as a short verb and noun. A step with a problem has its own state with an explanation.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Shows people counts only, without open or click rates, and adds a visible reconciliation at the end. Names are fictional and there are only three periods.",
+   "whenToUse": [
+    "A sequence of messages or tasks where people drop out along the way",
+    "The owner asks why someone did not get a message",
+    "Results should be read beside the step that produced them"
+   ],
+   "whenNotToUse": [
+    "Automations with one step: a sentence is enough",
+    "Heavily branched flows with dozens of paths: use a map with a table beside it",
+    "Private lists that staff should not see by name: show reasons and counts only"
+   ],
+   "controls": [
+    {
+     "input": "Click Show results",
+     "does": "Add or remove the numbers on every step"
+    },
+    {
+     "input": "Choose a period",
+     "does": "Recount all steps together"
+    },
+    {
+     "input": "Click any count",
+     "does": "Open the names behind it in a side panel"
+    },
+    {
+     "input": "Escape",
+     "does": "Close the panel and return to the count"
+    }
+   ],
+   "portingNotes": "Web: ordered list with buttons for counts and a non-modal side panel; a bottom sheet on phones. SwiftUI: List plus .inspector. Compose: ModalBottomSheet or a supporting pane. Compute every count from one set of person records so totals cannot disagree.",
+   "tasks": [
+    "A regular says she never heard from you. Find out what happened to her",
+    "Decide which part of this is worth improving first",
+    "Work out if the most recent stretch is going better or worse than usual",
+    "You want to read the plan again without all the figures in the way"
+   ],
+   "buildNotes": "Text inside curly quotes is screen text; everything else is direction for the builder and must not be printed. SCENARIO: Harbour Lane Dental, automation “Six-month check-up reminder”. Header has a “Show results” toggle button (aria-pressed) and a period choice “Last 7 days”, “Last 30 days”, “Last 90 days”.\nSTEPS in an ordered list joined by a thin line: 1 “A patient is due a check-up”. 2 “Send a text”. 3 “Wait 3 days”. 4 “Send an email”. 5 “Wait 7 days”. 6 “Add to the call list”. Ends: “Booked” and “On the call list”.\nNUMBERS, 30 days: 240 started. Text: 222 sent, 18 skipped (11 no mobile number, 7 asked not to be texted). Booked within 3 days 96, so 126 go to email. Email: 117 sent, 9 skipped (no email address). Booked within 7 days 31, leaving 86. Skipped people go straight to the call list: 18 + 9 + 86 = 113. Finish line: “127 booked, 113 on the call list, 240 in all”. 7 days: 52 started; text 48 sent, 4 skipped (3 and 1); 19 booked; email 27 sent, 2 skipped; 6 booked; 21 left; end 25 booked, 27 call list. 90 days: 701 started; text 651 sent, 50 skipped (31 and 19); 284 booked; email 343 sent, 24 skipped; 92 booked; 251 left; end 376 booked, 325 call list. Generate people deterministically so counts match lists exactly.\nRESULT FORMAT on a step: “222 sent” large enough to scan, then “18 skipped” as a quieter button. Never percentages alone; a thin proportion bar relative to 240 is optional and decorative. Zero is written “None skipped” and is not a button.\nPANEL: title “18 skipped at the text”, grouped by reason with a count, each person with name and date, and what happened next: “Moved to the call list”. Search appears over 20 names. Use varied fictional names, one very long: “Maximiliana Featherstonehaugh-Okonkwo”.\nCONSIDERED DETAIL: every person is somewhere. The end line reconciles to the start and says so.\nSTATES: results off is the plain reading view and is the default the first time; loading keeps step text and shimmers only the count slots; no runs: “Nobody has been due yet” at the top and no zeros scattered below; load error: “We could not load the counts. Reminders are still going out.” with “Try again”; still counting today: “Up to 9:00 this morning”.\nKEYBOARD: Tab through toggle, period (radio group with arrows), counts. Panel focus goes to its title; Escape returns to the pressed count. Changing period announces “Last 7 days, 52 patients”.\nRESPONSIVE: panel beside the steps over 900px, bottom sheet below; steps stay one column.\nLOOK: material, tonal surfaces, rounded step rows, no shadows piled up. PREVIEW: results on, period changes gently every 4s.",
+   "related": [
+    "automation-list",
+    "automation-test-run",
+    "folded-activity-feed"
+   ],
+   "simulates": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "held-items-queue",
+   "name": "Held Items Queue",
+   "level": "pattern",
+   "summary": "When a connected service drops out, see what is waiting, reconnect, and let it all through without redoing any of it.",
+   "description": "A broken connection should pause work, not lose it. One notice names the service, how many things are waiting and that nothing has been lost. After reconnecting, the held items are listed for release, and any item whose situation has changed since is set aside with the reason. Each one then reports how it ended.",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "logistics",
+    "productivity"
+   ],
+   "styles": [
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "runs on hold",
+    "reconnect account banner",
+    "paused queue",
+    "integration disconnected",
+    "replay held runs",
+    "stuck jobs",
+    "outbox waiting for connection"
+   ],
+   "tags": [
+    "reconnect",
+    "nothing-lost",
+    "queue",
+    "release",
+    "integration"
+   ],
+   "sources": [
+    {
+     "title": "Review run statuses in Classic Zaps",
+     "url": "https://help.zapier.com/hc/en-us/articles/20505304170637-Review-Zap-run-statuses",
+     "product": "Zapier",
+     "publisher": "Zapier",
+     "howUsed": "A run goes on hold when something outside it has to be fixed, for example an app that has lost its connection, or a usage allowance that has run out. The data that started it is kept, so it can be replayed once the cause is dealt with.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Notification banner",
+     "url": "https://design-system.service.gov.uk/components/notification-banner/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Use a banner sparingly, at most one per page, for something such as a service-wide problem. It is a labelled region above the main heading, and related messages are combined into one.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Replay",
+     "url": "https://www.inngest.com/docs/platform/replay",
+     "product": "Inngest",
+     "publisher": "Inngest",
+     "howUsed": "After a fix, a person picks a time span and statuses and replays the affected runs together. The documentation warns that messages or charges can happen a second time, so side effects need checking first.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Joins the notice, the reconnection and the release into one short flow, and flags items that went stale while waiting. Reconnecting is simulated and never asks for a real sign-in.",
+   "whenToUse": [
+    "Work depends on an outside account that can sign out, expire or hit a limit",
+    "Items can safely wait and be sent later",
+    "People need reassurance that nothing disappeared"
+   ],
+   "whenNotToUse": [
+    "Work that is worthless when late, such as a table booking for tonight: ask at once",
+    "The app itself is offline: use an offline outbox",
+    "A single failure caused by the item's own data: use a retry on that item"
+   ],
+   "controls": [
+    {
+     "input": "Click Reconnect",
+     "does": "Open the permission step and restore the service"
+    },
+    {
+     "input": "Tick or untick an item",
+     "does": "Choose whether it goes when released"
+    },
+    {
+     "input": "Click the release button",
+     "does": "Send the ticked items one after another"
+    },
+    {
+     "input": "Click an item name",
+     "does": "See what it holds and since when"
+    },
+    {
+     "input": "Escape",
+     "does": "Close the permission step without changing anything"
+    }
+   ],
+   "portingNotes": "Store the trigger data with an idempotency key so a release cannot act twice. Web: region banner plus a list with checkboxes. SwiftUI: a Section with a prominent button and ASWebAuthenticationSession for the reconnect. Compose: Card plus Custom Tabs.",
+   "tasks": [
+    "Deliveries have dried up. Get things moving again",
+    "Make sure nobody is sent something they already picked up themselves",
+    "One of them still will not go. Find out why and sort it out",
+    "You are worried some work has vanished. Satisfy yourself that it has not"
+   ],
+   "buildNotes": "Text inside curly quotes is screen text; everything else is direction for the builder and must not be printed. SCENARIO: Quill Street Print, a print shop that books couriers automatically with the fictional Swiftway. Fixed time Wednesday 14 April 2027, 9:15. Page “Parcels”. Above the heading, one notice: “5 parcels are waiting for Swiftway”, body “Swiftway signed us out yesterday at 3:40 pm. Nothing is lost. The parcels will be booked once it is connected again.” Button “Reconnect Swiftway”, link “See the 5 parcels”.\nITEMS: “Wedding invitations, Amara Bello”, “200 menus, The Tin Kettle”, “Exhibition posters, Dovecote Gallery”, “Business cards, Rhodri Vaughan-Llewellyn and Partners Chartered Surveyors” (long), “Year 6 leavers' book, Hartfell Primary”. Each shows “Waiting since yesterday, 3:52 pm” and so on, oldest first.\nRECONNECT: small modal “Connect to Swiftway”, one sentence on what the shop may do, “Allow” and “Not now”. No name or password fields. Allow shows “Connecting” for 1.2s, then the notice becomes “Swiftway is connected. Choose what to book.” The list has checkboxes, all ticked except the one that changed: posters, “Collected from the shop this morning, so we left it out”. Primary button counts live: “Book 4 parcels”.\nRELEASE: items go one by one (about 700ms), each row turning into “Booked, collection today 2:00 pm”. The business cards fail: “Swiftway needs a phone number for this address”. That row gets a phone field and “Book it”. Accept 7 to 15 digits, spaces allowed; the error sits by the field. Final line: “3 booked, 1 needs a phone number, 1 left out”, then “All sorted” when finished. The left-out item offers “Book it anyway” and “Remove”.\nCONSIDERED DETAIL: before release, re-check the world. Anything that changed while it waited is set aside with the reason instead of being sent blindly.\nSTATES: none held: no notice at all, ordinary list; one: “1 parcel is waiting”; many: over 8, show 5 then “Show 23 more”, with a tick-all box using aria-checked mixed; loading; reconnect refused or closed: notice stays and says “Still not connected”; connection drops during release: unsent items go back to waiting and sent ones keep their result. Never book a row twice, even on double click.\nKEYBOARD: modal traps focus, starts on “Allow”, Escape closes and returns to the button. After connecting, focus moves to the list heading. Progress in one polite live region, a total rather than every row.\nRESPONSIVE: phone puts the primary button in a sticky bottom bar with 44px targets.\nLOOK: minimal, white space, warning tone only on the notice icon and edge. PREVIEW: the waiting state, then a loop through connected and booked.",
+   "related": [
+    "failed-run-retry",
+    "automation-list",
+    "offline-outbox-banner"
+   ],
+   "simulates": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "failed-run-retry",
+   "name": "Failed Run Retry",
+   "level": "pattern",
+   "summary": "See which step of a run failed, fix the one thing it needs, and carry on from there without repeating the rest.",
+   "description": "A failed run is shown as its steps in order, with the finished ones clearly finished and the broken one open. The reason is in ordinary words with the missing value right beside it. The main button continues from that step and says what will not happen again. Starting over is possible, but it warns about what would be done twice.",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "logistics",
+    "productivity"
+   ],
+   "styles": [
+    "dense-pro"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard"
+   ],
+   "aka": [
+    "retry failed step",
+    "resume workflow",
+    "rerun from failure",
+    "run details",
+    "failed job screen",
+    "resubmit flow",
+    "continue from error"
+   ],
+   "tags": [
+    "retry",
+    "partial-success",
+    "error-recovery",
+    "steps",
+    "idempotent"
+   ],
+   "sources": [
+    {
+     "title": "View all executions",
+     "url": "https://docs.n8n.io/workflows/executions/all-executions/",
+     "product": "n8n",
+     "publisher": "n8n",
+     "howUsed": "A failed execution can be retried using either the current version of the workflow or the version that failed. The retry uses saved results, so completed nodes are not repeated, while the failed node handles all its items again.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Troubleshoot a cloud flow",
+     "url": "https://learn.microsoft.com/en-us/power-automate/fix-flow-failures",
+     "product": "Power Automate",
+     "publisher": "Microsoft",
+     "howUsed": "Opening a failed run marks the step that broke, and choosing it shows the error with advice on fixing it. The person can then resubmit the run. Extra columns help pick out one run by what started it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Progress indicator",
+     "url": "https://carbondesignsystem.com/components/progress-indicator/usage/",
+     "product": "Carbon Design System",
+     "publisher": "IBM",
+     "howUsed": "Completed, current, waiting and error steps each have their own mark. An error step explains the problem and how to solve it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Leaves out the choice between old and new versions and explains the consequence of each kind of retry instead. The fix is made in the run, not in a builder. All steps are simulated.",
+   "whenToUse": [
+    "Multi-step work where early steps have real effects, such as bookings or payments",
+    "The cause can usually be fixed by supplying or correcting one thing",
+    "Staff, not engineers, clear the failures"
+   ],
+   "whenNotToUse": [
+    "Short jobs that are safe to repeat: retry them quietly",
+    "A service outage that hits everything: hold the items and show one notice",
+    "Failures needing a code change: route them to the people who own it"
+   ],
+   "controls": [
+    {
+     "input": "Choose a run in the list",
+     "does": "Show its steps with the broken one open"
+    },
+    {
+     "input": "Edit the value in the broken step",
+     "does": "Supply what was missing"
+    },
+    {
+     "input": "Click Carry on",
+     "does": "Continue from the broken step"
+    },
+    {
+     "input": "Click Start again",
+     "does": "Repeat everything, after a warning"
+    },
+    {
+     "input": "Up and Down in the run list",
+     "does": "Move between runs"
+    }
+   ],
+   "portingNotes": "Persist each step's output and an idempotency key. Web: listbox plus detail pane, ol for steps, aria-current=step. SwiftUI: NavigationSplitView with DisclosureGroup steps. Compose: ListDetailPaneScaffold. Disable the button on the server side as well as in the interface.",
+   "tasks": [
+    "The buyer is asking where their paperwork is. Get their shipment over the line",
+    "Do that without paying twice for the sea crossing",
+    "One of these broke for a reason you cannot fix yourself. Pass it to somebody who can",
+    "You typed something wrong while putting it right. Recover from that"
+   ],
+   "buildNotes": "Text inside curly quotes is screen text; everything else is direction for the builder and must not be printed. SCENARIO: Tidewell Freight, a small freight forwarder. Fixed time Thursday 15 April 2027, 11:05. Left pane “Bookings that stopped”, each run headed by who and what, not an id: “Aldous Ceramics, 18 crates to Bergen”, “Stopped at step 3 of 5, 10:41 am”; “Moss & Hart Furniture, 1 container to Halifax”, “Stopped at step 2 of 5, 9:15 am”; “Sorrel Bay Organics Wholesale Distribution, 6 pallets to Rotterdam via Felixstowe”, “Stopped at step 5 of 5, yesterday”.\nSTEPS for Aldous: 1 “Read the order” done, “18 crates, 2,140 kg”. 2 “Reserve space on the ship” done, “Reserved on the Marit, sails Sat 17 Apr”. 3 “Book the lorry” stopped: “The lorry company needs a postcode for the pick-up address.” Field “Pick-up postcode”, address shown above it. 4 “Send the customs forms” not started. 5 “Email the customer” not started. Finished steps collapse to one line and can be opened.\nMAIN ACTION: “Carry on from step 3”. Beside it, plain text: “Steps 1 and 2 are finished and will not be repeated.” Empty postcode: field error “Enter a postcode”. Accept common formats loosely (5 to 8 letters and digits with optional space) and keep what was typed. On continue, step 3 shows a small spinner 1.2s, then done; 4 and 5 follow at 700ms. Finish: “Finished at 11:06 am” with what was done; the run leaves the left list after the person moves on, not under their cursor.\nSTART AGAIN: a quiet secondary button. Opens a dialog “Start from the beginning?”, body “This would reserve space on the ship a second time.” Buttons “Keep the first booking” (focused) and “Start again anyway”.\nOTHER RUNS: Moss & Hart stopped because “The ship is full. Someone has to choose another sailing.” Offer two later sailings as radios. Sorrel Bay: the email address bounced, field prefilled with an address that has a visible typo. A run that fails twice on the same step says “Stopped here again” and offers “Ask a colleague”, which picks from three names and shows “Waiting for Jonah”.\nCONSIDERED DETAIL: the button states where it starts and the line beside it states what will not happen twice.\nSTATES: none: “Every booking went through”; loading; load error; run being handled by another person: “Freya is fixing this now” with fields read-only; second click ignored while running.\nKEYBOARD: list is a listbox with arrows; Enter moves to the detail heading. Enter in the field continues. Live region announces step changes. Technical details sit behind “Details for support” with a copy button.\nRESPONSIVE: under 760px list and detail become two screens with Back; the main action sticks to the bottom.\nLOOK: dense-pro, compact rows, 13px meta text, tabular numbers, colour only on the stopped step. PREVIEW: Aldous with step 3 open, then completing on a loop.",
+   "related": [
+    "held-items-queue",
+    "fix-check-progress",
+    "automation-list"
+   ],
+   "simulates": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "automation-test-run",
+   "name": "Automation Test Run",
+   "level": "pattern",
+   "summary": "Try an automation on a real record before switching it on: see each step it would take, with nothing sent.",
+   "description": "Pick someone real and the automation is walked through for them. The steps that would happen light up, the ones that would not say why, and any message appears filled in with that person's details. A steady line makes clear that nothing has been sent. If the automation would never start for that record, that is the first thing you read.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "creation-editing",
+   "domains": [
+    "productivity"
+   ],
+   "styles": [
+    "playful",
+    "organic"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard"
+   ],
+   "aka": [
+    "dry run",
+    "test workflow",
+    "simulate automation",
+    "preview automation",
+    "try before turning on",
+    "sandbox run",
+    "test with a contact"
+   ],
+   "tags": [
+    "dry-run",
+    "preview",
+    "real-data",
+    "trust",
+    "before-publish"
+   ],
+   "sources": [
+    {
+     "title": "Test your legacy workflow",
+     "url": "https://knowledge.hubspot.com/workflows/test-your-workflow",
+     "product": "HubSpot workflows",
+     "publisher": "HubSpot",
+     "howUsed": "Choose a record and the path it would follow is highlighted with simulated outcomes, without enrolling it or carrying out the actions. A record that does not qualify produces an error with expandable reasons.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Fraud prevention rules",
+     "url": "https://docs.stripe.com/radar/rules",
+     "product": "Stripe Radar",
+     "publisher": "Stripe",
+     "howUsed": "Testing a rule before adding it reviews how it would have performed on recent payments, simulated over six months, so a rule that is too broad can be seen first.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Testing automations",
+     "url": "https://www.home-assistant.io/docs/automation/testing/",
+     "product": "Home Assistant",
+     "publisher": "Home Assistant",
+     "howUsed": "Single conditions and actions can be tried from the editor, but running them affects real devices. This is the contrast that makes a clear statement about real effects necessary.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Combobox Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C",
+     "howUsed": "Typing filters a list, arrows move through suggestions while focus stays in the field, Enter accepts and Escape closes.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "One fixed automation with four steps and eight records. The result is a filled-in message instead of a technical log, and it goes out of date visibly when the wording is edited.",
+   "whenToUse": [
+    "Turning on something that will contact people or change records",
+    "Rules with conditions that are easy to get slightly wrong",
+    "People who learn by example instead of reading settings"
+   ],
+   "whenNotToUse": [
+    "Actions with no outside effect that are easily undone: just switch it on",
+    "When a simulation cannot be faithful: say so and send a real one to yourself",
+    "Bulk changes: show how many records match as well as one example"
+   ],
+   "controls": [
+    {
+     "input": "Type a name or pick from the list",
+     "does": "Choose who to try it on"
+    },
+    {
+     "input": "Click Try it",
+     "does": "Walk through the steps for that record"
+    },
+    {
+     "input": "Edit the message",
+     "does": "Change the wording; earlier results are marked as old"
+    },
+    {
+     "input": "Click Turn on",
+     "does": "Switch the automation on"
+    },
+    {
+     "input": "Escape",
+     "does": "Close the name list"
+    }
+   ],
+   "portingNotes": "Run the same decision code as production with every side effect stubbed, never a separate copy of the logic. Web: combobox plus ordered list. SwiftUI: searchable picker and a List of steps. Compose: ExposedDropdownMenuBox.",
+   "tasks": [
+    "Before this goes live, satisfy yourself that it says the right thing to a customer",
+    "Find a case where nobody would hear anything, and learn the cause",
+    "The wording is too stiff. Improve it and make sure it still reads well",
+    "You are nervous that a customer has just been contacted. Check"
+   ],
+   "buildNotes": "Text inside curly quotes is screen text; everything else is direction for the builder and must not be printed. SCENARIO: Puddle Paws, a dog day-care. Automation “Vaccination reminder”. Fixed date Monday 3 May 2027. Left: the four steps. Right: the try-out. On narrow screens the try-out goes above the steps.\nSTEPS: 1 “A dog's vaccination runs out in the next 30 days”. 2 “The dog has a stay booked”. 3 “Text the owner”. 4 “After 7 days, tell the front desk if it is still not updated”.\nPICKER: combobox labelled “Which dog?” with eight records, each with a small drawn face in a different coat colour, owner and one fact. Biscuit (Noor Haddad, runs out 21 May, booked 28 May, complete). Pickle (Tom Ashby, runs out 2 Sept: would not start). Mabel (Greta Lind, runs out 11 May, no stay booked: stops at step 2). Otis (Femi Adeyemi, runs out 19 May, booked, no mobile number: step 3 cannot happen). Dumpling (runs out 7 May, booked). Sir Barnaby Wigglesworth the Third (long name). Plum (no vaccination date on file). Juno (already up to date). Default pick is one that would really start, with two suggested alternatives beneath: “Try one that is not due”.\nRESULT for Biscuit: headline “Biscuit's owner would get a text”. Steps 1 to 4 reveal in order at 180ms each with a tick and a date: “Today”, “Today”, “Today, 10:00 am”, “Mon 10 May”. The message is a bubble: “Hi Noor, Biscuit's vaccination runs out on 21 May, before the stay on 28 May. Could you send us the new certificate?” Values filled from the record are lightly underlined. Fixed line beside the button: “Only a try-out. Nothing is sent.” It stays before, during and after.\nOTHER RESULTS: Pickle: “This would not start for Pickle” with “Runs out on 2 September, which is more than 30 days away”. Mabel: “It would stop at step 2”. Otis: “Otis's owner has no mobile number, so the text could not go”. Plum: “There is no vaccination date for Plum”. Steps not reached are muted and labelled “Would not happen”, never hidden.\nEDITING: step 3 opens a text area with chips for “dog”, “owner”, “date”. After an edit the last result gets “From before your change” and the button reads “Try it again”. Empty message blocks with “Write a message first”.\nTURN ON: always available, not gated. Next to it “Tried on 2 dogs”. After turning on: “On. The first text would go tomorrow at 10:00 am” with “Turn off”.\nCONSIDERED DETAIL: show the exact words a real person would receive, not a row saying the step passed.\nSTATES: no records: “Add a dog first, then try it here”; loading the list; name not found: “No dog by that name”; try-out error: “The try-out did not finish. Nothing was sent.”\nKEYBOARD: combobox per the standard pattern; focus moves to the result headline, which is announced once. No confetti. Reduced motion shows all steps at once.\nLOOK: playful, rounded, friendly coat colours from tokens, still calm. PREVIEW: Biscuit's result, then Pickle's, alternating.",
+   "related": [
+    "automation-step-results",
+    "automation-list",
+    "when-then-rule-builder"
+   ],
+   "simulates": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "fix-check-progress",
+   "name": "Fix Check Progress",
+   "level": "component",
+   "summary": "Follow a fix as it is checked on past cases, then on the next real ones, until it is proven or the problem comes back.",
+   "description": "Marking something fixed is a claim, not proof. After a fix, this card checks a few known cases, then watches the next real ones and counts them. It says when the fix is holding up and only then calls it finished. If the problem returns, the exact case is shown next to what was expected, along with what was tried last time.",
+   "formFactors": [
+    "tablet",
+    "desktop"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "food",
+    "education"
+   ],
+   "styles": [
+    "material"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "glance"
+   ],
+   "aka": [
+    "validate fix",
+    "verify fix",
+    "fix verification",
+    "monitoring after fix",
+    "regression check",
+    "issue came back",
+    "proof of fix"
+   ],
+   "tags": [
+    "verification",
+    "regression",
+    "evidence",
+    "progress",
+    "quality"
+   ],
+   "sources": [
+    {
+     "title": "Page indexing report",
+     "url": "https://support.google.com/webmasters/answer/7440203",
+     "product": "Google Search Console",
+     "publisher": "Google",
+     "howUsed": "After a fix, pressing a button checks a few known pages at once and stops if the problem is still there. Otherwise it goes through the rest, showing at each stage how it is going and ending in a clear pass or fail, and a fail links to the page that caused it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Issue Status",
+     "url": "https://docs.sentry.io/product/issues/states-triage/",
+     "product": "Sentry",
+     "publisher": "Sentry",
+     "howUsed": "A problem marked resolved that happens again is labelled as regressed, so it is recognised as an old one returning and not treated as new.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Status indicators",
+     "url": "https://carbondesignsystem.com/patterns/status-indicator-pattern/",
+     "product": "Carbon Design System",
+     "publisher": "IBM",
+     "howUsed": "A status combines at least two of colour, shape and symbol, usually with words. Items that need no action can be plain text, and too many indicators at once make all of them weaker.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Shrinks a process of days to seconds, counts real items instead of web pages, and keeps the previous attempt on the card. The stream of new cases is simulated.",
+   "whenToUse": [
+    "A fix to a repeated process whose results can be checked one by one",
+    "The cost of the problem returning quietly is high",
+    "People need to know when they can stop watching"
+   ],
+   "whenNotToUse": [
+    "One-off repairs: a simple done is honest",
+    "When nothing can check the result automatically: ask a person to confirm",
+    "Very rare cases: say it may be weeks before there is proof"
+   ],
+   "controls": [
+    {
+     "input": "Choose a problem",
+     "does": "Open its card"
+    },
+    {
+     "input": "Click Start checking",
+     "does": "Test old cases, then watch new ones"
+    },
+    {
+     "input": "Click the count",
+     "does": "See each case checked so far"
+    },
+    {
+     "input": "Click the returned case",
+     "does": "Compare it with what was expected"
+    },
+    {
+     "input": "Click Try another fix",
+     "does": "Record a new change and check again"
+    }
+   ],
+   "portingNotes": "Keep the state on the server; a phone or tablet only displays it. Web: progress element with text and a polite live region. SwiftUI: Gauge or ProgressView with a written value. Compose: LinearProgressIndicator with semantics.",
+   "tasks": [
+    "You changed something this morning. Can you relax about it yet?",
+    "One of these was supposed to be dealt with. See how it slipped through",
+    "A colleague asks how sure you are. Give an answer, and what it is based on",
+    "Deal with the one nobody has touched"
+   ],
+   "buildNotes": "Text inside curly quotes is screen text; everything else is direction for the builder and must not be printed. SCENARIO: Bright Fork Kitchens cooks lunches for schools and prints a label for each tray. Screen “Label problems” with three problems at different stages, so every state is reachable without hidden switches. Fixed date Wednesday 12 May 2027.\nA “Allergy line missing”, 14 labels affected, change made today 8:10 am: “Read allergies from the recipe card, not the old sheet”. Being proven. B “Wrong school name on trays”, marked solved 3 May, came back. C “Dates printed as American”, not started, change is ready.\nSTAGES as three short steps: “5 old labels”, “Next 20 labels”, “Fixed”. Headline changes: “Checking old labels”, “Watching new labels, 12 of 20 right so far”, “Holding up, 5 to go”, “Fixed. 25 labels checked, none wrong.” Under it one line on what happens if nothing more is done: “We will tell you if one is wrong.” New labels arrive about every 1.5s; pause while the page is hidden. A clear dated outcome stays afterwards: “Proven today, 9:52 am”.\nFAILED CARD (B): headline “It came back on label 13”. Two label drawings side by side, “Printed” and “Should have been”, with the wrong line marked by an icon and an outline as well as colour. School names: “Ashcombe Primary” printed for “Ashcombe Junior”. Below: “What we tried on 3 May: matched schools by name”. Button “Try another fix” offers two prepared changes: “Match schools by their number” and “Ask the cook to pick when two are alike”, then starts checking.\nSAMPLE FAILS AT ONCE: for C, one choice “Use the tablet's own date setting” fails on old label 2 in under 2s and says “Still wrong on an old label, so we stopped”. The other passes.\nLIST OF CHECKED CASES: opens beneath, newest first, each with number, school and right or wrong. Only wrong ones carry strong colour. Label 9 “Could not be read” counts as neither and is said separately.\nCONSIDERED DETAIL: nothing says Fixed until real cases have proved it, and a returning problem remembers what was tried.\nSTATES: no problems: “No label problems”; one; many; slow stream: “No new labels since 11:20 am. Still watching.”; loading; checker offline: “We cannot see new labels at the moment”, never a false pass. Leaving and returning keeps progress. “Stop watching” is a quiet action with undo.\nKEYBOARD: list left, detail right; ordinary buttons; count announced at 5, 10, 15, 20 only. Text always carries the state.\nRESPONSIVE: under 700px the problem list becomes a top select-style list and label drawings stack.\nLOOK: material, tonal cards, large readable count. PREVIEW: card A counting from 12 to 20, then Fixed, then again.",
+   "related": [
+    "failed-run-retry",
+    "corrected-entry-log",
+    "version-history-panel"
+   ],
+   "simulates": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "folded-activity-feed",
+   "name": "Folded Activity Feed",
+   "level": "component",
+   "summary": "Read a day's activity in a few lines: repeats fold into one with a count, and problems always stay in view.",
+   "description": "Similar entries close together become one sentence with a count you can open. Anything that went wrong stays outside the fold so it cannot hide among routine work. You can narrow the feed to people or to automatic work, and new entries wait behind a button instead of moving the text you are reading.",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "data-display",
+   "domains": [
+    "productivity",
+    "retail"
+   ],
+   "styles": [
+    "editorial"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "scroll"
+   ],
+   "aka": [
+    "activity log",
+    "audit log",
+    "grouped activity feed",
+    "event history",
+    "collapsed log entries",
+    "recent activity",
+    "who did what",
+    "timeline feed"
+   ],
+   "tags": [
+    "grouping",
+    "history",
+    "filter-by-actor",
+    "day-headings",
+    "new-items"
+   ],
+   "sources": [
+    {
+     "title": "Log Patterns",
+     "url": "https://docs.datadoghq.com/logs/explorer/analytics/patterns/",
+     "product": "Datadog Log Explorer",
+     "publisher": "Datadog",
+     "howUsed": "Lines with similar text are clustered into one pattern with the varying values highlighted. Opening a pattern shows sample lines behind it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Activity",
+     "url": "https://www.home-assistant.io/integrations/logbook/",
+     "product": "Home Assistant",
+     "publisher": "Home Assistant",
+     "howUsed": "Events appear newest first. They can be narrowed by what triggered them, including a person, an automation or a script, and the chosen filter is remembered.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Timeline",
+     "url": "https://design-patterns.service.justice.gov.uk/components/timeline/",
+     "product": "MOJ Design System",
+     "publisher": "UK Ministry of Justice",
+     "howUsed": "Each event has a short title, a date, who or what caused it and an optional brief description. Newest comes first by default, and an unknown time is left out instead of being filled with a placeholder.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Feed Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/feed/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C",
+     "howUsed": "In a feed, each entry is a labelled article. Page Down and Page Up move between entries, and the feed is marked busy while content is being added.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Folds by who, what and closeness in time with one simple rule instead of text clustering. Problems are split out, which the log tools leave to filters. The history is a fixed fictional two days.",
+   "whenToUse": [
+    "People and software both act on the same records",
+    "Routine events outnumber interesting ones",
+    "Someone asks what happened today and who did it"
+   ],
+   "whenNotToUse": [
+    "Legal or security audits that need every raw line: offer a table and export",
+    "Fewer than about ten entries a day: just list them",
+    "Tasks that still need doing: use a to-do list or inbox"
+   ],
+   "controls": [
+    {
+     "input": "Click a folded line or Enter",
+     "does": "Open the entries inside it"
+    },
+    {
+     "input": "Choose who",
+     "does": "Show everyone, people only or automatic work only"
+    },
+    {
+     "input": "Click the new-entries button",
+     "does": "Add what has arrived and move to the top"
+    },
+    {
+     "input": "Page Down and Page Up",
+     "does": "Go to the next or previous entry"
+    },
+    {
+     "input": "Click Show earlier",
+     "does": "Load the day before"
+    }
+   ],
+   "portingNotes": "Fold when displaying, never when storing. Web: day sections with ordered lists and disclosure buttons. SwiftUI: List with sections and DisclosureGroup. Compose: LazyColumn with stickyHeader. Keep the scroll anchor when rows are added above.",
+   "tasks": [
+    "Find out whether anyone was missed when the audience was contacted",
+    "A price looks odd. Work out which colleague touched it",
+    "Ignore what the computer did and see only what your colleagues got up to",
+    "While you are reading, more keeps happening. Catch up without losing your place"
+   ],
+   "buildNotes": "Text inside curly quotes is screen text; everything else is direction for the builder and must not be printed. SCENARIO: Marlow Row, a small theatre's box office. Fixed time Friday 21 May 2027, 4:30 pm. Page “Activity”. Filter as a three-part radio group: “Everyone”, “People”, “Automatic”.\nTODAY: “4:12 pm Lena Osei moved 6 wheelchair spaces to row C” (folded, 6). “3:00 pm Reminders sent to 64 ticket holders” (folded, automatic). Directly under it, never folded: “2 reminders could not be delivered” with “See who”. “1:47 pm Rafael Costa changed the Saturday matinee from £18 to £16”, note “Matches the leaflet”. “11:05 am Door list printed”. “10:20 am Lena Osei refunded 3 tickets, £54.00” (folded, 3 at £18.00 each). “9:00 am Seats released from 11 unpaid bookings” (folded, automatic). YESTERDAY has six more, including one entry with no recorded time: show it without a time, last in its day, not as midnight.\nFOLD RULE: same actor, same kind of action, each within 60 minutes of the next, at least 3 entries. Two alike stay separate. The sentence carries the count and what is common; opening lists the parts that differ, such as names and seats, 8 at first then “Show all 64”. Never fold across midnight, people with software, or failures with successes. Failed items are removed from the count: 66 tried, 64 sent, 2 failed, and the two lines agree.\nEACH ENTRY: time in a narrow left column, one sentence with actor first for people, small text label “Automatic” for software (not only an icon). Exact date and time on focus and hover via a real time element. Long case: “Bartholomew Featherstone-Abernathy exchanged 4 tickets for The Lighthouse Keeper's Daughter and Other Stories, evening performance”.\nNEW ENTRIES: after about 12s two arrive. If scrolled to the top and nothing is open, insert quietly; otherwise show the button “2 new”. Pressing it inserts, scrolls up and marks them with a thin line that stays until the next visit.\nCONSIDERED DETAIL: trouble never folds. Routine shrinks, exceptions stay.\nSTATES: loading: day heading plus 5 text outlines; none: “Nothing has happened yet today”; none for a filter: “No one on the team has done anything today” plus “Show everyone”; load-more error stays at the bottom: “Earlier days did not load” with “Try again”; end: “That is everything since 2 March”.\nKEYBOARD: arrow keys in the filter; Tab reaches folded lines and links; Page Up and Page Down hop entries only when focus is in the feed. Opening keeps the button in place.\nRESPONSIVE: phone moves the time above the sentence in small text; filter spans the width.\nLOOK: editorial, serif day headings, generous line height, rules instead of cards and avatars. PREVIEW: the 64 line opens and closes slowly.",
+   "related": [
+    "since-last-visit-summary",
+    "field-change-history",
+    "automation-list"
+   ],
+   "simulates": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "since-last-visit-summary",
+   "name": "Since Last Visit Summary",
+   "level": "pattern",
+   "summary": "Come back after a day or a week and read what changed, what needs you, and nothing you have already seen.",
+   "description": "The summary covers exactly the gap since you last looked, whether that was an hour or nine days. What needs an answer comes first, then what happened, in sentences that open to the original. It stays put until you say you are caught up, so glancing at it on the way to something else does not lose your place.",
+   "formFactors": [
+    "phone",
+    "tablet"
+   ],
+   "category": "data-display",
+   "domains": [
+    "travel",
+    "productivity"
+   ],
+   "styles": [
+    "native-ios"
+   ],
+   "interactions": [
+    "tap",
+    "scroll",
+    "keyboard"
+   ],
+   "aka": [
+    "catch up summary",
+    "while you were away",
+    "recap",
+    "daily digest",
+    "what's new since last visit",
+    "morning briefing",
+    "unread summary"
+   ],
+   "tags": [
+    "digest",
+    "unread",
+    "catch-up",
+    "needs-you",
+    "sources"
+   ],
+   "sources": [
+    {
+     "title": "Guide to AI features in Slack",
+     "url": "https://slack.com/help/articles/25076892548883-Guide-to-AI-features-in-Slack",
+     "product": "Slack recaps",
+     "publisher": "Slack",
+     "howUsed": "A morning recap summarises unread activity in channels the person picked. After several days away it covers all the missed days, and a sources option leads back to the original messages.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Indicators, Validations, and Notifications: Pick the Correct Communication Option",
+     "url": "https://www.nngroup.com/articles/indicators-validations-notifications/",
+     "product": "NN/g research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Separates passive messages, which are easily missed, from messages that need a response. Anything a person has to act on should not depend on a short-lived or faint cue.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Task list",
+     "url": "https://design-system.service.gov.uk/components/task-list/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Each row is one large link with its status to the right. Finished items are plain text without a coloured tag, so attention goes to what is still open.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Covers bookings and events from one business instead of chat, uses fixed sentences and not generated ones, and needs an explicit press to mark everything as seen.",
+   "whenToUse": [
+    "People open the product a few times a week, at uneven intervals",
+    "Most of what happened needs no action",
+    "There is a record behind every line that can be opened"
+   ],
+   "whenNotToUse": [
+    "People who keep it open all day: a live feed fits better",
+    "Emergencies: send a notification when they happen",
+    "When the summary cannot link to its source"
+   ],
+   "controls": [
+    {
+     "input": "Tap a line",
+     "does": "Open the booking or message behind it"
+    },
+    {
+     "input": "Tap an answer button",
+     "does": "Deal with it from the summary"
+    },
+    {
+     "input": "Tap the date line",
+     "does": "Look further back"
+    },
+    {
+     "input": "Tap I'm caught up",
+     "does": "Move the starting point to now"
+    },
+    {
+     "input": "Tap Undo",
+     "does": "Bring the summary back"
+    }
+   ],
+   "portingNotes": "Store the caught-up time per person on the server so it follows them between devices. SwiftUI: List with sections and NavigationLink. Compose: LazyColumn. Web: sections with headings and links.",
+   "tasks": [
+    "You had a long weekend off. Work out whether anything will bite you if you ignore it",
+    "A guest wants something from you. Give them an answer",
+    "You cleared it all away too soon. Get it back",
+    "You want to see further into the past than it is showing"
+   ],
+   "buildNotes": "Text inside curly quotes is screen text; everything else is direction for the builder and must not be printed. SCENARIO: Saltmarsh Cottages, three holiday lets run by one person: Curlew, Samphire and The Old Net Loft. Fixed time Monday 7 June 2027, 8:05 am; last caught up Thursday 3 June, 6:10 pm. Large title “Good morning”. Under it, a button: “Since Thursday, 6:10 pm”.\nSECTION “Needs you” with 2: “The Hendry family ask to arrive at 1 pm on Friday instead of 4 pm”, buttons “Allow 1 pm” and “Keep 4 pm”; extra line “The cleaner finishes at 12:30, so 1 pm works”. Second: “The boiler at Curlew is due its yearly check by 18 June”, button “Choose a day” offering three days.\nSECTION “What happened”: “3 new bookings, £1,240.00” (opens to £420.00 Samphire, £510.00 Curlew, £310.00 The Old Net Loft). “Samphire got a 5 star review from Ingrid”. “Marta cleaned Curlew on Saturday”. “The Old Net Loft is empty 14 to 18 June after a cancellation”. SECTION “No change”: one muted line “Prices, calendar links and door codes”.\nEvery line in What happened opens a small sheet with the original record: who, when, full text. Never state something without a record behind it.\nCAUGHT UP: button at the end of the content, “I'm caught up”. Pressing it shows “All caught up. Next time starts from now.” with “Undo”, which stays until the person leaves, no timer. Unanswered Needs you items remain visible after catching up; only the news clears. Just opening the screen never marks it as seen.\nDATE LINE: opens a small choice list: “Since Thursday, 6:10 pm”, “Last 7 days”, “Last 30 days”. Longer spans add grouping by week and keep counts right.\nCONSIDERED DETAIL: the gap sets the length. One day gives a few lines; nine days gives one line per kind of thing with counts.\nSTATES: nothing new: “Nothing has changed since Thursday” and the next known event, “Next: the Hendry family arrive Friday”; only news, nothing needed: “Nothing needs you” in the first section's place; one item; many: over 5 of a kind becomes a count; very long guest name wraps; loading keeps headings and shows line outlines; partly loaded: “Reviews could not be checked” with “Try again”, and the rest is shown; first ever visit: “This will show what changed between your visits”.\nANSWERS: button shows progress, then the row becomes “Told the Hendrys 1 pm is fine” with “Change”.\nKEYBOARD AND SCREEN READER: headings per section, whole row is a link, sheet returns focus. RESPONSIVE: single column up to 560px, centred beyond.\nLOOK: native-ios, inset grouped lists, large title that shrinks on scroll, 44px rows. PREVIEW: the summary at rest, slow scroll to the end and back.",
+   "related": [
+    "folded-activity-feed",
+    "missed-check-in-notice",
+    "approve-decline-or-ask"
+   ],
+   "simulates": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "field-change-history",
+   "name": "Field Change History",
+   "level": "component",
+   "summary": "Pick a price or a date to read its past: each earlier value, who replaced it and when, with a way to restore one.",
+   "description": "The history belongs to the value, not to a distant log. A small mark shows which values changed recently. Pressing one opens a short list beside it: the value then and now, the person or rule behind it and the reason if one was given. Putting an old value back adds a new line, so the record stays complete.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "overlay",
+   "domains": [
+    "retail",
+    "finance"
+   ],
+   "styles": [
+    "dense-pro",
+    "swiss"
+   ],
+   "interactions": [
+    "tap",
+    "hover",
+    "keyboard"
+   ],
+   "aka": [
+    "cell history",
+    "field history",
+    "who changed this",
+    "value history popover",
+    "edit history",
+    "change log per field",
+    "restore previous value"
+   ],
+   "tags": [
+    "history",
+    "popover",
+    "restore",
+    "audit",
+    "table-cell"
+   ],
+   "sources": [
+    {
+     "title": "Find what's changed in a file",
+     "url": "https://support.google.com/docs/answer/190843",
+     "product": "Google Sheets",
+     "publisher": "Google",
+     "howUsed": "Right-clicking a single cell offers its edit history. The help page also lists gaps: some changes, such as formatting and values changed by formulas, may not appear.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Record-level revision history",
+     "url": "https://support.airtable.com/docs/record-level-revision-history-overview",
+     "product": "Airtable",
+     "publisher": "Airtable",
+     "howUsed": "A record's feed attributes each change to a person or a source such as a named automation. An undo appears as a fresh entry by whoever pressed it, and how far back history goes depends on the plan.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Disclosure (Show/Hide) Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C",
+     "howUsed": "A real button opens and closes the extra content with Enter or Space and reports which way it is through aria-expanded.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Shows one field at a time with old and new values together, includes a reason, and states where the history stops. The history is held in memory for a fictional price list.",
+   "whenToUse": [
+    "Shared prices, dates, limits or addresses that several people and rules can edit",
+    "The question is about one value, asked while looking at it",
+    "Old values are useful enough to bring back"
+   ],
+   "whenNotToUse": [
+    "Following everything that happened to a customer: use a timeline",
+    "Long documents: use version history with a preview",
+    "Values that change by the minute: show a chart"
+   ],
+   "controls": [
+    {
+     "input": "Click a value or Enter",
+     "does": "Open its history beside it"
+    },
+    {
+     "input": "Click Put back",
+     "does": "Return to that earlier value as a new change"
+    },
+    {
+     "input": "Click Undo",
+     "does": "Reverse the change just made"
+    },
+    {
+     "input": "Arrow keys",
+     "does": "Move between values in the table"
+    },
+    {
+     "input": "Escape",
+     "does": "Close and return to the value"
+    }
+   ],
+   "portingNotes": "Record old value, new value, actor, reason and time at the data layer. Web: popover attribute or a non-modal dialog anchored to the cell. SwiftUI: .popover, which becomes a sheet on iPhone. Compose: Popup or ModalBottomSheet.",
+   "tasks": [
+    "A customer says they were quoted less last month. Settle it",
+    "Reverse something a colleague did by mistake, then decide they were right after all",
+    "Find out whether a figure was set by a human being",
+    "Look into something that has been the same from the start"
+   ],
+   "buildNotes": "Text inside curly quotes is screen text; everything else is direction for the builder and must not be printed. SCENARIO: Orrin Tile & Stone, a tile merchant's trade price list. Fixed time Tuesday 9 March 2027, 14:05. Table “Trade prices”, columns “Product”, “Price per m²”, “Lead time”, “Smallest order”. About 9 rows: “Penhale Slate, riven, 600 × 300” £34.50; “Cassis Limestone” £58.00; “Harrow White Metro” £17.20; “Reclaimed Belgian Encaustic Cement Tile, mixed border and field pattern” (long) £112.00; and so on.\nCHANGED MARK: values altered in the last 7 days have a small corner notch and the hidden text “changed Thursday”. Hover adds a quiet underline to every value so it is clear they can be pressed.\nPANEL for Penhale Slate, 320px wide, anchored beside the cell and flipped to stay on screen, the cell outlined while open. Title “Price, Penhale Slate”. Newest first: “£34.50 now. Was £31.00.” “Priya Nand, Thursday 4 March, 11:12” “Supplier put their price up”. Then “£31.00. Was £29.50.” “Price rule: keep a 40% margin, 6 January” with the text label “Automatic”. Then “£29.50 when added” “Imported from a spreadsheet, 12 May 2025”. Each older one has “Put back £31.00”.\nPUT BACK: asks for an optional short reason in the same panel, “Why? (optional)”, then “Put back £31.00”. The cell updates, a new top line says “£31.00 now. Was £34.50. You, just now” with “Undo”. If a rule set the value, warn in one line: “The price rule may change this again tonight.”\nCONSIDERED DETAIL: going back never erases. The history grows by one line, so the trail stays honest.\nSTATES: never changed: “Not changed since it was added, 12 May 2025”; one change; many: first 5 then “Show 14 earlier”; reason missing: leave it out, no filler; unknown person: “Someone who has left the team”; history ends: “We keep 2 years of changes”; loading: panel at final width with 3 line outlines, only after 200ms; error: “The history did not load” and “Try again”, value still readable; no right to edit: history shown without Put back; value edited by someone else while open: a line slides in and focus does not move.\nKEYBOARD: table uses role grid with roving focus, arrows, Home, End; Enter opens and focus goes to the panel title; Tab stays natural; Escape or a click elsewhere closes and returns focus to the cell. Popover is non-modal. Money and dates read in full to screen readers.\nRESPONSIVE: under 700px the table becomes rows with labelled values and the panel is a bottom sheet with 44px buttons.\nLOOK: dense-pro with swiss alignment, tabular numbers right-aligned, almost no colour. PREVIEW: Penhale Slate panel open, highlight moving down its three lines.",
+   "related": [
+    "version-history-panel",
+    "folded-activity-feed",
+    "corrected-entry-log"
+   ],
+   "simulates": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "saved-view-tabs",
+   "name": "Saved View Tabs",
+   "level": "component",
+   "summary": "Keep favourite filters as tabs, change them freely, and choose whether to save, copy or drop your changes.",
+   "description": "Each saved way of looking at a list is a tab with a count. Filtering inside one marks it with a dot and offers three clear choices: save it for everyone, keep it as a new tab, or go back. Until then only you see the change, and switching tabs does not lose it.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "navigation",
+   "domains": [
+    "retail",
+    "productivity"
+   ],
+   "styles": [
+    "swiss",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard",
+    "scroll"
+   ],
+   "aka": [
+    "saved filters",
+    "custom views",
+    "filter tabs",
+    "list views",
+    "smart views",
+    "unsaved view",
+    "view switcher"
+   ],
+   "tags": [
+    "filters",
+    "tabs",
+    "unsaved-changes",
+    "shared-views",
+    "overflow"
+   ],
+   "sources": [
+    {
+     "title": "Managing your views",
+     "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/managing-your-views",
+     "product": "GitHub Projects",
+     "publisher": "GitHub",
+     "howUsed": "Each view is a tab. Changing its filter, sort or grouping puts a dot by its name, and other people do not see the change until it is saved. Views can be duplicated, renamed, dragged into order and deleted.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Tabs Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C",
+     "howUsed": "Arrow keys move between tabs, Home and End jump to the ends, and Shift+F10 opens a tab's own menu when it has one.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Tabs",
+     "url": "https://design-system.service.gov.uk/components/tabs/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Tabs suit clearly labelled sections used by people who repeat tasks, and are a poor choice when content must be compared across them, because the rest is hidden.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Puts save, copy and discard in the open beside the filters instead of inside a menu, and adds an undo for deleting. Sharing with a team is simulated.",
+   "whenToUse": [
+    "The same few questions are asked of one list every day",
+    "A team shares the list but individuals explore it",
+    "Between two and about ten regular views"
+   ],
+   "whenNotToUse": [
+    "Two or three fixed states: plain filter buttons are simpler",
+    "Different kinds of content: use navigation",
+    "Dozens of private views: use a searchable menu"
+   ],
+   "controls": [
+    {
+     "input": "Click a tab or arrow keys",
+     "does": "Switch view"
+    },
+    {
+     "input": "Add or remove a filter",
+     "does": "Change what the list shows, only for you"
+    },
+    {
+     "input": "Click Save for everyone",
+     "does": "Make the change permanent in this tab"
+    },
+    {
+     "input": "Click Save as new",
+     "does": "Keep it as another tab"
+    },
+    {
+     "input": "Click Undo changes",
+     "does": "Return to the saved version"
+    },
+    {
+     "input": "Click the tab's menu or Shift+F10",
+     "does": "Rename, move, copy or delete"
+    }
+   ],
+   "portingNotes": "Keep a saved definition and a local draft per view. Web: tablist with a menu button beside the selected tab. SwiftUI: a scrolling row of buttons, or a sidebar on iPad. Compose: ScrollableTabRow. Put the active view and draft in the URL.",
+   "tasks": [
+    "You want to see one person's workload, but your colleagues should not notice anything different",
+    "Set up something you can come back to every morning",
+    "You narrowed things down too far and the page is empty. Get out of it",
+    "You got rid of one that was not yours to remove"
+   ],
+   "buildNotes": "Text inside curly quotes is screen text; everything else is direction for the builder and must not be printed. SCENARIO: Spoke & Chain, a two-shop bicycle repair business. Fixed date Tuesday 22 June 2027. Page “Repairs”, 34 fictional jobs with columns “Bike”, “Customer”, “Status”, “Mechanic”, “Shop”, “Promised”, “Price”. Compute all counts from the data.\nTABS: “All”, “Ready to collect”, “Waiting for parts”, “Late”, “Jobs over £200 at the Riverside shop” (long: cap the tab at 220px with an ellipsis and give the full name on focus, hover and in the heading above the list). Counts follow names in muted numbers. A plus button named “New view” at the end.\nFILTER ROW under the tabs: chips such as “Status: Waiting for parts” with a remove button, and “Add filter” opening a menu of Status, Mechanic, Shop, Price over. A chip opens to change its value.\nUNSAVED: any difference from the saved definition puts a dot after the name (with hidden text “changed, not saved”) and shows a line on the right of the filter row: “Only you see this” with “Save for everyone”, “Save as new” and “Undo changes”. If the person restores the original filters by hand, dot and line disappear by themselves. The line's space is reserved so the table does not jump. Draft changes stay when switching tabs. Save for everyone gives “Saved. Everyone sees this now.” with “Undo”.\nSAVE AS NEW: small inline popover, field “Name this view” prefilled from the filters, such as “Waiting for parts, Teodora”. Blank: “Give it a name”. Duplicate: “There is already a view called Late”. The original tab goes back to its saved state and the new one is selected.\nTAB MENU: “Rename”, “Move left”, “Move right”, “Make a copy”, “Delete”. All cannot be renamed or deleted. Delete acts at once with an “Undo” notice and selects the neighbour. Dragging a tab also reorders, with the menu as the keyboard way.\nOVERFLOW: tabs scroll sideways with fading edges, the selected tab always scrolled into view, and a “More” button at the end lists every view by full name.\nCONSIDERED DETAIL: the save choice appears only once there is something to save, and says who will see it.\nSTATES: no jobs match: “No repairs match these filters” with “Undo changes” or “Clear filters”; only one view; loading keeps tabs and outlines rows; save error: “That did not save. Your changes are still here.”; view deleted by a colleague while open: “Anouk deleted this view” with “Keep a copy”.\nKEYBOARD: tabs with roving focus, automatic activation because data is local; announce “Late, 4 repairs”. RESPONSIVE: phone turns filters into one “Filters, 2” button and rows into two-line items; the save choices stack.\nLOOK: swiss, underline tabs, hairline table, one accent. PREVIEW: switch to Waiting for parts, add a mechanic, dot appears, undo, repeat.",
+   "related": [
+    "field-change-history",
+    "automation-list",
+    "folded-activity-feed"
+   ],
+   "simulates": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "missed-check-in-notice",
+   "name": "Missed Check-in Notice",
+   "level": "component",
+   "summary": "Know when something that usually arrives has not, how unusual that is, and chase it or excuse it in one tap.",
+   "description": "Most systems report what happened; this one notices what did not. Each expected arrival has a usual time and some leeway. Late but normal stays quiet, truly missing comes to the top with its usual pattern beside it. If everything stops at once, it blames the connection first instead of listing every sender as missing.",
+   "formFactors": [
+    "phone",
+    "desktop"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "logistics",
+    "productivity"
+   ],
+   "styles": [
+    "material",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard",
+    "glance"
+   ],
+   "aka": [
+    "missed heartbeat",
+    "overdue report alert",
+    "no data alert",
+    "dead man's switch",
+    "late submission list",
+    "nothing received warning",
+    "missing report"
+   ],
+   "tags": [
+    "absence",
+    "expected-time",
+    "grace-period",
+    "reminder",
+    "overdue"
+   ],
+   "sources": [
+    {
+     "title": "Monitoring cron jobs",
+     "url": "https://healthchecks.io/docs/monitoring_cron_jobs/",
+     "product": "Healthchecks.io",
+     "publisher": "Healthchecks.io",
+     "howUsed": "The service expects a signal on a schedule. When the time passes it first waits through a grace period without alerting, and only then declares the job failed and sends an alert, so silence from a job is caught as well as an error.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Configuring checks",
+     "url": "https://healthchecks.io/docs/configuring_checks/",
+     "product": "Healthchecks.io",
+     "publisher": "Healthchecks.io",
+     "howUsed": "Each check has an expected interval and a grace time that absorbs normal delay. A check can also be paused so that it does not raise alerts.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Indicators, Validations, and Notifications: Pick the Correct Communication Option",
+     "url": "https://www.nngroup.com/articles/indicators-validations-notifications/",
+     "product": "NN/g research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Separates passive messages, which are easily missed, from messages that need a response. Anything a person has to act on should not depend on a short-lived or faint cue.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Watches people sending in a daily figure instead of servers, shows the usual pattern as evidence, and adds the everyone-is-silent case. Messages are not really sent.",
+   "whenToUse": [
+    "Regular reports, deliveries, readings or orders with a known rhythm",
+    "Silence is costly and easy to overlook",
+    "There is a sensible next step such as asking or entering it yourself"
+   ],
+   "whenNotToUse": [
+    "Irregular events with no pattern: there is nothing to be late for",
+    "Life-safety monitoring: use a certified alarm",
+    "Tracking staff presence: it reads as surveillance"
+   ],
+   "controls": [
+    {
+     "input": "Tap Ask them",
+     "does": "Send a short reminder and note the time"
+    },
+    {
+     "input": "Tap Enter it myself",
+     "does": "Type the figure yourself"
+    },
+    {
+     "input": "Tap Not today",
+     "does": "Excuse today only, with undo"
+    },
+    {
+     "input": "Tap a name",
+     "does": "See its usual pattern"
+    },
+    {
+     "input": "Tap the arrived line",
+     "does": "Open the list of those already in"
+    }
+   ],
+   "portingNotes": "Evaluate schedules on a server; a sleeping phone cannot notice silence. SwiftUI: List with swipe actions duplicated as buttons. Compose: ElevatedCard with AssistChip. Web: list with buttons and a polite live region.",
+   "tasks": [
+    "Decide who to chase and who to leave alone",
+    "Someone rang you with their figure. Get it into the system",
+    "One place is shut for repairs. Stop being bothered about it, but only for now",
+    "A customer swears theirs came through. See what you have"
+   ],
+   "buildNotes": "Text inside curly quotes is screen text; everything else is direction for the builder and must not be printed. SCENARIO: Cloudline Linen washes sheets for nine small hotels, which each send a morning count. Fixed time Wednesday 7 July 2027, 10:40. Title “Today's counts”. Headline “2 hotels have not sent a count”.\nMISSING: “Larkfield House”, “Usually in by 8:30. Nothing since Monday, 8:24 am.” “Pier & Lantern”, “Usually in by 9:00. Nothing yet today.” Each shows its last 10 days as small labelled marks at their arrival times, with an open ring for a missed day; a text equivalent computed from the data reads “Arrived on 8 of the last 10 days” for Larkfield and 9 for Pier & Lantern.\nLATE BUT NORMAL: a quiet group “Running a little late”: “The Wren”, “Often after 10:15. We will wait until 11:00.” No warning colour and no buttons beyond opening it.\nARRIVED: one folded line “6 have arrived” opening to name, time and count, such as “Hollin Bank, 8:12 am, 46 sheets”. Total is 2 + 1 + 6 = 9. Long name: “The Grand Esplanade Hotel and Winter Gardens (East Wing)”.\nACTIONS on a missing one: “Ask them” (primary) sends a short prepared text, shown before sending: “Morning, could you send today's sheet count when you have a moment?” with “Send” and “Not now”. Afterwards: “Asked at 10:41 am” and the button changes to “Ask again” after 30 minutes of page time. “Enter it myself”: numeric field “Sheets”, whole numbers 0 to 999, blank error “Enter a number”, zero allowed and confirmed as “0 sheets, entered by you”. “Not today”: moves it to “Excused today” with “Undo”, returns tomorrow by itself.\nTIME: the page clock moves one minute every 6s in the demo. At 11:00 The Wren arrives with 31; the headline and totals update. A count that arrives after the hotel was asked closes the item by itself.\nEVERYONE SILENT: reached from a real control, “Check yesterday”, which opens a day when nothing came after 9:05: “Nothing has arrived from anyone since 9:05 am. The problem is probably on our side.” with “Check the connection”. The individual names are not listed as missing.\nCONSIDERED DETAIL: the usual pattern is the evidence, so the person can judge how odd the silence is.\nSTATES: none missing: “All 9 are in” with the last arrival time; before anything is due: “The first count is due at 8:00”; one missing; many missing: over 5 folds after five; brand-new hotel: “New this week, so we do not know its usual time yet”, never flagged; loading; error.\nKEYBOARD: headings, buttons, inline form with Enter to save and Escape to cancel; focus returns to the row or the next one. RESPONSIVE: desktop places missing on the left and the rest on the right.\nLOOK: material, tonal warning card only for missing, plenty of space. PREVIEW: the default screen; The Wren arrives and moves into the arrived line, then resets.",
+   "related": [
+    "since-last-visit-summary",
+    "automation-list",
+    "corrected-entry-log"
+   ],
+   "simulates": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "corrected-entry-log",
+   "name": "Corrected Entry Log",
+   "level": "component",
+   "summary": "Correct a wrong entry without hiding it: the old value stays, struck through, with the new one, the reason and who.",
+   "description": "In a log that others rely on, a mistake should be fixed in the open. Correcting an entry draws a line through the old value and writes the new one next to it with initials, a time and a reason. Totals and warnings use the newest value, but nothing ever disappears, not even an entry added by mistake.",
+   "formFactors": [
+    "tablet",
+    "phone"
+   ],
+   "category": "creation-editing",
+   "domains": [
+    "health",
+    "sports",
+    "government"
+   ],
+   "styles": [
+    "paper"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard"
+   ],
+   "aka": [
+    "amend a record",
+    "strikethrough correction",
+    "logbook correction",
+    "audit trail entry",
+    "append-only log",
+    "error correction with reason",
+    "void entry"
+   ],
+   "tags": [
+    "amendment",
+    "strikethrough",
+    "append-only",
+    "reason",
+    "compliance"
+   ],
+   "sources": [
+    {
+     "title": "Other logs",
+     "url": "https://www.archives.gov/research/military/logbooks/other-logs",
+     "product": "Naval smooth logs",
+     "publisher": "US National Archives",
+     "howUsed": "The final version of a ship's log may not have erasures. A correction is normally a single line through the earlier entry, which stays readable, and the authorised keeper signs it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "21 CFR 11.10 Controls for closed systems",
+     "url": "https://www.law.cornell.edu/cfr/text/21/11.10",
+     "product": "Electronic records regulation",
+     "publisher": "Legal Information Institute, Cornell Law School",
+     "howUsed": "Electronic records need time-stamped audit trails of entries that create, change or delete them, and a change must not hide what was recorded before.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Timeline",
+     "url": "https://design-patterns.service.justice.gov.uk/components/timeline/",
+     "product": "MOJ Design System",
+     "publisher": "UK Ministry of Justice",
+     "howUsed": "Each event has a short title, a date, who or what caused it and an optional brief description. Newest comes first by default, and an unknown time is left out instead of being filled with a placeholder.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "A short daily sheet for one pool with initials instead of a legal signature. It shows the behaviour, not a compliant system.",
+   "whenToUse": [
+    "Safety, health, cash or maintenance logs that others may inspect",
+    "Several people write in one shared record",
+    "It matters that a value was wrong, not only what is right now"
+   ],
+   "whenNotToUse": [
+    "Drafts and personal notes: ordinary editing is kinder",
+    "Personal data that must be erased by law: a strike-through is not deletion",
+    "Long text: compare versions instead"
+   ],
+   "controls": [
+    {
+     "input": "Tap Correct on an entry",
+     "does": "Open a small form under it"
+    },
+    {
+     "input": "Choose a reason and Save",
+     "does": "Strike the old value and add the new one"
+    },
+    {
+     "input": "Tap Add a reading",
+     "does": "Write a new entry at the bottom"
+    },
+    {
+     "input": "Tap Strike out",
+     "does": "Cross out a whole entry added by mistake"
+    },
+    {
+     "input": "Escape or Cancel",
+     "does": "Leave everything as it was"
+    }
+   ],
+   "portingNotes": "Store corrections as new rows that point at the old one. Web: del and ins with visually hidden words, since many screen readers skip them. SwiftUI: Text with .strikethrough and an accessibility label. Compose: TextDecoration.LineThrough plus semantics.",
+   "tasks": [
+    "One figure this morning cannot be right. Put it right without looking as if you are covering something up",
+    "Somebody recorded the same thing two times. Deal with it",
+    "An inspector asks who altered the record and what it said originally. Answer them",
+    "You made a slip while fixing a slip"
+   ],
+   "buildNotes": "Text inside curly quotes is screen text; everything else is direction for the builder and must not be printed. SCENARIO: Lido Road Pool, the daily water test sheet. Fixed time Saturday 17 July 2027, 14:20. Title “Water tests”, date “Saturday 17 July”, signed in as “Dilys Marrow” with initials “DM”. Not medical or safety advice; ranges are printed on the sheet as the pool's own.\nCOLUMNS: “Time”, “Chlorine, mg/L” (“1.0 to 3.0”), “pH” (“7.2 to 7.6”), “Water, °C” (“26 to 29”), “By”. ROWS: 6:30 1.8, 7.4, 27.5, KO. 8:30 1.6, 7.4, 27.6, KO. 10:30 16.0 (slip for 1.6), 7.5, 27.8, DM. 12:30 1.4, 7.5, 28.0, DM. 12:30 same again, a duplicate. 13:00 already corrected: 72 struck through, 7.2 beside it, “KO, 13:06, Wrong decimal”.\nOUT OF RANGE: words plus icon: “Above the range”. 16.0 shows it. After correction to 1.6 the warning goes, but the crossed-out 16.0 remains.\nCORRECT: each row has a “Correct” button. The form opens under the row, pushing the rest down, with the four values prefilled. Change one or more. “What happened?” radios: “Typed it wrong”, “Wrong decimal”, “Read it wrong”, “Something else” (opens a short text field, required). Button “Save the correction”; nothing changed: “Change a value first”. No reason: “Choose what happened”. If the new value is still out of range, accept it and say “Saved. This is above the range, so test again.”\nRESULT: old value with one clean line through it, still 4.5:1 contrast, new value right after it in ink colour, and under the row “DM, 14:21, Typed it wrong”. Several corrections stack oldest to newest, for example 16.0, 6.1, 1.6. For screen readers: “16.0, crossed out, corrected to 1.6 by Dilys Marrow at 14:21, typed it wrong”.\nSTRIKE OUT: for the duplicate. Same reason step, whole row gets one line, remains in place, label “Struck out, DM, 14:22, Entered twice”. It leaves averages and counts. “Bring back” adds another note instead of deleting the first. There is no Delete anywhere.\nADD: “Add a reading” opens a blank line with the time filled in and decimal keyboards. Impossible values are questioned, not blocked: “72 is far outside anything we have seen. Is it 7.2?” with “Use 7.2” and “Keep 72”.\nCONSIDERED DETAIL: only the wrong part is crossed out, so a reader sees the mistake and the truth in one glance.\nSTATES: no entries: “No tests yet today”; one; full day of 14 scrolls with a sticky head; long name in the signature legend; loading; save error keeps the form filled: “Not saved yet. Your correction is still here.”; past day is locked: “This day is signed off” with who can reopen it.\nKEYBOARD: form takes focus at the first value, Enter saves, Escape cancels, focus returns to the row. RESPONSIVE: under 600px each test becomes a card with labelled values and full-width buttons.\nLOOK: paper, faint ruled lines, ink tones, clear type and not a handwriting font for data. PREVIEW: the 10:30 row being corrected, line drawn in 300ms, reset.",
+   "related": [
+    "field-change-history",
+    "version-history-panel",
+    "folded-activity-feed"
+   ],
+   "simulates": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "version-history-panel",
+   "name": "Version History Panel",
+   "level": "component",
+   "summary": "Browse earlier versions of a document, see what changed in each, and go back without losing what you have now.",
+   "description": "Named versions stand out and the many small automatic saves fold away between them. Choosing one shows the document as it was, with additions and removals marked. Going back saves today's version first, so it is a safe thing to try, and a single press reverses it.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "creation-editing",
+   "domains": [
+    "food",
+    "productivity"
+   ],
+   "styles": [
+    "editorial",
+    "luxury"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard",
+    "scroll"
+   ],
+   "aka": [
+    "revision history",
+    "document history",
+    "restore previous version",
+    "named versions",
+    "autosave history",
+    "compare versions",
+    "page history"
+   ],
+   "tags": [
+    "versions",
+    "restore",
+    "diff",
+    "autosave",
+    "named-milestones"
+   ],
+   "sources": [
+    {
+     "title": "View a file's version history",
+     "url": "https://help.figma.com/hc/en-us/articles/360038006754-View-a-file-s-version-history",
+     "product": "Figma",
+     "publisher": "Figma",
+     "howUsed": "Automatic saves sit in groups that can be expanded, and any version can be given a title and description. Restoring does not destroy anything, because the current state is saved as a checkpoint first.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Find what's changed in a file",
+     "url": "https://support.google.com/docs/answer/190843",
+     "product": "Google Docs",
+     "publisher": "Google",
+     "howUsed": "Earlier versions are listed on the right with expandable groups. A version can be named, the list can be limited to named ones, and one button restores the chosen version.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Custom Agents",
+     "url": "https://www.notion.com/help/custom-agent",
+     "product": "Notion",
+     "publisher": "Notion",
+     "howUsed": "The history of an automated helper shows who changed it, what changed and when, and someone can go back to an older version after confirming.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "One short document with a word-level comparison and seven versions. Going back shows its own undo instead of asking for confirmation, since nothing is lost.",
+   "whenToUse": [
+    "Documents, menus, policies, templates or automations edited over weeks",
+    "Several people edit, or a tool edits on their behalf",
+    "People hesitate to change things because they might need the old one"
+   ],
+   "whenNotToUse": [
+    "A single number or date: show the history of that field",
+    "Reversing the last few seconds: ordinary undo is faster",
+    "Merging two people's work: use a comparison made for choosing parts"
+   ],
+   "controls": [
+    {
+     "input": "Choose a version or arrow keys",
+     "does": "Preview the document as it was"
+    },
+    {
+     "input": "Click a folded group",
+     "does": "Show the small saves inside it"
+    },
+    {
+     "input": "Click Show changes",
+     "does": "Mark what was added and removed"
+    },
+    {
+     "input": "Click Go back to this version",
+     "does": "Restore it and keep today's as another version"
+    },
+    {
+     "input": "Click Name this version",
+     "does": "Give it a name so it stands out"
+    },
+    {
+     "input": "Escape",
+     "does": "Return to editing"
+    }
+   ],
+   "portingNotes": "Save snapshots or operations on the server and always checkpoint before a restore. Web: listbox beside a read-only article using ins and del. SwiftUI: inspector with List. Compose: supporting pane. Compute differences per paragraph, then per word.",
+   "tasks": [
+    "A dish has vanished and nobody owns up. Find out when it went",
+    "What you served last month sold better. Use it again, but do not throw this one away",
+    "You regret that. Reverse it",
+    "Label the one you are proud of so you can find it next year"
+   ],
+   "buildNotes": "Text inside curly quotes is screen text; everything else is direction for the builder and must not be printed. SCENARIO: The Copper Pear, a small restaurant editing its dinner menu. Fixed time Thursday 5 August 2027, 15:40. Left two thirds: the menu page as a real document. Right: panel “Earlier versions” with a close button.\nVERSIONS newest first: “Now”, edited by Ines Carrow 15:32. Fold “11 small saves by Ines, today”. “Summer menu, second print”, 2 August, by Jules Abara, note “Sent to the printers”. Fold “6 small saves, 26 to 31 July”. “Summer menu”, 1 July, by Jules Abara. “Before the new chef”, 4 June. “First version”, 11 March. Long name case: “Private dinner for the Ashworth-Delacroix silver wedding, 48 guests, no shellfish”.\nMENU CONTENT: two sections with 4 dishes each and prices, for instance “Charred leeks, hazelnut, brown butter” “£9.50”; “Hake, white beans, green sauce” “£23.00”. Between Summer menu and the second print: “Peach and burrata” removed, “Tomatoes on toast, anchovy” added, hake price £21.50 to £23.00. Compute differences from the data, do not hard-code marks.\nPREVIEW: choosing a version swaps the document in under 100ms and puts a bar on top: “You are looking at 2 August” with “Go back to this version” and “Return to now”. The document is read-only while looking. “Show changes” is a checkbox, on by default, comparing with the version just before it: added text has an underline and tint, removed text a strike and tint, plus a count “2 added, 1 removed, 1 price changed” with previous and next change buttons. First version: “This is the first version, so there is nothing to compare”.\nGO BACK: acts at once. The list gains “Before going back, today 15:41” and “Now” becomes the old text. A line stays on top until the person edits or closes: “The menu is back to 2 August. Today's version is saved.” with “Undo”.\nNAMING: menu on each version “Name this version”; inline field, up to 60 characters, optional note. Naming a small save lifts it out of its fold. “Only named versions” checkbox above the list. Removing a name puts it back in the fold; versions cannot be deleted.\nCONSIDERED DETAIL: today's work is saved before going back, and the message says so, which is what makes people willing to try.\nSTATES: only one version: “Earlier versions will appear here as you edit”; loading list and loading preview separately (keep the old preview dimmed after 200ms); preview error: “This version did not open” with “Try again”; no difference: “No wording changed, only spacing”; view-only person: no Go back button, with “Ask Jules to restore it”; someone else editing now: “Ines is editing. She will see the menu change.”\nKEYBOARD: list is a listbox with up and down arrows; right opens a fold, left closes; Escape leaves history and returns focus to the button that opened it, “History”. Announce the version and its change count.\nRESPONSIVE: tablet narrows the panel to 280px; phone shows the list first and the preview as a second screen.\nLOOK: editorial with a little luxury, serif menu, generous margins, quiet panel. PREVIEW: selection steps through three versions with changes marked.",
+   "related": [
+    "field-change-history",
+    "corrected-entry-log",
+    "undo-toast-stack"
+   ],
+   "simulates": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "when-then-rule-builder",
+   "name": "When-Then Rule Builder",
+   "level": "pattern",
+   "summary": "Build a rule as one readable sentence: when this happens, only if that is true, then do this, with or without asking.",
+   "description": "An automation is made by filling in three parts of a sentence, one choice at a time. The finished rule reads back in ordinary words above the switch, so there is nothing to decode. One more choice settles how much freedom it has: ask first each time, or get on with it. Unfinished rules are kept as drafts and say exactly what is missing.",
+   "formFactors": [
+    "phone",
+    "desktop"
+   ],
+   "category": "creation-editing",
+   "domains": [
+    "productivity",
+    "agriculture"
+   ],
+   "styles": [
+    "native-ios",
+    "organic"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard",
+    "scroll"
+   ],
+   "aka": [
+    "if this then that",
+    "automation builder",
+    "rule editor",
+    "trigger condition action",
+    "workflow builder",
+    "create automation",
+    "when if then"
+   ],
+   "tags": [
+    "trigger",
+    "condition",
+    "action",
+    "ask-first",
+    "plain-language"
+   ],
+   "sources": [
+    {
+     "title": "Understanding automations",
+     "url": "https://www.home-assistant.io/docs/automation/basics/",
+     "product": "Home Assistant",
+     "publisher": "Home Assistant",
+     "howUsed": "A rule has a trigger labelled when, optional conditions labelled and if, and actions labelled then do. If a condition is not met at that moment, the rule stops and does nothing.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Intro to shortcuts with automations on iPhone or iPad",
+     "url": "https://support.apple.com/guide/shortcuts/apd690170742/ios",
+     "product": "Apple Shortcuts",
+     "publisher": "Apple",
+     "howUsed": "When the event for an automation occurs, a notification can ask the person before it runs, or it can be set to run without asking.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Create rules to filter your emails",
+     "url": "https://support.google.com/mail/answer/6579?hl=en",
+     "product": "Gmail filters",
+     "publisher": "Google",
+     "howUsed": "A person enters the matching criteria first, can search to check which messages match, and only then chooses what should be done with them.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Limited to one trigger, up to three conditions and up to three actions, with no branches. Brings the ask-first choice into the main flow and shows a live match count. Rules act on fictional jobs only.",
+   "whenToUse": [
+    "People without technical training set up their own reminders and follow-ups",
+    "Most rules fit one sentence",
+    "It matters that a colleague can read the rule and understand it"
+   ],
+   "whenNotToUse": [
+    "Rules with branches, loops or long waits: use a step editor",
+    "A handful of fixed options: offer plain switches with sensible defaults",
+    "Legal or pricing logic that needs review: have an owner sign it off"
+   ],
+   "controls": [
+    {
+     "input": "Tap a part of the sentence",
+     "does": "Choose what goes there"
+    },
+    {
+     "input": "Tap Add a condition",
+     "does": "Narrow when it applies"
+    },
+    {
+     "input": "Tap Just do it or Ask me first",
+     "does": "Set how much freedom it has"
+    },
+    {
+     "input": "Tap Turn on",
+     "does": "Start the rule"
+    },
+    {
+     "input": "Tap the remove button",
+     "does": "Take out a condition or action, with undo"
+    }
+   ],
+   "portingNotes": "Store the rule as structured data and generate the sentence from it, never the reverse. Allow for word order when translating. SwiftUI: Form with NavigationLink pickers. Compose: ListItem rows opening ModalBottomSheet. Web: buttons opening a listbox dialog.",
+   "tasks": [
+    "Customers keep forgetting you are coming. Get that handled without lifting a finger",
+    "You do not trust it yet. Make sure nothing goes out behind your back",
+    "It would bother far too many people. Narrow it",
+    "You are called away halfway through. Come back later and finish"
+   ],
+   "buildNotes": "Text inside curly quotes is screen text; everything else is direction for the builder and must not be printed. SCENARIO: Greenhollow Gardens, a landscaping firm. Fixed time Wednesday 15 September 2027, 8:20 am. Screen title “New rule”, back button “Rules”.\nSENTENCE as three grouped blocks. “When”: empty prompt “Choose what starts it”. “Only if” (optional): “Add a condition”. “Then”: “Choose what to do”. Filled example: When “a visit is tomorrow”, Only if “the garden is over 200 m²”, Then “text the customer the arrival time”.\nCHOICES. When: “A visit is tomorrow”, “A quote has had no reply”, “An invoice is overdue”, “Heavy rain is forecast”. Quote and invoice reveal a number of days (stepper 1 to 60, default 7) inside the phrase. Conditions depend on the trigger: “The customer is new”, “The amount is over”, “The garden is over”, “The crew is”. Actions: “Text the customer”, “Email the customer”, “Remind me”, “Give the job to”. Each opens a bottom sheet with a heading, options with one line of explanation, and closes on choice; the next empty part is then highlighted but not opened by force. Text actions show an editable message with a filled example beneath.\nREAD-BACK: above the bottom bar, the full rule in one sentence generated from the data: “When a visit is tomorrow, if the garden is over 200 m², text the customer the arrival time.” Under it a live count: “Last week this would have been 6 visits”, computed from 14 sample visits; zero is said plainly: “Last week this would have been none”.\nFREEDOM: two radio rows titled “Before it does this”: “Ask me first” (default for anything that reaches a customer), with “You get a message with one button”; “Just do it”, with “You can see what it did afterwards”. Remind me needs no choice, so the block is hidden.\nNAME: suggested from the content, editable: “Visit reminder”. TURN ON: always pressable. If unfinished, go to the first gap and say “Choose what to do”. Done: “On. It will first run tomorrow at 5:00 pm.” with “Turn off”.\nCHANGING THE START: if a condition no longer fits, keep it, mark it “Does not go with this start” and offer “Remove”. Never delete silently. Removing a part shows “Undo”.\nDRAFT: kept on every change. Leaving goes to the list with “Visit reminder, not finished”. The list also holds two finished rules and one long one, “When a quote has had no reply for 14 days, if the amount is over £2,500 and the customer is new, remind me and give the job to Wilhelmina van der Straaten-Oyelaran”.\nCONSIDERED DETAIL: the rule can be read aloud. The sentence on screen is the rule itself, with nothing hidden in settings.\nSTATES: blank rule; one part; full with 3 conditions joined by “and” and the add button replaced by “Three is the limit”; loading choices; no rules in the list: “No rules yet” with two examples to start from; save error: “Not saved. Your rule is still here.”; same rule exists: “This is the same as Quote chaser”.\nKEYBOARD: each part is a button named with its block and value; sheets are modal dialogs with a listbox, arrows, Enter and Escape, returning focus to the part. Announce the new sentence politely after 500ms.\nRESPONSIVE: desktop shows choices in a panel on the right instead of a sheet. 44px rows.\nLOOK: native-ios grouped form with soft greens from tokens, filled parts underlined in the accent. PREVIEW: blanks fill one by one, sentence assembles, then reset.",
+   "related": [
+    "automation-test-run",
+    "automation-list",
+    "rule-tested-on-past-cases"
+   ],
+   "simulates": "",
+   "created": "2026-12-28"
+  }
+ ]
+}

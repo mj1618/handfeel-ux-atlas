@@ -1,0 +1,1598 @@
+{
+ "territory": "patterns-decisions",
+ "candidates": [
+  {
+   "id": "inbox-with-reasons",
+   "name": "Inbox With Reasons",
+   "level": "pattern",
+   "origin": "sourced",
+   "summary": "Work through a short list where every item says in plain words why it needs you, and correct it when the reason is wrong.",
+   "description": "One list of things that need a person, ordered by when each becomes too late. Under every title sits a short reason, written as a fact that can be checked. The reason is a small button: open it to see what it was based on and to say the item did not need you. Finishing one opens the next.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "data-display",
+   "domains": [
+    "travel",
+    "productivity"
+   ],
+   "styles": [
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "scroll"
+   ],
+   "aka": [
+    "action inbox",
+    "needs attention list",
+    "priority inbox",
+    "why am I seeing this",
+    "work queue",
+    "triage inbox",
+    "task inbox",
+    "notification inbox"
+   ],
+   "tags": [
+    "reason",
+    "triage",
+    "master-detail",
+    "undo",
+    "empty-state",
+    "learns-from-correction"
+   ],
+   "sources": [
+    {
+     "title": "Importance markers in Gmail",
+     "url": "https://support.google.com/mail/answer/186543",
+     "product": "Gmail",
+     "publisher": "Google",
+     "howUsed": "Mail judged important gets a marker. Pointing at the marker tells you why it was chosen, and clicking it corrects the guess, which Gmail then learns from.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Triage",
+     "url": "https://linear.app/docs/triage",
+     "product": "Linear",
+     "publisher": "Linear",
+     "howUsed": "New work from outside the team waits in a separate inbox where it is accepted, declined, merged or snoozed. A snoozed item returns at the chosen time or on new activity, whichever is first, and declining offers room for an explanation.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Understanding Success Criterion 4.1.3: Status Messages",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+     "product": "WCAG 2.2",
+     "publisher": "W3C WAI",
+     "howUsed": "Short messages about a result or a change should reach assistive technology without moving the person's focus.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Gmail shows the reason on hover; here it is always readable, because hover does not exist on touch and the reason is the point. Learning is one visible rule per reason and no hidden model. Nothing is really sent.",
+   "whenToUse": [
+    "Items arrive from several places and people ask why a given one is there",
+    "A small team where missing one item costs money or goodwill",
+    "When a system does the sorting and has to earn trust"
+   ],
+   "whenNotToUse": [
+    "A plain email inbox where people expect every message in date order",
+    "Hundreds of similar items: group them and decide together",
+    "When no honest reason can be given: do not invent one"
+   ],
+   "controls": [
+    {
+     "input": "Click or tap an item",
+     "does": "Open it beside the list"
+    },
+    {
+     "input": "Up / Down",
+     "does": "Move through the list"
+    },
+    {
+     "input": "Enter",
+     "does": "Open the selected item"
+    },
+    {
+     "input": "E",
+     "does": "Mark it done and open the next"
+    },
+    {
+     "input": "Click the reason, or R",
+     "does": "Show what the reason is based on"
+    },
+    {
+     "input": "Ctrl/Cmd+Z",
+     "does": "Bring back the last finished item"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI NavigationSplitView with a List, reason as a secondary Button in the row; Compose ListDetailPaneScaffold. On the web use a list of links for rows, not a grid, and keep the reason a separate button after the link.",
+   "tasks": [
+    "Settle the most urgent matter, then carry on to the following one",
+    "Something landed here that should never have bothered a person: learn why, and stop more of its kind",
+    "You finished something by accident: recover it",
+    "Get to zero, then learn what never reached your pile"
+   ],
+   "related": [
+    "group-and-decide",
+    "snooze-until-reply",
+    "two-stage-swipe-triage",
+    "undo-toast-stack"
+   ],
+   "buildNotes": "SCENE: Harrow Lane Cottages, five holiday lets, run by two people. Today is Thu 14 May. List 400px wide on the left, reading pane on the right, one quiet header: “Needs you” with the count “7”. No side navigation, no filters, no avatars, no scores. CONTENT, in this order, title / one-line preview / reason: 1 “Priscilla Oyelaran-Whitcombe-Featherstonehaugh” / “Can we bring a travel cot to Kiln Cottage?” / “Arrives tomorrow, no reply yet”. 2 “Saturday clean, The Dovecote” / “Bettina Ruiz can't make it” / “Nobody else is booked”. 3 “Gas safety check, Kiln Cottage” / “Certificate runs out Monday 18 May” / “4 days left”. 4 “Tomasz Adler” / “Asks for £140 back, hot tub was cold” / “Over your £100 limit”. 5 “Renee Castellano” / “12 people for The Granary, 3 to 7 August” / “Sleeps 8”. 6 “Two-star review, Pear Tree Barn” / “Lovely spot, slow wifi” / “Below 3 stars”. 7 “Laundry price list” / “New prices from June” / “First message from this sender”. REASON: always visible, muted text with a small dotted underline, never a coloured badge; only the first item may use the warn colour, because it is the only one due within a day. Opening it unfolds a small panel in place: what it is based on in one sentence (“You asked to see refunds over £100. This one is £140.”) and two buttons, “That's right” and “This didn't need me”. The second one says exactly what changes: “Refunds up to £150 will be handled without you. Undo”. The item then leaves the list. A correction changes one rule, never all of them. READING PANE: the message, one or two answers that suit it (for 1: a drafted reply with “Send reply”; for 3: “Book the engineer”), and “Done”. After Done the item slides out in 180ms, the next one opens and focus goes to its title; a line at the bottom says “Done. Undo” for 10 seconds and Ctrl/Cmd+Z keeps working after that. STATES: loading shows three plain grey rows only if it takes over 400ms. One left: the header reads “1 thing needs you”. None: “Nothing needs you” and under it “23 other messages were filed today. Look through them”, which opens a plain list so the empty state can be checked. Error in one item: the row stays and says “Didn't send. Try again”. A new item arriving never shifts the row under the pointer: it waits behind “1 new” at the top of the list. LONG NAMES: name wraps to two lines, never cut; preview is one line with an ellipsis; reason never truncates. RESPONSIVE: below 760px the list is the screen and an item opens over it, with a back button that returns to the same scroll position. KEYBOARD AND SPEECH: list is an ordinary list of links, reason buttons follow their link in tab order. Say “Done. 6 left” politely. CONSIDERED DETAIL: order is by when it becomes too late, and the reason states that fact, so the order explains itself. PREVIEW: open the reason on item 4, press the correction, row leaves, count goes to 6, loop.",
+   "created": "2026-12-28"
+  },
+  {
+   "id": "approval-with-proof",
+   "name": "Approval With Proof Beside It",
+   "level": "pattern",
+   "origin": "sourced",
+   "summary": "Check a bill against what was ordered and what arrived, see the one line that differs, then approve the exact amount.",
+   "description": "The bill sits on one side and the check on the other: ordered, delivered, billed. Lines that agree stay quiet and the line that does not comes first, with the difference in money. The approve buttons carry the amount they will pay, so nobody approves a number they have not seen.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "commerce",
+   "domains": [
+    "finance",
+    "retail"
+   ],
+   "styles": [
+    "swiss",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "hover",
+    "scroll"
+   ],
+   "aka": [
+    "invoice approval",
+    "three-way match",
+    "bill approval screen",
+    "approve with evidence",
+    "purchase order matching",
+    "accounts payable review",
+    "side by side document review"
+   ],
+   "tags": [
+    "evidence",
+    "approval",
+    "difference",
+    "invoice",
+    "amount-on-button",
+    "linked-highlight"
+   ],
+   "sources": [
+    {
+     "title": "Accounts payable invoice matching overview",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching",
+     "product": "Dynamics 365 Finance",
+     "publisher": "Microsoft",
+     "howUsed": "Compares the invoice with the purchase order for price and with the product receipt for quantity. Differences beyond an agreed tolerance are flagged, and the invoice can be saved until they are settled.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Actions in workflow approval processes",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/workflow-actions",
+     "product": "Dynamics 365 workflow",
+     "publisher": "Microsoft",
+     "howUsed": "An approver can approve, reject, hand the decision to someone else, or request a change. Requesting a change returns the document to the person who sent it, who can fix and resubmit it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Confirmation Dialogs Can Prevent User Errors",
+     "url": "https://www.nngroup.com/articles/confirmation-dialog/",
+     "product": "Usability research",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Advises confirming only serious actions, stating exactly what will happen, and naming buttons after their result in place of yes and no. Offers undo as the better protection where possible.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Real systems let finance teams set tolerances by percentage or amount; this demo uses one fixed allowance of £1 and states it on the screen. The scanned bill is drawn, not read by software, and no payment is made.",
+   "whenToUse": [
+    "The approver did not place the order and needs to see that it is right",
+    "A decision depends on comparing two or three records",
+    "When mistakes are rare but expensive"
+   ],
+   "whenNotToUse": [
+    "Small routine sums that always match: let them pass and list them afterwards",
+    "When the proof is a long document that needs real reading time",
+    "Phones, unless the difference is shown first and the document second"
+   ],
+   "controls": [
+    {
+     "input": "Hover or focus a line",
+     "does": "Mark the same place on the bill"
+    },
+    {
+     "input": "Click a line",
+     "does": "Keep that mark and zoom the bill to it"
+    },
+    {
+     "input": "Up / Down",
+     "does": "Move through the lines"
+    },
+    {
+     "input": "Ctrl/Cmd+Enter",
+     "does": "Press the main button"
+    },
+    {
+     "input": "Left / Right on the bill",
+     "does": "Previous or next page"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI HSplitView with PDFKit annotations for the highlight; Compose two panes with a zoomable image. On the web the comparison is a real table with column headers, and the bill needs a text alternative listing its lines.",
+   "tasks": [
+    "Work out whether the florist's supplier is charging for flowers that never came, and by how much",
+    "Settle up for only what turned up, and let them know why",
+    "You released the money too soon: stop it",
+    "Deal with the case where nobody recorded what came off the lorry"
+   ],
+   "related": [
+    "approve-decline-or-ask",
+    "approval-steps-tracker",
+    "group-and-decide",
+    "guess-before-approve"
+   ],
+   "buildNotes": "SCENE: Marrow & Stem, a flower wholesaler with a shop. Three bills wait; the header says “Bill 1 of 3”. Left 45%: the bill as a drawn page from “Van Riel Growers”, number “4471”. Right 55%: the check. Swiss look: strong grid, two type sizes, no cards, thin rules, one accent. TOP OF THE CHECK: one sentence, large: “£40.80 more than you received.” Then the table with headers “Ordered”, “Arrived”, “Billed”, “Difference”. ROWS: “Ranunculus, coral” 60 / 48 / 60 at £3.40, billed £204.00, difference “+£40.80” (first, because it differs). “Tulips, white” 120 / 120 / 120 at £2.10, £252.00. “Eucalyptus” 30 / 30 / 30 at £1.80, £54.00. “Carriage” £18.00 agreed and billed. Billed total £528.00, checked total £487.20. Matching lines show a muted “Same”, not a row of green ticks. Under the table: “Differences under £1 are ignored.” and “Counted in by Imogen, Tue 12 May, 6:40 am” linking to a small delivery note. ACTIONS, bottom right, never moving: main “Pay £487.20 and tell the grower”, second “Pay the full £528.00”, third “Hold”. The main one always follows the check. Choosing the first shows the note that will go to the grower as two editable lines before it is sent. Paying the full amount with a difference open asks for one reason from three short choices (“Rest is coming”, “Agreed by phone”, “Count was wrong”), inline, no dialog. AFTER: “£487.20 set to go out at 5 pm today. Undo” and the next bill opens. Undo works until 5 pm from the paid list, and the line says so. BILL 2: all lines agree, £96.00, from “Fenwick Glasshouses”. The sentence reads “Everything matches.”, the table is folded to one line that can be opened, one button “Pay £96.00”. This shows the calm case. BILL 3: no delivery was recorded, from “The Royal Netherlands Bulb and Tuber Cooperative of Noordwijkerhout”, £312.00: the arrived column says “Not counted” in words, main button becomes “Ask Imogen to count it”, paying is still possible as the second choice. STATES: loading shows the bill first and “Checking against the order” in the right pane; if the scan will not open, the table still works and says “Can't show the page. Download it”. None left: “No bills waiting. 3 dealt with this morning.” LINKED MARK: focusing a line draws a soft box on the same line of the bill, 120ms, and scrolls it into view; it works from the bill to the table as well. KEYBOARD: rows are focusable with roving tabindex, amounts are read as “Ordered 60, arrived 48, billed 60, 40 pounds 80 over”. Differences use a sign, weight and words, not colour alone. RESPONSIVE: tablet portrait puts the check on top and the bill below at half height. Numbers right-aligned with tabular figures. CONSIDERED DETAIL: the amount is on the button. PREVIEW: the mark moves to the ranunculus line, the main button is pressed, bill 2 arrives folded, loop.",
+   "created": "2026-12-28"
+  },
+  {
+   "id": "approval-steps-tracker",
+   "name": "Approval Progress Tracker",
+   "level": "component",
+   "origin": "sourced",
+   "summary": "See who has said yes, whose turn it is and how long it has waited, then nudge that one person or their stand-in.",
+   "description": "A short vertical list of the people a request must pass, with one line that answers the real question first: who has it now, and since when. Steps already done keep their date and comment. One gentle reminder a day can go to the person holding it, and if they are away the stand-in is offered.",
+   "formFactors": [
+    "desktop",
+    "phone",
+    "tablet"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "education",
+    "productivity"
+   ],
+   "styles": [
+    "material"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "approval chain",
+    "approval status",
+    "sign-off tracker",
+    "approval stepper",
+    "who approves next",
+    "request timeline",
+    "multi-step approval",
+    "approval workflow status"
+   ],
+   "tags": [
+    "progress",
+    "reminder",
+    "stand-in",
+    "waiting",
+    "sign-off",
+    "timeline"
+   ],
+   "viewport": {
+    "w": 720,
+    "h": 640
+   },
+   "sources": [
+    {
+     "title": "Manage sequential approvals with Power Automate",
+     "url": "https://learn.microsoft.com/en-us/power-automate/sequential-modern-approvals",
+     "product": "Power Automate",
+     "publisher": "Microsoft",
+     "howUsed": "A holiday request goes to a first approver, whose answer is emailed to the employee, and only moves on to the final approver if the first one agreed.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "What is Approvals?",
+     "url": "https://support.microsoft.com/en-us/office/what-is-approvals-a9a01c95-e0bf-4d20-9ada-f7be3fc283d3",
+     "product": "Microsoft Teams",
+     "publisher": "Microsoft",
+     "howUsed": "The approval card keeps a current summary of who has answered and who has not. Sent and received approvals, finished ones included, are kept in one place.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "What are approvals?",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/what-are-approvals/",
+     "product": "Jira Service Management",
+     "publisher": "Atlassian",
+     "howUsed": "A request pauses at a step until the named approvers approve or decline it. It then moves to its next status and the person who asked is told, along with any comment the approver left.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "The sources describe the flow and a live summary of who has answered. The once-a-day limit on reminders and the stand-in for someone away are additions. Reminders are simulated.",
+   "whenToUse": [
+    "A request needs two to six people in order",
+    "The person who asked keeps chasing by email to find out where it is",
+    "When a step can be handed to someone else"
+   ],
+   "whenNotToUse": [
+    "One approver: say “Waiting for Sam” in a line of text",
+    "More than about seven steps: fold the finished ones",
+    "Steps that are tasks the person must do themselves: use a task list"
+   ],
+   "controls": [
+    {
+     "input": "Click a finished step",
+     "does": "Open its comment"
+    },
+    {
+     "input": "Enter / Space",
+     "does": "Same, from the keyboard"
+    },
+    {
+     "input": "Click the reminder button",
+     "does": "Send one reminder to the person holding it"
+    },
+    {
+     "input": "Tab",
+     "does": "Move through steps and actions"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI List with a leading symbol per step; Compose Column with ListItem. On the web an ordered list, aria-current=\"step\" on the active one, and status in words inside each item.",
+   "tasks": [
+    "Find out who is holding things up, and how long it has been stuck",
+    "Give that person a gentle push, then do it a second time",
+    "The one holding it is off sick: move it along without them",
+    "It returned to you with a problem: fix it without starting over"
+   ],
+   "related": [
+    "approve-decline-or-ask",
+    "question-with-default",
+    "assign-to-teammate",
+    "reply-beside-message"
+   ],
+   "buildNotes": "SCENE: Larkfield School, a teacher checks on a trip request. Viewport 720x640, one card on a plain page. Heading “Year 8 coast trip, Fri 5 June”, under it “£1,140 for 52 pupils”. FIRST LINE, large: “With Mr Abernathy since Tuesday”. That sentence is the component; the list below is the detail. STEPS, an ordered list with a thin line joining them: 1 “Head of year” “Joyce Lindqvist”, “Yes, Mon 11 May”, comment “Take the blue first aid bag.” 2 “School office” “Kwabena Osei-Tutu Agyemang-Prempeh”, “Yes, Tue 12 May”. 3 “Safety check” “Colin Abernathy”, “Waiting 2 days”, accent marker, slightly larger row. 4 “Head teacher” “Dr Farrah Siddiqui”, “Gets it next”, muted. Done, current and next differ by symbol (tick, filled ring, empty ring), by weight and by words. REMINDER: button “Send a reminder”. After pressing: “Reminded just now” and the button turns into plain text “You can remind again tomorrow”, so nobody nags. Say it politely in a live region. If sending fails: “Didn't go through. Try again”, and the daily limit is not used up. AWAY: a second sample switches Mr Abernathy to “Away until Mon 18 May”. The first line becomes “With Mr Abernathy, who is away until Monday” and a second button appears: “Ask Lena Marsh to do it”. After that the step shows “Lena Marsh, for Colin Abernathy”, both names kept. SENT BACK: third sample. First line “Back with you: one thing to change”, the comment in full (“The coach firm on the form closed last year. Which one are you using?”), a single text field and “Send back to Mr Abernathy”. Earlier yeses stay; the row says “Still counts”. If the cost had changed they would be asked again: say so in one line only when it applies. REFUSED: “Dr Siddiqui said no on Thu 14 May” with the reason, later steps drop away, action “Copy into a new request”. DONE: “All four said yes. You can book the coach.” and the steps fold to one line “4 yeses, 11 to 15 May”. SWITCHING SAMPLES: the page is a small list of the teacher's three requests above the card (“Coast trip”, “Pottery kiln repair”, “Choir evening”), each opening one state, so it feels like the product and not a test page. STATES: loading keeps the heading and shows four grey lines. One step only: no joining line. Long names wrap under themselves, dates stay right-aligned and never wrap. RESPONSIVE: below 480px the date goes under the name and the action sits full width at the bottom of the card. KEYBOARD: only finished steps with a comment and the actions are focusable. Dates are relative up to a week, with the full date on focus and in the label. CONSIDERED DETAIL: waiting is counted in school days, so a weekend never reads as a delay. PREVIEW: reminder is pressed, text settles, then step 3 turns to yes and the line moves to step 4, loop.",
+   "created": "2026-12-28"
+  },
+  {
+   "id": "snooze-until-reply",
+   "name": "Snooze Until a Date or Reply",
+   "level": "component",
+   "origin": "sourced",
+   "summary": "Put a conversation away until a day you choose, and have it come back early if the other person writes first.",
+   "description": "Snoozing asks one question, when, with each choice showing the exact day and hour. A switch, on by default, brings the conversation back sooner if they answer. It returns to the top with a line that says why, and one tap puts it away again until the same day.",
+   "formFactors": [
+    "phone",
+    "tablet",
+    "desktop"
+   ],
+   "category": "time-scheduling",
+   "domains": [
+    "productivity"
+   ],
+   "styles": [
+    "native-ios"
+   ],
+   "interactions": [
+    "tap",
+    "swipe",
+    "keyboard"
+   ],
+   "aka": [
+    "remind me later",
+    "snooze email",
+    "follow up later",
+    "send to later",
+    "boomerang",
+    "come back if no reply",
+    "hide until",
+    "snooze conversation"
+   ],
+   "tags": [
+    "snooze",
+    "follow-up",
+    "sheet",
+    "returns-early",
+    "undo"
+   ],
+   "sources": [
+    {
+     "title": "How to snooze conversations for later or follow-up",
+     "url": "https://help.front.com/en/articles/2088",
+     "product": "Front",
+     "publisher": "Front",
+     "howUsed": "A snoozed conversation reopens at the chosen time. If the other person answers first it reopens straight away, the snooze is cancelled, and one click sets the same snooze again.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Triage",
+     "url": "https://linear.app/docs/triage",
+     "product": "Linear",
+     "publisher": "Linear",
+     "howUsed": "New work from outside the team waits in a separate inbox where it is accepted, declined, merged or snoozed. A snoozed item returns at the chosen time or on new activity, whichever is first, and declining offers room for an explanation.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Snoozing",
+     "url": "https://missiveapp.com/docs/core-features/conversations/snoozing.md",
+     "product": "Missive",
+     "publisher": "Missive",
+     "howUsed": "Lists ready-made times with the exact hour each one means, has a setting that drops the snooze if someone replies, and separates snoozing for yourself from snoozing for everyone.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Snooze emails until later",
+     "url": "https://support.google.com/mail/answer/7622010",
+     "product": "Gmail",
+     "publisher": "Google",
+     "howUsed": "A snoozed email leaves the inbox and comes back to the top at the time you picked. Until then it can be found in its own Snoozed list, and several can be snoozed together.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "The sources spread these options over a composer, a toolbar and settings. Here they are one sheet with four times and one switch. Replies are simulated: one arrives a few seconds after a snooze.",
+   "whenToUse": [
+    "Waiting for someone else to answer",
+    "Items that are real but not for today",
+    "Any shared or personal inbox on a phone"
+   ],
+   "whenNotToUse": [
+    "Work with a hard deadline: give it a due date",
+    "Alarms that must interrupt",
+    "When hiding the item would leave colleagues thinking it is dealt with"
+   ],
+   "controls": [
+    {
+     "input": "Swipe a row left, or tap the clock",
+     "does": "Open the choice of times"
+    },
+    {
+     "input": "Tap a time",
+     "does": "Put it away until then"
+    },
+    {
+     "input": "Tap the switch",
+     "does": "Return early on a reply, or not"
+    },
+    {
+     "input": "H",
+     "does": "Open the times for the selected row"
+    },
+    {
+     "input": "Escape",
+     "does": "Close without changing anything"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "iOS: swipeActions plus a sheet with medium detent; UNCalendarNotificationTrigger for the return. Android: SwipeToDismissBox and ModalBottomSheet. Store the wake time in UTC with the person's zone, and cancel the timer on the server when a reply lands.",
+   "tasks": [
+    "You gave a customer a price and can do no more this week: get it out of sight over the weekend",
+    "The customer answers ahead of that: deal with it, then hide it for the same length of time",
+    "You hid the wrong conversation: recover it immediately",
+    "Check which ones are hidden at the moment"
+   ],
+   "related": [
+    "reschedule-overdue",
+    "inbox-with-reasons",
+    "two-stage-swipe-triage",
+    "unless-i-hear-message"
+   ],
+   "buildNotes": "SCENE: Tern Street Pianos, one tuner and restorer, phone 390x844. Today is Thu 14 May, 9:41 am. Title “Messages”, 6 rows. ROWS, name / preview / age: “Odile Marchetti” “Thanks, I'll ask my husband about the quote” 20 min. “St Brannoc's Hall” “Is the Tuesday slot still free?” 1 h. “Maximilian Oberhauser-Lindenstrauss” “Middle C sticks again” 2 h. “Joyful Noise Choir” “Invoice received” yesterday. “Peg Sandoval” “Can you move a baby grand?” yesterday. “Dov Arkin” “Photo of the soundboard” Mon. OPEN: swipe a row left past 56px to reveal “Later”, or tap the clock in an open conversation. SHEET, title “Bring this back”: rows with the plain name left and the exact time right: “Tomorrow morning” “Fri 8:00”, “Monday morning” “18 May, 8:00”, “In two weeks” “Thu 28 May, 8:00”, “Pick a day”. Below a divider the switch “Sooner if they write”, on. Tapping a time finishes the job: no Save button. Times already past today are left out, never greyed. PICK A DAY: month grid in the same sheet, past days disabled, one hour field starting at 8:00, one button naming the result: “Bring back Wed 20 May, 8:00”. AFTER: row folds away in 200ms, a bar says “Back on Monday, or when Odile writes. Undo” for 8 seconds. At the bottom of the list a single row “Put away” with “1” appears; it does not exist when nothing is put away. It opens a list sorted by return date, each with “Bring back now” and “Change day”. EARLY RETURN: 9 seconds after Odile's row is put away with the switch on, she writes “He says yes! When could you start?”. The row returns to the top with the accent line “Back early: Odile wrote” and the timer is gone. On that row one quiet action: “Put away until Monday again”. With the switch off, the message is counted inside the put-away row (“1, with a new message”) and does not interrupt. ON TIME: Dov Arkin's row starts as one that has returned by itself, with the line “Back as you asked. No reply since Monday”, so both kinds of return are visible. STATES: none in the list: “All quiet” and, if some are put away, “2 are put away until next week”. Offline: it still works and says “Saved on this phone”. Error: the row comes back in place with “Couldn't put this away. Try again”. Long names cut after one line in the list, in full inside the conversation. KEYBOARD AND SPEECH: H opens the sheet on the focused row, arrows move, Enter picks, Escape closes, focus returns to the next row. The swipe has the clock button as its equal. Announce “Odile Marchetti put away until Monday 18 May 8 am, or a reply”. Targets 44px or more. RESPONSIVE: from 760px the sheet becomes a popover at the clock. CONSIDERED DETAIL: every return says why it is back. PREVIEW: sheet opens, Monday is tapped, row leaves, reply brings it back with its line, loop.",
+   "created": "2026-12-28"
+  },
+  {
+   "id": "assign-to-teammate",
+   "name": "Assign to Teammate Picker",
+   "level": "component",
+   "origin": "sourced",
+   "summary": "Give a job to the right person by seeing who is free, who is full and who is away before you choose.",
+   "description": "A small picker opened from the job itself. Each person shows today's load in plain numbers, and anyone away shows when they are back and who covers. One suggestion stands at the top with its reason. Typing narrows the list, and the job can go to the whole team when it does not matter who.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "selection",
+   "domains": [
+    "retail",
+    "productivity"
+   ],
+   "styles": [
+    "industrial",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard"
+   ],
+   "aka": [
+    "assignee picker",
+    "assign to",
+    "owner picker",
+    "reassign",
+    "people picker",
+    "delegate",
+    "hand over task",
+    "workload picker"
+   ],
+   "tags": [
+    "assignment",
+    "workload",
+    "away",
+    "suggestion",
+    "combobox"
+   ],
+   "viewport": {
+    "w": 880,
+    "h": 680
+   },
+   "sources": [
+    {
+     "title": "Assigning issues and pull requests to other GitHub users",
+     "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users",
+     "product": "GitHub Issues",
+     "publisher": "GitHub",
+     "howUsed": "Assignees make it clear who is working on something. You type part of a name and choose the person from the matches.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Assign conversations to teammates and teams",
+     "url": "https://www.intercom.com/help/en/articles/6561699-assign-conversations-to-teammates-and-teams",
+     "product": "Intercom Inbox",
+     "publisher": "Intercom",
+     "howUsed": "A conversation can go to one teammate or a whole team, by click or the A key. The team stays attached when a person is chosen, so if that person goes away the conversation returns to the team.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Combobox Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C WAI",
+     "howUsed": "Defines the keyboard and screen reader behaviour of a text box with a popup list: arrows move through options, Enter accepts, Escape closes.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "The sources let you pick a person or a team; showing load and cover inside the list is our addition. Availability is a small fixed table.",
+   "whenToUse": [
+    "Teams of 3 to 30 who share incoming work",
+    "When giving work to a full or absent person is a common mistake",
+    "Any item with exactly one owner"
+   ],
+   "whenNotToUse": [
+    "Adding several people to a message: use a token field",
+    "Automatic routing where nobody chooses",
+    "When showing people's load to each other would be unwelcome: hide the numbers"
+   ],
+   "controls": [
+    {
+     "input": "Click the owner, or A",
+     "does": "Open the picker"
+    },
+    {
+     "input": "Type",
+     "does": "Narrow by name or skill"
+    },
+    {
+     "input": "Up / Down, then Enter",
+     "does": "Choose a person"
+    },
+    {
+     "input": "M",
+     "does": "Give it to yourself, when the picker is closed"
+    },
+    {
+     "input": "Escape",
+     "does": "Close and keep the current owner"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI popover with searchable List; Compose ExposedDropdownMenu or a bottom sheet on phones. Web: combobox with listbox popup and aria-activedescendant; put load and absence inside the option's accessible name.",
+   "tasks": [
+    "Give the slipping gears to a mechanic with some history on that machine",
+    "The person you want is on holiday: find out who is standing in",
+    "Claim something for yourself in a single go",
+    "You gave it to the wrong mechanic: reverse that"
+   ],
+   "related": [
+    "approval-steps-tracker",
+    "teammate-on-it-notice",
+    "recipient-token-field",
+    "group-and-decide"
+   ],
+   "buildNotes": "SCENE: Brightwell Cycle Repairs, a workshop screen, viewport 880x680. One job card fills the left: “Cargo bike, chain jumps under load”, customer “Halvard Nystrom”, “Promised for Friday 5 pm”. Two more jobs below it as plain rows, already owned. The owner control on the card reads “Nobody yet”. PICKER, 340px wide, anchored under the control: text field focused, placeholder “Name or skill”. FIRST ROW set apart under “Suggested”: “Nadia Petrov” with “Fixed this bike in March” and “3 jobs today”. THEN “Everyone”, sorted by free time: “Ines Valcourt” “2 jobs today”; “Oluwaseun Adebayo-Montgomery-Clarke” “3 jobs today”; “Rafferty Doyle” “5 jobs, full today”; “Siobhan Keane” “Away until Mon 18 May. Ines is covering”. LAST, after a divider: “Whole workshop” “Whoever is free first takes it”, and “Nobody yet” once an owner exists. LOAD: words and a number, plus five small dots filled to match; five is full. No percentages, no red. A full person can still be chosen: the row then asks nothing, but the card says “Rafferty has 5 others today” with “Choose someone else” beside it for as long as it matters. AWAY: choosing Siobhan opens two choices inside the row, “Ines, who is covering” and “Siobhan, on Monday”. The second one warns only if it breaks the promise: “After the Friday promise”. CHOOSING: closes at once, the card shows the name and a line “Nadia has been told. Undo” for 8 seconds. No Save button. Undo restores the former owner and says nothing to anyone if pressed within that time. TYPING: matches the start of any part of a name, or a skill (“wheels”, “electrics”), with the matching skill shown as the second line. No match: “Nobody called Marta. Invite someone” with the typed word kept. MINE: M or the small button “I'll do it” next to the owner control; this is the most common choice and skips the list. STATES: loading people: names appear first, load fills in without moving the rows. If load cannot be read: “Can't see today's jobs” once at the top and names still work. One-person team: no picker, only “I'll do it”. Someone else assigns it while the list is open: keep the list, show “Ines just took this” at the top, and choosing now says “Take it from Ines?” in the row. KEYBOARD: combobox with listbox, focus stays in the field, Enter takes the highlighted row, first row highlighted only after typing. Escape returns focus to the owner control. Option names read as “Rafferty Doyle, 5 jobs, full today”. Rows 48px. RESPONSIVE: below 600px it is a bottom sheet with the field on top and rows of 56px. Names wrap to two lines, never cut. CONSIDERED DETAIL: the suggestion gives a reason you can check, never “best match”. PREVIEW: picker opens, two letters are typed, Nadia is chosen, card updates, loop.",
+   "created": "2026-12-28"
+  },
+  {
+   "id": "group-and-decide",
+   "name": "Similar Items Decided Together",
+   "level": "pattern",
+   "origin": "sourced",
+   "summary": "Approve a batch of alike requests in one go, with the odd ones already set aside so they still get looked at.",
+   "description": "Items that share a cause are folded into one line with the count, the total and the reason they belong together. Open it to untick any of them. Whatever does not fit is kept out and listed separately with what is odd about it, so speed never hides the exception.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "selection",
+   "domains": [
+    "food",
+    "finance"
+   ],
+   "styles": [
+    "dense-pro"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "scroll"
+   ],
+   "aka": [
+    "bulk approve",
+    "batch approval",
+    "grouped requests",
+    "approve all",
+    "multi-select actions",
+    "timesheet approval",
+    "batch review",
+    "bulk actions"
+   ],
+   "tags": [
+    "bulk",
+    "grouping",
+    "exceptions",
+    "partial-failure",
+    "undo",
+    "tri-state"
+   ],
+   "sources": [
+    {
+     "title": "Data table: usage",
+     "url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines",
+     "product": "Carbon Design System",
+     "publisher": "IBM",
+     "howUsed": "Ticking rows brings up a bar of actions that apply to all of them. While it is up, the single-row actions should be disabled, and cancelling or clearing every tick leaves the mode.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Checkbox Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C WAI",
+     "howUsed": "Describes a parent checkbox that is ticked, empty or part-ticked to match its group, and that turns the whole group on or off.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Confirmation Dialogs Can Prevent User Errors",
+     "url": "https://www.nngroup.com/articles/confirmation-dialog/",
+     "product": "Usability research",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Advises confirming only serious actions, stating exactly what will happen, and naming buttons after their result in place of yes and no. Offers undo as the better protection where possible.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Carbon starts from a flat table and lets the person select; here the grouping is done first and the person removes what does not belong. Grouping rules are fixed in the demo.",
+   "whenToUse": [
+    "The same event creates many near-identical requests",
+    "People already tick everything and press approve without looking",
+    "When exceptions matter more than the routine"
+   ],
+   "whenNotToUse": [
+    "Fewer than about five items: show them all",
+    "Decisions about people that deserve one-by-one attention, such as hiring",
+    "When you cannot explain why items were put together"
+   ],
+   "controls": [
+    {
+     "input": "Click a group, or Right arrow",
+     "does": "Open it"
+    },
+    {
+     "input": "Space",
+     "does": "Tick or untick the focused person"
+    },
+    {
+     "input": "Up / Down",
+     "does": "Move through rows"
+    },
+    {
+     "input": "Ctrl/Cmd+Enter",
+     "does": "Approve the open group"
+    },
+    {
+     "input": "Ctrl/Cmd+Z",
+     "does": "Undo the last decision"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "AppKit NSOutlineView or SwiftUI Table with DisclosureTableRow; Compose LazyColumn with a TriStateCheckbox header. Web: disclosure button plus a real table per group; do the work as one request that can report which rows failed.",
+   "tasks": [
+    "Accept the whole crew's extra time from the party, minus a single person you want to talk to",
+    "Learn why three requests were kept apart",
+    "You accepted too fast: reverse it",
+    "A couple of them failed: sort those out without repeating the rest"
+   ],
+   "related": [
+    "inbox-with-reasons",
+    "approval-with-proof",
+    "selection-sum-status-bar",
+    "undo-toast-stack"
+   ],
+   "buildNotes": "SCENE: Fennel & Fire, event caterers. The manager approves claims from last week's jobs on a 1200x760 screen. Title “Hours and travel”, right of it “22 claims, £254.00”. Dense but calm: 36px rows, 13px text, tabular figures, no cards. GROUP 1, one row: tri-state box, “Stayed late at the Bellweather wedding, Sat 9 May”, “14 people”, “£147.00”, button “Approve 14”. Under it, muted: “All 45 minutes. Speeches ran over.” GROUP 2: “Van fuel share, Harbour Hall, Wed 13 May”, “5 people”, “£30.00”, “£6.00 each”, button “Approve 5”. ON THEIR OWN, heading “Look at these”: 3 rows, each with what is odd in words: “Dario Fontanella” “3 h 15 min, £45.50” “Others at this event claimed 45 minutes”. “Wilhelmina van der Straaten-Achterberg” “45 min, £10.50” “Not on the staff list for that day”. “Teo Brandt” “1 h 30 min, £21.00” “Never clocked out”. Each has its own “Approve”, “Say no” and “Ask”. Sums: 147 + 30 + 77 = 254. OPENED GROUP: a table with a box, name, clocked out, amount. Names: Amara Bello, Jonas Whitlock, Pilar Escudero, Ruth Okonjo, Sven Halloran, Mei Castellanos, Tobias Rook, Leila Haddadi, Bram Dekker, Grace Oduya, Hugo Lindgren, Noor Rahimi, Petra Vance, Callum Strand; clocked out between 23:41 and 23:48; £10.50 each. Unticking one changes the box to part-ticked, the button to “Approve 13” and the total to £136.50 at once. While any group is open and ticked, single-row buttons inside it are not shown. The unticked person drops to the lower list with “You set this aside”, after the group is approved. APPROVE: no dialog, because it can be undone; the button already says how many and the amount is in the same row. The row turns into “14 approved, £147.00. Undo” and stays until the page is left, so nothing jumps. Focus moves to the next group. PART FAILURE: sending group 2, two fail: “3 approved. 2 didn't go through” and the group stays open with only Hugo Lindgren and Petra Vance, each with “Bank details missing”, buttons “Try these 2 again” and “Ask them”. STATES: loading: rows of grey bars at the final height. None: “No claims waiting. Next hours arrive on Monday.” One item in a would-be group: show it as a plain row, never a group of one. Over 50 in a group: show the first 20 and “Show all 64”, the count on the button still covers all. KEYBOARD: each group is a disclosure button with aria-expanded; the box is a separate checkbox with aria-checked mixed. Ctrl/Cmd+Enter only acts on the open group. Announce “14 approved, 147 pounds. 2 groups left”. RESPONSIVE: on tablet rows grow to 48px and the action column stays pinned right; long names wrap. CONSIDERED DETAIL: the outsiders are shown before you open anything, so approving a group never means missing one. PREVIEW: a group opens, one tick is removed, count drops, approve, loop.",
+   "created": "2026-12-28"
+  },
+  {
+   "id": "decline-with-scope",
+   "name": "Decline With Scope",
+   "level": "component",
+   "origin": "sourced",
+   "summary": "Say no to a suggestion and choose how far it goes: this once, for a while, or never again, all reversible.",
+   "description": "No is one tap and does the smallest thing. Straight after, the same card offers to make it wider, and each wider choice says in a sentence what will stop appearing. Everything turned down is kept in one list where it can be allowed again.",
+   "formFactors": [
+    "phone",
+    "desktop"
+   ],
+   "category": "overlay",
+   "domains": [
+    "food",
+    "retail"
+   ],
+   "styles": [
+    "material"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "not interested",
+    "don't suggest again",
+    "dismiss options",
+    "stop suggesting",
+    "ignore this or all",
+    "mute suggestion",
+    "decline options",
+    "never ask again"
+   ],
+   "tags": [
+    "dismiss",
+    "scope",
+    "suggestions",
+    "reversible",
+    "feedback"
+   ],
+   "sources": [
+    {
+     "title": "Dependabot pull request comment commands",
+     "url": "https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-pull-request-comment-commands",
+     "product": "Dependabot",
+     "publisher": "GitHub",
+     "howUsed": "Turning a suggestion down comes in sizes: this patch, this minor version, this major version, or the dependency altogether. You can list what is being ignored and reverse any of it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Manage your recommendations & search results",
+     "url": "https://support.google.com/youtube/answer/6342839",
+     "product": "YouTube",
+     "publisher": "Google",
+     "howUsed": "A suggested video can be marked as not interesting, or its whole channel can be excluded. That feedback can be cleared later.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "The Screener",
+     "url": "https://help.hey.com/article/722-the-screener",
+     "product": "HEY",
+     "publisher": "37signals",
+     "howUsed": "First-time senders wait for a yes or a no. The no is private, all past answers are listed and can be changed, and a whole domain can be decided at once.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Radio Group Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C WAI",
+     "howUsed": "A set of options where only one can be chosen. Tab enters the group at the chosen option, arrows move and choose.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Dependabot uses typed commands and YouTube a menu with a follow-up. This puts the sizes of no in the card itself, after the small no has already taken effect.",
+   "whenToUse": [
+    "Suggestions, alerts or requests that repeat",
+    "When people avoid saying no because they fear losing something useful",
+    "Anywhere “dismiss” is ambiguous"
+   ],
+   "whenNotToUse": [
+    "One-off questions that never come back",
+    "Legal or safety notices that must not be silenced",
+    "When the system cannot really honour the wider choice"
+   ],
+   "controls": [
+    {
+     "input": "Tap No thanks",
+     "does": "Turn down this one"
+    },
+    {
+     "input": "Tap a wider choice",
+     "does": "Make it last longer or cover more"
+    },
+    {
+     "input": "Up / Down",
+     "does": "Move between choices"
+    },
+    {
+     "input": "Escape",
+     "does": "Keep the small no and close"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Material: a card that expands in place, RadioButton rows. iOS: confirmationDialog is close but hides the consequence text, so use a sheet. Save the scope as data (item, supplier, until) so the list of past answers can be shown and reversed.",
+   "tasks": [
+    "Skip an ingredient on this occasion, without closing the door to it",
+    "You need none till autumn: make sure it is silent up to that point",
+    "You are fed up with a whole company: silence them, knowing what else goes too",
+    "You were harsh in spring: welcome an old one back in"
+   ],
+   "related": [
+    "question-with-default",
+    "approve-decline-or-ask",
+    "inbox-with-reasons",
+    "undo-toast-stack"
+   ],
+   "buildNotes": "SCENE: Old Mill Lane Bakehouse, phone 390x844, screen “Ordering ideas” with 4 cards in a scrolling list. Card 1: “Rye flour, 10 kg”, “Marsh Mill, £14.20”, reason line “You have about 3 days left”, buttons “Add to order” and “No thanks”. Card 2: “Poppy seeds, 2 kg” “Marsh Mill, £9.60” “Cheaper than usual”. Card 3: “Paper bags, 500” “Corbel Packaging, £22.00” “You order these every May”. Card 4: “Stone-ground wholemeal spelt flour from heritage grain, organic, 25 kg” “Marsh Mill, £41.00” “Used in two of your recipes”. FIRST TAP on “No thanks” already works: the card folds to one line “Left out this time” with “Undo”, and below it, unfolding after 200ms, “How long for?” as a radio group: “Just this once” (chosen) “May come up again next week”. “Until September” “Nothing about rye flour before 1 September”. “Never rye flour” “From any supplier”. “Nothing from Marsh Mill” “Also stops 2 other ideas on this page”, with those 2 cards outlined while this row is chosen or focused. Walking away leaves the smallest no in place; nobody has to answer. CHOOSING a wider one applies at once and the line updates: “No rye flour until 1 September. Undo”. For the supplier choice the other two cards fold in the same way, each with “Marsh Mill is off”. No dialogs at any point. WHY, optional and never required: after a wider choice a single row of short reasons: “Too dear”, “Bad quality”, “Have plenty”. Tapping one says “Thanks” and goes away. TURNED DOWN list, reached from a plain row at the end of the page: “Turned down” with a count, only there when something is. Items: “White sugar” “Never, since 2 April”, “Corbel Packaging” “Off since 20 April”, “Rye flour” “Until 1 September”. Each has “Allow again”, which acts at once and says “White sugar can come up again”. STATES: none: “No ideas today. You're well stocked.” and the turned-down row if it applies. Error: the choice springs back to the former one with “Couldn't save that. Still just this once”. Saving is shown only if it takes more than a second. KEYBOARD AND SPEECH: focus goes from No thanks to the line, then Tab enters the radio group at the chosen row, arrows move and choose; applying on arrow is debounced by 600ms and spoken once. The group is labelled by its question; each sentence is the radio's description. Rows 56px, long product names wrap to three lines. RESPONSIVE: on desktop cards sit in two columns and the group opens inside the card without pushing the neighbour column. CONSIDERED DETAIL: the widest choice lights up exactly what else it would remove before you commit. PREVIEW: No thanks is tapped, choices unfold, the supplier row lights two cards, it settles on September, loop.",
+   "created": "2026-12-28"
+  },
+  {
+   "id": "teammate-on-it-notice",
+   "name": "Already Being Answered Notice",
+   "level": "component",
+   "origin": "sourced",
+   "summary": "See that a colleague is reading or replying to the same message, so two people never answer it twice.",
+   "description": "The shared inbox shows who has a message open and whether they are only reading or already writing. Open the same one and a calm line tells you before you type. If their answer goes out first, yours is kept, theirs is shown, and the send button changes until you have seen it.",
+   "formFactors": [
+    "tablet",
+    "desktop"
+   ],
+   "category": "collaboration",
+   "domains": [
+    "health"
+   ],
+   "styles": [
+    "playful"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard",
+    "glance"
+   ],
+   "aka": [
+    "collision detection",
+    "someone else is replying",
+    "who is viewing",
+    "typing indicator shared inbox",
+    "agent collision",
+    "presence on ticket",
+    "duplicate reply warning",
+    "soft lock"
+   ],
+   "tags": [
+    "presence",
+    "shared-inbox",
+    "draft-kept",
+    "soft-lock",
+    "teamwork"
+   ],
+   "sources": [
+    {
+     "title": "Avoiding agent collision",
+     "url": "https://support.zendesk.com/hc/en-us/articles/9186264597146-Avoiding-agent-collision",
+     "product": "Zendesk Support",
+     "publisher": "Zendesk",
+     "howUsed": "An eye in the list marks tickets a colleague has open. Inside a ticket, pictures look different for someone editing, someone only viewing and someone who has wandered off, and a notice appears when another person updates it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Understanding Success Criterion 4.1.3: Status Messages",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+     "product": "WCAG 2.2",
+     "publisher": "W3C WAI",
+     "howUsed": "Short messages about a result or a change should reach assistive technology without moving the person's focus.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Assign conversations to teammates and teams",
+     "url": "https://www.intercom.com/help/en/articles/6561699-assign-conversations-to-teammates-and-teams",
+     "product": "Intercom Inbox",
+     "publisher": "Intercom",
+     "howUsed": "A conversation can go to one teammate or a whole team, by click or the A key. The team stays attached when a person is chosen, so if that person goes away the conversation returns to the team.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Zendesk marks presence with styled pictures and a corner notice. This adds words to every state and a stop on the send button after someone else has answered. The colleague is scripted.",
+   "whenToUse": [
+    "Two or more people answer from one inbox",
+    "When a double answer confuses or embarrasses",
+    "When work is picked up without formal assignment"
+   ],
+   "whenNotToUse": [
+    "Documents meant to be edited together: use live cursors",
+    "Single-owner queues where the item is already claimed",
+    "If presence data is unreliable: a false “nobody here” is worse than none"
+   ],
+   "controls": [
+    {
+     "input": "Tap a message",
+     "does": "Open it"
+    },
+    {
+     "input": "Type",
+     "does": "Write your answer; colleagues see that you are"
+    },
+    {
+     "input": "Tap Leave it to them",
+     "does": "Close and go to the next message"
+    },
+    {
+     "input": "Ctrl/Cmd+Enter",
+     "does": "Send, or read the other answer first if there is one"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Any realtime channel with a heartbeat (Phoenix Presence, Firestore, WebSocket). Expire after 45 seconds without a beat, and make the server reject a reply based on an out-of-date thread so the stop does not depend on presence.",
+   "tasks": [
+    "Check whether anybody has picked up the worried rabbit owner before you begin",
+    "Step back and find something nobody has touched",
+    "A colleague beats you to it while you are halfway through: do not contradict them and do not lose what you typed",
+    "Somebody looked at one and wandered off: take charge of it"
+   ],
+   "related": [
+    "assign-to-teammate",
+    "live-cursor-chat",
+    "reply-beside-message",
+    "inbox-with-reasons"
+   ],
+   "buildNotes": "SCENE: Paws & Pines, a small vet practice, front desk tablet 1024x768 with a keyboard. List 340px left, conversation right. Rounded, warm, friendly shapes; colleagues are drawn as simple coloured circles with initials, never photos. You are “Marisol”. LIST, pet and owner / message / state: “Biscuit, Henrik Solberg” (a rabbit) “She hasn't eaten since last night” “Wren is writing”. “Admiral Fluffington the Third, Theodora Papadimitriou-Wainwright” “Can he have his jab early?” “Kofi is reading”. “Pickle, Agnes Moreau” “Thanks so much!” no state. “Tank, Jerome Whitfield” “Is the clinic open Monday?” “Kofi opened this 6 min ago”. “Olive, Sunniva Dahl” “Tablets ran out” no state. Only one colleague shown per row, others as “and 1 more”. STATES IN WORDS, with a small shape: open eye for reading, moving pencil for writing, hollow circle for gone quiet. Writing is a filled chip, reading an outline, gone quiet is plain muted text. If nobody is there, show nothing at all. OPENING BISCUIT: a line sits directly above the reply box, where the eyes are: “Wren is writing an answer” with “Leave it to Wren” and nothing else. The box is not locked; you may type, and Wren would see you. “Leave it to Wren” goes to the next message with no colleague on it (Pickle) and says so. BEATEN TO IT: if you type in Biscuit for more than 6 seconds, Wren's answer arrives in the thread with a soft highlight: “Please bring her in at 2:15 today.” The line becomes “Wren answered just now. Your words are still here”. Send turns into “Read Wren's answer first”; pressing it scrolls to and focuses that answer, then becomes “Send mine as well”. Beside it, “Discard mine”, with Undo. Never clear or cover what was typed, never move the caret. TAKING OVER: Tank: Kofi went quiet 6 minutes ago, so the line reads “Kofi opened this 6 min ago and hasn't written anything” with “I'll answer it”. Kofi's side would see “Marisol has this now”. TWO AT ONCE: open Admiral: both of you start; the line says “Kofi is writing too” within a second. LOST CONNECTION: the small line “Can't see who else is here right now” replaces all states, in the list header and above the box. Do not keep stale names. Sending still checks and explains if someone answered. ALL ANSWERED: “Every pet has had an answer” with a small drawn paw. Loading: list shows without states, states fade in; they never shift the row height. KEYBOARD AND SPEECH: state is part of each row's name: “Biscuit, Henrik Solberg, Wren is writing”. The line above the box is a polite status and is announced only when it changes kind, not on each keystroke. Reduced motion: pencil does not move. RESPONSIVE: below 700px the list and conversation are separate screens, the line stays above the reply box and above the on-screen keyboard. Targets 44px. CONSIDERED DETAIL: the line sits at the reply box and not in a corner, because that is where the mistake happens. PREVIEW: states change in the list, Biscuit opens, Wren's answer lands while a draft stays, loop.",
+   "created": "2026-12-28"
+  },
+  {
+   "id": "reschedule-overdue",
+   "name": "Reschedule All Overdue",
+   "level": "pattern",
+   "origin": "sourced",
+   "summary": "Clear a pile of late jobs in one go by spreading them over days that have room, and see each new date first.",
+   "description": "A single button next to the list of late jobs. In place of dumping everything on tomorrow it fits the jobs into the days with space, shows the plan as days filling up, and leaves out anything that cannot simply move. One press accepts it and one press puts it all back.",
+   "formFactors": [
+    "phone",
+    "tablet"
+   ],
+   "category": "time-scheduling",
+   "domains": [
+    "agriculture",
+    "productivity"
+   ],
+   "styles": [
+    "organic",
+    "paper"
+   ],
+   "interactions": [
+    "tap",
+    "drag",
+    "keyboard"
+   ],
+   "aka": [
+    "move overdue tasks",
+    "reschedule all",
+    "catch up plan",
+    "clear backlog",
+    "overdue tasks",
+    "roll over tasks",
+    "replan week",
+    "bulk reschedule"
+   ],
+   "tags": [
+    "overdue",
+    "capacity",
+    "preview-before-apply",
+    "undo",
+    "catch-up"
+   ],
+   "sources": [
+    {
+     "title": "Plan your day with the Today view",
+     "url": "https://www.todoist.com/help/todoist/get-started/plan-your-day-with-the-today-view-UVUXaiSs",
+     "product": "Todoist",
+     "publisher": "Doist",
+     "howUsed": "The overdue section has one Reschedule action that moves every overdue task to a date you pick. Tasks can also be moved one at a time.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Confirmation Dialogs Can Prevent User Errors",
+     "url": "https://www.nngroup.com/articles/confirmation-dialog/",
+     "product": "Usability research",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Advises confirming only serious actions, stating exactly what will happen, and naming buttons after their result in place of yes and no. Offers undo as the better protection where possible.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Todoist moves all overdue tasks to a single date you pick. That remains here as the second choice; the first spreads them by a simple limit of jobs per day.",
+   "whenToUse": [
+    "After illness, holiday or bad weather",
+    "Work that is mostly movable and roughly equal in size",
+    "When a red pile of late items makes people stop opening the app"
+   ],
+   "whenNotToUse": [
+    "Jobs of very different lengths, unless you plan by hours",
+    "Fixed appointments with other people",
+    "Medication, legal dates or anything where late has consequences"
+   ],
+   "controls": [
+    {
+     "input": "Tap Move them",
+     "does": "Open the plan"
+    },
+    {
+     "input": "Tap a job in the plan",
+     "does": "Choose another day for it"
+    },
+    {
+     "input": "Drag a job to a day",
+     "does": "The same, by hand"
+    },
+    {
+     "input": "Left / Right on a job",
+     "does": "Move it one working day earlier or later"
+    },
+    {
+     "input": "Tap Undo",
+     "does": "Put every date back"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "EventKit reminders or your own store; compute the plan on the device and apply it as one transaction so undo is a single step. Drag needs a menu equivalent on both platforms.",
+   "tasks": [
+    "You were ill for a week: get everything back on the calendar without wrecking any single date",
+    "A lady cannot manage the date she was given: alter hers alone",
+    "Learn why a certain visit was not touched",
+    "It was a mistake: reverse the lot"
+   ],
+   "related": [
+    "snooze-until-reply",
+    "group-and-decide",
+    "availability-paint-heatmap",
+    "undo-toast-stack"
+   ],
+   "buildNotes": "SCENE: Thistle & Spade, a one-person gardening round, phone 390x844. Today is Thu 14 May; the gardener was ill and today is already full. Soft paper background, leaf-green accent from tokens, rounded hand-drawn icons (mower, shears, rake). Four jobs is a full day, no work at weekends. SCREEN “Today”: section “Missed” with “11” and the button “Move them” on the same line, then today's four jobs. Missed rows show the customer, the job and the old date in muted text, not red: guilt does not help. Jobs: “Mrs Adeyemi” mow, “Holt Lane Surgery” hedge, “Barnaby Finch” weeding, “The Old Rectory Residents' Management Company Limited” mow, “Yuki Tanabe” pruning, “Rosalind Pike” mow, “Colm Brannigan” raking, “Freya Nilsen” weeding, “Marguerite Sowande” mow, “Allotment 14” watering check, and “Dilys Penrose” “Hedge before Tuesday's party”. PLAN SHEET, title “Fits into the next four working days”: one row per day with four slots, taken ones solid, new ones outlined in accent: “Fri 15” 2 taken + 2, “Mon 18” 1 + 3, “Tue 19” 3 + 1, “Wed 20” 0 + 4. That is 10. Under each day the added customers by name. Longest-waiting go first. LEFT OUT: a separate line at the top: “Dilys Penrose's party has been and gone. Decide this one yourself” with “Call her” and “Drop it”. It is never moved silently. Main button at the bottom: “Move 10 jobs”. Second, plain: “Put them all on one day”, which opens a week strip; picking Wed 20 says “That makes 10 jobs that day” before you accept. CHANGE ONE: tap a customer in the plan for a small list of days with their free slots; a full day is still possible and says “5 jobs, one over”. Dragging works too. Long-press is not needed. MESSAGES: one unticked box above the button: “Text these customers their new day”. Ticked, the button reads “Move 10 and text them”. Never message by default. After sending texts, undo covers dates only, and the bar says so. AFTER: sheet closes, Missed shrinks to Dilys alone, a bar says “10 jobs moved. Undo”; it stays for 10 seconds and the same undo is kept in the day's menu until tonight. STATES: none missed: the section is absent. One missed: button reads “Move it” and offers three days straight away with no plan sheet. More than fit in ten working days: the title says “4 won't fit before June” and lists them. Loading none needed. Error: “Nothing was moved. Try again”, all or nothing. KEYBOARD AND SPEECH: each planned job is a button; Left and Right move it by a day and announce “Yuki Tanabe, Monday 18 May, 4 jobs that day”. Day rows read “Friday 15 May, 2 jobs, 2 added”. Targets 44px, long names wrap to two lines. RESPONSIVE: on tablet the four days are columns beside the list. CONSIDERED DETAIL: the days stay believable, because a plan that overloads tomorrow only makes a new pile. PREVIEW: sheet opens, names drop into free slots 60ms apart, button is pressed, pile is gone, loop.",
+   "created": "2026-12-28"
+  },
+  {
+   "id": "standby-then-send",
+   "name": "Standby, Then Send",
+   "level": "pattern",
+   "origin": "sourced",
+   "summary": "Check a message to a large group, see it standing by with the exact number of people, then release it in a separate step.",
+   "description": "Getting ready and sending are two different acts. Checks run first and name anything unfinished. Once all are clear, the page says it is standing by and shows what will go, to how many, from whom. Only then does a send button exist, and it can still be stopped for ten seconds.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "communication",
+   "domains": [
+    "productivity"
+   ],
+   "styles": [
+    "art-deco",
+    "editorial"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard"
+   ],
+   "aka": [
+    "pre-send checklist",
+    "send to all confirmation",
+    "email campaign review",
+    "final check before sending",
+    "ready to send",
+    "mass message safety",
+    "broadcast confirmation",
+    "preflight check"
+   ],
+   "tags": [
+    "two-step",
+    "preflight",
+    "mass-send",
+    "countdown",
+    "irreversible"
+   ],
+   "sources": [
+    {
+     "title": "Calls and Cans and Comms",
+     "url": "https://theatrecrafts.com/pages/home/topics/stage-management/calls-and-cans/",
+     "product": "Stage management practice",
+     "publisher": "Theatrecrafts",
+     "howUsed": "Before each cue comes a warning to stand by, and the person running it answers that they are ready. Only one agreed word, go, may start it, so talking about a cue never fires it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Schedule or Pause a Regular Email",
+     "url": "https://mailchimp.com/help/schedule-or-pause-a-regular-email-campaign/",
+     "product": "Mailchimp",
+     "publisher": "Intuit Mailchimp",
+     "howUsed": "An email goes through a checklist and a confirmation before it is scheduled. A scheduled email can be paused for editing, but one already being prepared for delivery goes out as it was.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Check answers",
+     "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Before submitting, people see what they are about to send as a summary, with a Change link beside each part and one button at the end that sends it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Send or unsend Gmail messages",
+     "url": "https://support.google.com/mail/answer/2819488",
+     "product": "Gmail",
+     "publisher": "Google",
+     "howUsed": "After sending, a short notice offers Undo. The person can choose how long that chance lasts: 5, 10, 20 or 30 seconds.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Borrows the stage habit of a standby before a go and applies it to a mailing. Real services check many more things, such as spam rules. Nothing is sent.",
+   "whenToUse": [
+    "Messages, payments or changes that reach many people at once and cannot be recalled",
+    "When drafting and releasing blur together in one screen",
+    "When one person prepares and another releases"
+   ],
+   "whenNotToUse": [
+    "A reply to one person: use undo send",
+    "Things that can be fully undone afterwards",
+    "Several times an hour: the ceremony wears off"
+   ],
+   "controls": [
+    {
+     "input": "Click a check",
+     "does": "Go to the part of the message it is about"
+    },
+    {
+     "input": "Tab",
+     "does": "Move through message, checks and actions"
+    },
+    {
+     "input": "Enter on the main button",
+     "does": "Get ready, then release"
+    },
+    {
+     "input": "Escape during the countdown",
+     "does": "Stop it"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Keep prepared and sent as separate server states, and tie the prepared state to a hash of the content so any edit cancels it. The ten-second hold belongs on the server, not in the browser.",
+   "tasks": [
+    "Let the whole audience know the evening begins later than planned, with no mistakes in it",
+    "Alter a word at the last moment and watch what that does to the preparation",
+    "You let it loose and spot a mistake: halt it quickly",
+    "The connection drops partway: finish with no one hearing twice"
+   ],
+   "related": [
+    "type-to-confirm-delete",
+    "error-summary-jump-form",
+    "question-with-default",
+    "release-to-go-cue"
+   ],
+   "buildNotes": "SCENE: Lantern Row Playhouse, a community theatre, box office screen 1200x760. Geometric deco lines, display type for the title only, plenty of room. Left 58%: the message, editable. Right: the panel that gets it ready. MESSAGE: subject “Saturday's show starts at 8 pm”, body: “Hello [first name], the lift is being repaired, so doors now open at 7:15 pm and the curtain goes up at [new time]. Your seats are the same.” Signed “Philippa at the box office”. [first name] is a filled chip that is replaced per person; [new time] is unfinished text left by the writer. PANEL, STEP 1, title “Before it goes”: four lines, each a sentence with a result: “1,284 people have a ticket for Saturday 16 May” ok. “6 have no email address” with “See the 6”, note, does not block. “One gap left to fill: [new time]” blocks, link jumps to the gap and selects it. “A reply goes to Philippa” ok. Main button “Get ready” is always pressable; pressed with a gap it moves focus to the gap and says why, no greyed-out mystery. FILLING THE GAP with 8 pm updates the line to “No gaps left” at once. STEP 2, STANDING BY: the panel changes colour block and says in large type “Standing by”. Under it the facts: “1,278 people” (1,284 less 6), “From Philippa, Lantern Row Playhouse”, “Right away”. The message on the left becomes the finished thing as one real person will see it: “Hello Augustina,” with small arrows to step through three people, one being “Bartholomew-Alexander Featherstonehaugh-Cholmondeley”, to test long names. Button “Send to 1,278 people”, and a plain “Not yet” that goes back. ANY EDIT while standing by returns to step 1 with the line “Changed since it was ready” and marks the changed words. The send button disappears, it is not merely disabled. RELEASE: after pressing, ten seconds of “Going in 10” with a wide “Stop” button in the same place the pointer is; Escape works too. A thin bar shrinks; with reduced motion only the number changes. Stop returns to standing by, unsent. The count is spoken at 10, 5 and at the end only. SENDING: “412 of 1,278” with a bar, “You can close this page”. DROPPED LINE at about 60%: “Paused at 790. The other 488 will go when you're back online”, button “Carry on”; nobody receives two. DONE: “Sent to 1,278 people at 11:20 am” with “Write to the 6 without email”, which opens a list of phone numbers. PEOPLE CHANGE: if two more tickets sell while standing by, the number updates and flashes softly: “2 more since you got ready”. Nobody is added silently. STATES: nobody in the group: “Nobody has a ticket yet”, no ready button. One: “Send to 1 person”. Loading people count: the line says “Counting tickets”, other checks still show. KEYBOARD AND SPEECH: when standing by starts, focus goes to its heading, not to the send button, so Enter twice never sends. Panel changes are a polite status. RESPONSIVE: tablet portrait puts the panel under the message with its button pinned to the bottom. CONSIDERED DETAIL: the words get ready and send never share a button or a position in time. PREVIEW: gap is filled, panel turns to standing by, preview steps through a person, loop before sending.",
+   "created": "2026-12-28"
+  },
+  {
+   "id": "rule-tested-on-past-cases",
+   "name": "Rule Change Tried on Past Cases",
+   "level": "pattern",
+   "origin": "sourced",
+   "summary": "Change a rule and see at once which real past cases would have ended differently before you switch it on.",
+   "description": "Beside the rule sits last month, already worked out again. It leads with one actual customer, before and after, then the totals, then the list of everyone affected. The cases the change makes worse are shown as plainly as the ones it helps.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "creation-editing",
+   "domains": [
+    "sports",
+    "retail"
+   ],
+   "styles": [
+    "minimal",
+    "dense-pro"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "scroll",
+    "drag"
+   ],
+   "aka": [
+    "what if rule",
+    "backtest rule",
+    "rule preview",
+    "policy simulator",
+    "test before turning on",
+    "impact preview",
+    "dry run",
+    "automation preview"
+   ],
+   "tags": [
+    "backtest",
+    "before-after",
+    "trade-off",
+    "rules",
+    "preview"
+   ],
+   "sources": [
+    {
+     "title": "Testing Stripe Radar",
+     "url": "https://docs.stripe.com/radar/testing",
+     "product": "Stripe Radar",
+     "publisher": "Stripe",
+     "howUsed": "Before a rule is added or changed, past payments that match it are found and can be inspected one by one. A summary counts what kind of payments they were, so the likely cost of the rule is visible first.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Confirmation Dialogs Can Prevent User Errors",
+     "url": "https://www.nngroup.com/articles/confirmation-dialog/",
+     "product": "Usability research",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Advises confirming only serious actions, stating exactly what will happen, and naming buttons after their result in place of yes and no. Offers undo as the better protection where possible.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Understanding Success Criterion 4.1.3: Status Messages",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+     "product": "WCAG 2.2",
+     "publisher": "W3C WAI",
+     "howUsed": "Short messages about a result or a change should reach assistive technology without moving the person's focus.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Stripe tests fraud rules against past payments with summary tables. This starts from one understandable case and uses a single number to change. The month is a fixed set of 212 hires.",
+   "whenToUse": [
+    "Settings that affect customers or money automatically",
+    "When the person setting the rule cannot picture its effect",
+    "When there is enough history to try it on"
+   ],
+   "whenNotToUse": [
+    "No history yet, or a history unlike the future: say so",
+    "Preferences with an obvious result",
+    "Rules with legal effects that need expert review"
+   ],
+   "controls": [
+    {
+     "input": "Click or tap a time",
+     "does": "Set the rule and work the month out again"
+    },
+    {
+     "input": "Left / Right",
+     "does": "Step to the next setting"
+    },
+    {
+     "input": "Click a case",
+     "does": "Open what happened that day"
+    },
+    {
+     "input": "Tab",
+     "does": "Move from rule to results to actions"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Run the same rule code against stored history on the server and return only the differences. SwiftUI Picker with a segmented style; Compose SegmentedButton. Mark the result as past, never as a forecast.",
+   "tasks": [
+    "Parents grumble about paying extra for being slightly behind: find a fairer limit and learn its cost to you",
+    "Find out whom your kinder version might harm",
+    "Look into a particular party's afternoon on the river",
+    "Begin it in summer, then think better of it"
+   ],
+   "related": [
+    "group-and-decide",
+    "widening-stale-number",
+    "standby-then-send",
+    "decline-with-scope"
+   ],
+   "buildNotes": "SCENE: Otter Bend Kayaks, river hire. Desktop 1200x760. Two columns: rule left (380px), last month right. White space, one accent, small precise type, no dashboard tiles. RULE, written as a sentence with one control inside it: “Charge £12 when a boat is back more than [15 minutes] late.” Control: four joined options “15”, “30”, “45”, “60” “minutes”, radio behaviour. Under it: “Now: 15 minutes, since June 2024”. RIGHT, heading “If this had been on in April”. LEAD CASE first, one sentence with before and after: “The Hollis family, two kayaks, 26 minutes late on Sat 18 April” then “£12.00” struck through beside “Nothing”. The lead is the affected case closest to the limit you chose, so it changes with the setting: at 30 Hollis (26), at 45 “Ingrid Vasquez-Thornbury” (41 minutes, Sun 5 April), at 60 “Scout group, six canoes” (58 minutes, Sat 25 April). NUMBERS as one line of words: “212 hires. 38 were charged. With 45 minutes, 11 would be.” then “£324.00 less in fees”. Data to use: charged at 15 = 38 (£456.00), at 30 = 19 (£228.00), at 45 = 11 (£132.00), at 60 = 6 (£72.00). THE OTHER SIDE, same size and weight: “2 of them kept the next customer waiting.” with the two cases listed: “Desmond Achterberg, 38 minutes, next group left 25 minutes late” and “Paddle Club juniors, 36 minutes, one booking cancelled”. At 30 it is 0: “None of them held anyone up.” At 60 it is 4 (add “Ottoline Marsh, 52 minutes” and “Scout group, 58 minutes”). LIST “Who it changes”: 27 rows at 45, each with name, day, minutes late, was, would be. Plot them above the list on one thin line of minutes late from 0 to 90, one dot per hire, with the limit as a marker that may also be dragged; dots between old and new limit are accent, the ones that held someone up have a ring. Selecting a row marks its dot and opens a short record: booked back 3:00 pm, returned 3:26 pm, note “Lost a paddle, very sorry”. SAME AS NOW: with 15 chosen the right side says “This is what happens today” and shows April as it was. No empty comparison. ACTIONS: “Start using this from 1 June” and “Keep 15 minutes”. After starting: “From 1 June: 45 minutes. Past fees stay as they are. Undo”. That sentence answers the question everyone has. HONESTY: small line “April had two bank holidays, so it was busier than most”. If history is short, sample “New boats”: “Only 9 hires so far. Too few to tell” and the numbers are left out while cases still show. STATES: working it out: numbers hold their place and dim for up to 300ms, then “Going through April” if longer. Failure: “Couldn't read April. You can still save the rule” with “Try again”. No case changes: “Nobody in April would have noticed.” KEYBOARD AND SPEECH: radio group with arrows; one polite sentence after a 500ms pause: “45 minutes. 27 people not charged, 2 held up others”. The dots are decoration for speech; the table holds the facts. Was and would be are column headers. RESPONSIVE: below 860px the rule sticks to the top in one line and results scroll under it. Long names wrap. CONSIDERED DETAIL: the harm is given the same size of type as the benefit. PREVIEW: steps 15, 30, 45, 60 with dots changing, loop.",
+   "created": "2026-12-28"
+  },
+  {
+   "id": "approve-decline-or-ask",
+   "name": "Approve, Decline or Ask",
+   "level": "pattern",
+   "origin": "sourced",
+   "summary": "Answer a request with yes, no or a question, and get it back with your question answered right beside it.",
+   "description": "Most stuck approvals are waiting on one missing fact. A third answer, ask, sends the request back with a single question and takes it off your list. When the answer comes it returns to you with question and answer pinned together at the top, so you pick up where you stopped.",
+   "formFactors": [
+    "tablet",
+    "phone",
+    "desktop"
+   ],
+   "category": "communication",
+   "domains": [
+    "health",
+    "education"
+   ],
+   "styles": [
+    "editorial"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard"
+   ],
+   "aka": [
+    "request changes",
+    "need more info",
+    "approve reject comment",
+    "send back",
+    "return for more information",
+    "approval request screen",
+    "query request",
+    "approve or deny"
+   ],
+   "tags": [
+    "approval",
+    "question",
+    "send-back",
+    "waiting-on",
+    "three-answers"
+   ],
+   "sources": [
+    {
+     "title": "Create approval flows with custom responses",
+     "url": "https://learn.microsoft.com/en-us/power-automate/create-approval-response-options",
+     "product": "Power Automate",
+     "publisher": "Microsoft",
+     "howUsed": "Shows an expense approval with three answers in place of two: accept, need more info, or reject. Each answer can lead to a different next step.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Actions in workflow approval processes",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/workflow-actions",
+     "product": "Dynamics 365 workflow",
+     "publisher": "Microsoft",
+     "howUsed": "An approver can approve, reject, hand the decision to someone else, or request a change. Requesting a change returns the document to the person who sent it, who can fix and resubmit it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Pull request reviews",
+     "url": "https://docs.github.com/en/pull-requests/reference/pull-request-reviews",
+     "product": "GitHub",
+     "publisher": "GitHub",
+     "howUsed": "A reviewer has three answers: comment, approve or request changes. The conversation stays on the timeline beside the work, so the author can see what still has to be dealt with.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Dialog (Modal) Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C WAI",
+     "howUsed": "Focus moves into the dialog and stays there, Escape closes it, and focus normally goes back to whatever opened it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "The sources treat “more information” as another response or a review state. Here the question stays attached to the request and its answer is placed next to it on return. The colleague's answer is scripted.",
+   "whenToUse": [
+    "Requests for money, leave, access or training",
+    "When approvers use “no” to mean “not yet”",
+    "When the back and forth now happens in email"
+   ],
+   "whenNotToUse": [
+    "Requests that are complete by design",
+    "Long negotiation: hold a conversation",
+    "When a question would only delay an urgent decision"
+   ],
+   "controls": [
+    {
+     "input": "Click Yes, No or Ask",
+     "does": "Answer the request"
+    },
+    {
+     "input": "Y / N / Q",
+     "does": "The same, when no text field has focus"
+    },
+    {
+     "input": "Ctrl/Cmd+Enter",
+     "does": "Send the question or the reason"
+    },
+    {
+     "input": "Escape",
+     "does": "Close the text field, keeping what was written"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "iOS: three buttons in a safeAreaInset bar, ask opening a medium sheet. Compose: BottomAppBar with a ModalBottomSheet. Store each question as its own record linked to the request, with who holds it now.",
+   "tasks": [
+    "Help a colleague improve her skills, after learning how her absence is handled",
+    "Refuse a purchase kindly, with a hint of an alternative",
+    "Check whose response is still outstanding",
+    "You agreed to the wrong request: reverse it"
+   ],
+   "related": [
+    "approval-steps-tracker",
+    "approval-with-proof",
+    "question-with-default",
+    "plan-approval-prompt"
+   ],
+   "buildNotes": "SCENE: Canal Street Dental, practice manager on a tablet 1024x768. Editorial look: the request reads like a short letter, serif display type, wide margins, no form boxes. Left rail 280px with two headings: “Yours to answer” 3, and “Waiting on others” 1. REQUEST 1: “Marguerite Oduya-Lindqvist would like to go on a course.” Body: “Implant nursing, Leeds. Thursday 18 and Friday 19 June. £640 from the training budget.” Then her own words in quotes: “It would let us stop sending these patients elsewhere.” Facts underneath as a plain list: “Budget left this year” “£1,900”, “Others off that week” “None”, “Places close” “Fri 29 May”. BAR at the bottom, three equal-height buttons, always in the same order: “Yes”, “No”, “Ask something”. Yes is filled, the others outlined. No icons only, no colour coding beyond the accent. ASK: opens a text field in place above the bar with two starting points taken from the request: “Who covers on Friday 19 June?” and “Is there a cheaper date?”; tapping one fills the field and can be edited. Button “Send to Marguerite”. The request moves to Waiting on others with “Asked just now”, and the next one opens. Draft questions survive closing. ANSWERED: about 10 seconds later it returns to the top of the first group with “Marguerite answered”. On opening, question and answer sit first, joined by a rule: “Who covers on Friday 19 June?” / “Bernard has swapped, it's on the rota.” The letter follows, unchanged. If the person edited the request, the changed words are marked and the old ones can be shown. DEADLINE: asking does not stop outside dates, so the waiting row keeps “Places close in 15 days” and turns to a warning at 3 days. YES: one press. “Yes sent to Marguerite. Undo” for 10 seconds. The money left updates to £1,260. NO: opens the same field, asking “What should they do instead?”, optional; button “Send no”. Sending without a reason is allowed and says “Sent without a reason”. All budget facts recalculate after a yes: if this course is approved first, request 3 is £1,040 over, not £400. REQUEST 2: “Bernard Achebe would like Monday 1 June off.” Short, all facts fine: shows the easy case. REQUEST 3: “Ilse Brandtner-Kowalczykowska would like a new chair light. £2,300.” Budget short by £400 (left £1,900): the fact line says “£400 more than is left” in words. WAITING at start: “Rufus Teague, scrubs order”, “Asked on Tuesday”, action “Remind him”. STATES: none to answer: “Nothing waiting for your answer” and, if so, “1 is waiting on someone else”. One: rail heading keeps the count. Withdrawn by sender while open: the bar is replaced by “Bernard took this back” and “Next”. Someone else answered: “Dr Falk said yes at 10:12”. Offline: answers queue and say “Goes when you're online”. Error keeps the text and the buttons. KEYBOARD AND SPEECH: letters work only outside fields and are shown in the button tooltips. After an answer focus goes to the next request's heading. Announce “Question sent. 2 left”. Buttons 48px. RESPONSIVE: on phones the rail is the first screen and the bar is fixed at the bottom above the keyboard when typing; long names wrap. CONSIDERED DETAIL: the answer comes back stapled to your question, so you never have to remember what you were waiting for. PREVIEW: a question is sent, row crosses to waiting, comes back answered, yes is pressed, loop.",
+   "created": "2026-12-28"
+  },
+  {
+   "id": "question-with-default",
+   "name": "Question With a Default Answer",
+   "level": "component",
+   "origin": "sourced",
+   "summary": "Answer a quick question, or leave it, knowing exactly what will happen and when if you say nothing.",
+   "description": "The question, a few answers, and one line that states what happens without you and at what time. The fallback is marked on the choice itself. You can answer, ask for more time, or let it go, and after the time passes it can still be changed until it truly cannot.",
+   "formFactors": [
+    "phone",
+    "desktop",
+    "tablet"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "agriculture",
+    "food"
+   ],
+   "styles": [
+    "paper",
+    "organic"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "glance"
+   ],
+   "aka": [
+    "answer by deadline",
+    "default if no response",
+    "auto decide timeout",
+    "approval timeout",
+    "needs your answer card",
+    "fallback choice",
+    "decision card",
+    "respond by"
+   ],
+   "tags": [
+    "deadline",
+    "fallback",
+    "more-time",
+    "reversible",
+    "low-pressure"
+   ],
+   "sources": [
+    {
+     "title": "Request approval to keep your workflow running with Human in the Loop",
+     "url": "https://help.zapier.com/hc/en-us/articles/38731463206029-Request-approval-to-keep-your-workflow-running-with-Human-in-the-Loop",
+     "product": "Zapier",
+     "publisher": "Zapier",
+     "howUsed": "Whoever sets up an approval also chooses how long it waits, whether a reminder goes out, and what happens without an answer: carry on, or stop the run.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Understanding Success Criterion 2.2.1: Timing Adjustable",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+     "product": "WCAG 2.2",
+     "publisher": "W3C WAI",
+     "howUsed": "When a task has a time limit, people should be able to turn it off, adjust it, or be warned and extend it with a simple action, apart from listed exceptions.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Radio Group Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C WAI",
+     "howUsed": "A set of options where only one can be chosen. Tab enters the group at the chosen option, arrows move and choose.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Understanding Success Criterion 4.1.3: Status Messages",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+     "product": "WCAG 2.2",
+     "publisher": "W3C WAI",
+     "howUsed": "Short messages about a result or a change should reach assistive technology without moving the person's focus.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Zapier lets the builder choose between carrying on and stopping. This shows that choice to the person being asked, and adds more time and a change-of-mind window. Time in the demo can be moved forward.",
+   "whenToUse": [
+    "Someone busy may not reply and work must go on",
+    "When one answer is safe enough to assume",
+    "Automations that pause to check with a person"
+   ],
+   "whenNotToUse": [
+    "Anything where silence must never count as consent: payments to new people, deleting, medical or legal choices",
+    "When there is no sensible fallback: wait and remind",
+    "Questions with no real deadline"
+   ],
+   "controls": [
+    {
+     "input": "Tap an answer",
+     "does": "Choose it"
+    },
+    {
+     "input": "Up / Down",
+     "does": "Move between answers"
+    },
+    {
+     "input": "Tap More time",
+     "does": "Move the deadline to the latest possible hour"
+    },
+    {
+     "input": "T",
+     "does": "Demo only: move the clock on by 40 minutes"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Push notification with actions for the answers on both platforms; the deadline must run on the server. Compute the wording from the same setting that the server will act on, so the promise is always true.",
+   "tasks": [
+    "The usual grower has failed: decide what everybody gets",
+    "You are up a ladder until five: make sure it remains open till you are down",
+    "You ignored it altogether: learn the outcome and fix it",
+    "Find the moment from which it is too late to alter"
+   ],
+   "related": [
+    "decline-with-scope",
+    "standby-then-send",
+    "unless-i-hear-message",
+    "plan-approval-prompt"
+   ],
+   "buildNotes": "SCENE: Hedgerow Boxes, a vegetable box scheme, phone 390x844. Today is Thu 14 May, clock 1:20 pm. Home screen “This week's boxes” with one card on top and a plain list below: “Packing starts 6:00 pm”, “64 boxes”, “9 on holiday”. Warm paper surface, simple drawn fruit. CARD: small line “From the packing shed”. Question, large: “No plums this week. What goes in instead?” ANSWERS as three rows of 56px, radio behaviour, each with its cost: “Pears” “Same price”, “Two apples each” “Saves £6.40”, “Leave it out” “£1.50 back to each, £96.00”. The pears row carries the quiet mark “If we don't hear from you”. LINE under the rows: “No answer by 4:00 pm? Pears go in.” and the text button “More time”. No red, no ticking seconds, no ring. The line changes to “in 25 minutes” only in the last half hour. CHOOSING: applies at once: the card folds to “Leaving plums out. £1.50 back to each” with “Change”, and “You can change this until packing starts at 6:00 pm”. The deadline line is gone. The shed is told once after 5 seconds without changes, not on every tap. MORE TIME: moves the deadline to 5:30 pm, the latest that still works, and says why: “Moved to 5:30 pm. Packing starts at 6:00.” It then disappears, because there is no more to give. This is offered once without asking for a reason. TIME PASSES (press T to jump 40 minutes): 2:00, 2:40, 3:20, 4:00. At 3:30 a reminder line would show “30 minutes left” in place, once. At 4:00 pm without an answer: “Pears are going in, as you didn't answer” with “Change” until 6:00 pm. At 6:00 pm: “Packed with pears at 6:00 pm”, no Change, and one useful next step: “Tell customers about the swap”. WITHOUT A FALLBACK: a second card further down shows the other kind, honestly: “Can Quentin Abernethy-Fairweather's box go to a new address?” “We'll wait for you. His box stays here until you answer.” Answers “Yes”, “No”. It has no time and never decides itself. SEVERAL: cards are ordered by time; more than three fold into “2 more questions”, but never one with a time under an hour. NONE: “No questions right now” and the list moves up. STATES: loading: card height reserved. Offline: answers are kept and say “Will send when you're online. If that's after 4:00 pm, pears go in”: this must be said because the promise changes. Error: choice returns to undecided with “That didn't reach the shed. Try again”. If somebody else answers: “Ingeborg chose apples at 2:14 pm”, with Change. KEYBOARD AND SPEECH: radio group; because choosing acts at once, arrows only move focus and Space or Enter chooses. The fallback mark and the time are part of the option and group descriptions. Announce the deadline when the card appears and when it changes, never as a running count. RESPONSIVE: desktop viewport shows the card at 440px beside the list. CONSIDERED DETAIL: the fallback is shown on the answer itself, so doing nothing is an informed choice. PREVIEW: time steps to 4:00, card settles on pears, Change is pressed, apples are chosen, loop.",
+   "created": "2026-12-28"
+  }
+ ]
+}

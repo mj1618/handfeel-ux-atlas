@@ -137,7 +137,10 @@
     "wallet": '<path d="M15.5 6.5V4H4.25A1.5 1.5 0 0 0 2.75 5.5v9A1.5 1.5 0 0 0 4.25 16H17V6.5H4.25"/><path d="M14 11.25h.01" stroke-width="2.2"/>',
     "scissors": '<circle cx="5.5" cy="5.75" r="2.25"/><circle cx="5.5" cy="14.25" r="2.25"/><path d="M7.5 7 17 14.5M7.5 13 17 5.5"/>',
     "gear": '<circle cx="10" cy="10" r="2.5"/><path d="M8.7 2.75h2.6l.4 2 1.5.85 1.95-.65 1.3 2.25-1.55 1.35v1.9l1.55 1.35-1.3 2.25-1.95-.65-1.5.85-.4 2H8.7l-.4-2-1.5-.85-1.95.65-1.3-2.25 1.55-1.35v-1.9L3.55 7.2l1.3-2.25 1.95.65 1.5-.85z"/>',
-    "circle": '<circle cx="10" cy="10" r="7"/>'
+    "circle": '<circle cx="10" cy="10" r="7"/>',
+    "bell-off": '<path d="M5 13.75V9c0-.9.25-1.75.65-2.5M7.6 4.6A5 5 0 0 1 15 9v2.9M13.1 14.75H3.75L5 13.75M8.25 17.25h3.5M3.5 3.5l13 13"/>',
+    "tablet": '<rect x="4" y="2.5" width="12" height="15" rx="1.75"/><path d="M9 14.75h2"/>',
+    "monitor": '<rect x="2.75" y="3.5" width="14.5" height="10" rx="1.5"/><path d="M10 13.5v3M6.75 16.75h6.5"/>'
   };
   const ART = {
     "box": '<ellipse cx="80" cy="106" rx="58" ry="5" fill="var(--a-shade)"/><path d="M44 58h72v42a4 4 0 0 1-4 4H48a4 4 0 0 1-4-4z" fill="var(--a-main)"/><path d="M80 58h36v42a4 4 0 0 1-4 4H80z" fill="color-mix(in oklab, var(--a-main) 84%, var(--a-ink))"/><path d="M44 58l-14 14 36 8 14-22z" fill="var(--a-soft)"/><path d="M116 58l14 14-36 8-14-22z" fill="var(--a-soft)"/><rect x="70" y="84" width="20" height="10" rx="2" fill="var(--a-paper)"/><path d="M80 44V28M62 46l-7-13M98 46l7-13" fill="none" stroke="var(--a-line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="20" r="3" fill="var(--a-sun)"/><circle cx="52" cy="27" r="2.5" fill="var(--a-warm)"/><circle cx="108" cy="27" r="2.5" fill="var(--a-leaf)"/>',
@@ -284,7 +287,7 @@
     if (!open) grown.unobserve(e.target);
     if (s.by?.matches?.('[data-ui-menu], [data-ui-popover], [role=combobox], [aria-haspopup]')) s.by.setAttribute('aria-expanded', open);
     // Safari does not focus a button that is clicked, so the browser cannot give the focus back: do it here.
-    if (!open && s.by?.matches?.('[data-ui-menu], [data-ui-popover]') && (document.activeElement === document.body || e.target.contains(document.activeElement))) s.by.focus({ preventScroll: true });
+    if (!open && s.by?.matches?.('[data-ui-menu], [data-ui-popover], [aria-haspopup]') && (document.activeElement === document.body || e.target.contains(document.activeElement))) s.by.focus({ preventScroll: true });
     if (!open && !isOpen(e.target)) { shown.delete(e.target); $$('[aria-expanded="true"]', e.target).forEach((x) => x.dataset.uiMenu && x.setAttribute('aria-expanded', false)); }
   }, true);
   const replace = () => shown.forEach((s, el) => isOpen(el) && !s.o.at && place(el, s.by, s.o));
@@ -319,7 +322,7 @@
   });
 
   /* ---- menus ---- */
-  const items = (m) => $$('.ui-menu__item', m).filter((x) => !x.disabled && !x.hidden && x.closest('.ui-menu') === m);
+  const items = (m) => $$('.ui-menu__item', m).filter((x) => !x.disabled && x.getClientRects().length && x.closest('.ui-menu') === m);
   function openMenu(by, { last, at } = {}) {
     const m = byId(by.dataset.uiMenu || by.dataset.uiContext); if (!m) return;
     const sub = by.matches('.ui-menu__item');
@@ -389,6 +392,7 @@
     let back = by; for (let m = by?.closest('[popover]'); m; m = back?.closest?.('[popover]')) back = shown.get(m)?.by; el.uiBack = back; // from a menu item, focus goes back to the menu's button
     el.uiWas = remember(back ?? document.activeElement); el.uiSince = performance.now();
     el.style.translate = ''; el.returnValue = ''; el.showModal();
+    if (!$('[autofocus]', el)) for (const x of [el, ...$$('.ui-dialog__body', el)]) x.scrollTop = 0; // not where it was left the last time
     const f = document.activeElement; if (f?.matches('.ui-sheet__grip') && !f.hasAttribute('autofocus')) $$(FOCUSABLE, el).find((x) => x !== f && x.offsetParent && !x.matches('.ui-sheet__grip'))?.focus({ focusVisible: f.matches(':focus-visible') }); // the handle is not what the sheet is about
     emit(el, 'ui:open');
   }
@@ -489,18 +493,36 @@
   const behindModal = (el) => { const m = $$('dialog:modal').at(-1); return !!m && !m.contains(el); };
 
   /* ---- tooltip: data-ui-tip="Text" ---- */
-  let tip, tipTimer;
+  /* It can be pointed at, stays away from the button that was just pressed until the pointer has left it, and follows at once
+     to the next button. data-ui-tip-side="right" (left, bottom) for buttons that stand above each other. */
+  let tip, tipTimer, tipEnd, tipBy = null, tipSeen = -1e4, tipMute = null; // tipMute: where the button stood that was pressed; it may be drawn again
   const showTip = (t) => {
     if (!t.isConnected || (t.getAttribute('aria-expanded') === 'true' && (t.matches('[aria-haspopup], [data-ui-menu], [data-ui-popover]') || $('.ui-menu:popover-open, .ui-popover:popover-open')))) return;
     tip ??= Object.assign(document.createElement('div'), { className: 'ui-tooltip', role: 'tooltip' }); tip.setAttribute('popover', 'manual');
     const host = t.closest('dialog, [popover]') ?? document.body; if (tip.parentNode !== host) host.append(tip);
     const key = t.dataset.uiKey ?? t.dataset.uiTipKey; tip.innerHTML = escape(t.dataset.uiTip) + (key ? `<kbd>${escape(keyText(key))}</kbd>` : '');
-    tip.showPopover(); const b = t.getBoundingClientRect(), top = b.top - tip.offsetHeight - 6;
-    tip.style.left = `${clamp(b.left + b.width / 2 - tip.offsetWidth / 2, 8, innerWidth - tip.offsetWidth - 8)}px`; tip.style.top = `${top < 8 ? b.bottom + 6 : top}px`;
+    tip.showPopover(); tipBy = t; const b = t.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, top = b.top - h - 6;
+    let side = t.dataset.uiTipSide ?? (t.closest('.ui-app--rail .ui-sidebar') ? 'right' : ''); const fits = { right: b.right + 6 + w <= innerWidth - 8, left: b.left - 6 - w >= 8 };
+    if (side in fits && !fits[side]) side = fits[side === 'right' ? 'left' : 'right'] ? (side === 'right' ? 'left' : 'right') : '';
+    const across = side in fits; tip.style.left = `${across ? (side === 'right' ? b.right + 6 : b.left - 6 - w) : clamp(b.left + b.width / 2 - w / 2, 8, innerWidth - w - 8)}px`;
+    tip.style.top = `${across ? clamp(b.top + b.height / 2 - h / 2, 8, innerHeight - h - 8) : top < 8 || (side === 'bottom' && b.bottom + 6 + h <= innerHeight - 8) ? b.bottom + 6 : top}px`;
   };
-  const hideTip = () => { clearTimeout(tipTimer); if (tip?.isConnected && tip.matches(':popover-open')) tip.hidePopover(); };
-  document.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const t = e.target.closest('[data-ui-tip]'); hideTip(); if (t) tipTimer = setTimeout(showTip, 350, t); });
-  document.addEventListener('focusin', (e) => e.target.matches('[data-ui-tip]:focus-visible') && showTip(e.target));
+  const tipUp = () => !!tip?.isConnected && tip.matches(':popover-open');
+  const hideTip = () => { clearTimeout(tipTimer); clearTimeout(tipEnd); tipBy = null; if (tipUp()) { tip.hidePopover(); tipSeen = performance.now(); } };
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'touch') return; const t = e.target.closest('[data-ui-tip]'), over = (r) => e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    // On the tooltip itself it stays, unless it covers another control: then the pointer is on its way to that one.
+    if (tipUp() && tip.contains(e.target)) { const under = document.elementsFromPoint(e.clientX, e.clientY).find((x) => !tip.contains(x))?.closest(`${FOCUSABLE}, [data-ui-tip]`); if (!under || under === tipBy || under.contains(tipBy)) return clearTimeout(tipEnd); return hideTip(); }
+    if (tipMute) { if (over(tipMute)) return; tipMute = null; }
+    if (t && t === tipBy && tipUp()) return clearTimeout(tipEnd);
+    clearTimeout(tipTimer); if (!t) { clearTimeout(tipEnd); if (tipUp()) tipEnd = setTimeout(hideTip, 120); return; }
+    const soon = tipUp() || performance.now() - tipSeen < 300; hideTip(); tipTimer = setTimeout(showTip, soon ? 30 : 350, t);
+  });
+  document.addEventListener('focusin', (e) => {
+    if (!e.target.matches('[data-ui-tip]:focus-visible')) return; const from = e.relatedTarget?.closest?.('[popover], dialog');
+    if (!(from && !from.contains(e.target) && !isOpen(from))) showTip(e.target); // not when something closed and gave the focus back
+  });
+  document.addEventListener('pointerdown', (e) => { const t = e.target.closest?.('[data-ui-tip]'); tipMute = t ? t.getBoundingClientRect() : null; }, true);
   for (const type of ['focusout', 'pointerdown', 'keydown']) document.addEventListener(type, hideTip);
 
   /* ---- option list: a text box that moves through options without losing focus ----
@@ -541,6 +563,7 @@
     list.setAttribute('popover', 'manual'); if (multi) { el.classList.add('ui-combo--multi'); list.setAttribute('aria-multiselectable', true); }
     for (const [k, v] of Object.entries({ role: 'combobox', autocomplete: 'off', 'aria-autocomplete': 'list', 'aria-expanded': false, 'aria-controls': idOf(list, 'list') })) input.setAttribute(k, v);
     let none = $('.ui-listbox__none', list); if (!none) { none = document.createElement('p'); none.className = 'ui-listbox__none'; none.textContent = 'No matches'; list.append(none); }
+    const noneText = none.textContent;
     const nav = listbox(input, list, { pick });
     const filter = () => {
       const q = typed ? input.value.trim() : ''; let n = 0, exact = false;
@@ -548,7 +571,7 @@
       $$('.ui-listbox__label', list).forEach((h) => { let s = h.nextElementSibling, any = false; while (s && !s.matches('.ui-listbox__label')) { any ||= s.matches('[role="option"]') && !s.hidden; s = s.nextElementSibling; } h.hidden = !any; });
       $('[data-create]', list)?.remove();
       if (el.dataset.uiCreate !== undefined && q && !exact) { const c = document.createElement('div'); c.className = 'ui-option'; c.setAttribute('role', 'option'); c.dataset.create = q; c.dataset.label = q; c.innerHTML = `${icon('plus')}<span>${escape((el.dataset.uiCreate || 'Add “{}”').replace('{}', q))}</span>`; list.append(c); n++; }
-      none.hidden = n > 0;
+      const as = !n && q ? el.uiReads?.(q) : null; none.textContent = as ? `${as} is fine too` : noneText; none.hidden = n > 0;
     };
     const openList = () => { if (input.disabled || input.readOnly) return; filter(); show(list, box, { width: true, manual: true }); input.setAttribute('aria-expanded', true); place(list, box, { width: true }); nav.set(opts().find((o) => !o.hidden && chosen.some((c) => c.value === value(o)) && !multi) ?? nav.all()[0]); };
     const shut = () => { hide(list); input.setAttribute('aria-expanded', false); nav.set(null); };
@@ -592,7 +615,9 @@
   /** Today, or <html data-today="2026-12-28"> so that a demo always shows the same day. */
   const today = () => fromIso(html.dataset.today) ?? (() => { const n = new Date(); return day(n.getFullYear(), n.getMonth(), n.getDate()); })();
   const dateText = (d, year = true) => (d ? `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}` : '');
+  const MONTH = /^([a-z]{3,9})\.?(?:\s+(\d{4}))?$/, monthOf = (m) => (m ? MONTHS.findIndex((x) => x.toLowerCase().startsWith(m[1] === 'sept' ? 'sep' : m[1])) : -1);
   /** '28 Dec', '28/12/26', '2026-12-28', 'wed 23 june', 'today', 'tomorrow', 'fri', '+7', 'in 3 weeks'. Day first. null when it makes no sense.
+      'march 2025' is its first day (or `from`, when that is later in the same month).
       from: '2026-12-28', the first day allowed. A date without a year is then the first one from that day on. */
   function parseDate(text, from) {
     const s = text.trim().toLowerCase().replace(/(\d)(st|nd|rd|th)\b/, '$1').replace(/,/g, ' '), now = today(); let m;
@@ -604,6 +629,7 @@
     if (s in { today: 1, tomorrow: 1, yesterday: 1 }) return addDays(now, { today: 0, tomorrow: 1, yesterday: -1 }[s]);
     if ((m = /^(?:\+|in )\s*(\d+)\s*(d|days?|w|weeks?|m|months?)?$/.exec(s))) return m[2]?.[0] === 'm' ? addMonths(now, +m[1]) : addDays(now, m[1] * (m[2]?.[0] === 'w' ? 7 : 1));
     const w = DAYS.findIndex((d) => s.length > 2 && d.toLowerCase().startsWith(s.replace(/^next /, ''))); if (w >= 0) return addDays(now, (w - now.getDay() + 7) % 7 || 7);
+    if ((m = MONTH.exec(s))?.[2] && monthOf(m) >= 0) { const a = day(+m[2], monthOf(m), 1), f = typeof from === 'string' && fromIso(from); return f && iso(a).slice(0, 7) === from.slice(0, 7) ? f : a; }
     let d, mo, y;
     if ((m = /^(\d{1,2})[\s/.-]+(\d{1,2})(?:[\s/.-]+(\d{2}|\d{4}))?$/.exec(s))) [d, mo, y] = [+m[1], m[2] - 1, m[3]];
     else if ((m = /^(\d{1,2})\s*([a-z]{3,})\s*(\d{2}|\d{4})?$/.exec(s))) [d, mo, y] = [+m[1], MONTHS.findIndex((x) => x.toLowerCase().startsWith(m[2])), m[3]];
@@ -612,6 +638,18 @@
     if (y) return real(+y + (y.length === 2 ? 2000 : 0));
     const soon = real(now.getFullYear()), next = real(now.getFullYear() + 1);
     return typeof from === 'string' && fromIso(from) && next && (!soon || iso(soon) < from) ? next : soon;
+  }
+
+  /** Two days from '1 jun - 31 aug 2026', 'march', 'march 2025', 'march to may' or '2025'. One day is a stretch of one day. null when it makes no sense. */
+  function parseSpan(text, from) {
+    const p = text.trim().split(/\s+(?:to|–|-)\s+|\s*–\s*/); if (p.length > 2 || p.some((x) => !x.trim())) return null;
+    const year = /\d{4}/.exec(p.at(-1))?.[0], one = (t, last) => {
+      const s = t.trim().toLowerCase(), m = MONTH.exec(s), mo = monthOf(m); if (/^(19|20)\d{2}$/.test(s)) return last ? day(+s, 11, 31) : day(+s, 0, 1);
+      if (mo < 0) { const d = parseDate(t, from); return d && year && !last && !/\d{4}/.test(t) ? day(+year, d.getMonth(), d.getDate()) : d; }
+      let y = +(m[2] ?? year ?? today().getFullYear()); if (!m[2] && !year && typeof from === 'string' && iso(day(y, mo + 1, 0)) < from) y++;
+      return last ? day(y, mo + 1, 0) : day(y, mo, 1);
+    };
+    const a = one(p[0], false), b = one(p.at(-1), true); if (!a || !b) return null; return a <= b ? [a, b] : [one(p[1] ?? p[0], false), one(p[0], true)];
   }
 
   /* Calendar: <div class="ui-cal" data-ui-calendar data-value="2026-12-28" data-min data-max data-months="2" data-mode="range"> */
@@ -659,13 +697,21 @@
   /** Shows or hides "Write it like ..." under a field whose text cannot be read. */
   function complainer(el, input, like, reads) {
     const field = el.closest('.ui-field'); let error;
+    // Without a field to put the words in, as in a toolbar, they hang under the box. A page that says it itself is left alone.
+    const said = () => $$('.ui-error, [role="alert"], .ui-toast').filter((x) => x !== error && x.getClientRects().length && x.textContent.trim()).map((x) => x.textContent).join('|');
+    const hang = () => { const was = said(); setTimeout(() => {
+      const own = (input.getAttribute('aria-errormessage') ?? '').split(' ').some((id) => byId(id)?.textContent.trim()); if (!input.uiBad || !input.isConnected || own || said() !== was) return;
+      if (!error) { error = document.createElement('p'); error.className = 'ui-error ui-error--hang'; error.innerHTML = `${icon('alert', 'sm')}<span>Write it like ${like}</span>`; el.append(error); input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), idOf(error, 'err')].filter(Boolean).join(' ')); }
+      error.hidden = false; error.classList.remove('is-end', 'is-up'); if (error.getBoundingClientRect().right > innerWidth - 8) error.classList.add('is-end');
+      const r = error.getBoundingClientRect(); if (r.top < innerHeight && !error.contains(document.elementFromPoint(r.left + r.width / 2, Math.min(r.bottom - 6, innerHeight - 1)))) error.classList.add('is-up'); // cut off at the end of a panel
+    }); };
     // It goes as soon as the text can be read: if it went on leaving the field, the button being pressed would jump away.
     input.addEventListener('input', () => { if (input.uiBad && (!input.value.trim() || reads(input.value))) show(false); });
     const show = (bad) => {
       if (bad) input.setAttribute('aria-invalid', true); else if (error || input.uiBad) input.removeAttribute('aria-invalid');
       input.uiBad = bad ? input.value : '';
       if (bad && !error && field) { error = document.createElement('p'); error.className = 'ui-error'; error.innerHTML = `${icon('alert', 'sm')}<span>Write it like ${like}</span>`; field.append(error); input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), idOf(error, 'err')].filter(Boolean).join(' ')); }
-      if (error) error.hidden = !bad;
+      if (error) error.hidden = !bad; else if (bad) hang();
     };
     return show;
   }
@@ -681,8 +727,8 @@
     const input = $('input', el), btn = $('button', el), range = el.dataset.uiDate === 'range', pop = document.createElement('div');
     pop.className = 'ui-popover'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Choose a date'); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', false);
     const text = (v) => { const [a, b] = v.split('/').map(fromIso); return !a ? '' : !b || iso(a) === iso(b) ? dateText(a) : `${dateText(a, a.getFullYear() !== b.getFullYear())} – ${dateText(b)}`; };
-    const parts = (t) => (range ? t.split(/\s+(?:to|–|-)\s+|\s*–\s*/) : [t]), days = (t) => parts(t).map((p) => parseDate(p, input.dataset.min));
-    const mark = complainer(el, input, dateText(today()), (t) => days(t).every(Boolean)), complain = (bad) => { mark(bad); if (!bad) input.removeAttribute('aria-invalid'); };
+    const days = (t) => (range ? parseSpan(t, input.dataset.min) : [parseDate(t, input.dataset.min)].filter(Boolean)) ?? [];
+    const mark = complainer(el, input, range ? `${dateText(today())} to ${dateText(addDays(today(), 13))}` : dateText(today()), (t) => days(t).length > 0), complain = (bad) => { mark(bad); if (!bad) input.removeAttribute('aria-invalid'); };
     const set = (v, quiet) => { el.uiValue = v; if (quiet) { input.value = text(v); fresh(input); } else write(input, text(v)); complain(false); if (!quiet) emit(el, 'ui:change', { value: v }); };
     // The text stays, but the day chosen before does not: a form must never save a day that is not on the screen.
     const unread = () => { el.uiValue = ''; complain(true); emit(el, 'ui:change', { value: '', bad: true, text: input.value }); };
@@ -693,10 +739,7 @@
     }));
     pop.addEventListener('toggle', (e) => e.newState === 'closed' && btn.setAttribute('aria-expanded', false));
     input.addEventListener('change', () => {
-      const parts = range ? input.value.split(/\s+(?:to|–|-)\s+|\s*–\s*/) : [input.value], d = parts.map((p) => parseDate(p, input.dataset.min));
-      if (!input.value.trim()) return set(''); if (d.some((x) => !x)) return unread();
-      if (range && parts.length === 2 && !/\d{4}/.test(parts[0])) d[0] = day(d[1].getFullYear(), d[0].getMonth(), d[0].getDate());
-      set(d.sort((a, b) => a - b).map(iso).join('/'));
+      if (!input.value.trim()) return set(''); const d = days(input.value); if (!d.length) return unread(); set(d.map(iso).join('/'));
     });
     el.uiSet = (v) => set(v, true); set(input.dataset.value ?? '', true);
   }
@@ -709,10 +752,15 @@
     list.innerHTML = ''; for (let m = a ?? 0; m <= (b ?? 1439); m += step) list.insertAdjacentHTML('beforeend', `<div class="ui-option" role="option">${timeText(m)}</div>`);
     el.uiUnread = complainer(el, input, timeText(a ?? 570), (t) => parseTime(t) !== null);
     for (const type of ['change', 'blur']) input.addEventListener(type, () => { const m = parseTime(input.value); if (m !== null && (timeText(m) !== input.value || type === 'blur')) { write(input, timeText(m)); if (![...list.children].some((o) => o.textContent === input.value)) list.insertAdjacentHTML('beforeend', `<div class="ui-option" role="option" data-value="${input.value}">${input.value}</div>`); } });
+    el.uiReads = (t) => { const m = parseTime(t); return m === null ? null : timeText(m); };
     combo(el); if (input.dataset.value) el.uiSet(input.dataset.value);
   }
 
   /* ---- number stepper, slider, files, search box, unsaved changes ---- */
+  // The first press in a figure or date marks it, so typing replaces the old one instead of adding to it. A second press puts the cursor.
+  const FIGURE = '.ui-input--num, input.ui-cell--num, .ui-stepper input, [data-ui-date] input'; let entered = null;
+  document.addEventListener('pointerdown', (e) => { const i = e.target.closest?.(FIGURE); entered = i && i !== document.activeElement && !i.readOnly && !i.disabled ? i : null; }, true);
+  document.addEventListener('click', (e) => { const i = entered; entered = null; if (i && i === e.target && i === document.activeElement && i.value && (i.selectionStart === null || i.selectionStart === i.selectionEnd)) i.select(); }, true);
   on('click', '[data-ui-step]', (e, b) => { const i = $('input', b.closest('.ui-stepper')), before = i.value; if (+b.dataset.uiStep > 0) i.stepUp(); else i.stepDown(); if (i.value !== before) { i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); } stepEnds(b.closest('.ui-stepper')); });
   const stepEnds = (s) => { const i = $('input', s); $$('[data-ui-step]', s).forEach((b) => { const lim = +b.dataset.uiStep > 0 ? i.max : i.min; b.setAttribute('aria-disabled', lim !== '' && (+b.dataset.uiStep > 0 ? +i.value >= +lim : +i.value <= +lim)); }); };
   on('input', '.ui-stepper input', (e, i) => stepEnds(i.closest('.ui-stepper')));
@@ -842,7 +890,12 @@
     if (up > 0 && up < H * 0.5) w.style.setProperty('--toast-lift', `${Math.round(up)}px`);
   }
   const scrolls = (el) => { for (let p = el.parentElement; p; p = p.parentElement) if (p.scrollHeight > p.clientHeight + 1 && (p === html || /auto|scroll/.test(getComputedStyle(p).overflowY))) return true; return false; };
-  addEventListener('resize', () => { const w = $('.ui-toasts'); if (w?.children.length) lift(w); });
+  const relift = () => { const w = $('.ui-toasts'); if (w?.children.length) lift(w); };
+  addEventListener('resize', relift);
+  for (const type of ['click', 'input', 'focusin']) document.addEventListener(type, () => $('.ui-toast') && setTimeout(relift, 40), true); // a bar may have come or grown
+
+  // A photo that does not load leaves the initials under it.
+  document.addEventListener('error', (e) => { if (e.target.matches?.('.ui-avatar > img')) e.target.hidden = true; }, true);
 
   // What was pressed last: often it is taken away or drawn again before the message about it comes.
   let lastPress = null;
@@ -907,7 +960,7 @@
   function setState(name) { api.state = name; $$('[data-ui-when]').forEach((el) => { el.hidden = !el.dataset.uiWhen.split(' ').includes(name); }); emit(document, 'ui:state', { state: name }); }
 
   const api = window.ui = { icon, art, icons: Object.keys(ICONS), escape, mark, matches, keyText, isKey, open, close, show, hide, place, listbox, chart, toast, emit, say, enhance, setState, state: params.get('state') || 'default',
-    write, date: { today, parse: parseDate, text: dateText, iso, fromIso, addDays, addMonths, MONTHS, DAYS }, money: (n, sign = '$') => `${n < 0 ? '−' : ''}${sign}${Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` };
+    write, date: { today, parse: parseDate, parseSpan, text: dateText, iso, fromIso, addDays, addMonths, MONTHS, DAYS }, money: (n, sign = '$') => `${n < 0 ? '−' : ''}${sign}${Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` };
 
   function start() {
     const box = document.createElement('div'); box.hidden = true;
