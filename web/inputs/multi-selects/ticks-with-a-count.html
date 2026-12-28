@@ -127,12 +127,12 @@
   function counts() {
     const n = cur.sel.size, live = shown().filter((p) => !p.gone), on = live.filter((p) => cur.sel.has(p)).length;
     for (const b of $$('[data-view]')) { b.textContent = b.dataset.view === 'all' ? `All ${LIVE.length}` : `Selected ${n}`; b.setAttribute('aria-pressed', view === b.dataset.view); }
-    $('#all-row').hidden = !live.length || view === 'selected'; $('#all').checked = on === live.length; $('#all').indeterminate = on > 0 && on < live.length;
-    $('#all-text').textContent = find.value.trim() ? (live.length === 1 ? 'Select the only match' : `Select all ${live.length} matches`) : 'Select all'; $('#all-n').textContent = `${on} of ${live.length}`;
+    $('#all-row').hidden = live.length < 2 || view === 'selected'; $('#all').checked = on === live.length; $('#all').indeterminate = on > 0 && on < live.length;
+    $('#all-text').textContent = find.value.trim() ? `Select all ${live.length} matches` : 'Select all'; $('#all-n').textContent = `${on} of ${live.length}`;
     $('#clear').textContent = cur.cleared ? `Bring back ${cur.cleared.length}` : 'Clear all'; $('#clear').hidden = !n && !cur.cleared;
     closed(cur);
   }
-  find.addEventListener('input', rows);
+  find.addEventListener('input', () => { if (find.value) view = 'all'; rows(); });   // a search always covers everybody: inside Selected it would say somebody does not exist
   find.addEventListener('keydown', (e) => {
     if (/^Arrow(Up|Down)$/.test(e.key)) walked = true;
     else if (e.key === ' ' && walked && nav.active) { e.preventDefault(); flip(byName(nav.active.dataset.name)); }

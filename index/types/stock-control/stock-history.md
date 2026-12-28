@@ -10,7 +10,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Avoid when: You want to settle a whole stocktake: the difference finder goes through them for you.
 - Gains: Reads like a bank statement; The chart shows the odd jump at once; Wrong entries are put right without rewriting the past
 - Costs: You have to spot the cause yourself; Long for fast sellers, so sales must be summed by day; Only useful if every change passes through the system
-- Seen in: Shopify, Odoo Inventory
+- Seen in: Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/stock-history.html (add `?state=only-corrections`, `?state=correct`, `?state=corrected`, `?state=older`, `?state=nothing-delivered`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/stock-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/stock-history-phone.jpg)
 

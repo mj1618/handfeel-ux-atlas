@@ -11,7 +11,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People compare days with prices, not carrier names; Collecting is found by people who came for delivery; Places and time slots are chosen right where they belong
 - Costs: Needs true days, with cut-off times and holidays, from every carrier; Two questions become one longer list; Slots fill up while people think, so they need a hold or a kind message
 - Seen in: WooCommerce Checkout block (ship or pick up), Shopify (pickup and local delivery)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/delivery-and-pickup-options.html (add `?state=places`, `?state=times`, `?state=interstate`, `?state=none`, `?state=slot-gone`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/delivery-and-pickup-options.html (add `?state=places`, `?state=times`, `?state=interstate`, `?state=none`, `?state=slot-gone`, `?state=payment`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/delivery-and-pickup-options.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/delivery-and-pickup-options-phone.jpg)
 
 ## Anatomy

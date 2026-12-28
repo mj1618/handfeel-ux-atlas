@@ -88,6 +88,7 @@
   .got { display: grid; gap: var(--sp-5); border-top: 1px solid var(--text); padding-top: 24px; } .got h2 { font-size: var(--fs-24); line-height: 32px; } .got .big { font-size: 18px; line-height: 28px; } .got .thumbs { margin-top: 4px; }
   @media (max-width: 1000px) { .ask { grid-template-columns: minmax(0, 1fr) 280px; gap: 0 32px; } .q .ui-cards { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 860px) { .top { padding-top: 24px; } .ask { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-6); } .cost { position: static; margin-top: var(--sp-4); } .cost > .cost__box { display: none; } .cost--in { display: grid; } .jobs { grid-template-columns: minmax(0, 1fr); } .jobs .both > div { aspect-ratio: 1; } .q { padding: 22px 0; } .send .ui-btn { width: 100%; } }
+  @media (min-width: 560px) and (max-width: 860px) { .q .ui-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { #far .ui-alert { flex-wrap: wrap; } #far .ui-alert__body { flex: 1 1 75%; } #far .ui-btn { width: 100%; } .q .duo { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
@@ -277,6 +278,8 @@
   const footHtml = () => `<footer class="foot"><div class="wrap"><a class="brand" href="#main">${MARK}Fernleigh Hair</a><span>Cuts and colour in Northcote and Thornbury</span><a href="mailto:hello@fernleighhair.example">hello@fernleighhair.example</a></div></footer>`;
   const thumbBar = (html) => { document.body.classList.add('has-thumb'); return `<div class="thumb">${html}</div>`; };
   const page = (html) => { $('#page').innerHTML = html; };
+  /* a state that happens further down opens there */
+  const showAt = (sel) => addEventListener('load', () => scrollTo({ top: $(sel).getBoundingClientRect().top + scrollY - 120, behavior: 'instant' }));
 
   /* ---- Pictures. Drawn here with inks made from the theme; in real life these are photographs. ---- */
   const Pic = (() => {
@@ -457,6 +460,7 @@
   if (ui.state === 'outside-area') far();
   if (ui.state === 'invalid') { $('#q-to').value = 'colette@marchetti'; check(); }
   if (ui.state === 'sent') { $('#q-name').value = 'Colette Marchetti'; $('#q-to').value = '0400 555 010'; $('#q-more').value = 'I used a box colour in June.'; sent(); }
+  if (['invalid', 'outside-area', 'photos-added'].includes(ui.state)) showAt(ui.state === 'photos-added' ? '#q-3' : '#q-2');
 </script>
 </body>
 </html>

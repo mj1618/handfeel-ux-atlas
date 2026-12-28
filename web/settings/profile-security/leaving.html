@@ -58,10 +58,13 @@
       <div class="acts"><button class="ui-btn ui-btn--danger-quiet" type="button" id="next">Continue to delete</button></div>`, focus);
     rows();
     id('next').onclick = () => { if (owner) { wrong(id('who'), 'Choose a new owner first.'); return; } confirm(); };
-    if (owner) { id('who').onchange = () => wrong(id('who'), ''); id('give').onclick = async () => { const w = id('who').value; if (wrong(id('who'), w ? '' : 'Choose a person from your team.')) return; await busy(id('give')); owner = false; options(); ui.toast(`${w} is now the owner`); }; }
+    if (owner) { id('who').onchange = () => wrong(id('who'), ''); id('give').onclick = async () => { const w = id('who').value; if (wrong(id('who'), w ? '' : 'Choose a person from your team.')) return; await busy(id('give')); owner = false; options(); ui.toast(`${w} is now the owner`, { at: 'top' }); }; }
   }
   function rows() {
+    /* The first row keeps its height through all three steps, or the buttons below move under the finger */
+    const tall = $('#rows > li')?.offsetHeight;
     id('rows').innerHTML = file() + `<li>${I(quiet ? 'check-circle' : 'bell').replace('class="ui-icon', quiet ? 'class="is-good ui-icon' : 'class="ui-icon')}<div><b>${quiet ? 'All emails are off' : 'Too many emails?'}</b><small>${quiet ? 'You keep your account and hear from us only about sign-in.' : 'Turn them all off and keep your account.'}</small></div><button class="ui-btn" type="button" id="mute">${quiet ? 'Turn back on' : 'Turn off emails'}</button></li>`;
+    if (tall && data !== 'no') $('#rows > li').style.minHeight = tall + 'px';
     if (id('get')) id('get').onclick = () => { data = 'making'; done = 0; rows(); id('prog').focus(); ui.say('Preparing your copy'); go(); };
     if (id('load')) id('load').onclick = () => ui.toast('olivia-bennett.zip is downloading');
     id('mute').onclick = () => { quiet = !quiet; rows(); id('mute').focus(); ui.say(quiet ? 'All emails are off' : 'Emails are back on'); };
@@ -79,7 +82,7 @@
       <div class="ui-field"><label class="ui-label" for="why">Why are you leaving? <span class="ui-label__hint">Optional</span></label><span class="ui-select"><select id="why"><option value="">Choose a reason</option><option>I no longer work here</option><option>I use another account</option><option>I am worried about my data</option><option>Something else</option></select></span></div>
       <div class="acts" style="margin-top:4px"><button class="ui-btn ui-btn--danger" id="del"><span>Delete my account</span></button><button class="ui-btn" type="button" id="keep">Keep my account</button></div></form>`);
     copy(); id('pw').focus({ preventScroll: true });
-    id('back').onclick = () => options(); id('keep').onclick = () => { options(); ui.toast('Nothing was deleted'); };
+    id('back').onclick = () => options(); id('keep').onclick = () => { options(); ui.toast('Nothing was deleted', { at: 'top' }); };
     id('f').onsubmit = async (e) => { e.preventDefault(); const p = id('pw'); if (wrong(p, !p.value ? 'Type your password to go on.' : p.value.length < 8 ? 'That is not your password. Try again.' : '')) return; await busy(id('del'), 900); waiting(); };
   }
   function waiting(focus) {

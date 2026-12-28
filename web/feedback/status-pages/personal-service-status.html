@@ -32,7 +32,7 @@
   .folds { border-top: 1px solid var(--line-press); }
   .fold__body .upd { color: var(--text); } .fold__body .upd > li:first-child { border-top: 0; padding-top: var(--sp-1); }
   .fold--link { border: 0; } .fold--link > summary { min-height: 32px; padding: 4px 0; width: fit-content; gap: 6px; color: var(--accent); font-weight: var(--fw-medium); } .fold--link > summary > .chev { color: inherit; } .fold--link > summary:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
-  .nowline__do { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 var(--sp-5); margin-top: var(--sp-1); } .nowline__do > .fold[open] { flex: 1 0 100%; } .nowline > div { flex: 1; min-width: 0; } .nowline p { max-width: none; } .nowline .upd > li { border-color: color-mix(in oklab, var(--bad) 20%, var(--line)); }
+  .nowline__do { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-5); margin-top: var(--sp-1); } .nowline__do > .fold[open] { flex: 1 0 100%; } .nowline > div { flex: 1; min-width: 0; } .nowline p { max-width: none; } .nowline .ui-btn--link { margin-left: -2px; } .nowline .upd > li { border-color: color-mix(in oklab, var(--bad) 20%, var(--line)); }
   #subs .ui-dialog__body { display: grid; gap: var(--sp-5); }
   @media (max-width: 639px) {
     .wrap { padding-inline: var(--sp-4); } main { gap: var(--sp-6); padding-block: var(--sp-5) var(--sp-10); } h1 { font-size: 22px; line-height: 28px; }
@@ -178,7 +178,7 @@ function draw() {
   $('#side').innerHTML = `<section><h2>${v.elsewhere ? 'The problem elsewhere' : 'Latest update'}</h2><p class="ui-muted">${time(u.t)}, ${u.stage.toLowerCase()}</p><p>${v.elsewhere ? 'Some card payments fail in the United Kingdom. We are moving them to our second data centre and expect to finish by 3:15 pm.' : v.pub ? 'Some card payments fail in Australia and New Zealand, and signing in fails for some people. We expect to fix both by 3:15 pm.' : u.text}</p>${v.elsewhere ? '' : '<p class="ui-strong">Next update by 3:00 pm</p>'}${v.elsewhere ? '' : `<div data-problem>${readAll(NOWBAD.updates)}</div>`}</section>
     <section><h2>${v.pub ? 'Planned work' : 'Planned work that affects you'}</h2><div class="folds">${mine.map((p) => foldRow(day(p.a, SYD, true) + ', ' + span(p.a, p.b), names(p.off.filter((o) => v.pub || !NOT.includes(o))), `<p>${p.stops} ${p.keeps}</p>`)).join('')}</div></section>
     <section><h2>Past problems</h2><div class="folds">${PAST.filter((p) => v.pub || ['dec11', 'oct19', 'oct8'].includes(p.id)).map((p) => foldRow(p.title, `${day(p.a, SYD, true)}, ${long((p.b - p.a) / 6e4)}`, `<p>${p.text}</p>`)).join('')}</div></section>
-    ${v.pub ? '' : '<section><h2>Who we tell</h2><p>orders@brunswickhomewares.example, by email, when something you use breaks.</p><p><button class="ui-btn ui-btn--sm" data-ui-dialog="subs">Change</button></p></section>'}`;
+    ${v.pub ? '' : '<section><h2>Who we tell</h2><p>orders@brunswickhomewares.example, by email, when something you use breaks and when it works again.</p><p><button class="ui-btn ui-btn--sm" data-ui-dialog="subs">Change</button></p></section>'}`;
   const on = (id, fn) => { const b = $(id); if (b) b.onclick = fn; };
   on('#all', () => { all = true; draw(); $('#pay [data-send]')?.focus(); }); on('#unused', () => { unused = true; draw(); $('#h-us').tabIndex = -1; $('#h-us').focus(); });
   on('#sendall', () => { const batch = ORDERS.filter((o) => !sent.has(o.n)); send(batch.map((o) => o.n), `${batch.length} payment links sent`); });

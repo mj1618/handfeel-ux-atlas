@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - An open question counts with its cheapest and its dearest answer, so each answer can only narrow the range
 - "I do not know" is a real answer where people cannot know, and keeps the range wide
 - An answer that cannot be priced says so at once: "After a visit", with the reason. No invented number
-- Contact details come after the price, never before it
+- Contact details come after the price, never before it. A message under a field goes away when somebody types there
 - Answers can be changed at any time, also after booking
 - It never says quote or offer before a person has looked
 
@@ -56,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column with answers under each other. Range, number of answers and the next button stand in a bar at the bottom.
+One column with answers under each other. Range, number of answers and the next button stand in a bar at the bottom, which goes away while the form for the visit is open.
 
 ## Accessibility
 

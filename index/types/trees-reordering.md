@@ -72,6 +72,7 @@ Tick rows, press Move, then click the gap where they should go. Nothing is dragg
 - A press on the arrow moves the row away, and the next press hits the row that slid under the pointer.
 - Focus is lost when the row is moved in the page, so the next key press goes nowhere.
 - No sign of where it lands until it has landed.
+- The message with Undo lies on the arrows of the last rows, so the third press hits the message.
 - The list does not scroll when a row is held near the edge, so row 40 cannot reach the top.
 - Handles stay active while the list is sorted by a rule. The row jumps back and nobody knows why.
 - One press on a branch name both opens and chooses it. Give the arrow its own target.

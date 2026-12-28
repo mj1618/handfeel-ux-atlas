@@ -4,12 +4,12 @@
 Two questions and a photo. It says the usual cost and by when you get a price.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Builders, plumbers, movers, tailors, event and colour work: jobs priced one by one
 - Avoid when: Your prices are fixed, or people need somebody within the hour
 - Gains: Enquiries that can be answered without calling back; A usual range filters out people with another budget; Photos save a visit
-- Costs: No price and no booking today; Somebody has to answer in time, every day; More to fill in than on any other of these pages
+- Costs: No price and no booking today; Somebody has to answer in time, every day; More to fill in than on any other of these pages; People who need something with a fixed price see the wrong range first
 - Seen in: ServiceM8 online enquiry (job description, address, photos), Salon colour consultation forms on Jotform (photos of hair now and wanted, reply in two working days)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/request-a-quote-page.html (add `?state=photos-added`, `?state=invalid`, `?state=sent`, `?state=outside-area`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/request-a-quote-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/request-a-quote-page-phone.jpg)
@@ -37,7 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A press on a phone number opens the dialler on a phone. On a computer it copies the number and says so. Directions does the same with the address and the maps app.
 - The promise is worked out from opening hours: three hours in which somebody is there, across nights and holidays, written as a clock time.
 - Photos are asked for, not required. Without them the page says that only a range is possible.
-- For work at the customer’s place the suburb is checked when the field is left. Outside the area the page says how far it is and offers the salon instead, before the rest is filled in. An unknown place is accepted and checked by hand.
+- For work on a date (a wedding) the date is required and stands in the receipt with the number of people. For work at the customer’s place the suburb is checked when the field is left. Outside the area the page says how far it is and offers the salon instead, before the rest is filled in. An unknown place is accepted and checked by hand.
 - Mobile or email: with an @ it is checked as an address, otherwise it needs at least 8 digits. The answer comes the same way.
 - Fields are checked when left and when sending. The first wrong one gets the focus, nothing is emptied.
 - The range comes from finished jobs of the last 12 months: lowest and highest tenth left out, the middle one marked.
@@ -61,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column. The range stands directly under the cards, what happens next follows the form. Add a photo offers the camera first. The send button has the full width.
+One column. The range stands directly under the cards, what happens next follows the form. Add a photo opens the phone’s own choice of camera or pictures. The send button has the full width. There is no bar at the bottom: the menu holds the links, Book a time and the phone number.
 
 ## Accessibility
 
@@ -89,3 +89,11 @@ One column. The range stands directly under the cards, what happens next follows
 - [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
 - [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
 - [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
+
+## Tested by agents, not by people
+
+- Feel: The best answer to a hard question, and a detour for everything simple.
+- Reached 10 of 10 goals, 4.1 presses on average, ease 4.4 of 7
+- Easy: Usual cost, most common price and hours after one press, before any contact detail; Errors name the fix, and a town too far away is said early
+- Hard: Fixed prices hide behind one small link; On a phone, Book is only in the menu; Most to fill in of all six
+- Verdict: ship

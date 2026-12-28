@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment reminder schedule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); } p { margin: 0; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); } .top nav { display: flex; gap: var(--sp-5); margin-left: var(--sp-5); } .top nav a { padding: 4px 0; color: var(--text-muted); text-decoration: none; } .top nav a:hover, .top nav [aria-current] { color: var(--text); } .top nav [aria-current] { font-weight: var(--fw-medium); }
+  .wrap { max-width: 1184px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .t-small { font-size: var(--fs-13); line-height: 20px; } .t-muted { color: var(--text-muted); } .late { color: var(--bad); }
+  h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } :is(h1, h2, h3)[tabindex]:focus { outline: none; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; } .top nav { display: none; } .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } }
+  .only-m { display: none; } @container ui-table (max-width: 640px) { .only-m { display: inline; } .only-d { display: none; } }
+  /* ---- this option ---- */
+  .lead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .lead h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .lead__r { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; } .pick { display: flex; align-items: center; gap: 8px; min-width: 0; } .pick .ui-select { min-width: 0; }
+  .note { margin-top: 4px; min-height: 22px; }
+  .line { display: flex; margin: var(--sp-5) 0 0; padding: 0; list-style: none; } .line > li { position: relative; flex: 1 1 0; min-width: 0; } .line > li.is-add { flex: 0 0 116px; }
+  .line > li::before { content: ""; position: absolute; top: 42px; left: 0; right: 0; height: 2px; background: var(--line-press); } .line > li:first-child::before { left: 20px; } .line > li.is-add::before { right: auto; width: 28px; }
+  .step { position: relative; display: grid; grid-template-rows: 20px 18px auto; gap: 4px; justify-items: start; width: 100%; padding: 8px 12px 12px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .step:hover { background: var(--wash-1); } .step[aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); }
+  .step__when { font-weight: var(--fw-strong); white-space: nowrap; } .step__dot { width: 18px; height: 18px; border: 2px solid var(--text-muted); border-radius: 50%; background: var(--surface); display: grid; place-items: center; } .step__dot svg { width: 12px; height: 12px; stroke-width: 2.6; } .is-due .step__dot { border-radius: 4px; border-color: var(--text); } .is-sent .step__dot { background: var(--text-muted); color: var(--surface); } .is-next .step__dot { border-color: var(--accent); box-shadow: inset 0 0 0 3px var(--surface); background: var(--accent); } .is-off .step__dot { border-style: dashed; } .is-off .step__when, .is-off .step__what { color: var(--text-muted); }
+  .step__what { display: grid; gap: 2px; margin-top: 4px; min-width: 0; } .step__what small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .step__what > span { display: flex; gap: 6px; align-items: center; } .step__what .ui-icon { flex: none; color: var(--text-muted); }
+  .add { margin-top: 28px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: start; margin-top: var(--sp-6); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+  .ed { display: grid; gap: var(--sp-5); min-width: 0; } .when { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .when .ui-input { width: 72px; } .ed textarea { min-height: 148px; } .ins { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+  .half { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 200px); gap: 16px; }
+  .mail { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .mail header { padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--bg); font-size: var(--fs-13); line-height: 20px; } .mail header p + p { color: var(--text-muted); } .mail > div { padding: 20px; display: grid; gap: 16px; } .mail pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; } .payb { justify-self: start; padding: 7px 14px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-weight: var(--fw-medium); }
+  .cap { margin-bottom: 8px; } .rules { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; margin-top: var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line); } .rules ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; } .rules li { display: flex; gap: 8px; } .rules li .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); } .rules > div { display: grid; gap: 12px; align-content: start; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 980px) { .cols, .rules { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+  @media (max-width: 860px) { .line { display: grid; } .line > li::before { top: 0; bottom: 0; left: 20px !important; right: auto; width: 2px; height: auto; } .line > li:first-child::before { top: 18px; } .line > li.is-add::before { bottom: auto; height: 12px; width: 2px; } .step { grid-template: auto auto / 18px minmax(0, 1fr); gap: 0 14px; min-height: 56px; } .step__dot { grid-row: 1; grid-column: 1; margin-top: 2px; } .step__when { grid-row: 1; grid-column: 2; } .step__what { grid-column: 2; margin: 0; } .add { margin: 8px 0 0 4px; } }
+  @media (max-width: 480px) { .half { grid-template-columns: minmax(0, 1fr); } .pick { width: 100%; } .pick .ui-select { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark">L</span><b>Lark and Ladder</b><nav aria-label="Main"><a href="#home">Home</a><a href="#sales" aria-current="page">Sales</a><a href="#bills">Bills</a><a href="#bank">Bank</a><a href="#reports">Reports</a></nav></header>
+<main class="wrap">
+  <header class="lead"><div><h1>Payment reminders</h1></div>
+    <div class="lead__r"><div class="pick"><label for="show" class="t-muted">Show</label><span class="ui-select"><select id="show"><option value="plan">The plan for every invoice</option><option value="INV-2073">INV-2073, Greenfield Real Estate</option><option value="INV-2072">INV-2072, Old Mill Flats</option><option value="INV-2055">INV-2055, Pellrowe Architects</option></select></span></div>
+      <label class="ui-choice" id="onoff"><input class="ui-switch" type="checkbox" role="switch" id="on" checked><span>Send them</span></label></div></header>
+  <p class="note t-muted" id="note" aria-live="polite"></p>
+  <ol class="line" id="line" aria-label="Reminders in order"></ol>
+  <form id="f" novalidate autocomplete="off">
+    <div class="cols">
+      <div class="ed" id="ed">
+        <div class="ui-spread"><h2 class="h" id="ed-t"></h2><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" id="del"><i data-ui-icon="trash"></i>Remove this one</button></div>
+        <div class="half"><div class="ui-field"><label class="ui-label" for="n">When</label><div class="when"><input class="ui-input ui-input--num" id="n" inputmode="numeric" aria-label="Days" aria-describedby="n-e"><span class="ui-select"><select id="side" aria-label="Before or after"><option value="-1">days before the due date</option><option value="0">on the due date</option><option value="1">days after the due date</option></select></span></div><p class="ui-error" id="n-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+          <div class="ui-field"><label class="ui-label" for="how">How</label><span class="ui-select"><select id="how"><option value="mail">Email</option><option value="sms">Text message</option><option value="task">Remind me to call</option></select></span></div></div>
+        <div class="ui-field" id="sub-f"><label class="ui-label" for="subj">Subject</label><input class="ui-input" id="subj"></div>
+        <div class="ui-field"><label class="ui-label" for="msg" id="msg-l">Message</label><textarea class="ui-textarea" id="msg" aria-describedby="msg-e"></textarea><div class="ins" id="ins"><span class="t-small t-muted">Insert</span><button class="ui-btn ui-btn--sm" type="button" data-ins="{first name}">First name</button><button class="ui-btn ui-btn--sm" type="button" data-ins="{number}">Number</button><button class="ui-btn ui-btn--sm" type="button" data-ins="{amount left}">Amount left</button><button class="ui-btn ui-btn--sm" type="button" data-ins="{due date}">Due date</button></div><p class="ui-error" id="msg-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      </div>
+      <div class="ed" id="one" hidden></div>
+      <div><p class="cap t-small t-muted" id="cap"></p><article class="mail" id="mail" aria-label="Preview"><header><p><b id="m-s"></b></p><p id="m-to"></p></header><div><pre id="m-b"></pre><span class="payb" id="m-pay"></span></div></article></div>
+    </div>
+    <section class="rules" id="rules"><div><h2 class="h">They stop by themselves when</h2><ul><li><i data-ui-icon="check sm"></i><span>the invoice is paid, or a credit covers it</span></li><li><i data-ui-icon="check sm"></i><span>the customer promises a day. They go on the first working day after it</span></li><li><i data-ui-icon="check sm"></i><span>the customer asks a question. They go on when you have answered</span></li></ul><label class="ui-choice" style="margin-top:8px"><input class="ui-check" type="checkbox" id="wk" checked><span>Never on a Saturday or Sunday</span></label></div>
+      <div><h2 class="h">Never remind</h2><div class="ui-field"><label class="ui-label" for="ex">Customers you ask yourself</label><div class="ui-combo" data-ui-combo data-ui-multi id="ex-box"><div class="ui-control"><input class="ui-input" id="ex" placeholder="Add a customer"></div><div class="ui-listbox" role="listbox" aria-label="Customers" id="ex-l"></div></div></div></div></section>
+    <div class="ui-savebar" id="bar" hidden><p>Changes start tomorrow. What went out stays as it is.</p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary" type="submit">Save plan</button></div>
+  </form>
+</main>
+<script>
+{
+  /* ---- shared by every option of this type: a painting firm, its customers and 31 open invoices. Amounts are in cents ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const cash = (c) => ui.money(c / 100, ''), money = (c) => ui.money(c / 100);
+  const toCents = (t) => { const s = String(t).replace(/[\s,$]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? Math.round(parseFloat(s) * 100) : NaN; };
+  const TODAY = '2026-12-28', at = (iso) => D.fromIso(iso), day = (iso) => D.text(at(iso)), weekday = (iso) => `${D.DAYS[at(iso).getDay()].slice(0, 3)} ${day(iso)}`, plus = (iso, n) => D.iso(D.addDays(at(iso), n));
+  const gap = (a, b) => Math.round((at(b) - at(a)) / 864e5), lateBy = (iso) => gap(iso, TODAY), plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const dueText = (iso) => { const n = lateBy(iso); return n > 0 ? `${plural(n, 'day')} late` : n === 0 ? 'due today' : `due in ${plural(-n, 'day')}`; };
+  const CUSTOMERS = {
+    bell: ['Bellbird Primary School', 'Helen Marsh', '03 5550 0118', 'office@bellbird.example'], river: ['Riverside Property Management', 'Anton Reyes', '03 5550 0164', 'accounts@riverside.example'], west: ['Westbrook Council', 'Accounts payable', '03 5550 0190', 'payables@westbrook.example'],
+    mill: ['Old Mill Flats', 'Carol Whitby', '03 5550 0127', 'manager@oldmillflats.example'], green: ['Greenfield Real Estate', 'Sam Petrou', '03 5550 0153', 'sam@greenfield.example'], kings: ['Kingsford Medical Centre and Specialist Consulting Rooms', 'Dr Amira Haddad', '03 5550 0171', 'admin@kingsford.example'],
+    acacia: ['Acacia Early Learning Centre', 'Joanne Pike', '03 5550 0139', 'joanne@acacia.example'], dental: ['Northgate Dental', 'Peter Lam', '03 5550 0102', 'accounts@northgate.example'], pell: ['Pellrowe Architects', 'Priya Raghunathan', '03 5550 0185', 'priya@pellrowe.example'],
+    moreau: ['Daniel Moreau', 'Daniel Moreau', '0491 570 156', 'daniel.moreau@mail.example'], summit: ['Summit Physiotherapy', 'Kate Doyle', '03 5550 0146', 'hello@summit.example'], falk: ['Ingrid Falkenrath', 'Ingrid Falkenrath', '0491 570 157', 'ingrid@falkenrath.example'],
+    harlow: ['Harlow and Finch Solicitors', 'Maria Costa', '03 5550 0199', 'maria@harlowfinch.example'], cafe: ['Corner Street Cafe', 'Lee Tran', '03 5550 0111', 'lee@cornerstreet.example'], bakery: ['Harbour Bakery', 'Nina Olsen', '03 5550 0133', 'nina@harbourbakery.example'], okafor: ['Tamsin Okafor', 'Tamsin Okafor', '0491 570 158', 'tamsin@okafor.example'],
+  };
+  const nameOf = (k) => CUSTOMERS[k][0];
+  const INVOICES = [
+    ['2019', 'kings', '2026-09-18', 198000, 0, 'Waiting room, two coats'], ['2025', 'green', '2026-10-09', 110000, 0, 'Unit 4, walls and ceilings'], ['2031', 'mill', '2026-10-28', 240000, 0, 'Stairwells, blocks A and B'], ['2036', 'cafe', '2026-10-30', 56000, 0, 'Shopfront trim'],
+    ['2046', 'bell', '2026-11-06', 385000, 0, 'Classrooms 1 to 4'], ['2052', 'dental', '2026-11-20', 132000, 66000, 'Reception and two surgeries'], ['2058', 'acacia', '2026-11-28', 154000, 0, 'Nap room and hallway'], ['2060', 'cafe', '2026-11-30', 32000, 0, 'Menu wall'],
+    ['2063', 'kings', '2026-11-28', 64000, 0, 'Second coat, consulting room 2'], ['2064', 'summit', '2026-12-14', 93500, 0, 'Treatment rooms'], ['2069', 'falk', '2026-12-14', 118000, 0, 'Living room and stairs'], ['2071', 'river', '2026-12-04', 64000, 0, '12 Quay Street, front door and hall'],
+    ['2072', 'mill', '2026-12-14', 64000, 0, 'Letterbox area'], ['2073', 'green', '2026-12-14', 77000, 0, 'Unit 9, bathroom ceiling'], ['2074', 'river', '2026-12-14', 45000, 0, '8 Mason Lane, bin room doors'], ['2077', 'okafor', '2026-12-17', 29500, 0, 'Two window frames'],
+    ['2078', 'bakery', '2026-12-21', 42000, 0, 'Shop counter wall'], ['2079', 'bell', '2026-12-18', 126500, 0, 'Staff kitchen'], ['2080', 'west', '2026-12-21', 231000, 0, 'Library reading room'], ['2082', 'moreau', '2026-12-28', 175000, 0, 'Garage door and eaves'],
+    ['2083', 'pell', '2026-12-31', 192500, 0, 'Studio, ground floor'], ['2084', 'harlow', '2026-12-29', 104500, 0, 'Meeting room'], ['2085', 'dental', '2026-12-30', 88000, 0, 'Corridor touch-up'], ['2087', 'west', '2027-01-04', 660000, 0, 'Community hall, outside'],
+    ['2088', 'river', '2027-01-05', 121000, 0, '3 Fenton Road, unit 2'], ['2089', 'green', '2027-01-05', 143000, 0, 'Unit 11, whole flat'], ['2090', 'acacia', '2027-01-06', 71500, 0, 'Fence and gate'], ['2091', 'summit', '2027-01-07', 49500, 0, 'Front office'],
+    ['2092', 'river', '2027-01-08', 38500, 0, '12 Quay Street, back fence'], ['2093', 'mill', '2027-01-10', 45000, 0, 'Laundry ceiling'], ['2094', 'bell', '2027-01-11', 297000, 0, 'Assembly hall trim'],
+  ].map(([no, who, due, total, paid, what]) => ({ id: `INV-${no}`, who, due, total, paid, what, left: total - paid }));
+  const invoice = (id) => INVOICES.find((i) => i.id === id), owedBy = (k) => INVOICES.filter((i) => i.who === k);
+
+  /* ---- this option ---- */
+  const PLAN = [
+    { d: -3, how: 'mail', name: 'Heads-up', subj: 'Invoice {number} is due on {due date}', msg: 'Hello {first name},\n\nA short note that invoice {number} for {amount left} is due on {due date}. If it is already on its way, thank you.\n\nRosa, Lark and Ladder' },
+    { d: 0, how: 'mail', name: 'Due today', subj: 'Invoice {number} is due today', msg: 'Hello {first name},\n\nInvoice {number} for {amount left} is due today. You can pay with the button below, by card or bank transfer.\n\nRosa, Lark and Ladder' },
+    { d: 7, how: 'mail', name: 'First reminder', subj: 'Invoice {number} is a week late', msg: 'Hello {first name},\n\nInvoice {number} was due on {due date} and {amount left} is still open. Could you pay it this week, or tell me when it will come?\n\nRosa, Lark and Ladder' },
+    { d: 14, how: 'mail', name: 'Second reminder', subj: 'Still open: invoice {number}', msg: 'Hello {first name},\n\n{amount left} for invoice {number} has been open since {due date}. If something is wrong with the work or the invoice, please answer this email and we will sort it out.\n\nRosa, Lark and Ladder' },
+    { d: 30, how: 'task', name: 'Call them', subj: '', msg: 'Ask when they will pay {amount left}. Offer two payments if it helps.' }];
+  const PAID = { id: 'INV-2055', who: 'pell', due: '2026-11-25', total: 88000, left: 88000, what: 'Front door' }, ICON = { mail: 'mail', sms: 'phone', task: 'bell' }, HOWS = { mail: 'Email', sms: 'Text message', task: 'To-do for you' };
+  const clone = (x) => JSON.parse(JSON.stringify(x)), FIELDS = ['first name', 'number', 'amount left', 'due date'];
+  let saved = clone(PLAN), plan = clone(PLAN), cur = 2, show = 'plan', skips = {}, sentNow = {}, never = ['falk'], neverSaved = ['falk'], weekend = true;
+  const inv = () => show === 'plan' ? invoice('INV-2073') : show === PAID.id ? PAID : invoice(show), whenText = (d) => d === 0 ? 'On the due date' : `${plural(Math.abs(d), 'day')} ${d < 0 ? 'before' : 'after'}`;
+  const work = (iso, before) => { const w = at(iso).getDay(); return !weekend || (w && w < 6) ? iso : plus(iso, before ? (w ? -1 : -2) : (w ? 2 : 1)); }, dateFor = (s, i) => work(plus(i.due, s.d), s.d < 0);
+  const fill = (t, i) => t.replaceAll('{first name}', CUSTOMERS[i.who][1].split(' ')[0]).replaceAll('{number}', i.id).replaceAll('{amount left}', money(i.left)).replaceAll('{due date}', D.text(at(i.due)));
+  const PROMISE = '2027-01-01', PAIDON = '2026-12-02';
+  /* What each step is for one invoice: sent, next, later, skipped, waiting, or not sent because it is paid */
+  function status(s, n) {
+    const i = inv(), on = dateFor(s, i), key = `${show}${s.name}`, task = s.how === 'task';
+    if (show === PAID.id) return on < PAIDON ? { k: 'sent', t: `Sent ${day(on)}${n ? '' : ', opened'}`, on } : { k: 'off', t: 'Not sent, already paid', on };
+    if (skips[key]) return { k: 'off', t: 'Skipped by you', on, can: true, skipped: true }; if (sentNow[key]) return { k: 'sent', t: 'Sent today', on: TODAY };
+    if (on < TODAY) return { k: 'sent', t: `Sent ${day(on)}${n === 1 ? ', opened' : ''}`, on };
+    if (show === 'INV-2072') { const go = work(plus(PROMISE, 1)), d = on > go ? on : go; return { k: 'later', t: `${task ? 'You call' : 'Waits until'} ${weekday(d)}`, on: d, can: true, wait: d === go }; }
+    return { k: 'next', t: on === TODAY ? 'Goes out today, 10 am' : `${task ? 'You call' : 'Goes out'} ${weekday(on)}`, on, can: true };
+  }
+  function line() {
+    let first = true; const add = show === 'plan' ? `<li class="is-add"><button class="ui-btn ui-btn--sm add" type="button" id="add">${ui.icon('plus')}Add</button></li>` : '';
+    by('line').innerHTML = plan.map((s, n) => { const st = show === 'plan' ? null : status(s, n); let k = st?.k ?? ''; if (k === 'next') { if (!first) k = 'later'; first = false; }
+      return `<li class="${s.d === 0 ? 'is-due ' : ''}${k ? `is-${k}` : ''}"><button class="step" type="button" data-n="${n}" aria-pressed="${n === cur}"><span class="step__when">${whenText(s.d)}</span><span class="step__dot">${k === 'sent' ? ui.icon('check') : ''}</span><span class="step__what"><span>${ui.icon(ICON[s.how], 'sm')}${esc(s.name)}</span><small>${st ? st.t : HOWS[s.how]}</small></span></button></li>`; }).join('') + add;
+  }
+  function preview() {
+    const s = plan[cur], i = inv(), c = CUSTOMERS[i.who], task = s.how === 'task';
+    by('cap').textContent = show === 'plan' ? (task ? 'What you see on the day' : `What ${c[1]} at ${c[0]} would get`) : task ? 'What you see on the day' : 'The message';
+    by('m-s').textContent = task ? `Call ${c[1]}` : s.how === 'sms' ? 'Text message' : fill(s.subj, i) || 'No subject'; by('m-to').textContent = task ? `${c[0]}, ${c[2]}` : `To ${s.how === 'sms' ? c[2] : c[3]}`; by('m-b').textContent = fill(s.msg, i); by('m-pay').hidden = task; by('m-pay').textContent = `Pay ${money(i.left)}`;
+  }
+  function editor() {
+    const s = plan[cur]; by('ed-t').textContent = s.name; by('n').value = Math.abs(s.d); by('n').hidden = s.d === 0; by('side').value = Math.sign(s.d); by('how').value = s.how; by('subj').value = s.subj; by('msg').value = s.msg; kinds(); fault('n', ''); fault('msg', ''); by('del').hidden = plan.length < 2;
+  }
+  function kinds() { const h = plan[cur].how; by('sub-f').hidden = h !== 'mail'; by('msg-l').textContent = h === 'task' ? 'Note to yourself' : 'Message'; }
+  function fault(id, t) { by(`${id}-e`).hidden = !t; $('span', by(`${id}-e`)).textContent = t; t ? by(id).setAttribute('aria-invalid', 'true') : by(id).removeAttribute('aria-invalid'); return !!t; }
+  function one() {
+    if (show === 'plan') return; const s = plan[cur], st = status(s, cur), i = inv(), task = s.how === 'task';
+    by('one').innerHTML = `<div class="ui-stack ui-stack--sm"><h2 class="h">${esc(s.name)}</h2><p>${{ sent: `${st.t}.`, off: st.skipped ? 'You skipped this one. The next one goes out as planned.' : `Not sent. The invoice was paid on ${day(PAIDON)}.`, next: `${st.t}, if ${money(i.left)} is still open by then.`, later: st.wait ? `They promised to pay on ${weekday(PROMISE)}. If nothing comes, this goes out on ${weekday(st.on)}.` : `${st.t}, if ${money(i.left)} is still open by then.` }[st.k]}</p></div>${st.can ? `<div class="acts">${st.skipped ? '<button class="ui-btn" type="button" data-do="back">Put it back</button>' : `<button class="ui-btn" type="button" data-do="skip">Skip this one</button>${task ? '' : '<button class="ui-btn" type="button" data-do="now">Send now</button>'}`}</div>` : ''}<dl class="ui-dl ui-dl--rows"><div><dt>Customer</dt><dd>${esc(nameOf(i.who))}</dd></div><div><dt>Due</dt><dd>${day(i.due)}</dd></div><div><dt>${show === PAID.id ? 'Paid' : 'Left to pay'}</dt><dd class="ui-num">${show === PAID.id ? `${day(PAIDON)}, ` : ''}${money(i.left)}</dd></div></dl>`;
+  }
+  const dirty = () => { by('bar').hidden = show !== 'plan' || (JSON.stringify(plan) === JSON.stringify(saved) && never.join() === neverSaved.join() && weekend === by('wk').defaultChecked); };
+  function all() {
+    const p = show === 'plan', left = plan.filter((s, n) => !p && ['next', 'later'].includes(status(s, n).k)); by('ed').hidden = !p; by('one').hidden = p; by('rules').hidden = !p; by('onoff').hidden = !p; by('show').value = show;
+    by('note').textContent = p ? (by('on').checked ? `Runs for 31 open invoices, except those of ${plural(never.length, 'customer')} you ask yourself.` : 'Switched off. Nothing goes out until you switch it on.') : show === PAID.id ? `Paid on ${day(PAIDON)}, so nothing more goes out.` : show === 'INV-2072' ? `Paused: promised for ${weekday(PROMISE)}.` : left.length ? `${plural(lateBy(inv().due), 'day')} late. ${left.length} more to come if it stays open.` : 'Nothing more is planned.';
+    line(); if (p) editor(); else one(); preview(); dirty();
+  }
+  const pick = (n, focus) => { cur = n; all(); if (focus) $(`[data-n="${n}"]`).focus({ preventScroll: true }); };
+  by('line').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'add') { let d = 21; while (plan.some((s) => s.d === d)) d += 7; const s = { d, how: 'mail', name: 'Another reminder', subj: 'Invoice {number} is still open', msg: 'Hello {first name},\n\n{amount left} for invoice {number} is still open.\n\nRosa, Lark and Ladder' }; plan.push(s); plan.sort((a, c) => a.d - c.d); pick(plan.indexOf(s)); by('n').focus(); by('n').select(); return; } pick(+b.dataset.n, true); };
+  function moved() {
+    const s = plan[cur], side = +by('side').value, n = Math.round(Number(by('n').value)); by('n').hidden = side === 0; const d = side * n;
+    if (side && !(n >= 1 && n <= 180)) return fault('n', 'Between 1 and 180 days'); if (plan.some((x) => x !== s && x.d === d)) return fault('n', 'There is a reminder on that day already');
+    fault('n', ''); s.d = d || 0; plan.sort((a, b) => a.d - b.d); cur = plan.indexOf(s); line(); dirty(); return false;
+  }
+  by('n').addEventListener('change', moved); by('side').onchange = () => { if (by('side').value !== '0' && by('n').value === '0') by('n').value = 21; moved(); };
+  by('how').onchange = () => { plan[cur].how = by('how').value; kinds(); line(); preview(); dirty(); };
+  by('subj').addEventListener('input', () => { plan[cur].subj = by('subj').value; preview(); dirty(); });
+  const wrong = () => { const bad = [...by('msg').value.matchAll(/\{([^}]*)\}/g)].find((m) => !FIELDS.includes(m[1])); return fault('msg', bad ? `"${bad[0]}" is not a field. Use the buttons above.` : ''); };
+  by('msg').addEventListener('input', () => { plan[cur].msg = by('msg').value; preview(); dirty(); if (!by('msg-e').hidden) wrong(); }); by('msg').addEventListener('blur', wrong);
+  /* The error stands under these buttons, so they do not move away while they are pressed */
+  by('ins').onclick = (e) => { const t = e.target.closest('[data-ins]')?.dataset.ins; if (!t) return; by('msg').focus(); if (!document.execCommand('insertText', false, t)) by('msg').setRangeText(t, by('msg').selectionStart, by('msg').selectionEnd, 'end'); plan[cur].msg = by('msg').value; preview(); dirty(); };
+  by('del').onclick = () => { const s = plan[cur], n = cur; plan.splice(n, 1); pick(Math.min(n, plan.length - 1), true); ui.toast(`"${s.name}" removed`, { action: 'Undo', onAction() { plan.push(s); plan.sort((a, b) => a.d - b.d); pick(plan.indexOf(s)); } }); };
+  by('one').onclick = (e) => { const a = e.target.closest('[data-do]')?.dataset.do; if (!a) return; const s = plan[cur], key = `${show}${s.name}`; if (a === 'skip') skips[key] = true; if (a === 'back') delete skips[key]; if (a === 'now') { sentNow[key] = true; ui.toast(`Sent to ${CUSTOMERS[inv().who][3]}`); } all(); ($('[data-do]', by('one')) ?? $(`[data-n="${cur}"]`)).focus(); ui.say($('p', by('one')).textContent); };
+  by('show').onchange = () => { show = by('show').value; const n = plan.findIndex((s, i) => show !== 'plan' && ['next', 'later'].includes(status(s, i).k)); cur = n < 0 ? 2 : n; all(); };
+  by('on').onchange = all; by('wk').onchange = () => { weekend = by('wk').checked; dirty(); };
+  by('ex-l').innerHTML = Object.entries(CUSTOMERS).sort((a, b) => a[1][0].localeCompare(b[1][0])).map(([k, c]) => `<div class="ui-option" role="option" data-value="${k}"${k === 'falk' ? ' aria-selected="true"' : ''}><span class="ui-option__text">${esc(c[0])}</span></div>`).join('');
+  by('ex-box').addEventListener('ui:change', () => { never = [].concat(by('ex-box').uiValue ?? []); by('note').textContent = `Runs for 31 open invoices, except those of ${plural(never.length, 'customer')} you ask yourself.`; dirty(); });
+  by('undo').onclick = () => { plan = clone(saved); never = [...neverSaved]; by('ex-box').uiSet(never); weekend = by('wk').checked = by('wk').defaultChecked; cur = Math.min(cur, plan.length - 1); all(); $(`[data-n="${cur}"]`).focus(); };
+  by('f').onsubmit = (e) => { e.preventDefault(); if (moved()) { by('n').focus(); return; } if (wrong()) { by('msg').focus(); return; } saved = clone(plan); neverSaved = [...never]; by('wk').defaultChecked = weekend; dirty(); $(`[data-n="${cur}"]`).focus(); ui.toast('Plan saved. It starts tomorrow.', { kind: 'good' }); };
+  document.addEventListener('ui:state', ({ detail: { state: s } }) => { show = { 'one-invoice': 'INV-2073', skipped: 'INV-2073', promised: 'INV-2072', 'stopped-paid': 'INV-2055' }[s] ?? 'plan'; skips = s === 'skipped' ? { 'INV-2073Second reminder': true } : {}; sentNow = {}; cur = s === 'stopped-paid' ? 2 : show === 'plan' ? 2 : 3; all(); });
+}
+</script>
+</body>
+</html>

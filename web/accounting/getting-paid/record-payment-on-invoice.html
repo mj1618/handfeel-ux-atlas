@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record a payment on an invoice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); } p { margin: 0; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); } .top nav { display: flex; gap: var(--sp-5); margin-left: var(--sp-5); } .top nav a { padding: 4px 0; color: var(--text-muted); text-decoration: none; } .top nav a:hover, .top nav [aria-current] { color: var(--text); } .top nav [aria-current] { font-weight: var(--fw-medium); }
+  .wrap { max-width: 1184px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .t-small { font-size: var(--fs-13); line-height: 20px; } .t-muted { color: var(--text-muted); } .late { color: var(--bad); }
+  h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } :is(h1, h2, h3)[tabindex]:focus { outline: none; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; } .top nav { display: none; } .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } }
+  .only-m { display: none; } @container ui-table (max-width: 640px) { .only-m { display: inline; } .only-d { display: none; } }
+  /* ---- this option ---- */
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; align-items: start; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: var(--sp-6); } .head h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .head p { flex-basis: 100%; }
+  .bill { display: grid; gap: var(--sp-6); min-width: 0; } .bill .h { margin-bottom: 4px; } .bill .ui-totals { margin-left: auto; width: min(100%, 300px); }
+  .ui-totals .is-new > * { background: var(--wash-accent); }
+  .panel { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-5); } .panel form { display: grid; gap: var(--sp-5); }
+  .bankline { display: grid; gap: 10px; padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line); } .bankline[hidden] { display: none; }
+  .rest { display: grid; gap: 10px; padding: 12px 14px; border-radius: var(--r-md); background: var(--bg); } .rest .ui-choices { gap: 4px; } .rest[hidden] { display: none; } .ok { display: flex; gap: 8px; align-items: center; } .ok .ui-icon { color: var(--good); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } .done { display: grid; gap: var(--sp-4); justify-items: start; } .done .ok { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pays { margin: 0; padding: 0; list-style: none; } .pays li { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); } .pays li > :first-child { flex: 1; min-width: 0; }
+  @media (max-width: 980px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .cols .panel { order: -1; } }
+  @media (max-width: 480px) { .head { margin-bottom: var(--sp-4); } .panel { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark">L</span><b>Lark and Ladder</b><nav aria-label="Main"><a href="#home">Home</a><a href="#sales" aria-current="page">Sales</a><a href="#bills">Bills</a><a href="#bank">Bank</a><a href="#reports">Reports</a></nav></header>
+<main class="wrap">
+  <header class="head"><h1 id="no"></h1><span class="ui-badge" id="badge"></span><p class="t-muted" id="who"></p></header>
+  <div class="cols">
+    <section class="bill" aria-label="The invoice">
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>What</th><th class="is-num">Quantity</th><th class="is-num">Price</th><th class="is-num">Amount</th></tr></thead><tbody id="lines"></tbody></table></div>
+      <dl class="ui-totals" id="sum"></dl>
+      <div><h2 class="h">Payments</h2><ul class="pays" id="pays"></ul></div>
+    </section>
+    <section class="panel" aria-labelledby="p-t">
+      <h2 class="h" id="p-t" tabindex="-1">Record a payment</h2>
+      <div class="bankline" id="bank" hidden><p class="t-small"><b>$660.00 came into the bank today.</b> The payer is "NORTHGATE DENTAL PTY".</p><button class="ui-btn ui-btn--sm" type="button" id="use" style="justify-self:start">Use this bank line</button></div>
+      <form id="f" novalidate autocomplete="off">
+        <div class="ui-field"><label class="ui-label" for="amt">Amount received</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" aria-describedby="amt-e rest-t"></div><p class="ui-error" id="amt-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+        <div class="rest" id="rest"><p id="rest-t" aria-live="polite"></p>
+          <div class="ui-choices" id="less" role="radiogroup" aria-label="What about the rest" hidden><label class="ui-choice"><input class="ui-radio" type="radio" name="less" value="open" checked><span>They still owe it</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="less" value="fee"><span>Bank or card fee</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="less" value="off"><span>Write it off as a discount</span></label></div>
+          <div class="ui-choices" id="more" role="radiogroup" aria-label="What about the extra" hidden><label class="ui-choice"><input class="ui-radio" type="radio" name="more" value="credit" checked><span>Keep it as credit for the next invoice</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="more" value="other"><span>Put it on INV-2085, due 30 Dec</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="more" value="back"><span>Pay it back</span></label></div></div>
+        <div class="two"><div class="ui-field"><label class="ui-label" for="on">Received on</label><div class="ui-control" data-ui-date id="on-box"><input class="ui-input" id="on" data-value="2026-12-28" data-max="2026-12-28" aria-describedby="on-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+          <div class="ui-field"><label class="ui-label" for="how">How</label><span class="ui-select"><select id="how"><option value="bank">Bank transfer</option><option value="card">Card</option><option value="cash">Cash</option><option value="cheque">Cheque</option></select></span></div></div>
+        <p class="ui-error" id="on-e" hidden><i data-ui-icon="alert sm"></i><span>The money cannot have come in the future.</span></p>
+        <div class="ui-field"><label class="ui-label" for="into">Paid into</label><span class="ui-select"><select id="into"><option value="bank">Business account, 4471</option><option value="card">Card payments, on the way to the bank</option><option value="cash">Cash box</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="ref">Reference <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="ref"></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="mail"><span class="ui-choice__text"><span>Email a receipt</span><span class="ui-small ui-muted">accounts@northgate.example</span></span></label>
+        <p class="t-small late" id="twice" role="alert" hidden></p>
+        <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit" id="go"></button>
+      </form>
+      <div class="done" id="done" hidden></div>
+    </section>
+  </div>
+</main>
+<script>
+{
+  /* ---- shared by every option of this type: a painting firm, its customers and 31 open invoices. Amounts are in cents ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const cash = (c) => ui.money(c / 100, ''), money = (c) => ui.money(c / 100);
+  const toCents = (t) => { const s = String(t).replace(/[\s,$]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? Math.round(parseFloat(s) * 100) : NaN; };
+  const TODAY = '2026-12-28', at = (iso) => D.fromIso(iso), day = (iso) => D.text(at(iso)), weekday = (iso) => `${D.DAYS[at(iso).getDay()].slice(0, 3)} ${day(iso)}`, plus = (iso, n) => D.iso(D.addDays(at(iso), n));
+  const gap = (a, b) => Math.round((at(b) - at(a)) / 864e5), lateBy = (iso) => gap(iso, TODAY), plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const dueText = (iso) => { const n = lateBy(iso); return n > 0 ? `${plural(n, 'day')} late` : n === 0 ? 'due today' : `due in ${plural(-n, 'day')}`; };
+  const CUSTOMERS = {
+    bell: ['Bellbird Primary School', 'Helen Marsh', '03 5550 0118', 'office@bellbird.example'], river: ['Riverside Property Management', 'Anton Reyes', '03 5550 0164', 'accounts@riverside.example'], west: ['Westbrook Council', 'Accounts payable', '03 5550 0190', 'payables@westbrook.example'],
+    mill: ['Old Mill Flats', 'Carol Whitby', '03 5550 0127', 'manager@oldmillflats.example'], green: ['Greenfield Real Estate', 'Sam Petrou', '03 5550 0153', 'sam@greenfield.example'], kings: ['Kingsford Medical Centre and Specialist Consulting Rooms', 'Dr Amira Haddad', '03 5550 0171', 'admin@kingsford.example'],
+    acacia: ['Acacia Early Learning Centre', 'Joanne Pike', '03 5550 0139', 'joanne@acacia.example'], dental: ['Northgate Dental', 'Peter Lam', '03 5550 0102', 'accounts@northgate.example'], pell: ['Pellrowe Architects', 'Priya Raghunathan', '03 5550 0185', 'priya@pellrowe.example'],
+    moreau: ['Daniel Moreau', 'Daniel Moreau', '0491 570 156', 'daniel.moreau@mail.example'], summit: ['Summit Physiotherapy', 'Kate Doyle', '03 5550 0146', 'hello@summit.example'], falk: ['Ingrid Falkenrath', 'Ingrid Falkenrath', '0491 570 157', 'ingrid@falkenrath.example'],
+    harlow: ['Harlow and Finch Solicitors', 'Maria Costa', '03 5550 0199', 'maria@harlowfinch.example'], cafe: ['Corner Street Cafe', 'Lee Tran', '03 5550 0111', 'lee@cornerstreet.example'], bakery: ['Harbour Bakery', 'Nina Olsen', '03 5550 0133', 'nina@harbourbakery.example'], okafor: ['Tamsin Okafor', 'Tamsin Okafor', '0491 570 158', 'tamsin@okafor.example'],
+  };
+  const nameOf = (k) => CUSTOMERS[k][0];
+  const INVOICES = [
+    ['2019', 'kings', '2026-09-18', 198000, 0, 'Waiting room, two coats'], ['2025', 'green', '2026-10-09', 110000, 0, 'Unit 4, walls and ceilings'], ['2031', 'mill', '2026-10-28', 240000, 0, 'Stairwells, blocks A and B'], ['2036', 'cafe', '2026-10-30', 56000, 0, 'Shopfront trim'],
+    ['2046', 'bell', '2026-11-06', 385000, 0, 'Classrooms 1 to 4'], ['2052', 'dental', '2026-11-20', 132000, 66000, 'Reception and two surgeries'], ['2058', 'acacia', '2026-11-28', 154000, 0, 'Nap room and hallway'], ['2060', 'cafe', '2026-11-30', 32000, 0, 'Menu wall'],
+    ['2063', 'kings', '2026-11-28', 64000, 0, 'Second coat, consulting room 2'], ['2064', 'summit', '2026-12-14', 93500, 0, 'Treatment rooms'], ['2069', 'falk', '2026-12-14', 118000, 0, 'Living room and stairs'], ['2071', 'river', '2026-12-04', 64000, 0, '12 Quay Street, front door and hall'],
+    ['2072', 'mill', '2026-12-14', 64000, 0, 'Letterbox area'], ['2073', 'green', '2026-12-14', 77000, 0, 'Unit 9, bathroom ceiling'], ['2074', 'river', '2026-12-14', 45000, 0, '8 Mason Lane, bin room doors'], ['2077', 'okafor', '2026-12-17', 29500, 0, 'Two window frames'],
+    ['2078', 'bakery', '2026-12-21', 42000, 0, 'Shop counter wall'], ['2079', 'bell', '2026-12-18', 126500, 0, 'Staff kitchen'], ['2080', 'west', '2026-12-21', 231000, 0, 'Library reading room'], ['2082', 'moreau', '2026-12-28', 175000, 0, 'Garage door and eaves'],
+    ['2083', 'pell', '2026-12-31', 192500, 0, 'Studio, ground floor'], ['2084', 'harlow', '2026-12-29', 104500, 0, 'Meeting room'], ['2085', 'dental', '2026-12-30', 88000, 0, 'Corridor touch-up'], ['2087', 'west', '2027-01-04', 660000, 0, 'Community hall, outside'],
+    ['2088', 'river', '2027-01-05', 121000, 0, '3 Fenton Road, unit 2'], ['2089', 'green', '2027-01-05', 143000, 0, 'Unit 11, whole flat'], ['2090', 'acacia', '2027-01-06', 71500, 0, 'Fence and gate'], ['2091', 'summit', '2027-01-07', 49500, 0, 'Front office'],
+    ['2092', 'river', '2027-01-08', 38500, 0, '12 Quay Street, back fence'], ['2093', 'mill', '2027-01-10', 45000, 0, 'Laundry ceiling'], ['2094', 'bell', '2027-01-11', 297000, 0, 'Assembly hall trim'],
+  ].map(([no, who, due, total, paid, what]) => ({ id: `INV-${no}`, who, due, total, paid, what, left: total - paid }));
+  const invoice = (id) => INVOICES.find((i) => i.id === id), owedBy = (k) => INVOICES.filter((i) => i.who === k);
+
+  /* ---- this option ---- */
+  const INV = invoice('INV-2052'), LINES = [['Reception, walls and ceiling', '1', 74000], ['Surgery, one coat', '2', 23000]];
+  const HOW = { bank: 'Bank transfer', card: 'Card', cash: 'Cash', cheque: 'Cheque' };
+  let pays, fresh = null, asked = false;
+  const settled = () => pays.reduce((a, p) => a + p.c + (p.off ?? 0), 0), left = () => INV.total - settled(), amount = () => toCents(by('amt').value), chosen = (n) => $(`[name=${n}]:checked`).value;
+
+  by('no').textContent = INV.id;
+  by('lines').innerHTML = LINES.map(([w, q, c]) => `<tr><td data-m="title">${w}</td><td class="is-num">${q}</td><td class="is-num"${q === '1' ? '' : ' data-m="meta"'}>${q === '1' ? '' : `<span class="only-m">${q} at </span>`}${cash(c)}</td><td class="is-num" data-m="end">${cash(c * q)}</td></tr>`).join('') + `<tr><td data-m="title">GST, 10%</td><td class="is-num"></td><td class="is-num"></td><td class="is-num" data-m="end">120.00</td></tr>`;
+  function draw() {
+    const l = left();
+    by('badge').className = `ui-badge${l > 0 ? ' ui-badge--bad' : ' ui-badge--good'}`; by('badge').textContent = l > 0 ? `${lateBy(INV.due)} days late` : 'Paid';
+    by('who').textContent = `${nameOf(INV.who)}, ${INV.what.toLowerCase()}. Due ${day(INV.due)}.${l > 0 ? ` ${money(l)} of ${money(INV.total)} is left to pay.` : ''}`;
+    by('sum').innerHTML = `<dt>Total</dt><dd>${cash(INV.total)}</dd>${pays.map((p) => `<dt>Paid ${day(p.on)}</dt><dd>${cash(-p.c + (p.over ?? 0))}</dd>${p.off ? `<dt>${p.offAs}</dt><dd>${cash(-p.off)}</dd>` : ''}`).join('')}<div class="ui-totals__sum"><dt>Left to pay</dt><dd>${cash(Math.max(0, l))}</dd></div>`;
+    by('pays').innerHTML = pays.length ? pays.map((p, n) => `<li><span class="ui-two"><span>${HOW[p.how]}, ${day(p.on)}</span><small>${esc(p.ref || (p.how === 'cash' ? 'Cash box' : 'Business account, 4471'))}</small></span><span class="ui-num">${cash(p.c)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-del="${n}" aria-label="Remove the payment of ${day(p.on)}"><i data-ui-icon="trash"></i></button></li>`).join('') : '<li class="t-muted"><span>Nothing paid yet</span></li>';
+  }
+  /* Only text and hidden change while somebody types, so the field keeps its cursor and its undo */
+  function follow() {
+    const a = amount(), l = left(), d = l - a, bad = !(a > 0);
+    by('rest').hidden = bad; by('less').hidden = !(d > 0); by('more').hidden = !(d < 0); by('twice').hidden = true; asked = false;
+    if (!bad) by('rest-t').innerHTML = d === 0 ? `<span class="ok">${ui.icon('check-circle', 'sm')}Pays the invoice in full</span>` : d > 0 ? `<b class="ui-num">${money(d)}</b> is not covered` : `<b class="ui-num">${money(-d)}</b> more than they owe`;
+    by('go').textContent = bad ? 'Record payment' : `Record ${money(a)}`; if (!by('amt-e').hidden && !bad) problem('');
+  }
+  function problem(t) { by('amt-e').hidden = !t; $('span', by('amt-e')).textContent = t; t ? by('amt').setAttribute('aria-invalid', 'true') : by('amt').removeAttribute('aria-invalid'); }
+  function form(show = true) { by('f').hidden = !show; by('done').hidden = show; by('p-t').hidden = !show; }
+  function finish() {
+    const p = fresh, l = left(), full = l <= 0; form(false); by('bank').hidden = true;
+    const extra = p.over ? { credit: `${money(p.over)} is kept as credit for ${nameOf(INV.who)}.`, other: `${money(p.over)} went on INV-2085. ${money(88000 - p.over)} is left there.`, back: `${money(p.over)} is on your list of bills to pay.` }[p.overTo] : p.off ? `${money(p.off)} was ${p.offAs === 'Discount' ? 'written off' : 'booked as a fee'}.` : full ? '' : `${money(l)} is left to pay.`;
+    by('done').innerHTML = `<p class="ok" id="done-t" tabindex="-1">${ui.icon('check-circle')}${full ? 'Paid in full' : `${money(p.c)} recorded`}</p><p>${[extra, full ? 'No more reminders go out for this invoice.' : 'Reminders go on for the rest.', p.mail ? 'The receipt is on its way.' : ''].filter(Boolean).join(' ')}</p><div class="acts"><button class="ui-btn" type="button" id="undo">Undo</button>${full ? '<a class="ui-btn ui-btn--ghost" href="#next">Open the next unpaid invoice</a>' : '<button class="ui-btn ui-btn--ghost" type="button" id="again">Record another payment</button>'}</div>`;
+    by('done-t').focus(); ui.say(by('done').querySelector('p + p').textContent);
+  }
+  function save(quiet) {
+    const a = amount(), l = left(), d = l - a, p = { c: a, on: by('on-box').uiValue || TODAY, how: by('how').value, ref: by('ref').value.trim(), mail: by('mail').checked };
+    if (d > 0 && chosen('less') !== 'open') { p.off = d; p.offAs = chosen('less') === 'fee' ? 'Fee' : 'Discount'; } if (d < 0) { p.over = -d; p.overTo = chosen('more'); }
+    pays.push(p); fresh = p; draw(); finish(); if (quiet) document.activeElement?.blur?.();
+  }
+  by('amt').addEventListener('input', follow);
+  by('amt').addEventListener('blur', () => { const a = amount(); if (a > 0) by('amt').value = cash(a); });
+  by('how').onchange = () => { by('into').value = { bank: 'bank', card: 'card', cash: 'cash', cheque: 'bank' }[by('how').value]; };
+  by('on-box').addEventListener('ui:change', () => { by('on-e').hidden = !(by('on-box').uiValue > TODAY); by('twice').hidden = true; asked = false; });
+  by('f').onsubmit = (e) => {
+    e.preventDefault(); const a = amount();
+    if (!(a > 0)) { problem('Type an amount above 0, such as 660.00'); by('amt').focus(); return; }
+    if (by('on-box').uiValue > TODAY) { by('on-e').hidden = false; by('on').focus(); return; }
+    const same = pays.find((p) => p.c === a && Math.abs(gap(p.on, by('on-box').uiValue || TODAY)) <= 3);
+    if (same && !asked) { asked = true; by('twice').hidden = false; by('twice').textContent = `${money(a)} from ${day(same.on)} is already recorded. Press again if this is a second payment.`; return; }
+    save();
+  };
+  by('use').onclick = () => { by('amt').value = '660.00'; by('on-box').uiSet(TODAY); by('how').value = by('into').value = 'bank'; by('ref').value = 'NORTHGATE DENTAL PTY'; follow(); by('bank').hidden = true; ui.say('Filled in from the bank line'); by('go').focus(); };
+  by('done').onclick = (e) => { const t = e.target.closest('button'); if (!t) return; if (t.id === 'undo') { const p = pays.pop(); draw(); form(); by('amt').value = cash(p.c); follow(); by('amt').focus(); ui.say('Payment removed'); } if (t.id === 'again') { draw(); form(); by('amt').value = cash(left()); by('ref').value = ''; follow(); by('amt').focus(); } };
+  by('pays').onclick = (e) => { const b = e.target.closest('[data-del]'); if (!b) return; const n = +b.dataset.del, [p] = pays.splice(n, 1); const refill = () => { draw(); form(); by('amt').value = cash(left()); follow(); }; refill(); by('p-t').focus({ preventScroll: true }); ui.toast(`Payment of ${money(p.c)} removed`, { action: 'Undo', onAction() { pays.splice(n, 0, p); refill(); } }); };
+  document.addEventListener('ui:state', ({ detail: { state: s } }) => {
+    pays = [{ c: 66000, on: '2026-11-20', how: 'bank', ref: 'NORTHGATE DENTAL PTY' }]; draw(); form(); by('bank').hidden = s !== 'in-the-bank'; by('ref').value = '';
+    by('amt').value = { part: '400.00', 'too-much': '700.00' }[s] ?? '660.00'; follow(); if (s === 'paid') queueMicrotask(() => save(true));
+  });
+}
+</script>
+</body>
+</html>

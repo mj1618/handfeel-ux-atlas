@@ -4,7 +4,7 @@
 Fill in customer, dates and a wide table of lines on one page, then review and send.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Accounting products where each line needs an account, a tax rate and a discount, and people make invoices every day.
 - Avoid when: Most users send a few invoices a month and worry about how they look: show the invoice while they write.
@@ -34,14 +34,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Saved as a draft by itself after every change
+- Saved as a draft by itself after every change. Pressing a cell marks its text, so typing replaces it
 - GST is worked out once on the sum of all lines with GST and then rounded, so it matches the tax return. Lines without GST are summed apart
 - Switching to prices with GST converts what was typed. If rounding moves the total by a cent, a note says by how much
-- A new date moves the due date along. A due date set by hand stays put, even when the customer changes
+- A new date moves the due date along. A due date set by hand stays put, even when the customer changes. A due date typed without a year is the next such day after the invoice date, and one that cannot be read stops the sending
 - A number already used is refused at once, names the customer it was used for and offers the next free one
 - Foreign currency: prices are converted once and can be undone. The amount in the home currency is shown small under the total
 - A line is checked when somebody leaves it, not while they type. The list of faults gets shorter with each repair and goes away with the last one
-- A sent invoice is locked. A credit note takes back some or all of a line. It lowers what is owed and cannot be more than what was billed
+- A sent invoice is locked. A credit note starts at nothing and takes back some or all of a line. It lowers what is owed. Later ones can only take back what is left, and each is listed in the history with its own number
 - Other ways to finish: approve without sending, send and start another, leave as a draft
 
 ## States
@@ -91,3 +91,12 @@ Facts stack, two per row where they are short. The table becomes a list with one
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
 - [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
+
+## Tested by agents, not by people
+
+- Feel: Quick and exact. Type down the table and it keeps up, but it never looks like the thing you are sending.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 6.3 of 7
+- Easy: Every field of a line is one press or Tab away; A forgotten item goes in the waiting empty row in two presses; Faults, including a date that cannot be read, are listed with links before anything is sent
+- Hard: You have to open Preview to see the page; A long product name is cut off in its cell; A partly wrong invoice ends as two papers: invoice and credit note
+- Still open: Saving and Saved are announced to screen readers after every change
+- Verdict: ship

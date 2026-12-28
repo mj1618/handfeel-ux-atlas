@@ -49,7 +49,7 @@ Rebuild it with the product's own components.
 ## States
 
 - Part done (how the demo opens): 3 of 8, one half done, one that cannot start
-- Not started: “Start with your contact details”, 7 open tasks and one locked
+- Not started: “Start with your contact details”, 7 open tasks and one locked. Before anybody was asked about owners, that task says “Only if somebody else owns 25% or more”
 - Waiting (blocked): 6 done, one asked, one locked, no main button
 - Ready: all done, Send application
 - Task page: empty, half filled, with a wrong address

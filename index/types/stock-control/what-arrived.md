@@ -10,7 +10,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Avoid when: Nobody records purchase orders: use a stock adjustment, or scan what came.
 - Gains: A correct delivery takes one press per line; Missing, damaged and extra goods are told apart; The rest stays open, and the supplier hears about it
 - Costs: Only works if the order was entered before; All here can be pressed without looking; Extra goods and returns add decisions at the end
-- Seen in: Shopify, Stocky
+- Seen in: Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/what-arrived.html (add `?state=untouched`, `?state=not-ordered`, `?state=finish`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/what-arrived.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/what-arrived-phone.jpg)
 

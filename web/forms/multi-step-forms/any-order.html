@@ -27,6 +27,7 @@
   .over { display: grid; gap: var(--sp-6); }
   .over__say { display: flex; gap: 10px; align-items: flex-start; } .over__say > .ui-icon { margin-top: 6px; } .over__say > .ui-icon.is-good { color: var(--good); }
   h1:focus, h2:focus, h3:focus { outline: 0; }
+  @media (min-width: 641px) and (max-width: 840px) { .col { padding-inline: var(--sp-6); } }
   @media (max-width: 640px) {
     html { scroll-padding: 16px 0 96px; }
     .bar { padding: 0 var(--sp-2) 0 var(--sp-4); } .bar__more, .bar__saved { display: none; }
@@ -45,7 +46,7 @@
   .tasks > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; min-height: 60px; padding: 10px 12px; margin: 0 -12px; border-radius: var(--r-md); }
   .tasks > li + li::before { content: ""; position: absolute; inset: 0 12px auto; height: 1px; background: var(--line); }
   .tasks > li:has(button):hover { background: var(--wash-1); }
-  .task__name { display: grid; gap: 1px; min-width: 0; } .task__name small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; }
+  .task__name { display: grid; gap: 1px; min-width: 0; } .task__name small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; }
   .task__name button { justify-self: start; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .task__name button::after { content: ""; position: absolute; inset: 0; } .tasks > li:has(button):hover button { text-decoration: underline; text-underline-offset: 3px; }
   .task__name button:focus-visible { outline: 0; } .task__name button:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
   .task__name > span { font-weight: var(--fw-medium); color: var(--text-muted); }
@@ -79,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
     phone: { label: 'Phone', type: 'tel', auto: 'tel', none: 'Enter your phone number', ask: 'What is your phone number?', why: 'Only for the ID check, if the video call drops out.', help: 'Only for the ID check, if the video call drops out.' },
     company: { label: 'Business name', auto: 'organization', none: 'Enter the name of the business', ask: 'What is the business called?', why: 'It is printed on your cards and statements.' },
     place: { label: 'Where is it registered?', row: 'Registered in', opts: [['au', 'Australia'], ['nz', 'New Zealand'], ['other', 'Another country']], none: 'Choose the country', ask: 'Where is your business registered?', why: 'We can open accounts in Australia and New Zealand.' },
-    others: { label: 'Does anyone else own 25% or more?', row: 'Other owner', opts: [['no', 'No, only me'], ['yes', 'Yes']], none: 'Choose yes or no', ask: 'Does anyone else own 25% or more of it?', why: 'By law we have to know everybody who owns a large part.' },
+    others: { label: 'Does anyone else own 25% or more?', row: 'Other owner', opts: [['no', 'No, only me'], ['yes', 'Yes']], none: 'Choose yes or no', ask: 'Does anyone else own 25% or more of the business?', why: 'By law we have to know everybody who owns a large part.' },
     oname: { label: 'Other owner’s full name', row: 'Owner’s name', none: 'Enter the other owner’s full name', ask: 'What is the other owner’s full name?', why: 'As it is on their passport or driver licence.' },
     omail: { label: 'Other owner’s email', row: 'Owner’s email', type: 'email', none: 'Enter the other owner’s email address', ask: 'What is the other owner’s email?', why: 'We write to them once, to confirm who they are.', help: 'We write to them once, to confirm who they are.' },
     volume: { label: 'How much will come in each month?', row: 'Monthly turnover', opts: [['low', 'Up to $10,000'], ['mid', '$10,000 to $50,000'], ['high', 'More than $50,000']], none: 'Choose an amount', why: 'A guess is fine. It decides which plans fit you.' },
@@ -183,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'reg', part: 'Papers and people', name: 'Add proof of registration', short: 'proof of registration', hint: 'The registration certificate. A photo is fine.', paper: 1 },
     { id: 'team', part: 'Papers and people', name: 'Choose who gets access', short: 'who gets access', f: ['team', 'rights'] },
     { id: 'plan', part: 'Your account', name: 'Choose a plan', short: 'your plan', f: ['plan'] },
-    { id: 'call', part: 'Your account', name: 'Book your ID check', short: 'your ID check', hint: 'A video call of about 10 minutes.', f: ['call', 'note'], wait: () => a.others !== 'no' && !yes('owner') ? 'Opens when the other owner has confirmed.' : '' },
+    { id: 'call', part: 'Your account', name: 'Book your ID check', short: 'your ID check', hint: 'A video call of about 10 minutes.', f: ['call', 'note'], wait: () => a.others !== 'no' && !yes('owner') ? a.others ? 'Opens when the other owner has confirmed.' : 'Opens when we know who owns the business.' : '' },
   ];
   const a = {}, papers = { owner: {}, reg: {} }; let at = '', timer, news = '', had = 0, told = null;
   const TOUCH = matchMedia('(pointer: coarse)').matches;
@@ -207,19 +208,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (waits(t)) return 'We wrote to ' + esc(papers[t.id].mail) + ' today. You get an email when they answer.';
     if (t.id === 'plan' && clash(a)) return clash(a);
     if (t.id === 'team' && has(a.team) && !done(t)) return 'Say what your accountant can do.';
+    if (t.id === 'owner' && !a.others && !papers.owner.mode) return 'Only if somebody else owns 25% or more.';
     if (!done(t)) return t.paper && papers[t.id].mode ? PAPER[t.id].todo[papers[t.id].mode] : t.hint ?? '';
     if (t.paper) return papers[t.id].files ? esc(papers[t.id].files) : PAPER[t.id].yes;
     if (t.id === 'money') return esc(says('volume', a) + ' a month, ' + { yes: 'money abroad', no: 'nothing abroad', unsure: 'not sure about abroad' }[a.abroad]);
     if (t.id === 'biz') return esc(a.company + ', ' + says('place', a) + (a.others === 'yes' ? ', two owners' : ', one owner'));
     if (t.id === 'team') return esc(says('team', a) + (a.rights && shown('rights', a) ? { view: ', view only', pay: ', view and pay', unsure: ', view only for now' }[a.rights] : ''));
-    return t.f.filter((id) => id !== 'note' && id !== 'phone' && has(a[id])).map((id) => esc(says(id, a))).join(', ');
+    return t.f.filter((id) => id !== 'note' && has(a[id])).map((id) => esc(says(id, a))).join(', ');
   }
   const nextTask = () => tasks().find((t) => !blocked(t) && !done(t) && !waits(t));
   function hub(focusOn) {
     at = ''; clearTimeout(timer); by('leave').hidden = false;
     const l = tasks(), n = l.filter(done).length, nx = nextTask(), parts = [...new Set(l.map((t) => t.part))], all = n === l.length, rest = l.length - n;
     const stuck = !nx && !all;
-    by('col').innerHTML = '<div class="hub__top"><div><h1 tabindex="-1">Open a business account</h1><p class="lead">' + (all ? 'Everything is here. Read it once more, then send it.' : stuck ? 'There is nothing for you to do right now. We email you when somebody answers.' : 'Any order, any day. Your answers are kept until ' + KEPT + '.') + '</p></div>' + (nx ? '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-to="' + nx.id + '">' + (n || l.some(begun) ? 'Carry on with ' : 'Start with ') + nx.short + '</button>' : '') +
+    by('col').innerHTML = '<div class="hub__top"><div><h1 tabindex="-1">Open a business account</h1><p class="lead">' + (all ? 'Everything is here. Read it once more, then send it.' : stuck ? 'There is nothing for you to do right now. We email you when somebody answers.' : 'Any order, any day. Kept until ' + KEPT + '.') + '</p></div>' + (nx ? '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-to="' + nx.id + '">' + (n || l.some(begun) ? 'Carry on with ' : 'Start with ') + nx.short + '</button>' : '') +
       '<div class="hub__bar"><div class="ui-spread ui-small" style="margin-bottom:6px"><b>' + n + ' of ' + l.length + ' done</b></div><progress class="ui-progress" max="' + l.length + '" value="' + n + '" aria-label="' + n + ' of ' + l.length + ' done"></progress></div></div>' + (told ? '<div class="ui-alert ui-alert--info news">' + ui.icon('info') + '<div class="ui-alert__body"><p class="ui-alert__title">' + told[0] + '</p><p>' + told[1] + '</p></div></div>' : '') + (news && !all && !told && l.some((t) => t.id === news) && yes(news) ? '<div class="ui-alert ui-alert--good news">' + ui.icon('check-circle') + '<div class="ui-alert__body"><p class="ui-alert__title">' + PAPER[news].news + '</p><p>' + PAPER[news].then + '</p></div></div>' : '') +
       parts.map((p) => '<section class="part"><h2>' + p + '</h2><ul class="tasks">' + l.filter((t) => t.part === p).map((t) => { const b = blocked(t), ln = line(t); return '<li><span class="task__name">' + (b ? '<span>' + t.name + '</span>' : '<button type="button" data-to="' + t.id + '" aria-describedby="s-' + t.id + '">' + t.name + '</button>') + (ln ? '<small>' + ln + '</small>' : '') + '</span><span id="s-' + t.id + '">' + state(t) + '</span></li>'; }).join('') + '</ul></section>').join('') +
       '<div class="hub__end">' + (all ? '<p>By sending it you confirm that these answers are true and that you may open an account for this business.</p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send">Send application</button>' : '<p class="ui-muted">You can send it when ' + (rest === 1 ? 'the last one is' : 'the other ' + rest + ' are') + ' done.</p>') + '</div>';

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-screen packing mode</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pic { flex: none; width: 40px; height: 40px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; } .pic .lab { fill: var(--surface); stroke-width: 1; }
+  .pic--white { --tone: var(--surface); } .pic--oat { --tone: color-mix(in oklab, var(--warn) 20%, var(--surface)); } .pic--slate { --tone: color-mix(in oklab, var(--text) 42%, var(--surface)); } .pic--rust { --tone: color-mix(in oklab, var(--bad) 48%, var(--surface)); } .pic--fig { --tone: color-mix(in oklab, var(--c5) 40%, var(--surface)); } .pic--olive { --tone: color-mix(in oklab, var(--good) 36%, var(--surface)); } .pic--brass { --tone: color-mix(in oklab, var(--warn) 52%, var(--surface)); } .pic--wood { --tone: color-mix(in oklab, var(--warn) 34%, var(--surface)); }
+  body { min-height: 100dvh; display: flex; flex-direction: column; background: var(--surface); }
+  .top { display: flex; align-items: center; gap: 16px; padding: 12px 24px; border-bottom: 1px solid var(--line); min-height: 60px; } .top h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); white-space: nowrap; } .top .ui-progress { flex: 1; max-width: 280px; } .top .van { margin-left: auto; display: flex; gap: 8px; align-items: center; color: var(--text-muted); } .top .van b { color: var(--text); font-weight: var(--fw-medium); }
+  main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .box { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 340px; } .box > * { min-width: 0; }
+  .left { padding: 28px 32px 32px; } .side { padding: 28px 28px 32px; border-left: 1px solid var(--line); background: var(--bg); display: grid; gap: 24px; align-content: start; }
+  .left h2 { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; overflow-wrap: anywhere; } .left h2:focus { outline: none; } .left h2 + p { margin: 4px 0 24px; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+  .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; } .item { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 24px; align-items: center; width: 100%; padding: 12px 24px 12px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .item:hover { background: var(--wash-1); } .item:active { background: var(--wash-3); }
+  .item .pic { width: 120px; height: 120px; padding: 14px; stroke-width: 1.1; } .item span { font-size: var(--fs-16); line-height: 24px; } .item b { display: block; font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .item small { display: block; color: var(--text-muted); font-size: var(--fs-14); }
+  .item .count { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; } .item .count small { font-weight: var(--fw-regular); line-height: 20px; } .item.is-in { border-color: var(--line); background: var(--surface-2); } .item.is-in .count { display: flex; gap: 8px; align-items: center; font-size: 20px; } .item.is-in .count .ui-icon { color: var(--good); width: 28px; height: 28px; }
+  .item.is-hit { animation: hit .45s var(--ease-out); } @keyframes hit { from { box-shadow: 0 0 0 4px color-mix(in oklab, var(--good) 55%, transparent); } }
+  .side h3 { margin: 0 0 4px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); } .side p { margin: 0; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .side .bigbox { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); } .note { padding: 14px 16px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); display: flex; gap: 12px; } .note .ui-icon { flex: none; margin-top: 2px; } .note p { margin: 0; } .early { display: none; }
+  .foot { position: sticky; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 16px 32px; border-top: 1px solid var(--line); background: var(--surface); } .foot p { margin: 0 12px 0 auto; color: var(--text-muted); font-size: var(--fs-16); } .foot .ui-btn { min-height: 56px; padding-inline: 24px; font-size: var(--fs-16); } .foot .main { min-width: 280px; }
+  .after { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; } .after ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 16px; } .after li { counter-increment: s; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; font-size: var(--fs-20); line-height: 32px; } .after li::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .paper { margin: 0; padding: 18px; font-size: 14px; line-height: 20px; } .paper b { display: block; font-size: 18px; line-height: 26px; } .paper .bars { height: 52px; margin-top: 16px; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px, currentColor 5px 6px, transparent 6px 9px, currentColor 9px 12px, transparent 12px 14px); } .paper small { display: block; margin-top: 6px; font-size: 12px; }
+  .begin { width: 100%; max-width: 640px; margin: 0 auto; padding: 48px 24px 64px; display: grid; gap: 28px; } .begin h2 { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } .begin h2:focus { outline: none; } .begin h2 + p { margin: 6px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; } .begin .ui-btn--xl { min-height: 56px; } .begin fieldset { margin: 0; }
+  #aside:not(:empty) { margin-right: 16px; } #miss .ui-dialog__body { padding-top: 12px; }
+  .plan { margin: 0; font-size: var(--fs-16); line-height: 24px; } .aside { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .aside li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: center; padding: 14px 16px; } .aside li + li { border-top: 1px solid var(--line); } .aside div:first-child { flex: 1 1 220px; } .aside b { font-weight: var(--fw-strong); } .aside p { margin: 0; color: var(--text-muted); } .aside .do { display: flex; gap: 8px; }
+  @media (max-width: 900px) { .box { grid-template-columns: minmax(0, 1fr); align-content: start; } .side { border: 0; border-top: 1px solid var(--line); padding: 20px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); } .side .note { display: none; } .early { display: block; margin-bottom: 14px; } .left { padding: 20px; } .foot { padding: 12px 20px; } .after { gap: 24px; } }
+  @media (max-width: 640px) { .top { flex-wrap: wrap; gap: 6px 12px; padding: 8px 16px; } .top .ui-progress { order: 5; flex-basis: 100%; max-width: none; } .top .van span { display: none; } .left { padding: 16px; } .left h2 { font-size: 22px; line-height: 28px; } .left h2 + p { margin-bottom: 14px; font-size: var(--fs-14); } .item { grid-template-columns: 72px minmax(0, 1fr) auto; gap: 14px; padding: 8px 14px 8px 8px; } .item .pic { width: 72px; height: 72px; padding: 8px; } .item b { font-size: 18px; line-height: 24px; } .item span { font-size: var(--fs-14); line-height: 20px; } .item .count, .item.is-in .count { font-size: 20px; line-height: 26px; } .item .count small { display: none; }
+    .foot { flex-wrap: wrap; padding: 10px 16px 14px; gap: 8px; } .foot p { order: -1; flex-basis: 100%; margin: 0; text-align: center; font-size: var(--fs-14); } .foot .ui-btn { flex: 1; padding-inline: 12px; } .foot .main { flex: 1.4; min-width: 0; } .foot:has(#next) p { display: none; } .foot #next { flex-basis: 100%; } .after { grid-template-columns: minmax(0, 1fr); } .after li { font-size: var(--fs-16); line-height: 24px; align-items: center; } .begin { padding: 28px 16px 48px; } .side { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header class="top"><h1 id="top"></h1><progress class="ui-progress" id="bar" aria-label="Boxes packed"></progress><span class="van"><span id="aside"></span><b id="van"></b></span><button class="ui-btn" id="leave">Leave</button></header>
+<main id="main"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="miss" aria-labelledby="misst"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="misst"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="misst"><label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="aside" checked autofocus><span class="ui-choice__text"><span>Set this box aside</span><span class="ui-small ui-muted">It comes back after the last box. Go on with the next one now.</span></span></label><label class="ui-choice" id="partw"><input class="ui-radio" type="radio" name="m" value="part"><span class="ui-choice__text"><span>Send what is in the box</span><span class="ui-small ui-muted" id="partt"></span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="desk"><span class="ui-choice__text"><span>Hand it to the office</span><span class="ui-small ui-muted">It leaves this run and waits under “Need you” in the order list.</span></span></label></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--lg" data-ui-close>Keep looking</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="missgo">Continue</button></div></dialog>
+<script>
+  // Fernway Home, an online homewares shop, on Monday 28 December 2026 at 12:42 pm. The courier comes at 4:00 pm.
+  // The same 74 orders in every option: 52 to pack (3 late, 31 for today, 18 for tomorrow), 6 that need a decision, 16 sent this morning.
+  // code: name, version, price, grams, shelf, drawing, tone
+  const PRODUCTS = {
+    'TWL-B': ['Linen bath towel', 'White', 58, 620, 'A1', 'towel', 'white'], 'TWL-H': ['Linen hand towel', 'White', 29, 240, 'A1', 'towel', 'white'], 'TEA-3': ['Tea towels', 'Set of 3', 36, 300, 'A2', 'tea', 'rust'],
+    'CSH-R': ['Cushion cover', 'Rust', 42, 260, 'A4', 'cushion', 'rust'], 'THR-G': ['Wool throw', 'Grey', 128, 1200, 'A4', 'throw', 'slate'], 'MUG-O': ['Stoneware mug', 'Oat', 24, 380, 'B2', 'mug', 'oat'], 'MUG-S': ['Stoneware mug', 'Slate', 24, 380, 'B2', 'mug', 'slate'],
+    'JUG-O': ['Stoneware jug', 'Oat', 54, 900, 'B3', 'jug', 'oat'], 'BWL-S': ['Serving bowl', 'Slate', 72, 1150, 'B4', 'bowl', 'slate'], 'VAS-T': ['Ribbed vase', 'Tall', 64, 980, 'C1', 'vase', 'oat'], 'CND-L': ['Fig candle', 'Large', 46, 540, 'C3', 'candle', 'fig'], 'CND-S': ['Fig candle', 'Small', 26, 230, 'C3', 'candle-s', 'fig'],
+    'SOP-O': ['Olive hand soap', '500 ml', 19, 560, 'C4', 'soap', 'olive'], 'LMP-B': ['Desk lamp', 'Brass', 139, 2100, 'D1', 'lamp', 'brass'], 'TRY-O': ['Oak tray', 'Medium', 68, 900, 'D2', 'tray', 'wood'], 'BRD-O': ['Chopping board', 'Oak', 59, 1100, 'D2', 'board', 'wood'] };
+  const DRAW = {
+    towel: '<rect x="8" y="12" width="32" height="8" rx="4"/><rect x="8" y="21" width="32" height="8" rx="4"/><rect x="8" y="30" width="32" height="8" rx="4"/><path d="M12 16h16M12 25h16M12 34h16"/>',
+    tea: '<rect x="8" y="9" width="14" height="30" rx="1"/><rect x="17" y="9" width="14" height="30" rx="1"/><rect x="26" y="9" width="14" height="30" rx="1"/><path d="M26 31h14M26 34h14"/>',
+    cushion: '<path d="M8 8q16 5 32 0q-5 16 0 32q-16-5-32 0q5-16 0-32z"/><path d="M15 15l18 18M33 15l-18 18"/>',
+    throw: '<rect x="8" y="12" width="32" height="22" rx="4"/><path d="M8 23h32M11 34v5M16 34v5M21 34v5M27 34v5M32 34v5M37 34v5"/>',
+    mug: '<path d="M32 18h4a5 5 0 0 1 0 12h-4" fill="none"/><path d="M10 12h22v20a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z"/>',
+    jug: '<path d="M31 15h4a4 4 0 0 1 4 4v4a8 8 0 0 1-8 8" fill="none"/><path d="M9 9l5 5v6c-4 4-5 8-4 13a6 6 0 0 0 6 6h10a6 6 0 0 0 6-6c1-5-1-9-2-13V9z"/>',
+    bowl: '<path d="M6 17h36c0 10-7 18-14 18h-8C13 35 6 27 6 17z"/><path d="M18 35h12v3H18z"/>',
+    vase: '<path d="M19 7h10v7c6 4 8 9 8 14 0 6-3 10-6 13H17c-3-3-6-7-6-13 0-5 2-10 8-14z"/><path d="M20 15c-3 8-3 17-1 26M28 15c3 8 3 17 1 26M24 14v27"/>',
+    candle: '<rect x="11" y="13" width="26" height="28" rx="3"/><path d="M24 13V7"/><rect x="16" y="22" width="16" height="11" rx="1" class="lab"/>',
+    'candle-s': '<rect x="16" y="24" width="16" height="17" rx="2"/><path d="M24 24v-5"/><rect x="19" y="29" width="10" height="7" rx="1" class="lab"/>',
+    soap: '<path d="M21 7h9M24 7v7" fill="none"/><path d="M20 14h8v4h-8z"/><path d="M18 18h12a4 4 0 0 1 4 4v19H14V22a4 4 0 0 1 4-4z"/><rect x="18" y="26" width="12" height="9" rx="1" class="lab"/>',
+    lamp: '<path d="M24 22v18" fill="none"/><path d="M17 7h14l6 15H11z"/><path d="M15 40h18" fill="none"/>',
+    tray: '<rect x="5" y="13" width="38" height="22" rx="4"/><path d="M9 21v6M39 21v6" fill="none"/><rect x="13" y="17" width="22" height="14" rx="2"/>',
+    board: '<rect x="12" y="15" width="24" height="27" rx="4"/><path d="M20 15V9a4 4 0 0 1 8 0v6"/><circle cx="24" cy="10" r="1"/>' };
+  const pic = (code) => `<svg class="pic pic--${PRODUCTS[code][6]}" viewBox="0 0 48 48" aria-hidden="true">${DRAW[PRODUCTS[code][5]]}</svg>`;
+  const nameOf = (code) => `${PRODUCTS[code][0]}, ${PRODUCTS[code][1]}`, shelfOf = (code) => PRODUCTS[code][4];
+  const esc = ui.escape, by = (id) => document.getElementById(id), TODAY = ui.date.today(), NOW = 762, VAN = 960;
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(Math.floor(m % 60)).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`;
+  const span = (m) => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+  const dayOf = (n) => n === 0 ? 'today' : n === 1 ? 'tomorrow' : (([d]) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`)([ui.date.addDays(TODAY, n)]);
+  const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const makeOrders = () => {
+    let s = 4801; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), pick = (a) => a[Math.floor(rnd() * a.length)];
+    const first = 'Amelia Noah Isla Ravi Chloe Mateo Hana Oscar Leila Finn Ruby Kofi Zoe Marcus Ingrid Dev Alice Tane Nora Hugo Mei Callum Farah Elsie Jonah Sofia Aidan Yusuf Clara Theo'.split(' ');
+    const last = 'Barker,Nguyen,Fraser,Pillai,Whitcombe,Rossi,Tanaka,Lindqvist,Haddad,Murphy,Castellano,Mensah,Doyle,Bell,Sorensen,Kapoor,Winters,Walker,Papadakis,Keane,Zhang,Stewart,Aziz,Moreau,Hargreaves,Costa,Byrne,Demir,Vogel,Ashworth'.split(',');
+    const road = ['Acacia Street', 'Station Road', 'Wattle Avenue', 'Church Street', 'Bridge Road', 'Marine Parade', 'Orchard Lane', 'High Street', 'Lygon Street', 'Beach Road'];
+    const town = [['Fitzroy North', 'VIC', '3068'], ['Newtown', 'NSW', '2042'], ['Paddington', 'QLD', '4064'], ['Unley', 'SA', '5061'], ['Fremantle', 'WA', '6160'], ['Sandy Bay', 'TAS', '7005'], ['Geelong West', 'VIC', '3218'], ['Marrickville', 'NSW', '2204'], ['Braddon', 'ACT', '2612'], ['Yarraville', 'VIC', '3013']];
+    const codes = Object.keys(PRODUCTS).filter((c) => c !== 'LMP-B'), NEEDS = { 22: 'address', 30: 'stock', 37: 'cancel', 44: 'unpaid', 51: 'risk' }, out = [];
+    for (let i = 0; i < 73; i++) {
+      const late = i < 3, sent = i >= 3 && i < 19, soon = i >= 55, day = late ? -5 : i < 30 ? -4 : i < 40 ? -3 : i < 48 ? -2 : i < 55 ? -1 : 0;
+      const [from, n] = { '-5': [0, 3], '-4': [3, 27], '-3': [30, 10], '-2': [40, 8], '-1': [48, 7], 0: [55, 18] }[day], mins = day ? 500 + Math.floor((i - from) * 720 / n + rnd() * 20) : 330 + Math.floor((i - from) * 400 / n + rnd() * 18);
+      const lines = {}; for (let k = 0, m = pick([1, 1, 1, 2, 2, 3]); k < m; k++) lines[pick(codes)] = pick([1, 1, 1, 1, 2, 2, 4]);
+      const [suburb, st, post] = pick(town);
+      out.push({ id: 4801 + i, name: `${first[(i * 7 + 3) % 30]} ${last[(i * 11 + 4 + Math.floor(i / 30) * 7) % 30]}`, street: `${2 + Math.floor(rnd() * 180)} ${pick(road)}`, suburb, st, post, day, mins, due: late ? -4 : soon ? 1 : 0, express: !soon && rnd() < .14, state: sent ? 'sent' : i in NEEDS ? 'need' : 'pack', need: NEEDS[i] ?? null, sentAt: sent ? 485 + (i - 3) * 7 : null, lines, note: '', says: [], was: 'Card' });
+    }
+    const set = (id, o) => Object.assign(out[id - 4801], o);
+    set(4801, { name: 'Hannah Whitcombe', express: true, lines: { 'THR-G': 1, 'CND-L': 1 } }); set(4802, { name: 'Lucas Ferreira', express: false, lines: { 'BWL-S': 1 } });
+    set(4803, { name: 'Ruth Castellano', express: false, lines: { 'CSH-R': 2 }, says: [{ who: 'Ruth', at: 'today, 9:14 am', text: 'Hello, is my order on its way? It was promised for Thursday.' }] });
+    set(4820, { name: 'Nadia Rahman', express: true, lines: { 'VAS-T': 1, 'CND-S': 2 }, note: 'It is a gift. No prices in the box, please.' });
+    set(4821, { name: 'Grace Okonkwo', express: false, lines: { 'MUG-S': 2, 'TWL-H': 2 }, note: 'Please leave it behind the side gate.' });
+    set(4823, { name: 'Marcus Hall', street: 'Orchard Lane', suburb: 'Geelong West', st: 'VIC', post: '3218', express: false, lines: { 'JUG-O': 1, 'TEA-3': 1 } });
+    set(4825, { name: 'Bayside Dental Rooms', express: false, lines: { 'SOP-O': 6, 'TWL-H': 4 } });
+    set(4831, { name: 'Riverside Early Learning Centre and Community Kindergarten', express: false, lines: { 'MUG-O': 12, 'TEA-3': 4 }, says: [] });
+    set(4838, { name: 'Priya Nair', express: false, lines: { 'THR-G': 1 }, says: [{ who: 'Priya', at: 'today, 11:58 am', text: 'I ordered this twice by mistake. Please cancel this one and keep #4837.' }] }); set(4837, { name: 'Priya Nair', express: false, lines: { 'THR-G': 1 } });
+    set(4845, { name: 'Dana Kirk', express: false, lines: { 'LMP-B': 2, 'THR-G': 2 }, was: 'Bank transfer' });
+    set(4852, { name: 'Erik Sandell', express: true, lines: { 'LMP-B': 3 } });
+    set(4858, { says: [{ who: out[57].name.split(' ')[0], at: 'today, 12:20 pm', text: 'Can it arrive by Thursday? We are away from Friday.' }] });
+    out.push({ id: 4768, name: 'Tom Hargreaves', street: '31 Bridge Road', suburb: 'Unley', st: 'SA', post: '5061', day: -10, mins: 611, due: 0, express: false, state: 'need', need: 'refund', sentAt: null, lines: { 'BWL-S': 1 }, note: '', says: [{ who: 'Tom', at: 'today, 8:31 am', text: 'The bowl arrived today with a crack right through it. The box looks fine.' }], was: 'Card' });
+    return out.map((o) => {
+      const lines = Object.entries(o.lines).map(([code, n]) => ({ code, n })).sort((a, b) => shelfOf(a.code).localeCompare(shelfOf(b.code))), goods = lines.reduce((t, l) => t + l.n * PRODUCTS[l.code][2], 0), post = o.express ? 16 : goods >= 100 ? 0 : 9.5;
+      return { ...o, lines, goods, postage: post, total: goods + post, items: lines.reduce((t, l) => t + l.n, 0), grams: lines.reduce((t, l) => t + l.n * PRODUCTS[l.code][3], 150), box: null };
+    });
+  };
+  let ORDERS = makeOrders();
+  const order = (id) => ORDERS.find((o) => o.id === +id), firstOf = (o) => o.name.split(' ')[0];
+  const contents = (o) => o.lines.map((l) => `${l.n > 1 ? `${l.n} × ` : ''}${nameOf(l.code)}`).join(' · ');
+  const kilos = (g) => g < 1000 ? `${g} g` : `${(g / 1000).toFixed(1)} kg`;
+  const boxOf = (o) => o.box ?? (o.grams > 5000 ? 'Large' : o.grams > 1500 ? 'Medium' : 'Small'), labelPrice = (o) => (o.express ? 16.4 : 9.8) + { Small: 0, Medium: 3.4, Large: 8.2 }[boxOf(o)];
+  const track = (o) => `FW ${3000417 + o.id * 37}`, address = (o) => `${esc(o.street)}<br>${esc(o.suburb)} ${o.st} ${o.post}`;
+  const byWay = (a, b) => a.due - b.due || b.express - a.express || a.id - b.id;
+  // What stands in the way of six orders, and the ways out. "to" is where the order goes: pack, wait (an answer has to come) or closed
+  const NEED = {
+    address: (o) => ({ title: 'The street number is missing', why: `“${o.street}, ${o.suburb}” is all we have.`, field: 'Street number', acts: [{ id: 'fix', label: 'Save the number', to: 'pack', done: `Address of #${o.id} saved. It is on the list for today` }, { id: 'ask', label: `Ask ${firstOf(o)}`, to: 'wait', done: `Asked ${firstOf(o)} for the street number` }] }),
+    stock: (o) => ({ title: '4 mugs are missing', why: '12 × Stoneware mug, Oat ordered, 8 left for it. More arrive on Thu 31 Dec.', acts: [{ id: 'part', label: 'Send 8 now, 4 later', to: 'pack', done: '8 mugs go today, 4 follow on Thursday. Riverside has been told' }, { id: 'hold', label: 'Wait until Thursday', to: 'wait', done: 'The whole order waits until Thursday. Riverside has been told' }] }),
+    cancel: (o) => ({ title: `${firstOf(o)} wants to cancel`, why: 'Ordered twice by mistake. Nothing is packed yet.', acts: [{ id: 'cancel', label: `Cancel and refund ${ui.money(o.total)}`, to: 'closed', done: `#${o.id} cancelled, ${ui.money(o.total)} goes back to the card` }, { id: 'keep', label: 'Send it anyway', to: 'pack', done: `#${o.id} is on the list for today` }] }),
+    unpaid: (o) => ({ title: 'Not paid yet', why: `${ui.money(o.total)} by bank transfer, ordered ${dayOf(o.day)}. Nothing has arrived.`, acts: [{ id: 'remind', label: 'Send a reminder', to: 'wait', done: `Reminder sent to ${firstOf(o)}` }, { id: 'paid', label: 'It has been paid', to: 'pack', done: `#${o.id} marked as paid. It is on the list for today` }] }),
+    risk: (o) => ({ title: 'The payment looks risky', why: `First order, ${ui.money(o.total)}, and the card is from another country than the address.`, acts: [{ id: 'ok', label: 'It is fine, send it', to: 'pack', done: `#${o.id} is on the list for today` }, { id: 'cancel', label: 'Cancel and refund', to: 'closed', done: `#${o.id} cancelled, ${ui.money(o.total)} goes back to the card` }] }),
+    refund: (o) => ({ title: 'Arrived broken', why: 'Serving bowl, Slate. Delivered today, with a photo of the crack.', acts: [{ id: 'refund', label: `Refund ${ui.money(72)}`, to: 'closed', done: `${ui.money(72)} goes back to ${firstOf(o)}’s card in 2 to 5 days` }, { id: 'again', label: 'Send a new one', to: 'pack', done: `A new bowl for ${firstOf(o)} is on the list for today` }] }) };
+  const needOf = (o) => NEED[o.need](o), needShort = { address: 'Street number missing', stock: '4 mugs missing', cancel: 'Wants to cancel', unpaid: 'Not paid yet', risk: 'Payment looks risky', refund: 'Arrived broken' };
+  const keep = (o) => structuredClone(o), back = (o, was) => Object.assign(o, was);
+  function settle(o, id, number) { const a = needOf(o).acts.find((x) => x.id === id); if (id === 'fix') o.street = `${number} ${o.street}`; if (id === 'part') { const m = o.lines.find((l) => l.code === 'MUG-O'); m.n = 8; o.items -= 4; o.grams -= 4 * 380; } o.state = a.to; if (a.to === 'pack') o.due = Math.min(o.due, 0); o.told = a.done; return a.done; }
+
+  const EACH = 3; let mode = 'start', which = 'due', line = [], at = 0, got = {}, results = {}, part = false, deaf = 0, minutes = NOW;
+  const due = (o) => o.state === 'pack' && o.due < 1, SETS = { due: due, express: (o) => due(o) && o.express, all: (o) => o.state === 'pack' }, setOf = (k) => ORDERS.filter((o) => SETS[k](o) && [undefined, 'aside'].includes(results[o.id]));
+  const sorted = (l) => { const rank = (o) => (o.due < 0 ? 0 : o.express ? 1 : o.due ? 3 : 2); return [...l].sort((a, b) => rank(a) - rank(b) || a.lines[0].code.localeCompare(b.lines[0].code) || a.lines.length - b.lines.length || a.id - b.id); };
+  const cur = () => order(line[at]), inBox = (o) => o.lines.reduce((t, l) => t + (got[l.code] ?? 0), 0), full = (o) => inBox(o) === o.items, tally = (k) => Object.values(results).filter((r) => r === k).length, gone = () => tally('packed') + tally('part');
+  const noteOf = (o) => o.note ? `<div class="note">${ui.icon(o.note.includes('gift') ? 'gift' : 'chat')}<p>${esc(o.note)}</p></div>` : '';
+  function heading() { const run = mode !== 'start', n = line.length; by('top').textContent = mode === 'start' ? 'Packing' : mode === 'finished' ? 'Packing finished' : `Box ${Math.min(at + 1, n)} of ${n}`; by('bar').hidden = !run; by('bar').max = n || 1; by('bar').value = mode === 'finished' && !tally('aside') ? n || 1 : gone(); by('aside').textContent = tally('aside') ? `${tally('aside')} set aside` : ''; by('van').textContent = minutes < VAN ? `Courier in ${span(VAN - minutes)}` : 'The courier has left'; by('leave').hidden = mode === 'finished'; }
+  function draw(hit) {
+    heading(); const m = by('main');
+    if (mode === 'start') { m.innerHTML = `<div class="begin"><div><h2 tabindex="-1" id="h">Which orders do you want to pack?</h2><p>You see one box after the other, with only what goes into it.</p></div>
+      <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Which orders">${[['due', 'Everything that leaves today', 'Late orders first, then express'], ['express', 'Express only', 'For when time is short'], ['all', 'Everything', 'Tomorrow’s orders come after today’s']].map(([k, t, p]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${k}" ${k === which ? 'checked' : ''}><span class="ui-choice__text"><span>${t} <b>${setOf(k).length}</b></span><span class="ui-small ui-muted">${p}</span></span></label>`).join('')}</div>
+      <div class="ui-stack"><p class="plan" id="plan" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button></div></div>`; plan(); return; }
+    if (mode === 'finished') { const a = line.filter((id) => results[id] === 'aside').map(order), n = gone(), d = tally('desk'); m.innerHTML = `<div class="begin"><div><h2 tabindex="-1" id="h">${a.length ? `${some(n, 'box', 'boxes')} packed, ${a.length} set aside` : `All ${n} boxes are packed`}</h2><p>${n ? `${n === 1 ? 'It is' : 'They are'} ready for the 4:00 pm courier.` : ''}${d ? ` ${some(d, 'order')} went to the office.` : ''}</p></div>${a.length ? `<ul class="aside" aria-label="Set aside">${a.map((o) => `<li><div><b>${esc(o.name)}</b><p>#${o.id}, missing: ${esc(o.miss ?? '')}</p></div><div class="do"><button class="ui-btn ui-btn--lg" data-again="${o.id}">Pack it now</button><button class="ui-btn ui-btn--lg" data-desk="${o.id}">To the office</button></div></li>`).join('')}</ul>` : ''}<button class="ui-btn ${a.length ? '' : 'ui-btn--primary'} ui-btn--xl ui-btn--block" id="done">Back to orders</button></div>`; ui.enhance(m); return; }
+    const o = cur(), n = inBox(o), all = full(o);
+    if (mode === 'label') { const steps = [`Close the ${boxOf(o).toLowerCase()} box`, 'Stick the label on', ...(o.note.includes('gate') ? ['Write on it: “Behind the side gate”'] : []), `Put it on the ${o.express ? 'express' : 'standard'} pile`]; m.innerHTML = `<div class="box" style="grid-template-columns:minmax(0,1fr)"><section class="left"><h2 tabindex="-1" id="h">${part ? `Label printed, with ${n} of ${o.items} items` : 'Label printed'}</h2><p>${part ? `${esc(firstOf(o))} gets an email: the rest follows.` : `${esc(firstOf(o))} gets the tracking link.`}</p><div class="after"><div class="ui-paper paper"><b>${esc(o.name)}</b>${address(o)}<div class="bars"></div><small>${track(o)}</small></div><ol>${steps.map((s) => `<li>${s}</li>`).join('')}</ol></div></section></div>
+      <div class="foot" data-ui-foot><button class="ui-btn" id="reopen">Open the box again</button><button class="ui-btn" id="reprint">Print again</button><p></p><button class="ui-btn ui-btn--primary main" id="next">${left() ? 'Next box' : 'Finish'}</button></div>`; ui.enhance(m); return; }
+    m.innerHTML = `<div class="box"><section class="left"><h2 tabindex="-1" id="h">${esc(o.name)}</h2><p>#${o.id}, ${some(o.items, 'item')}${o.due < 0 ? '. Late: promised for Thursday' : ''}</p>${o.note ? `<div class="early">${noteOf(o)}</div>` : ''}<ul class="items">${o.lines.map((l) => { const g = got[l.code] ?? 0, inn = g >= l.n; return `<li><button class="item ${inn ? 'is-in' : ''} ${hit === l.code ? 'is-hit' : ''}" data-code="${l.code}" aria-label="${nameOf(l.code)}, shelf ${shelfOf(l.code)}: ${g} of ${l.n} in the box">${pic(l.code)}<span>${PRODUCTS[l.code][0]}<b>${PRODUCTS[l.code][1]}</b><small>Shelf ${shelfOf(l.code)}</small></span><span class="count">${inn ? `${ui.icon('check-circle')}${l.n > 1 ? `${l.n} in` : 'In'}` : `${g} of ${l.n}`}</span></button></li>`; }).join('')}</ul></section>
+      <aside class="side" aria-label="This box">${noteOf(o)}<div><h3>Take a</h3><p class="bigbox">${boxOf(o)} box</p></div><div><h3>Delivery</h3><p>${o.express ? '<b>Express</b>' : 'Standard'}, ${kilos(o.grams)}</p></div><div><h3>Goes to</h3><p>${esc(o.suburb)} ${o.st}</p></div></aside></div>
+      <div class="foot" data-ui-foot><button class="ui-btn" id="gone">Something is missing</button><p role="status">${all ? 'Everything is in' : n ? `${n} of ${o.items} in` : 'Press each item as it goes in'}</p><button class="ui-btn ${all ? 'ui-btn--primary' : ''} main" id="print" ${all ? '' : 'disabled'}>Print label</button></div>`; ui.enhance(m);
+  }
+  function plan() { const l = setOf(which), end = minutes + l.length * EACH, late = end > VAN; by('plan').innerHTML = l.length ? `About ${span(l.length * EACH)} at 3 minutes a box, so you are done at ${clock(end)}. ${late ? `<b>That is after the courier</b>, who comes at 4:00 pm. Today’s orders come first.` : 'The courier comes at 4:00 pm.'}` : 'There is nothing to pack here.'; by('go').textContent = l.length ? `Pack ${some(l.length, 'box', 'boxes')}` : 'Nothing to pack'; by('go').disabled = !l.length; }
+  const left = () => line.some((id) => !results[id]);
+  const head = () => { by('h')?.focus({ preventScroll: true }); scrollTo(0, 0); };
+  // After a step the button in the same place takes no press for 0.6 s, so a double-click never skips a box
+  const step = (m) => { mode = m; deaf = performance.now() + 600; draw(); head(); };
+  function next() { got = {}; part = false; const i = line.findIndex((id) => !results[id]); if (i < 0) step('finished'); else { at = i; step('box'); } }
+  function put(code) { const o = cur(), l = o.lines.find((x) => x.code === code); if (!l) { ui.toast(PRODUCTS[code] ? `${nameOf(code)} is not in this order` : `No product has the code ${code}`, { kind: 'bad' }); return; } const g = got[code] ?? 0; got[code] = g >= l.n ? 0 : g + 1; draw(got[code] ? code : null); (full(o) ? by('print') : document.querySelector(`[data-code="${code}"]`)).focus({ preventScroll: true }); if (full(o)) deaf = performance.now() + 600; ui.say(got[code] ? `${got[code]} of ${l.n}` : 'Taken out again'); }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; if (performance.now() < deaf && b.closest('.foot, .begin')) return;
+    if (b.id === 'go') { line = sorted(setOf(which)).map((o) => o.id); Object.entries(results).forEach(([id, r]) => { if (r !== 'aside') order(+id).state = r === 'desk' ? 'need' : 'sent'; }); results = {}; next(); }
+    else if (b.dataset.code) put(b.dataset.code);
+    else if (b.id === 'print') { results[cur().id] = 'packed'; minutes += EACH; step('label'); } else if (b.id === 'next') next();
+    else if (b.id === 'reprint') ui.toast(`Label for #${cur().id} printed again`); else if (b.id === 'reopen') { delete results[cur().id]; minutes -= EACH; part = false; step('box'); ui.toast('The label is cancelled and costs nothing'); }
+    else if (b.id === 'gone') { const o = cur(), l = o.lines.filter((x) => (got[x.code] ?? 0) < x.n), n = inBox(o); if (!l.length) { ui.toast('All items are in the box. Press an item to take it out'); return; } o.miss = l.map((x) => `${x.n - (got[x.code] ?? 0) > 1 ? `${x.n - (got[x.code] ?? 0)} × ` : ''}${nameOf(x.code)}`).join(', '); by('misst').textContent = `Missing: ${o.miss}`; by('partw').hidden = !n; by('partt').textContent = `${some(n, 'item')} today. ${firstOf(o)} hears that the rest follows.`; document.querySelector('[name=m][value=aside]').checked = true; ui.open('miss', b); }
+    else if (b.id === 'missgo') { const v = document.querySelector('[name=m]:checked').value, id = cur().id, was = { at, got: { ...got } }; ui.close('miss'); results[id] = v; if (v === 'part') { part = true; minutes += EACH; step('label'); return; } next(); ui.toast(v === 'aside' ? `#${id} set aside` : `#${id} went to the office`, { action: 'Undo', onAction() { delete results[id]; at = was.at; got = was.got; step('box'); } }); }
+    else if (b.dataset.again) { delete results[b.dataset.again]; next(); } else if (b.dataset.desk) { results[b.dataset.desk] = 'desk'; draw(); head(); }
+    else if (b.id === 'leave') { if (mode === 'start') ui.toast('The order list opens here'); else { const was = mode; mode = 'start'; const n = gone(); draw(); head(); ui.toast(`${some(n, 'box', 'boxes')} packed. The rest stays on the list`, { action: 'Go on packing', onAction() { mode = was; draw(); head(); } }); } } else if (b.id === 'done') ui.toast('The order list opens here');
+  });
+  document.addEventListener('change', (e) => { if (e.target.name === 'w') { which = e.target.value; plan(); } });
+  // A barcode scanner types fast and ends with Enter. It works from anywhere on the screen
+  let buf = '', last = 0; document.addEventListener('keydown', (e) => { if (mode !== 'box' || document.querySelector('dialog[open]')) return; const t = performance.now(); if (t - last > 400) buf = ''; last = t; if (e.key.length === 1 && e.key !== ' ') buf += e.key.toUpperCase(); else if (e.key === 'Enter' && buf.length > 3) { e.preventDefault(); const c = buf; buf = ''; put(c); } });
+  function start() {
+    ORDERS = makeOrders(); which = 'due'; got = {}; results = {}; part = false; minutes = NOW; at = 0; line = sorted(setOf('due')).map((o) => o.id); const s = ui.state;
+    line = [...line.slice(0, 2), 4820, ...line.slice(2).filter((id) => id !== 4820)];
+    if (s === 'start') { mode = 'start'; draw(); return; }
+    line.slice(0, 2).forEach((id) => { results[id] = 'packed'; }); minutes = NOW + 6; at = 2; got = { 'VAS-T': 1 }; mode = 'box';
+    if (s === 'all-in') got = { 'VAS-T': 1, 'CND-S': 2 }; if (s === 'label') { got = { 'VAS-T': 1, 'CND-S': 2 }; results[4820] = 'packed'; mode = 'label'; minutes += 3; }
+    if (s === 'finished') { line.forEach((id) => { results[id] = 'packed'; }); [[4847, 'Ribbed vase, Tall'], [4825, '2 × Olive hand soap, 500 ml']].forEach(([id, m]) => { results[id] = 'aside'; order(id).miss = m; }); minutes = 862; mode = 'finished'; }
+    draw(); if (s === 'missing-item') setTimeout(() => by('gone').click(), 60);
+  }
+  start(); document.addEventListener('ui:state', start);
+</script>
+</body>
+</html>

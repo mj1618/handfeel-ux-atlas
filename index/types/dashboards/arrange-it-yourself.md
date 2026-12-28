@@ -86,6 +86,7 @@ Two columns for small widgets, one for all others. Customising becomes a plain l
 
 - [Dashboard with tabs by area](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/dashboard-with-tabs-by-area.md): One tab per area, such as Money or Teachers, under one shared period.
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
+- [Metric and dimension report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/choose-the-parts.md) in Report builders: Pick a measure, a split and filters in a side panel; the chart follows at once.
 
 ## Tested by agents, not by people
 

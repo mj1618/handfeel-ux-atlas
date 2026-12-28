@@ -62,6 +62,7 @@ p, h1, h2, h3, h4, dl, dd { margin: 0; } p { text-wrap: pretty; }
   .g__top, .g__h { display: none; } .g__r { display: block; } .g__r > * { display: none; } .g__r > .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); width: 100%; padding: 12px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .card small { color: var(--text-muted); font-size: var(--fs-13); } .card b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; text-align: right; } .card small:last-child { text-align: right; } .is-low .card small:last-child { color: var(--bad); font-weight: var(--fw-medium); }
   .under { grid-template-columns: minmax(0, 1fr); } .mine { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .ui-pagehead__actions .send { display: none; } .low button { min-height: 44px; align-items: center; } .add { max-width: none; } .disc .ui-control { width: 104px; }
 }
+@media (max-width: 640px) { .ui-pagehead__title { flex-wrap: wrap; row-gap: 4px; } .ui-pagehead__title h1 { flex-basis: 100%; } }
 </style>
 </head>
 <body>
@@ -99,6 +100,12 @@ const linesTable = (total = FULL) => `<table class="lines"><caption class="ui-sr
 const notIn = () => `<section class="blk"><h2>Not included</h2><ul class="plain"><li>${icon('minus')}<span>Asbestos. If we find any, we stop and give you a price first.</span></li><li>${icon('minus')}<span>Moving walls, doors or the window</span></li><li>${icon('minus')}<span>Repairs outside the bathroom</span></li></ul></section>`;
 const payPlan = (t = FULL) => { const a = cents(t * .2), b = cents(t * .5); return `<ul class="pay"><li><span>Deposit, 20%</span><b>${money(a)}</b><small>7 days after you accept</small></li><li><span>When the tiles are laid, 50%</span><b>${money(b)}</b><small>About Wed 17 Feb</small></li><li><span>When you have checked the finished room, 30%</span><b>${money(cents(t - a - b))}</b><small>About ${day(JOB.end)}</small></li></ul>`; };
 const nextSteps = (t = FULL) => `<ol class="next"><li><time>This week</time><span>${CO.by.split(' ')[0]} sends the invoice for the deposit of ${money(cents(t * .2))}</span></li><li><time>${day('2027-01-14')}</time><span>He comes to measure and check the colours with you</span></li><li><time>${day(JOB.start)}</time><span>Work starts. It takes 12 working days</span></li></ol>`;
+
+/* a message under a field goes away as soon as somebody types there; the button checks again */
+document.addEventListener('input', (e) => {
+  const el = e.target, note = el.id && !el.closest('.sg') && document.getElementById(`${el.id}-e`);
+  if (note && el.type !== 'checkbox') { note.hidden = true; el.removeAttribute('aria-invalid'); }
+});
 
 /* ---- this option ---- */
 const GOAL = 25, FLOOR = 15, BOSS = 'Elena Moretti', F = JOB.who.split(' ')[0];

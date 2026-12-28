@@ -88,3 +88,4 @@ The picture turns: one row per step with name and amount on top and the floating
 
 - [Stat with breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
+- [Financial reports and ledgers](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md): Read how the business did, check any figure, and close the month.

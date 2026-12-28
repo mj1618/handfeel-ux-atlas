@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Edit product: ask what the change applies to</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 688px; margin-inline: auto; width: 100%; }
+  .ui-pagehead { gap: 4px var(--sp-4); } .ui-pagehead h1 { overflow-wrap: anywhere; outline: 0; } .crumb { flex-basis: 100%; }
+  .ui-fields > .ui-field { min-width: 0; } .ui-label__hint { white-space: nowrap; }
+  .do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-6); } .do .ui-btn { min-width: 72px; }
+  .after { display: flex; align-items: baseline; gap: 6px; min-width: 0; margin: 0 0 0 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .after:empty { display: none; } .after.is-bad { color: var(--bad); } .after.is-good .ui-icon { color: var(--good); } .after .ui-icon { flex: none; align-self: flex-start; margin-top: 2px; }
+  .text { border: 0; background: none; padding: 2px 4px; margin: 0 -4px; font: inherit; cursor: pointer; white-space: nowrap; }
+  .plan { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); margin: 6px 0 0; font-size: var(--fs-13); line-height: 20px; } .plan > span { display: flex; gap: 6px; flex-basis: 100%; } .plan .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+
+  /* The question */
+  .opts { border: 1px solid var(--line-press); border-radius: var(--r-md); margin: 0; padding: 0; min-width: 0; }
+  .opts-l { margin: 0 0 var(--sp-2); font-weight: var(--fw-medium); }
+  .opt { padding: 0 12px 0 0; } .opt + .opt { border-top: 1px solid var(--line); } .opt:has(:checked) { background: var(--wash-accent); } .opt:first-child { border-radius: 7px 7px 0 0; } .opt:last-child { border-radius: 0 0 7px 7px; }
+  .opt .ui-choice { padding: 11px 0 11px 12px; } .opt .ui-choice__text > :first-child { font-weight: var(--fw-medium); } .opt__more { padding: 0 0 12px 38px; margin-top: -5px; font-size: var(--fs-13); }
+  .see { margin: var(--sp-2) 0 0; padding: 0; list-style: none; max-height: min(248px, 34vh); overflow: auto; border-block: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; }
+  .see li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 6px 4px 6px 0; } .see li + li { border-top: 1px solid var(--line); } .see li > span:first-child { min-width: 0; overflow-wrap: anywhere; } .see s { color: var(--text-muted); }
+  .stay { display: flex; gap: var(--sp-2); font-size: var(--fs-13); line-height: 20px; } .stay > .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); } .stay > div { min-width: 0; flex: 1; } .stay p { margin: 0; text-wrap: pretty; }
+  .when .ui-field { max-width: 220px; } .when { padding-top: 4px; }
+  #ask-form { background: inherit; } /* the foot sticks over the content and takes its colour from here */
+  #ask-t { font-size: var(--fs-20); line-height: 28px; }
+  #ask-sub { margin-top: -6px; }
+  .opt .ui-spinner { width: 14px; height: 14px; }
+  .gone { color: var(--text-muted); }
+  @media (max-width: 860px) { .crumb { display: none; } .ui-page { padding-top: var(--sp-5); } .on-list .ui-page { padding-bottom: 88px; } body:not(.on-list) .ui-tabbar { display: none; } }
+  @media (max-width: 640px) {
+    .do .ui-btn { flex: 1; } .after { flex-basis: 100%; margin: 4px 0 0; } .text { min-height: 44px; } .after .text { min-height: 0; padding-block: 12px; margin-block: -12px; } .opt__more { margin-top: -8px; padding-bottom: 4px; padding-left: 42px; } .opt__more.when { padding-bottom: 12px; padding-top: 8px; } .see { margin: 0 0 var(--sp-2); max-height: 30vh; }
+    .stay .text { margin-left: -4px; } #ask .ui-dialog__foot { flex-wrap: wrap; } #ask-back { flex: 1 1 96px; } #ask-go { flex: 3 1 176px; white-space: normal; }
+  }
+  /* A second press while it saves lands on the button and does nothing. */
+  .ui-btn[aria-busy="true"] { pointer-events: auto; }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#products" data-go="products"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span>Northfield Goods</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#orders" data-go="orders">Orders</a><a class="ui-tab" href="#products" data-go="products">Products</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Sam Taylor">ST</span></div></header>
+<header class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-go="up" id="back" aria-label="Back to the list"><i data-ui-icon="arrow-left"></i></button><span class="ui-truncate" id="top-title"></span></header>
+
+<main class="ui-page" id="list" hidden>
+  <div class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="list-h"></h1></div><p class="ui-pagehead__lead ui-small" id="list-sub"></p></div>
+  <ul class="ui-list ui-list--flush" id="rows"></ul>
+</main>
+
+<main class="ui-page" id="edit">
+  <div class="ui-pagehead"><nav class="crumb" aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#up" data-go="up" id="crumb"></a></li></ol></nav><div class="ui-pagehead__title"><h1 id="h1" tabindex="-1"></h1></div><p class="ui-pagehead__lead ui-small" id="last"></p></div>
+  <form id="form" novalidate aria-labelledby="h1">
+    <div class="ui-fields" data-kind="product">
+      <div class="ui-field"><label class="ui-label" for="title"><span>Name</span><span class="ui-label__hint ui-num" id="title-was"></span></label><input class="ui-input" id="title" autocomplete="off" aria-describedby="title-was title-e"><p class="ui-error" id="title-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="sku"><span>SKU</span><span class="ui-label__hint ui-num" id="sku-was"></span></label><input class="ui-input" id="sku" autocomplete="off" aria-describedby="sku-was sku-e"><p class="ui-error" id="sku-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="cat"><span>Category</span><span class="ui-label__hint ui-num" id="cat-was"></span></label><span class="ui-select"><select id="cat" aria-describedby="cat-was"><option>Drinkware</option><option>Kitchen</option><option>Gifts</option><option>Home</option><option>Office</option></select></span></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="price"><span>Price</span><span class="ui-label__hint ui-num" id="price-was"></span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" autocomplete="off" aria-describedby="price-was price-e plan-t"></div><p class="ui-error" id="price-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><div class="plan" id="plan" hidden><span><i data-ui-icon="clock sm"></i><span id="plan-t"></span></span><button class="ui-link text" type="button" id="plan-change">Change date</button><button class="ui-link text" type="button" id="plan-drop"></button></div></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="stock"><span>In stock</span><span class="ui-label__hint ui-num" id="stock-was"></span></label><input class="ui-input ui-input--num" id="stock" inputmode="numeric" autocomplete="off" aria-describedby="stock-was stock-e"><p class="ui-error" id="stock-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    </div>
+    <div class="ui-fields" data-kind="delivery" hidden>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="qty"><span>Quantity</span><span class="ui-label__hint ui-num" id="qty-was"></span></label><input class="ui-input ui-input--num" id="qty" inputmode="numeric" autocomplete="off" aria-describedby="qty-was qty-e"><p class="ui-error" id="qty-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="time"><span>Time</span><span class="ui-label__hint ui-num" id="time-was"></span></label><span class="ui-select"><select id="time" aria-describedby="time-was"><option>Morning</option><option>Afternoon</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="note"><span>Note for the driver</span><span class="ui-label__hint ui-num" id="note-was"></span></label><input class="ui-input" id="note" autocomplete="off" aria-describedby="note-was"></div>
+    </div>
+    <div class="do"><button class="ui-btn ui-btn--primary" type="submit" id="save"><span>Save</span></button><button class="ui-btn" type="button" id="cancel">Cancel</button><p class="after" id="after" role="status"></p></div>
+  </form>
+</main>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#orders" data-go="orders"><i data-ui-icon="truck"></i><span>Orders</span></a><a href="#products" data-go="products"><i data-ui-icon="tag"></i><span>Products</span></a></nav>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t" data-ui-strict><form id="ask-form" novalidate>
+  <button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Back to editing"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <p id="ask-sub"></p>
+    <div class="ui-alert ui-alert--bad" id="ask-bad" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Not saved: no answer from the server</p><p>Nothing was changed. Your choice is still here.</p></div></div>
+    <div><p class="opts-l" id="opts-l"></p><div class="opts" id="opts" role="radiogroup" aria-labelledby="opts-l"></div></div>
+    <div class="stay" id="stay"><i data-ui-icon="lock sm"></i><div><p id="stay-t" aria-live="polite"></p><button class="ui-link text" type="button" id="stay-see" aria-expanded="false" aria-controls="stay-list"></button><ul class="see" id="stay-list" hidden></ul></div></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close id="ask-back">Back</button><button class="ui-btn ui-btn--primary" type="submit" id="ask-go"><span></span></button></div>
+</form></dialog>
+<div hidden id="shelf"><div class="opt__more when" id="when"><div class="ui-field"><label class="ui-label" for="day">First day</label><div class="ui-control" data-ui-date id="day-box"><input class="ui-input" id="day" data-value="2027-01-01" data-min="2026-12-29" aria-describedby="day-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="day-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a day from tomorrow on</span></p></div></div></div>
+
+<dialog class="ui-dialog" id="leave" aria-labelledby="leave-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="leave-h">Save your changes before you go?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Keep editing"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p id="leave-what"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" data-ui-close="drop">Leave without saving</button><button class="ui-btn ui-btn--primary" data-ui-close="save" autofocus>Save and leave</button></div></dialog>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape;
+/* The clock starts at 10:42 am and runs on. */
+const born = performance.now();
+const clock = () => { const m = 642 + Math.floor((performance.now() - born) / 60000), h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const n = (count, one, many = one + 's') => `${count.toLocaleString('en-AU')} ${count === 1 ? one : many}`;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const { fromIso, iso, addDays, MONTHS, DAYS } = ui.date;
+/* The year is written when the day is far enough away to be mistaken for one close by. */
+const dayText = (s, week = true) => { const d = fromIso(s); return `${week ? DAYS[d.getDay()] + ' ' : ''}${d.getDate()} ${MONTHS[d.getMonth()]}${d - ui.date.today() > 300 * 864e5 ? ' ' + d.getFullYear() : ''}`; };
+
+/* ---- the records: products with the quotes and invoices that use their price, and one repeat order ---- */
+const FIELDS = { product: [['title', 'Name', 'line'], ['sku', 'SKU', 'line'], ['cat', 'Category', 'line'], ['price', 'Price', 'money'], ['stock', 'In stock', 'count']], delivery: [['qty', 'Quantity', 'count'], ['time', 'Time', 'line'], ['note', 'Note for the driver', 'text']] };
+for (const k in FIELDS) FIELDS[k] = FIELDS[k].map(([id, name, type]) => ({ id, name, type }));
+const quote = (no, who, price, own = false) => ({ no, who, price, own });
+const PRODUCTS = [
+  { title: 'Ceramic mug 350 ml', sku: 'MUG-350', cat: 'Drinkware', price: '18.00', stock: '240', last: 'Saved Thursday 24 December, 4:10 pm, by Emma Clarke', plan: null, invoices: 212, billed: '18.00', bills: [['INV-2046', 'Harbour Bakery'], ['INV-2041', 'Lakeside Primary School'], ['INV-2039', 'Okafor and Daughters'], ['INV-2032', 'Corner Street Cafe']],
+    quotes: [quote('Q-1187', 'Corner Street Cafe', '18.00'), quote('Q-1186', 'Harbour Bakery', '18.00'), quote('Q-1183', 'Lakeside Primary School Parents and Friends Association', '18.00'), quote('Q-1180', 'Okafor and Daughters', '18.00'), quote('Q-1176', 'Riverbend Physio', '18.00'), quote('Q-1171', 'Hillside Hotel', '18.00'), quote('Q-1168', 'Meridian Offices', '16.00', true)] },
+  { title: 'Linen tea towel, set of 2', sku: 'TWL-002', cat: 'Kitchen', price: '22.00', stock: '0', last: 'Saved Monday 21 December, 8:52 am, by you', plan: null, invoices: 48, billed: '22.00', bills: [], quotes: [] },
+  { title: 'Adjustable aluminium laptop stand with cable holder and non-slip pads for laptops from 11 to 17 inches', sku: 'STAND-ALU-17', cat: 'Office', price: '64.00', stock: '1280', last: 'Saved Sunday 13 December, 11:05 am, by Emma Clarke', plan: null, invoices: 1, billed: '64.00', bills: [['INV-2017', 'Meridian Offices']], quotes: [quote('Q-1190', 'Riverbend Physio', '64.00')] },
+];
+/* A delivery of mugs every Tuesday, 12 times. The first two have arrived. */
+const RUN = Array.from({ length: 12 }, (_, i) => ({ day: iso(addDays(fromIso('2026-12-15'), i * 7)), done: i < 2, qty: '24', time: 'Morning', note: 'Side door, ring twice' }));
+let kind = 'product', at = 0, saved, busy = false, last = '', goTo = null, down = ui.state === 'failed', took = ui.state === 'accepted-meanwhile', counted = ui.state === 'counting' ? 'wait' : ui.state === 'count-failed' ? 'no' : 'yes', back = null;
+/* Quotes the new price would really change: not those with a price of their own, not those that have it already. */
+const reach = (price) => PRODUCTS[at].quotes.filter((x) => !x.own && x.price !== price);
+const rec = () => (kind === 'product' ? PRODUCTS : RUN)[at], fields = () => FIELDS[kind], field = (id) => fields().find((f) => f.id === id);
+const tidy = (f, v) => { v = String(v ?? '').trim(); if (f.type === 'money' && /^\$?[\d,]*\.?\d+$/.test(v)) return (+v.replace(/[$,]/g, '')).toFixed(2); if (f.type === 'count' && /^[\d,]+$/.test(v)) return String(+v.replace(/,/g, '')); return v; };
+const read = (f) => tidy(f, by(f.id).value), readAll = () => Object.fromEntries(fields().map((f) => [f.id, read(f)])), put = (v) => { for (const f of fields()) by(f.id).value = v[f.id]; };
+const show = (f, v) => (v === '' ? 'empty' : f.type === 'money' ? '$' + v : v);
+const differs = (v) => fields().filter((f) => v[f.id] !== saved[f.id]), diff = () => differs(readAll());
+function faults(v) {
+  const e = {};
+  if (kind === 'delivery') { if (!/^[1-9]\d*$/.test(v.qty)) e.qty = 'Use a whole number, 1 or more'; return e; }
+  if (v.title === '') e.title = 'Give the product a name';
+  if (v.sku === '') e.sku = 'Add an SKU, such as MUG-350';
+  if (!/^\d+\.\d\d$/.test(v.price)) e.price = v.price ? 'Use numbers, such as 18.00' : 'Add a price, or 0 if it is free';
+  if (!/^\d+$/.test(v.stock)) e.stock = 'Use a whole number';
+  return e;
+}
+const taken = (sku) => ({ 'MUG-400': 'Ceramic mug 400 ml', 'BOWL-01': 'Ceramic bowl' })[sku.toUpperCase()];
+const fault = (id, message) => { const p = by(id + '-e'); if (!p) return; if (message) { by(id).setAttribute('aria-invalid', 'true'); $('span', p).textContent = message; } else by(id).removeAttribute('aria-invalid'); p.hidden = !message; };
+const tell = (tone, html) => { by('after').className = 'after' + (tone ? ' is-' + tone : ''); by('after').innerHTML = html; };
+const good = (words, undo) => { back = undo; tell('good', `${ui.icon('check', 'sm')}<span>${words}${undo ? ' <button class="ui-link text" type="button" id="undo">Undo</button>' : ''}</span>`); };
+const refuse = (e) => { for (const f of fields()) fault(f.id, e[f.id]); const ids = Object.keys(e); goTo = null; tell('bad', `Not saved. ${n(ids.length, 'answer')} to fix`); by(ids[0]).focus(); };
+
+/* ---- what the page shows ---- */
+function paint() {
+  const list = diff(), r = rec();
+  for (const f of fields()) by(f.id + '-was').textContent = list.includes(f) ? (['money', 'count'].includes(f.type) ? `Was ${show(f, saved[f.id])}` : 'Changed') : '';
+  by('plan').hidden = !r.plan; if (r.plan) { by('plan-t').textContent = `$${r.plan.price} from ${dayText(r.plan.day)}`; by('plan-drop').textContent = `Keep $${r.price}`; }
+}
+const head = () => { const r = rec(), p = kind === 'product'; by('h1').textContent = p ? r.title : `Delivery on ${dayText(r.day)}`; by('last').textContent = p ? r.last : `${PRODUCTS[0].title} for Corner Street Cafe. ${at + 1} of ${RUN.length}, every Tuesday`; by('top-title').textContent = p ? 'Edit product' : 'Edit delivery'; by('crumb').textContent = p ? 'Products' : 'Orders'; for (const a of $$('[data-go="orders"], [data-go="products"]')) if (!a.classList.contains('ui-navbar__brand')) a.toggleAttribute('aria-current', a.dataset.go === (p ? 'products' : 'orders')), a.hasAttribute('aria-current') && a.setAttribute('aria-current', 'page'); };
+function edit(k, i) { kind = k; at = i; const r = rec(); saved = Object.fromEntries(fields().map((f) => [f.id, r[f.id]])); for (const g of $$('[data-kind]')) g.hidden = g.dataset.kind !== k; for (const f of fields()) fault(f.id); put(saved); last = ''; tell('', ''); head(); paint(); by('list').hidden = true; by('edit').hidden = false; by('back').hidden = false; document.body.classList.remove('on-list'); scrollTo(0, 0); }
+function toList(k) {
+  goTo = null; kind = k; at = 0; head(); by('edit').hidden = true; by('list').hidden = false; by('back').hidden = true; document.body.classList.add('on-list'); scrollTo(0, 0);
+  by('list-h').textContent = by('top-title').textContent = k === 'product' ? 'Products' : 'Repeat order'; by('list-sub').textContent = k === 'product' ? '' : `${PRODUCTS[0].title} for Corner Street Cafe, every Tuesday`;
+  const row = (i, a, b, end) => `<button class="ui-list__row" type="button" data-open="${i}" style="width:100%;text-align:left"><span class="ui-two ui-two--wrap"><span>${esc(a)}</span><small>${esc(b)}</small></span><span class="ui-list__end"><span class="ui-num">${end}</span>${ui.icon('chevron-right', 'sm')}</span></button>`;
+  by('rows').innerHTML = (k === 'product' ? PRODUCTS.map((p, i) => row(i, p.title, p.plan ? `$${p.plan.price} from ${dayText(p.plan.day)}` : p.sku, '$' + p.price)) : RUN.map((d, i) => (d.done ? `<div class="ui-list__row"><span class="ui-two"><span class="gone">${dayText(d.day)}</span><small>Delivered</small></span><span class="ui-list__end"><span class="ui-num gone">${d.qty}</span></span></div>` : row(i, dayText(d.day), d.time, d.qty)))).map((h) => `<li>${h}</li>`).join('');
+  by('list-h').focus({ focusVisible: false });
+}
+
+/* ---- the question: what else could this change touch? ---- */
+const and = (list) => list.join(', ').replace(/, ([^,]*)$/, ' and $1');
+const oldNew = (a, b) => `<span class="ui-num"><s><span class="ui-sr">was </span>${esc(a)}</s> <span class="ui-sr">now </span>${esc(b)}</span>`;
+let q = null, openedAt = 0;
+function askProduct(v) {
+  const p = rec(), now = '$' + p.price, next = '$' + v.price, open = counted === 'yes' ? reach(v.price) : [], own = p.quotes.filter((x) => x.own), same = (list) => (list.every((x) => x === p.price) ? now : 'the price they have');
+  const stay = (parts, prices) => { const one = parts.length === 1 && parts[0].startsWith('1 '), what = same(prices); return parts.length ? `${and(parts)} ${one ? 'keeps' : 'keep'} ${one && what[0] !== '$' ? 'the price it has' : what}` : ''; };
+  const quotes = open.length ? [n(open.length, 'open quote')] : counted === 'yes' ? [] : ['Open quotes'], bills = [n(p.invoices, 'sent invoice')], others = differs(v).filter((f) => f.id !== 'price');
+  const replaced = p.plan && p.plan.price !== v.price ? `Replaces the $${p.plan.price} planned from ${dayText(p.plan.day, false)}` : '';
+  const all = stay([...quotes, ...bills], [...open.map((x) => x.price), p.billed]);
+  return { v, title: `Price: ${now} to ${next}`, sub: esc([p.title, others.length && `Also saved now: ${and(others.map((f) => (f.id === 'sku' ? 'SKU' : f.name.toLowerCase())))}`, replaced].filter(Boolean).join('. ')), legend: 'Use the new price for', see: p.bills.length ? { label: p.invoices === 1 ? 'See the invoice' : 'See the invoices', rows: [...p.bills.map(([no, who]) => `<span>${no}, ${esc(who)}</span><span class="ui-num">$${p.billed}</span>`), ...(p.invoices > p.bills.length ? [`<span class="ui-muted">and ${p.invoices - p.bills.length} older ones</span>`] : [])] } : null,
+    options: [
+      { id: 'new', name: 'New orders only', small: 'From now on', go: 'Save for new orders', stay: all },
+      counted === 'wait' ? { id: 'quotes', off: true, name: 'New orders and open quotes', small: '<span class="ui-row"><span class="ui-spinner"></span>Counting the open quotes</span>' }
+        : counted === 'no' ? { id: 'quotes', off: true, name: 'New orders and open quotes', small: 'The open quotes could not be counted', again: true }
+          : { id: 'quotes', name: `New orders and ${n(open.length, 'open quote')}`, small: 'Sent, but not accepted yet', go: `Save and change ${n(open.length, 'quote')}`, stay: stay(bills, [p.billed]) + (own.length ? `. ${own[0].no} has its own price and keeps $${own[0].price}` : ''), see: { label: open.length === 1 ? 'See the quote' : `See the ${open.length} quotes`, rows: open.map((x) => `<span>${x.no}, ${esc(x.who)}</span>${oldNew('$' + x.price, next)}`) } },
+      { id: 'date', name: 'New orders from a date', small: `${now} until then`, stay: all },
+    ] };
+}
+function askDelivery(v) {
+  const d = rec(), list = differs(v), coming = RUN.filter((x) => !x.done), later = RUN.slice(at), gone = RUN.length - coming.length, f = list[0], single = list.length === 1 && f.type !== 'text';
+  const words = list.map((x) => (x.type === 'text' ? `${x.name} changed` : `${x.name}: ${show(x, saved[x.id])} to ${show(x, v[x.id])}`)), keep = (c) => (c === 1 ? 'stays as it is' : 'stay as they are');
+  const see = (set) => ({ label: `See the ${set.length} dates`, rows: set.map((x) => `<span>${dayText(x.day)}</span>${single ? (x[f.id] === v[f.id] ? `<span class="ui-num">${esc(v[f.id])} already</span>` : oldNew(show(f, x[f.id]), show(f, v[f.id]))) : `<span>${n(list.length, 'change')}</span>`}`) });
+  const before = coming.length - later.length, doneOnes = gone ? `${n(gone, 'delivered one')} ${keep(gone)}` : '';
+  return { v, title: list.length === 1 ? words[0] : `${list.length} changes to this delivery`, sub: list.length === 1 ? 'Corner Street Cafe, every Tuesday' : esc(words.join('. ')), legend: 'Change', see: null,
+    options: [
+      { id: 'this', name: 'Only this delivery', small: dayText(d.day), go: 'Save for this delivery', stay: `${n(coming.length - 1, 'other delivery', 'other deliveries')} ${keep(coming.length - 1)}` },
+      later.length > 1 && { id: 'after', name: `This and the ${later.length - 1} after it`, small: `Until ${dayText(later.at(-1).day)}`, go: `Save for ${n(later.length, 'delivery', 'deliveries')}`, stay: before ? `${n(before + gone, 'earlier one')} ${keep(before + gone)}` : doneOnes, see: see(later) },
+      before > 0 && { id: 'all', name: `All ${coming.length} to come`, small: `${dayText(coming[0].day)} to ${dayText(coming.at(-1).day)}`, go: `Save for ${n(coming.length, 'delivery', 'deliveries')}`, stay: doneOnes, see: see(coming) },
+    ].filter(Boolean) };
+}
+const chosen = () => $('input[name="to"]:checked')?.value ?? q.options[0].id;
+function drawAsk(pick) {
+  by('ask-t').textContent = q.title; by('ask-sub').innerHTML = q.sub; by('opts-l').textContent = q.legend; by('shelf').append(by('when'));
+  by('opts').innerHTML = q.options.map((o) => `<div class="opt"><label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="${o.id}"${o.id === pick ? ' checked autofocus' : ''}${o.off ? ' disabled' : ''}><span class="ui-choice__text"><span>${esc(o.name)}</span><span class="ui-small ui-muted">${o.small}</span></span></label>${o.again ? '<div class="opt__more"><button class="ui-link text" type="button" id="recount">Count again</button></div>' : ''}${o.see ? `<div class="opt__more"><button class="ui-link text" type="button" data-see="see-${o.id}" aria-expanded="false" aria-controls="see-${o.id}">${o.see.label}</button><ul class="see" id="see-${o.id}" hidden>${o.see.rows.map((r) => `<li>${r}</li>`).join('')}</ul></div>` : ''}</div>`).join('');
+  const day = $('input[value="date"]', by('opts')); if (day) day.closest('.opt').append(by('when'));
+  by('stay-list').hidden = true; by('stay-see').hidden = !q.see; by('stay-see').setAttribute('aria-expanded', 'false'); if (q.see) { by('stay-see').textContent = q.see.label; by('stay-list').innerHTML = q.see.rows.map((r) => `<li>${r}</li>`).join(''); }
+  follow();
+}
+function follow() { const o = q.options.find((x) => x.id === chosen()), day = by('day-box').uiValue; by('when').hidden = o.id !== 'date'; by('stay').hidden = !o.stay; if (by('stay-t').textContent !== o.stay + '.') by('stay-t').textContent = o.stay + '.'; $('span', by('ask-go')).textContent = o.id === 'date' ? (day >= '2026-12-29' && !unread() ? `Save from ${dayText(day, false)}` : 'Save from a date') : o.go; }
+function ask(v, pick) {
+  q = (kind === 'product' ? askProduct : askDelivery)(v); by('ask-bad').hidden = true; dayFault(false); by('day-box').uiSet(rec().plan?.day ?? '2027-01-01'); drawAsk(pick ?? q.options[0].id); openedAt = performance.now(); ui.open('ask', by('save'));
+  if (counted === 'wait') setTimeout(() => { counted = 'yes'; recounted(); }, 6000);
+}
+function recounted() { if (!by('ask').open) return; const pick = chosen(), had = by('opts').contains(document.activeElement); q = askProduct(q.v); drawAsk(pick); if (had) $('input:checked', by('opts')).focus({ focusVisible: false }); ui.say(`${n(reach(q.v.price).length, 'open quote')} found`); }
+/* A day that cannot be read: the date field says so itself, and keeps the day before, which must not be saved. */
+const unread = () => !!$('.ui-error:not(#day-e):not([hidden])', by('when'));
+const dayFault = (on) => { by('day-e').hidden = !on || unread(); if (on) by('day').setAttribute('aria-invalid', 'true'); else by('day').removeAttribute('aria-invalid'); };
+
+/* ---- save: a question only when the change could reach other records ---- */
+async function save() {
+  if (busy) return; const v = readAll(), list = diff(); for (const f of fields()) fault(f.id);
+  if (!list.length) return tell('', last ? `Nothing has changed since ${last}` : 'Nothing has changed');
+  const e = faults(v); if (Object.keys(e).length) return refuse(e);
+  tell('', '');
+  if (list.some((f) => f.id === 'sku')) { busy = true; by('save').setAttribute('aria-busy', 'true'); await wait(500); busy = false; by('save').removeAttribute('aria-busy'); if (taken(v.sku)) return refuse({ sku: `Already used by ${taken(v.sku)}` }); }
+  const others = kind === 'product' ? list.some((f) => f.id === 'price') && reach(v.price).length > 0 : RUN.filter((x) => !x.done).length > 1;
+  if (others) ask(v); else commit(v, kind === 'product' ? 'new' : 'this', by('save'));
+}
+async function commit(v, to, button) {
+  if (busy) return; busy = true; button.setAttribute('aria-busy', 'true'); by('ask-bad').hidden = true; const day = by('day-box').uiValue;
+  await wait(900); busy = false; button.removeAttribute('aria-busy');
+  if (down) { down = false; if (by('ask').open) { by('ask-bad').hidden = false; $('span', by('ask-go')).textContent = 'Try again'; } else { goTo = null; tell('bad', 'Not saved: no answer from the server. Try again'); } return; }
+  const r = rec(), list = differs(v), was = { ...saved }, shot = structuredClone(kind === 'product' ? r : RUN), time = clock(); let words;
+  if (kind === 'product') {
+    const priced = list.some((f) => f.id === 'price'), next = `$${v.price}`; for (const f of list) if (f.id !== 'price' || to !== 'date') r[f.id] = v[f.id];
+    words = `Saved ${time}${priced ? "" : "."}`; if (priced) r.plan = null;
+    if (priced && to === 'date') { r.plan = { price: v.price, day }; words += `. ${next} starts on ${dayText(day)}.`; }
+    else if (priced && to === 'quotes') { let set = reach(v.price), left = ''; if (took) { took = false; const x = set.shift(); left = ` ${x.no} was accepted in the meantime and keeps $${x.price}.`; r.quotes = r.quotes.filter((y) => y !== x); } for (const x of set) x.price = v.price; words += `. ${n(set.length, 'quote')} changed.${left}`; }
+    else if (priced) words += `. New orders pay ${next}.${reach(v.price).length ? '' : r.quotes.some((x) => !x.own) ? ' The open quotes have that price already.' : ' There are no open quotes.'}`;
+    r.last = `Saved today, ${time}, by you`;
+  } else { const set = to === 'this' ? [r] : to === 'after' ? RUN.slice(at) : RUN.filter((x) => !x.done); for (const x of set) for (const f of list) x[f.id] = v[f.id]; words = to === 'this' ? `Saved ${time}, for this delivery only.` : `Saved ${time}. ${n(set.length, 'delivery', 'deliveries')} changed.`; }
+  last = time; const typed = readAll(); saved = Object.fromEntries(fields().map((f) => [f.id, r[f.id]]));
+  for (const f of fields()) if (typed[f.id] === was[f.id] || typed[f.id] === v[f.id]) by(f.id).value = saved[f.id];
+  head(); paint(); const more = diff().length;
+  good(esc(words) + (more ? ` ${n(more, 'new change')} since.` : ''), () => { if (kind === 'product') PRODUCTS[at] = shot; else RUN.splice(0, RUN.length, ...shot); const typed = readAll(), now = saved; saved = was; put(Object.fromEntries(fields().map((f) => [f.id, typed[f.id] === now[f.id] ? was[f.id] : typed[f.id]]))); head(); paint(); tell('', 'Undone. Everything is as it was before you saved'); by('save').focus({ focusVisible: false }); });
+  if (by('ask').open) { q.sent = true; ui.close('ask'); } if (goTo) { const to = goTo; const k = kind, i = at; toList(to); ui.toast(words, { kind: 'good', action: 'Undo', ms: 10000, onAction() { if (k === 'product') PRODUCTS[i] = shot; else RUN.splice(0, RUN.length, ...shot); toList(kind); ui.toast('Undone. Everything is as it was before you saved'); } }); }
+}
+by('form').addEventListener('submit', (e) => { e.preventDefault(); save(); });
+by('ask-form').addEventListener('submit', (e) => {
+  e.preventDefault(); if (performance.now() - openedAt < 400) return; /* the second half of a double press */
+  if (chosen() === 'date' && (unread() || !(by('day-box').uiValue >= '2026-12-29'))) { dayFault(true); by('day').focus(); return; }
+  commit(q.v, chosen(), by('ask-go'));
+});
+by('opts').addEventListener('change', (e) => { if (e.target.name !== 'to') return; by('ask-bad').hidden = true; for (const b of $$('[data-see]', by('opts'))) if (b.closest('.opt') !== e.target.closest('.opt')) { by(b.dataset.see).hidden = true; b.setAttribute('aria-expanded', 'false'); } follow(); });
+for (const k of ['ui:change', 'change']) by('day-box').addEventListener(k, () => { if (!unread()) dayFault(false); else by('day-e').hidden = true; follow(); });
+by('ask').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'recount') { counted = 'wait'; q = askProduct(q.v); drawAsk(chosen()); $('input:checked', by('opts')).focus({ focusVisible: false }); setTimeout(() => { counted = 'yes'; recounted(); }, 1200); }
+  const list = b.dataset.see ? by(b.dataset.see) : b.id === 'stay-see' ? by('stay-list') : null; if (list) { list.hidden = !list.hidden; b.setAttribute('aria-expanded', !list.hidden); }
+});
+/* Enter held down in the form must not answer the question as well. */
+by('ask').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); });
+/* While it saves, the panel stays: closing it would hide the answer. */
+by('ask').addEventListener('cancel', (e) => { if (busy) e.preventDefault(); });
+by('ask').addEventListener('close', () => { if (!q?.sent) { goTo = null; if (!busy) tell('', diff().length ? 'Not saved yet' : ''); } });
+
+by('cancel').onclick = () => { if (busy) return; const list = diff(), kept = readAll(); put(saved); for (const f of fields()) fault(f.id); paint(); if (!list.length) return tell('', 'Nothing has changed'); back = () => { put(kept); paint(); tell('', ''); by('save').focus({ focusVisible: false }); }; tell('', `<span>${n(list.length, 'change')} discarded. <button class="ui-link text" type="button" id="undo">Undo</button></span>`); };
+by('after').addEventListener('click', (e) => { if (e.target.id === 'undo') back(); });
+by('plan-change').onclick = () => { if (!busy) ask({ ...saved, price: rec().plan.price }, 'date'); };
+by('plan-drop').onclick = () => { const r = rec(), plan = r.plan; r.plan = null; paint(); good(`The price stays at $${r.price}.`, () => { r.plan = plan; paint(); tell('', ''); by('plan-change').focus({ focusVisible: false }); }); by('undo').focus({ focusVisible: false }); };
+for (const k of ['input', 'change']) by('form').addEventListener(k, (e) => { fault(e.target.id); paint(); if (!busy && (k === 'input' || diff().length)) tell('', ''); });
+by('form').addEventListener('focusout', (e) => { const f = field(e.target.id); if (f?.type === 'money' && /^\d+\.\d\d$/.test(read(f))) by(f.id).value = read(f); });
+document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+s')) { e.preventDefault(); if (!by('edit').hidden && !$('dialog[open]')) save(); } });
+
+/* ---- leaving ---- */
+by('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) { ui.toast.clear(); edit(kind, +b.dataset.open); by('h1').focus({ focusVisible: false }); } });
+$$('[data-go]').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault(); if (busy) return; const to = a.dataset.go === 'up' ? kind : a.dataset.go === 'orders' ? 'delivery' : 'product', list = by('edit').hidden ? [] : diff(); if (!list.length) return toList(to);
+  goTo = to; by('leave-what').textContent = `Not saved yet: ${and(list.map((f) => (f.id === 'sku' ? 'SKU' : f.name.toLowerCase())))}.`; ui.open('leave', a);
+}));
+by('leave').addEventListener('close', () => { const v = by('leave').returnValue; by('leave').returnValue = ''; if (v === 'drop') toList(goTo); else if (v === 'save') save(); else goTo = null; });
+if (self === top) addEventListener('beforeunload', (e) => { if (!by('edit').hidden && diff().length) e.preventDefault(); });
+
+/* ---- states ---- */
+const S = ui.state, go = (o, pick, then) => { for (const [k, v] of Object.entries(o)) by(k).value = v; paint(); if (!pick) return save(); ask(readAll(), pick); if (then) commit(q.v, pick, by('ask-go')); };
+if (S === 'repeating') { edit('delivery', 4); go({ qty: '36' }, 'this'); }
+else {
+  edit('product', 0);
+  if (['default', 'question', 'counting', 'count-failed'].includes(S)) go({ price: '19.50' }, 'new');
+  if (S === 'with-quotes') { go({ price: '19.50' }, 'quotes'); $('[data-see]').click(); }
+  if (S === 'from-a-date') go({ price: '19.50' }, 'date');
+  if (S === 'planned') { PRODUCTS[0].plan = { price: '19.50', day: '2027-01-01' }; paint(); }
+  if (['saved', 'accepted-meanwhile', 'failed'].includes(S)) go({ price: '19.50' }, 'quotes', true);
+  if (S === 'no-question') go({ stock: '260' });
+}
+});
+</script>
+</body>
+</html>

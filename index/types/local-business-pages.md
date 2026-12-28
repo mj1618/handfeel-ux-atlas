@@ -3,60 +3,60 @@
 
 See whether a local business does what you need, what it costs and when it is open, then book or go there.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: local business website, small business homepage, salon website, restaurant website, tradesman website, clinic website, one-page website, opening hours page, price list page, quote form page, online check-in.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If people come to your door, and most of them ask whether you are open: **Opening hours and address first** (`visit-information-first`). The headline answers it. Directions and phone are one press away, and a holiday or a sudden closure changes the page by itself.
-- If you offer more than about five things at fixed prices: **Service and price list page** (`service-and-price-list-page`). Price is the question people hesitate to ask. A list with a running total answers it and leads straight to a time.
-- If most visitors are regulars, or come from a link in a text or a profile: **Booking calendar on the home page** (`booking-first-page`). They know the place. Two presses and two fields beat any description.
+- If you offer more than about five things at fixed prices: **Service and price list page** (`service-and-price-list-page`). Price is the question people hesitate to ask. Here the exact price and length are one press away, and a running total leads straight to a time.
+- If most visitors are regulars, or come from a link in a text or a profile: **Booking calendar on the home page** (`booking-first-page`). They know the place. Two presses and two fields book one of the next five days.
 - If the look decides, and you have six good photographs of your own: **Photo-led one-page site** (`photo-led-one-page-site`). Pictures do what words cannot, as long as each one leads to a price and a button.
-- If every job has its own price: **Request a quote page** (`request-a-quote-page`). A usual range now and one price by a stated time are honest. Photos save a visit or a second call.
-- If people turn up without an appointment and wait: **Walk-in page with live wait times** (`walk-in-wait-times-page`). They choose the quiet branch or hour and wait at home. Only with somebody who keeps the list right.
+- If every job has its own price: **Request a quote page** (`request-a-quote-page`). The usual cost shows before anybody asks, and the answer has a stated time. The other pages only say "from $280" and send people to the phone.
+- If people turn up without an appointment and wait: **Walk-in page with live wait times** (`walk-in-wait-times-page`). They pick the quieter branch and queue from home in two presses. Only with somebody who keeps the list right.
 
 ## Compare
 
-| Option | First screen shows | Presses to a booking | Price before booking | For people new to you | When you are closed | Work to keep it true |
+| Option | First screen shows | Presses to a weekend booking | Price before booking | For people new to you | When you are closed | Work to keep it true |
 |---|---|---|---|---|---|---|
-| Opening hours and address first | Open or closed, address, phone | 4, plus 2 fields | List further down | Finds you, learns little | Next opening, booking instead of calls | Low: hours and holidays |
-| Service and price list page | Services, times, prices | 4, plus 2 fields | Exact, with a total | Sees the whole range | Works the same | Medium: every price |
-| Booking calendar on the home page | Free times of five days | 2, plus 2 fields | One service at a time | Weakest: calendar before the place | Works the same | High: a live diary |
-| Photo-led one-page site | The room, name, Book | 4, plus 2 fields | On each picture | Strongest, with good photos | Works the same | Medium: new photos |
-| Request a quote page | Kinds of job, usual cost | No booking, a price by message | A range, exact later | Good: examples with prices | Answer promised for next day | High: answers every day |
-| Walk-in page with live wait times | Wait at each branch | 2 to join the queue | Short list further down | Fine for simple jobs | First free time to book | Highest: list kept all day |
+| Opening hours and address first | Open or closed, address, phone | 5, plus 2 fields | List further down, 1 press | Finds you, learns little | Next opening, booking instead of calls | Low: hours and holidays |
+| Service and price list page | Services, times, prices | 5, plus 2 fields | Exact, with a total | Sees the whole range | Works the same | Medium: every price |
+| Booking calendar on the home page | Free times of five days | 3, plus 2 fields | One service at a time | Weakest: calendar before the place | Works the same | High: a live diary |
+| Photo-led one-page site | The room, name, Book | 5, plus 2 fields | On each picture | Strongest, with good photos | Works the same | Medium: new photos |
+| Request a quote page | Kinds of job, usual cost | 5, or a price by message | A range, exact later | Good: examples with prices | Answer promised for next day | High: answers every day |
+| Walk-in page with live wait times | Wait at each branch | 5, or 2 to queue today | Cuts first, full list below | Fine for simple jobs | First free time to book | Highest: list kept all day |
 
 ## Options
 
 ### 1. Opening hours and address first (`visit-information-first`)
 
-The headline says open or closed. Address, directions and phone are right under it. Best for: Shops, cafés, salons, clinics and garages that people walk or drive to. Avoid when: You go to your customers, or people have to be won over before the address matters.
+The headline says open or closed. Address, directions and phone are right under it. Best for: Shops, cafés, salons, clinics and garages that people walk or drive to. Avoid when: You go to your customers, or people have to be won over before the address matters. In the test: You know whether to go before you have read a second line. The rest of the page has to be looked for.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/visit-information-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/visit-information-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/visit-information-first.html)
 
 ### 2. Service and price list page (`service-and-price-list-page`)
 
-Every service with its time and price. Add one or more, see the total, then pick a time. Best for: Salons, clinics, garages, studios and cleaners with fixed prices. Avoid when: The price depends on seeing the job, or there are only one or two services.
+Every service with its time and price. Add one or more, see the total, then pick a time. Best for: Salons, clinics, garages, studios and cleaners with fixed prices. Avoid when: The price depends on seeing the job, or there are only one or two services. In the test: Like a good menu: one fact about you, and every price is exact. The place itself comes last.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/service-and-price-list-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/service-and-price-list-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/service-and-price-list-page.html)
 
 ### 3. Booking calendar on the home page (`booking-first-page`)
 
-The next free times are on the first screen. Press one, add name and mobile, done. Best for: Places with many regulars and links from a text, a profile or a card. Avoid when: People do not know you yet, or most of them should talk to you first.
+The next free times are on the first screen. Press one, add name and mobile, done. Best for: Places with many regulars and links from a text, a profile or a card. Avoid when: People do not know you yet, or most of them should talk to you first. In the test: Fastest by far when you know what you want. A newcomer meets a calendar and no word about the place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/booking-first-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/booking-first-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/booking-first-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/booking-first-page.html)
 
 ### 4. Photo-led one-page site (`photo-led-one-page-site`)
 
-Large photos of the place and the work, with a booking bar that stays in view. Best for: Restaurants, places to stay, salons, florists and makers with good photographs. Avoid when: Urgent trades, or when you only have stock pictures.
+Large photos of the place and the work, with a booking bar that stays in view. Best for: Restaurants, places to stay, salons, florists and makers with good photographs. Avoid when: Urgent trades, or when you only have stock pictures. In the test: You see the room and the work first and want to go there. Facts take one or two presses more.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/photo-led-one-page-site.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/photo-led-one-page-site.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/photo-led-one-page-site-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/photo-led-one-page-site.html)
 
 ### 5. Request a quote page (`request-a-quote-page`)
 
-Two questions and a photo. It says the usual cost and by when you get a price. Best for: Builders, plumbers, movers, tailors, event and colour work: jobs priced one by one. Avoid when: Your prices are fixed, or people need somebody within the hour.
+Two questions and a photo. It says the usual cost and by when you get a price. Best for: Builders, plumbers, movers, tailors, event and colour work: jobs priced one by one. Avoid when: Your prices are fixed, or people need somebody within the hour. In the test: The best answer to a hard question, and a detour for everything simple.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/request-a-quote-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/request-a-quote-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/request-a-quote-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/request-a-quote-page.html)
 
 ### 6. Walk-in page with live wait times (`walk-in-wait-times-page`)
 
-Shows the wait at each branch now, and lets you join the queue from home. Best for: Barbers, walk-in clinics, repair counters and restaurants without reservations. Avoid when: Nobody can keep the list up to date, or almost everything is booked ahead.
+Shows the wait at each branch now, and lets you join the queue from home. Best for: Barbers, walk-in clinics, repair counters and restaurants without reservations. Avoid when: Nobody can keep the list up to date, or almost everything is booked ahead. In the test: Two large numbers and two buttons. You are in the queue before you have thought about it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/walk-in-wait-times-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/walk-in-wait-times-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/walk-in-wait-times-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/walk-in-wait-times-page.html)
 
 ## Pitfalls
@@ -64,6 +64,8 @@ Shows the wait at each branch now, and lets you join the queue from home. Best f
 - Hours without today. "Mon to Fri 9 to 6" on a public holiday sends people to a locked door.
 - A price list as a PDF or a picture: unreadable on a phone and for search engines.
 - "From $85" with no word on what decides the price.
+- A price without the time it takes. People plan an afternoon around it.
+- On a phone, a page about one thing whose menu forgets Book and Call.
 - The phone number as part of an image, or only behind a form.
 - Stock photographs of smiling strangers. People skip them, and trust a real picture of the owner more.
 - Text laid directly on a photo, unreadable as soon as the photo changes.
@@ -72,6 +74,33 @@ Shows the wait at each branch now, and lets you join the queue from home. Best f
 - "We will get back to you" without a time.
 - A wait shown from an hour ago as if it were now.
 - A chat bubble or newsletter pop-up over the Call button on a phone.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for People who come to your door and ask: are you open, where are you?: **Opening hours and address first**. Closing time, landmark and Directions of the right branch were on the first screen: 1 press and ease 7 on both widths. The calendar, photo and quote pages needed 2, on a phone 3.
+- Best for More than a handful of services at fixed prices: **Service and price list page**. The only page that gave exact price and length after 1 press. The others needed 2 or 3.
+- Best for Regulars, and links from a text or a profile: **Booking calendar on the home page**. A weekend booking took 4 presses with one into a field, against 6 or 7 on the other five pages.
+- Best for Work where the look decides, with good pictures of your own: **Photo-led one-page site**. One press on a picture gives price, person, length and first free time. It was not the fastest at any goal, so choose it for how it persuades, not for speed.
+- Best for Jobs that each have their own price: **Request a quote page**. Showed the usual $320 to $680, mostly $450, after 1 press and promised an answer by a clock time. All others said "from $280" and gave a phone number.
+- Best for No appointments, people queue: **Walk-in page with live wait times**. The only page that holds a place: 4 presses to number 2 in the queue with a time to be there. The first page shows the same wait but cannot hold a place.
+
+Goals:
+1. Yours reaches your collarbones and you want fair streaks all over. Find out what it sets you back and how much of the day it eats.
+2. You arrive by rail after lunch. Check how late the one beside the tracks takes people, and get the way there.
+3. Get an ordinary snip arranged for the weekend, and be certain it is yours.
+4. You dyed it yourself and it went badly. Find out what rescuing it may set you back, and how an expert gets to see it.
+5. You want to sit down within sixty minutes, with nothing arranged ahead.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Opening hours and address first | 5/5 | 2.4 | 5/5 | 5.6 | 5/5 | 2.8 | 5/5 | 5.6 | 0 |
+| Service and price list page | 5/5 | 2.6 | 5/5 | 5.4 | 5/5 | 2.6 | 5/5 | 5.2 | 0 |
+| Booking calendar on the home page | 5/5 | 2.2 | 4/5 | 5.2 | 5/5 | 2.8 | 4/5 | 4.8 | 2 |
+| Photo-led one-page site | 5/5 | 2.8 | 5/5 | 4.8 | 5/5 | 3.6 | 5/5 | 4.4 | 0 |
+| Request a quote page | 5/5 | 3.8 | 5/5 | 4.6 | 5/5 | 4.4 | 5/5 | 4.2 | 0 |
+| Walk-in page with live wait times | 5/5 | 3 | 5/5 | 5.4 | 5/5 | 3.6 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

@@ -277,6 +277,8 @@
   const footHtml = () => `<footer class="foot"><div class="wrap"><a class="brand" href="#main">${MARK}Fernleigh Hair</a><span>Cuts and colour in Northcote and Thornbury</span><a href="mailto:hello@fernleighhair.example">hello@fernleighhair.example</a></div></footer>`;
   const thumbBar = (html) => { document.body.classList.add('has-thumb'); return `<div class="thumb">${html}</div>`; };
   const page = (html) => { $('#page').innerHTML = html; };
+  /* a state that happens further down opens there */
+  const showAt = (sel) => addEventListener('load', () => scrollTo({ top: $(sel).getBoundingClientRect().top + scrollY - 120, behavior: 'instant' }));
 
   /* ---- Pictures. Drawn here with inks made from the theme; in real life these are photographs. ---- */
   const Pic = (() => {
@@ -436,11 +438,12 @@
   page(`${siteHead('')}<main id="main" tabindex="-1"><div class="wrap top"><div class="top__line"><h1>Book a time</h1><p>${nowHtml(SHOPS.n, false).replace('Open', 'Northcote open')}<a class="ui-link" href="#visit">Two salons, hours and directions</a></p></div>
     ${ui.state === 'returning' ? '<div class="back" id="back"><p><b class="ui-strong">Welcome back, Colette.</b> Last time: root colour with Nadia, 16 November.</p><button type="button" class="ui-btn" data-same>Same again</button><button type="button" class="ui-btn ui-btn--ghost" data-forget>Not you? Forget this</button></div>' : ''}
     <div class="now-opts" id="short"></div><div class="opts" id="opts"></div>
-    <div class="desk"><section aria-labelledby="cal-h"><div class="cal__head"><h2 id="cal-h"></h2><span class="ui-row"><button type="button" class="ui-btn ui-btn--icon" data-turn="-1" aria-label="Earlier days">${ui.icon('chevron-left')}</button><button type="button" class="ui-btn ui-btn--icon" data-turn="1" aria-label="Later days">${ui.icon('chevron-right')}</button></span></div><div class="cols" id="cols"></div><button type="button" class="ui-btn ui-btn--ghost more" id="more"></button><div class="strip" id="strip"></div><p class="byphoto">Colour change, correction or wedding hair? <button type="button" class="ui-btn ui-btn--link" data-quote="change">Get a price from photos</button></p></section><aside class="side" id="side" aria-label="Your booking"></aside></div></div>
+    <div class="desk"><section aria-labelledby="cal-h"><div class="cal__head"><h2 id="cal-h" tabindex="-1"></h2><span class="ui-row"><button type="button" class="ui-btn ui-btn--icon" data-turn="-1" aria-label="Earlier days">${ui.icon('chevron-left')}</button><button type="button" class="ui-btn ui-btn--icon" data-turn="1" aria-label="Later days">${ui.icon('chevron-right')}</button></span></div><div class="cols" id="cols"></div><button type="button" class="ui-btn ui-btn--ghost more" id="more"></button><div class="strip" id="strip"></div><p class="byphoto">Colour change, correction or wedding hair? <button type="button" class="ui-btn ui-btn--link" data-quote="change">Get a price from photos</button></p></section><aside class="side" id="side" aria-label="Your booking"></aside></div></div>
     ${pricesHtml()}${teamHtml()}${workHtml()}${saidHtml()}${knowHtml()}${visitHtml()}</main>${footHtml()}
     <dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="tell"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Text me if a time comes free</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><form novalidate><div class="ui-dialog__body bk__form"><p>For any time with Nadia before 12 January. First to answer the text gets it.</p>${personFields('tl')}</div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary">Text me</button></div></form></dialog>`);
+  const toCal = () => $('#cal-h').focus({ preventScroll: true });
   /* the price list chooses the service above */
-  bookHook = (o) => { change({ ids: [o.book || 'cut'] }); scrollTo({ top: 0 }); $('#cal-h').setAttribute('tabindex', '-1'); $('#cal-h').focus({ preventScroll: true }); ui.say(`${svc(c.ids[0]).name} chosen`); };
+  bookHook = (o) => { change({ ids: [o.book || 'cut'] }); scrollTo({ top: 0 }); toCal(); ui.say(`${svc(c.ids[0]).name} chosen`); };
   if (ui.state === 'nothing-soon') from = 0;
   drawOpts(); drawCal(); drawSide();
   const choose = (d, t, by, focus) => { Object.assign(c, { d, t, by }); shown = d; step = 'who'; drawCal(); drawSide(focus); };
@@ -450,8 +453,8 @@
     else if (o.day) { shown = D.fromIso(o.day); drawCal(); $(`#strip [data-day="${o.day}"]`).focus(); }
     else if (o.turn) { from = Math.max(0, from + o.turn * (innerWidth <= 860 ? 7 : COLS)); if (innerWidth <= 860) from = Math.floor(from / 7) * 7; shown = null; drawCal(); }
     else if (b.id === 'more') { all = !all; drawCal(); }
-    else if (o.jump) { from = apart(D.fromIso(o.jump)); if (innerWidth <= 860) from = Math.floor(from / 7) * 7; shown = D.fromIso(o.jump); drawCal(); }
-    else if ('anyone' in o) { change({ who: '' }); }
+    else if (o.jump) { from = apart(D.fromIso(o.jump)); if (innerWidth <= 860) from = Math.floor(from / 7) * 7; shown = D.fromIso(o.jump); drawCal(); toCal(); }
+    else if ('anyone' in o) { change({ who: '' }); toCal(); }
     else if ('change' in o) { const on = $('#opts').classList.toggle('is-open'); b.setAttribute('aria-expanded', on); b.textContent = on ? 'Done' : 'Change'; if (on) $('#svc').focus(); }
     else if ('same' in o) { change({ ...last }); $('#back').hidden = true; ui.say('Root colour with Nadia chosen'); }
     else if ('forget' in o) { Me.name = Me.tel = ''; $('#back').hidden = true; ui.toast('Forgotten on this device'); }

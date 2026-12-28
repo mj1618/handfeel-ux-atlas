@@ -4,12 +4,12 @@
 The map is the page. Press a price and one home opens as a card beside it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Looking around a neighbourhood, and anything where the location is the main attraction
 - Avoid when: People compare prices or facts across many results
-- Gains: The most map, and the most prices visible at once; "Next nearby" goes from home to home without aiming at small pins; The card stays beside its pin while the map moves
-- Costs: One home at a time: comparing means remembering; Nothing works without the map, so a complete list is still needed; Controls float over streets that somebody may want to see
+- Gains: The most map, and the most prices visible at once; "Next nearby" goes from home to home without aiming at small pins; Heart and "Next nearby" stay under the pointer, so saving several is quick
+- Costs: One home at a time: comparing means remembering; Nothing works without the map, so a complete list is still needed; Controls float over streets that somebody may want to see; The cheapest or nearest result is only easy to find in the list, two presses further away
 - Seen in: Zillow app (map as the main screen), Airbnb app (cards over the map)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/full-screen-map-with-floating-cards.html (add `?state=nothing-chosen`, `?state=filtered`, `?state=none-here`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/full-screen-map-with-floating-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/full-screen-map-with-floating-cards-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The map up to all four edges. On it at the top: name of the site, search box, rent, bedrooms, more filters; at the right "List of 447" and Saved.
 2. Bottom centre: "447 homes in Ellery, 2 or more bedrooms, up to $700 a week". It goes away while a card is open.
-3. Card, 312 px: picture with heart and cross, rent, address, facts, area, date free, "2 of 3 homes at this address" when it applies.
+3. Card, 312 px: picture with heart and cross, rent, address, facts, area, date free, and "2 of 3 at this address" beside the rent when it applies.
 4. Foot of the card: back arrow, "Next nearby", and the filled button "See home".
 5. List: a drawer from the left with the same homes, the order and "Press a home to see it on the map".
 
@@ -26,14 +26,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The page opens on one neighbourhood with one card open, so the idea is clear at once.
 2. Press a price or a dot: its card opens on the side with more room.
-3. Press "Next nearby": the card and the blue pin go to the closest home you have not seen in this walk. The arrow goes back the same way.
+3. Press "Next nearby": the card shows the closest home you have not seen in this walk, and the map slides so that its pin comes to the card. Heart and "Next nearby" stay under the pointer. The arrow goes back the same way.
 4. Press "List of 447", then a row: the drawer closes, the map flies there and the card opens.
 5. Close the card with its cross, Escape, or a press on the empty map.
 
 ## Behaviour
 
 - The card stands 44 px beside its pin, to the right if there is room, otherwise to the left. It moves with the map and never covers its own pin.
-- The map moves only when the pin would be under the controls or outside the window.
+- After a pressed pin the map moves only when the pin would be under the controls or outside the window. After "Next nearby" the card keeps its place and the map moves instead.
 - "Next nearby" goes by distance from the present home. Homes in the same building come first. The walk starts again when another pin is pressed.
 - Several homes at one address share one pin that says "3 homes". Pressing it again shows the next one.
 - Pins: the first homes in the list order that find room get a price label, at most 90 at city zoom. All others are 7 px dots in the same place. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.
@@ -48,7 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 - One card open (default).
 - Nothing chosen: only the count at the bottom.
 - Filtered: fewer pins, the count says what for.
-- Nothing found: a heading, what was asked for in words, how far away the nearest match is and what it costs, then buttons: "Show all of Ellery", and the one or two filters whose removal brings most, each with the number it would give. It stands on the map, bottom centre.
+- Nothing found: a heading, what was asked for in words, how far away the nearest match is and what it costs, then up to three buttons, each with the number it gives: "Show all of Ellery" when a place or area was chosen, and each filter loosened only to the first step that finds something: "Up to $650 4", "2 or more bedrooms 20". The focus goes to the new count. It stands on the map, bottom centre.
 
 ## Keyboard
 
@@ -85,3 +85,12 @@ The card docks at the bottom over the full width. Swipe it left for the next nea
 
 - [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
 - [Map with bottom sheet](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/map-with-bottom-sheet.md): The map fills the screen. Pull a sheet up from the bottom for the list.
+
+## Tested by agents, not by people
+
+- Feel: Pleasant for strolling from home to home, tiring for anything that needs an order or a comparison.
+- Reached 8 of 10 goals, 6 presses on average, ease 5.1 of 7
+- Easy: Saving several neighbours: heart and "Next nearby" stay in the same place; Seeing many prices at once
+- Hard: Finding the cheapest: open the list, sort, press the home, then open it, 9 presses against 7 elsewhere; Seeing which pin is the nearest to a place when the map is crowded; Comparing two homes: only one is open at a time
+- Still open: The nearest home to a place has to be guessed from the pins, or looked up in the list
+- Verdict: ship-with-caveats

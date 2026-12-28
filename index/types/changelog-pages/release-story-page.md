@@ -4,12 +4,12 @@
 One big release gets its own page: why it changed, pictures, and parts you can try.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One or two large releases a year that change how people work
 - Avoid when: The release is mostly fixes, or nobody has time to make the pictures
 - Gains: People understand why, not only what; Trying a thing on the page beats reading about it; One link for mail, sales and support; Small changes are still listed in full at the end
-- Costs: Days of work for each release; Reads like advertising if the reasons are thin; Tasks and deadlines come late on a long page; Useless for finding an older change
+- Costs: Days of work for each release; Reads like advertising if the reasons are thin; Tasks and deadlines come late on a long page, so they need a button at the top; No help with an older change, or with fixes that came after it
 - Seen in: Shopify Editions, Notion
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/release-story-page.html (add `?state=what-to-do`, `?state=everything-else`, `?state=earlier-release`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/release-story-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/release-story-page-phone.jpg)
@@ -41,7 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Before and now show the same moment with the same data, so only the change differs
 - A change that has its own part is not repeated under Everything else
 - The page keeps its address for good. Later fixes are not added to it
-- Update says when it will happen and can be undone
+- Update says when it will happen and that there is something to do before then, and can be undone
 
 ## States
 
@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: buttons, part links, then each trial in reading order
 - Enter on a part link: goes there and moves the focus to the heading
-- Arrow keys: move within a switch such as Before and Now
+- Tab and Space: move through and choose in a switch such as Before and Now
 
 ## On a phone
 
@@ -83,6 +83,15 @@ Text first, picture under it. The part links scroll sideways and follow what you
 
 ## Also consider
 
-- [Dated changelog stream](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/dated-changelog-stream.md): Releases run down one page by date: one story with a picture, then short lines.
+- [Changelog stream by date](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/dated-changelog-stream.md): Releases run down one page by date: one story with a picture, then short lines.
 - [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
 - [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
+
+## Tested by agents, not by people
+
+- Feel: Pleasant to scroll and to try. You know why the release exists, and little about anything else.
+- Reached 2 of 10 goals, 0.6 presses on average, ease 3.2 of 7
+- Easy: Understanding what is different, by trying it; Finding the tasks from the button at the top
+- Hard: Anything before or after this one release
+- Still open: Needs a changelog beside it: on its own it answered one of five questions.
+- Verdict: ship-with-caveats

@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Row, 60 px: handle, number, picture, name with one quiet line, price, arrow up, arrow down, more button
 4. Menu of the more button: Move to top, Move up, Move down, Move to bottom
 5. While dragging: the lifted row has a shadow, the free place is a grey slot, the others make room
-6. Message with Undo
+6. Message with Undo, in the middle at the bottom, so that it covers no handle and no arrow
 
 ## Flow
 
@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Rows slide in 180 ms; the lifted row lands in 150 ms. No movement with reduced motion
 - Held within 64 px of the top or bottom edge, the page scrolls, faster nearer the edge
 - The lifted row stays in its column and stops at the ends of the list
-- Repeated presses on an arrow count for the same row for 1.5 seconds, until the pointer moves by more than 4 px
+- Repeated presses on an arrow count for the same row for 1.5 seconds, until the pointer moves by more than 4 px. They are one move: "from 9 to 5", one Undo
 - First row: arrow up is off. Last row: arrow down is off
 - The moved row stays tinted for 2.5 seconds
 - Saved after each move, not while dragging

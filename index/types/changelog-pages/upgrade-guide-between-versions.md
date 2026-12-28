@@ -4,12 +4,12 @@
 Pick the version you have and the one you want, and get one checklist for the jump.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Installed software and developer platforms, where people skip versions
 - Avoid when: Everybody is always on the newest version
 - Gains: Seven sets of notes become one list; Leaves out steps for things you do not use; Knows when a stop in between is needed; The list can be ticked, copied and printed
-- Costs: Every step needs a version and a condition, and somebody has to test the jumps; People must know their version; Helps only on the day of the update
+- Costs: Every step needs a version and a condition, and somebody has to test the jumps; People must know their version; Made for the day of the update. To see only what is new you open part after part
 - Seen in: Angular, React Native
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/upgrade-guide-between-versions.html (add `?state=two-hops`, `?state=already-latest`, `?state=withdrawn-version`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/upgrade-guide-between-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/upgrade-guide-between-versions-phone.jpg)
@@ -35,6 +35,8 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - A step is shown when it was introduced after your version, up to the one you want, and you use that part
+- A step with a last day also stays for people who already have that version, because an update does not do it for them
+- A step that repairs one bad version is shown only to people who come from it
 - Steps for everybody come first, then in the order of the versions
 - A jump over a major version adds a stop, and says why
 - Changes that cancel each other on the way are left out and counted in one line
@@ -47,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Normal: one jump
 - Two jumps: the path shows the stop, and there are two installs
-- Already the latest: nothing to do, and when the next version is due
+- Already the latest: nothing to install, when the next version is due, and under "If you have not yet" the steps whose last day still lies ahead
 - Older goal than start: explains that going back is not possible, and what to do instead
 - Withdrawn version: a warning to update today
 - Nothing to do before or after: says so instead of an empty group
@@ -87,3 +89,11 @@ The two menus stay side by side, what you use stands under them in two columns. 
 - [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/upcoming-changes-by-deadline.md): Only changes you must act on, sorted by the day they stop working, with a checklist.
 - [How-to page (task recipe)](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/task-recipe-page.md) in Documentation pages: One question per page: the working answer first, the explanation below it.
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+
+## Tested by agents, not by people
+
+- Feel: Like a colleague who has read all the notes for you and hands you the list.
+- Reached 8 of 10 goals, 2 presses on average, ease 4.4 of 7
+- Easy: Everything to do for one jump, in order; Ticking, copying and printing the list
+- Hard: Reading what is new: seven folded parts; Useful only when you know your version
+- Verdict: ship

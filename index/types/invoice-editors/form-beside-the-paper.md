@@ -4,7 +4,7 @@
 Fill in a short form on the left and watch the finished invoice on the right.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small businesses and freelancers who send now and then and want to be sure of what the customer will see.
 - Avoid when: Lines need accounts and many columns, or screens are mostly narrow: half the width is given to the preview.
@@ -16,8 +16,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Left, about 420 px: customer, date, pay within, number, their reference, then the lines as a short list, deposit and note
-2. Each line in the list: name, quantity and price, amount. It opens in a dialog with its fields
+1. Left, about 460 px: customer, date, pay within, number, their reference, then the lines as a short list, deposit and note
+2. Each line in the list: name, quantity and price, amount. It opens over the form with all its fields, never over the page. On a phone it opens as a sheet
 3. Right, on a grey ground: a switch with Invoice, Email and Payment page, and below it that view at reading size
 4. Top bar: status, Saved, Review and send
 5. After sending the fields give way to what is owed, a short history with the next reminder, and Correct a copy
@@ -34,10 +34,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 - The preview is the real invoice layout, not a sketch, and follows every key
 - The part that changed gets a pale mark for 0.7 seconds and scrolls into view if it was outside
-- Pay within holds days, not a date. The page shows the date it leads to
+- Pay within holds days, and the page shows the date they lead to. Another date opens a date field for the exact day
 - A deposit larger than the total is lowered to the total, with a note
-- A sent invoice cannot be edited. Correct a copy makes a new draft with the next number; sending it also sends a credit note that cancels the first
+- A sent invoice cannot be edited. Correct a copy makes a new draft with the next number, and its status keeps saying which invoice it replaces. Sending it also sends a credit note that cancels the first
 - The preview stays in place while the form scrolls
+- While a line is open the quantity is marked for typing. A press on another part of the page closes the line and goes there
 
 ## States
 
@@ -85,3 +86,12 @@ Only the form. A bar at the bottom holds the amount due, Preview and Review and 
 - [Full-page invoice form](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
 - [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
 - [Product editor with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/beside-the-shop-page.md) in Product and variant editors: The form on the left, the shop page on the right. It changes while you type.
+
+## Tested by agents, not by people
+
+- Feel: Calm and reassuring. The page changes as you type, so there is little left to check before sending.
+- Reached 10 of 10 goals, 3 presses on average, ease 6.1 of 7
+- Easy: The changed line is visible on the page while it is being typed; Email and payment page can be read before sending; Correcting a sent invoice is one button, and the draft keeps saying what it replaces
+- Hard: Only one line is open at a time, so long invoices take longer; An exact due date needs one more choice first; On a phone the page is behind Preview
+- Still open: Saving and Saved are announced to screen readers after every change
+- Verdict: ship

@@ -4,7 +4,7 @@
 Save what someone changed, and show that it is saved.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 85 of 100, which is how likely a normal product needs this. Also called: save button, save and cancel, autosave, auto save, unsaved changes bar, contextual save bar, save bar, sticky save footer, dirty state, draft and publish, scheduled publishing, inline section edit, edit conflict, merge conflict, optimistic locking, leave without saving warning, saved indicator.
+7 options, most useful first. Usefulness 85 of 100, which is how likely a normal product needs this. Also called: save button, save and cancel, autosave, auto save, unsaved changes bar, contextual save bar, save bar, sticky save footer, dirty state, draft and publish, scheduled publishing, inline section edit, edit conflict, merge conflict, optimistic locking, leave without saving warning, saved indicator, this event, this and following, all events, apply to existing, edit recurring series, effective date, future-dated change, scheduled price change, change scope.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a record is mostly read, and one thing is corrected now and then: **Edit one section at a time** (`section-by-section`). The page stays easy to read, and a slip only touches the open section.
 - If customers or the public see the result: **Draft and publish** (`draft-and-publish`). Work can stay half finished while the live version does not change.
 - If two people can have the same record open. Add this to any of the others: **Edit conflict: compare and choose** (`someone-else-changed-it`). Without it, the second person to save overwrites the first without knowing.
+- If the changed value is also used by other records: open quotes, booked appointments, a repeating series. Add this to any of the others: **Ask what the change applies to** (`ask-what-it-applies-to`). People choose what else changes, and see in numbers what stays as it is.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Autosave with a status line | A second after typing | 0 | Status line, always there | Never asks | Earlier versions | High |
 | Edit one section at a time | On Save, one section | 2, Edit and Save | Time beside the heading | Stops at the open section | Undo beside the heading | Low |
 | Draft and publish | When you publish | 2 to go live | Draft saved and Live since | Never asks | Undo one, all, or publishing | High |
+| Ask what the change applies to | As far as you choose | 1, or 2 when it asks | Saved, and how many changed | Asks if something changed | One Undo for all of it | Medium to high |
 | Edit conflict: compare and choose | On Save, after choosing | 1, plus 1 per clash | Says what came from whom | Stops: settle or discard first | Undo brings both back | Medium |
 
 ## Options
@@ -54,7 +56,12 @@ The page shows plain text. Edit opens one section as a form, with its own Save. 
 Edits go into a draft. The live page changes only when you press Publish. Best for: Whatever the public or customers see: web pages, shop products, price lists, help articles, booking rules, automations. Avoid when: Only the team sees it and nobody would mind a half-finished state for a minute. In the test: You can try anything, because nobody sees it. The last look before publishing gives confidence.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/draft-and-publish.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/draft-and-publish-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/draft-and-publish.html)
 
-### 6. Edit conflict: compare and choose (`someone-else-changed-it`)
+### 6. Ask what the change applies to (`ask-what-it-applies-to`)
+
+Save asks how far the change goes: new orders only, existing quotes too, or from a date. Best for: Prices, rates, pay, opening hours and rules that other records use, and one date in a repeating series of bookings, shifts or deliveries. Avoid when: The changed value belongs to this record alone. Then save without a question, or it is soon pressed away unread. If the answer is always the same, one line under the field is enough: A new price applies to new orders only. In the test: A pause at the right moment. You see in numbers what will change and what stays before anything is saved.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/ask-what-it-applies-to.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/ask-what-it-applies-to.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/ask-what-it-applies-to-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/ask-what-it-applies-to.html)
+
+### 7. Edit conflict: compare and choose (`someone-else-changed-it`)
 
 A colleague saved first: see both versions side by side and choose which to keep. Best for: Any shared record without live editing together: products, customers, bookings, settings, articles. Avoid when: Everybody edits live in the same document, or only one person ever changes it. In the test: An interruption, but a short one: small questions, and it is clear whose version is whose.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/someone-else-changed-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/someone-else-changed-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/someone-else-changed-it.html)
@@ -75,6 +82,7 @@ A colleague saved first: see both versions side by side and choose which to keep
 - Saving each step of a price or a date by itself. A half-typed price is a real price for a second.
 - Clearing or refilling the form when the save comes back. What somebody typed in that second is gone.
 - Autosave without a version from before the visit. The mistake is saved, and on a phone there is no Ctrl+Z.
+- Changing a price, a rate or one date of a series without saying what else changes. People find out from a customer.
 
 ## Test results
 
@@ -86,6 +94,7 @@ agent-driven browser session (Chromium), same goals on every option, 2026-12-28.
 - Best for A record that is mostly read: **Edit one section at a time**. Plain text until you press Edit, and Undo stays beside the heading after saving. Leaving with an open section took 3 presses.
 - Best for A page that customers see: **Draft and publish**. Leaving half way took 1 press and changed nothing for visitors. A small correction takes 3 presses, the most of all.
 - Best for Two people in the same record: **Edit conflict: compare and choose**. Showed whose value is whose without a press, and 2 presses settled three clashes. It is an addition to the others, not a replacement.
+- Best for A price, a rate or one date of a series that other records use: **Ask what the change applies to**. 4 presses put the new price on new orders and 6 open quotes, and named the 212 invoices that keep the old one. No other option here offers that choice. A plain correction takes 3 presses instead of 2, so ask only when it matters.
 
 Goals:
 1. Make one small correction to this mug and be certain it has stuck.
@@ -101,6 +110,7 @@ Goals:
 | Autosave with a status line | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 1.6 | 5/5 | 6.2 | 0 |
 | Edit one section at a time | 5/5 | 1.4 | 4/5 | 6 | 5/5 | 1.4 | 4/5 | 6 | 2 |
 | Draft and publish | 5/5 | 1.2 | 5/5 | 6.4 | 5/5 | 1.4 | 5/5 | 6.2 | 0 |
+| Ask what the change applies to | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 1.6 | 5/5 | 6.2 | 0 |
 | Edit conflict: compare and choose | 5/5 | 1.6 | 4/5 | 5.6 | 5/5 | 2 | 4/5 | 5.4 | 3 |
 
 ## Often used with it

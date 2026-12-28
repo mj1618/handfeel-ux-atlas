@@ -4,12 +4,12 @@
 The headline says open or closed. Address, directions and phone are right under it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops, cafés, salons, clinics and garages that people walk or drive to
 - Avoid when: You go to your customers, or people have to be won over before the address matters
 - Gains: Answers the three usual questions without scrolling: open, where, phone; Handles holidays, two branches and a sudden closure without a pop-up; Needs no photographs
-- Costs: Says little about why to choose this place; Useless, even harmful, when the hours are wrong; Booking is one step further away than on a booking page
+- Costs: Says little about why to choose this place; Useless, even harmful, when the hours are wrong; Booking takes two presses more than on a booking page
 - Seen in: Google Business Profile (hours, special hours, directions and call before all else), Squarespace restaurant sites (hours and location on the homepage or in the footer)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/visit-information-first.html (add `?state=closed`, `?state=holiday`, `?state=one-closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/visit-information-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/visit-information-first-phone.jpg)
@@ -22,21 +22,21 @@ Rebuild it with the product's own components. Not tested yet.
 4. Map beside them, with one labelled pin for each branch that repeats open or closed.
 5. Hours this week: a table with branches as rows and the next seven days as columns, today first and shaded, holidays named in the column head.
 6. Getting here: a photo of the front, and for each branch what to look for, public transport, parking, the door.
-7. Then in this order: services and prices, work, team, reviews, good to know.
+7. Then in this order: services and prices (each row with price and how long it takes), work, team, reviews, good to know.
 
 ## Flow
 
 1. The person reads the headline and knows whether to go.
 2. They press Directions and the maps app opens, or they press the number and call.
 3. Whoever wants to be sure looks one step down, at the week.
-4. Book opens the booking window over the page. The booking window has three steps: service, time, then name and mobile. A page that already knows the service starts at the time.
+4. Book opens the booking window over the page. It has three steps: service, time, then name and mobile. A page that already knows the service starts at the time. Work without a fixed price is in the same list and leads to the photo request.
 
 ## Behaviour
 
 - Open or closed is worked out from the weekly hours and a list of days that differ, at the moment the page opens, and again every minute.
 - A press on a phone number opens the dialler on a phone. On a computer it copies the number and says so. Directions does the same with the address and the maps app.
 - The open branch stands first. With both open or both closed the usual order stays.
-- When everything is closed the headline says so, the line below says when each branch opens, and Book a time replaces the phone number, because nobody would answer.
+- When everything is closed the headline says so, the line below says when each branch opens, and Book a time takes the first place, because nobody would answer the phone.
 - A holiday appears in the week seven days ahead, with its name and the hours of that day.
 - An unplanned closure is a switch the owner sets for one day. It changes the headline, gives the reason and moves the other branch to the front.
 - The week always starts today. It is never a list from Monday to Sunday that people have to search.
@@ -88,3 +88,11 @@ One column: headline, first branch with Directions and the number side by side, 
 - [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
 - [Walk-in page with live wait times](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/walk-in-wait-times-page.md): Shows the wait at each branch now, and lets you join the queue from home.
 - [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
+
+## Tested by agents, not by people
+
+- Feel: You know whether to go before you have read a second line. The rest of the page has to be looked for.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.6 of 7
+- Easy: Closing time, landmark, wait and Directions for both branches on the first screen; Closed, holiday and one branch closed each change the headline and the first button
+- Hard: Prices and pictures are far down; Nothing on the first screen says why to choose this place
+- Verdict: ship

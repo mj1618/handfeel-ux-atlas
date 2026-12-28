@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: New business customers, suppliers and company sign-ups where legal details matter
 - Avoid when: Customers are mostly private people, or your countries have no register you can search
 - Gains: Five fields filled by one choice, with the spelling and numbers of the register; Shows a company you already have before a second record is made; A closed company is seen before the first invoice
-- Costs: Needs a source, and often a fee, for each country; The registered address is often the accountant’s, not where people work or take deliveries; Does nothing for private people and for traders who are not listed
+- Costs: Needs a source, and often a fee, for each country; The registered address is often the accountant’s, not where people work or take deliveries; Does nothing for private people and for traders who are not listed: they type all five fields
 - Seen in: Persona Business Search, Equifax SwiftCheck for Xero, Odoo Partner Autocomplete, Uku Companies House lookup
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/company-lookup.html (add `?state=empty`, `?state=chosen`, `?state=own-address-kept`, `?state=editing`, `?state=closed-company`, `?state=already-customer`, `?state=no-match`, `?state=register-silent`, `?state=sign-up`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/company-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/company-lookup-phone.jpg)
@@ -35,16 +35,16 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - The register is asked from three letters or digits, 100 ms after the last key. Your own customers are searched from the first letter; by number from five digits
-- Every typed word must start a word in the legal name or the town. A number matches from the start of the company number or the tax number, spaces ignored
+- Every typed word must start a word in the legal name or the town, each a different word: “greenleaf g” is only Greenleaf Gardens. A number matches from the start of the company number or the tax number, spaces ignored
 - Order: whole name, name that starts with the text, any match; closed companies last. Among your customers a company name comes before the name of a contact. More than five: “First 5 of 120 in the register. Add the town to narrow it.” Once a town is typed it asks for part of the name instead
 - When nothing fits, companies one or two letters off show under “Business register, similar names”
 - A company that is already a customer shows once, under Your customers, even when its number is typed
 - Highlighted at once only when it cannot be another: the whole name (“Pty Ltd” may be left out), the whole number, or the only match. Otherwise the first Enter highlights the first row and the second takes it. A closed company is never highlighted at once
 - A long legal name wraps in the list and is never cut: two companies often differ only at the end
-- Filled by group: company number, tax number, address. A group with anything typed in it is kept whole, so no street ends up with another company’s postcode
+- Filled by group: company number, tax number, address. A group with anything typed in it is kept whole, so no street ends up with another company’s postcode. Spaces, commas and capitals do not make it different from the register
 - A kept group is marked “yours”, with what the register has below it and “Use this”
 - Choosing another company, or clearing the field, takes out what the register filled in, also where it was corrected afterwards, and keeps what the person typed before. A delivery address copied with the button goes too
-- Undo puts back what was there before the choice. Fields the register did not fill, such as a delivery address typed since then, stay
+- Undo puts back what was there before the choice. Fields the register did not fill, such as a delivery address typed since then, stay. The link goes away with the first correction made under Edit, so one press cannot take that back
 - Leaving the field with a name that was not chosen is fine: the name stays, and the line reads “Not taken from the business register”. If a company had been chosen, its details are taken out, with Undo, and Tab lands in the first empty field
 - “Enter it myself” keeps the typed name and moves the cursor to the first empty field. A typed number goes to its own field
 - The register gets 400 ms before your customers are shown without it, with “Searching the register” below them. After two seconds it counts as silent, and is not asked again for 30 seconds or until “Try the register again”
@@ -70,11 +70,11 @@ Rebuild it with the product's own components.
 - As in Autocomplete combobox
 - Up from the first row, or from none: “Enter it myself”
 - Enter before the answer is there: a sure match is taken when it comes, anything else is only highlighted
-- Escape: close the list and keep the text; once more puts back the earlier company
+- Escape: close the list and keep the text; once more puts back the earlier company, with its line and Undo
 
 ## On a phone
 
-The search opens as a full screen: back arrow, text box, both groups, then “Enter it myself”. After a choice it closes and the card stands in the page. City and Postcode, and the two numbers, stay side by side.
+The search opens as a full screen: back arrow, text box, both groups, then “Enter it myself”. After a choice it closes and the card stands in the page. City and Postcode, and the two numbers, stay side by side. The lookup field looks like the fields around it, not grey.
 
 ## Accessibility
 
@@ -106,9 +106,9 @@ The search opens as a full screen: back arrow, text box, both groups, then “En
 
 ## Tested by agents, not by people
 
-- Feel: Two presses and the number, tax number and address are there. When the register has nothing, it is an ordinary form again.
+- Feel: Two presses and the form is nearly done. When the register has nothing, it is an ordinary form again.
 - Reached 8 of 10 goals, 1.7 presses on average, ease 5.8 of 7
-- Easy: A company that was no customer yet took two presses and left only the delivery address to type; Greenleaf Catering and Greenleaf Catering Services differ in town and number, and the list never cuts a name; Choosing another company replaced everything the register had filled and kept an address typed before
-- Hard: Not in the register: two presses, then all five fields by hand; “Perth” gave the first 2 of 1,506 customers and 5 of 390 companies, with no dates to choose by; With the keyboard it takes one more Enter unless the match is certain
-- Still open: The register is made up and answers in a fifth of a second. No real service was tried; Undo also takes back corrections made with Edit, without asking
+- Easy: A company that was no customer yet took two presses and left only the delivery address; A pasted tax number with spaces around it found its company at once; Changing company replaced what the register had filled and kept a delivery address typed before
+- Hard: Not in the register: two presses, then five fields by hand; “geelong” gave the first 5 of 404 companies, with nothing to choose by; With the keyboard, one sure match is highlighted at once and several are not, so Down and Enter do not always give the same row
+- Still open: The register is made up and answers in a fifth of a second. No real service was tried; Numbers typed by hand are not checked: letters are accepted in Company number
 - Verdict: ship

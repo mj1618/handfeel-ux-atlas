@@ -4,12 +4,12 @@
 List on the left, map on the right. Point at a home and its pin lights up.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Homes, stays and venues, compared on a computer by people who care about both place and price
 - Avoid when: Nearly all visits are on phones, or the place hardly matters to the choice
 - Gains: Place and facts are seen together; nothing has to be remembered; The map is found by everybody, because it is never behind a button; A pin, a row and a card all lead to the same home
-- Costs: Each half gets half the width, so no wide rows and no filter column; Two views have to agree at every moment; On a phone it is a compromise: a short map over a short list; The map loads on every visit, whether it is used or not
+- Costs: Each half gets half the width, so no wide rows and no filter column; Two views have to agree at every moment; On a phone it is a compromise: a short map over a short list; The map loads on every visit, whether it is used or not; Says nothing about an area or the trip to the centre, so newcomers are left guessing
 - Seen in: Hilton hotel search (split view), Booking.com (split view in a layer), Airbnb on a computer
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/split-map-and-list.html (add `?state=pin-chosen`, `?state=area-moved`, `?state=two-at-one-address`, `?state=none-here`, `?state=map-failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/split-map-and-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/split-map-and-list-phone.jpg)
@@ -30,7 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Press a pin. It turns blue, the card opens, and the row is marked and scrolled into view if it is among the rows shown.
 4. Press the card, or a row, to open the home. Back returns to exactly this view.
 5. Drag the map. The list stays. "Search this area" appears; press it, and the title says "165 homes in this part of the map".
-6. Choose an area in the search box: the map goes there and draws its border. Choose a station: homes within 2 km, and a flag on the station.
+6. Choose an area in the search box: the map goes there and draws its border. Choose a station or a place: homes within 2 km, a flag on it, and the list turns to nearest first.
 
 ## Behaviour
 
@@ -42,7 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Several homes at one address share one pin that says "3 homes". Its card lists them all.
 - The map only moves by itself after a new place, after "Show every result", and just enough to show a chosen pin 100 px from the edge. It never moves because a filter changed.
 - A press on the empty map, Escape or the cross closes the card.
-- Order: newest (default), cheapest, nearest, largest. The order also decides who gets a price on the map.
+- Order: newest (default), cheapest, nearest, largest. The order also decides who gets a price on the map. Choosing a place switches to nearest first, unless the person has chosen another order, and each row then says "Eastfield, 100 m from Ellery Hospital" instead of the walk to the train.
 - A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map.
 - Place, area, filters and order are in the address, so reload, Back and a sent link give the same page.
 - Wheel zooms the map around the pointer when the map is its own pane. When the page is inside a frame, or the map sits in a scrolling page, ask for Ctrl or the command key and say so on the map.
@@ -53,7 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Pin chosen: blue pin, card, marked row.
 - Map moved: "Search this area", list unchanged.
 - Two at one address: the card has both, one under the other, and scrolls from the third.
-- Nothing found: a heading, what was asked for in words, how far away the nearest match is and what it costs, then buttons: "Show all of Ellery", and the one or two filters whose removal brings most, each with the number it would give.
+- Nothing found: a heading, what was asked for in words, how far away the nearest match is and what it costs, then up to three buttons, each with the number it gives: "Show all of Ellery" when a place or area was chosen, and each filter loosened only to the first step that finds something: "Up to $650 4", "2 or more bedrooms 20". The focus goes to the new count.
 - Map did not load: a message in the map half, "The list has all the same homes", and "Try again". The list works as before.
 
 ## Keyboard
@@ -93,3 +93,12 @@ The map takes the top 38% and stays there; the list scrolls under it, so the fin
 - [Results on a map](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-on-a-map.md) in Search results pages: List at the left, pins at the right; move the map and the list follows.
 - [List first with map toggle](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/list-first-with-map-toggle.md): A full-width list sorted by distance. One button swaps it for the map.
 - [Travel-time search](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/travel-time-search.md): Say where you need to be and how fast. The map shows every place that works.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete on a computer. Row and pin answer each other, so you always know where a price is.
+- Reached 8 of 10 goals, 5 presses on average, ease 5.7 of 7
+- Easy: Seeing at once where a home in the list lies, and the other way round; Finding the nearest home to a place: type it, and the first row is 100 m away; Leaving a home and being exactly where you were
+- Hard: Knowing whether an area is cheap or far out: the page never says how long the trip to the centre takes; Reaching the map with the keyboard: all 20 rows come first; On a phone the map is a strip of about a third of the screen
+- Still open: No link that skips from the list to the map for the keyboard
+- Verdict: ship

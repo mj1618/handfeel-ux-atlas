@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Teams of any size where each person has one role for the whole product.
 - Avoid when: Access differs per project or location, or roles come from a company directory.
 - Gains: One look answers who is in, as what, and who never came; A role changes in two presses once the person is found, with undo; Works for 3 people and for 600
-- Costs: One role per person, so exceptions have no place; A quick change can be a wrong change: undo and a question for owners are needed; Removing somebody ends the access, but their work stays in their name
+- Costs: One role per person, so exceptions have no place; A quick change can be a wrong change: undo and a question for owners are needed; Removing somebody ends the access, but their work stays in their name; A long pasted list is corrected one mistake at a time in a single line
 - Seen in: Vercel, Cloudflare, Notion
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/list-with-roles.html (add `?state=last-owner`, `?state=many`, `?state=just-you`, `?state=no-permission`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/list-with-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/list-with-roles-phone.jpg)
@@ -36,15 +36,16 @@ Rebuild it with the product's own components.
 
 - Order: yourself, then owners, admins, members, viewers, each by name
 - Making somebody an owner, or giving up your own ownership, asks first. All other role changes happen at once with undo
-- The only owner cannot be changed, removed or leave. The menu stays open to read and says to make somebody else an owner first
+- The only owner cannot be changed, removed or leave. The menu stays open to read and says to make somebody else an owner first. An admin cannot make an owner, or change, suspend or remove one
 - Suspend signs a person out everywhere and keeps everything. Remove asks, says how many orders and customers stay in the name, and keeps the account for 30 days
 - An invitation works for 7 days. After that the row stays, marked as expired, until it is sent again or cancelled
-- A bounced invitation says "Not delivered". Fix address opens the dialog with the address and the role in it
-- The invite field takes several addresses, with commas or pasted as "Name <address>". It refuses incomplete ones, members and people already invited, and names the one it means
+- A bounced invitation says "Not delivered". Fix address opens the dialog with the address and the role in it. The corrected invitation keeps its seat and costs nothing more
+- The invite field takes several addresses, with commas or pasted as "Name <address>". It stops at the first one that is incomplete, a member or invited already, and names it. Names pasted without an address are listed as not invited
 - A domain one letter away from your own, or with letters swapped, is held back, with a button that puts it right
 - Over the plan: the dialog says how many more seats and the price a month before sending
 - 25 rows a page. Search looks at name and email only, and goes over everybody, not just the page. When a removal empties the search, it is cleared
 - Two-step sign-in is only marked when it is off
+- After a removal the page stays where it is and the focus goes to the next row
 
 ## States
 
@@ -96,9 +97,9 @@ Each row becomes a card: person on top with the menu at the right, below it last
 
 ## Tested by agents, not by people
 
-- Feel: Quick and calm. Nearly every daily question is answered in the row, and a wrong press can be undone.
-- Reached 8 of 10 goals, 2.8 presses on average, ease 5.4 of 7
-- Easy: Finding one person and changing the role; Seeing which invitations bounced or expired; Knowing the price of a seat before sending
-- Hard: Handing over the work of somebody who leaves: not possible here; Checking a long pasted list in a one-line field
+- Feel: Quick and calm. Nearly every daily job is two or three presses in a row you can see.
+- Reached 8 of 10 goals, 3.2 presses on average, ease 5.2 of 7
+- Easy: Changing a role and taking it back; Seeing who never got in: ended, expired and not delivered invitations are on top
+- Hard: Correcting a long pasted list; Handing over the work of somebody who leaves
 - Still open: Removing somebody leaves the work in the old name. Link to the offboarding page when members own things.
 - Verdict: ship

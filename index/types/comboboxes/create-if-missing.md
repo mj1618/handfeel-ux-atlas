@@ -91,9 +91,9 @@ The search is a full screen with the add row under the results. Adding closes it
 
 ## Tested by agents, not by people
 
-- Feel: The plain field with a way out. A new customer took three presses, and changing your mind lost nothing.
-- Reached 8 of 10 goals, 2 presses on average, ease 5.6 of 7
-- Easy: Name already split, cursor in Email, Enter to finish; “Jon Stevens” offered John Stevens before a second record was made; Undo sits right where the new customer appeared
-- Hard: The add row is there in every search, also when it is not wanted; A city or a date finds no more than in the plain field; A company typed as the customer is split into a first and a last name, and its number and address are not asked for
+- Feel: The plain field with a way out. A new customer was in the form after three presses and one email address.
+- Reached 8 of 10 goals, 1.9 presses on average, ease 5.6 of 7
+- Easy: Nadia and Farouk were already in their two boxes, with the cursor in Email; “Jon Stevens” showed John Stevens before the add row; Undo stands under the new name
+- Hard: The add row is there in every search: “Add Mitch as a new customer”; A phone number typed after the name ends up in Last name; A city finds no more than in the plain field
 - Still open: The similar-name rule was tried with English names only
 - Verdict: ship

@@ -31,7 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Members table with roles (`list-with-roles`)
 
-Everyone in one table. Change a role in the row, and see open invitations on top. Best for: Teams of any size where each person has one role for the whole product. Avoid when: Access differs per project or location, or roles come from a company directory. In the test: Quick and calm. Nearly every daily question is answered in the row, and a wrong press can be undone.
+Everyone in one table. Change a role in the row, and see open invitations on top. Best for: Teams of any size where each person has one role for the whole product. Avoid when: Access differs per project or location, or roles come from a company directory. In the test: Quick and calm. Nearly every daily job is two or three presses in a row you can see.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/list-with-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/list-with-roles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/list-with-roles.html)
 
 ### 2. Bulk invite from a pasted list (`invite-many`)
@@ -51,12 +51,12 @@ Choose who takes over the work and when access ends, then remove the person. Bes
 
 ### 5. Invite link and domain join (`link-or-domain`)
 
-Share one link, or let anybody with your company email join, within limits you set. Best for: Classes, communities and whole companies, where you do not know every address. Avoid when: The data is sensitive, or each new person costs money without anybody checking. In the test: Very little work, and a slight worry about who else gets the link. The limits help.
+Share one link, or let anybody with your company email join, within limits you set. Best for: Classes, communities and whole companies, where you do not know every address. Avoid when: The data is sensitive, or each new person costs money without anybody checking. In the test: Very little work, and a slight worry about who else has the link.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/link-or-domain.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/link-or-domain-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/link-or-domain.html)
 
 ### 6. Directory groups mapped to roles (`directory-groups`)
 
-Give each company directory group a role. People come, change and go with the group. Best for: Products sold to companies with a few hundred staff and an IT team that runs a directory. Avoid when: Small teams, or customers without a staff directory. In the test: Sober and safe. Nothing happens before Apply, and it says how many people a change reaches.
+Give each company directory group a role. People come, change and go with the group. Best for: Products sold to companies with a few hundred staff and an IT team that runs a directory. Avoid when: Small teams, or customers without a staff directory. In the test: Sober and safe: nothing happens until you have read how many people it touches.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/directory-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/directory-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/directory-groups.html)
 
 ## Pitfalls
@@ -73,33 +73,34 @@ Give each company directory group a role. People come, change and go with the gr
 - Allowing a public mail domain such as gmail.com to join by itself.
 - Reading a pasted "Name <address>" list wrongly, so that names count as people and the price is wrong.
 - Searching a field that is not shown. "tom" then finds everybody in "customer service".
+- Letting an admin make owners, or remove one. Only an owner may do that.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for The one members page of a normal product: **Members table with roles**. The only option that reached four of the five goals, at both widths, with 1 to 4 presses. Only handing over work is missing.
-- Best for Many people at once, from an email or a spreadsheet: **Bulk invite from a pasted list**. Eight people, one of them mistyped, took 3 presses, and each was listed by name before sending.
-- Best for Somebody leaves who has customers, orders or a connected mailbox: **Offboard a member**. The only option that reached that goal. The table and the member page end the access but leave the work in the old name.
-- Best for A role that differs by shop, project or client: **Member page with access by location**. It gave the fullest answer to what Suresh may do, in one press on a wide screen, and one Save covers all places.
-- Best for A class, an event or a company, without a list of addresses: **Invite link and domain join**. One link served one person or eight in the same 3 presses. Keep the limits on, because nobody checks who uses it.
-- Best for Companies with an IT team and a staff directory: **Directory groups mapped to roles**. It says why somebody has a role in 2 presses. Joining and leaving were not possible here and belong in the directory, so do not offer it as the only page.
+- Best for The one members page of a normal product: **Members table with roles**. The only option that reached four of the five goals, at both widths. Roles and single invitations took 2 or 3 presses. Handing over work is missing.
+- Best for Many people at once, from an email or a spreadsheet: **Bulk invite from a pasted list**. The same messy list of eight took 5 presses here and in the table, but here all mistakes stood together with a button each. In the table they came one by one in a single line.
+- Best for Somebody leaves who has customers, orders or a connected mailbox: **Offboard a member**. The only option that reached that goal. The table and the member page end the access at once and leave the work in the old name.
+- Best for A role that differs by shop, project or client: **Member page with access by location**. The only page that shows and sets access per place. For one role everywhere it took as many presses as the table and opened places by accident.
+- Best for A class, an event or a company, without a list of addresses: **Invite link and domain join**. One link served one person or eight in the same 3 presses. It does not tell you who is still missing, so keep the limits on.
+- Best for Companies with an IT team and a staff directory: **Directory groups mapped to roles**. No goal about one person could be reached here, which is the point: people follow their group. It showed the number of people touched before every change and refused to leave nobody in charge.
 
 Goals:
-1. Rosie Tran starts on Monday. Get her in, so she can do normal work.
-2. Hard: eight more people need to get in. Their addresses came in one message, and one is typed wrong.
-3. Tom may read everything from now on, but touch nothing.
-4. Hard: Tom quits today. Shut him out, and make sure nobody drops what he was working on.
-5. Can Suresh get in, and what may he do?
+1. Tom should only be able to look from now on, and touch nothing.
+2. Nina Costa starts today. Get her in, so she can do normal work.
+3. Hard: get the eight people from the HR message in. One address is typed wrong, one has no address, one works here already.
+4. Tom finishes tonight. After that he must not get in, and somebody has to look after his customers.
+5. Hard: Marcus steps back as director. Take his top rights away, and be sure that somebody still has them.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Members table with roles | 4/5 | 2.8 | 5/5 | 5.6 | 4/5 | 2.8 | 5/5 | 5.2 | 0 |
-| Bulk invite from a pasted list | 2/5 | 1 | 2/5 | 3 | 2/5 | 1 | 2/5 | 2.8 | 0 |
-| Member page with access by location | 2/5 | 1.4 | 3/5 | 3.6 | 2/5 | 2 | 3/5 | 3.2 | 0 |
-| Offboard a member | 1/5 | 0.8 | 1/5 | 2 | 1/5 | 0.6 | 1/5 | 2 | 0 |
-| Invite link and domain join | 2/5 | 1.2 | 2/5 | 2.8 | 2/5 | 1.2 | 2/5 | 2.8 | 0 |
-| Directory groups mapped to roles | 1/5 | 0.4 | 1/5 | 2 | 1/5 | 0.4 | 1/5 | 1.8 | 0 |
+| Members table with roles | 4/5 | 3.2 | 5/5 | 5.4 | 4/5 | 3.2 | 5/5 | 5 | 2 |
+| Bulk invite from a pasted list | 2/5 | 1.4 | 2/5 | 3 | 2/5 | 1.4 | 2/5 | 2.8 | 0 |
+| Member page with access by location | 2/5 | 1.6 | 3/5 | 3.2 | 2/5 | 2 | 3/5 | 3.2 | 0 |
+| Offboard a member | 1/5 | 0.8 | 0/5 | 2 | 1/5 | 0.8 | 0/5 | 2 | 2 |
+| Invite link and domain join | 2/5 | 1.2 | 2/5 | 2.6 | 2/5 | 1.2 | 2/5 | 2.6 | 0 |
+| Directory groups mapped to roles | 0/5 | 0.8 | 2/5 | 1.6 | 0/5 | 0.8 | 2/5 | 1.6 | 0 |
 
 ## Often used with it
 

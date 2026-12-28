@@ -28,7 +28,7 @@ Rebuild it with the product's own components.
 1. The person reads down the page. When all is right they tick the box and send: two presses
 2. Change turns the row into its question, with the answer filled in, Save and Cancel. The rows around it stay where they are
 3. Save puts the new answer in the row, notes the old one, and gives the focus back to Change. Fixing a phone number takes two presses
-4. If the new answer raises another question, a new row appears as “Not answered” and a message offers to answer it now. If it makes another answer wrong, the message offers to look at that one
+4. If the new answer raises another question, a new row appears as “Not answered” and a message offers to answer it now. “Answer them” goes through two new ones in a row, each opening when the one before is saved. If rows go away, a message names them: “We no longer need these 2: owner’s name, owner’s email”. If it makes another answer wrong, the message offers to look at that one
 5. Send with something missing puts the focus on the notice. Send without the tick puts it on the box. Otherwise the page says who has it now, with a number and dates
 
 ## Behaviour

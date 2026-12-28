@@ -4,7 +4,7 @@
 Only changes you must act on, sorted by the day they stop working, with a checklist.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Admins and developers who must prepare before something is switched off
 - Avoid when: Changes rarely need action: one line in the changelog and a mail will do
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The calendar entry covers the whole day and reminds a week before
 - Notice is given at least 90 days ahead, by mail to the owner and on this page
 - When a day passes and the item is not done, it moves to the top and says what no longer works
+- The message with Undo stands at the lower left, so it never covers the buttons at the right
 
 ## States
 
@@ -88,3 +89,12 @@ The year line goes away, because the list has the same order. Day and days left 
 - [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
 - [Upgrade guide between versions](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/upgrade-guide-between-versions.md): Pick the version you have and the one you want, and get one checklist for the jump.
 - [Policy changes page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-changes-page.md) in Legal and policy pages: Shows only what changed, old wording beside new, and asks you to agree.
+
+## Tested by agents, not by people
+
+- Feel: Calm. You see at once what is yours to do, and ticking it off feels finished.
+- Reached 4 of 10 goals, 0 presses on average, ease 3.3 of 7
+- Easy: What, when and how without a press; Seeing which of your own things are affected
+- Hard: Learning about anything that does not need you
+- Still open: Only as good as what the product knows about each account.
+- Verdict: ship

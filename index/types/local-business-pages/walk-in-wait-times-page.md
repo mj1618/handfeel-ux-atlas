@@ -4,12 +4,12 @@
 Shows the wait at each branch now, and lets you join the queue from home.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Barbers, walk-in clinics, repair counters and restaurants without reservations
 - Avoid when: Nobody can keep the list up to date, or almost everything is booked ahead
 - Gains: People wait at home, not on a chair; Sends people to the branch or the hour that is quiet; No calendar to keep
-- Costs: Wrong numbers hurt more than none; Somebody has to run the list all day; No promise of a time or a person
+- Costs: Wrong numbers hurt more than none; Somebody has to run the list all day; No promise of a time or a person; Anything longer than a cut is an extra step: it needs a booking
 - Seen in: Great Clips Online Check-In (wait per salon, name and phone, a text at 15 minutes)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/walk-in-wait-times-page.html (add `?state=on-the-list`, `?state=nearly-your-turn`, `?state=list-closed`, `?state=not-live`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/walk-in-wait-times-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/walk-in-wait-times-page-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title and one line: no appointment, join from where you are.
 2. One panel for each branch: name, open until, the wait in minutes as the largest thing on the page, the time you would sit down, people waiting, last time to join, address, Join the list, Directions.
-3. Usual waits: one bar for each hour, the current one dark, with the quietest hour in words.
+3. Usual waits: one bar for each hour, the current one dark, with the quietest hour in words. The branches stand in the same order as the panels.
 4. What you can walk in for, with prices, and what needs a booking, with Book a time.
 5. Then in this order: services and prices, team, work, reviews, good to know, addresses.
 
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Compare the waits. The shortest stands first and has the filled button.
 2. Join the list opens a small window: what for, how many people, name, mobile.
 3. The panels give way to your place: "You are number 4", when to be there, the people before you as numbered circles.
-4. A text comes when one person is before you, and one when you are next.
+4. A text comes when one person is before you, and one when you are next. Whoever joins as number two is told about the second one only.
 5. Running late: Let someone go first moves you back by one. Leave the list takes you off, both with Undo.
 
 ## Behaviour
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A press on a phone number opens the dialler on a phone. On a computer it copies the number and says so. Directions does the same with the address and the maps app.
 - The wait is people waiting times the average time of a cut, divided by the chairs that work now, rounded to 5 minutes. It refreshes every minute.
 - Open lists stand first, the shorter wait before the longer one. When all lists are closed, the branch with the earliest free time comes first.
+- The time on the panel, in the window and after joining is the same. It changes only when the list does. Letting somebody go first adds about 10 minutes.
 - Joining ends 45 minutes before closing. After that the panel says so and offers the first free time to book.
 - If the count is older than 10 minutes, no number is shown. The panel says what it was and when, and asks people to call.
 - Your place is kept for 10 minutes after your turn comes.
@@ -58,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The panels stand under each other, so two waits and two buttons fit on one screen. After joining, the place in the list is the first thing on the page.
+The panels stand under each other, so two waits and two buttons fit on one screen. After joining, the place in the list is the first thing on the page. There is no bar at the bottom: the menu holds the links, Book a time and the phone number.
 
 ## Accessibility
 
@@ -87,3 +88,12 @@ The panels stand under each other, so two waits and two buttons fit on one scree
 - [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md): The headline says open or closed. Address, directions and phone are right under it.
 - [Booking calendar on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/booking-first-page.md): The next free times are on the first screen. Press one, add name and mobile, done.
 - [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+
+## Tested by agents, not by people
+
+- Feel: Two large numbers and two buttons. You are in the queue before you have thought about it.
+- Reached 10 of 10 goals, 3.3 presses on average, ease 5.3 of 7
+- Easy: Compare branches at a glance and join from home; Leave the list and Let someone go first both have Undo; When the count is old, no number is shown and it says to call
+- Hard: Colour and other longer work is an afterthought; On a phone, Book is only in the menu or further down
+- Still open: The queue does not move by itself in the demo. The states on-the-list and nearly-your-turn show the later steps.
+- Verdict: ship

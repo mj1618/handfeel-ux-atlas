@@ -3,7 +3,7 @@
 
 A colleague saved first: see both versions side by side and choose which to keep.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Any shared record without live editing together: products, customers, bookings, settings, articles.

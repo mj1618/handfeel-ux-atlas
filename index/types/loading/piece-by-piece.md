@@ -83,7 +83,7 @@ One column in order of importance: Orders, Sales, Low stock. Heights are kept, s
 ## Tested by agents, not by people
 
 - Feel: Work starts early, and a failure stays small.
-- Reached 8 of 10 goals, 0.7 presses on average, ease 4.3 of 7
+- Reached 8 of 10 goals, 0.7 presses on average, ease 4.4 of 7
 - Easy: The orders can be read while Sales is still loading; Try again loads only the failed part; No part moved when another one arrived
 - Hard: A filter inside a part empties that part; On a phone the last part is below the first screen
 - Verdict: ship

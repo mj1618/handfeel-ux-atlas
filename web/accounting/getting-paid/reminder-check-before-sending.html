@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reminder check before sending</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); } p { margin: 0; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); } .top nav { display: flex; gap: var(--sp-5); margin-left: var(--sp-5); } .top nav a { padding: 4px 0; color: var(--text-muted); text-decoration: none; } .top nav a:hover, .top nav [aria-current] { color: var(--text); } .top nav [aria-current] { font-weight: var(--fw-medium); }
+  .wrap { max-width: 1184px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .t-small { font-size: var(--fs-13); line-height: 20px; } .t-muted { color: var(--text-muted); } .late { color: var(--bad); }
+  h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } :is(h1, h2, h3)[tabindex]:focus { outline: none; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; } .top nav { display: none; } .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } }
+  .only-m { display: none; } @container ui-table (max-width: 640px) { .only-m { display: inline; } .only-d { display: none; } }
+  /* ---- this option ---- */
+  .wrap { max-width: 944px; }
+  .lead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .lead h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  .bankage { margin-top: var(--sp-5); } .part { margin-top: var(--sp-8); } .part > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line-press); } .part > header .t-small { flex: 1 1 260px; }
+  .held { margin: 0; padding: 0; list-style: none; } .held > li { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr) auto; gap: 8px 24px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--line); } .held .why { display: grid; gap: 8px; } .held .why b { display: flex; gap: 8px; align-items: flex-start; font-weight: var(--fw-strong); } .held .why b .ui-icon { flex: none; margin-top: 1px; color: var(--warn); } .held .num { font-variant-numeric: tabular-nums; }
+  .proof { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 2px 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .proof span:nth-child(3n + 1) { color: var(--text-muted); } .proof mark { background: color-mix(in oklab, var(--good) 20%, var(--surface)); color: inherit; border-radius: 2px; }
+  .do { display: grid; gap: 8px; justify-items: stretch; min-width: 148px; }
+  .ready { margin: 0; padding: 0; list-style: none; } .ready > li { border-bottom: 1px solid var(--line); } .rrow { display: grid; grid-template-columns: 20px minmax(0, 1.2fr) minmax(0, 1fr) 88px 40px; gap: 4px 16px; align-items: center; min-height: 60px; } .rrow .ui-num { text-align: right; } .rrow .ui-btn .ui-icon { transition: transform var(--dur-1); } .rrow [aria-expanded="true"] .ui-icon { transform: rotate(180deg); }
+  .letter { margin: 0 0 16px 36px; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .letter pre { margin: 10px 0 0; font: inherit; white-space: pre-wrap; }
+  .auto { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; margin-top: var(--sp-8); } .mbar { display: none; }
+  @media (max-width: 720px) { .held > li { grid-template-columns: minmax(0, 1fr); } .do { display: flex; flex-wrap: wrap; } .rrow { grid-template-columns: 24px minmax(0, 1fr) auto 40px; padding: 10px 0; gap: 0 10px; } .rrow .kind { grid-column: 2 / 4; grid-row: 2; } .rrow .tog { grid-column: 4; grid-row: 1 / 3; } .letter { margin-left: 0; } #send { display: none; } .mbar { position: sticky; bottom: 0; z-index: 3; display: block; margin: var(--sp-6) calc(var(--sp-4) * -1) calc(var(--sp-10) * -1); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); } .mbar[hidden] { display: none; } .proof { grid-template-columns: minmax(0, 1fr) auto; } .proof span:nth-child(3n + 1) { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark">L</span><b>Lark and Ladder</b><nav aria-label="Main"><a href="#home">Home</a><a href="#sales" aria-current="page">Sales</a><a href="#bills">Bills</a><a href="#bank">Bank</a><a href="#reports">Reports</a></nav></header>
+<main class="wrap">
+  <div id="day">
+    <header class="lead"><div><h1 id="h" tabindex="-1"></h1><p class="t-muted" id="sub"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send" data-send></button></header>
+    <div class="ui-alert ui-alert--warn bankage" id="old" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The bank was last read on Thursday 24 December</p><p>Somebody on this list may have paid since then.</p></div><button class="ui-btn ui-btn--sm" type="button" id="refresh">Read the bank now</button></div>
+    <section class="part" id="held-p"><header><h2 class="h" id="held-t"></h2><p class="t-small t-muted">Not sent today unless you say so.</p></header><ul class="held" id="held"></ul></section>
+    <section class="part"><header><h2 class="h" id="ready-t"></h2><p class="t-small t-muted" id="ready-h">One email per customer. Untick to leave one out.</p></header><ul class="ready" id="ready"></ul></section>
+    <div class="auto"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto"><span class="ui-choice__text"><span>Send the ready ones by themselves at 10 am</span><span class="ui-small ui-muted">Held ones still wait for you</span></span></label></div>
+    <div class="mbar" id="mbar"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" data-send></button></div>
+  </div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="calendar"></i><h3>No reminders today</h3><p>The next ones are planned for Tuesday 29 December: 2 customers.</p><div class="ui-empty__actions"><button class="ui-btn" type="button">See the reminder plan</button></div></div>
+</main>
+<script>
+{
+  /* ---- shared by every option of this type: a painting firm, its customers and 31 open invoices. Amounts are in cents ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const cash = (c) => ui.money(c / 100, ''), money = (c) => ui.money(c / 100);
+  const toCents = (t) => { const s = String(t).replace(/[\s,$]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? Math.round(parseFloat(s) * 100) : NaN; };
+  const TODAY = '2026-12-28', at = (iso) => D.fromIso(iso), day = (iso) => D.text(at(iso)), weekday = (iso) => `${D.DAYS[at(iso).getDay()].slice(0, 3)} ${day(iso)}`, plus = (iso, n) => D.iso(D.addDays(at(iso), n));
+  const gap = (a, b) => Math.round((at(b) - at(a)) / 864e5), lateBy = (iso) => gap(iso, TODAY), plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const dueText = (iso) => { const n = lateBy(iso); return n > 0 ? `${plural(n, 'day')} late` : n === 0 ? 'due today' : `due in ${plural(-n, 'day')}`; };
+  const CUSTOMERS = {
+    bell: ['Bellbird Primary School', 'Helen Marsh', '03 5550 0118', 'office@bellbird.example'], river: ['Riverside Property Management', 'Anton Reyes', '03 5550 0164', 'accounts@riverside.example'], west: ['Westbrook Council', 'Accounts payable', '03 5550 0190', 'payables@westbrook.example'],
+    mill: ['Old Mill Flats', 'Carol Whitby', '03 5550 0127', 'manager@oldmillflats.example'], green: ['Greenfield Real Estate', 'Sam Petrou', '03 5550 0153', 'sam@greenfield.example'], kings: ['Kingsford Medical Centre and Specialist Consulting Rooms', 'Dr Amira Haddad', '03 5550 0171', 'admin@kingsford.example'],
+    acacia: ['Acacia Early Learning Centre', 'Joanne Pike', '03 5550 0139', 'joanne@acacia.example'], dental: ['Northgate Dental', 'Peter Lam', '03 5550 0102', 'accounts@northgate.example'], pell: ['Pellrowe Architects', 'Priya Raghunathan', '03 5550 0185', 'priya@pellrowe.example'],
+    moreau: ['Daniel Moreau', 'Daniel Moreau', '0491 570 156', 'daniel.moreau@mail.example'], summit: ['Summit Physiotherapy', 'Kate Doyle', '03 5550 0146', 'hello@summit.example'], falk: ['Ingrid Falkenrath', 'Ingrid Falkenrath', '0491 570 157', 'ingrid@falkenrath.example'],
+    harlow: ['Harlow and Finch Solicitors', 'Maria Costa', '03 5550 0199', 'maria@harlowfinch.example'], cafe: ['Corner Street Cafe', 'Lee Tran', '03 5550 0111', 'lee@cornerstreet.example'], bakery: ['Harbour Bakery', 'Nina Olsen', '03 5550 0133', 'nina@harbourbakery.example'], okafor: ['Tamsin Okafor', 'Tamsin Okafor', '0491 570 158', 'tamsin@okafor.example'],
+  };
+  const nameOf = (k) => CUSTOMERS[k][0];
+  const INVOICES = [
+    ['2019', 'kings', '2026-09-18', 198000, 0, 'Waiting room, two coats'], ['2025', 'green', '2026-10-09', 110000, 0, 'Unit 4, walls and ceilings'], ['2031', 'mill', '2026-10-28', 240000, 0, 'Stairwells, blocks A and B'], ['2036', 'cafe', '2026-10-30', 56000, 0, 'Shopfront trim'],
+    ['2046', 'bell', '2026-11-06', 385000, 0, 'Classrooms 1 to 4'], ['2052', 'dental', '2026-11-20', 132000, 66000, 'Reception and two surgeries'], ['2058', 'acacia', '2026-11-28', 154000, 0, 'Nap room and hallway'], ['2060', 'cafe', '2026-11-30', 32000, 0, 'Menu wall'],
+    ['2063', 'kings', '2026-11-28', 64000, 0, 'Second coat, consulting room 2'], ['2064', 'summit', '2026-12-14', 93500, 0, 'Treatment rooms'], ['2069', 'falk', '2026-12-14', 118000, 0, 'Living room and stairs'], ['2071', 'river', '2026-12-04', 64000, 0, '12 Quay Street, front door and hall'],
+    ['2072', 'mill', '2026-12-14', 64000, 0, 'Letterbox area'], ['2073', 'green', '2026-12-14', 77000, 0, 'Unit 9, bathroom ceiling'], ['2074', 'river', '2026-12-14', 45000, 0, '8 Mason Lane, bin room doors'], ['2077', 'okafor', '2026-12-17', 29500, 0, 'Two window frames'],
+    ['2078', 'bakery', '2026-12-21', 42000, 0, 'Shop counter wall'], ['2079', 'bell', '2026-12-18', 126500, 0, 'Staff kitchen'], ['2080', 'west', '2026-12-21', 231000, 0, 'Library reading room'], ['2082', 'moreau', '2026-12-28', 175000, 0, 'Garage door and eaves'],
+    ['2083', 'pell', '2026-12-31', 192500, 0, 'Studio, ground floor'], ['2084', 'harlow', '2026-12-29', 104500, 0, 'Meeting room'], ['2085', 'dental', '2026-12-30', 88000, 0, 'Corridor touch-up'], ['2087', 'west', '2027-01-04', 660000, 0, 'Community hall, outside'],
+    ['2088', 'river', '2027-01-05', 121000, 0, '3 Fenton Road, unit 2'], ['2089', 'green', '2027-01-05', 143000, 0, 'Unit 11, whole flat'], ['2090', 'acacia', '2027-01-06', 71500, 0, 'Fence and gate'], ['2091', 'summit', '2027-01-07', 49500, 0, 'Front office'],
+    ['2092', 'river', '2027-01-08', 38500, 0, '12 Quay Street, back fence'], ['2093', 'mill', '2027-01-10', 45000, 0, 'Laundry ceiling'], ['2094', 'bell', '2027-01-11', 297000, 0, 'Assembly hall trim'],
+  ].map(([no, who, due, total, paid, what]) => ({ id: `INV-${no}`, who, due, total, paid, what, left: total - paid }));
+  const invoice = (id) => INVOICES.find((i) => i.id === id), owedBy = (k) => INVOICES.filter((i) => i.who === k);
+
+  /* ---- this option ---- */
+  const KIND = { '-3': 'Heads-up, due in 3 days', 0: 'Due today', 7: 'First reminder, 7 days late', 14: 'Second reminder, 14 days late', 30: 'Third reminder, 30 days late' };
+  const READY = () => [{ k: 'acacia', ids: ['INV-2058'], d: 30 }, { k: 'green', ids: ['INV-2073'], d: 14 }, { k: 'river', ids: ['INV-2071', 'INV-2074'], d: 14, kind: 'Second reminder, 24 and 14 days late' }, { k: 'summit', ids: ['INV-2064'], d: 14 }, { k: 'moreau', ids: ['INV-2082'], d: 0 }, { k: 'pell', ids: ['INV-2083'], d: -3 }];
+  const HELD = () => [
+    { k: 'west', ids: ['INV-2080'], d: 7, why: 'They paid this morning', icon: 'bank', bank: ['28 Dec', 'WESTBROOK CC <mark>INV 2080</mark>', '<mark>2,310.00</mark>'], yes: 'Mark as paid', no: 'Send anyway' },
+    { k: 'bakery', ids: ['INV-2078'], d: 7, why: 'They probably paid this morning', icon: 'bank', bank: ['28 Dec', 'HBR BKY PTY LTD', '<mark>420.00</mark>'], more: 'Same amount and a name that is close, but no invoice number.', yes: 'It is theirs', no: 'Not theirs, send' },
+    { k: 'mill', ids: ['INV-2072'], d: 14, why: 'Promised for Friday 1 January', icon: 'calendar', more: 'Carol Whitby told you on 21 December. If nothing comes, this goes out on Monday 4 January.', no: 'Send anyway' },
+    { k: 'kings', ids: ['INV-2063'], d: 30, why: 'Their question has no answer yet', icon: 'chat', more: '"Which room was the second coat for?" Asked on 14 December.', link: 'Answer it', no: 'Send anyway' }];
+  let ready, held, off, opened = null, sent = false, leaving = false, old = false, timer, go;
+  const sum = (r) => r.ids.reduce((a, id) => a + invoice(id).left, 0), going = () => ready.filter((r) => !off.has(r.k));
+  function letter(r) { const [, person] = CUSTOMERS[r.k], many = r.ids.length > 1; return `Hello ${person === 'Accounts payable' ? 'all' : person.replace('Dr ', '').split(' ')[0]},\n\n${many ? `These invoices are still open:\n${r.ids.map((id) => `${id}, due ${day(invoice(id).due)}, ${money(invoice(id).left)}`).join('\n')}\nTogether that is ${money(sum(r))}.` : r.d < 0 ? `A short note that ${r.ids[0]} for ${money(sum(r))} is due on ${day(invoice(r.ids[0]).due)}.` : `${money(sum(r))} for ${r.ids[0]} ${r.d === 0 ? 'is due today' : `has been open since ${day(invoice(r.ids[0]).due)}`}.`} You can pay by card or bank transfer from this email.\n\nRosa, Lark and Ladder`; }
+  function draw() {
+    const n = going().length, total = going().reduce((a, r) => a + sum(r), 0);
+    by('h').textContent = sent ? `${plural(n, 'reminder')} ${leaving ? 'on the way' : 'sent'}` : n ? `${plural(n, 'reminder')} to send today` : 'Nothing to send today'; by('sub').textContent = `${sent ? (leaving ? 'They leave in 10 seconds, so you can still undo.' : 'Today.') : `They ask for ${money(total)}.`}${old ? '' : ' Bank read today at 6:10 am.'}`;
+    for (const b of $$('[data-send]')) { b.hidden = sent || !n; b.textContent = `Send ${plural(n, 'reminder')}`; } by('mbar').hidden = sent || !n; by('old').hidden = !old; by('ready-h').hidden = sent; by('held-p').hidden = !held.length; by('held-t').textContent = `Held back, ${held.length}`; by('ready-t').textContent = sent ? `${leaving ? 'Sending' : 'Sent'}, ${n}` : `Ready, ${ready.length}`;
+    by('held').innerHTML = held.map((r) => `<li data-k="${r.k}"><div class="ui-two ui-two--wrap"><span>${esc(nameOf(r.k))}</span><small class="num">${r.ids.join(', ')}, ${cash(sum(r))}</small></div><div class="why"><b>${ui.icon(r.icon, 'sm')}${r.why}</b>${r.bank ? `<p class="proof" aria-label="Line in the bank"><span>${r.bank[0]}</span><span>${r.bank[1]}</span><span>${r.bank[2]}</span></p>` : ''}${r.more ? `<p class="t-small t-muted">${r.more}</p>` : ''}</div><div class="do">${r.yes ? `<button class="ui-btn ui-btn--sm" type="button" data-yes>${r.yes}</button>` : r.link ? `<button class="ui-btn ui-btn--sm" type="button" data-answer>${r.link}</button>` : ''}<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-no>${r.no}</button></div></li>`).join('');
+    by('ready').innerHTML = (sent ? going() : ready).map((r) => `<li data-k="${r.k}"><div class="rrow">${sent ? `<span style="color:var(--good)">${ui.icon('check', 'sm')}</span>` : `<input class="ui-check" type="checkbox"${off.has(r.k) ? '' : ' checked'} aria-label="Send to ${esc(nameOf(r.k))}">`}<span class="ui-two"><span>${esc(nameOf(r.k))}</span><small>${r.ids.join(', ')}</small></span><span class="kind t-small t-muted">${r.kind ?? KIND[r.d]}</span><span class="ui-num">${cash(sum(r))}</span><button class="ui-btn ui-btn--ghost ui-btn--icon tog" type="button" data-read aria-expanded="${opened === r.k}" aria-label="Read the email to ${esc(nameOf(r.k))}">${ui.icon('chevron-down')}</button></div>${opened === r.k ? `<div class="letter"><p class="t-small t-muted">To ${CUSTOMERS[r.k][3]}</p><pre>${esc(letter(r))}</pre></div>` : ''}</li>`).join('');
+  }
+  const near = (n) => ($$('#held > li')[Math.min(n, held.length - 1)]?.querySelector('button') ?? by('h')).focus({ preventScroll: true });
+  function leave(k, to, text) {
+    const n = held.findIndex((r) => r.k === k), r = held[n]; held.splice(n, 1); if (to === 'ready') { ready.push(r); off.delete(k); } draw(); near(n);
+    ui.toast(text, { action: 'Undo', ms: 10000, onAction() { ready = ready.filter((x) => x !== r); if (!held.includes(r)) held.splice(n, 0, r); draw(); } });
+  }
+  by('held').onclick = (e) => { const b = e.target.closest('button'), k = b?.closest('[data-k]').dataset.k; if (!b) return; const r = held.find((x) => x.k === k);
+    if ('yes' in b.dataset) leave(k, 'paid', `${r.ids[0]} is paid. No reminder goes out.`); if ('no' in b.dataset) { if (sent) { leave(k, 'sent', `Reminder sent to ${nameOf(k)}`); return; } leave(k, 'ready', `${nameOf(k)} is on the list to send`); } if ('answer' in b.dataset) ui.toast(`Opens the message from ${CUSTOMERS[k][1]}`); };
+  by('ready').onclick = (e) => { const b = e.target.closest('[data-read]'); if (!b) return; const k = b.closest('[data-k]').dataset.k; opened = opened === k ? null : k; draw(); $(`#ready [data-k="${k}"] [data-read]`).focus({ preventScroll: true }); };
+  by('ready').onchange = (e) => { const k = e.target.closest('[data-k]').dataset.k; e.target.checked ? off.delete(k) : off.add(k); draw(); $(`#ready [data-k="${k}"] .ui-check`).focus({ preventScroll: true }); ui.say(`${plural(going().length, 'reminder')} to send`); };
+  document.addEventListener('click', (e) => { if (!e.target.closest('[data-send]')) return; const n = going().length; sent = leaving = true; opened = null; draw(); clearTimeout(go); go = setTimeout(() => { leaving = false; draw(); }, 10000); by('h').focus(); ui.toast(`Sending ${plural(n, 'reminder')}`, { action: 'Undo', ms: 10000, onAction() { clearTimeout(go); sent = leaving = false; draw(); by('h').focus(); } }); });
+  by('refresh').onclick = async () => { const b = by('refresh'); b.setAttribute('aria-busy', 'true'); clearTimeout(timer); timer = setTimeout(() => { b.removeAttribute('aria-busy'); old = false; const bank = HELD().filter((r) => r.bank); ready = ready.filter((r) => !bank.some((x) => x.k === r.k)); held = [...bank, ...held]; draw(); by('h').focus(); ui.toast('3 new bank lines read. 2 customers are held back.'); }, 1100); };
+  by('auto').onchange = () => ui.toast(by('auto').checked ? 'From tomorrow the ready ones go out at 10 am' : 'Reminders wait for you again');
+  document.addEventListener('ui:state', ({ detail: { state: s } }) => {
+    ready = READY(); held = HELD(); off = new Set(); sent = s === 'sent'; leaving = false; clearTimeout(go); old = s === 'bank-not-read'; opened = s === 'email-open' ? 'river' : null; if (old) { ready = [...held.filter((r) => r.bank), ...ready]; held = held.filter((r) => !r.bank); }
+    by('day').hidden = s === 'none-due'; by('none').hidden = s !== 'none-due'; draw();
+  });
+}
+</script>
+</body>
+</html>

@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. The new row in its final place, here at the top, in full colour
 3. "New" where the number will be, because only the server can give the number
 4. The mark: a fixed space in every row, empty in the normal case. "Saving" with a small clock, or "Not saved" in red with Try again and Remove
-5. A small count at the top right, "1 saving" or "1 not saved". It shows on other pages, and on this one when a failed row is scrolled out of sight
+5. A small count at the top right, "1 saving" or "1 not saved". It shows on other pages, and on this one when the words "Not saved" are scrolled out of sight
 
 ## Flow
 
@@ -35,12 +35,12 @@ Rebuild it with the product's own components.
 
 - Nothing but the change itself shows for the first second. A "Saving" that has appeared stays for at least 500 ms.
 - Try again shows "Saving" at once, because a press has to be answered.
-- Check what you can before adding: an empty customer, a total of 0 or one of $1,000,000 or more is refused in the form, and no row appears.
+- Check what you can before adding: an empty customer, a total of 0 or one of $1,000,000 or more is refused in the form, with a message under that field, and no row appears.
 - Several items can wait at the same time, each with its own mark. One failure does not hold up the others.
 - New rows go on top in the order they were added, and stay there when their numbers arrive or when a retry works.
 - The mark has its space in every row from the start, so no row changes height and no button moves.
 - Changes to the same row: the last one wins. An earlier answer that arrives late is thrown away.
-- What needs the server has to wait. Packing needs an order number, so the box is off on a new row, and pressing it says "Pack it once it is saved".
+- What needs the server has to wait. Packing needs an order number, so the box is off on a new row, and pressing it says "Pack it once it is saved" until the server has answered.
 - Remove takes the row away and offers Undo for 6 seconds. A second press within 500 ms does nothing, because the rows have moved up.
 - The mark offers no way to take back an order that is still saving. In a real product the list's own Delete does that, also once it is saved.
 - Undo on a failed change puts back the last saved value. Pressing the box itself back does the same, and the mark goes without a new save.
@@ -103,6 +103,6 @@ Each row is a card: customer and total, then number and status, then Packed. The
 
 - Feel: The only one where a change needs no waiting: you go straight on to the next.
 - Reached 10 of 10 goals, 0.6 presses on average, ease 6 of 7
-- Easy: Three orders in a row were typed without waiting for the first, and kept their order when the numbers came; A failure keeps the row and all that was typed, and one press tries again; A failure is counted at the top when its row is scrolled away or you are on another page
-- Hard: "Saving" and saved differ only by a small mark, so a quick look does not tell if it is really in; An order added by mistake has no way back until it fails; It helps with changes only: it does nothing for rows that still have to load
+- Easy: Three orders in a row were typed while the first was still saving, and got their numbers in the right order; A failure keeps the row and all that was typed, and one press tries again; When a failed row is scrolled away, or you are on another page, a count at the top leads back to it
+- Hard: Saved looks the same as the first second of saving, so a quick look does not tell if it is really in; An order added by mistake has no way back while it saves; It helps with changes only: it does nothing for rows that still have to load; After Try again by keyboard, focus moves to the Packed box when the save is done, so a late Space ticks it
 - Verdict: ship

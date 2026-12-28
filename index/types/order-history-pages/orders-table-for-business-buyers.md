@@ -4,12 +4,12 @@
 A table with buyer, reference, status, total and invoice, to filter, tick and export.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Companies with several buyers, an accountant, and order numbers of their own
 - Avoid when: People buy for themselves. A table of numbers tells them nothing
 - Gains: Sort, filter and add up any set of orders; Matches the books: reference, buyer, invoice, export; Orders over a limit can be approved right above it; 14 orders in view at once
-- Costs: No pictures, so nobody recognises an order by sight; Buying again needs the order opened first; Reference and place drop out on a phone
+- Costs: No pictures and no goods until you search, so nobody recognises an order by sight; Buying again needs the order opened first; Reference and place drop out on a phone
 - Seen in: BigCommerce B2B Edition (company orders), Optimizely B2B Commerce (order history)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/orders-table-for-business-buyers.html (add `?state=filtered`, `?state=awaiting-approval`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/orders-table-for-business-buyers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/orders-table-for-business-buyers-phone.jpg)
@@ -28,14 +28,14 @@ Rebuild it with the product's own components. Not tested yet.
 1. The table opens newest first, everyone's orders, any time.
 2. Set Tom Iyer and This quarter: the rows and the sum under the table follow at once.
 3. Press a column head to sort, again to turn it round.
-4. Press the order number for the whole order.
-5. Any order opens in a drawer from the right, 480 px: "Order 48102", the status as its title, the steps while it is under way, the goods with prices, totals, then placed by, reference, address and card. Foot: Invoice at the left, Return items and Buy again at the right. Closing it leaves the list where it was.
+4. Press a row for the whole order. With the keyboard, its number.
+5. Any order opens in a drawer from the right, 480 px: "Order 48102", the status as its title, the steps while it is under way, the goods with prices, totals with "Paid in the end" after a refund, then placed by, reference, address and card. In a finished order each product has its own Buy again with the quantity of last time. Foot: Invoice at the left, Return items and Buy all again at the right. Closing it leaves the list where it was.
 6. Tick rows, press Invoices: all of them on one sheet after another, to print or save as one PDF.
 7. Approve: the row stays in place and says Approved with Undo beside it, and the order appears in the table as Preparing. Decline asks for a reason first.
 
 ## Behaviour
 
-- Filters add up. The search looks through number, reference, items and people.
+- Filters add up. The search looks through number, reference, items and people. A row found by an item names it under the number: "2 x Copy paper".
 - Times that match the books: this month, last month, this quarter, then years.
 - The sum leaves out cancelled and declined orders and names refunds separately.
 - Export CSV takes what the filters leave, all pages: order, invoice, date, buyer, reference, place, status, total, refunded.
@@ -91,3 +91,11 @@ Rows turn into two-line entries: number and total, then date, buyer and invoice,
 - [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
 - [Transaction history pages](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
 - [Orders and dispatch](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md): Get every order packed, sent and settled on time, and notice the few that need a decision.
+
+## Tested by agents, not by people
+
+- Feel: Fast for somebody with a reference or a buyer in mind, blank for somebody who remembers a product.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 4.9 of 7
+- Easy: The invoice is in the row, for one order or for all ticked ones; The sum under the table follows every filter; Cancelled orders are easy to tell apart in one column
+- Hard: No goods until you search, so buying and returning start with typing; On its way without a day; On a phone the filters come before the first order
+- Verdict: ship

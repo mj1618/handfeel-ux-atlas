@@ -82,8 +82,8 @@ Full screen with the same groups in one scroll, 60 px rows. The question about a
 
 ## Tested by agents, not by people
 
-- Feel: The answer is highlighted when it opens, with a reason you can check. Typing is optional.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 6.2 of 7
-- Easy: Click and Enter gave the work to the least busy person; The two Emmas differ in status, team and workload; “billing” listed that team with the available person first
-- Hard: Nobody fits: the message offers no next step, though a team can be chosen; The list is about 600 px tall and scrolls in a short window
+- Feel: It answers before you type: the free person is highlighted, with the reason.
+- Reached 10 of 10 goals, 2.3 presses on average, ease 6.2 of 7
+- Easy: Two presses gave the work to the least busy person; The two Emmas have the same initials but differ in status, team and workload; “billing” listed that team, whoever is free soonest first
+- Hard: “nadia” found nobody and gave no next step; clearing the field and giving it to a team took four presses; The list is over 600 px tall. The last team is only partly in sight and needs a scroll
 - Verdict: ship

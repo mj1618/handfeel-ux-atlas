@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<html data-ui-toasts="center" lang="en-AU" data-theme="plain" data-today="2026-12-28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -201,12 +201,12 @@ function told(li, from, to, before) {
   if (fails) return;
   ui.toast(`${p.name} moved from ${from + 1} to ${to + 1}`, { action: 'Undo', onAction() { slide(list, () => list.append(...before)); number(); save(); glow(li); } });
 }
-function shift(li, to, focus) {
+function shift(li, to, focus, since) {
   const all = rows(), from = all.indexOf(li);
   if (sorted || to < 0 || to >= all.length) return;
   slide(list, () => { if (to > from) all[to].after(li); else if (to < from) all[to].before(li); });
   li.querySelector(focus).focus({ preventScroll: true }); li.scrollIntoView({ block: 'nearest' });
-  told(li, from, to, all);
+  if (since) told(li, since.indexOf(li), to, since); else told(li, from, to, all);
 }
 
 /* Dragging */
@@ -227,9 +227,11 @@ list.addEventListener('click', (e) => {
   const b = e.target.closest('.up, .down, .grab'); if (!b) return;
   let li = b.closest('li'), way = b.classList.contains('down') ? 1 : -1;
   if (b.matches('.grab')) { if (!sorted && !b.dataset.dragged) { if (e.detail) li.querySelector('.dots').click(); else hold(li); } return; }
-  if (e.detail && last && Date.now() - last.at < 1500 && last.way === way) li = last.li;
-  shift(li, rows().indexOf(li) + way, way > 0 ? '.down' : '.up');
-  last = e.detail ? { li, way, x: e.clientX, y: e.clientY, at: Date.now() } : null;
+  /* Presses in a row count as one move: one message, one Undo */
+  const more = e.detail && last && Date.now() - last.at < 1500 && last.way === way, since = more ? last.since : rows();
+  if (more) li = last.li;
+  shift(li, rows().indexOf(li) + way, way > 0 ? '.down' : '.up', since);
+  last = e.detail ? { li, since, way, x: e.clientX, y: e.clientY, at: Date.now() } : null;
 });
 
 /* The menu */

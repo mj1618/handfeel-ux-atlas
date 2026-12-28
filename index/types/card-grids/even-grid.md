@@ -93,9 +93,9 @@ Two columns, 12 px apart, with square pictures. The stock goes under the price. 
 
 ## Tested by agents, not by people
 
-- Feel: Calm and quick to look over. Prices and stock sit on one line across a row, so exceptions stand out.
-- Reached 8 of 10 goals, 1.6 presses on average, ease 5.1 of 7
-- Easy: Finding a thing by its look: one press; The whole card can be pressed; Coming back lands on the same card, also after Show 24 more
-- Hard: About eight cards on a screen, so 48 products are five screens; Comparing figures needs a change of order; Nothing can be done to a product from here
+- Feel: The calmest one. Pictures are large, facts line up along a row, and there is nothing to learn.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.2 of 7
+- Easy: Recognising a thing and opening it: one press; Coming back: same card, same place, also after Show 24 more; Highest price and lowest stock are each one choice in the order menu
+- Hard: No search, so a thing far down is found by scrolling; Nothing can be changed from here
 - Still open: Reloading the page forgets the order and how many cards were shown
 - Verdict: ship

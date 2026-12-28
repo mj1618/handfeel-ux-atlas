@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate change preview on past orders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { max-width: 1040px; margin-inline: auto; }
+.ui-pagehead__lead { text-wrap: pretty; }
+.act { min-height: 32px; } p { text-wrap: pretty; }
+.ui-page { max-width: 1120px; }
+.two { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px 56px; align-items: start; }
+.form { display: grid; gap: 20px; position: sticky; top: 24px; } .form .ui-btn { justify-self: start; } .form .ui-row { gap: 8px; }
+.res { min-width: 0; display: grid; gap: 24px; } .head h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .head p { margin: 4px 0 0; color: var(--text-muted); max-width: 66ch; }
+.hist { margin: 0; } .hist figcaption { font-weight: var(--fw-medium); margin-bottom: 4px; } .plot { position: relative; height: 150px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--line-press); padding-top: 26px; } .b { flex: 1; min-width: 0; display: flex; flex-direction: column-reverse; gap: 1px; height: 100%; } .b i { display: block; }
+.k1 { background: color-mix(in oklab, var(--text) 26%, var(--surface)); } .k2 { background: color-mix(in oklab, var(--accent) 34%, var(--surface)); } .k3 { background: var(--accent); }
+.mark { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--text); } .mark span { position: absolute; top: -2px; left: 6px; white-space: nowrap; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-medium); } .mark.old { border-left: 1.5px dashed var(--text-muted); } .mark.old span { color: var(--text-muted); font-weight: var(--fw-regular); } .mark.l span { left: auto; right: 6px; }
+.ax { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-12); padding-top: 4px; } .leg { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 8px 0 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .leg li { display: flex; align-items: center; gap: 6px; } .leg i { width: 10px; height: 10px; border-radius: 2px; }
+.more { justify-self: start; } .ui-table td b { font-weight: var(--fw-strong); }
+@media (max-width: 820px) { .two { grid-template-columns: minmax(0, 1fr); } .form { position: static; } .form .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li><a href="#shipping">Shipping</a></li><li aria-current="page">Change a rate</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Try a new delivery price</h1></div>
+    <p class="ui-pagehead__lead">Type a price and see what it would have done to orders you already had. Customers see nothing until you use it.</p>
+  </header>
+  <div class="two">
+    <form class="form" id="f" autocomplete="off">
+      <div class="ui-field"><label class="ui-label" for="zone">Zone</label><span class="ui-select"><select id="zone"></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="price">Standard delivery</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" aria-describedby="price-h price-e"></div><p class="ui-help" id="price-h"></p><p class="ui-error" id="price-e" hidden><i data-ui-icon="alert sm"></i><span>Enter a price, or 0</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="free">Free from</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="free" inputmode="decimal" placeholder="Never free" aria-describedby="free-h free-e"></div><p class="ui-help" id="free-h"></p><p class="ui-error" id="free-e" hidden><i data-ui-icon="alert sm"></i><span>Enter an amount, or leave it empty</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="span">Compare with orders from</label><span class="ui-select"><select id="span"><option value="30">The last 30 days</option><option value="90">The last 90 days</option></select></span></div>
+      <div class="ui-row"><button class="ui-btn ui-btn--primary" id="use">Use these prices</button><button class="ui-btn" type="button" id="reset">Put back</button></div>
+    </form>
+    <div class="res"><div class="head" id="head" aria-live="polite"></div>
+      <figure class="hist" id="hist"><figcaption>Orders by total</figcaption><div class="plot" id="plot" role="img"></div><div class="ax" aria-hidden="true"><span>$0</span><span>$100</span><span>$200</span><span>$300+</span></div><ul class="leg" id="leg"></ul></figure>
+      <div id="tab"><div class="ui-figs" role="tablist" aria-label="Orders by effect" id="figs"></div><div id="rows"></div></div></div>
+  </div>
+</main>
+<script>
+/* The same shop in every option: an invented Melbourne homewares shop that sends to 14 countries. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, money = ui.money;
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const num = (s) => { const t = String(s).replace(/[$%,\s]|kg/gi, ''); return t === '' || !/^\d*\.?\d*$/.test(t) || t === '.' ? null : +t; };
+const kg = (n) => `${+n.toFixed(3)} kg`;
+/* rate: kind 'always', 'weight' (over min kg, up to max kg); free = free from this order total */
+const ZONES = [
+  { id: 'mel', name: 'Melbourne metro', places: ['Australia'], post: [[3000, 3207]], rates: [{ id: 'm1', name: 'Standard', days: '1 to 2 days', price: 8, free: 80, max: 22 }, { id: 'm2', name: 'Same day', days: 'Ordered by 11 am', price: 15, max: 10 }] },
+  { id: 'aus', name: 'Australia', places: ['Australia'], post: null, rates: [{ id: 'a1', name: 'Standard', days: '3 to 6 days', price: 12, free: 120, max: 22 }, { id: 'a2', name: 'Express', days: 'Next working day', price: 19.5, max: 22 }] },
+  { id: 'nz', name: 'New Zealand', places: ['New Zealand'], post: null, rates: [{ id: 'n1', name: 'Standard', days: '5 to 8 days', price: 18, free: 200, max: 20 }] },
+  { id: 'asia', name: 'Asia', places: ['Hong Kong', 'Japan', 'Malaysia', 'Singapore', 'South Korea'], post: null, rates: [{ id: 's1', name: 'Standard, small parcel', days: '6 to 10 days', price: 28, max: 2 }, { id: 's2', name: 'Standard, large parcel', days: '6 to 10 days', price: 46, min: 2, max: 10 }] },
+  { id: 'eur', name: 'Europe', places: ['France', 'Germany', 'Ireland', 'Netherlands', 'United Kingdom'], post: null, rates: [{ id: 'e1', name: 'Standard, small parcel', days: '8 to 14 days', price: 32, max: 2 }, { id: 'e2', name: 'Standard, large parcel', days: '8 to 14 days', price: 58, min: 2, max: 10 }] },
+  { id: 'na', name: 'North America', places: ['Canada', 'United States'], post: null, rates: [{ id: 'u1', name: 'Standard, small parcel', days: '8 to 14 days', price: 30, max: 2 }, { id: 'u2', name: 'Standard, large parcel', days: '8 to 14 days', price: 54, min: 2, max: 10 }] },
+];
+const WORLD = {
+  Oceania: ['Australia', 'Fiji', 'New Caledonia', 'New Zealand', 'Papua New Guinea', 'Samoa', 'Tonga', 'Vanuatu'],
+  Asia: ['Bahrain', 'Bangladesh', 'Brunei', 'Cambodia', 'Hong Kong', 'India', 'Indonesia', 'Israel', 'Japan', 'Jordan', 'Kuwait', 'Laos', 'Macao', 'Malaysia', 'Maldives', 'Mongolia', 'Nepal', 'Oman', 'Pakistan', 'Philippines', 'Qatar', 'Saudi Arabia', 'Singapore', 'South Korea', 'Sri Lanka', 'Taiwan', 'Thailand', 'Türkiye', 'United Arab Emirates', 'Vietnam'],
+  Europe: ['Austria', 'Belgium', 'Bosnia and Herzegovina', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France', 'Germany', 'Greece', 'Hungary', 'Iceland', 'Ireland', 'Italy', 'Latvia', 'Lithuania', 'Luxembourg', 'Malta', 'Netherlands', 'Norway', 'Poland', 'Portugal', 'Romania', 'Serbia', 'Slovakia', 'Slovenia', 'Spain', 'Sweden', 'Switzerland', 'United Kingdom'],
+  'North America': ['Bahamas', 'Barbados', 'Canada', 'Costa Rica', 'Dominican Republic', 'Guatemala', 'Jamaica', 'Mexico', 'Panama', 'United States'],
+  'South America': ['Argentina', 'Bolivia', 'Brazil', 'Chile', 'Colombia', 'Ecuador', 'Paraguay', 'Peru', 'Uruguay'],
+  Africa: ['Botswana', 'Egypt', 'Ghana', 'Kenya', 'Mauritius', 'Morocco', 'Namibia', 'Nigeria', 'Rwanda', 'South Africa', 'Tanzania', 'Tunisia'],
+};
+const ALL = Object.values(WORLD).flat();
+</script>
+<script>
+/* Orders of the last 90 days, made from a fixed seed so every visit shows the same ones */
+let seed = 4182; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const FIRST = 'Aisha Ben Carla Dev Elena Farid Grace Hugo Imani Jonas Keiko Liam Mina Noor Oscar Priya Quentin Rosa Samir Tessa Uma Viktor Wendy Yusuf Zoe'.split(' '), LAST = 'Abara Brandt Costa Dhillon Eriksen Farrugia Gallagher Haddad Ito Jovanovic Kaur Lindqvist Moretti Nguyen Okafor Petrov Reyes Siddiqui Tan Vasquez Webb Zhang'.split(' ');
+const PLACE = { mel: 'Brunswick,Footscray,St Kilda,Richmond,Preston'.split(','), aus: 'Bendigo,Hobart,Newcastle,Perth,Townsville,Wagga Wagga'.split(','), nz: 'Dunedin,Napier,Wellington'.split(','), eur: ['Leeds'] };
+const NOW = { mel: { price: 8, free: 80 }, aus: { price: 12, free: 120 }, nz: { price: 18, free: 200 }, eur: { price: 32, free: null } };
+const make = (z, n) => Array.from({ length: n }, (_, i) => { const f = NOW[z].free ?? 150, bump = rnd() < .22; const t = Math.round((bump ? f + rnd() * 18 : 18 + (rnd() + rnd() * rnd() * 1.6) * f * 1.05) * 100) / 100; return { z, ago: Math.floor(i * 90 / n), total: t, name: `${FIRST[Math.floor(rnd() * FIRST.length)]} ${LAST[Math.floor(rnd() * LAST.length)]}`, to: PLACE[z][Math.floor(rnd() * PLACE[z].length)], cost: Math.round((NOW[z].price * (.78 + rnd() * .5) + t * .012) * 100) / 100 }; });
+const ORDERS = [...make('aus', 548), ...make('mel', 396), ...make('nz', 13)].sort((a, b) => a.ago - b.ago).map((o, i) => ({ ...o, id: 4182 - i }));
+const now = structuredClone(NOW), Zs = ZONES.filter((z) => ['mel', 'aus', 'nz', 'eur'].includes(z.id));
+$('zone').innerHTML = Zs.map((z) => `<option value="${z.id}">${z.name}</option>`).join('');
+let z = 'aus', tab = 'all', shown = 8, last = '';
+const pay = (o, r) => r.free !== null && o.total >= r.free ? 0 : r.price, dayOf = (n) => { const d = ui.date.addDays(ui.date.today(), -n); return n === 0 ? 'Today' : `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const load = () => { $('zone').value = z; $('price').value = now[z].price.toFixed(2); $('free').value = now[z].free?.toFixed(2) ?? ''; };
+const signed = (n) => !n ? 'Same' : `${n > 0 ? '+' : '−'}${money(Math.abs(n))}`;
+function draw() {
+  const cur = now[z], p = num($('price').value), fr = $('free').value.trim() ? num($('free').value) : null, bad = p === null, badF = !!$('free').value.trim() && fr === null;
+  $('price-e').hidden = !bad; $('free-e').hidden = !badF; for (const [e, b] of [['price', bad], ['free', badF]]) b ? $(e).setAttribute('aria-invalid', 'true') : $(e).removeAttribute('aria-invalid');
+  $('price-h').textContent = `${money(cur.price)} now`; $('free-h').textContent = cur.free === null ? 'Never free now' : `${money(cur.free)} now`; if (bad || badF) { $('use').setAttribute('aria-disabled', 'true'); return; }
+  const next = { price: p, free: fr }, same = p === cur.price && fr === cur.free, span = +$('span').value, os = ORDERS.filter((o) => o.z === z && o.ago < span).map((o) => ({ ...o, a: pay(o, cur), b: pay(o, next) })).map((o) => ({ ...o, d: Math.round((o.b - o.a) * 100) / 100 }));
+  $('use').setAttribute('aria-disabled', String(same)); $('reset').hidden = same;
+  const add = (f) => os.reduce((s, o) => s + f(o), 0), a = add((o) => o.a), b = add((o) => o.b), cost = add((o) => o.cost), up = os.filter((o) => o.d > 0), down = os.filter((o) => o.d < 0), nm = Zs.find((x) => x.id === z).name, r0 = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+  $('hist').hidden = $('tab').hidden = !os.length;
+  if (!os.length) { $('head').innerHTML = `<h2>No orders to ${nm} in the last ${span} days</h2><p>There is nothing to compare with. You can still use the new price, or look at a longer time.</p>`; return; }
+  const few = os.length < 20 ? `<div class="ui-alert ui-alert--warn" style="margin-top:12px">${ui.icon('alert')}<div class="ui-alert__body"><p>Only ${many(os.length, 'order')} went to ${nm} in this time. That is too few to rely on.</p></div></div>` : '';
+  const d = b - a; $('head').innerHTML = `<h2>${same ? `You collected ${r0(a)} for delivery` : Math.round(d) ? `You would have collected ${r0(Math.abs(d))} ${d > 0 ? 'more' : 'less'}` : 'You would have collected about the same'}</h2><p>${same ? `From ${many(os.length, 'order')} to ${nm} in the last ${span} days. Carriers charged you ${r0(cost)}. Change a price to compare.` : `${r0(b)} instead of ${r0(a)}, from the same ${many(os.length, 'order')} to ${nm}. Carriers charged you ${r0(cost)}. This assumes people order as before.`}</p>${few}`;
+  /* chart: 30 bars of $10, the last one holds everything above */
+  const N = 30, bins = Array.from({ length: N }, () => [0, 0, 0]); for (const o of os) bins[Math.min(N - 1, Math.floor(o.total / 10))][!o.a === !o.b ? o.b ? 0 : 1 : 2]++; const top = Math.max(...bins.map((x) => x[0] + x[1] + x[2]));
+  const mark = (v, old, t) => v === null || v > 300 ? '' : `<span class="mark${old ? ' old' : ''}${old && fr !== null && fr > v || v > 220 ? ' l' : ''}" style="left:${v / 3}%"><span>${t}</span></span>`, moved = fr !== cur.free;
+  $('plot').innerHTML = bins.map((x) => `<span class="b">${x.map((n, i) => n ? `<i class="k${i + 1}" style="height:${n / top * 100}%"></i>` : '').join('')}</span>`).join('') + (moved ? mark(cur.free, true, `Free from ${r0(cur.free ?? 0)} now`) : '') + mark(fr, false, `Free from ${r0(fr ?? 0)}`);
+  const c = bins.reduce((s, x) => s.map((v, i) => v + x[i]), [0, 0, 0]), flip = os.filter((o) => !o.a !== !o.b), stop = flip.filter((o) => o.b).length; $('plot').setAttribute('aria-label', `${c[0]} orders pay for delivery, ${c[1]} are free${flip.length ? `, ${flip.length} change between the two` : ''}`);
+  $('leg').innerHTML = [['k1', c[0], same ? 'paid for delivery' : 'pay either way'], ['k2', c[1], same ? 'had it free' : 'free either way'], ['k3', c[2], stop === flip.length ? 'would no longer be free' : stop ? 'would change between free and paid' : 'would become free']].filter((x) => x[1]).map(([k, n, t]) => `<li><i class="${k}"></i><span><b class="ui-num" style="color:var(--text)">${n}</b> ${t}</span></li>`).join('');
+  const T = [['all', os.length, 'All orders'], ['up', up.length, 'Pay more'], ['down', down.length, 'Pay less'], ['same', os.length - up.length - down.length, 'No change']];
+  if (!$('figs').children.length) { $('figs').innerHTML = T.map(([v, , t]) => `<button class="ui-fig" role="tab" data-value="${v}" aria-selected="${v === tab}"><b></b><span>${t}</span></button>`).join(''); }
+  T.forEach(([v, n]) => { $('figs').querySelector(`[data-value="${v}"] b`).textContent = n; });
+  const pick = { all: os, up, down, same: os.filter((o) => !o.d) }[tab], sorted = [...pick].sort((x, y) => Math.abs(y.d) - Math.abs(x.d) || x.ago - y.ago);
+  $('rows').innerHTML = sorted.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Order</th><th>To</th><th class="is-num">Total</th><th class="is-num">Paid</th><th class="is-num">Would pay</th><th class="is-num">Change</th></tr></thead><tbody>${sorted.slice(0, shown).map((o) => `<tr><td data-m="title"><span class="ui-two"><span>${o.name}</span><small>#${o.id}, ${dayOf(o.ago)}</small></span></td><td data-m="meta">${o.to}</td><td class="is-num" data-m="meta-end">${money(o.total)}</td><td class="is-num">${o.a ? money(o.a) : 'Free'}</td><td class="is-num">${o.b ? money(o.b) : 'Free'}</td><td class="is-num" data-m="end">${o.d ? `<b>${signed(o.d)}</b>` : '<span class="ui-muted">Same</span>'}</td></tr>`).join('')}</tbody></table></div>${sorted.length > shown ? `<button class="ui-btn act" id="more" style="margin-top:12px">Show ${Math.min(20, sorted.length - shown)} more of ${sorted.length}</button>` : ''}` : `<p class="ui-muted" style="padding:16px 0;margin:0">No order would ${tab === 'up' ? 'pay more' : tab === 'down' ? 'pay less' : 'stay the same'}.</p>`;
+}
+$('f').addEventListener('input', (e) => { if (e.target.id === 'zone') { z = e.target.value; load(); } shown = 8; draw(); });
+for (const id of ['price', 'free']) $(id).addEventListener('blur', () => { const v = num($(id).value); if (v !== null) $(id).value = v.toFixed(2); });
+$('figs').addEventListener('ui:change', (e) => { tab = e.detail.value; shown = 8; draw(); });
+$('rows').addEventListener('click', (e) => { if (e.target.closest('#more')) { const at = shown; shown += 20; draw(); $('more')?.focus(); ui.say(`${shown - at} more orders`); } });
+$('reset').onclick = () => { load(); draw(); $('price').focus(); };
+$('f').onsubmit = (e) => { e.preventDefault(); if ($('use').getAttribute('aria-disabled') === 'true') { if ($('price-e').hidden && $('free-e').hidden) ui.toast('These are the prices you have now. Change one first.'); return; }
+  const old = { ...now[z] }, zz = z; now[z] = { price: num($('price').value), free: $('free').value.trim() ? num($('free').value) : null }; load(); draw(); ui.toast('New orders use these prices. Orders already placed keep theirs.', { action: 'Undo', ms: 10000, onAction: () => { const tried = now[zz]; now[zz] = old; z = zz; $('zone').value = z; $('price').value = tried.price.toFixed(2); $('free').value = tried.free?.toFixed(2) ?? ''; draw(); } }); };
+if (ui.state === 'few-orders') z = 'nz'; if (ui.state === 'no-orders') z = 'eur'; load();
+if (ui.state === 'default' || !ui.state) { $('price').value = '9.95'; $('free').value = '150.00'; }
+if (ui.state === 'few-orders') { $('price').value = '15.00'; }
+if (ui.state === 'lower-threshold') { $('free').value = '80.00'; }
+draw();
+</script>
+</body>
+</html>

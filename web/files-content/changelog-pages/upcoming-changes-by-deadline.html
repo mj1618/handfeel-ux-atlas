@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<html lang="en-AU" data-ui-toasts="left" data-theme="plain" data-today="2026-12-28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@ body { background: var(--surface); }
 .wrap { width: 100%; max-width: calc(1136px + 2 * var(--sp-6)); margin-inline: auto; padding: var(--sp-10) var(--sp-6) var(--sp-16); }
 .head { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-4) var(--sp-8); } .head > div:first-child { flex: 1 1 380px; }
 h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; text-wrap: balance; }
-.head p { margin: var(--sp-1) 0 0; max-width: 62ch; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.head > div:first-child > p { margin: var(--sp-1) 0 0; max-width: 62ch; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
 .lines { margin: 0; padding: 0; list-style: none; }
 .lines li { position: relative; padding: 7px 10px; margin: 0 -10px; border-radius: var(--r-md); scroll-margin-top: 120px; }
 .lines a.t { padding-block: 3px; color: var(--text); text-decoration: none; text-wrap: pretty; } .lines a.t:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -42,7 +42,7 @@ h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-32); line-
 @media (max-width: 640px) {
   h1 { font-size: 28px; line-height: 36px; }
   .pic { min-height: 0; padding: var(--sp-5) var(--sp-3); } .pic .fc text { font-size: 19px; }
-  .lines li { padding-block: 12px; } .lines a.t::after { content: ""; position: absolute; inset: 0; }
+  .lines .ui-badge { display: table; margin: 4px 0 2px; } .lines li { padding-block: 12px; } .lines a.t::after { content: ""; position: absolute; inset: 0; }
   .foot a { display: inline-flex; align-items: center; min-height: 44px; } .foot p { flex-basis: 100%; }
 }
 /* ---- this option ---- */
@@ -290,7 +290,7 @@ $('list').addEventListener('click', e => {
 });
 $('year').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const el = $('d-' + a.dataset.to); document.querySelectorAll('.is-here').forEach(x => x.classList.remove('is-here')); el.classList.add('is-here'); el.scrollIntoView({ block: 'center' }); (el.querySelector('h3') || el.querySelector('button')).focus({ preventScroll: true }); });
 $('scope').addEventListener('ui:change', e => { S.scope = e.detail.value; draw(); });
-function start() { S.done = {}; S.opened = null; S.here.clear(); S.scope = ui.state === 'every-change' ? 'all' : 'us'; if (ui.state === 'all-done') DUE.filter(d => mine(d) && !past(d)).forEach(finish); if (ui.state === 'one-half-done') ticks(DUE[1]).add(0); document.querySelectorAll('#scope button').forEach(b => b.setAttribute('aria-pressed', b.value === S.scope)); draw(); }
+function start() { S.done = {}; S.opened = null; S.here.clear(); S.scope = ui.state === 'every-change' ? 'all' : 'us'; if (ui.state === 'all-done') DUE.filter(d => mine(d) && !past(d)).forEach(finish); if (ui.state === 'one-half-done') ticks(DUE[1]).add(0); document.querySelectorAll('#scope button').forEach(b => b.setAttribute('aria-pressed', b.value === S.scope)); draw(); if (ui.state === 'every-change') requestAnimationFrame(() => $('d-api').scrollIntoView({ block: 'center' })); }
 document.addEventListener('ui:state', start); start();
 </script>
 </body>

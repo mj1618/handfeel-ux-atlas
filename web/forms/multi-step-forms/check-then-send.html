@@ -27,6 +27,7 @@
   .over { display: grid; gap: var(--sp-6); }
   .over__say { display: flex; gap: 10px; align-items: flex-start; } .over__say > .ui-icon { margin-top: 6px; } .over__say > .ui-icon.is-good { color: var(--good); }
   h1:focus, h2:focus, h3:focus { outline: 0; }
+  @media (min-width: 641px) and (max-width: 840px) { .col { padding-inline: var(--sp-6); } }
   @media (max-width: 640px) {
     html { scroll-padding: 16px 0 96px; }
     .bar { padding: 0 var(--sp-2) 0 var(--sp-4); } .bar__more, .bar__saved { display: none; }
@@ -69,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
     phone: { label: 'Phone', type: 'tel', auto: 'tel', none: 'Enter your phone number', ask: 'What is your phone number?', why: 'Only for the ID check, if the video call drops out.', help: 'Only for the ID check, if the video call drops out.' },
     company: { label: 'Business name', auto: 'organization', none: 'Enter the name of the business', ask: 'What is the business called?', why: 'It is printed on your cards and statements.' },
     place: { label: 'Where is it registered?', row: 'Registered in', opts: [['au', 'Australia'], ['nz', 'New Zealand'], ['other', 'Another country']], none: 'Choose the country', ask: 'Where is your business registered?', why: 'We can open accounts in Australia and New Zealand.' },
-    others: { label: 'Does anyone else own 25% or more?', row: 'Other owner', opts: [['no', 'No, only me'], ['yes', 'Yes']], none: 'Choose yes or no', ask: 'Does anyone else own 25% or more of it?', why: 'By law we have to know everybody who owns a large part.' },
+    others: { label: 'Does anyone else own 25% or more?', row: 'Other owner', opts: [['no', 'No, only me'], ['yes', 'Yes']], none: 'Choose yes or no', ask: 'Does anyone else own 25% or more of the business?', why: 'By law we have to know everybody who owns a large part.' },
     oname: { label: 'Other owner’s full name', row: 'Owner’s name', none: 'Enter the other owner’s full name', ask: 'What is the other owner’s full name?', why: 'As it is on their passport or driver licence.' },
     omail: { label: 'Other owner’s email', row: 'Owner’s email', type: 'email', none: 'Enter the other owner’s email address', ask: 'What is the other owner’s email?', why: 'We write to them once, to confirm who they are.', help: 'We write to them once, to confirm who they are.' },
     volume: { label: 'How much will come in each month?', row: 'Monthly turnover', opts: [['low', 'Up to $10,000'], ['mid', '$10,000 to $50,000'], ['high', 'More than $50,000']], none: 'Choose an amount', why: 'A guess is fine. It decides which plans fit you.' },
@@ -161,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- This option ---------- */
   const PARTS = [['Your details', ['name', 'email', 'phone']], ['Business', ['company', 'place', 'others', 'oname', 'omail']], ['Payments', ['volume', 'abroad']], ['Plan and access', ['plan', 'team', 'rights']], ['ID check', ['call', 'note']]];
-  const a = {}, was = {}; let openId = '', draft = null, sworn = false, gone = false;
+  const a = {}, was = {}; let openId = '', draft = null, sworn = false, gone = false, queue = [];
   const rows = () => PARTS.flatMap((p) => p[1]).filter((id) => shown(id, a)), wrong = () => rows().filter((id) => fault(id, a)), nm = (id) => Q[id].row ?? Q[id].label;
   function row(id) {
     if (id === openId) return '<form class="row is-open" id="r-' + id + '" novalidate aria-label="Change ' + nm(id).toLowerCase() + '"><div class="qs">' + field(id, draft) + '</div><div class="foot"><button class="ui-btn ui-btn--primary">Save</button><button class="ui-btn" type="button" id="cancel">Cancel</button></div></form>';
@@ -190,20 +191,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const id = openId, m = fault(id, { ...draft, plan: id === 'plan' ? draft.plan : '' }); mark(id, m); if (m) { goTo(id); return false; }
     const old = says(id, a), before = rows(), bad = wrong(); if (says(id, draft) !== old && !(id in was)) was[id] = old;
     a[id] = draft[id]; close(focus && id);
-    const more = rows().filter((x) => !before.includes(x) && fault(x, a)), late = wrong().filter((x) => x !== id && !bad.includes(x) && !more.includes(x));
-    if (more.length) ui.toast(more.length === 1 ? 'This adds a question: ' + nm(more[0]).toLowerCase() : 'This adds ' + more.length + ' questions', { kind: 'info', action: 'Answer it', onAction: () => change(more[0]) });
+    const more = rows().filter((x) => !before.includes(x) && fault(x, a)), less = before.filter((x) => !rows().includes(x)), late = wrong().filter((x) => x !== id && !bad.includes(x) && !more.includes(x));
+    /* New questions are answered one after the other, without going back to the list in between. */
+    if (more.length) ui.toast(more.length === 1 ? 'This adds a question: ' + nm(more[0]).toLowerCase() : 'This adds ' + more.length + ' questions', { kind: 'info', action: more.length === 1 ? 'Answer it' : 'Answer them', onAction: () => { queue = more; change(more[0]); } });
+    else if (focus && queue.includes(id) && queue.some((x) => rows().includes(x) && fault(x, a))) change(queue.find((x) => rows().includes(x) && fault(x, a)));
     else if (late.length) ui.toast(nm(late[0]) + ' does not fit this any more', { kind: 'warn', action: 'Look at it', onAction: () => change(late[0]) });
+    else if (less.length) ui.toast((less.length === 1 ? 'We no longer need: ' : 'We no longer need these ' + less.length + ': ') + less.map((x) => nm(x).toLowerCase()).join(', '), { kind: 'info' });
     else if (focus) ui.say('Saved. ' + nm(id) + ': ' + (says(id, a) || 'nothing added'));
     return true;
   }
   function close(id) { openId = ''; draft = null; paint(); by('send').classList.add('ui-btn--primary'); if (id) $('#r-' + id + ' [data-change]')?.focus({ preventScroll: true }); }
   by('col').addEventListener('submit', (e) => { e.preventDefault(); save(); });
   listen(by('col'), new Proxy({}, { get: (_, k) => draft?.[k], set: (_, k, v) => { if (draft) draft[k] = v; return true; } }));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openId) { e.preventDefault(); close(openId); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openId) { e.preventDefault(); queue = []; close(openId); } });
   document.addEventListener('change', (e) => { if (e.target.id === 'true') { sworn = e.target.checked; if (sworn) { by('true-e').hidden = true; e.target.removeAttribute('aria-invalid'); } } });
   document.addEventListener('click', (e) => {
     const c = e.target.closest('[data-change]'); if (c) return change(c.dataset.change);
-    if (e.target.closest('#cancel')) return close(openId);
+    if (e.target.closest('#cancel')) { queue = []; return close(openId); }
     if (e.target.closest('#send')) {
       if (openId && !save(false)) return;
       if (wrong().length) { const s = $('#stop .ui-alert'); s.scrollIntoView({ block: 'center' }); return s.focus({ preventScroll: true }); }
@@ -219,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (st === 'something-missing') { delete a.rights; delete a.call; delete a.note; }
   if (st === 'changed') { was.volume = says('volume', { volume: 'low' }); was.phone = '0491 570 110'; Object.assign(a, { volume: 'mid', plan: 'starter' }); }
   if (st === 'editing') { openId = 'plan'; draft = structuredClone(a); }
-  draw(); if (openId) by('send').classList.remove('ui-btn--primary');
+  draw(); if (openId) { by('send').classList.remove('ui-btn--primary'); by('r-' + openId).scrollIntoView({ block: 'center' }); }
   if (st === 'sent') { gone = true; by('leave').hidden = true; by('col').innerHTML = sentPage(a); }
 });
 </script>

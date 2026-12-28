@@ -10,6 +10,8 @@
     "your orders",
     "purchase history",
     "past orders",
+    "order history",
+    "past purchases",
     "order list",
     "orders overview",
     "buy again page",
@@ -41,7 +43,7 @@
     {
       "if": "People buy the same things again: food, office supplies, pet food, refills",
       "use": "purchased-items-list",
-      "because": "One line per product with last quantity and today's price. Nobody has to remember which order it was in."
+      "because": "One line per product with last quantity and today's price, and one press buys it. Nobody has to remember which order it was in. Keep an order list beside it for returns and invoices."
     },
     {
       "if": "Several people buy for one company, and somebody checks it against the books",
@@ -51,7 +53,7 @@
     {
       "if": "The question is \"how much did we spend?\"",
       "use": "order-history-by-month-with-totals",
-      "because": "Months add up by themselves, refunds are taken off, and a search turns the totals into the cost of that product."
+      "because": "Months add up by themselves, refunds are taken off, and a search turns the totals into the cost of that product. For single invoices and references take the table."
     },
     {
       "if": "You are unsure, or only have time for one",
@@ -72,7 +74,7 @@
       "order-cards-by-date": [
         "Newest order, with pictures",
         "Good: on its card",
-        "Fair: whole order at once",
+        "Fair: open the order first",
         "Weak: 3 per screen, search",
         "Weak: one invoice at a time",
         "Good: long scroll"
@@ -80,31 +82,31 @@
       "open-orders-then-past": [
         "The next arrival, very large",
         "Best: steps, no press",
-        "Fair: whole order at once",
+        "Fair: open the order first",
         "Good: 60 px rows",
         "Weak: one invoice at a time",
         "Good: past orders start low"
       ],
       "purchased-items-list": [
         "What you buy most",
-        "Weak: one line on top",
+        "Fair: a note per product",
         "Best: one press, your quantity",
         "Best: 18 lines",
-        "None",
+        "Weak: invoice behind the dates",
         "Good: big buttons"
       ],
       "orders-table-for-business-buyers": [
         "Rows, or what needs approval",
-        "Fair: status only",
-        "Weak: open the order",
+        "Fair: the day needs a press",
+        "Fair: open the order first",
         "Best: filter, sort, pages",
         "Best: reference, invoice, export",
         "Fair: two columns drop out"
       ],
       "order-history-by-month-with-totals": [
         "What this year cost",
-        "Fair: status in the month",
-        "Weak: open the order",
+        "Fair: the day needs a press",
+        "Fair: open the order first",
         "Good: 12 lines a year",
         "Good: refunds taken off, export",
         "Good: bars under the names"
@@ -126,6 +128,8 @@
     "Search that only knows order numbers. People type \"chair\" or \"toner\".",
     "Search that only looks at the last three months while saying \"nothing found\". Search everything, and say so.",
     "A status without a date: \"Shipped\". Write the day it arrives.",
+    "Buy again only for the whole order. Five products land in the basket when one was wanted. Give each product its own button, and the basket a way to take one out.",
+    "Rows that light up under the pointer but only open when the exact words are pressed. Let the whole row open.",
     "Buy again that silently leaves out what is no longer sold, or fails as a whole. Add the rest and name what is missing.",
     "A Return button on something that can no longer go back, or none at all without saying why.",
     "A payment that failed or a missed delivery sitting in the list like any other order. It goes on top, with the deadline.",
@@ -251,7 +255,7 @@
         "costs": [
           "Only two or three orders fit on a screen",
           "An older open order can slip below newer finished ones",
-          "Buy again takes the whole order, not one thing"
+          "One product alone needs the order opened, the button on the card takes them all"
         ]
       },
       "seenIn": [
@@ -262,7 +266,7 @@
         "anatomy": [
           "Shop header, then \"Your orders\" with the account name under it.",
           "One row: search, a select for the time (Last 3 months, 2026, 2025, 2024, Any time), and the number of orders at the right.",
-          "Card, top line on a hairline: date placed (medium weight), order number, who ordered, reference, and the total at the right.",
+          "Card, top line on a hairline: date placed (medium weight), order number as a link, who ordered, reference, and the total at the right.",
           "Card, body left: the status as a 16 px title that says a day, \"Arrives tomorrow, Tuesday 29 December\". One muted line under it: time window, reason or refund.",
           "Card, body: up to five pictures side by side, each with its name in two lines at most and the quantity in bold before it when it is more than one.",
           "Card, right column of 148 px: one or two buttons, the useful one first.",
@@ -271,17 +275,18 @@
         "flow": [
           "The page opens on the last three months, newest first.",
           "Read the title of a card. For most visits that is the answer.",
-          "Press the button of that card, or the title to open the whole order.",
-          "Any order opens in a drawer from the right, 480 px: \"Order 48102\", the status as its title, the steps while it is under way, the goods with prices, totals, then placed by, reference, address and card. Foot: Invoice at the left, Return items and Buy again at the right. Closing it leaves the list where it was.",
+          "Press the button of that card. The number or anywhere else on the card opens the whole order.",
+          "Any order opens in a drawer from the right, 480 px: \"Order 48102\", the status as its title, the steps while it is under way, the goods with prices, totals with \"Paid in the end\" after a refund, then placed by, reference, address and card. In a finished order each product has its own Buy again with the quantity of last time. Foot: Invoice at the left, Return items and Buy all again at the right. Closing it leaves the list where it was.",
           "Type \"toner\": the cards become the orders that hold toner, in all years, with the toner first in each card and the word marked."
         ],
         "behaviour": [
           "Order: what needs the customer first (payment, missed delivery), then by date placed, newest first.",
-          "Actions by status. Preparing: Track, Cancel order. On its way: Track. Late: Ask us to find it, Track. Delivered up to 30 days ago: Buy again, Return items. Older or cancelled: Buy again.",
+          "Actions by status. Preparing: Track, Cancel order. On its way: Track. Late: Ask us to find it, Track. Delivered up to 30 days ago: Buy all again, Return items. Older or cancelled: Buy all again.",
           "Search looks through items, numbers, references, people, months and status while typing. It ignores the time select, which is disabled meanwhile, and says \"12 orders in all years\".",
           "Ten cards at a time. If three or fewer would be left over, they are shown as well.",
-          "Buy again on an order puts in everything still sold, in the same quantities, and names what was left out: \"2 items added to your basket. Desk lamp: no longer sold.\" Undo puts the basket back.",
-          "Return items shows for 30 days after delivery. It lists the goods with a tick box and a quantity, food is shown but cannot be ticked, the sum you get back follows every tick. Sending it gives a label to print, and the order says \"Return requested\".",
+          "An order with several products says Buy all again, one with a single product says Buy again. It puts in everything still sold, in the same quantities, and names what was left out: \"2 items added to your basket. Desk lamp: no longer sold.\" Undo takes out only what that press put in.",
+          "One product alone: open the order and press Buy again on its line. In the basket every line has a bin, with Undo.",
+          "Return items shows for 30 days after delivery. It lists the goods with a tick box and a quantity, food is shown but cannot be ticked, the sum you get back follows every tick. Sending it says \"Return requested\" in the order, with Print return label under it. The rest of the order can still go back within the 30 days, what is already on its way back says \"Already sent back\".",
           "Cancel asks once and names the amount and when the money is back. Undo stays for 6 seconds.",
           "A cancelled order says \"Not charged\" where the total was.",
           "Under the page: \"An order is missing? Add an order placed without signing in\". It asks for the five-digit number and the postcode, and puts the order in its place by date."
@@ -295,12 +300,12 @@
           "Nothing found: what was searched, where, and Clear search"
         ],
         "keyboard": [
-          "Tab: search, time, then title and buttons of each card",
-          "Enter on a title: opens the order, focus on its heading",
-          "Escape: closes it, focus back on the title",
+          "Tab: search, time, then number and buttons of each card",
+          "Enter on a number: opens the order, focus on its heading",
+          "Escape: closes it, focus back on the number",
           "Show more: focus goes to the first new card"
         ],
-        "phone": "Cards in one column. The total stands beside the date, number and buyer below. Three pictures without names and \"+2\", or one picture with its name. Buttons side by side under the pictures, 40 px high.",
+        "phone": "Cards in one column. The total stands beside the date, number and buyer below. Three pictures and \"+2\", with all names under them in two lines at most, or one picture with its name. Buttons side by side under the pictures, 40 px high.",
         "a11y": [
           "An ordered list, each card with its status as h2",
           "The status is always words. Amber and red only repeat them",
@@ -384,13 +389,13 @@
           "Under the steps: small pictures, number of items and sum, order number, who ordered.",
           "The other open orders two in a row, the same parts with a 16 px title and one button.",
           "\"Past orders\" with their number and the search at the right.",
-          "Rows of 60 px: picture, \"Copy paper, ballpoint pens and 1 more\", date, number and buyer under it, status, total, Buy again.",
+          "Rows of 60 px: picture, \"Copy paper, ballpoint pens and 1 more\", date, number and buyer under it, status, total, Buy all again.",
           "Show 20 more."
         ],
         "flow": [
           "The page opens. The first title is the answer to \"when does it come?\".",
-          "Press Track or any title for the whole order.",
-          "Any order opens in a drawer from the right, 480 px: \"Order 48102\", the status as its title, the steps while it is under way, the goods with prices, totals, then placed by, reference, address and card. Foot: Invoice at the left, Return items and Buy again at the right. Closing it leaves the list where it was.",
+          "Press Track, or anywhere on an order, for the whole of it.",
+          "Any order opens in a drawer from the right, 480 px: \"Order 48102\", the status as its title, the steps while it is under way, the goods with prices, totals with \"Paid in the end\" after a refund, then placed by, reference, address and card. In a finished order each product has its own Buy again with the quantity of last time. Foot: Invoice at the left, Return items and Buy all again at the right. Closing it leaves the list where it was.",
           "Something needs the customer: it stands first with a red line round it. Pay opens a small dialog that suggests another card. Choose a day offers three days. After it the order moves to its place by arrival day.",
           "Look for an old one: type in the search. The open part steps aside and one list shows hits from both parts."
         ],
@@ -400,8 +405,9 @@
           "An order moves down as soon as it is delivered or cancelled.",
           "Past orders are newest first, eight at once, then twenty more with each press.",
           "In a search the row shows the picture and the name of what matched, not the first item of the order.",
-          "Buy again on an order puts in everything still sold, in the same quantities, and names what was left out: \"2 items added to your basket. Desk lamp: no longer sold.\" Undo puts the basket back.",
-          "Return items shows for 30 days after delivery. It lists the goods with a tick box and a quantity, food is shown but cannot be ticked, the sum you get back follows every tick. Sending it gives a label to print, and the order says \"Return requested\".",
+          "An order with several products says Buy all again, one with a single product says Buy again. It puts in everything still sold, in the same quantities, and names what was left out: \"2 items added to your basket. Desk lamp: no longer sold.\" Undo takes out only what that press put in.",
+          "One product alone: open the order and press Buy again on its line. In the basket every line has a bin, with Undo.",
+          "Return items shows for 30 days after delivery. It lists the goods with a tick box and a quantity, food is shown but cannot be ticked, the sum you get back follows every tick. Sending it says \"Return requested\" in the order, with Print return label under it. The rest of the order can still go back within the 30 days, what is already on its way back says \"Already sent back\".",
           "Under the page: \"An order is missing? Add an order placed without signing in\". It asks for the five-digit number and the postcode, and puts the order in its place by date."
         ],
         "states": [
@@ -488,8 +494,8 @@
           "A place to offer the successor of something no longer sold"
         ],
         "costs": [
-          "The state of an order is only one line on top",
-          "No totals, invoices or returns here",
+          "Orders on the way are one line on top and a note per product, not a list",
+          "Invoices and returns are two presses away, behind the dates of a product, and there are no totals",
           "Needs an order list beside it for everything else",
           "Lists what people would rather forget, so let them hide a product"
         ]
@@ -517,7 +523,7 @@
         "behaviour": [
           "One line per product and size. Cancelled orders do not count.",
           "The rhythm (\"About every 3 weeks\") shows from four purchases on, as the time between the first and the last divided by the times. Say about, never predict.",
-          "The note under the name, first that fits: in your basket, on the way with its day, no longer sold, out of stock until.",
+          "The note under the name, first that fits: in your basket, on the way with its day, no longer sold, out of stock until. The note about the way opens that order.",
           "Price is today's. If it changed since the last time, \"was $23.90\" stands under it.",
           "No longer sold: grey picture, no price. If there is a successor, its picture, name, price and \"Add this one\". If not, \"Nothing like it in the shop now\".",
           "Out of stock: \"Email me when it is back\" in place of the buttons. Pressing it again takes it back.",
@@ -535,7 +541,7 @@
           "Company with several buyers: everything anyone bought, the dates name the person"
         ],
         "keyboard": [
-          "Tab in a row: times bought, minus, quantity, plus, Buy again",
+          "Tab in a row: the note if it is a link, times bought, minus, quantity, plus, Buy again",
           "Arrow up and down in the quantity: one more, one fewer",
           "Focus stays on Buy again after a press",
           "Escape closes the list of dates"
@@ -544,7 +550,8 @@
         "a11y": [
           "A list with a heading per product",
           "The quantity is named after the product: \"How many: Oat milk, 12 x 1 L\"",
-          "The bar is a status region: \"3 x Coffee beans added\"",
+          "The bar is a status region: \"3 x Coffee beans added\". A search says how many products it found",
+          "Every Buy again is named after its product",
           "Kinds are toggle buttons with aria-pressed"
         ],
         "copy": [
@@ -609,7 +616,7 @@
           "14 orders in view at once"
         ],
         "costs": [
-          "No pictures, so nobody recognises an order by sight",
+          "No pictures and no goods until you search, so nobody recognises an order by sight",
           "Buying again needs the order opened first",
           "Reference and place drop out on a phone"
         ]
@@ -631,13 +638,13 @@
           "The table opens newest first, everyone's orders, any time.",
           "Set Tom Iyer and This quarter: the rows and the sum under the table follow at once.",
           "Press a column head to sort, again to turn it round.",
-          "Press the order number for the whole order.",
-          "Any order opens in a drawer from the right, 480 px: \"Order 48102\", the status as its title, the steps while it is under way, the goods with prices, totals, then placed by, reference, address and card. Foot: Invoice at the left, Return items and Buy again at the right. Closing it leaves the list where it was.",
+          "Press a row for the whole order. With the keyboard, its number.",
+          "Any order opens in a drawer from the right, 480 px: \"Order 48102\", the status as its title, the steps while it is under way, the goods with prices, totals with \"Paid in the end\" after a refund, then placed by, reference, address and card. In a finished order each product has its own Buy again with the quantity of last time. Foot: Invoice at the left, Return items and Buy all again at the right. Closing it leaves the list where it was.",
           "Tick rows, press Invoices: all of them on one sheet after another, to print or save as one PDF.",
           "Approve: the row stays in place and says Approved with Undo beside it, and the order appears in the table as Preparing. Decline asks for a reason first."
         ],
         "behaviour": [
-          "Filters add up. The search looks through number, reference, items and people.",
+          "Filters add up. The search looks through number, reference, items and people. A row found by an item names it under the number: \"2 x Copy paper\".",
           "Times that match the books: this month, last month, this quarter, then years.",
           "The sum leaves out cancelled and declined orders and names refunds separately.",
           "Export CSV takes what the filters leave, all pages: order, invoice, date, buyer, reference, place, status, total, refunded.",
@@ -749,8 +756,8 @@
         "flow": [
           "The page opens on this year with the present month open, the others folded.",
           "Read the sum and the bars. Press a month to see what made it large. Several can be open.",
-          "Press an order for the whole of it.",
-          "Any order opens in a drawer from the right, 480 px: \"Order 48102\", the status as its title, the steps while it is under way, the goods with prices, totals, then placed by, reference, address and card. Foot: Invoice at the left, Return items and Buy again at the right. Closing it leaves the list where it was.",
+          "Press an order, anywhere on its row, for the whole of it.",
+          "Any order opens in a drawer from the right, 480 px: \"Order 48102\", the status as its title, the steps while it is under way, the goods with prices, totals with \"Paid in the end\" after a refund, then placed by, reference, address and card. In a finished order each product has its own Buy again with the quantity of last time. Foot: Invoice at the left, Return items and Buy all again at the right. Closing it leaves the list where it was.",
           "Type \"toner\": only months with toner stay, the headline becomes \"Spent in 2026 on goods with toner\", and every sum counts only the toner.",
           "Press 2025 to see the same search a year earlier."
         ],

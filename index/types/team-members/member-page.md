@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Shops, clinics, agencies and accountants, where a person works in some places or for some clients only.
 - Avoid when: Everybody has the same access everywhere: a role in a table row is enough.
 - Gains: Answers "what can Tom do here?" on one page; Several changes are checked and saved together; Access can be copied from somebody with the same job
-- Costs: Nobody sees the access of the whole team at once; Setting up ten people means ten pages; More settings to understand and keep tidy
+- Costs: Nobody sees the access of the whole team at once; Setting up ten people means ten pages; More settings to understand and keep tidy; "Everywhere" can also open places that were closed before
 - Seen in: Shopify, Cloudflare
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/member-page.html (add `?state=changed`, `?state=new-person`, `?state=owner`, `?state=list`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/member-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/member-page-phone.jpg)
@@ -37,21 +37,22 @@ Rebuild it with the product's own components.
 - The first row shows "Mixed" when the locations differ. Choosing something there sets all rows
 - Changing back to the old value takes the change away again. With no change left the bar goes
 - Going to another person keeps unsaved changes, and the list marks that person "Not saved"
-- Copy from lists people with the same job first and copies locations and extra rights, not the owner role
-- Owners are shown with everything locked, and why
+- Copy from lists people with the same job first and copies locations and extra rights, not the owner role. Nothing is saved until Save
+- Owners are shown with everything locked, and why. Another owner can press "Make admin" there, with Undo, and then limit the person. The only owner is told that this stays
 - Rights that only an owner may give stay visible, switched off, with "Only owners"
 - Sign out everywhere, suspend and password reset work at once and are not part of Save
 - Remove asks first, says that open orders and customers stay in the name, and can be undone for 30 days
 - After a removal nobody is chosen. The page says who was removed and offers to bring the person back
 - Extra rights stay ticked for somebody who only looks, with a line that they count once the person is a member somewhere
+- Enter in a role list never saves; only Save does
 
 ## States
 
 - Default: a person with different access per location
 - Changed: marked rows and the bar
 - New person: a notice that they see nothing yet, and two ways on
-- Owner: everything locked with the reason
-- List: what a phone shows first
+- Owner: everything locked with the reason, and "Make admin" for another owner
+- List: nobody chosen yet. A phone shows only the list, a wide screen asks to choose a person
 - Suspended: a notice with a button to let the person back in
 
 ## Keyboard
@@ -92,8 +93,8 @@ The list first, with the search always in view, then the person as a page of its
 ## Tested by agents, not by people
 
 - Feel: Thorough and clear about one person. It feels slow when the question is about the whole team.
-- Reached 4 of 10 goals, 1.7 presses on average, ease 3.4 of 7
-- Easy: Answering what one person may do, and where; Seeing what each field was before saving
-- Hard: Handing over work: not possible here; Comparing two people; The line in the list names only the places where somebody can change things
+- Reached 4 of 10 goals, 1.8 presses on average, ease 3.2 of 7
+- Easy: Reading what one person may do in every place; Seeing what was changed before saving; Copying the access of a colleague
+- Hard: Changing the same thing for several people; Noticing that Everywhere also opens closed places
 - Still open: Bringing new people in has to come from another page.
 - Verdict: ship

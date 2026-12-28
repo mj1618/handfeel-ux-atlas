@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Hotels, holiday homes, hire and other stays with prices per night, shortest stays and booked days.
 - Avoid when: Any two days will do, or people look for the cheapest time with no dates in mind.
 - Gains: Only possible stays can be chosen; A blocked day says why and offers days that work; Price and total are seen while choosing
-- Costs: Needs price and state of every night before it can be drawn; Takes the width of a page on a desktop; The rules have to be explained in a few words; To leave later, people must press Check out first; a day alone starts a new stay
+- Costs: Needs price and state of every night before it can be drawn; Takes the width of a page on a desktop; The rules have to be explained in a few words; To change one end, people must press its box first; a day alone starts a new stay
 - Seen in: Airbnb, WooCommerce Accommodation Bookings, DayPicker
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/stay-with-rules.html (add `?state=pick-start`, `?state=pick-end`, `?state=too-short`, `?state=sunday`, `?state=booked-in-between`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/stay-with-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/stay-with-rules-phone.jpg)
@@ -40,7 +40,7 @@ Rebuild it with the product's own components.
 - While Check out is being chosen, a press on an earlier possible day makes it the new arrival.
 - A blocked day answers with one sentence and one or two buttons: the nearest day on each side that works. If a day cannot be the leaving day but can be an arrival, there is also "Or start again: Check in Thu 28 Jan".
 - Reasons in this order: passed, booked, no arrivals that day, too few nights free, too short, too long.
-- Pressing Check in starts again. Pressing Check out keeps the arrival, so that is the way to stay longer: with both days chosen, a day pressed in the months starts a new stay.
+- To change one end, press Check in or Check out, then the new day. The other end stays, and the old day keeps an outline until the new one is chosen. Escape, or a second press on the same box, leaves the stay as it was. If the old check-out does not fit the new arrival, it is dropped and the text says so: "Leaving Sat 23 Jan no longer fits." With both days chosen, a day pressed without a box starts a new stay.
 - Nights are grouped by price in the total: "4 × $180". Every compulsory fee belongs in it too.
 - The months never move by themselves between the two presses.
 
@@ -60,6 +60,7 @@ Rebuild it with the product's own components.
 
 - Arrows, Home, End, Page Up and Page Down in the months, also over blocked days
 - Enter or Space: choose the day, or hear why not
+- Escape while one end is being changed: keep the old stay
 - Tab: from the months to Check in, Check out, and the buttons in the answer
 
 ## On a phone
@@ -96,8 +97,7 @@ Check in and Check out stand on top, then one month with 44 px days, then the an
 ## Tested by agents, not by people
 
 - Feel: It never lets you build a stay that cannot be booked, and every refusal comes with a way on.
-- Reached 4 of 10 goals, 1.4 presses on average, ease 2.8 of 7
-- Easy: The days you can leave are outlined as soon as you have chosen the first; A grey day says why, and offers the nearest days that work; Nights and total are there with the second press
-- Hard: Staying longer: a later day starts again unless Check out is pressed first; Why a day is grey cannot be seen until it is pressed
-- Still open: Pressing Check in clears both days, so arriving one day earlier means choosing both again.
+- Reached 4 of 10 goals, 1.3 presses on average, ease 3.1 of 7
+- Easy: The days you can leave are outlined as soon as the first is chosen; A grey day says why and offers the nearest days that work; Either end can be changed alone, and Escape brings the old stay back
+- Hard: A later day alone starts a new stay; Check out has to be pressed first; Why a day is grey cannot be seen until it is pressed
 - Verdict: ship

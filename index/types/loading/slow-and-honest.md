@@ -94,7 +94,7 @@ The same order in one column, with the two buttons side by side. Cancel stays wh
 ## Tested by agents, not by people
 
 - Feel: Honest and in control after 5 seconds. Before that it is only a spinner.
-- Reached 10 of 10 goals, 0.8 presses on average, ease 5 of 7
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.2 of 7
 - Easy: Usual time and time so far stand next to each other; The only option that lets you leave and be told, or stop; After Cancel the earlier rows were back
 - Hard: Nothing to stop or read in the first 5 seconds; From 20 to 30 seconds it still says "usually about 20 seconds"; The message goes away after a few seconds, so it can be missed
 - Still open: The message can only be seen on the same page, because the demo has only one.

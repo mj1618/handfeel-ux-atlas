@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop overview dashboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pic { flex: none; width: 40px; height: 40px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; } .pic .lab { fill: var(--surface); stroke-width: 1; }
+  .pic--white { --tone: var(--surface); } .pic--oat { --tone: color-mix(in oklab, var(--warn) 20%, var(--surface)); } .pic--slate { --tone: color-mix(in oklab, var(--text) 42%, var(--surface)); } .pic--rust { --tone: color-mix(in oklab, var(--bad) 48%, var(--surface)); } .pic--fig { --tone: color-mix(in oklab, var(--c5) 40%, var(--surface)); } .pic--olive { --tone: color-mix(in oklab, var(--good) 36%, var(--surface)); } .pic--brass { --tone: color-mix(in oklab, var(--warn) 52%, var(--surface)); } .pic--wood { --tone: color-mix(in oklab, var(--warn) 34%, var(--surface)); }
+  body { background: var(--surface); }
+  .page { max-width: 1080px; width: 100%; padding: 28px 32px 64px; display: grid; gap: 36px; } .page > * { min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 4px 0 0; color: var(--text-muted); }
+  .todo { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .todo li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 20px; } .todo li + li { border-top: 1px solid var(--line); }
+  .todo .n { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; text-align: right; } .todo .n.bad { color: var(--bad); } .todo h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .todo p { margin: 0; color: var(--text-muted); } .todo .n .ui-icon { color: var(--good); vertical-align: -3px; }
+  .part { display: grid; gap: 12px; min-width: 0; align-content: start; } .part > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; min-height: 32px; } .part h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 36px 48px; } .rows { list-style: none; margin: 0; padding: 0; } .rows li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 60px; padding: 8px 0; border-top: 1px solid var(--line); } .rows .end { text-align: right; } .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .rows.plain li { grid-template-columns: minmax(0, 1fr) auto; }
+  .sales { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px 40px; align-items: center; } .big { display: grid; margin: 0; } .big div { padding: 10px 0; } .big div + div { border-top: 1px solid var(--line); } .big dt { color: var(--text-muted); font-size: var(--fs-13); } .big dd { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .big small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); }
+  .deal { list-style: none; margin: 0; padding: 0; display: grid; } .deal li { display: grid; gap: 10px; padding: 16px 0; } .deal li + li { border-top: 1px solid var(--line); } .deal h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .deal p { margin: 0; } .deal .who { color: var(--text-muted); } .deal .do { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; } .deal .ui-field { width: 128px; } .okay { display: flex; gap: 8px; align-items: center; } .okay .ui-icon { flex: none; color: var(--good); } .okay .ui-btn { margin-left: auto; }
+  .steps { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .steps li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 20px; } .steps li + li { border-top: 1px solid var(--line); } .steps h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .steps p { margin: 0; color: var(--text-muted); } .steps .is-done h2 { font-weight: var(--fw-regular); color: var(--text-muted); } .steps .ui-icon { color: var(--line-field); } .steps .is-done .ui-icon { color: var(--good); }
+  @media (max-width: 860px) { .page { padding: 20px 16px 96px; gap: 28px; } .two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .todo li { grid-template-columns: 40px minmax(0, 1fr); gap: 10px 12px; padding: 14px 16px; align-items: start; } .todo li > .ui-btn, .todo li > .okay { grid-column: 2; justify-self: start; } .todo .n { line-height: 24px; text-align: left; } .sales { grid-template-columns: minmax(0, 1fr); } .big { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 0 16px; } .big div + div { border: 0; } .steps li { grid-template-columns: 20px minmax(0, 1fr); } .steps li > .ui-btn { grid-column: 2; justify-self: start; } }
+</style>
+</head>
+<body>
+<div class="ui-app">
+  <aside class="ui-sidebar"><div class="ui-switcher" style="margin-bottom:12px"><span class="ui-avatar ui-avatar--square ui-avatar--mark">F</span><span class="ui-switcher__text"><b>Fernway Home</b><small class="ui-muted">Online shop</small></span></div>
+    <nav aria-label="Main"><ul class="ui-nav"><li><a class="ui-nav__item" href="#home" aria-current="page"><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#orders"><i data-ui-icon="inbox"></i><span>Orders</span><span class="ui-count" id="navn"></span></a></li><li><a class="ui-nav__item" href="#products"><i data-ui-icon="tag"></i><span>Products</span></a></li><li><a class="ui-nav__item" href="#customers"><i data-ui-icon="users"></i><span>Customers</span></a></li><li><a class="ui-nav__item" href="#stock"><i data-ui-icon="box"></i><span>Stock</span></a></li><li><a class="ui-nav__item" href="#reports"><i data-ui-icon="chart"></i><span>Reports</span></a></li></ul></nav>
+    <div class="ui-sidebar__end"><ul class="ui-nav"><li><a class="ui-nav__item" href="#settings"><i data-ui-icon="settings"></i><span>Settings</span></a></li></ul></div></aside>
+  <main class="ui-main"><div class="page" id="page"></div></main>
+</div>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#home" aria-current="page"><i data-ui-icon="home"></i><span>Home</span></a><a href="#orders"><i data-ui-icon="inbox"></i><span>Orders</span></a><a href="#products"><i data-ui-icon="tag"></i><span>Products</span></a><a href="#more"><i data-ui-icon="menu"></i><span>More</span></a></nav>
+<dialog class="ui-dialog ui-dialog--drawer" id="work" aria-labelledby="workt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="workt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="deal" id="deal"></ul></div></dialog>
+<script>
+  // Fernway Home, an online homewares shop, on Monday 28 December 2026 at 12:42 pm. The courier comes at 4:00 pm.
+  // The same 74 orders in every option: 52 to pack (3 late, 31 for today, 18 for tomorrow), 6 that need a decision, 16 sent this morning.
+  // code: name, version, price, grams, shelf, drawing, tone
+  const PRODUCTS = {
+    'TWL-B': ['Linen bath towel', 'White', 58, 620, 'A1', 'towel', 'white'], 'TWL-H': ['Linen hand towel', 'White', 29, 240, 'A1', 'towel', 'white'], 'TEA-3': ['Tea towels', 'Set of 3', 36, 300, 'A2', 'tea', 'rust'],
+    'CSH-R': ['Cushion cover', 'Rust', 42, 260, 'A4', 'cushion', 'rust'], 'THR-G': ['Wool throw', 'Grey', 128, 1200, 'A4', 'throw', 'slate'], 'MUG-O': ['Stoneware mug', 'Oat', 24, 380, 'B2', 'mug', 'oat'], 'MUG-S': ['Stoneware mug', 'Slate', 24, 380, 'B2', 'mug', 'slate'],
+    'JUG-O': ['Stoneware jug', 'Oat', 54, 900, 'B3', 'jug', 'oat'], 'BWL-S': ['Serving bowl', 'Slate', 72, 1150, 'B4', 'bowl', 'slate'], 'VAS-T': ['Ribbed vase', 'Tall', 64, 980, 'C1', 'vase', 'oat'], 'CND-L': ['Fig candle', 'Large', 46, 540, 'C3', 'candle', 'fig'], 'CND-S': ['Fig candle', 'Small', 26, 230, 'C3', 'candle-s', 'fig'],
+    'SOP-O': ['Olive hand soap', '500 ml', 19, 560, 'C4', 'soap', 'olive'], 'LMP-B': ['Desk lamp', 'Brass', 139, 2100, 'D1', 'lamp', 'brass'], 'TRY-O': ['Oak tray', 'Medium', 68, 900, 'D2', 'tray', 'wood'], 'BRD-O': ['Chopping board', 'Oak', 59, 1100, 'D2', 'board', 'wood'] };
+  const DRAW = {
+    towel: '<rect x="8" y="12" width="32" height="8" rx="4"/><rect x="8" y="21" width="32" height="8" rx="4"/><rect x="8" y="30" width="32" height="8" rx="4"/><path d="M12 16h16M12 25h16M12 34h16"/>',
+    tea: '<rect x="8" y="9" width="14" height="30" rx="1"/><rect x="17" y="9" width="14" height="30" rx="1"/><rect x="26" y="9" width="14" height="30" rx="1"/><path d="M26 31h14M26 34h14"/>',
+    cushion: '<path d="M8 8q16 5 32 0q-5 16 0 32q-16-5-32 0q5-16 0-32z"/><path d="M15 15l18 18M33 15l-18 18"/>',
+    throw: '<rect x="8" y="12" width="32" height="22" rx="4"/><path d="M8 23h32M11 34v5M16 34v5M21 34v5M27 34v5M32 34v5M37 34v5"/>',
+    mug: '<path d="M32 18h4a5 5 0 0 1 0 12h-4" fill="none"/><path d="M10 12h22v20a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z"/>',
+    jug: '<path d="M31 15h4a4 4 0 0 1 4 4v4a8 8 0 0 1-8 8" fill="none"/><path d="M9 9l5 5v6c-4 4-5 8-4 13a6 6 0 0 0 6 6h10a6 6 0 0 0 6-6c1-5-1-9-2-13V9z"/>',
+    bowl: '<path d="M6 17h36c0 10-7 18-14 18h-8C13 35 6 27 6 17z"/><path d="M18 35h12v3H18z"/>',
+    vase: '<path d="M19 7h10v7c6 4 8 9 8 14 0 6-3 10-6 13H17c-3-3-6-7-6-13 0-5 2-10 8-14z"/><path d="M20 15c-3 8-3 17-1 26M28 15c3 8 3 17 1 26M24 14v27"/>',
+    candle: '<rect x="11" y="13" width="26" height="28" rx="3"/><path d="M24 13V7"/><rect x="16" y="22" width="16" height="11" rx="1" class="lab"/>',
+    'candle-s': '<rect x="16" y="24" width="16" height="17" rx="2"/><path d="M24 24v-5"/><rect x="19" y="29" width="10" height="7" rx="1" class="lab"/>',
+    soap: '<path d="M21 7h9M24 7v7" fill="none"/><path d="M20 14h8v4h-8z"/><path d="M18 18h12a4 4 0 0 1 4 4v19H14V22a4 4 0 0 1 4-4z"/><rect x="18" y="26" width="12" height="9" rx="1" class="lab"/>',
+    lamp: '<path d="M24 22v18" fill="none"/><path d="M17 7h14l6 15H11z"/><path d="M15 40h18" fill="none"/>',
+    tray: '<rect x="5" y="13" width="38" height="22" rx="4"/><path d="M9 21v6M39 21v6" fill="none"/><rect x="13" y="17" width="22" height="14" rx="2"/>',
+    board: '<rect x="12" y="15" width="24" height="27" rx="4"/><path d="M20 15V9a4 4 0 0 1 8 0v6"/><circle cx="24" cy="10" r="1"/>' };
+  const pic = (code) => `<svg class="pic pic--${PRODUCTS[code][6]}" viewBox="0 0 48 48" aria-hidden="true">${DRAW[PRODUCTS[code][5]]}</svg>`;
+  const nameOf = (code) => `${PRODUCTS[code][0]}, ${PRODUCTS[code][1]}`, shelfOf = (code) => PRODUCTS[code][4];
+  const esc = ui.escape, by = (id) => document.getElementById(id), TODAY = ui.date.today(), NOW = 762, VAN = 960;
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(Math.floor(m % 60)).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`;
+  const span = (m) => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+  const dayOf = (n) => n === 0 ? 'today' : n === 1 ? 'tomorrow' : (([d]) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`)([ui.date.addDays(TODAY, n)]);
+  const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const makeOrders = () => {
+    let s = 4801; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), pick = (a) => a[Math.floor(rnd() * a.length)];
+    const first = 'Amelia Noah Isla Ravi Chloe Mateo Hana Oscar Leila Finn Ruby Kofi Zoe Marcus Ingrid Dev Alice Tane Nora Hugo Mei Callum Farah Elsie Jonah Sofia Aidan Yusuf Clara Theo'.split(' ');
+    const last = 'Barker,Nguyen,Fraser,Pillai,Whitcombe,Rossi,Tanaka,Lindqvist,Haddad,Murphy,Castellano,Mensah,Doyle,Bell,Sorensen,Kapoor,Winters,Walker,Papadakis,Keane,Zhang,Stewart,Aziz,Moreau,Hargreaves,Costa,Byrne,Demir,Vogel,Ashworth'.split(',');
+    const road = ['Acacia Street', 'Station Road', 'Wattle Avenue', 'Church Street', 'Bridge Road', 'Marine Parade', 'Orchard Lane', 'High Street', 'Lygon Street', 'Beach Road'];
+    const town = [['Fitzroy North', 'VIC', '3068'], ['Newtown', 'NSW', '2042'], ['Paddington', 'QLD', '4064'], ['Unley', 'SA', '5061'], ['Fremantle', 'WA', '6160'], ['Sandy Bay', 'TAS', '7005'], ['Geelong West', 'VIC', '3218'], ['Marrickville', 'NSW', '2204'], ['Braddon', 'ACT', '2612'], ['Yarraville', 'VIC', '3013']];
+    const codes = Object.keys(PRODUCTS).filter((c) => c !== 'LMP-B'), NEEDS = { 22: 'address', 30: 'stock', 37: 'cancel', 44: 'unpaid', 51: 'risk' }, out = [];
+    for (let i = 0; i < 73; i++) {
+      const late = i < 3, sent = i >= 3 && i < 19, soon = i >= 55, day = late ? -5 : i < 30 ? -4 : i < 40 ? -3 : i < 48 ? -2 : i < 55 ? -1 : 0;
+      const [from, n] = { '-5': [0, 3], '-4': [3, 27], '-3': [30, 10], '-2': [40, 8], '-1': [48, 7], 0: [55, 18] }[day], mins = day ? 500 + Math.floor((i - from) * 720 / n + rnd() * 20) : 330 + Math.floor((i - from) * 400 / n + rnd() * 18);
+      const lines = {}; for (let k = 0, m = pick([1, 1, 1, 2, 2, 3]); k < m; k++) lines[pick(codes)] = pick([1, 1, 1, 1, 2, 2, 4]);
+      const [suburb, st, post] = pick(town);
+      out.push({ id: 4801 + i, name: `${first[(i * 7 + 3) % 30]} ${last[(i * 11 + 4 + Math.floor(i / 30) * 7) % 30]}`, street: `${2 + Math.floor(rnd() * 180)} ${pick(road)}`, suburb, st, post, day, mins, due: late ? -4 : soon ? 1 : 0, express: !soon && rnd() < .14, state: sent ? 'sent' : i in NEEDS ? 'need' : 'pack', need: NEEDS[i] ?? null, sentAt: sent ? 485 + (i - 3) * 7 : null, lines, note: '', says: [], was: 'Card' });
+    }
+    const set = (id, o) => Object.assign(out[id - 4801], o);
+    set(4801, { name: 'Hannah Whitcombe', express: true, lines: { 'THR-G': 1, 'CND-L': 1 } }); set(4802, { name: 'Lucas Ferreira', express: false, lines: { 'BWL-S': 1 } });
+    set(4803, { name: 'Ruth Castellano', express: false, lines: { 'CSH-R': 2 }, says: [{ who: 'Ruth', at: 'today, 9:14 am', text: 'Hello, is my order on its way? It was promised for Thursday.' }] });
+    set(4820, { name: 'Nadia Rahman', express: true, lines: { 'VAS-T': 1, 'CND-S': 2 }, note: 'It is a gift. No prices in the box, please.' });
+    set(4821, { name: 'Grace Okonkwo', express: false, lines: { 'MUG-S': 2, 'TWL-H': 2 }, note: 'Please leave it behind the side gate.' });
+    set(4823, { name: 'Marcus Hall', street: 'Orchard Lane', suburb: 'Geelong West', st: 'VIC', post: '3218', express: false, lines: { 'JUG-O': 1, 'TEA-3': 1 } });
+    set(4825, { name: 'Bayside Dental Rooms', express: false, lines: { 'SOP-O': 6, 'TWL-H': 4 } });
+    set(4831, { name: 'Riverside Early Learning Centre and Community Kindergarten', express: false, lines: { 'MUG-O': 12, 'TEA-3': 4 }, says: [] });
+    set(4838, { name: 'Priya Nair', express: false, lines: { 'THR-G': 1 }, says: [{ who: 'Priya', at: 'today, 11:58 am', text: 'I ordered this twice by mistake. Please cancel this one and keep #4837.' }] }); set(4837, { name: 'Priya Nair', express: false, lines: { 'THR-G': 1 } });
+    set(4845, { name: 'Dana Kirk', express: false, lines: { 'LMP-B': 2, 'THR-G': 2 }, was: 'Bank transfer' });
+    set(4852, { name: 'Erik Sandell', express: true, lines: { 'LMP-B': 3 } });
+    set(4858, { says: [{ who: out[57].name.split(' ')[0], at: 'today, 12:20 pm', text: 'Can it arrive by Thursday? We are away from Friday.' }] });
+    out.push({ id: 4768, name: 'Tom Hargreaves', street: '31 Bridge Road', suburb: 'Unley', st: 'SA', post: '5061', day: -10, mins: 611, due: 0, express: false, state: 'need', need: 'refund', sentAt: null, lines: { 'BWL-S': 1 }, note: '', says: [{ who: 'Tom', at: 'today, 8:31 am', text: 'The bowl arrived today with a crack right through it. The box looks fine.' }], was: 'Card' });
+    return out.map((o) => {
+      const lines = Object.entries(o.lines).map(([code, n]) => ({ code, n })).sort((a, b) => shelfOf(a.code).localeCompare(shelfOf(b.code))), goods = lines.reduce((t, l) => t + l.n * PRODUCTS[l.code][2], 0), post = o.express ? 16 : goods >= 100 ? 0 : 9.5;
+      return { ...o, lines, goods, postage: post, total: goods + post, items: lines.reduce((t, l) => t + l.n, 0), grams: lines.reduce((t, l) => t + l.n * PRODUCTS[l.code][3], 150), box: null };
+    });
+  };
+  let ORDERS = makeOrders();
+  const order = (id) => ORDERS.find((o) => o.id === +id), firstOf = (o) => o.name.split(' ')[0];
+  const contents = (o) => o.lines.map((l) => `${l.n > 1 ? `${l.n} × ` : ''}${nameOf(l.code)}`).join(' · ');
+  const kilos = (g) => g < 1000 ? `${g} g` : `${(g / 1000).toFixed(1)} kg`;
+  const boxOf = (o) => o.box ?? (o.grams > 5000 ? 'Large' : o.grams > 1500 ? 'Medium' : 'Small'), labelPrice = (o) => (o.express ? 16.4 : 9.8) + { Small: 0, Medium: 3.4, Large: 8.2 }[boxOf(o)];
+  const track = (o) => `FW ${3000417 + o.id * 37}`, address = (o) => `${esc(o.street)}<br>${esc(o.suburb)} ${o.st} ${o.post}`;
+  const byWay = (a, b) => a.due - b.due || b.express - a.express || a.id - b.id;
+  // What stands in the way of six orders, and the ways out. "to" is where the order goes: pack, wait (an answer has to come) or closed
+  const NEED = {
+    address: (o) => ({ title: 'The street number is missing', why: `“${o.street}, ${o.suburb}” is all we have.`, field: 'Street number', acts: [{ id: 'fix', label: 'Save the number', to: 'pack', done: `Address of #${o.id} saved. It is on the list for today` }, { id: 'ask', label: `Ask ${firstOf(o)}`, to: 'wait', done: `Asked ${firstOf(o)} for the street number` }] }),
+    stock: (o) => ({ title: '4 mugs are missing', why: '12 × Stoneware mug, Oat ordered, 8 left for it. More arrive on Thu 31 Dec.', acts: [{ id: 'part', label: 'Send 8 now, 4 later', to: 'pack', done: '8 mugs go today, 4 follow on Thursday. Riverside has been told' }, { id: 'hold', label: 'Wait until Thursday', to: 'wait', done: 'The whole order waits until Thursday. Riverside has been told' }] }),
+    cancel: (o) => ({ title: `${firstOf(o)} wants to cancel`, why: 'Ordered twice by mistake. Nothing is packed yet.', acts: [{ id: 'cancel', label: `Cancel and refund ${ui.money(o.total)}`, to: 'closed', done: `#${o.id} cancelled, ${ui.money(o.total)} goes back to the card` }, { id: 'keep', label: 'Send it anyway', to: 'pack', done: `#${o.id} is on the list for today` }] }),
+    unpaid: (o) => ({ title: 'Not paid yet', why: `${ui.money(o.total)} by bank transfer, ordered ${dayOf(o.day)}. Nothing has arrived.`, acts: [{ id: 'remind', label: 'Send a reminder', to: 'wait', done: `Reminder sent to ${firstOf(o)}` }, { id: 'paid', label: 'It has been paid', to: 'pack', done: `#${o.id} marked as paid. It is on the list for today` }] }),
+    risk: (o) => ({ title: 'The payment looks risky', why: `First order, ${ui.money(o.total)}, and the card is from another country than the address.`, acts: [{ id: 'ok', label: 'It is fine, send it', to: 'pack', done: `#${o.id} is on the list for today` }, { id: 'cancel', label: 'Cancel and refund', to: 'closed', done: `#${o.id} cancelled, ${ui.money(o.total)} goes back to the card` }] }),
+    refund: (o) => ({ title: 'Arrived broken', why: 'Serving bowl, Slate. Delivered today, with a photo of the crack.', acts: [{ id: 'refund', label: `Refund ${ui.money(72)}`, to: 'closed', done: `${ui.money(72)} goes back to ${firstOf(o)}’s card in 2 to 5 days` }, { id: 'again', label: 'Send a new one', to: 'pack', done: `A new bowl for ${firstOf(o)} is on the list for today` }] }) };
+  const needOf = (o) => NEED[o.need](o), needShort = { address: 'Street number missing', stock: '4 mugs missing', cancel: 'Wants to cancel', unpaid: 'Not paid yet', risk: 'Payment looks risky', refund: 'Arrived broken' };
+  const keep = (o) => structuredClone(o), back = (o, was) => Object.assign(o, was);
+  function settle(o, id, number) { const a = needOf(o).acts.find((x) => x.id === id); if (id === 'fix') o.street = `${number} ${o.street}`; if (id === 'part') { const m = o.lines.find((l) => l.code === 'MUG-O'); m.n = 8; o.items -= 4; o.grams -= 4 * 380; } o.state = a.to; if (a.to === 'pack') o.due = Math.min(o.due, 0); o.told = a.done; return a.done; }
+
+  let kind = 'default', job = null, list = [], was = {}, span7 = 'today', moneyDown = false, candle = null;
+  const LOW = [['CND-L', 6, 4, 'tomorrow'], ['TEA-3', 11, 3, 'on Thursday'], ['BRD-O', 14, 2, 'next Monday']];
+  const late = () => ORDERS.filter((o) => o.state === 'pack' && o.due < 0), now = () => ORDERS.filter((o) => o.state === 'pack' && o.due === 0), stuck = () => ORDERS.filter((o) => o.state === 'need');
+  const todays = () => ORDERS.filter((o) => o.day === 0), sum = (a) => a.reduce((t, o) => t + o.total, 0);
+
+  const and = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+  function title() { const l = late().length, s = stuck().length, n = now().length; return l && s ? `${some(l, 'order is', 'orders are')} late and ${s} ${s === 1 ? 'needs' : 'need'} an answer` : l ? `${some(l, 'order is', 'orders are')} late` : s ? `${some(s, 'order needs', 'orders need')} an answer` : n ? `${some(n, 'order')} to pack by 4:00 pm` : 'Nothing is waiting for you'; }
+  function todo() {
+    const l = late(), n = now(), s = stuck(), rows = [], why = { address: 'an address', stock: 'missing mugs', cancel: 'a cancellation', unpaid: 'a payment', risk: 'a risky card', refund: 'a refund' };
+    if (l.length) rows.push(`<li><span class="n bad">${l.length}</span><div><h2>${l.length === 1 ? 'Late order' : 'Late orders'}</h2><p>Promised for Thursday. ${and(l.map(firstOf))} ${l.length === 1 ? 'is' : 'are'} waiting.</p></div><button class="ui-btn" data-job="late">Send ${l.length === 1 ? 'it' : 'them'}</button></li>`);
+    if (s.length) rows.push(`<li><span class="n">${s.length}</span><div><h2>${s.length === 1 ? 'Order needs' : 'Orders need'} an answer from you</h2><p>${(([a, ...b]) => a[0].toUpperCase() + a.slice(1) + b.join(''))([and(s.map((o) => why[o.need]))])}.</p></div><button class="ui-btn" data-job="need">Answer</button></li>`);
+    if (n.length) rows.push(`<li><span class="n">${n.length}</span><div><h2>${n.length === 1 ? 'Order leaves' : 'Orders leave'} at 4:00 pm</h2><p>About ${span(n.length * 3)} of packing, and the courier comes in ${span(VAN - NOW)}.</p></div><button class="ui-btn ui-btn--primary" id="pack">Start packing</button></li>`);
+    if (kind !== 'nothing-waiting') rows.push(candle ? `<li><span class="n">${ui.icon('check')}</span><div><h2>24 large fig candles ordered</h2><p>They arrive on Mon 4 Jan.</p></div><button class="ui-btn" id="uncandle">Undo</button></li>` : '<li><span class="n">6</span><div><h2>Large fig candles left</h2><p>Four are sold a day, so they run out tomorrow. New ones take 7 days.</p></div><button class="ui-btn" id="candle">Order 24 more</button></li>');
+    return rows.length ? `<ul class="todo" aria-label="To do">${rows.join('')}</ul>` : '';
+  }
+  const SPANS = {
+    today: () => { const t = todays(), v = sum(t); return { then: 'by this time last Monday', f: [[ui.money(v), '$1,642.50'], [t.length, '15'], [ui.money(v / t.length), '$109.50']], labels: ['6 am', '7 am', '8 am', '9 am', '10 am', '11 am', '12 pm'], a: [0, 1, 2, 3, 4, 5, 6].map((h) => sum(t.filter((o) => o.mins < 360 + h * 60 + (h === 6 ? 42 : 0)))), b: [48, 131, 420, 688, 1004, 1390, 1642.5], names: ['Today', 'Last Monday'] }; },
+    week: () => { const d = [-4, -3, -2, -1, 0].map((n) => ORDERS.filter((o) => o.day === n)), a = [1482, 1610.5, ...d.map(sum)], b = [1702, 1688, 2211.5, 1804, 1560, 1298.5, 1642.5], add = (x) => x.reduce((t, v) => t + v, 0), n = 24 + d.flat().length; return { then: 'the 7 days before', f: [[ui.money(add(a)), ui.money(add(b))], [n, '93'], [ui.money(add(a) / n), ui.money(add(b) / 93)]], labels: ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon'], a, b, names: ['Last 7 days', '7 days before'] }; },
+    month: () => { const w = SPANS.week().a.reduce((t, v) => t + v, 0), all = 35452 + w; return { then: 'the 28 days before', f: [[ui.money(all), '$45,215.00'], ['371', '354'], [ui.money(all / 371), '$127.73']], labels: ['1 to 7 Dec', '8 to 14 Dec', '15 to 21 Dec', '22 to 28 Dec'], a: [10240, 12806, 12406, w], b: [10712, 11104, 11630, 11769], names: ['Last 28 days', '28 days before'] }; } };
+  function sales() {
+    if (kind === 'no-sales') return '';
+    if (moneyDown) return `<section class="part"><header><h2>Sales</h2></header><div class="ui-alert"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The sales figures did not load</p><p>The orders above are up to date.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div></section>`;
+    const s = SPANS[span7](); return `<section class="part" aria-labelledby="sh"><header><h2 id="sh">Sales</h2><span class="ui-segment" role="group" aria-label="Period" id="period">${[['today', 'Today'], ['week', '7 days'], ['month', '28 days']].map(([v, t]) => `<button aria-pressed="${v === span7}" data-value="${v}">${t}</button>`).join('')}</span></header>
+      <div class="sales"><dl class="big">${['Total', 'Orders', 'Average order'].map((t, i) => `<div><dt>${t}</dt><dd>${s.f[i][0]}<small>${s.f[i][1]} ${s.then}</small></dd></div>`).join('')}</dl><figure class="ui-chart" style="margin:0" id="chart"><figcaption class="ui-sr">Sales, ${s.names.join(' and ')}</figcaption></figure></div></section>`;
+  }
+  const lists = () => `<div class="two"><section class="part" aria-labelledby="lh"><header><h2 id="lh">Runs out soon</h2></header><ul class="rows">${LOW.map(([c, left, day, when]) => `<li>${pic(c)}<span>${nameOf(c)}<small>${left} left, ${day} sold a day</small></span><span class="end">Runs out ${when}${c === 'CND-L' && candle ? '<small>24 on the way</small>' : ''}</span></li>`).join('')}</ul></section>
+    <section class="part" aria-labelledby="oh"><header><h2 id="oh">Newest orders</h2></header><ul class="rows plain">${todays().sort((a, b) => b.id - a.id).slice(0, 4).map((o) => `<li><span class="ui-two"><span>${esc(o.name)}</span><small>#${o.id}, ${clock(o.mins)}</small></span>${kind === 'no-sales' ? `<span class="end">${some(o.items, 'item')}</span>` : `<span class="ui-num">${ui.money(o.total)}</span>`}</li>`).join('')}</ul></section></div>`;
+  function draw() {
+    by('navn').textContent = kind === 'new-shop' ? '' : late().length + now().length + stuck().length; by('navn').hidden = !by('navn').textContent || by('navn').textContent === '0';
+    if (kind === 'new-shop') { by('page').innerHTML = `<header class="head"><h1>Two steps until you can sell</h1><p>This page turns into your daily overview with the first order.</p></header><ul class="steps">${[['Add your products', '16 products are in the shop', 1], ['Get paid', 'Card payments go to your account ending 4471', 1], ['Set the postage', 'What a parcel costs to send, and where you send to', 0, 'Set postage'], ['Open the shop', 'Take the password off, so that everybody can order', 0, 'Open the shop']].map(([t, p, d, b], i) => `<li class="${d ? 'is-done' : ''}">${ui.icon(d ? 'check-circle' : 'circle')}<div><h2>${t}</h2><p>${p}</p></div>${b ? `<button class="ui-btn ${i === 2 ? 'ui-btn--primary' : ''}" data-soon="${t}">${b}</button>` : ''}</li>`).join('')}</ul>`; ui.enhance(by('page')); return; }
+    const t = todo(); by('page').innerHTML = `<header class="head"><h1 id="h1" tabindex="-1">${title()}</h1><p>Monday 28 December, ${clock(NOW)}${t || kind !== 'nothing-waiting' ? '' : '. All 34 parcels for today are packed'}</p></header>${t}${sales()}${lists()}`;
+    ui.enhance(by('page')); chart();
+  }
+  function chart() { const f = by('chart'); if (!f) return; const s = SPANS[span7](); ui.chart(f, { type: span7 === 'today' ? 'line' : 'bar', format: 'money', height: 200, labels: s.labels, series: [{ name: s.names[0], values: s.a, colour: 1 }, { name: s.names[1], values: s.b, colour: 3 }] }); }
+
+  // The drawer: the orders of one line, settled one after the other, without leaving the overview
+  function open(j) { job = j; list = (j === 'late' ? late() : stuck()).map((o) => o.id); was = {}; by('workt').textContent = j === 'late' ? 'Late orders' : 'Orders that need an answer'; deal(); }
+  const line = (o) => { const done = was[o.id], head = `<div><h3>${esc(o.name)}</h3><p class="who">#${o.id}, ${contents(o)}</p></div>`;
+    if (done) return `${head}<div class="okay">${ui.icon('check-circle')}<span>${job === 'late' ? `Label printed. ${esc(firstOf(o))} has the tracking link` : esc(o.told)}</span><button class="ui-btn ui-btn--sm" data-undo="${o.id}">Undo</button></div>`;
+    if (job === 'late') return `${head}${o.says.length ? `<p>“${esc(o.says[0].text)}”</p>` : ''}<div class="do"><button class="ui-btn" data-send="${o.id}">Print label, ${ui.money(labelPrice(o))}</button></div>`;
+    const n = needOf(o); return `<div><h3>${n.title}</h3><p>${esc(n.why)}</p><p class="who">${esc(o.name)}, #${o.id}</p></div><div class="do">${n.field ? `<div class="ui-field"><label class="ui-label" for="num">${n.field}</label><input class="ui-input" id="num" inputmode="numeric" autocomplete="off"></div>` : ''}${n.acts.map((a) => `<button class="ui-btn ${n.field ? 'ui-btn--lg' : ''}" data-act="${a.id}" data-for="${o.id}">${esc(a.label)}</button>`).join('')}</div>`; };
+  function deal() { by('deal').innerHTML = list.map((id) => `<li data-id="${id}">${line(order(id))}</li>`).join(''); ui.enhance(by('deal')); }
+  const deal1 = (id) => { const li = document.querySelector(`#deal li[data-id="${id}"]`); li.innerHTML = line(order(id)); ui.enhance(li); li.querySelector('button').focus({ preventScroll: true }); };
+  by('work').addEventListener('close', () => { draw(); requestAnimationFrame(() => (document.querySelector(`[data-job="${job}"]`) ?? by('h1')).focus({ preventScroll: true })); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.job) { open(d.job); ui.open('work', b); }
+    else if (d.send) { const o = order(d.send); was[o.id] = keep(o); Object.assign(o, { state: 'sent', sentAt: NOW }); deal1(o.id); ui.say(`Label printed for ${o.name}`); }
+    else if (d.act) { const o = order(d.for), f = by('num'); if (d.act === 'fix' && !f.value.trim()) { f.setAttribute('aria-invalid', 'true'); f.focus(); return; } was[o.id] = keep(o); settle(o, d.act, f?.value.trim()); deal1(o.id); ui.say(o.told); }
+    else if (d.undo) { back(order(d.undo), was[d.undo]); delete was[d.undo]; deal1(+d.undo); ui.say('Undone'); }
+    else if (b.id === 'pack') ui.toast(`Packing mode opens with ${some(now().length + late().length, 'order')}`); else if (b.id === 'candle') { candle = true; draw(); by('uncandle').focus(); ui.say('24 candles ordered'); } else if (b.id === 'uncandle') { candle = null; draw(); by('candle').focus(); }
+    else if (b.id === 'again') { moneyDown = false; draw(); by('sh').scrollIntoView({ block: 'nearest' }); } else if (d.soon) ui.toast(`“${d.soon}” opens here`);
+  });
+  document.addEventListener('ui:change', (e) => { if (!e.target.closest('#period')) return; span7 = e.detail.value; draw(); document.querySelector(`#period [data-value="${span7}"]`).focus({ preventScroll: true }); });
+  function start() {
+    ORDERS = makeOrders(); kind = ui.state; candle = kind === 'nothing-waiting'; span7 = 'today'; moneyDown = kind === 'not-loaded';
+    if (kind === 'nothing-waiting') ORDERS.forEach((o) => { if (o.state !== 'sent' && o.due < 1) Object.assign(o, { state: o.state === 'need' ? 'closed' : 'sent', sentAt: 950 }); });
+    draw(); if (kind === 'answering') { open('need'); setTimeout(() => ui.open('work', document.querySelector('[data-job=need]')), 30); }
+  }
+  start(); document.addEventListener('ui:state', start);
+</script>
+</body>
+</html>

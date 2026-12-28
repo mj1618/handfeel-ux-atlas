@@ -47,12 +47,12 @@
   {
    "if": "Small businesses send now and then and care how it looks",
    "use": "form-beside-the-paper",
-   "because": "They see invoice, email and payment page before anything leaves."
+   "because": "They see invoice, email and payment page change while they type."
   },
   {
    "if": "Hours, products or costs are already logged in your product",
    "use": "from-work-done",
-   "because": "Ticking is quicker than typing, and nothing is billed twice."
+   "because": "One tick adds a forgotten cost, and nothing is billed twice."
   },
   {
    "if": "The same customer pays about the same every month",
@@ -67,7 +67,7 @@
   {
    "if": "Invoices are short, rare and thought of as a document",
    "use": "write-on-the-invoice",
-   "because": "One page to understand, but it costs more to build."
+   "because": "One page to understand and few presses, but it costs more to build."
   }
  ],
  "compare": {
@@ -76,7 +76,7 @@
    "See the final invoice",
    "Fields per line",
    "Speed for many",
-   "On a phone",
+   "Correcting a sent one",
    "Work to build"
   ],
   "rows": {
@@ -85,15 +85,15 @@
     "Press Preview",
     "All seven",
     "Fast by keyboard",
-    "Lines open in a sheet",
+    "Credit note per line",
     "Medium"
    ],
    "form-beside-the-paper": [
     "Empty fields",
     "Always, beside the form",
-    "Six, in a dialog",
-    "Medium: a dialog per line",
-    "Preview behind a button",
+    "Six, one line at a time",
+    "Medium: one line open",
+    "Copy that cancels it",
     "Medium"
    ],
    "write-on-the-invoice": [
@@ -101,15 +101,15 @@
     "It is the form",
     "Five, printed ones",
     "Medium",
-    "Lines open in a sheet",
+    "Copy that cancels it",
     "High: undo, editing in place"
    ],
    "from-work-done": [
     "Work already logged",
     "After making the draft",
-    "None to type",
+    "Quantity only",
     "Very fast",
-    "Good: ticks and a bar",
+    "Cancel and bill again",
     "Medium, needs logged work"
    ],
    "by-itself-every-month": [
@@ -117,15 +117,15 @@
     "Preview for each date",
     "Six, in a dialog",
     "Once, then by itself",
-    "Good, dates below the form",
+    "Not here",
     "High: dates and exceptions"
    ],
    "many-in-one-go": [
     "Everybody's plan",
     "Lines only",
-    "None to type",
+    "Amount only",
     "Fastest for dozens",
-    "Good for odd ones",
+    "Cancel, then next run",
     "High: queue, failures, checks"
    ]
   }
@@ -323,14 +323,14 @@
      "For ten seconds Undo stops the email and brings the draft back"
     ],
     "behaviour": [
-     "Saved as a draft by itself after every change",
+     "Saved as a draft by itself after every change. Pressing a cell marks its text, so typing replaces it",
      "GST is worked out once on the sum of all lines with GST and then rounded, so it matches the tax return. Lines without GST are summed apart",
      "Switching to prices with GST converts what was typed. If rounding moves the total by a cent, a note says by how much",
-     "A new date moves the due date along. A due date set by hand stays put, even when the customer changes",
+     "A new date moves the due date along. A due date set by hand stays put, even when the customer changes. A due date typed without a year is the next such day after the invoice date, and one that cannot be read stops the sending",
      "A number already used is refused at once, names the customer it was used for and offers the next free one",
      "Foreign currency: prices are converted once and can be undone. The amount in the home currency is shown small under the total",
      "A line is checked when somebody leaves it, not while they type. The list of faults gets shorter with each repair and goes away with the last one",
-     "A sent invoice is locked. A credit note takes back some or all of a line. It lowers what is owed and cannot be more than what was billed",
+     "A sent invoice is locked. A credit note starts at nothing and takes back some or all of a line. It lowers what is owed. Later ones can only take back what is left, and each is listed in the history with its own number",
      "Other ways to finish: approve without sending, send and start another, leave as a draft"
     ],
     "states": [
@@ -433,8 +433,8 @@
    ],
    "spec": {
     "anatomy": [
-     "Left, about 420 px: customer, date, pay within, number, their reference, then the lines as a short list, deposit and note",
-     "Each line in the list: name, quantity and price, amount. It opens in a dialog with its fields",
+     "Left, about 460 px: customer, date, pay within, number, their reference, then the lines as a short list, deposit and note",
+     "Each line in the list: name, quantity and price, amount. It opens over the form with all its fields, never over the page. On a phone it opens as a sheet",
      "Right, on a grey ground: a switch with Invoice, Email and Payment page, and below it that view at reading size",
      "Top bar: status, Saved, Review and send",
      "After sending the fields give way to what is owed, a short history with the next reminder, and Correct a copy"
@@ -449,10 +449,11 @@
     "behaviour": [
      "The preview is the real invoice layout, not a sketch, and follows every key",
      "The part that changed gets a pale mark for 0.7 seconds and scrolls into view if it was outside",
-     "Pay within holds days, not a date. The page shows the date it leads to",
+     "Pay within holds days, and the page shows the date they lead to. Another date opens a date field for the exact day",
      "A deposit larger than the total is lowered to the total, with a note",
-     "A sent invoice cannot be edited. Correct a copy makes a new draft with the next number; sending it also sends a credit note that cancels the first",
-     "The preview stays in place while the form scrolls"
+     "A sent invoice cannot be edited. Correct a copy makes a new draft with the next number, and its status keeps saying which invoice it replaces. Sending it also sends a credit note that cancels the first",
+     "The preview stays in place while the form scrolls",
+     "While a line is open the quantity is marked for typing. A press on another part of the page closes the line and goes there"
     ],
     "states": [
      "Filled in, with the invoice beside it",
@@ -669,7 +670,7 @@
     "costs": [
      "Only as good as what was logged",
      "Needs time, stock and costs in one product",
-     "Extra lines are added afterwards, in the draft"
+     "No free lines: something never logged must be logged first"
     ]
    },
    "seenIn": [
@@ -680,8 +681,8 @@
     "anatomy": [
      "Customer, and \"Work done up to\" with a date. At the right: how many items are not billed and what they come to",
      "Groups with a tick for all: Visits and hours, Products delivered, Plans and fixed fees, Costs to pass on",
-     "Row: tick, date, what and who, quantity, amount",
-     "Beside it, always in view: the invoice so far, how hours are grouped, lines, GST and amount due",
+     "Row: tick, date, what and who, quantity in a small field, amount",
+     "Beside it: the invoice so far, with how hours are grouped, days to pay, lines, GST and amount due",
      "After Create invoice: the draft page, and beside it the list of what each amount came from"
     ],
     "flow": [
@@ -695,10 +696,12 @@
      "Work on a job that is not finished starts unticked and says so. So do small costs, which need a decision",
      "Something already billed stays in the list, locked, with a link to its invoice. That answers \"did we bill this?\"",
      "Grouping changes the lines only, never the total",
+     "A wrong quantity is put right in the row. What was logged stays beside it: \"logged as 6\"",
      "Moving the date hides later work and sets the ticks afresh",
      "Shift and a press ticks everything in between",
      "Items are marked as billed when the draft is made, not when it is sent, so two people cannot bill the same work",
      "Deleting the draft gives all items back, with Undo",
+     "A sent invoice cannot be changed. Cancel and bill again sends a credit note and brings its work back, ticked, for a new invoice",
      "A deposit the customer paid is taken off by itself, but never more than the total"
     ],
     "states": [
@@ -714,10 +717,10 @@
      "Shift + Space or Shift and a press: tick a range",
      "Enter on Create invoice: make the draft"
     ],
-    "phone": "The list takes the whole width, quantity moves under the name. The invoice beside it is reduced to a bar with number of lines, amount due and Create invoice. The draft shows the page first, then where it came from.",
+    "phone": "The list takes the whole width, with date and quantity under the name. The invoice so far comes below the list, and a bar keeps number of lines, amount due and Create invoice in reach. The draft shows the page first, then where it came from.",
     "a11y": [
      "Each group is a region with a name. Its tick has the mixed state",
-     "The whole row is the label of its tick",
+     "The name is the label of the tick, and a press anywhere in the row works too. The quantity field names its item",
      "The new total is announced after each tick",
      "Locked rows are plain text with a link, not switched-off ticks"
     ],
@@ -770,8 +773,8 @@
    "path": "web/accounting/invoice-editors/from-work-done.html",
    "preview": "web/accounting/invoice-editors/previews/from-work-done.jpg",
    "previewSize": [
-    1020,
-    816
+    867,
+    694
    ],
    "previewPhone": "web/accounting/invoice-editors/previews/from-work-done-phone.jpg"
   },
@@ -792,7 +795,7 @@
     "costs": [
      "A mistake repeats until somebody notices",
      "Prices go out of date quietly",
-     "Changing \"this one or all later\" needs explaining"
+     "Cannot correct an invoice that has already gone out"
     ]
    },
    "seenIn": [
@@ -801,10 +804,10 @@
    ],
    "spec": {
     "anatomy": [
-     "Left: customer, the lines on every invoice with one total, then When: every 1 month, first on, ends, goes out",
+     "Left: customer, the lines on every invoice with one total, then When: every 1 month, first on, ends, goes out, due",
      "Two choices: Send it, or Make a draft and tell me",
      "Right: Next invoices, the rule as a sentence, then the next six dates with due date and amount",
-     "Each date has a menu: Change amounts, Skip this one, Preview",
+     "Each date has a menu: Change lines, Skip this one, Preview",
      "Top bar: Not started, Running, Paused or Ended, and Start schedule or Pause"
     ],
     "flow": [
@@ -812,7 +815,7 @@
      "Set the rhythm and the first date, and read the dates at the right",
      "Choose whether it is sent or waits as a draft",
      "Press Start schedule. A note says when the first one goes out, with Undo",
-     "Later: open a date, change a price, and choose only this one or this and every one after it"
+     "Later: open a date, change a quantity or price or add a line, and choose only this one or this and every one after it"
     ],
     "behaviour": [
      "Dates are counted from the first one, never from the one before, so the day does not drift. The 31st uses the last day of a shorter month",
@@ -822,7 +825,7 @@
      "A new rhythm makes new dates. Changes made to single dates are then dropped, with a note and a way back",
      "Without an email address it cannot be set to send",
      "Pause stops everything after today and keeps the settings. It never changes invoices already sent",
-     "Changes to a running schedule count from the next invoice"
+     "Changes to a running schedule count from the next invoice. One already sent is corrected as an ordinary invoice, not here"
     ],
     "states": [
      "New, not started",
@@ -911,7 +914,7 @@
     ],
     "costs": [
      "Needs rules for what counts as odd",
-     "One wrong press reaches many customers",
+     "Amounts can be changed, quantities cannot",
      "Sending needs progress, stopping and a result"
     ]
    },
@@ -923,7 +926,7 @@
     "anatomy": [
      "What to bill for, and one invoice date. Due dates follow each customer's own terms",
      "\"Look at these 3 first\": customer, why it is odd, amount, and the buttons that answer it",
-     "\"48 ready\": a table with tick, customer and email, plan, last month, this month, change. Lines open below the row",
+     "\"48 ready\": a table with tick, customer and email, plan, last month, this month, change. A press on a row opens its lines below it, with amounts, an extra line and days to pay",
      "Bar at the bottom: sum, number of invoices, what is held back, and Send 48 invoices",
      "While sending: number done, bar, current customer, Stop after this one",
      "Result: how many went, the failed ones with a field to fix the address, and all sent invoices with their numbers"
@@ -931,7 +934,7 @@
     "flow": [
      "Choose the plans and the date",
      "Answer the odd ones: see the lines and say it is right, add an address, or leave the customer out. Each answer moves it to the ready list or out",
-     "Skim the changes, untick any that should wait",
+     "Skim the changes, untick any that should wait. Open a row to change an amount or add an extra for that customer",
      "Press Send 48 invoices. The dialog shows sum, date, first and last number",
      "Leave the page or watch. At the end, fix the two that did not arrive and send them again"
     ],
@@ -940,11 +943,12 @@
      "Odd ones are never sent with the rest. They wait, and the result page says so",
      "The table starts with eight rows and a button for all. Search looks through all of them",
      "Shift and a press ticks a range. The number and sum follow every tick",
-     "Numbers are given in order when sending starts, without gaps",
+     "Numbers are given in order when sending starts, and the next run goes on from there",
      "Sending goes on when the page is closed. Stopping leaves the rest as they were",
      "An invoice whose email fails is still made. Only the email is sent again",
      "Undo for an answer goes away once sending starts",
-     "After an answer the focus goes to the next odd one"
+     "After an answer the focus goes to the next odd one",
+     "Correct on a sent invoice cancels it with a credit note and puts the customer back among the odd ones, lines open. Emails that did not arrive wait there too, with their number"
     ],
     "states": [
      "Three odd, 48 ready",
@@ -1022,5 +1026,444 @@
  "path": "web/accounting/invoice-editors",
  "doc": "index/types/invoice-editors.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option, on the final version. Presses count clicks, taps and command keys, not typed letters. Fields and buttons were pressed by name in the last run and by position in the first.",
+  "date": "2026-12-28",
+  "tester": "Claude agent, did not build the demos",
+  "goals": [
+   "They were charged for more of one item than they got. Put it right before it goes out.",
+   "We used something small there and forgot to charge for it. Put it in.",
+   "They asked for two weeks longer than normal to find the money. Allow it.",
+   "Get it to them, and be sure that it left and for how much.",
+   "Hard: it is already with them and a number on it is wrong. Fix it so that their books and ours agree."
+  ],
+  "options": {
+   "full-page-form": {
+    "feel": "Quick and exact. Type down the table and it keeps up, but it never looks like the thing you are sending.",
+    "easy": [
+     "Every field of a line is one press or Tab away",
+     "A forgotten item goes in the waiting empty row in two presses",
+     "Faults, including a date that cannot be read, are listed with links before anything is sent"
+    ],
+    "hard": [
+     "You have to open Preview to see the page",
+     "A long product name is cut off in its cell",
+     "A partly wrong invoice ends as two papers: invoice and credit note"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Saving and Saved are announced to screen readers after every change"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2.5,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.3,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.6
+      }
+     }
+    }
+   },
+   "form-beside-the-paper": {
+    "feel": "Calm and reassuring. The page changes as you type, so there is little left to check before sending.",
+    "easy": [
+     "The changed line is visible on the page while it is being typed",
+     "Email and payment page can be read before sending",
+     "Correcting a sent invoice is one button, and the draft keeps saying what it replaces"
+    ],
+    "hard": [
+     "Only one line is open at a time, so long invoices take longer",
+     "An exact due date needs one more choice first",
+     "On a phone the page is behind Preview"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Saving and Saved are announced to screen readers after every change"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 3,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.1,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      }
+     }
+    }
+   },
+   "write-on-the-invoice": {
+    "feel": "The most direct: see the wrong thing, press it, type. On a phone lines turn into an ordinary sheet.",
+    "easy": [
+     "The due date opens days and a calendar in one place",
+     "Pressing a number marks it, so typing replaces it",
+     "Undo and redo for every finished change"
+    ],
+    "hard": [
+     "Discount only appears on a phone, in the line sheet",
+     "Settings that are not printed have no obvious place"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2.6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.8
+      }
+     }
+    }
+   },
+   "from-work-done": {
+    "feel": "The least typing of all when the work is logged. You decide what goes on it instead of writing it.",
+    "easy": [
+     "A forgotten cost is waiting in the list, one tick away",
+     "A wrong quantity is put right in the row, and what was logged stays visible",
+     "After sending, one button brings the work back for a new invoice"
+    ],
+    "hard": [
+     "Something nobody logged cannot be added here",
+     "Three presses to send, because a draft is made first",
+     "On a phone the list is long before the days to pay come into view"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "No way to add a line that was never logged"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2.6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      }
+     }
+    }
+   },
+   "by-itself-every-month": {
+    "feel": "Set once and trust it: the list of real dates shows at once if the rule is wrong.",
+    "easy": [
+     "Changes to lines and terms show in the next six dates straight away",
+     "Start needs one press, says when the first one goes out, and has Undo",
+     "One date can get an extra line without touching the rest"
+    ],
+    "hard": [
+     "An invoice that has already gone out cannot be corrected from here",
+     "No amount and address are shown together before starting"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "Past invoices in the list are plain text, so there is no way to open one and correct it"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 1.6,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 4.9,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.6,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.6,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5
+      }
+     }
+    }
+   },
+   "many-in-one-go": {
+    "feel": "Fast and safe for the crowd, slow for one customer. The odd ones first is what makes it trustworthy.",
+    "easy": [
+     "48 invoices leave in two presses, after a dialog with sum and numbers",
+     "The result says how many arrived and gives the failed ones a field to fix",
+     "An extra or other terms for one customer fit in the opened row"
+    ],
+    "hard": [
+     "Quantities cannot be changed, only amounts",
+     "Correcting one sent invoice takes a second run"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "Quantities are not shown or editable in the opened row",
+     "On a phone the bar does not say how many are held back"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 3.4,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 4.6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 3.4,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 3.4,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.6
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "Invoices all day, with accounts, tax and discounts per line",
+    "option": "full-page-form",
+    "why": "A forgotten line took two presses, every field is open at once, and a small mistake after sending took three presses as a credit note."
+   },
+   {
+    "for": "Sending now and then, and wanting to see what the customer gets",
+    "option": "form-beside-the-paper",
+    "why": "All five goals were reached, and it was the only one that showed page, email and payment page while typing."
+   },
+   {
+    "for": "Short invoices by people who think in documents",
+    "option": "write-on-the-invoice",
+    "why": "Lowest number of presses for the four ordinary goals on a wide screen: two each. Allow for more work to build it."
+   },
+   {
+    "for": "Hours, stock or costs are already logged",
+    "option": "from-work-done",
+    "why": "The forgotten cost took one tick, and cancelling a sent invoice brings the work back so nothing is lost or billed twice."
+   },
+   {
+    "for": "The same amount for the same customer again and again",
+    "option": "by-itself-every-month",
+    "why": "One press starts it and the real dates show the rule. Correct past invoices in the ordinary editor."
+   },
+   {
+    "for": "Dozens of customers in one sitting",
+    "option": "many-in-one-go",
+    "why": "48 invoices left in two presses and two failed emails came back with a fix. Changing a single customer was slower than in any editor."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "full-page-form",
+    "severity": "major",
+    "what": "A due date typed as \"25 jan\" was read as January of the year before and quietly put back",
+    "fix": "Dates without a year now mean the next such day after the invoice date"
+   },
+   {
+    "option": "full-page-form",
+    "severity": "major",
+    "what": "Review and send went on with the old date while the date field held text it could not read",
+    "fix": "An unreadable date is listed with the other faults and stops the sending"
+   },
+   {
+    "option": "full-page-form",
+    "severity": "major",
+    "what": "A long product name was drawn over the detail, quantity and price cells",
+    "fix": "The cell keeps its width and cuts the text with an ellipsis"
+   },
+   {
+    "option": "full-page-form",
+    "severity": "major",
+    "what": "The credit note opened with an invented correction already filled in",
+    "fix": "It starts at nothing with an empty reason"
+   },
+   {
+    "option": "full-page-form",
+    "severity": "major",
+    "what": "A second credit note replaced the first and reused its number",
+    "fix": "They add up, take back only what is left per line, and each has its own number in the history"
+   },
+   {
+    "option": "form-beside-the-paper",
+    "severity": "major",
+    "what": "Opening a line on a wide screen covered the preview it changes",
+    "fix": "The line opens over the form and the page stays in view and in reach"
+   },
+   {
+    "option": "form-beside-the-paper",
+    "severity": "major",
+    "what": "The due date could only be one of five fixed periods",
+    "fix": "Another date opens a field for the exact day"
+   },
+   {
+    "option": "form-beside-the-paper",
+    "severity": "major",
+    "what": "Typing a new quantity in an opened line was added to the old one: 6 became 65",
+    "fix": "The quantity is marked when the line opens. Same repair in full-page-form, write-on-the-invoice and by-itself-every-month"
+   },
+   {
+    "option": "form-beside-the-paper",
+    "severity": "minor",
+    "what": "Correcting a corrected invoice used the same number again",
+    "fix": "The next number is taken each time. Same repair in write-on-the-invoice"
+   },
+   {
+    "option": "form-beside-the-paper",
+    "severity": "minor",
+    "what": "Only a passing note said that a draft replaces another invoice",
+    "fix": "The status keeps saying which one it replaces"
+   },
+   {
+    "option": "write-on-the-invoice",
+    "severity": "minor",
+    "what": "Undo for the first email stayed on screen while its replacement was being written",
+    "fix": "The note is closed when the copy opens"
+   },
+   {
+    "option": "write-on-the-invoice",
+    "severity": "minor",
+    "what": "On a phone numbers and dates in the same block had different sizes",
+    "fix": "All four are the same size"
+   },
+   {
+    "option": "write-on-the-invoice",
+    "severity": "minor",
+    "what": "After a correction was sent, the page did not say what happened to the first invoice",
+    "fix": "It says that a credit note cancelled it, by number"
+   },
+   {
+    "option": "from-work-done",
+    "severity": "major",
+    "what": "After sending, the text promised that the work could be billed again but offered no way to do it",
+    "fix": "Cancel and bill again sends a credit note and brings the work back, ticked"
+   },
+   {
+    "option": "from-work-done",
+    "severity": "major",
+    "what": "A wrong quantity could not be put right",
+    "fix": "Quantity is a field in the row, and the logged number stays beside it"
+   },
+   {
+    "option": "from-work-done",
+    "severity": "major",
+    "what": "Days to pay could not be changed",
+    "fix": "Pay within is beside the grouping of hours"
+   },
+   {
+    "option": "from-work-done",
+    "severity": "minor",
+    "what": "On a phone the invoice so far scrolled inside its own box and cut a line in half",
+    "fix": "It shows all lines"
+   },
+   {
+    "option": "by-itself-every-month",
+    "severity": "major",
+    "what": "Days to pay could not be changed",
+    "fix": "Due is part of When, and the dates follow it"
+   },
+   {
+    "option": "by-itself-every-month",
+    "severity": "minor",
+    "what": "One date could not get an extra line, and a press outside the dialog threw changes away",
+    "fix": "Change lines has a product search, Enter saves, and a press outside does nothing"
+   },
+   {
+    "option": "many-in-one-go",
+    "severity": "major",
+    "what": "Lines could be read but not changed: a forgotten extra or other terms meant leaving the customer out",
+    "fix": "Amounts, an extra line and days to pay can be changed in the opened row"
+   },
+   {
+    "option": "many-in-one-go",
+    "severity": "major",
+    "what": "No way to correct an invoice from the result",
+    "fix": "Correct cancels it with a credit note and puts the customer back among those to look at"
+   },
+   {
+    "option": "many-in-one-go",
+    "severity": "major",
+    "what": "Going back after sending lost the emails that had failed and started the numbers again",
+    "fix": "Failed ones wait with their number, and numbering goes on"
+   },
+   {
+    "option": "many-in-one-go",
+    "severity": "minor",
+    "what": "On a phone the arrow of each row took a line of its own, and a press on the row did nothing",
+    "fix": "The arrow is beside the amount and the whole row opens"
+   }
+  ]
+ }
 }

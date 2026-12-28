@@ -89,3 +89,4 @@ Search on top, then the map at 340 px so there is page left to scroll with, then
 ## Also consider
 
 - [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
+- [Zones with rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/places-with-rates.md) in Shipping zones and tax rates: Countries are grouped into zones, each with its prices; places in no zone are listed last.

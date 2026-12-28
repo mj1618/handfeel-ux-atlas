@@ -56,7 +56,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Search takes its own line. Category, order and the toggle share the next one, and the toggle shows only its icons. The list becomes rows with a 56 px picture, name, stock under it and the price at the end. The grid has two columns. There are no headings on a phone: the order menu does that job.
+Search and the toggle share the first line of the toolbar, and the toggle shows only its icons. Category and order share the second line, half each, so the chosen words can be read in full. The list becomes rows with a 56 px picture, name, stock under it and the price at the end. The grid has two columns. There are no headings on a phone: the order menu does that job.
 
 ## Accessibility
 
@@ -86,9 +86,8 @@ Search takes its own line. Category, order and the toggle share the next one, an
 
 ## Tested by agents, not by people
 
-- Feel: The list answers questions, the grid shows pictures. Switching keeps the search and the place.
-- Reached 8 of 10 goals, 1.3 presses on average, ease 5.1 of 7
-- Easy: Sorting by a heading, in the list; Typing a name: 48 products became 2; Switching halfway down keeps the first product at the top
-- Hard: The first view decides how it feels: starting with the list makes pictures small; On a phone the category and order menus are cut to a few letters
-- Still open: At 390 px the chosen category and order show only their first letters
+- Feel: The list answers questions about figures, the grid shows the pictures, and the search holds in both.
+- Reached 8 of 10 goals, 1.5 presses on average, ease 5.3 of 7
+- Easy: Typing a word: 48 products became 2; One press on the Stock heading puts what has run out on top; The product that was open stays tinted in both views
+- Hard: Headings do not look as if they can be pressed until the pointer is on them; The first press on Price gives the lowest; the highest needs a second one
 - Verdict: ship

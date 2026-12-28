@@ -4,7 +4,7 @@
 Orders on the way are big with their steps; finished ones are short rows below.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops where most visits ask where the parcel is, or where orders take days or weeks
 - Avoid when: Orders arrive the same day or are downloads. Then the top is almost always empty
@@ -22,14 +22,14 @@ Rebuild it with the product's own components. Not tested yet.
 4. Under the steps: small pictures, number of items and sum, order number, who ordered.
 5. The other open orders two in a row, the same parts with a 16 px title and one button.
 6. "Past orders" with their number and the search at the right.
-7. Rows of 60 px: picture, "Copy paper, ballpoint pens and 1 more", date, number and buyer under it, status, total, Buy again.
+7. Rows of 60 px: picture, "Copy paper, ballpoint pens and 1 more", date, number and buyer under it, status, total, Buy all again.
 8. Show 20 more.
 
 ## Flow
 
 1. The page opens. The first title is the answer to "when does it come?".
-2. Press Track or any title for the whole order.
-3. Any order opens in a drawer from the right, 480 px: "Order 48102", the status as its title, the steps while it is under way, the goods with prices, totals, then placed by, reference, address and card. Foot: Invoice at the left, Return items and Buy again at the right. Closing it leaves the list where it was.
+2. Press Track, or anywhere on an order, for the whole of it.
+3. Any order opens in a drawer from the right, 480 px: "Order 48102", the status as its title, the steps while it is under way, the goods with prices, totals with "Paid in the end" after a refund, then placed by, reference, address and card. In a finished order each product has its own Buy again with the quantity of last time. Foot: Invoice at the left, Return items and Buy all again at the right. Closing it leaves the list where it was.
 4. Something needs the customer: it stands first with a red line round it. Pay opens a small dialog that suggests another card. Choose a day offers three days. After it the order moves to its place by arrival day.
 5. Look for an old one: type in the search. The open part steps aside and one list shows hits from both parts.
 
@@ -40,8 +40,9 @@ Rebuild it with the product's own components. Not tested yet.
 - An order moves down as soon as it is delivered or cancelled.
 - Past orders are newest first, eight at once, then twenty more with each press.
 - In a search the row shows the picture and the name of what matched, not the first item of the order.
-- Buy again on an order puts in everything still sold, in the same quantities, and names what was left out: "2 items added to your basket. Desk lamp: no longer sold." Undo puts the basket back.
-- Return items shows for 30 days after delivery. It lists the goods with a tick box and a quantity, food is shown but cannot be ticked, the sum you get back follows every tick. Sending it gives a label to print, and the order says "Return requested".
+- An order with several products says Buy all again, one with a single product says Buy again. It puts in everything still sold, in the same quantities, and names what was left out: "2 items added to your basket. Desk lamp: no longer sold." Undo takes out only what that press put in.
+- One product alone: open the order and press Buy again on its line. In the basket every line has a bin, with Undo.
+- Return items shows for 30 days after delivery. It lists the goods with a tick box and a quantity, food is shown but cannot be ticked, the sum you get back follows every tick. Sending it says "Return requested" in the order, with Print return label under it. The rest of the order can still go back within the 30 days, what is already on its way back says "Already sent back".
 - Under the page: "An order is missing? Add an order placed without signing in". It asks for the five-digit number and the postcode, and puts the order in its place by date.
 
 ## States
@@ -91,3 +92,11 @@ Open orders one under the other, title in 20 px, buttons full width right under 
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
 - [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
+
+## Tested by agents, not by people
+
+- Feel: The question about the parcel is answered before you ask. Everything older is a tidy list underneath.
+- Reached 10 of 10 goals, 2.1 presses on average, ease 5.3 of 7
+- Easy: The only option where the parcel goal needed no press at 1280 px; A failed payment or a missed delivery takes the first place, with its deadline; A search names the product that matched, not the first one in the order
+- Hard: On a phone three open orders push the past ones far down; Row names cut off on a phone: "Copy paper, ballpoint pens ..."; Returns and single products need the order opened
+- Verdict: ship

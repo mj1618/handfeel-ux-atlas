@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping and tax rate tester</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { max-width: 1040px; margin-inline: auto; }
+.ui-pagehead__lead { text-wrap: pretty; }
+.act { min-height: 32px; } p { text-wrap: pretty; }
+.ui-page { max-width: 1040px; }
+.two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px 56px; align-items: start; }
+.form { display: grid; gap: 16px; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .form fieldset { margin: 0; }
+.ans { display: grid; gap: 28px; min-width: 0; }
+.sum { border-top: 1px solid var(--line-press); padding-top: 16px; } .sum h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: pretty; } .sum > p { margin: 4px 0 0; color: var(--text-muted); }
+.offer { list-style: none; margin: 16px 0 0; padding: 0; } .offer li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; padding: 10px 0; border-top: 1px solid var(--line); } .offer small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .offer b { font-weight: var(--fw-strong); text-align: right; }
+.why h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .why .ui-heading { margin-bottom: 4px; }
+.steps { list-style: none; margin: 0; padding: 0; } .steps li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; } .steps svg { color: var(--text-muted); } .steps li.yes svg { color: var(--text); } .steps li.yes b { font-weight: var(--fw-strong); } .steps li:not(.yes) b { font-weight: var(--fw-regular); }
+.steps small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .steps li.yes small { color: var(--text); }
+.steps .ui-btn { margin-block: -2px; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li><a href="#shipping">Shipping and tax</a></li><li aria-current="page">Test</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Test your rates</h1></div>
+    <p class="ui-pagehead__lead">Describe one order and see what the customer pays, and which rule decided it. Nothing is saved or charged.</p>
+  </header>
+  <div class="two">
+    <form class="form" id="f" autocomplete="off">
+      <div class="ui-field"><label class="ui-label" for="fill">Start from an order <span class="ui-label__hint">Optional</span></label><span class="ui-select"><select id="fill"><option value="">Type my own</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="land">Delivered to</label>
+        <div class="ui-combo" data-ui-combo id="land-c"><div class="ui-control"><input class="ui-input" id="land" placeholder="Find a country"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show countries"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Countries" id="land-l"></div></div></div>
+      <div class="ui-field" id="post-w"><label class="ui-label" for="post" id="post-t">Postcode</label><input class="ui-input" id="post" aria-describedby="post-e"><p class="ui-error" id="post-e" hidden><i data-ui-icon="alert sm"></i><span>Australian postcodes have 4 digits</span></p></div>
+      <div class="ui-field" id="prov-w" hidden><label class="ui-label" for="prov">Province</label><span class="ui-select"><select id="prov"><option>Alberta</option><option>British Columbia</option><option>Ontario</option></select></span></div>
+      <div class="pair"><div class="ui-field"><label class="ui-label" for="sum">Goods</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="sum" inputmode="decimal"></div></div>
+        <div class="ui-field"><label class="ui-label" for="kg">Weight</label><div class="ui-control"><input class="ui-input ui-input--num" id="kg" inputmode="decimal"><span class="ui-control__affix">kg</span></div></div></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="ex"><span>Customer pays no tax</span></label>
+    </form>
+    <div class="ans"><section class="sum" id="ans" aria-live="polite"></section><section class="why" id="why"></section></div>
+  </div>
+</main>
+<script>
+/* The same shop in every option: an invented Melbourne homewares shop that sends to 14 countries. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, money = ui.money;
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const num = (s) => { const t = String(s).replace(/[$%,\s]|kg/gi, ''); return t === '' || !/^\d*\.?\d*$/.test(t) || t === '.' ? null : +t; };
+const kg = (n) => `${+n.toFixed(3)} kg`;
+/* rate: kind 'always', 'weight' (over min kg, up to max kg); free = free from this order total */
+const ZONES = [
+  { id: 'mel', name: 'Melbourne metro', places: ['Australia'], post: [[3000, 3207]], rates: [{ id: 'm1', name: 'Standard', days: '1 to 2 days', price: 8, free: 80, max: 22 }, { id: 'm2', name: 'Same day', days: 'Ordered by 11 am', price: 15, max: 10 }] },
+  { id: 'aus', name: 'Australia', places: ['Australia'], post: null, rates: [{ id: 'a1', name: 'Standard', days: '3 to 6 days', price: 12, free: 120, max: 22 }, { id: 'a2', name: 'Express', days: 'Next working day', price: 19.5, max: 22 }] },
+  { id: 'nz', name: 'New Zealand', places: ['New Zealand'], post: null, rates: [{ id: 'n1', name: 'Standard', days: '5 to 8 days', price: 18, free: 200, max: 20 }] },
+  { id: 'asia', name: 'Asia', places: ['Hong Kong', 'Japan', 'Malaysia', 'Singapore', 'South Korea'], post: null, rates: [{ id: 's1', name: 'Standard, small parcel', days: '6 to 10 days', price: 28, max: 2 }, { id: 's2', name: 'Standard, large parcel', days: '6 to 10 days', price: 46, min: 2, max: 10 }] },
+  { id: 'eur', name: 'Europe', places: ['France', 'Germany', 'Ireland', 'Netherlands', 'United Kingdom'], post: null, rates: [{ id: 'e1', name: 'Standard, small parcel', days: '8 to 14 days', price: 32, max: 2 }, { id: 'e2', name: 'Standard, large parcel', days: '8 to 14 days', price: 58, min: 2, max: 10 }] },
+  { id: 'na', name: 'North America', places: ['Canada', 'United States'], post: null, rates: [{ id: 'u1', name: 'Standard, small parcel', days: '8 to 14 days', price: 30, max: 2 }, { id: 'u2', name: 'Standard, large parcel', days: '8 to 14 days', price: 54, min: 2, max: 10 }] },
+];
+const WORLD = {
+  Oceania: ['Australia', 'Fiji', 'New Caledonia', 'New Zealand', 'Papua New Guinea', 'Samoa', 'Tonga', 'Vanuatu'],
+  Asia: ['Bahrain', 'Bangladesh', 'Brunei', 'Cambodia', 'Hong Kong', 'India', 'Indonesia', 'Israel', 'Japan', 'Jordan', 'Kuwait', 'Laos', 'Macao', 'Malaysia', 'Maldives', 'Mongolia', 'Nepal', 'Oman', 'Pakistan', 'Philippines', 'Qatar', 'Saudi Arabia', 'Singapore', 'South Korea', 'Sri Lanka', 'Taiwan', 'Thailand', 'Türkiye', 'United Arab Emirates', 'Vietnam'],
+  Europe: ['Austria', 'Belgium', 'Bosnia and Herzegovina', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France', 'Germany', 'Greece', 'Hungary', 'Iceland', 'Ireland', 'Italy', 'Latvia', 'Lithuania', 'Luxembourg', 'Malta', 'Netherlands', 'Norway', 'Poland', 'Portugal', 'Romania', 'Serbia', 'Slovakia', 'Slovenia', 'Spain', 'Sweden', 'Switzerland', 'United Kingdom'],
+  'North America': ['Bahamas', 'Barbados', 'Canada', 'Costa Rica', 'Dominican Republic', 'Guatemala', 'Jamaica', 'Mexico', 'Panama', 'United States'],
+  'South America': ['Argentina', 'Bolivia', 'Brazil', 'Chile', 'Colombia', 'Ecuador', 'Paraguay', 'Peru', 'Uruguay'],
+  Africa: ['Botswana', 'Egypt', 'Ghana', 'Kenya', 'Mauritius', 'Morocco', 'Namibia', 'Nigeria', 'Rwanda', 'South Africa', 'Tanzania', 'Tunisia'],
+};
+const ALL = Object.values(WORLD).flat();
+</script>
+<script>
+const ORDERS = [['#4182, today', 'Australia', '3550', 85.5, 2.4], ['#4179, yesterday', 'Australia', '3121', 96, 1.1], ['#4175, 26 Dec', 'Canada', 'British Columbia', 140, 1.6], ['#4171, 24 Dec', 'New Zealand', '', 214, 6.2]];
+const TAXES = { Australia: [['GST', 10]], 'New Zealand': [['GST', 15]], 'United Kingdom': [['VAT', 20]], Canada: { Alberta: [['GST', 5]], 'British Columbia': [['GST', 5], ['PST', 7]], Ontario: [['HST', 13]] } };
+const CASE = { default: ORDERS[0], free: ORDERS[1], 'two-taxes': ORDERS[2], 'no-rule': ['', 'Italy', '', 62, 0.8], 'too-heavy': ['', 'Japan', '', 480, 14], empty: ['', '', '', '', ''] };
+$('land-l').innerHTML = [...ALL].sort().map((c) => `<div class="ui-option" role="option"><span class="ui-option__text">${esc(c)}</span></div>`).join('');
+$('fill').innerHTML += ORDERS.map((o, i) => `<option value="${i}">${o[0]}, ${o[1]}</option>`).join('');
+let land = '';
+function fill(o, quiet) { land = o[1]; const set = () => $('land-c').uiSet(land || null); quiet ? addEventListener('load', set) : set(); if (!land) $('land').value = ''; $('post').value = land === 'Canada' ? '' : o[2]; if (land === 'Canada') $('prov').value = o[2]; $('sum').value = o[3] === '' ? '' : o[3].toFixed(2); $('kg').value = o[4]; $('post-e').hidden = true; $('post').removeAttribute('aria-invalid'); draw(); }
+const inPost = (z, p) => z.post.some(([a, b]) => +p >= a && +p <= b);
+const cond = (r) => r.min ? `${r.min} to ${kg(r.max)}` : `up to ${kg(r.max)}`;
+function draw() {
+  const au = land === 'Australia', ca = land === 'Canada'; $('post-w').hidden = !au; $('prov-w').hidden = !ca;
+  const post = $('post').value.trim(), sum = num($('sum').value), w = num($('kg').value), need = [!land && 'a country', au && !/^\d{4}$/.test(post) && 'a postcode', sum === null && 'the price of the goods', w === null && 'the weight'].filter(Boolean);
+  if (need.length) { $('ans').innerHTML = `<h2>${land || sum !== null ? `Add ${list(need)}` : 'No order yet'}</h2><p>${land || sum !== null ? 'The answer appears here as soon as it is complete.' : 'Fill in the order, or start from a recent one. The answer appears here as you type.'}</p>`; $('why').innerHTML = ''; return; }
+  /* which zone: postcodes first, then the whole country */
+  const mineZ = ZONES.filter((z) => z.places.includes(land)), hit = mineZ.find((z) => z.post && inPost(z, post)) ?? mineZ.find((z) => !z.post), where = au ? `postcode ${post}, Australia` : ca ? `${$('prov').value}, Canada` : land;
+  const zs = [...mineZ, ...ZONES.filter((z) => !mineZ.includes(z))].map((z) => ({ z, yes: z === hit, text: z === hit ? z.post ? `${post} is in ${z.post.map(([a, b]) => `${a} to ${b}`).join(', ')}` : mineZ.length > 1 ? `Covers every Australian postcode that has no zone of its own` : `${land} is in this zone` : z.places.includes(land) ? z.post ? `${post} is not in ${z.post.map(([a, b]) => `${a} to ${b}`).join(', ')}` : 'Fits too, but a zone with postcodes goes first' : '' }));
+  const far = zs.filter((x) => !x.text), li = (yes, t, s, edit = '') => `<li class="${yes ? 'yes' : ''}">${ui.icon(yes ? 'check' : 'minus')}<span><b>${esc(t)}</b><small>${esc(s)}</small></span>${edit ? `<a class="ui-btn ui-btn--ghost ui-btn--sm act" href="#${edit}" aria-label="Edit ${esc(t)}">Edit</a>` : '<span></span>'}</li>`;
+  const zoneRows = zs.filter((x) => x.text).map((x) => li(x.yes, x.z.name, x.text, x.z.id)).join('') + (far.length ? li(false, hit ? `${many(far.length, 'other zone')}` : `None of your ${far.length} zones`, `${land} is not in ${far.length > 1 ? list(far.map((x) => x.z.name)).replace(/ and (?=[^ ]+( [^ ]+)?$)/, ' or ') : far[0].z.name}`) : '');
+  const block = (t, rows) => `<div class="ui-heading"><h3>${t}</h3></div><ul class="steps">${rows}</ul>`;
+  if (!hit) { $('ans').innerHTML = `<h2>${esc(land)} is not covered</h2><p>The customer sees “We do not deliver to your country yet” and cannot pay.</p><div class="ui-row ui-row--wrap" style="margin-top:16px"><a class="ui-btn act" href="#zones">Add ${esc(land)} to a zone</a></div>`; $('why').innerHTML = block('Which zone', zoneRows); return; }
+  const rates = hit.rates.map((r) => { const fits = w > (r.min ?? 0) && w <= (r.max ?? Infinity), free = r.free && sum >= r.free; return { r, fits, price: free ? 0 : r.price, free }; }), ok = rates.filter((x) => x.fits).sort((a, b) => a.price - b.price);
+  const why = ({ r, fits, free }) => !fits ? w > r.max ? `Only for ${cond(r)}. This order is ${kg(w - r.max)} too heavy.` : `Only for ${cond(r)}` : r.free ? free ? `Free from ${money(r.free)}, and this order is ${money(sum)}` : `Free from ${money(r.free)}. This order is ${money(r.free - sum)} short.` : `${r.min || r.max < 20 ? `For ${cond(r)}` : `Any order ${cond(r)}`}`;
+  const raw = ca ? TAXES.Canada[$('prov').value] : TAXES[land], ex = $('ex').checked, tax = ex || !raw ? [] : raw, best = ok[0];
+  const rateRows = rates.map((x) => li(x.fits, `${x.r.name}${x.fits ? `, ${x.price ? money(x.price) : 'free'}` : ''}`, why(x), `rate-${x.r.id}`)).join('');
+  const taxRows = ex ? li(true, 'No tax', `The customer is exempt, which beats the ${raw ? `${raw.map((t) => t[0]).join(' and ')} for ${land}` : 'country rate'}`) : raw ? raw.map(([n, p]) => li(true, `${n} ${p}%`, n === 'PST' ? 'Added on the same amount, not on top of the GST' : ca ? `You collect tax in Canada, and this goes to ${$('prov').value}` : `You collect tax in ${land}`, `tax-${n}`)).join('') : li(false, 'No tax', `You do not collect tax in ${land}`, 'tax');
+  const why3 = `${block('Which zone', zoneRows)}<div style="height:20px"></div>${block(`Which rate in ${esc(hit.name)}`, rateRows)}<div style="height:20px"></div>${block('Which tax', taxRows)}`;
+  $('why').innerHTML = why3;
+  if (!ok.length) { $('ans').innerHTML = `<h2>No rate for ${kg(w)} to ${esc(land)}</h2><p>The zone ${esc(hit.name)} is right, but its heaviest rate stops at ${kg(Math.max(...hit.rates.map((r) => r.max)))}. The customer cannot pay.</p><div class="ui-row ui-row--wrap" style="margin-top:16px"><a class="ui-btn act" href="#rate">Add a rate for heavier orders</a></div>`; return; }
+  $('ans').innerHTML = `<h2>${best.price ? `Delivery costs ${money(best.price)}` : 'Delivery is free'}</h2><p>To ${esc(where)}, by the zone ${esc(hit.name)}.${ok.length > 1 ? ' The customer can choose:' : ''}</p><ul class="offer">${ok.map(({ r, price }) => { const net = sum + price, parts = tax.map(([n, p]) => [n, net * p / 100]), t = parts.reduce((a, x) => a + x[1], 0); return `<li><span>${esc(r.name)}<small>${esc(r.days)}</small></span><span><b class="ui-num">${price ? money(price) : 'Free'}</b></span><small>${money(sum)} goods${price ? ` + ${money(price)} delivery` : ''}${parts.map(([n, v]) => ` + ${money(v)} ${n}`).join('')}</small><small class="ui-num" style="text-align:right">${money(net + t)} in all</small></li>`; }).join('')}</ul>`;
+}
+$('f').onsubmit = (e) => e.preventDefault();
+$('f').addEventListener('input', (e) => { if (e.target.id === 'fill') { if (e.target.value) fill(ORDERS[+e.target.value]); return; } if (e.target.id === 'land') return; $('fill').value = ''; $('post-e').hidden = true; $('post').removeAttribute('aria-invalid'); draw(); });
+$('post').addEventListener('blur', () => { const bad = land === 'Australia' && $('post').value.trim() && !/^\d{4}$/.test($('post').value.trim()); $('post-e').hidden = !bad; if (bad) $('post').setAttribute('aria-invalid', 'true'); });
+$('land-c').addEventListener('ui:change', (e) => { land = e.detail.value ?? ''; $('fill').value = ''; draw(); });
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a && a.closest('.ans')) { e.preventDefault(); ui.toast(a.textContent === 'Edit' ? `Opens ${a.getAttribute('aria-label').slice(5)} with this order kept for a second test` : 'Opens the shipping zones with this order kept for a second test'); } });
+const st = CASE[ui.state] ? ui.state : 'default'; if (ui.state === 'exempt') $('ex').checked = true;
+fill(CASE[st], true); $('fill').value = { default: '0', free: '1', 'two-taxes': '2', exempt: '0' }[ui.state] ?? '';
+</script>
+</body>
+</html>

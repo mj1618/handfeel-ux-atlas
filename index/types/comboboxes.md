@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Autocomplete combobox (`filter-as-you-type`)
 
-Type a few letters and the list narrows; Enter takes the highlighted row. Best for: Any list over about 15 entries where people know part of the name. Avoid when: There are fewer than ten choices: use a select or radio buttons. In the test: Fast and predictable for anyone whose name you know. It has little to offer when you do not.
+Type a few letters and the list narrows; Enter takes the highlighted row. Best for: Any list over about 15 entries where people know part of the name. Avoid when: There are fewer than ten choices: use a select or radio buttons. In the test: Quick and quiet when you know a name or a phone number. A dead end when you know neither.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html)
 
 ### 2. Combobox with create option (`create-if-missing`)
 
-The last row adds what you typed as a new record, after similar names. Best for: Forms where new customers, suppliers or items turn up mid-task. Avoid when: New records need approval or many required facts. In the test: The plain field with a way out. A new customer took three presses, and changing your mind lost nothing.
+The last row adds what you typed as a new record, after similar names. Best for: Forms where new customers, suppliers or items turn up mid-task. Avoid when: New records need approval or many required facts. In the test: The plain field with a way out. A new customer was in the form after three presses and one email address.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/create-if-missing.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/create-if-missing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/create-if-missing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/create-if-missing.html)
 
 ### 3. Assignee picker with availability (`who-is-free`)
 
-People listed with status and workload, best choice suggested first. Best for: Giving a ticket or task to somebody in a team. Avoid when: Anyone may take it: let them claim it from a queue. In the test: The answer is highlighted when it opens, with a reason you can check. Typing is optional.
+People listed with status and workload, best choice suggested first. Best for: Giving a ticket or task to somebody in a team. Avoid when: Anyone may take it: let them claim it from a queue. In the test: It answers before you type: the free person is highlighted, with the reason.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/who-is-free.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/who-is-free.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/who-is-free-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/who-is-free.html)
 
 ### 4. Table lookup dialog (`table-lookup`)
 
-A Browse button opens a searchable table with columns and filters. Best for: Finding by city, date or number, or by several facts at once. Avoid when: People nearly always know the name: the table only slows them down. In the test: Heavier than a list, but the only one that got anywhere with a city and a date.
+A Browse button opens a searchable table with columns and filters. Best for: Finding by city, date or number, or by several facts at once. Avoid when: People nearly always know the name: the table only slows them down. In the test: More to look at than a list, but the only customer field that got anywhere with a city and a date.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/table-lookup.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/table-lookup.html)
 
 ### 5. Company lookup that fills the form (`company-lookup`)
 
-Pick a company from the public register; its number and address fill in. Best for: New business customers, suppliers and company sign-ups where legal details matter. Avoid when: Customers are mostly private people, or your countries have no register you can search. In the test: Two presses and the number, tax number and address are there. When the register has nothing, it is an ordinary form again.
+Pick a company from the public register; its number and address fill in. Best for: New business customers, suppliers and company sign-ups where legal details matter. Avoid when: Customers are mostly private people, or your countries have no register you can search. In the test: Two presses and the form is nearly done. When the register has nothing, it is an ordinary form again.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/company-lookup.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/company-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/company-lookup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/company-lookup.html)
 
 ### 6. Barcode and code lookup field (`paste-or-scan-to-find`)
 
-Scan, paste or type a code and the record opens at once, with no list. Best for: Shop counters, stock rooms and warehouses where things carry a label. Avoid when: Records have no codes, or people only know names. In the test: One action, one answer, ready for the next. Without the code it is a wall, but it says so.
+Scan, paste or type a code and the record opens at once, with no list. Best for: Shop counters, stock rooms and warehouses where things carry a label. Avoid when: Records have no codes, or people only know names. In the test: One scan, one product, ready for the next. Without the code it is a wall, but it says so.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/paste-or-scan-to-find.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/paste-or-scan-to-find.html)
 
 ## Pitfalls
@@ -74,12 +74,12 @@ Scan, paste or type a code and the record opens at once, with no list. Best for:
 
 ## Test results
 
-agent-driven browser session, same goals on every option, on the final version. Presses count clicks, taps and command keys, not typed letters. Typing and choosing were real input; buttons and rows were pressed by position or by their text., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, on the final version. Presses count clicks, taps and command keys such as Enter, not typed letters. A swap starts right after the first choice. Rows and buttons were pressed by position first, then again by their text., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Most forms with a long list of customers, products or projects: **Autocomplete combobox**. Two presses and a few letters at both widths, and one press to swap on a computer.
-- Best for Order and invoice forms where new customers turn up: **Combobox with create option**. Added somebody who was on no list at all in three presses, with a name and an email. As quick as the plain field for everybody else.
-- Best for Assigning tickets or tasks: **Assignee picker with availability**. Two presses and no typing, with the reason shown. “Billing, and free now” also took two presses.
-- Best for Records known by city, date or number, or with many namesakes: **Table lookup dialog**. The only customer field that reached the hard goal: city and month cut 12,480 to 41. Also the easiest for telling namesakes apart on a wide screen.
+- Best for Most forms with a long list of customers, products or projects: **Autocomplete combobox**. Two presses and a few letters at both widths, and one press to swap on a computer. Nothing else on screen to learn.
+- Best for Order and invoice forms where new customers turn up: **Combobox with create option**. The one that took in a person who is on no list: three presses, a name and an email. As quick as the plain field for everybody else.
+- Best for Assigning tickets or tasks: **Assignee picker with availability**. Two presses and no typing, with the reason shown. “Billing, and free soon” also took two.
+- Best for Records known by city, date or number, or with many namesakes: **Table lookup dialog**. The only customer field that reached the hard goal: a city and the past 30 days cut 12,480 to 34. Also the easiest for telling namesakes apart on a wide screen.
 - Best for New business customers and suppliers, where the legal name, number and address must be right: **Company lookup that fills the form**. A company that was not on file took two presses and five fields were filled. Create-if-missing took three and had only a name and an email.
 - Best for Counters and stock rooms with labels: **Barcode and code lookup field**. One press for a known item and one for the next, the fewest of all. Useless without a code, so keep a name search nearby.
 
@@ -92,12 +92,12 @@ Goals:
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Autocomplete combobox | 3/5 | 1.8 | 5/5 | 5 | 3/5 | 1.6 | 5/5 | 5 | 0 |
-| Combobox with create option | 4/5 | 2 | 5/5 | 5.6 | 4/5 | 2 | 5/5 | 5.6 | 0 |
-| Assignee picker with availability | 5/5 | 2.2 | 5/5 | 6.2 | 5/5 | 2.2 | 5/5 | 6.2 | 0 |
-| Table lookup dialog | 4/5 | 2.4 | 5/5 | 5.6 | 4/5 | 3 | 5/5 | 5.2 | 0 |
+| Autocomplete combobox | 3/5 | 1.4 | 5/5 | 5 | 3/5 | 1.6 | 5/5 | 5 | 0 |
+| Combobox with create option | 4/5 | 1.8 | 5/5 | 5.6 | 4/5 | 2 | 5/5 | 5.6 | 0 |
+| Assignee picker with availability | 5/5 | 2.4 | 5/5 | 6.2 | 5/5 | 2.2 | 5/5 | 6.2 | 0 |
+| Table lookup dialog | 4/5 | 2.6 | 5/5 | 5.6 | 4/5 | 2.8 | 5/5 | 5.2 | 0 |
 | Company lookup that fills the form | 4/5 | 1.6 | 5/5 | 5.8 | 4/5 | 1.8 | 5/5 | 5.8 | 0 |
-| Barcode and code lookup field | 3/5 | 1.4 | 5/5 | 5.2 | 3/5 | 1.4 | 5/5 | 5.2 | 0 |
+| Barcode and code lookup field | 3/5 | 1.2 | 5/5 | 5.2 | 3/5 | 1.4 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

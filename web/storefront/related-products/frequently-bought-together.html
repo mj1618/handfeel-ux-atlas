@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Related products: frequently bought together</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ==== Shared by all options of this type: page, pictures ==== */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1184px; margin-inline: auto; padding: 32px; }
+.pic { display: block; flex: none; border-radius: var(--r-md); background: var(--tile); overflow: hidden; } .pic svg { display: block; width: 100%; height: 100%; }
+.name { color: var(--text); font-weight: var(--fw-strong); text-decoration: none; overflow-wrap: anywhere; } a.name { display: inline-block; padding-block: 2px; margin-block: -2px; } a.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.say { display: flex; gap: 8px; align-items: flex-start; } .say > .ui-icon { flex: none; margin-top: 1px; } .say--good > .ui-icon { color: var(--good); } .say--warn > .ui-icon { color: var(--warn); }
+.textbtn { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; min-height: 24px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 28px; } .textbtn { min-height: 44px; } }
+/* Flat drawings, coloured from the theme. --ink stays dark and --paper light in every theme. */
+:root { --ink: var(--text); --paper: var(--surface); --tile: color-mix(in oklab, var(--c6) 7%, var(--surface-2)); }
+:root[data-dark] { --ink: var(--bg); --paper: color-mix(in oklab, var(--text) 92%, var(--bg)); --tile: color-mix(in oklab, var(--ink) 34%, var(--paper)); }
+:root { --leaf: color-mix(in oklab, var(--c6) 74%, var(--ink)); --steel: color-mix(in oklab, var(--ink) 30%, var(--paper)); --coal: color-mix(in oklab, var(--ink) 84%, var(--paper)); --wood: color-mix(in oklab, var(--c4) 50%, color-mix(in oklab, var(--c2) 40%, var(--paper))); }
+.pic .l { fill: var(--leaf); } .pic .ll { fill: color-mix(in oklab, var(--c6) 62%, var(--paper)); } .pic .ld { fill: color-mix(in oklab, var(--leaf) 74%, var(--ink)); }
+.pic .c { fill: var(--coal); } .pic .cl { fill: color-mix(in oklab, var(--ink) 66%, var(--paper)); } .pic .s { fill: var(--steel); } .pic .sd { fill: color-mix(in oklab, var(--ink) 46%, var(--paper)); } .pic .w { fill: var(--paper); } .pic .o { fill: var(--wood); } .pic .y { fill: color-mix(in oklab, var(--c4) 72%, var(--paper)); } .pic .r { fill: color-mix(in oklab, var(--c2) 70%, var(--paper)); } .pic .b { fill: color-mix(in oklab, var(--c1) 40%, var(--paper)); }
+.pic .n { fill: none; stroke-linecap: round; stroke-linejoin: round; } .pic .n-c { stroke: var(--coal); } .pic .n-l { stroke: var(--leaf); } .pic .n-s { stroke: var(--steel); } .pic .n-sd { stroke: color-mix(in oklab, var(--ink) 46%, var(--paper)); } .pic .n-o { stroke: var(--wood); } .pic .n-w { stroke: var(--paper); }
+
+/* ==== This option ==== */
+.set { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 24px 48px; align-items: start; }
+.set__head { grid-column: 1 / -1; } .set__head h2 { font-size: var(--fs-20); line-height: var(--lh-20); letter-spacing: -.01em; }
+.items { --gap: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.item { position: relative; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.item__pic { position: relative; display: block; cursor: pointer; } .item__pic .pic { aspect-ratio: 1; transition: box-shadow var(--dur-1); } .item__pic .ui-check { position: absolute; left: 10px; top: 10px; z-index: 1; } .item__pic .ui-check:not(:checked) { background: var(--surface); }
+.item.is-on .pic { box-shadow: 0 0 0 2px var(--primary); }
+.item + .item .item__pic::before { content: "+"; position: absolute; left: calc(var(--gap) * -1); width: var(--gap); top: 50%; translate: 0 -50%; text-align: center; font-size: 22px; line-height: 1; color: var(--text-muted); }
+.item__text { display: grid; gap: 2px; min-width: 0; align-content: start; } .item__text .why { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .item__price { margin-top: 4px; font-weight: var(--fw-strong); }
+.item .ui-select { margin-top: 8px; } .item .ui-error { margin-top: 6px; } .item .ui-badge { justify-self: start; margin-top: 6px; }
+.sum { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.sum__all { display: grid; gap: 4px; min-height: 48px; box-sizing: content-box; align-content: start; padding-bottom: 16px; border-bottom: 1px solid var(--line); } .sum__line { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.sum__now b { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.01em; } .sum .ui-btn { width: 100%; }
+.sum__after { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 24px; }
+@media (max-width: 1000px) { .set { grid-template-columns: minmax(0, 1fr); } .items { --gap: 28px; } .sum { max-width: 420px; } }
+@media (max-width: 640px) {
+  .set { gap: 16px; } .items { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); } .item { grid-template-columns: 116px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .item + .item .item__pic::before { display: none; } .item__pic { display: grid; grid-template-columns: 20px 84px; gap: 12px; align-items: center; } .item__pic .ui-check { position: relative; left: auto; top: auto; } .item__pic .pic { width: 84px; } .item__pic:not(:has(input)) { padding-left: 32px; } .item__pic:not(:has(input)) { grid-template-columns: 84px; }
+  .sum { max-width: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="set" aria-labelledby="set-h">
+    <div class="set__head"><h2 id="set-h">Frequently bought together</h2><p class="ui-muted">From the last 1,240 orders with this trimmer. Tick what you want.</p></div>
+    <ul class="items" id="items"></ul>
+    <div class="sum">
+      <div class="sum__all"><p class="sum__line"><span id="all-words"></span><span class="ui-num ui-strong" id="all-sum"></span></p><button class="ui-link textbtn" id="all" type="button"></button></div>
+      <div class="sum__now"><p class="sum__line"><span id="now-words"></span><b class="ui-num" id="now-sum"></b></p></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg" id="add" type="button"></button>
+      <p class="sum__after ui-small ui-muted" id="after"></p>
+    </div>
+  </section>
+</main>
+<script>
+/* ==== Shared by all options of this type: the products and their pictures ==== */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+/* The pictures need to know whether the theme is dark: their ink stays dark. */
+const tone = () => document.documentElement.toggleAttribute('data-dark', getComputedStyle(document.documentElement).colorScheme.includes('dark')); tone(); window.hf?.on?.('theme', () => requestAnimationFrame(tone));
+const svg = (s) => `<svg viewBox="0 0 120 90" aria-hidden="true">${s}</svg>`;
+/* A bar with teeth on both sides, from x, len long. */
+const blade = (x, y, len) => { let t = ''; for (let i = 3; i < len - 3; i += 6) t += `<path class="sd" d="M${x + i} ${y - 2.6}l1-3.6h2l1 3.6zM${x + i + 2} ${y + 2.6}l1 3.6h2l1-3.6z"/>`; return `${t}<rect class="s" x="${x}" y="${y - 3}" width="${len}" height="6" rx="2"/><rect class="sd" x="${x}" y="${y - .5}" width="${len - 4}" height="1"/>`; };
+const pack = (x, y, s = 1, words = '') => `<g transform="translate(${x} ${y}) scale(${s})"><path class="cl" d="M4 0h20v5H4z"/><rect class="c" y="4" width="28" height="17" rx="3"/><rect class="l" y="9" width="28" height="7"/>${words ? `<rect class="w" x="4" y="11.5" width="9" height="2" rx="1"/><circle class="w" cx="19" cy="12.5" r="1"/><circle class="w" cx="22.5" cy="12.5" r="1"/>` : ''}</g>`;
+const trimmer = (len, { cable, turn = -14, body = 'l', petrol, needs, packed } = {}) => svg(`<g transform="rotate(${turn} 60 45)">${blade(47, 50, len)}<path class="n n-c" stroke-width="4.5" d="M36 44V29q0-4 4-4h5q4 0 4 4v15"/><path class="c" d="M44 36h4q2 0 2 2v22q0 2-2 2h-4z"/><path class="n n-c" stroke-width="5" d="M22 45H11q-4 0-4 4v5q0 4 4 4h11"/><path class="${body}" d="M18 41q0-3 3-3h22q3 0 3 3v17q0 3-3 3H21q-3 0-3-3z"/><path class="ld" d="M23 55h18v1.8H23zM23 51.5h18v1.8H23z"/><rect class="w" x="23" y="42.5" width="11" height="3" rx="1.5"/>${cable ? '<path class="n n-c" stroke-width="2" d="M7 52C-2 54 2 70 12 70s16 4 24 6"/>' : petrol ? '<rect class="c" x="20" y="29" width="13" height="10" rx="2"/><rect class="r" x="20" y="60" width="19" height="9" rx="3"/>' : packed ? pack(19, 59, .72) : needs ? '<rect class="cl" x="20" y="60" width="18" height="3"/><rect class="n n-c" x="18.5" y="65" width="21" height="14" rx="2.5" stroke-width="1.2" stroke-dasharray="2.6 2.6"/>' : '<rect class="cl" x="20" y="60" width="18" height="4" rx="1"/>'}</g>`);
+const ART = {
+  trimmer: trimmer(58), needs: trimmer(58, { needs: 1 }), ready: trimmer(58, { packed: 1 }), short: trimmer(40), long: trimmer(70), corded: trimmer(64, { cable: 1 }), quiet: trimmer(56, { body: 'll' }), petrol: trimmer(64, { petrol: 1 }),
+  set: svg(`<path class="n n-c" stroke-width="2" d="M88 68c12 0 14-6 14-14"/><rect class="c" x="26" y="54" width="62" height="20" rx="4"/><rect class="cl" x="30" y="50" width="46" height="6" rx="2"/><circle class="ll" cx="80" cy="64" r="2"/><rect class="w" x="32" y="63" width="14" height="2.5" rx="1"/>${pack(29, 17, 1.650, 1)}`),
+  gloves: svg('<g transform="rotate(12 78 46)"><path class="ld" d="M62 66V38q0-3 3-3t3 3V24q0-3.5 3.2-3.5T74.5 24v-3q0-3.5 3.3-3.5T81 21v3q0-3 3-3t3.2 3v6q0-2.5 2.8-2.5T93 30v36z"/><rect class="c" x="61" y="64" width="33" height="11" rx="3"/></g><g transform="rotate(-10 42 46)"><path class="l" d="M56 66V42q0-3-3-3t-3 3V25q0-3.5-3.2-3.5T43.5 25v-3q0-3.5-3.3-3.5T37 22v3q0-3-3-3t-3.2 3v6q0-2.5-2.8-2.5T25 31v35z"/><path class="ld" d="M37 26h.8v16H37zM43.2 26h.8v16h-.8zM30.6 32h.8v11h-.8z"/><rect class="c" x="24" y="64" width="33" height="11" rx="3"/><rect class="w" x="28" y="68" width="11" height="3" rx="1.5"/></g>'),
+  oil: svg('<path class="c" d="M57 8h6l1.5 12h-9z"/><rect class="cl" x="50" y="20" width="20" height="8" rx="2"/><path class="y" d="M46 32q0-4 4-4h20q4 0 4 4v44q0 5-5 5H51q-5 0-5-5z"/><rect class="w" x="46" y="42" width="28" height="26"/><path class="l" d="M60 45.5c4 5.5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-5.5 6-11z"/>'),
+};
+const pic = (id) => `<span class="pic">${ART[id]}</span>`;
+
+/* ==== This option ==== */
+const ITEMS = [
+  { id: 'trimmer', art: 'trimmer', name: 'Cordless hedge trimmer, 55 cm', why: 'This product', price: 189, on: true },
+  { id: 'set', art: 'set', name: 'Battery 4.0 Ah and charger', why: 'The trimmer comes without them', price: 149 },
+  { id: 'gloves', art: 'gloves', name: 'Work gloves', why: 'Against thorns', price: 18, sizes: ['S', 'M', 'L'] },
+  { id: 'oil', art: 'oil', name: 'Blade oil, 250 ml', why: 'Keeps the blade from sticking', price: 12 },
+];
+const start = ui.state;
+if (start === 'all-ticked') { ITEMS.forEach((p) => p.on = true); ITEMS[2].size = 'M'; }
+if (start === 'size-missing') { ITEMS[1].on = ITEMS[2].on = true; }
+if (start === 'sold-out') ITEMS[3].out = 'Sold out, back 14 January';
+if (start === 'already-in-basket') { ITEMS[0].on = false; ITEMS[0].have = true; }
+const free = () => ITEMS.filter((p) => !p.out && !p.have), chosen = () => free().filter((p) => p.on), sum = (list) => list.reduce((n, p) => n + p.price, 0), items = (n) => `${n} item${n === 1 ? '' : 's'}`;
+
+$('#items').innerHTML = ITEMS.map((p) => `<li class="item" data-id="${p.id}"><label class="item__pic">${p.out ? '' : `<input class="ui-check ui-check--lg" type="checkbox" aria-labelledby="n-${p.id} p-${p.id}">`}${pic(p.art)}</label><div class="item__text"><a class="name" id="n-${p.id}" href="#product">${p.name}</a><span class="why">${p.why}</span><span class="item__price ui-num" id="p-${p.id}">${ui.money(p.price)}</span>${p.sizes ? `<span class="ui-select ui-select--sm"><select id="size" aria-label="Glove size"><option value="">Choose a size</option>${p.sizes.map((s) => `<option${p.size === s ? ' selected' : ''}>${s}</option>`).join('')}<option disabled>XL, sold out</option></select></span><p class="ui-error" id="size-e" hidden>${ui.icon('alert', 'sm')}<span>Choose a size, or untick the gloves</span></p>` : ''}<span class="ui-badge" data-tag hidden></span></div></li>`).join('');
+
+let done = null, quietUntil = 0;
+function draw() {
+  const now = chosen(), all = free(), every = now.length === all.length;
+  for (const p of ITEMS) {
+    const li = $(`[data-id="${p.id}"]`), box = $('.ui-check', li), tag = $('[data-tag]', li);
+    if (box) { box.checked = p.have ? true : !!p.on; box.disabled = !!p.have; }
+    li.classList.toggle('is-on', !!(p.on || p.have));
+    tag.hidden = !(p.have || p.out); tag.textContent = p.have ? 'In your basket' : p.out || '';
+  }
+  if (!done) $('.sum__all').hidden = all.length < 2; /* the button must not move under a second press */
+  if (!done) $('#all-words').textContent = all.length === ITEMS.length ? `All ${all.length} together` : ITEMS.some((p) => p.have) ? `The other ${all.length} together` : `The ${all.length} in stock together`; if (!done) $('#all-sum').textContent = ui.money(sum(all));
+  $('#all').hidden = !!done; $('#all').textContent = every ? 'Untick the extras' : `Tick all ${all.length}`;
+  if (done) {
+    $('#now-words').textContent = 'Added'; $('#now-sum').textContent = ui.money(done.sum); $('#add').innerHTML = `${ui.icon('check')}${items(done.n)} added`; $('#add').classList.add('ui-btn--done'); $('#add').setAttribute('aria-disabled', 'true');
+    $('#after').innerHTML = '<button class="ui-link textbtn" id="undo" type="button">Undo</button><a class="ui-link textbtn" style="display:inline-flex;align-items:center" href="#basket">Go to basket</a>'; return;
+  }
+  $('#now-words').textContent = `${items(now.length)} ticked`; $('#now-sum').textContent = ui.money(sum(now));
+  $('#add').classList.remove('ui-btn--done'); $('#add').textContent = now.length ? `Add ${items(now.length)} to basket` : 'Add to basket'; $('#add').setAttribute('aria-disabled', !now.length);
+  $('#after').textContent = now.length ? 'You can return each item on its own.' : 'Tick at least one item.';
+}
+const sizeError = (on) => { $('#size-e').hidden = !on; $('#size').toggleAttribute('aria-invalid', on); if (on) { $('#size').setAttribute('aria-invalid', 'true'); $('#size').setAttribute('aria-describedby', 'size-e'); } else $('#size').removeAttribute('aria-describedby'); };
+
+$('#items').addEventListener('change', (e) => {
+  const p = ITEMS.find((x) => x.id === e.target.closest('.item').dataset.id); done = null;
+  if (e.target.matches('select')) { p.size = e.target.value; if (p.size && !p.have) p.on = true; if (p.size) sizeError(false); }
+  else { p.on = e.target.checked; if (!p.on && p.sizes) sizeError(false); }
+  draw(); ui.say(`${items(chosen().length)} ticked, ${ui.money(sum(chosen()))}`);
+});
+$('#all').onclick = () => { done = null; const every = chosen().length === free().length; free().forEach((p, i) => p.on = !every || p.id === 'trimmer'); if (every) sizeError(false); draw(); ui.say(`${items(chosen().length)} ticked, ${ui.money(sum(chosen()))}`); };
+$('#add').onclick = () => {
+  const now = chosen(); if (done || !now.length || Date.now() < quietUntil) return;
+  if (now.some((p) => p.sizes && !p.size)) { sizeError(true); $('#size').focus(); return; }
+  done = { n: now.length, sum: sum(now), ids: now.map((p) => p.id) }; now.forEach((p) => { p.have = true; p.on = false; }); draw(); ui.say(`${items(done.n)} added to basket, ${ui.money(done.sum)}`);
+};
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#undo')) { ITEMS.forEach((p) => { if (done.ids.includes(p.id)) { p.have = false; p.on = true; } }); done = null; quietUntil = Date.now() + 400; draw(); $('#add').focus(); return; }
+  const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); ui.toast(a.hash === '#basket' ? 'Opens the basket' : `Opens the page of: ${a.textContent}`); }
+});
+draw();
+if (start === 'size-missing') sizeError(true);
+if (start === 'added') { ITEMS[1].on = ITEMS[3].on = true; $('#add').click(); }
+</script>
+</body>
+</html>

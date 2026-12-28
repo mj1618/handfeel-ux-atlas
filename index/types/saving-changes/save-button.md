@@ -3,7 +3,7 @@
 
 Save and Cancel stand under the form. The result appears right beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Short forms, dialogs, side panels and every form where the buttons are in sight. The default when nothing speaks against it.
@@ -87,6 +87,7 @@ Both buttons share the full width, Save at the left, 40 px high or more. The res
 - [Edit one section at a time](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md): The page shows plain text. Edit opens one section as a form, with its own Save.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- [Ask what the change applies to](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/ask-what-it-applies-to.md): Save asks how far the change goes: new orders only, existing quotes too, or from a date.
 
 ## Tested by agents, not by people
 

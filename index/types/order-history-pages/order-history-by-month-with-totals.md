@@ -4,7 +4,7 @@
 Months fold open to their orders; each shows a bar and what was spent, refunds off.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who watch a budget: small offices, schools, households buying food
 - Avoid when: There is less than an order a month. Then most lines are empty
@@ -26,8 +26,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The page opens on this year with the present month open, the others folded.
 2. Read the sum and the bars. Press a month to see what made it large. Several can be open.
-3. Press an order for the whole of it.
-4. Any order opens in a drawer from the right, 480 px: "Order 48102", the status as its title, the steps while it is under way, the goods with prices, totals, then placed by, reference, address and card. Foot: Invoice at the left, Return items and Buy again at the right. Closing it leaves the list where it was.
+3. Press an order, anywhere on its row, for the whole of it.
+4. Any order opens in a drawer from the right, 480 px: "Order 48102", the status as its title, the steps while it is under way, the goods with prices, totals with "Paid in the end" after a refund, then placed by, reference, address and card. In a finished order each product has its own Buy again with the quantity of last time. Foot: Invoice at the left, Return items and Buy all again at the right. Closing it leaves the list where it was.
 5. Type "toner": only months with toner stay, the headline becomes "Spent in 2026 on goods with toner", and every sum counts only the toner.
 6. Press 2025 to see the same search a year earlier.
 
@@ -88,3 +88,11 @@ Years across the full width. Month, number and sum on one line, the bar under th
 - [Transactions grouped by day](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
 - [Bank account overview pages](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages.md): See how much money there is, what came in or went out, and what is coming.
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a bank statement with pictures. Good while the thing is recent, a guess when it is older.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.2 of 7
+- Easy: A refund stands on its own day, so the money adds up; Typing a product turns every sum into the cost of that product; The present month is open, which covered the goals about December
+- Hard: Without a search you must know the month; The search covers one year at a time; The day of arrival is not on the page
+- Verdict: ship

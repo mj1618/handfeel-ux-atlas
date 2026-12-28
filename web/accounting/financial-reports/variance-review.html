@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variance review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { width: 100%; margin-inline: auto; gap: var(--sp-5); }
+  .lead.lead { padding-right: 0; max-width: none; } .lead { display: flex; flex-wrap: wrap; gap: 2px var(--sp-4); }
+  .stm { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .stm :is(th, td) { height: 36px; padding: 0 var(--sp-3); text-align: left; font-weight: inherit; vertical-align: middle; }
+  .stm thead th { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); border-bottom: 1px solid var(--line-press); white-space: nowrap; }
+  .stm .n { text-align: right; white-space: nowrap; }
+  /* ---- this option ---- */
+  .page { max-width: 1280px; }
+  .lead b { color: var(--text); font-weight: var(--fw-medium); } .bar .ui-select { width: auto; } .bar .ui-toolbar__end { align-items: center; gap: var(--sp-3); } .limit { width: 300px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: var(--sp-8); align-items: start; }
+  .bhead { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 0 8px 8px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); } .bridge { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .bridge > li { border-bottom: 1px solid var(--line); }
+  .bl { display: grid; grid-template-columns: 20px minmax(0, 190px) minmax(60px, 1fr) 104px; gap: 4px 12px; align-items: center; width: 100%; min-height: 56px; padding: 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; } button.bl { cursor: pointer; } button.bl:hover { background: var(--wash-1); } .bl[aria-current="true"] { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); } .bl:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .bl > b, .bl > .nm { font-weight: var(--fw-medium); } .bl .nm small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); } .bl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .bl .n small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: var(--fw-regular); } .bl .nt { grid-column: 2 / -1; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .end { background: var(--bg); } .end .nm, .end .n { font-weight: var(--fw-strong); } .rest { min-height: 44px; }
+  .trk { position: relative; height: 18px; } .trk i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 2px; background: color-mix(in oklab, var(--text-muted) 60%, var(--surface)); } .trk .up { background: var(--c1); } .trk .down { background: color-mix(in oklab, var(--bad) 78%, var(--surface)); } .trk .tot { background: color-mix(in oklab, var(--text) 70%, var(--surface)); }
+  .mark { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--line-field); color: transparent; } .mark .ui-icon { width: 14px; height: 14px; } .is-done .mark { background: var(--surface-2); border-color: transparent; color: var(--text); }
+  .det { display: grid; gap: var(--sp-4); min-width: 0; padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); position: sticky; top: var(--sp-4); } .det h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .det h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); line-height: 20px; } .det p { margin: 0; } .det .big { font-variant-numeric: tabular-nums; } .det .stm :is(td, th) { padding-inline: 0 8px; height: 32px; font-size: var(--fs-13); } .det .stm .n { padding-inline: 8px 0; } .det .stm td { border-bottom: 1px solid var(--line); } .det .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .det .backb { display: none; }
+  .say { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-4); } .say b { font-weight: var(--fw-strong); }
+  @media (max-width: 1080px) { .split { grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-5); } .bl { grid-template-columns: 20px minmax(0, 1fr) 96px; } .bl .trk { grid-column: 2 / -1; grid-row: 2; height: 10px; } .bl .nt { grid-row: 3; } }
+  @media (max-width: 860px) { .bl[aria-current="true"] { background: none; box-shadow: none; } .split { grid-template-columns: minmax(0, 1fr); } .split > .det { display: none; } .split.on > .det { display: grid; position: static; padding: 0; border: 0; } .split.on > :first-child { display: none; } .det .backb { display: inline-flex; justify-self: start; margin-left: -10px; } body:has(.split.on) :is(.bar, .ui-pagehead) { display: none; } }
+  @media (max-width: 640px) { .page { gap: var(--sp-4); } .bar > .ui-select { flex: 1 1 100%; } .bar .ui-toolbar__end { flex: 1 0 100%; margin: 0; justify-content: space-between; } .bhead { padding-inline: 0; } .bl { padding-inline: 0; } .end { padding-inline: 8px; margin-inline: 0; } .det .foot .ui-btn--primary { flex: 1; } .limit { width: auto; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top" data-away><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">H</span>Harrow Street Homewares</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-away>Home</a><a class="ui-tab" href="#x" data-away>Sales</a><a class="ui-tab" href="#x" data-away>Bills</a><a class="ui-tab" href="#x" data-away>Bank</a><a class="ui-tab" href="#top" aria-current="page">Reports</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--2">IK</span><span>Imogen</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Harrow Street Homewares</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="cart"></i><span>Sales</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="receipt"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="chart"></i><span>Reports</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-away>Reports</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Why did profit change?</h1></div><p class="ui-pagehead__lead lead" id="lead"></p></header>
+  <div class="ui-toolbar bar"><span class="ui-select"><select id="base" aria-label="Compare"><option value="2025-11">November 2026 with November 2025</option><option value="2026-10">November 2026 with October 2026</option></select></span><button class="ui-btn ui-btn--ghost" data-ui-popover="limit" id="limitBtn"></button><span class="ui-toolbar__end"><span id="prog" class="ui-num"></span><progress class="ui-progress" id="bar" style="width:120px" aria-label="Explained"></progress></span></div>
+  <div class="split" id="split"><div id="list"></div><section class="det" id="det" aria-label="Chosen line"></section></div>
+</main>
+<div class="ui-popover limit" id="limit" popover aria-label="Which changes to explain"><form class="ui-stack" id="limitForm"><p style="margin:0">Explain a line when it changed by at least</p><div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="lSum">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="lSum" inputmode="numeric"></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="lPc">and percent</label><div class="ui-control"><input class="ui-input ui-input--num" id="lPc" inputmode="numeric"><span class="ui-control__affix">%</span></div></div></div><button class="ui-btn">Use this limit</button></form></div>
+<script>
+/* ---------- The scenario: the books of one homewares shop, July 2024 to today. Every option of this type reads the same entries, and every figure is a sum of them. ---------- */
+const TODAY = ui.date.today(), ISO = (d) => ui.date.iso(d), DAY = (iso) => ui.date.fromIso(iso), MON = ui.date.MONTHS;
+const LOCKED = '2026-10-31';                                       // closed up to and including this day
+const ACC = Object.fromEntries(`1010|Business account|asset
+1020|Savings account|asset
+1100|Unpaid invoices|asset
+1200|Stock on hand|asset
+1300|Paid in advance|asset
+1500|Shop fittings and equipment|asset
+1510|Less depreciation so far|asset
+2100|Unpaid bills|debt
+2200|GST to pay|debt
+2300|Super to pay|debt
+2500|Business loan|debt
+3100|Money put in by the owners|own
+3150|Paid out to the owners|own
+3200|Profit kept from earlier years|own
+4100|Online shop|income
+4200|Fitzroy shop|income
+4300|Trade customers|income
+4400|Delivery charged|income
+4900|Refunds|income
+4800|Interest received|income
+5100|Cost of goods sold|cost
+5200|Freight on stock|cost
+5300|Packaging|cost
+5400|Card and payment fees|cost
+6100|Wages and salaries|cost
+6110|Superannuation|cost
+6120|Contractors|cost
+6200|Rent|cost
+6210|Power and water|cost
+6220|Cleaning|cost
+6230|Repairs and maintenance|cost
+6300|Advertising|cost
+6310|Courier and delivery|cost
+6320|Photography|cost
+6400|Software|cost
+6410|Phone and internet|cost
+6420|Insurance|cost
+6430|Accounting and legal|cost
+6440|Office supplies|cost
+6450|Bank fees|cost
+6460|Depreciation|cost
+6900|Interest on the loan|cost`.split('\n').map((l) => { const [code, name, kind] = l.split('|'); return [code, { code, name, kind }]; }));
+const TX = [];
+{ let seed = 73; const rnd = (n) => { seed = (seed * 16807) % 2147483647; return seed % n; }, about = (v, pc = 8) => Math.round(v * (100 - pc + rnd(pc * 200 + 1) / 100) / 100);
+  const last = ISO(TODAY); let bill = 3104, inv = 1408, je = 96;
+  const post = (date, type, ref, who, what, lines, more = {}) => { if (date <= last) TX.push({ id: TX.length + 1, date, type, ref, who, what, lines: lines.filter((l) => l[1]), by: 'Imogen Kwan', ...more }); };
+  const at = (y, m, d) => ISO(new Date(y, m, d)), work = (y, m, d) => { const x = new Date(y, m, d); while (x.getDay() % 6 === 0) x.setDate(x.getDate() + 1); return ISO(x); }, plus = (iso, n) => ISO(ui.date.addDays(DAY(iso), n));
+  const buy = (date, who, what, code, sum, wait = 21, more = {}) => { const gst = Math.round(sum * .1), ref = `BILL-${bill++}`, paid = plus(date, wait); post(date, sum < 0 ? 'Credit note' : 'Bill', ref, who, what, [[code, sum], ['2200', gst], ['2100', -sum - gst]], { paid: more.nodoc ? undefined : paid, ...more }); if (!more.nodoc) post(paid, 'Payment', ref, who, `Paid ${ref}`, [['2100', sum + gst], ['1010', -sum - gst]]); };
+  const card = (date, who, what, code, sum, more = {}) => { const gst = Math.round(sum * .1); post(date, 'Card payment', `CARD-${date.slice(5).replace('-', '')}`, who, what, [[code, sum], ['2200', gst], ['1010', -sum - gst]], more); };
+  const journal = (date, what, lines, more = {}) => post(date, 'Journal', `JE-${String(je++).padStart(4, '0')}`, 'Journal entry', what, lines, more);
+  const start = [['1010', 7240000], ['1020', 4000000], ['1200', 14860000], ['1500', 9600000], ['1510', -3110000], ['2500', -8500000], ['3100', -10000000]]; start.push(['3200', -start.reduce((s, l) => s + l[1], 0)]);
+  post('2024-07-01', 'Opening balance', 'START', 'Opening balance', 'Brought over from the old system', start);
+  const SEASON = [.86, .82, .9, .95, 1.02, .94, .86, .88, .93, .98, 1.2, 1.4], TRADE = ['Regent Street Hotel', 'Basil and Rye Cafe', 'North Quay Apartments', 'Curlew Interiors', 'Sandpiper Property Styling', 'Tern Restaurants'], MAKERS = ['Oakhurst Ceramics', 'Linen House Imports', 'Pell and Rowe Glass', 'Tamar Timberware'];
+  let owedSuper = 0;
+  for (let n = 0; n < 30; n++) { const y = 2024 + Math.floor((n + 6) / 12), m = (n + 6) % 12, days = new Date(y, m + 1, 0).getDate(), key = `${y}-${String(m + 1).padStart(2, '0')}`, f = SEASON[m] * (1 + n * .0045), end = at(y, m, days); let week = 0, parcels = 0;
+    for (let d = 1; d <= days; d++) { const day = at(y, m, d), w = new Date(y, m, d).getDay(); if (day > last) break;
+      if (w % 6) { const orders = Math.round(about(44 * f, 22)), sales = orders * about(8700, 7), send = Math.round(sales * .052), fee = Math.round((sales + send) * 1.1 * .0175) + orders * 30; week += sales; parcels += orders; post(day, 'Sales', `WEB-${day.slice(2).replaceAll('-', '')}`, 'Online shop', `${orders} orders`, [['1010', Math.round((sales + send) * 1.1) - fee], ['5400', fee], ['4100', -sales], ['4400', -send], ['2200', sales + send - Math.round((sales + send) * 1.1)]]); }
+      if (w !== 1) { const s = Math.round(about(168000 * f, 30) * (w === 6 ? 1.6 : 1)); week += s; post(day, 'Sales', `POS-${day.slice(2).replaceAll('-', '')}`, 'Fitzroy shop', 'Takings of the day', [['1010', s + Math.round(s * .1)], ['4200', -s], ['2200', -Math.round(s * .1)]]); }
+      if (w === 0 || d === days) { if (rnd(3)) { const r = about(21000 * f, 60); post(day, 'Refund', `REF-${day.slice(2).replaceAll('-', '')}`, 'Online shop', 'Returned goods', [['4900', r], ['2200', Math.round(r * .1)], ['1010', -r - Math.round(r * .1)]]); }
+        const c = Math.round(week * .5); journal(day, 'Cost of goods sold this week', [['5100', c], ['1200', -c]], { auto: true }); 
+        if (parcels) { const rate = key >= '2026-10' ? 920 : key >= '2025-07' ? 760 : 735, bikes = Math.round(parcels * .18), post2 = parcels - bikes; buy(day, 'Swift Parcel', `${post2} parcels`, '6310', post2 * rate, 14); if (bikes > 9) buy(day, 'Metro Bike Couriers', `${bikes} deliveries in town`, '6310', bikes * 640, 14); }
+        week = 0; parcels = 0; }
+    }
+    for (let i = 0; i < 6; i++) { const day = work(y, m, 3 + i * 4), who = TRADE[(i + n) % 6], s = about(key === '2026-11' ? 470000 : 590000, 40), ref = `INV-${inv++}`, paid = plus(day, 24 + rnd(20)); post(day, 'Invoice', ref, who, 'Tableware and linen', [['1100', s + Math.round(s * .1)], ['4300', -s], ['2200', -Math.round(s * .1)]], { paid }); journal(day, `Goods for ${ref}`, [['5100', Math.round(s * .52)], ['1200', -Math.round(s * .52)]], { auto: true }); post(paid, 'Payment', ref, who, `Paid ${ref}`, [['1010', s + Math.round(s * .1)], ['1100', -s - Math.round(s * .1)]]); }
+    if (key === '2025-11') { const ref = `INV-${inv++}`; post('2025-11-19', 'Invoice', ref, 'Regent Street Hotel', 'New tableware for 64 rooms', [['1100', 1562000], ['4300', -1420000], ['2200', -142000]], { paid: '2025-12-16' }); journal('2025-11-19', `Goods for ${ref}`, [['5100', 738400], ['1200', -738400]], { auto: true }); post('2025-12-16', 'Payment', ref, 'Regent Street Hotel', `Paid ${ref}`, [['1010', 1562000], ['1100', -1562000]]); }
+    MAKERS.forEach((who, i) => { const s = about(2080000 * (SEASON[(m + 1) % 12]) * (1 + n * .0045), 12); buy(work(y, m, 4 + i * 6), who, ['Bowls and plates', 'Table linen', 'Glasses and jugs', 'Boards and trays'][i], '1200', s, 30); if (i % 2 === 0) buy(work(y, m, 5 + i * 6), 'Baylink Freight', `Pallets from ${who}`, '5200', Math.round(s * .058), 21); });
+    buy(work(y, m, 6), 'Boxwell Packaging', 'Boxes and tissue', '5300', about(128000 * f, 10), 21); if (rnd(2)) buy(work(y, m, 20), 'Boxwell Packaging', 'Tape and labels', '5300', about(31000, 20), 21);
+    for (let d = 0; d < days; d++) { const x = new Date(y, m, d + 1); if (Math.round((x - new Date(2024, 6, 3)) / 864e5) % 14 === 0) { const pay = Math.round((1690000 + (key >= '2025-07' ? 62000 : 0) + (key >= '2026-07' ? 68000 : 0)) * (m > 9 ? 1.09 : 1)); post(ISO(x), 'Payroll', `PAY-${ISO(x).slice(2).replaceAll('-', '')}`, 'Payroll', '9 people, two weeks', [['6100', pay], ['1010', -pay]]); const sup = Math.round(pay * .12); owedSuper += sup; post(ISO(x), 'Payroll', `PAY-${ISO(x).slice(2).replaceAll('-', '')}`, 'Payroll', 'Super for two weeks', [['6110', sup], ['2300', -sup]]); } }
+    if (m % 3 === 0) { post(work(y, m, 26), 'Payment', 'SUPER', 'Super Clearing House', 'Super of the last quarter', [['2300', owedSuper], ['1010', -owedSuper]]); owedSuper = 0; }
+    if (n % 2 || key === '2026-11') buy(work(y, m, 12), 'Noor Haddad', key === '2026-11' ? 'Window for the November sale, 3 days' : 'Window display, 1 day', '6120', key === '2026-11' ? 186000 : 62000, 7);
+    buy(work(y, m, 1), 'Linden Street Property', `Shop rent for ${MON[m]}`, '6200', key >= '2025-07' ? 842000 : 815000, 0); buy(work(y, m, 16), 'Harbour Energy', 'Power', '6210', about([98000, 94000, 76000, 58000, 62000, 84000, 91000, 86000, 64000, 55000, 66000, 92000][m], 5), 14);
+    [5, 19].forEach((d) => buy(work(y, m, d), 'Brightside Cleaning', 'Two weeks', '6220', 28000, 14)); if (rnd(3) === 0) card(work(y, m, 14), 'Fixwell Hardware', 'Bulbs and hooks', '6230', about(9400, 60));
+    [3, 10, 17, 24].forEach((d) => card(at(y, m, d), 'Adreach', 'Search and social adverts', '6300', about((key === '2026-11' ? 298000 : 142000) * f, 9))); if (m === 10) buy(work(y, m, 9), 'Yarra Local Paper', 'Half page for the November sale', '6300', y === 2026 ? 124000 : 96000, 14);
+    if (m % 3 === 1 && key !== '2026-11') buy(work(y, m, 11), 'Studio Kestrel', 'Photos of the new range', '6320', about(88000, 10), 14);
+    card(at(y, m, 4), 'Shopkeep Cloud', 'Online shop plan', '6400', 32900); card(at(y, m, 8), 'Mailroom Pro', 'Email newsletter', '6400', n > 15 ? 14800 : 11900); card(at(y, m, 15), 'Stockwise', 'Stock app, 9 people', '6400', 24500); buy(work(y, m, 15), 'Deskline', 'Phones and internet', '6410', 23900, 14);
+    buy(work(y, m, 21), 'Saltbush Accounting', 'Monthly bookkeeping review', '6430', 65000, 14); if (m === 9) buy(work(y, m, 22), 'Saltbush Accounting', `Tax return ${y - 1} to ${y}`, '6430', 285000, 30);
+    if (m === 9) buy(work(y, m, 1), 'Quayside Insurance', 'Business cover, 12 months', '1300', 744000 + (y - 2024) * 60000, 14); { const cover = (y - 2024 - (m < 9 ? 1 : 0)), monthNo = (m + 3) % 12 + 1; if (cover >= 0) journal(end, `Insurance, month ${monthNo} of 12`, [['6420', 62000 + cover * 5000], ['1300', -62000 - cover * 5000]]); }
+    for (let i = rnd(3); i > 0; i--) card(work(y, m, 4 + i * 8), 'Alder Office Supply', 'Paper, pens and ink', '6440', about(13800, 55)); post(end, 'Bank fee', 'FEES', 'Harbour Bank', 'Account fees', [['6450', 4500], ['1010', -4500]]);
+    journal(end, `Depreciation for ${MON[m]}`, [['6460', 98000], ['1510', -98000]]); const interest = Math.round((8500000 - n * 180000) * .072 / 12); post(at(y, m, 28), 'Loan', 'LOAN', 'Harbour Bank', 'Loan repayment', [['2500', 180000], ['6900', interest], ['1010', -180000 - interest]]); post(end, 'Interest', 'SAVE', 'Harbour Bank', 'Interest on savings', [['1020', 12400 + n * 180], ['4800', -12400 - n * 180]]);
+    if (m % 3 === 2) post(work(y, m, 24), 'Payment', 'OWNERS', 'Owners', 'Paid out for the quarter', [['3150', 1800000], ['1010', -1800000]]);
+    if (m % 3 === 0) { const sum = -TX.reduce((s, t) => s + (t.date < key ? t.lines.reduce((a, l) => a + (l[0] === '2200' ? l[1] : 0), 0) : 0), 0); if (sum > 0) post(work(y, m, 27), 'Payment', 'BAS', 'Tax Office', 'GST of the last quarter', [['2200', sum], ['1010', -sum]]); if (sum < 0) post(work(y, m, 27), 'Payment', 'BAS', 'Tax Office', 'GST back for the last quarter', [['2200', sum], ['1010', -sum]]); }
+  }
+  /* The awkward ones */
+  buy('2026-11-17', 'Kestrel Doors', 'New front door and lock', '6230', 396000, 21); buy('2026-11-24', 'Swift Parcel', 'Credit for 20 lost parcels', '6310', -18400, 7); buy('2026-11-12', 'Metro Bike Couriers', '46 deliveries in town', '6310', 29440, 14, { nodoc: true }); buy('2026-11-13', 'Metro Bike Couriers', '46 deliveries in town', '6310', 29440, 14, { nodoc: true, twin: true });
+  buy('2026-10-14', 'Swift Parcel', 'Fuel charge for October, bill came late', '6310', 41250, 30, { late: '2026-12-04', by: 'Dana Whitlock' });
+  TX.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id);
+}
+/* Entries by account, in date order. Money is kept in cents, debit is plus. */
+const LINES = {}; function index() { for (const c in ACC) LINES[c] = []; for (const t of TX) t.lines.forEach((l, i) => LINES[l[0]].push({ t, i, c: l[1], date: t.date })); } index();
+const FLIP = (code) => ['income', 'debt', 'own'].includes(ACC[code].kind) ? -1 : 1;       // how the account is read: sales as plus, costs as plus
+const linesOf = (code, from, to, cash) => cash ? LINES[code].map((l) => l.t.paid ? { ...l, date: l.t.paid } : l).filter((l) => l.date >= from && l.date <= to) : LINES[code].filter((l) => l.date >= from && l.date <= to);
+const sumOf = (code, from, to, cash) => linesOf(code, from, to, cash).reduce((s, l) => s + l.c, 0) * FLIP(code);
+const fmt = (c, dash = '–') => c === 0 ? dash : (c < 0 ? '−' : '') + (Math.abs(c) / 100).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const whole = (c) => { const v = Math.round(c / 100); return v === 0 ? '–' : (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('en-AU'); };
+const dm = (iso) => { const d = DAY(iso); return `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`; }, dmy = (iso) => `${dm(iso)} ${iso.slice(0, 4)}`, full = (iso) => { const d = DAY(iso); return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; };
+const E = ui.escape, $ = (id) => document.getElementById(id), few = (n, one, many) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const monthEnd = (ym) => { const [y, m] = ym.split('-').map(Number); return ISO(new Date(y, m, 0)); }, monthName = (ym, short) => { const [y, m] = ym.split('-').map(Number); return short ? `${MON[m - 1].slice(0, 3)} ${y}` : `${MON[m - 1]} ${y}`; }, moveMonth = (ym, n) => { const [y, m] = ym.split('-').map(Number); return ISO(new Date(y, m - 1 + n, 1)).slice(0, 7); };
+/* The order of a profit and loss statement */
+const PL = [
+  { id: 'income', name: 'Income', acc: ['4100', '4200', '4300', '4400', '4900'] },
+  { id: 'cost', name: 'Cost of sales', acc: ['5100', '5200', '5300', '5400'] },
+  { id: 'gross', name: 'Gross profit', result: ['income', 'cost'] },
+  { id: 'opex', name: 'Operating expenses', groups: [{ id: 'people', name: 'People', acc: ['6100', '6110', '6120'] }, { id: 'premises', name: 'Premises', acc: ['6200', '6210', '6220', '6230'] }, { id: 'selling', name: 'Selling', acc: ['6300', '6310', '6320'] }, { id: 'running', name: 'Running the business', acc: ['6400', '6410', '6420', '6430', '6440', '6450', '6460'] }] },
+  { id: 'operating', name: 'Operating profit', result: ['income', 'cost', 'opex'] },
+  { id: 'interest', name: 'Interest', acc: ['4800', '6900'] },
+  { id: 'net', name: 'Net profit before tax', result: ['income', 'cost', 'opex', 'interest'], final: true }];
+document.addEventListener('click', (e) => { if (e.target.closest?.('[data-away]')) { e.preventDefault(); ui.toast('This example has the Reports pages only', { replace: true }); } });
+
+/* ---------- This option ---------- */
+const NOW = '2026-11', CODES = PL.filter((s) => !s.result).flatMap((s) => s.acc || s.groups.flatMap((g) => g.acc)), sign = (c) => ACC[c].kind === 'income' ? 1 : -1, sum = (c, m) => sumOf(c, `${m}-01`, monthEnd(m)), profit = (m) => CODES.reduce((s, c) => s + sign(c) * sum(c, m), 0), plus = (c) => `${c > 0 ? '+' : ''}${fmt(c, '0.00')}`;
+const FIRST = { '2025-11': { 4300: { text: 'Regent Street Hotel bought tableware for 64 rooms last November, 14,200.00. Other trade orders are a little lower as well.', stay: 'once' }, 6230: { text: 'New front door and lock from Kestrel Doors after the old one failed.', stay: 'once' } }, '2026-10': {} };
+let base = '2025-11', limit = { sum: 100000, pc: 10 }, notes, chosen = null, drafts = {}, sent = false;
+const line = (c) => { const a = sum(c, NOW), b = sum(c, base); return { c, a, b, d: a - b, p: sign(c) * (a - b) }; }, pcOf = (l) => l.b ? `${l.d < 0 ? '−' : '+'}${Math.abs(l.d / l.b * 100).toFixed(0)}%` : l.a ? 'new' : '';
+const big = (l) => Math.abs(l.d) >= limit.sum && (!l.b || Math.abs(l.d / l.b) * 100 >= limit.pc);
+const marked = () => CODES.map(line).filter((l) => big(l) || notes[base][l.c]).sort((x, y) => Math.abs(y.p) - Math.abs(x.p)), open = () => marked().filter((l) => !notes[base][l.c]);
+function whoOf(c) { const m = new Map(), add = (ym, k) => linesOf(c, `${ym}-01`, monthEnd(ym)).forEach((l) => { const w = l.t.type === 'Journal' ? 'Journal entries' : l.t.who, v = m.get(w) || [0, 0]; v[k] += l.c * FLIP(c); m.set(w, v); }); add(NOW, 0); add(base, 1); return [...m].map(([w, [a, b]]) => ({ w, a, b, d: a - b })).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)); }
+function draw(focus) {
+  const l = marked(), was = profit(base), now = profit(NOW), rest = now - was - l.reduce((s, x) => s + x.p, 0), done = l.length - open().length, others = CODES.map(line).filter((x) => x.d && !l.some((y) => y.c === x.c)).length;
+  $('lead').innerHTML = `<span>Net profit in November <b>$${fmt(now)}</b></span><span>${monthName(base)} <b>$${fmt(was)}</b></span><span>Change <b>${plus(now - was)}</b></span>`; $('base').value = base; $('limitBtn').innerHTML = `Over $${whole(limit.sum)} and ${limit.pc}%${ui.icon('chevron-down', 'sm')}`; $('prog').textContent = l.length ? `${done} of ${l.length} explained` : ''; $('bar').hidden = !l.length; $('bar').max = l.length || 1; $('bar').value = l.length ? done : 1;
+  let run = was; const pts = [0, was, now]; l.forEach((x) => { run += x.p; pts.push(run); }); pts.push(run + rest); const lo = Math.min(...pts), hi = Math.max(...pts), at = (v) => (v - lo) / (hi - lo) * 100, track = (a, b, cls) => `<span class="trk" aria-hidden="true"><i class="${cls}" style="left:${Math.min(at(a), at(b)).toFixed(2)}%;width:${Math.abs(at(a) - at(b)).toFixed(2)}%"></i></span>`;
+  let html = `<li><div class="bl end"><span></span><span class="nm">${monthName(base)}</span>${track(0, was, 'tot')}<span class="n">${fmt(was)}</span></div></li>`; run = was;
+  for (const x of l) { const n = notes[base][x.c]; html += `<li class="${n ? 'is-done' : ''}"><button class="bl" data-c="${x.c}"${x.c === chosen ? ' aria-current="true"' : ''}><span class="mark">${ui.icon('check', 'sm')}</span><span class="nm">${ACC[x.c].name}<span class="ui-sr">, ${n ? 'explained' : 'not explained yet'}</span></span>${track(run, run + x.p, x.p < 0 ? 'down' : 'up')}<span class="n">${plus(x.p)}</span>${n ? `<span class="nt">${E(n.text)}</span>` : ''}</button></li>`; run += x.p; }
+  if (others) html += `<li><div class="bl rest"><span></span><span class="nm ui-muted" style="font-weight:400">${few(others, 'smaller change', 'smaller changes')}</span>${track(run, run + rest, rest < 0 ? 'down' : 'up')}<span class="n ui-muted">${plus(rest)}</span></div></li>`;
+  html += `<li><div class="bl end"><span></span><span class="nm">${monthName(NOW)}</span>${track(0, now, 'tot')}<span class="n">${fmt(now)}</span></div></li>`;
+  $('list').innerHTML = `<p class="bhead"><span>From profit to profit, largest change first</span><span>Effect on profit</span></p><ul class="bridge" aria-label="From the profit of ${monthName(base)} to the profit of ${monthName(NOW)}">${html}</ul>`; if (focus) document.querySelector(`[data-c="${focus}"]`)?.focus({ preventScroll: true }); }
+function detail() { const d = $('det'), back = `<button class="ui-btn ui-btn--ghost ui-btn--sm backb" data-back>${ui.icon('arrow-left', 'sm')}All changes</button>`;
+  if (!marked().length) { d.innerHTML = `${back}<h2>Nothing to explain</h2><p class="ui-muted">No line changed by at least $${whole(limit.sum)} and ${limit.pc}%. Lower the limit to look closer.</p><div class="foot"><button class="ui-btn" data-reset>Use $1,000 and 10%</button></div>`; return; }
+  if (!chosen) { const l = marked(); d.innerHTML = `${back}<div><h2>${sent ? 'Sent to Malik' : 'Every change is explained'}</h2><p class="ui-muted">${sent ? 'Explanations go with the November statement.' : 'Read them once more, then send them with the statement.'}</p></div><ul class="say">${l.map((x) => `<li><b>${ACC[x.c].name} ${plus(x.p)}</b> <span class="ui-muted">${notes[base][x.c].stay === 'once' ? 'one-off' : 'will stay'}</span><br>${E(notes[base][x.c].text)}</li>`).join('')}</ul><div class="foot">${sent ? '' : '<button class="ui-btn ui-btn--primary" data-send>Send to Malik</button>'}<button class="ui-btn" data-copy>${ui.icon('copy')}Copy text</button></div>`; return; }
+  const x = line(chosen), n = notes[base][chosen], w = whoOf(chosen), top = w.slice(0, 4), restW = w.slice(4).reduce((s, y) => [s[0] + y.a, s[1] + y.b], [0, 0]), key = base + chosen, kept = drafts[key] || n || { text: '', stay: '' }, last = open().filter((y) => y.c !== chosen).length === 0;
+  d.innerHTML = `${back}<div><h2 tabindex="-1">${ACC[chosen].name}</h2><p class="big">${fmt(x.a, '0.00')}, was ${fmt(x.b, '0.00')}. <b>${plus(x.d)}</b> <span class="ui-muted">${pcOf(x)}</span></p>${sign(chosen) < 0 ? `<p class="ui-small ui-muted">A cost, so profit is ${x.p < 0 ? 'lower' : 'higher'} by the same sum</p>` : ''}</div>
+   <div><h3>Who made the difference</h3><table class="stm"><thead><tr><th></th><th class="n">${monthName(NOW, true)}</th><th class="n">${monthName(base, true)}</th><th class="n">Change</th></tr></thead><tbody>${top.map((y) => `<tr><td>${E(y.w)}</td><td class="n">${fmt(y.a)}</td><td class="n">${fmt(y.b)}</td><td class="n">${plus(y.d)}</td></tr>`).join('')}${w.length > 4 ? `<tr><td class="ui-muted">${w.length - 4} more</td><td class="n">${fmt(restW[0])}</td><td class="n">${fmt(restW[1])}</td><td class="n">${plus(restW[0] - restW[1])}</td></tr>` : ''}</tbody></table></div>
+   <figure class="ui-chart" id="chart"><figcaption class="ui-small">Last 13 months</figcaption></figure>
+   <form id="noteForm" class="ui-stack" novalidate><div class="ui-field"><label class="ui-label" for="note">What caused it?</label><textarea class="ui-textarea" id="note" rows="3" aria-describedby="noteE"></textarea><p class="ui-error" id="noteE" hidden><i data-ui-icon="alert sm"></i><span>Write what caused it. The figures alone do not say why</span></p></div>
+   <div class="foot"><span class="ui-segment" role="group" aria-label="Will it stay?" id="stay"><button type="button" data-value="once" aria-pressed="${kept.stay !== 'stay'}">One-off</button><button type="button" data-value="stay" aria-pressed="${kept.stay === 'stay'}">Will stay</button></span><button class="ui-btn ui-btn--ghost" type="button" data-start>Start with the figures</button></div>
+   <div class="foot"><button class="ui-btn ui-btn--primary">${n ? 'Save' : last ? 'Save and finish' : 'Save and next'}</button>${n ? '<button class="ui-btn ui-btn--ghost" type="button" data-remove>Remove explanation</button>' : ''}</div></form>`;
+  $('note').value = kept.text; $('note').addEventListener('input', () => { drafts[key] = { text: $('note').value, stay: stay() }; if ($('note').value.trim()) { $('noteE').hidden = true; $('note').removeAttribute('aria-invalid'); } });
+  const ms = [...Array(13)].map((_, i) => moveMonth(NOW, i - 12)); ui.chart($('chart'), { type: 'bar', format: 'money', height: 112, labels: ms.map((m, i) => i % 3 === 0 ? monthName(m, true).replace(' 20', ' ') : monthName(m, true).slice(0, 3)), series: [{ name: ACC[chosen].name, values: ms.map((m) => Math.round(sum(chosen, m) / 100)) }] }); }
+const stay = () => document.querySelector('#stay [aria-pressed="true"]')?.dataset.value || 'once', phone = () => matchMedia('(max-width: 860px)').matches;
+function pick(c, focus) { chosen = c; draw(); detail(); $('split').classList.add('on'); if (phone()) { scrollTo(0, 0); $('det').querySelector('h2')?.focus({ focusVisible: false }); } else if (focus) focus === 'note' ? $('note')?.focus() : document.querySelector(`[data-c="${c}"]`)?.focus({ preventScroll: true }); }
+document.addEventListener('click', (e) => { const f = (s) => e.target.closest(s); let b;
+  if ((b = f('[data-c]'))) pick(b.dataset.c, 'row'); else if (f('[data-back]')) { $('split').classList.remove('on'); const c = chosen; draw(c); if (!chosen) detail(); }
+  else if (f('[data-start]')) { const w = whoOf(chosen).filter((y) => Math.abs(y.d) >= 5000).slice(0, 3), t = $('note'), add = `${w.map((y) => `${y.w} ${plus(y.d)}`).join(', ')}. Because `; t.focus(); t.setRangeText(t.value.trim() ? ` ${add}` : add, t.value.length, t.value.length, 'end'); t.dispatchEvent(new Event('input', { bubbles: true })); }
+  else if (f('[data-remove]')) { const c = chosen, n = notes[base][c]; delete notes[base][c]; delete drafts[base + c]; sent = false; draw(); detail(); ui.toast('Explanation removed', { action: 'Undo', onAction: () => { notes[base][c] = n; draw(); detail(); } }); }
+  else if (f('[data-reset]')) { limit = { sum: 100000, pc: 10 }; pick(open()[0]?.c || marked()[0].c); } else if (f('[data-send]')) { sent = true; detail(); ui.toast('Sent to Malik with the November statement', { kind: 'good' }); }
+  else if ((b = f('[data-copy]'))) { navigator.clipboard?.writeText(marked().map((x) => `${ACC[x.c].name} ${plus(x.p)}: ${notes[base][x.c].text}`).join('\n')).catch(() => {}); b.innerHTML = `${ui.icon('check')}Copied`; ui.say('Copied'); } });
+document.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'noteForm') { const t = $('note').value.trim().replace(/\s*Because$/, ''); if (!t || /Because\s*$/.test($('note').value)) { $('noteE').hidden = false; $('note').setAttribute('aria-invalid', 'true'); $('note').focus(); return; } const had = notes[base][chosen]; notes[base][chosen] = { text: t, stay: stay() }; delete drafts[base + chosen]; const next = open()[0]; ui.say(`${ACC[chosen].name} explained. ${open().length} left`); if (had && next) { draw(); detail(); ui.toast('Saved', { replace: true }); return; } if (next) pick(next.c, 'note'); else { chosen = null; draw(); detail(); scrollTo({ top: 0 }); } }
+  if (e.target.id === 'limitForm') { const n = (id, d) => { const v = parseFloat($(id).value.replace(/[^\d.]/g, '')); return Number.isFinite(v) ? v : d; }; limit = { sum: Math.round(n('lSum', 1000) * 100), pc: n('lPc', 10) }; ui.hide($('limit')); if (!marked().some((x) => x.c === chosen)) chosen = open()[0]?.c || marked()[0]?.c || null; draw(); detail(); } });
+document.addEventListener('ui:change', (e) => { if (e.target.closest?.('#stay')) { drafts[base + chosen] = { text: $('note').value, stay: e.detail.value }; } }); $('limitBtn').addEventListener('click', () => { $('lSum').value = whole(limit.sum); $('lPc').value = limit.pc; });
+$('base').onchange = (e) => { base = e.target.value; sent = false; chosen = open()[0]?.c || null; draw(); detail(); };
+document.documentElement.dataset.uiToasts = 'left';
+document.addEventListener('ui:state', () => { const s = ui.state; base = '2025-11'; drafts = {}; sent = false; limit = { sum: s === 'nothing-to-explain' ? 2000000 : 100000, pc: 10 }; notes = structuredClone(FIRST); if (s === 'nothing-to-explain') notes['2025-11'] = {};
+  if (s === 'all-explained') Object.assign(notes['2025-11'], { 4100: { text: 'More orders in the November sale: 1,269 against 1,096, at the same average order.', stay: 'stay' }, 6300: { text: 'Search and social adverts were doubled for the November sale, agreed with Malik in October.', stay: 'once' }, 6310: { text: 'Swift Parcel raised the price per parcel from 7.60 to 9.20 on 1 October, and there were more parcels.', stay: 'stay' }, 6120: { text: 'Noor Haddad built the window for the sale, 3 days.', stay: 'once' } });
+  chosen = s === 'all-explained' || s === 'nothing-to-explain' ? null : s === 'explained-line' ? '4300' : s === 'month-before' ? null : '6300'; if (s === 'month-before') { base = '2026-10'; chosen = open()[0].c; } draw(); detail(); $('split').classList.toggle('on', ['explained-line', 'all-explained'].includes(s)); });
+</script>
+</body>
+</html>

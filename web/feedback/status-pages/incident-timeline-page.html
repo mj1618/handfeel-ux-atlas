@@ -32,7 +32,7 @@
   .folds { border-top: 1px solid var(--line-press); }
   .fold__body .upd { color: var(--text); } .fold__body .upd > li:first-child { border-top: 0; padding-top: var(--sp-1); }
   .fold--link { border: 0; } .fold--link > summary { min-height: 32px; padding: 4px 0; width: fit-content; gap: 6px; color: var(--accent); font-weight: var(--fw-medium); } .fold--link > summary > .chev { color: inherit; } .fold--link > summary:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
-  .nowline__do { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 var(--sp-5); margin-top: var(--sp-1); } .nowline__do > .fold[open] { flex: 1 0 100%; } .nowline > div { flex: 1; min-width: 0; } .nowline p { max-width: none; } .nowline .upd > li { border-color: color-mix(in oklab, var(--bad) 20%, var(--line)); }
+  .nowline__do { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-5); margin-top: var(--sp-1); } .nowline__do > .fold[open] { flex: 1 0 100%; } .nowline > div { flex: 1; min-width: 0; } .nowline p { max-width: none; } .nowline .ui-btn--link { margin-left: -2px; } .nowline .upd > li { border-color: color-mix(in oklab, var(--bad) 20%, var(--line)); }
   #subs .ui-dialog__body { display: grid; gap: var(--sp-5); }
   @media (max-width: 639px) {
     .wrap { padding-inline: var(--sp-4); } main { gap: var(--sp-6); padding-block: var(--sp-5) var(--sp-10); } h1 { font-size: 22px; line-height: 28px; }
@@ -166,7 +166,7 @@ function draw() {
   const s = S[ui.state] || S.default, [u, ...older] = s.ups, ago = Math.round((s.now - u.t) / 6e4);
   $('#t').textContent = s.done ? 'Solved: some card payments failed at checkout' : NOWBAD.title;
   $('#meta').textContent = `Australia and New Zealand. ${s.done ? 'Today, 1:52 to 3:11 pm (1 h 19 min)' : `Since 1:52 pm today (${long(Math.round((s.now - NOWBAD.from) / 6e4))})`}`;
-  $('#stages').innerHTML = STAGES.map((n, i) => `<li${i < s.step || s.done ? ' class="is-done"' : i === s.step ? ' aria-current="step"' : ''}>${n}</li>`).join('');
+  $('#stages').innerHTML = STAGES.map((n, i) => `<li${i < s.step || s.done ? ' class="is-done"' : ''}${i === s.step ? ' aria-current="step"' : ''}>${n}</li>`).join('');
   $('#latest').className = `latest${s.late ? ' is-late' : ''}`;
   $('#latest').innerHTML = `<div class="latest__top"><h2>${u.stage}</h2><time class="ui-muted">${time(u.t)}, ${long(ago)} ago</time></div><p class="latest__text">${u.text}</p>${s.next ? `<p class="latest__next">${s.next}</p>` : ''}${s.late ? `<p>${s.late}</p>` : ''}`;
   $('#older').innerHTML = older.length ? `<div class="ui-heading"><h2 id="h-o">Earlier updates</h2></div>${updates(older)}` : `<div class="ui-heading"><h2 id="h-o">Earlier updates</h2></div><p class="ui-muted">None yet. This is the first one.</p>`;

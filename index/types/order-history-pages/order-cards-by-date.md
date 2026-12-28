@@ -4,12 +4,12 @@
 One card per order, newest first, with pictures, arrival day and its next action.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops where people order a few times a year and recognise things by picture
 - Avoid when: Somebody has ten orders a week, or needs totals and references in columns
 - Gains: Recognised by picture and date, without a number; Every order carries its own actions, so nothing has to be opened; Works for one order and for a failed or late one alike
-- Costs: Only two or three orders fit on a screen; An older open order can slip below newer finished ones; Buy again takes the whole order, not one thing
+- Costs: Only two or three orders fit on a screen; An older open order can slip below newer finished ones; One product alone needs the order opened, the button on the card takes them all
 - Seen in: Amazon, Shops in Baymard's collection of order overviews
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/order-cards-by-date.html (add `?state=late`, `?state=none`, `?state=could-not-load`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/order-cards-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/order-cards-by-date-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Shop header, then "Your orders" with the account name under it.
 2. One row: search, a select for the time (Last 3 months, 2026, 2025, 2024, Any time), and the number of orders at the right.
-3. Card, top line on a hairline: date placed (medium weight), order number, who ordered, reference, and the total at the right.
+3. Card, top line on a hairline: date placed (medium weight), order number as a link, who ordered, reference, and the total at the right.
 4. Card, body left: the status as a 16 px title that says a day, "Arrives tomorrow, Tuesday 29 December". One muted line under it: time window, reason or refund.
 5. Card, body: up to five pictures side by side, each with its name in two lines at most and the quantity in bold before it when it is more than one.
 6. Card, right column of 148 px: one or two buttons, the useful one first.
@@ -28,18 +28,19 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The page opens on the last three months, newest first.
 2. Read the title of a card. For most visits that is the answer.
-3. Press the button of that card, or the title to open the whole order.
-4. Any order opens in a drawer from the right, 480 px: "Order 48102", the status as its title, the steps while it is under way, the goods with prices, totals, then placed by, reference, address and card. Foot: Invoice at the left, Return items and Buy again at the right. Closing it leaves the list where it was.
+3. Press the button of that card. The number or anywhere else on the card opens the whole order.
+4. Any order opens in a drawer from the right, 480 px: "Order 48102", the status as its title, the steps while it is under way, the goods with prices, totals with "Paid in the end" after a refund, then placed by, reference, address and card. In a finished order each product has its own Buy again with the quantity of last time. Foot: Invoice at the left, Return items and Buy all again at the right. Closing it leaves the list where it was.
 5. Type "toner": the cards become the orders that hold toner, in all years, with the toner first in each card and the word marked.
 
 ## Behaviour
 
 - Order: what needs the customer first (payment, missed delivery), then by date placed, newest first.
-- Actions by status. Preparing: Track, Cancel order. On its way: Track. Late: Ask us to find it, Track. Delivered up to 30 days ago: Buy again, Return items. Older or cancelled: Buy again.
+- Actions by status. Preparing: Track, Cancel order. On its way: Track. Late: Ask us to find it, Track. Delivered up to 30 days ago: Buy all again, Return items. Older or cancelled: Buy all again.
 - Search looks through items, numbers, references, people, months and status while typing. It ignores the time select, which is disabled meanwhile, and says "12 orders in all years".
 - Ten cards at a time. If three or fewer would be left over, they are shown as well.
-- Buy again on an order puts in everything still sold, in the same quantities, and names what was left out: "2 items added to your basket. Desk lamp: no longer sold." Undo puts the basket back.
-- Return items shows for 30 days after delivery. It lists the goods with a tick box and a quantity, food is shown but cannot be ticked, the sum you get back follows every tick. Sending it gives a label to print, and the order says "Return requested".
+- An order with several products says Buy all again, one with a single product says Buy again. It puts in everything still sold, in the same quantities, and names what was left out: "2 items added to your basket. Desk lamp: no longer sold." Undo takes out only what that press put in.
+- One product alone: open the order and press Buy again on its line. In the basket every line has a bin, with Undo.
+- Return items shows for 30 days after delivery. It lists the goods with a tick box and a quantity, food is shown but cannot be ticked, the sum you get back follows every tick. Sending it says "Return requested" in the order, with Print return label under it. The rest of the order can still go back within the 30 days, what is already on its way back says "Already sent back".
 - Cancel asks once and names the amount and when the money is back. Undo stays for 6 seconds.
 - A cancelled order says "Not charged" where the total was.
 - Under the page: "An order is missing? Add an order placed without signing in". It asks for the five-digit number and the postcode, and puts the order in its place by date.
@@ -55,14 +56,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: search, time, then title and buttons of each card
-- Enter on a title: opens the order, focus on its heading
-- Escape: closes it, focus back on the title
+- Tab: search, time, then number and buttons of each card
+- Enter on a number: opens the order, focus on its heading
+- Escape: closes it, focus back on the number
 - Show more: focus goes to the first new card
 
 ## On a phone
 
-Cards in one column. The total stands beside the date, number and buyer below. Three pictures without names and "+2", or one picture with its name. Buttons side by side under the pictures, 40 px high.
+Cards in one column. The total stands beside the date, number and buyer below. Three pictures and "+2", with all names under them in two lines at most, or one picture with its name. Buttons side by side under the pictures, 40 px high.
 
 ## Accessibility
 
@@ -90,3 +91,11 @@ Cards in one column. The total stands beside the date, number and buyer below. T
 - [Purchased items list](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/purchased-items-list.md): Every product you ever bought, once, with how often, your quantity and Buy again.
 - [Latest order first](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/latest-order-first.md) in My account pages: Opens on the current order: delivery date, tracking and items. The rest is below.
 - [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+
+## Tested by agents, not by people
+
+- Feel: Every goal goes the way you expect. Pictures find the order for you, but a lot of scrolling lies between them.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.5 of 7
+- Easy: The status is a sentence with a day in it; Return items is on the card itself, so a return skips the order page; A search brings the matching product to the front of each card
+- Hard: Two to three orders fit on a screen; Buying a single product again means opening the order first; Renee's order stands third although it was the one to worry about
+- Verdict: ship

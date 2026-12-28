@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expandable financial statement</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { width: 100%; margin-inline: auto; gap: var(--sp-5); }
+  .lead.lead { padding-right: 0; max-width: none; } .lead { display: flex; flex-wrap: wrap; gap: 2px var(--sp-4); }
+  .stm { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .stm :is(th, td) { height: 36px; padding: 0 var(--sp-3); text-align: left; font-weight: inherit; vertical-align: middle; }
+  .stm thead th { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); border-bottom: 1px solid var(--line-press); white-space: nowrap; }
+  .stm .n { text-align: right; white-space: nowrap; }
+  /* ---- this option ---- */
+  .page { max-width: 1024px; }
+  .lead b { color: var(--text); font-variant-numeric: tabular-nums; } .bar .ui-select { width: auto; } .bar .ui-toolbar__end { align-items: center; }
+  .stm .w-n { width: 176px; } .stm .w-p { width: 104px; } .stm.no-pc .pc { display: none; }
+  .stm tbody tr[data-k] { cursor: pointer; } .stm tbody tr[data-k]:hover { background: var(--wash-1); }
+  .stm tbody td { border-bottom: 1px solid var(--line); } .stm .pc { color: var(--text-muted); font-size: var(--fs-13); }
+  .fold { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 35px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 4px; } .fold:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .fold .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-1) var(--ease-out); } .fold[aria-expanded="true"] .ui-icon { rotate: 90deg; } .flat { display: flex; align-items: center; gap: 6px; min-height: 35px; } .flat::before { content: ""; flex: none; width: 16px; }
+  .code { color: var(--text-muted); font-size: var(--fs-13); }
+  .l0 > td { font-weight: var(--fw-strong); height: 44px; } .l0 + .l0 > td, tr + .l0 > td { padding-top: 6px; } .l1 > td:first-child { padding-left: 34px; } .l1.grp > td { font-weight: var(--fw-medium); } .l2 > td:first-child { padding-left: 56px; }
+  .res > td { height: 44px; font-weight: var(--fw-strong); border-bottom: 1px solid var(--line-field) !important; background: var(--bg); } .res > td:first-child { padding-left: 34px; }
+  .fin > td { border-top: 1px solid var(--text); border-bottom: 3px double var(--text) !important; font-size: var(--fs-16); height: 48px; }
+  .ent > td { height: 40px; font-size: var(--fs-13); background: color-mix(in oklab, var(--accent) 4%, var(--surface)); } .stm tbody .ent:hover > td { background: var(--wash-accent); } .ent > td:first-child, .entbar > td:first-child { padding-left: var(--in, 56px); }
+  .ent .fold { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; } .ent .fold small { color: var(--text-muted); font-size: inherit; } .ent .fold > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .entbar > td { font-size: var(--fs-13); color: var(--text-muted); background: color-mix(in oklab, var(--accent) 4%, var(--surface)); } .entbar .ui-select { display: inline-block; vertical-align: middle; } .entbar .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 40px; }
+  .agree { display: flex; align-items: center; gap: 8px; margin: 0; } .agree .ui-icon { color: var(--good); }
+  .doc { display: grid; gap: var(--sp-6); } .doc h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .doc__sum { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .doc h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); }
+  .doc .ui-paper { padding: var(--sp-5); font-size: var(--fs-13); display: grid; gap: var(--sp-4); width: 100%; } .doc .ui-paper b { font-size: var(--fs-16); } .doc .stm :is(td, th) { padding-inline: 0 8px; font-size: var(--fs-13); } .doc .stm .n { padding-inline: 8px 0; } .doc .stm thead th { cursor: default; }
+  .paper .stm :is(th, td) { height: 26px; font-size: var(--fs-13); } .paper .l0 > td, .paper .res > td { height: 32px; } .paper .res > td { background: none; } .paper .flat { min-height: 0; } .paper .flat::before { display: none; } .paper .l1 > td:first-child, .paper .res > td:first-child { padding-left: 12px; } .paper .l1 > td:first-child { padding-left: 28px; } .paper .l2 > td:first-child { padding-left: 44px; } .paper header { margin-bottom: var(--sp-6); } .paper header h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .paper header p, .paper footer { margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .paper footer { margin-top: var(--sp-6); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+  .skels { display: grid; gap: 20px; padding-block: var(--sp-4); } .skels > span { display: flex; justify-content: space-between; gap: 24px; }
+  @media print { body:has(#print[open]) > :not(#print), #print > :not(.ui-dialog__body), .printopt { display: none !important; } #print { position: static; width: auto; max-width: none; box-shadow: none; } }
+  @media (max-width: 640px) {
+    .page { gap: var(--sp-4); } .bar > .ui-segment { flex: 1 0 100%; } .bar .ui-segment > button { flex: 1; } .bar > .ui-select { flex: 1 1 190px; min-width: 0; } .bar > #basisBox { flex: 1 1 110px; } .bar .ui-toolbar__end { flex: 1 0 100%; margin: 0; } .bar .ui-toolbar__end > .ui-btn { flex: 1; padding-inline: 8px; }
+    #sheet .pc { display: none; } #sheet .stm .w-n { width: 112px; } .stm :is(th, td) { padding-inline: 4px; } .fold, .flat { min-height: 44px; } .l1 > td:first-child { padding-left: 16px; } .l2 > td:first-child, .ent > td:first-child, .entbar > td:first-child { padding-left: 28px; --in: 28px; } .res > td:first-child { padding-left: 16px; } .fin > td { font-size: var(--fs-14); } .stm thead th.n { white-space: normal; }
+    .ent .fold { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 6px; } .ent .fold > :nth-child(2) { grid-row: 1; } .ent .fold > :first-child { grid-row: 2; color: var(--text-muted); } .ent .fold > :nth-child(3) { display: none; }
+    #doc { width: 100vw; } .paper { padding: var(--sp-4); }
+  }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top" data-away><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">H</span>Harrow Street Homewares</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-away>Home</a><a class="ui-tab" href="#x" data-away>Sales</a><a class="ui-tab" href="#x" data-away>Bills</a><a class="ui-tab" href="#x" data-away>Bank</a><a class="ui-tab" href="#top" aria-current="page">Reports</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--2">IK</span><span>Imogen</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Harrow Street Homewares</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="cart"></i><span>Sales</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="receipt"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="chart"></i><span>Reports</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-away>Reports</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="h1"></h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" data-ui-menu="exp" data-ui-align="end"><i data-ui-icon="download"></i>Export</button></div>
+    <p class="ui-pagehead__lead lead" id="lead"></p></header>
+  <div class="ui-toolbar bar">
+    <span class="ui-segment" role="group" aria-label="Report" id="rep"><button aria-pressed="true" data-value="pl">Profit and loss</button><button aria-pressed="false" data-value="bs">Balance sheet</button></span>
+    <span class="ui-select"><select id="period" aria-label="Period"></select></span>
+    <span class="ui-select" id="basisBox"><select id="basis" aria-label="Basis"><option value="accrual">Accrual</option><option value="cash">Cash</option></select></span>
+    <span class="ui-toolbar__end"><button class="ui-btn ui-btn--ghost" id="foldAll"></button><button class="ui-btn ui-btn--ghost" data-ui-menu="view" data-ui-align="end">View<i data-ui-icon="chevron-down sm"></i></button></span>
+  </div>
+  <div id="sheet"></div>
+</main>
+<div class="ui-menu" id="exp" popover><button class="ui-menu__item" id="toPrint"><i data-ui-icon="printer"></i><span>Print or save as PDF</span></button><button class="ui-menu__item" id="toCsv"><i data-ui-icon="table"></i><span>Spreadsheet file (.csv)</span></button></div>
+<div class="ui-menu" id="view" popover><button class="ui-menu__item" role="menuitemcheckbox" aria-checked="false" data-v="zero"><i data-ui-icon="check"></i><span>Lines without an amount</span></button><button class="ui-menu__item" role="menuitemcheckbox" aria-checked="false" data-v="codes"><i data-ui-icon="check"></i><span>Account numbers</span></button><button class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-v="pc"><i data-ui-icon="check"></i><span>Percent column</span></button></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="doc" aria-label="Entry"><div class="ui-dialog__head"><span class="ui-small ui-muted" style="flex:1" id="docN"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="docPrev" aria-label="Entry before"><i data-ui-icon="chevron-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="docNext" aria-label="Next entry"><i data-ui-icon="chevron-down"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="doc" id="docBody"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--lg" id="print" aria-labelledby="pT"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pT">Print or save as PDF</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><span class="ui-segment printopt" role="group" aria-label="How much" id="depth" style="justify-self:start"><button aria-pressed="true" data-value="screen">As on screen</button><button aria-pressed="false" data-value="all">Every account</button></span><article class="ui-paper paper" id="paper"></article></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" type="button" id="doPrint">Print</button></div></dialog>
+<script>
+/* ---------- The scenario: the books of one homewares shop, July 2024 to today. Every option of this type reads the same entries, and every figure is a sum of them. ---------- */
+const TODAY = ui.date.today(), ISO = (d) => ui.date.iso(d), DAY = (iso) => ui.date.fromIso(iso), MON = ui.date.MONTHS;
+const LOCKED = '2026-10-31';                                       // closed up to and including this day
+const ACC = Object.fromEntries(`1010|Business account|asset
+1020|Savings account|asset
+1100|Unpaid invoices|asset
+1200|Stock on hand|asset
+1300|Paid in advance|asset
+1500|Shop fittings and equipment|asset
+1510|Less depreciation so far|asset
+2100|Unpaid bills|debt
+2200|GST to pay|debt
+2300|Super to pay|debt
+2500|Business loan|debt
+3100|Money put in by the owners|own
+3150|Paid out to the owners|own
+3200|Profit kept from earlier years|own
+4100|Online shop|income
+4200|Fitzroy shop|income
+4300|Trade customers|income
+4400|Delivery charged|income
+4900|Refunds|income
+4800|Interest received|income
+5100|Cost of goods sold|cost
+5200|Freight on stock|cost
+5300|Packaging|cost
+5400|Card and payment fees|cost
+6100|Wages and salaries|cost
+6110|Superannuation|cost
+6120|Contractors|cost
+6200|Rent|cost
+6210|Power and water|cost
+6220|Cleaning|cost
+6230|Repairs and maintenance|cost
+6300|Advertising|cost
+6310|Courier and delivery|cost
+6320|Photography|cost
+6400|Software|cost
+6410|Phone and internet|cost
+6420|Insurance|cost
+6430|Accounting and legal|cost
+6440|Office supplies|cost
+6450|Bank fees|cost
+6460|Depreciation|cost
+6900|Interest on the loan|cost`.split('\n').map((l) => { const [code, name, kind] = l.split('|'); return [code, { code, name, kind }]; }));
+const TX = [];
+{ let seed = 73; const rnd = (n) => { seed = (seed * 16807) % 2147483647; return seed % n; }, about = (v, pc = 8) => Math.round(v * (100 - pc + rnd(pc * 200 + 1) / 100) / 100);
+  const last = ISO(TODAY); let bill = 3104, inv = 1408, je = 96;
+  const post = (date, type, ref, who, what, lines, more = {}) => { if (date <= last) TX.push({ id: TX.length + 1, date, type, ref, who, what, lines: lines.filter((l) => l[1]), by: 'Imogen Kwan', ...more }); };
+  const at = (y, m, d) => ISO(new Date(y, m, d)), work = (y, m, d) => { const x = new Date(y, m, d); while (x.getDay() % 6 === 0) x.setDate(x.getDate() + 1); return ISO(x); }, plus = (iso, n) => ISO(ui.date.addDays(DAY(iso), n));
+  const buy = (date, who, what, code, sum, wait = 21, more = {}) => { const gst = Math.round(sum * .1), ref = `BILL-${bill++}`, paid = plus(date, wait); post(date, sum < 0 ? 'Credit note' : 'Bill', ref, who, what, [[code, sum], ['2200', gst], ['2100', -sum - gst]], { paid: more.nodoc ? undefined : paid, ...more }); if (!more.nodoc) post(paid, 'Payment', ref, who, `Paid ${ref}`, [['2100', sum + gst], ['1010', -sum - gst]]); };
+  const card = (date, who, what, code, sum, more = {}) => { const gst = Math.round(sum * .1); post(date, 'Card payment', `CARD-${date.slice(5).replace('-', '')}`, who, what, [[code, sum], ['2200', gst], ['1010', -sum - gst]], more); };
+  const journal = (date, what, lines, more = {}) => post(date, 'Journal', `JE-${String(je++).padStart(4, '0')}`, 'Journal entry', what, lines, more);
+  const start = [['1010', 7240000], ['1020', 4000000], ['1200', 14860000], ['1500', 9600000], ['1510', -3110000], ['2500', -8500000], ['3100', -10000000]]; start.push(['3200', -start.reduce((s, l) => s + l[1], 0)]);
+  post('2024-07-01', 'Opening balance', 'START', 'Opening balance', 'Brought over from the old system', start);
+  const SEASON = [.86, .82, .9, .95, 1.02, .94, .86, .88, .93, .98, 1.2, 1.4], TRADE = ['Regent Street Hotel', 'Basil and Rye Cafe', 'North Quay Apartments', 'Curlew Interiors', 'Sandpiper Property Styling', 'Tern Restaurants'], MAKERS = ['Oakhurst Ceramics', 'Linen House Imports', 'Pell and Rowe Glass', 'Tamar Timberware'];
+  let owedSuper = 0;
+  for (let n = 0; n < 30; n++) { const y = 2024 + Math.floor((n + 6) / 12), m = (n + 6) % 12, days = new Date(y, m + 1, 0).getDate(), key = `${y}-${String(m + 1).padStart(2, '0')}`, f = SEASON[m] * (1 + n * .0045), end = at(y, m, days); let week = 0, parcels = 0;
+    for (let d = 1; d <= days; d++) { const day = at(y, m, d), w = new Date(y, m, d).getDay(); if (day > last) break;
+      if (w % 6) { const orders = Math.round(about(44 * f, 22)), sales = orders * about(8700, 7), send = Math.round(sales * .052), fee = Math.round((sales + send) * 1.1 * .0175) + orders * 30; week += sales; parcels += orders; post(day, 'Sales', `WEB-${day.slice(2).replaceAll('-', '')}`, 'Online shop', `${orders} orders`, [['1010', Math.round((sales + send) * 1.1) - fee], ['5400', fee], ['4100', -sales], ['4400', -send], ['2200', sales + send - Math.round((sales + send) * 1.1)]]); }
+      if (w !== 1) { const s = Math.round(about(168000 * f, 30) * (w === 6 ? 1.6 : 1)); week += s; post(day, 'Sales', `POS-${day.slice(2).replaceAll('-', '')}`, 'Fitzroy shop', 'Takings of the day', [['1010', s + Math.round(s * .1)], ['4200', -s], ['2200', -Math.round(s * .1)]]); }
+      if (w === 0 || d === days) { if (rnd(3)) { const r = about(21000 * f, 60); post(day, 'Refund', `REF-${day.slice(2).replaceAll('-', '')}`, 'Online shop', 'Returned goods', [['4900', r], ['2200', Math.round(r * .1)], ['1010', -r - Math.round(r * .1)]]); }
+        const c = Math.round(week * .5); journal(day, 'Cost of goods sold this week', [['5100', c], ['1200', -c]], { auto: true }); 
+        if (parcels) { const rate = key >= '2026-10' ? 920 : key >= '2025-07' ? 760 : 735, bikes = Math.round(parcels * .18), post2 = parcels - bikes; buy(day, 'Swift Parcel', `${post2} parcels`, '6310', post2 * rate, 14); if (bikes > 9) buy(day, 'Metro Bike Couriers', `${bikes} deliveries in town`, '6310', bikes * 640, 14); }
+        week = 0; parcels = 0; }
+    }
+    for (let i = 0; i < 6; i++) { const day = work(y, m, 3 + i * 4), who = TRADE[(i + n) % 6], s = about(key === '2026-11' ? 470000 : 590000, 40), ref = `INV-${inv++}`, paid = plus(day, 24 + rnd(20)); post(day, 'Invoice', ref, who, 'Tableware and linen', [['1100', s + Math.round(s * .1)], ['4300', -s], ['2200', -Math.round(s * .1)]], { paid }); journal(day, `Goods for ${ref}`, [['5100', Math.round(s * .52)], ['1200', -Math.round(s * .52)]], { auto: true }); post(paid, 'Payment', ref, who, `Paid ${ref}`, [['1010', s + Math.round(s * .1)], ['1100', -s - Math.round(s * .1)]]); }
+    if (key === '2025-11') { const ref = `INV-${inv++}`; post('2025-11-19', 'Invoice', ref, 'Regent Street Hotel', 'New tableware for 64 rooms', [['1100', 1562000], ['4300', -1420000], ['2200', -142000]], { paid: '2025-12-16' }); journal('2025-11-19', `Goods for ${ref}`, [['5100', 738400], ['1200', -738400]], { auto: true }); post('2025-12-16', 'Payment', ref, 'Regent Street Hotel', `Paid ${ref}`, [['1010', 1562000], ['1100', -1562000]]); }
+    MAKERS.forEach((who, i) => { const s = about(2080000 * (SEASON[(m + 1) % 12]) * (1 + n * .0045), 12); buy(work(y, m, 4 + i * 6), who, ['Bowls and plates', 'Table linen', 'Glasses and jugs', 'Boards and trays'][i], '1200', s, 30); if (i % 2 === 0) buy(work(y, m, 5 + i * 6), 'Baylink Freight', `Pallets from ${who}`, '5200', Math.round(s * .058), 21); });
+    buy(work(y, m, 6), 'Boxwell Packaging', 'Boxes and tissue', '5300', about(128000 * f, 10), 21); if (rnd(2)) buy(work(y, m, 20), 'Boxwell Packaging', 'Tape and labels', '5300', about(31000, 20), 21);
+    for (let d = 0; d < days; d++) { const x = new Date(y, m, d + 1); if (Math.round((x - new Date(2024, 6, 3)) / 864e5) % 14 === 0) { const pay = Math.round((1690000 + (key >= '2025-07' ? 62000 : 0) + (key >= '2026-07' ? 68000 : 0)) * (m > 9 ? 1.09 : 1)); post(ISO(x), 'Payroll', `PAY-${ISO(x).slice(2).replaceAll('-', '')}`, 'Payroll', '9 people, two weeks', [['6100', pay], ['1010', -pay]]); const sup = Math.round(pay * .12); owedSuper += sup; post(ISO(x), 'Payroll', `PAY-${ISO(x).slice(2).replaceAll('-', '')}`, 'Payroll', 'Super for two weeks', [['6110', sup], ['2300', -sup]]); } }
+    if (m % 3 === 0) { post(work(y, m, 26), 'Payment', 'SUPER', 'Super Clearing House', 'Super of the last quarter', [['2300', owedSuper], ['1010', -owedSuper]]); owedSuper = 0; }
+    if (n % 2 || key === '2026-11') buy(work(y, m, 12), 'Noor Haddad', key === '2026-11' ? 'Window for the November sale, 3 days' : 'Window display, 1 day', '6120', key === '2026-11' ? 186000 : 62000, 7);
+    buy(work(y, m, 1), 'Linden Street Property', `Shop rent for ${MON[m]}`, '6200', key >= '2025-07' ? 842000 : 815000, 0); buy(work(y, m, 16), 'Harbour Energy', 'Power', '6210', about([98000, 94000, 76000, 58000, 62000, 84000, 91000, 86000, 64000, 55000, 66000, 92000][m], 5), 14);
+    [5, 19].forEach((d) => buy(work(y, m, d), 'Brightside Cleaning', 'Two weeks', '6220', 28000, 14)); if (rnd(3) === 0) card(work(y, m, 14), 'Fixwell Hardware', 'Bulbs and hooks', '6230', about(9400, 60));
+    [3, 10, 17, 24].forEach((d) => card(at(y, m, d), 'Adreach', 'Search and social adverts', '6300', about((key === '2026-11' ? 298000 : 142000) * f, 9))); if (m === 10) buy(work(y, m, 9), 'Yarra Local Paper', 'Half page for the November sale', '6300', y === 2026 ? 124000 : 96000, 14);
+    if (m % 3 === 1 && key !== '2026-11') buy(work(y, m, 11), 'Studio Kestrel', 'Photos of the new range', '6320', about(88000, 10), 14);
+    card(at(y, m, 4), 'Shopkeep Cloud', 'Online shop plan', '6400', 32900); card(at(y, m, 8), 'Mailroom Pro', 'Email newsletter', '6400', n > 15 ? 14800 : 11900); card(at(y, m, 15), 'Stockwise', 'Stock app, 9 people', '6400', 24500); buy(work(y, m, 15), 'Deskline', 'Phones and internet', '6410', 23900, 14);
+    buy(work(y, m, 21), 'Saltbush Accounting', 'Monthly bookkeeping review', '6430', 65000, 14); if (m === 9) buy(work(y, m, 22), 'Saltbush Accounting', `Tax return ${y - 1} to ${y}`, '6430', 285000, 30);
+    if (m === 9) buy(work(y, m, 1), 'Quayside Insurance', 'Business cover, 12 months', '1300', 744000 + (y - 2024) * 60000, 14); { const cover = (y - 2024 - (m < 9 ? 1 : 0)), monthNo = (m + 3) % 12 + 1; if (cover >= 0) journal(end, `Insurance, month ${monthNo} of 12`, [['6420', 62000 + cover * 5000], ['1300', -62000 - cover * 5000]]); }
+    for (let i = rnd(3); i > 0; i--) card(work(y, m, 4 + i * 8), 'Alder Office Supply', 'Paper, pens and ink', '6440', about(13800, 55)); post(end, 'Bank fee', 'FEES', 'Harbour Bank', 'Account fees', [['6450', 4500], ['1010', -4500]]);
+    journal(end, `Depreciation for ${MON[m]}`, [['6460', 98000], ['1510', -98000]]); const interest = Math.round((8500000 - n * 180000) * .072 / 12); post(at(y, m, 28), 'Loan', 'LOAN', 'Harbour Bank', 'Loan repayment', [['2500', 180000], ['6900', interest], ['1010', -180000 - interest]]); post(end, 'Interest', 'SAVE', 'Harbour Bank', 'Interest on savings', [['1020', 12400 + n * 180], ['4800', -12400 - n * 180]]);
+    if (m % 3 === 2) post(work(y, m, 24), 'Payment', 'OWNERS', 'Owners', 'Paid out for the quarter', [['3150', 1800000], ['1010', -1800000]]);
+    if (m % 3 === 0) { const sum = -TX.reduce((s, t) => s + (t.date < key ? t.lines.reduce((a, l) => a + (l[0] === '2200' ? l[1] : 0), 0) : 0), 0); if (sum > 0) post(work(y, m, 27), 'Payment', 'BAS', 'Tax Office', 'GST of the last quarter', [['2200', sum], ['1010', -sum]]); if (sum < 0) post(work(y, m, 27), 'Payment', 'BAS', 'Tax Office', 'GST back for the last quarter', [['2200', sum], ['1010', -sum]]); }
+  }
+  /* The awkward ones */
+  buy('2026-11-17', 'Kestrel Doors', 'New front door and lock', '6230', 396000, 21); buy('2026-11-24', 'Swift Parcel', 'Credit for 20 lost parcels', '6310', -18400, 7); buy('2026-11-12', 'Metro Bike Couriers', '46 deliveries in town', '6310', 29440, 14, { nodoc: true }); buy('2026-11-13', 'Metro Bike Couriers', '46 deliveries in town', '6310', 29440, 14, { nodoc: true, twin: true });
+  buy('2026-10-14', 'Swift Parcel', 'Fuel charge for October, bill came late', '6310', 41250, 30, { late: '2026-12-04', by: 'Dana Whitlock' });
+  TX.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id);
+}
+/* Entries by account, in date order. Money is kept in cents, debit is plus. */
+const LINES = {}; function index() { for (const c in ACC) LINES[c] = []; for (const t of TX) t.lines.forEach((l, i) => LINES[l[0]].push({ t, i, c: l[1], date: t.date })); } index();
+const FLIP = (code) => ['income', 'debt', 'own'].includes(ACC[code].kind) ? -1 : 1;       // how the account is read: sales as plus, costs as plus
+const linesOf = (code, from, to, cash) => cash ? LINES[code].map((l) => l.t.paid ? { ...l, date: l.t.paid } : l).filter((l) => l.date >= from && l.date <= to) : LINES[code].filter((l) => l.date >= from && l.date <= to);
+const sumOf = (code, from, to, cash) => linesOf(code, from, to, cash).reduce((s, l) => s + l.c, 0) * FLIP(code);
+const fmt = (c, dash = '–') => c === 0 ? dash : (c < 0 ? '−' : '') + (Math.abs(c) / 100).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const whole = (c) => { const v = Math.round(c / 100); return v === 0 ? '–' : (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('en-AU'); };
+const dm = (iso) => { const d = DAY(iso); return `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`; }, dmy = (iso) => `${dm(iso)} ${iso.slice(0, 4)}`, full = (iso) => { const d = DAY(iso); return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; };
+const E = ui.escape, $ = (id) => document.getElementById(id), few = (n, one, many) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const monthEnd = (ym) => { const [y, m] = ym.split('-').map(Number); return ISO(new Date(y, m, 0)); }, monthName = (ym, short) => { const [y, m] = ym.split('-').map(Number); return short ? `${MON[m - 1].slice(0, 3)} ${y}` : `${MON[m - 1]} ${y}`; }, moveMonth = (ym, n) => { const [y, m] = ym.split('-').map(Number); return ISO(new Date(y, m - 1 + n, 1)).slice(0, 7); };
+/* The order of a profit and loss statement */
+const PL = [
+  { id: 'income', name: 'Income', acc: ['4100', '4200', '4300', '4400', '4900'] },
+  { id: 'cost', name: 'Cost of sales', acc: ['5100', '5200', '5300', '5400'] },
+  { id: 'gross', name: 'Gross profit', result: ['income', 'cost'] },
+  { id: 'opex', name: 'Operating expenses', groups: [{ id: 'people', name: 'People', acc: ['6100', '6110', '6120'] }, { id: 'premises', name: 'Premises', acc: ['6200', '6210', '6220', '6230'] }, { id: 'selling', name: 'Selling', acc: ['6300', '6310', '6320'] }, { id: 'running', name: 'Running the business', acc: ['6400', '6410', '6420', '6430', '6440', '6450', '6460'] }] },
+  { id: 'operating', name: 'Operating profit', result: ['income', 'cost', 'opex'] },
+  { id: 'interest', name: 'Interest', acc: ['4800', '6900'] },
+  { id: 'net', name: 'Net profit before tax', result: ['income', 'cost', 'opex', 'interest'], final: true }];
+document.addEventListener('click', (e) => { if (e.target.closest?.('[data-away]')) { e.preventDefault(); ui.toast('This example has the Reports pages only', { replace: true }); } });
+
+/* ---------- This option ---------- */
+const PERIODS = { fytd: ['1 July to 30 November 2026', '2026-07-01', '2026-11-30'], nov: ['November 2026', '2026-11-01', '2026-11-30'], q1: ['July to September 2026', '2026-07-01', '2026-09-30'], fy: ['Year to 30 June 2026', '2025-07-01', '2026-06-30'], dec: ['December 2026 so far', '2026-12-01', '2026-12-28'], none: ['June 2024', '2024-06-01', '2024-06-30'] };
+const BS = [
+  { id: 'assets', name: 'Assets', groups: [{ id: 'cash', name: 'Money in the bank', acc: ['1010', '1020'] }, { id: 'current', name: 'Unpaid invoices, stock, paid in advance', acc: ['1100', '1200', '1300'] }, { id: 'fixed', name: 'Equipment', acc: ['1500', '1510'] }] },
+  { id: 'debts', name: 'Liabilities', acc: ['2100', '2200', '2300', '2500'] },
+  { id: 'netassets', name: 'Net assets', result: ['assets', 'debts'], minus: 'debts' },
+  { id: 'equity', name: 'Equity', acc: ['3100', '3150', '3200', 'year'] }];
+const START = { pl: ['income', 'cost', 'opex', 'interest'], bs: ['assets', 'cash', 'current', 'fixed', 'debts', 'equity'] };
+let rep = 'pl', period = 'fytd', basis = 'accrual', view = { zero: false, codes: false, pc: true }, open = { pl: new Set(START.pl), bs: new Set(START.bs) }, order = 'large', shown = {}, failed = false, list = [], at = 0;
+const P = () => PERIODS[period], cash = () => basis === 'cash' && rep === 'pl', yearStart = (iso) => { const y = +iso.slice(0, 4), m = +iso.slice(5, 7); return `${m >= 7 ? y : y - 1}-07-01`; };
+const PLCODES = PL.filter((s) => !s.result).flatMap((s) => s.acc || s.groups.flatMap((g) => g.acc));
+const profit = (from, to) => PLCODES.reduce((s, c) => s - linesOf(c, from, to).reduce((a, l) => a + l.c, 0), 0);
+/* One account, read the way the statement shows it: income and costs as plus */
+function acc(code) { const [, from, to] = P(); if (rep === 'pl') return sumOf(code, from, to, cash()); if (code === 'year') return profit(yearStart(to), to); return sumOf(code, '2000-01-01', to) + (code === '3200' ? profit('2000-01-01', ISO(ui.date.addDays(DAY(yearStart(to)), -1))) : 0); }
+const accs = (s) => s.acc || s.groups.flatMap((g) => g.acc);
+function part(s) { if (s.id === 'interest') return accs(s).reduce((t, c) => t + (ACC[c].kind === 'income' ? 1 : -1) * acc(c), 0); return accs(s).reduce((t, c) => t + acc(c), 0); }
+function value(s, all) { if (!s.result) return part(s); return s.result.reduce((t, id) => t + (['cost', 'opex', 'debts'].includes(id) ? -1 : 1) * part(all.find((x) => x.id === id)), 0); }
+const entriesOf = (code) => { const [, from, to] = P(); const l = linesOf(code, rep === 'pl' ? from : '2000-01-01', to, cash()); return order === 'large' ? l.sort((a, b) => Math.abs(b.c) - Math.abs(a.c)) : l.reverse(); };
+/* The statement as plain rows: screen, paper and file are made from the same list */
+function rows(opened) { const all = rep === 'pl' ? PL : BS, set = opened || open[rep], out = [], add = (code, lvl, sign = 1) => { const c = acc(code); if (!c && !view.zero) return; out.push({ k: code, code, lvl, name: code === 'year' ? 'Profit this year' : ACC[code].name, sum: c * sign }); };
+  for (const s of all) { if (s.result) { out.push({ k: s.id, res: true, fin: s.final, lvl: 0, name: s.name, sum: value(s, all) }); continue; }
+    out.push({ k: s.id, lvl: 0, fold: true, on: set.has(s.id), name: s.name, sum: value(s, all) }); if (!set.has(s.id)) continue;
+    if (s.acc) s.acc.forEach((c) => add(c, 1, s.id === 'interest' && ACC[c].kind === 'cost' ? -1 : 1));
+    else for (const g of s.groups) { const sum = g.acc.reduce((t, c) => t + acc(c), 0); if (!sum && !view.zero) continue; out.push({ k: g.id, lvl: 1, grp: true, fold: true, on: set.has(g.id), name: g.name, sum }); if (set.has(g.id)) g.acc.forEach((c) => add(c, 2)); } }
+  return out; }
+const base = () => rep === 'pl' ? part(PL[0]) : part(BS[0]), pc = (c) => { const v = Math.round(c / base() * 1000) / 10; return !base() ? '' : v === 0 ? '0.0%' : `${v.toFixed(1).replace('-', '−')}%`; };
+const head = () => `<thead><tr><th>Australian dollars</th><th class="n w-n">${rep === 'pl' ? P()[0] : `On ${full(P()[2])}`}</th><th class="n w-p pc">${rep === 'pl' ? 'Of income' : 'Of assets'}</th></tr></thead>`;
+const cls = (r) => r.res ? `res${r.fin ? ' fin' : ''}` : `l${r.lvl}${r.grp ? ' grp' : ''}`, code = (r) => view.codes && r.code && r.code !== 'year' ? `<span class="code">${r.code}</span>` : '';
+function draw(focus) {
+  const [name, from, to] = P(); $('h1').textContent = rep === 'pl' ? 'Profit and loss' : 'Balance sheet'; $('basisBox').hidden = rep === 'bs';
+  const loose = to > LOCKED; const none = period === 'none', end = none ? 0 : rep === 'pl' ? value(PL.at(-1), PL) : value(BS[2], BS); $('lead').innerHTML = `${none || failed ? '' : `<span>${rep === 'pl' ? end < 0 ? 'Loss' : 'Net profit' : 'Net assets'} <b>$${fmt(Math.abs(end))}</b></span>`}<span>${rep === 'pl' ? `${basis === 'cash' ? 'Counted when paid' : 'Counted when invoiced'}, without GST` : 'What the business owns and owes on the last day'}</span>${loose && !failed && period !== 'none' ? `<span class="ui-row" style="gap:6px"><i data-ui-icon="info sm"></i>${to < '2026-12' ? 'November is' : 'November and December are'} not closed yet, so figures can still change</span>` : ''}`;
+  $('foldAll').hidden = failed || period === 'none'; const every = [...new Set((rep === 'pl' ? PL : BS).flatMap((s) => s.result ? [] : [s.id, ...(s.groups || []).map((g) => g.id)]))], allOpen = every.every((id) => open[rep].has(id)); $('foldAll').textContent = allOpen ? 'Fold all' : 'Open all'; $('foldAll').dataset.to = allOpen ? 'fold' : 'open';
+  if (failed) { $('sheet').innerHTML = `<div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures could not be loaded</p><p>Nothing is wrong with your books. The connection was lost while adding them up.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`; return; }
+  if (rep === 'pl' ? !PLCODES.some((c) => linesOf(c, from, to).length) : !acc('1010')) { $('sheet').innerHTML = `<div class="ui-empty"><i data-ui-icon="file"></i><h3>Nothing was entered for ${name}</h3><p>The first entry in these books is from 1 July 2024.</p><div class="ui-empty__actions"><button class="ui-btn" id="toFirst">Show the current year</button></div></div>`; return; }
+  let html = ''; for (const r of rows()) { const can = r.fold || (r.code && r.code !== 'year' && (r.sum || entriesOf(r.code).length)), on = r.fold ? r.on : open[rep].has(r.k), inner = `${code(r)}<span>${r.name}</span>`;
+    html += `<tr class="${cls(r)}"${can || r.k === 'year' ? ` data-k="${r.k}"` : ''}><td>${can ? `<button class="fold" aria-expanded="${on}" data-b="${r.k}">${ui.icon('chevron-right', 'sm')}${inner}</button>` : r.k === 'year' ? `<button class="fold" data-b="year" data-ui-tip="Open the profit and loss">${ui.icon('arrow-right', 'sm')}${inner}</button>` : r.res ? inner : `<span class="flat">${inner}</span>`}</td><td class="n">${fmt(r.sum)}</td><td class="n pc">${r.sum ? pc(r.sum) : ''}</td></tr>`;
+    if (r.code && on && can) { const l = entriesOf(r.code), n = shown[r.code] || 5, dir = FLIP(r.code) * (r.lvl === 1 && r.sum < 0 && ACC[r.code].kind === 'cost' ? -1 : 1), inset = r.lvl === 1 ? 56 : 78;
+      html += `<tr class="entbar" style="--in:${inset}px"><td colspan="3"><div class="row"><span>${few(l.length, 'entry', 'entries')}${l.length > 1 ? ` add up to ${fmt(l.reduce((t, x) => t + x.c, 0) * dir)}` : ''}</span>${l.length > 1 ? `<span class="ui-select ui-select--sm"><select aria-label="Order of the entries" data-order><option value="large"${order === 'large' ? ' selected' : ''}>Largest first</option><option value="new"${order === 'new' ? ' selected' : ''}>Newest first</option></select></span>` : ''}</div></td></tr>`;
+      l.slice(0, n).forEach((x, i) => { html += `<tr class="ent" style="--in:${inset}px"><td><button class="fold" data-e="${r.code}:${i}"><span class="ui-num">${dm(x.date)}</span><span>${E(x.t.who === 'Journal entry' ? x.t.what : x.t.who)} <small>${E(x.t.who === 'Journal entry' ? '' : x.t.what)}</small></span><span class="ui-muted">${x.t.ref}</span></button></td><td class="n">${fmt(x.c * dir)}</td><td class="pc"></td></tr>`; });
+      if (l.length > n) html += `<tr class="entbar" style="--in:${inset}px"><td colspan="3"><button class="ui-btn ui-btn--link" data-more="${r.code}">Show ${Math.min(20, l.length - n)} more of ${l.length - n}</button></td></tr>`; } }
+  $('sheet').innerHTML = `<table class="stm${view.pc ? '' : ' no-pc'}"><caption class="ui-sr">${$('h1').textContent}, ${name}. Lines open to show what they are made of.</caption>${head()}<tbody>${html}</tbody></table>${rep === 'bs' ? `<p class="agree" style="margin-top:20px">${ui.icon('check-circle')}Net assets and equity agree: ${fmt(part(BS[3]))}</p>` : ''}`;
+  if (focus) { const b = document.querySelector(typeof focus === 'string' ? focus : `[data-b="${focus.k}"]`); b?.focus({ preventScroll: true }); } }
+function toggle(k) { if (k === 'year') { rep = 'pl'; period = ['none'].includes(period) ? 'fytd' : period === 'nov' || period === 'q1' ? 'fytd' : period; sync(); draw({ k: 'income' }); return; } const s = open[rep]; s.has(k) ? s.delete(k) : s.add(k); draw({ k }); if (s.has(k) && ACC[k]) ui.say(`${ACC[k].name}, ${few(entriesOf(k).length, 'entry', 'entries')}`); }
+function sync() { document.querySelectorAll('#rep button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === rep)); $('basis').value = basis; $('period').innerHTML = Object.entries(PERIODS).filter(([k]) => k !== 'none' || period === 'none').map(([k, v]) => `<option value="${k}">${rep === 'pl' ? v[0] : full(v[2])}</option>`).join(''); $('period').value = period; }
+/* An entry, with both sides and its paper */
+function showEntry(i) { at = i; const l = list[i], t = l.t, bill = ['Bill', 'Credit note', 'Card payment', 'Invoice'].includes(t.type), net = t.lines[0][0] === '1100' ? -t.lines[1][1] : t.lines[0][1], gst = t.type === 'Invoice' ? -t.lines[2][1] : t.lines[1]?.[0] === '2200' ? t.lines[1][1] : 0;
+  $('docN').textContent = `Entry ${i + 1} of ${list.length}`; $('docPrev').disabled = i === 0; $('docNext').disabled = i === list.length - 1;
+  $('docBody').innerHTML = `<div><p class="ui-muted" style="margin:0">${t.type}, ${full(t.date)}</p><h2 tabindex="-1">${E(t.who === 'Journal entry' ? t.what : t.who)}</h2><p class="doc__sum" style="margin:0">$${fmt(Math.abs(l.c))}</p></div>
+   <dl class="ui-dl ui-dl--start"><dt>Reference</dt><dd>${t.ref}</dd><dt>For</dt><dd>${E(t.what)}</dd><dt>Entered by</dt><dd>${t.by}${t.late ? `, on ${dmy(t.late)}` : ''}</dd>${t.paid ? `<dt>Paid</dt><dd>${t.paid <= ISO(TODAY) ? dmy(t.paid) : 'Not yet'}</dd>` : ''}</dl>
+   <div><h3>Where it was put</h3><table class="stm"><thead><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody>${t.lines.map(([c, v]) => `<tr><td>${ACC[c].name}</td><td class="n">${v > 0 ? fmt(v) : ''}</td><td class="n">${v < 0 ? fmt(-v) : ''}</td></tr>`).join('')}</tbody></table></div>
+   <div><h3>Document</h3>${t.nodoc ? '<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>No document is attached to this bill.</p></div></div>' : bill ? `<article class="ui-paper"><div class="ui-spread"><b>${t.type === 'Invoice' ? 'Harrow Street Homewares' : E(t.who)}</b><span>${t.type === 'Card payment' ? 'Receipt' : t.type === 'Credit note' ? 'Credit note' : 'Tax invoice'}</span></div><div>${t.type === 'Invoice' ? `To ${E(t.who)}` : 'To Harrow Street Homewares'}<br>${full(t.date)}</div><dl class="ui-totals"><dt>${E(t.what)}</dt><dd>${fmt(net)}</dd><dt>GST</dt><dd>${fmt(gst)}</dd><div class="ui-totals__sum"><dt>Total</dt><dd>${fmt(net + gst)}</dd></div></dl></article>` : `<p class="ui-muted" style="margin:0">${t.type === 'Sales' ? 'Comes from the sales of that day. There is no document.' : t.type === 'Journal' ? (t.auto ? 'Worked out from what was sold. There is no document.' : 'A journal entry has no document of its own.') : 'Comes from the bank. There is no document.'}</p>`}</div>`; }
+function openEntry(code, i) { list = entriesOf(code); showEntry(i); ui.open('doc'); }
+function paper(depth) { const opened = depth === 'all' ? new Set([...START[rep], 'people', 'premises', 'selling', 'running', 'cash', 'current', 'fixed']) : null; $('paper').innerHTML = `<header><h1>${$('h1').textContent}</h1><p>Harrow Street Homewares</p><p>${rep === 'pl' ? `${P()[0]}, ${basis === 'cash' ? 'cash' : 'accrual'} basis, without GST` : full(P()[2])}</p></header><table class="stm">${head()}<tbody>${rows(opened).map((r) => `<tr class="${cls(r)}"><td>${r.res ? r.name : `<span class="flat">${code(r)}${r.name}</span>`}</td><td class="n">${fmt(r.sum)}</td><td class="n pc">${r.sum ? pc(r.sum) : ''}</td></tr>`).join('')}</tbody></table><footer><span>Printed ${full(ISO(TODAY))} by Imogen Kwan</span><span>${P()[2] > LOCKED ? 'Not final: November is not closed' : 'Closed figures'}</span></footer>`; }
+$('sheet').addEventListener('click', (e) => { const q = (s) => e.target.closest(s); let b;
+  if (q('#again')) { $('sheet').innerHTML = `<div class="skels" role="status" aria-label="Loading">${'<span><i class="ui-skel" style="width:38%"></i><i class="ui-skel" style="width:12%"></i></span>'.repeat(10)}</div>`; setTimeout(() => { failed = false; draw(); }, 700); return; }
+  if (q('#toFirst')) { period = 'fytd'; sync(); draw(); return; }
+  if ((b = q('[data-e]') || q('.ent')?.querySelector('[data-e]'))) { const [c, i] = b.dataset.e.split(':'); openEntry(c, +i); return; }
+  if ((b = q('[data-more]'))) { const c = b.dataset.more, n = shown[c] || 5; shown[c] = n + 20; draw(`[data-e="${c}:${n}"]`); return; }
+  if (q('[data-order]')) return; if ((b = q('tr[data-k]'))) toggle(b.dataset.k); });
+$('sheet').addEventListener('change', (e) => { if (e.target.matches('[data-order]')) { order = e.target.value; draw(); } });
+/* Arrow keys: up and down through the lines, right opens, left folds or goes to the heading above */
+$('sheet').addEventListener('keydown', (e) => { const b = e.target.closest('.fold'); if (!b || e.metaKey || e.ctrlKey || e.altKey) return; const all = [...document.querySelectorAll('#sheet .fold')], i = all.indexOf(b), on = b.getAttribute('aria-expanded');
+  if (e.key === 'ArrowDown') all[i + 1]?.focus(); else if (e.key === 'ArrowUp') all[i - 1]?.focus(); else if (e.key === 'ArrowRight') { if (on === 'false') toggle(b.dataset.b); else if (on === 'true') all[i + 1]?.focus(); } else if (e.key === 'ArrowLeft') { if (on === 'true') toggle(b.dataset.b); else { const lvl = (x) => x.closest('.ent') ? 3 : x.closest('.l2') ? 2 : x.closest('.l1') ? 1 : 0; for (let j = i - 1; j >= 0; j--) if (lvl(all[j]) < lvl(b)) { all[j].focus(); break; } } } else return; e.preventDefault(); });
+$('rep').addEventListener('ui:change', (e) => { rep = e.detail.value; sync(); draw(); });
+$('period').onchange = (e) => { period = e.target.value; shown = {}; draw(); }; $('basis').onchange = (e) => { basis = e.target.value; draw(); };
+$('foldAll').onclick = (e) => { const to = e.currentTarget.dataset.to; open[rep] = new Set(to === 'fold' ? [] : [...START[rep], 'people', 'premises', 'selling', 'running', 'cash', 'current', 'fixed']); draw(); };
+$('view').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; view[b.dataset.v] = !view[b.dataset.v]; b.setAttribute('aria-checked', view[b.dataset.v]); draw(); });
+$('docPrev').onclick = () => showEntry(at - 1); $('docNext').onclick = () => showEntry(at + 1);
+$('toPrint').onclick = () => { paper('screen'); document.querySelectorAll('#depth button').forEach((b, i) => b.setAttribute('aria-pressed', !i)); ui.open('print'); }; $('depth').addEventListener('ui:change', (e) => paper(e.detail.value)); $('doPrint').onclick = () => window.print();
+$('toCsv').onclick = () => { const a = document.createElement('a'), name = `${$('h1').textContent}, ${P()[0]}.csv`; a.href = URL.createObjectURL(new Blob([rows().map((r) => `"${'  '.repeat(r.lvl)}${r.name}",${(r.sum / 100).toFixed(2)}`).join('\n')], { type: 'text/csv' })); a.download = name; a.click(); ui.toast(`${name} is in your downloads`); };
+document.addEventListener('ui:state', () => { const s = ui.state;
+  rep = s === 'balance-sheet' ? 'bs' : 'pl'; period = s === 'empty' ? 'none' : 'fytd'; failed = s === 'failed'; open = { pl: new Set(START.pl), bs: new Set(START.bs) };
+  if (s === 'summary') open.pl = new Set(); if (['default', 'opened-line', 'document'].includes(s)) { open.pl = new Set(['opex', 'selling', '6310']); }
+  sync(); draw(); if (s === 'document') queueMicrotask(() => openEntry('6310', 0)); if (s === 'print') queueMicrotask(() => { paper('screen'); ui.open('print'); }); });
+</script>
+</body>
+</html>

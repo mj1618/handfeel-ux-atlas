@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report rebuilt from your spreadsheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  html { scroll-padding-bottom: 96px; }
+  .ui-page { max-width: 1280px; margin-inline: auto; width: 100%; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .top .ui-crumbs { flex-basis: 100%; } .top nav { flex-basis: 100%; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); min-width: 0; overflow-wrap: anywhere; text-wrap: balance; } .top__end { margin-left: auto; display: flex; gap: 8px; }
+  .work { display: grid; grid-template-columns: var(--cols, 288px minmax(0, 1fr)); gap: var(--gap, 32px); align-items: start; } .work > * { min-width: 0; }
+  .main, .result, .panel, .set, .found, .seen, .paste, .mail__body, #open, #running { grid-template-columns: minmax(0, 1fr); }
+  .note { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); text-wrap: pretty; } .note b { font-weight: var(--fw-medium); color: var(--text); }
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; } .bars li { display: grid; grid-template-columns: minmax(88px, 26%) minmax(0, 1fr) minmax(76px, auto); gap: 12px; align-items: center; min-height: 32px; font-size: var(--fs-14); } .bars li > span:first-child { overflow-wrap: anywhere; line-height: 1.3; } .bars i { display: block; height: 16px; border-radius: 0 3px 3px 0; background: var(--c1); width: var(--w); min-width: 1px; } .bars .rest i { background: var(--line-field); } .bars .rest { color: var(--text-muted); } .bars b { font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .foot { display: none; }
+  @media (max-width: 860px) {
+    .work { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .foot { display: flex; gap: 8px; position: sticky; bottom: 0; z-index: 5; margin: 0 -16px -24px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .foot .ui-btn { flex: 1 1 0; min-width: 0; min-height: 44px; }
+    .top__end .is-wide { display: none; }
+  }
+  @media (max-width: 480px) { .bars li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 5px 0; } .bars li > span:nth-child(2) { grid-row: 2; grid-column: 1 / -1; } .bars i { height: 10px; } }
+  .paste { max-width: 720px; display: grid; gap: 14px; } .paste textarea { min-height: 220px; font-family: var(--font-mono); font-size: var(--fs-13); white-space: pre; overflow: auto; } .found { display: grid; gap: 24px; } .found[hidden] { display: none; } .found > * { min-width: 0; }
+  .verdict { margin: 0; font-size: var(--fs-20); line-height: 1.4; text-wrap: pretty; } .verdict b { font-weight: var(--fw-strong); } .read { display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--r-lg); } .read > div { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 12px 16px; } .read > div + div { border-top: 1px solid var(--line); } .read .ui-select { max-width: 320px; } .read .q { color: var(--text-muted); overflow-wrap: anywhere; } .read .n { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; text-align: right; }
+  .both td, .both th { white-space: nowrap; } .both td.is-pin { white-space: normal; } .both .two { display: grid; justify-items: end; line-height: 1.35; } .both .two small { font-size: var(--fs-12); color: var(--text-muted); } .both td.is-off { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .both td.is-off small { color: var(--text); } .both td.is-off button { border: 0; background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; padding: 4px 0; text-align: right; text-decoration: underline; text-underline-offset: 3px; } .both .is-new { background: var(--wash-accent); } .both tfoot td { font-weight: var(--fw-strong); }
+  .cmp { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; max-width: 520px; } .cmp li { display: grid; grid-template-columns: 1fr auto; gap: 12px; font-size: var(--fs-14); } .cmp .is-best { font-weight: var(--fw-strong); } #why { width: 300px; }
+  @media (max-width: 720px) { .read > div { grid-template-columns: minmax(0, 1fr) auto; } .read > div > .ui-select, .read > div > .val { grid-row: 2; grid-column: 1 / -1; max-width: none; } .both td.is-off button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#reports">Reports</a></li></ol></nav><h1 id="title"></h1><span class="ui-badge" id="state" hidden>Not saved</span><div class="top__end"><button class="ui-btn" id="again" hidden>Paste another table</button><button class="ui-btn ui-btn--primary is-wide" id="save-top" data-ui-dialog="save" hidden>Save live report</button></div></header>
+  <form class="paste" id="paste"><p class="note" style="font-size:var(--fs-14);line-height:var(--lh-14)">Copy the table you make by hand every month, with its headings, and paste it here. The figures in it show which report it is.</p>
+    <div class="ui-field"><label class="ui-label" for="sheet-in">Your table</label><textarea class="ui-textarea" id="sheet-in" spellcheck="false" wrap="off" aria-describedby="sheet-e"></textarea><p class="ui-error" id="sheet-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-form__actions"><button class="ui-btn ui-btn--primary" id="find">Find this report</button><button class="ui-btn" type="button" id="sample">Use an example table</button></div></form>
+  <div class="found" id="found" hidden>
+    <p class="verdict" id="verdict"></p>
+    <section aria-label="What was recognised" class="read" id="read"></section>
+    <section class="ui-stack ui-stack--sm"><div class="ui-spread"><h2 class="ui-title" style="font-size:var(--fs-16)" id="tab-t">Your figures and the live ones</h2><label class="ui-choice" id="addl"><input class="ui-switch" type="checkbox" role="switch" id="add" checked><span id="add-n"></span></label></div><div id="table"></div><p class="note" id="counted"></p></section>
+    <div class="foot" data-ui-foot><button class="ui-btn ui-btn--primary" id="save-foot" data-ui-dialog="save">Save live report</button></div>
+  </div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="why" popover aria-label="Why it differs"><div class="ui-stack ui-stack--sm"><b id="why-t"></b><p class="note" id="why-p" style="color:var(--text)"></p><div class="ui-row"><button class="ui-btn ui-btn--sm" id="why-ok">Use the live figure</button></div></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="save"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="save-form">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Save report</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="save-name">Name</label><input class="ui-input" id="save-name" autofocus maxlength="80" aria-describedby="save-err"><p class="ui-error" id="save-err" hidden><i data-ui-icon="alert sm"></i><span>Give it a name, so others can find it</span></p></div>
+    <fieldset class="ui-choices"><legend>Who can open it</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="Only you can open it" checked><span>Only me</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="Everyone at Larkfield can open it"><span>Everyone at Larkfield</span></label></fieldset>
+    <p class="note" id="save-keeps"></p>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save report</button></div></form>
+</dialog>
+<script>
+/* The shop: Larkfield Homewares, invented. Two years of order lines, made once from a fixed seed, so every figure adds up. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const LF = (() => {
+  let s = 41207; const rnd = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pick = (list, w) => { let r = rnd() * list.reduce((a, x) => a + w(x), 0); for (const x of list) if ((r -= w(x)) < 0) return x; return list[0]; };
+  const PRODUCTS = [['Linen quilt cover, queen', 'Bedding', 289, 9, .05], ['Linen sheet set', 'Bedding', 249, 7, .06], ['Wool throw', 'Bedding', 159, 8, .03], ['Feather pillow', 'Bedding', 69, 7, .02], ['Stoneware dinner set', 'Kitchen', 219, 8, .05], ['Oak chopping board', 'Kitchen', 79, 8, .01], ['Glass carafe', 'Kitchen', 45, 7, .04], ['Oak side table', 'Furniture', 349, 5, .07], ['Rattan armchair', 'Furniture', 590, 3, .09], ['Table lamp, brass', 'Lighting', 189, 8, .17], ['Paper pendant', 'Lighting', 120, 5, .13], ['Bath towel set', 'Bathroom', 95, 9, .02], ['Bath mat', 'Bathroom', 39, 6, .02], ['Jute rug', 'Rugs', 320, 4, .1], ['Wool rug', 'Rugs', 780, 1.6, .12], ['Glass vase', 'Decor', 65, 8, .04], ['Wall mirror', 'Decor', 240, 3, .08], ['Seagrass basket', 'Storage', 55, 8, .01], ['Shelf bracket', 'Storage', 24, 5, .01]].map(([name, cat, price, w, back]) => ({ name, cat, price, w, back }));
+  const CHANNELS = [['Online store', 50], ['Carlton shop', 24], ['Geelong shop', 15], ['Wholesale', 11]];
+  const STATES = [['VIC', 46], ['NSW', 21], ['QLD', 12], ['SA', 7], ['WA', 6], ['TAS', 5], ['ACT', 2.4], ['NT', .6]];
+  const first = 'Ailsa Bao Carmen Dev Esther Farid Grace Hugo Ines Jonah Kirra Leila Marcus Nadia Oscar Priya Quentin Rosa Samir Tilly Umut Vera Will Yuki'.split(' '), last = 'Abbott Bianchi Chandra Doyle Eriksen Fraser Ghosh Hartley Ito Jovanovic Kaur Lindqvist Mbeki Nguyen Okafor Petrov Quinn Rossi Singh Tran'.split(' ');
+  const people = Array.from({ length: 460 }, (_, i) => ({ name: first[i % 24] + ' ' + last[(i * 7 + (i / 120 | 0)) % 20], st: pick(STATES, (x) => x[1])[0], w: 1 / (i % 90 + 14), from: i < 90 ? 0 : Math.floor(rnd() * 726), seen: 0 }));
+  const trade = ['Bellbird Cafe Group', 'Coast Road Motel', 'Hartwell Interiors', 'Merri Creek Kindergarten', 'Northcote Guest House', 'Oakleigh Homestore', 'Pier Street Hotel', 'Sunbury Styling Co', 'The Ormond and Bentleigh District Community Housing Association', 'Westgate Furnishings'].map((name, i) => ({ name, st: STATES[i % 5][0], w: 1 / (i + 2), from: 0, seen: 9 }));
+  const season = [.8, .75, .85, .9, 1, .95, .9, .95, 1, 1.1, 1.5, 1.6], day = [.8, .85, .95, 1, 1.15, 1.4, 1.05];
+  const LINES = []; let no = 1040;
+  for (let d = new Date(2025, 0, 1), i = 0; i < 726; i++, d = ui.date.addDays(d, 1)) {
+    const iso = ui.date.iso(d), n = Math.round(4.4 * season[d.getMonth()] * day[d.getDay()] * (iso > '2026' ? 1.14 : 1) * (.65 + rnd() * .7));
+    for (let k = 0; k < n; k++) {
+      const ch = pick(CHANNELS, (x) => x[1])[0], who = pick(ch === 'Wholesale' ? trade : people, (x) => x.from > i ? 0 : x.w), st = ch.endsWith('shop') ? 'VIC' : who.st, ty = ch === 'Wholesale' ? 'Trade' : who.seen++ ? 'Returning' : 'New'; no++;
+      const off = ch === 'Wholesale' ? .2 : rnd() < .16 ? .1 : 0, used = new Set();
+      for (let l = 1 + (rnd() < .42) + (rnd() < .16); l--;) {
+        const p = pick(PRODUCTS, (x) => x.w * (x.cat === 'Decor' && d.getMonth() > 9 ? 1.6 : 1)); if (used.has(p.name)) continue; used.add(p.name);
+        const q = ch === 'Wholesale' ? 2 + Math.floor(rnd() * 5) : rnd() < .2 ? 2 : 1, gross = q * p.price, disc = Math.round(gross * off * 100) / 100, back = rnd() < p.back * (ch === 'Online store' ? 1.5 : .6) ? Math.round((gross - disc) / q * 100) / 100 * (rnd() < .5 ? q : 1) : 0;
+        LINES.push({ o: no, d: iso, p: p.name, c: p.cat, ch, st, cu: who.name, ty, q, g: gross, di: disc, re: back });
+      }
+    }
+  }
+  const sum = (l, f) => { let t = 0; for (const x of l) t += f(x); return Math.round(t * 1e4) / 1e4; }, uniq = (l, f) => new Set(l.map(f)).size, net = (x) => x.g - x.di - x.re;
+  const cash = (n) => ui.money(Math.round(Math.round(n * 100) / 100)).replace(/\.00$/, ''), num = (n) => Math.round(n).toLocaleString('en-AU'), pct = (n) => (Math.round(n * 10) / 10).toFixed(1) + '%';
+  const M = {
+    net: { name: 'Net sales', how: 'Price times quantity, less discounts and refunds. Without GST and shipping.', fmt: cash, format: 'money', calc: (l) => sum(l, net) },
+    gross: { name: 'Gross sales', how: 'Price times quantity, before discounts and refunds. Without GST and shipping.', fmt: cash, format: 'money', calc: (l) => sum(l, (x) => x.g) },
+    gst: { name: 'Net sales with GST', how: 'Net sales plus 10% GST. Without shipping.', fmt: cash, format: 'money', calc: (l) => sum(l, net) * 1.1 },
+    orders: { name: 'Orders', how: 'Orders placed, also those refunded later. Drafts and cancelled orders are not counted.', fmt: num, format: 'number', calc: (l) => uniq(l, (x) => x.o) },
+    items: { name: 'Items sold', how: 'Pieces on all orders, before returns.', fmt: num, format: 'number', calc: (l) => sum(l, (x) => x.q) },
+    aov: { name: 'Average order', how: 'Net sales divided by orders.', fmt: cash, format: 'money', rate: true, calc: (l) => l.length ? sum(l, net) / uniq(l, (x) => x.o) : 0 },
+    refunds: { name: 'Refunds', how: 'Money given back, counted in the month of the order. Without GST.', fmt: cash, format: 'money', calc: (l) => sum(l, (x) => x.re) },
+    back: { name: 'Refund rate', how: 'Refunds as a share of gross sales.', fmt: pct, format: 'percent', rate: true, calc: (l) => l.length ? sum(l, (x) => x.re) / sum(l, (x) => x.g) * 100 : 0 },
+    disc: { name: 'Discounts', how: 'Money taken off by codes, sales and trade prices. Without GST.', fmt: cash, format: 'money', calc: (l) => sum(l, (x) => x.di) },
+    people: { name: 'Customers', how: 'Different customers with at least one order.', fmt: num, format: 'number', calc: (l) => uniq(l, (x) => x.cu) } };
+  const WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const D = {
+    cat: { name: 'Category', many: 'categories', get: (x) => x.c }, product: { name: 'Product', many: 'products', get: (x) => x.p }, channel: { name: 'Channel', many: 'channels', get: (x) => x.ch }, state: { name: 'State', many: 'states', get: (x) => x.st },
+    customer: { name: 'Customer', many: 'customers', get: (x) => x.cu }, type: { name: 'Customer type', many: 'customer types', get: (x) => x.ty },
+    month: { name: 'Month', many: 'months', time: true, get: (x) => x.d.slice(0, 7), label: (k) => MN[+k.slice(5) - 1] + ' ' + k.slice(0, 4) }, weekday: { name: 'Weekday', many: 'weekdays', order: WD, get: (x) => WD[(ui.date.fromIso(x.d).getDay() + 6) % 7] } };
+  const P = { q4: ['This quarter', '2026-10-01', '2026-12-27'], dec: ['This month', '2026-12-01', '2026-12-27'], nov: ['Last month', '2026-11-01', '2026-11-30'], week: ['Last 7 days', '2026-12-21', '2026-12-27'], q3: ['Last quarter', '2026-07-01', '2026-09-30'], y26: ['This year', '2026-01-01', '2026-12-27'], y25: ['Last year', '2025-01-01', '2025-12-31'] };
+  const dt = (iso, y) => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + MN[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''); };
+  const span = (a, b) => dt(a, a.slice(0, 4) !== b.slice(0, 4)) + ' to ' + dt(b, true), when = (p) => span(P[p][1], P[p][2]);
+  const take = (from, to, only = {}) => LINES.filter((x) => x.d >= from && x.d <= to && Object.entries(only).every(([k, v]) => !v || !v.length || v.includes(D[k].get(x))));
+  const group = (l, dim) => { const m = new Map(); for (const x of l) { const k = D[dim].get(x); m.has(k) ? m.get(k).push(x) : m.set(k, [x]); } return m; };
+  const agg = (l, dim, meas) => { const r = [...group(l, dim)].map(([k, x]) => ({ k, name: D[dim].label ? D[dim].label(k) : k, v: M[meas].calc(x), lines: x })); const o = D[dim].order; return D[dim].time ? r.sort((a, b) => a.k < b.k ? -1 : 1) : o ? r.sort((a, b) => o.indexOf(a.k) - o.indexOf(b.k)) : r.sort((a, b) => b.v - a.v || (a.name < b.name ? -1 : 1)); };
+  const values = (dim) => { const o = D[dim].order; return o || [...group(LINES, dim)].sort((a, b) => D[dim].time ? (a[0] < b[0] ? -1 : 1) : b[1].length - a[1].length).map((x) => x[0]); };
+  /* Bars lying down: a name of any length fits. Everything after the first n goes into one grey bar, never for rates. */
+  const bars = (all, meas, n = 10) => { const rows = all.filter((r) => r.v), none = all.length - rows.length; if (!rows.length) return '<p class="note">All of them are 0.</p>'; const show = rows.length > n + 1 ? rows.slice(0, n) : rows, rest = rows.slice(show.length), top = Math.max(1e-9, ...show.map((r) => r.v)), bar = (r, c = '') => `<li class="${c}"><span>${esc(r.name)}</span><span><i style="--w:${Math.max(0, Math.min(100, r.v / top * 100)).toFixed(1)}%"></i></span><b>${M[meas].fmt(r.v)}</b></li>`;
+    return `<ol class="bars">${show.map((r) => bar(r)).join('')}${rest.length && !M[meas].rate ? bar({ name: `${rest.length} more together`, v: M[meas].calc(rest.flatMap((r) => r.lines)) }, 'rest') : ''}</ol>${rest.length && M[meas].rate ? `<p class="note">The ${n} highest of ${rows.length}. The table has them all.</p>` : ''}${none ? `<p class="note">${none} more had none: ${all.filter((r) => !r.v).slice(0, 4).map((r) => esc(r.name)).join(', ')}${none > 4 ? ' and others' : ''}.</p>` : ''}`; };
+  return { LINES, M, D, P, MN, take, group, agg, values, bars, when, span, dt, cash, num, pct, net, sum };
+})();
+/* On a phone the settings move into a sheet, the same elements, so nothing typed is lost. */
+function sheetPanel(panel, dialogId) { const home = panel.parentNode, next = panel.nextSibling, body = $(dialogId).querySelector('.ui-dialog__body'), q = matchMedia('(max-width: 860px)'); const move = () => { if (q.matches) body.append(panel); else { home.insertBefore(panel, next); if ($(dialogId).open) ui.close(dialogId); } }; q.addEventListener('change', move); move(); }
+/* Saving keeps the choices, not today's figures. */
+const saver = { on: false, title: () => '', keeps: () => '', mark() { $('state').textContent = this.on ? 'Saved' : 'Not saved'; }, dirty() { this.on = false; this.mark(); },
+  init(o) { Object.assign(this, o); $('save').addEventListener('ui:open', () => { $('save-name').value = this.title(); $('save-keeps').textContent = this.keeps(); $('save-err').hidden = true; $('save-name').removeAttribute('aria-invalid'); $('save-name').select(); });
+    $('save-form').onsubmit = (e) => { e.preventDefault(); const n = $('save-name').value.trim(); $('save-err').hidden = !!n; $('save-name').toggleAttribute('aria-invalid', false); if (!n) { $('save-name').setAttribute('aria-invalid', 'true'); $('save-name').focus(); return; } this.on = true; this.mark(); ui.close('save'); ui.toast(`Saved “${n}”. ${document.querySelector('[name=who]:checked').value}.`, { kind: 'good' }); }; } };
+const { M, D, MN } = LF, lower = (x) => x.toLowerCase().replace('gst', 'GST'), clean = (x) => lower(x).replace(/[^a-z0-9]/g, '');
+/* The example is a real sheet of this shop: two months by category, with one figure typed wrongly. */
+const cellsOf = (cat, m) => LF.take(`2026-${m}-01`, `2026-${m}-31`, { cat: [cat] }), WORDS = { Kitchen: 'Kitchenware', Bathroom: 'Bath' };
+const example = (meas) => ['Category\tSep\tOct\tNov', ...LF.values('cat').map((c) => [WORDS[c] || c, ...['09', '10', '11'].map((m) => { const v = Math.round(meas(cellsOf(c, m))); return c === 'Lighting' && m === '10' ? v + 900 : v; }).map((v) => v.toLocaleString('en-AU'))].join('\t'))].join('\n');
+let T = null, R = null, seen = new Set();
+function parse(text) { const rows = text.replace(/\r/g, '').split('\n').filter((l) => l.trim()).map((l) => (l.includes('\t') ? l.split('\t') : l.split(/ {2,}|;|\|/)).map((c) => c.trim())); if (rows.length < 3 || rows[0].length < 2) return null; const num = (c) => { const n = parseFloat((c || '').replace(/[$,\s%]/g, '').replace(/^\((.*)\)$/, '-$1')); return Number.isFinite(n) ? n : null; };
+  const body = rows.slice(1).filter((r) => !/^(grand )?total/i.test(r[0])); return { head: rows[0].slice(1), names: body.map((r) => r[0]), v: body.map((r) => rows[0].slice(1).map((_, i) => num(r[i + 1]))), corner: rows[0][0] }; }
+/* A name fits when it is the same, starts the same or holds the other. */
+const like = (a, b) => { const x = clean(a), y = clean(b); return x && y && (x === y ? 3 : x.startsWith(y) || y.startsWith(x) ? 2 : y.includes(x) || x.includes(y) ? 1 : 0); };
+function month(h) { const m = h.match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[ -]*('?\d{2,4})?/i); if (!m) return null; const i = MN.findIndex((x) => lower(x) === lower(m[1])), y = m[2] ? +('20' + m[2].replace("'", '')).slice(-4) : 2026; return `${y}-${String(i + 1).padStart(2, '0')}`; }
+const CH = ['', ...LF.values('channel')], lines = (k, mo, ch) => LF.take(mo + '-01', mo + '-31', { [R.dim]: [k], ...(ch ? { channel: [ch] } : {}) });
+/* Every measure, for all channels and for each one, is worked out for every cell. The one that agrees most often is what the sheet counts. */
+function find(t) { const months = t.head.map(month); if (months.some((m) => !m)) return { fail: 'months' }; let best = null; for (const dim of ['cat', 'product', 'channel', 'state', 'customer']) { const vals = LF.values(dim), map = t.names.map((n) => vals.map((v) => [v, like(n, v)]).sort((a, b) => b[1] - a[1])[0]).map(([v, s]) => s ? v : null), n = map.filter(Boolean).length; if (!best || n > best.n) best = { dim, map, n }; } if (best.n < t.names.length / 2) return { fail: 'names', names: t.names.filter((_, i) => !best.map[i]) };
+  R = { ...best, months }; const all = t.v.flat().filter((v) => v !== null).length, tries = []; const base = t.names.map((_, i) => months.map((m) => R.map[i] ? lines(R.map[i], m) : []));
+  for (const ch of R.dim === 'channel' ? [''] : CH) for (const k in M) { let ok = 0, off = 0; t.v.forEach((r, i) => r.forEach((v, j) => { if (v === null || !R.map[i]) return; const x = M[k].calc(ch ? base[i][j].filter((y) => y.ch === ch) : base[i][j]); if (Math.abs(x - v) <= Math.max(1, Math.abs(v) * .0005)) ok++; off += Math.abs(x - v) / Math.max(1, Math.abs(v)); })); tries.push({ k, ch, ok, off: off / all }); } tries.sort((a, b) => b.ok - a.ok || a.off - b.off); return { ...R, all, tries, pick: tries[0], auto: tries[0] }; }
+const measName = (t) => M[t.k].name + (t.ch ? `, only ${t.ch}` : ''), key = (i, j) => i + ',' + j;
+function show() { const p = R.pick, m = M[p.k], good = p.ok / R.all > .6, off = R.all - p.ok, mo = R.months.map((x) => D.month.label(x)), next = '2026-12', can = !R.months.includes(next); $('paste').hidden = true; $('found').hidden = false; $('again').hidden = false; $('save-top').hidden = $('save-foot').hidden = false; $('state').hidden = false; for (const b of [$('save-top'), $('save-foot')]) { b.classList.toggle('ui-btn--primary', good); b.textContent = good ? 'Save live report' : 'Save with the closest'; } saver.on = false; saver.mark(); $('title').textContent = title();
+  $('verdict').innerHTML = !good ? `No measure agrees with this table. The closest is <b>${lower(measName(p))}</b>, on average ${LF.pct(p.off * 100)} away. Your table may include something the orders do not have, such as shipping.` : `This is <b>${lower(measName(p))} by ${lower(D[R.dim].name)}</b>. ${off ? `${p.ok} of your ${R.all} figures agree, ${off} ${off === 1 ? 'does' : 'do'} not${seen.size === off ? ', and the live one is used there' : ''}.` : `All ${R.all} figures agree.`}`;
+  const alt = R.tries.filter((t, i, a) => t !== p && !t.ch).slice(0, 3); const names = R.map.map((v, i) => [T.names[i], v]).filter(([a, b]) => b && clean(a) !== clean(b)), lost = T.names.filter((_, i) => !R.map[i]);
+  $('read').innerHTML = `<div><b>Figures</b><span class="ui-select"><select id="pick" aria-label="What the figures are">${[p, ...R.tries.filter((t) => t !== p && (!t.ch || t.ok))].slice(0, 14).map((t) => `<option value="${t.k}|${t.ch}"${t === p ? ' selected' : ''}>${measName(t)}: ${t.ok} of ${R.all} agree</option>`).join('')}</select></span><span class="n">${p === R.auto ? 'best match' : 'you chose this'}</span></div>
+    <div><b>Rows</b><span class="val">Each ${lower(D[R.dim].name)}${names.length ? `. <span class="q">${names.map(([a, b]) => `“${esc(a)}” is ${esc(b)}`).join(', ')}</span>` : ''}${lost.length ? ` <span class="q">Not found: ${lost.map(esc).join(', ')}</span>` : ''}</span><span class="n">${R.n} of ${T.names.length} found</span></div>
+    <div><b>Columns</b><span class="val">Months, ${mo.join(', ')}</span><span class="n">${mo.length} of ${mo.length} found</span></div>`;
+  $('addl').hidden = !can; $('add-n').textContent = 'Add December so far'; const plus = can && $('add').checked, cols = plus ? [...R.months, next] : R.months, totals = cols.map(() => []);
+  const body = T.names.map((n, i) => `<tr><td class="is-pin">${esc(R.map[i] || n)}</td>${cols.map((c, j) => { if (!R.map[i]) return '<td class="is-num">–</td>'; const l = lines(R.map[i], c, p.ch), v = M[p.k].calc(l), y = T.v[i][j]; totals[j].push(...l); const isNew = j >= R.months.length, diff = !isNew && y != null && Math.abs(v - y) > Math.max(1, Math.abs(y) * .0005) && !seen.has(key(i, j)); return `<td class="is-num ${diff ? 'is-off' : isNew ? 'is-new' : ''}">${diff ? `<span class="two"><button data-why="${key(i, j)}" aria-label="${esc(R.map[i])}, ${D.month.label(c)}: live ${m.fmt(v)}, yours ${m.fmt(y)}. Why?">${m.fmt(v)}</button><small>yours ${m.fmt(y)}</small></span>` : m.fmt(v)}</td>`; }).join('')}</tr>`).join('');
+  $('table').innerHTML = `<div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Live figures beside yours"><table class="ui-table ui-table--compact both"><thead><tr><th class="is-pin">${D[R.dim].name}</th>${cols.map((c, j) => `<th class="is-num">${MN[+c.slice(5) - 1]}${j >= R.months.length ? ' to 27th' : ''}</th>`).join('')}</tr></thead><tbody>${body}</tbody><tfoot><tr><td class="is-pin">${m.rate ? 'Over everything' : 'Total'}</td>${totals.map((l) => `<td class="is-num">${m.fmt(m.calc(l))}</td>`).join('')}</tr></tfoot></table></div>`;
+  $('counted').innerHTML = `<b>${m.name}:</b> ${m.how}${good ? alt[0]?.ok ? ` The next best, ${lower(M[alt[0].k].name)}, agrees in ${alt[0].ok}.` : ' No other measure agrees in a single figure.' : ''}`; }
+const title = () => `${measName(R.pick)} by ${lower(D[R.dim].name)} and month`;
+function why(k, at) { const [i, j] = k.split(',').map(Number), p = R.pick, l = lines(R.map[i], R.months[j], p.ch), v = M[p.k].calc(l), y = T.v[i][j], other = R.tries.find((t) => t !== p && t.ch === p.ch && Math.abs(M[t.k].calc(l) - y) <= 1), d = y - v; $('why-t').textContent = `${R.map[i]}, ${D.month.label(R.months[j])}`; const hit = l.find((x) => Math.abs(LF.net(x) - Math.abs(d)) <= 1);
+  $('why-p').textContent = `Yours is ${M[p.k].fmt(Math.abs(d))} ${d > 0 ? 'higher' : 'lower'} than the ${M.orders.calc(l)} orders of that month add up to. ` + (other ? `It is exactly ${lower(M[other.k].name)}.` : hit ? `That is the amount of order #${hit.o}.` : Math.abs(d) % 100 < 1.1 || Math.abs(d) % 100 > 98.9 ? 'A round difference like this is often a typing mistake.' : 'No single order explains it. It may have been changed by hand, or refunded after you made the sheet.'); $('why-ok').onclick = () => { seen.add(k); ui.hide($('why')); show(); ui.toast('The live figure is used', { action: 'Undo', onAction() { seen.delete(k); show(); } }); $('pick').focus(); }; ui.show($('why'), at); }
+function go(text) { T = parse(text); const err = (m) => { $('sheet-e').hidden = false; $('sheet-e').lastElementChild.textContent = m; $('sheet-in').setAttribute('aria-invalid', 'true'); $('sheet-in').focus(); }; $('sheet-e').hidden = true; $('sheet-in').removeAttribute('aria-invalid'); if (!T) { err('Paste at least two rows, with headings at the top and names at the left'); return; } const r = find(T); if (r.fail === 'months') { err(`The headings should be months, such as Oct or Nov 2026. Found: ${T.head.slice(0, 4).join(', ')}`); return; } if (r.fail) { err(`These names are not in your data: ${r.names.slice(0, 4).join(', ')}. Use categories, products, channels, states or customers`); return; } R = r; seen.clear(); show(); ui.say($('verdict').textContent); scrollTo(0, 0); }
+function begin() { ui.toast.clear(); $('found').hidden = true; $('paste').hidden = false; $('again').hidden = $('save-top').hidden = $('state').hidden = true; $('title').textContent = 'Start from a table you already make'; $('sheet-in').placeholder = 'Category\tOct\tNov\nBedding\t15,120\t24,310\nFurniture\t11,874\t9,540'; }
+$('paste').onsubmit = (e) => { e.preventDefault(); go($('sheet-in').value); }; $('sample').onclick = () => { $('sheet-in').value = example(M.net.calc); $('sheet-in').focus(); }; $('again').onclick = () => { begin(); $('sheet-in').select(); };
+$('sheet-in').addEventListener('paste', () => setTimeout(() => { if (parse($('sheet-in').value)) go($('sheet-in').value); }, 0));
+$('found').addEventListener('change', (e) => { if (e.target.id === 'pick') { const [k, ch] = e.target.value.split('|'); R.pick = R.tries.find((t) => t.k === k && t.ch === ch); seen.clear(); show(); $('pick').focus(); ui.say($('verdict').textContent); } if (e.target.id === 'add') show(); }); $('table').onclick = (e) => { const b = e.target.closest('[data-why]'); if (b) why(b.dataset.why, b); };
+saver.init({ title, keeps: () => 'The report counts from the orders and adds a column each month. Your pasted table is not kept.' });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'start') { $('sheet-in').value = ''; begin(); return; } $('sheet-in').value = s === 'no-match' ? example((l) => M.net.calc(l) * 1.07 + 40 + (l.length % 5) * 30) : example(M.net.calc); go($('sheet-in').value); });
+</script>
+</body>
+</html>

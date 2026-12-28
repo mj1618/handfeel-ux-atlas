@@ -4,7 +4,7 @@
   "section": "forms",
   "usefulness": 85,
   "job": "Save what someone changed, and show that it is saved.",
-  "summary": "Save and Cancel, an unsaved changes bar, autosave, drafts, editing by section, and edit conflicts.",
+  "summary": "Save and Cancel, unsaved changes bar, autosave, drafts, section edit, conflicts, and what a change applies to.",
   "aka": [
     "save button",
     "save and cancel",
@@ -22,14 +22,23 @@
     "merge conflict",
     "optimistic locking",
     "leave without saving warning",
-    "saved indicator"
+    "saved indicator",
+    "this event, this and following, all events",
+    "apply to existing",
+    "edit recurring series",
+    "effective date",
+    "future-dated change",
+    "scheduled price change",
+    "change scope"
   ],
   "tags": [
     "form",
     "save",
     "draft",
     "offline",
-    "conflict"
+    "conflict",
+    "scope",
+    "recurring"
   ],
   "decide": [
     {
@@ -61,6 +70,11 @@
       "if": "Two people can have the same record open. Add this to any of the others",
       "use": "someone-else-changed-it",
       "because": "Without it, the second person to save overwrites the first without knowing."
+    },
+    {
+      "if": "The changed value is also used by other records: open quotes, booked appointments, a repeating series. Add this to any of the others",
+      "use": "ask-what-it-applies-to",
+      "because": "People choose what else changes, and see in numbers what stays as it is."
     }
   ],
   "compare": {
@@ -120,6 +134,14 @@
         "Stops: settle or discard first",
         "Undo brings both back",
         "Medium"
+      ],
+      "ask-what-it-applies-to": [
+        "As far as you choose",
+        "1, or 2 when it asks",
+        "Saved, and how many changed",
+        "Asks if something changed",
+        "One Undo for all of it",
+        "Medium to high"
       ]
     }
   },
@@ -148,7 +170,8 @@
     "A bar over the last field. Keep free room as high as the bar at the end of the page.",
     "Saving each step of a price or a date by itself. A half-typed price is a real price for a second.",
     "Clearing or refilling the form when the save comes back. What somebody typed in that second is gone.",
-    "Autosave without a version from before the visit. The mistake is saved, and on a phone there is no Ctrl+Z."
+    "Autosave without a version from before the visit. The mistake is saved, and on a phone there is no Ctrl+Z.",
+    "Changing a price, a rate or one date of a series without saying what else changes. People find out from a customer."
   ],
   "usedIn": [
     "settings-pages",
@@ -266,6 +289,46 @@
       "howUsed": "Last save wins unless the version is checked; keep track of changed fields to join edits that do not overlap.",
       "accessed": "2026-12-28",
       "verified": true
+    },
+    {
+      "title": "Edit a repeating event",
+      "url": "https://support.google.com/calendar/answer/37115?hl=en",
+      "publisher": "Google",
+      "howUsed": "After Save it asks which events to change: this one, this and the following ones, or all. The middle choice is only there from the second event on.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Pay changes",
+      "url": "https://support.toasttab.com/en/article/Toast-Payroll-Pay-Changes?lang=en_US",
+      "publisher": "Toast",
+      "howUsed": "A pay change has a date from which it counts. A future one is announced above the jobs and can be edited or deleted before that day.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Adjusting service prices",
+      "url": "https://support.splose.com/en/articles/14749191-adjusting-service-prices",
+      "publisher": "splose",
+      "howUsed": "Saving a new price asks: new appointments only, or existing ones from a date as well. Invoiced appointments keep their price.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Update service prices for scheduled appointments",
+      "url": "https://support.intakeq.com/article/627-update-service-prices-for-scheduled-appointments",
+      "publisher": "IntakeQ",
+      "howUsed": "A tick box beside Save carries a new price over to the upcoming appointments. Those with an invoice are left alone.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How to change your prices and set future pricing",
+      "url": "https://help.nearcut.com/en/articles/6927914-how-to-change-your-prices-set-future-pricing",
+      "publisher": "Nearcut",
+      "howUsed": "Prices can change on a set date, with a separate question about bookings that already exist. Once set, the plan cannot be edited by the owner, which is the gap we close.",
+      "accessed": "2026-12-28",
+      "verified": true
     }
   ],
   "variants": [
@@ -371,7 +434,8 @@
         "saving-changes/bar-when-changed",
         "saving-changes/section-by-section",
         "form-validation/beside-each-field",
-        "confirmations/do-it-and-offer-undo"
+        "confirmations/do-it-and-offer-undo",
+        "saving-changes/ask-what-it-applies-to"
       ],
       "states": [
         "ready",
@@ -888,7 +952,8 @@
         "saving-changes/bar-when-changed",
         "saving-changes/saves-itself",
         "versions-suggestions",
-        "approvals"
+        "approvals",
+        "saving-changes/ask-what-it-applies-to"
       ],
       "states": [
         "changed-since-live",
@@ -1042,6 +1107,160 @@
         "commerce",
         "crm",
         "content"
+      ]
+    },
+    {
+      "id": "ask-what-it-applies-to",
+      "name": "Ask what the change applies to",
+      "usefulness": 62,
+      "idea": "Save asks how far the change goes: new orders only, existing quotes too, or from a date.",
+      "bestFor": "Prices, rates, pay, opening hours and rules that other records use, and one date in a repeating series of bookings, shifts or deliveries.",
+      "avoidWhen": "The changed value belongs to this record alone. Then save without a question, or it is soon pressed away unread. If the answer is always the same, one line under the field is enough: A new price applies to new orders only.",
+      "tradeoffs": {
+        "gains": [
+          "Says before saving what will change and what will not",
+          "No need to correct quotes or dates one by one",
+          "A change can be prepared today for a later day",
+          "One Undo takes back all of it"
+        ],
+        "costs": [
+          "One more press for every change that reaches other records",
+          "The numbers must be right and quick, which is real work on the server",
+          "People have to know what an open quote or a series is",
+          "A planned change can be forgotten if the record does not show it"
+        ]
+      },
+      "seenIn": [
+        "Google Calendar: this event, this and following events, all events",
+        "splose: new appointments only, or existing ones from a date",
+        "IntakeQ: a tick box to update upcoming appointments",
+        "Toast Payroll: a pay change with the date it starts"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The ordinary form with Save and Cancel under it. A changed field shows its old value: Was $18.00",
+          "The panel that Save opens: a title with the change itself, Price: $18.00 to $19.50. Under it the record, and other changed fields: Also saved now: category",
+          "Two or three choices in a list, the safest one first and selected. For a price: New orders only. New orders and 6 open quotes. New orders from a date",
+          "For one date in a series: Only this delivery. This and the 7 after it. All 10 to come",
+          "Under a choice that changes existing records: See the 6 quotes. It opens the list there, each with number, customer, old and new price",
+          "Under From a date, once it is chosen: First day, a date field, filled with the first day of next month",
+          "One line with a lock that says what stays: 212 sent invoices keep $18.00, with See the invoices",
+          "At the bottom right: Back, then the filled button that repeats the choice: Save for new orders, Save and change 6 quotes, Save from 1 January",
+          "On the record, under the field, while a change is planned: $19.50 from Friday 1 January, with Change date and Keep $18.00"
+        ],
+        "flow": [
+          "Change the price and press Save.",
+          "The panel opens with the safest choice selected. Press the button, and only new orders get the new price.",
+          "Or choose another line. The line about what stays and the words on the button change with it. Open the list to see exactly which quotes.",
+          "Press the button. The panel closes, and beside Save stands: Saved 10:42 am. 6 quotes changed. Undo.",
+          "With a date, the field goes back to $18.00, because that is still the price, and the planned one stands under it.",
+          "Back, the cross or Escape closes the panel. Nothing is saved, what was typed stays, and the line says Not saved yet."
+        ],
+        "behaviour": [
+          "Ask only when a changed field is used by other records that could change. A new stock number, or a price that no open quote uses, saves at once. The result then says so: New orders pay $23.00. There are no open quotes.",
+          "The safest choice is the one that touches the fewest existing records. It is selected every time. The last choice is not remembered.",
+          "Records that are closed never change: sent invoices, delivered orders. They are named in the line about what stays.",
+          "A record with its own value keeps it and is not in the count: Q-1168 has its own price and keeps $16.00. One that already has the new value is not counted either, and if that is true for all of them there is no question.",
+          "Only the changed fields go to the other records. If a later delivery has another note, a new quantity leaves that note alone.",
+          "In a series, leave out choices that mean the same. On the first delivery to come there is no All, on the last there is no This and after.",
+          "Checks run before the question: a wrong price or an SKU that is already used shows at its field, and the panel does not open.",
+          "The panel opens at once. If the count takes longer, that line shows a spinner and cannot be chosen yet, and the safest choice can already be saved.",
+          "If counting fails: The open quotes could not be counted, with Count again. The other choices work.",
+          "The record and the others are saved together: all or none. No answer from the server: the panel stays open, says Nothing was changed, and the button becomes Try again.",
+          "The server checks the others again when it saves. If a customer accepted a quote in the meantime it keeps its price, and the result names it: 5 quotes changed. Q-1187 was accepted in the meantime and keeps $18.00.",
+          "With a date, other changed fields are saved now. Only the value in the title waits.",
+          "One planned value for each field. A newer change replaces it, and the panel says so before.",
+          "The date must be tomorrow or later. For today there is New orders only. If the day cannot be read, nothing is saved and the button says Save from a date. A day more than ten months away is always written with its year.",
+          "Undo takes back the record, the others and the plan in one press. It stays until the next change in the form. After Save and leave it is in the message on the list, for 10 seconds.",
+          "A press outside does not close the panel, and a press within 0.4 seconds after opening does nothing, so a double press on Save cannot answer the question. Nor can an Enter key that is held down."
+        ],
+        "states": [
+          "Question: the safest choice selected",
+          "With existing records: list open, old and new for each",
+          "From a date: date field, the date on the button",
+          "Planned: the new value and its day under the field, Change date, Keep $18.00",
+          "Saved: time, how many changed, Undo",
+          "One date in a series: only this one, this and later, all to come",
+          "No question: saved at once",
+          "Counting: spinner in one line, the others ready",
+          "Count failed: reason, Count again",
+          "No answer from the server: message in the panel, Try again",
+          "Accepted in the meantime: named in the result"
+        ],
+        "keyboard": [
+          "Enter in a one-line field, or Ctrl or Cmd+S: save, which opens the question if there is one",
+          "Up and down arrows: change the choice",
+          "Tab: to the list under a choice, the date, then Back and the button",
+          "Enter on a choice: saves with it",
+          "Escape: back to the form, nothing saved, focus where it was"
+        ],
+        "phone": "The panel is a sheet from the bottom with the same order. Back and the button share its foot, the button gets the larger part. Lists open in the sheet and scroll in themselves. A planned change stands under its field with its two links.",
+        "a11y": [
+          "The panel is a dialog named by the change, such as Price: $18.00 to $19.50",
+          "The choices are one radio group, named Use the new price for",
+          "Focus starts on the selected choice, and goes back to where it was after closing: Save, or the field",
+          "The line about what stays is read out when it changes. So is the result beside Save",
+          "Old and new are spoken as was and now, not only struck through"
+        ],
+        "copy": [
+          "Put the change in the title, not Are you sure? or Apply changes",
+          "Name the records and count them: 6 open quotes, not existing items",
+          "Say what stays as well as what changes",
+          "The button repeats the choice: Save and change 6 quotes, never OK",
+          "For a series: Only this delivery, This and the 7 after it, All 10 to come. Say To come, so nobody fears for the past ones",
+          "Keep $18.00, not Cancel, to drop a planned price"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "In an app an action sheet after Save with the same two or three choices, each with its number. A date opens the date wheel."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same panel, opened at the Save button of the pane that is being edited."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only for a series: This one or All to come. Anything with a list or a date is left to the phone."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Ask once with the numbers: Only this Tuesday, or all 8 from then on? Without an answer, change only this one."
+        }
+      ],
+      "alternatives": [
+        "saving-changes/save-button",
+        "saving-changes/draft-and-publish",
+        "editable-grids/same-for-similar-rows",
+        "settings-pages/set-for-everyone-or-here"
+      ],
+      "states": [
+        "question",
+        "with-quotes",
+        "from-a-date",
+        "planned",
+        "saved",
+        "repeating",
+        "no-question",
+        "counting",
+        "count-failed",
+        "failed",
+        "accepted-meanwhile"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any",
+        "commerce",
+        "booking",
+        "accounting",
+        "hr"
       ]
     }
   ],

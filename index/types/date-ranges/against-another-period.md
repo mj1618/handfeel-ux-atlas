@@ -39,7 +39,7 @@ Rebuild it with the product's own components.
 - For own comparison dates one press is enough: the length is taken from the period, and the band shows where it ends. Own dates for the period take two presses, and the months open with the current dates marked.
 - A way without records is listed but cannot be chosen: "no records".
 - If a new period makes the chosen way impossible, it goes back to the period before.
-- Change is a percentage with its sign: one decimal under 10%, none above. No red or green, because a rise in costs is not good news.
+- Change is a percentage with its sign: one decimal under 10%, none above, and 0% when nothing changed. No red or green, because a rise in costs is not good news.
 
 ## States
 
@@ -88,9 +88,9 @@ The two buttons stand under each other at full width. Each opens a bottom sheet.
 
 ## Tested by agents, not by people
 
-- Feel: The answer to "compared with what?" is always in sight, and it is honest about unfair matches.
-- Reached 8 of 10 goals, 2.5 presses on average, ease 4.8 of 7
-- Easy: The earlier stretch of the same length is worked out for you; It says when one side has more days or more weekend days; Every choice lists its dates
-- Hard: Correcting one end of own dates means choosing both again; No box to type a date into
-- Still open: Own dates can only be pressed, not typed.
+- Feel: It answers "compared with what?" before you ask, and says so when the match is not fair.
+- Reached 8 of 10 goals, 2.5 presses on average, ease 4.9 of 7
+- Easy: The stretch before, of the same length, is worked out for you; It says when one side has more days or more weekend days; Every choice lists its dates
+- Hard: Correcting one end of custom dates means choosing both again; No box to type a date into
+- Still open: Custom dates can only be pressed, not typed.
 - Verdict: ship

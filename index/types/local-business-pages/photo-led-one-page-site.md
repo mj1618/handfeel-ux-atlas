@@ -4,12 +4,12 @@
 Large photos of the place and the work, with a booking bar that stays in view.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Restaurants, places to stay, salons, florists and makers with good photographs
 - Avoid when: Urgent trades, or when you only have stock pictures
 - Gains: People see the result and the place before they decide; Each picture leads to a price, a person and a free time; Memorable, and easy to share
-- Costs: Falls flat with poor or borrowed pictures; Heavy on a slow line; Hours, address and prices are further down
+- Costs: Falls flat with poor or borrowed pictures; Heavy on a slow line; Hours, address and prices are further down; The price on a picture is for that person’s hair. Yours can differ
 - Seen in: Squarespace (full-width section images with a button), Restaurant sites built on Squarespace (galleries of the room and the dishes)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/photo-led-one-page-site.html (add `?state=picture-open`, `?state=slow-connection`, `?state=scrolled`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/photo-led-one-page-site.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/photo-led-one-page-site-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Header: name, links, phone number.
 2. First picture over the whole width, about three quarters of the window high: the room, with daylight, no text in it.
-3. Panel on the picture, bottom left: name, what and from what price, open or closed, Book a time, See our work.
+3. Panel on the picture, bottom left: name, what and from what price, which branch is open until when, Book a time, See our work.
 4. Our work: one large picture and five smaller ones, each with name and price under it.
 5. The salons: the front and one detail, each with one useful sentence.
 6. Then in this order: team portraits, services and prices, reviews, addresses and hours, good to know.
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Press a picture: it opens large, with service, price, length, who did it and their first free time.
 3. Arrow buttons go through the pictures.
 4. "Book this with Nadia" opens the booking window with service, hair length and person already chosen.
-5. Once the first picture is out of view, the header shows open or closed and Book a time.
+5. Once the first picture is out of view, the header shows how long the main branch is open and Book a time.
 
 ## Behaviour
 
@@ -85,3 +85,12 @@ The picture takes a little under half of the screen, the panel becomes plain tex
 - [Project thumbnail grid](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md) in Portfolio pages: All projects as pictures of one size, each opening its own page.
 - [Photo gallery with booking box](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listing pages: Pictures on top, text below, and a box beside it with your dates and the total.
 - [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md): The headline says open or closed. Address, directions and phone are right under it.
+
+## Tested by agents, not by people
+
+- Feel: You see the room and the work first and want to go there. Facts take one or two presses more.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 4.6 of 7
+- Easy: A picture leads to price, person, length and first free time in one press; Book a time never leaves the screen
+- Hard: The price on a picture is for that person’s hair, not yours; Second branch, hours and prices are far down
+- Still open: The pictures are drawings. Whether real photographs of a business carry this page depends on those photographs.
+- Verdict: ship

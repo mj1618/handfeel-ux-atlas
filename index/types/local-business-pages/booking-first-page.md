@@ -4,12 +4,12 @@
 The next free times are on the first screen. Press one, add name and mobile, done.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Places with many regulars and links from a text, a profile or a card
 - Avoid when: People do not know you yet, or most of them should talk to you first
-- Gains: Two presses and two fields to a confirmed booking; Shows how busy you are without a word; Takes work off the phone at night
-- Costs: Newcomers meet a calendar before they know what the place is; Needs a diary that is always right; A week without free times makes a poor front page
+- Gains: Two presses and two fields to a confirmed booking in the next five days; Shows how busy you are without a word; Takes work off the phone at night
+- Costs: Newcomers meet a calendar before they know what the place is; Needs a diary that is always right; A week without free times makes a poor front page; Says at once that nothing is free this hour, and hides that you could walk in
 - Seen in: Square Appointments (booking built into the site), HubSpot scheduling pages
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/booking-first-page.html (add `?state=nothing-soon`, `?state=just-taken`, `?state=booked`, `?state=returning`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/booking-first-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/booking-first-page-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title "Book a time", open or closed, link to addresses and hours.
 2. One row of settings, all filled in: service with price, hair length, branch, person.
-3. Free times: five days as columns, each with the date and up to six times as buttons, arrows for other days, "Show 10 later times" below.
+3. Free times: five days as columns, each with the date and up to six times as buttons, arrows for other days, "Show 10 later times" below. One line under it for work that cannot be booked: "Get a price from photos".
 4. Your booking, a box at the right: service, price, length, address, Directions, phone. After a time is chosen it holds the date, name, mobile and Book this time.
 5. Then in this order: services and prices, team, work, reviews, good to know, addresses and hours.
 
@@ -58,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The settings shrink to one box, "Cut and blow-dry, $95, shoulder hair, Northcote, anyone free", with Change. Below it seven days in one row with the number of free times, then the times of the marked day. The box follows, and the page scrolls to it after a press on a time.
+The settings shrink to one box, "Cut and blow-dry, $95, shoulder hair, Northcote, anyone free", with Change, which says Done while the settings are open. Below it seven days in one row with the number of free times, then the times of the marked day. The box follows, and the page scrolls to it after a press on a time.
 
 ## Accessibility
 
@@ -87,3 +87,11 @@ The settings shrink to one box, "Cut and blow-dry, $95, shoulder hair, Northcote
 - [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
 - [Book a call page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
 - [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
+
+## Tested by agents, not by people
+
+- Feel: Fastest by far when you know what you want. A newcomer meets a calendar and no word about the place.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 5 of 7
+- Easy: Two presses fewer to a weekend booking than anywhere else; A time that was just taken keeps your name and offers three others; Works with the keyboard alone, and a double Enter books once
+- Hard: Looks as if nothing is possible within the hour, although you can walk in; The second branch is hidden behind a setting or a link
+- Verdict: ship

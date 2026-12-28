@@ -4,7 +4,7 @@
 The map fills the screen. Pull a sheet up from the bottom for the list.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Phones used out and about: what is around me, and what does it cost
 - Avoid when: Work at a desk, long comparisons, or a team that cannot spend time on touch details
@@ -51,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Lowered: one line and the map.
 - Full: the list, with a strip of dimmed map.
 - Pin chosen: one home in the sheet.
-- Nothing found: a heading, what was asked for in words, how far away the nearest match is and what it costs, then buttons: "Show all of Ellery", and the one or two filters whose removal brings most, each with the number it would give. The sheet goes to half height for it.
+- Nothing found: a heading, what was asked for in words, how far away the nearest match is and what it costs, then up to three buttons, each with the number it gives: "Show all of Ellery" when a place or area was chosen, and each filter loosened only to the first step that finds something: "Up to $650 4", "2 or more bedrooms 20". The focus goes to the new count. The sheet goes to half height for it.
 
 ## Keyboard
 
@@ -90,3 +90,12 @@ Made for it. The zoom buttons are left out, because two fingers do it; "Show eve
 - [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
 - [List first with map toggle](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/list-first-with-map-toggle.md): A full-width list sorted by distance. One button swaps it for the map.
+
+## Tested by agents, not by people
+
+- Feel: Good in the hand: one drag gives more map or more list. On a computer the sheet looks borrowed from a phone.
+- Reached 8 of 10 goals, 5 presses on average, ease 5.4 of 7
+- Easy: Changing the share of map and list with one drag, with the arrow button or with the keyboard; Keeping the chosen pin in view above the sheet
+- Hard: Comparing: only two whole homes show at half height; Knowing which part of the city is cheap or close to the centre
+- Still open: At 1280 px it shows fewer homes than the split layout and gives little back for it
+- Verdict: ship

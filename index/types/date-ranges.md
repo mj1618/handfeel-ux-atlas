@@ -9,19 +9,19 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If people pick a period for a report, a list or a dashboard: **Date range picker with presets** (`presets-then-calendar`). A named period took two presses in testing, odd dates four.
-- If a form needs a start and an end, such as leave, a project or an offer: **Start and end date fields** (`start-and-end-fields`). People know both dates, so typing is quickest, and the end may stay open.
-- If people read one week or month after the other: **Previous and next period stepper** (`step-through-periods`). The period before is one press away, and nothing has to open.
-- If the question is whether things got better: **Period comparison picker** (`against-another-period`). It shows both sets of dates and says when they are not a fair match.
+- If people pick a period for a report, a list or a dashboard: **Date range picker with presets** (`presets-then-calendar`). A named period took two presses in testing. Odd dates took four, or six on a phone.
+- If a form needs a start and an end, such as leave, a project or an offer: **Start and end date fields** (`start-and-end-fields`). One end can be changed alone, by typing or in the calendar, and the end may stay open.
+- If people read one week or month after the other: **Previous and next period stepper** (`step-through-periods`). The period before is one press away. It has no odd dates at all.
+- If the question is whether things got better: **Period comparison picker** (`against-another-period`). The change was on screen with no press, and it says when the match is unfair.
 - If nights are sold, with prices and shortest stays: **Check-in and check-out picker** (`stay-with-rules`). After check-in it marks the days somebody can leave, and says why not.
-- If the range is saved and must stay current: **Relative date range** (`moving-window`). Only this one took any length, such as 14 days, and kept it current.
+- If the range is saved and must stay current: **Relative date range** (`moving-window`). Only this one took any length, such as 14 days, and kept it current. It takes no odd dates.
 
 ## Compare
 
 | Option | What you give | Presses for a usual answer | Odd dates | Limits and rules | Space it takes | Still right next week |
 |---|---|---|---|---|---|---|
 | Date range picker with presets | A named period or two days | 2 | Yes, typed or picked | Past days only | One button | Named periods yes, own dates no |
-| Start and end date fields | Two dates | 3, or typed | Yes, its main job | End never before start | Two fields | No, dates are fixed |
+| Start and end date fields | Two dates | 3 in the calendar | Yes, its main job | End never before start | Two fields | No, dates are fixed |
 | Previous and next period stepper | One whole period | 1 for the one before | No | Stops at first and last | One slim row | Opens on the current period |
 | Period comparison picker | Two periods | 2 to change either | Yes, for both | Warns when lengths differ | Two buttons | Named periods yes, own dates no |
 | Check-in and check-out picker | First and last day | 2, then reserve | Only days that fit | Shortest stay, booked, closed | A large panel | No, dates are fixed |
@@ -31,22 +31,22 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Date range picker with presets (`presets-then-calendar`)
 
-A button opens a list of periods, such as Last 30 days, beside a two-month calendar. Best for: Reports, dashboards and lists where most people want a usual period and a few want odd dates. Avoid when: Both dates are always odd, as in a form, or people go through periods one by one. In the test: A usual period is done before you have thought about dates; odd dates take a little more care.
+A button opens a list of periods, such as Last 30 days, beside a two-month calendar. Best for: Reports, dashboards and lists where most people want a usual period and a few want odd dates. Avoid when: Both dates are always odd, as in a form, or people go through periods one by one. In the test: The usual periods are over in two presses; odd dates ask for a little care about which box is next.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/presets-then-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/presets-then-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/presets-then-calendar.html)
 
 ### 2. Start and end date fields (`start-and-end-fields`)
 
-Two date fields side by side, typed or filled one after the other from one calendar. Best for: Forms: leave, projects, contracts, offers, campaigns and anything else with a start and an end. Avoid when: People want the usual periods of a report: they would have to work out both dates. In the test: Plain and predictable: you always see which of the two dates the next press will fill.
+Two date fields side by side, typed or filled one after the other from one calendar. Best for: Forms: leave, projects, contracts, offers, campaigns and anything else with a start and an end. Avoid when: People want the usual periods of a report: they would have to work out both dates. In the test: Plain and forgiving: two ordinary fields, and the line below tells you at once what you have said.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/start-and-end-fields.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/start-and-end-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/start-and-end-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/start-and-end-fields.html)
 
 ### 3. Previous and next period stepper (`step-through-periods`)
 
-The period stands between two arrows, so last week is one press away. Best for: Rosters, timesheets, calendars, statements and reports that are read period by period. Avoid when: People need ranges of odd length, or periods far apart. In the test: The quickest of all for going back one, and useless for anything that is not a whole period.
+The period stands between two arrows, so last week is one press away. Best for: Rosters, timesheets, calendars, statements and reports that are read period by period. Avoid when: People need ranges of odd length, or periods far apart. In the test: The least to think about for going back one, and no use for anything that is not a whole period.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/step-through-periods.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/step-through-periods.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/step-through-periods-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/step-through-periods.html)
 
 ### 4. Period comparison picker (`against-another-period`)
 
-Two pickers side by side: the period, and the one it is compared with. Best for: Sales, traffic, cost and performance reports that ask whether things got better. Avoid when: One period answers the question, or there is less than one earlier period on record. In the test: The answer to "compared with what?" is always in sight, and it is honest about unfair matches.
+Two pickers side by side: the period, and the one it is compared with. Best for: Sales, traffic, cost and performance reports that ask whether things got better. Avoid when: One period answers the question, or there is less than one earlier period on record. In the test: It answers "compared with what?" before you ask, and says so when the match is not fair.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/against-another-period.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/against-another-period.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/against-another-period-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/against-another-period.html)
 
 ### 5. Check-in and check-out picker (`stay-with-rules`)
@@ -56,7 +56,7 @@ Pick a first day, and the calendar marks which days you can leave, with prices. 
 
 ### 6. Relative date range (`moving-window`)
 
-A rule, such as the last 14 days, that moves forward by itself every day. Best for: Saved views, scheduled reports, automatic lists and rules that must be right every day. Avoid when: Somebody looks once at fixed dates, or the dates have to stay as they were, as in an audit. In the test: Reads like a sentence, and the bars show at once what will happen next week.
+A rule, such as the last 14 days, that moves forward by itself every day. Best for: Saved views, scheduled reports, automatic lists and rules that must be right every day. Avoid when: Somebody looks once at fixed dates, or the dates have to stay as they were, as in an audit. In the test: Reads like a sentence, and the bars show what it will mean next week and next month.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/moving-window.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/moving-window-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/moving-window.html)
 
 ## Pitfalls
@@ -74,33 +74,33 @@ A rule, such as the last 14 days, that moves forward by itself every day. Best f
 
 ## Test results
 
-agent-driven browser session, same goals on every option, at 1280 and 390 px, by looking at pictures and pressing. The numbers are for the final version. Typing one value counts as one press. Report pickers and stepper used past dates; the two pickers for plans used coming dates, because their past days are closed. Goal 3 asks for the days before the ones just chosen., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, at 1280 and 390 px, by looking at pictures and pressing. This is a second round by a fresh tester; the numbers are for the final version. Going into a field, typing one value and Enter count as one press each. Report pickers and the stepper used past dates; the two pickers for plans used coming dates, because their past days are closed., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A report, list or dashboard where people mostly want the usual periods: **Date range picker with presets**. A usual period took 2 presses, and odd dates 4. It reached four of the five goals.
-- Best for A form with a start and an end, or dates people correct later: **Start and end date fields**. Changing only the end took 2 presses with no wrong turn, the fewest of all.
-- Best for Reading one week or month after another: **Previous and next period stepper**. The period before took 1 press. The pickers with a calendar needed 3 to 6 and counting by hand.
+- Best for A report, list or dashboard where people mostly want the usual periods: **Date range picker with presets**. A usual period took 2 presses and odd dates 4, or 6 on a phone. It reached four of the five goals.
+- Best for A form with a start and an end, or dates people correct later: **Start and end date fields**. It gave the eight days in 3 presses, and changed the end alone in 3, with nothing to apply.
+- Best for Reading one week or month after another: **Previous and next period stepper**. The period before took 1 press. The picker with presets needed 4 to 6.
 - Best for Finding out whether things got better: **Period comparison picker**. The same number of days before was already on the screen, 0 presses, with a warning when the two do not match.
-- Best for Nights with prices, shortest stays and booked days: **Check-in and check-out picker**. It refused every stay that could not be booked, said why, and offered days that work.
-- Best for A saved view or a report that is sent every week: **Relative date range**. The only one that reached the goal of fourteen days that stay current, in 3 presses.
+- Best for Nights with prices, shortest stays and booked days: **Check-in and check-out picker**. It refused the stay that could not be booked and offered a day that works. Staying longer took 2 presses.
+- Best for A saved view or a report that is sent every week: **Relative date range**. The only one that reached the goal of two weeks that stay current, in 4 presses.
 
 Goals:
-1. One complete calendar month, the one right beside the current one.
-2. A run of odd days that crosses from one month into the next, about the 27th to the 5th.
-3. I got the finish wrong. Keep the beginning and make it three days longer.
-4. Now the same number of days, straight before those.
-5. The newest fourteen days, and still right when I open this again in a fortnight.
+1. All of the calendar month that just ended, or the one ahead where only coming days are offered, first day to last.
+2. Exactly the eight days I was given, from the end of one month into the next.
+3. It runs two days longer than I said. Change only that.
+4. Was that better or worse than the stretch right before it?
+5. Set it once so that whenever I open it, it covers the two weeks before that day.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Date range picker with presets | 4/5 | 3 | 4/5 | 4.6 | 4/5 | 4 | 4/5 | 4.4 | 0 |
-| Start and end date fields | 4/5 | 2.2 | 4/5 | 5 | 4/5 | 2.4 | 4/5 | 4.8 | 0 |
-| Previous and next period stepper | 2/5 | 0.8 | 2/5 | 3.4 | 2/5 | 0.8 | 2/5 | 3.4 | 0 |
-| Period comparison picker | 4/5 | 2.2 | 3/5 | 5 | 4/5 | 2.8 | 4/5 | 4.6 | 1 |
-| Check-in and check-out picker | 2/5 | 1.4 | 2/5 | 2.6 | 2/5 | 1.4 | 3/5 | 3 | 1 |
-| Relative date range | 2/5 | 1.2 | 2/5 | 3 | 2/5 | 1.2 | 2/5 | 3 | 0 |
+| Date range picker with presets | 4/5 | 3 | 4/5 | 4.6 | 4/5 | 4 | 4/5 | 4.2 | 0 |
+| Start and end date fields | 3/5 | 2.2 | 3/5 | 4.2 | 3/5 | 2.4 | 3/5 | 4 | 0 |
+| Previous and next period stepper | 2/5 | 0.8 | 2/5 | 3 | 2/5 | 0.8 | 2/5 | 3 | 0 |
+| Period comparison picker | 4/5 | 2.2 | 4/5 | 5 | 4/5 | 2.8 | 4/5 | 4.8 | 0 |
+| Check-in and check-out picker | 2/5 | 1.2 | 3/5 | 3.2 | 2/5 | 1.4 | 3/5 | 3 | 0 |
+| Relative date range | 2/5 | 1.4 | 2/5 | 3 | 2/5 | 1.4 | 2/5 | 3 | 0 |
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md), [Transaction history pages](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md), [Travel and availability results pages](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md), [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md)
+[Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md), [Transaction history pages](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md), [Report builders](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md), [Travel and availability results pages](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md), [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=date-ranges. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.json

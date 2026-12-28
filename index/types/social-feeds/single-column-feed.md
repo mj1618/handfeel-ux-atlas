@@ -4,7 +4,7 @@
 One post under another, newest first, with a clear end after the new ones.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small and middle-sized communities, team news, and anything mostly read on a phone.
 - Avoid when: People follow hundreds of others, or choose by title and skip most posts.
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Open: the posts since the last visit are on top, newest first.
-2. A post arrives while reading: a pill under the top bar says "Show 1 new post". The page does not move.
+2. A post arrives while reading: a pill between the post box and the first post says "Show 1 new post", and stays under the top bar when you scroll. The page does not move.
 3. Press the pill: the waiting posts go in on top, the page goes to the top, the focus is on the first of them.
 4. Press "2 answers": they open under the post with a field. Enter sends, the field keeps the focus.
 5. Press the post box: it grows into title, text, group and picture. Escape closes it and keeps the draft, and the box says "Draft: ...".
@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- The pill stays 12 px under the top bar and takes no room of its own.
+- At the top of the page the pill sits on the gap above the first post, so it covers no name. It takes no room of its own.
 - Newest first is the default. "Most helpful first" is a menu choice; it has no "up to date" line, because it has no order in time.
 - Text over 330 characters is cut after four lines with "Read the rest". It opens in place.
 - Tall pictures are shown whole, at most 440 px high, never cropped to a strip.
@@ -43,6 +43,9 @@ Rebuild it with the product's own components. Not tested yet.
 - A post deleted by its author while the page is open becomes the line "Grace Okoro deleted this post."
 - After a long absence (512 new): a note offers "Show the most helpful". Below the six newest a row says "506 more posts between here and where you stopped" with "Show 8 more" and "Go to where I stopped".
 - Films start only when pressed, without sound, with captions.
+- While posts wait, the end does not say "up to date". It says "1 new post came in while you were reading. You have seen everything before that." with a button to show it.
+- The group menu also limits the pill and the end: only waiting posts of that group count.
+- A post opened in a window is a step in the browser's history: Back closes it and does not leave the feed. What was typed is still in the field.
 
 ## States
 
@@ -89,3 +92,12 @@ Posts run from edge to edge with 8 px of page colour between them. The order and
 - [Three-column social layout](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/three-column-social-layout.md): Groups at the left, the feed in the middle, events and people at the right.
 - [Compact headline feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/compact-headline-feed.md): One text line per post with votes and answers, about 22 on a screen.
 - [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to work out. It reads slowly but says honestly when you have seen everything.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6.1 of 7
+- Easy: Answers open under the post, so you never lose your place.; The end names the time it goes back to.; A half-written answer stays while you change group.
+- Hard: Only one or two posts are in sight, so catching up is a lot of scrolling.; Saved posts are hidden under your picture; only the message after saving tells you.; Going to another group and back takes four presses.
+- Still open: When scrolled down, the "Show 1 new post" button lies over the text under the top bar.
+- Verdict: ship

@@ -85,9 +85,9 @@ Two columns, 12 px apart. The photo in full fills the screen and stands in its m
 
 ## Tested by agents, not by people
 
-- Feel: Pleasant to wander through. The eye goes down a column and it is unclear what comes next.
-- Reached 4 of 10 goals, 0.8 presses on average, ease 3 of 7
-- Easy: Looking at a photo in full, then going on with arrows or a swipe; The Back button closes the photo and keeps the place
-- Hard: Making sure that every photo has been seen, because there are no rows; Any question that needs a fact
+- Feel: Pleasant to look around in. Nothing is cropped, but the eye has no row to follow.
+- Reached 4 of 10 goals, 0.6 presses on average, ease 2.8 of 7
+- Easy: A photo in full with one press, the next one with an arrow or a swipe; Closing returns to the photo seen last
+- Hard: Knowing whether every photo has been seen; The Tab key jumps between columns, because the order is newest first
 - Still open: Placing needs a script; without it the photos would lie on top of each other
 - Verdict: ship

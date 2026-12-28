@@ -69,7 +69,7 @@
   <symbol id="p-pan" viewBox="0 0 64 64"><ellipse cx="28" cy="49" rx="20" ry="2.500" fill="var(--a-shade)"/><path d="M44 31h13a2.500 2.500 0 0 1 0 5H44z" fill="var(--a-ink)"/><path d="M10 27h36v14a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7z" fill="var(--a-warm)"/><rect x="8" y="24" width="40" height="5" rx="2.500" fill="color-mix(in oklab, var(--a-warm) 70%, var(--a-ink))"/><path d="M14 24c2-6 26-6 28 0z" fill="color-mix(in oklab, var(--a-warm) 82%, var(--a-paper))"/><circle cx="28" cy="17" r="2.500" fill="var(--a-ink)"/></symbol>
   <symbol id="p-spoons" viewBox="0 0 64 64"><ellipse cx="32" cy="55" rx="22" ry="2.500" fill="var(--a-shade)"/><g stroke-linecap="round" stroke-width="3.500" fill="none"><path d="M17 27l4 25" stroke="var(--a-sun)"/><path d="M32 27v25" stroke="var(--a-warm)"/><path d="M47 27l-4 25" stroke="var(--a-sun)"/></g><ellipse cx="16" cy="19" rx="6" ry="9" transform="rotate(-9 16 19)" fill="var(--a-sun)"/><path d="M26 10h12v15a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z" fill="var(--a-warm)"/><path d="M30 14v9M34 14v9" stroke="var(--a-paper)" stroke-width="1.800" stroke-linecap="round"/><ellipse cx="48" cy="19" rx="6" ry="9" transform="rotate(9 48 19)" fill="var(--a-sun)"/></symbol>
 </svg>
-<header class="bar"><div><a class="brand" href="#shop" data-away="the shop"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/><path d="M8 17V7l8 10V7" fill="none" stroke="var(--surface)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Northgate Kitchen</a><a class="ui-btn ui-btn--ghost" href="#basket" data-away="the basket"><i data-ui-icon="cart"></i>Back to basket</a></div></header>
+<header class="bar"><div><a class="brand" href="#shop" data-away="the shop"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/><path d="M8 17V7l8 10V7" fill="none" stroke="var(--surface)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Northgate Kitchen</a><a class="ui-btn ui-btn--ghost" href="#basket" data-away="the basket" data-gone><i data-ui-icon="cart"></i>Back to basket</a></div></header>
 <main class="page">
   <form id="main" novalidate>
     <div data-gone><h1>Order for Larkfield Cafes</h1><p class="who ui-muted">You are ordering as Malik Osei. No card needed.</p>
@@ -96,7 +96,7 @@
   const pic = (name) => `<svg class="ui-art pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-${name}"/></svg>`;
   const lineList = () => `<ul class="lines">${ITEMS.map((i) => `<li>${pic(i.pic)}<div><b>${i.name}</b><small>${i.note}${i.qty > 1 ? `, ${i.qty} of them` : ''}</small></div><span class="ui-num">${money(i.qty * i.each)}</span></li>`).join('')}</ul>`;
   const goods = () => ITEMS.reduce((n, i) => n + i.qty * i.each, 0);
-  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (!a) return; e.preventDefault(); ui.toast(`This would open ${a.dataset.away}. What you typed is kept.`); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (!a) return; e.preventDefault(); ui.toast(`This would open ${a.dataset.away}.${byId('ok') ? '' : ' What you typed is kept.'}`); });
   /* A message that appears while the mouse button is down would move the button away from under it, so it waits for the click */
   let pressed = false; const settled = (fn) => { if (pressed) addEventListener('pointerup', () => setTimeout(fn, 30), { once: true }); else fn(); };
   addEventListener('pointerdown', () => { pressed = true; }, true); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { pressed = false; }, true);
@@ -147,11 +147,11 @@
       approved: ['Sidonie approved. Order 4471 is placed.', `It arrives at ${f.to} on Tue 5 January.`, step('is-done', 'Sent by you', 'Today, 2:14 pm') + step('is-done', 'Approved by Sidonie Marchetti', 'Today, 3:02 pm') + step('is-now', 'Packed and delivered', 'Tue 5 January') + step('is-next', `Invoice of ${money(total())}, ${f.po}`, 'Due Wed 27 January 2027'), '<a class="ui-btn" href="#order" data-away="the order page">Follow this order</a>'],
       placed: ['Order 4471 is placed', `It arrives at ${f.to} on Tue 5 January. No approval was needed.`, step('is-done', 'Ordered by you', 'Today, 2:14 pm') + step('is-now', 'Packed and delivered', 'Tue 5 January') + step('is-next', `Invoice of ${money(total())}, ${f.po}`, 'Due Wed 27 January 2027'), '<a class="ui-btn" href="#order" data-away="the order page">Follow this order</a>'],
       declined: ['Sidonie did not approve this order', 'Nothing was ordered. Change it and send it again: everything you filled in is still there.', '', '<button class="ui-btn ui-btn--primary" type="button" id="again">Change the order</button>'] }[what];
-    main.querySelector('[data-gone]').hidden = true; byId('later')?.remove();
+    main.querySelector('[data-gone]').hidden = true; document.querySelector('.bar [data-gone]').hidden = true; byId('later')?.remove();
     main.insertAdjacentHTML('beforeend', `<div class="done" id="later"><h1 tabindex="-1" id="ok">${T[0]}</h1><p>${T[1]}</p>${why ? `<div class="ui-comment"><span class="ui-avatar ui-avatar--3">SM</span><div class="ui-comment__head"><b>Sidonie Marchetti</b><time>3:02 pm</time></div><p class="ui-comment__body">${esc(why)}</p></div>` : ''}${T[2] ? `<ol class="ui-timeline">${T[2]}</ol>` : ''}<div class="paperwork">${T[3]}</div></div>`);
     drawSum(); byId('ok').focus(); scrollTo(0, 0);
   }
-  function reopen() { locked = false; byId('later').remove(); main.querySelector('[data-gone]').hidden = false; byId('send').removeAttribute('aria-busy'); draw(); drawSum(); byId('po').focus(); }
+  function reopen() { locked = false; byId('later').remove(); main.querySelector('[data-gone]').hidden = false; document.querySelector('.bar [data-gone]').hidden = false; byId('send').removeAttribute('aria-busy'); draw(); drawSum(); byId('po').focus(); }
   main.addEventListener('click', (e) => {
     const id = e.target.closest('button')?.id;
     if (id === 'nudge') { ui.toast('Reminder sent to Sidonie'); e.target.closest('button').disabled = true; }

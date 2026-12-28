@@ -4,7 +4,7 @@
 Groups at the left, the feed in the middle, events and people at the right.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Communities and company networks with several groups, events and people to discover, used at a desk.
 - Avoid when: There are no groups. Two thin side columns around a simple feed are only noise.
@@ -24,7 +24,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Open Home: posts of all groups you joined.
 2. Press a group: the middle shows only that group, the right shows what it is about and who looks after it. Its count goes away.
-3. Go back to Home: it is where you left it.
+3. Go back to Home, by the menu or the browser's Back: it is where you left it, half-written answers included.
 4. Press a title at the right: the post opens in a window over the feed.
 5. Find groups: a window with every group and Join or Joined.
 
@@ -38,6 +38,9 @@ Rebuild it with the product's own components. Not tested yet.
 - A block at the right with nothing in it is left out. Three blocks at most.
 - Leaving a group takes one press and shows a toast with Undo.
 - The menu on every post: Copy link, Hide this post, Mute the person, Report post. Hide, mute and report leave one line in the place of the post with Undo; the focus goes to Undo and nothing else moves.
+- The pill for new posts and the end count only what belongs to the open place. Saved, Events and Questions to answer have no pill. While posts wait, the end does not say "up to date".
+- A post opened in a window is a step in the browser's history: Back closes it and does not leave the feed. What was typed is still in the field.
+- Order on a quiet day or with no groups: first the message, then the blocks that stand in for the right column.
 
 ## States
 
@@ -54,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The left column becomes a tab bar: Home, Groups, Events, Saved. The right column folds into the feed: "Most helpful this week" stands after the third post, events have their own tab. From 860 to 1160 px the left column stays and the right one folds in the same way.
+The left column becomes a tab bar: Home, Groups, Events, Saved. The right column folds into the feed: "Most helpful this week" stands after the third post, events have their own tab. Questions to answer is the last row on the Groups page, with its number. From 860 to 1160 px the left column stays and the right one folds in the same way.
 
 ## Accessibility
 
@@ -78,3 +81,12 @@ The left column becomes a tab bar: Home, Groups, Events, Saved. The right column
 - [Single-column feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
 - [Multi-column deck](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/multi-column-deck.md): Several feeds side by side, each scrolling on its own; you choose the columns.
 - [Team activity feed](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/team-activity-feed.md) in App home pages: Shows what your colleagues changed since your last visit, by project.
+
+## Tested by agents, not by people
+
+- Feel: The same feed, with the groups always one press away. The right side is easy to ignore.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6.5 of 7
+- Easy: One press for one group, with its number of new posts.; Saved is a place of its own.; Back in the browser goes to the place before, at the same height.
+- Hard: The right column did not help with any of the five goals.; On a phone groups are one step deeper.
+- Still open: Questions to answer is the last row of the Groups page on a phone and easy to miss.
+- Verdict: ship

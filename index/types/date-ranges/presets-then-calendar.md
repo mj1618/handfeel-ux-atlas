@@ -37,7 +37,7 @@ Rebuild it with the product's own components.
 - The dates are written once where they agree: 1 – 28 Dec 2026, 29 Nov – 28 Dec 2026, 12 Dec 2025 – 3 Jan 2026.
 - The months show the end of the period, so today is on the right. They do not move while the last day is being chosen.
 - A second press on an earlier day turns the two round. The same day twice is a range of one day.
-- With two days chosen, a day pressed in the months starts again, unless a box was pressed first. The box that gets the next day has an accent ring, and the foot says "9 days. Choose another last day".
+- With two days chosen, a day pressed in the months starts again, unless a box was pressed first. The box that gets the next day has an accent ring, and the foot says "9 days. Choose another last day". A letter or digit typed while the focus is in the months goes into that box, so a date can be typed at any moment.
 - Typed dates count when the box is left or on Enter. Without a year it is the last time that day came round.
 - Days after today, and before the first record, cannot be chosen. Pressing one says why in the foot.
 - Escape, Cancel or a press outside closes the panel and leaves the range as it was.
@@ -61,7 +61,7 @@ Rebuild it with the product's own components.
 - Up, Down, Home, End in the list: move and preview. Enter: apply
 - Tab: From, To, the month arrows, the months, Cancel, Apply
 - In the months: arrows by day and week, Home and End for the week, Page Up and Page Down by month, with Shift by year
-- Enter in From goes to To. Enter in To applies
+- Enter in From goes to To. Enter in To applies. A letter or digit typed in the months goes to the box with the ring
 - Escape: close, with the focus back on the button
 
 ## On a phone
@@ -100,9 +100,9 @@ The button takes the full width with the name over the dates. It opens a bottom 
 
 ## Tested by agents, not by people
 
-- Feel: A usual period is done before you have thought about dates; odd dates take a little more care.
-- Reached 8 of 10 goals, 3.5 presses on average, ease 4.5 of 7
-- Easy: Each period shows its dates before it is chosen; Typing "8 dec" and pressing Enter finishes the job; Two dates in the wrong order are put right with one press
-- Hard: Changing only the end: the To box has to be pressed first; A length that is not in the list cannot be made to follow the calendar
+- Feel: The usual periods are over in two presses; odd dates ask for a little care about which box is next.
+- Reached 8 of 10 goals, 3.5 presses on average, ease 4.4 of 7
+- Easy: Each period shows its dates before it is applied; The ringed box shows which end the next day goes to, and typing goes there too; Two dates in the wrong order are put right with one press
+- Hard: Changing only the end: the To box has to be pressed first, or the choice starts again; Whether it got better has to be worked out from memory; A length that is not in the list cannot follow the calendar
 - Still open: On a real phone, pressing From or To may bring up the keyboard over the months. Not tested on a device.
 - Verdict: ship

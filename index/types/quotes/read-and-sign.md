@@ -40,7 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - One filled button. On a phone the bar with "Accept and sign" goes away while the form is in view
 - Name needs at least two words. Errors show on pressing the button, under the field, and the cursor goes to the first one
 - Typed and drawn count the same. Typing is chosen at the start, because it works for everybody
-- A half-filled form survives asking a question
+- A half-filled form survives asking a question, a drawn signature too
 - The time and the exact version are kept with the signature
 - If the quote is changed while it is open, signing stops at once and a bar links to the new version
 - After the end date the page stays readable, and the button becomes "Ask for a new date"

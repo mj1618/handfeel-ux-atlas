@@ -22,7 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Stepper wizard | One step, 2 to 4 questions | “Step 3 of 7”, minutes left | Press its step, then Next | Back at the same step | One per step, 6 or 7 | Step name on top, list below |
 | Review and submit step | Every answer, no fields | The end: only gaps are listed | Change opens it in its row | A good place to stop | A tick and Send | Label above answer, Change beside it |
-| One question per page | One question | “Question 3 of at most 14” | Back, or Your answers | Back at the same question | One per question, 11 to 14 | Best fit: one large button |
+| One question per page | One question | “Question 3 of up to 14” | Back, or Your answers | Back at the same question | One per question, 11 to 14 | Best fit: one large button |
 | Accordion form | Open part and all earlier answers | Four titles on one page | Change opens it in place | Back at the same part | One per part, 4 | Same page, narrower |
 | Task list form | The whole job as a list | “3 of 8 done”, task states | Open the task again | Made for it | Two per task: in, back | Same list, state under name |
 

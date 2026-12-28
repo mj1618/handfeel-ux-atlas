@@ -87,9 +87,9 @@ Each group is a row with its number of people below the name, which opens their 
 
 ## Tested by agents, not by people
 
-- Feel: Sober and safe. Nothing happens before Apply, and it says how many people a change reaches.
-- Reached 2 of 10 goals, 0.4 presses on average, ease 1.9 of 7
-- Easy: Asking why somebody has a role; Seeing who is behind a number before applying
-- Hard: Treating one person differently; Trying a change without knowing the directory
+- Feel: Sober and safe: nothing happens until you have read how many people it touches.
+- Reached 0 of 10 goals, 0.8 presses on average, ease 1.6 of 7
+- Easy: Seeing what a change does before it happens; Finding out why somebody has a role
+- Hard: Any exception for one person
 - Still open: Every single-person task happens in the directory. Say so where people look for "Invite".; Slow typing in a closed role list can stop at another role with the same first letter. Nothing counts until Apply.
 - Verdict: ship-with-caveats

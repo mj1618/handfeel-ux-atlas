@@ -88,3 +88,4 @@ One column. The order folds to a line with the total; open it to change quantiti
 - [Payment pending page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
 - [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- [Payments in and reminders](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.

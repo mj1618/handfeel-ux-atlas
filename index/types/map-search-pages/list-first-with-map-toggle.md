@@ -4,7 +4,7 @@
 A full-width list sorted by distance. One button swaps it for the map.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Phones, and shops, clinics and pick-up points where "which is nearest" is the question
 - Avoid when: People choose by neighbourhood and would switch back and forth all the time
@@ -50,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - List (default).
 - Map with one home chosen.
 - Location refused: message and "Type a place". The list still works, measured from Central Station.
-- Nothing found: a heading, what was asked for in words, how far away the nearest match is and what it costs, then buttons: "Show all of Ellery", and the one or two filters whose removal brings most, each with the number it would give.
+- Nothing found: a heading, what was asked for in words, how far away the nearest match is and what it costs, then up to three buttons, each with the number it gives: "Show all of Ellery" when a place or area was chosen, and each filter loosened only to the first step that finds something: "Up to $650 4", "2 or more bedrooms 20". The focus goes to the new count.
 
 ## Keyboard
 
@@ -89,3 +89,11 @@ The switch becomes a dark round-ended button at the bottom centre: "Map", then "
 - [Directory pages](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md): Find the right business, app or service among many you do not know.
 - [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
 - [Map with bottom sheet](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/map-with-bottom-sheet.md): The map fills the screen. Pull a sheet up from the bottom for the list.
+
+## Tested by agents, not by people
+
+- Feel: The quietest one, and the same on both sizes. The distance column answers "which is nearest" without a map.
+- Reached 8 of 10 goals, 5 presses on average, ease 6.1 of 7
+- Easy: Reading and comparing distances: they stand in their own column, with the starting point named; Going to the map and back: the home seen there is marked in the list
+- Hard: Knowing whether two homes lie next to each other without pressing Map; Knowing how long the trip to the centre takes: kilometres are not minutes
+- Verdict: ship

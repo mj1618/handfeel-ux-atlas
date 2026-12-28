@@ -43,6 +43,8 @@ Rebuild it with the product's own components.
 - A draft has its switch turned off and disabled; Publish turns it on
 - Archive removes the card at once, with Undo for 6 seconds. Undo puts it back in its old place
 - The bar is grey while all is well, amber when low, red when empty
+- For half a second after a choice in the menu, presses are ignored, so a double press on Archive cannot order the product that moved under the pointer
+- Change price takes only an amount: "61.5" is saved, "61abc" is refused with a message under the field
 
 ## States
 
@@ -96,8 +98,9 @@ One column. The card keeps its parts and order, controls grow to 44 px, and the 
 
 ## Tested by agents, not by people
 
-- Feel: Works like a to-do list. The urgent ones are first and each press answers in its own card.
-- Reached 10 of 10 goals, 1.2 presses on average, ease 5.7 of 7
-- Easy: What has run out is seen before any press; Ordering again takes one press, and Undo is offered; Two orders in a row: the second button had not moved after the first one failed
-- Hard: Small pictures, so it is weaker for finding things by look; No search and no order control, so it does not suit long collections; The message at the bottom right can cover a switch for a few seconds
+- Feel: A to-do list with pictures. What is wrong comes first, and every press is answered inside its own card.
+- Reached 10 of 10 goals, 1.3 presses on average, ease 5.6 of 7
+- Easy: What has run out is read before any press; A failed order says so in its card, and Try again stands where the button was; Undo after ordering and after archiving
+- Hard: Three things need three switches; one of them went back by itself and had to be pressed again; Small pictures and only four cards on a phone screen
+- Still open: The message at the bottom right covers part of the lowest cards for a few seconds
 - Verdict: ship

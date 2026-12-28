@@ -119,13 +119,14 @@ function drawList() {
   $('list').innerHTML = some.map((p) => `<li><button class="ui-list__row" data-id="${p.id}" tabindex="${p === stop ? 0 : -1}"${p === who ? ' aria-current="true"' : ''}>${avatar(p.name)}<span class="ui-two"><b>${ui.mark(p.name, q)}</b><small>${esc(inShort(p))}</small></span>${diffs(p).length ? '<span class="nosave">Not saved</span>' : ''}</button></li>`).join('') || '<li class="ui-empty"><h3>Nobody found</h3><p>Try part of the name or the job.</p></li>';
 }
 function drawForm() {
+  if (!who && !gone) { $('bar').hidden = true; $('form').innerHTML = '<div class="ui-empty"><i data-ui-icon="users"></i><h3>Choose a person</h3><p>You see what they may do in each location, and can change it.</p></div>'; return; }
   if (!who) { const n = first(gone); $('bar').hidden = true; $('form').innerHTML = `<div class="ui-empty"><h3 tabindex="-1" id="gone-h">${esc(gone.name)} was removed</h3><p>${n} is signed out everywhere. You can bring ${n} back until ${day(30)}.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-act="return">Bring ${n} back</button></div></div>`; return; }
   const p = who, own = p.role === 'owner', a = p.draft.a, vals = PLACES.map(([k]) => a[k]), same = vals.every((v) => v === vals[0]), empty = now.every(([k]) => p.saved.a[k] === 'none');
   const opts = (v, more = '') => more + Object.entries(LEVELS).map(([k, n]) => `<option value="${k}"${k === v ? ' selected' : ''}>${n}</option>`).join('');
   $('form').innerHTML = `
   <header class="head">${avatar(p.name, 'xl')}<div><h2>${esc(p.name)}</h2><p>${p.job}, ${esc(p.email)}</p></div>${own ? '' : `<button class="ui-btn ui-btn--icon" type="button" data-ui-menu="m-more" data-ui-align="end" aria-label="More for ${esc(p.name)}"><i data-ui-icon="more"></i></button>`}</header>
   ${p.suspended ? `<div class="ui-alert"><i data-ui-icon="pause"></i><div class="ui-alert__body"><p>${first(p)} is suspended and cannot sign in. The access below is kept for later.</p></div><button class="ui-btn ui-btn--sm" type="button" data-act="suspend">Let back in</button></div>` : ''}
-  ${own ? `<div class="ui-alert ui-alert--info"><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>Owners can do everything in every location. To limit ${first(p)}, another owner has to change the role to admin first.</p></div></div>` : ''}
+  ${own ? `<div class="ui-alert ui-alert--info"><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>${p.id !== ME ? `${first(p)} is an owner and can do everything in every location. To limit that, make ${first(p)} an admin first.` : others().length ? `You are an owner and can do everything in every location. Only ${esc(others()[0].name)}, the other owner, can change that.` : 'You are the only owner and can do everything in every location. The company always needs one, so this stays.'}</p></div>${p.id !== ME ? `<button class="ui-btn ui-btn--sm" type="button" data-act="demote">Make admin</button>` : ''}</div>` : ''}
   ${empty && !own ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>${first(p)} can sign in, but sees nothing yet. Choose at least one location, or copy the access of somebody with the same job.</p></div></div>` : ''}
   <section class="part"><div class="ui-heading"><h2>Access by location</h2>${own ? '' : `<button class="ui-btn ui-btn--sm" type="button" data-ui-menu="m-copy" data-ui-align="end"><i data-ui-icon="copy sm"></i>Copy from</button>`}</div>
     <p class="lead">A member works with orders, customers and stock. A viewer looks, but changes nothing.</p>
@@ -141,6 +142,7 @@ function drawForm() {
   $('sus').textContent = p.suspended ? 'Let back in' : 'Suspend';
   $('copy-list').innerHTML = people.filter((x) => x !== p && x.role !== 'owner' && !x.fresh).sort((a2, b) => (b.job === p.job) - (a2.job === p.job) || a2.name.localeCompare(b.name)).map((x) => `<button class="ui-menu__item" data-from="${x.id}"><span class="ui-two"><span>${esc(x.name)}</span><small>${x.job}</small></span></button>`).join('');
 }
+const ME = 1, others = () => people.filter((p) => p.role === 'owner' && p.id !== ME);
 const first = (p) => esc(p.name.split(' ')[0]);
 function draw(focus) { drawList(); drawForm(); if (focus) $(focus)?.focus(); }
 
@@ -153,16 +155,18 @@ $('form').addEventListener('change', (e) => {
   if (t.id === 'p-all') { if (!t.value) return; for (const k in a) a[k] = t.value; } else if (t.dataset.place) a[t.dataset.place] = t.value; else if (t.dataset.extra) who.draft.x[t.dataset.extra] = t.checked;
   const id = t.id, x = t.dataset.extra; draw(id); if (x) document.querySelector(`[data-extra="${x}"]`).focus(); ui.say($('bar').hidden ? 'No changes left' : $('bar-n').textContent);
 });
+$('form').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('select')) e.preventDefault(); }); // Enter closes a list, it must not save
 $('form').addEventListener('submit', (e) => {
   e.preventDefault(); const p = who, before = p.saved, d = diffs(p); if (!d.length) return; p.saved = structuredClone(p.draft); p.fresh = false; draw(); $('detail').focus({ preventScroll: true });
   ui.toast(`Saved. ${p.name.split(' ')[0]} has the new access from now on.`, { action: 'Undo', onAction() { p.saved = before; p.draft = structuredClone(before); draw(); $('detail').focus({ preventScroll: true }); } });
 });
 $('drop').onclick = () => { who.draft = structuredClone(who.saved); draw(); $('detail').focus({ preventScroll: true }); };
-$('copy-list').onclick = (e) => { const b = e.target.closest('[data-from]'); if (!b) return; const x = byId(b.dataset.from); who.draft = structuredClone(x.saved); draw(); if (diffs(who).length) $('save').focus(); else ui.toast(`${x.name.split(' ')[0]} has the same access already`); };
+$('copy-list').onclick = (e) => { const b = e.target.closest('[data-from]'); if (!b) return; const x = byId(b.dataset.from); $('m-copy').hidePopover(); /* before the button it hangs on is drawn again */ who.draft = structuredClone(x.saved); draw(); if (diffs(who).length) $('save').focus({ preventScroll: true }); else ui.toast(`${x.name.split(' ')[0]} has the same access already`); };
 document.addEventListener('click', (e) => {
   const act = e.target.closest('[data-act]')?.dataset.act, p = who; if (!act) return; if (act === 'return') return comeBack(); const n = p.name.split(' ')[0];
   if (act === 'reset') ui.toast(`Password reset sent to ${p.email}`);
   if (act === 'nudge') ui.toast(`${n} got an email that explains how to turn it on`);
+  if (act === 'demote') { const was = p.saved; p.role = 'admin'; p.saved = structuredClone(was); p.saved.x.bank = false; p.draft = structuredClone(p.saved); draw(); $('p-all').focus({ preventScroll: true }); ui.toast(`${n} is now an admin and loses billing`, { action: 'Undo', onAction() { p.role = 'owner'; p.saved = was; p.draft = structuredClone(was); who = p; draw(); $('detail').focus({ preventScroll: true }); } }); }
   if (act === 'out') { p.out = true; drawForm(); $('detail').focus({ preventScroll: true }); ui.toast(`${n} is signed out on 2 devices`); }
   if (act === 'suspend') { p.suspended = !p.suspended; draw(); $('detail').focus({ preventScroll: true }); if (!p.suspended) ui.toast(`${n} can sign in again`); }
 });
@@ -173,7 +177,7 @@ function comeBack() { if (!gone || people.includes(gone)) return; people.splice(
 function start() {
   if (gone && !people.includes(gone)) people.splice(goneAt, 0, gone); gone = null;
   for (const p of people) p.draft = structuredClone(p.saved);
-  who = byId({ 'new-person': 25, owner: 2 }[ui.state] ?? 20); $('panes').dataset.at = ui.state === 'list' ? 'list' : 'page';
+  who = ui.state === 'list' ? null : byId({ 'new-person': 25, owner: 2 }[ui.state] ?? 20); $('panes').dataset.at = ui.state === 'list' ? 'list' : 'page';
   if (ui.state === 'changed') { who.draft.a.geelong = 'member'; who.draft.a.wholesale = 'viewer'; who.draft.x.refund = true; }
   draw(); const c = $('list').querySelector('[aria-current]'); if (c) $('list').scrollTop = Math.max(0, c.offsetTop - $('list').offsetTop - 300);
 }

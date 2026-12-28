@@ -4,12 +4,12 @@
 Choose an area first: each has a sentence, usual rent and travel time to the centre.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People new to a city or region, and visitors who arrive from a web search for an area
 - Avoid when: Locals who know where they want to be, or fewer than about five areas
 - Gains: Answers "where should I look", which a map of pins does not; Every area is a page with its own address, to share and to be found by; Quiet and simple on a phone: links and one still map
-- Costs: One step more before the first home; Somebody has to write the areas and keep them true; Borders are arguable, and a home across the street belongs to another page
+- Costs: One step more before the first home; Somebody has to write the areas and keep them true; Borders are arguable, and a home across the street belongs to another page; Comparing across areas needs a separate list of everything
 - Seen in: Trulia Neighborhoods, Marshall White suburb profiles
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/browse-by-area-page.html (add `?state=area-open`, `?state=empty-area`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/browse-by-area-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/browse-by-area-page-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title "Where in Ellery do you want to live?", under it how many homes in how many areas fit what was asked.
 2. 14 area cards in two columns: name, homes that fit, one sentence, "Usual rent, 2 bed", "To the centre: 6 min by train".
-3. Order of the areas: most homes, lowest rent, nearest to the centre, A to Z.
+3. Above the cards: "See all 447 homes", which lists the whole city, and the order of the areas: most homes, lowest rent, nearest to the centre, A to Z.
 4. At the right a still map of all areas, shaded in three steps by usual rent, each with name and count. A key under it.
 5. Area page: "All areas / Riverside", the sentence, one good thing and one to know, three figures, then the homes that fit with their own order, then "Next to Riverside" with the neighbours and their counts. The map now shows this area with its homes.
 
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Areas without a match stay in the list, at the end, and say "None like this". The map writes "none".
 - Steps of the shading: under $580, $580 to $699, $700 or more. The number is always on the card as well.
 - The still map does not move or zoom, so it never catches the scroll. The map of one area does.
+- "See all 447 homes" opens one list and map for the whole city, with its own order. Without it the cheapest home overall is only found by opening every area. "All areas" leads back.
 - Typing an area in the search box opens its page. Typing a station opens a page "Within 2 km of ...", without the area facts.
 - Neighbours are the areas that share a border, most matching homes first.
 - Facts about an area name one drawback each. Without it people do not believe the rest.
@@ -46,6 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 - All areas (default).
 - One area.
 - Area without a match: "Nothing in Bayview like this now", the cheapest home with that many bedrooms, "Show up to $900", and the neighbours with their counts.
+- Nothing in any area: no cards, but a message with what was asked for and the buttons that loosen one filter to the first step that finds something.
 
 ## Keyboard
 
@@ -67,7 +69,7 @@ One column: title, still map of 270 px that only reacts to taps, key, cards. The
 
 - Say what the streets are like, not who lives there: "Brick houses and low flats near the business park, with room to park"
 - One good thing, one to know: "The lowest streets flood every few winters"
-- "41 homes like yours" for those that fit, "123 homes" for all
+- "41 homes match" for those that fit, "All homes here: 123" for the rest
 
 ## The same job elsewhere
 
@@ -81,3 +83,12 @@ One column: title, still map of 270 px that only reacts to taps, key, cards. The
 - [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
 - [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
 - [Travel-time search](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/travel-time-search.md): Say where you need to be and how fast. The map shows every place that works.
+
+## Tested by agents, not by people
+
+- Feel: The only one that explains the town. One page more before the first home, and worth it for newcomers.
+- Reached 10 of 10 goals, 5.2 presses on average, ease 6 of 7
+- Easy: Choosing an area by usual rent and minutes to the centre: sort, read, press; Reading one good thing and one drawback of an area
+- Hard: Comparing across areas: that needs "See all homes" first; On a phone, seeing pins and rows together: pressing a pin scrolls the map away
+- Still open: On a phone, a pressed pin scrolls to its row and the map leaves the screen
+- Verdict: ship

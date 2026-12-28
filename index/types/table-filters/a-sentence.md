@@ -82,6 +82,7 @@ The same sentence at 18 px with 40 px between lines, so that words can be presse
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Natural-language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md): Type what you want in plain words; it becomes filters you can see and correct.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
+- [Report builders](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md): Get the figures you need from your data, trust them, and use them again next month.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal entry form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { width: 100%; margin-inline: auto; gap: var(--sp-5); }
+  .lead.lead { padding-right: 0; max-width: none; } .lead { display: flex; flex-wrap: wrap; gap: 2px var(--sp-4); }
+  .stm { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .stm :is(th, td) { height: 36px; padding: 0 var(--sp-3); text-align: left; font-weight: inherit; vertical-align: middle; }
+  .stm thead th { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); border-bottom: 1px solid var(--line-press); white-space: nowrap; }
+  .stm .n { text-align: right; white-space: nowrap; }
+  /* ---- this option ---- */
+  .page { max-width: 1216px; }
+  .cols { grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-10); } .main { display: grid; gap: var(--sp-6); min-width: 0; }
+  .top { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--sp-4); align-items: start; }
+  .lines { display: grid; gap: 8px; min-width: 0; } .ln { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 128px 128px 32px; gap: 8px; align-items: start; } .ln > * { min-width: 0; } .ln .ui-btn { margin-top: 2px; } .ln .ui-error { margin-top: 4px; } .lhead { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); } .lhead .n, .sum .n { text-align: right; padding-right: 12px; font-variant-numeric: tabular-nums; }
+  .ln .ui-input--num::placeholder { color: var(--text-muted); } .cap { display: none; }
+  .sum { padding-top: 10px; border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); align-items: center; } .ln .is-short { color: var(--warn); }
+  .bar2 { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; background: var(--surface); border-top: 1px solid var(--line-press); } .gap { display: flex; align-items: center; gap: 8px; margin: 0 auto 0 0; min-width: 0; font-variant-numeric: tabular-nums; } .gap .ui-icon { flex: none; } .gap b { font-weight: var(--fw-strong); } .gap.is-short .ui-icon { color: var(--warn); } .gap.is-even .ui-icon { color: var(--good); } .gap .ui-btn { flex: none; }
+  .after { display: grid; gap: var(--sp-3); } .after h2, .side h2 { margin: 0; font-size: var(--fs-16); } .after p, .side p { margin: 0; } .after .row { display: flex; flex-wrap: wrap; gap: var(--sp-4); } .after .row .ui-field { width: 200px; }
+  .side { display: grid; gap: var(--sp-3); align-content: start; } .eff { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; } .eff li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px; align-items: start; } .eff .ui-icon { margin-top: 2px; color: var(--text-muted); } .eff .ui-num { font-weight: var(--fw-medium); } .prof { padding-top: 12px; border-top: 1px solid var(--line); }
+  .pfl { display: flex; align-items: center; gap: 8px; } .view .stm td { border-bottom: 1px solid var(--line); } .view .stm tfoot td { border-bottom: 0; font-weight: var(--fw-strong); } .view .stm small { color: var(--text-muted); font-size: var(--fs-13); } .view .stm :is(td, th):first-child { padding-left: 0; } .view .stm :is(td, th):last-child { padding-right: 0; }
+  .dlg { display: grid; gap: var(--sp-4); } .dlg p { margin: 0; }
+  @media (max-width: 1080px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+  @media (max-width: 760px) {
+    .top { grid-template-columns: minmax(0, 1fr); } .lhead { display: none; } .cap { display: block; margin-bottom: 4px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); } .lines { gap: 0; } .ln[data-ln] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px; padding: 14px 0; border-bottom: 1px solid var(--line); } .ln[data-ln]:first-of-type { border-top: 1px solid var(--line); } .ln[data-ln] > .f-acc { grid-column: 1 / 3; } .ln[data-ln] > .f-note { grid-column: 1 / 3; grid-row: 3; } .ln[data-ln] > .f-x { grid-column: 3; grid-row: 1; padding-top: 24px; } .ln[data-ln] > .f-dr { grid-column: 1; grid-row: 2; } .ln[data-ln] > .f-cr { grid-column: 2; grid-row: 2; } .f-note .cap { display: none; }
+    .sum { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px !important; padding: 12px 0; border: 0; } .sum > :first-child, .sum > :nth-child(2) { display: none; } .sum .n { text-align: left; padding: 0; } .sum .n::before { content: attr(data-l) " "; color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); }
+    .bar2 { margin-inline: calc(var(--sp-4) * -1); padding: 10px var(--sp-4); } .gap { flex: 1 0 100%; justify-content: space-between; } .gap > span { flex: 1; } .bar2 > .ui-btn { flex: 1; } .page { padding-bottom: 0; } .view .stm .note { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top" data-away><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">H</span>Harrow Street Homewares</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-away>Home</a><a class="ui-tab" href="#x" data-away>Sales</a><a class="ui-tab" href="#x" data-away>Bills</a><a class="ui-tab" href="#x" data-away>Bank</a><a class="ui-tab" href="#top" aria-current="page">Reports</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--2">IK</span><span>Imogen</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Harrow Street Homewares</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="cart"></i><span>Sales</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="receipt"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="chart"></i><span>Reports</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-away>Reports</a></li><li><a href="#x" data-away>Journal entries</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="h1" tabindex="-1">New journal entry</h1><span class="ui-badge" id="badge" hidden></span></div>
+    <div class="ui-pagehead__actions" id="act"></div><p class="ui-pagehead__lead lead" id="lead"></p></header>
+  <div class="ui-with-aside cols">
+    <form class="main" id="form" novalidate autocomplete="off">
+      <div class="top"><div class="ui-field"><label class="ui-label" for="date">Date</label><div class="ui-control" data-ui-date id="dateBox"><input class="ui-input" id="date" data-value="2026-11-30" aria-describedby="dateE"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-field"><label class="ui-label" for="what">What is it for?</label><input class="ui-input" id="what" aria-describedby="whatE"><p class="ui-error" id="whatE" hidden><i data-ui-icon="alert sm"></i><span>Write a few words, so others know later why it was posted</span></p></div></div>
+      <div id="dateE" hidden><div class="ui-alert ui-alert--bad"><i data-ui-icon="lock"></i><div class="ui-alert__body"><p class="ui-alert__title" id="dateT"></p><p>Closed months cannot be changed. Use 1 November or later.</p></div><button class="ui-btn ui-btn--sm" type="button" id="useNov">Use 1 November</button></div></div>
+      <div class="lines" id="lines" role="group" aria-label="Lines"><div class="ln lhead" aria-hidden="true"><span>Account</span><span>Note</span><span class="n">Debit</span><span class="n">Credit</span><span></span></div>
+        <div class="ln sum" id="sum"><span>Total</span><span></span><span class="n" id="sDr" data-l="Debit"></span><span class="n" id="sCr" data-l="Credit"></span><span></span></div></div>
+      <p class="ui-small ui-muted" style="margin:0">Paste rows from a spreadsheet into any line: account, note, debit, credit. Sums work too, such as 1200/12.</p>
+      <section class="after"><h2>After posting</h2><span class="ui-segment" role="group" aria-label="After posting" id="mode" style="justify-self:start"><button type="button" aria-pressed="true" data-value="once">Nothing</button><button type="button" aria-pressed="false" data-value="reverse">Reverse it</button><button type="button" aria-pressed="false" data-value="repeat">Repeat it</button></span>
+        <div id="reverse" class="row" hidden><div class="ui-field"><label class="ui-label" for="rev">Reverse on</label><div class="ui-control" data-ui-date id="revBox"><input class="ui-input" id="rev" data-value="2026-12-01"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+        <div id="repeat" class="row" hidden><div class="ui-field"><label class="ui-label" for="every">Every</label><span class="ui-select"><select id="every"><option value="1">Month, last day</option><option value="3">3 months, last day</option></select></span></div><div class="ui-field"><label class="ui-label" for="times">How often</label><span class="ui-select"><select id="times"><option value="12">12 times</option><option value="6">6 times</option><option value="0">Until I stop it</option></select></span></div></div>
+        <p class="ui-muted" id="afterSay"></p></section>
+      <div class="bar2" data-ui-foot><p class="gap" id="gap" role="status"></p><button class="ui-btn" type="button" id="draft">Save draft</button><button class="ui-btn ui-btn--primary" data-ui-key="mod+enter">Post entry</button></div>
+    </form>
+    <div class="main view" id="view" hidden></div>
+    <aside class="side" id="side"></aside>
+  </div>
+</main>
+<dialog class="ui-dialog" id="revDlg" aria-labelledby="rT"><form id="revForm" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rT">Reverse this entry</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close this dialog"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body dlg"><p>A new entry with the sides swapped is posted. Both stay in the books and point to each other.</p><div class="ui-field"><label class="ui-label" for="revOn">Date of the new entry</label><div class="ui-control" data-ui-date id="revOnBox"><input class="ui-input" id="revOn" data-value="2026-12-01" data-min="2026-11-01"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Reverse entry</button></div></form></dialog>
+<script>
+/* ---------- The scenario: the books of one homewares shop, July 2024 to today. Every option of this type reads the same entries, and every figure is a sum of them. ---------- */
+const TODAY = ui.date.today(), ISO = (d) => ui.date.iso(d), DAY = (iso) => ui.date.fromIso(iso), MON = ui.date.MONTHS;
+const LOCKED = '2026-10-31';                                       // closed up to and including this day
+const ACC = Object.fromEntries(`1010|Business account|asset
+1020|Savings account|asset
+1100|Unpaid invoices|asset
+1200|Stock on hand|asset
+1300|Paid in advance|asset
+1500|Shop fittings and equipment|asset
+1510|Less depreciation so far|asset
+2100|Unpaid bills|debt
+2200|GST to pay|debt
+2300|Super to pay|debt
+2500|Business loan|debt
+3100|Money put in by the owners|own
+3150|Paid out to the owners|own
+3200|Profit kept from earlier years|own
+4100|Online shop|income
+4200|Fitzroy shop|income
+4300|Trade customers|income
+4400|Delivery charged|income
+4900|Refunds|income
+4800|Interest received|income
+5100|Cost of goods sold|cost
+5200|Freight on stock|cost
+5300|Packaging|cost
+5400|Card and payment fees|cost
+6100|Wages and salaries|cost
+6110|Superannuation|cost
+6120|Contractors|cost
+6200|Rent|cost
+6210|Power and water|cost
+6220|Cleaning|cost
+6230|Repairs and maintenance|cost
+6300|Advertising|cost
+6310|Courier and delivery|cost
+6320|Photography|cost
+6400|Software|cost
+6410|Phone and internet|cost
+6420|Insurance|cost
+6430|Accounting and legal|cost
+6440|Office supplies|cost
+6450|Bank fees|cost
+6460|Depreciation|cost
+6900|Interest on the loan|cost`.split('\n').map((l) => { const [code, name, kind] = l.split('|'); return [code, { code, name, kind }]; }));
+const TX = [];
+{ let seed = 73; const rnd = (n) => { seed = (seed * 16807) % 2147483647; return seed % n; }, about = (v, pc = 8) => Math.round(v * (100 - pc + rnd(pc * 200 + 1) / 100) / 100);
+  const last = ISO(TODAY); let bill = 3104, inv = 1408, je = 96;
+  const post = (date, type, ref, who, what, lines, more = {}) => { if (date <= last) TX.push({ id: TX.length + 1, date, type, ref, who, what, lines: lines.filter((l) => l[1]), by: 'Imogen Kwan', ...more }); };
+  const at = (y, m, d) => ISO(new Date(y, m, d)), work = (y, m, d) => { const x = new Date(y, m, d); while (x.getDay() % 6 === 0) x.setDate(x.getDate() + 1); return ISO(x); }, plus = (iso, n) => ISO(ui.date.addDays(DAY(iso), n));
+  const buy = (date, who, what, code, sum, wait = 21, more = {}) => { const gst = Math.round(sum * .1), ref = `BILL-${bill++}`, paid = plus(date, wait); post(date, sum < 0 ? 'Credit note' : 'Bill', ref, who, what, [[code, sum], ['2200', gst], ['2100', -sum - gst]], { paid: more.nodoc ? undefined : paid, ...more }); if (!more.nodoc) post(paid, 'Payment', ref, who, `Paid ${ref}`, [['2100', sum + gst], ['1010', -sum - gst]]); };
+  const card = (date, who, what, code, sum, more = {}) => { const gst = Math.round(sum * .1); post(date, 'Card payment', `CARD-${date.slice(5).replace('-', '')}`, who, what, [[code, sum], ['2200', gst], ['1010', -sum - gst]], more); };
+  const journal = (date, what, lines, more = {}) => post(date, 'Journal', `JE-${String(je++).padStart(4, '0')}`, 'Journal entry', what, lines, more);
+  const start = [['1010', 7240000], ['1020', 4000000], ['1200', 14860000], ['1500', 9600000], ['1510', -3110000], ['2500', -8500000], ['3100', -10000000]]; start.push(['3200', -start.reduce((s, l) => s + l[1], 0)]);
+  post('2024-07-01', 'Opening balance', 'START', 'Opening balance', 'Brought over from the old system', start);
+  const SEASON = [.86, .82, .9, .95, 1.02, .94, .86, .88, .93, .98, 1.2, 1.4], TRADE = ['Regent Street Hotel', 'Basil and Rye Cafe', 'North Quay Apartments', 'Curlew Interiors', 'Sandpiper Property Styling', 'Tern Restaurants'], MAKERS = ['Oakhurst Ceramics', 'Linen House Imports', 'Pell and Rowe Glass', 'Tamar Timberware'];
+  let owedSuper = 0;
+  for (let n = 0; n < 30; n++) { const y = 2024 + Math.floor((n + 6) / 12), m = (n + 6) % 12, days = new Date(y, m + 1, 0).getDate(), key = `${y}-${String(m + 1).padStart(2, '0')}`, f = SEASON[m] * (1 + n * .0045), end = at(y, m, days); let week = 0, parcels = 0;
+    for (let d = 1; d <= days; d++) { const day = at(y, m, d), w = new Date(y, m, d).getDay(); if (day > last) break;
+      if (w % 6) { const orders = Math.round(about(44 * f, 22)), sales = orders * about(8700, 7), send = Math.round(sales * .052), fee = Math.round((sales + send) * 1.1 * .0175) + orders * 30; week += sales; parcels += orders; post(day, 'Sales', `WEB-${day.slice(2).replaceAll('-', '')}`, 'Online shop', `${orders} orders`, [['1010', Math.round((sales + send) * 1.1) - fee], ['5400', fee], ['4100', -sales], ['4400', -send], ['2200', sales + send - Math.round((sales + send) * 1.1)]]); }
+      if (w !== 1) { const s = Math.round(about(168000 * f, 30) * (w === 6 ? 1.6 : 1)); week += s; post(day, 'Sales', `POS-${day.slice(2).replaceAll('-', '')}`, 'Fitzroy shop', 'Takings of the day', [['1010', s + Math.round(s * .1)], ['4200', -s], ['2200', -Math.round(s * .1)]]); }
+      if (w === 0 || d === days) { if (rnd(3)) { const r = about(21000 * f, 60); post(day, 'Refund', `REF-${day.slice(2).replaceAll('-', '')}`, 'Online shop', 'Returned goods', [['4900', r], ['2200', Math.round(r * .1)], ['1010', -r - Math.round(r * .1)]]); }
+        const c = Math.round(week * .5); journal(day, 'Cost of goods sold this week', [['5100', c], ['1200', -c]], { auto: true }); 
+        if (parcels) { const rate = key >= '2026-10' ? 920 : key >= '2025-07' ? 760 : 735, bikes = Math.round(parcels * .18), post2 = parcels - bikes; buy(day, 'Swift Parcel', `${post2} parcels`, '6310', post2 * rate, 14); if (bikes > 9) buy(day, 'Metro Bike Couriers', `${bikes} deliveries in town`, '6310', bikes * 640, 14); }
+        week = 0; parcels = 0; }
+    }
+    for (let i = 0; i < 6; i++) { const day = work(y, m, 3 + i * 4), who = TRADE[(i + n) % 6], s = about(key === '2026-11' ? 470000 : 590000, 40), ref = `INV-${inv++}`, paid = plus(day, 24 + rnd(20)); post(day, 'Invoice', ref, who, 'Tableware and linen', [['1100', s + Math.round(s * .1)], ['4300', -s], ['2200', -Math.round(s * .1)]], { paid }); journal(day, `Goods for ${ref}`, [['5100', Math.round(s * .52)], ['1200', -Math.round(s * .52)]], { auto: true }); post(paid, 'Payment', ref, who, `Paid ${ref}`, [['1010', s + Math.round(s * .1)], ['1100', -s - Math.round(s * .1)]]); }
+    if (key === '2025-11') { const ref = `INV-${inv++}`; post('2025-11-19', 'Invoice', ref, 'Regent Street Hotel', 'New tableware for 64 rooms', [['1100', 1562000], ['4300', -1420000], ['2200', -142000]], { paid: '2025-12-16' }); journal('2025-11-19', `Goods for ${ref}`, [['5100', 738400], ['1200', -738400]], { auto: true }); post('2025-12-16', 'Payment', ref, 'Regent Street Hotel', `Paid ${ref}`, [['1010', 1562000], ['1100', -1562000]]); }
+    MAKERS.forEach((who, i) => { const s = about(2080000 * (SEASON[(m + 1) % 12]) * (1 + n * .0045), 12); buy(work(y, m, 4 + i * 6), who, ['Bowls and plates', 'Table linen', 'Glasses and jugs', 'Boards and trays'][i], '1200', s, 30); if (i % 2 === 0) buy(work(y, m, 5 + i * 6), 'Baylink Freight', `Pallets from ${who}`, '5200', Math.round(s * .058), 21); });
+    buy(work(y, m, 6), 'Boxwell Packaging', 'Boxes and tissue', '5300', about(128000 * f, 10), 21); if (rnd(2)) buy(work(y, m, 20), 'Boxwell Packaging', 'Tape and labels', '5300', about(31000, 20), 21);
+    for (let d = 0; d < days; d++) { const x = new Date(y, m, d + 1); if (Math.round((x - new Date(2024, 6, 3)) / 864e5) % 14 === 0) { const pay = Math.round((1690000 + (key >= '2025-07' ? 62000 : 0) + (key >= '2026-07' ? 68000 : 0)) * (m > 9 ? 1.09 : 1)); post(ISO(x), 'Payroll', `PAY-${ISO(x).slice(2).replaceAll('-', '')}`, 'Payroll', '9 people, two weeks', [['6100', pay], ['1010', -pay]]); const sup = Math.round(pay * .12); owedSuper += sup; post(ISO(x), 'Payroll', `PAY-${ISO(x).slice(2).replaceAll('-', '')}`, 'Payroll', 'Super for two weeks', [['6110', sup], ['2300', -sup]]); } }
+    if (m % 3 === 0) { post(work(y, m, 26), 'Payment', 'SUPER', 'Super Clearing House', 'Super of the last quarter', [['2300', owedSuper], ['1010', -owedSuper]]); owedSuper = 0; }
+    if (n % 2 || key === '2026-11') buy(work(y, m, 12), 'Noor Haddad', key === '2026-11' ? 'Window for the November sale, 3 days' : 'Window display, 1 day', '6120', key === '2026-11' ? 186000 : 62000, 7);
+    buy(work(y, m, 1), 'Linden Street Property', `Shop rent for ${MON[m]}`, '6200', key >= '2025-07' ? 842000 : 815000, 0); buy(work(y, m, 16), 'Harbour Energy', 'Power', '6210', about([98000, 94000, 76000, 58000, 62000, 84000, 91000, 86000, 64000, 55000, 66000, 92000][m], 5), 14);
+    [5, 19].forEach((d) => buy(work(y, m, d), 'Brightside Cleaning', 'Two weeks', '6220', 28000, 14)); if (rnd(3) === 0) card(work(y, m, 14), 'Fixwell Hardware', 'Bulbs and hooks', '6230', about(9400, 60));
+    [3, 10, 17, 24].forEach((d) => card(at(y, m, d), 'Adreach', 'Search and social adverts', '6300', about((key === '2026-11' ? 298000 : 142000) * f, 9))); if (m === 10) buy(work(y, m, 9), 'Yarra Local Paper', 'Half page for the November sale', '6300', y === 2026 ? 124000 : 96000, 14);
+    if (m % 3 === 1 && key !== '2026-11') buy(work(y, m, 11), 'Studio Kestrel', 'Photos of the new range', '6320', about(88000, 10), 14);
+    card(at(y, m, 4), 'Shopkeep Cloud', 'Online shop plan', '6400', 32900); card(at(y, m, 8), 'Mailroom Pro', 'Email newsletter', '6400', n > 15 ? 14800 : 11900); card(at(y, m, 15), 'Stockwise', 'Stock app, 9 people', '6400', 24500); buy(work(y, m, 15), 'Deskline', 'Phones and internet', '6410', 23900, 14);
+    buy(work(y, m, 21), 'Saltbush Accounting', 'Monthly bookkeeping review', '6430', 65000, 14); if (m === 9) buy(work(y, m, 22), 'Saltbush Accounting', `Tax return ${y - 1} to ${y}`, '6430', 285000, 30);
+    if (m === 9) buy(work(y, m, 1), 'Quayside Insurance', 'Business cover, 12 months', '1300', 744000 + (y - 2024) * 60000, 14); { const cover = (y - 2024 - (m < 9 ? 1 : 0)), monthNo = (m + 3) % 12 + 1; if (cover >= 0) journal(end, `Insurance, month ${monthNo} of 12`, [['6420', 62000 + cover * 5000], ['1300', -62000 - cover * 5000]]); }
+    for (let i = rnd(3); i > 0; i--) card(work(y, m, 4 + i * 8), 'Alder Office Supply', 'Paper, pens and ink', '6440', about(13800, 55)); post(end, 'Bank fee', 'FEES', 'Harbour Bank', 'Account fees', [['6450', 4500], ['1010', -4500]]);
+    journal(end, `Depreciation for ${MON[m]}`, [['6460', 98000], ['1510', -98000]]); const interest = Math.round((8500000 - n * 180000) * .072 / 12); post(at(y, m, 28), 'Loan', 'LOAN', 'Harbour Bank', 'Loan repayment', [['2500', 180000], ['6900', interest], ['1010', -180000 - interest]]); post(end, 'Interest', 'SAVE', 'Harbour Bank', 'Interest on savings', [['1020', 12400 + n * 180], ['4800', -12400 - n * 180]]);
+    if (m % 3 === 2) post(work(y, m, 24), 'Payment', 'OWNERS', 'Owners', 'Paid out for the quarter', [['3150', 1800000], ['1010', -1800000]]);
+    if (m % 3 === 0) { const sum = -TX.reduce((s, t) => s + (t.date < key ? t.lines.reduce((a, l) => a + (l[0] === '2200' ? l[1] : 0), 0) : 0), 0); if (sum > 0) post(work(y, m, 27), 'Payment', 'BAS', 'Tax Office', 'GST of the last quarter', [['2200', sum], ['1010', -sum]]); if (sum < 0) post(work(y, m, 27), 'Payment', 'BAS', 'Tax Office', 'GST back for the last quarter', [['2200', sum], ['1010', -sum]]); }
+  }
+  /* The awkward ones */
+  buy('2026-11-17', 'Kestrel Doors', 'New front door and lock', '6230', 396000, 21); buy('2026-11-24', 'Swift Parcel', 'Credit for 20 lost parcels', '6310', -18400, 7); buy('2026-11-12', 'Metro Bike Couriers', '46 deliveries in town', '6310', 29440, 14, { nodoc: true }); buy('2026-11-13', 'Metro Bike Couriers', '46 deliveries in town', '6310', 29440, 14, { nodoc: true, twin: true });
+  buy('2026-10-14', 'Swift Parcel', 'Fuel charge for October, bill came late', '6310', 41250, 30, { late: '2026-12-04', by: 'Dana Whitlock' });
+  TX.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id);
+}
+/* Entries by account, in date order. Money is kept in cents, debit is plus. */
+const LINES = {}; function index() { for (const c in ACC) LINES[c] = []; for (const t of TX) t.lines.forEach((l, i) => LINES[l[0]].push({ t, i, c: l[1], date: t.date })); } index();
+const FLIP = (code) => ['income', 'debt', 'own'].includes(ACC[code].kind) ? -1 : 1;       // how the account is read: sales as plus, costs as plus
+const linesOf = (code, from, to, cash) => cash ? LINES[code].map((l) => l.t.paid ? { ...l, date: l.t.paid } : l).filter((l) => l.date >= from && l.date <= to) : LINES[code].filter((l) => l.date >= from && l.date <= to);
+const sumOf = (code, from, to, cash) => linesOf(code, from, to, cash).reduce((s, l) => s + l.c, 0) * FLIP(code);
+const fmt = (c, dash = '–') => c === 0 ? dash : (c < 0 ? '−' : '') + (Math.abs(c) / 100).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const whole = (c) => { const v = Math.round(c / 100); return v === 0 ? '–' : (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('en-AU'); };
+const dm = (iso) => { const d = DAY(iso); return `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`; }, dmy = (iso) => `${dm(iso)} ${iso.slice(0, 4)}`, full = (iso) => { const d = DAY(iso); return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; };
+const E = ui.escape, $ = (id) => document.getElementById(id), few = (n, one, many) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const monthEnd = (ym) => { const [y, m] = ym.split('-').map(Number); return ISO(new Date(y, m, 0)); }, monthName = (ym, short) => { const [y, m] = ym.split('-').map(Number); return short ? `${MON[m - 1].slice(0, 3)} ${y}` : `${MON[m - 1]} ${y}`; }, moveMonth = (ym, n) => { const [y, m] = ym.split('-').map(Number); return ISO(new Date(y, m - 1 + n, 1)).slice(0, 7); };
+/* The order of a profit and loss statement */
+const PL = [
+  { id: 'income', name: 'Income', acc: ['4100', '4200', '4300', '4400', '4900'] },
+  { id: 'cost', name: 'Cost of sales', acc: ['5100', '5200', '5300', '5400'] },
+  { id: 'gross', name: 'Gross profit', result: ['income', 'cost'] },
+  { id: 'opex', name: 'Operating expenses', groups: [{ id: 'people', name: 'People', acc: ['6100', '6110', '6120'] }, { id: 'premises', name: 'Premises', acc: ['6200', '6210', '6220', '6230'] }, { id: 'selling', name: 'Selling', acc: ['6300', '6310', '6320'] }, { id: 'running', name: 'Running the business', acc: ['6400', '6410', '6420', '6430', '6440', '6450', '6460'] }] },
+  { id: 'operating', name: 'Operating profit', result: ['income', 'cost', 'opex'] },
+  { id: 'interest', name: 'Interest', acc: ['4800', '6900'] },
+  { id: 'net', name: 'Net profit before tax', result: ['income', 'cost', 'opex', 'interest'], final: true }];
+document.addEventListener('click', (e) => { if (e.target.closest?.('[data-away]')) { e.preventDefault(); ui.toast('This example has the Reports pages only', { replace: true }); } });
+
+/* ---------- This option ---------- */
+const NEXT = 1 + Math.max(...TX.filter((t) => t.ref.startsWith('JE-')).map((t) => +t.ref.slice(3))), CODES = Object.keys(ACC).sort();
+const FIRSTS = [['6210', 'Harbour Energy, estimate', 64000, 0], ['6220', 'Brightside, last two weeks', 28000, 0], ['6310', 'Swift Parcel, 30 November', 12000, 0], ['2100', 'Bills still to come', 0, 92000]], INS = [['6420', 'Business cover, month 3 of 12', 72000, 0], ['1300', 'Used up in December', 0, 72000]];
+let no = NEXT, REF = `JE-0${NEXT}`, REF2 = '', mode = 'once', n = 0, posted = null, showing = 'first';
+const box = $('lines'), rows = () => [...box.querySelectorAll('[data-ln]')], options = ['cost', 'income', 'asset', 'debt', 'own'].map((k) => `<div class="ui-listbox__label">${{ asset: 'Assets', debt: 'Liabilities', own: 'Equity', income: 'Income', cost: 'Expenses' }[k]}</div>${CODES.filter((c) => ACC[c].kind === k).map((c) => `<div class="ui-option" role="option" data-value="${c}" data-label="${ACC[c].name}"><span class="ui-option__text">${ACC[c].name}</span><span class="ui-option__end">${c}</span></div>`).join('')}`).join('');
+/* 640, 1,200.50, 1200/12, 80*3+20: cents, or null when it is not a sum */
+function cents(text) { const s = text.replace(/[$,\s]/g, '').replace(/^=/, ''); if (!s) return 0; if (!/^\d*\.?\d+([+\-*\/]\d*\.?\d+)*$/.test(s) && !/^\d+\.?$/.test(s)) return null; const add = s.match(/[+-]?[^+-]+/g).reduce((t, part) => { const [sign, rest] = /^[+-]/.test(part) ? [part[0], part.slice(1)] : ['+', part]; let v = 1, op = '*'; for (const x of rest.match(/[*\/]|[\d.]+/g)) { if (/[*\/]/.test(x)) op = x; else v = op === '*' ? v * +x : v / +x; } return t + (sign === '-' ? -v : v); }, 0); return Number.isFinite(add) && add >= 0 ? Math.round(add * 100) : null; }
+const val = (r, s) => cents(r.querySelector(`[data-side="${s}"]`).value) || 0, acct = (r) => r.querySelector('.ui-combo').uiValue || '', note = (r) => r.querySelector('[data-note]').value.trim(), used = (r) => acct(r) || note(r) || val(r, 'dr') || val(r, 'cr');
+function addRow([code = '', text = '', dr = 0, cr = 0] = [], before = $('sum')) { const id = ++n, r = document.createElement('div'); r.className = 'ln'; r.dataset.ln = id; r.setAttribute('role', 'group');
+  r.innerHTML = `<div class="ui-field f-acc"><label class="cap" for="a${id}">Account</label><div class="ui-combo" data-ui-combo><div class="ui-control"><input class="ui-input" id="a${id}" aria-label="Account" placeholder="Name or number"></div><div class="ui-listbox" role="listbox" aria-label="Accounts">${options}</div></div></div><div class="f-note"><input class="ui-input" data-note aria-label="Note" placeholder="Note"></div><div class="f-dr"><label class="cap" for="d${id}">Debit</label><input class="ui-input ui-input--num" id="d${id}" data-side="dr" inputmode="decimal" aria-label="Debit"></div><div class="f-cr"><label class="cap" for="c${id}">Credit</label><input class="ui-input ui-input--num" id="c${id}" data-side="cr" inputmode="decimal" aria-label="Credit"></div><div class="f-x"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-x aria-label="Remove line">${ui.icon('x', 'sm')}</button></div>`;
+  before.before(r); ui.enhance(r); r.querySelector('[data-note]').value = text; if (dr) r.querySelector('[data-side="dr"]').value = fmt(dr); if (cr) r.querySelector('[data-side="cr"]').value = fmt(cr); if (code) r.querySelector('.ui-combo').uiSet(code); return r; }
+const spare = () => { const l = rows(); if (!l.length || used(l.at(-1))) addRow(); while (rows().length < 2) addRow(); };
+const entry = () => rows().filter(used).map((r) => ({ code: acct(r), note: note(r), v: val(r, 'dr') - val(r, 'cr') })), sides = (l = entry()) => l.reduce((s, x) => (x.v > 0 ? s[0] += x.v : s[1] -= x.v, s), [0, 0]);
+/* The sum that is left is worked out when a cell is left, not with every digit */
+function count() { spare(); const [dr, cr] = sides(), d = dr - cr, l = rows(); $('sDr').textContent = fmt(dr, '0.00'); $('sCr').textContent = fmt(cr, '0.00'); $('sDr').classList.toggle('is-short', d < 0); $('sCr').classList.toggle('is-short', d > 0);
+  $('gap').className = `gap ${d ? 'is-short' : dr ? 'is-even' : ''}`; $('gap').innerHTML = d ? `${ui.icon('alert')}<span><b>${fmt(Math.abs(d))}</b> left to place in ${d > 0 ? 'credit' : 'debit'}</span><button class="ui-btn ui-btn--sm" type="button" id="fill">Put it in the last line</button>` : dr ? `${ui.icon('check-circle')}<span>Both sides are <b>${fmt(dr)}</b></span>` : '<span class="ui-muted">Debit and credit must come out equal</span>';
+  l.forEach((r) => { const empty = !val(r, 'dr') && !val(r, 'cr'); r.querySelector('[data-side="dr"]').placeholder = empty && d < 0 ? fmt(-d) : ''; r.querySelector('[data-side="cr"]').placeholder = empty && d > 0 ? fmt(d) : ''; }); effect(); }
+function effects(l, month) { const m = new Map(); l.filter((x) => x.code).forEach((x) => m.set(x.code, (m.get(x.code) || 0) + x.v)); const p = -[...m].filter(([c]) => ['income', 'cost'].includes(ACC[c].kind)).reduce((s, [, v]) => s + v, 0), codes = PL.filter((s) => !s.result).flatMap((s) => s.acc || s.groups.flatMap((g) => g.acc)), was = -codes.reduce((s, c) => s + linesOf(c, `${month}-01`, monthEnd(month)).reduce((t, x) => t + x.c, 0), 0);
+  return `${[...m].some(([, v]) => v) ? `<ul class="eff">${[...m].filter(([, v]) => v).map(([c, v]) => { const x = v * FLIP(c); return `<li>${ui.icon(x > 0 ? 'arrow-up' : 'arrow-down', 'sm')}<span>${ACC[c].name} ${x > 0 ? 'goes up' : 'goes down'}</span><span class="ui-num">${fmt(Math.abs(x))}</span></li>`; }).join('')}</ul>` : '<p class="ui-muted">Fill in a line to see what the entry does.</p>'}${p ? `<div class="prof"><p>Net profit in ${monthName(month)}</p><p class="ui-num pfl"><span class="ui-muted">${fmt(was)}</span> ${ui.icon('arrow-right', 'sm')} <b>${fmt(was + p)}</b></p></div>` : m.size ? '<p class="ui-muted prof">Net profit stays the same.</p>' : ''}`; }
+function effect() { if (posted) return; const d = $('dateBox').uiValue || '2026-11-30'; $('side').innerHTML = `<h2>What this does</h2>${effects(entry(), d.slice(0, 7))}`; }
+const closed = () => { const d = $('dateBox').uiValue; return d && d <= LOCKED; };
+function checkDate() { const c = closed(); $('dateE').hidden = !c; if (c) { $('dateT').textContent = `${monthName($('dateBox').uiValue.slice(0, 7))} is closed`; $('date').setAttribute('aria-invalid', 'true'); } else $('date').removeAttribute('aria-invalid'); after(); effect(); return !c; }
+function after() { $('reverse').hidden = mode !== 'reverse'; $('repeat').hidden = mode !== 'repeat'; document.querySelectorAll('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mode)); const d = $('dateBox').uiValue || '2026-11-30';
+  if (mode === 'once') $('afterSay').textContent = 'The entry is posted once and stays as it is.'; if (mode === 'reverse') $('afterSay').textContent = `The same entry with the sides swapped is posted on ${full($('revBox').uiValue || '2026-12-01')}. Use it for bills that have not come yet, so they do not count twice.`;
+  if (mode === 'repeat') { const step = +$('every').value, t = +$('times').value, on = [1, 2].map((i) => full(monthEnd(moveMonth(d.slice(0, 7), i * step)))); $('afterSay').textContent = `Next on ${on[0]}, then ${on[1]}${t ? `, and so on, until ${full(monthEnd(moveMonth(d.slice(0, 7), (t - 1) * step)))}` : ', and so on'}. You get a message each time.`; } }
+/* What a field needs, said beside it */
+function complain(el, text) { const f = el.closest('.ui-field, .f-dr, .f-cr, .f-note'); f.querySelector('.ui-error')?.remove(); el.removeAttribute('aria-invalid'); if (!text) return; const p = document.createElement('p'); p.className = 'ui-error'; p.id = `${el.id}-e`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${text}</span>`; f.append(p); el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', p.id); }
+function post() { let first = null; const bad = (el) => { first ||= el; }; if (!checkDate()) bad($('date')); const w = $('what').value.trim(); $('whatE').hidden = !!w; if (w) $('what').removeAttribute('aria-invalid'); else { $('what').setAttribute('aria-invalid', 'true'); bad($('what')); }
+  for (const r of rows()) { const a = r.querySelector('.ui-combo input'), d = r.querySelector('[data-side="dr"]'), v = val(r, 'dr') || val(r, 'cr'); complain(a); if (d.getAttribute('aria-invalid') && cents(d.value) !== null) complain(d); if (!used(r)) continue; if (!acct(r)) { complain(a, 'Choose an account'); bad(a); } if (!v) { complain(d, 'Write an amount'); bad(d); } if (r.querySelector('[data-side][aria-invalid]')) bad(r.querySelector('[data-side][aria-invalid]')); }
+  const [dr, cr] = sides(); if (!first && (dr !== cr || !dr)) { const fill = $('fill'); if (fill) { ui.say(`${fmt(Math.abs(dr - cr))} is left to place`); bad(fill); $('gap').animate?.([{ translate: '0' }, { translate: '-4px' }, { translate: '4px' }, { translate: '0' }], 220); } else bad(rows()[0].querySelector('.ui-combo input')); }
+  if (first) { first.focus(); return; } posted = { date: $('dateBox').uiValue, what: w, lines: entry(), mode, rev: mode === 'reverse' ? $('revBox').uiValue : '', every: mode === 'repeat' ? $('afterSay').textContent : '' }; REF2 = posted.rev ? `JE-0${no + 1}` : ''; showing = 'first'; view(); $('h1').focus({ focusVisible: false }); scrollTo(0, 0); ui.toast(`${REF} is posted${posted.rev ? `, and ${REF2} reverses it` : ''}`, { kind: 'good' }); }
+function view() { const p = posted, back = showing === 'back', l = p.lines.map((x) => ({ ...x, v: back ? -x.v : x.v })), [dr, cr] = sides(l), date = back ? p.rev : p.date; $('form').hidden = true; $('view').hidden = false; $('badge').hidden = false; $('badge').textContent = p.rev && !back && date <= ISO(TODAY) ? 'Reversed' : 'Posted'; $('h1').textContent = back ? REF2 : REF;
+  $('lead').innerHTML = `<span>${E(back ? `Reverses ${REF}: ${p.what}` : p.what)}</span>`; $('act').innerHTML = `<button class="ui-btn" id="copy">${ui.icon('copy')}Copy</button>${p.rev || back ? '' : `<button class="ui-btn" id="doRev">${ui.icon('undo')}Reverse</button>`}`;
+  $('view').innerHTML = `${p.rev ? `<div class="ui-alert"><i data-ui-icon="refresh"></i><div class="ui-alert__body"><p>${back ? `This entry reverses ${REF} of ${full(p.date)}.` : `Reversed by ${REF2} on ${full(p.rev)}.`}</p></div><button class="ui-btn ui-btn--sm" id="other">Open ${back ? REF : REF2}</button></div>` : ''}${p.every ? `<div class="ui-alert"><i data-ui-icon="refresh"></i><div class="ui-alert__body"><p class="ui-alert__title">Repeats</p><p>${p.every}</p></div></div>` : ''}<dl class="ui-dl ui-dl--start"><dt>Date</dt><dd>${full(date)}</dd><dt>Posted by</dt><dd>Imogen Kwan, today at 10:42 am</dd></dl><table class="stm"><thead><tr><th>Account</th><th class="note">Note</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody>${l.map((x) => `<tr><td>${ACC[x.code].name} <small>${x.code}</small></td><td class="note">${E(x.note)}</td><td class="n">${x.v > 0 ? fmt(x.v) : ''}</td><td class="n">${x.v < 0 ? fmt(-x.v) : ''}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="note"></td><td class="n">${fmt(dr)}</td><td class="n">${fmt(cr)}</td></tr></tfoot></table><p class="ui-small ui-muted" style="margin:0">A posted entry is not edited. Reverse it, or copy it into a new one.</p>`; $('side').innerHTML = `<h2>What this did</h2>${effects(l, date.slice(0, 7))}`; }
+function edit(date, what, lines, m = 'once') { if (posted) no += posted.rev ? 2 : 1; REF = `JE-0${no}`; posted = null; mode = m; $('form').hidden = false; $('view').hidden = true; $('badge').hidden = true; $('h1').textContent = 'New journal entry'; $('act').innerHTML = ''; $('lead').innerHTML = `<span>${REF}</span>`; rows().forEach((r) => r.remove()); lines.forEach((x) => addRow(x)); $('what').value = what; $('dateBox').uiSet(date); $('whatE').hidden = true; $('what').removeAttribute('aria-invalid'); checkDate(); count(); }
+box.addEventListener('input', (e) => { const i = e.target; if (!i.dataset.side) return; const o = i.closest('.ln').querySelector(`[data-side="${i.dataset.side === 'dr' ? 'cr' : 'dr'}"]`); if (i.value && o.value) o.value = ''; });
+box.addEventListener('change', (e) => { const i = e.target; if (i.dataset.side) { const v = cents(i.value); if (v === null) complain(i, 'Numbers only'); else { complain(i); i.value = v ? fmt(v) : ''; } } count(); });
+box.addEventListener('ui:change', (e) => { complain(e.target.querySelector('input')); count(); });
+box.addEventListener('keydown', (e) => { const i = e.target, r = i.closest('[data-ln]'); if (!r) return; if (i.dataset.side && e.key === 'Enter' && !e.metaKey && !e.ctrlKey) { e.preventDefault(); if (!i.value && i.placeholder) i.value = i.placeholder; i.dispatchEvent(new Event('change', { bubbles: true })); const l = rows(); (l[l.indexOf(r) + 1] || l.at(-1)).querySelector('.ui-combo input').focus(); } else if (i.dataset.side && /^Arrow(Up|Down)$/.test(e.key)) { const l = rows(), t = l[l.indexOf(r) + (e.key === 'ArrowUp' ? -1 : 1)]; if (t) { e.preventDefault(); t.querySelector(`[data-side="${i.dataset.side}"]`).focus(); } } else if (i.matches('[data-note]') && e.key === 'Enter' && !e.metaKey && !e.ctrlKey) { e.preventDefault(); r.querySelector('[data-side="dr"]').focus(); } });
+box.addEventListener('paste', (e) => { const text = e.clipboardData?.getData('text/plain') || ''; if (!/\t/.test(text)) return; const r = e.target.closest('[data-ln]'); if (!r) return; e.preventDefault(); let lost = 0; const list = text.trim().split(/\r?\n/).map((x) => { const [a = '', t = '', d = '', c = ''] = x.split('\t').map((v) => v.trim()), q = a.toLowerCase(), code = CODES.find((k) => k === q.slice(0, 4) || ACC[k].name.toLowerCase() === q) || ''; if (!code) lost++; return [code, t || (code ? '' : a), cents(d) || 0, cents(c) || 0]; }); let first; for (const x of list) { const y = addRow(x, r); first ||= y; } if (!used(r)) r.remove(); count(); if (lost) first.querySelector('.ui-combo input').focus(); ui.toast(`${few(list.length, 'line', 'lines')} pasted${lost ? `. ${few(lost, 'account was', 'accounts were')} not found` : ''}`, { kind: lost ? 'warn' : undefined }); });
+document.addEventListener('click', (e) => { const f = (s) => e.target.closest(s);
+  if (f('#fill')) { const [dr, cr] = sides(), d = dr - cr, l = rows().filter((r) => !val(r, 'dr') && !val(r, 'cr')), r = l[0] || addRow(), i = r.querySelector(`[data-side="${d > 0 ? 'cr' : 'dr'}"]`); i.value = fmt(Math.abs(d)); count(); (acct(r) ? i : r.querySelector('.ui-combo input')).focus(); }
+  else if (f('[data-x]')) { const r = f('[data-ln]'), l = rows(), k = l.indexOf(r), keep = [acct(r), note(r), val(r, 'dr'), val(r, 'cr')], was = used(r); r.remove(); count(); const next = rows()[Math.min(k, rows().length - 1)]; next.querySelector('[data-x]').focus(); if (was) ui.toast('Line removed', { action: 'Undo', onAction: () => { addRow(keep, rows()[k] || $('sum')); count(); } }); }
+  else if (f('#useNov')) { $('dateBox').uiSet('2026-11-01'); checkDate(); $('date').focus(); } else if (f('#draft')) ui.toast('Draft saved', { replace: true }); else if (f('#doRev')) ui.open('revDlg', f('#doRev')); else if (f('#other')) { showing = showing === 'back' ? 'first' : 'back'; view(); $('h1').focus({ focusVisible: false }); }
+  else if (f('#copy')) { const l = posted.lines.map((x) => { const v = showing === 'back' ? -x.v : x.v; return [x.code, x.note, Math.max(v, 0), Math.max(-v, 0)]; }); edit(ISO(TODAY), `Copy of ${posted.what}`, l); $('what').focus(); $('what').select(); } });
+$('mode').addEventListener('ui:change', (e) => { e.stopPropagation(); mode = e.detail.value; after(); }); $('dateBox').addEventListener('ui:change', checkDate); $('revBox').addEventListener('ui:change', after); $('every').onchange = $('times').onchange = after;
+$('form').addEventListener('submit', (e) => { e.preventDefault(); post(); }); $('what').addEventListener('input', () => { if ($('what').value.trim()) { $('whatE').hidden = true; $('what').removeAttribute('aria-invalid'); } });
+$('revForm').addEventListener('submit', (e) => { e.preventDefault(); const d = $('revOnBox').uiValue; if (!d) return $('revOn').focus(); posted.rev = d; REF2 = `JE-0${no + 1}`; ui.close('revDlg'); view(); ui.toast(`${REF2} reverses this entry`, { kind: 'good' }); });
+document.addEventListener('ui:state', () => { const s = ui.state, even = [...FIRSTS.slice(0, 3), ['2100', 'Bills still to come', 0, 104000]]; queueMicrotask(() => setTimeout(() => {
+  if (s === 'empty') edit(ISO(TODAY), '', []); else if (s === 'closed-month') edit('2026-10-31', 'October bills that have not come yet', even); else if (s === 'repeats') edit('2026-12-31', 'Insurance used in the month', INS, 'repeat'); else edit('2026-11-30', 'November bills that have not come yet', ['balanced', 'posted', 'reversed'].includes(s) ? even : FIRSTS, 'once');
+  if (s === 'posted' || s === 'reversed') { posted = { date: '2026-11-30', what: 'November bills that have not come yet', lines: entry(), mode: 'once', rev: s === 'reversed' ? '2026-12-01' : '', every: '' }; REF2 = `JE-0${no + 1}`; showing = 'first'; view(); } })); });
+</script>
+</body>
+</html>

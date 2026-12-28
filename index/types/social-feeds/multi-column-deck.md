@@ -4,7 +4,7 @@
 Several feeds side by side, each scrolling on its own; you choose the columns.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Community managers, support and press teams that watch several groups or topics all day.
 - Avoid when: Members come to read for pleasure, or most use a phone.
@@ -18,30 +18,32 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Top bar with Add column and New post.
 2. Columns of 320 px, 12 px apart, as high as the window, in a row that scrolls sideways. Four fit into 1280 px, the last one cut, which shows that there is more.
-3. A column: name and menu on top, then small posts: shop and age, title, two lines of text, picture at 16 to 9, Helpful, answers, Save.
+3. A column: name, number of new posts and menu on top, then small posts: shop and age, title, two lines of text, picture at 16 to 9, Helpful, answers, Save.
 4. The first set: Everything, Questions to answer, one group, Your posts and answers.
+5. A thin line "You have seen the rest" under the new posts of each column.
 
 ## Flow
 
 1. Look across the columns.
-2. A new post arrives: a pill "Show 1 new" appears on every column it belongs to. No column moves.
-3. Press the pill: only that column goes to its top.
+2. A new post arrives: a button "1 new" appears in the heading of every column it belongs to. No column moves and no post is covered.
+3. Press it: only that column goes to its top.
 4. Press answers: they open inside the column. Press the title: the post opens in a window.
 5. Add column: choose from groups, open questions, most helpful, saved. It goes to the right end and is scrolled into view.
 
 ## Behaviour
 
-- Every column scrolls alone, and never passes the scroll on to the page or its neighbour.
-- Order and choice of columns are remembered for each person.
+- Every column scrolls up and down alone, and never passes that on to the page or its neighbour. Sideways moves the row of columns.
+- Remember the order and choice of columns for each person. This demo starts with the first set each time.
 - Move left, Move right and Remove are in the menu of the column. Remove has Undo.
 - The same post may be in two columns. Helpful and answers change in both, open answers only where they were opened.
 - When a post was shown in one column, it is no longer counted as new in the others.
 - Show a post in Your posts and answers as soon as you answered it.
+- A post opened in a window is a step in the browser's history: Back closes it and does not leave the feed. What was typed is still in the field.
 
 ## States
 
 - default: four columns.
-- new-waiting: pills on three columns.
+- new-waiting: a number of new posts in the heading of three columns.
 - adding: the list of columns; those in use are marked "Already there".
 - empty: "Start with four columns" or "Choose myself".
 
@@ -53,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column at a time, as wide as the screen. A row of icons on top names the columns, with a dot where something is new; swipe sideways for the next. It works, but it has lost its point: offer the single-column feed there.
+One column at a time, as wide as the screen. A row of names with icons on top scrolls sideways, with a dot where something is new; swipe sideways for the next. It works, but it has lost its point: offer the single-column feed there.
 
 ## Accessibility
 
@@ -76,3 +78,12 @@ One column at a time, as wide as the screen. A row of icons on top names the col
 - [Three-column social layout](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/three-column-social-layout.md): Groups at the left, the feed in the middle, events and people at the right.
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [Compact headline feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/compact-headline-feed.md): One text line per post with votes and answers, about 22 on a screen.
+
+## Tested by agents, not by people
+
+- Feel: Everything is there at once. Good for work, tiring for reading.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 5.7 of 7
+- Easy: One group needs no press at a desk if it has a column.; A thread stays open while you look elsewhere.; Each heading says how many posts are new.
+- Hard: The same post stands in two columns.; The fourth column is cut off at 1280 px.; Small text and small pictures.; With Tab you go through a whole column before the next one; the keys 1 to 9 jump, but nothing on the page says so.
+- Still open: The demo does not remember the chosen columns.; The keys 1 to 9 are not shown anywhere on the page.
+- Verdict: ship-with-caveats

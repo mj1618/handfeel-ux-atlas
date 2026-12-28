@@ -4,12 +4,12 @@
 A wall of pictures in columns; press one to read it, or save it for later.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Ideas, craft, design, shops and food: places where people look around and collect.
 - Avoid when: People need to talk, find something again, or read in the order of time.
 - Gains: Eight to ten pictures at once: the eye chooses, not the order; Every picture keeps its own shape; Saving takes one press and makes people come back
-- Costs: No order by time and no sense of being done; Text posts and questions get lost between pictures; Weak pictures make the whole page weak
+- Costs: Does not show what is new or when you are done; Text posts and questions get lost between pictures; Weak pictures make the whole page weak
 - Seen in: Pinterest
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/masonry-picture-feed.html (add `?state=open`, `?state=saved`, `?state=loading`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/masonry-picture-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/masonry-picture-feed-phone.jpg)
@@ -38,6 +38,8 @@ Rebuild it with the product's own components. Not tested yet.
 - 20 tiles, then "Show more". A button, not endless scrolling, so the end can be reached.
 - What is saved shows a dark Saved button all the time.
 - A hidden post leaves a small tile with Undo until the page is opened again.
+- Nothing here says what is new or when you are done. If people need that, offer a second view in the order of time.
+- A post opened in a window is a step in the browser's history: Back closes it and does not leave the feed. What was typed is still in the field.
 
 ## States
 
@@ -78,3 +80,12 @@ Two columns, 12 px apart. Save is always visible, as a round 44 px button on the
 - [Masonry grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
 - [Full-screen one-at-a-time feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/full-screen-one-at-a-time-feed.md): One post or film fills the screen; swipe up for the next.
 - [Single-column feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
+
+## Tested by agents, not by people
+
+- Feel: Pleasant to look around in, useless for keeping up.
+- Reached 8 of 10 goals, 2.8 presses on average, ease 4.8 of 7
+- Easy: One press on a filter shows one group.; Saving works on the tile, and Saved is one of the filters.
+- Hard: No way to see what is new.; Text posts are small grey tiles; the warning about prices is near the bottom.; On a phone the filter for a group must be scrolled into view.
+- Still open: Not for keeping up: offer a view in the order of time beside it.
+- Verdict: ship-with-caveats

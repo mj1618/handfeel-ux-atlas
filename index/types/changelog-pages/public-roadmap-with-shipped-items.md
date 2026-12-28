@@ -4,19 +4,19 @@
 Ideas, plans, current work and shipped items stand side by side, and people vote.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products made close to their customers, where the same wishes arrive every week
 - Avoid when: Plans are secret or change weekly, or nobody will answer suggestions
 - Gains: Answers "is this coming?" with one link; Votes show how many people share a wish; Voters hear by themselves when it ships; Saying no in public, with a reason, ends the asking
-- Costs: Rough times are still read as promises; Competitors read it too; Votes favour loud groups and many small customers; Only the last months of changes: it does not replace a changelog
+- Costs: Rough times are still read as promises; Competitors read it too; Votes favour loud groups and many small customers; Only the last months of changes: it does not replace a changelog; Lists what is going away without saying how to deal with it
 - Seen in: GitHub, Level, Products that use Canny
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/public-roadmap-with-shipped-items.html (add `?state=voted`, `?state=suggest`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/public-roadmap-with-shipped-items.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/public-roadmap-with-shipped-items-phone.jpg)
 
 ## Anatomy
 
-1. Title, one line and "Get updates"
+1. Title, one line and "Get updates". The account stands in the header, because a vote signs you up for mail
 2. Menu for the part of the product, order (most votes or last moved), and the main button "Suggest something"
 3. One sentence that times are guesses
 4. Four columns: Thinking about, Planned, Being built, Shipped. Each says what the stage means
@@ -41,7 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Times are a season or half a year, never a day. Items under Thinking about have none
 - Shipped keeps 90 days, then the item lives only in the changelog
 - When an item ships, everybody who voted gets one mail
-- Similar items are found by the words typed, up to three, best match first
+- Similar items are found by the beginnings of the words typed, up to three, best match first
 - Not planned stays public, so nobody suggests it again without knowing why
 
 ## States
@@ -51,13 +51,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Suggest: field, similar items, how you do it now
 - Column without items for the chosen part: "Nothing here for Stock"
 - Suggestion too short: asks for a few words, keeps what was typed
-- Not signed in: the first vote asks for an email address, then counts
+- Not signed in (not in the demo): the first vote asks for an email address, then counts
 
 ## Keyboard
 
 - Tab: title, then vote button of each item, column by column
 - Space on a vote: on and off, focus stays
 - Escape: closes the detail and returns to the item
+- Enter in the suggestion field: sends it. It never votes for a similar item
 
 ## On a phone
 
@@ -85,6 +86,15 @@ One stage at a time, chosen in tabs with numbers that stay under the header. It 
 
 ## Also consider
 
-- [Dated changelog stream](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/dated-changelog-stream.md): Releases run down one page by date: one story with a picture, then short lines.
+- [Changelog stream by date](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/dated-changelog-stream.md): Releases run down one page by date: one story with a picture, then short lines.
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [Ranked list by votes](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/ranked-list-by-votes.md) in Directory pages: Entries are numbered by votes, for the week, the month or the year.
+
+## Tested by agents, not by people
+
+- Feel: Clear and honest. The only page that can say: not yet, but we are thinking about it.
+- Reached 2 of 10 goals, 0.2 presses on average, ease 3.3 of 7
+- Easy: Is this coming? has an answer without a press at a desk; Voting, taking the vote back, and finding a similar wish while typing
+- Hard: Everything that has already happened in detail
+- Still open: Does not replace a changelog: on its own it answered one of five questions.
+- Verdict: ship-with-caveats

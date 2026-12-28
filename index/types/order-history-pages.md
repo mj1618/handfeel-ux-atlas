@@ -3,54 +3,54 @@
 
 Find something I bought, see where it is, send it back or buy it again.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: my orders, your orders, purchase history, past orders, order list, orders overview, buy again page, reorder page, company orders, B2B order history, spending by month.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+5 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: my orders, your orders, purchase history, past orders, order history, past purchases, order list, orders overview, buy again page, reorder page, company orders, B2B order history, spending by month.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you run a normal shop and people order a few times a year: **Order cards by date** (`order-cards-by-date`). They remember what it looked like and roughly when, not the number. Pictures and a date on every card fit that, and each card carries its own next step.
 - If most visits ask "where is it?", or orders are often under way for days: **Open orders first, then past orders** (`open-orders-then-past`). The next arrival is the biggest thing on the page, with its steps. Finished orders shrink to one row each and stay out of the way.
-- If people buy the same things again: food, office supplies, pet food, refills: **Purchased items list** (`purchased-items-list`). One line per product with last quantity and today's price. Nobody has to remember which order it was in.
+- If people buy the same things again: food, office supplies, pet food, refills: **Purchased items list** (`purchased-items-list`). One line per product with last quantity and today's price, and one press buys it. Nobody has to remember which order it was in. Keep an order list beside it for returns and invoices.
 - If several people buy for one company, and somebody checks it against the books: **Orders table for business buyers** (`orders-table-for-business-buyers`). Buyer, reference, total and invoice stand in columns that can be filtered, sorted, ticked and exported.
-- If the question is "how much did we spend?": **Orders by month with totals** (`order-history-by-month-with-totals`). Months add up by themselves, refunds are taken off, and a search turns the totals into the cost of that product.
+- If the question is "how much did we spend?": **Orders by month with totals** (`order-history-by-month-with-totals`). Months add up by themselves, refunds are taken off, and a search turns the totals into the cost of that product. For single invoices and references take the table.
 - If you are unsure, or only have time for one: **Order cards by date** (`order-cards-by-date`). It answers every question acceptably. Put open orders on top once people often have more than one, and add the product list when they start to reorder.
 
 ## Compare
 
 | Option | First thing you see | Where is my parcel? | Buy one thing again | With 150 orders | Matching the books | On a phone |
 |---|---|---|---|---|---|---|
-| Order cards by date | Newest order, with pictures | Good: on its card | Fair: whole order at once | Weak: 3 per screen, search | Weak: one invoice at a time | Good: long scroll |
-| Open orders first, then past orders | The next arrival, very large | Best: steps, no press | Fair: whole order at once | Good: 60 px rows | Weak: one invoice at a time | Good: past orders start low |
-| Purchased items list | What you buy most | Weak: one line on top | Best: one press, your quantity | Best: 18 lines | None | Good: big buttons |
-| Orders table for business buyers | Rows, or what needs approval | Fair: status only | Weak: open the order | Best: filter, sort, pages | Best: reference, invoice, export | Fair: two columns drop out |
-| Orders by month with totals | What this year cost | Fair: status in the month | Weak: open the order | Good: 12 lines a year | Good: refunds taken off, export | Good: bars under the names |
+| Order cards by date | Newest order, with pictures | Good: on its card | Fair: open the order first | Weak: 3 per screen, search | Weak: one invoice at a time | Good: long scroll |
+| Open orders first, then past orders | The next arrival, very large | Best: steps, no press | Fair: open the order first | Good: 60 px rows | Weak: one invoice at a time | Good: past orders start low |
+| Purchased items list | What you buy most | Fair: a note per product | Best: one press, your quantity | Best: 18 lines | Weak: invoice behind the dates | Good: big buttons |
+| Orders table for business buyers | Rows, or what needs approval | Fair: the day needs a press | Fair: open the order first | Best: filter, sort, pages | Best: reference, invoice, export | Fair: two columns drop out |
+| Orders by month with totals | What this year cost | Fair: the day needs a press | Fair: open the order first | Good: 12 lines a year | Good: refunds taken off, export | Good: bars under the names |
 
 ## Options
 
 ### 1. Order cards by date (`order-cards-by-date`)
 
-One card per order, newest first, with pictures, arrival day and its next action. Best for: Shops where people order a few times a year and recognise things by picture. Avoid when: Somebody has ten orders a week, or needs totals and references in columns.
+One card per order, newest first, with pictures, arrival day and its next action. Best for: Shops where people order a few times a year and recognise things by picture. Avoid when: Somebody has ten orders a week, or needs totals and references in columns. In the test: Every goal goes the way you expect. Pictures find the order for you, but a lot of scrolling lies between them.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/order-cards-by-date.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/order-cards-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/order-cards-by-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/order-cards-by-date.html)
 
 ### 2. Open orders first, then past orders (`open-orders-then-past`)
 
-Orders on the way are big with their steps; finished ones are short rows below. Best for: Shops where most visits ask where the parcel is, or where orders take days or weeks. Avoid when: Orders arrive the same day or are downloads. Then the top is almost always empty.
+Orders on the way are big with their steps; finished ones are short rows below. Best for: Shops where most visits ask where the parcel is, or where orders take days or weeks. Avoid when: Orders arrive the same day or are downloads. Then the top is almost always empty. In the test: The question about the parcel is answered before you ask. Everything older is a tidy list underneath.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/open-orders-then-past.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/open-orders-then-past-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/open-orders-then-past.html)
 
 ### 3. Purchased items list (`purchased-items-list`)
 
-Every product you ever bought, once, with how often, your quantity and Buy again. Best for: Food, office and cleaning supplies, pet food, spare parts: anything bought again. Avoid when: Clothes, gifts, furniture and other things people buy once.
+Every product you ever bought, once, with how often, your quantity and Buy again. Best for: Food, office and cleaning supplies, pet food, spare parts: anything bought again. Avoid when: Clothes, gifts, furniture and other things people buy once. In the test: Buying again is almost no work. Ask it about an order instead of a product and you have to dig.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/purchased-items-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/purchased-items-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/purchased-items-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/purchased-items-list.html)
 
 ### 4. Orders table for business buyers (`orders-table-for-business-buyers`)
 
-A table with buyer, reference, status, total and invoice, to filter, tick and export. Best for: Companies with several buyers, an accountant, and order numbers of their own. Avoid when: People buy for themselves. A table of numbers tells them nothing.
+A table with buyer, reference, status, total and invoice, to filter, tick and export. Best for: Companies with several buyers, an accountant, and order numbers of their own. Avoid when: People buy for themselves. A table of numbers tells them nothing. In the test: Fast for somebody with a reference or a buyer in mind, blank for somebody who remembers a product.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/orders-table-for-business-buyers.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/orders-table-for-business-buyers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/orders-table-for-business-buyers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/orders-table-for-business-buyers.html)
 
 ### 5. Orders by month with totals (`order-history-by-month-with-totals`)
 
-Months fold open to their orders; each shows a bar and what was spent, refunds off. Best for: People who watch a budget: small offices, schools, households buying food. Avoid when: There is less than an order a month. Then most lines are empty.
+Months fold open to their orders; each shows a bar and what was spent, refunds off. Best for: People who watch a budget: small offices, schools, households buying food. Avoid when: There is less than an order a month. Then most lines are empty. In the test: Reads like a bank statement with pictures. Good while the thing is recent, a guess when it is older.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/order-history-by-month-with-totals.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/order-history-by-month-with-totals.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/order-history-by-month-with-totals-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/order-history-by-month-with-totals.html)
 
 ## Pitfalls
@@ -58,6 +58,8 @@ Months fold open to their orders; each shows a bar and what was spent, refunds o
 - Search that only knows order numbers. People type "chair" or "toner".
 - Search that only looks at the last three months while saying "nothing found". Search everything, and say so.
 - A status without a date: "Shipped". Write the day it arrives.
+- Buy again only for the whole order. Five products land in the basket when one was wanted. Give each product its own button, and the basket a way to take one out.
+- Rows that light up under the pointer but only open when the exact words are pressed. Let the whole row open.
 - Buy again that silently leaves out what is no longer sold, or fails as a whole. Add the rest and name what is missing.
 - A Return button on something that can no longer go back, or none at all without saying why.
 - A payment that failed or a missed delivery sitting in the list like any other order. It goes on top, with the deadline.
@@ -66,6 +68,31 @@ Months fold open to their orders; each shows a bar and what was spent, refunds o
 - Old prices beside a Buy again button. Show today's price, and the old one only if it changed.
 - Months that do not add up to the bank statement, because refunds are left out.
 - Opening an order loses the place in the list.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Most shops, and when you can only build one: **Order cards by date**. It reached every goal without a wrong turn, shows the arrival day on the card, and is the only one with Return items on the list itself.
+- Best for "Where is my parcel?": **Open orders first, then past orders**. Day and steps stand on the page. At 1280 px that goal needed no press at all.
+- Best for Buying the same things again: **Purchased items list**. One press with last time's quantity already set. The others took two or three. Weakest for returns and for one certain parcel, so put an order list beside it.
+- Best for Invoices, references and several buyers: **Orders table for business buyers**. The invoice opens from the row, and buyer and reference are columns to filter and export. Weak for people who remember the product, not the number.
+- Best for "What did we spend?": **Orders by month with totals**. Sums per month with refunds taken off, and a search that turns them into the cost of one product. Not for finding things from other years.
+
+Goals:
+1. Renee's screen holder has not turned up. What day does it come, and has it left?
+2. The printer is nearly out of sheets. Get the same number as last time, nothing else.
+3. The pens that came last week are the wrong colour. Send only those back.
+4. The bookkeeper wants the tax document for the two seats from early this month, and what we paid in the end.
+5. Hard case: a thing we type on broke. When did one last really reach us, and can we get another?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Order cards by date | 5/5 | 2 | 5/5 | 5.6 | 5/5 | 2.4 | 5/5 | 5.4 | 0 |
+| Open orders first, then past orders | 5/5 | 2 | 5/5 | 5.6 | 5/5 | 2.2 | 5/5 | 5 | 0 |
+| Purchased items list | 5/5 | 2.8 | 4/5 | 5 | 5/5 | 2.8 | 4/5 | 5 | 2 |
+| Orders table for business buyers | 5/5 | 2.6 | 5/5 | 5 | 5/5 | 2.6 | 5/5 | 4.8 | 0 |
+| Orders by month with totals | 5/5 | 2.4 | 5/5 | 5.2 | 5/5 | 2.4 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

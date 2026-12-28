@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Classes, communities and whole companies, where you do not know every address.
 - Avoid when: The data is sensitive, or each new person costs money without anybody checking.
 - Gains: No addresses to collect, type or correct; Works in a chat, an email or on a poster; People at your domain stop starting a second team by accident
-- Costs: A link can travel further than you meant; Costs can grow without anybody deciding; Everybody comes in with the same role; Somebody still has to send the link
+- Costs: A link can travel further than you meant; Costs can grow without anybody deciding; Everybody comes in with the same role; Somebody still has to send the link; A new role also applies to the link already shared
 - Seen in: Slack, Linear, Notion
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/link-or-domain.html (add `?state=off`, `?state=requests`, `?state=link-full`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/link-or-domain.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/link-or-domain-phone.jpg)
@@ -37,7 +37,7 @@ Rebuild it with the product's own components.
 - New links start with the lowest role, 7 days and 40 people
 - The link ends at whichever limit comes first. The next person sees that it has ended and whom to ask
 - "New link" asks first, then the old one stops at once. People who joined stay
-- Changing the role counts for people who join from then on
+- Changing the role counts for people who join from then on, also with a link that was shared earlier. The message says so
 - Public mail domains are refused. A pasted web address is cut down to its domain. A new domain opens the team only once a link sent to an address there is confirmed
 - Removing somebody who came by link reminds you that the link still works
 - Letting in, declining and removing can be undone
@@ -90,9 +90,9 @@ The link gets the full width with two buttons below. The role gets a full line, 
 
 ## Tested by agents, not by people
 
-- Feel: Very little work, and a slight worry about who else gets the link. The limits help.
-- Reached 4 of 10 goals, 1.2 presses on average, ease 2.8 of 7
-- Easy: Copying the link; Setting an end and a number; Letting people in who ask
-- Hard: Noticing that the link gives Viewer until it is changed; Telling the two "They join as" lists apart
+- Feel: Very little work, and a slight worry about who else has the link.
+- Reached 4 of 10 goals, 1.2 presses on average, ease 2.6 of 7
+- Easy: Letting in any number of people; Stopping a link that got out
+- Hard: Knowing who is still missing; Changing the role without changing it for everybody who has the link
 - Still open: One link means one role for everybody who uses it.
 - Verdict: ship

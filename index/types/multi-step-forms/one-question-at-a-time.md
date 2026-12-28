@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Header: the organisation’s name, Save and leave. A 4 px bar under it, full width
-2. One row: Back, “Question 3 of at most 14”, and Your answers at the right
+2. One row: Back, “Question 3 of up to 14”, and Your answers at the right
 3. Sometimes one line that says what the last answer did: “You are not the only owner, so there are 2 short questions about the other one.”
 4. The question as the page title, 24 px
 5. One sentence on why it is asked
@@ -36,7 +36,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- The total is worked out from the path: the most questions it can still be. It only shrinks as the forks are answered: “of at most 14”, “of at most 12”, “of 11”. Never guess it
+- The total is worked out from the path: the most questions it can still be. It only shrinks as the forks are answered: “of up to 14”, “of up to 12”, “of 11”. Never guess it
 - The bar is answered ÷ (answered + this one + the most that could follow). It never goes back unless an earlier answer is changed
 - Answers to questions that no longer apply are dropped when the person continues, and the next page says so
 - A changed answer that makes a later one wrong brings that question up again with the old answer marked and the reason under it
@@ -78,7 +78,7 @@ Continue sticks to the bottom at full width. The numbers and “or press Enter�
 
 - A question as people say it: “Where is your business registered?”
 - Why, in one sentence: “By law we have to know everybody who owns a large part.”
-- Never “3 of 12” when the total can change: say “3 of at most 14”. A range such as “3 of 13 to 14” is harder to read
+- Never “3 of 12” when the total can change: say “3 of up to 14”. A range such as “3 of 13 to 14” is harder to read
 - When it ends early, say what cannot be done and why, without blame: “We cannot open your account yet”
 
 ## The same job elsewhere

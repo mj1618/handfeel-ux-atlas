@@ -4,12 +4,12 @@
 Once a day, one finished page: open questions, the best posts, the rest as titles.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Busy members, company news and quiet communities where nobody wants to check all day.
 - Avoid when: Answers are needed within the hour, or people come to chat.
 - Gains: It has a real end, and says how long it takes; Puts unanswered questions in front of everybody once a day; The same content works as an email
-- Costs: Answers come up to a day late; Somebody or some rule decides what is on top; Dull on days with three posts, long after a week away
+- Costs: Answers come up to a day late, and one group alone cannot be read; Somebody or some rule decides what is on top; Dull on days with three posts, long after a week away
 - Seen in: Discourse (activity summary email)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/daily-digest-feed.html (add `?state=missed-days`, `?state=nothing`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/daily-digest-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/daily-digest-feed-phone.jpg)
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - After more than one missed day: one page for all of them with the five best, the rest as titles by day, and "Read them day by day".
 - The person sets the time, the days, and whether it also comes by email. With no days left it is off.
 - Reading time: 180 words a minute plus a few seconds for each post, rounded, never under one minute.
+- A post opened in a window is a step in the browser's history: Back closes it and does not leave the feed. What was typed is still in the field.
 
 ## States
 
@@ -56,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The list of days becomes two buttons on top, "Day before" and "Day after". The large picture goes above its title. Otherwise the same page.
+The list of days becomes two buttons on top, "Day before" and "Day after". The large picture goes above its title. "Change the time" stands under the end of the page. Otherwise the same page.
 
 ## Accessibility
 
@@ -81,3 +82,12 @@ The list of days becomes two buttons on top, "Day before" and "Day after". The l
 - [While you were away summary](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 - [AI summary inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/summary-first.md) in Inbox pages: A page of things to do and to know, each linked to its message.
 - [Compact headline feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/compact-headline-feed.md): One text line per post with votes and answers, about 22 on a screen.
+
+## Tested by agents, not by people
+
+- Feel: Calm. You are told how long it takes and when it is over, but what is urgent is at the very bottom.
+- Reached 8 of 10 goals, 3.6 presses on average, ease 3.8 of 7
+- Easy: The end is clear and says when the next one comes.; Open questions come first, with a field.
+- Hard: One group alone cannot be read.; A fresh cry for help is not in the digest, only under its end.
+- Still open: No filter by group.; On a phone the message after saving covers the bottom rows for a few seconds.
+- Verdict: ship-with-caveats

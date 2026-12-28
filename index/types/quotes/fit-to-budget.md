@@ -60,7 +60,7 @@ A new idea of this library, not seen in a product yet. When a quote is too high 
 
 ## On a phone
 
-The box comes first and is as wide as the screen. The button stands under the text of each changed line. Total, number of changes and Accept stay in a bar at the bottom.
+The box comes first and is as wide as the screen. The button stands under the text of each changed line. "Back to the full quote" stands at the end of the box. Total, number of changes and Accept stay in a bar at the bottom.
 
 ## Accessibility
 

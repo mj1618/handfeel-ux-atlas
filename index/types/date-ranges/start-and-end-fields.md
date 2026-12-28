@@ -32,14 +32,14 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Both ends count: 4 to 15 January is 12 days.
-- A new start after the current end moves the end along and keeps the length. The line says so: "26 days, Mon 1 Mar to Fri 26 Mar. End moved from Fri 19 Feb."
+- A new start before the current end leaves the end alone. A new start after it moves the end along and keeps the length. The line says so: "26 days, Mon 1 Mar to Fri 26 Mar. End moved from Fri 19 Feb."
 - In the calendar, a day before the start becomes the new start, and the end is asked for again.
 - A typed end before the start is an error at the end field. Nothing is changed.
 - Without a year, the start is the next such day from today and the end is the next such day from the start. So 28 December to 5 January crosses the year.
 - A length is counted from the start: "10 days", "2 weeks", "3 months". Three months from 18 January end on 17 April.
 - The months stay where they are between the two presses.
-- Typing is read when the field is left or on Enter, never key by key.
-- Ticking No end date empties and disables the end. Unticking puts the focus there.
+- Typing is read when the field is left or on Enter, never key by key. When the calendar has just put the focus back in a field, the first press there selects the whole date, so typing replaces it.
+- Ticking No end date empties and disables the end. Unticking brings the old end back and puts the focus there.
 - Days in the past are blocked here, because these dates are plans. Leave them open for records.
 
 ## States
@@ -60,10 +60,11 @@ Rebuild it with the product's own components.
 - In the months: arrows, Home, End, Page Up, Page Down, with Shift by year. Enter: choose
 - Escape: close the calendar, with the focus back in the field that was being filled
 - Tab out of the calendar: it closes
+- A letter or digit typed in the months goes to the field with the ring
 
 ## On a phone
 
-The two fields stay side by side down to 360 px. The calendar opens under them with one month and 44 px days, so both dates stay in sight.
+The two fields stay side by side when each has at least 160 px, and stand under each other on narrower phones, so the year is never cut off. The calendar opens under them with one month and 44 px days, so both dates stay in sight.
 
 ## Accessibility
 
@@ -95,9 +96,9 @@ The two fields stay side by side down to 360 px. The calendar opens under them w
 
 ## Tested by agents, not by people
 
-- Feel: Plain and predictable: you always see which of the two dates the next press will fill.
-- Reached 8 of 10 goals, 2.3 presses on average, ease 4.9 of 7
-- Easy: One end can be changed alone in two presses; The line below counts the days and names the weekdays; Nonsense and past dates get a clear answer and stay in the box
-- Hard: A whole month still needs both its first and last day; "1 jan" after a start on 14 January becomes the year after; only the day count, 353, gives it away
-- Still open: Tab goes from the start box to its calendar button before the end box. Enter goes straight to the end only when it is empty.
+- Feel: Plain and forgiving: two ordinary fields, and the line below tells you at once what you have said.
+- Reached 6 of 10 goals, 2.3 presses on average, ease 4.1 of 7
+- Easy: One end can be changed alone; "2 weeks" works as an end; The line below counts the days and names the weekdays
+- Hard: A whole month needs both its first and its last day; "3 jan" after a start in February becomes the year after; only the day count, 318, gives it away
+- Still open: Tab goes from the start field to its calendar button before the end field. Enter goes straight on only when the end is empty.
 - Verdict: ship

@@ -84,6 +84,7 @@ Only the result is shown. A bar at the bottom names the choice, "Change: Visits 
 
 - [Metric tree](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
 - [Report menu with standard reports](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/report-menu.md): A list of named reports at the side. Each one has the same chart and table.
+- [Report builders](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md): Get the figures you need from your data, trust them, and use them again next month.
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
 
 ## Tested by agents, not by people

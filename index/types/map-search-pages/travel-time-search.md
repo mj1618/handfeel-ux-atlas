@@ -4,12 +4,12 @@
 Say where you need to be and how fast. The map shows every place that works.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Homes, jobs, schools and care chosen by the daily trip, above all for two people with two trips
 - Avoid when: Short stays and shops, or no reliable travel times for the region
 - Gains: Asks the question people really have, and nobody has to know suburb names; Finds places next to a fast train that a circle on a map leaves out; Two trips at once: the shape shows where both fit; The minutes stand in every row
-- Costs: Needs travel times for every result, from a paid service or your own data; Three inputs per place before the first look, unless good defaults are set; Minutes are estimates and will be taken as promises
+- Costs: Needs travel times for every result, from a paid service or your own data; Three inputs per place before the first look, unless good defaults are set; Minutes are estimates and will be taken as promises; The first trips are a guess: people who go elsewhere have to change them before anything fits
 - Seen in: Zoopla travel time search, Foxtons commute search, RealScout travel time boundaries
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/travel-time-search.html (add `?state=one-place`, `?state=out-of-reach`, `?state=home-chosen`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/travel-time-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/travel-time-search-phone.jpg)
@@ -27,12 +27,12 @@ Rebuild it with the product's own components. Not tested yet.
 1. The page opens with two trips filled in, so the shape is there at once.
 2. Change the minutes: shape, homes and count change together, and the map fits itself to the new shape.
 3. Add a place: it starts at 30 minutes by train, with the focus on the place.
-4. Point at a row or a pin: the other one lights up. Press a pin for a card with the minutes.
+4. Point at a row or a pin: the other one lights up. Press a pin for a card with the minutes. The page of a home has them too, as "Your trips".
 5. At the end of a short list: "16 more with 25 min to Central Station". Press it to allow the time.
 
 ## Behaviour
 
-- A home is in when every trip is within its time. The shape on the map uses the same rule.
+- A home is in when every trip is within its time, in whole minutes. The shape on the map uses the same rule, small pockets around stations included.
 - Times: 10, 15, 20, 25, 30, 35, 40, 45, 60 minutes. Ways: train (with the walk at both ends), walking, bike, car. A car trip has 4 minutes for parking in it.
 - Order "Shortest trips" is by the sum of all trips. Also newest, cheapest, largest.
 - Train areas are islands around stations. Draw them as they are; do not join them up.
@@ -48,13 +48,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Two places (default).
 - One place: one shape.
-- Out of reach: "No home is within reach of all your places", how many each place has on its own, then "Allow 60 min to Ferry Terminal", "Leave out Ferry Terminal" and "Any rent", with the number each brings.
+- Out of reach: "No home is within reach of all your places", how many each place has on its own, then "Allow 60 min to Ferry Terminal", "Leave out Ferry Terminal", or a filter loosened by the smallest step that helps, such as "Up to $800", with the number each brings.
 - Home chosen: card with the minutes, row marked.
 
 ## Keyboard
 
 - Tab: place, minutes, way, cross, for each trip; then "Add a place"
-- After a change the focus stays on the same field
+- After a change the focus stays on the same field. After a place is removed it goes to "Add a place", or to the count when it was removed by a button under "Nothing within reach"
 - Arrow keys on the map: move it by 90 px
 - + and -: zoom. 0: show every result
 - Tab from the map: into the pins, one stop for all of them. Arrow keys then go to the nearest pin in that direction, Enter opens it, Escape goes back to the map
@@ -88,3 +88,12 @@ The trips are two lines in words: "Central Station, 20 min by train", each with 
 - [Transit Reach and Meet-up Map](https://mj1618.github.io/handfeel-ui-library/components/desktop/transit-reach-meetup-map/component.json): Drag a pin and a minutes slider to light up everywhere transit can take you, then overlap two people. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/transit-reach-meetup-map/)
 - [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
 - [Browse by area page](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/browse-by-area-page.md): Choose an area first: each has a sentence, usual rent and travel time to the centre.
+
+## Tested by agents, not by people
+
+- Feel: Answers the daily trip directly, with minutes in every row. The trips filled in at the start must be yours.
+- Reached 10 of 10 goals, 5.4 presses on average, ease 6.1 of 7
+- Easy: Seeing at once what two trips leave over; Reading the minutes per home without opening it; Getting out of an impossible wish: each button says how many homes it brings
+- Hard: Starting with somebody else's trips: on a phone, removing one takes three presses; Looking outside the reach: the cheapest home here is only the cheapest within the line
+- Still open: With some trips one home stands a few metres outside the drawn line although it counts as within reach; Needs real travel times; those in the demo are estimates
+- Verdict: ship-with-caveats

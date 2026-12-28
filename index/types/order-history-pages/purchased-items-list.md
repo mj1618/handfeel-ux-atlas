@@ -4,12 +4,12 @@
 Every product you ever bought, once, with how often, your quantity and Buy again.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Food, office and cleaning supplies, pet food, spare parts: anything bought again
 - Avoid when: Clothes, gifts, furniture and other things people buy once
 - Gains: A whole reorder without leaving the page; 149 orders shrink to 18 lines; Shows what is already on its way, so nobody orders twice; A place to offer the successor of something no longer sold
-- Costs: The state of an order is only one line on top; No totals, invoices or returns here; Needs an order list beside it for everything else; Lists what people would rather forget, so let them hide a product
+- Costs: Orders on the way are one line on top and a note per product, not a list; Invoices and returns are two presses away, behind the dates of a product, and there are no totals; Needs an order list beside it for everything else; Lists what people would rather forget, so let them hide a product
 - Seen in: Walmart (Easy Reorder), Grocery sites in Baymard's research
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/purchased-items-list.html (add `?state=searched`, `?state=no-longer-sold`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/purchased-items-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/purchased-items-list-phone.jpg)
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - One line per product and size. Cancelled orders do not count.
 - The rhythm ("About every 3 weeks") shows from four purchases on, as the time between the first and the last divided by the times. Say about, never predict.
-- The note under the name, first that fits: in your basket, on the way with its day, no longer sold, out of stock until.
+- The note under the name, first that fits: in your basket, on the way with its day, no longer sold, out of stock until. The note about the way opens that order.
 - Price is today's. If it changed since the last time, "was $23.90" stands under it.
 - No longer sold: grey picture, no price. If there is a successor, its picture, name, price and "Add this one". If not, "Nothing like it in the shop now".
 - Out of stock: "Email me when it is back" in place of the buttons. Pressing it again takes it back.
@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab in a row: times bought, minus, quantity, plus, Buy again
+- Tab in a row: the note if it is a link, times bought, minus, quantity, plus, Buy again
 - Arrow up and down in the quantity: one more, one fewer
 - Focus stays on Buy again after a press
 - Escape closes the list of dates
@@ -68,7 +68,8 @@ Picture at the left. Name and price, then how often, then quantity and Buy again
 
 - A list with a heading per product
 - The quantity is named after the product: "How many: Oat milk, 12 x 1 L"
-- The bar is a status region: "3 x Coffee beans added"
+- The bar is a status region: "3 x Coffee beans added". A search says how many products it found
+- Every Buy again is named after its product
 - Kinds are toggle buttons with aria-pressed
 
 ## Wording
@@ -91,3 +92,12 @@ Picture at the left. Name and price, then how often, then quantity and Buy again
 - [Personalised home with Buy again](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/personal-home-for-returning-customers.md) in Shop home pages: Signed-in customers see what is running low, their order and past buys.
 - [Quick add from the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
 - [Saved list with add to basket](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/saved-list-with-add-to-basket.md) in Saved items and wish list pages: Everything you saved in one list, with today's price and a buy button on each row.
+
+## Tested by agents, not by people
+
+- Feel: Buying again is almost no work. Ask it about an order instead of a product and you have to dig.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5 of 7
+- Easy: One press for the usual quantity of the usual thing; The trap in the hard goal does not exist here, because cancelled orders do not count; A note on the row says when more of it is already on the way
+- Hard: Track on the strip only knows the next arrival, not the one you mean; Returns and invoices are behind "Bought 7 times", and nothing says so; There is no total anywhere
+- Still open: Needs an order list beside it. On its own it took the most presses for a return and an invoice.
+- Verdict: ship-with-caveats

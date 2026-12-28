@@ -91,8 +91,8 @@ One column with each list below its label. The summary comes after the times, an
 ## Tested by agents, not by people
 
 - Feel: Reassuring. It says who gets what, what stops, and what can be taken back.
-- Reached 2 of 10 goals, 0.7 presses on average, ease 2 of 7
-- Easy: Handing everything to one person; Reading afterwards what was done and what still waits
-- Hard: Understanding the mailbox row on first sight; Seeing the time choices on a phone: they are below five lists
+- Reached 2 of 10 goals, 0.8 presses on average, ease 2 of 7
+- Easy: Handing everything to one person; Ending access tonight or on a date; Reading afterwards what was done and what still waits
+- Hard: Seeing at the start that one row still needs an answer
 - Still open: The default is 6:00 pm today, not now. Somebody in a hurry must notice the red button says so.
 - Verdict: ship

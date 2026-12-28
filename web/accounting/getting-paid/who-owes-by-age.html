@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aged receivables table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); } p { margin: 0; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); } .top nav { display: flex; gap: var(--sp-5); margin-left: var(--sp-5); } .top nav a { padding: 4px 0; color: var(--text-muted); text-decoration: none; } .top nav a:hover, .top nav [aria-current] { color: var(--text); } .top nav [aria-current] { font-weight: var(--fw-medium); }
+  .wrap { max-width: 1184px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .t-small { font-size: var(--fs-13); line-height: 20px; } .t-muted { color: var(--text-muted); } .late { color: var(--bad); }
+  h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } :is(h1, h2, h3)[tabindex]:focus { outline: none; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; } .top nav { display: none; } .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } }
+  .only-m { display: none; } @container ui-table (max-width: 640px) { .only-m { display: inline; } .only-d { display: none; } }
+  /* ---- this option ---- */
+  .lead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .lead h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .lead__r { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .lead__r .ui-control { width: 220px; }
+  .ages { --a0: color-mix(in oklab, var(--accent) 26%, var(--surface)); --a1: color-mix(in oklab, var(--accent) 48%, var(--surface)); --a2: color-mix(in oklab, var(--accent) 72%, var(--surface)); --a3: var(--accent); --a4: var(--bad); margin: var(--sp-6) 0 var(--sp-5); }
+  .bar { display: flex; gap: 2px; height: 14px; } .bar span { min-width: 3px; background: var(--c); border-radius: 2px; } .bar span.is-off { background: var(--surface-2); }
+  .keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 10px; } .keys button { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; align-items: center; padding: 8px 10px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .keys button::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c); } .keys button:hover { background: var(--wash-1); } .keys [aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); }
+  .keys span { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .keys b { grid-column: 2; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .keys [aria-pressed="true"] span { color: var(--text); }
+  .own { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .own .ui-icon { flex: none; color: var(--text-muted); transition: transform var(--dur-1); } .own[aria-expanded="true"] .ui-icon { transform: rotate(90deg); } .own .ui-two { min-width: 0; } .own:hover .ui-two > span { text-decoration: underline; text-underline-offset: 3px; }
+  .amt { min-height: 32px; padding: 0 6px; margin-right: -6px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; } .amt:hover { background: var(--wash-2); } .nil { color: var(--text-muted); }
+  td.is-hot { background: var(--wash-accent); } #t th:first-child { width: 31%; } #t tfoot td { height: 48px; border-top: 1px solid var(--text); border-bottom: 3px double var(--text); font-weight: var(--fw-strong); } .open > td { border-bottom-color: transparent; }
+  .sub { padding: 4px 0 8px 24px; } .sub .ui-table { font-size: var(--fs-13); } .sub__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; } .sub__foot p { flex: 1 1 220px; }
+  .strip { display: none; } .of { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  @media (max-width: 760px) { .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; } .lead__r, .lead__r .ui-control { width: 100%; } }
+  @container ui-table (max-width: 640px) { .strip { display: flex; margin-top: 6px; height: 6px; } .strip span { background: var(--c); border-radius: 2px; } #t tbody > tr[data-k] { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; } #t tbody > tr[data-k] > [data-m="title"], #t tbody > tr[data-k] > [data-m="meta"] { grid-column: 1; } #t tbody > tr[data-k] > [data-m="end"] { grid-column: 2; } #t tbody > tr[data-k] > [data-m="status"] { grid-column: 1 / -1; grid-row: 2; margin: 0 0 4px 24px; } #t tbody > tr.ui-table__expand { display: block; padding: 0 0 12px; } #t tbody > tr.ui-table__expand[hidden] { display: none; } #t tbody > tr.ui-table__expand > td { display: block; padding: 0; } .sub { padding-left: 24px; } .open { border-bottom: 0 !important; } #t tfoot { display: block; } #t tfoot tr { display: flex; justify-content: space-between; } #t tfoot td { display: none; height: auto; padding: 10px 2px; border: 0; } #t tfoot [data-m] { display: block; } #t tfoot tr { border-top: 1px solid var(--text); border-bottom: 3px double var(--text); } }
+</style>
+</head>
+<body>
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark">L</span><b>Lark and Ladder</b><nav aria-label="Main"><a href="#home">Home</a><a href="#sales" aria-current="page">Sales</a><a href="#bills">Bills</a><a href="#bank">Bank</a><a href="#reports">Reports</a></nav></header>
+<main class="wrap" id="page">
+  <header class="lead"><div><h1>Who owes you</h1><p class="t-muted" id="sub"></p></div>
+    <div class="lead__r"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Find a customer" aria-label="Find a customer"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <button class="ui-btn" data-ui-menu="asof"><span data-ui-label>As of today</span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn" data-ui-menu="from"><span data-ui-label>Age from due date</span><i data-ui-icon="chevron-down sm"></i></button></div></header>
+  <div data-ui-when="default one-customer one-age"><div class="ages"><div class="bar" id="bar" role="img"></div><div class="keys" id="keys" role="group" aria-label="Show one age"></div></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="t"><thead><tr id="hd"></tr></thead><tbody id="b"></tbody><tfoot id="ft"></tfoot></table></div><p class="t-muted" id="none" hidden style="padding:24px 0"></p></div>
+  <div class="ui-empty" data-ui-when="empty" hidden><i data-ui-art="money"></i><h3>Nobody owes you anything</h3><p>All 214 invoices of this year are paid. New ones turn up here on the day you send them.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button">New invoice</button></div></div>
+</main>
+<div class="ui-menu" id="asof" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-v="2026-12-28"><i data-ui-icon="check"></i><span>As of today</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-v="2026-11-30"><i data-ui-icon="check"></i><span>As of 30 November</span></button></div>
+<div class="ui-menu" id="from" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-v="due"><i data-ui-icon="check"></i><span>Age from due date</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-v="sent"><i data-ui-icon="check"></i><span>Age from invoice date</span></button></div>
+<script>
+{
+  /* ---- shared by every option of this type: a painting firm, its customers and 31 open invoices. Amounts are in cents ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const cash = (c) => ui.money(c / 100, ''), money = (c) => ui.money(c / 100);
+  const toCents = (t) => { const s = String(t).replace(/[\s,$]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? Math.round(parseFloat(s) * 100) : NaN; };
+  const TODAY = '2026-12-28', at = (iso) => D.fromIso(iso), day = (iso) => D.text(at(iso)), weekday = (iso) => `${D.DAYS[at(iso).getDay()].slice(0, 3)} ${day(iso)}`, plus = (iso, n) => D.iso(D.addDays(at(iso), n));
+  const gap = (a, b) => Math.round((at(b) - at(a)) / 864e5), lateBy = (iso) => gap(iso, TODAY), plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const dueText = (iso) => { const n = lateBy(iso); return n > 0 ? `${plural(n, 'day')} late` : n === 0 ? 'due today' : `due in ${plural(-n, 'day')}`; };
+  const CUSTOMERS = {
+    bell: ['Bellbird Primary School', 'Helen Marsh', '03 5550 0118', 'office@bellbird.example'], river: ['Riverside Property Management', 'Anton Reyes', '03 5550 0164', 'accounts@riverside.example'], west: ['Westbrook Council', 'Accounts payable', '03 5550 0190', 'payables@westbrook.example'],
+    mill: ['Old Mill Flats', 'Carol Whitby', '03 5550 0127', 'manager@oldmillflats.example'], green: ['Greenfield Real Estate', 'Sam Petrou', '03 5550 0153', 'sam@greenfield.example'], kings: ['Kingsford Medical Centre and Specialist Consulting Rooms', 'Dr Amira Haddad', '03 5550 0171', 'admin@kingsford.example'],
+    acacia: ['Acacia Early Learning Centre', 'Joanne Pike', '03 5550 0139', 'joanne@acacia.example'], dental: ['Northgate Dental', 'Peter Lam', '03 5550 0102', 'accounts@northgate.example'], pell: ['Pellrowe Architects', 'Priya Raghunathan', '03 5550 0185', 'priya@pellrowe.example'],
+    moreau: ['Daniel Moreau', 'Daniel Moreau', '0491 570 156', 'daniel.moreau@mail.example'], summit: ['Summit Physiotherapy', 'Kate Doyle', '03 5550 0146', 'hello@summit.example'], falk: ['Ingrid Falkenrath', 'Ingrid Falkenrath', '0491 570 157', 'ingrid@falkenrath.example'],
+    harlow: ['Harlow and Finch Solicitors', 'Maria Costa', '03 5550 0199', 'maria@harlowfinch.example'], cafe: ['Corner Street Cafe', 'Lee Tran', '03 5550 0111', 'lee@cornerstreet.example'], bakery: ['Harbour Bakery', 'Nina Olsen', '03 5550 0133', 'nina@harbourbakery.example'], okafor: ['Tamsin Okafor', 'Tamsin Okafor', '0491 570 158', 'tamsin@okafor.example'],
+  };
+  const nameOf = (k) => CUSTOMERS[k][0];
+  const INVOICES = [
+    ['2019', 'kings', '2026-09-18', 198000, 0, 'Waiting room, two coats'], ['2025', 'green', '2026-10-09', 110000, 0, 'Unit 4, walls and ceilings'], ['2031', 'mill', '2026-10-28', 240000, 0, 'Stairwells, blocks A and B'], ['2036', 'cafe', '2026-10-30', 56000, 0, 'Shopfront trim'],
+    ['2046', 'bell', '2026-11-06', 385000, 0, 'Classrooms 1 to 4'], ['2052', 'dental', '2026-11-20', 132000, 66000, 'Reception and two surgeries'], ['2058', 'acacia', '2026-11-28', 154000, 0, 'Nap room and hallway'], ['2060', 'cafe', '2026-11-30', 32000, 0, 'Menu wall'],
+    ['2063', 'kings', '2026-11-28', 64000, 0, 'Second coat, consulting room 2'], ['2064', 'summit', '2026-12-14', 93500, 0, 'Treatment rooms'], ['2069', 'falk', '2026-12-14', 118000, 0, 'Living room and stairs'], ['2071', 'river', '2026-12-04', 64000, 0, '12 Quay Street, front door and hall'],
+    ['2072', 'mill', '2026-12-14', 64000, 0, 'Letterbox area'], ['2073', 'green', '2026-12-14', 77000, 0, 'Unit 9, bathroom ceiling'], ['2074', 'river', '2026-12-14', 45000, 0, '8 Mason Lane, bin room doors'], ['2077', 'okafor', '2026-12-17', 29500, 0, 'Two window frames'],
+    ['2078', 'bakery', '2026-12-21', 42000, 0, 'Shop counter wall'], ['2079', 'bell', '2026-12-18', 126500, 0, 'Staff kitchen'], ['2080', 'west', '2026-12-21', 231000, 0, 'Library reading room'], ['2082', 'moreau', '2026-12-28', 175000, 0, 'Garage door and eaves'],
+    ['2083', 'pell', '2026-12-31', 192500, 0, 'Studio, ground floor'], ['2084', 'harlow', '2026-12-29', 104500, 0, 'Meeting room'], ['2085', 'dental', '2026-12-30', 88000, 0, 'Corridor touch-up'], ['2087', 'west', '2027-01-04', 660000, 0, 'Community hall, outside'],
+    ['2088', 'river', '2027-01-05', 121000, 0, '3 Fenton Road, unit 2'], ['2089', 'green', '2027-01-05', 143000, 0, 'Unit 11, whole flat'], ['2090', 'acacia', '2027-01-06', 71500, 0, 'Fence and gate'], ['2091', 'summit', '2027-01-07', 49500, 0, 'Front office'],
+    ['2092', 'river', '2027-01-08', 38500, 0, '12 Quay Street, back fence'], ['2093', 'mill', '2027-01-10', 45000, 0, 'Laundry ceiling'], ['2094', 'bell', '2027-01-11', 297000, 0, 'Assembly hall trim'],
+  ].map(([no, who, due, total, paid, what]) => ({ id: `INV-${no}`, who, due, total, paid, what, left: total - paid }));
+  const invoice = (id) => INVOICES.find((i) => i.id === id), owedBy = (k) => INVOICES.filter((i) => i.who === k);
+
+  /* ---- this option ---- */
+  let AGES = ['Not due yet', '1 to 30 days', '31 to 60 days', '61 to 90 days', 'Over 90 days'], TERMS = 14;
+  /* Paid in December, so they only count when you look back to 30 November */
+  const SINCE = [{ id: 'INV-2040', who: 'west', due: '2026-11-02', left: 198000, what: 'Bus shelter' }, { id: 'INV-2055', who: 'pell', due: '2026-11-25', left: 88000, what: 'Front door' }];
+  const CREDIT = { id: 'Credit CN-0046', who: 'river', left: -4500, what: 'Scratched door frame, not used yet', credit: true, due: '2026-12-01' };
+  const NOTES = { mill: 'Promised $3,040.00 for Friday 1 January.', kings: 'Has a question about INV-2019, open since 14 December.', green: 'Called on 21 December, no answer.', bell: 'Promised for 22 December, nothing came.', falk: 'Reminders are off. You call her yourself.' };
+  let asOf = TODAY, from = 'due', age = null, sort = 'total', dir = -1, open = null, only = null;
+  const issued = (i) => plus(i.due, -TERMS), days = (i) => gap(from === 'due' ? i.due : issued(i), asOf), bucket = (i) => { if (i.credit) return 0; const n = days(i); return n <= 0 ? 0 : n <= 30 ? 1 : n <= 60 ? 2 : n <= 90 ? 3 : 4; };
+  const all = () => [...INVOICES, ...(asOf < TODAY ? SINCE : []), CREDIT].filter((i) => i.credit ? i.due <= asOf : issued(i) <= asOf);
+  function rows() {
+    const m = new Map(); for (const i of all()) { const r = m.get(i.who) ?? { k: i.who, name: nameOf(i.who), a: [0, 0, 0, 0, 0], total: 0, old: -999, list: [] }, b = bucket(i); r.a[b] += i.left; r.total += i.left; r.list.push(i); if (!i.credit) r.old = Math.max(r.old, days(i)); m.set(i.who, r); }
+    const v = (r) => sort === 'name' ? r.name : sort === 'total' ? r.total : r.a[sort];
+    return [...m.values()].filter((r) => ui.matches(r.name, by('q').value) && (age === null || r.a[age])).sort((x, y) => (typeof v(x) === 'string' ? v(x).localeCompare(v(y)) : v(x) - v(y)) * dir || y.old - x.old);
+  }
+  const cell = (r, n) => r.a[n] ? `<button class="amt" type="button" data-cell="${n}" aria-label="${esc(r.name)}, ${AGES[n].toLowerCase()}, ${cash(r.a[n])}, show invoices">${cash(r.a[n])}</button>` : '<span class="nil" aria-label="nothing">–</span>';
+  const oldest = (r) => r.old > 0 ? `oldest ${plural(r.old, 'day')}${from === 'due' ? ' late' : ' old'}` : from === 'due' ? 'nothing late' : 'new';
+  const head = (k, t, num) => `<th${num ? ' class="is-num"' : ''} aria-sort="${sort === k ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button class="ui-sort" data-sort="${k}">${t}${ui.icon('arrow-down')}</button></th>`;
+  function detail(r) {
+    const list = r.list.filter((i) => only === null || bucket(i) === only).sort((a, b) => a.due.localeCompare(b.due)), [, person, phone, mail] = CUSTOMERS[r.k];
+    return `<tr class="ui-table__expand" id="x-${r.k}"><td colspan="7"><div class="sub"><div class="ui-tablewrap"><table class="ui-table ui-table--compact ui-table--reflow"><thead><tr><th>Invoice</th><th>For</th><th>Due</th><th class="is-num">Left to pay</th></tr></thead><tbody>${list.map((i) => `<tr><td data-m="title">${i.credit ? i.id : `<a class="ui-link" href="#${i.id}">${i.id}</a>`}</td><td>${esc(i.what)}</td><td data-m="meta">${i.credit ? '' : `${day(i.due)}, <span${gap(i.due, asOf) > 0 ? ' class="late"' : ''}>${gap(i.due, asOf) > 0 ? `${plural(gap(i.due, asOf), 'day')} late` : gap(i.due, asOf) === 0 ? 'due that day' : 'not due yet'}</span>`}</td><td class="is-num" data-m="end">${cash(i.left)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="sub__foot"><p class="t-small">${NOTES[r.k] ? `${NOTES[r.k]} ` : ''}<span class="t-muted">${esc(person)}, <a class="ui-link" href="tel:${phone.replace(/ /g, '')}">${phone}</a></span></p>${only !== null && list.length < r.list.length ? `<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-every>Show all ${r.list.length}</button>` : ''}<button class="ui-btn ui-btn--sm" type="button" data-state="${esc(mail)}">Email a statement</button></div></div></td></tr>`;
+  }
+  const share = (a) => { const t = a.reduce((s, v) => s + Math.max(0, v), 0); return a.map((v, n) => v > 0 ? `<span style="--c:var(--a${n});flex:${v / t} 1 0"></span>` : '').join(''); };
+  function draw() {
+    const r = rows(), every = all(), sum = AGES.map((_, n) => every.filter((i) => bucket(i) === n).reduce((a, i) => a + i.left, 0)), total = sum.reduce((a, b) => a + b, 0), shown = AGES.map((_, n) => r.reduce((a, x) => a + x.a[n], 0));
+    by('sub').innerHTML = `<b style="color:var(--text)">${money(total)}</b> in all, <b class="late">${money(every.filter((i) => !i.credit && gap(i.due, asOf) > 0).reduce((a, i) => a + i.left, 0))}</b> late`;
+    by('bar').innerHTML = sum.map((v, n) => v <= 0 ? '' : `<span${age !== null && age !== n ? ' class="is-off"' : ''} style="--c:var(--a${n});flex:${v} 1 0"></span>`).join(''); by('bar').setAttribute('aria-label', AGES.map((t, n) => `${t} ${money(sum[n])}`).join(', '));
+    by('keys').innerHTML = AGES.map((t, n) => `<button type="button" data-age="${n}" aria-pressed="${age === n}" style="--c:var(--a${n})"><span>${t}</span><b>${cash(sum[n])}</b></button>`).join('');
+    by('hd').innerHTML = head('name', 'Customer') + AGES.map((t, n) => head(n, t.replace(' days', ''), true)).join('') + head('total', 'Total', true);
+    by('b').innerHTML = r.map((x) => `<tr data-k="${x.k}"${open === x.k ? ' class="open"' : ''}><td data-m="title"><button class="own" type="button" data-open aria-expanded="${open === x.k}">${ui.icon('chevron-right', 'sm')}<span class="ui-two"><span>${esc(x.name)}</span><small>${oldest(x)}</small></span></button></td>${x.a.map((_, n) => `<td class="is-num${age === n ? ' is-hot' : ''}">${cell(x, n)}</td>`).join('')}<td class="is-num" data-m="end">${age === null ? `<b>${cash(x.total)}</b>` : `<b class="only-d">${cash(x.total)}</b><span class="only-m"><b>${cash(x.a[age])}</b><small class="of">of ${cash(x.total)}</small></span>`}</td><td data-m="status" class="only-m" style="padding:0"><div class="bar strip ages" style="margin:4px 0 0">${share(x.a)}</div></td></tr>${open === x.k ? detail(x) : ''}`).join('');
+    by('ft').innerHTML = r.length ? `<tr><td data-m="t">${r.length === 1 ? '1 customer' : `${r.length} customers`}</td>${shown.map((v) => `<td class="is-num">${cash(v)}</td>`).join('')}<td class="is-num" data-m="e">${age === null ? cash(shown.reduce((a, b) => a + b, 0)) : `<span class="only-d">${cash(shown.reduce((a, b) => a + b, 0))}</span><span class="only-m">${cash(shown[age])}</span>`}</td></tr>` : '';
+    by('t').closest('.ui-tablewrap').hidden = !r.length; by('none').hidden = !!r.length; by('none').textContent = `No customer named "${by('q').value}"${age === null ? '' : ` owes anything in ${AGES[age].toLowerCase()}`}.`;
+  }
+  const again = (sel) => { draw(); $(sel)?.focus({ preventScroll: true }); };
+  by('page').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const k = b.closest('[data-k]')?.dataset.k, x = b.closest('.ui-table__expand');
+    if (b.dataset.age) { const n = +b.dataset.age; age = age === n ? null : n; open = null; if (age !== null) { sort = age; dir = -1; } else sort = 'total'; again(`[data-age="${n}"]`); ui.say(age === null ? 'All ages' : `${AGES[n]}, ${plural(rows().length, 'customer')}`); }
+    if (b.dataset.sort) { const s = b.dataset.sort === 'name' || b.dataset.sort === 'total' ? b.dataset.sort : +b.dataset.sort; dir = sort === s ? -dir : s === 'name' ? 1 : -1; sort = s; again(`[data-sort="${s}"]`); }
+    if ('open' in b.dataset) { open = open === k ? null : k; only = null; again(`[data-k="${k}"] [data-open]`); }
+    if (b.dataset.cell) { const n = +b.dataset.cell, same = open === k && only === n; open = same ? null : k; only = same ? null : n; again(`[data-k="${k}"] [data-cell="${n}"]`); }
+    if ('every' in b.dataset) { only = null; again(`[data-k="${open}"] [data-open]`); }
+    if (b.dataset.state) { b.textContent = 'Statement sent'; b.setAttribute('aria-disabled', 'true'); b.className = 'ui-btn ui-btn--sm ui-btn--done'; ui.toast(`Statement sent to ${b.dataset.state}`); delete b.dataset.state; }
+  });
+  by('q').addEventListener('input', draw);
+  for (const id of ['asof', 'from']) by(id).addEventListener('click', (e) => { const v = e.target.closest('[data-v]')?.dataset.v; if (!v) return; if (id === 'asof') asOf = v; else { from = v; AGES[0] = v === 'due' ? 'Not due yet' : 'Sent that day'; } open = null; draw(); });
+  document.addEventListener('ui:state', ({ detail: { state: s } }) => { open = s === 'one-customer' ? 'mill' : null; only = null; age = s === 'one-age' ? 2 : null; sort = age ?? 'total'; dir = -1; by('q').value = ''; $('.lead__r').hidden = s === 'empty'; draw(); if (s === 'empty') by('sub').textContent = 'As of today'; });
+}
+</script>
+</body>
+</html>

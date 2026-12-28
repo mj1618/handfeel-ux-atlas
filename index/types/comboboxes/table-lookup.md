@@ -86,8 +86,8 @@ The dialog is the whole screen. Filters fold behind a button that says how many 
 
 ## Tested by agents, not by people
 
-- Feel: Heavier than a list, but the only one that got anywhere with a city and a date.
+- Feel: More to look at than a list, but the only customer field that got anywhere with a city and a date.
 - Reached 8 of 10 goals, 2.7 presses on average, ease 5.4 of 7
-- Easy: Hobart and past 30 days went from 12,480 customers to 41, with dates; Three Sarah Mitchells compared column by column; The current choice is ticked when the table opens again
-- Hard: It covers the form; On a phone the hard goal took seven presses, and postcode and customer number are not shown; No way to add somebody who is not on file
+- Easy: Geelong and past 30 days went from 12,480 customers to 34, newest first; Three Sarah Mitchells stood under each other with city, phone and last order; Filters were empty again for the next search
+- Hard: It covers the form; The hard goal took six presses, seven on a phone; Nothing leads on from a name that is not on file
 - Verdict: ship

@@ -4,7 +4,7 @@
 One text line per post with votes and answers, about 22 on a screen.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Forums, questions and links, where busy readers pick two titles and skip twenty.
 - Avoid when: Pictures or short remarks without a title carry the meaning.
@@ -25,8 +25,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Read down the titles.
 2. Press a title, or anywhere in the row: the post opens as a page.
-3. Go back: the list is at the same height, the focus is on the row, and its title is grey now.
-4. Or press "Next" at the end and go on without the list.
+3. Go back, with "All posts", U or the browser's Back: the list is at the same height, the focus is on the row, and its title is grey now.
+4. Or press "Next" at the end and go on without the list. After the newest posts it says "That was the last new post."
 
 ## Behaviour
 
@@ -37,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - No text and no pictures in the list, only a mark that there is one.
 - Long titles are cut with dots at a desk and wrap to two lines on a phone.
 - The menu on every post: Copy link, Hide this post, Mute the person, Report post. Hide, mute and report leave one line in the place of the post with Undo; the focus goes to Undo and nothing else moves.
+- An open post is one step in the browser's history, however many you read with Next. A half-written answer waits in its post.
 
 ## States
 
@@ -80,3 +81,12 @@ Two or three lines for each row: title (two lines at most), then answers, age an
 - [Single-column feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - [Daily digest](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/daily-digest-feed.md): Once a day, one finished page: open questions, the best posts, the rest as titles.
+
+## Tested by agents, not by people
+
+- Feel: Fast and dry. Six new titles are taken in at one look; reading means going in and out.
+- Reached 10 of 10 goals, 4.6 presses on average, ease 5.6 of 7
+- Easy: All new titles are in sight at once.; Read titles turn grey.; Next leads through the new posts without the list.
+- Hard: Every post costs a change of page.; Saving is only possible in the open post, not in the row.; No pictures, so picture posts say little.
+- Still open: The list does not show posts that arrive while it is open.
+- Verdict: ship

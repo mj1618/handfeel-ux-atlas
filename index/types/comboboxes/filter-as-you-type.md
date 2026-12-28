@@ -33,7 +33,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Every typed word must start a word in name, company or city, in any order. Accents and capitals do not matter
+- Every typed word must start a word in name, company or city, in any order. Each needs a word of its own, so “sarah s” leaves only the Sarah in Sydney. Accents and capitals do not matter
 - Numbers match anywhere in the phone, customer number or postcode; the row then shows that number with the match marked
 - Order: exact name, name that starts with the text, any name match, then company or city. Within each, latest order first
 - At most 8 rows. More: “First 8 of 212. Type more to narrow it.”
@@ -67,7 +67,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The field opens a full screen: back arrow, text box, the count, then rows of 60 px. The count sits above the rows because the keyboard covers the bottom. The arrow goes back without choosing.
+The field opens a full screen: back arrow, text box, the count, then rows of 60 px. The count sits above the rows because the keyboard covers the bottom. The arrow goes back without choosing. The field itself keeps its white, bordered look: grey would read as “not for you”.
 
 ## Accessibility
 
@@ -104,8 +104,8 @@ The field opens a full screen: back arrow, text box, the count, then rows of 60 
 
 ## Tested by agents, not by people
 
-- Feel: Fast and predictable for anyone whose name you know. It has little to offer when you do not.
-- Reached 6 of 10 goals, 1.7 presses on average, ease 5 of 7
-- Easy: “rachel” and Enter found one of 12,480; After a choice, typing the next name replaced it with one press; A dead end now says what else to try
-- Hard: A city alone gave the first 8 of 1,547, with no order dates to choose by; Somebody who is not on file cannot be added here
+- Feel: Quick and quiet when you know a name or a phone number. A dead end when you know neither.
+- Reached 6 of 10 goals, 1.5 presses on average, ease 5 of 7
+- Easy: “mitch” left three Sarahs with company and city, and one press took the right one; “570 313” found the owner of that phone number and Enter took her; After a choice the next name replaced it without clearing
+- Hard: “geelong” gave the first 8 of 1,558, with no dates to choose by; Somebody not on file cannot be added, and leaving the field turns it red
 - Verdict: ship

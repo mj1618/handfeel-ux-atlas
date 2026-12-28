@@ -102,7 +102,7 @@ const JOINED = [['Holly Marsh', 'link', 'Today, 9:14 am'], ['Rafael Ortega', 'li
 const OPEN_TO_ALL = ['gmail.com', 'outlook.com', 'hotmail.com', 'yahoo.com', 'icloud.com'];
 function start() {
   const st = ui.state;
-  s = { link: st !== 'off', dom: st !== 'off', code: 'k7Rm-42xq', role: 'viewer', dRole: 'viewer', end: 7, max: 40, used: st === 'link-full' ? 40 : st === 'off' ? 0 : 12, how: st === 'requests' ? 'ask' : 'in', doms: [DOMAIN],
+  s = { out: 0, link: st !== 'off', dom: st !== 'off', code: 'k7Rm-42xq', role: 'viewer', dRole: 'viewer', end: 7, max: 40, used: st === 'link-full' ? 40 : st === 'off' ? 0 : 12, how: st === 'requests' ? 'ask' : 'in', doms: [DOMAIN],
     ask: st === 'requests' ? [['Emma Larkin', 'emma.larkin', '20 minutes ago'], ['Theo Vandermeer', 'theo.vandermeer', '1 hour ago'], ['Nina Kowalski', 'nina.kowalski', 'Yesterday']].map(([name, m, when]) => ({ name, mail: `${m}@${DOMAIN}`, when, role: 'viewer' })) : [],
     came: st === 'off' ? [] : JOINED.map(([name, way, when]) => ({ name, way, when, role: 'viewer' })) };
   draw();
@@ -116,7 +116,7 @@ function draw() {
   $('doms').innerHTML = s.doms.map((d) => `<span class="ui-token">${esc(d)}${s.doms.length > 1 ? `<button type="button" data-off="${esc(d)}" aria-label="Remove ${esc(d)}"><i data-ui-icon="x sm"></i></button>` : ''}</span>`).join('') + '<button class="ui-btn ui-btn--sm" id="add-go"><i data-ui-icon="plus sm"></i>Add domain</button>'; $('add-go').hidden = !$('add').hidden;
   $('asking').hidden = !s.ask.length; $('ask-t').textContent = `${many(s.ask.length, 'person asks', 'people ask')} to join`; $('ask-all').hidden = s.ask.length < 2;
   $('ask-list').innerHTML = s.ask.map((x, i) => `<li><div class="ui-list__row">${avatar(x.name)}<span class="ui-two"><b>${esc(x.name)}</b><small>${esc(x.mail)}, ${x.when.toLowerCase()}</small></span><span class="ui-list__end"><button class="ui-btn ui-btn--sm" data-yes="${i}" aria-label="Let ${esc(x.name)} in">Let in</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-no="${i}" aria-label="Decline ${esc(x.name)}">Decline</button></span></div></li>`).join('');
-  const total = s.used + s.came.filter((x) => x.way === 'domain').length; $('came-n').textContent = !s.came.length ? '' : total > s.came.length ? `Latest ${s.came.length} of ${total}` : 'Newest first';
+  const total = s.used - s.out + s.came.filter((x) => x.way === 'domain').length; $('came-n').textContent = !s.came.length ? '' : total > s.came.length ? `Latest ${s.came.length} of ${total}` : 'Newest first';
   $('came-list').innerHTML = s.came.map((x, i) => `<li><div class="ui-list__row">${avatar(x.name)}<span class="ui-two"><b>${esc(x.name)}</b><small>${x.way === 'link' ? 'Invite link' : 'Company email'}, ${x.when.replace(/^[TY]/, (c) => c.toLowerCase())}</small></span><span class="ui-list__end"><span class="ui-muted hide">${ROLES[x.role].name}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-kick="${i}" aria-label="Remove ${esc(x.name)}">Remove</button></span></div></li>`).join('') || `<li class="ui-empty"><h3>Nobody yet</h3><p>${s.link || s.dom ? 'People who join by themselves are listed here, so you always see who came.' : 'Both ways are off. Only people you invite by email can join.'}</p></li>`;
 }
 const done = (text, undo) => ui.toast(text, undo ? { action: 'Undo', onAction: undo } : {});
@@ -124,9 +124,9 @@ $('link-on').onchange = (e) => { s.link = e.target.checked; draw(); done(s.link 
 $('dom-on').onchange = (e) => { s.dom = e.target.checked; draw(); done(s.dom ? `Anybody at ${s.doms.join(' or ')} can find the team` : 'Company email no longer opens the team'); };
 $('copy').onclick = async (e) => { if (e.detail > 1) return; try { await navigator.clipboard.writeText($('url').value); } catch { $('url').select(); } done(`Link copied. It works until ${day(s.end)}.`); };
 $('url').onfocus = (e) => e.target.select();
-$('renew').onclick = () => { s.code = [...'xxxx-xxxx'].map((c) => c === '-' ? c : 'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random() * 31)]).join(''); s.used = 0; draw(); done('New link ready. The old one no longer works.'); };
+$('renew').onclick = () => { s.code = [...'xxxx-xxxx'].map((c) => c === '-' ? c : 'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random() * 31)]).join(''); s.out -= s.used; s.used = 0; draw(); done('New link ready. The old one no longer works.'); };
 $('more').onclick = () => { s.max = s.max + 20 > 60 ? 100 : s.max + 20; draw(); $('copy').focus(); done(`The same link works again, for up to ${s.max} people`); };
-$('l-role').onchange = (e) => { s.role = e.target.value; draw(); done('Saved. Applies to whoever joins from now on.'); };
+$('l-role').onchange = (e) => { s.role = e.target.value; draw(); done(`Saved. Everybody who opens this link from now on joins as a ${s.role}.`); };
 $('l-end').onchange = (e) => { s.end = +e.target.value; draw(); done(`Saved. The link works until ${day(s.end)}.`); };
 $('l-max').onchange = (e) => { s.max = +e.target.value; draw(); done(`Saved. The link stops after ${s.max} people.`); };
 $('d-role').onchange = (e) => { s.dRole = e.target.value; draw(); done('Saved. Applies to whoever joins from now on.'); };
@@ -139,7 +139,7 @@ $('add').onsubmit = (e) => { e.preventDefault(); const d = $('add-in').value.tri
 $('ask-list').onclick = (e) => { if (e.detail > 1) return; // the next person has moved under a second press
   const y = e.target.closest('[data-yes]'), n = e.target.closest('[data-no]'); if (!y && !n) return; const i = +(y ?? n).dataset[y ? 'yes' : 'no'], [x] = s.ask.splice(i, 1); let c; if (y) s.came.unshift(c = { name: x.name, way: 'domain', when: 'Just now', role: s.dRole }); draw(); (s.ask.length ? $('ask-t') : $('came').querySelector('button'))?.focus(); done(y ? `${x.name} is in, as a ${s.dRole}` : `${x.name} was declined and gets no email`, () => { if (c) s.came.splice(s.came.indexOf(c), 1); s.ask.splice(i, 0, x); draw(); }); };
 $('ask-all').onclick = () => { const all = s.ask, before = s.came; s.ask = []; s.came = [...all.map((x) => ({ name: x.name, way: 'domain', when: 'Just now', role: s.dRole })), ...s.came]; draw(); $('came').querySelector('button').focus(); done(`${all.length} people are in, as ${s.dRole}s`, () => { s.ask = all; s.came = before; draw(); }); };
-$('came-list').onclick = (e) => { if (e.detail > 1) return; const b = e.target.closest('[data-kick]'); if (!b) return; const i = +b.dataset.kick, [x] = s.came.splice(i, 1); draw(); ($('came').querySelector('button') ?? $('copy')).focus(); done(`${x.name} was removed${x.way === 'link' ? '. The link still works: make a new one if they should not come back' : ''}`, () => { s.came.splice(i, 0, x); draw(); }); };
+$('came-list').onclick = (e) => { if (e.detail > 1) return; const b = e.target.closest('[data-kick]'); if (!b) return; const i = +b.dataset.kick, [x] = s.came.splice(i, 1), l = +(x.way === 'link' && x.when !== 'Just now'); s.out += l; draw(); ($('came').querySelector('button') ?? $('copy')).focus(); done(`${x.name} was removed${x.way === 'link' ? '. The link still works: make a new one if they should not come back' : ''}`, () => { s.came.splice(i, 0, x); s.out -= l; draw(); }); };
 document.addEventListener('ui:state', start); start();
 </script>
 </body>

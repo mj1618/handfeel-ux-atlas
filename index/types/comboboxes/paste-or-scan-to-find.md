@@ -84,9 +84,9 @@ Same order, full width, with the camera in place of the scanner. After a result 
 
 ## Tested by agents, not by people
 
-- Feel: One action, one answer, ready for the next. Without the code it is a wall, but it says so.
-- Reached 6 of 10 goals, 1.4 presses on average, ease 5.2 of 7
-- Easy: The next scan replaced the product with nothing to clear; Half a SKU, “btl-750”, offered the two that start with it; The scratched label led to the right mug, with the wrong digit marked
+- Feel: One scan, one product, ready for the next. Without the code it is a wall, but it says so.
+- Reached 6 of 10 goals, 1.3 presses on average, ease 5.2 of 7
+- Easy: The next scan replaced the product with nothing to clear; Half a SKU, “mug”, offered the three that start with it; Two products on one barcode: it asked which, with price and stock
 - Hard: A name is refused: “Use the barcode or SKU, not the name”; An unknown product can only be corrected, not added
 - Still open: Scanner and camera are simulated: no real hardware was tried
 - Verdict: ship-with-caveats

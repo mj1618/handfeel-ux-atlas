@@ -11,7 +11,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press when nothing has changed; Three short lines are quick to check; Changing one thing does not reopen the rest
 - Costs: Easy to send it to an old address without noticing; Needs a sign-in and stored cards; Saved cards expire, so every line needs a way to fail well
 - Seen in: Shop Pay, Shopify (filled-in parts shown as summaries), Link by Stripe
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/returning-customer-checkout.html (add `?state=change-address`, `?state=card-expired`, `?state=price-changed`, `?state=paid`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/returning-customer-checkout.html (add `?state=change-address`, `?state=card-expired`, `?state=price-changed`, `?state=refused`, `?state=paid`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/returning-customer-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/returning-customer-checkout-phone.jpg)
 
 ## Anatomy

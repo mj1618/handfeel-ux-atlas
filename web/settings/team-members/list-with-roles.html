@@ -30,6 +30,7 @@ body { background: var(--surface); }
   .tb tbody tr.ui-table__group { padding: 8px 0; }
   .tb tbody td { width: auto !important; } .tb tbody tr:not(.ui-table__group) { padding: 10px 0 !important; row-gap: 0; }
   .tb [data-m="title"] { grid-column: 1 / 3; } .tb tbody tr .c-seen[data-m] { grid-column: 1 / 3; padding-left: 42px; align-self: center; }
+  .tb [data-m="title"] .ui-two > span:not(.who), .tb [data-m="title"] .ui-two > small { white-space: normal; overflow-wrap: anywhere; }
   .two-ph { display: inline; } .tb td.c-more[data-m] { padding: 0; } .tb td.c-role[data-m] { padding: 0; } .tb td.c-two[data-m] { grid-column: 1 / 4; padding-left: 42px; margin: 0 0 6px; }
 }
 @media (max-width: 640px) { .ui-toolbar .ui-control { width: 100%; } .ui-toolbar .ui-select { flex: 1; } .ui-pagehead__actions { justify-content: flex-end; } #m-role[popover] { width: 100vw; } .why { max-width: none; } }
@@ -137,6 +138,7 @@ function start(state) {
 
 const paid = (r) => r !== 'viewer';
 const used = () => people.filter((p) => paid(p.role) && !p.suspended).length + invites.filter((i) => paid(i.role)).length;
+const boss = () => people.find((p) => p.id === me)?.role === 'owner'; // only an owner may touch an owner or make one
 const owners = () => people.filter((p) => p.role === 'owner' && !p.suspended);
 const rank = { owner: 0, admin: 1, member: 2, viewer: 3 };
 
@@ -162,27 +164,30 @@ const memberRow = (p, q) => `<tr data-id="${p.id}"><td data-m="title"><span clas
 function inviteRow(i) {
   const ends = i.sent + 7, late = ends < 0;
   const state = i.bounced ? '<span class="ui-status ui-status--stopped ui-status--bad">Not delivered</span>' : late ? `<span class="ui-status ui-status--stopped">Expired ${day(ends)}</span>` : i.again ? `Sent again, ends ${day(ends)}` : `Ends ${day(ends)}`;
-  return `<tr data-id="${i.id}"><td data-m="title"><span class="ui-person"><span class="ui-avatar mailbox"><i data-ui-icon="mail sm"></i></span><span class="ui-two"><span>${esc(i.email)}</span><small>Invited by ${i.by} on ${day(i.sent)}</small></span></span></td>${roleCell(i.id, i.role, i.email)}<td class="c-seen" data-m="meta">${state}</td><td class="c-two" data-m="status">${i.bounced ? `<button class="ui-btn ui-btn--sm" data-fix="${i.id}">Fix address</button>` : i.again ? '' : `<button class="ui-btn ui-btn--sm" data-again="${i.id}">Send again</button>`}</td>${moreCell(i.id, i.email)}</tr>`;
+  return `<tr data-id="${i.id}"><td data-m="title"><span class="ui-person"><span class="ui-avatar mailbox"><i data-ui-icon="mail sm"></i></span><span class="ui-two"><span>${esc(i.email).replace('@', '<wbr>@')}</span><small>Invited by ${i.by} on ${day(i.sent)}</small></span></span></td>${roleCell(i.id, i.role, i.email)}<td class="c-seen" data-m="meta">${state}</td><td class="c-two" data-m="status">${i.bounced ? `<button class="ui-btn ui-btn--sm" data-fix="${i.id}">Fix address</button>` : i.again ? '' : `<button class="ui-btn ui-btn--sm" data-again="${i.id}">Send again</button>`}</td>${moreCell(i.id, i.email)}</tr>`;
 }
 const find = (id) => people.find((p) => p.id === +id) ?? invites.find((i) => i.id === +id);
 const label = (x) => x.name ?? x.email;
 const owns = (x) => ({ 'Tom Abara': '12 open orders and 31 customers', 'Grace Whitlock': '8 open orders and 26 customers', 'Luca Moretti': '5 open orders and 19 customers' })[x.name];
 const first = (x) => (x.id === me ? 'You' : x.name ? x.name.split(' ')[0] : x.email);
 const back = (id, kind) => document.querySelector(`[data-${kind}="${id}"]`)?.focus();
+/* After a row has gone: the next row gets the focus and the page stays where it is */
+const after = (id) => { const all = [...document.querySelectorAll('[data-more]')], at = all.findIndex((b) => +b.dataset.more === id), n = (all[at + 1] ?? all[at - 1])?.dataset.more; return () => (document.querySelector(`[data-more="${n}"]`) ?? $('q')).focus({ preventScroll: true }); };
 
 /* Menus are filled just before the kit opens them */
 $('rows').addEventListener('click', (e) => {
   const r = e.target.closest('[data-role]'), m = e.target.closest('[data-more]'), again = e.target.closest('[data-again]'), fix = e.target.closest('[data-fix]');
   if (r) {
-    const x = target = find(r.dataset.role), only = x.role === 'owner' && owners().length === 1;
-    $('m-role').innerHTML = (only ? `<p class="why">${x.id === me ? 'You are' : `${esc(x.name)} is`} the only owner. Make somebody else an owner first.</p>` : `<div class="ui-menu__label">${esc(label(x))}</div>`) +
-      Object.entries(ROLES).map(([k, v]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x.role === k}" data-to="${k}"${only && k !== 'owner' ? ' disabled' : ''}><i data-ui-icon="check"></i><span class="ui-two ui-two--wrap"><span>${v.name}</span><small>${v.does}</small></span></button>`).join('');
+    const x = target = find(r.dataset.role), lock = x.role === 'owner' && !boss(), only = !lock && x.role === 'owner' && owners().length === 1;
+    $('m-role').innerHTML = (only ? `<p class="why">${x.id === me ? 'You are' : `${esc(x.name)} is`} the only owner. Make somebody else an owner first.</p>` : lock ? `<p class="why">Only an owner can change the role of an owner.</p>` : `<div class="ui-menu__label">${esc(label(x))}</div>`) +
+      Object.entries(ROLES).map(([k, v]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x.role === k}" data-to="${k}"${(only || lock || (k === 'owner' && !boss())) && k !== x.role ? ' disabled' : ''}><i data-ui-icon="check"></i><span class="ui-two ui-two--wrap"><span>${v.name}</span><small>${k === 'owner' && !boss() && !lock ? 'Only an owner can give this role' : v.does}</small></span></button>`).join('');
   }
   if (m) {
     const x = target = find(m.dataset.more), only = x.role === 'owner' && owners().length === 1;
     const item = (act, icon, text, more = '') => `<button class="ui-menu__item${more}" data-act="${act}"><i data-ui-icon="${icon}"></i><span>${text}</span></button>`;
     $('m-more').innerHTML = !x.name ? item('copy', 'link', 'Copy invitation link') + item('again', 'send', 'Send again') + '<div class="ui-menu__sep"></div>' + item('cancel', 'x', 'Cancel invitation', ' ui-menu__item--danger')
       : x.id === me ? (only ? '<p class="why">You are the only owner. Make somebody else an owner before you leave.</p>' : '') + `<button class="ui-menu__item ui-menu__item--danger" data-act="leave"${only ? ' disabled' : ''}><i data-ui-icon="logout"></i><span>Leave Larkfield Supplies</span></button>`
+        : x.role === 'owner' && !boss() ? '<p class="why">Only an owner can suspend or remove an owner.</p>' + item('reset', 'key', 'Send password reset')
         : item('reset', 'key', 'Send password reset') + item('suspend', x.suspended ? 'play' : 'pause', x.suspended ? 'Let back in' : 'Suspend') + '<div class="ui-menu__sep"></div>' + item('remove', 'trash', 'Remove from team', ' ui-menu__item--danger');
   }
   if (again) resend(find(again.dataset.again));
@@ -198,7 +203,7 @@ $('m-role').addEventListener('click', (e) => {
     ui.toast(`${x.id === me ? 'You are' : `${first(x)} is`} now ${to === 'owner' || to === 'admin' ? 'an' : 'a'} ${to}.${seat}`, x.id === me ? {} : { action: 'Undo', onAction() { x.role = was; draw(); back(x.id, 'role'); } });
   };
   if (to === 'owner') ask(`Make ${label(x)} an owner?`, `${first(x)} will be able to change billing, remove any member, including you, and close the account.`, 'Make owner', go);
-  else if (x.id === me) ask(`Stop being an owner?`, `You lose billing${to === 'admin' ? '' : ' and this page'}. Only another owner can give it back.`, `Become ${to === 'admin' ? 'an' : 'a'} ${to}`, go);
+  else if (x.id === me) ask(`Stop being an ${was}?`, was === 'owner' ? `You lose billing${to === 'admin' ? '' : ' and this page'}. Only another owner can give it back.` : 'You can no longer invite people or change roles. Another admin or an owner can give it back.', `Become ${to === 'admin' ? 'an' : 'a'} ${to}`, go);
   else go();
 });
 $('m-more').addEventListener('click', (e) => {
@@ -206,30 +211,32 @@ $('m-more').addEventListener('click', (e) => {
   if (act === 'again') resend(x);
   if (act === 'copy') { navigator.clipboard?.writeText(`https://larkfield.example/join/${x.id}`).catch(() => {}); ui.toast(`Link copied. It works only for ${x.email}.`); }
   if (act === 'reset') ui.toast(`Password reset sent to ${x.email}`);
-  if (act === 'cancel') { const at = invites.indexOf(x); invites.splice(at, 1); draw(); $('q').focus(); ui.toast(`Invitation to ${x.email} cancelled. The link no longer works.`, { action: 'Undo', onAction() { invites.splice(at, 0, x); draw(); } }); }
+  if (act === 'cancel') { const at = invites.indexOf(x), go = after(x.id); invites.splice(at, 1); draw(); go(); ui.toast(`Invitation to ${x.email} cancelled. The link no longer works.`, { action: 'Undo', onAction() { invites.splice(at, 0, x); draw(); } }); }
   if (act === 'suspend') { x.suspended = !x.suspended; draw(); back(x.id, 'more'); ui.toast(x.suspended ? `${first(x)} is suspended and signed out everywhere. Nothing was deleted.` : `${first(x)} can sign in again`, { action: 'Undo', onAction() { x.suspended = !x.suspended; draw(); } }); }
-  if (act === 'remove') ask(`Remove ${x.name}?`, `${first(x)} is signed out everywhere at once. ${owns(x) ? `${owns(x)} stay in ${first(x)}’s name until you move them.` : `What ${first(x)} made stays.`} You can bring ${first(x)} back for 30 days.`, 'Remove from team', () => { people = people.filter((p) => p !== x); if (!people.some((p) => ui.matches(`${p.name} ${p.email}`, $('q').value.trim()))) $('q').value = ''; draw(); $('q').focus(); ui.toast(`${x.name} was removed`, { action: 'Undo', onAction() { people.push(x); draw(); back(x.id, 'more'); } }); }, true);
+  if (act === 'remove') ask(`Remove ${x.name}?`, `${first(x)} is signed out everywhere at once. ${owns(x) ? `${owns(x)} stay in ${first(x)}’s name until you move them.` : `What ${first(x)} made stays.`} You can bring ${first(x)} back for 30 days.`, 'Remove from team', () => { const go = after(x.id); people = people.filter((p) => p !== x); if (!people.some((p) => ui.matches(`${p.name} ${p.email}`, $('q').value.trim()))) $('q').value = ''; draw(); go(); ui.toast(`${x.name} was removed`, { action: 'Undo', onAction() { people.push(x); draw(); back(x.id, 'more'); } }); }, true);
   if (act === 'leave') ask('Leave Larkfield Supplies?', 'You are signed out at once. To come back you need a new invitation from Marcus Webb.', 'Leave', () => { $('page').innerHTML = '<div class="ui-empty gone"><h3 tabindex="-1">You left Larkfield Supplies</h3><p>Marcus Webb has been told. To come back, ask for a new invitation.</p></div>'; $('page').querySelector('h3').focus(); }, true);
 });
 function ask(title, text, yes, fn, bad) { $('a-title').textContent = title; $('a-text').textContent = text; $('a-yes').textContent = yes; $('a-yes').className = `ui-btn ui-btn--${bad ? 'danger' : 'primary'}`; onYes = fn; ui.open('d-ask', document.querySelector(`[data-more="${target.id}"]`)); }
 $('d-ask').addEventListener('close', (e) => { const fn = onYes; onYes = null; if (e.target.returnValue === 'yes') fn?.(); e.target.returnValue = ''; });
 
 /* Invite one or a few */
-let fixing = null;
+let fixing = null, lost = []; // names in a pasted list that came without an address
 /* Takes what people paste: "Ella Brooks <ella@...>" counts once. A single word without an @ between commas is a forgotten address */
-const addresses = () => { const t = $('inv-mail').value, mails = t.match(/[^\s<>()"',;]+@[^\s<>()"',;]*/g) ?? []; return mails.length ? [...mails, ...t.split(/[,;]/).map((x) => x.trim()).filter((x) => x && !/[@\s]/.test(x))] : t.split(/[\s,;]+/).filter(Boolean); };
+const addresses = () => { const t = $('inv-mail').value, mails = t.match(/[^\s<>()"',;][^\s<>()",;]*@[^\s<>()"',;]*/g) ?? []; return mails.length ? [...mails, ...t.split(/[,;]/).map((x) => x.trim()).filter((x) => x && !/[@\s]/.test(x))] : t.split(/[\s,;]+/).filter(Boolean); };
 const near = (a, b) => a !== b && (([...a].sort().join('') === [...b].sort().join('')) || (Math.abs(a.length - b.length) < 2 && (() => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i); })()));
 function openInvite(mail, old) { fixing = old ?? null; if (mail) $('inv-mail').value = mail; if (old) $('inv-role').value = old.role; ui.open('d-invite'); price(); $('inv-mail').focus(); $('inv-mail').select(); }
 $('inv-role').innerHTML = Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${k === 'member' ? ' selected' : ''}>${r.name}</option>`).join('');
 function price() {
-  const n = Math.max(1, addresses().length), r = $('inv-role').value, free = Math.max(0, limit - used() + (fixing && paid(fixing.role) ? 1 : 0)), more = Math.max(0, n - free);
+  const n = Math.max(1, addresses().length), r = $('inv-role').value, then = used() - (fixing && paid(fixing.role) ? 1 : 0) + n - limit, more = Math.max(0, then) - Math.max(0, used() - limit); // a corrected address keeps the seat it had
   $('inv-does').textContent = `${ROLES[r].does.replace('. Free', '')}.`;
-  $('inv-cost').textContent = !paid(r) ? 'Viewers are free.' : more ? `${more === 1 ? '1 more seat' : `${more} more seats`}: $${more * SEAT_PRICE} a month from the day they join.` : `Included in your plan. ${many(free - n, 'seat')} left after this.`;
+  $('inv-cost').textContent = !paid(r) ? 'Viewers are free.' : more ? `${more === 1 ? '1 more seat' : `${more} more seats`}: $${more * SEAT_PRICE} a month from the day they join.` : then > 0 ? 'Uses the same seat, nothing changes on your bill.' : `Included in your plan. ${many(-then, 'seat')} left after this.`;
+  if (!$('inv-mail').value) lost = []; if (lost.length) $('inv-cost').textContent += ` No address for ${lost.join(', ')}: not invited.`;
   $('inv-go').textContent = n > 1 ? `Send ${n} invitations` : 'Send invitation';
 }
 const wrong = (text, use) => { $('inv-err').hidden = !text; $('inv-use').hidden = !use; if (use) { $('inv-use').textContent = `Use ${use[1]}`; $('inv-use').onclick = () => { $('inv-mail').value = $('inv-mail').value.replace(use[0], use[1]); wrong(); price(); $('inv-mail').focus(); }; } $('inv-err').querySelector('span').textContent = text ?? ''; $('inv-mail').setAttribute('aria-invalid', !!text); if (text) $('inv-mail').focus(); };
+$('inv-mail').addEventListener('paste', (e) => { const l = (e.clipboardData?.getData('text') ?? '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean); lost = l.some((x) => x.includes('@')) ? l.filter((x, i) => !x.includes('@') && !(i === 0 && /\be-?mail\b/i.test(x))) : []; });
 $('inv-mail').addEventListener('input', () => { wrong(); price(); }); $('inv-role').addEventListener('change', price);
-$('d-invite').addEventListener('ui:open', price); $('d-invite').addEventListener('close', () => { $('inv-mail').value = ''; $('inv-role').value = 'member'; fixing = null; wrong(); });
+$('d-invite').addEventListener('ui:open', () => { $('inv-role').querySelector('[value=owner]').disabled = !boss(); price(); }); $('d-invite').addEventListener('close', () => { $('inv-mail').value = ''; $('inv-role').value = 'member'; fixing = null; lost = []; wrong(); });
 $('f-invite').addEventListener('submit', (e) => {
   e.preventDefault(); const list = addresses(), r = $('inv-role').value;
   if (!list.length) return wrong('Type an email address');

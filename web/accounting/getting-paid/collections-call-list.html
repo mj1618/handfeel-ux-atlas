@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collections call list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); } p { margin: 0; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); } .top nav { display: flex; gap: var(--sp-5); margin-left: var(--sp-5); } .top nav a { padding: 4px 0; color: var(--text-muted); text-decoration: none; } .top nav a:hover, .top nav [aria-current] { color: var(--text); } .top nav [aria-current] { font-weight: var(--fw-medium); }
+  .wrap { max-width: 1184px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .t-small { font-size: var(--fs-13); line-height: 20px; } .t-muted { color: var(--text-muted); } .late { color: var(--bad); }
+  h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } :is(h1, h2, h3)[tabindex]:focus { outline: none; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; } .top nav { display: none; } .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } }
+  .only-m { display: none; } @container ui-table (max-width: 640px) { .only-m { display: inline; } .only-d { display: none; } }
+  /* ---- this option ---- */
+  .panes { --list: 348px; height: calc(100dvh - 61px); min-height: 0; }
+  .lhead { padding: 18px 20px 12px; } .lhead h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .grp { margin: 0; padding: 14px 20px 6px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); border-bottom: 1px solid var(--line); } #list .ui-list__row { align-items: flex-start; padding: 10px 20px; } #list small { white-space: normal; } #list .ui-list__end { padding-top: 0; } .is-wait .ui-two > span, .is-wait .ui-num { color: var(--text-muted); }
+  .det { padding: 24px 32px 40px; } .who { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; } .who h2 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .who h2:focus { outline: none; }
+  .now { display: flex; gap: 10px; margin-top: var(--sp-5); padding: 12px 14px; border-radius: var(--r-md); background: var(--bg); } .now .ui-icon { flex: none; margin-top: 1px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 24px 40px; margin-top: var(--sp-6); align-items: start; } .two > div { display: grid; gap: var(--sp-6); min-width: 0; } .two h3.h { margin-bottom: 8px; }
+  .log { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px 20px 20px; } .log form { display: grid; gap: var(--sp-4); } .outs { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; } .outs .ui-choice--card { min-height: 44px; padding: 10px 12px; } .follow { display: grid; gap: var(--sp-4); } .follow[hidden] { display: none; } .res { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .past { margin: 0; padding: 0; list-style: none; } .past li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .past time { color: var(--text-muted); white-space: nowrap; }
+  .late-t :is(th, td):first-child { padding-left: 0; } .late-t :is(th, td):last-child { padding-right: 0; } #back { display: none; margin: -8px 0 8px -8px; }
+  @media (max-width: 1080px) { .two { grid-template-columns: minmax(0, 1fr); } .two .log { order: -1; } }
+  @media (max-width: 860px) { .panes { height: auto; } .panes > * { overflow: visible; } .panes.is-one > :first-child, .panes:not(.is-one) > .det { display: none; } .det { padding: 16px 16px 40px; } #back { display: inline-flex; } .lhead, .grp { padding-inline: 16px; } #list .ui-list__row { padding-inline: 16px; } .who .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark">L</span><b>Lark and Ladder</b><nav aria-label="Main"><a href="#home">Home</a><a href="#sales" aria-current="page">Sales</a><a href="#bills">Bills</a><a href="#bank">Bank</a><a href="#reports">Reports</a></nav></header>
+<main class="ui-panes panes" id="panes">
+  <section aria-labelledby="l-t"><header class="lhead"><h1 id="l-t" tabindex="-1">Calls to make</h1><p class="t-small t-muted" id="l-s"></p></header><div id="list"></div></section>
+  <section class="det" id="det" aria-live="off"></section>
+</main>
+<script>
+{
+  /* ---- shared by every option of this type: a painting firm, its customers and 31 open invoices. Amounts are in cents ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const cash = (c) => ui.money(c / 100, ''), money = (c) => ui.money(c / 100);
+  const toCents = (t) => { const s = String(t).replace(/[\s,$]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? Math.round(parseFloat(s) * 100) : NaN; };
+  const TODAY = '2026-12-28', at = (iso) => D.fromIso(iso), day = (iso) => D.text(at(iso)), weekday = (iso) => `${D.DAYS[at(iso).getDay()].slice(0, 3)} ${day(iso)}`, plus = (iso, n) => D.iso(D.addDays(at(iso), n));
+  const gap = (a, b) => Math.round((at(b) - at(a)) / 864e5), lateBy = (iso) => gap(iso, TODAY), plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const dueText = (iso) => { const n = lateBy(iso); return n > 0 ? `${plural(n, 'day')} late` : n === 0 ? 'due today' : `due in ${plural(-n, 'day')}`; };
+  const CUSTOMERS = {
+    bell: ['Bellbird Primary School', 'Helen Marsh', '03 5550 0118', 'office@bellbird.example'], river: ['Riverside Property Management', 'Anton Reyes', '03 5550 0164', 'accounts@riverside.example'], west: ['Westbrook Council', 'Accounts payable', '03 5550 0190', 'payables@westbrook.example'],
+    mill: ['Old Mill Flats', 'Carol Whitby', '03 5550 0127', 'manager@oldmillflats.example'], green: ['Greenfield Real Estate', 'Sam Petrou', '03 5550 0153', 'sam@greenfield.example'], kings: ['Kingsford Medical Centre and Specialist Consulting Rooms', 'Dr Amira Haddad', '03 5550 0171', 'admin@kingsford.example'],
+    acacia: ['Acacia Early Learning Centre', 'Joanne Pike', '03 5550 0139', 'joanne@acacia.example'], dental: ['Northgate Dental', 'Peter Lam', '03 5550 0102', 'accounts@northgate.example'], pell: ['Pellrowe Architects', 'Priya Raghunathan', '03 5550 0185', 'priya@pellrowe.example'],
+    moreau: ['Daniel Moreau', 'Daniel Moreau', '0491 570 156', 'daniel.moreau@mail.example'], summit: ['Summit Physiotherapy', 'Kate Doyle', '03 5550 0146', 'hello@summit.example'], falk: ['Ingrid Falkenrath', 'Ingrid Falkenrath', '0491 570 157', 'ingrid@falkenrath.example'],
+    harlow: ['Harlow and Finch Solicitors', 'Maria Costa', '03 5550 0199', 'maria@harlowfinch.example'], cafe: ['Corner Street Cafe', 'Lee Tran', '03 5550 0111', 'lee@cornerstreet.example'], bakery: ['Harbour Bakery', 'Nina Olsen', '03 5550 0133', 'nina@harbourbakery.example'], okafor: ['Tamsin Okafor', 'Tamsin Okafor', '0491 570 158', 'tamsin@okafor.example'],
+  };
+  const nameOf = (k) => CUSTOMERS[k][0];
+  const INVOICES = [
+    ['2019', 'kings', '2026-09-18', 198000, 0, 'Waiting room, two coats'], ['2025', 'green', '2026-10-09', 110000, 0, 'Unit 4, walls and ceilings'], ['2031', 'mill', '2026-10-28', 240000, 0, 'Stairwells, blocks A and B'], ['2036', 'cafe', '2026-10-30', 56000, 0, 'Shopfront trim'],
+    ['2046', 'bell', '2026-11-06', 385000, 0, 'Classrooms 1 to 4'], ['2052', 'dental', '2026-11-20', 132000, 66000, 'Reception and two surgeries'], ['2058', 'acacia', '2026-11-28', 154000, 0, 'Nap room and hallway'], ['2060', 'cafe', '2026-11-30', 32000, 0, 'Menu wall'],
+    ['2063', 'kings', '2026-11-28', 64000, 0, 'Second coat, consulting room 2'], ['2064', 'summit', '2026-12-14', 93500, 0, 'Treatment rooms'], ['2069', 'falk', '2026-12-14', 118000, 0, 'Living room and stairs'], ['2071', 'river', '2026-12-04', 64000, 0, '12 Quay Street, front door and hall'],
+    ['2072', 'mill', '2026-12-14', 64000, 0, 'Letterbox area'], ['2073', 'green', '2026-12-14', 77000, 0, 'Unit 9, bathroom ceiling'], ['2074', 'river', '2026-12-14', 45000, 0, '8 Mason Lane, bin room doors'], ['2077', 'okafor', '2026-12-17', 29500, 0, 'Two window frames'],
+    ['2078', 'bakery', '2026-12-21', 42000, 0, 'Shop counter wall'], ['2079', 'bell', '2026-12-18', 126500, 0, 'Staff kitchen'], ['2080', 'west', '2026-12-21', 231000, 0, 'Library reading room'], ['2082', 'moreau', '2026-12-28', 175000, 0, 'Garage door and eaves'],
+    ['2083', 'pell', '2026-12-31', 192500, 0, 'Studio, ground floor'], ['2084', 'harlow', '2026-12-29', 104500, 0, 'Meeting room'], ['2085', 'dental', '2026-12-30', 88000, 0, 'Corridor touch-up'], ['2087', 'west', '2027-01-04', 660000, 0, 'Community hall, outside'],
+    ['2088', 'river', '2027-01-05', 121000, 0, '3 Fenton Road, unit 2'], ['2089', 'green', '2027-01-05', 143000, 0, 'Unit 11, whole flat'], ['2090', 'acacia', '2027-01-06', 71500, 0, 'Fence and gate'], ['2091', 'summit', '2027-01-07', 49500, 0, 'Front office'],
+    ['2092', 'river', '2027-01-08', 38500, 0, '12 Quay Street, back fence'], ['2093', 'mill', '2027-01-10', 45000, 0, 'Laundry ceiling'], ['2094', 'bell', '2027-01-11', 297000, 0, 'Assembly hall trim'],
+  ].map(([no, who, due, total, paid, what]) => ({ id: `INV-${no}`, who, due, total, paid, what, left: total - paid }));
+  const invoice = (id) => INVOICES.find((i) => i.id === id), owedBy = (k) => INVOICES.filter((i) => i.who === k);
+
+  /* ---- this option ---- */
+  const NEXT = '2027-01-04';
+  const make = () => [
+    { k: 'bell', why: 'Promised for 22 December, nothing came', hot: true, tip: 'Helen Marsh said on 15 December that all of it would come.', past: [['22 Dec', 'The promised payment did not come'], ['15 Dec', 'Called. Helen Marsh promised to pay all of it on 22 December'], ['7 Dec', 'Third reminder sent for INV-2046, opened'], ['20 Nov', 'Second reminder sent for INV-2046']] },
+    { k: 'kings', why: 'Asked a question, still open', tip: 'They want to know which room the second coat was for. Answer that before you ask for money.', past: [['14 Dec', 'Wrote: "Which room was the second coat for?"'], ['7 Dec', 'First reminder sent for INV-2063, opened'], ['19 Oct', 'Third reminder sent for INV-2019']] },
+    { k: 'green', why: 'No answer on 21 December', tip: 'That was the first call.', past: [['21 Dec', 'Called, no answer'], ['21 Dec', 'First reminder sent for INV-2073'], ['9 Nov', 'Third reminder sent for INV-2025']] },
+    { k: 'acacia', why: '2 reminders, no reply', tip: 'Nobody has called them yet.', past: [['14 Dec', 'Second reminder sent for INV-2058'], ['7 Dec', 'First reminder sent for INV-2058']] },
+    { k: 'cafe', why: '3 reminders, no reply', tip: 'Nobody has called them yet.', past: [['30 Nov', 'Third reminder sent for INV-2036'], ['13 Nov', 'Second reminder sent for INV-2036']] },
+    { k: 'dental', why: 'Paid half on 20 November', tip: 'Ask when the other half comes.', past: [['21 Dec', 'Third reminder sent for INV-2052, opened'], ['20 Nov', '$660.00 came in for INV-2052']] },
+    { k: 'mill', wait: NEXT, why: 'Promised for Fri 1 Jan', past: [['21 Dec', 'Called. Carol Whitby promised $3,040.00 for Friday 1 January'], ['27 Nov', 'Third reminder sent for INV-2031']] },
+    { k: 'falk', wait: '2027-01-05', why: 'Away until 4 January', past: [['18 Dec', 'Called. Will pay when she is back']] }];
+  const lateOnes = (k) => owedBy(k).filter((i) => lateBy(i.due) > 0), late = (k) => lateOnes(k).reduce((a, i) => a + i.left, 0), oldest = (k) => Math.max(...lateOnes(k).map((i) => lateBy(i.due)));
+  let list, cur, out = null; const today = () => list.filter((r) => !r.wait), waiting = () => list.filter((r) => r.wait).sort((a, b) => a.wait.localeCompare(b.wait)), rec = () => list.find((r) => r.k === cur);
+  const small = matchMedia('(max-width: 860px)');
+  function side() {
+    const t = today(), w = waiting(), row = (r) => `<button class="ui-list__row${r.wait ? ' is-wait' : ''}" type="button" data-k="${r.k}"${r.k === cur ? ' aria-current="true"' : ''}><span class="ui-two"><span>${esc(nameOf(r.k))}</span><small${r.hot && !r.wait ? ' class="late"' : ''}>${esc(r.why)}</small></span><span class="ui-list__end"><span class="ui-two" style="justify-items:end"><span class="ui-num">${cash(late(r.k))}</span><small>${r.wait ? `back ${day(r.wait).replace(/ \d{4}$/, '')}` : plural(oldest(r.k), 'day')}</small></span></span></button>`;
+    by('l-s').textContent = t.length ? `${plural(t.length, 'customer')}, ${money(t.reduce((a, r) => a + late(r.k), 0))} late` : 'All done for today';
+    by('list').innerHTML = `${t.length ? `<h2 class="grp">Today</h2><div class="ui-list">${t.map(row).join('')}</div>` : ''}${w.length ? `<h2 class="grp">Waiting, ${w.length}</h2><div class="ui-list">${w.map(row).join('')}</div>` : ''}`;
+  }
+  const OUT = [['promise', 'Will pay on a day'], ['question', 'Has a question'], ['none', 'No answer'], ['paid', 'Says it is paid']];
+  function detail(focus) {
+    const r = rec(); by('panes').classList.toggle('is-one', !!r);
+    if (!r) { by('det').innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h3>No more calls today</h3><p>${plural(waiting().length, 'customer')} ${waiting().length === 1 ? 'waits' : 'wait'} for a promised day. They come back by themselves.</p></div>`; return; }
+    const [n, person, phone, mail] = CUSTOMERS[r.k], l = lateOnes(r.k).sort((a, b) => a.due.localeCompare(b.due));
+    by('det').innerHTML = `<button class="ui-btn ui-btn--ghost" type="button" id="back">${ui.icon('arrow-left')}Calls to make</button><header class="who"><div><h2 id="d-t" tabindex="-1">${esc(n)}</h2><p class="t-muted">${person === n ? '' : `Ask for ${esc(person)}. `}<b class="ui-num" style="color:var(--text)">${money(late(r.k))}</b> late</p></div><a class="ui-btn ui-btn--lg" href="tel:${phone.replace(/ /g, '')}">${ui.icon('phone')}${phone}</a></header>
+      <div class="now">${ui.icon(r.wait ? 'clock' : r.hot ? 'alert' : 'info')}<p><b>${esc(r.why)}.</b> ${r.wait ? `Back on the list on ${weekday(r.wait)}.` : esc(r.tip ?? '')}</p></div>
+      <div class="two"><div><section><h3 class="h">What is late</h3><div class="ui-tablewrap"><table class="ui-table ui-table--compact late-t"><thead><tr><th>Invoice</th><th class="is-num">Late</th><th class="is-num">Left to pay</th></tr></thead><tbody>${l.map((i) => `<tr><td><span class="ui-two ui-two--wrap"><a class="ui-link" href="#${i.id}" style="justify-self:start;padding:3px 0">${i.id}</a><small>${esc(i.what)}</small></span></td><td class="is-num">${plural(lateBy(i.due), 'day')}</td><td class="is-num">${cash(i.left)}</td></tr>`).join('')}</tbody></table></div></section>
+        <section><h3 class="h">What happened</h3><ol class="past">${r.past.map(([d, t]) => `<li><time>${d}</time><span>${esc(t)}</span></li>`).join('')}</ol></section></div>
+        <section class="log" aria-labelledby="log-t"><form id="f" novalidate autocomplete="off"><h3 class="h" id="log-t" style="margin:0">What did they say?</h3><div class="outs" role="radiogroup" aria-labelledby="log-t">${OUT.map(([v, t]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="out" value="${v}"><span>${t}</span></label>`).join('')}</div>
+          <div class="follow" data-f="promise" hidden><div class="ui-field"><label class="ui-label" for="amt">How much</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" value="${cash(late(r.k))}"></div></div><div class="ui-field"><label class="ui-label" for="on">On</label><div class="ui-control" data-ui-date id="on-box"><input class="ui-input" id="on" data-value="${NEXT}" data-min="${TODAY}" placeholder="fri, +7, 4 jan"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div></div></div>
+          <div class="follow" data-f="question" hidden><div class="ui-field"><label class="ui-label" for="q">What do they ask</label><textarea class="ui-textarea" id="q" rows="3"></textarea></div></div>
+          <div class="follow" data-f="none" hidden><fieldset class="ui-choices"><legend>Try again</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="again" value="2026-12-29" checked><span>Tomorrow</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="again" value="2026-12-31"><span>Thursday</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="again" value="${NEXT}"><span>Next Monday</span></label></fieldset></div>
+          <div class="follow" data-f="paid" hidden><div class="ui-field"><label class="ui-label" for="pd">When did they pay <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date id="pd-box"><input class="ui-input" id="pd" data-max="${TODAY}" placeholder="today, 24 dec"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div></div></div>
+          <p class="ui-error" id="err" hidden role="alert">${ui.icon('alert', 'sm')}<span></span></p><p class="res" id="res" hidden></p><button class="ui-btn ui-btn--primary ui-btn--block ui-btn--lg" type="submit" id="save" hidden>Save and next</button></form></section></div>`;
+    if (focus) by('d-t').focus({ preventScroll: true });
+  }
+  function result() {
+    by('err').hidden = true; const d = by('on-box').uiValue || NEXT, back = (iso) => { let x = plus(iso, 1); while ([0, 6].includes(at(x).getDay())) x = plus(x, 1); return x; };
+    const a = $('[name=again]:checked').value; by('res').textContent = { promise: `Reminders pause. Back on this list on ${weekday(back(d))} if nothing comes.`, question: `Reminders pause until you have answered. Back on ${weekday('2026-12-30')} if nobody has.`, none: `Back on this list on ${weekday(a)}. Reminders go on.`, paid: `Reminders pause for 3 working days while you look for it. Back on ${weekday('2026-12-31')}.` }[out] ?? ''; return back(d);
+  }
+  function pickOut(v) { out = v; $(`[name=out][value=${v}]`).checked = true; $$('.follow').forEach((x) => { x.hidden = x.dataset.f !== v; }); by('res').hidden = by('save').hidden = false; result(); }
+  const go = (k, focus) => { cur = k; out = null; side(); detail(focus); if (small.matches) scrollTo(0, 0); else by('det').scrollTop = 0; };
+  by('list').onclick = (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (k) go(k, true); };
+  by('det').addEventListener('change', (e) => { if (e.target.name === 'out') pickOut(e.target.value); if (e.target.name === 'again') result(); }); by('det').addEventListener('ui:change', () => { if (out) result(); });
+  by('det').addEventListener('click', (e) => { if (e.target.closest('#back')) { const k = cur; cur = null; side(); by('panes').classList.remove('is-one'); $(`[data-k="${k}"]`)?.focus(); } });
+  const fail = (t, f) => { by('err').hidden = false; $('span', by('err')).textContent = t; f.focus(); };
+  by('det').addEventListener('submit', (e) => {
+    e.preventDefault(); const r = rec(), was = JSON.parse(JSON.stringify(list)), k = r.k, person = CUSTOMERS[k][1], back = result(); if (!out) return;
+    const a = toCents(by('amt').value), d = by('on-box').uiValue || NEXT, q = by('q').value.trim(); let done;
+    if (out === 'promise') { if (!(a > 0)) return fail('How much did they promise?', by('amt')); r.wait = back; r.hot = false; r.why = `Promised for ${weekday(d).replace(/ \d{4}$/, '')}`; r.past.unshift(['Today', `Called. ${person} promised ${money(a)} for ${weekday(d)}`]); done = `${nameOf(k)} waits until ${weekday(back)}`; }
+    if (out === 'question') { if (!q) return fail('Write down what they ask, so somebody can answer.', by('q')); r.wait = '2026-12-30'; r.why = 'Asked a question, to answer'; r.hot = false; r.past.unshift(['Today', `Called. Asks: "${q}"`]); done = `Question from ${nameOf(k)} noted`; }
+    if (out === 'none') { r.wait = $('[name=again]:checked').value; r.why = 'No answer today'; r.past.unshift(['Today', 'Called, no answer']); done = `${nameOf(k)} is back on ${weekday(r.wait)}`; }
+    if (out === 'paid') { r.wait = '2026-12-31'; const p = by('pd-box').uiValue; r.why = 'Says it is paid, not in the bank yet'; r.past.unshift(['Today', `Called. Says it was paid${p ? ` on ${day(p)}` : ''}`]); done = `${nameOf(k)} is back on ${weekday(r.wait)} if nothing comes`; }
+    const t = today().filter((x) => x.k !== k), nxt = t[0]?.k ?? null; r.tip = ''; go(nxt, true); if (!nxt) by('l-t').focus();
+    ui.toast(done, { action: 'Undo', ms: 10000, onAction() { list = was; go(k, true); } });
+  });
+  document.addEventListener('ui:state', ({ detail: { state: s } }) => {
+    list = make(); if (s === 'all-done') list = list.filter((r) => r.wait); cur = { waiting: 'mill', question: 'kings', 'all-done': null }[s] ?? 'bell'; if (s === 'default' && small.matches) cur = null; out = null; side(); detail(); if (s === 'default' && small.matches) by('panes').classList.remove('is-one'); if (s === 'all-done' && small.matches) by('panes').classList.remove('is-one');
+    if (s === 'promise') queueMicrotask(() => pickOut('promise')); if (s === 'question') queueMicrotask(() => pickOut('question'));
+  });
+}
+</script>
+</body>
+</html>

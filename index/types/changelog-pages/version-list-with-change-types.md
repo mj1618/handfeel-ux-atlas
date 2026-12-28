@@ -4,12 +4,12 @@
 Every version has its number, with changes under Added, Changed, Removed and Fixed.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Software people install or build on, and support teams who must answer "since when?"
 - Avoid when: Users never see a version number, or need persuading: this list explains nothing
 - Gains: Exact: every change has a version, a kind and an address; All breaking changes with one press; Cheap to write: the same headings every time; Copies as plain text into a ticket or a mail
-- Costs: Dry. Nobody gets excited by a list; Large and small changes have the same weight; Means little to people who do not know their version
+- Costs: Dry. Nobody gets excited by a list; Large and small changes have the same weight; Means little to people who do not know their version; Does not show what is new since the last visit
 - Seen in: Stripe, Visual Studio Code, Projects that follow Keep a Changelog
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/version-list-with-change-types.html (add `?state=action-needed`, `?state=withdrawn`, `?state=nothing-found`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/version-list-with-change-types.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/version-list-with-change-types-phone.jpg)
@@ -48,7 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Normal: all kinds
 - Only what needs action: tasks with days left, those in force, and those before an update
 - Withdrawn version: a mark, the reason, and what replaces it
-- Nothing found: says that all versions were searched and that a thing may have another name now
+- Nothing found: says that all versions were searched and that a thing may have another name now. If a chosen kind is the reason, it says how many there are of another kind and offers "Show every kind"
 
 ## Keyboard
 
@@ -82,6 +82,14 @@ The version column becomes a menu that stays under the header and always shows t
 
 ## Also consider
 
-- [Dated changelog stream](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/dated-changelog-stream.md): Releases run down one page by date: one story with a picture, then short lines.
+- [Changelog stream by date](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/dated-changelog-stream.md): Releases run down one page by date: one story with a picture, then short lines.
 - [Upgrade guide between versions](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/upgrade-guide-between-versions.md): Pick the version you have and the one you want, and get one checklist for the jump.
 - [Single-page manual](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/single-page-manual.md) in Documentation pages: The whole manual on one page, with a contents list and a search inside it.
+
+## Tested by agents, not by people
+
+- Feel: Dry, exact and quick. You always know where you are, and it never sells anything.
+- Reached 10 of 10 goals, 0.9 presses on average, ease 5.4 of 7
+- Easy: One press to everything that needs action; Finding one old version, also a withdrawn one
+- Hard: No mark for what is new since the last visit; Large and small changes look the same
+- Verdict: ship

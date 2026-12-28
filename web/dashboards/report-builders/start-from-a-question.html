@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report templates by question</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  html { scroll-padding-bottom: 96px; }
+  .ui-page { max-width: 1280px; margin-inline: auto; width: 100%; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .top .ui-crumbs { flex-basis: 100%; } .top nav { flex-basis: 100%; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); min-width: 0; overflow-wrap: anywhere; text-wrap: balance; } .top__end { margin-left: auto; display: flex; gap: 8px; }
+  .work { display: grid; grid-template-columns: var(--cols, 288px minmax(0, 1fr)); gap: var(--gap, 32px); align-items: start; } .work > * { min-width: 0; }
+  .main, .result, .panel, .set, .found, .seen, .paste, .mail__body, #open, #running { grid-template-columns: minmax(0, 1fr); }
+  .note { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); text-wrap: pretty; } .note b { font-weight: var(--fw-medium); color: var(--text); }
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; } .bars li { display: grid; grid-template-columns: minmax(88px, 26%) minmax(0, 1fr) minmax(76px, auto); gap: 12px; align-items: center; min-height: 32px; font-size: var(--fs-14); } .bars li > span:first-child { overflow-wrap: anywhere; line-height: 1.3; } .bars i { display: block; height: 16px; border-radius: 0 3px 3px 0; background: var(--c1); width: var(--w); min-width: 1px; } .bars .rest i { background: var(--line-field); } .bars .rest { color: var(--text-muted); } .bars b { font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .foot { display: none; }
+  @media (max-width: 860px) {
+    .work { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .foot { display: flex; gap: 8px; position: sticky; bottom: 0; z-index: 5; margin: 0 -16px -24px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .foot .ui-btn { flex: 1 1 0; min-width: 0; min-height: 44px; }
+    .top__end .is-wide { display: none; }
+  }
+  @media (max-width: 480px) { .bars li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 5px 0; } .bars li > span:nth-child(2) { grid-row: 2; grid-column: 1 / -1; } .bars i { height: 10px; } }
+  .finder { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .finder .ui-control { flex: 1 1 240px; max-width: 320px; } .finder .ui-segment { max-width: 100%; overflow-x: auto; }
+  .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 252px), 1fr)); gap: 24px 20px; list-style: none; margin: 0; padding: 0; }
+  .q { display: grid; grid-template-rows: auto 1fr; gap: 12px; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-lg); }
+  .q__pic { display: grid; align-content: center; height: 132px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; } .q:hover .q__pic { border-color: var(--line-press); background: var(--wash-1); }
+  .q__pic .row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; align-items: center; font-size: var(--fs-12); line-height: 19px; } .q__pic .row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .q__pic i { display: block; height: 9px; background: var(--c1); border-radius: 0 2px 2px 0; }
+  .q__pic svg:not(.ui-icon) { width: 100%; height: 92px; overflow: visible; } .q__pic .cols { display: flex; align-items: flex-end; gap: 6px; height: 92px; } .q__pic .cols i { flex: 1; height: var(--h); border-radius: 2px 2px 0 0; }
+  .q__pic.is-blank { place-items: center; border-style: dashed; border-color: var(--line-press); color: var(--text-muted); } .q__text { display: grid; gap: 2px; align-content: start; } .q__text b { font-weight: var(--fw-strong); text-wrap: balance; } .q__text small { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+  .locked { cursor: default; } .locked:hover .q__pic { background: var(--surface); border-color: var(--line); } .locked .q__pic { justify-items: center; text-align: center; color: var(--text-muted); gap: 6px; font-size: var(--fs-13); background: var(--surface-2); }
+  .set { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 16px; background: var(--surface-2); border-radius: var(--r-lg); } .set .ui-select { width: 100%; }
+  .answer { font-size: var(--fs-20); line-height: 1.4; margin: 0; text-wrap: pretty; max-width: 44em; } .answer b { font-weight: var(--fw-strong); }
+  .more ul { list-style: none; margin: 0; padding: 0; } .more li + li { border-top: 1px solid var(--line); } .more button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .more button:hover { color: var(--accent); }
+  #open { display: grid; gap: 24px; } #open[hidden], #open > * { min-width: 0; } #open[hidden] { display: none; }
+  @media (max-width: 720px) { .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } .shelf { grid-template-columns: 1fr; gap: 0; } .shelf li + li { border-top: 1px solid var(--line); } .q { grid-template: auto / 112px 1fr; gap: 14px; align-items: center; padding: 14px 0; } .q__pic { height: 76px; padding: 10px 12px; } .q__pic .row { grid-template-columns: 1fr; line-height: 12px; } .q__pic .row span, .q__pic .row:nth-child(n+5), .locked .q__pic span { display: none; } .q__pic svg:not(.ui-icon), .q__pic .cols { height: 54px; } .q__pic .cols { gap: 3px; } .finder .ui-control { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div id="shelf" class="ui-stack ui-stack--lg">
+    <header class="top"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#reports">Reports</a></li></ol></nav><h1>What do you want to know?</h1><p class="note" style="flex-basis:100%">Pick the closest question. It opens with your own figures, and you can change the details there.</p></header>
+    <div class="finder"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a question" placeholder="Such as refunds or states" autocomplete="off"></div>
+      <span class="ui-segment" role="group" aria-label="Topic" id="topic"><button aria-pressed="true" data-value="All">All</button><button aria-pressed="false" data-value="Sales">Sales</button><button aria-pressed="false" data-value="Products">Products</button><button aria-pressed="false" data-value="Customers">Customers</button></span></div>
+    <ul class="shelf" id="cards"></ul>
+    <div class="ui-empty" id="none" hidden><h3 id="none-t"></h3><p>Try one word, such as sales, refunds or customers. Or start without a template.</p><div class="ui-empty__actions"><button class="ui-btn" id="none-clear">Show all questions</button><button class="ui-btn" data-open="blank">Start from nothing</button></div></div>
+  </div>
+  <div id="open" hidden>
+    <header class="top"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#reports">Reports</a></li><li><a href="#questions" id="back">All questions</a></li></ol></nav><h1 id="title" tabindex="-1"></h1><span class="ui-badge" id="state">Not saved</span><div class="top__end"><button class="ui-btn ui-btn--primary is-wide" data-ui-dialog="save">Save report</button></div></header>
+    <section class="set" aria-label="Details you can change"><div class="ui-field"><label class="ui-label" for="s-m">Show</label><span class="ui-select"><select id="s-m"></select></span></div><div class="ui-field"><label class="ui-label" for="s-by">For each</label><span class="ui-select"><select id="s-by"></select></span></div><div class="ui-field"><label class="ui-label" for="s-p">Period</label><span class="ui-select"><select id="s-p"></select></span></div><div class="ui-field"><label class="ui-label" for="s-ch">Channel</label><span class="ui-select"><select id="s-ch"></select></span></div></section>
+    <p class="answer" id="answer"></p>
+    <section class="ui-stack" aria-label="Result"><div class="ui-spread"><p class="note" id="scope"></p><span class="ui-segment" role="group" aria-label="Show as" id="as"><button aria-pressed="true" data-value="chart">Chart</button><button aria-pressed="false" data-value="table">Table</button></span></div><div id="result"></div><p class="note" id="counted"></p></section>
+    <section class="more"><div class="ui-heading"><h2>People often ask next</h2></div><ul id="next"></ul></section>
+    <div class="foot" data-ui-foot><button class="ui-btn ui-btn--primary" data-ui-dialog="save">Save report</button></div>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="save"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="save-form">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Save report</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="save-name">Name</label><input class="ui-input" id="save-name" autofocus maxlength="80" aria-describedby="save-err"><p class="ui-error" id="save-err" hidden><i data-ui-icon="alert sm"></i><span>Give it a name, so others can find it</span></p></div>
+    <fieldset class="ui-choices"><legend>Who can open it</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="Only you can open it" checked><span>Only me</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="Everyone at Larkfield can open it"><span>Everyone at Larkfield</span></label></fieldset>
+    <p class="note" id="save-keeps"></p>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save report</button></div></form>
+</dialog>
+<script>
+/* The shop: Larkfield Homewares, invented. Two years of order lines, made once from a fixed seed, so every figure adds up. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const LF = (() => {
+  let s = 41207; const rnd = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pick = (list, w) => { let r = rnd() * list.reduce((a, x) => a + w(x), 0); for (const x of list) if ((r -= w(x)) < 0) return x; return list[0]; };
+  const PRODUCTS = [['Linen quilt cover, queen', 'Bedding', 289, 9, .05], ['Linen sheet set', 'Bedding', 249, 7, .06], ['Wool throw', 'Bedding', 159, 8, .03], ['Feather pillow', 'Bedding', 69, 7, .02], ['Stoneware dinner set', 'Kitchen', 219, 8, .05], ['Oak chopping board', 'Kitchen', 79, 8, .01], ['Glass carafe', 'Kitchen', 45, 7, .04], ['Oak side table', 'Furniture', 349, 5, .07], ['Rattan armchair', 'Furniture', 590, 3, .09], ['Table lamp, brass', 'Lighting', 189, 8, .17], ['Paper pendant', 'Lighting', 120, 5, .13], ['Bath towel set', 'Bathroom', 95, 9, .02], ['Bath mat', 'Bathroom', 39, 6, .02], ['Jute rug', 'Rugs', 320, 4, .1], ['Wool rug', 'Rugs', 780, 1.6, .12], ['Glass vase', 'Decor', 65, 8, .04], ['Wall mirror', 'Decor', 240, 3, .08], ['Seagrass basket', 'Storage', 55, 8, .01], ['Shelf bracket', 'Storage', 24, 5, .01]].map(([name, cat, price, w, back]) => ({ name, cat, price, w, back }));
+  const CHANNELS = [['Online store', 50], ['Carlton shop', 24], ['Geelong shop', 15], ['Wholesale', 11]];
+  const STATES = [['VIC', 46], ['NSW', 21], ['QLD', 12], ['SA', 7], ['WA', 6], ['TAS', 5], ['ACT', 2.4], ['NT', .6]];
+  const first = 'Ailsa Bao Carmen Dev Esther Farid Grace Hugo Ines Jonah Kirra Leila Marcus Nadia Oscar Priya Quentin Rosa Samir Tilly Umut Vera Will Yuki'.split(' '), last = 'Abbott Bianchi Chandra Doyle Eriksen Fraser Ghosh Hartley Ito Jovanovic Kaur Lindqvist Mbeki Nguyen Okafor Petrov Quinn Rossi Singh Tran'.split(' ');
+  const people = Array.from({ length: 460 }, (_, i) => ({ name: first[i % 24] + ' ' + last[(i * 7 + (i / 120 | 0)) % 20], st: pick(STATES, (x) => x[1])[0], w: 1 / (i % 90 + 14), from: i < 90 ? 0 : Math.floor(rnd() * 726), seen: 0 }));
+  const trade = ['Bellbird Cafe Group', 'Coast Road Motel', 'Hartwell Interiors', 'Merri Creek Kindergarten', 'Northcote Guest House', 'Oakleigh Homestore', 'Pier Street Hotel', 'Sunbury Styling Co', 'The Ormond and Bentleigh District Community Housing Association', 'Westgate Furnishings'].map((name, i) => ({ name, st: STATES[i % 5][0], w: 1 / (i + 2), from: 0, seen: 9 }));
+  const season = [.8, .75, .85, .9, 1, .95, .9, .95, 1, 1.1, 1.5, 1.6], day = [.8, .85, .95, 1, 1.15, 1.4, 1.05];
+  const LINES = []; let no = 1040;
+  for (let d = new Date(2025, 0, 1), i = 0; i < 726; i++, d = ui.date.addDays(d, 1)) {
+    const iso = ui.date.iso(d), n = Math.round(4.4 * season[d.getMonth()] * day[d.getDay()] * (iso > '2026' ? 1.14 : 1) * (.65 + rnd() * .7));
+    for (let k = 0; k < n; k++) {
+      const ch = pick(CHANNELS, (x) => x[1])[0], who = pick(ch === 'Wholesale' ? trade : people, (x) => x.from > i ? 0 : x.w), st = ch.endsWith('shop') ? 'VIC' : who.st, ty = ch === 'Wholesale' ? 'Trade' : who.seen++ ? 'Returning' : 'New'; no++;
+      const off = ch === 'Wholesale' ? .2 : rnd() < .16 ? .1 : 0, used = new Set();
+      for (let l = 1 + (rnd() < .42) + (rnd() < .16); l--;) {
+        const p = pick(PRODUCTS, (x) => x.w * (x.cat === 'Decor' && d.getMonth() > 9 ? 1.6 : 1)); if (used.has(p.name)) continue; used.add(p.name);
+        const q = ch === 'Wholesale' ? 2 + Math.floor(rnd() * 5) : rnd() < .2 ? 2 : 1, gross = q * p.price, disc = Math.round(gross * off * 100) / 100, back = rnd() < p.back * (ch === 'Online store' ? 1.5 : .6) ? Math.round((gross - disc) / q * 100) / 100 * (rnd() < .5 ? q : 1) : 0;
+        LINES.push({ o: no, d: iso, p: p.name, c: p.cat, ch, st, cu: who.name, ty, q, g: gross, di: disc, re: back });
+      }
+    }
+  }
+  const sum = (l, f) => { let t = 0; for (const x of l) t += f(x); return Math.round(t * 1e4) / 1e4; }, uniq = (l, f) => new Set(l.map(f)).size, net = (x) => x.g - x.di - x.re;
+  const cash = (n) => ui.money(Math.round(Math.round(n * 100) / 100)).replace(/\.00$/, ''), num = (n) => Math.round(n).toLocaleString('en-AU'), pct = (n) => (Math.round(n * 10) / 10).toFixed(1) + '%';
+  const M = {
+    net: { name: 'Net sales', how: 'Price times quantity, less discounts and refunds. Without GST and shipping.', fmt: cash, format: 'money', calc: (l) => sum(l, net) },
+    gross: { name: 'Gross sales', how: 'Price times quantity, before discounts and refunds. Without GST and shipping.', fmt: cash, format: 'money', calc: (l) => sum(l, (x) => x.g) },
+    gst: { name: 'Net sales with GST', how: 'Net sales plus 10% GST. Without shipping.', fmt: cash, format: 'money', calc: (l) => sum(l, net) * 1.1 },
+    orders: { name: 'Orders', how: 'Orders placed, also those refunded later. Drafts and cancelled orders are not counted.', fmt: num, format: 'number', calc: (l) => uniq(l, (x) => x.o) },
+    items: { name: 'Items sold', how: 'Pieces on all orders, before returns.', fmt: num, format: 'number', calc: (l) => sum(l, (x) => x.q) },
+    aov: { name: 'Average order', how: 'Net sales divided by orders.', fmt: cash, format: 'money', rate: true, calc: (l) => l.length ? sum(l, net) / uniq(l, (x) => x.o) : 0 },
+    refunds: { name: 'Refunds', how: 'Money given back, counted in the month of the order. Without GST.', fmt: cash, format: 'money', calc: (l) => sum(l, (x) => x.re) },
+    back: { name: 'Refund rate', how: 'Refunds as a share of gross sales.', fmt: pct, format: 'percent', rate: true, calc: (l) => l.length ? sum(l, (x) => x.re) / sum(l, (x) => x.g) * 100 : 0 },
+    disc: { name: 'Discounts', how: 'Money taken off by codes, sales and trade prices. Without GST.', fmt: cash, format: 'money', calc: (l) => sum(l, (x) => x.di) },
+    people: { name: 'Customers', how: 'Different customers with at least one order.', fmt: num, format: 'number', calc: (l) => uniq(l, (x) => x.cu) } };
+  const WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const D = {
+    cat: { name: 'Category', many: 'categories', get: (x) => x.c }, product: { name: 'Product', many: 'products', get: (x) => x.p }, channel: { name: 'Channel', many: 'channels', get: (x) => x.ch }, state: { name: 'State', many: 'states', get: (x) => x.st },
+    customer: { name: 'Customer', many: 'customers', get: (x) => x.cu }, type: { name: 'Customer type', many: 'customer types', get: (x) => x.ty },
+    month: { name: 'Month', many: 'months', time: true, get: (x) => x.d.slice(0, 7), label: (k) => MN[+k.slice(5) - 1] + ' ' + k.slice(0, 4) }, weekday: { name: 'Weekday', many: 'weekdays', order: WD, get: (x) => WD[(ui.date.fromIso(x.d).getDay() + 6) % 7] } };
+  const P = { q4: ['This quarter', '2026-10-01', '2026-12-27'], dec: ['This month', '2026-12-01', '2026-12-27'], nov: ['Last month', '2026-11-01', '2026-11-30'], week: ['Last 7 days', '2026-12-21', '2026-12-27'], q3: ['Last quarter', '2026-07-01', '2026-09-30'], y26: ['This year', '2026-01-01', '2026-12-27'], y25: ['Last year', '2025-01-01', '2025-12-31'] };
+  const dt = (iso, y) => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + MN[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''); };
+  const span = (a, b) => dt(a, a.slice(0, 4) !== b.slice(0, 4)) + ' to ' + dt(b, true), when = (p) => span(P[p][1], P[p][2]);
+  const take = (from, to, only = {}) => LINES.filter((x) => x.d >= from && x.d <= to && Object.entries(only).every(([k, v]) => !v || !v.length || v.includes(D[k].get(x))));
+  const group = (l, dim) => { const m = new Map(); for (const x of l) { const k = D[dim].get(x); m.has(k) ? m.get(k).push(x) : m.set(k, [x]); } return m; };
+  const agg = (l, dim, meas) => { const r = [...group(l, dim)].map(([k, x]) => ({ k, name: D[dim].label ? D[dim].label(k) : k, v: M[meas].calc(x), lines: x })); const o = D[dim].order; return D[dim].time ? r.sort((a, b) => a.k < b.k ? -1 : 1) : o ? r.sort((a, b) => o.indexOf(a.k) - o.indexOf(b.k)) : r.sort((a, b) => b.v - a.v || (a.name < b.name ? -1 : 1)); };
+  const values = (dim) => { const o = D[dim].order; return o || [...group(LINES, dim)].sort((a, b) => D[dim].time ? (a[0] < b[0] ? -1 : 1) : b[1].length - a[1].length).map((x) => x[0]); };
+  /* Bars lying down: a name of any length fits. Everything after the first n goes into one grey bar, never for rates. */
+  const bars = (all, meas, n = 10) => { const rows = all.filter((r) => r.v), none = all.length - rows.length; if (!rows.length) return '<p class="note">All of them are 0.</p>'; const show = rows.length > n + 1 ? rows.slice(0, n) : rows, rest = rows.slice(show.length), top = Math.max(1e-9, ...show.map((r) => r.v)), bar = (r, c = '') => `<li class="${c}"><span>${esc(r.name)}</span><span><i style="--w:${Math.max(0, Math.min(100, r.v / top * 100)).toFixed(1)}%"></i></span><b>${M[meas].fmt(r.v)}</b></li>`;
+    return `<ol class="bars">${show.map((r) => bar(r)).join('')}${rest.length && !M[meas].rate ? bar({ name: `${rest.length} more together`, v: M[meas].calc(rest.flatMap((r) => r.lines)) }, 'rest') : ''}</ol>${rest.length && M[meas].rate ? `<p class="note">The ${n} highest of ${rows.length}. The table has them all.</p>` : ''}${none ? `<p class="note">${none} more had none: ${all.filter((r) => !r.v).slice(0, 4).map((r) => esc(r.name)).join(', ')}${none > 4 ? ' and others' : ''}.</p>` : ''}`; };
+  return { LINES, M, D, P, MN, take, group, agg, values, bars, when, span, dt, cash, num, pct, net, sum };
+})();
+/* On a phone the settings move into a sheet, the same elements, so nothing typed is lost. */
+function sheetPanel(panel, dialogId) { const home = panel.parentNode, next = panel.nextSibling, body = $(dialogId).querySelector('.ui-dialog__body'), q = matchMedia('(max-width: 860px)'); const move = () => { if (q.matches) body.append(panel); else { home.insertBefore(panel, next); if ($(dialogId).open) ui.close(dialogId); } }; q.addEventListener('change', move); move(); }
+/* Saving keeps the choices, not today's figures. */
+const saver = { on: false, title: () => '', keeps: () => '', mark() { $('state').textContent = this.on ? 'Saved' : 'Not saved'; }, dirty() { this.on = false; this.mark(); },
+  init(o) { Object.assign(this, o); $('save').addEventListener('ui:open', () => { $('save-name').value = this.title(); $('save-keeps').textContent = this.keeps(); $('save-err').hidden = true; $('save-name').removeAttribute('aria-invalid'); $('save-name').select(); });
+    $('save-form').onsubmit = (e) => { e.preventDefault(); const n = $('save-name').value.trim(); $('save-err').hidden = !!n; $('save-name').toggleAttribute('aria-invalid', false); if (!n) { $('save-name').setAttribute('aria-invalid', 'true'); $('save-name').focus(); return; } this.on = true; this.mark(); ui.close('save'); ui.toast(`Saved “${n}”. ${document.querySelector('[name=who]:checked').value}.`, { kind: 'good' }); }; } };
+const { M, D, P } = LF;
+/* A template is a question, the few measures and splits that still answer it, and the sentence for the answer. */
+const T = [
+  { id: 'best', topic: 'Sales', q: (b) => `Which ${D[b].many} sell best?`, m: ['net', 'items', 'gross'], by: ['cat', 'product', 'channel'], p: 'q4', next: ['returned', 'trend', 'where'], words: 'top products popular revenue' },
+  { id: 'trend', topic: 'Sales', q: () => 'How are sales going?', m: ['net', 'orders', 'aov'], by: ['month', 'weekday'], p: 'y26', next: ['typical', 'best', 'channels'], words: 'trend growth month revenue over time' },
+  { id: 'returned', topic: 'Products', q: (b) => `Which ${D[b].many} are returned most?`, m: ['back', 'refunds'], by: ['product', 'cat', 'channel'], p: 'q4', next: ['best', 'given', 'top'], words: 'refund refunds returns sent back' },
+  { id: 'channels', topic: 'Sales', q: () => 'Where do our sales come from?', m: ['net', 'orders', 'aov'], by: ['channel', 'state'], p: 'q4', next: ['where', 'best', 'busy'], words: 'shop online wholesale source' },
+  { id: 'where', topic: 'Customers', q: () => 'Where do our customers live?', m: ['people', 'orders', 'net'], by: ['state'], p: 'y26', next: ['top', 'fresh', 'channels'], words: 'state states region address map' },
+  { id: 'top', topic: 'Customers', q: () => 'Who are our best customers?', m: ['net', 'orders', 'items'], by: ['customer'], p: 'y26', next: ['fresh', 'where', 'given'], words: 'top loyal biggest' },
+  { id: 'fresh', topic: 'Customers', q: () => 'How much comes from new customers?', m: ['net', 'orders', 'people'], by: ['type'], p: 'q4', next: ['top', 'where', 'typical'], words: 'returning repeat loyalty' },
+  { id: 'typical', topic: 'Sales', q: () => 'How big is a typical order?', m: ['aov'], by: ['month', 'channel', 'state'], p: 'y26', next: ['given', 'trend', 'channels'], words: 'average order value basket size' },
+  { id: 'given', topic: 'Sales', q: () => 'How much do we give away in discounts?', m: ['disc'], by: ['channel', 'month', 'cat'], p: 'q4', next: ['typical', 'best', 'returned'], words: 'codes sale coupons' },
+  { id: 'busy', topic: 'Sales', q: () => 'Which weekdays are busiest?', m: ['orders', 'net'], by: ['weekday'], p: 'q4', next: ['trend', 'channels', 'typical'], words: 'day staff hours' }];
+const blank = { id: 'blank', q: () => 'New report', m: Object.keys(M), by: Object.keys(D), p: 'q4', next: ['best', 'trend', 'returned'] };
+let cur = null, S = {}, topic = 'All', as = 'chart';
+const lines = (p, ch) => LF.take(P[p][1], P[p][2], ch ? { channel: [ch] } : {});
+/* A rate from a handful of pieces jumps about, so products with fewer than ten sold are left out and the page says so. */
+const rows = (s) => { let r = LF.agg(lines(s.p, s.ch), s.by, s.m), few = 0; if (s.m === 'back') { const k = r.filter((x) => M.items.calc(x.lines) >= 10); few = r.length - k.length; r = k; } r.few = few; return r; };
+const pic = (t) => { const r = rows({ m: t.m[0], by: t.by[0], p: t.p }), d = D[t.by[0]], top = Math.max(...r.map((x) => x.v));
+  if (d.time) { const n = r.length - 1; return `<svg viewBox="0 0 200 92" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="var(--c1)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" points="${r.map((x, i) => `${(i / n * 200).toFixed(1)},${(88 - x.v / top * 82).toFixed(1)}`).join(' ')}"/></svg>`; }
+  if (d.order) return `<span class="cols">${r.map((x) => `<i style="--h:${(x.v / top * 100).toFixed(0)}%"></i>`).join('')}</span>`;
+  return r.slice(0, 5).map((x) => `<span class="row"><span>${esc(x.name)}</span><i style="width:${(x.v / top * 100).toFixed(0)}%"></i></span>`).join(''); };
+const sub = (t) => `${M[t.m[0]].name} by ${D[t.by[0]].name.toLowerCase()}, ${P[t.p][0].toLowerCase()}`;
+const card = (t) => `<li><button class="q" data-open="${t.id}"><span class="q__pic" aria-hidden="true">${pic(t)}</span><span class="q__text"><b>${esc(t.q(t.by[0]))}</b><small>${sub(t)}</small></span></button></li>`;
+const profit = `<li><div class="q locked"><span class="q__pic">${ui.icon('lock')}<span>No purchase costs yet</span></span><span class="q__text"><b>Which products make the most profit?</b><small>Needs what you paid for each product. <a class="ui-link" href="#costs">Add costs</a></small></span></div></li>`;
+const empty = `<li><button class="q" data-open="blank"><span class="q__pic is-blank" aria-hidden="true">${ui.icon('plus')}</span><span class="q__text"><b>None of these</b><small>Start from nothing and choose the measure yourself</small></span></button></li>`;
+const pics = Object.fromEntries(T.map((t) => [t.id, card(t)]));
+function shelf() { const f = $('find').value.trim(), hit = T.filter((t) => (topic === 'All' || t.topic === topic) && ui.matches(`${t.q(t.by[0])} ${sub(t)} ${t.words} ${t.topic}`, f)), pr = (topic === 'All' || topic === 'Products') && ui.matches('Which products make the most profit margin cost', f);
+  $('cards').innerHTML = hit.map((t) => pics[t.id]).join('') + (pr ? profit : '') + (hit.length || pr ? empty : ''); $('none').hidden = !!hit.length || pr; $('cards').hidden = !$('none').hidden; $('none-t').textContent = `No question about “${f}”`; if (f) ui.say(`${hit.length + pr} questions`); }
+const opts = (list, v, name) => list.map((x) => `<option value="${x}"${x === v ? ' selected' : ''}>${esc(name(x))}</option>`).join('');
+function open(id, set) { cur = id === 'blank' ? blank : T.find((t) => t.id === id); S = { m: cur.m[0], by: cur.by[0], p: cur.p, ch: '', ...set }; as = 'chart'; $('shelf').hidden = true; $('open').hidden = false; saver.on = false;
+  $('s-m').innerHTML = opts(cur.m, S.m, (x) => M[x].name); $('s-by').innerHTML = opts(cur.by, S.by, (x) => D[x].name); $('s-p').innerHTML = opts(Object.keys(P), S.p, (x) => P[x][0]); $('s-ch').innerHTML = '<option value="">All channels</option>' + opts(LF.values('channel'), S.ch, (x) => x);
+  $('next').innerHTML = cur.next.map((n) => { const t = T.find((x) => x.id === n); return `<li><button data-open="${n}"><span>${esc(t.q(t.by[0]))}</span>${ui.icon('arrow-right', 'sm')}</button></li>`; }).join(''); draw(); scrollTo(0, 0); }
+function say(r) { const m = M[S.m], all = lines(S.p, S.ch), total = m.calc(all), one = D[S.by].name.toLowerCase(); if (!r.length) return 'Nothing was sold with these details. Choose a longer period or all channels.';
+  const top = r.reduce((a, x) => (x.v > a.v ? x : a), r[0]), low = r.reduce((a, x) => (x.v < a.v ? x : a), r[0]), v = (x) => `<b>${m.fmt(x.v)}</b>`;
+  if (r.length === 1) return `Only one ${one}: <b>${esc(top.name)}</b>, with ${v(top)}.`;
+  if (S.m === 'back') return `<b>${esc(top.name)}</b>. ${v(top)} of its sales were refunded. Over everything it is ${m.fmt(total)}.`;
+  if (D[S.by].time) { const last = r.at(-1), open = last.k === '2026-12' && P[S.p][2] === '2026-12-27'; return m.rate ? `<b>${m.fmt(total)}</b> over the whole period. Highest in ${top.name.split(' ')[0]} (${m.fmt(top.v)}), lowest in ${low.name.split(' ')[0]} (${m.fmt(low.v)}).` : `<b>${m.fmt(total)}</b> in all. The best month was ${top.name.split(' ')[0]}, with ${v(top)}.${open ? ` December has ${m.fmt(last.v)} after 27 days.` : ''}`; }
+  if (m.rate) return `<b>${esc(top.name)}</b>, with ${v(top)}. Over everything it is ${m.fmt(total)}.`;
+  return `<b>${esc(top.name)}</b>, with ${v(top)}.${S.m === 'people' ? '' : ` That is ${LF.pct(top.v / total * 100)} of ${S.m === 'items' ? 'all items sold' : S.m === 'orders' ? 'all orders' : 'all ' + m.name.toLowerCase()}.`}`; }
+function draw() { const r = rows(S), m = M[S.m], d = D[S.by], changed = S.m !== cur.m[0] || S.by !== cur.by[0] || S.p !== cur.p || S.ch; $('title').textContent = cur === blank ? `${m.name} by ${d.name.toLowerCase()}` : cur.q(S.by); saver.mark();
+  $('answer').innerHTML = say(r); $('scope').innerHTML = `${LF.when(S.p)}, ${S.ch || 'all channels'}.${changed && cur !== blank ? ' <button class="ui-link" id="undo">Back to the template</button>' : ''}`;
+  const box = $('result'); if (!r.length) box.innerHTML = '';
+  else if (as === 'table') { const part = !m.rate && S.m !== 'people', sum = m.calc(lines(S.p, S.ch)); box.innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--compact"><thead><tr><th>${d.name}</th><th class="is-num">${m.name}</th>${part ? '<th class="is-num">Share</th>' : ''}</tr></thead><tbody>${r.slice(0, 50).map((x) => `<tr><td>${esc(x.name)}</td><td class="is-num">${m.fmt(x.v)}</td>${part ? `<td class="is-num">${LF.pct(x.v / sum * 100)}</td>` : ''}</tr>`).join('')}</tbody><tfoot><tr><td><b>${m.rate ? 'Over everything' : 'Total'}</b></td><td class="is-num"><b>${m.fmt(sum)}</b></td>${part ? '<td class="is-num"><b>100.0%</b></td>' : ''}</tr></tfoot></table></div>${r.length > 50 ? `<p class="note">The first 50 of ${r.length} ${d.many}. The total counts all.</p>` : ''}`; }
+  else if (d.time || d.order) { box.innerHTML = '<figure class="ui-chart"></figure>'; ui.chart(box.firstChild, { type: d.time && r.length > 3 ? 'line' : 'bar', format: m.format, height: 280, labels: r.map((x) => d.time ? x.name.split(' ')[0] : x.name.slice(0, 3)), series: [{ name: m.name, values: r.map((x) => Math.round(x.v * 10) / 10) }] }); }
+  else box.innerHTML = LF.bars(r, S.m);
+  $('counted').innerHTML = `<b>How ${m.name.toLowerCase()} ${/s$/.test(m.name) ? 'are' : 'is'} counted:</b> ${m.how}${r.few ? ` ${r.few} with fewer than 10 pieces sold ${r.few > 1 ? 'are' : 'is'} left out, because their rate says little.` : ''}`; }
+const shut = () => { $('open').hidden = true; $('shelf').hidden = false; const id = cur?.id; cur = null; document.querySelector(`#cards [data-open="${id}"]`)?.focus(); };
+document.addEventListener('click', (e) => { const o = e.target.closest('[data-open]'); if (o) { open(o.dataset.open); $('title').focus({ preventScroll: true }); } if (e.target.closest('#undo')) { open(cur.id); $('s-m').focus(); ui.say('Back to the template'); } });
+$('back').onclick = (e) => { e.preventDefault(); shut(); }; $('find').oninput = shelf; $('none-clear').onclick = () => { $('find').value = ''; topic = 'All'; document.querySelectorAll('#topic button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'All')); shelf(); $('find').focus(); };
+$('topic').addEventListener('ui:change', (e) => { topic = e.detail.value; shelf(); }); $('as').addEventListener('ui:change', (e) => { as = e.detail.value; draw(); });
+[['s-m', 'm'], ['s-by', 'by'], ['s-p', 'p'], ['s-ch', 'ch']].forEach(([id, k]) => { $(id).onchange = (e) => { S[k] = e.target.value; saver.on = false; draw(); ui.say($('answer').textContent); }; });
+saver.init({ title: () => $('title').textContent + (S.ch ? ` ${S.ch}` : ''), keeps: () => `The period stays “${P[S.p][0].toLowerCase()}” and moves on by itself.` });
+document.addEventListener('ui:state', () => { shelf(); if (ui.state === 'opened') open('best'); else if (ui.state === 'changed') open('returned', { by: 'cat', ch: 'Online store' }); else if (ui.state === 'none') { $('find').value = 'parking'; shelf(); } });
+</script>
+</body>
+</html>

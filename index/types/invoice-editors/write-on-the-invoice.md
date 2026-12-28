@@ -4,7 +4,7 @@
 Click any part of the finished invoice and type there. There is no separate form.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who make short invoices rarely and think in terms of the document, such as sole traders and studios.
 - Avoid when: Invoices are long or typed all day, or lines need accounts and settings that never show on the document.
@@ -86,3 +86,11 @@ The page takes the full width. Dates and customer open beside their place as bef
 - [Invoice form with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/form-beside-the-paper.md): Fill in a short form on the left and watch the finished invoice on the right.
 - [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
 - [Full-page invoice form](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
+
+## Tested by agents, not by people
+
+- Feel: The most direct: see the wrong thing, press it, type. On a phone lines turn into an ordinary sheet.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6.6 of 7
+- Easy: The due date opens days and a calendar in one place; Pressing a number marks it, so typing replaces it; Undo and redo for every finished change
+- Hard: Discount only appears on a phone, in the line sheet; Settings that are not printed have no obvious place
+- Verdict: ship

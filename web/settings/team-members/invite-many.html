@@ -25,7 +25,7 @@ body { background: var(--surface); }
 .rows form { display: flex; gap: 8px; grid-column: 1 / -1; } .rows form .ui-input { flex: 1; min-width: 0; }
 .bar { position: sticky; bottom: 0; z-index: 3; margin-inline: -32px; padding: 0 32px; background: var(--surface); border-top: 1px solid var(--line-press); }
 .bar > div { display: flex; align-items: center; gap: 16px; min-height: 68px; } .bar p { flex: 1; margin: 0; } .bar p b { display: block; } .bar p span { color: var(--text-muted); font-size: var(--fs-13); }
-.rows form .ui-error { flex-basis: 100%; margin: 0; } .rows form { flex-wrap: wrap; }
+.rows form .whose { flex-basis: 100%; font-weight: var(--fw-medium); } .rows form .ui-error { flex-basis: 100%; margin: 0; } .rows form { flex-wrap: wrap; }
 body:has(#edit:not([hidden])) .ui-toasts { bottom: 84px; } /* messages stay off the send button */
 .sent { max-width: 640px; }
 .sent .ui-pagehead h1 { outline: 0; } .sent .acts { display: flex; gap: 8px; margin-top: 24px; padding-bottom: 32px; }
@@ -90,7 +90,7 @@ Arjun Mehta <Arjun.Mehta@${DOMAIN}>
 Leo Hartmann (leo@hartmann-design.example)  viewer
 Ingrid Solberg
 Kiera Walsh <kiera.walsh@${DOMAIN}>`;
-const OPEN = { [`kiera.walsh@${DOMAIN}`]: day(5), [`jonas.weber@${DOMAIN}`]: null };
+const OPEN = { [`kiera.walsh@${DOMAIN}`]: day(5) }; // an invitation that has expired can be sent again
 const FREE = SEATS - PEOPLE.filter((p) => p.role !== 'viewer').length - 2; // two open invitations hold a seat
 const PICK = ['admin', 'member', 'viewer'];
 const soft = (t) => esc(t).replace('@', '<wbr>@'); // a long address breaks before the @
@@ -99,18 +99,20 @@ let own = {}, fixing = null, sent = null, timer, last = '';
 /* The pasted text is the only source: a row's role is kept beside it, a fix or a removal changes the text itself */
 function read() {
   const seen = new Map(), list = []; let twice = 0;
-  $('text').value.split(/\n/).forEach((line, n) => {
+  const mailsIn = $('text').value.split(/\n/), top = mailsIn.findIndex((l) => l.trim());
+  mailsIn.forEach((line, n) => {
     if (!line.trim()) return;
-    const mails = line.match(/[^\s<>()"',;\t]+@[^\s<>()"',;\t]*/g) ?? [];
+    const mails = line.match(MAIL) ?? [];
+    if (n === top && !mails.length && /\be-?mail\b/i.test(line)) return; // the heading row of a spreadsheet
     if (!mails.length) return list.push({ line: n, name: line.trim().slice(0, 80), kind: 'fix', why: 'No email address', mail: '' });
     let rest = line; mails.forEach((m) => { rest = rest.replace(m, ' '); });
     const word = rest.match(/\b(admin|member|viewer)\b/i)?.[1]?.toLowerCase();
-    const name = mails.length === 1 ? rest.replace(/\b(admin|member|viewer)\b/i, '').replace(/[<>()"',;\t]+/g, ' ').replace(/\s+/g, ' ').trim() : '';
+    const name = mails.length === 1 ? nameIn(line, mails[0]) : '';
     for (const raw of mails) {
       const mail = raw.replace(/\.+$/, ''), key = mail.toLowerCase(); if (seen.has(key)) { twice++; continue; } seen.set(key, 1);
       const x = { line: n, name, mail, key, role: own[key] ?? word ?? $('role-all').value }, host = key.split('@')[1], p = PEOPLE.find((q) => q.email === key);
       if (p) Object.assign(x, { kind: 'here', name: p.name, why: `Already ${p.role === 'owner' || p.role === 'admin' ? 'an' : 'a'} ${p.role}` });
-      else if (key in OPEN) Object.assign(x, { kind: 'here', why: `Has an invitation until ${OPEN[key] ?? day(5)}` });
+      else if (key in OPEN) Object.assign(x, { kind: 'here', why: `Has an invitation until ${OPEN[key]}` });
       else if (!/^[^@]+@[^@.]+(\.[^@.]+)*\.[^@.]{2,}$/.test(key)) Object.assign(x, { kind: 'fix', why: 'The address is not complete', better: host === 'larkfield' ? `${key}.example` : '' });
       else if (host !== DOMAIN && near(host, DOMAIN)) Object.assign(x, { kind: 'fix', why: `${host} looks like a typing error`, better: key.replace(host, DOMAIN) });
       else Object.assign(x, { kind: 'ok', guest: host !== DOMAIN });
@@ -118,6 +120,14 @@ function read() {
     }
   });
   return { list, twice };
+}
+/* An apostrophe belongs to a name or an address (Grace O'Neill, d'arcy@...), unless it stands at the start */
+const MAIL = /[^\s<>()"',;][^\s<>()",;]*@[^\s<>()"',;]*/g;
+/* Three or more cells are a spreadsheet row: the name is what stands before the address, so a department after it is not a surname */
+function nameIn(line, mail) {
+  const clean = (t) => t.replace(mail, ' ').replace(/\b(admin|member|viewer)\b/i, '').replace(/[<>()",;\t]+/g, ' ').replace(/(^|\s)'|'(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
+  const cells = line.split(/[\t,;]/), at = cells.findIndex((c) => c.includes(mail));
+  return cells.length < 3 ? clean(line) : clean(cells.slice(0, at + 1).join(' ')) || cells.slice(at + 1).map(clean).find(Boolean) || '';
 }
 function near(a, b) { // same letters, or one letter more, less or different
   if (Math.abs(a.length - b.length) > 1) return false; if ([...a].sort().join('') === [...b].sort().join('')) return true;
@@ -132,7 +142,7 @@ function draw() {
   const row = (x, end) => `<li data-line="${x.line}" data-mail="${esc(x.mail)}"><span class="ui-two"><b>${soft(x.name || x.mail)}</b><small>${x.kind === 'fix' ? `<span class="bad">${esc(x.why)}</span>${x.mail && x.name ? '' : ''}` : x.kind === 'here' ? esc(x.why) : `${x.name ? soft(x.mail) : ''}${x.guest ? `${x.name ? ', ' : ''}outside your company` : ''}`}</small></span><span class="end">${end}</span></li>`;
   const x = (r) => `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-out aria-label="Leave out ${esc(r.name || r.mail)}"><i data-ui-icon="x sm"></i></button>`;
   $('out').innerHTML = !list.length ? '<div class="ui-empty"><i data-ui-icon="users"></i><h3>People appear here as you paste</h3><p>Anybody who is already a member is left out automatically.</p></div>' :
-    (fix.length ? `<h3 class="grp">Fix or leave out <span>${fix.length}</span></h3><ul class="rows">${fix.map((r) => fixing === r.line ? `<li data-line="${r.line}" data-mail="${esc(r.mail)}"><form novalidate><input class="ui-input ui-input--sm" aria-label="Email of ${esc(r.name || r.mail)}" value="${esc(r.better || r.mail)}" placeholder="name@${DOMAIN}"><button class="ui-btn ui-btn--sm">Done</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-stop>Cancel</button></form></li>` : row(r, `${r.better ? `<button class="ui-btn ui-btn--sm" data-use="${esc(r.better)}">Use ${esc(r.better.split('@')[1])}</button>` : `<button class="ui-btn ui-btn--sm" data-fix>${r.mail ? 'Edit' : 'Add email'}</button>`}${x(r)}`)).join('')}</ul>` : '') +
+    (fix.length ? `<h3 class="grp">Fix or leave out <span>${fix.length}</span></h3><ul class="rows">${fix.map((r) => fixing === r.line ? `<li data-line="${r.line}" data-mail="${esc(r.mail)}"><form novalidate>${r.name ? `<b class="whose">${esc(r.name)}</b>` : ''}<input class="ui-input ui-input--sm" aria-label="Email of ${esc(r.name || r.mail)}" value="${esc(r.better || r.mail)}" placeholder="name@${DOMAIN}"><button class="ui-btn ui-btn--sm">Done</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-stop>Cancel</button></form></li>` : row(r, `${r.better ? `<button class="ui-btn ui-btn--sm" data-use="${esc(r.better)}">Use ${esc(r.better.split('@')[1])}</button>` : `<button class="ui-btn ui-btn--sm" data-fix>${r.mail ? 'Edit' : 'Add email'}</button>`}${x(r)}`)).join('')}</ul>` : '') +
     (ok.length ? `<h3 class="grp">Ready <span>${ok.length}${twice ? `, ${twice === 1 ? 'one was' : `${twice} were`} in the list twice` : ''}</span></h3><ul class="rows">${ok.map((r) => row(r, `<span class="ui-select ui-select--sm"><select aria-label="Role for ${esc(r.name || r.mail)}" data-key="${esc(r.key)}">${PICK.map((k) => `<option value="${k}"${k === r.role ? ' selected' : ''}>${ROLES[k].name}</option>`).join('')}</select></span>${x(r)}`)).join('')}</ul>` : '') +
     (here.length ? `<h3 class="grp">Here already, not invited again <span>${here.length}</span></h3><ul class="rows">${here.map((r) => row(r, '')).join('')}</ul>` : '');
   const { seats, more } = plan();
@@ -140,18 +150,26 @@ function draw() {
   $('send').querySelector('span').textContent = ok.length ? `Send ${many(ok.length, 'invitation')}` : 'Send invitations'; $('send').disabled = !ok.length;
   return { ok: ok.length, fix: fix.length };
 }
-const lines = (fn) => { const l = $('text').value.split('\n'); fn(l); $('text').value = l.join('\n'); };
+const lines = (fn) => { const l = $('text').value.split('\n'); fn(l); setText(l.join('\n')); };
+/* Replaces only the part that differs, as typing would, so Ctrl+Z in the box still works afterwards */
+let quiet = false;
+function setText(v) {
+  const t = $('text'), was = t.value; if (v === was) return; let a = 0, z = 0; const most = Math.min(v.length, was.length);
+  while (a < most && v[a] === was[a]) a++; while (z < most - a && v[v.length - 1 - z] === was[was.length - 1 - z]) z++;
+  quiet = true; t.focus({ preventScroll: true }); t.setSelectionRange(a, was.length - z); const put = v.slice(a, v.length - z);
+  document.execCommand(put ? 'insertText' : 'delete', false, put); if (t.value !== v) t.value = v; quiet = false;
+}
 
 /* A mail program puts everybody on one line: "Ella <ella@...>; Finn <finn@...>". Give each person a line */
-$('text').addEventListener('input', (e) => { if (e.inputType !== 'insertFromPaste') return; const t = $('text').value, u = t.replace(/;[ \t]*|>[ \t]*,[ \t]*/g, (m) => (m[0] === '>' ? '>\n' : '\n')); if (u !== t) $('text').value = u; });
-$('text').addEventListener('input', () => { fixing = null; clearTimeout(timer); timer = setTimeout(() => { const n = draw(), t = `${many(n.ok, 'person', 'people')} to invite${n.fix ? `, ${n.fix} to fix` : ''}`; if (t !== last) ui.say(last = t); }, 200); });
+$('text').addEventListener('input', (e) => { if (e.inputType !== 'insertFromPaste') return; setText($('text').value.split('\n').map((l) => ((l.match(MAIL) ?? []).length < 2 ? l : l.replace(/;[ \t]*|>[ \t]*,[ \t]*/g, (m) => (m[0] === '>' ? '>\n' : '\n')))).join('\n')); });
+$('text').addEventListener('input', () => { if (quiet) return; fixing = null; clearTimeout(timer); timer = setTimeout(() => { const n = draw(), t = `${many(n.ok, 'person', 'people')} to invite${n.fix ? `, ${n.fix} to fix` : ''}`; if (t !== last) ui.say(last = t); }, 200); });
 $('role-all').innerHTML = PICK.map((k) => `<option value="${k}"${k === 'member' ? ' selected' : ''}>${ROLES[k].name}</option>`).join('');
 $('role-all').onchange = () => { own = {}; draw(); };
 $('out').addEventListener('change', (e) => { const k = e.target.dataset.key; if (!k) return; own[k] = e.target.value; draw(); $('out').querySelector(`[data-key="${CSS.escape(k)}"]`).focus(); });
 $('out').addEventListener('click', (e) => {
   const li = e.target.closest('li[data-line]'); if (!li) return; const n = +li.dataset.line, mail = li.dataset.mail, b = e.target.closest('button'); if (!b || e.detail > 1) return; // the next row has moved under a second press
  
-  if ('out' in b.dataset) { const was = $('text').value; lines((l) => { const all = l.map((line, i) => { if (!mail) return i === n ? null : line; const at = line.toLowerCase().indexOf(mail.toLowerCase()); if (at < 0) return line; const left = line.slice(0, at) + line.slice(at + mail.length); return /@/.test(left) ? left : null; }).filter((x) => x !== null); l.splice(0, l.length, ...all); }); fixing = null; draw(); $('text').focus({ preventScroll: true }); ui.toast('Left out', { action: 'Undo', onAction() { $('text').value = was; draw(); } }); }
+  if ('out' in b.dataset) { const was = $('text').value; lines((l) => { const all = l.map((line, i) => { if (!mail) return i === n ? null : line; const at = line.toLowerCase().indexOf(mail.toLowerCase()); if (at < 0) return line; const left = line.slice(0, at) + line.slice(at + mail.length); return /@/.test(left) ? left : null; }).filter((x) => x !== null); l.splice(0, l.length, ...all); }); fixing = null; draw(); $('text').focus({ preventScroll: true }); ui.toast('Left out', { action: 'Undo', onAction() { setText(was); draw(); } }); }
   if (b.dataset.use) put(n, mail, b.dataset.use);
   if ('fix' in b.dataset) { fixing = n; draw(); $('out').querySelector('form input').focus(); }
   if ('stop' in b.dataset) { fixing = null; draw(); $('out').querySelector(`[data-line="${n}"] button`)?.focus(); }
@@ -176,7 +194,7 @@ function result() {
 }
 $('done').addEventListener('click', (e) => {
   if (e.target.closest('[data-edit]')) { sent.edit = e.target.closest('[data-edit]').dataset.edit; result(); }
-  if (e.target.closest('#again')) { const all = $('text').value.split('\n'); $('text').value = sent.rest.map((x) => all[x.line]).join('\n'); show(); $('text').focus(); }
+  if (e.target.closest('#again')) { const all = $('text').value.split('\n'); show(); setText(sent.rest.map((x) => all[x.line]).join('\n')); draw(); $('text').focus(); }
   if (e.target.closest('#fin')) ui.toast('The members page would open here, with these people under Invited');
 });
 $('done').addEventListener('submit', (e) => { e.preventDefault(); const x = sent.list.find((q) => q.key === sent.edit), v = e.target.querySelector('input').value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(v) || v.toLowerCase() === x.key) return refuse(e.target.querySelector('input'), v.toLowerCase() === x.key ? 'This is the address that was refused' : undefined); Object.assign(x, { mail: v, key: v.toLowerCase(), refused: false }); sent.edit = null; result(); ui.toast(`Invitation sent to ${v}`); });

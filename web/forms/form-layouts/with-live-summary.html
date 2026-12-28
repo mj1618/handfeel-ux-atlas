@@ -78,6 +78,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const fill = (id, v) => { const h = holder(id); if (h) h.uiSet(v || (h.matches('[data-ui-date]') ? '' : null)); else by(id).value = v; };
   const strayDate = (id) => { const h = holder(id), d = ui.date.fromIso(h.uiValue); return by(id).value.trim() !== (d ? ui.date.text(d) : ''); };
   function fault(id, message) {
+    /* The message takes the place of the help line, so the fields below stay where they are */
+    if (by(id + '-h')) by(id + '-h').hidden = !!message;
     const input = by(id), p = by(id + '-e'), f = input.closest('.ui-field');
     if (message) { input.setAttribute('aria-invalid', true); $('span', p).textContent = message; $$('.ui-error', f).forEach((x) => { if (x !== p) x.hidden = true; }); }
     else input.removeAttribute('aria-invalid');
@@ -150,13 +152,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const p = problems(w), names = Object.values(p).map((x) => x[1]).filter((x) => x !== 'start'); by('need').textContent = names.length ? 'Still needed: ' + names.join(', ') + '.' : p.start ? 'Check the start.' : ''; by('need').hidden = !by('need').textContent;
     for (const id of ['pages', 'langs']) fault(id, Number.isNaN(w[id === 'pages' ? 'P' : 'G']) || tried ? p[id]?.[0] : null);
     for (const id of ['type', 'support']) { by(id + '-e').hidden = !(tried && p[id]); if (p[id]) $('span', by(id + '-e')).textContent = p[id][0]; }
-    fault('who', tried ? p.who?.[0] : null); fault('start', p.start?.[0]); by('start-h').hidden = !!p.start;
+    fault('who', tried ? p.who?.[0] : null); fault('start', p.start?.[0]);
     if (!quiet) { clearTimeout(said); said = setTimeout(() => ui.say((w.open ? 'So far ' : 'Total ') + (w.sum ? cash(total) : 'no price') + (w.ready ? ', ready ' + ui.date.text(w.ready, false) : '')), 900); }
     return p;
   }
   function problems(w) {
     const p = {}; if (!w.t) p.type = ['Choose a type', 'type'];
-    if (!w.P) p.pages = [w.P === null ? 'Enter the number' : num(by('pages').value) > 60 ? 'Up to 60. For more, ask for a quote' : 'Enter 1 to 60', 'pages'];
+    if (!w.P) p.pages = [w.P === null ? 'Enter the number' : num(by('pages').value) > 60 ? 'Over 60, ask for a quote' : 'Enter 1 to 60', 'pages'];
     if (!w.G) p.langs = [w.G === null ? 'Enter the number' : 'Enter 1 to 5', 'languages'];
     if (!w.f) p.support = ['Choose the support', 'support']; if (strayDate('start')) p.start = ['Write it like 28 Dec 2026', 'start']; else if (w.early) p.start = [(w.t === TYPE.app ? 'The app team' : 'The team') + ' is free from ' + dateWords(w.free).replace(/ \d{4}$/, ''), 'start'];
     if (!read('who')) p.who = ['Choose the customer, or type a new name', 'customer'];

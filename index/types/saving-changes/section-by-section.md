@@ -3,7 +3,7 @@
 
 The page shows plain text. Edit opens one section as a form, with its own Save.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Records that are read often and changed rarely: customers, staff, suppliers, account pages, a check before sending.

@@ -269,6 +269,8 @@
   const footHtml = () => `<footer class="foot"><div class="wrap"><a class="brand" href="#main">${MARK}Fernleigh Hair</a><span>Cuts and colour in Northcote and Thornbury</span><a href="mailto:hello@fernleighhair.example">hello@fernleighhair.example</a></div></footer>`;
   const thumbBar = (html) => { document.body.classList.add('has-thumb'); return `<div class="thumb">${html}</div>`; };
   const page = (html) => { $('#page').innerHTML = html; };
+  /* a state that happens further down opens there */
+  const showAt = (sel) => addEventListener('load', () => scrollTo({ top: $(sel).getBoundingClientRect().top + scrollY - 120, behavior: 'instant' }));
 
   /* ---- Pictures. Drawn here with inks made from the theme; in real life these are photographs. ---- */
   const Pic = (() => {
@@ -406,7 +408,7 @@
   function mine() {
     const s = SHOPS[me.shop], left = me.ahead ? Q[me.shop].wait + (me.late || 0) * 10 : 0, near = !me.ahead;
     return `<section class="mine" aria-labelledby="mine-h"><div><h2 id="mine-h" tabindex="-1">${near ? 'You are next. Come in now' : `You are number ${me.ahead + 1} in ${s.name}`}</h2><p class="at">${near ? 'We keep your place for 10 minutes, until <b class="ui-num">' + clock(Clock.mins + 10) + '</b>.' : `Be here at about <b class="ui-num">${clock(Clock.mins + left)}</b>. We text you when ${me.ahead > 1 ? 'one person is before you' : 'it is your turn'}.`}</p><ol class="row" aria-label="${near ? 'Nobody is before you' : me.ahead + ' before you'}">${Array.from({ length: me.ahead }, (_, i) => `<li>${i + 1}</li>`).join('')}<li class="is-me">You</li></ol></div>
-      <div class="ui-stack"><dl class="ui-dl ui-dl--start"><dt>For</dt><dd>${svc(me.svc).name}, ${priceText(svc(me.svc))}${me.many > 1 ? `, ${me.many} people` : ''}</dd><dt>Where</dt><dd>${s.street}, ${s.name}</dd><dt>Your number</dt><dd>W-31</dd></dl><div class="acts">${goBtn(s, 'ui-btn ui-btn--lg ui-btn--primary')}${near ? callLink(s, 'ui-btn ui-btn--lg') : `<button type="button" class="ui-btn ui-btn--lg" data-late>${me.late ? 'Let 1 more go first' : 'Let someone go first'}</button>`}<button type="button" class="ui-btn ui-btn--lg ui-btn--danger-quiet" data-leave>Leave the list</button></div><p class="fine">Not a booking: the time can move by about 10 minutes.</p></div></section>`;
+      <div class="ui-stack"><dl class="ui-dl ui-dl--start"><dt>For</dt><dd>${svc(me.svc).name}, ${priceText(svc(me.svc))}${me.many > 1 ? `, ${me.many} people` : ''}</dd><dt>Where</dt><dd>${s.street}, ${s.name}</dd><dt>Your number</dt><dd>W-31</dd></dl><div class="acts">${goBtn(s, 'ui-btn ui-btn--lg ui-btn--primary')}${near ? callLink(s, 'ui-btn ui-btn--lg') : `<button type="button" class="ui-btn ui-btn--lg" data-late>${me.late ? 'Let 1 more go first' : 'Let someone go first'}</button>`}<button type="button" class="ui-btn ui-btn--lg ui-btn--danger-quiet" data-leave>Leave the list</button></div>${near ? '' : '<p class="fine">Not a booking: the time can move by about 10 minutes.</p>'}</div></section>`;
   }
   const bars = (id) => { const s = SHOPS[id], h = Math.floor(Clock.mins / 60); return `<div><h3>${s.name}</h3><ul class="bars">${Q[id].day.map(([t, m]) => `<li class="${t === h ? 'is-now' : ''}"><span class="ui-num">${at(H(t))}</span><i style="width:${m / 40 * 100}%"></i><span class="ui-num">${m} min</span></li>`).join('')}</ul></div>`; };
   function draw(focus) { $('#board').innerHTML = me ? mine() : `<div class="lines">${order().map(card).join('')}</div>`; if (focus) $(focus)?.focus(); }

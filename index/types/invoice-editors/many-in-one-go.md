@@ -4,12 +4,12 @@
 Bill all customers together: look at the few odd ones first, then send the rest.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A monthly run for dozens or hundreds of customers with plans, fees or rents, checked by one person.
 - Avoid when: Fewer than about ten invoices, or each one is written by hand: then the invoice list with bulk send is enough.
 - Gains: Attention goes to the few that need it; Last month beside this month shows mistakes; Failures come with the way to fix them
-- Costs: Needs rules for what counts as odd; One wrong press reaches many customers; Sending needs progress, stopping and a result
+- Costs: Needs rules for what counts as odd; Amounts can be changed, quantities cannot; Sending needs progress, stopping and a result
 - Seen in: QuickBooks, Xero
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/many-in-one-go.html (add `?state=all-ready`, `?state=sending`, `?state=result`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/many-in-one-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/many-in-one-go-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. What to bill for, and one invoice date. Due dates follow each customer's own terms
 2. "Look at these 3 first": customer, why it is odd, amount, and the buttons that answer it
-3. "48 ready": a table with tick, customer and email, plan, last month, this month, change. Lines open below the row
+3. "48 ready": a table with tick, customer and email, plan, last month, this month, change. A press on a row opens its lines below it, with amounts, an extra line and days to pay
 4. Bar at the bottom: sum, number of invoices, what is held back, and Send 48 invoices
 5. While sending: number done, bar, current customer, Stop after this one
 6. Result: how many went, the failed ones with a field to fix the address, and all sent invoices with their numbers
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Choose the plans and the date
 2. Answer the odd ones: see the lines and say it is right, add an address, or leave the customer out. Each answer moves it to the ready list or out
-3. Skim the changes, untick any that should wait
+3. Skim the changes, untick any that should wait. Open a row to change an amount or add an extra for that customer
 4. Press Send 48 invoices. The dialog shows sum, date, first and last number
 5. Leave the page or watch. At the end, fix the two that did not arrive and send them again
 
@@ -37,11 +37,12 @@ Rebuild it with the product's own components. Not tested yet.
 - Odd ones are never sent with the rest. They wait, and the result page says so
 - The table starts with eight rows and a button for all. Search looks through all of them
 - Shift and a press ticks a range. The number and sum follow every tick
-- Numbers are given in order when sending starts, without gaps
+- Numbers are given in order when sending starts, and the next run goes on from there
 - Sending goes on when the page is closed. Stopping leaves the rest as they were
 - An invoice whose email fails is still made. Only the email is sent again
 - Undo for an answer goes away once sending starts
 - After an answer the focus goes to the next odd one
+- Correct on a sent invoice cancels it with a credit note and puts the customer back among the odd ones, lines open. Emails that did not arrive wait there too, with their number
 
 ## States
 
@@ -85,3 +86,12 @@ Odd ones become cards with their buttons across the full width. The table become
 
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Recurring invoice](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/by-itself-every-month.md): Set the lines and the rhythm once, and see the real dates and amounts to come.
+
+## Tested by agents, not by people
+
+- Feel: Fast and safe for the crowd, slow for one customer. The odd ones first is what makes it trustworthy.
+- Reached 8 of 10 goals, 3.4 presses on average, ease 4.6 of 7
+- Easy: 48 invoices leave in two presses, after a dialog with sum and numbers; The result says how many arrived and gives the failed ones a field to fix; An extra or other terms for one customer fit in the opened row
+- Hard: Quantities cannot be changed, only amounts; Correcting one sent invoice takes a second run
+- Still open: Quantities are not shown or editable in the opened row; On a phone the bar does not say how many are held back
+- Verdict: ship-with-caveats

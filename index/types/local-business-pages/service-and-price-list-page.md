@@ -4,7 +4,7 @@
 Every service with its time and price. Add one or more, see the total, then pick a time.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Salons, clinics, garages, studios and cleaners with fixed prices
 - Avoid when: The price depends on seeing the job, or there are only one or two services
@@ -34,6 +34,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Open or closed is worked out from the weekly hours and a list of days that differ, at the moment the page opens, and again every minute.
 - A press on a phone number opens the dialler on a phone. On a computer it copies the number and says so. Directions does the same with the address and the maps app.
+- Book in the header goes on with what is already in the visit. With an empty visit it asks for the service first, with the hair length and branch already set.
+- After a booking the visit is empty again.
 - Prices with a range are avoided: ask for the one fact that decides the price, once, above the list. Its start value is the middle one.
 - Two services that exclude each other swap, and a message says so: "Short cut instead of cut and blow-dry".
 - A service that is part of another cannot be added twice. The row says "Included already".
@@ -60,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column. The settings stand on top, the strip sticks under the header. In a row the time moves under the name, price and Add stay at the right. The box becomes a bar at the bottom with total, time and Choose a time. While nothing is chosen the bar offers Call and See free times.
+One column. The settings stand on top, the strip sticks under the header. In a row the time moves under the name, price and Add stay at the right. The box becomes a bar at the bottom with total, time and Choose a time. While nothing is chosen the bar offers Call and See free times. The menu holds the links, Book a time and the phone number.
 
 ## Accessibility
 
@@ -89,3 +91,11 @@ One column. The settings stand on top, the strip sticks under the header. In a r
 - [Request a quote page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/request-a-quote-page.md): Two questions and a photo. It says the usual cost and by when you get a price.
 - [Menu with sticky categories](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/menu-with-sticky-categories.md) in Product lists and shop filters: Everything on one page in groups. A bar of group names stays on top and jumps.
 - [Service, staff, then time](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
+
+## Tested by agents, not by people
+
+- Feel: Like a good menu: one fact about you, and every price is exact. The place itself comes last.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.3 of 7
+- Easy: The exact price and length in one press; Two services add up to one total and one free time; Book in the header goes on with what was added
+- Hard: Address and wait are at the end of the page; A person who does not know the word for what they want has to read many rows
+- Verdict: ship

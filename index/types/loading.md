@@ -79,9 +79,9 @@ After 5 seconds it says how long it usually takes, with Cancel and Notify me. Be
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Filters, sorting and refreshing rows that are already there: **Stale content while refreshing**. The only option where the answer could be read during the wait. Going back while it was loading was instant; with every other option it took a new 10 s.
+- Best for Filters, sorting and refreshing rows that are already there: **Stale content while refreshing**. The answer could be read during the wait, and going back while it was loading was instant. Spinner, skeleton, progressive and long-wait took a new 10 s for the same press.
 - Best for The first opening of a table or page: **Skeleton screen**. It showed what was coming from the first moment, and nothing moved when the rows arrived. The spinner only said that something was coming.
-- Best for Adding, ticking or changing something small: **Optimistic update**. Nothing had to be waited for: three orders were typed in a row while the first was still saving. The spinner kept its own button busy until the save was over.
+- Best for Adding, ticking or changing something small: **Optimistic update**. Nothing had to be waited for: three orders were typed in a row while the first was still saving, and a failed one kept its row with Try again.
 - Best for A button, a field or a small area: **Spinner**. It worked in a button, a field, a line of text and at the end of a list without changing their size, and double presses did nothing.
 - Best for A dashboard with several sources: **Progressive loading**. The orders could be read while Sales and Low stock were still loading. When Sales failed, the rest stayed and one press loaded only Sales.
 - Best for Waits that often take more than 5 seconds: **Long-wait loading message**. The only option where you could walk away: one press, and a message came when it was ready. None of the others offers that.
@@ -99,11 +99,11 @@ Goals:
 | Skeleton screen | 4/5 | 0.8 | 4/5 | 4 | 4/5 | 0.6 | 4/5 | 4 | 1 |
 | Optimistic update | 5/5 | 0.6 | 5/5 | 6 | 5/5 | 0.6 | 5/5 | 6 | 0 |
 | Stale content while refreshing | 4/5 | 0.8 | 4/5 | 5.8 | 4/5 | 0.6 | 4/5 | 5.8 | 1 |
-| Progressive loading | 4/5 | 0.8 | 4/5 | 4.4 | 4/5 | 0.6 | 4/5 | 4.2 | 1 |
-| Long-wait loading message | 5/5 | 0.8 | 5/5 | 5 | 5/5 | 0.8 | 5/5 | 5 | 0 |
+| Progressive loading | 4/5 | 0.8 | 4/5 | 4.4 | 4/5 | 0.6 | 4/5 | 4.4 | 1 |
+| Long-wait loading message | 5/5 | 0.8 | 5/5 | 5.2 | 5/5 | 0.8 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
+[Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=loading. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/loading.json

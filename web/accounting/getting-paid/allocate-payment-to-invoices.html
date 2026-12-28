@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allocate a payment to invoices</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); } p { margin: 0; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); } .top nav { display: flex; gap: var(--sp-5); margin-left: var(--sp-5); } .top nav a { padding: 4px 0; color: var(--text-muted); text-decoration: none; } .top nav a:hover, .top nav [aria-current] { color: var(--text); } .top nav [aria-current] { font-weight: var(--fw-medium); }
+  .wrap { max-width: 1184px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .t-small { font-size: var(--fs-13); line-height: 20px; } .t-muted { color: var(--text-muted); } .late { color: var(--bad); }
+  h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } :is(h1, h2, h3)[tabindex]:focus { outline: none; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; } .top nav { display: none; } .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } }
+  .only-m { display: none; } @container ui-table (max-width: 640px) { .only-m { display: inline; } .only-d { display: none; } }
+  /* ---- this option ---- */
+  .pay { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4) var(--sp-8); padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line); } .pay h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .pay q { quotes: none; font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; color: var(--text); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: var(--sp-5) 0 var(--sp-2); } .tools > :last-child { margin-left: auto; }
+  #t .ui-control { width: 132px; margin-left: auto; } #t td { height: 56px; } #t .after { width: 130px; } #t tr.is-on > td { background: var(--wash-accent); } .named { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; } .full { color: var(--good); display: inline-flex; gap: 6px; align-items: center; } .bad { display: block; margin-top: 4px; font-size: var(--fs-13); line-height: 18px; color: var(--bad); white-space: normal; }
+  .sum { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 32px 56px; margin-top: var(--sp-6); align-items: start; } .sum .ui-totals.is-over .ui-totals__sum { color: var(--bad); } .side { display: grid; gap: var(--sp-4); } .side[hidden] { display: none; } .acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: var(--sp-5); }
+  .cand { display: grid; margin: var(--sp-4) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .cand li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); } .cand li > :first-child { flex: 1 1 280px; min-width: 0; } .find { max-width: 420px; margin-top: var(--sp-6); display: grid; gap: var(--sp-5); justify-items: start; } .find .ui-field { width: 100%; }
+  .ended { max-width: 640px; margin-top: var(--sp-6); display: grid; gap: var(--sp-5); } .ok { display: flex; gap: 10px; align-items: center; margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .ok .ui-icon { color: var(--good); }
+  @media (max-width: 860px) { .sum { grid-template-columns: minmax(0, 1fr); } .acts { position: sticky; bottom: 0; z-index: 3; margin: var(--sp-6) calc(var(--sp-4) * -1) 0; padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); } .acts .ui-btn--primary { flex: 1; } .tools > :last-child { margin-left: -8px; } }
+  @container ui-table (max-width: 640px) { #t td { height: auto; } #t tbody tr { padding-inline: 12px; } #t tr.is-on { background: var(--wash-accent); } #t tr.is-on > td { background: none; } #t [data-m="end"] { align-self: start; } #t [data-m="status-end"] { grid-column: 2 / -1; justify-self: end; margin-top: 8px; } #t [data-m="status"] { align-self: center; grid-column: 2; z-index: 1; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark">L</span><b>Lark and Ladder</b><nav aria-label="Main"><a href="#home">Home</a><a href="#sales" aria-current="page">Sales</a><a href="#bills">Bills</a><a href="#bank">Bank</a><a href="#reports">Reports</a></nav></header>
+<main class="wrap" id="main">
+  <header class="pay"><div><h1 id="h" tabindex="-1"></h1><p class="t-muted" id="h2"></p></div><button class="ui-btn" type="button" id="who" hidden>Not from them</button></header>
+  <section id="work">
+    <div class="tools"><span class="ui-segment" role="group" aria-label="Fill in for me" id="fill"><button type="button" aria-pressed="true" data-value="old">Oldest first</button><button type="button" aria-pressed="false" data-value="new">Newest first</button><button type="button" aria-pressed="false" data-value="none">Clear all</button></span><label class="ui-choice" id="cr" hidden><input class="ui-check" type="checkbox" id="credit"><span>Also use their credit of $45.00</span></label><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-popover="more">Add another customer's invoice</button></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="t"><thead><tr><th class="is-check"><span class="ui-sr">Pay</span></th><th>Invoice</th><th>Due</th><th class="is-num">Left to pay</th><th class="is-num">From this payment</th><th class="is-num after">Left after</th></tr></thead><tbody id="b"></tbody></table></div>
+    <div class="sum"><div class="side" id="rest" hidden><fieldset class="ui-choices"><legend id="rest-t"></legend><label class="ui-choice"><input class="ui-radio" type="radio" name="rest" value="credit" checked><span class="ui-choice__text"><span>Keep it as credit</span><span class="ui-small ui-muted">Offered on their next invoice</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="rest" value="back"><span class="ui-choice__text"><span>Pay it back</span><span class="ui-small ui-muted">Goes on your list of bills to pay</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="rest" value="ask"><span class="ui-choice__text"><span>Ask them first</span><span class="ui-small ui-muted">Stays open until they answer</span></span></label></fieldset></div><div class="side" id="calm"></div>
+      <div><dl class="ui-totals" id="sum"></dl></div></div>
+    <div class="acts"><button class="ui-btn" type="button" id="later">Leave for later</button><button class="ui-btn ui-btn--primary" type="button" id="go">Save payment</button></div>
+  </section>
+  <section id="pick" hidden><h2 class="h" style="margin-top:24px">Whose payment is it?</h2><p class="t-muted">The bank gives no name. These customers owe exactly this sum.</p><ul class="cand" id="cand"></ul>
+    <div class="find"><div class="ui-field"><label class="ui-label" for="cust">Somebody else</label><div class="ui-combo" data-ui-combo id="cust-box"><div class="ui-control"><input class="ui-input" id="cust" placeholder="Find a customer"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show customers"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Customers" id="cust-l"></div></div></div><button class="ui-btn" type="button" id="later2">Leave for later</button></div></section>
+  <section class="ended" id="ended" hidden></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="more" popover style="width:340px"><div class="ui-field"><label class="ui-label" for="oth">Invoice of another customer</label><div class="ui-combo" data-ui-combo id="oth-box"><div class="ui-control"><input class="ui-input" id="oth" placeholder="Name or number"></div><div class="ui-listbox" role="listbox" aria-label="Open invoices" id="oth-l"></div></div><p class="ui-help">For somebody who pays for others, such as a property manager.</p></div></div>
+<script>
+{
+  /* ---- shared by every option of this type: a painting firm, its customers and 31 open invoices. Amounts are in cents ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const cash = (c) => ui.money(c / 100, ''), money = (c) => ui.money(c / 100);
+  const toCents = (t) => { const s = String(t).replace(/[\s,$]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? Math.round(parseFloat(s) * 100) : NaN; };
+  const TODAY = '2026-12-28', at = (iso) => D.fromIso(iso), day = (iso) => D.text(at(iso)), weekday = (iso) => `${D.DAYS[at(iso).getDay()].slice(0, 3)} ${day(iso)}`, plus = (iso, n) => D.iso(D.addDays(at(iso), n));
+  const gap = (a, b) => Math.round((at(b) - at(a)) / 864e5), lateBy = (iso) => gap(iso, TODAY), plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const dueText = (iso) => { const n = lateBy(iso); return n > 0 ? `${plural(n, 'day')} late` : n === 0 ? 'due today' : `due in ${plural(-n, 'day')}`; };
+  const CUSTOMERS = {
+    bell: ['Bellbird Primary School', 'Helen Marsh', '03 5550 0118', 'office@bellbird.example'], river: ['Riverside Property Management', 'Anton Reyes', '03 5550 0164', 'accounts@riverside.example'], west: ['Westbrook Council', 'Accounts payable', '03 5550 0190', 'payables@westbrook.example'],
+    mill: ['Old Mill Flats', 'Carol Whitby', '03 5550 0127', 'manager@oldmillflats.example'], green: ['Greenfield Real Estate', 'Sam Petrou', '03 5550 0153', 'sam@greenfield.example'], kings: ['Kingsford Medical Centre and Specialist Consulting Rooms', 'Dr Amira Haddad', '03 5550 0171', 'admin@kingsford.example'],
+    acacia: ['Acacia Early Learning Centre', 'Joanne Pike', '03 5550 0139', 'joanne@acacia.example'], dental: ['Northgate Dental', 'Peter Lam', '03 5550 0102', 'accounts@northgate.example'], pell: ['Pellrowe Architects', 'Priya Raghunathan', '03 5550 0185', 'priya@pellrowe.example'],
+    moreau: ['Daniel Moreau', 'Daniel Moreau', '0491 570 156', 'daniel.moreau@mail.example'], summit: ['Summit Physiotherapy', 'Kate Doyle', '03 5550 0146', 'hello@summit.example'], falk: ['Ingrid Falkenrath', 'Ingrid Falkenrath', '0491 570 157', 'ingrid@falkenrath.example'],
+    harlow: ['Harlow and Finch Solicitors', 'Maria Costa', '03 5550 0199', 'maria@harlowfinch.example'], cafe: ['Corner Street Cafe', 'Lee Tran', '03 5550 0111', 'lee@cornerstreet.example'], bakery: ['Harbour Bakery', 'Nina Olsen', '03 5550 0133', 'nina@harbourbakery.example'], okafor: ['Tamsin Okafor', 'Tamsin Okafor', '0491 570 158', 'tamsin@okafor.example'],
+  };
+  const nameOf = (k) => CUSTOMERS[k][0];
+  const INVOICES = [
+    ['2019', 'kings', '2026-09-18', 198000, 0, 'Waiting room, two coats'], ['2025', 'green', '2026-10-09', 110000, 0, 'Unit 4, walls and ceilings'], ['2031', 'mill', '2026-10-28', 240000, 0, 'Stairwells, blocks A and B'], ['2036', 'cafe', '2026-10-30', 56000, 0, 'Shopfront trim'],
+    ['2046', 'bell', '2026-11-06', 385000, 0, 'Classrooms 1 to 4'], ['2052', 'dental', '2026-11-20', 132000, 66000, 'Reception and two surgeries'], ['2058', 'acacia', '2026-11-28', 154000, 0, 'Nap room and hallway'], ['2060', 'cafe', '2026-11-30', 32000, 0, 'Menu wall'],
+    ['2063', 'kings', '2026-11-28', 64000, 0, 'Second coat, consulting room 2'], ['2064', 'summit', '2026-12-14', 93500, 0, 'Treatment rooms'], ['2069', 'falk', '2026-12-14', 118000, 0, 'Living room and stairs'], ['2071', 'river', '2026-12-04', 64000, 0, '12 Quay Street, front door and hall'],
+    ['2072', 'mill', '2026-12-14', 64000, 0, 'Letterbox area'], ['2073', 'green', '2026-12-14', 77000, 0, 'Unit 9, bathroom ceiling'], ['2074', 'river', '2026-12-14', 45000, 0, '8 Mason Lane, bin room doors'], ['2077', 'okafor', '2026-12-17', 29500, 0, 'Two window frames'],
+    ['2078', 'bakery', '2026-12-21', 42000, 0, 'Shop counter wall'], ['2079', 'bell', '2026-12-18', 126500, 0, 'Staff kitchen'], ['2080', 'west', '2026-12-21', 231000, 0, 'Library reading room'], ['2082', 'moreau', '2026-12-28', 175000, 0, 'Garage door and eaves'],
+    ['2083', 'pell', '2026-12-31', 192500, 0, 'Studio, ground floor'], ['2084', 'harlow', '2026-12-29', 104500, 0, 'Meeting room'], ['2085', 'dental', '2026-12-30', 88000, 0, 'Corridor touch-up'], ['2087', 'west', '2027-01-04', 660000, 0, 'Community hall, outside'],
+    ['2088', 'river', '2027-01-05', 121000, 0, '3 Fenton Road, unit 2'], ['2089', 'green', '2027-01-05', 143000, 0, 'Unit 11, whole flat'], ['2090', 'acacia', '2027-01-06', 71500, 0, 'Fence and gate'], ['2091', 'summit', '2027-01-07', 49500, 0, 'Front office'],
+    ['2092', 'river', '2027-01-08', 38500, 0, '12 Quay Street, back fence'], ['2093', 'mill', '2027-01-10', 45000, 0, 'Laundry ceiling'], ['2094', 'bell', '2027-01-11', 297000, 0, 'Assembly hall trim'],
+  ].map(([no, who, due, total, paid, what]) => ({ id: `INV-${no}`, who, due, total, paid, what, left: total - paid }));
+  const invoice = (id) => INVOICES.find((i) => i.id === id), owedBy = (k) => INVOICES.filter((i) => i.who === k);
+
+  /* ---- this option ---- */
+  const NAMED = /INV\s?(\d{4})|\b(2\d{3})\b/g; let PAY, rows = [], useCredit = false, saved = null;
+  const credit = () => PAY.who === 'river' ? 4500 : 0, funds = () => PAY.c + (useCredit ? credit() : 0), put = () => rows.reduce((a, r) => a + (r.c || 0), 0), open = () => funds() - put(), named = (i) => [...PAY.ref.matchAll(NAMED)].some((m) => i.id.endsWith(m[1] ?? m[2]));
+  /* Invoices named in the bank text come first, then by due date */
+  function fillIn(mode) {
+    let c = funds(); const sign = mode === 'new' ? -1 : 1; for (const r of rows) r.c = 0; if (mode === 'none') return;
+    for (const r of [...rows].sort((a, b) => named(b.i) - named(a.i) || a.i.due.localeCompare(b.i.due) * sign)) { r.c = Math.min(r.i.left, c); c -= r.c; }
+  }
+  const mode = (m) => $$('#fill button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === m)));
+  const rowHtml = ({ i }) => `<tr data-id="${i.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Pay ${i.id}"></td><td data-m="title"><span class="ui-two ui-two--wrap"><span class="named">${i.id}${named(i) ? '<span class="ui-badge">In the bank text</span>' : ''}</span><small>${i.who === PAY.who ? '' : `<b>${esc(nameOf(i.who))}</b>, `}${esc(i.what)}</small></span></td><td data-m="meta">${day(i.due)}<span class="${lateBy(i.due) > 0 ? 'late' : 't-muted'}">, ${dueText(i.due)}</span></td><td class="is-num" data-m="end">${cash(i.left)}</td><td class="is-num" data-m="status-end"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" aria-label="From this payment to ${i.id}" placeholder="0.00"></div><span class="bad" hidden></span></td><td class="is-num after" data-m="status"></td></tr>`;
+  /* Rows are drawn once. After that only values change, never the field somebody types in */
+  function table() { by('b').innerHTML = rows.map(rowHtml).join(''); values(); }
+  function values(typing) {
+    for (const r of rows) { const tr = $(`[data-id="${r.i.id}"]`), f = $('.ui-input', tr), bad = $('.bad', tr), nan = Number.isNaN(r.c), over = r.c > r.i.left, rest = r.i.left - (r.c || 0);
+      if (f !== typing) f.value = r.c ? cash(r.c) : ''; $('.ui-check', tr).checked = r.c > 0; tr.classList.toggle('is-on', r.c > 0); bad.hidden = !(over || nan); bad.textContent = nan ? 'Type an amount' : over ? `Only ${cash(r.i.left)} is left` : ''; over || nan ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid');
+      $('.after', tr).innerHTML = over || nan ? '' : rest === 0 ? `<span class="full">${ui.icon('check', 'sm')}Paid</span>` : `<span class="only-m">Left after </span>${cash(rest)}`; }
+    const o = open(), n = rows.filter((r) => r.c > 0).length; by('sum').classList.toggle('is-over', o < 0);
+    by('sum').innerHTML = `<dt>Came in</dt><dd>${cash(PAY.c)}</dd>${useCredit ? `<dt>Their credit</dt><dd>${cash(credit())}</dd>` : ''}<dt>On ${plural(n, 'invoice')}</dt><dd>${n ? cash(-put()) : '0.00'}</dd><div class="ui-totals__sum"><dt>${o < 0 ? 'Too much by' : 'Not placed yet'}</dt><dd>${cash(Math.abs(o))}</dd></div>`;
+    by('rest').hidden = o <= 0; by('calm').hidden = o > 0; by('rest-t').textContent = `What about the other ${money(Math.max(0, o))}?`; const part = rows.filter((r) => r.c > 0 && r.c < r.i.left);
+    by('calm').innerHTML = `<p class="t-muted">${o < 0 ? 'Take some off an invoice. You cannot place more than came in.' : part.length ? part.length > 2 ? `${part.length} invoices stay open for the rest. Reminders go on for them.` : `${part.map((r) => r.i.id).join(' and ')} ${part.length > 1 ? 'stay' : 'stays'} open for the rest. Reminders go on for ${part.length > 1 ? 'them' : 'it'}.` : 'Every invoice ticked here is paid in full.'}</p>`;
+  }
+  const say = () => ui.say(open() < 0 ? `Too much by ${cash(-open())}` : `${cash(open())} not placed yet`);
+  function start(who, extra = []) { PAY.who = who; rows = [...owedBy(who), ...extra].sort((a, b) => a.due.localeCompare(b.due)).map((i) => ({ i, c: 0 })); useCredit = by('credit').checked = false; fillIn('old'); mode('old'); view('work'); table(); }
+  function view(v) {
+    for (const id of ['work', 'pick', 'ended']) by(id).hidden = id !== v; by('who').hidden = v !== 'work'; if (v === 'work') by('cr').hidden = !credit();
+    by('h').textContent = `${money(PAY.c)} came in today`; by('h2').innerHTML = `${v === 'pick' ? '' : `From <b style="color:var(--text)">${esc(nameOf(PAY.who))}</b>. `}Bank text: <q>${esc(PAY.ref)}</q>`;
+  }
+  function choose() { view('pick'); const sums = []; for (const k of Object.keys(CUSTOMERS)) { const l = owedBy(k), one = l.find((i) => i.left === PAY.c), sum = l.reduce((a, i) => a + i.left, 0); if (one) sums.push([k, one.id, `${one.what}, ${dueText(one.due)}`]); else if (sum === PAY.c) sums.push([k, l.map((i) => i.id).join(' and '), `All they owe: ${l.map((i) => cash(i.left)).join(' + ')}`]); }
+    by('cand').innerHTML = sums.map(([k, a, b]) => `<li><span class="ui-two ui-two--wrap"><span>${esc(nameOf(k))}</span><small>${a}. ${esc(b)}</small></span><button class="ui-btn" type="button" data-who="${k}">It is theirs</button></li>`).join('') || '<li class="t-muted">Nobody owes exactly this sum.</li>'; }
+  function end(kind) {
+    const on = rows.filter((r) => r.c > 0), o = kind === 'saved' ? open() : 0, how = $('[name=rest]:checked').value; saved = { kind }; view('ended');
+    by('ended').innerHTML = kind === 'saved' ? `<h2 class="ok" id="end-t" tabindex="-1">${ui.icon('check-circle')}${on.length ? `Placed on ${plural(on.length, 'invoice')}` : 'Saved'}</h2><dl class="ui-dl ui-dl--rows">${on.map((r) => `<div><dt>${r.i.id}${r.i.who === PAY.who ? '' : `, ${esc(nameOf(r.i.who))}`}</dt><dd class="ui-num">${cash(r.c)}, ${r.c === r.i.left ? 'paid' : `${cash(r.i.left - r.c)} left`}</dd></div>`).join('')}${o > 0 ? `<div><dt>${{ credit: 'Kept as credit', back: 'To pay back', ask: 'Waiting for their answer' }[how]}</dt><dd class="ui-num">${cash(o)}</dd></div>` : ''}</dl><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" id="undo">Undo</button><a class="ui-btn ui-btn--ghost" href="#next">Next payment, 2 to go</a></div>` : `<h2 class="ok" id="end-t" tabindex="-1">Left for later</h2><p>It stays under "Payments to place" with the bank text. No invoice has changed, so their reminders go on.</p><div><button class="ui-btn" type="button" id="undo">Go back to it</button></div>`;
+    if (kind !== 'quiet') by('end-t').focus();
+  }
+  by('fill').addEventListener('ui:change', (e) => { fillIn(e.detail.value); values(); say(); });
+  by('credit').onchange = () => { const o = open(); useCredit = by('credit').checked; if (o === 0 || !useCredit) { const m = $('#fill [aria-pressed="true"]')?.dataset.value; if (m && m !== 'none') fillIn(m); } values(); say(); };
+  by('b').addEventListener('input', (e) => { const f = e.target; if (!f.matches('.ui-input')) return; const r = rows.find((x) => x.i.id === f.closest('tr').dataset.id); r.c = f.value.trim() ? toCents(f.value) : 0; mode(''); values(f); });
+  by('b').addEventListener('focusout', (e) => { if (e.target.matches('.ui-input')) { values(); say(); } });
+  by('b').addEventListener('change', (e) => { if (!e.target.matches('.ui-check')) return; const tr = e.target.closest('tr'), r = rows.find((x) => x.i.id === tr.dataset.id); mode(''); if (!e.target.checked) { r.c = 0; values(); say(); return; } const o = open(); if (o > 0) { r.c = Math.min(r.i.left, o); values(); say(); } else { values(); const b = $('.bad', tr); b.hidden = false; b.textContent = 'Nothing left to place. Take some off another one first.'; ui.say(b.textContent); } });
+  by('go').onclick = () => { const wrong = rows.find((r) => Number.isNaN(r.c) || r.c > r.i.left); if (wrong) { $(`[data-id="${wrong.i.id}"] .ui-input`).focus(); return; } if (open() < 0) { $('#b .is-on .ui-input').focus(); say(); return; } end('saved'); };
+  by('later').onclick = by('later2').onclick = () => end('later'); by('who').onclick = () => { choose(); by('h').focus(); };
+  by('ended').onclick = (e) => { if (e.target.closest('#undo')) { if (PAY.who) { view('work'); values(); } else choose(); by('h').focus(); } };
+  by('cand').onclick = (e) => { const k = e.target.closest('[data-who]')?.dataset.who; if (k) { start(k); by('h').focus(); } };
+  by('cust-l').innerHTML = Object.keys(CUSTOMERS).map((k) => `<div class="ui-option" role="option" data-value="${k}"><span class="ui-option__text">${esc(nameOf(k))}</span><span class="ui-option__end">${cash(owedBy(k).reduce((a, i) => a + i.left, 0))}</span></div>`).join('');
+  by('oth-l').innerHTML = INVOICES.map((i) => `<div class="ui-option" role="option" data-value="${i.id}" data-label="${i.id}, ${esc(nameOf(i.who))}"><span class="ui-two"><span>${esc(nameOf(i.who))}</span><small>${i.id}, ${esc(i.what)}</small></span><span class="ui-option__end">${cash(i.left)}</span></div>`).join('');
+  by('cust-box').addEventListener('ui:change', (e) => { if (e.detail.value) { start(e.detail.value); by('h').focus(); } });
+  by('oth-box').addEventListener('ui:change', (e) => { const i = invoice(e.detail.value); if (!i) return; ui.hide(by('more')); by('oth-box').uiSet(''); if (!rows.some((r) => r.i === i)) { const keep = new Map(rows.map((r) => [r.i.id, r.c])), o = Math.max(0, open()); rows.push({ i, c: 0 }); table(); rows.forEach((r) => { r.c = keep.get(r.i.id) ?? Math.min(o, i.left); }); mode(''); values(); say(); } setTimeout(() => $(`[data-id="${i.id}"] .ui-input`)?.focus(), 60); });
+  document.addEventListener('ui:state', ({ detail: { state: s } }) => {
+    PAY = { c: 100000, ref: 'RIVERSIDE PM INV 2071 2074' }; $('[name=rest][value=credit]').checked = true;
+    if (s === 'too-much') PAY = { c: 280000, ref: 'RIVERSIDE PM DEC ACCOUNT' }; if (s === 'payer-unknown') { PAY = { c: 88000, ref: 'TRANSFER 88213 THANK YOU' }; choose(); return; }
+    start('river'); if (s === 'by-hand') { rows.forEach((r) => { r.c = { 'INV-2071': 50000, 'INV-2074': 45000 }[r.i.id] ?? 0; }); mode(''); values(); } if (s === 'saved') { end('saved'); document.activeElement?.blur?.(); }
+  });
+}
+</script>
+</body>
+</html>

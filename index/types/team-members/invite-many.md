@@ -34,10 +34,10 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Reads one person per line in any of these forms: Name <address>, name comma address, name tab address, address alone. A list on one line, as a mail program gives it, is split into lines when pasted
+- Reads one person per line in any of these forms: Name <address>, name comma address, name tab address, address alone. In a spreadsheet row the name is what stands before the address, so a department after it is ignored, and a heading row is skipped. A list on one line, as a mail program gives it, is split into lines when pasted
 - A role word in the line (admin, member, viewer) sets that person's role. Owner cannot be given this way
 - Without a name only the address is shown. A name is never guessed from the address
-- The text box stays the source: a fix or a cross changes the text as well, and a cross can be undone
+- The text box stays the source: a fix or a cross changes the text as well, and undo in the box takes it back step by step
 - An address that comes twice, in any case of letters, counts once and is mentioned
 - A domain one letter away from your own is held back with a one-press correction
 - Changing the role for everyone resets single choices
@@ -47,6 +47,8 @@ Rebuild it with the product's own components.
 - An address that is still incomplete gets its reason below the field, and the field keeps the focus
 - Messages with Undo stand above the bar and never cover the send button
 - A double press on the cross leaves out one person, not two
+- An invitation that has expired does not count as open: the person can be invited again
+- While an address is added, the name of the person stays above the field
 
 ## States
 
@@ -95,8 +97,8 @@ One column: text box, role, then the groups. The bar with the cost and a full-wi
 ## Tested by agents, not by people
 
 - Feel: Trustworthy: it shows what it understood, person by person, before anything goes out.
-- Reached 4 of 10 goals, 1 presses on average, ease 2.9 of 7
-- Easy: Pasting a list as it comes; Correcting a mistyped address with one press; Leaving somebody out, with undo
-- Hard: Seeing the text and the result together on a phone; Noticing that a new role for everyone resets single choices
+- Reached 4 of 10 goals, 1.4 presses on average, ease 2.9 of 7
+- Easy: Pasting a list as it comes; Seeing the mistakes together, on top of the list; Reading the cost before sending
+- Hard: On a phone the text and the result are never in sight together
 - Still open: Only for inviting. It needs a members page beside it.
 - Verdict: ship

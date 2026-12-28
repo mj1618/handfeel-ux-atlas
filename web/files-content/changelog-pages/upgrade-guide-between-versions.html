@@ -17,7 +17,7 @@ body { background: var(--surface); }
 .wrap { width: 100%; max-width: calc(1136px + 2 * var(--sp-6)); margin-inline: auto; padding: var(--sp-10) var(--sp-6) var(--sp-16); }
 .head { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-4) var(--sp-8); } .head > div:first-child { flex: 1 1 380px; }
 h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; text-wrap: balance; }
-.head p { margin: var(--sp-1) 0 0; max-width: 62ch; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.head > div:first-child > p { margin: var(--sp-1) 0 0; max-width: 62ch; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
 .lines { margin: 0; padding: 0; list-style: none; }
 .lines li { position: relative; padding: 7px 10px; margin: 0 -10px; border-radius: var(--r-md); scroll-margin-top: 120px; }
 .lines a.t { padding-block: 3px; color: var(--text); text-decoration: none; text-wrap: pretty; } .lines a.t:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -42,7 +42,7 @@ h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-32); line-
 @media (max-width: 640px) {
   h1 { font-size: 28px; line-height: 36px; }
   .pic { min-height: 0; padding: var(--sp-5) var(--sp-3); } .pic .fc text { font-size: 19px; }
-  .lines li { padding-block: 12px; } .lines a.t::after { content: ""; position: absolute; inset: 0; }
+  .lines .ui-badge { display: table; margin: 4px 0 2px; } .lines li { padding-block: 12px; } .lines a.t::after { content: ""; position: absolute; inset: 0; }
   .foot a { display: inline-flex; align-items: center; min-height: 44px; } .foot p { flex-basis: 100%; }
 }
 /* ---- this option ---- */
@@ -54,7 +54,7 @@ main > .wrap { max-width: calc(960px + 2 * var(--sp-6)); } .site > div { max-wid
 .path { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: 0 0 var(--sp-2); padding: 4px 0 12px; font-size: var(--fs-16); font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--line); } .path b { font-weight: var(--fw-strong); } .path .ui-icon { color: var(--text-muted); } .path + .steps { margin: 0; }
 .gets details { border-bottom: 1px solid var(--line); } .gets summary { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; cursor: pointer; list-style: none; font-weight: var(--fw-medium); } .gets summary::-webkit-details-marker { display: none; } .gets summary span { color: var(--text-muted); font-weight: var(--fw-regular); } .gets summary .ui-icon { margin-left: auto; transition: transform var(--dur-1); } .gets details[open] summary .ui-icon { transform: rotate(180deg); } .gets .lines { padding: 0 0 var(--sp-3); } .gets .lines .kind { color: var(--text-muted); } .gets > p { margin: var(--sp-3) 0 0; color: var(--text-muted); font-size: var(--fs-13); } .gets { margin-top: -10px; }
 .none { display: flex; gap: var(--sp-4); padding: var(--sp-10) 0; } .none .ui-icon { margin-top: 3px; } .none h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .none p { margin: var(--sp-1) 0 0; color: var(--text-muted); max-width: 60ch; }
-.know { padding: 0; }
+.know { padding: 0; } .head .ui-btn--link { margin-inline: -3px; }
 @media (max-width: 860px) { .ask { grid-template-columns: 1fr 1fr; gap: var(--sp-4); } .ask fieldset { grid-column: 1 / -1; } .stepgrp { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .steps { margin: 0; } .gets { margin: 0; } }
 @media (max-width: 640px) { .steps .ui-badge { display: table; margin: 4px 0; } .ask .ui-choices { display: grid; grid-template-columns: 1fr 1fr; } .ask .ui-choice { min-height: 44px; } .sum .ui-row { width: 100%; } .sum .ui-row .ui-btn { flex: 1; } }
 @media print { .site, .ui-topbar, .ask, .sum .ui-row, .foot, .head > div:last-child { display: none !important; } }
@@ -237,7 +237,7 @@ const pic = k => PICS[k] ? `<div class="pic" role="img" aria-label="${ALT[k]}">$
 /* Get updates */
 document.addEventListener('submit', e => { if (e.target.id !== 'subform') return; e.preventDefault(); const i = $('submail'), ok = /^\S+@\S+\.\S+$/.test(i.value), er = $('suberr'); er.hidden = ok; i.toggleAttribute('aria-invalid', !ok); if (!ok) { i.setAttribute('aria-invalid', 'true'); i.focus(); return; } ui.hide($('sub')); ui.toast(e.target.what.value === 'act' ? 'We only write when you have to do something' : 'You get one email for each release'); });
 /* ---- this option ---- */
-/* when | first needed by this version | only if you use | title | how | minutes | latest day */
+/* when | first needed by this version | only if you use | title | how | minutes | latest day | only when you come from */
 const STEPS = `before|0||Back up your books|File, Back up. Keep the copy until you have checked last month’s reports.|2|
 before|8.0||Print one invoice of each template|Version 8 converts templates. You can then compare them side by side.|5|
 before|8.5|stock|Finish or note down open stock counts|Counts that are still open are closed by the update.|10|
@@ -245,11 +245,11 @@ before|9.0|payroll|Finish the pay run you are in|A pay run that is half done has
 before|9.0|csv|Change what reads the 2019 export layout|Exports now have one row for each invoice line. Make a test export and compare the column names.|10|
 before|9.0||Check that each computer has macOS 13 or Windows 11, or later|Older ones still work, but get no updates after this day.|5|2027-03-31
 after|8.7||Read the three payment reminders|Your old text is now the first one. The other two are ours until you change them.|5|
-after|8.8.1|payroll|Correct the payslips made with version 8.8|Payroll, Check these, Correct all. Only if you ever used version 8.8.|3|
+after|8.8.1|payroll|Correct the payslips made with version 8.8|Payroll, Check these, Correct all.|3||8.8
 after|8.9||Turn on two-step sign-in for account owners|Settings, Sign-in. Needed since 1 December 2026.|3|
 after|9.0|bank|Reconnect banks that say Old link|Settings, Bank feeds. The old link stops that day.|6|2027-01-15
 after|9.0||Save your GST report again|Reports, GST. The old report goes away that day.|5|2027-02-01
-after|9.0|api|Move your program to API version 3|Amounts are in cents, and dates have a time zone.|240|2027-06-30`.split('\n').map((l, i) => { const p = l.split('|'); return { id: 's' + i, when: p[0], v: p[1], use: p[2], t: p[3], how: p[4], mins: +p[5], by: p[6] }; });
+after|9.0|api|Move your program to API version 3|Amounts are in cents, and dates have a time zone.|240|2027-06-30`.split('\n').map((l, i) => { const p = l.split('|'); return { id: 's' + i, when: p[0], v: p[1], use: p[2], t: p[3], how: p[4], mins: +p[5], by: p[6], only: p[7] }; });
 const S = { from: '8.6', to: LATEST.v, uses: new Set(['bank', 'payroll', 'csv']), done: new Set(), open: new Set() };
 const num = v => v.split('.').reduce((a, x, i) => a + x * [1e4, 100, 1][i], 0), minsText = m => m < 60 ? `about ${m} minutes` : `about ${n(Math.round(m / 30) / 2, 'hour')}`;
 const good = RELEASES.filter(r => !r.withdrawn);
@@ -257,14 +257,14 @@ $('from').innerHTML = RELEASES.map(r => `<option value="${r.v}">${r.v}${r.withdr
 $('to').innerHTML = good.map(r => `<option value="${r.v}">${r.v}${r === LATEST ? ', the latest' : ''}</option>`).join('');
 function plan() {
   const a = num(S.from), b = num(S.to), inside = v => num(v) > a && num(v) <= b;
-  const steps = STEPS.filter(s => (s.v === '0' || inside(s.v)) && (!s.use || S.uses.has(s.use))), path = [S.from]; if (a < 80000 && b >= 90000) path.push('8.9'); path.push(S.to);
+  const uses = s => (!s.use || S.uses.has(s.use)) && (!s.only || s.only === S.from), dated = s => s.by && num(s.v) <= a, steps = STEPS.filter(s => (s.v === '0' || inside(s.v) || dated(s)) && uses(s)), still = STEPS.filter(s => dated(s) && uses(s)), path = [S.from]; if (a < 80000 && b >= 90000) path.push('8.9'); path.push(S.to);
   const rel = RELEASES.filter(r => inside(r.v)), all = rel.flatMap(r => r.changes), un = all.some(c => c.undo === 'undone') && all.some(c => c.undo === 'undo');
-  return { a, b, steps, path, rel, changes: all.filter(c => !(un && c.undo)), un };
+  return { a, b, still, steps, path, rel, changes: all.filter(c => !(un && c.undo)), un };
 }
 const li = s => `<li class="${S.done.has(s.id) ? 'is-done' : ''}"><label class="ui-choice"><input class="ui-check" type="checkbox" value="${s.id}"${S.done.has(s.id) ? ' checked' : ''}><span><b>${s.t}</b>${s.by ? `<span class="ui-badge ${daysTo(s.by) <= 30 ? 'ui-badge--warn' : 'ui-badge--outline'}">By ${long(s.by)}</span>` : ''}<small>${s.how}</small></span></label></li>`;
 function draw() {
   const p = plan(), o = $('out');
-  if (p.b <= p.a) { const same = p.b === p.a; o.innerHTML = `<div class="none">${ui.icon(same ? 'check-circle' : 'info')}<div><h2>${same ? (S.to === LATEST.v ? 'You have the latest version' : `You already have ${S.to}`) : `You cannot go back from ${S.from} to ${S.to}`}</h2><p>${same ? (S.to === LATEST.v ? 'Nothing to install and nothing to do. The next version is due at the end of January.' : 'Choose a later version to see what changes.') : 'Newer versions store your books in a way that older ones cannot read. If something is broken, restore your backup or write to us.'}</p></div></div>`; return; }
+  if (p.b <= p.a) { const same = p.b === p.a; o.innerHTML = `<div class="none">${ui.icon(same ? 'check-circle' : 'info')}<div><h2>${same ? (S.to === LATEST.v ? 'You have the latest version' : `You already have ${S.to}`) : `You cannot go back from ${S.from} to ${S.to}`}</h2><p>${same ? (S.to === LATEST.v ? `Nothing to install. The next version is due at the end of January.${p.still.length ? ` ${n(p.still.length, 'date')} still ${p.still.length === 1 ? 'applies' : 'apply'} to you.` : ''}` : 'Choose a later version to see what changes.') : 'Newer versions store your books in a way that older ones cannot read. If something is broken, restore your backup or write to us.'}</p></div></div>${same && S.to === LATEST.v && p.still.length ? `<section class="stepgrp"><div><h3>If you have not yet</h3><p>With any version</p></div><ul class="steps">${[...p.still].sort((x, y) => x.by.localeCompare(y.by)).map(li).join('')}</ul></section>` : ''}`; return; }
   const inst = p.path.slice(1).map((v, i) => ({ id: 'i' + v, t: `Install version ${v}`, how: i < p.path.length - 2 ? 'Open it once and wait for “Your books are ready”. Version 9 can only read books from version 8.' : 'Close Plainbook on the other computers first. They update when you open them again.', mins: 5, by: '' }));
   const B = p.steps.filter(s => s.when === 'before'), A = p.steps.filter(s => s.when === 'after'), every = [...B, ...inst, ...A], mins = every.reduce((x, s) => x + s.mins, 0), done = every.filter(s => S.done.has(s.id)).length;
   const kind = { added: 'New', changed: 'Changed', ends: 'Going away', removed: 'Removed', fixed: 'Fixed', security: 'Security' };

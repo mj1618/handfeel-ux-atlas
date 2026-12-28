@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effective-dated rates</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { max-width: 1040px; margin-inline: auto; }
+.ui-pagehead__lead { text-wrap: pretty; }
+.act { min-height: 32px; } p { text-wrap: pretty; }
+.ui-page { max-width: 1120px; }
+.two { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 40px; align-items: start; border-top: 1px solid var(--line-press); padding-top: 20px; }
+.on { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 12px; } .on label { font-weight: var(--fw-medium); } .on .ui-control { flex: 1 1 150px; max-width: 200px; }
+.lst { list-style: none; margin: 0; padding: 0; } .lst .g { padding: 16px 12px 4px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.it { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 9px 12px; min-height: 44px; align-items: center; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .it:hover { background: var(--wash-1); } .it[aria-current="true"] { background: var(--wash-accent); }
+.it b { font-weight: var(--fw-medium); } .it small { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .it small.w { color: var(--warn); } .it .chg { font-weight: var(--fw-strong); }
+.det { min-width: 0; display: grid; gap: 24px; } .det h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .dh { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: start; } .dh > div { flex: 1 1 220px; min-width: 0; } .dh p { margin: 2px 0 0; color: var(--text-muted); }
+.line { display: flex; gap: 3px; margin: 0; padding: 22px 0 0; list-style: none; position: relative; } .line li { min-width: 72px; position: relative; } .seg { display: grid; place-items: center start; height: 48px; padding: 0 12px; background: var(--surface-2); font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); white-space: nowrap; } .line li:first-child .seg { border-radius: var(--r-md) 0 0 var(--r-md); } .line li:last-child .seg { border-radius: 0 var(--r-md) var(--r-md) 0; }
+.line .now .seg { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .line .next .seg { background: var(--surface); border: 1.5px dashed var(--accent); } .line .hole .seg { background: repeating-linear-gradient(135deg, var(--surface-2) 0 6px, var(--surface) 6px 12px); border: 1.5px solid var(--warn); font-weight: var(--fw-regular); } .line small { display: block; padding-top: 6px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+.today { position: absolute; top: -22px; bottom: 22px; border-left: 2px solid var(--text); } .today span { position: absolute; top: -2px; left: 6px; font-size: var(--fs-12); font-weight: var(--fw-medium); white-space: nowrap; } .today.r span { left: auto; right: 6px; }
+.per { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .per li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 0 16px; align-items: center; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); } .per b { font-weight: var(--fw-strong); } .per .old b { font-weight: var(--fw-regular); } .per small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .per .end { display: flex; gap: 4px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); }
+.drawer { display: grid; gap: 20px; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .fx { padding: 12px; border-radius: var(--r-md); background: var(--surface-2); } .fx h3 { margin: 0 0 4px; font-size: var(--fs-14); font-weight: var(--fw-strong); } .fx ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.back { display: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); border: 0; padding: 0; } .two:not(.one) .det { display: none; } .two.one .side { display: none; } .back { display: inline-flex; justify-self: start; margin-left: -10px; } main:has(.one) .ui-pagehead { display: none; } }
+@media (max-width: 480px) { .line { flex-direction: column; padding-top: 0; } .line li { flex: none !important; display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px; } .line li:nth-child(n) .seg { border-radius: 4px; height: 44px; } .line small { padding: 0; font-size: var(--fs-13); } .today { display: none; } .per li { grid-template-columns: 72px minmax(0, 1fr) auto; } .pair { grid-template-columns: minmax(0, 1fr); } .dh .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li aria-current="page">Rates and fees</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Rates and fees</h1></div>
+    <p class="ui-pagehead__lead">Every rate has a start date. Set the next one early, and orders from before that day keep the rate they had.</p>
+  </header>
+  <div class="two" id="two">
+    <div class="side"><div class="on"><label for="at">Rates on</label><div class="ui-control" data-ui-date id="at-c"><input class="ui-input" id="at" data-value="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><button class="ui-btn ui-btn--ghost ui-btn--sm act" id="now" hidden>Today</button></div>
+      <ul class="lst" id="lst"></ul></div>
+    <section class="det" id="det" aria-live="polite"></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pd" data-ui-strict aria-labelledby="pd-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pd-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body drawer">
+    <div class="pair"><div class="ui-field"><label class="ui-label" for="pr">New rate</label><div class="ui-control"><span class="ui-control__affix" id="u1">$</span><input class="ui-input ui-input--num" id="pr" inputmode="decimal" autocomplete="off" aria-describedby="pr-e"><span class="ui-control__affix" id="u2">%</span></div></div>
+      <div class="ui-field"><label class="ui-label" for="pf">Starts on</label><div class="ui-control" data-ui-date id="pf-c"><input class="ui-input" id="pf" aria-describedby="pr-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+    <p class="ui-error" id="pr-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <div id="late" hidden></div>
+    <div class="fx"><h3>What this changes</h3><ul id="fx" aria-live="polite"></ul></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="psave"></button></div>
+</dialog>
+<script>
+/* The same shop in every option: an invented Melbourne homewares shop that sends to 14 countries. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, money = ui.money;
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const num = (s) => { const t = String(s).replace(/[$%,\s]|kg/gi, ''); return t === '' || !/^\d*\.?\d*$/.test(t) || t === '.' ? null : +t; };
+const kg = (n) => `${+n.toFixed(3)} kg`;
+/* rate: kind 'always', 'weight' (over min kg, up to max kg); free = free from this order total */
+const ZONES = [
+  { id: 'mel', name: 'Melbourne metro', places: ['Australia'], post: [[3000, 3207]], rates: [{ id: 'm1', name: 'Standard', days: '1 to 2 days', price: 8, free: 80, max: 22 }, { id: 'm2', name: 'Same day', days: 'Ordered by 11 am', price: 15, max: 10 }] },
+  { id: 'aus', name: 'Australia', places: ['Australia'], post: null, rates: [{ id: 'a1', name: 'Standard', days: '3 to 6 days', price: 12, free: 120, max: 22 }, { id: 'a2', name: 'Express', days: 'Next working day', price: 19.5, max: 22 }] },
+  { id: 'nz', name: 'New Zealand', places: ['New Zealand'], post: null, rates: [{ id: 'n1', name: 'Standard', days: '5 to 8 days', price: 18, free: 200, max: 20 }] },
+  { id: 'asia', name: 'Asia', places: ['Hong Kong', 'Japan', 'Malaysia', 'Singapore', 'South Korea'], post: null, rates: [{ id: 's1', name: 'Standard, small parcel', days: '6 to 10 days', price: 28, max: 2 }, { id: 's2', name: 'Standard, large parcel', days: '6 to 10 days', price: 46, min: 2, max: 10 }] },
+  { id: 'eur', name: 'Europe', places: ['France', 'Germany', 'Ireland', 'Netherlands', 'United Kingdom'], post: null, rates: [{ id: 'e1', name: 'Standard, small parcel', days: '8 to 14 days', price: 32, max: 2 }, { id: 'e2', name: 'Standard, large parcel', days: '8 to 14 days', price: 58, min: 2, max: 10 }] },
+  { id: 'na', name: 'North America', places: ['Canada', 'United States'], post: null, rates: [{ id: 'u1', name: 'Standard, small parcel', days: '8 to 14 days', price: 30, max: 2 }, { id: 'u2', name: 'Standard, large parcel', days: '8 to 14 days', price: 54, min: 2, max: 10 }] },
+];
+const WORLD = {
+  Oceania: ['Australia', 'Fiji', 'New Caledonia', 'New Zealand', 'Papua New Guinea', 'Samoa', 'Tonga', 'Vanuatu'],
+  Asia: ['Bahrain', 'Bangladesh', 'Brunei', 'Cambodia', 'Hong Kong', 'India', 'Indonesia', 'Israel', 'Japan', 'Jordan', 'Kuwait', 'Laos', 'Macao', 'Malaysia', 'Maldives', 'Mongolia', 'Nepal', 'Oman', 'Pakistan', 'Philippines', 'Qatar', 'Saudi Arabia', 'Singapore', 'South Korea', 'Sri Lanka', 'Taiwan', 'Thailand', 'Türkiye', 'United Arab Emirates', 'Vietnam'],
+  Europe: ['Austria', 'Belgium', 'Bosnia and Herzegovina', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France', 'Germany', 'Greece', 'Hungary', 'Iceland', 'Ireland', 'Italy', 'Latvia', 'Lithuania', 'Luxembourg', 'Malta', 'Netherlands', 'Norway', 'Poland', 'Portugal', 'Romania', 'Serbia', 'Slovakia', 'Slovenia', 'Spain', 'Sweden', 'Switzerland', 'United Kingdom'],
+  'North America': ['Bahamas', 'Barbados', 'Canada', 'Costa Rica', 'Dominican Republic', 'Guatemala', 'Jamaica', 'Mexico', 'Panama', 'United States'],
+  'South America': ['Argentina', 'Bolivia', 'Brazil', 'Chile', 'Colombia', 'Ecuador', 'Paraguay', 'Peru', 'Uruguay'],
+  Africa: ['Botswana', 'Egypt', 'Ghana', 'Kenya', 'Mauritius', 'Morocco', 'Namibia', 'Nigeria', 'Rwanda', 'South Africa', 'Tanzania', 'Tunisia'],
+};
+const ALL = Object.values(WORLD).flat();
+</script>
+<script>
+const D = ui.date, TODAY = '2026-12-28', day = (s) => D.text(D.fromIso(s)), plus = (s, n) => D.iso(D.addDays(D.fromIso(s), n)), days = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+/* p: [from, rate]; the rate null means nothing applies from that day. perDay: orders a day; rep, quotes: repeat orders and open quotes that use it */
+const RATES = [
+  { id: 'aus', g: 'Delivery', name: 'Standard, Australia', unit: '$', perDay: 6.1, rep: 9, quotes: 2, p: [['2023-07-01', 9.5], ['2025-02-01', 12], ['2027-02-01', 13.5]] },
+  { id: 'mel', g: 'Delivery', name: 'Standard, Melbourne metro', unit: '$', perDay: 4.4, rep: 6, quotes: 0, p: [['2023-07-01', 7], ['2025-02-01', 8]] },
+  { id: 'same', g: 'Delivery', name: 'Same day, Melbourne metro', unit: '$', perDay: .9, rep: 3, quotes: 0, p: [['2025-09-01', 15], ['2027-01-01', null]] },
+  { id: 'exp', g: 'Delivery', name: 'Express, Australia', unit: '$', perDay: 1.8, rep: 1, quotes: 1, p: [['2023-07-01', 17], ['2025-02-01', 19.5]] },
+  { id: 'eur', g: 'Delivery', name: 'Small parcel, Europe', unit: '$', perDay: .6, rep: 0, quotes: 0, p: [['2024-03-01', 27.5], ['2025-02-01', 29], ['2026-05-01', 32]] },
+  { id: 'gau', g: 'Tax', name: 'GST, Australia', unit: '%', perDay: 13.2, rep: 19, quotes: 3, p: [['2000-07-01', 10]] },
+  { id: 'gnz', g: 'Tax', name: 'GST, New Zealand', unit: '%', perDay: .8, rep: 2, quotes: 0, p: [['1989-07-01', 12.5], ['2010-10-01', 15]] },
+  { id: 'vuk', g: 'Tax', name: 'VAT, United Kingdom', unit: '%', perDay: .3, rep: 0, quotes: 0, p: [['2010-01-01', 17.5], ['2011-01-04', 20]] },
+  { id: 'card', g: 'Fees', name: 'Card surcharge', unit: '%', perDay: 11.5, rep: 14, quotes: 0, p: [['2023-07-01', 1.4], ['2026-03-01', 1.2]] },
+];
+const OPENED = '2023-07-01';   /* the shop's first order */
+let rates = structuredClone(RATES), at = TODAY, sel = ui.state === 'gap' ? 'same' : 'aus', edit = null;
+if (ui.state === 'past') rates[0].p.pop(); if (ui.state === 'long-history') { sel = 'eur'; const e = rates.find((r) => r.id === 'eur'); e.p = [['2023-07-01', 24], ['2023-11-01', 25.5], ['2024-03-01', 27.5], ['2025-02-01', 29], ['2026-05-01', 32], ['2027-05-01', 34], ['2028-05-01', 36]]; }
+const R = () => rates.find((r) => r.id === sel), fmt = (r, v) => v === null ? 'No rate' : r.unit === '$' ? money(v) : `${+v.toFixed(3)}%`;
+const idx = (r, d) => r.p.findLastIndex(([f]) => f <= d), end = (r, i) => r.p[i + 1] ? plus(r.p[i + 1][0], -1) : null;
+const used = (r, i) => { const a = r.p[i][0] < OPENED ? OPENED : r.p[i][0], b = end(r, i) && end(r, i) < TODAY ? plus(end(r, i), 1) : TODAY; return a >= b ? 0 : Math.round(days(a, b) * r.perDay); };
+function drawList() {
+  let g = ''; $('now').hidden = at === TODAY;
+  $('lst').innerHTML = rates.map((r) => { const i = idx(r, at), v = i < 0 ? null : r.p[i][1], n = r.p[i + 1], head = r.g !== g ? `<li class="g">${g = r.g}</li>` : '', diff = v !== r.p[idx(r, TODAY)][1];
+    return `${head}<li><button class="it" data-id="${r.id}" aria-current="${r.id === sel}"><b>${r.name}</b><span class="ui-num${diff ? ' chg' : ''}">${fmt(r, v)}</span>${diff && at !== TODAY ? `<small>${fmt(r, r.p[idx(r, TODAY)][1])} today</small>` : n ? `<small class="${n[1] === null ? 'w' : ''}">${n[1] === null ? `Ends ${day(plus(n[0], -1))}, nothing after it` : `${fmt(r, n[1])} from ${day(n[0])}`}</small>` : ''}</button></li>`; }).join('');
+}
+function drawDet() {
+  const r = R(), c = idx(r, TODAY), cur = r.p[c][1], holes = r.p.map((x, i) => i).filter((i) => r.p[i][1] === null && i > c), last = r.p.length - 1;
+  const span = (i) => days(r.p[i][0], end(r, i) ?? (r.p[i][0] > TODAY ? plus(r.p[i][0], 300) : plus(TODAY, 200))), long = Math.max(...r.p.map((_, i) => span(i)));
+  const part = Math.min(.97, days(r.p[c][0], TODAY) / Math.max(1, span(c)));
+  $('det').innerHTML = `<button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('arrow-left')}All rates</button>
+    <div class="dh"><div><h2>${r.name}</h2><p>${fmt(r, cur)} now, since ${day(r.p[c][0])}</p></div><button class="ui-btn ui-btn--primary" id="plan">Plan a change</button></div>
+    ${holes.map((i) => `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">No rate from ${day(r.p[i][0])}${end(r, i) ? ` to ${day(end(r, i))}` : ''}</p><p>Customers cannot choose this in that time. ${r.rep ? `${many(r.rep, 'repeat order')} would fail.` : ''}</p><div class="ui-row ui-row--wrap" style="margin-top:12px"><button class="ui-btn ui-btn--sm act" data-keep="${i}">Keep ${fmt(r, r.p[i - 1][1])}</button><button class="ui-btn ui-btn--sm act" data-fillgap="${i}">Set another rate</button></div></div></div>`).join('')}
+    <ol class="line" aria-label="${r.name} over time">${r.p.map(([f, v], i) => `<li class="${i === c ? 'now' : v === null ? 'hole' : i > c ? 'next' : ''}" style="flex:${Math.max(.34, Math.sqrt(span(i) / long)).toFixed(2)} 1 0"><span class="seg">${fmt(r, v)}</span><small>${i ? 'from ' : 'since '}${day(f)}</small>${i === c ? `<span class="today${part > .55 ? ' r' : ''}" style="left:${(part * 100).toFixed(1)}%" aria-hidden="true"><span>Today</span></span>` : ''}</li>`).join('')}</ol>
+    <ul class="per">${r.p.map(([f, v], i) => ({ f, v, i })).reverse().map(({ f, v, i }) => { const n = used(r, i), e = end(r, i); return `<li class="${i < c ? 'old' : ''}"><b class="ui-num">${fmt(r, v)}</b><span>${e ? `${day(f)} to ${day(e)}` : `From ${day(f)}`}<small>${i > c ? v === null ? 'Not offered' : 'Planned' : n ? `${i === c ? 'Now. ' : ''}${many(n, 'order')}${i < c ? ' keep this rate' : ' so far'}` : 'Before your first order'}</small></span><span class="end">${i > c && v !== null ? `<button class="ui-btn ui-btn--ghost ui-btn--sm act" data-edit="${i}" aria-label="Edit ${fmt(r, v)} from ${day(f)}">Edit</button><button class="ui-btn ui-btn--ghost ui-btn--sm act" data-rm="${i}" aria-label="Remove ${fmt(r, v)} from ${day(f)}">Remove</button>` : i < c && n ? `${ui.icon('lock', 'sm')}<span class="ui-sr">Cannot be changed, orders used it</span>` : ''}</span></li>`; }).join('')}</ul>`;
+}
+const draw = () => { drawList(); drawDet(); };
+const snap = () => { const s = structuredClone(rates); return () => { rates = s; draw(); }; };
+const said = (t, back) => ui.toast(t, { action: 'Undo', onAction: back });
+/* plan */
+let when = '';
+function openPlan(i = null, from = null, value = null) {
+  const r = R(); edit = i; $('pd-t').textContent = i === null ? `Plan a change, ${r.name}` : `Edit the planned rate, ${r.name}`;
+  $('u1').hidden = r.unit !== '$'; $('u2').hidden = r.unit !== '%'; const v = value ?? (i === null ? null : r.p[i][1]); $('pr').value = v === null ? '' : r.unit === '$' ? v.toFixed(2) : v;
+  when = from ?? (i === null ? '2027-01-01' : r.p[i][0]); $('pf-c').uiSet(when); $('pr-e').hidden = true; $('pr').removeAttribute('aria-invalid'); effect(); ui.open('pd', document.activeElement);
+}
+/* the periods as they would be */
+function plan() { const r = R(), v = num($('pr').value), p = r.p.filter((_, i) => i !== edit), twin = p.find(([f]) => f === when); return { r, v, p, twin, late: when && when <= TODAY, next: p.find(([f]) => f > when), before: p.findLast(([f]) => f < when) }; }
+function effect() {
+  const { r, v, twin, late, next, before } = plan(); const nv = v === null ? 'the new rate' : fmt(r, v), li = [];
+  if (!when) { $('fx').innerHTML = '<li>Choose a start date to see what it touches.</li>'; $('late').hidden = true; $('psave').textContent = 'Plan this change'; return; }
+  const old = before ? fmt(r, before[1]) : 'no rate', done = late ? Math.max(1, Math.round(days(when < OPENED ? OPENED : when, TODAY) * r.perDay)) : 0;
+  li.push(`Orders from ${day(when)}${next ? ` to ${day(plus(next[0], -1))}` : ''} use ${nv}.`);
+  li.push(late ? `Orders already placed keep the rate they were charged.` : `Orders before that day keep ${old}, also when you refund or copy them later.`);
+  if (r.rep) li.push(`${many(r.rep, 'repeat order')} will use ${nv} the first time they run ${late ? 'after today' : 'from then on'}.`);
+  if (r.quotes && !late) li.push(`${many(r.quotes, 'open quote')} keep${r.quotes === 1 ? 's' : ''} ${old} until the quote runs out.`);
+  if (next) li.push(next[1] === null ? `From ${day(next[0])} there is still no rate.` : `${fmt(r, next[1])}, planned from ${day(next[0])}, stays as it is.`);
+  $('fx').innerHTML = li.map((x) => `<li>${x}</li>`).join('');
+  $('late').hidden = !late || !!twin; $('late').innerHTML = `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${when === TODAY ? 'This starts today' : 'This date has passed'}</p><p>${many(done, 'order')} since ${day(when)} ${done === 1 ? 'was' : 'were'} charged ${old}. ${done === 1 ? 'It is' : 'They are'} not charged again.</p></div></div>`;
+  $('psave').textContent = late ? `Change from ${day(when)}` : 'Plan this change';
+}
+$('pr').oninput = () => { $('pr-e').hidden = true; $('pr').removeAttribute('aria-invalid'); effect(); }; $('pf-c').addEventListener('ui:change', (e) => { when = e.detail.value || ''; $('pr-e').hidden = true; effect(); });
+$('psave').onclick = () => {
+  const { r, v, p, twin, late } = plan(), err = (t, el) => { $('pr-e').hidden = false; $('pr-e').lastElementChild.textContent = t; if (el === $('pr')) el.setAttribute('aria-invalid', 'true'); el.focus(); };
+  if (v === null) return err('Enter the new rate, or 0', $('pr')); if (!when) return err('Choose a start date', $('pf'));
+  if (twin && twin[1] !== null) return err(`${fmt(r, twin[1])} already starts on ${day(when)}. ${when > TODAY ? 'Edit that one, or pick another day.' : 'Pick a later day.'}`, $('pf'));
+  const back = snap(); r.p = [...p.filter((x) => x !== twin), [when, v]].sort((a, b) => a[0] < b[0] ? -1 : 1); ui.close('pd'); draw(); said(late ? `${r.name} is ${fmt(r, v)} from ${day(when)}` : `Planned: ${r.name} becomes ${fmt(r, v)} on ${day(when)}`, back);
+};
+$('at-c').addEventListener('ui:change', (e) => { if (e.detail.value) { at = e.detail.value; drawList(); } });
+$('now').onclick = () => { at = TODAY; $('at-c').uiSet(TODAY); drawList(); $('at').focus(); };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'), d = b?.dataset; if (!b) return; const r = R();
+  if (b.id === 'plan') openPlan(); else if (b.id === 'back') { $('two').classList.remove('one'); $('lst').querySelector('[aria-current="true"]').focus(); scrollTo(0, 0); }
+  else if (d.id) { sel = d.id; draw(); $('two').classList.add('one'); if (matchMedia('(max-width: 860px)').matches) { $('back').focus(); scrollTo(0, 0); } else $('lst').querySelector(`[data-id="${sel}"]`).focus(); }
+  else if (d.edit) openPlan(+d.edit); else if (d.rm) { const back = snap(), [f, v] = r.p[+d.rm]; r.p.splice(+d.rm, 1); draw(); $('plan').focus(); said(`${fmt(r, v)} from ${day(f)} removed. ${fmt(r, r.p.at(-1)[1])} goes on.`, back); }
+  else if (d.keep) { const back = snap(), v = r.p[+d.keep - 1][1]; r.p.splice(+d.keep, 1); draw(); $('plan').focus(); said(`${r.name} stays at ${fmt(r, v)}`, back); }
+  else if (d.fillgap) openPlan(null, r.p[+d.fillgap][0]);
+});
+draw();
+if (ui.state === 'gap' || ui.state === 'long-history') $('two').classList.add('one');
+if (ui.state === 'planning') addEventListener('load', () => { rates[0].p.pop(); draw(); openPlan(null, '2027-02-01', 13.5); });
+if (ui.state === 'past') addEventListener('load', () => openPlan(null, '2026-12-01', 13.5));
+</script>
+</body>
+</html>

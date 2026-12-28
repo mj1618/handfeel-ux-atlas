@@ -40,6 +40,7 @@ Rebuild it with the product's own components.
 - A tile without data stays in its place and says why. It is never taken out
 - It follows the width of its container, not of the window: four columns above 860 px, two below
 - More than nine tiles: use an even grid or a dashboard
+- The page behind a tile starts at the same left edge as the overview, so Back stands in one place on every page
 
 ## States
 
@@ -85,9 +86,9 @@ Two columns. The large and wide tiles take the full width, the two number tiles 
 
 ## Tested by agents, not by people
 
-- Feel: Six different things are read in one look, the largest first. It is an overview and not a place to search.
-- Reached 6 of 10 goals, 1.4 presses on average, ease 3.5 of 7
-- Easy: Seeing that two things have run out, without a press; Going back one step at a time
-- Hard: Finding one particular product: it is only there if a tile happens to be about it; No answer to questions the tiles were not planned for
+- Feel: Six different things are taken in at one look, the biggest first. It shows; it is not a place to search.
+- Reached 4 of 10 goals, 0.4 presses on average, ease 3 of 7
+- Easy: The tile says that two have run out; one press names them; Back goes one step at a time and stands in one place
+- Hard: The chair was there only because a tile happened to show it; the clock was not; No answer to questions that no tile was planned for
 - Still open: A page for all products is not part of this option and has to be linked from elsewhere
 - Verdict: ship-with-caveats

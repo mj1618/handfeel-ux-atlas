@@ -36,9 +36,9 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Steps open to a press: every step already seen, and any new one in front of the furthest one seen. Later ones are plain text, not greyed buttons
+- Steps open to a press: every step already seen, and any new one in front of the furthest one seen. Their names are black; later ones are grey plain text, not greyed buttons
 - The words under a step are only for exceptions: “Look again” when a later answer clashes, “2 to answer” when it was left unfinished, “New” when it was added behind you
-- When the answer that added a step changes back, the step goes and its answers are not sent. They are kept until the end in case the person changes back again
+- When the answer that added a step changes back, the step goes, a line under the question says so, and its answers are not sent. They are kept until the end in case the person changes back again
 - Answers are kept at every key press. Nothing turns red while typing: an email or phone number is checked on leaving the field, the rest on Next. A message goes as soon as the answer is right
 - Coming back to a step that was left half done shows no errors on its empty questions. They come after Next, or once Review has been reached
 - Minutes are the sum of a fixed estimate per step still to do, never a measurement

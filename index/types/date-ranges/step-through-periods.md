@@ -25,7 +25,7 @@ Rebuild it with the product's own components.
 
 1. It opens on the period with today in it.
 2. Press the left arrow: the label changes at once, and the figures follow.
-3. Press the label: a list of every period opens, newest first, already scrolled to the current one. Press one to go there.
+3. Press the label: a list of every period opens, newest first, already scrolled to the current one, with the heading of its month in view. Press one to go there.
 4. Press "This week" to be back at today.
 5. Change the length: the place is kept. From November 2026 to Week gives the last week of November.
 
@@ -59,7 +59,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The row takes the full width. The arrows are 48 px wide at both edges, under the thumbs, and the dates move below the name. The jump list is a bottom sheet. "This week" stands under the row.
+The row takes the full width. The arrows are 48 px wide at both edges, under the thumbs, and the dates move below the name. The jump list is a bottom sheet. "This week" stands under the figure, so the figure does not move when it appears.
 
 ## Accessibility
 
@@ -89,9 +89,8 @@ The row takes the full width. The arrows are 48 px wide at both edges, under the
 
 ## Tested by agents, not by people
 
-- Feel: The quickest of all for going back one, and useless for anything that is not a whole period.
-- Reached 4 of 10 goals, 0.8 presses on average, ease 3.4 of 7
-- Easy: The period before is one press or one arrow key; The way back to today stands beside it; At either end it says why it stops
-- Hard: No odd dates at all; Quarter 2 for October to December surprises until you read the dates
-- Still open: On a phone the button back to today pushes the figure down by one row when it appears.
+- Feel: The least to think about for going back one, and no use for anything that is not a whole period.
+- Reached 4 of 10 goals, 0.8 presses on average, ease 3 of 7
+- Easy: The period before is one press or one arrow key; The way back to today appears beside it when it is needed; At either end it says why it stops
+- Hard: No odd dates at all; Two periods have to be compared from memory; Quarter 2 for October to December surprises until you read the dates
 - Verdict: ship

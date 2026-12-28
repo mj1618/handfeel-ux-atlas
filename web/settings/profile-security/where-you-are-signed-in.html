@@ -30,6 +30,8 @@
   .dev__more { margin: 0 0 18px 56px; padding: 14px 16px; border-radius: var(--r-md); background: var(--bg); } .dev__more .ui-dl { gap: 8px 24px; } .dev__more dd { text-align: left; } .dev__more .ui-dl { grid-template-columns: 148px minmax(0, 1fr); }
   .dev [data-more] .ui-icon { transition: rotate var(--dur-2) var(--ease-out); } .dev [data-more][aria-expanded="true"] .ui-icon { rotate: 180deg; }
   .fail { display: flex; gap: 6px; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .fail .ui-icon { margin-top: 2px; }
+  .own { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 32px; } .own h2 { font-size: var(--fs-14); line-height: 20px; } .own .ui-btn { flex: none; } .own p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .own .good { display: flex; gap: 6px; } .own .good .ui-icon { color: var(--good); margin-top: 2px; }
+  .own--open { display: block; } .own form { display: grid; gap: var(--sp-4); max-width: 380px; margin-top: 16px; } .own form .ui-help { color: var(--text-muted); } .own form .ui-error { color: var(--bad); } .own form .acts, .steps form .acts { gap: 8px; }
   .foot { margin-top: 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
 
   .new { margin: 24px 0 32px; padding: 18px 20px 20px; border: 1px solid color-mix(in oklab, var(--warn) 34%, var(--surface)); border-radius: var(--r-lg); background: color-mix(in oklab, var(--warn) 6%, var(--surface)); display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 14px; } .new > .ui-icon { color: var(--warn); margin-top: 2px; } .new p { margin-top: 2px; } .new .acts { margin-top: 14px; gap: 8px; }
@@ -39,6 +41,7 @@
   .linkish { justify-self: start; padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-13); line-height: 20px; cursor: pointer; }
   .later { color: var(--text-muted); }
   @media (max-width: 640px) {
+    .own:not(.own--open) { flex-direction: column; align-items: stretch; } .own .acts > * { flex: 1; }
     .top { flex-direction: column; align-items: stretch; } .dev__row { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; padding: 14px 0; } .dev__row > .acts { align-self: center; }
     .dev__more { margin-left: 0; } .dev__more .ui-dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .dev__more dd + dt { margin-top: 8px; } .new { padding: 16px; } .new .acts > * { flex: 1 1 100%; } .steps { padding: 16px 16px 20px; }
   }
@@ -51,6 +54,7 @@
   <div class="top"><h2 id="count" tabindex="-1"></h2><button class="ui-btn" type="button" id="all"></button></div>
   <ul class="list" id="list" aria-labelledby="count"></ul>
   <p class="foot">Places are worked out from the internet address and can be a town or two off.</p>
+  <section id="own" aria-labelledby="own-h"></section>
 </main>
 <script>
 (() => {
@@ -67,7 +71,7 @@
     { id: 'shop', icon: 'store', name: 'Shop computer, web browser', place: 'Sydney, Australia', last: 'Last used 21 December, 5:02 pm', ip: '203.0.113.61', since: '8 June 2026', how: 'Password' },
   ];
   const STRANGE = { id: 'odd', icon: 'desktop', name: 'Desktop computer, web browser', place: 'Perth, Australia', last: 'Last used yesterday, 11:51 pm', ip: '192.0.2.188', since: 'Yesterday, 11:42 pm', how: 'Password only', fresh: true };
-  let list = LIST.map((d) => ({ ...d })), more = null, stage = '', offline = ui.state === 'offline', failed = {};
+  let list = LIST.map((d) => ({ ...d })), more = null, stage = '', own = '', offline = ui.state === 'offline', failed = {};
   if (['unknown', 'not-me'].includes(ui.state)) { list.splice(1, 0, { ...STRANGE }); stage = 'ask'; }
   if (ui.state === 'only-this-one') list = list.slice(0, 1);
   const live = () => list.filter((d) => !d.out), others = () => live().filter((d) => !d.here);
@@ -81,21 +85,27 @@
       <div class="acts">${d.out ? `<span class="out">${I('check', 'sm')}Signed out</span>` : `${d.here ? '' : `<button class="ui-btn ui-btn--sm" type="button" data-out="${d.id}"><span>${failed[d.id] ? 'Try again' : 'Sign out'}</span><span class="ui-sr"> ${esc(d.name)}</span></button>`}<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-more="${d.id}" aria-expanded="${more === d.id}" aria-label="Details of ${esc(d.name)}">${I('chevron-down', 'sm')}</button>`}</div></div>
       ${more === d.id && !d.out ? `<div class="dev__more"><dl class="ui-dl"><dt>Signed in since</dt><dd>${d.since}</dd><dt>Signed in with</dt><dd>${d.how}</dd><dt>Internet address</dt><dd class="ui-num">${d.ip}</dd></dl></div>` : ''}</li>`).join('');
   }
+  const form = (cancel) => `<form id="pf" novalidate><div class="ui-field"><label class="ui-label" for="old">Current password</label><div class="ui-control"><input class="ui-input" id="old" type="password" autocomplete="current-password" aria-describedby="old-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="old" aria-label="Show current password">${I('eye')}</button></div><p class="ui-error" id="old-e" hidden></p><button class="ui-link linkish" type="button" data-forgot>Forgot your password?</button></div><div class="ui-field"><label class="ui-label" for="new">New password</label><div class="ui-control"><input class="ui-input" id="new" type="password" autocomplete="new-password" aria-describedby="new-h new-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="new" aria-label="Show new password">${I('eye')}</button></div><p class="ui-help" id="new-h">12 characters or more. Every other device is signed out.</p><p class="ui-error" id="new-e" hidden></p></div><div class="acts"><button class="ui-btn ui-btn--primary" id="save"><span>Save password</span></button>${cancel ? '<button class="ui-btn" type="button" id="stop">Cancel</button>' : ''}</div></form>`;
   function note() {
     const at = id('note');
     if (stage === 'ask') at.innerHTML = `<section class="new" aria-labelledby="ask-h">${I('alert')}<div><h2 id="ask-h" tabindex="-1">Was this you?</h2><p>Someone signed in from a <b class="ui-strong">desktop computer in Perth</b>, yesterday at 11:42 pm. You have not used that device before.</p><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="no"><span>No, secure my account</span></button><button class="ui-btn" type="button" id="yes">Yes, it was me</button></div></div></section>`;
     else if (stage === 'fix') at.innerHTML = `<section class="steps" aria-labelledby="fix-h"><h2 id="fix-h" tabindex="-1">Secure your account</h2><ol>
       <li>${I('check-circle')}<div><b>The computer in Perth is signed out</b></div></li>
-      <li><span class="no">2</span><div><b>Choose a new password</b><p class="ui-muted">They used your password, so the old one is no longer safe.</p><form id="pf" novalidate><div class="ui-field"><label class="ui-label" for="old">Current password</label><div class="ui-control"><input class="ui-input" id="old" type="password" autocomplete="current-password" aria-describedby="old-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="old" aria-label="Show current password">${I('eye')}</button></div><p class="ui-error" id="old-e" hidden></p><button class="ui-link linkish" type="button" data-forgot>Forgot your password?</button></div><div class="ui-field"><label class="ui-label" for="new">New password</label><div class="ui-control"><input class="ui-input" id="new" type="password" autocomplete="new-password" aria-describedby="new-h new-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="new" aria-label="Show new password">${I('eye')}</button></div><p class="ui-help" id="new-h">12 characters or more. Your other devices are signed out too.</p><p class="ui-error" id="new-e" hidden></p></div><div class="acts"><button class="ui-btn ui-btn--primary" id="save"><span>Save password</span></button></div></form></div></li>
+      <li><span class="no">2</span><div><b>Choose a new password</b><p class="ui-muted">They used your password, so the old one is no longer safe.</p>${form()}</div></li>
       <li class="later"><span class="no">3</span><div><b>Check what they did</b></div></li></ol></section>`;
     else if (stage === 'check') at.innerHTML = `<section class="steps" aria-labelledby="fix-h"><h2 id="fix-h" tabindex="-1">Secure your account</h2><ol>
       <li>${I('check-circle')}<div><b>The computer in Perth is signed out</b></div></li><li>${I('check-circle')}<div><b>Password changed, other devices signed out</b></div></li>
       <li><span class="no">3</span><div><b>Check what they did</b><ul class="did"><li class="did__i"><span>Opened 3 orders</span><span class="ui-num ui-muted">11:44 pm</span></li><li class="did__i"><span>Exported the customer list</span><span class="ui-num ui-muted">11:51 pm</span></li></ul><p class="ui-muted" style="margin:8px 0 14px">Nothing in your account was changed. A store owner should know about the export.</p><div class="acts" style="gap:8px"><button class="ui-btn ui-btn--primary" type="button" id="tell"><span>Tell David Chen</span></button><button class="ui-btn" type="button" id="done">Done</button></div></div></li></ol></section>`;
     else at.innerHTML = '';
+    /* The list alone is not enough against somebody who knows the password: they sign in again. */
+    const o = id('own'); o.hidden = !!stage; o.className = own === 'open' ? 'own own--open' : 'own';
+    o.innerHTML = stage ? '' : own === 'done' ? `<div><h2 id="own-h" tabindex="-1">Password</h2><p class="good">${I('check-circle', 'sm')}<span>Changed just now. Every other device is signed out.</span></p></div>` : `<div><h2 id="own-h" tabindex="-1">Is somebody else using your account?</h2><p>Signing them out is not enough if they know your password.</p></div>${own === 'open' ? form(true) : '<button class="ui-btn" type="button" id="pw-go">Change password</button>'}`;
+    if (id('pw-go')) id('pw-go').onclick = () => { own = 'open'; note(); id('old').focus(); };
+    if (id('stop')) { const shut = () => { own = ''; note(); id('pw-go').focus(); }; id('stop').onclick = shut; id('pf').onkeydown = (e) => { if (e.key === 'Escape') shut(); }; }
     if (id('yes')) id('yes').onclick = () => { stage = ''; list.forEach((d) => { d.fresh = false; }); note(); draw(); id('count').focus(); ui.toast('Thanks. We will not ask about that computer again.'); };
     if (id('no')) id('no').onclick = async () => { await busy(id('no')); list.find((d) => d.id === 'odd').out = true; stage = 'fix'; note(); draw(); id('old').focus(); ui.say('The computer in Perth is signed out. Now choose a new password.'); };
-    if (id('pf')) id('pf').onsubmit = async (e) => { e.preventDefault(); const o = id('old'), n = id('new'); if (wrong(o, !o.value ? 'Type your current password.' : o.value.length < 8 ? 'That is not your password. Try again.' : '')) return; if (n.value === o.value) return wrong(n, 'That is your current password. Choose a new one.'); if (wrong(n, n.value.length < 12 ? `${n.value.length ? `That is only ${n.value.length}. ` : ''}Use 12 characters or more.` : '')) return; await busy(id('save')); list.forEach((d) => { if (!d.here) d.out = true; }); stage = 'check'; note(); draw(); id('fix-h').focus(); ui.say('Password changed. Check what they did.'); };
-    const end = (t) => { stage = ''; note(); id('count').focus(); ui.toast(t); };
+    if (id('pf')) id('pf').onsubmit = async (e) => { e.preventDefault(); const o = id('old'), n = id('new'); if (wrong(o, !o.value ? 'Type your current password.' : o.value.length < 8 ? 'That is not your password. Try again.' : '')) return; if (n.value === o.value) return wrong(n, 'That is your current password. Choose a new one.'); if (wrong(n, n.value.length < 12 ? `${n.value.length ? `That is only ${n.value.length}. ` : ''}Use 12 characters or more.` : '')) return; await busy(id('save')); list.forEach((d) => { if (!d.here) d.out = true; }); if (stage === 'fix') { stage = 'check'; note(); draw(); id('fix-h').focus(); ui.say('Password changed. Check what they did.'); } else { own = 'done'; note(); draw(); id('own-h').focus({ preventScroll: true }); ui.say('Password changed. Every other device is signed out.'); } };
+    const end = (t) => { stage = ''; own = 'done'; note(); id('count').focus(); ui.toast(t); };
     if (id('tell')) { id('tell').onclick = async () => { await busy(id('tell')); end('David Chen has a message with the two actions'); }; id('done').onclick = () => end('Your account is secure again'); }
   }
   id('list').addEventListener('click', async (e) => {

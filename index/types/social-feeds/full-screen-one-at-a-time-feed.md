@@ -4,12 +4,12 @@
 One post or film fills the screen; swipe up for the next.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Short films and strong pictures on phones, looked at for a few minutes.
 - Avoid when: People work at a desk, look for something, or want to choose what they see.
 - Gains: No choosing: the next one is one swipe away; A film gets the whole screen; Everything is under the thumb
-- Costs: Takes away overview, choice and time; You cannot find a post again unless you saved it; Text posts look poor, and films cost a lot to make
+- Costs: Takes away overview, choice and time; No groups and no list: only search finds a post, and the news may not be shown; Text posts look poor, and films cost a lot to make
 - Seen in: YouTube Shorts
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/full-screen-one-at-a-time-feed.html (add `?state=paused`, `?state=answers`, `?state=end`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/full-screen-one-at-a-time-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/full-screen-one-at-a-time-feed-phone.jpg)
@@ -40,6 +40,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Pictures are shown whole on a blurred copy of themselves. A text without a picture is large type on a dark screen.
 - Helpful, Save and answers never stop the film.
 - Hidden posts leave a dark screen with Undo.
+- The twelve are a choice, not the news: some new posts are not among them and are found by search only.
+- A half-written answer waits while you look at other posts.
 
 ## States
 
@@ -83,3 +85,12 @@ The home of this layout. The stage fills everything under the top bar, the four 
 - [Masonry picture feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/masonry-picture-feed.md): A wall of pictures in columns; press one to read it, or save it for later.
 - [Single-column feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
 - [One message at a time](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/one-at-a-time.md) in Inbox pages: Shows one new message with four large buttons, then the next.
+
+## Tested by agents, not by people
+
+- Feel: Smooth, one thing at a time, and you never know what you did not see.
+- Reached 6 of 10 goals, 5.8 presses on average, ease 3.5 of 7
+- Easy: One swipe or key for each post.; The panel stays open beside the stage at a desk and follows to the next post.; It stops after twelve and says so.
+- Hard: No groups, no list, no order of time.; On a phone the answers cover the text you are answering.; Text posts look empty.
+- Still open: New posts can be left out without a word.; On a phone the answers cover the post.
+- Verdict: ship-with-caveats

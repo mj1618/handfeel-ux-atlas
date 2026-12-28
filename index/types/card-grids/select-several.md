@@ -40,6 +40,8 @@ Rebuild it with the product's own components.
 - Shift gives the whole range the state of the card that was pressed
 - The bar only exists while something is selected, and the page keeps room under the last row for it
 - Messages stand above the bar
+- For half a second after an action, presses are ignored. The bar has just gone, and the second press of a double press would open the card under it or close the message with Undo
+- The page of a product shows the discount too: new price, old one struck through
 
 ## States
 
@@ -55,6 +57,7 @@ Rebuild it with the product's own components.
 - Tab: name, then box, card by card
 - Space on a box: select or clear
 - Enter on a name: always opens, also during a selection
+- D, M, E: open Discount, open Move to, archive. They work only while something is selected and are shown in the tooltips. Without them the bar is a Tab press per card away
 - Cmd or Ctrl + A: select all that are shown
 - Shift + click: select a range
 - Escape: clear the selection, after any open menu has closed
@@ -92,8 +95,8 @@ Two columns with the boxes always visible; holding a card also starts a selectio
 
 ## Tested by agents, not by people
 
-- Feel: Sorting out a pile of pictures is quick. After the first tick every card is a large target.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 4.5 of 7
-- Easy: Changing three products at once, with one undo; Shift and a press takes a whole range; The bar says when a filter hides some of what is selected
-- Hard: With a selection open, a press on a card no longer opens it; No order control in this demo, so questions about figures mean reading every card
+- Feel: Clearing out a batch is quick: after the first tick every card is a large target, and one Undo brings all back.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.1 of 7
+- Easy: Three products gone with four presses, back with one; The bar says when a filter hides part of the selection; With a finger, holding a card starts the selection
+- Hard: While something is selected, a press on a card selects it and no longer opens it; No order control here, so questions about figures mean reading 48 cards
 - Verdict: ship

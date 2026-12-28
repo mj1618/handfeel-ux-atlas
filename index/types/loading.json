@@ -531,7 +531,7 @@
      "The new row in its final place, here at the top, in full colour",
      "\"New\" where the number will be, because only the server can give the number",
      "The mark: a fixed space in every row, empty in the normal case. \"Saving\" with a small clock, or \"Not saved\" in red with Try again and Remove",
-     "A small count at the top right, \"1 saving\" or \"1 not saved\". It shows on other pages, and on this one when a failed row is scrolled out of sight"
+     "A small count at the top right, \"1 saving\" or \"1 not saved\". It shows on other pages, and on this one when the words \"Not saved\" are scrolled out of sight"
     ],
     "flow": [
      "Type a customer and a total, and press Add order.",
@@ -544,12 +544,12 @@
     "behaviour": [
      "Nothing but the change itself shows for the first second. A \"Saving\" that has appeared stays for at least 500 ms.",
      "Try again shows \"Saving\" at once, because a press has to be answered.",
-     "Check what you can before adding: an empty customer, a total of 0 or one of $1,000,000 or more is refused in the form, and no row appears.",
+     "Check what you can before adding: an empty customer, a total of 0 or one of $1,000,000 or more is refused in the form, with a message under that field, and no row appears.",
      "Several items can wait at the same time, each with its own mark. One failure does not hold up the others.",
      "New rows go on top in the order they were added, and stay there when their numbers arrive or when a retry works.",
      "The mark has its space in every row from the start, so no row changes height and no button moves.",
      "Changes to the same row: the last one wins. An earlier answer that arrives late is thrown away.",
-     "What needs the server has to wait. Packing needs an order number, so the box is off on a new row, and pressing it says \"Pack it once it is saved\".",
+     "What needs the server has to wait. Packing needs an order number, so the box is off on a new row, and pressing it says \"Pack it once it is saved\" until the server has answered.",
      "Remove takes the row away and offers Undo for 6 seconds. A second press within 500 ms does nothing, because the rows have moved up.",
      "The mark offers no way to take back an order that is still saving. In a real product the list's own Delete does that, also once it is saved.",
      "Undo on a failed change puts back the last saved value. Pressing the box itself back does the same, and the mark goes without a new save.",
@@ -1007,7 +1007,7 @@
  "review": {
   "method": "agent-driven browser session, same goals on every option",
   "date": "2026-12-28",
-  "tester": "Second testing agent, fresh to the demos. It used every option before reading its code or the first results. Optimistic update was added later and tested by another fresh agent with the same goals; it also used Spinner and Stale content again, and their results stand.",
+  "tester": "Third testing agent, fresh to the demos. It used every option at both widths before reading code or earlier results, and replaced those results with its own. The goals are the ones used from the start.",
   "goals": [
    "I just came in. Is it working, and what am I about to get?",
    "Only the ones who still owe me money. Who owes the most?",
@@ -1155,7 +1155,7 @@
      "presses": 0.7,
      "wrongTurns": 1,
      "firstPressRight": 8,
-     "ease": 4.3,
+     "ease": 4.4,
      "byWidth": {
       "390": {
        "goals": 5,
@@ -1163,7 +1163,7 @@
        "presses": 0.6,
        "wrongTurns": 0,
        "firstPressRight": 4,
-       "ease": 4.2
+       "ease": 4.4
       },
       "1280": {
        "goals": 5,
@@ -1198,7 +1198,7 @@
      "presses": 0.8,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 5,
+     "ease": 5.2,
      "byWidth": {
       "390": {
        "goals": 5,
@@ -1206,7 +1206,7 @@
        "presses": 0.8,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 5
+       "ease": 5.2
       },
       "1280": {
        "goals": 5,
@@ -1214,7 +1214,7 @@
        "presses": 0.8,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 5
+       "ease": 5.2
       }
      }
     }
@@ -1222,14 +1222,15 @@
    "optimistic-update": {
     "feel": "The only one where a change needs no waiting: you go straight on to the next.",
     "easy": [
-     "Three orders in a row were typed without waiting for the first, and kept their order when the numbers came",
+     "Three orders in a row were typed while the first was still saving, and got their numbers in the right order",
      "A failure keeps the row and all that was typed, and one press tries again",
-     "A failure is counted at the top when its row is scrolled away or you are on another page"
+     "When a failed row is scrolled away, or you are on another page, a count at the top leads back to it"
     ],
     "hard": [
-     "\"Saving\" and saved differ only by a small mark, so a quick look does not tell if it is really in",
-     "An order added by mistake has no way back until it fails",
-     "It helps with changes only: it does nothing for rows that still have to load"
+     "Saved looks the same as the first second of saving, so a quick look does not tell if it is really in",
+     "An order added by mistake has no way back while it saves",
+     "It helps with changes only: it does nothing for rows that still have to load",
+     "After Try again by keyboard, focus moves to the Packed box when the save is done, so a late Space ticks it"
     ],
     "verdict": "ship",
     "openIssues": [],
@@ -1265,7 +1266,7 @@
    {
     "option": "keep-the-old",
     "for": "Filters, sorting and refreshing rows that are already there",
-    "why": "The only option where the answer could be read during the wait. Going back while it was loading was instant; with every other option it took a new 10 s."
+    "why": "The answer could be read during the wait, and going back while it was loading was instant. Spinner, skeleton, progressive and long-wait took a new 10 s for the same press."
    },
    {
     "option": "shape-of-the-page",
@@ -1275,7 +1276,7 @@
    {
     "option": "optimistic-update",
     "for": "Adding, ticking or changing something small",
-    "why": "Nothing had to be waited for: three orders were typed in a row while the first was still saving. The spinner kept its own button busy until the save was over."
+    "why": "Nothing had to be waited for: three orders were typed in a row while the first was still saving, and a failed one kept its row with Try again."
    },
    {
     "option": "spinner",
@@ -1443,6 +1444,30 @@
     "severity": "minor",
     "what": "A double press on Add order added one order, but took the cursor out of Customer. Buttons did nothing in the first half second after opening.",
     "fix": "The cursor goes back to Customer, and the buttons work from the start."
+   },
+   {
+    "option": "optimistic-update",
+    "severity": "major",
+    "what": "After pressing Packed too early, \"Pack it once it is saved\" stayed on the row when the order was saved. If the save failed, it said \"Save first\" instead of \"Not saved\".",
+    "fix": "The hint goes away with the answer from the server. Both cases were done again."
+   },
+   {
+    "option": "optimistic-update",
+    "severity": "minor",
+    "what": "\"Enter a total\" stood under Customer on a wide screen, and \"Enter a customer\" stood under Total on a phone.",
+    "fix": "Each message stands under its own field, at both widths."
+   },
+   {
+    "option": "optimistic-update",
+    "severity": "minor",
+    "what": "On a phone, a failed row could have its words \"Not saved\" under the top bar while the count stayed hidden.",
+    "fix": "The count shows as soon as those words are out of sight."
+   },
+   {
+    "option": "optimistic-update",
+    "severity": "minor",
+    "what": "Clicking the empty space of a saved row and then pressing a key drew a frame around nothing. After Try again by keyboard the frame was much wider than \"Saving\".",
+    "fix": "The empty space takes no focus, and the frame fits the words."
    }
   ]
  }

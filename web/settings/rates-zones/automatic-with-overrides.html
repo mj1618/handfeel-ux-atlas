@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic tax rates with overrides</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { max-width: 1040px; margin-inline: auto; }
+.ui-pagehead__lead { text-wrap: pretty; }
+.act { min-height: 32px; } p { text-wrap: pretty; }
+.ui-page { max-width: 920px; }
+section > .ui-heading { margin-bottom: 4px; }
+.lands { border-top: 1px solid var(--line-press); }
+.land { border-bottom: 1px solid var(--line); }
+.land summary { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto 128px; gap: 12px; align-items: center; min-height: 56px; padding: 8px 12px 8px 4px; cursor: pointer; list-style: none; } .land summary::-webkit-details-marker { display: none; } .land summary:hover { background: var(--wash-1); }
+.land summary > svg { rotate: 0deg; transition: rotate var(--dur-1); } .land[open] > summary > svg { rotate: 90deg; }
+.land summary b { font-weight: var(--fw-strong); } .land small, .no small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .own { color: var(--text-muted); font-size: var(--fs-13); text-align: right; } .main { text-align: right; font-weight: var(--fw-medium); }
+.in { padding: 0 12px 16px 32px; } .in table { width: 100%; border-collapse: collapse; }
+.in th { text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); padding: 6px 0; border-bottom: 1px solid var(--line); } .in td { padding: 8px 0; border-bottom: 1px solid var(--line); height: 48px; vertical-align: middle; }
+.in :is(th, td):nth-child(2) { width: 200px; padding-inline: 16px; } .in :is(th, td):nth-child(3) { text-align: right; width: 76px; } .in :is(th, td):nth-child(4) { width: 52px; text-align: right; } .in td:nth-child(2) { color: var(--text-muted); } .in tr.mine td:nth-child(2) { color: var(--text); }
+.in td s { color: var(--text-muted); margin-right: 6px; font-weight: var(--fw-regular); } .in .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 12px; }   .reg .ui-link { padding-block: 4px; } .reg { color: var(--text-muted); font-size: var(--fs-13); }
+.no { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; min-height: 56px; padding: 8px 12px 8px 4px; border-bottom: 1px solid var(--line); } .no > span:first-child { flex: 1 1 200px; min-width: 0; }
+.foot { color: var(--text-muted); font-size: var(--fs-13); margin: 12px 0 0; }
+.drawer { display: grid; gap: 20px; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .says { margin: 0; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); }
+@media (max-width: 640px) { .land summary { grid-template-columns: 16px minmax(0, 1fr) auto; gap: 4px 10px; } .own { grid-column: 2; grid-row: 2; text-align: left; } .own:empty { display: none; } .main { grid-column: 3; grid-row: 1; } .in { padding-inline: 4px 0; } .in thead { display: none; } .in table, .in tbody { display: block; } .in tr { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; align-items: center; gap: 0 8px; padding: 8px 0; border-bottom: 1px solid var(--line); } .in td, .in td:nth-child(n) { display: block; width: auto; height: auto; padding: 0; border: 0; } .in td:nth-child(2) { grid-column: 1; grid-row: 2; font-size: var(--fs-13); } .in td:nth-child(3) { grid-row: 1 / 3; grid-column: 2; } .in td:nth-child(4) { grid-row: 1 / 3; grid-column: 3; } .in .bar .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li aria-current="page">Taxes</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Tax rates</h1></div>
+    <p class="ui-pagehead__lead">Say where you are registered. The rates there are filled in and kept up to date, and you add only what is different for you.</p>
+  </header>
+  <div id="note" hidden></div>
+  <section><div class="ui-heading"><h2>You collect tax in <span id="n"></span></h2></div><div class="lands" id="on"></div></section>
+  <section><div class="ui-heading"><h2>You do not collect tax in</h2></div><div class="lands" id="off"></div>
+    <p class="foot">Sales are for the last 12 months. Whether you have to register is a question for your accountant or the tax office.</p></section>
+  <section><div class="ui-heading"><h2>Customers who pay no tax</h2></div><div class="lands"><div class="no"><span>12 customers have an exemption certificate<small>An exemption is set on the customer. It beats every rate on this page.</small></span><a class="ui-btn ui-btn--sm act" href="#customers">See them</a></div></div></section>
+</main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="od" data-ui-strict aria-labelledby="od-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="od-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body drawer">
+    <div class="ui-field"><label class="ui-label" for="what">What is taxed differently</label><span class="ui-select"><select id="what" aria-describedby="what-e"></select></span><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="pair"><div class="ui-field" id="where-w"><label class="ui-label" for="where">Where</label><span class="ui-select"><select id="where"></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="rate">Your rate</label><div class="ui-control"><input class="ui-input ui-input--num" id="rate" inputmode="decimal" autocomplete="off" aria-describedby="rate-e"><span class="ui-control__affix">%</span></div></div></div>
+    <p class="ui-error" id="rate-e" hidden><i data-ui-icon="alert sm"></i><span>Enter a rate from 0 to 100</span></p>
+    <p class="says" id="says" aria-live="polite"></p>
+    <div class="ui-field"><label class="ui-label" for="why">Why <span class="ui-label__hint">Optional, for your accountant</span></label><input class="ui-input" id="why" autocomplete="off"></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" id="odel">Remove override</button><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="osave">Save override</button></div>
+</dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="cd" data-ui-strict aria-labelledby="cd-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cd-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body drawer">
+    <div class="ui-field"><label class="ui-label" for="reg">Registration number</label><input class="ui-input" id="reg" autocomplete="off" aria-describedby="reg-h reg-e"><p class="ui-help" id="reg-h">Printed on invoices to this country.</p><p class="ui-error" id="reg-e" hidden><i data-ui-icon="alert sm"></i><span>Enter the number from your registration letter</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="from">Start collecting on</label><div class="ui-control" data-ui-date id="from-c"><input class="ui-input" id="from" data-value="2026-12-28" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <p class="says" id="csays" aria-live="polite"></p>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="csave">Start collecting</button></div>
+</dialog>
+
+<script>
+/* The same shop in every option: an invented Melbourne homewares shop that sends to 14 countries. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, money = ui.money;
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const num = (s) => { const t = String(s).replace(/[$%,\s]|kg/gi, ''); return t === '' || !/^\d*\.?\d*$/.test(t) || t === '.' ? null : +t; };
+const kg = (n) => `${+n.toFixed(3)} kg`;
+/* rate: kind 'always', 'weight' (over min kg, up to max kg); free = free from this order total */
+const ZONES = [
+  { id: 'mel', name: 'Melbourne metro', places: ['Australia'], post: [[3000, 3207]], rates: [{ id: 'm1', name: 'Standard', days: '1 to 2 days', price: 8, free: 80, max: 22 }, { id: 'm2', name: 'Same day', days: 'Ordered by 11 am', price: 15, max: 10 }] },
+  { id: 'aus', name: 'Australia', places: ['Australia'], post: null, rates: [{ id: 'a1', name: 'Standard', days: '3 to 6 days', price: 12, free: 120, max: 22 }, { id: 'a2', name: 'Express', days: 'Next working day', price: 19.5, max: 22 }] },
+  { id: 'nz', name: 'New Zealand', places: ['New Zealand'], post: null, rates: [{ id: 'n1', name: 'Standard', days: '5 to 8 days', price: 18, free: 200, max: 20 }] },
+  { id: 'asia', name: 'Asia', places: ['Hong Kong', 'Japan', 'Malaysia', 'Singapore', 'South Korea'], post: null, rates: [{ id: 's1', name: 'Standard, small parcel', days: '6 to 10 days', price: 28, max: 2 }, { id: 's2', name: 'Standard, large parcel', days: '6 to 10 days', price: 46, min: 2, max: 10 }] },
+  { id: 'eur', name: 'Europe', places: ['France', 'Germany', 'Ireland', 'Netherlands', 'United Kingdom'], post: null, rates: [{ id: 'e1', name: 'Standard, small parcel', days: '8 to 14 days', price: 32, max: 2 }, { id: 'e2', name: 'Standard, large parcel', days: '8 to 14 days', price: 58, min: 2, max: 10 }] },
+  { id: 'na', name: 'North America', places: ['Canada', 'United States'], post: null, rates: [{ id: 'u1', name: 'Standard, small parcel', days: '8 to 14 days', price: 30, max: 2 }, { id: 'u2', name: 'Standard, large parcel', days: '8 to 14 days', price: 54, min: 2, max: 10 }] },
+];
+const WORLD = {
+  Oceania: ['Australia', 'Fiji', 'New Caledonia', 'New Zealand', 'Papua New Guinea', 'Samoa', 'Tonga', 'Vanuatu'],
+  Asia: ['Bahrain', 'Bangladesh', 'Brunei', 'Cambodia', 'Hong Kong', 'India', 'Indonesia', 'Israel', 'Japan', 'Jordan', 'Kuwait', 'Laos', 'Macao', 'Malaysia', 'Maldives', 'Mongolia', 'Nepal', 'Oman', 'Pakistan', 'Philippines', 'Qatar', 'Saudi Arabia', 'Singapore', 'South Korea', 'Sri Lanka', 'Taiwan', 'Thailand', 'Türkiye', 'United Arab Emirates', 'Vietnam'],
+  Europe: ['Austria', 'Belgium', 'Bosnia and Herzegovina', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France', 'Germany', 'Greece', 'Hungary', 'Iceland', 'Ireland', 'Italy', 'Latvia', 'Lithuania', 'Luxembourg', 'Malta', 'Netherlands', 'Norway', 'Poland', 'Portugal', 'Romania', 'Serbia', 'Slovakia', 'Slovenia', 'Spain', 'Sweden', 'Switzerland', 'United Kingdom'],
+  'North America': ['Bahamas', 'Barbados', 'Canada', 'Costa Rica', 'Dominican Republic', 'Guatemala', 'Jamaica', 'Mexico', 'Panama', 'United States'],
+  'South America': ['Argentina', 'Bolivia', 'Brazil', 'Chile', 'Colombia', 'Ecuador', 'Paraguay', 'Peru', 'Uruguay'],
+  Africa: ['Botswana', 'Egypt', 'Ghana', 'Kenya', 'Mauritius', 'Morocco', 'Namibia', 'Nigeria', 'Rwanda', 'South Africa', 'Tanzania', 'Tunisia'],
+};
+const ALL = Object.values(WORLD).flat();
+</script>
+<script>
+/* rows: [where, tax name, rate]. The first row is the whole country. */
+const TAX = {
+  Australia: { tax: 'GST', reg: 'ABN 00 000 000 000', rows: [['Everything', 'GST', 10]] },
+  Canada: { tax: 'GST, PST, HST', reg: '00000 0000 RT0001', rows: [['Everything', 'GST', 5], ['British Columbia', 'GST 5% + PST 7%', 12], ['Ontario', 'HST, instead of GST', 13]] },
+  'New Zealand': { tax: 'GST', reg: '000-000-000', rows: [['Everything', 'GST', 15]] },
+  'United Kingdom': { tax: 'VAT', reg: 'GB 000 0000 00', rows: [['Everything', 'VAT', 20]] },
+  Singapore: { tax: 'GST', rows: [['Everything', 'GST', 9]] }, Germany: { tax: 'VAT', rows: [['Everything', 'VAT', 19]] }, Japan: { tax: 'Consumption tax', rows: [['Everything', 'Consumption tax', 10]] }, Netherlands: { tax: 'VAT', rows: [['Everything', 'VAT', 21]] }, Malaysia: { tax: 'SST', rows: null },
+};
+const GROUPS = ['Books and cards', 'Candles', 'Children’s clothing', 'Food and tea', 'Furniture', 'Gift cards', 'Kitchenware', 'Delivery'];
+let on = { Australia: {}, Canada: {}, 'New Zealand': {}, 'United Kingdom': {} };
+let over = [{ id: 1, land: 'United Kingdom', what: 'Books and cards', where: 0, rate: 0, why: 'Printed books are zero-rated' }, { id: 2, land: 'United Kingdom', what: 'Children’s clothing', where: 0, rate: 0, why: '' }, { id: 3, land: 'Australia', what: 'Gift cards', where: 0, rate: 0, why: 'Taxed when the card is spent' }];
+const SALES = [['United States', 61380], ['Singapore', 18420], ['Japan', 9760], ['Germany', 7315], ['Netherlands', 2240], ['Malaysia', 0]];
+let shut = new Set(Object.keys(on).filter((c) => c !== 'United Kingdom')), cur = null, land = '', noteOff = false;
+if (ui.state === 'override-not-needed') over.push({ id: 4, land: 'New Zealand', what: 'Delivery', where: 0, rate: 15, why: '' });
+if (ui.state === 'two-taxes') shut = new Set(Object.keys(on).filter((c) => c !== 'Canada'));
+const pc = (n) => n === null ? 'By address' : `${+n.toFixed(3)}%`, whereName = (c, i) => i ? TAX[c].rows[i][0] : TAX[c].rows.length > 1 ? 'Other provinces' : 'Whole country';
+const mine = (c) => over.filter((o) => o.land === c);
+function draw() {
+  $('n').textContent = many(Object.keys(on).length, 'country', 'countries');
+  $('on').innerHTML = Object.keys(on).sort().map((c) => { const t = TAX[c], os = mine(c), from = on[c].from; return `<details class="land" data-land="${c}"${shut.has(c) ? '' : ' open'}><summary>${ui.icon('chevron-right', 'sm')}<span><b>${c}</b><small>${from ? `${t.tax} from ${from}` : t.tax}</small></span><span class="own">${os.length ? many(os.length, 'override') : ''}</span><span class="main ui-num">${t.rows.length > 1 ? `${pc(Math.min(...t.rows.map((r) => r[2])))} to ${pc(Math.max(...t.rows.map((r) => r[2])))}` : pc(t.rows[0][2])}</span></summary>
+    <div class="in"><table><thead><tr><th scope="col">Applies to</th><th scope="col">Comes from</th><th scope="col">Rate</th><th><span class="ui-sr">Change</span></th></tr></thead><tbody>
+    ${t.rows.map((r, i) => `<tr><td>${i ? r[0] : t.rows.length > 1 ? 'Everything, in other provinces' : os.length ? 'Everything else' : 'Everything you sell, and delivery'}<small>${r[1]}</small></td><td>Automatic</td><td class="ui-num">${pc(r[2])}</td><td></td></tr>`).join('')}
+    ${os.map((o) => `<tr class="mine"><td>${o.what}<small>${esc([t.rows.length > 1 ? whereName(c, o.where) : '', o.why].filter(Boolean).join(' · ')) || 'No reason noted'}</small></td><td>Your override</td><td class="ui-num"><s aria-label="instead of ${pc(t.rows[o.where][2])}">${pc(t.rows[o.where][2])}</s><b>${pc(o.rate)}</b></td><td><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-edit="${o.id}" aria-label="Edit override for ${o.what}">${ui.icon('edit', 'sm')}</button></td></tr>`).join('')}
+    </tbody></table><div class="bar"><button class="ui-btn ui-btn--sm act" data-new="${c}">${ui.icon('plus', 'sm')}Add an override</button><span class="reg">${on[c].reg ?? t.reg} <button class="ui-link" data-stop="${c}" style="margin-left:8px">Stop collecting</button></span></div></div></details>`; }).join('');
+  $('off').innerHTML = SALES.filter(([c]) => !on[c]).map(([c, s]) => `<div class="no"><span>${c}<small>${s ? `${money(s)} of sales` : 'No sales yet'}</small></span><button class="ui-btn ui-btn--sm act" data-start="${c}" aria-label="Start collecting tax in ${c}">Start collecting</button></div>`).join('') + `<div class="no"><span>Hong Kong, South Korea, France and Ireland<small>${money(5130)} of sales together</small></span></div>`;
+  const same = over.find((o) => o.rate === TAX[o.land].rows[o.where][2]);
+  $('note').hidden = !same || noteOff; if (same) $('note').innerHTML = `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">One override does nothing now</p><p>Your ${pc(same.rate)} for ${same.what.toLowerCase()} in ${same.land} is the same as the automatic rate. If you keep it, you will miss the next change there.</p></div><button class="ui-btn ui-btn--sm act" data-drop="${same.id}">Remove it</button></div>`;
+}
+$('on').addEventListener('toggle', (e) => { const c = e.target.dataset?.land; if (c) e.target.open ? shut.delete(c) : shut.add(c); }, true);
+const snap = () => { const a = structuredClone(over), b = structuredClone(on); return () => { over = a; on = b; draw(); }; };
+function openOver(c, o = null) {
+  land = c; cur = o; const t = TAX[c]; $('od-t').textContent = o ? `Edit override, ${c}` : `Add an override, ${c}`; $('odel').hidden = !o;
+  $('what').innerHTML = `${o ? '' : '<option value="">Choose a product group</option>'}${GROUPS.map((g) => `<option${o?.what === g ? ' selected' : ''}>${g}</option>`).join('')}`;
+  $('where').innerHTML = t.rows.map((r, i) => `<option value="${i}"${o?.where === i ? ' selected' : ''}>${whereName(c, i)}</option>`).join(''); $('where-w').hidden = t.rows.length < 2;
+  $('rate').value = o ? o.rate : ''; $('why').value = o?.why ?? ''; clear(); say(); ui.open('od', document.activeElement);
+}
+const clear = () => { $('what-e').hidden = $('rate-e').hidden = true; $('rate').removeAttribute('aria-invalid'); };
+function say() {
+  const r = num($('rate').value), auto = TAX[land].rows[+$('where').value][2], w = $('what').value || 'this group';
+  $('says').textContent = r === null || r > 100 ? `The automatic rate here is ${pc(auto)}.` : r === auto ? `That is already the automatic rate, so you do not need an override.` : `Tax on ${money(50)} of ${w.toLowerCase()} is ${money(50 * r / 100)} instead of ${auto === null ? 'the looked-up amount' : money(50 * auto / 100)}.`;
+}
+$('od').addEventListener('input', () => { clear(); say(); });
+$('osave').onclick = () => {
+  const r = num($('rate').value), what = $('what').value, where = +$('where').value, twin = over.find((o) => o !== cur && o.land === land && o.what === what && o.where === where);
+  if (!what || twin) { $('what-e').hidden = false; $('what-e').lastElementChild.textContent = twin ? `${what} already has an override here, at ${pc(twin.rate)}. Edit that one.` : 'Choose what it applies to'; $('what').focus(); return; }
+  if (r === null || r > 100) { $('rate-e').hidden = false; $('rate').setAttribute('aria-invalid', 'true'); $('rate').focus(); return; }
+  const back = snap(), o = { id: cur?.id ?? Date.now(), land, what, where, rate: r, why: $('why').value.trim() }; over = cur ? over.map((x) => x === cur ? o : x) : [...over, o]; shut.delete(land);
+  ui.close('od'); draw(); ui.toast(`${what} is now taxed at ${pc(r)} in ${where ? TAX[land].rows[where][0] : land}. Past orders stay as they are.`, { action: 'Undo', onAction: back });
+};
+const drop = (o) => { const back = snap(); over = over.filter((x) => x.id !== o.id); draw(); ui.toast(`Override removed. ${o.what} is back at the automatic ${pc(TAX[o.land].rows[o.where][2])}.`, { action: 'Undo', onAction: back }); };
+$('odel').onclick = () => { ui.close('od'); drop(cur); };
+function openStart(c) { land = c; $('cd-t').textContent = `Collect tax in ${c}`; $('reg').value = ''; $('reg-e').hidden = true; $('reg').removeAttribute('aria-invalid'); $('from-c').uiSet?.('2026-12-28'); sayStart('2026-12-28'); ui.open('cd', document.activeElement); }
+const sayStart = (v) => { const t = TAX[land]?.rows, d = v && ui.date.text(ui.date.fromIso(v)); $('csays').textContent = t ? `${t[0][1]} of ${pc(t[0][2])} is added to orders sent there from ${d}. Orders before that day do not change.` : `Rates depend on ${land === 'United States' ? 'the state and the city' : 'the kind of product'}. They are looked up for each order from ${d}.`; };
+$('from-c').addEventListener('ui:change', (e) => { if (e.detail.value) sayStart(e.detail.value); }); $('reg').oninput = () => { $('reg-e').hidden = true; $('reg').removeAttribute('aria-invalid'); };
+$('csave').onclick = () => {
+  const reg = $('reg').value.trim(); if (!reg) { $('reg-e').hidden = false; $('reg').setAttribute('aria-invalid', 'true'); $('reg').focus(); return; }
+  const back = snap(), v = $('from-c').uiValue || '2026-12-28', later = v > '2026-12-28'; TAX[land] ??= { tax: 'Sales tax' }; TAX[land].rows ??= [['Everything', 'Looked up for each address', null]];
+  on[land] = { reg, from: later ? ui.date.text(ui.date.fromIso(v)) : '' }; shut.add(land); ui.close('cd'); draw(); ui.toast(later ? `${land} starts on ${on[land].from}` : `You now collect tax in ${land}`, { action: 'Undo', onAction: back });
+};
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('button')?.dataset; if (!d) return;
+  if (d.new) openOver(d.new); else if (d.edit) { const o = over.find((x) => x.id === +d.edit); openOver(o.land, o); } else if (d.drop) drop(over.find((x) => x.id === +d.drop)); else if (d.start) openStart(d.start);
+  else if (d.stop) { const back = snap(); delete on[d.stop]; if (!SALES.some(([c]) => c === d.stop)) SALES.unshift([d.stop, { Australia: 412600, 'New Zealand': 74900, 'United Kingdom': 52180, Canada: 16040 }[d.stop]]); draw(); ui.toast(`Orders to ${d.stop} are no longer taxed. Tell the tax office as well.`, { action: 'Undo', onAction: back, ms: 10000 }); }
+});
+draw();
+if (ui.state === 'adding') addEventListener('load', () => { openOver('Canada'); $('what').value = 'Books and cards'; $('where').value = '1'; $('rate').value = '5'; $('why').value = 'No PST on books'; say(); });
+if (ui.state === 'start-collecting') addEventListener('load', () => openStart('Singapore'));
+</script>
+</body>
+</html>

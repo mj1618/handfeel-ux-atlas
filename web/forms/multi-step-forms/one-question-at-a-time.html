@@ -27,6 +27,7 @@
   .over { display: grid; gap: var(--sp-6); }
   .over__say { display: flex; gap: 10px; align-items: flex-start; } .over__say > .ui-icon { margin-top: 6px; } .over__say > .ui-icon.is-good { color: var(--good); }
   h1:focus, h2:focus, h3:focus { outline: 0; }
+  @media (min-width: 641px) and (max-width: 840px) { .col { padding-inline: var(--sp-6); } }
   @media (max-width: 640px) {
     html { scroll-padding: 16px 0 96px; }
     .bar { padding: 0 var(--sp-2) 0 var(--sp-4); } .bar__more, .bar__saved { display: none; }
@@ -78,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     phone: { label: 'Phone', type: 'tel', auto: 'tel', none: 'Enter your phone number', ask: 'What is your phone number?', why: 'Only for the ID check, if the video call drops out.', help: 'Only for the ID check, if the video call drops out.' },
     company: { label: 'Business name', auto: 'organization', none: 'Enter the name of the business', ask: 'What is the business called?', why: 'It is printed on your cards and statements.' },
     place: { label: 'Where is it registered?', row: 'Registered in', opts: [['au', 'Australia'], ['nz', 'New Zealand'], ['other', 'Another country']], none: 'Choose the country', ask: 'Where is your business registered?', why: 'We can open accounts in Australia and New Zealand.' },
-    others: { label: 'Does anyone else own 25% or more?', row: 'Other owner', opts: [['no', 'No, only me'], ['yes', 'Yes']], none: 'Choose yes or no', ask: 'Does anyone else own 25% or more of it?', why: 'By law we have to know everybody who owns a large part.' },
+    others: { label: 'Does anyone else own 25% or more?', row: 'Other owner', opts: [['no', 'No, only me'], ['yes', 'Yes']], none: 'Choose yes or no', ask: 'Does anyone else own 25% or more of the business?', why: 'By law we have to know everybody who owns a large part.' },
     oname: { label: 'Other owner’s full name', row: 'Owner’s name', none: 'Enter the other owner’s full name', ask: 'What is the other owner’s full name?', why: 'As it is on their passport or driver licence.' },
     omail: { label: 'Other owner’s email', row: 'Owner’s email', type: 'email', none: 'Enter the other owner’s email address', ask: 'What is the other owner’s email?', why: 'We write to them once, to confirm who they are.', help: 'We write to them once, to confirm who they are.' },
     volume: { label: 'How much will come in each month?', row: 'Monthly turnover', opts: [['low', 'Up to $10,000'], ['mid', '$10,000 to $50,000'], ['high', 'More than $50,000']], none: 'Choose an amount', why: 'A guess is fine. It decides which plans fit you.' },
@@ -176,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cleaned = () => { for (const id of PATH) if (!shown(id, a)) delete a[id]; };
   /* Fewest and most questions still to come, counted from the answers and not guessed. */
   const range = () => { const n = open().filter((id) => id !== at).length, more = (a.others ? 0 : 2) + (a.team?.length ? 0 : 1); return [n, n + more]; };
-  const total = () => { const lo = path().length, [n, m] = range(), hi = lo + m - n; return lo === hi ? lo : 'at most ' + hi; };
+  const total = () => { const lo = path().length, [n, m] = range(), hi = lo + m - n; return lo === hi ? lo : 'up to ' + hi; };
   /* Once the end has been seen, the button says that it goes straight back there. */
   const words = () => { const n = by('next'); if (n) n.textContent = ended && !stuck() && !open().some((id) => id !== at) ? 'Save and see your answers' : 'Continue'; };
   const nth = () => path().indexOf(at) + 1;
@@ -226,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const b = e.target.closest('[data-to]'); if (b) return to(b.dataset.to);
     if (e.target.closest('#back')) return to(prev());
     if (e.target.closest('#send')) return send();
-    if (e.target.closest('#tellme')) e.target.closest('#tellme').outerHTML = '<form id="notify" class="ui-row ui-row--wrap" novalidate><label class="ui-sr" for="nmail">Email</label><input class="ui-input" id="nmail" type="email" placeholder="Your email" autocomplete="email" style="width:240px"><button class="ui-btn ui-btn--primary">Tell me</button></form>', by('nmail').focus();
+    if (e.target.closest('#tellme')) e.target.closest('#tellme').outerHTML = '<form id="notify" class="ui-row ui-row--wrap" novalidate><label class="ui-sr" for="nmail">Email</label><input class="ui-input" id="nmail" type="email" placeholder="Your email" autocomplete="email" style="width:240px"><button class="ui-btn ui-btn--primary ui-btn--lg">Tell me</button></form>', by('nmail').focus();
   });
   document.addEventListener('keydown', (e) => {
     if (!by('form') || by('answers').open || e.metaKey || e.ctrlKey || e.altKey) return;

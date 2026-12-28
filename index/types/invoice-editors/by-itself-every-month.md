@@ -4,22 +4,22 @@
 Set the lines and the rhythm once, and see the real dates and amounts to come.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Rent, retainers, support plans and lessons: the same customer, about the same amount, every week or month.
 - Avoid when: The amount depends on what was used or done, or cards are charged by themselves: that is a subscription.
 - Gains: Invoices nobody has to remember; Real dates show a wrong rule at once; One month can differ without breaking the rule
-- Costs: A mistake repeats until somebody notices; Prices go out of date quietly; Changing "this one or all later" needs explaining
+- Costs: A mistake repeats until somebody notices; Prices go out of date quietly; Cannot correct an invoice that has already gone out
 - Seen in: QuickBooks, Xero
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/by-itself-every-month.html (add `?state=changed`, `?state=last-day`, `?state=paused`, `?state=ended`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/by-itself-every-month.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/by-itself-every-month-phone.jpg)
 
 ## Anatomy
 
-1. Left: customer, the lines on every invoice with one total, then When: every 1 month, first on, ends, goes out
+1. Left: customer, the lines on every invoice with one total, then When: every 1 month, first on, ends, goes out, due
 2. Two choices: Send it, or Make a draft and tell me
 3. Right: Next invoices, the rule as a sentence, then the next six dates with due date and amount
-4. Each date has a menu: Change amounts, Skip this one, Preview
+4. Each date has a menu: Change lines, Skip this one, Preview
 5. Top bar: Not started, Running, Paused or Ended, and Start schedule or Pause
 
 ## Flow
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Set the rhythm and the first date, and read the dates at the right
 3. Choose whether it is sent or waits as a draft
 4. Press Start schedule. A note says when the first one goes out, with Undo
-5. Later: open a date, change a price, and choose only this one or this and every one after it
+5. Later: open a date, change a quantity or price or add a line, and choose only this one or this and every one after it
 
 ## Behaviour
 
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A new rhythm makes new dates. Changes made to single dates are then dropped, with a note and a way back
 - Without an email address it cannot be set to send
 - Pause stops everything after today and keeps the settings. It never changes invoices already sent
-- Changes to a running schedule count from the next invoice
+- Changes to a running schedule count from the next invoice. One already sent is corrected as an ordinary invoice, not here
 
 ## States
 
@@ -84,3 +84,12 @@ The form first, then the dates below it. The bar at the bottom says when the fir
 - [Batch invoicing](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/many-in-one-go.md): Bill all customers together: look at the few odd ones first, then send the rest.
 - [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md) in Billing, payment methods and cancelling: Your next payment in large type, who pays and how beside it, and all invoices below.
 - [Full-page invoice form](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
+
+## Tested by agents, not by people
+
+- Feel: Set once and trust it: the list of real dates shows at once if the rule is wrong.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 4.9 of 7
+- Easy: Changes to lines and terms show in the next six dates straight away; Start needs one press, says when the first one goes out, and has Undo; One date can get an extra line without touching the rest
+- Hard: An invoice that has already gone out cannot be corrected from here; No amount and address are shown together before starting
+- Still open: Past invoices in the list are plain text, so there is no way to open one and correct it
+- Verdict: ship-with-caveats
