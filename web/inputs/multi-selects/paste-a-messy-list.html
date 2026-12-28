@@ -24,7 +24,7 @@
   .field > .ui-input.ui-input.ui-input { flex: 1 1 64px; width: 64px; min-width: 60px; height: 26px; padding: 0 0 0 6px; }
   .chip { max-width: min(100%, 260px); padding: 0; } .chip > button { flex: none; } .chip > .chip__name { flex: 0 1 auto; width: auto; max-width: 100%; min-width: 0; display: block; padding: 0 2px 0 8px; overflow: hidden; text-overflow: ellipsis; color: inherit; font: inherit; line-height: 26px; }
   .chip:has(:focus-visible) { background: var(--primary); color: var(--on-primary); } .chip > button:focus-visible { outline: 0; } .chip:has(:focus-visible) > button { color: inherit; background: none; }
-  #list { max-width: calc(100vw - 32px); }
+  #list { max-width: min(560px, calc(100vw - 32px)); } .ui-listbox__none { overflow-wrap: anywhere; }
   .lab { display: flex; align-items: center; gap: 4px; min-height: 32px; } .lab > .ui-label { margin-right: auto; }
   .sort { margin-top: 20px; } .sort > h3 { margin: 0 0 8px; font-size: 14px; font-weight: var(--fw-strong); }
   .held { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .held > li { display: grid; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); } .held b { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
@@ -165,7 +165,7 @@ mailto:nina.novak@example.com`;
     else if (e.key === 'Escape') { e.preventDefault(); el.focus(); } else if (ui.isKey(e, 'mod+z') && undo) { e.preventDefault(); back(); el.focus(); }
     else if (e.key.length === 1 && e.key !== ' ' && !e.metaKey && !e.ctrlKey) el.focus();
   });
-  field.addEventListener('click', (e) => { const chip = e.target.closest('.chip'); if (!chip) return el.focus(); const i = +chip.dataset.i; e.target.closest('[data-x]') ? (off(i, e.detail ? undefined : i), e.detail && matchMedia('(pointer: fine)').matches && el.focus()) : edit(i); });
+  field.addEventListener('click', (e) => { const chip = e.target.closest('.chip'); if (!chip) return el.focus(); if (e.detail > 1 && !e.target.closest('[data-x]')) return;   /* the second press of a double press on an x lands on the next chip */ const i = +chip.dataset.i; e.target.closest('[data-x]') ? (off(i, e.detail ? undefined : i), e.detail && matchMedia('(pointer: fine)').matches && el.focus()) : edit(i); });
   $('#result').addEventListener('click', (e) => { if (e.target.closest('#undo')) { back(); el.focus(); } });
   $('#clear').onclick = () => { const was = snap(), n = box.length; box = []; result = `${n} removed.`; undo = was; draw(); ui.say(result); $('#undo').focus({ focusVisible: false }); };
 

@@ -97,9 +97,9 @@ The panel fills the screen below the field, in one column: searches, categories,
 
 ## Tested by agents, not by people
 
-- Feel: Helpful before you finish the word: the product and its price are in the panel, and it knows the better search.
+- Feel: It meets you halfway: the product, its price and a better search are there before you finish typing.
 - Reached 8 of 8 goals, 1.5 presses on average, ease 6.8 of 7
-- Easy: "staplr" shows staplers at once, under Did you mean; Suggested searches do the narrowing
-- Hard: After choosing a product there is no link back to the results; On a phone the panel hides the whole page
-- Still open: The product page in the demo has no way back except a new search; In some colour themes a "blue" product has a picture in another colour, because pictures use the theme colours
+- Easy: Picture, price and "out of stock" are in the panel, so often no page is needed; Suggested searches do the narrowing
+- Hard: On a phone the panel hides the whole page; No filters on its results; that needs the results page
+- Still open: In some colour themes a "red" or "blue" product has a picture in another colour, because pictures use the theme colours
 - Verdict: ship

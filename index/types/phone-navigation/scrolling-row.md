@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Equal places that people look through one after the other: news sections, categories, days, accounts.
 - Avoid when: Pages use sideways gestures themselves (maps, wide tables, swipe on rows), or the places are very different jobs.
 - Gains: One swipe to the neighbour, anywhere on the page; Holds more places than a bottom bar, all as words; The row is also the page title, which saves height
-- Costs: Places past the edge are easily missed; An open order is closed before you can change place, and you have to find it again; Far from the thumb; Swipes can clash with maps, sliders and the browser's own Back
+- Costs: Places past the edge are easily missed; An open order is closed before you can change place. The list keeps its height, so the order is one press away again; Far from the thumb; Swipes can clash with maps, sliders and the browser's own Back
 - Seen in: Android apps with scrollable tabs and swipe views
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/scrolling-row.html (add `?state=further-along`, `?state=all-places`, `?state=deep-page`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/scrolling-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/scrolling-row-phone.jpg)
@@ -31,7 +31,9 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- The row scrolls so that the current word stays in the middle. During a swipe the line under the words jumps to the next one when the page is halfway over.
+- The row moves only as far as needed to show the whole current word and the start of the next one (56 px). So neighbours such as Orders and Products stay where they are when you switch between them.
+- During a swipe the line under the words jumps to the next one when the page is halfway over. The place itself changes when the page has come to rest and no finger is on it.
+- A second press within 350 ms on another word is ignored, because the row may have moved under the finger. The same goes for closing the list of all places.
 - One swipe moves by one place, however fast it is.
 - Swiping past six places must not cost six presses on Back. From Home, any other place is one step; moving on replaces it. So Back goes to Home, and from there out.
 - Inside an order or a conversation there is no row and no sideways swipe.
@@ -40,7 +42,7 @@ Rebuild it with the product's own components.
 - The row hides while a text field has the focus, so the keyboard and the field get the space. It comes back when the field loses the focus.
 - Each page keeps its scroll position.
 - The arrow at the top names where it leads. After a link in a page it leads back to that page ("Home"). Otherwise, for example after a notification, it leads up one level ("Orders"), even with no history.
-- An open order is not kept: it has to be closed before the row is back, and its place then opens on the list.
+- An open order is not kept: it has to be closed before the row is back. Its place then opens on the list, at the height you left it.
 
 ## States
 
@@ -68,6 +70,7 @@ This is the phone form. Sideways the row is 44 px high. When all words fit, the 
 - The arrow button is named "All places", or "All places, 3 new messages" while it has the dot, and has aria-expanded
 - The name of the new page is read out after a swipe or a press
 - Every swipe has a press that does the same
+- When a pressed button goes away (Approve, Mark as packed, Undo), the focus stays on the screen and the result is read out
 
 ## Wording
 
@@ -90,9 +93,9 @@ This is the phone form. Sideways the row is 44 px high. When all words fit, the 
 
 ## Tested by agents, not by people
 
-- Feel: Pleasant for going next door by swipe. Far places need the arrow.
-- Reached 10 of 10 goals, 3 presses on average, ease 5 of 7
-- Easy: A swipe goes to the neighbour and the row follows; The arrow lists all places with their counts
-- Hard: Half of the places cannot be seen at first; three of five goals went through the arrow; An open order hides the row and is not kept: 5 presses to look something up and come back; The row is at the top, away from the thumb
+- Feel: Pleasant for going next door. Far places need the arrow.
+- Reached 10 of 10 goals, 3.4 presses on average, ease 5 of 7
+- Easy: A swipe goes to the neighbour, one place at a time, and the row follows; Going between two neighbours: the words stay where they are
+- Hard: Half of the places are past the edge at first; Inside an order the row is gone: 6 presses for the two longer goals; The row is at the top, away from the thumb
 - Still open: When the count on Messages is half faded at the edge, the dot on the arrow shows as well.
 - Verdict: ship-with-caveats

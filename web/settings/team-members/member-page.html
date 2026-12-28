@@ -115,7 +115,8 @@ function inShort(p) {
 }
 function drawList() {
   const q = $('q').value.trim(), some = people.filter((p) => ui.matches(`${p.name} ${p.job} ${p.email}`, q)).sort((a, b) => a.name.localeCompare(b.name));
-  $('list').innerHTML = some.map((p) => `<li><button class="ui-list__row" data-id="${p.id}"${p === who ? ' aria-current="true"' : ''}>${avatar(p.name)}<span class="ui-two"><b>${ui.mark(p.name, q)}</b><small>${esc(inShort(p))}</small></span>${diffs(p).length ? '<span class="nosave">Not saved</span>' : ''}</button></li>`).join('') || '<li class="ui-empty"><h3>Nobody found</h3><p>Try part of the name or the job.</p></li>';
+  const stop = some.includes(who) ? who : some[0]; // one stop for Tab, the arrow keys do the rest
+  $('list').innerHTML = some.map((p) => `<li><button class="ui-list__row" data-id="${p.id}" tabindex="${p === stop ? 0 : -1}"${p === who ? ' aria-current="true"' : ''}>${avatar(p.name)}<span class="ui-two"><b>${ui.mark(p.name, q)}</b><small>${esc(inShort(p))}</small></span>${diffs(p).length ? '<span class="nosave">Not saved</span>' : ''}</button></li>`).join('') || '<li class="ui-empty"><h3>Nobody found</h3><p>Try part of the name or the job.</p></li>';
 }
 function drawForm() {
   if (!who) { const n = first(gone); $('bar').hidden = true; $('form').innerHTML = `<div class="ui-empty"><h3 tabindex="-1" id="gone-h">${esc(gone.name)} was removed</h3><p>${n} is signed out everywhere. You can bring ${n} back until ${day(30)}.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-act="return">Bring ${n} back</button></div></div>`; return; }

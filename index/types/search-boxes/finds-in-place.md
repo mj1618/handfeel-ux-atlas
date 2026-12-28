@@ -86,8 +86,8 @@ A magnifier in the header opens a bar over it: field, count, two arrows and a cr
 
 ## Tested by agents, not by people
 
-- Feel: Reassuring in a long document: nothing disappears, and the row you want lights up where it stands.
-- Reached 8 of 8 goals, 2.5 presses on average, ease 5.3 of 7
-- Easy: The contents show which part holds the matches; Closing leaves you at the match
-- Hard: The cross means close here and clear everywhere else; With many matches you step through them one at a time
+- Feel: Reassuring in a long page: nothing is hidden, and the row lights up where it stands, with its neighbours.
+- Reached 8 of 8 goals, 1.5 presses on average, ease 6.3 of 7
+- Easy: Words in any order find the line; The contents show which part holds the matches
+- Hard: Many matches have to be stepped through one at a time; A long search is partly hidden in the field on a phone
 - Verdict: ship

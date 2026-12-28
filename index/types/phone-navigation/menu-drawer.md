@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Websites and apps with many places, or people who mostly read one page at a time.
 - Avoid when: People switch between two or three places all day. Every switch costs two presses.
 - Gains: Room for any number of places, groups and sub-pages; The page has the whole screen; Known from nearly every website
-- Costs: Places are out of sight, so people use them less; Two presses for every switch, and an order you had open is not kept; New things need a count on the Menu button to be seen
+- Costs: Places are out of sight, so people use them less; Two presses for every switch. Pressing Orders again opens the list at its top; only the phone's Back returns to the order you had open; New things need a count on the Menu button to be seen
 - Seen in: GOV.UK service navigation, with a button that says Menu, News and content websites, as described by Nielsen Norman Group
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/menu-drawer.html (add `?state=closed`, `?state=nested`, `?state=deep-page`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/menu-drawer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/menu-drawer-phone.jpg)
@@ -70,6 +70,7 @@ This is the phone form. From about 860 px show the same groups as a sidebar that
 - The current page has aria-current="page", also inside a group
 - The fold arrow is a separate button from the link, 44 by 44 px
 - With reduced motion the panel appears without sliding
+- When a pressed button goes away (Approve, Mark as packed, Undo), the focus stays on the screen and the result is read out
 
 ## Wording
 
@@ -94,8 +95,8 @@ This is the phone form. From about 860 px show the same groups as a sidebar that
 
 ## Tested by agents, not by people
 
-- Feel: Clear once open, with room to spare. Changing place often becomes tiresome.
-- Reached 10 of 10 goals, 3.4 presses on average, ease 5.2 of 7
-- Easy: Finding any place: all eight have a name and stand in two groups; Closing: button, dark part, swipe, Back and Escape all worked
-- Hard: Every change of place is two presses; An open order is not kept: 6 presses to look something up and come back, or 4 with the phone's own Back
+- Feel: Everything has a name and a place, but each change of place is two presses.
+- Reached 10 of 10 goals, 4 presses on average, ease 5.2 of 7
+- Easy: Finding a place by name: all eight are listed in two groups; Closing: outside press, swipe, Back and Escape all worked, and a double press left it open
+- Hard: Coming back to an open order through the menu: 8 presses; with the phone's own Back it would be 6; Money and stock are one press further away than with a bar
 - Verdict: ship

@@ -95,4 +95,5 @@ Only the conversation is on the page. A menu button at the top left opens the wh
 - [Chat beside a document canvas](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-document-canvas.md): The text it writes opens beside the chat, and you can edit it there yourself.
 - [Prompt home with templates](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/prompt-home-with-templates.md): A start page with one large question box and ready-made examples to fill in.
 - [AI project workspace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/ai-project-workspace.md): One page holds the files, instructions and chats of one project.
+- [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md): Get an answer from an AI, see how far to trust it, and use it.
 - [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md): Move around the product and still have room for the work.

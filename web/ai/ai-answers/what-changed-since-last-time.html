@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer that shows what changed</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- question, answer and question box: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .said { justify-self: end; max-width: 88%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .reply { display: grid; gap: var(--sp-3); min-width: 0; font-size: var(--fs-16); line-height: 26px; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; }
+  .reply ul:not([class]) { display: grid; gap: 4px; margin: 0; padding: 0 0 0 20px; }
+  .doing { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-left: -8px; font-size: var(--fs-14); line-height: 20px; } .acts > .ui-btn { color: var(--text-muted); }
+  .ask { display: flex; align-items: flex-end; gap: var(--sp-2); padding: 7px 7px 7px 14px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; } .ask:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .ask textarea { flex: 1; min-width: 0; height: 24px; max-height: 144px; margin: 4px 0; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 24px; resize: none; } .ask textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .words { padding: 2px 0; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  @media (max-width: 640px) { .words { min-height: 44px; } .ask textarea { margin: 8px 0; } }
+  /* ---- this option ---- */
+  .chat { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100dvh; min-height: 520px; } .scroll { overflow-y: auto; padding: var(--sp-8) var(--sp-8) var(--sp-5); } .scroll > div, .dock > div { max-width: 800px; margin: 0 auto; } #thread { display: grid; gap: var(--sp-10); } .dock { padding: 0 var(--sp-8) var(--sp-6); }
+  .turn { display: grid; gap: var(--sp-5); min-width: 0; }
+  .since { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); font-size: var(--fs-14); line-height: 20px; } .since .ui-segment { margin-left: auto; } .since .ui-segment button { white-space: nowrap; } .since__text { display: flex; align-items: center; gap: var(--sp-2); } .since .ui-icon { color: var(--text-muted); }
+  .diff { width: 100%; border-collapse: collapse; font-size: var(--fs-14); line-height: 20px; } .diff th { padding: 6px 12px; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); text-align: right; white-space: nowrap; } .diff th:first-child, .diff td:first-child { padding-left: 0; text-align: left; } .diff th:last-child, .diff td:last-child { padding-right: 0; }
+  .diff td { padding: 12px; border-top: 1px solid var(--line); text-align: right; vertical-align: top; font-variant-numeric: tabular-nums; white-space: nowrap; } .diff td:first-child { white-space: normal; width: 100%; } .diff td b { font-weight: var(--fw-strong); } .diff .was { color: var(--text-muted); } .diff .now { font-size: var(--fs-20); font-weight: var(--fw-strong); } .diff .more { min-width: 56px; }
+  .diff small { display: block; margin-top: 2px; font-size: var(--fs-13); color: var(--text-muted); } .diff tr.is-group td { padding: 20px 0 6px; border: 0; } .diff tr.is-group:first-child td { padding-top: 6px; } .diff .is-calm td { padding-block: 8px; } .diff .is-calm .now { font-size: inherit; font-weight: var(--fw-regular); } .diff tfoot td { font-weight: var(--fw-strong); border-top: 2px solid var(--line-press); } .diff .is-group h3 { display: inline; margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .reply ins { text-decoration: none; background: color-mix(in oklab, var(--accent) 14%, var(--surface)); border-radius: 3px; padding: 1px 3px; font-weight: var(--fw-strong); } .reply del { color: var(--text-muted); font-size: var(--fs-14); }
+  .fix { font-size: var(--fs-14); line-height: 20px; } .every { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding-top: var(--sp-3); border-top: 1px solid var(--line); font-size: var(--fs-14); line-height: 20px; } .every .ui-choice { margin-right: auto; }
+  @media (max-width: 640px) { .scroll { padding: var(--sp-5) var(--sp-4); } .dock { padding: 0 var(--sp-3) var(--sp-3); } .since__text { flex: 1 1 100%; } .since .ui-segment { flex: 1; margin: 0; } .since .ui-segment button { flex: 1; } .diff td, .diff th { padding-inline: 6px; } .diff .more { min-width: 36px; } }
+</style>
+</head>
+<body>
+<main class="chat">
+  <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Questions and answers"><div id="thread"></div></div>
+  <div class="dock"><div id="ask"></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="when" popover aria-label="Compare with"></div>
+<script>
+/* ---- the business: Northgate Home, an online shop for kitchen and table. The same 96 returns and the same question in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc, money } = ui;
+const QUESTION = 'Why are customers sending things back this month?';
+const REASONS = { broken: 'Arrived broken', size: 'Wrong size', mind: 'Changed their mind', late: 'Arrived too late', faulty: 'Does not work', none: 'No reason given' };
+/* name, word in a message, price, sold in December, then returns by reason in the order above */
+const PRODUCTS = [['Glass carafe, 1 litre', 'carafe', 32, 214, [19, 0, 2, 1, 0, 4]], ['Linen apron', 'apron', 39, 186, [0, 14, 1, 1, 0, 1]], ['Stoneware mug, set of 4', 'mugs', 58, 402, [8, 0, 2, 1, 0, 1]], ['Cast iron pan, 28 cm', 'pan', 84, 121, [0, 3, 3, 1, 0, 2]], ['Electric kettle, 1.7 litres', 'kettle', 69, 158, [0, 1, 1, 1, 4, 1]], ['Oak salad bowl, 30 cm', 'bowl', 58, 97, [3, 1, 1, 1, 0, 1]], ['Tea towels, set of 3', 'towels', 21, 344, [0, 1, 2, 2, 0, 1]], ['Beech pepper mill, 18 cm', 'mill', 46, 133, [0, 0, 1, 0, 3, 1]], ['Springform cake tin, 26 cm', 'tin', 28, 88, [1, 1, 1, 0, 1, 0]], ['Oak bread board', 'board', 34, 140, [0, 1, 0, 1, 0, 0]]].map(([name, word, price, sold, by]) => ({ name, word, price, sold, by }));
+const RETURNS = (() => {
+  const first = 'Amelia Jonas Priya Callum Rosa Tomasz Hana Declan Ngozi Freya Marcus Ines Oliver Mei Samir Greta Hugo Leila Patrick Zofia Bruno Saskia Theo'.split(' '), last = 'Albrecht Nguyen Whitcombe Oyelaran Costa Lindqvist McKinnon Haddad Petrov Okafor Tan Delacroix Romero Yilmaz Farrell Iyer Novak Bright Sorensen'.split(' ');
+  const said = { /* what they wrote; the words that decide stand in [[ ]] */
+    broken: ['[[It came in pieces]], they were all over the box.', 'When I opened the parcel, [[{one} was cracked]].', '[[Smashed on arrival]].', 'Sadly [[one side is chipped]].', '[[{One} arrived broken]].', 'This is the second time that [[something got broken on the way]].', 'Lovely, but [[there is a crack in it]].', '[[Shattered in the post]].', 'I could hear it rattle before I opened it. [[Broken]].'],
+    size: { apron: ['[[Too long for me]], it goes down to my ankles.', '[[Far too large]], even with the straps pulled in.', '[[It does not fit]], I would need a smaller one.', '[[The straps are too short]] for my husband.', '[[Much smaller than I thought]] from the photo.', 'I took M and [[need an L]].'], other: ['[[Too big for my kitchen]], sorry.', 'I measured again and [[the size is wrong]] for our stove.', 'On the page it looked bigger. [[Too small]] for four people.', '[[It does not fit]] in the cupboard.'] },
+    mind: ['It is fine, [[I just do not need it after all]].', 'I [[was given the same one]] last week.', '[[I ordered two by mistake]] and keep the other one.', 'Nice, but [[it does not go with our kitchen]].', '[[I found one at home]] while tidying up.'],
+    late: ['It was a present and [[came two days after the birthday]].', '[[It arrived too late]], I had to buy another one.', 'You said Tuesday. [[It came on Friday]], so I no longer need it.', 'We had guests on Saturday and [[it came on Monday]].'],
+    faulty: { kettle: ['[[It does not switch off]] when the water boils.', '[[The lid does not open]] any more after three days.', '[[It leaks at the bottom]], the bench is wet every morning.', '[[It will not turn on]]. I tried two sockets.'], mill: ['[[The grinder is stuck]], nothing comes out.', '[[It only grinds coarse]], whatever I set.', '[[The top came off]] on the first day.'], tin: ['[[The clip does not close]], so the batter runs out.'] },
+    none: ['Please send me a return label.', 'I would like to return this. Thank you.', 'Return, please.', ''],
+  };
+  const more = ['', ' The box had nothing inside to protect it.', ' I have photos if you need them.', ' The parcel was very thin.', ' Could you pack it better next time?', ' I would like my money back, please.', ' Can you send me a new one?'];
+  const PLAN = { broken: [3, 5, 5, 18], size: [6, 6, 5, 5], mind: [4, 3, 4, 3], late: [0, 1, 2, 6], faulty: [1, 1, 1, 5], none: [3, 3, 3, 3] }, WEEK = [[1, 6], [7, 7], [14, 7], [21, 8]], list = [];
+  Object.keys(REASONS).forEach((reason, r) => {
+    let of = PRODUCTS.flatMap((p) => Array(p.by[r]).fill(p));
+    if (reason === 'broken') { const c = of.filter((p) => p.word === 'carafe'), o = of.filter((p) => p.word !== 'carafe'); of = [o[0], o[8], o[1], c[0], o[2], o[9], o[3], o[4], c[1], o[5], c[2], o[10], o[6], ...c.slice(3), o[7], o[11]]; } // the thin box came on 14 December
+    else if (reason === 'faulty') { const k = of.filter((p) => p.word === 'kettle'), m = of.filter((p) => p.word === 'mill'); of = [m[0], m[1], of.find((p) => p.word === 'tin'), ...k, m[2]]; }
+    else of = of.map((_, i) => of[(i * 5 + 1) % of.length]);
+    let i = 0; const seen = {};
+    PLAN[reason].forEach((n, w) => { for (let k = 0; k < n; k++, i++) {
+      const p = of[i], pool = reason === 'faulty' ? said.faulty[p.word] : reason === 'size' ? said.size[p.word === 'apron' ? 'apron' : 'other'] : said[reason], at = seen[pool] = (seen[pool] ?? -1) + 1, one = p.word === 'mugs' ? 'one of the mugs' : `the ${p.word}`;
+      list.push({ reason, p, day: WEEK[w][0] + Math.floor(k * WEEK[w][1] / n), text: (pool[at % pool.length] + (reason === 'broken' ? more[(at * 3 + 1) % 7] : '')).replace('{one}', one).replace('{One}', one[0].toUpperCase() + one.slice(1)) });
+    } });
+  });
+  list.sort((a, b) => a.day - b.day).forEach((x, i) => { x.id = i; x.no = `#${2114 + i * 2 + (i % 3 ? 1 : 0)}`; x.who = `${first[(i * 5) % 23]} ${last[(i * 7 + 3) % 19]}`; x.date = `${x.day} December`; });
+  return list;
+})();
+const count = (reason, list = RETURNS) => list.filter((x) => x.reason === reason).length;
+const quote = (x) => x.text ? esc(x.text).replace('[[', '<mark>').replace(']]', '</mark>') : '';
+const touch = matchMedia('(pointer: coarse)'), calm = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 860px)');
+
+/* Writes out what is already in el, a few words at a time. Blocks appear when their first word does, so nothing jumps. */
+function write(el, { done, from = 0, hold = false } = {}) {
+  const nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, timer, at = 0;
+  while ((n = walk.nextNode())) if (n.data.trim()) nodes.push([n, n.data, n.data.split(/(?<=\s)/)]);
+  const total = nodes.reduce((s, x) => s + x[2].length, 0), blocks = $$('p, li, tr, ul, table, .acts', el);
+  const draw = () => { let left = at; for (const [t, all, words] of nodes) { t.data = left >= words.length ? all : words.slice(0, Math.max(0, left)).join(''); left -= words.length; } blocks.forEach((b) => { b.hidden = !b.textContent.trim(); }); };
+  const step = () => { at = Math.min(total, at + (calm.matches ? 14 : 2)); draw(); if (at < total) timer = setTimeout(step, calm.matches ? 350 : 55); else done?.(); };
+  at = Math.round(from * total); draw(); if (!hold) step();
+  return { stop() { clearTimeout(timer); }, go: step, get share() { return at / total; } };
+}
+/* The question box: grows with the text, Enter sends, and Send turns into Stop while an answer is on its way. */
+function askBox(host, { label = 'Ask a question', placeholder, send, stop }) {
+  host.innerHTML = `<form class="ask" novalidate><textarea rows="1" aria-label="${esc(label)}" placeholder="${esc(placeholder)}"></textarea><button class="ui-btn ui-btn--primary ui-btn--icon"></button></form>`;
+  const form = $('form', host), input = $('textarea', host), btn = $('button', host); let busy = false, since = 0;
+  const draw = () => { input.style.height = '24px'; input.style.height = `${Math.min(144, input.scrollHeight)}px`; btn.classList.toggle('ui-btn--primary', !busy); btn.setAttribute('aria-label', busy ? 'Stop' : 'Send'); btn.innerHTML = icon(busy ? 'stop' : 'arrow-up'); };
+  form.onsubmit = (e) => { e.preventDefault(); if (busy) { if (Date.now() - since > 600) stop?.(); return; } const q = input.value.trim(); if (!q) return input.focus(); input.value = ''; draw(); send(q); }; // a double press on Send must not land on Stop
+  form.onclick = (e) => { if (e.target === form) input.focus(); };
+  input.oninput = draw; input.onkeydown = (e) => { if (e.isComposing) return; if (e.key === 'Enter' && !e.shiftKey && !touch.matches) { e.preventDefault(); if (!busy) form.requestSubmit(); } if (e.key === 'Escape' && busy) stop?.(); };
+  draw(); return { input, busy(on) { busy = on; since = Date.now(); draw(); }, fill(text) { input.value = text; draw(); input.focus(); } };
+}
+
+const thread = document.getElementById('thread'), scroll = document.getElementById('scroll'), when = document.getElementById('when'); let box, timer, asked;
+/* The earlier answers to the same question. day: returns before this day were in it. */
+const EARLIER = [{ id: 'd21', name: '21 December', full: 'Monday 21 December', day: 21, ago: 'a week ago', fix: { reason: 'broken', said: 12, text: 'On 21 December I said 12 arrived broken. It was 13: Oliver Yilmaz added his reason a day later.' } }, { id: 'd14', name: '14 December', full: 'Monday 14 December', day: 14, ago: 'two weeks ago' }, { id: 'd7', name: '7 December', full: 'Monday 7 December', day: 7, ago: 'three weeks ago' }];
+const NOW = { id: 'now', name: 'This morning', full: 'today at 8:02 am', day: 29, ago: 'this morning' };
+const keys = Object.keys(REASONS), real = keys.filter((k) => k !== 'none'), low = (p) => p.name.split(',')[0].toLowerCase();
+const topOf = (list) => [...real].sort((a, b) => count(b, list) - count(a, list))[0];
+const PHRASE = { broken: 'things arrive broken', size: 'the size is wrong', mind: 'they change their mind', late: 'things arrive too late', faulty: 'things do not work' };
+/* What is behind a change: a product that was not there before, or the one that grew most. */
+function because(k, old, fresh) { const now = PRODUCTS.map((p) => [p, count(k, fresh.filter((r) => r.p === p)), count(k, old.filter((r) => r.p === p))]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]), all = count(k, fresh), first = now[0]; if (!first || first[1] < 3) return 'Spread over several products'; return first[2] ? `${first[1]} of the ${all} new ones are the ${low(first[0])}` : `New here: the ${low(first[0])}, ${first[1]} times`; }
+function compare(e) { const old = RETURNS.filter((r) => r.day < e.day), fresh = RETURNS.filter((r) => r.day >= e.day), grow = RETURNS.length / old.length;
+  const rows = keys.map((k) => { const a = count(k, old), b = count(k); return { k, a, b, plus: b - a, big: k !== 'none' && b - a >= 3 && (a === 0 || b / a > grow * 1.15), why: because(k, old, fresh) }; }).sort((x, y) => y.plus - x.plus); return { old, fresh, rows, was: topOf(old), is: topOf(RETURNS) }; }
+const line = (r, e) => `<tr class="${r.big ? '' : 'is-calm'}"><td>${r.big ? `<b>${REASONS[r.k]}</b><small>${r.why}</small>` : REASONS[r.k]}</td><td class="was">${r.a}${e.fix?.reason === r.k ? '<span aria-label="corrected">*</span>' : ''}</td><td class="now">${r.b}</td><td class="more">+${r.plus}</td></tr>`;
+function changes(e) { const c = compare(e); if (!c.fresh.length) return `<p><b>Nothing has changed since then.</b></p><p>There are still ${RETURNS.length} returns, and most of them arrived broken. No new ones came in.</p>`;
+  const big = c.rows.filter((r) => r.big), calmer = c.rows.filter((r) => !r.big);
+  return `<p>${c.was === c.is ? `<b>Still mostly because ${PHRASE[c.is]}, and more so than ${e.ago}.</b>` : `<b>The main reason has changed: ${PHRASE[c.is]}.</b> On ${e.name} it was ${{ broken: 'breakage', size: 'the wrong size', mind: 'a change of mind', late: 'lateness', faulty: 'faults' }[c.was]}.`}</p>
+    <table class="diff"><thead><tr><th><span class="ui-sr">Reason</span></th><th>${e.name}</th><th>Today</th><th class="more">More</th></tr></thead><tbody><tr class="is-group"><td colspan="4"><h3>Changed most</h3></td></tr>${big.map((r) => line(r, e)).join('')}<tr class="is-group"><td colspan="4"><h3>Changed little</h3> <span class="ui-muted">grew no faster than all returns together</span></td></tr>${calmer.map((r) => line(r, e)).join('')}</tbody><tfoot><tr><td>All returns</td><td>${c.old.length}</td><td>${RETURNS.length}</td><td>+${c.fresh.length}</td></tr></tfoot></table>
+    ${e.fix ? `<p class="fix"><b>* Corrected.</b> ${e.fix.text}</p>` : ''}`; }
+/* The whole answer as it reads today; with an earlier one, the new figures are marked and the old ones stand behind them. */
+function whole(e) { const c = e && compare(e), n = (k) => { const b = count(k), a = c ? count(k, c.old) : b; return a === b ? `${b}` : `<ins>${b}</ins> <del>${a}</del>`; }, total = c?.fresh.length ? `<ins>${RETURNS.length}</ins> <del>${c.old.length}</del>` : RETURNS.length;
+  return `<p><b>Mostly because things arrive broken.</b> That was the reason for ${n('broken')} of the ${total} returns since 1 December, and 19 of them were the glass carafe.</p><p>The other reasons:</p><ul><li>Wrong size: ${n('size')}, mostly the linen apron</li><li>Changed their mind: ${n('mind')}</li><li>Arrived too late: ${n('late')}</li><li>Does not work: ${n('faulty')}, half of them kettles</li></ul><p>${n('none')} customers gave no reason.</p>`; }
+const CARAFE = '<p><b>Its box, most likely.</b> The carafe moved to a smaller box without padding on 10 December. Before that, 1 came back broken. Since then it is 18.</p>';
+const plain = (q) => /carafe|box/i.test(q) ? CARAFE : isSame(q) ? whole() : '<p><b>I do not know that.</b> I can only see your orders and returns, and the answer is not in there.</p>';
+const norm = (q) => q.toLowerCase().replace(/[^a-z ]/g, '').trim(), isSame = (q) => /why|reason/i.test(q) && /return|back|refund/i.test(q) && !/carafe/i.test(q);
+const acts = `<div class="acts"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-copy>${icon('copy')}Copy</button></div>`;
+
+function render(el, t) { // t: { q, e, view, first, like }
+  const reply = $('.reply', el), e = t.e; if (!e) { reply.innerHTML = `${plain(t.q)}${t.first && isSame(t.q) ? `<p class="ui-small ui-muted">${t.apart ? 'Answered as a new question.' : 'You have not asked this before. Ask again another day and I will show you what has changed.'}</p>` : ''}${acts}`; return wire(el, t); }
+  const none = !compare(e).fresh.length;
+  reply.innerHTML = `<div class="since"><span class="since__text">${icon('history')}<span>${none ? `You asked this ${e.full}` : 'You asked this before. Compared with'}</span></span>${none ? '' : `<button class="ui-btn ui-btn--sm" data-when aria-haspopup="menu"><span>${e.name}</span>${icon('chevron-down', 'sm')}</button><span class="ui-segment" role="group" aria-label="Show"><button data-v="diff" aria-pressed="${t.view !== 'all'}">Changes</button><button data-v="all" aria-pressed="${t.view === 'all'}">Full answer</button></span>`}</div>
+    ${t.like ? `<div class="ui-alert" style="font-size:var(--fs-14);line-height:20px">${icon('info')}<div class="ui-alert__body"><p>I took this for the question you asked on ${e.name}: “${QUESTION}”</p></div><button class="ui-btn ui-btn--sm" data-apart>Not the same</button></div>` : ''}
+    <div class="reply" data-text>${t.view === 'all' ? whole(e) : changes(e)}</div>${none ? `<div><button class="ui-btn" data-v="all">Show the full answer</button></div>` : ''}${acts}
+    <div class="every"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" ${t.every ? 'checked' : ''}><span class="ui-choice__text"><span>Ask this for me every Monday at 9 am</span><span class="ui-small ui-muted">${t.every ? 'Next on 4 January. You get an email only if something changed most.' : 'You hear from it only when something has changed'}</span></span></label></div>`; wire(el, t);
+}
+function wire(el, t) { const again = (focus) => { render(el, t); $(focus, el)?.focus({ preventScroll: true }); };
+  $('.reply', el).onclick = (ev) => { const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.v) { t.view = d.v; again(`[data-v="${d.v}"]`); ui.say(d.v === 'all' ? 'Full answer, new figures are marked' : 'What changed'); }
+    else if ('apart' in d) { t.e = null; t.first = t.apart = true; render(el, t); ui.say('Answered as a new question'); }
+    else if ('copy' in d) { navigator.clipboard?.writeText(($('[data-text]', el) ?? $('.reply', el)).innerText).catch(() => {}); ui.toast(t.view !== 'all' && t.e ? `Copied, with both dates` : 'Copied'); }
+    else if ('when' in d) { when.innerHTML = `<div class="ui-menu__label">Your earlier answers</div>${EARLIER.map((x) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x === t.e}" data-id="${x.id}">${icon('check')}<span class="ui-two"><span>${x.full}</span><small>${RETURNS.filter((r) => r.day < x.day).length} returns, mostly ${REASONS[topOf(RETURNS.filter((r) => r.day < x.day))].toLowerCase()}</small></span></button>`).join('')}<button class="ui-menu__item" role="menuitemradio" aria-checked="false" disabled>${icon('check')}<span class="ui-two"><span>Monday 30 November</span><small>Was about November, cannot be compared</small></span></button>`;
+      when.onclick = (x) => { const m = x.target.closest('[data-id]'); if (!m) return; t.e = EARLIER.find((y) => y.id === m.dataset.id); ui.hide(when); again('[data-when]'); ui.say(`Compared with ${t.e.name}. ${$('[data-text] p', el).textContent}`); }; ui.show(when, b); } };
+  const sw = $('.ui-switch', el); if (sw) sw.onchange = () => { t.every = sw.checked; again('.ui-switch'); }; }
+function add(t, slow) { const el = document.createElement('article'); el.className = 'turn'; el.innerHTML = `<div class="said">${esc(t.q)}</div><div class="reply"></div>`; thread.append(el); if (!slow) return render(el, t);
+  const reply = $('.reply', el); reply.innerHTML = '<p class="doing"><span class="ui-spinner" aria-hidden="true"></span><span>Looking through your returns</span></p>'; box.busy(true); ui.say('Looking through your returns'); scroll.scrollTop = scroll.scrollHeight;
+  timer = setTimeout(() => { if (t.e) { $('.doing span:last-child', reply).textContent = `You asked this on ${t.e.name}. Comparing`; ui.say('Comparing with your last answer'); } timer = setTimeout(() => { box.busy(false); render(el, t); el.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }); ui.say($('[data-text] p, .reply p', el).textContent); }, t.e ? 1000 : 300); }, 900); }
+function send(q) { if (!isSame(q)) return add({ q, first: true }, true); const e = asked ? { ...NOW, id: 'just', full: 'a moment ago' } : EARLIER[0]; add({ q, e, like: norm(q) !== norm(QUESTION) && !asked, view: 'diff' }, true); asked = true; }
+function start(state) { clearTimeout(timer); thread.replaceChildren(); asked = false;
+  box = askBox(document.getElementById('ask'), { label: 'Ask about your returns', placeholder: 'Ask about your returns', send, stop() { clearTimeout(timer); box.busy(false); $('.doing', thread.lastElementChild)?.replaceWith('Stopped.'); ui.say('Stopped'); } });
+  if (state === 'answering') return send(QUESTION); asked = state !== 'first-time';
+  add({ q: state === 'same-in-other-words' ? 'What are the reasons for returns in December?' : QUESTION, e: state === 'first-time' ? null : state === 'nothing-changed' ? NOW : EARLIER[0], first: state === 'first-time', like: state === 'same-in-other-words', view: state === 'full-answer' ? 'all' : 'diff' }); scroll.scrollTop = 0; }
+document.addEventListener('ui:state', () => start(ui.state)); start(ui.state);
+</script>
+</body>
+</html>

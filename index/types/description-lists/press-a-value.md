@@ -18,9 +18,10 @@ Rebuild it with the product's own components.
 
 1. One row per value: label (148 px), value, and 160 px at the right end for buttons and status.
 2. The value is a button with a small grey pencil after the text, always visible.
-3. An empty value reads "Add purchase order" with a plus.
-4. A value nobody can edit is plain text without a pencil. The right end says why: "Set by the system".
-5. Editing: the field takes the place of the value and its text starts at the same pixel. Save and Cancel stand at the right end.
+3. A date that is 30 days away or less has a badge after it: "In 20 days".
+4. An empty value reads "Add purchase order" with a plus.
+5. A value nobody can edit is plain text without a pencil. The right end says why: "Set by the system".
+6. Editing: the field takes the place of the value and its text starts at the same pixel. Save and Cancel stand at the right end.
 
 ## Flow
 
@@ -34,6 +35,7 @@ Rebuild it with the product's own components.
 
 - Each kind of value has its own control: searchable list for people and plans, date box with calendar, number with unit, text field, growing text area for notes.
 - Choosing from a list or calendar saves at once. Typed values save on Enter, on Save, or when the focus leaves the row.
+- In a list, a typed start that fits only one choice is saved when people click elsewhere: "dan" becomes Daniel Ortiz.
 - In notes, Enter makes a new line; Cmd or Ctrl with Enter saves.
 - Switching to another browser window does not save. The field stays open.
 - If nothing changed, nothing is saved and nothing is said.
@@ -95,8 +97,8 @@ Label right above the value. The value is a button over the full width, 44 px hi
 
 ## Tested by agents, not by people
 
-- Feel: The quickest way to put one thing right. Two values that depend on each other turn it into a puzzle of order.
-- Reached 9 of 9 goals, 2.4 presses on average, ease 6.1 of 7
-- Easy: The field opens where the value was, with everything selected; Saved and Undo are in the row that changed; Several corrections in a row without looking for a button
-- Hard: Values that depend on each other must be changed in the right order; At 390 fewer than ten rows fit on a screen
+- Feel: As quick as it gets: click, type, Enter. The answer and Undo stand in the same row.
+- Reached 9 of 9 goals, 2.1 presses on average, ease 6.2 of 7
+- Easy: The field opens with everything selected, so typing replaces it; Undo has no timer; Clicking elsewhere saves, also a half-typed name that fits one person
+- Hard: Values that depend on each other have an order; About eight rows fit on a phone screen
 - Verdict: ship

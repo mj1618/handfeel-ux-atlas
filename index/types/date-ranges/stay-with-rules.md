@@ -4,12 +4,12 @@
 Pick a first day, and the calendar marks which days you can leave, with prices.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Hotels, holiday homes, hire and other stays with prices per night, shortest stays and booked days.
 - Avoid when: Any two days will do, or people look for the cheapest time with no dates in mind.
 - Gains: Only possible stays can be chosen; A blocked day says why and offers days that work; Price and total are seen while choosing
-- Costs: Needs price and state of every night before it can be drawn; Takes the width of a page on a desktop; The rules have to be explained in a few words
+- Costs: Needs price and state of every night before it can be drawn; Takes the width of a page on a desktop; The rules have to be explained in a few words; To leave later, people must press Check out first; a day alone starts a new stay
 - Seen in: Airbnb, WooCommerce Accommodation Bookings, DayPicker
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/stay-with-rules.html (add `?state=pick-start`, `?state=pick-end`, `?state=too-short`, `?state=sunday`, `?state=booked-in-between`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/stay-with-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/stay-with-rules-phone.jpg)
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Press a possible day: Check in is filled, and the days somebody can leave get an outline. The text names the first and the last of them.
 3. Point at one of them: the band stretches to it and the total appears.
 4. Press it: number of nights, nights by price, total and the button.
-5. Press Reserve: "Reserved." with Undo in the same place.
+5. Press Reserve: "Reserved" with Undo at the far right of the same row. A press on Undo in the first 0.6 seconds is ignored, so a double-click cannot take the booking back.
 6. Pressing any day after that starts a new stay with that day.
 
 ## Behaviour
@@ -38,9 +38,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Some days take no arrivals, here Sunday, but people can leave on them.
 - A day with too few free nights after it is not offered for arrival.
 - While Check out is being chosen, a press on an earlier possible day makes it the new arrival.
-- A blocked day answers with one sentence and one or two buttons: the nearest day on each side that works.
+- A blocked day answers with one sentence and one or two buttons: the nearest day on each side that works. If a day cannot be the leaving day but can be an arrival, there is also "Or start again: Check in Thu 28 Jan".
 - Reasons in this order: passed, booked, no arrivals that day, too few nights free, too short, too long.
-- Pressing Check in starts again. Pressing Check out keeps the arrival.
+- Pressing Check in starts again. Pressing Check out keeps the arrival, so that is the way to stay longer: with both days chosen, a day pressed in the months starts a new stay.
 - Nights are grouped by price in the total: "4 × $180". Every compulsory fee belongs in it too.
 - The months never move by themselves between the two presses.
 
@@ -91,3 +91,12 @@ Check in and Check out stand on top, then one month with 44 px days, then the an
 - [Start and end date fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/start-and-end-fields.md): Two date fields side by side, typed or filled one after the other from one calendar.
 - [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+
+## Tested by agents, not by people
+
+- Feel: It never lets you build a stay that cannot be booked, and every refusal comes with a way on.
+- Reached 4 of 10 goals, 1.4 presses on average, ease 2.8 of 7
+- Easy: The days you can leave are outlined as soon as you have chosen the first; A grey day says why, and offers the nearest days that work; Nights and total are there with the second press
+- Hard: Staying longer: a later day starts again unless Check out is pressed first; Why a day is grey cannot be seen until it is pressed
+- Still open: Pressing Check in clears both days, so arriving one day earlier means choosing both again.
+- Verdict: ship

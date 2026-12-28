@@ -4,12 +4,12 @@
 Two pickers side by side: the period, and the one it is compared with.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Sales, traffic, cost and performance reports that ask whether things got better.
 - Avoid when: One period answers the question, or there is less than one earlier period on record.
 - Gains: Both sets of dates are always in sight; A new period keeps the way of comparing; Says when the two are not a fair match
-- Costs: Two controls where one might do; People have to know the difference between same dates and same weekdays; Every figure and chart has to carry a second value
+- Costs: Two controls where one might do; Changing one end of own dates means choosing both days again; People have to know the difference between same dates and same weekdays; Every figure and chart has to carry a second value
 - Seen in: Plausible Analytics, Google Data Studio
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/against-another-period.html (add `?state=open`, `?state=last-year`, `?state=uneven`, `?state=uneven-per-day`, `?state=no-records`, `?state=off`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/against-another-period.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/against-another-period-phone.jpg)
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A period that is still running is held against the same part of the one before: 1 to 28 December against 1 to 28 November.
 - Same weekdays last year is exactly 364 days earlier, so Mondays meet Mondays. Use it where weekends sell differently.
 - At most one remark. A different length comes first, with the choice to see figures per day. Next comes a different number of weekend days.
-- For own dates one press is enough: the length is taken from the period, and the band shows where it ends.
+- For own comparison dates one press is enough: the length is taken from the period, and the band shows where it ends. Own dates for the period take two presses, and the months open with the current dates marked.
 - A way without records is listed but cannot be chosen: "no records".
 - If a new period makes the chosen way impossible, it goes back to the period before.
 - Change is a percentage with its sign: one decimal under 10%, none above. No red or green, because a rise in costs is not good news.
@@ -85,3 +85,12 @@ The two buttons stand under each other at full width. Each opens a bottom sheet.
 
 - [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md): A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md) in Line charts and trends: This year as a strong line, last year in grey; pointing gives both and the difference.
+
+## Tested by agents, not by people
+
+- Feel: The answer to "compared with what?" is always in sight, and it is honest about unfair matches.
+- Reached 8 of 10 goals, 2.5 presses on average, ease 4.8 of 7
+- Easy: The earlier stretch of the same length is worked out for you; It says when one side has more days or more weekend days; Every choice lists its dates
+- Hard: Correcting one end of own dates means choosing both again; No box to type a date into
+- Still open: Own dates can only be pressed, not typed.
+- Verdict: ship

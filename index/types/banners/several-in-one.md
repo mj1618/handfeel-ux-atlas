@@ -88,5 +88,5 @@ The count is at the right of the button, under the text. The list covers the pag
 - Feel: Calm on top, complete underneath. Seven notices cost the page one line.
 - Reached 8 of 10 goals, 2 presses on average, ease 5.1 of 7
 - Easy: The most urgent of seven is in front, and the next moves up on the next page; Rows keep their place while you work through them
-- Hard: What is behind the count is easy to leave unread; No button to hide all of them at once
+- Hard: What is behind the count is easy to leave unread; No button to hide all of them at once; The open list covers the menu, so it has to be closed before you can change page
 - Verdict: ship

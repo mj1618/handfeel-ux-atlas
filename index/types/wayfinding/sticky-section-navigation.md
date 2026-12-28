@@ -80,6 +80,7 @@ The same bar at the top edge. It scrolls sideways, its edges fade to show there 
 - [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md): The page's headings stay beside the text, and the one you are reading is marked.
 - [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
 - [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
+- [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
 
 ## Tested by agents, not by people
 

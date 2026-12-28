@@ -19,9 +19,11 @@ Repo: `{{REPO}}`. Types: {{TYPES}}. Read `docs/webkit-spec.md` sections 0, 3 and
    **Names must be findable.** Give each option the name a product designer or developer would use or search for ("Three-pane inbox", "Magic link", "Icon rail sidebar"), not a poetic one. Suggested names are in `research/webkit-catalogue.json` (same type and option id). Keep the id, change `name`, and put other common names in the type's `aka`.
    **Enough to choose from.** Whole pages and layouts need about five truly different options when good products offer that many. If a well-known approach is missing, say which in your answer.
 6. Write `review.json` (spec section 5), usability notes in plain words. `best` is the most read part: for which situation is which option best, and the result that shows it.
-7. `node scripts/check.mjs <type>` until there is no FAIL, then `node scripts/shots.mjs <type>`, and look at the pictures.
+7. `node scripts/check.mjs <type>` until there is no FAIL and no warning "with slightly wider fonts" (it fails on GitHub), then `node scripts/shots.mjs <type>`, and look at the pictures.
 
 **Original options** (`"origin": "original"`) get no bonus and no penalty: same goals, same measure. Say in the results whether the idea in `newIdea` held up. If the option wins at nothing that matters, remove it and report that.
+
+**Two faults found in finished demos, look for them:** redrawing a field or its parent on every key (innerHTML, replaceChildren) breaks undo and moves the cursor. And a state in `states` that shows its view only without `?state=`, because the script tests for `default`: open every state by its address and compare it with its name.
 
 **Rules.** Report only what you observed; never invent a number; never imply that a person tested it. Write only in these type folders. No git, no sub-agents, no `npm run index`. Do not edit kit, scripts, schema or docs: report problems.
 Temporary files in `{{SCRATCH}}`. Keep each command under about a minute, run independent checks together, at most 2 browsers open.

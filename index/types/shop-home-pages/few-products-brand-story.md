@@ -86,3 +86,4 @@ Picture on top at 290 px, then name, price, colours, three sizes side by side an
 
 - [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md): One big offer on top, then rows of products you can add straight away.
 - [All products grid](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/all-products-on-the-front-page.md): The whole shop as one grid with prices; pressing a category filters it.
+- [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.

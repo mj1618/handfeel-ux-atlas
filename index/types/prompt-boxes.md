@@ -81,6 +81,6 @@ New idea, not seen in a product yet. While you type, it lists what it will use, 
 
 ## Often used with it
 
-[AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
+[AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=prompt-boxes. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.json

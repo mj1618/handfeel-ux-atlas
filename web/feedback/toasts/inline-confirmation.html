@@ -119,10 +119,12 @@ answer = (a, silent) => {
 };
 takeBack = (a) => { a.undone = true; putBack(a.ns); ui.say(`${backText(a)}.`); $(`[data-key="c${a.ns[0]}"]`)?.focus({ preventScroll: true }); };
 wentBack = (n) => ui.say(`${code(n)} is unpaid again.`);
+let pressed = { x: -99, y: -99 }; // where "Mark paid" was pressed last
+addEventListener('click', (e) => { if (e.target.closest('[data-do="pay"]')) pressed = { x: e.clientX, y: e.clientY }; }, true);
 const tidy = () => { invoices.forEach((o) => { o.hold = false; }); draw(); };
 document.addEventListener('click', (e) => {
   const u = e.target.closest('[data-undo]'), h = e.target.closest('[data-hide]');
-  if (u) { const a = past.findLast((x) => x.ns.includes(+u.dataset.undo) && !x.undone); if (a && !(e.detail && performance.now() - a.at < 600)) takeBack(a); } // on a phone Undo is partly where the button was: the second press of a double-click is not an undo
+  if (u) { const a = past.findLast((x) => x.ns.includes(+u.dataset.undo) && !x.undone); if (a && !(e.detail && performance.now() - a.at < 600 && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) < 16)) takeBack(a); } // on a phone Undo is partly where the button was: the second press of a double-click is not an undo
   if (h) { tidy(); ($('#todo [data-do="pay"]') ?? onTab()).focus({ preventScroll: true }); }
 });
 /* The finished rows leave when the person leaves the list, never by a clock. */

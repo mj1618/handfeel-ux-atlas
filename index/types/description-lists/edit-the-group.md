@@ -31,10 +31,12 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
+- Edit scrolls the whole section into view, not only its first field.
 - Nothing is checked before the first Save. Then all errors show together and the first wrong field gets the focus.
 - After that an error goes away as soon as the value is right.
 - Rules between fields show at the field to change: "Victoria postcodes start with 3. 2300 is in New South Wales."
 - The same for the plan: "Team has up to 50 seats. Choose a bigger plan, or fewer seats."
+- In a list, a typed start that fits only one choice counts as that choice when people go on without Enter: "Vic" becomes Victoria.
 - Sections are independent. Others stay readable and can be opened too.
 - Cancel never asks. If something was typed, a toast says "Billing address not changed" with "Keep editing".
 - Save without a change just closes the section.
@@ -88,8 +90,8 @@ Labels stand above the fields. Save and Cancel share a bar that stays at the bot
 
 ## Tested by agents, not by people
 
-- Feel: A small form about one subject. The fields that belong together stand together, so the hard goal stayed simple.
-- Reached 9 of 9 goals, 2.9 presses on average, ease 6 of 7
-- Easy: The message about the seats went away as soon as the package was right; Hints follow the answer: choosing Victoria changes the postcode hint; One Undo brings back the whole section
-- Hard: Three presses for one letter; The section grows and pushes the ones below down
+- Feel: A small form about one subject. Nothing is half changed, and the way back is one press.
+- Reached 9 of 9 goals, 2.3 presses on average, ease 6.1 of 7
+- Easy: Values that must agree are next to each other; A new address with the old postcode was stopped with the reason; Undo stays until the section is opened again
+- Hard: Three presses for one number; The page grows when a section opens
 - Verdict: ship

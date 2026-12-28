@@ -30,7 +30,7 @@ Rebuild it with the product's own components.
 3. Press 3 unsaved changes to see them all. Undo in a line puts back that field only. A press on the name goes to the field.
 4. Press Save. The button turns into a spinner, the text says Saving 3 changes.
 5. The same place says 3 changes saved, 10:42 am, with Undo right beside the words. After 8 seconds the bar slides away.
-6. Discard puts everything back at once without asking: 3 changes dropped, Undo.
+6. Discard puts everything back at once without asking: 3 changes discarded, Undo.
 7. Press a link with changes open: a dialog names them and offers Save and leave or Leave without saving. The cross goes back to the form.
 
 ## Behaviour
@@ -57,7 +57,7 @@ Rebuild it with the product's own components.
 - Saving: spinner in the button, Discard not available
 - Refused: alert icon, number of answers to fix, message at the field
 - Failed: words are safe, Try again
-- Saved or dropped: past tense, time, Undo
+- Saved or discarded: past tense, time, Undo
 - Leaving: one dialog with the names of up to three changes and how many more
 
 ## Keyboard

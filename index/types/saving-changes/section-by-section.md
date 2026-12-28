@@ -28,7 +28,7 @@ Rebuild it with the product's own components.
 2. The section turns into fields with the cursor in the first one. All others stay readable.
 3. Change, and press Save pricing. The section closes and shows the new values, with Saved 10:42 am and Undo beside the heading.
 4. Cancel closes it without a question. If something was typed, a message offers it back.
-5. Press Edit in another section while this one has changes: a small box at that button says Pricing is still open with 1 change, and offers Save and edit inventory or Drop it and edit inventory.
+5. Press Edit in another section while this one has changes: a small box at that button says Pricing is still open with 1 change, and offers Save and edit inventory or Discard it and edit inventory.
 
 ## Behaviour
 
@@ -78,7 +78,7 @@ Labels stand above their values. The open section runs from edge to edge with a 
 - Save pricing, not Save, because several sections could be meant
 - Saved 10:42 am
 - Emma Clarke is changing this
-- Drop it and edit inventory, not Discard
+- Discard it and edit inventory: the button says what is lost and where it goes
 
 ## The same job elsewhere
 

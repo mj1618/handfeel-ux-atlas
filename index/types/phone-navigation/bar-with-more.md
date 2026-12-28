@@ -32,7 +32,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- More opens and closes the sheet. A press on the dark part, a pull of 60 px on the grip, Back or Escape closes it too.
+- More opens and closes the sheet. A press on the dark part, a pull of 60 px on the grip, Back or Escape closes it too. A second press within 350 ms is ignored, so a double press leaves it open.
 - The open sheet is one step in the history; choosing a place replaces it.
 - A press on a place in the bar works while the sheet is open.
 - There are always four places in the bar. Swapping keeps the number, so nothing can get lost.
@@ -70,6 +70,7 @@ This is the phone form. Sideways the bar is 44 px high and the sheet scrolls. On
 - The sheet is a dialog named by its title; the page behind is inert, the bar stays usable
 - While changing, the places are buttons with aria-pressed, and each step is read out
 - Dragging is never the only way
+- When a pressed button goes away (Approve, Mark as packed, Undo), the focus stays on the screen and the result is read out
 
 ## Wording
 
@@ -93,8 +94,8 @@ This is the phone form. Sideways the bar is 44 px high and the sheet scrolls. On
 
 ## Tested by agents, not by people
 
-- Feel: As quick as the plain bar for the main four, and the rest is one clear sheet away.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 6.4 of 7
-- Easy: The sheet says what waits in each place before you open it; Swapping a place into the bar worked with presses, and by hold and drag; Leaving an open order and returning to it: 3 presses
-- Hard: Nothing in the bar says what the dot on More is about; "Change the bar" looks like plain text until you press it
+- Feel: As quick as the plain bar for the main four; the rest is one clear sheet away.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6.6 of 7
+- Easy: The sheet answers small questions by itself, such as the next payment; Swapping Returns into the bar took one press once it was picked, with Undo beside the result
+- Hard: The dot on More does not say what is waiting
 - Verdict: ship

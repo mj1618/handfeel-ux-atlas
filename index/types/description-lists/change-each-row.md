@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. One row per value: label in medium weight, value, and the link "Change" at the right end.
 2. An empty value has no Change. The link "Add purchase order" stands in the place of the value.
-3. A value that cannot be changed here has no link.
+3. A value that cannot be changed here, such as the renewal date, has no link.
 4. Dialog, 480 px: title ("Change plan"), the choices or the field, "Starts" with Today or On a date, a grey box with the effect, then Cancel and a button that names the action.
 5. After a change: "Changed just now" and Undo between the value and the link, so no row moves. Under a value with a planned change: "Business from 1 Feb 2027" and "Cancel change".
 
@@ -87,8 +87,8 @@ Label above value, Change at the right edge, 44 px high. "Changed just now" and 
 
 ## Tested by agents, not by people
 
-- Feel: Clear and calm: the price stood there before I agreed. For a typing error the dialog is more than it needs.
-- Reached 9 of 9 goals, 2.9 presses on average, ease 6 of 7
-- Easy: The word Change needs no discovery; Dialogs say the effect: $140.00 more a month, from which invoice; The bottom sheet keeps both buttons near the thumb at 390
-- Hard: Two values that belong together took three dialogs and eight presses; At 390 the rows below move down when a row says it was changed
+- Feel: It tells me what a change costs before I agree. Two changes that depend on each other are a detour.
+- Reached 9 of 9 goals, 2.6 presses on average, ease 5.7 of 7
+- Easy: "Change" needs no guessing; $21.60 more a month was shown while typing; A new plan can start on a later date
+- Hard: A dialog covers the other rows; After a refusal the typed number is lost
 - Verdict: ship

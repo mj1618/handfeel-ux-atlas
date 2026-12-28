@@ -39,6 +39,8 @@
   @media (min-width: 641px) { .slim { display: none; }
   }
   .ui-toasts { bottom: 84px; }
+  /* A second press while it saves lands on the button and does nothing: without this it lands on the page and takes the focus away. */
+  .ui-btn[aria-busy="true"] { pointer-events: auto; }
 </style>
 </head>
 <body>
@@ -178,10 +180,10 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
     if (taken(sent.sku)) return refuse({ sku: `Already used by ${taken(sent.sku)}` });
     /* Only what was sent is saved. Anything typed meanwhile is a new change. */
     const onSave = [by('save'), document.body].includes(document.activeElement); saved = { ...sent }; Object.assign(ALL[at], saved, { last: `Saved today, ${clock()}, by you` }); head();
-    done(`${n(list.length, 'change')} saved, ${clock()}`, () => { saved = before; Object.assign(ALL[at], before, { last: was }); put(before); head(); paint(); toast('Taken back. The page is as it was before you saved'); });
+    done(`${n(list.length, 'change')} saved, ${clock()}`, () => { saved = before; Object.assign(ALL[at], before, { last: was }); put(before); head(); paint(); toast('Undone. The page is as it was before you saved'); });
     if (diff().length) paint(); if (goTo) leave(goTo); else if (onSave && mode === 'done') by('h1').focus({ focusVisible: false, preventScroll: true });
   }
-  function discard() { const kept = readAll(), k = diff().length; errors = {}; put(saved); mode = 'done'; done(`${n(k, 'change')} dropped`, () => { put(kept); mode = 'edit'; paint(); by('save').focus({ focusVisible: false }); }); by('undo').focus({ focusVisible: false }); }
+  function discard() { const kept = readAll(), k = diff().length; errors = {}; put(saved); mode = 'done'; done(`${n(k, 'change')} discarded`, () => { put(kept); mode = 'edit'; paint(); by('save').focus({ focusVisible: false }); }); by('undo').focus({ focusVisible: false }); }
 
   by('form').addEventListener('submit', (e) => { e.preventDefault(); save(); });
   by('discard').onclick = discard;
@@ -206,7 +208,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   function edit(i) { at = i; saved = Object.fromEntries(FIELDS.map((f) => [f.id, ALL[i][f.id]])); errors = {}; mode = 'edit'; put(saved); head(); by('list').hidden = true; by('edit').hidden = false; by('back').hidden = false; scrollTo(0, 0); paint(); }
   function leave(name) {
     goTo = null; clearTimeout(timer); mode = 'edit'; put(saved); paint(); by('edit').hidden = true; by('list').hidden = false; by('back').hidden = true; by('top-title').textContent = 'Northfield Goods'; scrollTo(0, 0); by('list-h').focus({ focusVisible: false });
-    by('products').innerHTML = ALL.map((c, i) => `<li><button class="ui-list__row" type="button" data-open="${i}" style="width:100%;text-align:left"><span class="ui-two"><span>${esc(c.title)}</span><small>${esc(c.sku)}, $${c.price}</small></span><span class="ui-list__end"><span class="ui-num ui-muted">${c.stock} in stock</span>${ui.icon('chevron-right', 'sm')}</span></button></li>`).join('');
+    by('products').innerHTML = ALL.map((c, i) => `<li><button class="ui-list__row" type="button" data-open="${i}" style="width:100%;text-align:left"><span class="ui-two"><span>${esc(c.title)}</span><small>${esc(c.sku)}, $${c.price}</small></span><span class="ui-list__end"><span class="ui-num ui-muted">${(+c.stock).toLocaleString('en-AU')} in stock</span>${ui.icon('chevron-right', 'sm')}</span></button></li>`).join('');
     if (name && name !== 'Products') toast(`${name} is not part of this demo. Here are your products`, { kind: 'info' });
   }
   by('products').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) edit(+b.dataset.open); });

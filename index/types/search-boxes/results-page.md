@@ -94,9 +94,9 @@ The heading comes first, then Filters and sorting side by side. Filters open ful
 
 ## Tested by agents, not by people
 
-- Feel: Calm and roomy. The best when you know roughly what you want and need to compare; slow for one known thing.
-- Reached 8 of 8 goals, 3 presses on average, ease 5.9 of 7
-- Easy: Every box says how many results it leaves; Back returns to the same filters
-- Hard: On a phone the filters are a sheet of their own: open, tick, show; 18 results is still two pages
-- Still open: In some colour themes a "blue" product has a picture in another colour, because pictures use the theme colours
+- Feel: Roomy and predictable. Good for weighing up many, slow when you want one known thing.
+- Reached 8 of 8 goals, 2.8 presses on average, ease 6.1 of 7
+- Easy: Each box says how many it leaves; Asking for the 200 sheet size shows that size, its price and that it is out; Back returns to the results as they were
+- Hard: On a phone each round of filters is a trip to another screen
+- Still open: In some colour themes a "red" or "blue" product has a picture in another colour, because pictures use the theme colours
 - Verdict: ship

@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - Three places at least, five at most. All have the same width and never move or disappear, also when a place is empty.
 - Counts show 1 to 99, then "99+". Opening a conversation takes its count away at once.
 - Short messages such as "Order 4182 marked as packed" stand 12 px above the bar, with Undo, for 8 seconds.
+- While somebody searches the list, the row that leads to Returns is hidden, so only matches or "No order number or customer matches" are shown.
 
 ## States
 
@@ -68,6 +69,7 @@ This is the phone form. Sideways, the words move beside the icons and the bar is
 - The count is part of the link's name: "Messages, 3 new"
 - The mark is colour, weight and shape, never colour alone
 - The whole cell is the target, at least 70 by 56 px on a 360 px phone
+- When a pressed button goes away (Approve, Mark as packed, Undo), the focus stays on the screen and the result is read out
 
 ## Wording
 
@@ -92,9 +94,9 @@ This is the phone form. Sideways, the words move beside the icons and the bar is
 
 ## Tested by agents, not by people
 
-- Feel: Calm and quick. The places never move, and going away and coming back costs nothing.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 6 of 7
-- Easy: Reading new messages: one press on the count, one on the name; Leaving an open order and returning to it: 3 presses, same order, same height; Escape, Back and a double press never led anywhere unexpected
-- Hard: Payouts and settings sit behind initials without a word; Returns and discounts can only be seen inside another place
+- Feel: Calm and quick. Nothing moves, and going away and coming back costs nothing.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6.4 of 7
+- Easy: Going to another place and back to an open order: one press each way; Coming in through an alert: the bar is there at once; A search with no match says so and names what was typed
+- Hard: Money and settings sit behind initials without a word; Returns is a row at the top of Orders: out of sight when that list is scrolled down
 - Still open: An order opened from Home marks Orders in the bar while its arrow says Home. It is on purpose, but it takes a second look.
 - Verdict: ship

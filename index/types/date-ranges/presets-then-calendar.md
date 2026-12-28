@@ -4,12 +4,12 @@
 A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Reports, dashboards and lists where most people want a usual period and a few want odd dates.
 - Avoid when: Both dates are always odd, as in a form, or people go through periods one by one.
 - Gains: A usual period takes two presses; The button always shows the name and the real dates; Odd dates are in the same place, typed or picked
-- Costs: Needs a panel of about 740 px on a desktop; The list has to be kept short, or nobody reads it; Two ways of finishing: a period applies at once, own dates need Apply
+- Costs: Needs a panel of about 740 px on a desktop; The list has to be kept short, or nobody reads it; Two ways of finishing: a period applies at once, own dates need Apply; To change one end, people must press its box first; a day alone starts again
 - Seen in: Grafana, Kibana, MUI X
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/presets-then-calendar.html (add `?state=closed`, `?state=choosing-the-end`, `?state=custom`, `?state=end-before-start`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/presets-then-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/presets-then-calendar-phone.jpg)
@@ -28,6 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Press a period: it is applied, the panel closes, and the button and the report change. That is all most people do.
 4. For own dates, press a first day in the months, or type into From. The mark goes to Custom dates and the foot says "Choose the last day".
 5. Point at a later day: the band stretches to it and the foot counts. Press it, then Apply.
+6. To change one end only, press its box first, From or To, then the new day. The other end stays.
 
 ## Behaviour
 
@@ -36,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The dates are written once where they agree: 1 – 28 Dec 2026, 29 Nov – 28 Dec 2026, 12 Dec 2025 – 3 Jan 2026.
 - The months show the end of the period, so today is on the right. They do not move while the last day is being chosen.
 - A second press on an earlier day turns the two round. The same day twice is a range of one day.
+- With two days chosen, a day pressed in the months starts again, unless a box was pressed first. The box that gets the next day has an accent ring, and the foot says "9 days. Choose another last day".
 - Typed dates count when the box is left or on Enter. Without a year it is the last time that day came round.
 - Days after today, and before the first record, cannot be chosen. Pressing one says why in the foot.
 - Escape, Cancel or a press outside closes the panel and leaves the range as it was.
@@ -95,3 +97,12 @@ The button takes the full width with the name over the dates. It opens a bottom 
 - [Relative date range](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md): A rule, such as the last 14 days, that moves forward by itself every day.
 - [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
 - [Line chart with range zoom](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
+
+## Tested by agents, not by people
+
+- Feel: A usual period is done before you have thought about dates; odd dates take a little more care.
+- Reached 8 of 10 goals, 3.5 presses on average, ease 4.5 of 7
+- Easy: Each period shows its dates before it is chosen; Typing "8 dec" and pressing Enter finishes the job; Two dates in the wrong order are put right with one press
+- Hard: Changing only the end: the To box has to be pressed first; A length that is not in the list cannot be made to follow the calendar
+- Still open: On a real phone, pressing From or To may bring up the keyboard over the months. Not tested on a device.
+- Verdict: ship

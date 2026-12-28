@@ -92,8 +92,8 @@ The tabs scroll sideways. Rows keep icon, name and detail at the left, and put t
 
 ## Tested by agents, not by people
 
-- Feel: You do not have to think about where something lives. The tabs with counts answer that before you open anything.
-- Reached 8 of 8 goals, 1.3 presses on average, ease 6.5 of 7
-- Easy: One word finds a customer, their orders and a supplier; Back from a record lands on the row you opened
-- Hard: A tab with 148 items has no filter; only another word helps; On a phone the last tab is cut off until you swipe
+- Feel: You need not know where a thing lives. Type a name and the customer, the orders and the supplier are all there.
+- Reached 8 of 8 goals, 1.3 presses on average, ease 6.8 of 7
+- Easy: "harlow unpaid" gave the 4 orders to chase, with amounts; A record opens in place and closing it returns to the same row
+- Hard: A long group has no filters, only another word; On a phone the last tab is cut off until you swipe
 - Verdict: ship

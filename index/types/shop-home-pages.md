@@ -73,6 +73,6 @@ A large search box and a size finder take the place of the banner. Best for: Par
 
 ## Often used with it
 
-[Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md)
+[Seller pages in a marketplace](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=shop-home-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.json

@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Records with 25 to several hundred details: CRM customers, patients, properties, product specifications.
 - Avoid when: There are fewer than about 15 details. Show them all.
 - Gains: The usual question is answered without scrolling; Any detail in two or three letters; People can pin their own key details
-- Costs: The first five are wrong for some people; Hidden details get forgotten and out of date; No editing unless you add it
+- Costs: The first five are wrong for some people; Hidden details get forgotten and out of date; No editing in the demo: add click-to-edit to the rows
 - Seen in: HubSpot (a chosen set of properties beside the record, and "View all properties")
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/few-then-all.html (add `?state=all`, `?state=gaps`, `?state=searching`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/few-then-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/few-then-all-phone.jpg)
@@ -33,7 +33,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Search runs on every letter, over labels, values and synonyms (ABN finds Tax number, address finds Suburb).
+- Search runs on every letter, over labels, values and synonyms (ABN finds Tax number, paid finds Payment terms, address finds Suburb).
 - Matches in the label come before matches in the value. Every typed word must match.
 - Search always covers all details, also hidden and empty ones.
 - Key details stay on top and also stand in their group, so each group is complete.
@@ -65,6 +65,7 @@ Label above value in one column. The search box sticks to the top. Pins are 44 p
 - The button has aria-expanded.
 - Each pin is a toggle named "Key detail: Phone".
 - Matches use mark and are underlined as well as bold.
+- When a key detail is taken out, the focus goes to the pin of the next one.
 
 ## Wording
 
@@ -87,9 +88,9 @@ Label above value in one column. The search box sticks to the top. Pins are 44 p
 
 ## Tested by agents, not by people
 
-- Feel: Five large values, no hunting. Forty more are a word away in the search box, but none can be corrected.
-- Reached 3 of 9 goals, 0.4 presses on average, ease 3.1 of 7
-- Easy: Search also finds empty and hidden values, and other words such as ABN; The number on the button says how much there is; After pinning, the pressed row stays in place
-- Hard: No editing: add click-to-edit to the rows; Pins on all 41 rows are a lot of icons
-- Still open: Reading only. A product that lets people correct records needs click-to-edit values in these rows
+- Feel: Five large answers, and any other detail is one typed word away.
+- Reached 3 of 6 goals, 0.2 presses on average, ease 3.7 of 7
+- Easy: Search finds other words too: "paid" brings up Payment terms and Balance; Everything is in groups after one press; Pins let people choose their own five
+- Hard: Pressing a value does nothing, so a correction has no way in; A hit through another word shows no marked letters
+- Still open: Reading only. Where people also correct records, add click-to-edit values to these rows
 - Verdict: ship-with-caveats

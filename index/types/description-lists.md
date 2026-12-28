@@ -25,38 +25,38 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Section edit mode | Good, by section | Three clicks | Best: one Save per section | Hint or error per field | One column, Save stays visible |
 | Change link on each row | Good up to about 15 | Two presses, but a dialog | Weak: one dialog each | Best: price, people, start date | Dialog becomes a bottom sheet |
 | Copy and reveal fields | Fair, a button per row | Not possible | Not needed | One line under the value | Copy is an icon button |
-| Key details with show all | Best above 25 | Not possible | Not needed | No | Search stays at the top |
+| Key details with show all | Best above 25 | Add click-to-edit to the rows | Not needed | No | Search stays at the top |
 
 ## Options
 
 ### 1. Grouped description list (`facts-in-groups`)
 
-Labels and values in titled groups. One Edit button opens a form. Best for: Nearly every record page: customer, order, product, employee. People look up more than they change. Avoid when: There are only one or two values (put them under the title), or people change values all day. In the test: Everything is answered in one look. Changing one thing feels like filling in a form about the whole customer.
+Labels and values in titled groups. One Edit button opens a form. Best for: Nearly every record page: customer, order, product, employee. People look up more than they change. Avoid when: There are only one or two values (put them under the title), or people change values all day. In the test: The whole customer in one look. Changing one number means scrolling a form of 19 fields.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/facts-in-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/facts-in-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/facts-in-groups.html)
 
 ### 2. Click-to-edit values (`press-a-value`)
 
-Click a value to edit it in place. It saves by itself, with Undo in the row. Best for: Records with small corrections all day: contacts, tasks, tickets, deals. Avoid when: Values must change together, or a change costs money or affects other people. In the test: The quickest way to put one thing right. Two values that depend on each other turn it into a puzzle of order.
+Click a value to edit it in place. It saves by itself, with Undo in the row. Best for: Records with small corrections all day: contacts, tasks, tickets, deals. Avoid when: Values must change together, or a change costs money or affects other people. In the test: As quick as it gets: click, type, Enter. The answer and Undo stand in the same row.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/press-a-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/press-a-value-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/press-a-value.html)
 
 ### 3. Section edit mode (`edit-the-group`)
 
-Edit turns one section into a form, with Save and Cancel for that section. Best for: Values that belong together: an address, bank details, a plan with its seats. Avoid when: People change single values all day, or a section holds only one value. In the test: A small form about one subject. The fields that belong together stand together, so the hard goal stayed simple.
+Edit turns one section into a form, with Save and Cancel for that section. Best for: Values that belong together: an address, bank details, a plan with its seats. Avoid when: People change single values all day, or a section holds only one value. In the test: A small form about one subject. Nothing is half changed, and the way back is one press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/edit-the-group.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/edit-the-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/edit-the-group-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/edit-the-group.html)
 
 ### 4. Change link on each row (`change-each-row`)
 
-Each row has a Change link. It opens a small dialog for that one value. Best for: Account pages, subscriptions and "check your answers" pages, where a change has a price or a start date. Avoid when: Changes are small and frequent. A dialog for a typing error is too much. In the test: Clear and calm: the price stood there before I agreed. For a typing error the dialog is more than it needs.
+Each row has a Change link. It opens a small dialog for that one value. Best for: Account pages, subscriptions and "check your answers" pages, where a change has a price or a start date. Avoid when: Changes are small and frequent. A dialog for a typing error is too much. In the test: It tells me what a change costs before I agree. Two changes that depend on each other are a detour.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/change-each-row.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/change-each-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/change-each-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/change-each-row.html)
 
 ### 5. Copy and reveal fields (`copy-and-reveal`)
 
-Each value has a Copy button. Secrets stay hidden until you press Show. Best for: Bank details, API keys, tracking numbers, invoice references, passwords. Avoid when: Ordinary details nobody pastes anywhere. A copy button on every date is noise. In the test: One press and the value is with me. It does this one job, and nothing else on the list.
+Each value has a Copy button. Secrets stay hidden until you press Show. Best for: Bank details, API keys, tracking numbers, invoice references, passwords. Avoid when: Ordinary details nobody pastes anywhere. A copy button on every date is noise. In the test: One press, and the button says Copied. A secret can be taken along without ever showing it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/copy-and-reveal.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/copy-and-reveal.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/copy-and-reveal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/copy-and-reveal.html)
 
 ### 6. Key details with show all (`few-then-all`)
 
-Five key details first, a button to show all 41, and a search box. Best for: Records with 25 to several hundred details: CRM customers, patients, properties, product specifications. Avoid when: There are fewer than about 15 details. Show them all. In the test: Five large values, no hunting. Forty more are a word away in the search box, but none can be corrected.
+Five key details first, a button to show all 41, and a search box. Best for: Records with 25 to several hundred details: CRM customers, patients, properties, product specifications. Avoid when: There are fewer than about 15 details. Show them all. In the test: Five large answers, and any other detail is one typed word away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/few-then-all.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/few-then-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/few-then-all-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/few-then-all.html)
 
 ## Pitfalls
@@ -67,6 +67,7 @@ Five key details first, a button to show all 41, and a search box. Best for: Rec
 - "Copied" or "Saved" opens a new line, the rows below move, and the next press misses. Put the message beside the value.
 - Leaving a field throws the typed text away. Leaving saves; only Escape and Cancel give it up.
 - The server refuses a change and the old value simply comes back. Keep what was typed and say why.
+- Somebody types "Vic", sees Victoria in the list and presses Save, and the old state comes back. If only one choice fits, take it.
 - Label and value are loose text. Use dl, dt and dd so they are read together.
 - Eight links that all read "Change" to a screen reader. Each needs the name of its value.
 - The number of dots gives away the length of a secret. Always show the same number.
@@ -77,28 +78,28 @@ Five key details first, a button to show all 41, and a search box. Best for: Rec
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Reading a normal record, with a change now and then: **Grouped description list**. 19 values on one screen, more than any other option shows at once. One correction took 3 presses in a form of 19 fields.
-- Best for One small correction at a time, all day: **Click-to-edit values**. 2 presses, ease 7, and the rest of the record stays in view. The same goal took 3 presses with a section or a full form.
-- Best for Values that must agree, such as plan and seats, or an address: **Section edit mode**. Best ease on the hard goal: both fields together, one Save, any order. One value at a time was refused first, and dialogs took 8 presses.
-- Best for Changes with a price or a start date: **Change link on each row**. The only one that showed the effect before Save: $140.00 more a month from the next invoice.
-- Best for Taking values to another program: **Copy and reveal fields**. 1 press at both sizes. The others needed a drag and a shortcut, and one drag cut off three letters.
-- Best for Records with dozens of details: **Key details with show all**. The asked value was among the five on top, and search found an empty one out of 41 in one word.
+- Best for Reading a normal record, with a change now and then: **Grouped description list**. 19 values on one screen without a press. One changed number took 3 presses and a scroll through the form.
+- Best for One small correction at a time, all day: **Click-to-edit values**. 2 presses and ease 7 at both sizes, against 3 presses with a section or the full form.
+- Best for Values that must agree, such as plan and seats, or an address: **Section edit mode**. Best ease on the hard goal (6). Both fields stand together with one Save. Dialogs took 8 presses for the same.
+- Best for Changes with a price or a start date: **Change link on each row**. The only one that showed the effect before saving: $21.60 more a month for three seats.
+- Best for Taking values to another program: **Copy and reveal fields**. 1 press, ease 7 at both sizes. The others needed a drag and a shortcut, or opening the field.
+- Best for Records with dozens of details: **Key details with show all**. The asked date was among the five on top, and one typed word found a detail out of 41.
 
 Goals:
-1. A colleague asks what this client is subscribed to. Tell them, and touch nothing.
-2. Mail to them bounces, one letter is wrong. Correct it and be sure it stuck.
-3. They are hiring: move them to the top package with room for 60. Hard: 60 does not fit the package they have now.
-4. They sent the number to print on our bills. Nobody has filled it in yet. Do it.
-5. Get one long value into another program, letter for letter.
+1. When does their subscription run out, and is that soon?
+2. Three more people start there on Monday. They need 28 licences, not 25.
+3. Hard: they grow to 60 people. That is more than their present package allows.
+4. You corrected the wrong fact and it is already stored. Put it back.
+5. Take the address for writing to them into another program, letter for letter.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Grouped description list | 5/5 | 2.6 | 5/5 | 5.6 | 4/4 | 2.8 | 4/4 | 5.5 | 2 |
-| Click-to-edit values | 5/5 | 2.6 | 4/5 | 6.2 | 4/4 | 2.3 | 3/4 | 6 | 2 |
-| Section edit mode | 5/5 | 2.8 | 5/5 | 6.2 | 4/4 | 3 | 4/4 | 5.8 | 2 |
-| Change link on each row | 5/5 | 2.8 | 4/5 | 6 | 4/4 | 3 | 3/4 | 6 | 2 |
-| Copy and reveal fields | 1/5 | 0.2 | 1/5 | 2.2 | 1/5 | 0.2 | 1/5 | 2.2 | 0 |
-| Key details with show all | 2/5 | 0.6 | 2/5 | 3.4 | 1/4 | 0.3 | 1/4 | 2.8 | 2 |
+| Grouped description list | 5/5 | 2.2 | 5/5 | 5.6 | 4/4 | 2.5 | 4/4 | 5.3 | 2 |
+| Click-to-edit values | 5/5 | 2.2 | 4/5 | 6.2 | 4/4 | 2 | 3/4 | 6.3 | 2 |
+| Section edit mode | 5/5 | 2.2 | 5/5 | 6.2 | 4/4 | 2.5 | 4/4 | 6 | 2 |
+| Change link on each row | 5/5 | 2.4 | 4/5 | 5.6 | 4/4 | 2.8 | 3/4 | 5.8 | 2 |
+| Copy and reveal fields | 1/5 | 0.2 | 1/5 | 2.2 | 1/1 | 1 | 1/1 | 7 | 0 |
+| Key details with show all | 2/5 | 0.2 | 2/5 | 3 | 1/1 | 0 | 1/1 | 7 | 0 |
 
 ## Often used with it
 

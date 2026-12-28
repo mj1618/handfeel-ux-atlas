@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 1. Open the form. Save and Cancel are there and both can be pressed.
 2. Change something and press Save. A spinner takes the place of the word, the button keeps its size.
 3. The line beside the buttons says Saved 10:42 am. The form stays, or a dialog closes.
-4. Cancel puts the saved values back and says 1 change dropped, with Undo. In a dialog or on a page of its own it also closes the form.
+4. Cancel puts the saved values back and says 1 change discarded, with Undo. In a dialog or on a page of its own it also closes the form.
 
 ## Behaviour
 
@@ -34,7 +34,7 @@ Rebuild it with the product's own components.
 - Checks run on Save. Each wrong field gets its message, the first one gets the cursor, and the line says Not saved. 1 answer to fix.
 - A problem only the server knows, such as an SKU that is already used, shows at its field in the same way.
 - If the server does not answer: Not saved: no answer from the server. Try again. Everything typed stays.
-- A second press while it saves does nothing.
+- A second press while it saves does nothing, and the focus stays on the button.
 - The fields stay open while it saves. What is typed in that time stays, and the line says Saved 10:42 am, 1 new change since.
 - The line goes with the next change, so Saved is never shown over unsaved values.
 - The browser dialog for closing the tab is on only while something is unsaved.
@@ -47,7 +47,7 @@ Rebuild it with the product's own components.
 - Saved: tick and time
 - Something to fix: messages at the fields, count beside the buttons
 - No answer from the server: reason, values stay
-- Dropped: number of changes and Undo
+- Discarded: number of changes and Undo
 
 ## Keyboard
 

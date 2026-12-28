@@ -124,7 +124,7 @@ body { background: var(--bg); overflow: hidden; }
 <script>
 /* Places side by side: press a name, or push the page sideways to the next one. Things open over the row. */
 const RUN = ['home', 'orders', 'products', 'messages', 'returns', 'discounts', 'payouts', 'settings'];
-let quiet = false, marked, gliding = false, openedAt = -1e3, held = false;
+let quiet = false, marked, gliding = false, openedAt = -1e3, pickedAt = -1e3, held = false;
 const pager = () => document.querySelector('.pager'), panel = (id) => document.querySelector(`.panel[data-p="${id}"]`), deep = () => cur.path.includes('/') || !!cur.via;
 const opt = {
   top: RUN, scroller: () => deep() ? view : panel(cur.path) ?? view,
@@ -149,7 +149,9 @@ const opt = {
     if (on) { box.innerHTML = RUN.map((id) => `<a href="#/${id}" data-go="${id}"${cur.path === id ? ' aria-current="page"' : ''}>${place(id).icon}${place(id).name}${count(id)}</a>`).join(''); if (!arriving) $('[aria-current]', box).focus({ preventScroll: true }); } else $('.strip__all').focus({ preventScroll: true });
   },
   do: { all() { if (!cur.over) { openedAt = performance.now(); openOver(); } else if (performance.now() - openedAt > 350) closeOver(); } }, /* a double press opens it, and leaves it open */
-  pick(id) { if (cur.over) return closeOver(cur.path === id ? null : () => beside(id)); if (cur.path === id) return visit(id); beside(id); },
+  pick(id) { if (cur.over) return closeOver(cur.path === id ? null : () => beside(id)); if (cur.path === id) return visit(id);
+    if (performance.now() - pickedAt < 350) return; /* the row has moved: the second press of a double press lands on the next name */
+    pickedAt = performance.now(); beside(id); },
   state: { 'further-along'() { quiet = true; go('returns', { replace: true, how: 'first' }); quiet = false; }, 'all-places': () => openOver(true) }
 };
 /* Swiping past six places must not leave six steps behind: Back leads to Home, and from Home out. */

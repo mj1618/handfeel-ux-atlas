@@ -20,11 +20,11 @@
   .sheet :is(input, textarea) { width: 100%; padding: 0; border: 0; border-radius: 4px; background: none; outline: 0; resize: none; overflow: hidden; caret-color: var(--accent); }
   .sheet :is(input, textarea):focus-visible { box-shadow: 0 0 0 8px var(--surface), 0 0 0 9px var(--line-press); }
   .sheet .big { font-size: 26px; line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .sheet .words { font-size: var(--fs-16); line-height: 27px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; } .sheet textarea.words { white-space: pre-wrap; }
-  .sheet .words mark { background: color-mix(in oklab, var(--accent) 13%, var(--surface)); color: inherit; border-radius: 2px; }
+  .sheet .words mark { background: color-mix(in oklab, var(--accent) 13%, var(--surface)); color: inherit; border-radius: 2px; } .sheet .words s { color: var(--text-muted); text-decoration-thickness: 1px; }
   html { scroll-padding: 80px 0 120px; }
   /* What needs an answer waits at the bottom, over room that is kept free: it must not push the text. */
-  .tell { position: fixed; inset: auto 0 0; z-index: 6; display: flex; align-items: center; justify-content: center; gap: var(--sp-3); min-height: 64px; padding: var(--sp-2) var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); animation: up var(--dur-2) var(--ease-out); }
-  .tell p { margin: 0; text-wrap: pretty; max-width: 62ch; } .tell p span { color: var(--text-muted); } .tell > .ui-icon { flex: none; color: var(--text-muted); } .tell.is-bad > .ui-icon { color: var(--bad); } .tell.is-warn > .ui-icon { color: var(--warn); } .tell__do { display: flex; gap: var(--sp-2); flex: none; }
+  .tell { position: fixed; inset: auto 0 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 64px; padding: var(--sp-2) max(var(--sp-4), calc((100% - 800px) / 2 + 20px)); border-top: 1px solid var(--line-press); background: var(--surface); animation: up var(--dur-2) var(--ease-out); }
+  .tell p { flex: 0 1 auto; margin: 0 auto 0 0; text-wrap: pretty; } .tell p span { color: var(--text-muted); } .tell > .ui-icon { flex: none; color: var(--text-muted); } .tell.is-bad > .ui-icon { color: var(--bad); } .tell.is-warn > .ui-icon { color: var(--warn); } .tell__do { display: flex; gap: var(--sp-2); flex: none; }
   @keyframes up { from { transform: translateY(100%); } }
   .files { max-width: 720px; margin: 32px auto; padding: 0 var(--sp-4); } .files h1 { margin: 0 0 var(--sp-1); font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .files ul { margin-top: var(--sp-5); }
   .files .is-warn { color: var(--warn); } .files .is-bad { color: var(--bad); }
@@ -129,7 +129,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   }
   const say = (kind, icon, html, buttons) => { const t = by('tell'); t.className = 'tell ' + kind; const next = `${ui.icon(icon)}<p>${html}</p><div class="tell__do">${buttons.map(([id, text, main]) => `<button class="ui-btn${main ? ' ui-btn--primary' : ''}" type="button" data-do="${id}">${text}</button>`).join('')}</div>`; if (t.dataset.key !== next) { const had = t.contains(document.activeElement) && document.activeElement.dataset.do; t.dataset.key = next; t.innerHTML = next; if (had) $(`[data-do="${had}"]`, t)?.focus(); } t.hidden = false; };
   function tell() {
-    if (look) return say('', 'history', `You are reading ${look.day === 'Today' ? 'today' : look.day}, ${look.at}, by ${look.who === 'You' ? 'you' : look.who}. <span>${$('mark', by('old-b')) ? 'What is marked is not in the text now.' : 'What was added since then is not shown.'}</span>`, [['now', 'Back to now'], ['restore', 'Bring this one back', 1]]);
+    if (look) return say('', 'history', `You are reading ${look.day === 'Today' ? 'today' : look.day}, ${look.at}, by ${look.who === 'You' ? 'you' : look.who}. <span>${((m, s) => (m && s ? 'Marked words would come back, crossed out ones would go.' : m ? 'Marked words would come back.' : s ? 'Crossed out: added since then.' : 'It is the same as the text now.'))($('mark', by('old-b')), $('s', by('old-b')))}</span>`, [['now', 'Back to now'], ['restore', 'Bring this one back', 1]]);
     if (lost) return say('is-warn', 'mobile', `This device has newer words than the saved text. <span>${n(lost.more, 'word')} more, typed today at 9:58 am before the connection was lost.</span>`, [['drop', 'Leave them out'], ['take', 'Put them in', 1]]);
     if (phase === 'offline') return say('is-warn', 'offline', `Everything you type is kept on this device. <span>It saves by itself when you are connected again.</span>`, [['try', 'Try now']]);
     if (phase === 'failing') return say('is-bad', 'alert', `The server is not answering. <span>Your words are kept on this device. Next try in <span class="ui-num">${count} s</span>.</span>`, [['copy', 'Copy the text'], ['try', 'Try now', 1]]);
@@ -141,10 +141,10 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   function typed() {
     doc.title = by('t').value; doc.body = by('b').value; grow();
     if (net === 'ok') { if (same(doc) && !sending) { clearTimeout(pause); phase = 'saved'; return status(); } phase = 'saving'; status(); clearTimeout(pause); pause = setTimeout(send, 1000); longest ??= setTimeout(send, 10000); }
-    else { since ||= doc.saved; phase = net === 'failing' ? 'failing' : net; if (net === 'failing' && !tick) again(20); status(); }
+    else { since ||= doc.saved; phase = same(doc) ? 'saved' : net; if (phase === 'failing' && !tick) again(20); status(); }
   }
   async function send() {
-    clearTimeout(pause); clearTimeout(longest); longest = null; if (sending) return; const d = doc, sent = { title: d.title, body: d.body };
+    clearTimeout(pause); clearTimeout(longest); longest = null; if (sending || net !== 'ok') return; const d = doc, sent = { title: d.title, body: d.body };
     if (same(d) && net === 'ok') { phase = 'saved'; return status(); }
     sending = true; phase = 'saving'; status(); slow = setTimeout(() => { phase = 'slow'; status(); }, 5000); await wait(ui.state === 'saving' ? 9e6 : 600); clearTimeout(slow); sending = false;
     /* "Saved" is written only after the server has answered, and only if nothing was typed meanwhile. */
@@ -173,14 +173,20 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
 
   /* ---- earlier versions, behind the status line ---- */
   by('vers').addEventListener('beforetoggle', (e) => {
-    if (e.newState !== 'open') return; let day = '';
+    if (e.newState !== 'open') return; let day = ''; const all = older();
     const now = `<div class="ui-menu__label">Today</div><button class="ui-menu__item" role="menuitemradio" aria-checked="${!look}" data-v="-1"><i data-ui-icon="check"></i><span class="ui-two"><span>Now</span><small>${phase === 'saved' ? 'Saved ' + doc.saved : 'Not all saved yet'}</small></span></button>`; day = 'Today';
-    by('vers').innerHTML = now + (doc.vers.length ? doc.vers.map((v, i) => { const h = v.day !== day ? `<div class="ui-menu__label">${v.day}</div>` : ''; day = v.day; return `${h}<button class="ui-menu__item" role="menuitemradio" aria-checked="${look === v}" data-v="${i}"><i data-ui-icon="check"></i><span class="ui-two"><span>${v.at}, ${v.who}</span><small>${esc(v.what)}</small></span></button>`; }).join('') : '<p class="ui-menu__none">Nothing older yet. A version is kept each time you stop for 10 minutes.</p>');
+    by('vers').innerHTML = now + (all.length ? all.map((v, i) => { const h = v.day !== day ? `<div class="ui-menu__label">${v.day}</div>` : ''; day = v.day; return `${h}<button class="ui-menu__item" role="menuitemradio" aria-checked="${look === v}" data-v="${i}"><i data-ui-icon="check"></i><span class="ui-two"><span>${v.at}, ${v.who}</span><small>${esc(v.what)}</small></span></button>`; }).join('') : '<p class="ui-menu__none">Nothing older yet. A version is kept each time you stop for 10 minutes.</p>');
   });
-  by('vers').addEventListener('click', (e) => { const i = e.target.closest('[data-v]')?.dataset.v; if (i === undefined) return; if (i === '-1') return back(); view(doc.vers[i]); });
+  by('vers').addEventListener('click', (e) => { const i = e.target.closest('[data-v]')?.dataset.v; if (i === undefined) return; if (i === '-1') return back(); view(older()[i]); });
+  /* While nothing gets through, the last saved text is on the list too, so words that are stuck here can still be taken back. */
+  function older() {
+    if (net === 'ok' || same(doc) || doc.kept) return doc.vers;
+    if (doc.last?.body !== doc.server.body || doc.last.title !== doc.server.title) doc.last = { day: /m$/.test(doc.saved) ? 'Today' : 'Earlier', at: doc.saved, who: 'You', what: 'The last text that was saved', ...doc.server };
+    return [doc.last, ...doc.vers];
+  }
   function view(v) {
     if (net === 'ok' && !same(doc)) send(); look = v; by('write').hidden = true; by('old').hidden = false; by('old-t').textContent = v.title ?? doc.title;
-    by('old-b').innerHTML = words(v.body, doc.body).filter(([k]) => k !== '+').map(([k, s]) => (k ? `<mark>${esc(s.trimEnd())}</mark>${s.slice(s.trimEnd().length)}` : esc(s))).join('');
+    by('old-b').innerHTML = words(v.body, doc.body).map(([k, s]) => { const t = s.trimEnd(), end = s.slice(t.length); return !k ? esc(s) : k === '-' ? `<mark>${esc(t)}</mark>${end}` : `<s>${esc(t)}</s>${end}`; }).join('');
     status(); scrollTo(0, 0); requestAnimationFrame(() => by('old').focus({ focusVisible: false, preventScroll: true }));
   }
   function back() { if (!look) return; look = null; by('write').hidden = false; by('old').hidden = true; grow(); status(); by('b').focus({ preventScroll: true }); }

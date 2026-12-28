@@ -95,8 +95,8 @@ The same field at full width, 44 px high with 16 px text so the browser does not
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to learn and nothing happens by surprise, but each try costs an Enter before you know if the words were good.
+- Feel: The search everybody expects. Honest and calm, but you press Enter before you know whether the words were any good.
 - Reached 8 of 8 goals, 2.8 presses on average, ease 5.3 of 7
-- Easy: The words stay in the field, so one more word is quick to add; A wrong spelling gets one button with the right word
-- Hard: 742 results and no filters: only better words help; The slip shows only after Enter
+- Easy: The words stay, so adding one is quick; A wrong spelling gets one link with the right one
+- Hard: No filters: 742 items can only be cut down with better words; A slip shows only after Enter
 - Verdict: ship

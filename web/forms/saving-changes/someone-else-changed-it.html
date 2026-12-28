@@ -33,6 +33,8 @@
     .joined li { grid-template-columns: minmax(0, 1fr) auto; } .joined li > :nth-child(2) { grid-column: 1; grid-row: 2; } .bar p { font-size: var(--fs-13); line-height: 18px; }
   }
   .ui-toasts { bottom: 84px; }
+  /* A second press while it saves lands on the button and does nothing: without this it lands on the page and takes the focus away. */
+  .ui-btn[aria-busy="true"] { pointer-events: auto; }
 </style>
 </head>
 <body>
@@ -171,11 +173,11 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   }
   by('save').onclick = save; by('form').addEventListener('submit', (e) => { e.preventDefault(); save(); });
   const backToEdit = () => { lost = false; leaveSettle(); paint(); ($('[data-do="settle"]') ?? by('save')).focus({ focusVisible: false, preventScroll: true }); };
-  by('no').onclick = () => { if (!by('settle').hidden) return backToEdit(); const kept = readAll(), was = { base, news, took }; base = { ...saved }; took = {}; news = false; put(saved); last = `Saved today, ${herTime}, by ${HER}`; paint(); toast(`Your changes are dropped. This is what ${her} saved`, { kind: 'info', action: 'Undo', onAction() { ({ base, news, took } = was); put(kept); paint(); } }); };
+  by('no').onclick = () => { if (!by('settle').hidden) return backToEdit(); const kept = readAll(), was = { base, news, took }; base = { ...saved }; took = {}; news = false; put(saved); last = `Saved today, ${herTime}, by ${HER}`; paint(); toast(`Your changes are discarded. This is what ${her} saved`, { kind: 'info', action: 'Undo', onAction() { ({ base, news, took } = was); put(kept); paint(); } }); };
   by('news').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-do]')?.dataset.do;
     if (b === 'settle') settle();
-    if (b === 'undo') { ({ base, saved, last, took } = before); put(before.m); done = null; news = true; paint(); toast(`Taken back. ${her}'s version is the saved one, and your changes are in the form`, { kind: 'info' }); }
+    if (b === 'undo') { ({ base, saved, last, took } = before); put(before.m); done = null; news = true; paint(); toast(`Undone. ${her}'s version is the saved one, and your changes are in the form`, { kind: 'info' }); by('h1').focus({ focusVisible: false, preventScroll: true }); }
     if (b === 'again') { gone = false; base = readAll(); saved = { ...base }; last = `Made today, ${clock()}, by you`; paint(); toast('Saved as a new product, with your changes. Past orders stay with the old one', { kind: 'warn', ms: 0 }); }
     if (b === 'copy') { const m = readAll(), text = touched(m).map((f) => `${f.name}: ${show(f, m[f.id])}`).join('\n'); try { await navigator.clipboard.writeText(text); toast('Your changes are copied'); } catch { toast('This browser does not let the page copy', { kind: 'bad' }); } }
   });

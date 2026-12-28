@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Staff who search the same records all day
 - Avoid when: People search once in a while
 - Gains: Several conditions in one line, without the mouse; The whole search can be copied and sent; Suggestions show what can be asked
-- Costs: Names of filters have to be learned; Slow to type on a phone; Every mistake needs its own explanation
+- Costs: Names of filters have to be learned before the exact questions work; Slow to type on a phone; Every mistake needs its own explanation
 - Seen in: GitHub, Slack
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/words-become-filters.html (add `?state=typing`, `?state=empty`, `?state=invalid`, `?state=no-match`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/words-become-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/words-become-filters-phone.jpg)
@@ -94,8 +94,8 @@ The same field, one to three lines high. Suggestions are 44 px rows as wide as t
 
 ## Tested by agents, not by people
 
-- Feel: Powerful once you know it. Precise questions fit in one line, and the list of filters shows what can be asked.
-- Reached 8 of 8 goals, 1.8 presses on average, ease 5.9 of 7
-- Easy: Two conditions typed in one go left exactly 2 of 420 orders; Suggestions carry counts, so you see the answer before choosing
-- Hard: You have to know, or read, that the word is "status"; The suggestions cover the count line and the first rows while they are open
+- Feel: Works as plain search on day one and as exact filters later. The total above the table answers a question by itself.
+- Reached 8 of 8 goals, 1.5 presses on average, ease 6.3 of 7
+- Easy: "harlow unpaid" gave 4 orders and $1,162.05 in all, with no filter name typed; The empty field lists what can be asked
+- Hard: Filters such as over: have to be read once before anybody uses them; A slip is not put right by itself; it takes a press
 - Verdict: ship

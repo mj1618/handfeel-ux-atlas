@@ -74,7 +74,7 @@ The sheet fills the screen. A bar at the bottom, above the keyboard, has text st
 ## Wording
 
 - Styles are named by use, "Small heading", not "H3" or "16 pt"
-- Say what is safe when saving fails: "Your words are kept on this computer."
+- Say what is safe when saving fails: "Your words are kept on this device."
 - Button: "Publish changes", not "Save"
 
 ## The same job elsewhere

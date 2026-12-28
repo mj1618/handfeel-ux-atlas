@@ -4,7 +4,7 @@
 Two date fields side by side, typed or filled one after the other from one calendar.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Forms: leave, projects, contracts, offers, campaigns and anything else with a start and an end.
 - Avoid when: People want the usual periods of a report: they would have to work out both dates.
@@ -50,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - No end date: "From Mon 11 Jan until you end it", with None in the disabled field.
 - End before start: "The end date is before the start, Mon 11 Jan."
 - Not a date: "Write the end date like 12 Jan 2027."
-- In the past: "Fri 4 Dec 2026 has passed. Choose today or later."
+- In the past: "4 Dec 2026 has passed. Choose a later day."
 - Disabled: both dates and the length stay readable.
 
 ## Keyboard
@@ -92,3 +92,12 @@ The two fields stay side by side down to 360 px. The calendar opens under them w
 - [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
 - [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
 - [Cross-field validation](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md) in Validation and errors: When two fields clash, one message joins both and offers ways to settle it.
+
+## Tested by agents, not by people
+
+- Feel: Plain and predictable: you always see which of the two dates the next press will fill.
+- Reached 8 of 10 goals, 2.3 presses on average, ease 4.9 of 7
+- Easy: One end can be changed alone in two presses; The line below counts the days and names the weekdays; Nonsense and past dates get a clear answer and stay in the box
+- Hard: A whole month still needs both its first and last day; "1 jan" after a start on 14 January becomes the year after; only the day count, 353, gives it away
+- Still open: Tab goes from the start box to its calendar button before the end box. Enter goes straight to the end only when it is empty.
+- Verdict: ship

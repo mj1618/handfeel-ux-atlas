@@ -28,7 +28,7 @@ Rebuild it with the product's own components.
 2. Press a marked place in the preview to get to its field.
 3. Switch to Live now to see what people see today, with the same places marked.
 4. Press Publish, or the number of changes. The window lists the changes. Undo takes one out of the draft.
-5. Choose Now, or Later with a day and a time. The button says what will happen: Publish Friday 1 January, 9:00 am.
+5. Choose Now, or Later, at a set time, with a day and a time. The button says what will happen: Publish Friday 1 January, 9:00 am.
 6. After publishing: Live since today, 10:42 am, No changes waiting, and the Publish button is gone. A message offers Undo.
 
 ## Behaviour

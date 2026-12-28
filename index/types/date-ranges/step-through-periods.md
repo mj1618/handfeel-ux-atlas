@@ -4,7 +4,7 @@
 The period stands between two arrows, so last week is one press away.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Rosters, timesheets, calendars, statements and reports that are read period by period.
 - Avoid when: People need ranges of odd length, or periods far apart.
@@ -86,3 +86,12 @@ The row takes the full width. The arrows are 48 px wide at both edges, under the
 - [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md): A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
 - [Period comparison picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/against-another-period.md): Two pickers side by side: the period, and the one it is compared with.
 - [Title as view switcher](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-is-a-menu.md) in Page headers: Press the title to change the view, press the month to change the period.
+
+## Tested by agents, not by people
+
+- Feel: The quickest of all for going back one, and useless for anything that is not a whole period.
+- Reached 4 of 10 goals, 0.8 presses on average, ease 3.4 of 7
+- Easy: The period before is one press or one arrow key; The way back to today stands beside it; At either end it says why it stops
+- Hard: No odd dates at all; Quarter 2 for October to December surprises until you read the dates
+- Still open: On a phone the button back to today pushes the figure down by one row when it appears.
+- Verdict: ship

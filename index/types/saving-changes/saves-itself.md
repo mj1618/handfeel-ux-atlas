@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Writing and long editing: notes, documents, descriptions, lesson plans, long forms that nobody finishes in one go.
 - Avoid when: A change takes effect for other people at once, such as prices, access rights or anything public. Then use a bar or a draft.
 - Gains: Nothing to remember and nothing to lose; Leaving never asks; Works through a lost connection; Earlier versions replace the fear of changing things
-- Costs: Mistakes are saved as well, so versions are a must; Needs a copy on the device, retries and a rule for clashes; People who are used to Save look for it at first; Does not show what you changed since you came in
+- Costs: Mistakes are saved as well, so versions are a must; Needs a copy on the device, retries and a rule for clashes; People who are used to Save look for it at first; What you changed is two presses away, not marked while you write
 - Seen in: Google Docs: document status beside the title, WordPress editor: autosave, local copy, revisions
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/saves-itself.html (add `?state=versions`, `?state=saving`, `?state=offline`, `?state=failing`, `?state=signed-out`, `?state=recovered`, `?state=earlier-version`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/saves-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/saves-itself-phone.jpg)
@@ -27,12 +27,13 @@ Rebuild it with the product's own components.
 2. Stop. A second later the text is sent, and when the server has answered the line says Saved with the new time.
 3. Lose the connection: Not saved yet: no connection. The bar says that everything is kept on this device. Type on.
 4. When the connection is back it saves by itself, and the bar goes.
-5. Press the status line and choose an earlier version. It opens in place, for reading, with the words marked that are not in the text now. What was added since then is not shown, and the message says so.
+5. Press the status line and choose an earlier version. It opens in place, for reading, with every difference in the text: marked words would come back, crossed out ones were added since then and would go. That is also the way to see what you changed in this visit.
 6. Bring this one back puts it in. The text from before is kept as a version, and a message offers Undo.
 7. Leave whenever you like. The list outside shows the same status for each document.
 
 ## Behaviour
 
+- While nothing gets through, the last text that was saved is on the list of versions too. Bringing one back then stays on this device and never says Saved.
 - Send 1 second after the last key, and at least every 10 seconds while somebody types on.
 - Saved is written only after the answer, and only if nothing was typed in the meantime. Otherwise it stays Saving.
 - After 5 seconds without an answer: Still saving, keep this page open.

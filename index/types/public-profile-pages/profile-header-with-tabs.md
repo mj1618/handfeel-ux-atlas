@@ -93,3 +93,4 @@ Picture of 72 px beside the name, then line, counts, people in common and two eq
 - [Profile sidebar with activity](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/profile-sidebar-with-activity.md): Who they are in a left column, what they did lately beside it, month by month.
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 - [Page header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
+- [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.

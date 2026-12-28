@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course home page: Assignments and due dates page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by the options of this type ---- */
+  body { background: var(--surface); }
+  .bar { display: flex; align-items: center; gap: var(--sp-4); height: 52px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+  .bar b { font-weight: var(--fw-strong); }
+  .bar__brand { display: flex; align-items: center; gap: 10px; }
+  .bar__end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); }
+  .bar .ui-btn { min-width: 0; }
+  .pg { gap: var(--sp-5); padding-top: var(--sp-6); }
+  .pg p { margin: 0; text-wrap: pretty; }
+  .pg h1, .pg h2, .pg h3 { margin: 0; }
+  .pg h1:focus, .pg h2:focus { outline: 0; }
+  .hd { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+  .hd__t p { text-wrap: balance; }
+  .hd__t { flex: 1 1 320px; min-width: 0; display: grid; gap: 2px; }
+  .hd h1, .it-h { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .tabs { margin-top: calc(var(--sp-3) * -1); }
+  .home { display: grid; gap: var(--sp-6); align-content: start; grid-template-columns: minmax(0, 1fr); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: var(--sp-6) var(--sp-12); align-items: start; }
+  .side { display: grid; gap: var(--sp-5); align-content: start; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .side > * + * { padding-top: var(--sp-5); border-top: 1px solid var(--line); }
+  .blk { display: grid; gap: var(--sp-2); align-content: start; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .blk h2, .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .side .blk h2 { font-size: var(--fs-14); line-height: 20px; letter-spacing: 0; }
+  .blk > .ui-link, .blk p > .ui-link { justify-self: start; padding: 3px 0; }
+  .blk .ui-btn { justify-self: start; }
+  .fact { display: grid; gap: 2px; color: inherit; text-decoration: none; }
+  .fact b, .fact strong { font-weight: var(--fw-strong); }
+  a.fact:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows > li + li { border-top: 1px solid var(--line); }
+  .rw { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-2); margin-inline: calc(var(--sp-2) * -1); border-radius: var(--r-md); color: inherit; text-decoration: none; }
+  .rw:hover { background: var(--wash-1); }
+  .rw__t { display: grid; min-width: 0; }
+  .rw__t > span { overflow-wrap: anywhere; line-height: 20px; }
+  .rw__t small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .rw__e { font-size: var(--fs-13); color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rw.is-next .rw__t > span { font-weight: var(--fw-strong); }
+  .rw.is-lock .rw__t > span, .rw.is-done .rw__t > span { color: var(--text-muted); }
+  .late { color: var(--bad); font-weight: var(--fw-medium); }
+  .mk { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line-field); color: var(--text-muted); }
+  .mk .ui-icon { width: 14px; height: 14px; }
+  .mk--done { background: var(--text-muted); border-color: var(--text-muted); color: var(--surface); }
+  .mk--next { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .mk--lock, .mk--miss { border-color: transparent; }
+  .mk--miss { border: 1.5px dashed var(--line-field); }
+  .note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); }
+  .note > div { flex: 1 1 300px; min-width: 0; display: grid; gap: 2px; }
+  .prog { display: grid; gap: 6px; }
+  .prog .ui-progress { width: 100%; }
+  /* one lesson, assignment or class */
+  .one { display: grid; gap: var(--sp-5); max-width: 760px; width: 100%; margin-inline: auto; grid-template-columns: minmax(0, 1fr); }
+  .one__h { display: grid; gap: var(--sp-1); }
+  .back { display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 32px; color: var(--text-muted); text-decoration: none; }
+  .back:hover { color: var(--text); }
+  .film { display: grid; place-items: center; gap: var(--sp-3); align-content: center; aspect-ratio: 16/8; background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-4); text-align: center; }
+  .seek { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .foot__d { display: flex; align-items: center; gap: var(--sp-2); margin-right: auto; }
+  .txt { display: grid; gap: var(--sp-3); font-size: var(--fs-16); line-height: 26px; max-width: 64ch; }
+  .q { display: grid; gap: var(--sp-2); margin: 0; padding: 0; border: 0; min-width: 0; }
+  .q legend { padding: 0 0 var(--sp-2); font-weight: var(--fw-strong); }
+  .post { display: grid; gap: var(--sp-3); grid-template-columns: minmax(0, 1fr); }
+  .post__by { display: flex; align-items: center; gap: var(--sp-3); }
+  .post__x { max-width: 68ch; line-height: 22px; overflow-wrap: anywhere; }
+  .att { display: grid; gap: var(--sp-2); }
+  .att a { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); min-height: 48px; padding: 6px var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-md); color: inherit; text-decoration: none; max-width: 560px; }
+  .att a:hover { background: var(--wash-1); }
+  .rep { display: grid; gap: var(--sp-3); padding-left: var(--sp-4); border-left: 1px solid var(--line); }
+  .rep p { overflow-wrap: anywhere; }
+  .say { display: flex; gap: var(--sp-2); }
+  .say .ui-btn { height: auto; }
+  .still { width: min(74%, 380px); height: auto; max-height: 100%; min-height: 0; } .still rect, .still path { fill: var(--surface); stroke: var(--line-press); } .still .s-l { fill: none; stroke: var(--line-field); stroke-width: 3; stroke-linecap: round; } .still .s-d { stroke: var(--text-muted); }
+  .say .ui-input { flex: 1; min-width: 0; }
+  .feed { display: grid; gap: var(--sp-6); max-width: 760px; grid-template-columns: minmax(0, 1fr); }
+  .feed > * + * { padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+  @media (max-width: 860px) {
+    .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+    .two > .side { padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+    .bar { padding: 0 var(--sp-4); }
+    .pg { padding-top: var(--sp-4); }
+  }
+  @media (max-width: 640px) {
+    .hd h1, .it-h { font-size: 22px; line-height: 28px; }
+    .hd > .ui-btn { width: 100%; }
+    .rw { min-height: 56px; }
+    .tabs .ui-tab { height: 44px; min-width: 44px; justify-content: center; }
+    .blk > .ui-link, .blk p > .ui-link, .back { min-height: 44px; display: inline-flex; align-items: center; }
+    .foot .ui-btn { flex: 1 1 auto; }
+    .one .ui-choice { min-height: 44px; align-items: center; }
+    .fact { padding: 2px 0; min-height: 44px; }
+    .bar__brand span:last-child { display: none; }
+  }
+  /* ---- only this option ---- */
+  .group { display: grid; gap: var(--sp-2); }
+  .group + .group { margin-top: var(--sp-6); }
+  .aw { border-top: 1px solid var(--line); }
+  .aw:last-child { border-bottom: 1px solid var(--line); }
+  .aw__b { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto 20px; align-items: center; gap: var(--sp-4); width: 100%; min-height: 60px; padding: var(--sp-2); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .aw__b:hover { background: var(--wash-1); }
+  .aw__b > .ui-icon { color: var(--text-muted); transition: transform var(--dur-2) var(--ease-out); }
+  .aw__b[aria-expanded=true] > .ui-icon { transform: rotate(180deg); }
+  .aw__d { display: grid; } .aw__d b { font-weight: var(--fw-strong); line-height: 20px; } .aw__d small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .aw__d small.late { color: var(--bad); }
+  .aw__e { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-muted); } .aw__e b { font-weight: var(--fw-strong); color: var(--text); }
+  .aw__x { display: grid; gap: var(--sp-4); padding: var(--sp-2) var(--sp-2) var(--sp-5) 128px; }
+  .aw h3 { font: inherit; }
+  .aw .ui-row { flex-wrap: wrap; }
+  @media (max-width: 640px) { .aw__b { grid-template-columns: minmax(0, 1fr) auto 20px; gap: 2px var(--sp-3); padding-block: 10px; } .aw__d { grid-column: 1/-1; display: flex; gap: var(--sp-2); align-items: baseline; } .aw__x { padding-left: var(--sp-2); } .aw__x .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">N</span><b>Northgate College</b></span>
+  <button class="ui-btn ui-btn--ghost" data-ui-menu="courses">My courses<i data-ui-icon="chevron-down sm"></i></button>
+  <span class="bar__end"><span class="ui-avatar ui-avatar--5" role="img" aria-label="Signed in as Nadia Rahman">NR</span></span></header>
+<div class="ui-menu" id="courses" popover>
+  <a class="ui-menu__item" href="#/"><i data-ui-icon="check"></i><span class="ui-two"><span>Bookkeeping basics</span><small>Tuesday evening, Tom Whitfield</small></span></a>
+  <a class="ui-menu__item" href="#/c/sat"><i data-ui-icon="history"></i><span class="ui-two"><span>Bookkeeping basics</span><small>Saturday morning, left in May 2026</small></span></a>
+  <a class="ui-menu__item" href="#/c/xls"><i data-ui-icon="check-circle"></i><span class="ui-two"><span>Spreadsheets for the office</span><small>Finished in August 2026</small></span></a></div>
+<main class="ui-page ui-page--wide pg" id="main"></main>
+<!-- handfeel:component:end -->
+<script>
+{
+  const HOME = 'Assignments', TABS = ['lessons', 'msgs'], PRE = { late: 'behind', 'all-marked': 'finished' };
+  let start, drawn;
+  /* ---- the course: the same in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, ic = (n) => ui.icon(n, 'sm'), D = ui.date;
+  const MODS = ['', 'Getting started', 'Invoices and getting paid', 'Bills and expenses', 'Bank reconciliation', 'Reports and year end'];
+  const WEEKS = ['', 'First steps', 'Accounts', 'Writing invoices', 'Getting paid', 'Entering bills', 'Paying bills and expenses', 'Matching the bank', 'Closing the month', 'Reading reports', 'Year end'];
+  const BRING = ['', 'Nothing. We set up your practice company together.', 'Your list of accounts, finished or not.', 'One invoice you have sent or received.', 'A question about a customer who paid late.', 'Three bills or receipts of your own. Cover names and prices if you like.', 'One receipt you are not sure about.', 'A bank statement with 10 to 20 lines.', 'Your reconciliation from lesson 20.', 'Nothing. The reports are in your practice company.', 'Your final assignment, as far as you are.'];
+  const RAW = [ // kind, week, title, minutes, one line about it
+    ['video', 1, 'What bookkeeping is for', 8, 'Who reads the books, and the three questions they answer.'],
+    ['video', 1, 'Money in and money out', 11, 'Follow one month in a small shop, from the first sale to the rent.'],
+    ['class', 1, 'Meet the group and set up your company', 90],
+    ['practice', 1, 'Set up your practice company', 20, 'You use this company in every exercise.', ['Give the company a name', 'Choose July to June as its year', 'Enter the opening balance of $5,000']],
+    ['video', 2, 'The chart of accounts', 12, 'The list of boxes that every amount goes into.'],
+    ['read', 2, 'Debits and credits in plain words', 10, 'Every entry has two sides. A debit says where the money went. A credit says where it came from. If you buy paper for $40 by card, office costs get a debit of $40 and the bank gets a credit of $40. The two sides always add up to the same amount, which is how you find mistakes.'],
+    ['class', 2, 'Sorting 30 payments into accounts', 90],
+    ['work', 2, 'Set up a chart of accounts', 45, 'Set up 15 to 25 accounts for your practice company. Say in one line why you added or removed each one.', [4, 5], 15],
+    ['check', 2, 'Check: the basics', 5],
+    ['video', 3, 'What goes on an invoice', 9, 'The eight things an invoice needs before a customer can pay it.'],
+    ['practice', 3, 'Write your first invoice', 15, 'Send an invoice to a customer of your practice company.', ['Add a customer', 'Add two lines and tax', 'Send it to yourself and read it as the customer']],
+    ['class', 3, 'Invoices with tax', 90],
+    ['read', 3, 'Tax on sales', 12, 'Tax you charge is not your money. You collect it and pass it on, so it sits in its own account and never counts as income. On a sale of $1,100 with 10% tax, $1,000 is income and $100 is owed to the tax office.'],
+    ['video', 4, 'Record a customer payment', 8, 'Match a payment to its invoice, also when only a part arrives.'],
+    ['read', 4, 'Chase a late payment politely', 7, 'Write on the first day after the due date. Name the invoice, the amount and the day it was due, and attach it again. Most late payments are forgotten, not refused. After two weeks, call.'],
+    ['class', 4, 'Part payments and credit notes', 90],
+    ['work', 4, 'Invoice three customers', 60, 'Send three invoices: one paid in full, one paid in part and one with a credit note.', [8, 9, 10], 15],
+    ['check', 4, 'Check: invoices', 5],
+    ['video', 5, 'Read a supplier bill', 9, 'Find the date, the tax and what the bill is really for.'],
+    ['video', 5, 'Enter a bill', 12, 'Put a bill into the books in under a minute, and attach the original.'],
+    ['class', 5, 'Bills, receipts and proof', 90],
+    ['read', 5, 'Which expenses can be claimed', 10, 'An expense counts when the business needed it and you can prove it. Lunch on your own does not count. A train ticket to a customer does. When something is used for both, such as a phone, claim the share that is for work and write down how you worked it out.'],
+    ['work', 5, 'Record ten bills', 60, 'Enter the ten bills in your practice company. Attach the original to each, and mark the two that may not be claimed.', [13, 14, 15], 20],
+    ['video', 6, 'Pay several bills at once', 8, 'Pay what is due this week in one go, and see it in the books.'],
+    ['practice', 6, 'Staff expenses and receipts', 15, 'Pay back what an employee spent.', ['Enter two receipts', 'Split the one that is part private', 'Pay the total back']],
+    ['class', 6, 'Your questions on bills', 90],
+    ['check', 6, 'Check: bills and expenses', 5],
+    ['video', 7, 'Why the bank and the books differ', 10, 'Four honest reasons, and one that is not.'],
+    ['practice', 7, 'Match payments to the bank', 20, 'Tick off one month of bank lines.', ['Match the 14 easy lines', 'Find the bill for the other 3', 'Compare the two balances']],
+    ['class', 7, 'Reconcile a month together', 90],
+    ['read', 7, 'Bank fees and interest', 6, 'The bank takes fees and pays interest without asking you. Both are missing in your books until you add them, and they are the most common small difference at the end of the month.'],
+    ['video', 8, 'Find a difference', 12, 'Halve it, divide it by nine, look for the date: three quick tests.'],
+    ['read', 8, 'Close the month', 8, 'Reconcile the bank, check what customers owe, check what you owe, then lock the month. Nobody can change a locked month by accident.'],
+    ['class', 8, 'Closing a month, step by step', 90],
+    ['work', 8, 'Reconcile one month', 75, 'Match every bank line of October and explain the last difference in two sentences.', [20, 21, 22], 20],
+    ['check', 8, 'Check: reconciliation', 5],
+    ['video', 9, 'Read a profit and loss', 11, 'What was earned, what it cost and what is left.'],
+    ['video', 9, 'Read a balance sheet', 13, 'What the business owns and owes on one day.'],
+    ['class', 9, 'Reports of three real shops', 90],
+    ['read', 9, 'Cash flow in one page', 9, 'Profit is not cash. A business can earn well and still run out of money, because customers pay later than suppliers want to be paid. List what comes in and what goes out for the next eight weeks.'],
+    ['read', 10, 'Get ready for year end', 12, 'Close the last month, count your stock, list what you still owe, and send the reports to your accountant with the bank statement of the last day.'],
+    ['class', 10, 'Last questions, and what comes next', 90],
+    ['work', 10, 'One month of books, start to finish', 120, 'Take the shoebox of 40 papers to a finished month: invoices, bills, bank and two reports.', [25, 26, 28], 30],
+    ['check', 10, 'Check: reports', 5]];
+  const KIND = { video: 'Video', read: 'Reading', practice: 'Exercise', check: 'Check', class: 'Class', work: 'Assignment' };
+  const ICON = { video: 'play', read: 'file', practice: 'edit', check: 'list-check', class: 'users', work: 'upload' };
+  const QS = { 1: [['You buy paper for $40 by card. What gets the debit?', ['The bank', 'Office costs', 'Sales'], 1, 5], ['What is the chart of accounts?', ['A list of customers', 'A graph of your sales', 'The list of boxes amounts go into'], 2, 4], ['Your two sides do not add up. What does it tell you?', ['There is a mistake', 'You made a profit', 'The bank is wrong'], 0, 5]],
+    2: [['A sale is $1,100 with 10% tax included. How much is income?', ['$1,100', '$1,000', '$990'], 1, 9], ['When do you first write about a late payment?', ['The day after it was due', 'After a month', 'Never, it is rude'], 0, 11], ['A customer pays half. What happens to the invoice?', ['It is deleted', 'It counts as paid', 'It stays open for the other half'], 2, 10]],
+    3: [['Which of these can be claimed?', ['Lunch on your own', 'A train ticket to a customer', 'A birthday present'], 1, 15], ['What belongs with every bill you enter?', ['The original, attached', 'A signature', 'A second copy on paper'], 0, 14], ['Your phone is half for work. What do you claim?', ['All of it', 'Nothing', 'Half, with a note on how you worked it out'], 2, 15]],
+    4: [['The books say $20 more than the bank. What is the likely reason?', ['A bank fee you have not entered', 'The bank lost it', 'A sale'], 0, 21], ['What do you do last when you close a month?', ['Send invoices', 'Lock it', 'Pay the bills'], 1, 23], ['A bank line has no match. What do you do first?', ['Delete it', 'Look for its bill or invoice', 'Change the balance'], 1, 20]],
+    5: [['Where do you see what the business owes today?', ['Balance sheet', 'Profit and loss', 'Invoice list'], 0, 26], ['A shop makes a profit but has no cash. Can that be?', ['No', 'Yes, customers may pay late', 'Only in the first year'], 1, 27], ['What does a profit and loss cover?', ['One day', 'One customer', 'A stretch of time'], 2, 25]] };
+  let ln = 0, wn = 0;
+  const ITEMS = RAW.map(([k, w, t, m, d, x, weight]) => { const it = { k, w, t, m, d, x, weight, mod: Math.ceil(w / 2) };
+    if (k === 'class') it.id = 'c' + w; else if (k === 'work') { it.n = ++wn; it.id = 'a' + wn; } else { it.n = ++ln; it.id = 'l' + ln; } return it; });
+  const by = (id) => ITEMS.find((i) => i.id === id), LESSONS = ITEMS.filter((i) => i.id[0] === 'l'), WORK = ITEMS.filter((i) => i.k === 'work');
+  const inMod = (m) => ITEMS.filter((i) => i.mod === m), checkOf = (m) => LESSONS.find((i) => i.mod === m && i.k === 'check');
+  let S;
+  const ME = 'Nadia Rahman';
+  function preset(name) {
+    const upTo = { 'first-day': 0, 'joined-late': 0, behind: 3, finished: 29, again: 17 }[name] ?? 13;
+    S = { name, start: name === 'finished' ? '2026-10-12' : name === 'first-day' ? '2026-12-28' : '2026-11-23', brk: name !== 'finished' && name !== 'first-day',
+      done: new Set(LESSONS.slice(0, upTo).map((l) => l.id)), pos: upTo === 13 ? { l14: 5 } : {}, score: {}, work: {}, late: name === 'joined-late', again: {}, ticks: {}, replies: {}, mine: [], teacher: name === 'teacher', asked: false, read: name === 'finished' || name === 'teacher' };
+    const av = $('.bar__end .ui-avatar'), tw = name === 'teacher'; av.textContent = tw ? 'TW' : 'NR'; av.className = `ui-avatar ui-avatar--${tw ? 2 : 5}`; av.setAttribute('aria-label', `Signed in as ${tw ? 'Tom Whitfield' : ME}`);
+    for (const c of ITEMS.filter((i) => i.k === 'class')) if (upTo && isPast(c) && (upTo === 3 ? c.w === 1 : c.w !== 3)) S.done.add(c.id);
+    if (upTo > 5) S.score[1] = 3; if (upTo > 11) S.score[2] = 2; if (upTo > 28) Object.assign(S.score, { 3: 3, 4: 2, 5: 3 });
+    const M = { a1: [78, 'Clear and complete. Two accounts mean the same thing, so join Postage and Delivery.'], a2: [86, 'All three are right. Put the credit note number on the invoice as well.'], a3: [82, 'Nine of ten are right. The parking fine may not be claimed.'], a4: [90, 'You found the $18.40 and explained it well.'], a5: [84, 'A finished month, and tidy papers. You are ready to do this for real.'] };
+    if (upTo > 5) for (const a of upTo > 28 ? WORK : WORK.slice(0, 2)) S.work[a.id] = { s: 'marked', mark: M[a.id][0], fb: M[a.id][1], on: D.addDays(due(a), -1), file: a.t + '.pdf' };
+    if (name === 'again') { S.work.a3 = { s: 'sent', on: D.today(), file: 'Record ten bills.pdf' }; S.score[3] = 1; S.again[3] = ['l14', 'l15']; }
+  }
+  /* ---- dates ---- */
+  const wk = (w) => D.addDays(D.fromIso(S.start), (w - 1) * 7 + (S.brk && w > 4 ? 7 : 0));
+  const due = (i) => D.addDays(wk(i.w), i.k === 'class' ? 1 : 6);
+  const days = (d) => Math.round((d - D.today()) / 864e5);
+  const isPast = (i) => days(due(i)) < 0, md = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`, dt = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${md(d)}`;
+  const near = (d) => { const n = days(d); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n === -1 ? 'yesterday' : n > 0 ? `in ${n} days` : `${-n} days ago`; };
+  const nowWeek = () => { for (let w = 10; w; w--) if (days(wk(w)) <= 0) return w === 10 && days(due(by('a5'))) < 0 ? 11 : w; return 1; };
+  const hm = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+  const CLASS_AT = '7:00 to 8:30 pm';
+  /* ---- what is done, open, next ---- */
+  const isDone = (i) => S.done.has(i.id) || !!S.work[i.id];
+  const excused = (i) => S.late && i.k === 'work' && i.w < 5;
+  const modOpen = (m) => S.teacher || m === 1 || S.late && m <= 3 || isDone(checkOf(m - 1));
+  const locked = (i) => i.k !== 'class' && !modOpen(i.mod);
+  const isLate = (i) => i.k === 'work' && !isDone(i) && !excused(i) && isPast(i);
+  const nLessons = () => LESSONS.filter(isDone).length, allDone = () => LESSONS.every(isDone) && WORK.every(isDone);
+  const CORE = ['l2', 'l4', 'l5'];
+  const next = () => { if (S.late) { const c = CORE.map(by).find((i) => !isDone(i)); if (c) return c; return ITEMS.find((i) => i.w >= 5 && i.k !== 'class' && !isDone(i) && !locked(i)); }
+    return ITEMS.find((i) => i.k !== 'class' && !isDone(i) && !locked(i)); };
+  const after = (it) => ITEMS.slice(ITEMS.indexOf(it) + 1).find((i) => i.k !== 'class' && !isDone(i));
+  const nextWork = () => WORK.find((a) => !isDone(a) && !excused(a)), nextClass = () => ITEMS.find((i) => i.k === 'class' && days(due(i)) >= 0);
+  const behind = () => S.late ? 0 : LESSONS.filter((l) => l.w < Math.min(nowWeek(), 11) && !isDone(l));
+  const left = (i) => S.pos[i.id] ? `${i.m - S.pos[i.id]} min left` : '';
+  const label = (i) => i.k === 'work' ? `Assignment ${i.n}: ${i.t}` : i.k === 'class' ? `Class ${i.w}: ${i.t}` : `${i.n}. ${i.t}`;
+  const meta = (i) => i.k === 'class' ? `${dt(due(i))}, ${CLASS_AT}` : `${KIND[i.k]}, ${hm(i.m)}`;
+  const go = (i) => `#/i/${i.id}`;
+  const whyLocked = (m) => `Opens when you pass “${checkOf(m - 1).t}”`;
+  const away = (i) => S.off && i.k !== 'class' && !S.saved.has(i.id) && !S.work[i.id];
+  function status(i) { // the words at the right of a row
+    const w = S.work[i.id]; if (away(i)) return 'Not saved';
+    if (S.teacher) { const p = ITEMS.indexOf(i), n = i.k === 'class' ? (isPast(i) ? 19 - i.w % 3 : 0) : i.w < 5 ? 21 - Math.floor(p / 5) : { l13: 17, l14: 9, l15: 4, a3: 2 }[i.id] ?? 0; return i.k === 'class' && !isPast(i) ? '' : `${n} of 22${i.k === 'class' ? ' came' : i.k === 'work' ? ' handed in' : ' done'}`; }
+    if (w) return w.s === 'marked' ? `${w.mark} of 100` : 'Handed in';
+    if (i.k === 'class') return isPast(i) ? (isDone(i) ? 'You were there' : 'Watch recording') : near(due(i))[0].toUpperCase() + near(due(i)).slice(1);
+    if (excused(i)) return 'Not needed';
+    if (i.k === 'check' && isDone(i) && S.score[i.mod]) return `${S.score[i.mod]} of 3`;
+    if (isDone(i)) return 'Done';
+    if (locked(i)) return '';
+    if (isLate(i)) return `<span class="late">Late, was due ${dt(due(i))}</span>`;
+    if (i.k === 'work') return `Due ${dt(due(i))}`;
+    return left(i);
+  }
+  const mark = (i, nx) => { const [c, n, w] = S.teacher ? ['', ICON[i.k], ''] : isDone(i) ? ['done', 'check', 'Done: '] : locked(i) ? ['lock', 'lock', 'Locked: '] : i === nx ? ['next', 'play', 'Next: '] : i.k === 'class' ? ['lock', isPast(i) ? 'video' : 'users', ''] : ['', '', 'Not done: ']; return `<span class="mk ${c && 'mk--' + c}" ${S.teacher ? 'style="border-color:transparent"' : ''}>${n ? ic(n) : ''}</span><span class="ui-sr">${w}</span>`; };
+  const row = (i, nx = next()) => `<li><a class="rw ${isDone(i) && !S.teacher ? 'is-done' : locked(i) ? 'is-lock' : i === nx && !S.teacher ? 'is-next' : ''}" href="${go(i)}">${mark(i, nx).replace(/<span class="ui-sr">(.*?)<\/span>$/, '')}<span class="rw__t"><span>${mark(i, nx).match(/<span class="ui-sr">.*?<\/span>$/)[0]}${esc(label(i))}</span><small>${meta(i)}</small></span><span class="rw__e">${status(i)}</span></a></li>`;
+  const rows = (l) => `<ul class="rows">${l.map((i) => row(i)).join('')}</ul>`;
+  /* ---- the small blocks every option has, each in its own place ---- */
+  const progress = (h = 'h2') => S.teacher ? `<section class="blk"><h2>The group</h2><p>18 of 22 people are up to date.</p><p class="ui-muted">4 are more than a week behind.</p><button class="ui-btn" data-do="nudge">Write to the 4</button></section>` : `<section class="blk"><${h}>How far you are</${h}><div class="prog"><p>${nLessons()} of 29 lessons done</p><progress class="ui-progress" max="29" value="${nLessons()}" aria-label="Lessons done"></progress></div>${paceLine()}</section>`;
+  const paceLine = () => { const b = behind(); return `<p class="ui-small ui-muted">${allDone() ? (nowWeek() > 10 ? `Finished on ${dt(D.addDays(wk(10), 6))}.` : 'You are done before the group.') : S.late ? 'You joined today, in week 5.' : S.name === 'first-day' ? 'The course starts today.' : b.length ? `The group is ${b.length} lessons ahead.` : 'You are up to date with the group.'}</p>`; };
+  const dueBlock = () => { const a = nextWork(); return `<section class="blk"><h2>${a && isLate(a) ? 'Late' : 'Due next'}</h2>${a ? `<a class="fact" href="${go(a)}"><b>${esc(label(a))}</b><span class="${isLate(a) ? 'late' : 'ui-muted'}">${isLate(a) ? 'Was due' : 'Due'} ${dt(due(a))}, ${near(due(a))}</span></a>` : `<p>Nothing left to hand in.</p>`}</section>`; };
+  const classBlock = () => { const c = nextClass(); return `<section class="blk"><h2>${c ? 'Next class' : 'Classes'}</h2>${c ? `<a class="fact" href="${go(c)}"><b>${dt(due(c))}, 7:00 pm</b><span>${esc(c.t)}</span></a><p class="ui-small ui-muted">Bring: ${BRING[c.w]}</p>` : `<p>All 10 classes are over.</p><a class="ui-link" href="${go(by('c10'))}">Watch the last recording</a>`}</section>`; };
+  const markNow = () => { const m = WORK.filter((a) => S.work[a.id]?.s === 'marked'); const w = m.reduce((n, a) => n + a.weight, 0); return w ? Math.round(m.reduce((n, a) => n + a.weight * S.work[a.id].mark, 0) / w) : null; };
+  const markLine = () => { const m = markNow(); return `<section class="blk"><h2>${allDone() ? 'Final mark' : 'Your mark so far'}</h2>${m == null ? '<p class="ui-muted">Nothing is marked yet.</p>' : `<p>${m} of 100 <span class="ui-muted">from ${WORK.filter((a) => S.work[a.id]?.s === 'marked').length} of 5 assignments</span></p>`}<a class="ui-link" href="#/t/work">See all marks</a></section>`; };
+  const TOM = '<span class="ui-avatar ui-avatar--2">TW</span>';
+  const posts = () => { const p = [];
+    if (S.name === 'finished') p.push({ id: 'p9', who: 'Tom Whitfield', on: D.fromIso('2026-12-22'), x: 'All final assignments are marked. Your certificate is on this page. Lessons and recordings stay open for you until 20 December 2027.', a: ['a5'], r: [] });
+    else if (S.name === 'first-day') p.push({ id: 'p0', who: 'Tom Whitfield', on: D.today(), x: 'Welcome. Watch lesson 1 today, it takes 8 minutes. We meet for the first time tomorrow at 7:00 pm. You need nothing but a browser.', a: ['l1', 'c1'], r: [] });
+    else p.push({ id: 'p1', who: 'Tom Whitfield', on: D.today(), x: 'We are back this week, and it is all about bills. Watch lessons 13 and 14 before class tomorrow, and bring three bills or receipts of your own. Cover names and prices if you like.', a: ['l14', 'c5'], r: [['Priya Nair', 'PN', 4, 'Does a phone bill count?'], ['Tom Whitfield', 'TW', 2, 'Yes, a good one: it is part private, and we will split it.']] },
+      { id: 'p2', who: 'Marcus Boateng', av: 'MB', q: 1, on: D.fromIso('2026-12-18'), x: 'Assignment 2: can I add a credit note after the customer has paid in full?', a: ['a2'], r: [['Tom Whitfield', 'TW', 2, 'Yes. The customer then has money with you, and you either pay it back or take it off the next invoice.']] },
+      { id: 'p3', who: 'Tom Whitfield', on: D.fromIso('2026-12-16'), x: 'The recording of yesterday’s class is up. Part payments start at minute 38. No class on 22 December.', a: ['c4'], r: [] },
+      { id: 'p4', who: 'Tom Whitfield', on: D.fromIso('2026-11-23'), x: 'Welcome. Each module opens when you pass the check of the one before. You can take a check at any time, as often as you like.', a: ['l1'], r: [] });
+    return [...S.mine, ...p]; };
+  const messageBlock = () => { const p = posts().find((x) => x.who === 'Tom Whitfield'); return `<section class="blk"><h2>From your teacher</h2><p class="ui-small ui-muted">Tom Whitfield, ${days(p.on) ? dt(p.on) : 'today'}</p><p>${esc(p.x.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.'))}</p><a class="ui-link" href="#/t/msgs">Read all messages</a></section>`; };
+  const allMarked = () => WORK.every((a) => S.work[a.id]?.s === 'marked');
+  const doneNote = () => !allDone() ? '' : !allMarked() ? '<div class="note"><div><p class="ui-strong">You have done everything</p><p class="ui-muted">Your final mark and certificate come when Tom has marked your last assignments.</p></div></div>' : `<div class="note"><div><p class="ui-strong">You finished the course with ${markNow()} of 100</p><p class="ui-muted">Lessons and recordings stay open until 20 December 2027.</p></div><button class="ui-btn ui-btn--primary" data-do="cert">${ic('download')}Download certificate</button></div>`;
+  const catchUp = (btn = true) => { const b = behind(); if (S.late && S.name === 'joined-late') { const c = CORE.map(by).filter((i) => !isDone(i)); return c.length ? `<div class="note"><div><p class="ui-strong">You joined in week 5. Start with ${c.length === 1 ? 'one lesson' : `these ${c.length} lessons`}</p><p class="ui-muted">${c.map((i) => `<a class="ui-link" href="${go(i)}">${esc(label(i))}</a>`).join(', ')}. ${hm(c.reduce((n, i) => n + i.m, 0))} in all. Assignments 1 and 2 are not needed.</p></div>${btn ? cont('ui-btn--primary', `Start lesson ${c[0].n}`) : ''}</div>` : ''; }
+    if (S.name !== 'behind' || b.length < 4) return ''; return `<div class="note"><div><p class="ui-strong">You are ${b.length} lessons behind the group, about ${hm(b.reduce((n, i) => n + i.m, 0))}</p><p class="ui-muted">Late assignments are still marked until ${dt(D.addDays(wk(9), 6))}, with 10 points less.</p></div>${S.asked ? '<p class="ui-muted">You asked Tom for new dates today.</p>' : '<button class="ui-btn" data-do="ask" id="ask">Ask Tom for new dates</button>'}</div>`; };
+  const cont = (cls = 'ui-btn--primary', text) => { const n = next(); if (!n || S.teacher) return ''; return `<a class="ui-btn ${cls}" href="${go(n)}">${text || (nLessons() || S.pos[n.id] ? 'Carry on' : 'Start') + (n.k === 'work' ? ` with assignment ${n.n}` : ` with lesson ${n.n}`)}</a>`; };
+  const groupLine = () => `Tuesday evening group${S.teacher ? ', you teach it' : ' with Tom Whitfield'}. ${nowWeek() > 10 ? `Finished ${md(D.addDays(wk(10), 6))}` : `Week ${nowWeek()} of 10`}`;
+  const head = (btn = '') => `<header class="hd"><div class="hd__t"><h1 tabindex="-1">Bookkeeping basics</h1><p class="ui-muted">${groupLine()}</p></div>${btn}</header>`;
+  const NAMES = { home: HOME, lessons: 'Lessons', work: 'Assignments', msgs: 'Messages' };
+  const tabs = (on) => `<nav class="ui-tabs tabs" aria-label="Course">${['home', ...TABS].map((t) => `<a class="ui-tab" href="${t === 'home' ? '#/' : '#/t/' + t}" ${t === on ? 'aria-current="page"' : ''}>${NAMES[t]}${t === 'msgs' && !S.read ? ' <span class="ui-count ui-count--accent"><span class="ui-sr">New: </span>1</span>' : ''}</a>`).join('')}</nav>`;
+  /* ---- the other tabs ---- */
+  const workRow = (a) => `<li><a class="rw ${locked(a) ? 'is-lock' : isDone(a) ? 'is-done' : ''}" href="${go(a)}">${mark(a).replace(/<span class="ui-sr">(.*?)<\/span>$/, '')}<span class="rw__t"><span>${esc(label(a))}</span><small>${isDone(a) ? (S.work[a.id].s === 'marked' ? 'Marked' : `Handed in ${near(S.work[a.id].on)}, not marked yet`) : locked(a) ? whyLocked(a.mod) : `${a.weight}% of the final mark`}</small></span><span class="rw__e">${isDone(a) || excused(a) || isLate(a) ? status(a) : `Due ${dt(due(a))}`}</span></a></li>`;
+  const postHtml = (p) => { const r = [...p.r, ...(S.replies[p.id] || [])]; return `<article class="post" aria-label="${esc(p.who)}, ${dt(p.on)}"><div class="post__by"><span class="ui-avatar ui-avatar--${p.who[0] === 'T' ? 2 : p.who[0] === 'N' ? 5 : 3}">${p.av || 'TW'}</span><span class="ui-two"><span>${esc(p.who)}${p.who[0] === 'T' ? ' <span class="ui-badge">Teacher</span>' : ''}</span><small>${days(p.on) ? dt(p.on) : 'Today'}</small></span></div><p class="post__x">${esc(p.x)}</p>${p.a.length ? `<div class="att">${p.a.map(by).map((i) => `<a href="${go(i)}">${ic(i.k === 'class' && isPast(i) ? 'video' : ICON[i.k])}<span class="ui-two"><span>${esc(label(i))}</span><small>${meta(i)}</small></span><span class="ui-small ui-muted">${status(i)}</span></a>`).join('')}</div>` : ''}${r.length ? `<div class="rep">${r.map(([n, , , x]) => `<p><b class="ui-strong">${esc(n)}</b> ${esc(x)}</p>`).join('')}</div>` : ''}<form class="say" data-reply="${p.id}"><input class="ui-input" id="r-${p.id}" aria-label="Reply to ${esc(p.who)}" placeholder="Write a reply" autocomplete="off"><button class="ui-btn">Reply</button></form></article>`; };
+  /* a drawn still for a video: a bill beside a line in the books */
+  const still = `<svg class="still" viewBox="0 0 320 190" aria-hidden="true"><rect x="14" y="8" width="124" height="174" rx="6"/><path class="s-l s-d" d="M30 32h44"/><path class="s-l" d="M30 50h70M30 78h52M106 78h16M30 96h60M106 96h16M30 114h40M106 114h16"/><path class="s-l s-d" d="M30 150h28M94 150h28"/><rect x="176" y="50" width="130" height="90" rx="6"/><path class="s-l" d="M190 72h30M274 72h18M190 95h44M274 95h18M190 118h24M274 118h18"/><path class="s-l s-d" d="M146 95h20m-7-7l7 7-7 7"/></svg>`;
+  const VIEW = {
+    lessons: () => `<div class="home"><h2 class="ui-sr">Lessons</h2>${[1, 2, 3, 4, 5].map((m) => `<section class="blk"><h2>${m}. ${MODS[m]}</h2>${modOpen(m) ? '' : `<p class="ui-muted">${whyLocked(m)}</p>`}${rows(inMod(m))}</section>`).join('')}</div>`,
+    work: () => `<div class="two"><section class="blk"><h2 class="ui-sr">Assignments</h2><ul class="rows">${WORK.map(workRow).join('')}</ul></section><aside class="side" aria-label="Marks">${markLine().replace('<a class="ui-link" href="#/t/work">See all marks</a>', '<p class="ui-small ui-muted">You pass the course with 60.</p>')}</aside></div>`,
+    msgs: () => { S.read = true; return `<div class="feed"><h2 class="ui-sr">Messages</h2>${posts().map(postHtml).join('')}</div>`; } };
+  /* ---- one lesson, check, assignment or class ---- */
+  const FILES = ['Practice company, December.xlsx', 'Bills with originals.pdf'];
+  function body(i) {
+    const w = S.work[i.id], c = checkOf(i.mod - 1);
+    if (away(i)) return `<div class="note"><div><p class="ui-strong">Not saved on this device</p><p class="ui-muted">It opens when you are back online. Lessons 13, 14 and 15 work now.</p></div></div>`;
+    if (locked(i)) return `<div class="note"><div><p class="ui-strong">${whyLocked(i.mod)}</p><p class="ui-muted">3 questions, 2 right to pass. You can take it now, also before the lessons, and as often as you like.</p></div>${modOpen(i.mod - 1) ? `<a class="ui-btn ui-btn--primary" href="${go(c)}">Take the check</a>` : `<a class="ui-btn" href="${go(checkOf([1, 2, 3, 4].find((m) => !isDone(checkOf(m)))))}">Go to the first open check</a>`}</div>${i.d && i.k !== 'read' ? `<p>${esc(i.d)}</p>` : ''}`;
+    if (i.k === 'video') { const p = S.pos[i.id] ?? 0; return `<div class="film">${still}<button class="ui-btn ui-btn--lg ${isDone(i) ? '' : 'ui-btn--primary'}" data-do="play" id="play">${ic(playing ? 'pause' : 'play')}<span>${playing ? 'Pause' : p ? `Play from ${p}:00` : 'Play'}</span></button></div><div class="seek"><span class="ui-num" id="at">${p}:00</span><input class="ui-range" type="range" id="seek" min="0" max="${i.m}" value="${p}" aria-label="Place in the video, in minutes"><span class="ui-num">${i.m}:00</span></div><p>${esc(i.d)}</p>`; }
+    if (i.k === 'read') return `<div class="txt"><p>${esc(i.d)}</p></div>${isDone(i) ? '' : '<button class="ui-btn ui-btn--primary" data-do="read" id="rd" style="justify-self:start">I have read this</button>'}`;
+    if (i.k === 'practice') return `<p>${esc(i.d)}</p><fieldset class="ui-choices"><legend>Do these three things</legend>${i.x.map((s, k) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-tick="${k}" id="tk${k}" ${isDone(i) || S.ticks[i.id]?.has(k) ? 'checked' : ''} ${isDone(i) ? 'disabled' : ''}><span>${esc(s)}</span></label>`).join('')}</fieldset>`;
+    if (i.k === 'check') { const n = S.score[i.mod], ag = S.again[i.mod];
+      if (n != null && !S.retry && !(ag && S.redone && ag.every((x) => S.redone.has(x)))) return n >= 2 ? `<div class="note"><div><p class="ui-strong">Passed, ${n} of 3 right</p><p class="ui-muted">${i.mod < 5 ? `Module ${i.mod + 1}, ${MODS[i.mod + 1]}, is open.` : 'That was the last check.'}</p></div><button class="ui-btn" data-do="retry" id="rt">Take it again</button></div>` : `<div class="note"><div><p class="ui-strong">Not passed yet, ${n} of 3 right</p><p class="ui-muted">Look at these again: ${ag.map(by).map((l) => `<a class="ui-link" href="${go(l)}">${esc(label(l))}</a>`).join(' and ')}. Nobody else sees this.</p></div><button class="ui-btn ui-btn--primary" data-do="retry" id="rt">Try again</button></div>`;
+      return `<p>3 questions, 2 right to pass. Nobody else sees your answers.</p><form id="quiz" class="home" novalidate>${QS[i.mod].map(([q, a], k) => `<fieldset class="q"><legend>${esc(q)}</legend>${a.map((x, j) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="q${k}" value="${j}"><span>${esc(x)}</span></label>`).join('')}</fieldset>`).join('')}<p class="ui-error" id="qe" role="alert" hidden></p><button class="ui-btn ui-btn--primary" style="justify-self:start">Check my answers</button></form>`; }
+    if (i.k === 'class') return `<dl class="ui-dl ui-dl--start"><dt>When</dt><dd>${dt(due(i))}, ${CLASS_AT}</dd><dt>Where</dt><dd>Online, or room 2.04 at Northgate College</dd><dt>Bring</dt><dd>${BRING[i.w]}</dd></dl>${isPast(i) ? `<button class="ui-btn ui-btn--primary" data-do="rec" id="rec" style="justify-self:start">${ic('play')}Watch the recording, 1 h 24 min</button>` : `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-do="cal">${ic('calendar')}Add to my calendar</button><p class="ui-muted">The link to join opens at 6:50 pm.</p></div>`}`;
+    const brief = `<p>${esc(i.d)}</p><section class="blk"><h2>Lessons you need for this</h2>${rows(i.x.map((n) => by('l' + n)))}</section>`;
+    if (w?.s === 'marked') return `<div class="note"><div><p class="ui-strong">${w.mark} of 100</p><p>${esc(w.fb)}</p><p class="ui-small ui-muted">Tom Whitfield. You handed in ${esc(w.file)} on ${dt(w.on)}.</p></div></div>${brief}`;
+    if (w) return `<div class="note"><div><p class="ui-strong">Handed in ${near(w.on)}</p><p class="ui-muted">${esc(w.file)}. Tom marks it within a week.</p></div><button class="ui-btn" data-do="takeback" id="tb">Take it back</button></div>${brief}`;
+    if (excused(i)) return `<div class="note"><div><p class="ui-strong">You do not need this one</p><p class="ui-muted">You joined after it was due. It does not count for your mark.</p></div></div>${brief}`;
+    if (S.teacher) return `<p>Nothing to hand in here: you teach this group.</p>${brief}`;
+    return `${brief}<form id="hand" class="ui-stack" novalidate><fieldset class="ui-choices"><legend>Your file</legend>${FILES.map((f, k) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="f" value="${esc(f)}" id="f${k}"><span class="ui-choice__text"><span>${f}</span><span class="ui-small ui-muted">From your practice company, changed today</span></span></label>`).join('')}</fieldset><label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b id="fn">Or choose another file</b><input type="file" aria-label="Choose another file" id="ff"></label><p class="ui-error" id="fe" role="alert" hidden></p><button class="ui-btn ui-btn--primary" style="justify-self:start">Hand in</button></form>`;
+  }
+  function onePage(i) { const nx = after(i), when = i.k === 'work' && !isDone(i) && !excused(i) ? `${isLate(i) ? '<span class="late">Late, was due' : '<span>Due'} ${dt(due(i))}, ${near(due(i))}</span>. ${i.weight}% of the final mark` : i.k === 'class' ? '' : `${KIND[i.k]}, ${hm(i.m)}`;
+    return `<div class="one"><a class="back" href="${list}">${ic('arrow-left')}Back to the course</a><header class="one__h"><h1 class="it-h" tabindex="-1">${esc(label(i))}</h1><p class="ui-muted">Module ${i.mod}, ${MODS[i.mod]}. ${when}</p></header>${body(i)}${nx || isDone(i) ? `<div class="foot">${isDone(i) && !S.work[i.id] && i.k !== 'class' ? `<p class="foot__d">${ic('check')}Lesson ${i.n} is done</p>` : ''}${nx ? `<a class="ui-btn ${isDone(i) && !locked(nx) && i.k !== 'class' ? 'ui-btn--primary' : ''}" href="${go(nx)}" id="nx">Next: ${esc(label(nx))}</a>` : ''}</div>` : ''}</div>`; }
+  const OTHER = { sat: ['Bookkeeping basics', 'Saturday morning group with Ines Moreau', 'You left this group in May 2026, after 6 of 29 lessons. You are now in the Tuesday evening group.'], xls: ['Spreadsheets for the office', 'Learn at your own pace', 'You finished this course on 14 August 2026. 18 of 18 lessons.'] };
+  const other = (k) => `<div class="one"><header class="one__h"><h1 class="it-h" tabindex="-1">${OTHER[k][0]}</h1><p class="ui-muted">${OTHER[k][1]}</p></header><p>${OTHER[k][2]}</p><a class="ui-btn ui-btn--primary" style="justify-self:start" href="#/">Go to Bookkeeping basics, Tuesday evening</a></div>`;
+  /* ---- drawing and moving around ---- */
+  let playing = 0, from = '', kept = 0, route = null, nth = 0, list = '#/';
+  const back = (s) => { const l = [...document.querySelectorAll(s)]; return l[nth] || l[0]; };
+  document.addEventListener('click', (e) => { const a = e.target.closest('#main a[href]'); if (a && !/^#\/[ic]\//.test(location.hash)) nth = [...document.querySelectorAll(`#main a[href="${a.getAttribute('href')}"]`)].indexOf(a); }, true);
+  const parts = () => location.hash.replace(/^#\/?/, '').split('/');
+  function draw(move) {
+    const [r, a] = parts(), i = r === 'i' && by(a); let html, title;
+    if (i) { html = onePage(i); title = label(i); } else if (r === 'c' && OTHER[a]) { html = other(a); title = OTHER[a][0]; }
+    else if (r === 't' && VIEW[a]) { html = head() + tabs(a) + VIEW[a](); title = NAMES[a]; } else { html = home(r, a); title = 'Bookkeeping basics'; }
+    const f = document.activeElement, keep = !move && f?.id && $('#main').contains(f) ? '#' + CSS.escape(f.id) : !move && f?.matches?.('#main a') ? `#main a[href="${f.getAttribute('href')}"]` : '';
+    $('#main').innerHTML = html; document.title = title + ', Northgate College'; ui.enhance?.($('#main')); drawn?.();
+    if (keep) ($(keep) || $('#main h1'))?.focus({ preventScroll: true });
+  }
+  const isSub = (r) => /^#\/[ic]\//.test(r), isTab = (r) => /^#\/t\//.test(r);
+  function travel() { // from a list to one thing and back again: same list, same place, same row
+    stop(); S.retry = false; const was = route; route = location.hash || '#/';
+    if (was && !isSub(was) && isSub(route)) { kept = scrollY; list = was; from = route; }
+    if (was && !isSub(was) && !isSub(route) && !isTab(was) && !isTab(route)) return draw();
+    draw(true); if (was && isSub(was) && route === list) { scrollTo(0, kept); (back(`#main a[href="${from}"]`) || $('#main h1'))?.focus({ preventScroll: true }); } else { scrollTo(0, 0); if (was) $('#main h1')?.focus({ preventScroll: true }); } }
+  const stop = () => { clearInterval(playing); playing = 0; };
+  function finish(i, text) { if (isDone(i)) return; S.done.add(i.id); delete S.pos[i.id]; ui.say(text || `Lesson ${i.n} is done`); }
+  const cur = () => by(parts()[1]);
+  function tick(v) { const i = cur(); S.pos[i.id] = v; const e = $('#seek'); if (e) { e.value = v; $('#at').textContent = v + ':00'; } if (v >= i.m) { stop(); finish(i); draw(); } }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const i = cur(), d = b.dataset.do;
+    if (d === 'play') { if (playing) { stop(); draw(); } else { if ((S.pos[i.id] ?? 0) >= i.m) S.pos[i.id] = 0; playing = setInterval(() => tick((S.pos[i.id] ?? 0) + 1), 400); draw(); } }
+    if (d === 'read') { finish(i); draw(); $('#nx')?.focus({ preventScroll: true }); }
+    if (d === 'retry') { S.retry = true; draw(); $('#quiz input')?.focus({ preventScroll: true }); }
+    if (d === 'rec') { S.done.add(i.id); ui.toast('The recording is playing in a new window'); draw(); }
+    if (d === 'cal') ui.toast(`${dt(due(i))}, 7:00 pm is in your calendar`);
+    if (d === 'ask') { S.asked = true; ui.toast('Tom has your question. He usually answers within a day.'); draw(); $('#main h1').focus({ preventScroll: true }); }
+    if (d === 'cert') ui.toast('Certificate saved as Bookkeeping basics, Nadia Rahman.pdf');
+    if (d === 'nudge') ui.toast('A message to 4 people is ready in your drafts');
+    if (d === 'takeback') { const old = S.work[i.id]; delete S.work[i.id]; draw(); $('#main h1').focus({ preventScroll: true }); ui.toast(`You can change it until ${dt(due(i))}`, { action: 'Hand it in again', onAction() { S.work[i.id] = old; draw(); $('#main h1').focus({ preventScroll: true }); } }); } });
+  document.addEventListener('input', (e) => { if (e.target.id === 'seek') { stop(); tick(+e.target.value); if (cur() && !isDone(cur())) $('#play span').textContent = `Play from ${e.target.value}:00`; } });
+  document.addEventListener('change', (e) => { const i = cur(), t = e.target; if (t.dataset.tick != null) { const s = S.ticks[i.id] ??= new Set(); t.checked ? s.add(+t.dataset.tick) : s.delete(+t.dataset.tick); if (s.size === 3) { finish(i); draw(); $('#nx')?.focus({ preventScroll: true }); } }
+    if (t.id === 'ff' && t.files[0]) { $('#fn').textContent = t.files[0].name; document.querySelectorAll('[name=f]').forEach((r) => { r.checked = false; }); } if (t.name === 'f') { $('#ff').value = ''; $('#fn').textContent = 'Or choose another file'; } if ($('#fe')) $('#fe').hidden = true; });
+  document.addEventListener('submit', (e) => { e.preventDefault(); const f = e.target, i = cur();
+    if (f.id === 'quiz') { const a = [0, 1, 2].map((k) => f.elements['q' + k].value), miss = a.findIndex((v) => v === ''); if (miss >= 0) { $('#qe').hidden = false; $('#qe').textContent = `Answer question ${miss + 1} first.`; f.elements['q' + miss][0].focus(); return; }
+      const bad = QS[i.mod].filter((q, k) => +a[k] !== q[2]); S.score[i.mod] = isDone(i) ? Math.max(S.score[i.mod] || 0, 3 - bad.length) : 3 - bad.length; S.retry = false; if (bad.length <= 1 || isDone(i)) { delete S.again[i.mod]; finish(i, i.mod < 5 ? `Passed. Module ${i.mod + 1} is open` : 'Passed. That was the last check'); } else S.again[i.mod] = [...new Set(bad.map((q) => 'l' + q[3]))]; if (bad.length > 1) S.redone?.clear(); draw(true); scrollTo(0, 0); $('#main h1').focus({ preventScroll: true }); }
+    if (f.id === 'hand') { const v = f.elements.f.value || $('#ff').files[0]?.name; if (!v) { $('#fe').hidden = false; $('#fe').textContent = 'Choose your file first.'; $('#f0').focus(); return; } S.work[i.id] = { s: 'sent', on: D.today(), file: v }; draw(true); scrollTo(0, 0); $('#main h1').focus({ preventScroll: true }); ui.say(`Assignment ${i.n} is handed in`); }
+    if (f.dataset.reply) { const x = f.querySelector('input').value.trim(); if (!x) return f.querySelector('input').focus(); (S.replies[f.dataset.reply] ??= []).push([ME, 'NR', 5, x]); draw(); $('#r-' + f.dataset.reply)?.focus({ preventScroll: true }); ui.say('Reply posted'); } });
+  addEventListener('hashchange', travel);
+  const boot = () => { stop(); preset(PRE[ui.state] ?? ui.state); start?.(); document.body.dataset.st = ui.state; if (parts()[0]) history.replaceState(null, '', location.pathname + location.search); route = null; list = '#/'; travel(); };
+  document.addEventListener('ui:state', boot);
+  /* ---- only this option: Assignments and due dates page ---- */
+  const CHECKS = [1, 2, 3, 4, 5].map(checkOf), ALL = ITEMS.filter((i) => i.k === 'work' || i.k === 'check');
+  start = () => { if (ui.state === 'nothing-due') { for (const id of ['l14', 'l15', 'l16', 'l17', 'l18']) S.done.add(id); S.pos = {}; S.score[3] = 3; S.work.a3 = { s: 'sent', on: D.today(), file: 'Record ten bills.pdf' }; } const f = ALL.find((i) => i.k === 'work' && !isDone(i)); S.openRow = f && ui.state !== 'nothing-due' ? f.id : ''; };
+  function aw(i) {
+    const w = S.work[i.id], o = S.openRow === i.id, done = isDone(i), lt = !done && isPast(i), need = i.k === 'work' ? i.x.map((n) => by('l' + n)) : LESSONS.filter((l) => l.mod === i.mod && l !== i), miss = need.filter((l) => !isDone(l)).length;
+    const end = w ? (w.s === 'marked' ? `<b>${w.mark}</b> of 100` : 'Waiting for a mark') : done ? `<b>${S.score[i.mod]}</b> of 3` : i.k === 'check' ? '' : 'Not handed in';
+    const acts = done ? `<a class="ui-btn" href="${go(i)}">${w ? 'Open' : 'See the check'}</a>` : locked(i) ? `<p class="ui-muted">${whyLocked(i.mod)}</p>${modOpen(i.mod - 1) ? `<a class="ui-link" href="${go(checkOf(i.mod - 1))}">Take the check now</a>` : ''}` : `<a class="ui-btn ${ALL.find((x) => !isDone(x) && !locked(x)) === i ? 'ui-btn--primary' : ''}" href="${go(i)}">${i.k === 'work' ? 'Hand in' : 'Take the check'}</a>${miss ? `<span class="ui-muted">${miss} of ${need.length} lessons still to do</span>` : ''}`;
+    return `<li class="aw"><h3><button class="aw__b" id="w-${i.id}" aria-expanded="${o}" data-aw="${i.id}"><span class="aw__d"><b>${dt(due(i))}</b>${done ? '' : `<small class="${lt ? 'late' : ''}">${lt ? `${-days(due(i))} ${days(due(i)) === -1 ? 'day' : 'days'} late` : near(due(i))}</small>`}</span><span class="ui-two ui-two--wrap"><span>${esc(i.k === 'work' ? label(i) : i.t)}</span><small>${i.k === 'work' ? `${i.weight}% of the final mark` : i.mod < 5 ? 'No mark, opens the next module' : 'No mark, the last step'}</small></span><span class="aw__e">${end}</span>${ic('chevron-down')}</button></h3>${o ? `<div class="aw__x">${w?.fb ? `<p>${esc(w.fb)} <span class="ui-muted">Tom Whitfield</span></p>` : ''}<p>${esc(i.k === 'work' ? i.d : '3 questions, 2 right to pass. As often as you like.')}</p>${done ? '' : `<section class="blk"><h4 class="ui-small ui-muted" style="margin:0;font-weight:500">Lessons you need for this</h4>${rows(need)}</section>`}<div class="ui-row">${acts}</div></div>` : ''}</li>`;
+  }
+  const grp = (h, l, none = '') => l.length || none ? `<section class="group"><h2 class="h2">${h}</h2>${l.length ? `<ul class="rows">${l.map(aw).join('')}</ul>` : `<p class="ui-muted">${none}</p>`}</section>` : '';
+  function home() {
+    const open = ALL.filter((i) => !isDone(i)), late = open.filter(isPast), soon = open.filter((i) => !isPast(i)), wk2 = soon.filter((i) => days(due(i)) < 7), later = soon.filter((i) => days(due(i)) >= 7), sent = ALL.filter((i) => S.work[i.id]?.s === 'sent'), dn = ALL.filter((i) => isDone(i) && S.work[i.id]?.s !== 'sent').reverse(), m = markNow(), n = next();
+    return `<div class="home">${head()}${tabs('home')}${doneNote()}${catchUp(false)}<div class="two"><div>${grp('Late', late)}${grp('Due this week', wk2, allDone() ? '' : 'Nothing is due this week.')}${grp('Later', later)}${grp('Waiting for a mark', sent)}${grp('Done and marked', dn)}</div><aside class="side" aria-label="Your course"><section class="blk"><h2>${allDone() ? 'Final mark' : 'Your mark so far'}</h2>${m == null ? '<p class="ui-muted">Nothing is marked yet.</p>' : `<p><span class="h2 ui-num">${m} of 100</span></p>`}<p class="ui-small ui-muted">${m == null ? '' : `${WORK.filter((a) => S.work[a.id]?.s === 'marked').reduce((k, a) => k + a.weight, 0)}% of the course is marked. `}You pass with 60.</p></section>${n && n.k !== 'work' ? `<section class="blk"><h2>Your next lesson</h2><a class="fact" href="${go(n)}"><b>${esc(label(n))}</b><span class="ui-muted">${KIND[n.k]}, ${left(n) || hm(n.m)}</span></a>${cont('')}</section>` : ''}${progress()}${classBlock()}${messageBlock()}</aside></div></div>`;
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-aw]'); if (b) { S.openRow = S.openRow === b.dataset.aw ? '' : b.dataset.aw; draw(); } });
+  boot();
+}
+</script>
+</body>
+</html>

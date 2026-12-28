@@ -93,8 +93,8 @@ The field stays at the top while the list scrolls. The filters share the line be
 
 ## Tested by agents, not by people
 
-- Feel: The quickest of all for one list: clear, type, and the row with its price is there.
+- Feel: The fastest for one list. The row is there before you finish the second word, and clearing puts everything back.
 - Reached 8 of 8 goals, 1.3 presses on average, ease 6.8 of 7
-- Easy: A slip is put right and the count line says so; Escape brings the full list back
-- Hard: For "paper" the first rows are address labels, because their supplier is called Westgate Papers and the list keeps its order by name
+- Easy: "heavvy staplr" still gave the 2 heavy staplers, and the line above said why; The count answers "is it there at all" at once
+- Hard: For "paper" address labels come first, because their supplier is called Westgate Papers and the list stays in order of name
 - Verdict: ship

@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: One job per visit: settings, account areas, staff tools, check-in, booking a service.
 - Avoid when: People jump between places. Every change goes back through the list first.
 - Gains: Each place says what is going on before you open it; Room for ten or more places with whole sentences; Inside a place the page has the whole screen, and there is only one way back
-- Costs: Going from one place to another takes a step back first: looking something up and returning to an open order took 8 presses, against 3 with a bar; Nothing shows what is new while you are inside a place; The first screen is a menu, not work
+- Costs: Going from one place to another takes a step back first: opening an order, checking stock and returning to the order took 8 presses, against 4 with a bar; Nothing shows what is new while you are inside a place; The first screen is a menu, not work
 - Seen in: Phone settings apps, as described by Nielsen Norman Group, Airline apps for check-in, as described by Nielsen Norman Group
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/one-list-then-in.html (add `?state=inside`, `?state=scrolled`, `?state=deep-page`, `?state=all-quiet`, `?state=could-not-check`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in-phone.jpg)
@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 - The second line is dark when something waits and grey when it is only information.
 - Lines and counts are up to date every time the list is shown.
 - The small title appears when the large one has left the screen completely and goes away when it returns.
-- The list and every page keep their scroll position when you come back.
+- Going back shows the screen at the height you left it. Opening a place from the home list again starts at its top.
 - Each screen has its own address and is one step in the browser history, so the phone's Back button and swipe return to the screen before. After a reload you are on the same screen.
 - The arrow at the top names where it leads. After a link in a page it leads back to that page ("Home"). Otherwise, for example after a notification, it leads up one level ("Orders"), even with no history.
 - Opened from a notification: Orders is above the order, and Home above Orders.
@@ -64,6 +64,7 @@ This is the phone form. On a wide screen the list stays at the side and the chos
 - Each page has one h1. The small copy in the top bar is hidden from screen readers
 - The arrow button is named "Back to Home"
 - With reduced motion pages change without sliding
+- When a pressed button goes away (Approve, Mark as packed, Undo), the focus stays on the screen and the result is read out
 
 ## Wording
 
@@ -88,8 +89,8 @@ This is the phone form. On a wide screen the list stays at the side and the chos
 
 ## Tested by agents, not by people
 
-- Feel: The first screen answers half the questions. Moving between two places is slow.
-- Reached 10 of 10 goals, 3 presses on average, ease 6 of 7
-- Easy: Next pay day could be read without a single press; Agreeing to a return took 2 presses, the fewest of all options
+- Feel: The first screen answers a lot. Moving between two places is slow.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 5.8 of 7
+- Easy: The next payment could be read without a press; Coming in through an alert: two steps back always reach the list
 - Hard: Checking something elsewhere and coming back took 8 presses; Inside a place nothing shows that a new message came in
 - Verdict: ship

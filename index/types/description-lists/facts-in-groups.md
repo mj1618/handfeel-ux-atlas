@@ -39,6 +39,7 @@ Rebuild it with the product's own components.
 - Dates have the month in letters (17 Jan 2027). Numbers have a unit and a thousands separator.
 - An empty value reads "Not set" with Add. If more than half of a group is empty, one line lists them: "Not set: street, suburb, state. Add them".
 - Save checks everything together, also rules between fields: the postcode has to fit the state, the seats have to fit the plan. The first wrong field gets the focus. A message goes as soon as its value is right, also when another field made it right.
+- In a list, a typed start that fits only one choice counts as that choice when people go on without Enter: "Vic" becomes Victoria.
 - Only one toast stands at a time, so Undo always belongs to the last change. Closing the drawer with changes does not ask. A toast says "Your changes were not saved" with "Keep editing", which opens it as it was.
 - A press outside does not close the drawer.
 - The tint stays until the next edit or until the page is left.
@@ -68,6 +69,7 @@ Two columns. Email, website and long text take the full width. The drawer fills 
 - The Add buttons are named "Add purchase order", not "Add".
 - The badge is text, so colour is never the only sign.
 - Set aria-busy on the list while it loads.
+- Undo is read out as "Changed back", and the focus goes to Edit.
 
 ## Wording
 
@@ -93,8 +95,8 @@ Two columns. Email, website and long text take the full width. The drawer fills 
 
 ## Tested by agents, not by people
 
-- Feel: Everything is answered in one look. Changing one thing feels like filling in a form about the whole customer.
-- Reached 9 of 9 goals, 2.7 presses on average, ease 5.6 of 7
-- Easy: 19 values in three groups fit on one screen at 1280; Add beside an empty value goes straight to its field; Changed values are tinted after Save
-- Hard: The form has 19 fields and has to be scrolled for anything below Notes; At 390 the toast covers the bottom of the card for a few seconds
+- Feel: The whole customer in one look. Changing one number means scrolling a form of 19 fields.
+- Reached 9 of 9 goals, 2.3 presses on average, ease 5.4 of 7
+- Easy: 19 values in three groups on one screen at 1280; Changed values are tinted, and one Undo takes all of them back; A moved customer: a wrong postcode for the new state was caught before saving
+- Hard: The form starts at the top, whatever people came to change; Undo leaves with the message
 - Verdict: ship

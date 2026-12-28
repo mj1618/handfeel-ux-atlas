@@ -20,7 +20,7 @@
   .ui-fields > .ui-field { min-width: 0; } .ui-label > span:first-child { white-space: nowrap; } .ui-label__hint { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .look { border-left: 1px solid var(--line); position: sticky; top: 0; padding: var(--sp-5) var(--sp-6) var(--sp-8); background: var(--bg); min-height: calc(100dvh - 52px); }
   .look__bar { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); min-height: 32px; } .look__bar p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); text-wrap: pretty; }
-  .page { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-8); max-width: 760px; margin-inline: auto; padding: var(--sp-8); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .page { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-8); max-width: 840px; padding: var(--sp-8); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
   .page__pic { display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); } .page__pic .ui-icon { width: 32px; height: 32px; }
   .page p { margin: 0; } .page__cat { font-size: var(--fs-13); color: var(--text-muted); } .page h2 { margin: var(--sp-1) 0 var(--sp-2); font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
   .page__price { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; } .page__price s { color: var(--text-muted); font-size: var(--fs-16); }
@@ -42,6 +42,8 @@
   }
   @media (max-width: 640px) { .diff li { grid-template-columns: minmax(0, 1fr) auto; } .diff li > p { grid-column: 1; grid-row: 2; } .diff li > .ui-btn { grid-column: 2; grid-row: 1 / 3; align-self: center; } }
   @media (max-width: 860px) { .ui-toasts { bottom: 84px; } }
+  /* A second press while it saves lands on the button and does nothing: without this it lands on the page and takes the focus away. */
+  .ui-btn[aria-busy="true"] { pointer-events: auto; }
 </style>
 </head>
 <body>
@@ -59,7 +61,7 @@
 
 <dialog class="ui-dialog ui-dialog--sheet" id="pub" aria-labelledby="pub-h"><button class="ui-sheet__grip" type="button" data-ui-close></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pub-h" tabindex="-1" autofocus></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
   <div class="ui-dialog__body"><div id="stop" hidden></div><ul class="diff" id="diff" aria-label="What changes"></ul><p class="note" id="note"></p>
-    <fieldset class="ui-choices" style="border:0;padding:0;margin:0"><legend class="ui-label" style="padding:0;margin-bottom:8px">When</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="now" checked><span>Now</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="later"><span>Later, by itself</span></label></fieldset>
+    <fieldset class="ui-choices" style="border:0;padding:0;margin:0"><legend class="ui-label" style="padding:0;margin-bottom:8px">When</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="now" checked><span>Now</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="later"><span>Later, at a set time</span></label></fieldset>
     <div class="when ui-fields" id="when" hidden><div class="ui-field is-half is-keep"><label class="ui-label" for="wd">Day</label><div class="ui-control" data-ui-date><input class="ui-input" id="wd" autocomplete="off" data-value="2027-01-01" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="wt">Time</label><div class="ui-combo" data-ui-time="30" data-min="6am" data-max="10pm"><div class="ui-control"><input class="ui-input" id="wt" autocomplete="off" data-value="9:00 am"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show times"><i data-ui-icon="chevron-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div></div></div>
   <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="drop">Discard draft</button><button class="ui-btn ui-btn--primary" type="button" id="go"></button></div></dialog>
 
@@ -190,9 +192,9 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
     if (!net) { net = navigator.onLine; lost = true; sheet(); by('pub').querySelector('.ui-dialog__body').scrollTop = 0; return; }
     lost = false; if (saved === 'late') saved = clock();
     const old = live, was = since, k = diff().length, hadDue = due; live = readAll(); since = `today, ${clock()}`; due = null; asked = ''; ui.close('pub'); paint();
-    toast(old ? `${n(k, 'change')} ${k === 1 ? 'is' : 'are'} live` : 'The page is live', { action: 'Undo', onAction() { live = old; since = was; due = hadDue; paint(); ui.say(old ? 'The page from before is live again. Your changes are in the draft' : 'The page is hidden again'); } });
+    toast(old ? `${n(k, 'change')} ${k === 1 ? 'is' : 'are'} live` : 'The page is live', { action: 'Undo', onAction() { live = old; since = was; due = hadDue; paint(); by('h1').focus({ focusVisible: false, preventScroll: true }); ui.say(old ? 'The page from before is live again. Your changes are in the draft' : 'The page is hidden again'); } });
   };
-  by('drop').onclick = () => { const kept = readAll(), k = diff().length, hadDue = due; ui.close('pub'); put(live); due = null; errors = {}; touched(); toast(`${n(k, 'change')} discarded`, { kind: 'info', action: 'Undo', onAction() { put(kept); due = hadDue; touched(); } }); };
+  by('drop').onclick = () => { const kept = readAll(), k = diff().length, hadDue = due; ui.close('pub'); put(live); due = null; errors = {}; touched(); toast(`${n(k, 'change')} discarded`, { kind: 'info', action: 'Undo', onAction() { put(kept); due = hadDue; touched(); by('h1').focus({ focusVisible: false, preventScroll: true }); } }); };
 
   /* ---- states ---- */
   put(PRODUCT); const change = (o) => { for (const [k, v] of Object.entries(o)) fill(field(k), v); };

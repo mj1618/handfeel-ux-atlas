@@ -4,7 +4,7 @@
 A rule, such as the last 14 days, that moves forward by itself every day.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Saved views, scheduled reports, automatic lists and rules that must be right every day.
 - Avoid when: Somebody looks once at fixed dates, or the dates have to stay as they were, as in an audit.
@@ -48,7 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Next: dates only, because there is nothing to count yet.
 - Older than: bars open to the left, and no choice of where it ends.
 - Kept: "Always 14 – 27 Dec 2026", with the fields locked.
-- Not a number: "Enter a whole number from 1 to 365." The bars keep the last good rule.
+- Not a number: "Enter a whole number from 1 to 365." The bars and their dates disappear until the number is right.
 - Nothing found: "0 bookings". The rule can still be saved, because it may find some tomorrow.
 
 ## Keyboard
@@ -86,3 +86,12 @@ The sentence breaks into rows: the direction, then number and unit, then where i
 - [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md): A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
 - [Sentence filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.
 - [Saved views dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-a-menu.md) in Saved views and columns: The page title is a button that opens all views, with search and who made each.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a sentence, and the bars show at once what will happen next week.
+- Reached 4 of 10 goals, 1.2 presses on average, ease 3 of 7
+- Easy: Any length follows the calendar; The dates it means today are written right below; One tick turns it into fixed dates
+- Hard: No free choice of a first and last day; One whole month takes a number, a unit and "full months only" if no ready rule is near
+- Still open: The system lists were set with the keyboard in the test, because a headless browser does not show them.
+- Verdict: ship

@@ -101,6 +101,6 @@ Goals:
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=wayfinding. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.json

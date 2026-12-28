@@ -21,6 +21,8 @@
   @media (max-width: 960px) { .all { grid-template-columns: minmax(0, 1fr); } .live { max-width: 560px; } }
   @media (max-width: 640px) { .all { padding: var(--sp-4); gap: var(--sp-8); } .live { padding: var(--sp-4); } .live .do .ui-btn { flex: 1; } .live .after { flex-basis: 100%; margin: 4px 0 0; } .after button { min-height: 44px; } }
   @media (max-width: 480px) { .states { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+  /* A second press while it saves lands on the button and does nothing: without this it lands on the page and takes the focus away. */
+  .ui-btn[aria-busy="true"] { pointer-events: auto; }
 </style>
 </head>
 <body>
@@ -103,7 +105,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   }
   by('form').addEventListener('submit', (e) => { e.preventDefault(); save(); });
   /* Cancel puts the saved values back. On a page of its own it also goes back to the list. */
-  by('cancel').onclick = () => { if (busy) return; const list = diff(); back = readAll(); put(saved); for (const f of EDIT) fault(f.id); hints(); tell(by('after'), '', list.length ? `${n(list.length, 'change')} dropped <button class="ui-link" type="button" id="undo">Undo</button>` : 'Nothing has changed'); };
+  by('cancel').onclick = () => { if (busy) return; const list = diff(); back = readAll(); put(saved); for (const f of EDIT) fault(f.id); hints(); tell(by('after'), '', list.length ? `${n(list.length, 'change')} discarded <button class="ui-link" type="button" id="undo">Undo</button>` : 'Nothing has changed'); };
   by('after').addEventListener('click', (e) => { if (e.target.id === 'undo') { put(back); hints(); tell(by('after'), '', ''); by('save').focus({ focusVisible: false }); } });
   by('form').addEventListener('input', (e) => { fault(e.target.id); hints(); if (!busy) tell(by('after'), '', ''); });
   by('form').addEventListener('focusout', (e) => { const f = field(e.target.id); if (f?.kind === 'money' && /^\d+\.\d\d$/.test(read(f))) by(f.id).value = read(f); });

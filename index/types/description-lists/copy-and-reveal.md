@@ -89,9 +89,9 @@ Label above value. Copy is a 44 px icon button at the right edge, Show stands le
 
 ## Tested by agents, not by people
 
-- Feel: One press and the value is with me. It does this one job, and nothing else on the list.
-- Reached 2 of 10 goals, 0.2 presses on average, ease 2.2 of 7
-- Easy: One press instead of a drag, for every value; A hidden key can be copied without showing it; Copied without spaces is said beside the value
-- Hard: Nothing can be corrected here: combine it with another option; At 390 a shown key breaks over two lines
+- Feel: One press, and the button says Copied. A secret can be taken along without ever showing it.
+- Reached 2 of 6 goals, 0.3 presses on average, ease 3 of 7
+- Easy: Copying needs no aim; No row moves after a press; A shown key goes away by itself, or with Escape
+- Hard: Nothing can be corrected here; A button on every row is a lot for ordinary details
 - Still open: The test browser did not allow reading the clipboard, so the copied text itself was not compared
 - Verdict: ship

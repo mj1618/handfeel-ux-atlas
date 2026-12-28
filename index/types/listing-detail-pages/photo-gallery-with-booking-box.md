@@ -83,4 +83,5 @@ Pictures fill the width and swipe sideways with "1 of 9" in the corner. Then the
 
 - [Split screen with photo wall](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/split-screen-photo-wall.md): Pictures scroll on the left, details on the right; press a room on the plan to see it.
 - [Listing with section menu](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/listing-with-section-menu.md): One long page; a bar that stays on top jumps to pictures, facts, costs and place.
+- [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.

@@ -23,7 +23,7 @@ body { background: var(--surface); }
   .row { display: grid; grid-template-columns: 168px minmax(0, 1fr) auto 64px; gap: 0 16px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .row dt { font-weight: var(--fw-medium); line-height: 20px; } .row dd { margin: 0; line-height: 20px; min-width: 0; overflow-wrap: anywhere; } .row dd.v { max-width: 60ch; text-wrap: pretty; } .row dd.a { grid-column: 4; text-align: right; } .row dd.s { grid-column: 3; grid-row: 1; } .row dd.s .more { margin-top: 0; line-height: 20px; }
   .row .ui-btn--link { height: 24px; margin-block: -2px; } .row .ui-btn--link::before { inset: -12px -8px; } .row .ui-badge { margin-left: 2px; } .row dd.v > .ui-btn { margin-left: -3px; } .row .a .ui-btn { margin-right: -3px; }
-  .more { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 4px; font-size: var(--fs-13); color: var(--text-muted); } .more .ui-btn { font-size: var(--fs-13); }
+  .more { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 4px; font-size: var(--fs-13); color: var(--text-muted); } .more .ui-btn { margin-left: -3px; font-size: var(--fs-13); }
   #ask form { display: grid; gap: 20px; } .means { display: flex; gap: 8px; margin: 0; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); } .means .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); } .means[hidden] { display: none; }
   #ask fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } #ask legend { padding: 0 0 8px; font-weight: var(--fw-medium); } #ask .ui-textarea { min-height: 160px; }
   #when-field[hidden] { display: none; }
@@ -95,9 +95,9 @@ const ASK = {
   notes: { ask: 'Edit notes', yes: 'Save notes', hint: 'Only your team can see this.' },
   po: { ask: 'Add purchase order', yes: 'Add number', hint: 'Printed on every invoice.' },
 };
-const SHOWN = ['owner', 'plan', 'seats', 'billto', 'po', 'notes', 'number', 'since'], canEdit = ui.state !== 'view-only', later = {}, said = {}; let now, online = ui.state !== 'not-saved';
+const SHOWN = ['owner', 'plan', 'seats', 'renews', 'billto', 'po', 'notes', 'number'], canEdit = ui.state !== 'view-only', later = {}, said = {}; let now, online = ui.state !== 'not-saved';
 function draw() {
-  $('#rows').innerHTML = SHOWN.map(fact).map((f) => { const can = canEdit && ASK[f.id], name = f.label.toLowerCase(); return `<div class="row" data-id="${f.id}"><dt>${f.label}</dt><dd class="v">${f.value ? soft(esc(read(f))) : can ? `<button type="button" class="ui-btn ui-btn--link" data-do="ask">Add ${name}</button>` : '<span class="none">Not set</span>'}
+  $('#rows').innerHTML = SHOWN.map(fact).map((f) => { const can = canEdit && ASK[f.id], name = f.label.toLowerCase(); return `<div class="row" data-id="${f.id}"><dt>${f.label}</dt><dd class="v">${f.value ? soft(esc(read(f))) + soon(f) : can ? `<button type="button" class="ui-btn ui-btn--link" data-do="ask">Add ${name}</button>` : '<span class="none">Not set</span>'}
     ${later[f.id] ? `<span class="more"><span>${esc(later[f.id].value)} from ${D.text(D.fromIso(later[f.id].from))}</span><button type="button" class="ui-btn ui-btn--link" data-do="stop" aria-label="Cancel the change of ${name}">Cancel change</button></span>` : ''}</dd>${said[f.id] ? `<dd class="s"><span class="more"><span>${said[f.id].text}</span>${said[f.id].undo ? `<button type="button" class="ui-btn ui-btn--link" data-do="undo" aria-label="Undo the change of ${name}">Undo</button>` : ''}</span></dd>` : ''}
     <dd class="a">${can && f.value ? `<button type="button" class="ui-btn ui-btn--link" data-do="ask">Change<span class="ui-sr"> ${name}</span></button>` : ''}</dd></div>`; }).join('') + (canEdit ? '' : '<p class="ui-small ui-muted">You can view this account. Ask an admin to change something.</p>');
 }

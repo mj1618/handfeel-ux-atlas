@@ -34,8 +34,10 @@ Somebody who never saw the demo must be able to rebuild it. `decide` lines read 
 Fill `equivalents`: phone, tablet and other devices, with refs to web types or `components/` pieces when they exist (`node scripts/find.mjs "..."`), otherwise a precise line on what it becomes there.
 Give `usefulness` on the shared scale. Sources: only pages you or the survey opened; open at least three yourself for each type (ToolSearch `select:WebSearch,WebFetch`, or curl).
 
-**4. Check.** `node scripts/check.mjs <type>`, `node scripts/shots.mjs <type>`, then operate every option with `scripts/drive.mjs` (see `scripts/README.md`) and look at the pictures at 1280 and 390, light and dark.
+**4. Check.** `node scripts/check.mjs <type>`, `node scripts/shots.mjs <type>`, then operate every option with `scripts/drive.mjs` (see `scripts/README.md`) and look at the pictures at 1280 and 390, light and dark. Fix the warning "with slightly wider fonts" too: it fails on GitHub.
 Fix every FAIL and every fair warning. Refs to types other batches are still building are fine. Look at the options next to each other: if two look or feel the same, merge them.
+
+**Two faults found in finished demos, look for them:** redrawing a field or its parent on every key (innerHTML, replaceChildren) breaks undo and moves the cursor. And a state in `states` that shows its view only without `?state=`, because the script tests for `default`: open every state by its address and compare it with its name.
 
 **Rules.** Write only in your type folders. If kit or scripts fall short, work around it locally and report it. No git, no sub-agents, no `npm run index`. No `review.json`: somebody else tests.
 No network requests in demos, no brand names or logos in demos (brands may appear in `seenIn` and `sources`), nothing copied. No personal details, no mention of private notes. Temporary files in `{{SCRATCH}}`.

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer with citations</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- question, answer and question box: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .said { justify-self: end; max-width: 88%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .reply { display: grid; gap: var(--sp-3); min-width: 0; font-size: var(--fs-16); line-height: 26px; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; }
+  .reply ul:not([class]) { display: grid; gap: 4px; margin: 0; padding: 0 0 0 20px; }
+  .doing { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-left: -8px; font-size: var(--fs-14); line-height: 20px; } .acts > .ui-btn { color: var(--text-muted); }
+  .ask { display: flex; align-items: flex-end; gap: var(--sp-2); padding: 7px 7px 7px 14px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; } .ask:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .ask textarea { flex: 1; min-width: 0; height: 24px; max-height: 144px; margin: 4px 0; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 24px; resize: none; } .ask textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .words { padding: 2px 0; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  @media (max-width: 640px) { .words { min-height: 44px; } .ask textarea { margin: 8px 0; } }
+  /* ---- this option ---- */
+  .desk { display: grid; grid-template-columns: minmax(0, 1fr) 432px; height: 100dvh; min-height: 560px; }
+  .talk { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; } .scroll { overflow-y: auto; padding: var(--sp-8) var(--sp-8) var(--sp-5); } .scroll > div { max-width: 660px; margin: 0 auto; display: grid; gap: var(--sp-10); } .dock { width: 100%; max-width: 724px; margin: 0 auto; padding: 0 var(--sp-8) var(--sp-6); }
+  .turn { display: grid; gap: var(--sp-5); min-width: 0; }
+  .cite { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-height: 24px; margin: 0 2px; padding: 0 8px; vertical-align: 1px; border: 1px solid transparent; border-radius: 12px; background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-12); line-height: 22px; font-weight: var(--fw-medium); white-space: nowrap; cursor: pointer; } .cite:hover { border-color: var(--line-press); } .cite[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); } .cite .ui-icon { width: 14px; height: 14px; }
+  .cite.is-own { background: none; border: 1px dashed var(--line-press); color: var(--text-muted); font-weight: var(--fw-regular); }
+  .claim { border-radius: 4px; transition: background var(--dur-2); } .claim.is-on { background: var(--wash-accent); box-shadow: 0 0 0 3px var(--wash-accent); }
+  .split { font-size: var(--fs-14); line-height: 24px; } .split p { max-width: none; } .split table { width: 100%; border-collapse: collapse; margin: 6px 0; } .split td { padding: 4px 0; border-top: 1px solid var(--line); } .split td:nth-child(2) { width: 56px; text-align: right; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .split td:last-child { padding-left: 16px; color: var(--text-muted); }
+  .proof { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; border-left: 1px solid var(--line); background: var(--bg); }
+  .proof__head { display: flex; align-items: center; gap: var(--sp-1); min-height: 56px; padding: 8px var(--sp-3) 8px var(--sp-5); border-bottom: 1px solid var(--line); } .proof__head h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .proof__head.has-back { padding-left: var(--sp-2); }
+  .proof__body { overflow-y: auto; padding: var(--sp-5); display: grid; gap: var(--sp-4); align-content: start; } .proof__body p { margin: 0; }
+  .backs { display: grid; gap: 2px; } .backs small { color: var(--text-muted); font-size: var(--fs-13); }
+  .doc { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; gap: var(--sp-3); line-height: 22px; } .doc h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .doc p { color: var(--text-muted); } .doc mark { padding: 2px 0; font-weight: inherit; text-decoration: none; box-shadow: none; background: color-mix(in oklab, var(--warn) 26%, var(--surface)); color: var(--text); border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; } .doc mark.is-far { background: color-mix(in oklab, var(--warn) 9%, var(--surface)); }
+  .hits { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); }
+  .proof .ui-list__row { background: var(--surface); } .proof .ui-list { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .peek { max-width: 320px; font-size: var(--fs-13); line-height: 20px; pointer-events: none; } .peek b { display: block; } .peek q { display: block; margin-top: 4px; }
+  dialog .proof__head { padding: 0 0 var(--sp-3); min-height: 0; } dialog .proof__body { overflow: visible; padding: var(--sp-4) 0 0; } #sheet .ui-dialog__body { overflow-y: auto; }
+  @media (max-width: 860px) { .desk { grid-template-columns: minmax(0, 1fr); } .desk > .proof { display: none; } .scroll { padding: var(--sp-5) var(--sp-4); } .dock { padding: 0 var(--sp-3) var(--sp-3); } .cite { min-height: 28px; font-size: var(--fs-13); } .reply { line-height: 30px; } }
+  @media (max-width: 640px) { .split td:last-child { padding-left: 10px; } }
+</style>
+</head>
+<body>
+<main class="desk">
+  <section class="talk" aria-label="Question and answer"><div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Answers"><div id="thread"></div></div><div class="dock"><div id="ask"></div></div></section>
+  <aside class="proof" id="proof" aria-label="Sources"></aside>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Source"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="sheet-in"></div></dialog>
+<div class="ui-popover peek" id="peek" popover="manual" role="tooltip"></div>
+<script>
+/* ---- the business: Northgate Home, an online shop for kitchen and table. The same 96 returns and the same question in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc, money } = ui;
+const QUESTION = 'Why are customers sending things back this month?';
+const REASONS = { broken: 'Arrived broken', size: 'Wrong size', mind: 'Changed their mind', late: 'Arrived too late', faulty: 'Does not work', none: 'No reason given' };
+/* name, word in a message, price, sold in December, then returns by reason in the order above */
+const PRODUCTS = [['Glass carafe, 1 litre', 'carafe', 32, 214, [19, 0, 2, 1, 0, 4]], ['Linen apron', 'apron', 39, 186, [0, 14, 1, 1, 0, 1]], ['Stoneware mug, set of 4', 'mugs', 58, 402, [8, 0, 2, 1, 0, 1]], ['Cast iron pan, 28 cm', 'pan', 84, 121, [0, 3, 3, 1, 0, 2]], ['Electric kettle, 1.7 litres', 'kettle', 69, 158, [0, 1, 1, 1, 4, 1]], ['Oak salad bowl, 30 cm', 'bowl', 58, 97, [3, 1, 1, 1, 0, 1]], ['Tea towels, set of 3', 'towels', 21, 344, [0, 1, 2, 2, 0, 1]], ['Beech pepper mill, 18 cm', 'mill', 46, 133, [0, 0, 1, 0, 3, 1]], ['Springform cake tin, 26 cm', 'tin', 28, 88, [1, 1, 1, 0, 1, 0]], ['Oak bread board', 'board', 34, 140, [0, 1, 0, 1, 0, 0]]].map(([name, word, price, sold, by]) => ({ name, word, price, sold, by }));
+const RETURNS = (() => {
+  const first = 'Amelia Jonas Priya Callum Rosa Tomasz Hana Declan Ngozi Freya Marcus Ines Oliver Mei Samir Greta Hugo Leila Patrick Zofia Bruno Saskia Theo'.split(' '), last = 'Albrecht Nguyen Whitcombe Oyelaran Costa Lindqvist McKinnon Haddad Petrov Okafor Tan Delacroix Romero Yilmaz Farrell Iyer Novak Bright Sorensen'.split(' ');
+  const said = { /* what they wrote; the words that decide stand in [[ ]] */
+    broken: ['[[It came in pieces]], they were all over the box.', 'When I opened the parcel, [[{one} was cracked]].', '[[Smashed on arrival]].', 'Sadly [[one side is chipped]].', '[[{One} arrived broken]].', 'This is the second time that [[something got broken on the way]].', 'Lovely, but [[there is a crack in it]].', '[[Shattered in the post]].', 'I could hear it rattle before I opened it. [[Broken]].'],
+    size: { apron: ['[[Too long for me]], it goes down to my ankles.', '[[Far too large]], even with the straps pulled in.', '[[It does not fit]], I would need a smaller one.', '[[The straps are too short]] for my husband.', '[[Much smaller than I thought]] from the photo.', 'I took M and [[need an L]].'], other: ['[[Too big for my kitchen]], sorry.', 'I measured again and [[the size is wrong]] for our stove.', 'On the page it looked bigger. [[Too small]] for four people.', '[[It does not fit]] in the cupboard.'] },
+    mind: ['It is fine, [[I just do not need it after all]].', 'I [[was given the same one]] last week.', '[[I ordered two by mistake]] and keep the other one.', 'Nice, but [[it does not go with our kitchen]].', '[[I found one at home]] while tidying up.'],
+    late: ['It was a present and [[came two days after the birthday]].', '[[It arrived too late]], I had to buy another one.', 'You said Tuesday. [[It came on Friday]], so I no longer need it.', 'We had guests on Saturday and [[it came on Monday]].'],
+    faulty: { kettle: ['[[It does not switch off]] when the water boils.', '[[The lid does not open]] any more after three days.', '[[It leaks at the bottom]], the bench is wet every morning.', '[[It will not turn on]]. I tried two sockets.'], mill: ['[[The grinder is stuck]], nothing comes out.', '[[It only grinds coarse]], whatever I set.', '[[The top came off]] on the first day.'], tin: ['[[The clip does not close]], so the batter runs out.'] },
+    none: ['Please send me a return label.', 'I would like to return this. Thank you.', 'Return, please.', ''],
+  };
+  const more = ['', ' The box had nothing inside to protect it.', ' I have photos if you need them.', ' The parcel was very thin.', ' Could you pack it better next time?', ' I would like my money back, please.', ' Can you send me a new one?'];
+  const PLAN = { broken: [3, 5, 5, 18], size: [6, 6, 5, 5], mind: [4, 3, 4, 3], late: [0, 1, 2, 6], faulty: [1, 1, 1, 5], none: [3, 3, 3, 3] }, WEEK = [[1, 6], [7, 7], [14, 7], [21, 8]], list = [];
+  Object.keys(REASONS).forEach((reason, r) => {
+    let of = PRODUCTS.flatMap((p) => Array(p.by[r]).fill(p));
+    if (reason === 'broken') { const c = of.filter((p) => p.word === 'carafe'), o = of.filter((p) => p.word !== 'carafe'); of = [o[0], o[8], o[1], c[0], o[2], o[9], o[3], o[4], c[1], o[5], c[2], o[10], o[6], ...c.slice(3), o[7], o[11]]; } // the thin box came on 14 December
+    else if (reason === 'faulty') { const k = of.filter((p) => p.word === 'kettle'), m = of.filter((p) => p.word === 'mill'); of = [m[0], m[1], of.find((p) => p.word === 'tin'), ...k, m[2]]; }
+    else of = of.map((_, i) => of[(i * 5 + 1) % of.length]);
+    let i = 0; const seen = {};
+    PLAN[reason].forEach((n, w) => { for (let k = 0; k < n; k++, i++) {
+      const p = of[i], pool = reason === 'faulty' ? said.faulty[p.word] : reason === 'size' ? said.size[p.word === 'apron' ? 'apron' : 'other'] : said[reason], at = seen[pool] = (seen[pool] ?? -1) + 1, one = p.word === 'mugs' ? 'one of the mugs' : `the ${p.word}`;
+      list.push({ reason, p, day: WEEK[w][0] + Math.floor(k * WEEK[w][1] / n), text: (pool[at % pool.length] + (reason === 'broken' ? more[(at * 3 + 1) % 7] : '')).replace('{one}', one).replace('{One}', one[0].toUpperCase() + one.slice(1)) });
+    } });
+  });
+  list.sort((a, b) => a.day - b.day).forEach((x, i) => { x.id = i; x.no = `#${2114 + i * 2 + (i % 3 ? 1 : 0)}`; x.who = `${first[(i * 5) % 23]} ${last[(i * 7 + 3) % 19]}`; x.date = `${x.day} December`; });
+  return list;
+})();
+const count = (reason, list = RETURNS) => list.filter((x) => x.reason === reason).length;
+const quote = (x) => x.text ? esc(x.text).replace('[[', '<mark>').replace(']]', '</mark>') : '';
+const touch = matchMedia('(pointer: coarse)'), calm = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 860px)');
+
+/* Writes out what is already in el, a few words at a time. Blocks appear when their first word does, so nothing jumps. */
+function write(el, { done, from = 0, hold = false } = {}) {
+  const nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, timer, at = 0;
+  while ((n = walk.nextNode())) if (n.data.trim()) nodes.push([n, n.data, n.data.split(/(?<=\s)/)]);
+  const total = nodes.reduce((s, x) => s + x[2].length, 0), blocks = $$('p, li, tr, ul, table, .acts', el);
+  const draw = () => { let left = at; for (const [t, all, words] of nodes) { t.data = left >= words.length ? all : words.slice(0, Math.max(0, left)).join(''); left -= words.length; } blocks.forEach((b) => { b.hidden = !b.textContent.trim(); }); };
+  const step = () => { at = Math.min(total, at + (calm.matches ? 14 : 2)); draw(); if (at < total) timer = setTimeout(step, calm.matches ? 350 : 55); else done?.(); };
+  at = Math.round(from * total); draw(); if (!hold) step();
+  return { stop() { clearTimeout(timer); }, go: step, get share() { return at / total; } };
+}
+/* The question box: grows with the text, Enter sends, and Send turns into Stop while an answer is on its way. */
+function askBox(host, { label = 'Ask a question', placeholder, send, stop }) {
+  host.innerHTML = `<form class="ask" novalidate><textarea rows="1" aria-label="${esc(label)}" placeholder="${esc(placeholder)}"></textarea><button class="ui-btn ui-btn--primary ui-btn--icon"></button></form>`;
+  const form = $('form', host), input = $('textarea', host), btn = $('button', host); let busy = false, since = 0;
+  const draw = () => { input.style.height = '24px'; input.style.height = `${Math.min(144, input.scrollHeight)}px`; btn.classList.toggle('ui-btn--primary', !busy); btn.setAttribute('aria-label', busy ? 'Stop' : 'Send'); btn.innerHTML = icon(busy ? 'stop' : 'arrow-up'); };
+  form.onsubmit = (e) => { e.preventDefault(); if (busy) { if (Date.now() - since > 600) stop?.(); return; } const q = input.value.trim(); if (!q) return input.focus(); input.value = ''; draw(); send(q); }; // a double press on Send must not land on Stop
+  form.onclick = (e) => { if (e.target === form) input.focus(); };
+  input.oninput = draw; input.onkeydown = (e) => { if (e.isComposing) return; if (e.key === 'Enter' && !e.shiftKey && !touch.matches) { e.preventDefault(); if (!busy) form.requestSubmit(); } if (e.key === 'Escape' && busy) stop?.(); };
+  draw(); return { input, busy(on) { busy = on; since = Date.now(); draw(); }, fill(text) { input.value = text; draw(); input.focus(); } };
+}
+
+/* ---- what it reads. Passages that an answer uses stand in [[id|words]]. ---- */
+const SOURCES = {
+  list: { name: 'Returns list', kind: 'Report', date: 'Today, 9:05 am', icon: 'table', text: [`Returns from 1 to 28 December: 96.`, `[[broken|Arrived broken: 31.]] [[size|Wrong size: 22.]] Changed their mind: 14. No reason given: 12. Arrived too late: 9. Does not work: 8.`, `Arrived broken, by product: [[carafe|glass carafe 19]], stoneware mug 8, oak salad bowl 3, cake tin 1.`, `Glass carafe, arrived broken, by date: 1 to 9 December 1, [[since|10 to 28 December 18.]]`] },
+  notes: { name: 'Packing notes', kind: 'Warehouse, shared page', date: '10 December 2026', icon: 'file', text: ['Changes this week.', '[[box|From today the glass carafe goes out in the small box, 30 by 15 by 15 cm. The cardboard insert does not fit in there and is left out.]] This saves $1.10 a parcel.', 'Aprons and tea towels stay in the paper bag. Mugs stay in the medium box with two layers of paper.', 'Last pick-up before the holidays: Wednesday 23 December, 4 pm.'] },
+  carrier: { name: 'Carrier report', kind: 'PDF, 4 pages', date: '27 December 2026, page 2', icon: 'truck', text: ['Parcels delivered in December: 1,883.', '[[claims|Parcels damaged: 12.]] [[rule|A parcel counts as damaged when the person who received it reported the damage to us within 7 days.]]', 'Parcels delivered late: 41. Most of these were delayed between 21 and 24 December.'] },
+  guide: { name: 'Returns guide', kind: 'Word document', date: 'March 2024', old: true, icon: 'file', text: ['How we handle returns. Written for the start of the season.', '[[rare|Breakage is rare. Fewer than 2 in 100 parcels arrive with damage.]]', '[[fee|The customer pays the postage, unless the item is broken or wrong.]] We refund within 5 working days.', 'Do not ask customers to post broken glass. A photo is enough.'] },
+};
+const cite = (source, passage) => `<button class="cite" type="button" data-s="${source}" data-p="${passage}" aria-pressed="false">${SOURCES[source].old ? icon('clock', 'sm') : ''}${SOURCES[source].name}${SOURCES[source].old ? ', 2024' : ''}</button>`;
+const claim = (text) => `<span class="claim">${text}</span>`;
+const own = '<button class="cite is-own" type="button" data-own>My conclusion</button>';
+const ANSWERS = {
+  why: { q: QUESTION, sources: ['list', 'notes', 'carrier', 'guide'], html: `<p>${claim('<b>Mostly because things arrive broken: 31 of the 96 returns since 1 December.</b>')} ${cite('list', 'broken')}</p><p>${claim('19 of the 31 are the glass carafe,')} ${cite('list', 'carafe')} ${claim('and 18 of those came back after 10 December,')} ${cite('list', 'since')} ${claim('when it moved to a smaller box without padding.')} ${cite('notes', 'box')} ${claim('The new box is probably the cause.')} ${own}</p><div class="ui-alert ui-alert--warn split">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Two sources disagree on how many arrived broken</p><table><tr><td>${cite('list', 'broken')}</td><td>31</td><td>What customers told you</td></tr><tr><td>${cite('carrier', 'claims')}</td><td>12</td><td>What was reported to the carrier</td></tr></table><p>I used the returns list, because it counts every return.</p></div></div><p>${claim('Wrong size comes second, with 22 returns.')} ${cite('list', 'size')} ${claim('Breakage used to be rare, fewer than 2 in 100 parcels.')} ${cite('guide', 'rare')}</p>` },
+  weak: { q: 'Who pays the postage for a broken item?', sources: ['guide'], html: `<p>${claim('<b>You do, not the customer.</b>')} ${cite('guide', 'fee')}</p><div class="ui-alert ui-alert--warn split">${icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Only one source says this, and it is from March 2024</p><p>The other 3 do not mention postage. Check that the rule is still the same before you tell a customer.</p></div></div>` },
+  none: { q: 'What do other shops charge for returns?', sources: [], html: `<p><b>None of your 4 sources says anything about this,</b> so I have no answer.</p><p>The closest I found is your own rule: ${claim('the customer pays the postage, unless the item is broken or wrong.')} ${cite('guide', 'fee')}</p><div class="ui-row ui-row--wrap"><button class="ui-btn" data-add>${icon('plus')}Add a source</button></div>` },
+};
+const kindOf = (q) => /postage|who pays|refund/i.test(q) ? 'weak' : /why|return.*month|send|broke|carafe/i.test(q) && !/other shops|charge/i.test(q) ? 'why' : 'none';
+
+/* ---- the source beside the answer ---- */
+const proof = document.getElementById('proof'), sheet = document.getElementById('sheet'), thread = document.getElementById('thread'), scroll = document.getElementById('scroll'), peek = document.getElementById('peek'); let on = null, turn = null, box, writer = null, waiting;
+const place = () => narrow.matches ? document.getElementById('sheet-in') : proof;
+const citesOf = (t, s) => $$('.cite[data-s]', t).filter((b) => !s || b.dataset.s === s);
+const words = (b) => { const c = b.closest('tr') ? null : b.previousElementSibling?.classList.contains('claim') ? b.previousElementSibling : null; return c; };
+const head = (title, back) => `<header class="proof__head${back ? ' has-back' : ''}">${back ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-all aria-label="All sources">${icon('arrow-left')}</button>` : ''}<h2 tabindex="-1" class="ui-truncate">${title}</h2>${narrow.matches ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-close aria-label="Close">${icon('x')}</button>` : ''}</header>`;
+function unmark() { $$('.cite[aria-pressed="true"]').forEach((b) => b.setAttribute('aria-pressed', 'false')); $$('.claim.is-on').forEach((c) => c.classList.remove('is-on')); }
+function all() { // the list of everything that was read
+  unmark(); on = null; const used = turn ? Object.keys(SOURCES).filter((s) => citesOf(turn, s).length) : [], rest = Object.keys(SOURCES).filter((s) => !used.includes(s));
+  const rows = (ids, sub) => ids.length ? `<ul class="ui-list">${ids.map((id) => { const s = SOURCES[id], n = turn ? citesOf(turn, id).length : 0; return `<li><button class="ui-list__row" data-open="${id}" style="width:100%;text-align:left">${icon(s.icon)}<span class="ui-two"><span>${s.name}</span><small>${s.kind}, ${s.date}</small></span><span class="ui-list__end ui-small ui-muted">${sub ?? (n === 1 ? 'Used once' : `Used ${n} times`)}</span></button></li>`; }).join('')}</ul>` : '';
+  place().innerHTML = `${head(used.length ? `${used.length} of 4 sources used` : 'It read 4 sources')}<div class="proof__body">${rows(used)}${rest.length ? `<p class="ui-small ui-muted">${used.length ? 'Read, but not used in this answer' : 'Sources it can read'}</p>${rows(rest, '')}` : ''}</div>`;
+}
+function open(id, passage, by) { // one source, at the words
+  unmark(); const s = SOURCES[id], uses = turn ? citesOf(turn, id) : [], at = by ? uses.indexOf(by) : -1; on = by ?? null; const c = by && words(by); const row = by?.closest('tr'), said = c ? c.textContent.replace(/[,.:]$/, '') : row ? `${row.cells[1].textContent} arrived broken. ${row.cells[2].textContent}` : ''; by?.setAttribute('aria-pressed', 'true'); c?.classList.add('is-on');
+  const text = s.text.map((p) => `<p>${esc(p).replace(/\[\[(\w+)\|(.*?)\]\]/g, (_, k, t) => k === passage ? `<mark id="hit">${t}</mark>` : uses.some((u) => u.dataset.p === k) ? `<mark class="is-far">${t}</mark>` : t)}</p>`).join('');
+  place().innerHTML = `${head(s.name, true)}<div class="proof__body">${said ? `<div class="backs"><small>The answer says</small><p>${esc(said)}</p></div>` : ''}${s.old ? `<div class="ui-alert ui-alert--warn">${icon('clock')}<div class="ui-alert__body"><p>This is more than 2 years old.</p></div></div>` : ''}<article class="doc"><h3>${s.name}</h3><p class="ui-small">${s.kind}, ${s.date}</p>${text}</article>${uses.length > 1 && at >= 0 ? `<div class="hits"><span>Place ${at + 1} of ${uses.length} in this source</span><span class="ui-row"><button class="ui-btn ui-btn--sm" data-hit="${at - 1}" ${at ? '' : 'disabled'}>Before</button><button class="ui-btn ui-btn--sm" data-hit="${at + 1}" ${at < uses.length - 1 ? '' : 'disabled'}>Next</button></span></div>` : ''}<div><button class="ui-btn ui-btn--sm" data-full>${icon('external', 'sm')}Open the whole source</button></div></div>`;
+  $('#hit')?.scrollIntoView({ block: 'nearest' }); ui.say(`${s.name}: ${$('#hit')?.textContent ?? ''}`);
+}
+const goTo = (b, focus) => { turn = b.closest('.turn'); const id = b.dataset.s; if (narrow.matches && !sheet.open) ui.open('sheet', b); open(id, b.dataset.p, b); if (focus) $('h2', place()).focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.matches('.cite[data-s]')) { ui.hide(peek); if (on === b && !narrow.matches) all(); else goTo(b); }
+  else if (b.dataset.own != null) ui.toast('No source says this. It follows from the date of the new box and the returns after it.');
+  else if (b.dataset.all != null) { all(); $('h2', place()).focus({ preventScroll: true }); }
+  else if (b.dataset.open) { const first = turn && citesOf(turn, b.dataset.open)[0]; first ? open(b.dataset.open, first.dataset.p, first) : open(b.dataset.open); $('h2', place()).focus({ preventScroll: true }); }
+  else if (b.dataset.hit) { const u = citesOf(turn, on.dataset.s)[+b.dataset.hit], next = +b.dataset.hit > citesOf(turn, on.dataset.s).indexOf(on); open(u.dataset.s, u.dataset.p, u); if (!narrow.matches) u.scrollIntoView({ block: 'nearest' }); const again = $$('[data-hit]', place()); (again[next ? 1 : 0].disabled ? again[next ? 0 : 1] : again[next ? 1 : 0]).focus({ preventScroll: true }); }
+  else if (b.dataset.full != null) ui.toast('The source opens in a new tab, at the same place.');
+  else if (b.dataset.add != null) ui.toast('Choose a file, a page or a report to read as well.');
+  else if (b.dataset.list != null) { turn = b.closest('.turn'); if (narrow.matches) ui.open('sheet', b); all(); }
+  else if (b.dataset.copy != null) copy(b); });
+/* a glance at the words, with a mouse only */
+let late; document.addEventListener('pointerover', (e) => { const b = e.target.closest?.('.cite[data-s]'); clearTimeout(late); if (!b || e.pointerType !== 'mouse' || on === b) return ui.hide(peek); late = setTimeout(() => { const s = SOURCES[b.dataset.s], m = s.text.join(' ').match(new RegExp(`\\[\\[${b.dataset.p}\\|(.*?)\\]\\]`)); peek.innerHTML = `<b>${s.name}</b><span class="ui-muted">${s.date}</span><q>${esc(m[1])}</q>`; ui.show(peek, b, { manual: true }); }, 250); });
+sheet.addEventListener('close', unmark);
+narrow.addEventListener('change', () => { if (sheet.open) sheet.close(); all(); });
+function copy(b) { const t = b.closest('.turn'), used = [...new Set(citesOf(t).map((c) => c.dataset.s))], el = $('[data-text]', t).cloneNode(true); $$('.cite', el).forEach((c) => { c.replaceWith(c.dataset.s ? `[${used.indexOf(c.dataset.s) + 1}]` : '(my conclusion, no source)'); }); $$('.ui-icon, .ui-btn', el).forEach((x) => x.remove());
+  const text = `${[...el.querySelectorAll('p, tr')].map((p) => p.textContent.replace(/\s+/g, ' ').trim()).join('\n')}\n\n${used.map((s, i) => `[${i + 1}] ${SOURCES[s].name}, ${SOURCES[s].date}`).join('\n')}`; navigator.clipboard?.writeText(text).catch(() => {}); ui.toast(used.length ? `Copied, with ${used.length === 1 ? 'its source' : `a list of ${used.length} sources`}` : 'Copied'); }
+
+/* ---- question and answer ---- */
+const acts = (a) => `<div class="acts"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-copy>${icon('copy')}Copy with sources</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-list>${icon('file')}${a.sources.length ? `${a.sources.length} of 4 sources` : 'What it read'}</button></div>`;
+function add(q, a, slow) {
+  const el = document.createElement('article'); el.className = 'turn'; el.innerHTML = `<div class="said">${esc(q)}</div><div class="reply">${slow ? '<p class="doing"><span class="ui-spinner" aria-hidden="true"></span><span>Reading 4 sources</span></p>' : `<div class="reply" data-text>${a.html}</div>${acts(a)}`}</div>`; thread.append(el); turn = el; if (!slow) return all();
+  all(); box.busy(true); ui.say('Reading 4 sources'); scroll.scrollTop = scroll.scrollHeight; const reply = $('.reply', el);
+  const finish = () => { box.busy(false); writer = null; reply.insertAdjacentHTML('beforeend', acts(a)); all(); scroll.scrollTop = scroll.scrollHeight; };
+  waiting = setTimeout(() => { reply.innerHTML = `<div class="reply" data-text>${a.html}</div>`; const chips = $$('.cite, .ui-alert, .ui-btn', reply); chips.forEach((c) => { c.hidden = true; }); /* a chip appears only when its sentence is complete */
+    writer = write($('[data-text]', reply), { done: () => { chips.forEach((c) => { c.hidden = false; }); finish(); ui.say(`The answer is ready. ${a.sources.length ? `${a.sources.length} sources.` : 'No source found.'}`); } }); }, 1300);
+  stopNow = () => { clearTimeout(waiting); writer?.stop(); $('.doing', reply)?.remove(); $$('.cite, .ui-alert, .ui-btn', reply).forEach((c) => c.remove()); reply.insertAdjacentHTML('beforeend', '<p class="ui-small ui-muted">You stopped it here. What is there has not been matched with its sources.</p>'); box.busy(false); ui.say('Stopped'); };
+}
+let stopNow;
+function start(state) {
+  if (sheet.open) sheet.close(); thread.replaceChildren(); box = askBox(document.getElementById('ask'), { label: 'Ask your sources', placeholder: 'Ask your 4 sources', send: (q) => add(q, ANSWERS[kindOf(q)], true), stop: () => stopNow() });
+  if (state === 'answering') return add(QUESTION, ANSWERS.why, true);
+  const a = ANSWERS[{ 'one-old-source': 'weak', 'nothing-found': 'none' }[state] ?? 'why']; add(a.q, a); scroll.scrollTop = 0;
+  if (!narrow.matches && ['default', 'one-old-source'].includes(state)) goTo(state === 'default' ? $('[data-p="box"]') : $('.cite'));
+  if (state === 'sources-disagree') { const b = $('[data-s="carrier"]'); goTo(b); }
+}
+document.addEventListener('ui:state', () => start(ui.state)); start(ui.state);
+</script>
+</body>
+</html>

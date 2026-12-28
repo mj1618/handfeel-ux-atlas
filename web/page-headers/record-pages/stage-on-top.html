@@ -259,13 +259,14 @@
   answered.agreed[2] = 'They said yes. You can start the repair.';
   const NEED = {
     answer: (k, b) => ui.open('d-answer', b),
-    card: (k) => { change((j) => { j.stages[2].needs[k].act = ['It has arrived', 'came']; j.stages[2].needs[k].what = 'Memory module is here. Ordered, due Wed 18 March'; tell('note', 'Ordered one memory module. Expected Wed 18 March.'); }, 'Memory module ordered, expected Wed 18 March', '[data-need]'); },
+    card: (k) => { change((j) => { j.stages[2].needs[k].act = ['It has arrived', 'came']; j.stages[2].needs[k].what = 'Memory module, ordered and due Wed 18 March'; tell('note', 'Ordered one memory module. Expected Wed 18 March.'); }, 'Memory module ordered, expected Wed 18 March', toDoor); },
     came: (k) => change((j) => { j.stages[2].needs[k].what = 'Memory module is here'; j.stages[2].needs[k].by = HERE; }, 'Memory module is here', '.needs .ui-check'),
     told: (k) => { done(k, HERE, 'Message sent to Tomas', ['out', 'Told Tomas the laptop is ready.'], false); $('[data-need]')?.focus(); },
     pay: (k) => { done(k, 'You, today, by card', '$401.00 recorded', ['money', 'took $401.00 by card']); $('.needs .ui-check')?.focus(); }
   };
   document.addEventListener('click', (e) => { const t = e.target, v = t.closest('[data-view]'), n = t.closest('[data-need]');
     if (v) { view = +v.dataset.view === job.at ? null : +v.dataset.view; asking = false; render(); $(`.stage[data-view="${v.dataset.view}"]`).focus({ preventScroll: true }); }
+    if (e.detail > 1 && t.closest('[data-need], [data-move], [data-anyway]')) return; /* the second press of a double press never lands on the button that took its place */
     if (n) NEED[job.stages[job.at].needs[n.dataset.need].act[1]](n.dataset.need, n);
     if (t.closest('[data-move]')) move(); if (t.closest('[data-anyway]')) { asking = true; render(); $('#why').focus(); } if (t.closest('[data-stay]')) { asking = false; render(); $('[data-anyway]').focus(); }
     if (t.closest('[data-reopen]')) change((j) => { if (j.closed) { j.closed = false; j.stages[4].needs[2].by = ''; } j.step = 'asked'; }, 'Open again', toDoor);

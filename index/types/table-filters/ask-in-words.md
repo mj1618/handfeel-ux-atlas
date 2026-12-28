@@ -89,6 +89,7 @@ The line fills the width and the keyboard's own key says Search. Long sentences 
 - [Query language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/typed-query.md): Type field:value in one line, with suggestions and errors at the exact word.
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md): Get an answer from an AI, see how far to trust it, and use it.
 - [Sentence filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md): The filter is a readable sentence, and its underlined words are menus.
 
 ## Tested by agents, not by people
