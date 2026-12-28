@@ -26,6 +26,7 @@
   .cond__v .ui-control { gap: 4px; }
   .pickv { display: flex; align-items: center; gap: 8px; width: 100%; height: var(--h-lg); padding: 0 8px 0 10px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .pickv:hover { border-color: var(--text-muted); } .pickv > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pickv > .ui-icon { flex: none; color: var(--text-muted); } .pickv.is-none > span { color: var(--text-muted); }
+  .pickv[aria-invalid="true"] { border-color: var(--bad); }
   .cond__more { grid-column: 2 / 5; margin: 0; } .cond__more .ui-btn { margin-left: 4px; }
   #vals { width: 248px; } #vals .ui-choice { padding: 8px 14px; margin: 0; } #vals .ui-choice:hover { background: var(--wash-1); } #vals .ui-choice > span:last-child { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } #vals > div { padding: 6px 0; }
   @media (max-width: 640px) {
@@ -158,8 +159,10 @@
       else if (p === 'op') { const was = c.op; c.op = el.value; if (c.op === 'between') c.v = [c.v, null]; else if (was === 'between') c.v = c.v[0]; else if (was === 'none') c.v = ''; changed(key, true); }
       else if (FIELDS[c.f].kind === 'number') { const n = number(el.value); el.value = n == null ? '' : whole(n); }
     });
+    // the first press in a number selects it, so that typing replaces it
+    root.addEventListener('pointerdown', (e) => { const n = e.target.closest('.ui-input--num'); if (n && n !== document.activeElement) n.addEventListener('click', () => { if (n.selectionStart === n.selectionEnd) n.select(); }, { once: true }); });
     root.addEventListener('input', (e) => {
-      const { el, key, c, p } = at(e); if (!c || !p.startsWith('v')) return;
+      const { el, key, c, p } = at(e); if (!c || !p.startsWith('v')) return; el.removeAttribute('aria-invalid');
       const v = FIELDS[c.f].kind === 'number' ? number(el.value) : el.value.trim();
       if (p === 'v') c.v = v; else c.v[+p[1]] = v; changed(key, false);
     });
@@ -169,7 +172,7 @@
     });
     vals.addEventListener('change', () => {
       const { el, key, c } = open; c.v = $$('input:checked', vals).map((x) => x.value); const b = document.getElementById(el.id) ?? el;
-      $('span', b).textContent = listText(c); b.classList.toggle('is-none', !c.v.length); b.setAttribute('aria-label', `${FIELDS[c.f].name}: ${listText(c)}`); changed(key, false);
+      $('span', b).textContent = listText(c); b.classList.toggle('is-none', !c.v.length); b.removeAttribute('aria-invalid'); b.setAttribute('aria-label', `${FIELDS[c.f].name}: ${listText(c)}`); changed(key, false);
     });
   }
 
@@ -196,7 +199,7 @@
     if (!isG(x)) return `<div class="item" data-key="${x.key}">${lead}<div class="cond${x.op === 'between' ? ' is-wide' : ''}" data-cond="${x.key}"><button class="grip" tabindex="-1" data-grip aria-hidden="true">${icon('grip', 'sm')}</button>${parts(x, x.key)}<button class="ui-btn ui-btn--ghost ui-btn--icon cond__x" data-more="${x.key}" data-ui-menu="menu" data-ui-align="end" id="${x.key}-more" aria-haspopup="menu" aria-label="Move or remove: ${esc(say(x))}">${icon('more', 'sm')}</button></div></div>`;
     const box = `<div class="group" role="group" aria-label="${x.all ? 'All' : 'Any'} of ${plural(x.items.length, 'condition')}" data-group="${x.key}"><div class="group__head"><span class="ui-segment" role="group" aria-label="How this group combines"><button data-all="${x.key}" value="all" aria-pressed="${x.all}">All</button><button data-all="${x.key}" value="any" aria-pressed="${!x.all}">Any</button></span><span class="ui-muted">of these</span><span class="cond__left" data-n="${x.key}"></span>${parent ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-more="${x.key}" data-ui-menu="menu" data-ui-align="end" id="${x.key}-more" aria-haspopup="menu" aria-label="Group: move or remove">${icon('more', 'sm')}</button>` : ''}</div>
       <div data-items="${x.key}">${x.items.map((y, k) => html(y, depth + 1, x, k)).join('') || '<p class="none">Empty. An empty group is left out of the rule.</p>'}</div>
-      <div class="group__foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-add="${x.key}">${icon('plus', 'sm')}Condition</button>${depth < NEST ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-group-add="${x.key}">${icon('plus', 'sm')}Group</button>` : ''}</div></div>`;
+      <div class="group__foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-add="${x.key}">${icon('plus', 'sm')}Condition</button>${depth < NEST ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-group-add="${x.key}">${icon('plus', 'sm')}Group</button>` : ''}${!parent && x.all && ready(x) && height(x) < NEST ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" id="or">${icon('plus', 'sm')}Or group</button>` : ''}</div></div>`;
     return parent ? `<div class="item" data-key="${x.key}">${lead}${box}</div>` : box;
   }
   const words = (x, top) => { if (!isG(x)) return esc(say(x)); const l = x.items.filter(ready); const t = l.map((y) => words(y)).join(` <b>${x.all ? 'and' : 'or'}</b> `); return top || l.length < 2 ? t : `<i>(</i>${t}<i>)</i>`; };
@@ -220,6 +223,7 @@
   const fits = (x, g) => { const d = find(g.key).depth; let inside = false; walk(x, (y) => { if (y === g) inside = true; }); return !inside && d + height(x) <= NEST; };
   /* ---- the menu does everything that dragging does ---- */
   const nameOf = (g) => (g === root ? 'the outer group' : g.items.length ? `the group with “${say(g.items.find((y) => !isG(y)) ?? g.items[0].items?.[0] ?? { f: '' })}”` : 'the empty group');
+  id('tree').addEventListener('keydown', (e) => { const m = e.target.closest('[data-more]'); if (m && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); m.click(); } }); // the menu is filled for its own row on a press, so the arrows must press too
   id('tree').addEventListener('click', (e) => {
     const m = e.target.closest('[data-more]'), b = e.target.closest('button'); if (!b) return;
     if (m) {
@@ -229,6 +233,8 @@
     }
     if (b.dataset.all) { find(b.dataset.all).x.all = b.value === 'all'; const k = b.dataset.all, v = b.value; draw(); $(`[data-all="${k}"][value="${v}"]`).focus({ focusVisible: false }); }
     if (b.dataset.add) { const c = { f: '', op: '', v: null, key: `c${++ids}` }; find(b.dataset.add).x.items.push(c); draw(`${c.key}-f`); }
+    // "or": what is there becomes the first group, and a new one stands beside it
+    if (b.id === 'or') { const was = snap(), c = { f: '', op: '', v: null, key: `c${++ids}` }; root = G(false, G(true, ...root.items), G(true, c)); draw(`${c.key}-f`); ui.toast('Conditions put in a group', { kind: 'info', action: 'Undo', onAction: back(was, 'or') }); }
     if (b.dataset.groupAdd) { const c = { f: '', op: '', v: null, key: `c${++ids}` }, p = find(b.dataset.groupAdd).x; p.items.push(G(!p.all, c)); draw(`${c.key}-f`); }
   });
   id('menu').addEventListener('click', (e) => {
@@ -254,10 +260,11 @@
   const drop = (keep) => { if (!drag) return; const d = drag; drag = null; clear(); document.body.classList.remove('is-drag'); $$('.is-moving').forEach((x) => x.classList.remove('is-moving')); if (keep && d.live && d.to) move(d.key, ...d.to); };
   addEventListener('pointerup', () => drop(true)); addEventListener('pointercancel', () => drop(false)); addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag) drop(false); });
   id('act').onchange = count;
-  id('save').onclick = () => {
+  id('save').onclick = (e) => {
+    if (e.detail > 1) return; // the second half of a double press
     let bad; walk(root, (x) => { if (!isG(x) && blank(x)) bad ??= x; }); if (!on && !ready(root)) { ui.toast('Add a condition first', { kind: 'warn' }); return; }
-    if (!on && bad) { const el = id(`${bad.key}-v`) ?? id(`${bad.key}-list`) ?? id(`${bad.key}-f`); el.setAttribute('aria-invalid', true); el.focus(); ui.toast('Fill in the marked condition first', { kind: 'warn' }); return; }
-    on = !on; id('on').textContent = on ? 'On' : 'Off'; id('save').textContent = on ? 'Turn off rule' : 'Turn on rule'; id('save').classList.toggle('ui-btn--primary', !on); ui.toast(on ? 'Rule is on for new orders' : 'Rule is off', { kind: on ? 'good' : 'info' });
+    if (!on && bad) { const el = id(`${bad.key}-v`) ?? id(`${bad.key}-list`) ?? id(`${bad.key}-f`); el.setAttribute('aria-invalid', true); el.focus(); ui.toast('Fill in the marked condition first', { kind: 'warn', replace: 'on' }); return; }
+    on = !on; id('on').textContent = on ? 'On' : 'Off'; id('save').textContent = on ? 'Turn off rule' : 'Turn on rule'; id('save').classList.toggle('ui-btn--primary', !on); ui.toast(on ? 'Rule is on for new orders' : 'Rule is off', { kind: on ? 'good' : 'info', replace: 'on' });
   };
   draw();
 })();

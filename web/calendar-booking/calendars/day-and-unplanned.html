@@ -32,7 +32,7 @@
   .days-list { display: grid; margin: 0; padding: 0; list-style: none; }
   .row { display: grid; grid-template-columns: 8px 136px minmax(0, 1fr); gap: 10px; align-items: baseline; width: 100%; min-height: 32px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; }
   .row:hover { background: var(--wash-1); } .row > .dot { translate: 0 -1px; } .row time { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: var(--fs-13); } .row b { font-weight: var(--fw-regular); overflow-wrap: anywhere; }
-  #ed #f-when-e { color: var(--bad); }
+  #ed #f-when-e { color: var(--bad); margin: 0; } .note { min-height: 20px; margin: -12px 0 -6px; } /* its line is kept free, so Save does not move under the pointer when a message appears */
   .when { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); } .when > .ui-field { min-width: 0; }
   @media (max-width: 860px) {
     .bar h1 { order: -1; flex: 1; margin: 0; } .bar__end { flex: 0 0 100%; margin: 0; } .bar__end > .cals { flex: 1; }
@@ -57,9 +57,9 @@
   .ln { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--line); } .ln span { position: absolute; left: 0; width: 54px; translate: 0 -8px; padding-right: 8px; background: var(--surface); color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; text-align: right; font-variant-numeric: tabular-nums; }
   .past { position: absolute; left: 62px; right: 0; top: 0; background: var(--bg); }
   .b { position: absolute; left: 66px; right: 10px; display: flex; align-items: flex-start; gap: 10px; min-width: 0; padding: 7px 10px; border: 0; border-radius: 6px; background: color-mix(in oklab, var(--k) 18%, var(--surface)); text-align: left; line-height: 18px; overflow: hidden; }
-  button.b { cursor: pointer; } button.b:hover { background: color-mix(in oklab, var(--k) 28%, var(--surface)); }
+  button.b { cursor: grab; } .b.is-lifted { opacity: .4; } button.b:hover { background: color-mix(in oklab, var(--k) 28%, var(--surface)); }
   .b b { font-weight: var(--fw-medium); } .b > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .b time { color: var(--text); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; } .b.is-low { align-items: center; padding-block: 0; } .b.is-low > span:first-child { white-space: nowrap; }
-  .b.is-task { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--accent); cursor: grab; touch-action: pan-y; } .b.is-task .ui-btn { flex: none; margin: -4px -4px -4px 0; } .b.is-low .ui-btn { margin-block: 0; } .b.is-ghost { z-index: 6; background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent), var(--shadow); pointer-events: none; } .b.is-bad { box-shadow: inset 0 0 0 2px var(--warn), var(--shadow); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .b.is-lifted { opacity: .35; }
+  .b.is-task { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--accent); cursor: grab; touch-action: pan-y; } .b.is-task .ui-btn { flex: none; margin: -4px -4px -4px 0; } .b.is-low .ui-btn { margin-block: 0; } .b.is-ghost { z-index: 6; background: color-mix(in oklab, var(--accent) 12%, var(--surface)); box-shadow: inset 0 0 0 2px var(--accent), var(--shadow); pointer-events: none; } .b.is-bad { box-shadow: inset 0 0 0 2px var(--warn), var(--shadow); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .b.is-lifted { opacity: .35; }
   .free { position: absolute; left: 66px; right: 10px; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; pointer-events: none; }
   button.free { pointer-events: auto; cursor: pointer; } button.free:hover { color: var(--text); background: var(--wash-1); } button.free span { display: inline-flex; align-items: center; gap: 6px; }
   .free:not([data-put]) span { padding: 0 6px; background: var(--surface); } button.free:not([data-put]):hover { background: color-mix(in oklab, var(--text) 4%, var(--surface)); } button.free:not([data-put]):hover span { background: none; }
@@ -204,7 +204,7 @@ const over = (e) => { const c = clashes(e); return c.length ? `Overlaps ${c[0].t
 /* changes: do it, draw it, say it, offer the way back */
 const clearToasts = () => $('.ui-toasts')?.replaceChildren(); // only the last change can be taken back
 function change(text, fn) {
-  const before = JSON.stringify(E); fn(); redraw(); clearToasts(); ui.toast(text, { action: 'Undo', onAction() { E = JSON.parse(before); redraw(); ui.say('Undone'); } });
+  const before = JSON.stringify(E); fn(); redraw(); clearToasts(); ui.toast(text, { ms: small() ? 6000 : 10000, action: 'Undo', onAction() { E = JSON.parse(before); redraw(); ui.say('Undone'); } });
 }
 /* events that did not arrive: say so, or the calendar looks free */
 function notLoaded() {
@@ -241,8 +241,8 @@ document.body.insertAdjacentHTML('beforeend', `
       <div class="ui-field"><label class="ui-label" for="f-a">Starts</label><div class="ui-combo" data-ui-time="15" data-min="6am" data-max="9pm" id="f-a-c"><div class="ui-control"><input class="ui-input" id="f-a"></div><div class="ui-listbox" role="listbox" aria-label="Start times"></div></div></div>
       <div class="ui-field"><label class="ui-label" for="f-b">Ends</label><div class="ui-combo" data-ui-time="15" data-min="6am" data-max="10pm" id="f-b-c"><div class="ui-control"><input class="ui-input" id="f-b"></div><div class="ui-listbox" role="listbox" aria-label="End times"></div></div></div>
     </div>
-    <p class="ui-error" id="f-when-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
-    <div class="ui-small clash" id="f-clash" role="status" hidden></div>
+    <div class="note"><p class="ui-error" id="f-when-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <div class="ui-small clash" id="f-clash" role="status" hidden></div></div>
     <div class="ui-field"><label class="ui-label" for="f-where">Where <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="f-where" autocomplete="off"></div>
   </div>
   <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="f-save">Save event</button></div>
@@ -275,7 +275,7 @@ function edit(e, closed) {
   $('#ed-t').textContent = isNew ? 'New event' : 'Edit event'; $('#f-save').textContent = isNew ? 'Save event' : 'Save changes';
   $('#f-title').value = e.title ?? ''; $('#f-where').value = e.where ?? ''; $('#f-cal').value = e.cal ?? 'meet'; $('#f-all').checked = e.start === null;
   ui.open('ed'); $('#f-from-d').uiSet(e.from); $('#f-to-d').uiSet(e.to ?? e.from);
-  $('#f-a-c').uiSet(clock(e.start ?? 540)); $('#f-b-c').uiSet(clock(e.end ?? 600)); /* set, so the list of times opens at this one */ $$('.ui-listbox__none', $('#ed')).forEach((n) => { n.textContent = 'Any time works, like 4 pm'; }); for (const i of ['title', 'when']) $(`#f-${i}-e`).hidden = true; $('#f-title').removeAttribute('aria-invalid');
+  $('#f-a-c').uiSet(clock(e.start ?? 540)); $('#f-b-c').uiSet(clock(e.end ?? 600)); /* set, so the list of times opens at this one */ $$('.ui-listbox__none', $('#ed')).forEach((n) => { n.textContent = 'Any time works, like 4 pm'; }); for (const i of ['title', 'when']) $(`#f-${i}-e`).hidden = true; for (const i of ['a', 'b']) $(`#f-${i}`).removeAttribute('aria-invalid'); $('#f-title').removeAttribute('aria-invalid');
   shape(); $('#f-title').focus();
 }
 const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
@@ -290,6 +290,12 @@ function shape() {
 }
 let lastA = null;
 $('#ed').addEventListener('focusin', (x) => { if (x.target.id === 'f-a') lastA = read(x.target.value); });
+/* a date or a time is replaced, not added to: the first press selects what is there */
+const PICKS = '#f-from, #f-to, #f-a, #f-b'; let fresh = null;
+$('#ed').addEventListener('focusin', (x) => { const i = x.target; if (!i.matches(PICKS)) return; fresh = i; setTimeout(() => { if (document.activeElement === i) i.select(); }); });
+$('#ed').addEventListener('click', (x) => { if (x.target === fresh) x.target.select(); fresh = null; });
+/* a time nobody can read stays as it was typed and says so; the time box alone would put the old one back without a word */
+$('#ed').addEventListener('blur', (x) => { const i = x.target, v = i.value; if (!i.matches?.('#f-a, #f-b')) return; i.removeAttribute('aria-invalid'); if (read(v) !== null) return; setTimeout(() => { if (document.activeElement === i || !$('#ed').open) return; i.value = v; i.setAttribute('aria-invalid', 'true'); $('#f-when-e').hidden = false; $('#f-when-e span').textContent = 'Write the times like 9:30 am'; shape(); }); }, true);
 for (const t of ['change', 'ui:change', 'focusout']) $('#ed').addEventListener(t, (x) => {
   if (t !== 'focusout') $('#f-when-e').hidden = true;
   if (x.target.closest?.('#f-a-c')) { const a = read($('#f-a').value), b = read($('#f-b').value); if (a !== null && lastA !== null && a !== lastA && b !== null) { $('#f-b-c').uiSet(clock(Math.min(1320, b + a - lastA))); lastA = a; } } // the length stays
@@ -299,7 +305,7 @@ $('#ed form').addEventListener('submit', (x) => {
   x.preventDefault(); const d = draftOf(), all = d.start === null && $('#f-all').checked;
   $('#f-title-e').hidden = !!d.title; $('#f-title').toggleAttribute('aria-invalid', !d.title); if (!d.title) $('#f-title').setAttribute('aria-invalid', 'true');
   const bad = !d.from ? 'Choose a day' : all ? (d.to < d.from ? 'The last day is before the first day' : '') : d.start === null || d.end === null ? 'Write the times like 9:30 am' : d.end <= d.start ? `It ends before it starts. Choose a time after ${hm(d.start)}` : '';
-  $('#f-when-e').hidden = !bad; $('#f-when-e span').textContent = bad; if (!d.title) return $('#f-title').focus(); if (bad) return $(all ? '#f-to' : '#f-b').focus();
+  $('#f-when-e').hidden = !bad; $('#f-when-e span').textContent = bad; if (!d.title) return $('#f-title').focus(); const odd = $(all ? '#f-from[aria-invalid], #f-to[aria-invalid]' : '#f-from[aria-invalid]'); if (odd) return odd.focus(); /* its own message says how to write it */ if (bad) return $(all ? '#f-to' : d.start === null ? '#f-a' : '#f-b').focus();
   const was = editing; savedAt = performance.now(); ui.close('ed'); shown.add(d.cal); drawCals();
   if (was.id) change(`Saved. ${d.title}, ${when(d)}`, () => { Object.assign(byId(was.id), d); }); else change(`Added ${d.title}, ${when(d)}`, () => { E.push({ ...d, id: nextId++ }); });
   after?.(d); requestAnimationFrame(() => { const n = $(`[data-ev="${was.id ?? nextId - 1}"]:not([aria-hidden] *)`) ?? $(`[data-day="${d.from}"]`), r = n?.getBoundingClientRect(); n?.focus({ focusVisible: false, preventScroll: true }); if (n?.matches('.e, .entry, .it, .b') && (r.top < 140 || r.bottom > innerHeight - 180)) n.scrollIntoView({ block: 'center' }); }); // where it landed is in view, clear of the message
@@ -320,7 +326,7 @@ let tasks = [
   { id: 't4', title: 'Floor plan, Avocet Theatre foyer', len: 180, due: '2026-12-30' }, { id: 't5', title: 'Check open invoices before the month ends', len: 45, due: '2026-12-31' }, { id: 't6', title: 'Photos of finished jobs for the website', len: 90, due: null },
 ].map((t) => ({ ...t, day: null, start: null }));
 const px = () => parseFloat(getComputedStyle($('.plan')).getPropertyValue('--hour')) / 60, y = (m) => (m - FROM) * px() + 10;
-const busy = (day, but) => [...E.filter((e) => e.start !== null && e.from === day).map((e) => ({ title: e.title, start: e.start, end: e.end })), ...tasks.filter((t) => t.day === day && t.id !== but).map((t) => ({ title: t.title, start: t.start, end: t.start + t.len }))].sort((a, b) => a.start - b.start);
+const busy = (day, but) => [...E.filter((e) => e.start !== null && e.from === day && e.id !== but).map((e) => ({ title: e.title, start: e.start, end: e.end })), ...tasks.filter((t) => t.day === day && t.id !== but).map((t) => ({ title: t.title, start: t.start, end: t.start + t.len }))].sort((a, b) => a.start - b.start);
 const closed = (day) => [0, 6].includes(fromIso(day).getDay()) || E.some((e) => e.from <= day && e.to >= day && /closed/.test(e.title));
 /* Free stretches between opening and closing, from now on when it is today. The start is rounded up to a quarter. */
 function gaps(day, but) {
@@ -369,7 +375,7 @@ function put(id, start) { const t = task(id), day = iso(at), hit = busy(day, id)
 const back = (id) => act(`${task(id).title} is back in the list`, () => Object.assign(task(id), { day: null, start: null }), `[data-task="${id}"]`);
 document.addEventListener('click', (x) => {
   if (dragged) return; const q = (s) => x.target.closest(s); let b;
-  if ((b = q('[data-task]'))) { const id = b.dataset.task; picked = picked === id && !small() ? null : id; if ($('#pick').open) ui.close('pick'); render(); if (picked) ($('#day [data-put]') ?? $('#dayv')).scrollIntoView({ block: 'center' }); (small() ? $('#day [data-put]') ?? $('[data-jump]', $('#dock')) : $(`[data-task="${id}"]`, $('#tray')))?.focus({ preventScroll: true, focusVisible: false }); }
+  if ((b = q('[data-task]'))) { const id = b.dataset.task; picked = picked === id && !small() ? null : id; if ($('#pick').open) { ui.close('pick'); clearToasts(); } render(); if (picked) ($('#day [data-put]') ?? $('#dayv')).scrollIntoView({ block: 'center' }); (small() ? $('#day [data-put]') ?? $('[data-jump]', $('#dock')) : $(`[data-task="${id}"]`, $('#tray')))?.focus({ preventScroll: true, focusVisible: false }); }
   else if ((b = q('[data-put]'))) put(picked, +b.dataset.put); else if ((b = q('[data-back]'))) back(b.dataset.back); else if (q('[data-unpick]')) { picked = null; render(); }
   else if ((b = q('[data-jump]'))) { at = fromIso(b.dataset.jump); render(); $('#day [data-put]')?.scrollIntoView({ block: 'center' }); $('#day [data-put]')?.focus({ preventScroll: true }); }
   else if (q('[data-split]')) { const t = task(picked), a = Math.min(longest(iso(at)), Math.floor((t.len - STEP) / STEP) * STEP); act(`Split into ${dur(a)} and ${dur(t.len - a)}`, () => { const i = tasks.indexOf(t); tasks.splice(i, 1, { ...t, title: `${t.title}, part 1`, len: a, part: 1 }, { ...t, id: `${t.id}b`, title: `${t.title}, part 2`, len: t.len - a, part: 2 }); }, `[data-task="${picked}"]`); }
@@ -378,21 +384,28 @@ document.addEventListener('click', (x) => {
   else if (q('#jump')) { const p = $('#jumper'); $('#jumpcal').uiSet(iso(at)); if (p.matches(':popover-open')) ui.hide(p); else ui.show(p, $('#jump')); }
   else if (q('[data-open-pick]') && tasks.some((t) => !t.day)) ui.open('pick');
 });
-/* carry a task: from the list to a time, to another time, or back to the list */
+/* carry a task: from the list to a time, to another time, or back to the list. An event is carried to another time. In a free stretch, draw a new one. */
+const held = (h) => { if (!h.ev) return task(h.id); const e = byId(h.id); return { id: e.id, title: e.title, len: e.end - e.start, day: e.from }; };
+const minuteAt = (x) => (x.clientY - $('#day').getBoundingClientRect().top - 10) / px() + FROM;
+function moveEvent(id, start) { const e = byId(id), end = start + e.end - e.start; if (start === e.start) return render(); const hit = over({ ...e, start, end }); change(`Moved ${e.title} to ${span(start, end)}.${e.repeat ? ' The others stay.' : ''}${hit ? ` ${hit}.` : ''}`, () => Object.assign(byId(id), { start, end })); }
 let hold = null, dragged = false;
-document.addEventListener('pointerdown', (x) => { if (x.button || x.pointerType === 'touch' || x.target.closest('[data-back]')) return; const b = x.target.closest('#tray [data-task], [data-placed]'); if (b) { const id = b.dataset.task ?? b.dataset.placed, r = b.getBoundingClientRect(); hold = { id, el: b, x: x.clientX, y: x.clientY, grab: b.dataset.placed ? (x.clientY - r.top) / px() : 10 }; } });
+document.addEventListener('pointerdown', (x) => { if (x.button || x.pointerType === 'touch' || x.target.closest('[data-back]')) return; const b = x.target.closest('#tray [data-task], [data-placed]'); if (b) { const id = b.dataset.task ?? b.dataset.placed, r = b.getBoundingClientRect(); hold = { id, el: b, x: x.clientX, y: x.clientY, grab: b.dataset.placed ? (x.clientY - r.top) / px() : 10 }; return; }
+  const e = x.target.closest('#day [data-ev]'), f = x.target.closest('#day [data-new]'); if (e) hold = { ev: true, id: +e.dataset.ev, el: e, x: x.clientX, y: x.clientY, grab: minuteAt(x) - byId(e.dataset.ev).start };
+  if (f) { const lo = +f.dataset.new, hi = +f.dataset.end, a = Math.max(lo, Math.min(hi - STEP, Math.floor(minuteAt(x) / STEP) * STEP)); hold = { lo, hi, from: a, a, z: a + STEP, el: f, x: x.clientX, y: x.clientY }; } });
 addEventListener('pointermove', (x) => {
   if (!hold || (!hold.on && Math.hypot(x.clientX - hold.x, x.clientY - hold.y) < 5)) return; if (!hold.on) { hold.on = true; picked = null; hold.el.classList.add('is-lifted'); document.body.style.cursor = 'grabbing'; getSelection().removeAllRanges(); }
-  const t = task(hold.id), d = $('#day').getBoundingClientRect(), v = $('#dayv').getBoundingClientRect(), inDay = x.clientX > v.left && x.clientX < v.right && x.clientY > v.top - 20 && x.clientY < v.bottom + 20; $('.is-ghost')?.remove(); hold.start = null;
-  $('#tray').classList.toggle('is-target', !!t.day && !inDay); let text = t.day ? 'Back to the list' : `${dur(t.len)}. Drop it on a time`;
+  if (hold.from !== undefined) { const m = Math.max(hold.lo, Math.min(hold.hi, Math.round(minuteAt(x) / STEP) * STEP)); hold.a = Math.min(hold.from, m); hold.z = Math.max(hold.from + STEP, m); $('.is-ghost')?.remove(); $('#day').insertAdjacentHTML('beforeend', `<div class="b is-ghost" style="top:${y(hold.a) + 1}px;height:${(hold.z - hold.a) * px() - 2}px"><span><b>New event</b></span><time>${span(hold.a, hold.z)}</time></div>`); return; }
+  const t = held(hold), d = $('#day').getBoundingClientRect(), v = $('#dayv').getBoundingClientRect(), inDay = x.clientX > v.left && x.clientX < v.right && x.clientY > v.top - 20 && x.clientY < v.bottom + 20; $('.is-ghost')?.remove(); hold.start = null;
+  $('#tray').classList.toggle('is-target', !hold.ev && !!t.day && !inDay); let text = hold.ev ? 'Stays where it was' : t.day ? 'Back to the list' : `${dur(t.len)}. Drop it on a time`;
   if (inDay) { const raw = (x.clientY - d.top - 10) / px() + FROM - hold.grab, day = iso(at); let s = Math.max(FROM, Math.min(1110 - t.len, Math.round(raw / STEP) * STEP)); const near = gaps(day, t.id).filter((g) => g.end - g.start >= t.len).map((g) => Math.max(g.start, Math.min(g.end - t.len, s))).sort((a, b) => Math.abs(a - s) - Math.abs(b - s))[0]; if (near !== undefined && Math.abs(near - s) <= 20) s = near;
     const hit = busy(day, t.id).find((b) => b.start < s + t.len && b.end > s); hold.start = s; text = `${span(s, s + t.len)}${hit ? `. Overlaps ${hit.title}` : ''}`; $('#day').insertAdjacentHTML('beforeend', `<div class="b is-ghost${hit ? ' is-bad' : ''}${t.len < 40 ? ' is-low' : ''}" style="top:${y(s) + 1}px;height:${t.len * px() - 2}px"><span><b>${esc(t.title)}</b></span><time>${span(s, s + t.len)}</time></div>`); }
   let p = $('.tip'); if (!p) { p = document.createElement('div'); p.className = 'tip'; document.body.append(p); } p.textContent = text; p.style.transform = `translate(${Math.min(x.clientX + 14, innerWidth - p.offsetWidth - 8)}px, ${Math.min(x.clientY + 18, innerHeight - p.offsetHeight - 8)}px)`;
 });
-function letGo(keep) { if (!hold) return; const h = hold; hold = null; if (!h.on) return; dragged = true; setTimeout(() => { dragged = false; }); $('.is-ghost')?.remove(); $('.tip')?.remove(); document.body.style.cursor = ''; $$('.is-lifted').forEach((n) => n.classList.remove('is-lifted')); const out = $('#tray').classList.contains('is-target'); $('#tray').classList.remove('is-target'); if (!keep) return; if (h.start !== null && h.start !== undefined) put(h.id, h.start); else if (out) back(h.id); else render(); }
+function letGo(keep) { if (!hold) return; const h = hold; hold = null; if (!h.on) return; dragged = true; setTimeout(() => { dragged = false; }); $('.is-ghost')?.remove(); $('.tip')?.remove(); document.body.style.cursor = ''; $$('.is-lifted').forEach((n) => n.classList.remove('is-lifted')); const out = $('#tray').classList.contains('is-target'); $('#tray').classList.remove('is-target'); if (!keep) return; if (h.from !== undefined) edit({ ...blank(iso(at), h.a), end: h.z }); else if (h.ev && h.start !== null && h.start !== undefined) moveEvent(h.id, h.start); else if (h.start !== null && h.start !== undefined) put(h.id, h.start); else if (out) back(h.id); else render(); }
 addEventListener('pointerup', () => letGo(true)); addEventListener('pointercancel', () => letGo(false));
 addEventListener('keydown', (x) => {
   if (x.key === 'Escape') { if (hold?.on) letGo(false); else if (picked && !$('dialog[open]')) { const id = picked; picked = null; render(); $(`[data-task="${id}"]`)?.focus(); } }
+  const v = x.altKey && x.target.closest?.('#day [data-ev]'), s = { ArrowUp: -STEP, ArrowDown: STEP }[x.key]; if (v && s) { x.preventDefault(); const e = byId(v.dataset.ev); moveEvent(e.id, Math.max(FROM, Math.min(1110 - e.end + e.start, e.start + s))); }
   const p = x.target.closest?.('[data-placed]'); if (p && x.target === p) { const t = task(p.dataset.placed), n = { ArrowUp: -STEP, ArrowDown: STEP }[x.key]; if (n) { x.preventDefault(); put(t.id, Math.max(FROM, Math.min(1110 - t.len, t.start + n))); } if (x.key === 'Delete' || x.key === 'Backspace') { x.preventDefault(); back(t.id); } }
 });
 const turn = (n) => { at = addDays(at, n); render(); }; $('#prev').onclick = () => turn(-1); $('#next').onclick = () => turn(1); $('#today').onclick = () => { at = TODAY; render(); };

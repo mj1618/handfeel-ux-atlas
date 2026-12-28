@@ -3,7 +3,7 @@
 
 Tasks without a time wait in a list; drag one onto a free hour of the day.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: People who plan their own day around fixed appointments, and jobs that still need a slot.
@@ -31,7 +31,8 @@ Rebuild it with the product's own components.
 3. If no stretch is long enough, the list says so under the task: “Needs 3 h. The longest free time today is 1 h 30 min.” It offers the first day with enough room, or two parts
 4. Drag a placed task to another time, or back to the list. The cross does the same
 5. Every step says what happened and offers Undo
-6. Press an appointment: its details, with Edit and Delete. Press free time: the form for a new event, one hour from the half hour that was pressed
+6. Press an appointment: its details, with Edit and Delete. Drag it to another hour: it moves, with Undo
+7. Press free time: the form for a new event, one hour from the half hour that was pressed. Draw over free time to set the length as well
 
 ## Behaviour
 
@@ -58,7 +59,7 @@ Rebuild it with the product's own components.
 
 - Tab: through the list, then the day
 - Enter on a task: choose it and mark the times. Enter on a time: put it there
-- Arrow up, down on a placed task: 15 minutes earlier or later
+- Arrow up, down on a placed task: 15 minutes earlier or later. Alt + arrow up or down does it on an appointment
 - Delete: back to the list
 - Escape: give up choosing or dragging
 
@@ -88,21 +89,23 @@ The day fills the screen, with one button at the bottom: “Schedule a task (6)�
 - voice: “Find an hour for the quote” proposes the first time that fits and waits for a yes.
 - watch: Only the next placed task, with Done and Later.
 - Equivalent to [Resource day schedule](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.
-- Equivalent to [Trip itinerary by day](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.
 
 ## Also consider
 
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
+- [Agenda with free gaps](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/agenda-with-free-gaps.md): A day-by-day list where each free gap is its own row, with a button to fill it.
+- [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md): Put an event in the calendar, once or repeatedly, and change it later.
 - Alternative to [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
+- Alternative to [Staff day timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
 
 ## Tested by agents, not by people
 
-- Feel: Good company for one working day; it has no answer to questions about weeks.
-- Reached 8 of 10 goals, 3 presses on average, ease 4.3 of 7
-- Easy: A task goes to a free hour in one drag, or three presses on a phone; Says when a task is too long for the day, and offers the next day with room or two parts
-- Hard: No sign of which other days are full or free; Every task needs a length before it is any use
-- Still open: Side-by-side entries on a phone show only the start of the name
+- Feel: Good company for one working day. Questions about other days mean stepping through them.
+- Reached 14 of 16 goals, 3.5 presses on average, ease 4.9 of 7
+- Easy: The three-hour job found its place in 3 presses; Every free stretch says how long it is
+- Hard: No sign of which other days are full or free; Every task needs a length first
+- Still open: A 15-minute task right before an appointment is drawn beside it, as if they overlapped; Side-by-side entries on a phone show only the start of the name
 - Verdict: ship

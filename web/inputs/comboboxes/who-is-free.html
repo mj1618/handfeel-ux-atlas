@@ -195,7 +195,7 @@
   const showing = (state) => hf.preview || state !== 'default' || !matchMedia('(max-width: 640px)').matches;
 
   /* ---------- The team, and how their day looks right now ---------- */
-  const state = ui.state;
+  const state = ui.state === 'open' ? 'default' : ui.state;
   const person = (name, short, tint, team, open, more) => ({ name, short, tint, team, open, free: 0, back: '', ...more });
   const STAFF = [
     person('James Chen', 'JC', 1, 'Support', 1), person('Priya Patel', 'PP', 4, 'Billing', 2), person('Emma Wilson', 'EW', 5, 'Support', 4),
@@ -260,7 +260,7 @@
     if (state === 'chosen') field.set(STAFF[0]);
     if (state === 'team') field.set(TEAMS[0]);
     if (state === 'filtered') { field.input.focus({ preventScroll: true }); field.type('emma', true); }
-    if (!['default', 'all-busy'].includes(state) || !showing(state)) return;
+    if (!['default', 'all-busy'].includes(state) || !showing(ui.state)) return;
     if (hf.preview) field.box.classList.add('is-focus'); else if (state !== 'default') field.input.focus({ preventScroll: true });
     field.open('', true);
   });

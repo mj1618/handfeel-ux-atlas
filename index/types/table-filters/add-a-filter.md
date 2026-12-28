@@ -3,7 +3,7 @@
 
 One Add filter button offers every field; each condition becomes a chip you can edit.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Records with ten or more fields, where each person uses a different two or three
@@ -103,8 +103,8 @@ Chips wrap, 40 px high, with a 44 px cross. Add filter and every chip part open 
 ## Tested by agents, not by people
 
 - Feel: Long-winded with the mouse, quick with the keyboard: "milton" Enter, "overdue" Enter. The chips then say exactly what was asked.
-- Reached 10 of 10 goals, 4.9 presses on average, ease 6.2 of 7
+- Reached 12 of 16 goals, 3.9 presses on average, ease 4.8 of 7
 - Easy: A value can be typed without knowing its field, days and amounts too; "is not" sits on the chip where one looks for it; Removing one filter is a single press
 - Hard: Seven to nine presses for two filters with the mouse; Nothing shows which fields exist until Add filter is pressed
-- Still open: Minor: the "is" part of a chip is 27 px wide and 38 px high on a phone.
+- Still open: Minor: the "is" part of a chip is 27 px wide and 38 px high on a phone.; This demo has no search by name, so goals 5 and 7 could not be done. That is the demo and not the approach: put a search box beside the chips.
 - Verdict: ship

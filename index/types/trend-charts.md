@@ -4,7 +4,7 @@
 See how a number changes over time, and read any point exactly.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: line chart, line graph, area chart, time series, trend chart, multi-line chart, year over year chart, small multiples, annotated chart, forecast chart, chart with range slider.
+9 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: line chart, line graph, area chart, time series, trend chart, multi-line chart, year over year chart, small multiples, annotated chart, forecast chart, chart with range slider, stacked area chart, stacked area graph, 100% stacked area chart, indexed chart, rebased chart, percent change chart, growth comparison chart.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,9 +12,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you show one number over time: **Line chart** (`single-line`). One line with a readable scale answers it. Add more only when somebody asks a second question.
 - If people ask whether this is better than last year: **Period comparison line chart** (`this-and-last`). Business figures have seasons. In the test it took the same days last year to see that the drop in December was normal.
 - If two to six named things share one unit: **Multi-line chart with direct labels** (`several-named-lines`). Names at the line ends are read faster than a legend, and the lines can be compared directly.
+- If the parts add up to a total, and the total matters as much: **Stacked area chart** (`stacked-area`). One point gives the total and every share. Only the lowest band and the total can be followed by eye, so take lines when each part counts.
+- If people ask what grew fastest, and the sizes are very different: **Indexed line chart** (`common-start`). Every line starts at 0%, so small and large are judged alike. In the test the title named the fastest without a press. Keep the amounts beside it.
 - If there are seven or more things, or one is far bigger than the rest: **Small multiples** (`small-multiples`). Each gets its own small chart, so none hides behind another and the odd one stands out. The sum is written above.
 - If the next question is always why it jumped: **Annotated line chart** (`with-what-happened`). In the test it was the only one that gave the reason for a jump: the note stands at the point itself.
 - If somebody has to plan stock, staff or cash: **Forecast chart with range** (`what-may-come`). A likely range shows how far off the plan may be. It says little about the past, so keep another chart beside it.
+- If people ask about any stretch of days in long data: **Line chart with range zoom** (`zoom-into-a-stretch`). In the test it was the only one that could add up 10 May to 20 June. It has more controls than the others.
 
 ## Compare
 
@@ -23,9 +26,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Line chart | How did it go? | One | Point, in a small box | Only says it is unfinished | One number per period | Very good |
 | Period comparison line chart | Better than last year? | Two | Point: both and the difference | Yes: same days last year | Two years | Very good |
 | Multi-line chart with direct labels | Which one grows, which shrinks? | Two to six, rest grey | Point: values beside the names | Only says it is unfinished | One series per name | Good up to five |
+| Stacked area chart | What is the total made of? | Two to five bands, rest grey | Point: amount and share of each | Only says it is unfinished | Parts that add up, none negative | Good up to five |
 | Annotated line chart | Why did it jump? | One | Point, or press a note | Only if somebody wrote a note | Somebody who writes notes | Good, with a list below |
 | Small multiples | Which one behaves differently? | Seven to forty | Point once: all, and the sum | Open one: year before in grey | One series per name | Good, but long |
 | Forecast chart with range | What comes next? | One, and a range | Point: forecast and range | Yes: inside the range or not | A full year or more | Good, but only 13 past weeks |
+| Indexed line chart | Which grew most since then? | Two to six, and the total | Point: percent and rounded amount | Yes, with 12 months per point | Two years for 12-month points | Good, start is typed |
 | Line chart with range zoom | What happened that week? | One, or two stretches | Choose a stretch, then point | Yes, after choosing a year earlier | Long, daily or finer | Works, exact dates are typed |
 
 ## Options
@@ -45,22 +50,32 @@ This year as a strong line, last year in grey; pointing gives both and the diffe
 Each line has its name and value at its end; press one to turn the others grey. Best for: Two to six named things in one unit: channels, shops, products, teams, plans. Avoid when: There are more than six that matter equally, or one is ten times the rest: use small multiples. In the test: Name and amount sit together at the line, so nothing has to be matched. A jump can be traced to one line.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/several-named-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/several-named-lines-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/several-named-lines.html)
 
-### 4. Annotated line chart (`with-what-happened`)
+### 4. Stacked area chart (`stacked-area`)
+
+Coloured bands add up to the total; press a band to put it at the bottom. Best for: Two to five parts of one total over at least ten or so dates: sales by channel, costs by kind, visits by source, storage by team. Avoid when: Each part matters by itself, parts overtake each other, or values can be negative: use lines. Fewer than about ten dates: use stacked columns. In the test: The whole comes first, the parts follow with amount and share. By eye you can trust the top and the bottom, for the rest you point.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/stacked-area.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/stacked-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/stacked-area-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/stacked-area.html)
+
+### 5. Annotated line chart (`with-what-happened`)
 
 Notes above the line mark what happened; press one to compare before and after. Best for: Explaining jumps to people who were not there: launches, price changes, outages, campaigns. Avoid when: Nobody will write the notes, or the chart is a small tile. In the test: The only one that says why. The reason is read before the number.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/with-what-happened.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/with-what-happened.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/with-what-happened-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/with-what-happened.html)
 
-### 5. Small multiples (`small-multiples`)
+### 6. Small multiples (`small-multiples`)
 
 One small chart for each thing, in a grid; pointing at one reads the same week in all. Best for: Seven to forty things of one kind: product types, shops, regions, servers, staff. Avoid when: There are only two to six: one chart with named lines compares them better. In the test: The eye goes along the shapes and stops at the odd one. Questions about the whole need the table.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/small-multiples.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/small-multiples.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/small-multiples-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/small-multiples.html)
 
-### 6. Forecast chart with range (`what-may-come`)
+### 7. Forecast chart with range (`what-may-come`)
 
 The line goes on past today as a dashed line inside a band that gets wider. Best for: Planning stock, staff and cash from figures with a yearly pattern. Avoid when: There is less than a year of data, or nobody can say how the forecast is made. In the test: Made for looking ahead. The likely range is easier to believe than one number, and ticking a plan answers at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/what-may-come.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/what-may-come.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/what-may-come-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/what-may-come.html)
 
-### 7. Line chart with range zoom (`zoom-into-a-stretch`)
+### 8. Indexed line chart (`common-start`)
+
+Every line starts at 0% and shows how much it grew since the day you pick. Best for: Comparing the growth of things of very different size: a small and a large shop, channels, plans, regions, funds. Avoid when: The amounts themselves are the question, there is only one line, or some things have no value at the start. In the test: One question, answered at once: who grew most. Everything else takes longer than in the other charts, and what a point holds must be read first.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/common-start.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/common-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/common-start-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/common-start.html)
+
+### 9. Line chart with range zoom (`zoom-into-a-stretch`)
 
 A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in. Best for: Years of daily data, or anything finer: sales, energy, prices, traffic, measurements. Avoid when: There are fewer than about 60 points. A period menu is enough then. In the test: A tool more than a picture. It asks for a choice first and then answers questions the others cannot.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/zoom-into-a-stretch.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/zoom-into-a-stretch.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/zoom-into-a-stretch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/zoom-into-a-stretch.html)
@@ -79,6 +94,11 @@ A slim chart of all the data below; drag its handles, or drag on the chart, to z
 - A title that only names the data. Say what it shows: Sales are 18% ahead of 2025
 - Drawing the chart again under a finger or the focus. If the pressed line or name is replaced, the box closes at once or the focus is lost: update parts, do not replace them
 - A table of twelve months that is cut off neatly after July. It reads as complete
+- Stacking things that do not add up, such as averages, percentages or visitors who are counted twice. The top edge then means nothing
+- Reading the shape of a middle band. It rises when the band below it rises, even if it shrinks itself
+- Growth measured from an odd day: a holiday or a sale as the start makes every line look wrong. Start from a longer average
+- Names or bands that change places when pressed, without a pause: the second half of a double press then hits another one
+- Moving a chosen date to the end of its week or month without saying so
 
 ## Test results
 
@@ -86,7 +106,9 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 
 - Best for Business figures with seasons: **Period comparison line chart**. Better or worse needed no press, one exact month needed one, at both widths, ease 7. It showed that July was out of line, not why.
 - Best for One number on a dashboard or a record: **Line chart**. The best month needed no press and an exact month one, ease 7. It cannot say whether that is good.
-- Best for Two to six channels, shops or plans in one unit: **Multi-line chart with direct labels**. One point gave every amount and the sum. It was the only one to show that a jump came from the online store alone.
+- Best for Two to six channels, shops or plans in one unit: **Multi-line chart with direct labels**. One point gave every amount and the sum. A jump can be traced to one line, and a small part can be judged by eye, which the stacked bands did not allow.
+- Best for A total and what it is made of: **Stacked area chart**. The only one of the four compared that gave the share of the biggest seller in the best month: one press, 55%, ease 7. For small parts it took two points where a line shows it by eye.
+- Best for Growth of things of very different size: **Indexed line chart**. The fastest one is the title, no press, ease 7, and growth since a chosen day took two. It reached four of nine goals, so put it beside a chart with amounts.
 - Best for Explaining jumps to people who were not there: **Annotated line chart**. The only option that gave the reason for the jump: no press on a wide screen, one on a phone.
 - Best for Any stretch of dates in long daily data: **Line chart with range zoom**. The only one that could add up 10 May to 20 June, in two presses. It reached four of five goals, but took two or three presses where the period comparison took none or one.
 - Best for Finding the odd one among seven or more: **Small multiples**. The two types that fell are visible at once. For the whole, only the table helped, and single weeks are easily missed by one.
@@ -98,15 +120,21 @@ Goals:
 3. Tell whether trade is better than twelve months ago, and by how much.
 4. Takings jumped for a moment in the cold part of the year. Find out what was behind it.
 5. Hard case: add up what came in from the tenth of May to the twentieth of June.
+6. Say what part of the takings in the busiest month came from the biggest seller.
+7. Of all parts of the business, large or small, name the one that has picked up fastest, and by how much.
+8. Take one of the smaller parts of the business and say whether its ninth month was better than its first.
+9. Take the first of July last year as the beginning and say how far the biggest seller has moved since.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
 | Line chart | 2/5 | 0.8 | 2/5 | 3.6 | 2/5 | 0.8 | 2/5 | 3.6 | 6 |
 | Period comparison line chart | 3/5 | 0.8 | 3/5 | 5 | 3/5 | 0.8 | 3/5 | 5 | 4 |
-| Multi-line chart with direct labels | 2/5 | 1.2 | 3/5 | 3.6 | 2/5 | 1.2 | 3/5 | 3.6 | 4 |
+| Multi-line chart with direct labels | 3/9 | 1.3 | 5/9 | 3.3 | 3/9 | 1.3 | 5/9 | 3.3 | 8 |
+| Stacked area chart | 4/9 | 1.2 | 5/9 | 3.8 | 4/9 | 1.2 | 5/9 | 3.8 | 8 |
 | Annotated line chart | 2/5 | 1 | 2/5 | 3.4 | 2/5 | 1.2 | 2/5 | 3.2 | 6 |
-| Small multiples | 2/5 | 1.6 | 2/5 | 3.4 | 2/5 | 1.8 | 1/5 | 3.2 | 7 |
+| Small multiples | 4/9 | 1.3 | 5/9 | 3.3 | 4/9 | 1.4 | 3/9 | 2.9 | 11 |
 | Forecast chart with range | 1/5 | 1 | 1/5 | 2.4 | 1/5 | 1 | 1/5 | 2.2 | 8 |
+| Indexed line chart | 4/9 | 1.6 | 5/9 | 3.6 | 4/9 | 1.6 | 5/9 | 3.6 | 8 |
 | Line chart with range zoom | 4/5 | 2.4 | 4/5 | 5.2 | 4/5 | 2.2 | 4/5 | 5.2 | 3 |
 
 ## On other devices

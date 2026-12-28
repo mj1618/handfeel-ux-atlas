@@ -4,7 +4,7 @@
 The average, a bar for each star, and the reviews. Press a bar to read only those.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops, bookings and marketplaces, where people read the bad reviews before they decide
 - Avoid when: There are fewer than five reviews: show the plain list
@@ -96,3 +96,11 @@ One column: average, bars with rows of 44 px, qualities, photo strip that scroll
 - [Star rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/star-rating.md): Five stars in a row. Press one to give your score, press another to change it.
 - Alternative to [Trust profile](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
 - Alternative to [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/many-voices.md) in Testimonials and social proof: Many short quotes in columns; press a topic to read only those, problems included.
+
+## Tested by agents, not by people
+
+- Feel: The bar for one star is the first thing you press, and it answers with exactly those reviews.
+- Reached 4 of 10 goals, 0.2 presses on average, ease 3.4 of 7
+- Easy: One press to the bad reviews; The page scrolls to the list on a phone; The reply of the shop stands with the complaint
+- Hard: Two filters together can leave nothing, and only one button clears both; On a phone the list starts almost a screen down
+- Verdict: ship

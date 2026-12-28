@@ -267,7 +267,7 @@
   const RECENT = [4, 7, 8, 3, 0].map((i) => CUSTOMERS[i]);
   const people = (n) => `${count(n)} ${n === 1 ? 'customer' : 'customers'}`;
 
-  const state = ui.state;
+  const state = ui.state === 'near-match' ? 'default' : ui.state;
   /** Names a slip or a mishearing away: each word typed has a partner that differs by at most two letters. */
   const almost = (q) => {
     const w = split(q).filter((x) => /[a-z]/.test(x)); if (w.length < 2 || w.join('').length < 6) return [];
@@ -343,7 +343,7 @@
     const start = { default: 'Jon Stevens', 'no-match': 'Ngozi Whitcombe', 'cannot-add': 'Ngozi Whitcombe' }[state];
     if (state === 'adding' || state === 'created') startAdding('Jon Stevens');
     if (state === 'created') { mail.value = 'jon@stevensdesign.example'; add(); }
-    if (!start || !showing(state)) return;
+    if (!start || !showing(ui.state)) return;
     if (hf.preview) field.box.classList.add('is-focus'); else if (state !== 'default') field.input.focus({ preventScroll: true });
     field.type(start, true);
   });

@@ -4,12 +4,12 @@
 Texts scroll past while one picture stays in place and changes with them.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One thing that goes through three to five stages, such as an invoice, an order or a report, told once on the page
 - Avoid when: Features are unrelated, visitors come to look something up, or most of them are on a phone
 - Gains: People see exactly what changes from stage to stage; No press needed: scrolling is enough; Text and picture are always side by side
-- Costs: Takes two or more screens of height; Slow for people who only want the last part; On a phone the effect is gone
+- Costs: Takes two or more screens of height; Slow for people who only want the last part; On a phone the effect is gone; One object only: anything outside it, such as what the customer sees, is never shown
 - Seen in: Aceternity UI (as a ready part), The Pudding (visual articles)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/sticky-scroll-features.html (add `?state=third`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/sticky-scroll-features.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/sticky-scroll-features-phone.jpg)
@@ -21,6 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Right: one panel, 520 px high, that stays in the middle of the screen, with the same object in its current state
 4. Under the picture: the names of all stages as small buttons
 5. The next section of the page follows straight after, so it is clear where the story ends
+6. At the end, a quiet link to everything the section leaves out: "All 26 features". It opens a plain list in groups, with the dearer plan marked
 
 ## Flow
 
@@ -80,3 +81,11 @@ Under 860 px nothing sticks. Each text is followed by its own picture; from the 
 - [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-tabs-with-screenshot.md): Press a feature on the left and the large picture on the right changes.
 - [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
 - Alternative to [Alternating feature rows](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/alternating-feature-rows.md): Text and picture side by side, one feature per row, changing sides.
+
+## Tested by agents, not by people
+
+- Feel: A clear little story if you go along with it. Slow if you came with a question.
+- Reached 8 of 10 goals, 0.6 presses on average, ease 3.4 of 7
+- Easy: The change from late to paid is easy to follow in one place; The stage names let you jump and go back
+- Hard: The time until the money arrives comes in the last stage only; Never shows what the customer sees; The way to everything else is at the very end
+- Verdict: ship-with-caveats

@@ -14,7 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there is a lot to tell, and people come back for one part of it: **Listing with section menu** (`listing-with-section-menu`). One bar names every part and jumps there. Nothing is folded away, and both buttons stay in the bar.
 - If nobody signs without having been there: selling, long lets, used cars: **Viewing request listing** (`viewing-request-listing`). The page asks for one small step, a time to visit, and prepares people for it.
 - If it sells by its looks, and people open many listings one after another: **Split screen with photo wall** (`split-screen-photo-wall`). Pictures and words are on screen at the same time, and a press on the floor plan shows that room.
-- If your visitors have an account and search for weeks, with needs that differ from person to person: **Must-have checklist listing** (`must-have-checklist-listing`). The page answers their own list first and says what does not fit. If the area rules most homes out, use location-first-listing in its place.
+- If your visitors have an account and search for weeks, with needs that differ from person to person: **Must-have checklist listing** (`must-have-checklist-listing`). The page answers their own list first and says what does not fit.
+- If the way to work decides: homes to live in, offices or student rooms: **Location first listing** (`location-first-listing`). Travel times to people's own places come first, and in the test a new place was added in one go. Pictures come late: the first was two scrolls down at a desk.
 
 ## Compare
 

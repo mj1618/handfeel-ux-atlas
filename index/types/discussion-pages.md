@@ -3,60 +3,60 @@
 
 Read what was said, find the answer that counts, and add mine.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: thread page, forum topic, forum thread, Q&A page, question page, comments page, comment thread, topic page, community question, discussion board.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+6 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: thread page, forum topic, forum thread, Q&A page, question page, comments page, comment thread, topic page, community question, discussion board, threaded comments, nested comments, Stack Overflow style page, accepted answer page, thread summary.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If people ask questions that have an answer: how-to, support, courses: **Best answer first (Q&A)** (`best-answer-first`). Most visitors come from a search and leave after one answer. It has to be the first thing below the question.
-- If it is a talk, news or a project update, and the same people come back: **Chronological thread** (`chronological-thread`). Everybody reads the same story in the same order, and new posts are always at the end.
-- If many strangers comment and side talks are normal: **Nested replies** (`nested-replies`). A side talk can be folded away. Below 20 comments the indents only make it harder to read.
-- If threads pass 50 posts and people come late or have to decide: **Summary on top** (`summarised-discussion`). Put it on top of any other layout. Every line needs its posts, a date and a way to object.
-- If several long answers have to be compared or marked at a desk: **Split view** (`split-view-discussion`). The list of answers stays while you read one. On a phone it is only a list and a page.
-- If the same few fixes are tried by many people with different results: **Grouped by solution** (`grouped-by-solution`). Counts who it worked for instead of who liked it. Needs somebody who sorts posts now and then.
+- If people ask questions that have an answer: how-to, support, courses: **Best answer first (Q&A)** (`best-answer-first`). The advice and what came of it stood together at the top. Nobody had to press anything to find them.
+- If it is a talk, news or a project update, and the same people come back: **Chronological thread** (`chronological-thread`). One press showed all nine new posts together. Three other layouts spread them over the page and took nine.
+- If many strangers comment and side talks are normal: **Nested replies** (`nested-replies`). The objection stands right under the advice, so both sides are read together. New posts are harder to collect.
+- If threads pass 50 posts and people come late or have to decide: **Summary on top** (`summarised-discussion`). One screen named the advice, who it failed for and what is new. Every line needs its posts, a date and a way to object.
+- If several long answers have to be compared or marked at a desk: **Split view** (`split-view-discussion`). The list of answers stays while you read or write. On a phone it is only a list and a page.
+- If the same few fixes are tried by many people with different results: **Grouped by solution** (`grouped-by-solution`). "Good if" and "Not if" told which advice suits before anything was opened. Somebody has to sort the posts.
 
 ## Compare
 
-| Option | Finding the answer that counts | Seeing what is new | Following who answers whom | With 800 posts | Extra work for the team | On a phone |
+| Option | Finding the answer that counts | Seeing what is new | Following who answers whom | Does this advice suit me? | Extra work for the team | On a phone |
 |---|---|---|---|---|---|---|
-| Chronological thread | Link to it, or read on | Best: all together at the end | Link to the post before | Good with a bar in time | None | Same page, jump bar below |
-| Best answer first (Q&A) | Best: first below the question | Spread out: step through them | Comments under one answer | Good: the rest sinks | Someone has to accept | Same page |
-| Nested replies | By votes, among side talks | Spread out and partly folded | Best: you see it | Good when folded | Watch quarrels in branches | Three levels, then own page |
-| Summary on top | Two sentences with sources | Own summary of the new posts | Only in the talk below | Best: made for it | Check reports of mistakes | Same page |
-| Split view | Top of the list | Count on each answer | One answer at a time | Good: list stays short | None | List, then page |
-| Grouped by solution | By how often it worked | Count on each suggestion | Kept inside a suggestion | Best: still five rows | Sort posts now and then | Rows, each opens in place |
+| Chronological thread | Link to it, result comes later | Best: one press, all together | Link to the post before | Read everything | None | Same page, jump bar below |
+| Best answer first (Q&A) | Best: advice and result on top | Spread out: step through them | Comments under one answer | Open the comments of three answers | Someone has to accept | Same page |
+| Nested replies | By votes, among side talks | Spread out and partly folded | Best: you see it | Objections right below, long read | Watch quarrels in branches | Three levels, then own page |
+| Summary on top | Two sentences with sources | Short: gist of the new posts | Only in the talk below | One screen names the exceptions | Check reports of mistakes | Same page |
+| Split view | Top of the list | Count on each answer | One answer at a time | Press through the answers | None | List, then page |
+| Grouped by solution | By how often it worked | Count on each suggestion | Kept inside a suggestion | Best: good if, not if | Sort posts now and then | Rows, each opens in place |
 
 ## Options
 
 ### 1. Chronological thread (`chronological-thread`)
 
-All replies in the order they came, with a bar at the side that jumps in time. Best for: Talks, announcements, project updates and clubs, where the same people come back. Avoid when: Most visitors come from a search for one answer. It may be number 96.
+All replies in the order they came, with a bar at the side that jumps in time. Best for: Talks, announcements, project updates and clubs, where the same people come back. Avoid when: Most visitors come from a search for one answer. It may be number 96. In the test: Calm and familiar. Coming back is one press; arriving new means a long read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/chronological-thread.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/chronological-thread.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/chronological-thread-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/chronological-thread.html)
 
 ### 2. Best answer first (Q&A) (`best-answer-first`)
 
-The accepted answer comes right under the question, the others follow by votes. Best for: Questions with an answer: support, how-to, courses, internal help. Visitors come from a search. Avoid when: It is about opinions or news. Votes then decide who is right.
+The accepted answer comes right under the question, the others follow by votes. Best for: Questions with an answer: support, how-to, courses, internal help. Visitors come from a search. Avoid when: It is about opinions or news. Votes then decide who is right. In the test: Done before you press anything, as long as the accepted answer is the right one for you.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/best-answer-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/best-answer-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/best-answer-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/best-answer-first.html)
 
 ### 3. Nested replies (`nested-replies`)
 
-Each reply is indented under the post it answers, and branches fold away. Best for: Large open discussions among strangers, comments on articles and posts. Avoid when: Few replies, or people who come back daily and want to see what is new.
+Each reply is indented under the post it answers, and branches fold away. Best for: Large open discussions among strangers, comments on articles and posts. Avoid when: Few replies, or people who come back daily and want to see what is new. In the test: Reads like overhearing talks. Good for sides and objections, poor for catching up.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/nested-replies.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/nested-replies.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/nested-replies-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/nested-replies.html)
 
 ### 4. Summary on top (`summarised-discussion`)
 
-A short summary with links to the posts comes first, the discussion follows. Best for: Long discussions that people join late, and decisions that have to be understood later. Avoid when: Under about 15 posts, or where every word counts: complaints, legal and personal matters.
+A short summary with links to the posts comes first, the discussion follows. Best for: Long discussions that people join late, and decisions that have to be understood later. Avoid when: Under about 15 posts, or where every word counts: complaints, legal and personal matters. In the test: The fastest way in. Trust comes from pressing a number and seeing the marked words.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/summarised-discussion.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/summarised-discussion.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/summarised-discussion-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/summarised-discussion.html)
 
 ### 5. Split view (`split-view-discussion`)
 
-All answers in a list on the left; the one you pick is open on the right. Best for: Courses, reviews and internal discussions at a desk: long answers that are compared, marked or worked through. Avoid when: Most people read on a phone, or answers are one line long.
+All answers in a list on the left; the one you pick is open on the right. Best for: Courses, reviews and internal discussions at a desk: long answers that are compared, marked or worked through. Avoid when: Most people read on a phone, or answers are one line long. In the test: Orderly at a desk, like a mail program. On a phone just a list and a page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/split-view-discussion.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/split-view-discussion.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/split-view-discussion-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/split-view-discussion.html)
 
 ### 6. Grouped by solution (`grouped-by-solution`)
 
-New idea, not seen in a product yet. Each suggestion once, with how many tried it and how many it worked for. Best for: Problems with a handful of known fixes that many people try: product support, shop owners, home, health routines. Avoid when: There is one right answer, or people only exchange opinions and nobody tries anything.
+New idea, not seen in a product yet. Each suggestion once, with how many tried it and how many it worked for. Best for: Problems with a handful of known fixes that many people try: product support, shop owners, home, health routines. Avoid when: There is one right answer, or people only exchange opinions and nobody tries anything. In the test: Five rows instead of 37 replies. You compare results first and read stories second.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/grouped-by-solution.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/grouped-by-solution.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/grouped-by-solution-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/grouped-by-solution.html)
 
 ## Pitfalls
@@ -72,6 +72,34 @@ New idea, not seen in a product yet. Each suggestion once, with how many tried i
 - A summary without sources or date, or one that nobody quoted can correct.
 - Closing a discussion without saying who, when, why and where to ask instead.
 - An empty page that says "0 replies" instead of asking for the first one.
+- Floating buttons (new reply, step through, back) that lie on the send button or on the name of the post one has just jumped to.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A visitor from a search who wants the answer and to know that it works: **Best answer first (Q&A)**. Advice and result were on the first screen, without a press, at both widths.
+- Best for People who come back to the same talk: **Chronological thread**. One press for all nine new posts. Best answer first, nested, split and grouped took nine presses each.
+- Best for Joining a long discussion late: **Summary on top**. The only one that was quick at both: result without a press, news with one press. It was also easy to see who the advice failed for.
+- Best for Seeing objections beside the advice: **Nested replies**. At a desk the failed attempt and the talk after it stood right under the advice, without a press.
+- Best for Choosing between a few fixes that depend on your situation: **Grouped by solution**. Good if and Not if ruled out what does not suit without a press. The other layouts needed reading, or up to four presses.
+- Best for Working through long answers at a desk: **Split view**. The list stayed while an answer was read and a reply written. It won no goal outright, and on a phone the advantage is gone.
+
+Goals:
+1. You asked nothing yourself, but have the same trouble: what did the person who wrote in end up doing, and did it pay off?
+2. You looked in last week. Catch up on what has been said in the meantime.
+3. Somebody did as they were told and it went badly. Who was it, and how did that talk go on?
+4. Tell the shop that charges everybody the same amount that you did that too. Then correct a word in it.
+5. Hard case: your things are light and cheap and people buy one at a time. Which advice suits you, and which does not?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Chronological thread | 5/5 | 1.6 | 4/5 | 4.8 | 5/5 | 1.4 | 5/5 | 4.6 | 1 |
+| Best answer first (Q&A) | 5/5 | 3.6 | 5/5 | 5.2 | 5/5 | 3.6 | 5/5 | 5 | 0 |
+| Nested replies | 5/5 | 2.8 | 5/5 | 5.4 | 5/5 | 3 | 5/5 | 4.4 | 0 |
+| Summary on top | 5/5 | 2.2 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 6.2 | 0 |
+| Split view | 5/5 | 3.6 | 5/5 | 5.2 | 5/5 | 4.2 | 5/5 | 4.8 | 0 |
+| Grouped by solution | 5/5 | 3.6 | 5/5 | 5.4 | 5/5 | 3.6 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

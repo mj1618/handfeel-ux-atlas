@@ -31,6 +31,7 @@
   .grid thead .ui-select { width: 100%; }
   .grid td.is-same { color: var(--text-muted); }
   .grid td.is-new { background: var(--wash-accent); font-weight: var(--fw-strong); }
+  .grid td small { display: block; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
   .grid tr.is-group th { padding-top: var(--sp-5); font-weight: var(--fw-strong); color: var(--text); }
   .grid td:not(:last-child), .grid thead th:not(:last-child) { border-right: 1px solid var(--line); } .grid th:first-child { border-right: 0 !important; }
   .drop { display: flex; gap: 4px; align-items: center; } .drop .ui-select { flex: 1; min-width: 0; }
@@ -102,12 +103,14 @@
   const chg = (from, to) => `<span class="chg"><span class="ui-sr">was </span><del>${h(from)}</del>${icon('arrow-right', 'sm')}<span class="ui-sr">now </span><ins>${h(to)}</ins></span>`;
   const LAST = SAVES.length - 1, narrow = matchMedia('(max-width: 760px)'); let cols = [], diff = true;
   const name = (i) => i === LAST ? 'Now' : `${dOf(SAVES[i].at).getDate()} ${MONTHS[dOf(SAVES[i].at).getMonth()].slice(0, 3)}`;
-  const by = (i) => `${WHO[SAVES[i].by].name}${SAVES[i].made ? ' created it' : ''}`;
+  const by = (i) => SAVES[i].made ? `Created by ${WHO[SAVES[i].by].name}` : `Saved by ${WHO[SAVES[i].by].name}`;
+  /* the version was saved by one person, but a value in it may have been set earlier by somebody else */
+  const setBy = (k, x) => { const hits = SAVES.slice(cols[x - 1] + 1, cols[x] + 1).filter((s) => k in s.set), s = hits[hits.length - 1]; return `${WHO[s.by].name}, ${day(s.at).replace('Today', 'today').replace(/^[A-Z][a-z]{2} /, '').replace(' ', '\u00a0')}${hits.length > 1 ? `. Changed ${hits.length} times` : ''}`; };
   const draw = () => { const recs = cols.map(recordAt), rows = (f) => f.map(([k]) => k).filter((k) => !diff || recs.some((r) => r[k] !== recs[0][k]));
     const hid = KEYS.length - FIELDS.flatMap(([, f]) => rows(f)).length;
     $('#grid').style.setProperty('--n', cols.length);
     $('#grid').innerHTML = `<thead><tr><th><span class="ui-sr">Field</span></th>${cols.map((c, x) => `<th scope="col"><span class="drop"><span class="ui-select ui-select--sm"><select data-col="${x}" aria-label="Version ${x + 1} of ${cols.length}">${SAVES.map((s, i) => `<option value="${i}" ${i === c ? 'selected' : ''} ${i !== c && cols.includes(i) ? 'disabled' : ''}>${name(i)}</option>`).reverse().join('')}</select></span>${cols.length > 2 ? `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-drop="${x}" aria-label="Leave out ${name(c)}">${icon('x', 'sm')}</button>` : ''}</span><small>${h(by(c))}</small></th>`).join('')}</tr></thead>
-      <tbody>${FIELDS.map(([g, f]) => { const ks = rows(f); return ks.length ? `<tr class="is-group"><th colspan="${cols.length + 1}" scope="rowgroup">${g}</th></tr>${ks.map((k) => `<tr><th scope="row">${LABEL[k]}</th>${recs.map((r, x) => { const ch = x && r[k] !== recs[x - 1][k]; return `<td class="${ch ? 'is-new' : x ? 'is-same' : ''}">${h(r[k]).replace('@', '<wbr>@')}${ch ? '<span class="ui-sr"> (changed)</span>' : ''}</td>`; }).join('')}</tr>`).join('')}` : ''; }).join('')}</tbody>`;
+      <tbody>${FIELDS.map(([g, f]) => { const ks = rows(f); return ks.length ? `<tr class="is-group"><th colspan="${cols.length + 1}" scope="rowgroup">${g}</th></tr>${ks.map((k) => `<tr><th scope="row">${LABEL[k]}</th>${recs.map((r, x) => { const ch = x && r[k] !== recs[x - 1][k]; return `<td class="${ch ? 'is-new' : x ? 'is-same' : ''}">${h(r[k]).replace('@', '<wbr>@')}${ch ? `<span class="ui-sr"> (changed)</span><small>${h(setBy(k, x))}</small>` : ''}</td>`; }).join('')}</tr>`).join('')}` : ''; }).join('')}</tbody>`;
     const none = diff && hid === KEYS.length;
     $('#foot').innerHTML = none ? `<p class="none">These versions are the same in all ${KEYS.length} fields.</p>` : `<p class="key"><span>Different from the column before</span>${hid ? `${hid} fields are the same in all of them and hidden` : ''}</p>`;
     $('#add').disabled = cols.length >= Math.min(5, SAVES.length); $('#add').title = $('#add').disabled ? 'Five versions at most' : ''; };

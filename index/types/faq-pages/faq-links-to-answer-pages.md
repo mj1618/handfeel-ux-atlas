@@ -42,6 +42,7 @@ Rebuild it with the product's own components.
 - Pictures show only the part of the screen that matters, with the place to press marked. The words alone are enough to follow the step
 - Up to about 10 questions a topic in the list. Above that show 6 and "All 14 about delivery"
 - A one-sentence answer is better written into the list itself, under the question
+- Where an answer tells people to contact you, the words are a button that opens the message form right there, with the cursor in the question. On paper they are plain text
 
 ## States
 
@@ -51,6 +52,7 @@ Rebuild it with the product's own components.
 - Voted yes; voted no with the field open; sent
 - Last question of a topic: the link leads to all questions
 - Link to a question that no longer exists: a note at the top says so and points to the list and to contact. Never an empty page
+- After sending a message: from the end of the page, the contact block itself says "Message sent. We will answer name@mail.example by tomorrow evening." From inside an answer a short message says it, and the page stays at that answer
 
 ## Keyboard
 
@@ -95,8 +97,8 @@ The list is one column; every question is a line of 48 px with 16 px text. The a
 
 ## Tested by agents, not by people
 
-- Feel: The easiest list to look over. Short answers look lonely on their page, long ones have all the room they need.
-- Reached 10 of 10 goals, 1 presses on average, ease 6.3 of 7
-- Easy: All 30 questions in one window at 1280 px, plainly links; Back returns to the same place with the focus on the link you pressed; Five steps with pictures are easy to follow
+- Feel: The easiest list to look over, then a quiet page with one answer. Two-line answers look lonely there.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6.4 of 7
+- Easy: All 30 questions in one window at 1280 px, plainly links; Back returns to the same place, with the focus on the link you pressed; Steps with pictures are easy to follow
 - Hard: A second question means going back or finding it at the side; A two-line answer takes a whole page
 - Verdict: ship

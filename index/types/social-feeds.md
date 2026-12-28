@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the picture is the post, and people look for ideas to keep: **Masonry picture feed** (`masonry-picture-feed`). Several pictures compete at once and one press saves. It cannot say what is new or when you are done.
 - If people should read once a day and then stop: **Daily digest** (`daily-digest-feed`). It has a real end. Bad for reading one group or for quick answers. Works beside any other layout.
 - If somebody watches several groups for a living: **Multi-column deck** (`multi-column-deck`). Every feed keeps its own place and its own new posts. A second view, never the first page of a new member.
+- If posts are short films or strong pictures, watched on a phone for a few minutes: **Full-screen one-at-a-time feed** (`full-screen-one-at-a-time-feed`). One swipe brings the next, and nobody has to choose. Not for keeping up: in the test some news never came, and one group could not be read alone.
 
 ## Compare
 

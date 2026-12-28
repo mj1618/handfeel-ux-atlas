@@ -4,12 +4,12 @@
 One column is a row of open fields: type, Enter, type, Enter, down the list.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One value for every row in one sitting: stock counts, new prices, marks, meter readings, hours.
 - Avoid when: Only a few rows change (open single cells), or three or more columns change (use a spreadsheet grid).
 - Gains: The fewest presses per value there can be; Nobody has to find out that it can be edited; Shows how many are done and which are left; The old value stays beside the new one
-- Costs: Only one column at a time; A page of boxes is no pleasure to read; Needs its own screen or mode, apart from the normal table; Empty and "the same as before" must be kept apart
+- Costs: Only one column at a time; A page of boxes is no pleasure to read; Needs its own screen or mode, apart from the normal table; Empty and "the same as before" must be kept apart; A wrong entry on a phone is retyped, there is no Undo button
 - Seen in: Odoo physical inventory
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/one-column-open.html (add `?state=to-check`, `?state=prices`, `?state=all-in`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/one-column-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/one-column-open-phone.jpg)
@@ -18,9 +18,9 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title that names the job, "Update stock", and a switch for the column to fill: Stock or Prices
 2. Search field that jumps to a product, and a filter with counts: All 24, To do 20, To check 1
-3. Rows: product with SKU, the present value, the open field, the difference, and at the end "Saved" or a small button "Same"
+3. Rows: product with SKU, the present value, the open field, the difference, and at the end "Saved" or a small outlined button, Same for counts and Keep for prices
 4. A line under the product name when a value is odd or refused
-5. Bar at the bottom that stays: "4 of 24 entered", a progress bar, and on a phone a large Next button
+5. Bar at the bottom that stays: "4 of 24 entered", a progress bar, a button "2 to check" when something is odd or refused, and on a phone a large Next button
 
 ## Flow
 
@@ -41,6 +41,10 @@ Rebuild it with the product's own components. Not tested yet.
 - With To do switched on, a row stays until you leave it, so nothing jumps while you type
 - Rows keep the order of the shelf or the list. Entering a value never sorts
 - Changing between Stock and Prices keeps what was entered in both
+- The first press in a field selects its value, so typing replaces it. A press on the dollar sign counts as a press in the field
+- Undo with Ctrl or Cmd + Z takes back one entry at a time and returns to its row. While a value is half typed, the browser takes back the typing first
+- A price below cost is refused. Prices over $99,999 and counts over 99,999 are refused with the reason. If the price is under the cost, Margin says "Loss" and not a large negative percentage
+- The row in use scrolls clear of the bar at the bottom
 
 ## States
 
@@ -56,11 +60,12 @@ Rebuild it with the product's own components. Not tested yet.
 - Enter or Down: save and next row. Up or Shift + Enter: save and previous row
 - =: the same as before, and next
 - Escape: back to what was saved
+- Ctrl or Cmd + Z: take back the last entry
 - /: search field. Enter there: jump to the match
 
 ## On a phone
 
-The best option on a phone. Name, SKU and present value on the left, a 48 px field on the right. Number keyboards have no Enter, so the bar at the bottom has a large Next button that keeps the keyboard open.
+The best option on a phone. Name, SKU and present value on the left, a 48 px field on the right. Number keyboards have no Enter, so the bar at the bottom has a large Next button that keeps the keyboard open. There is no undo key on a phone: tap the row and type again, the old value stands beside the field.
 
 ## Accessibility
 
@@ -89,3 +94,12 @@ The best option on a phone. Name, SKU and present value on the left, a 48 px fie
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 - Alternative to [Stock by location](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/counts-by-place.md) in Stock and receiving: Every product shows what can be sold; open it to see where it is and what is promised.
 - Alternative to [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
+
+## Tested by agents, not by people
+
+- Feel: The quickest way down a list, and it always says how many are left.
+- Reached 10 of 10 goals, 4.7 presses on average, ease 6.3 of 7
+- Easy: Type, Enter, type, Enter, with no cell to open; Old value, new value and difference stand side by side; Odd entries collect under "to check"
+- Hard: Only one column at a time; On a phone a wrong entry has to be typed again
+- Still open: No visible Undo button, only the key
+- Verdict: ship

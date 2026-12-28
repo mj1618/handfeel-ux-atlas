@@ -88,6 +88,7 @@ The table turns into one list of people. Unassigned is open and everybody else i
 
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
 - [Workload heatmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
+- [Staff day timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
 - [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md): Show who somebody is, and let people get to them.
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
 - Alternative to [Ticket table for managers](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/ticket-table-for-managers.md) in Support inboxes and tickets: All open tickets in a table, with each person’s load beside it, to share out the work.

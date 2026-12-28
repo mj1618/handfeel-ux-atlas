@@ -87,6 +87,7 @@ A tall sheet with two tabs, Settings and Preview. The main button stays at the b
 - [General access selector](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/audience-first.md): One sentence says who can open it. Choose a wider or narrower audience below.
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
 - [Wizard dialog with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/preview-then-act.md) in Dialogs: A large window with a few steps on the left and the result on the right.
+- Alternative to [Publish checklist](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
 
 ## Tested by agents, not by people
 

@@ -14,7 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same people use it at a desk and on their feet: **Responsive sidebar and bottom bar** (`tabs-below-on-phone`). A menu button hides the product on the device where people have the least patience. Keep the sidebar at the desk and give the phone its own four.
 - If the product is several products: more than about fifteen pages, in areas used by different people: **Header and sidebar layout** (`sections-on-top-pages-at-side`). One list of thirty pages is a wall. Two short lists are quick, as long as each area remembers your place.
 - If people talk about, or look things up for, the record on the page: **Layout with right side panel** (`with-a-side-helper`). Switching between a record and its notes loses the thread. Add it to a sidebar layout, with the left side kept slim.
-- If one task has a clear start and end, such as a checkout or a stocktake: **Focus mode layout** (`one-task-no-distraction`). With nothing else to press, people finish. Use it for that task only. For an hour spent making one document, take the full-screen editor instead.
+- If one task has a clear start and end, such as a checkout or a stocktake: **Focus mode layout** (`one-task-no-distraction`). With nothing else to press, people finish. Use it for that task only.
+- If people spend long sessions on one document: an editor, a page builder, a planner or a map: **Full-screen editor layout** (`full-screen-tool`). One press leaves only the document, 1232 px wide in the test. Keep it for the desk: on a phone the tools could not be hidden and the text was very small.
 
 ## Compare
 

@@ -14,7 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If goods arrive from suppliers against an order: **Receive purchase order** (`what-arrived`). The order is the checklist, so only what is missing, damaged or extra needs typing.
 - If a whole shelf, aisle or shop has to be counted: **Barcode stocktake** (`count-with-a-scanner`). Hands stay on the goods, and what the system expects does not sway the count.
 - If regular goods run out, or are ordered by gut feeling: **Reorder suggestions** (`order-before-it-runs-out`). It turns sales and delivery times into an order per supplier that is ready to send.
-- If people ask where the stock went: **Stock history with running balance** (`stock-history`). Every change is there with its cause and the count after it. Use find-the-difference to settle a whole stocktake.
+- If people ask where the stock went: **Stock history with running balance** (`stock-history`). Every change is there with its cause and the count after it.
+- If a stocktake leaves many differences, and orders, deliveries and moves are all in the same system: **Stock difference finder** (`find-the-difference`). It names the likely cause of each one and repairs that, so less is written off as lost.
 
 ## Compare
 

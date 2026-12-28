@@ -3,20 +3,20 @@
 
 Days side by side, hours down the side; draw a box to add an event.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Days made of appointments, where length, gaps and overlaps matter: visits, meetings, lessons, treatments.
 - Avoid when: There are only a few entries a month, or most of them last whole days.
 - Gains: Free time can be seen without reading; Overlaps are visible at once; Drawing, moving and stretching set the time without typing
-- Costs: Short and overlapping entries have little room for words; Shows one week, so planning ahead means paging; The most work to build well: layout, dragging, keys; On a phone only one day fits, so gaps in a week are read day by day
+- Costs: Short and overlapping entries have little room for words; Shows one week, so looking for a free week months ahead means paging; The most work to build well: layout, dragging, keys; On a phone only one day fits, so gaps in a week are read day by day
 - Seen in: Google Calendar, Outlook, Apple Calendar, Todoist, Teamup
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/week-with-hours.html (add `?state=overlap`, `?state=drawing`, `?state=empty`, `?state=could-not-load`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/week-with-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/week-with-hours-phone.jpg)
 
 ## Anatomy
 
-1. Bar: arrows, Today, the dates of the week (with both years when it crosses New Year), key of calendars, New event
+1. Bar: arrows, Today, a small calendar to go to any date, the dates of the week (with both years when it crosses New Year), key of calendars, New event
 2. Day heads that stay when scrolling: weekday and number, today in a filled round
 3. Whole-day strip under the heads, with bars across several days
 4. Hours at the left, seven columns, one hour is 52 px. Outside 8 am to 6 pm, weekends and closed days are on grey
@@ -44,6 +44,8 @@ Rebuild it with the product's own components.
 - On the day the clocks change, the grid still has 24 rows. The missing hour is marked, and the doubled hour shows its entries side by side
 - In another time zone the hours follow the viewer. The details also give the time at the place of the event
 - New event proposes the first free hour of the day, not a fixed time
+- In the form, a time that cannot be read stays as it was typed, with “Write the times like 9:30 am”. Nothing is saved until it is right. Every calendar here has this form
+- Undo stays for 10 seconds, on a phone for 6, where the message covers part of the day
 
 ## States
 
@@ -91,7 +93,9 @@ One day at a time. A strip with the seven days of the week, each with a dot when
 ## Also consider
 
 - [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md): Tasks without a time wait in a list; drag one onto a free hour of the day.
+- [Agenda with free gaps](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/agenda-with-free-gaps.md): A day-by-day list where each free gap is its own row, with a button to fill it.
 - [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
+- [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md): Put an event in the calendar, once or repeatedly, and change it later.
 - Alternative to [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md): Only days with something on them, one under the other, starting today.
@@ -100,9 +104,9 @@ One day at a time. A strip with the seven days of the week, each with a dot when
 
 ## Tested by agents, not by people
 
-- Feel: The most direct of all on a wide screen: gaps, lengths and clashes are simply there to see.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 5.6 of 7
-- Easy: Two free hours are seen and drawn in one movement; Moving an event takes one drag and says where it lands
-- Hard: Looking weeks ahead is paging; On a phone the other days are only dots
-- Still open: On a phone the strip gives every busy day the same dot, one event or twelve
+- Feel: The most direct on a wide screen: gaps, lengths and clashes are simply there to see.
+- Reached 14 of 14 goals, 5.2 presses on average, ease 5.4 of 7
+- Easy: Moving to another day and hour is one drag; Two free hours are seen and drawn in one movement
+- Hard: A free fortnight months ahead took 21 presses; On a phone the other days are only dots, and every busy day has the same one
+- Still open: On a phone the strip gives a day with one event and a day with twelve the same dot
 - Verdict: ship

@@ -9,14 +9,14 @@ Rebuild it with the product's own components.
 - Best for: Accountants, lawyers, lenders and HR, where work waits for papers and both sides send files.
 - Avoid when: Files play a small part. Then a Files page behind another layout is enough.
 - Gains: The client sees what is missing without reading old emails; Each file is tied to the request it answers; One place for papers from both sides, with search
-- Costs: Says little about how the work is going; Choices and payments are pushed to the side; Folders need somebody who keeps them tidy
+- Costs: Says little about how the work is going: one line; Choices and payments are pushed to the side; Folders need somebody who keeps them tidy
 - Seen in: Thomson Reuters SafeSend, TaxCaddy, Smokeball
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/shared-files-portal.html (add `?state=all-sent`, `?state=sent-back`, `?state=new-project`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/shared-files-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/shared-files-portal-phone.jpg)
 
 ## Anatomy
 
-1. Title counts what is missing: "2 documents still needed"
+1. Title counts what is missing: "2 documents still needed". Under it one line says that the work is on time
 2. One bordered list. Each line: name of the document, date and reason, what counts as right, "I do not have it" at the left, drop box at the right
 3. Search, and "Add files" for things nobody asked for
 4. Folders with counts at the left, table at the right: name with kind, from, added. New files have a badge
@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 1. Drop a file on the line that asks for it, or press the box to choose one.
 2. The file name takes the place of the box, with a cross to remove it and the button "Send to Laura".
 3. After sending, the line says "You sent insurance.pdf. Laura checks it by Wed 30 Dec."
-4. No such paper? Press "I do not have it" and choose: need more time, sent another way, does not apply, do not know what it is.
+4. No such paper? Press "I do not have it" and choose: need more time (and until when), sent another way, does not apply, do not know what it is.
 5. Find a paper: search, or press a folder, then the name.
 
 ## Behaviour
@@ -39,6 +39,7 @@ Rebuild it with the product's own components.
 - Files sort by date, newest first. "New" goes away when the file is opened
 - Search looks in name, kind, folder and other words people use, so "agreement" finds the contract. It stays inside the chosen folder and marks what it found
 - A message offers Undo for 6 seconds after choosing, approving and sending a file. A card payment has no Undo, so its button carries the amount
+- "I need more time" asks "When can you send it?", which may stay empty. The answer stands on the request: "You said: I need more time, until Mon 11 Jan."
 - "I need more time" and "I do not know what you mean" keep the request open with that answer on it. "Sent another way" and "does not apply" take it off the count
 - After "Ask for a change" or "Ask Laura first" the request stays open and says so: "You asked for a change today. The answer comes within one working day."
 - A half-written message, a typed signature and a chosen option survive a closed window and a redraw of the page
@@ -93,7 +94,7 @@ Each request stacks, with the upload as a button that says "Choose a file or pho
 ## Tested by agents, not by people
 
 - Feel: A clear list of what is missing, and a tidy shelf below it. Other matters feel like guests.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 5.1 of 7
-- Easy: Each missing paper has its own box, its date and what counts as right; Search and folders narrow the list at once; "I do not have it" gives an honest way out, and more time keeps the request open
-- Hard: On a phone, approving and paying come after the whole list of files; Whether the work is on time takes a page change
+- Reached 10 of 10 goals, 1.6 presses on average, ease 5.9 of 7
+- Easy: Saying that a paper is missing takes two presses, three or four elsewhere; The newest file is the first row, and search knows other words such as drawing or bill; Each missing paper says what counts as right
+- Hard: On a phone, approving and paying come after the whole list of files; Everything about the work itself is one line, or a page away
 - Verdict: ship

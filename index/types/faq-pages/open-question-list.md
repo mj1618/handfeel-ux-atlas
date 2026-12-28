@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - The link button copies the address of that question and says so
 - Print sends the page to the printer: menu, list, links and buttons are left out, a question is never cut from its answer, and the last line gives the phone number and the address of the newest version
 - More than about 30 answers: split by topic into pages, or fold
+- Where an answer tells people to contact you, the words are a button that opens the message form right there, with the cursor in the question. On paper they are plain text
 
 ## States
 
@@ -49,7 +50,7 @@ Rebuild it with the product's own components.
 - Printed: one column of 13 px text, topic names with a line
 - Fewer than six questions: no list on top and no topics
 - Link to a question that no longer exists: a note at the top says so and points to the list and to contact. Never an empty page
-- After sending a message: from the end of the page, the contact block itself says "Message sent. We will answer name@mail.example by tomorrow evening." From the button on top a short message says it, and the page does not move
+- After sending a message: from the end of the page, the contact block itself says "Message sent. We will answer name@mail.example by tomorrow evening." From the button on top or from inside an answer a short message says it, and the page does not move
 
 ## Keyboard
 
@@ -92,8 +93,8 @@ The list on top folds into the six topics with their numbers, 48 px each. A pres
 
 ## Tested by agents, not by people
 
-- Feel: Fast on a desktop: the whole list in one look, one press to a marked answer. On a phone the page is very long.
-- Reached 10 of 10 goals, 1.1 presses on average, ease 6.4 of 7
-- Easy: Every question in one window at 1280 px; The answer you came for is marked, and the topic with the way back stays beside it; Reading on into the next answer needs no press
-- Hard: About nine screens at 1280 px and more than twelve at 390 px
+- Feel: The quickest on a desktop: everything in one look, one press to a marked answer. On a phone it is a long page behind six topics.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.3 of 7
+- Easy: Every question in one window at 1280 px; The answer you came for is marked, and the way back stays beside it; Contact us stands on top as well
+- Hard: More than 6,000 px of page at 1280 px, and longer at 390 px; On a phone every answer costs one press more than in the accordion
 - Verdict: ship

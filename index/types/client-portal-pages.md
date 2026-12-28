@@ -20,28 +20,28 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | First thing you see | Presses to the urgent request | Shows how the work is going | Finding an old paper | Room to grow | On a phone |
 |---|---|---|---|---|---|---|
-| Next step first | One request, ready to answer | None | Three lines at the side | Two presses | Good: sections are links | Best: one thing per screen |
+| Next step first | One request, ready to answer | None | On time on top, more at the side | Two presses | Good: sections are links | Best: one thing per screen |
 | Portal with tabs | All requests in a list | One | Short summary, full tab | Two presses, from any tab | Best: one more tab | Tabs scroll sideways |
-| Quotes and invoices to approve and pay | Two sums and their dates | None for money, one for others | Money only | Two presses, invoices in sight | Fair: many documents get long | Good for one quote, then long |
+| Quotes and invoices to approve and pay | Two sums and their dates | None for money, one for others | One line under the title | Two presses, invoices in sight | Fair: many documents get long | Good for one quote, then long |
 | Project timeline | The end date and the steps | One | Best: dates, photos, today | One press if on its step | Weak: long jobs get long | Long, but reads well |
-| Shared files with document requests | Missing documents | None for files, one for others | One line at the side | Best: folders and search | Good, for files | Drop box becomes a file button |
-| Message thread with requests | The latest message | One | Only if somebody writes it | Two presses, three on a phone | Weak: old things sink | Like chat, the rest behind a bar |
+| Shared files with document requests | Missing documents | None for files, one for others | One line under the title | Best: folders and search | Good, for files | Drop box becomes a file button |
+| Message thread with requests | The latest message | One | One line in the side list | Two presses, three on a phone | Weak: old things sink | Like chat, the rest behind a bar |
 
 ## Options
 
 ### 1. Next step first (`next-step-first-portal`)
 
-The most urgent request is open on the page, ready to answer. The rest waits below. Best for: Clients who visit a few times, from an email, to do one thing: trades, accountants, lawyers, agencies, clinics. Avoid when: Clients work in it every day, or mostly come to look something up. In the test: You arrive and the question is already in front of you. Everything else waits quietly.
+The most urgent request is open on the page, ready to answer. The rest waits below. Best for: Clients who visit a few times, from an email, to do one thing: trades, accountants, lawyers, agencies, clinics. Avoid when: Clients work in it every day, or mostly come to look something up. In the test: The question is in front of you on arrival, with its date and reason. Nothing to look for.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/next-step-first-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/next-step-first-portal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/next-step-first-portal.html)
 
 ### 2. Portal with tabs (`portal-with-tabs`)
 
-An overview lists what is waiting. Each kind of thing has its own tab with a count. Best for: Long relations with many kinds of things: property managers, clinics, agencies on retainer, support customers. Avoid when: One short job with two papers. Four of six tabs would be empty. In the test: Orderly. State and end date stay on top on every page, and nothing is hard to place.
+An overview lists what is waiting. Each kind of thing has its own tab with a count. Best for: Long relations with many kinds of things: property managers, clinics, agencies on retainer, support customers. Avoid when: One short job with two papers. Four of six tabs would be empty. In the test: Orderly and expected. State and end date stay on top, whatever tab is open.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/portal-with-tabs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/portal-with-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/portal-with-tabs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/portal-with-tabs.html)
 
 ### 3. Quotes and invoices to approve and pay (`approve-and-pay-portal`)
 
-Open quotes and invoices with their lines, total and button on one page. Best for: Trades, cleaners, repair and other service firms: a quote, a yes, an invoice. Avoid when: Money is the smallest part, as in health or legal matters. It then feels like a till. In the test: Reads like a good invoice: the sum, the lines, the button. The work itself is elsewhere.
+Open quotes and invoices with their lines, total and button on one page. Best for: Trades, cleaners, repair and other service firms: a quote, a yes, an invoice. Avoid when: Money is the smallest part, as in health or legal matters. It then feels like a till. In the test: Reads like a good invoice: the sum, the lines, the button. Everything else comes second.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/approve-and-pay-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/approve-and-pay-portal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/approve-and-pay-portal.html)
 
 ### 4. Project timeline (`project-timeline-portal`)
@@ -56,7 +56,7 @@ Missing documents on top, each with its own upload box. Shared folders below. Be
 
 ### 6. Message thread with requests (`message-thread-portal`)
 
-One conversation with your contact. Requests and files appear in it as cards. Best for: Clients with one named contact and a lot to talk about: agencies, advisers, coaches, small studios. Avoid when: Many contacts, long matters with hundreds of messages, or nobody who answers within a day. In the test: Familiar as a chat, and each request has its reason above it. Older things take a detour.
+One conversation with your contact. Requests and files appear in it as cards. Best for: Clients with one named contact and a lot to talk about: agencies, advisers, coaches, small studios. Avoid when: Many contacts, long matters with hundreds of messages, or nobody who answers within a day. In the test: Familiar as a chat, and each request has its reason above it. On a phone the rest hides behind a bar.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/message-thread-portal.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/message-thread-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/message-thread-portal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/message-thread-portal.html)
 
 ## Pitfalls
@@ -68,6 +68,7 @@ One conversation with your contact. Requests and files appear in it as cards. Be
 - A dead end when there is nothing to do. Say so, and show what your side is doing and when.
 - Two people share the matter and nobody knows who answered. Put the name in every answer.
 - Staff look at the page as the client and approve by accident. Say it in a bar on top and switch the buttons off.
+- "I need more time" without a date. Ask until when in the same step, or the firm has to write back to find out.
 - A date moves and only the new one is shown. Say what it was, why it moved and what it costs.
 - The page closes on the last day. Keep papers and warranty open, and say until when.
 - The client asks for a change and the quote still looks untouched. Write on it that a change was asked, or it gets asked twice, or the partner approves the old version.
@@ -78,30 +79,30 @@ One conversation with your contact. Requests and files appear in it as cards. Be
 agent-driven browser session, same goals on every option. Routes were found from pictures first and then repeated on the final version at 1280 and 390 px. Typing and scrolling are not counted as presses, 2026-12-28. Tests were done by agents, not by people.
 
 - Best for Clients who come from an email to do one thing: **Next step first**. The urgent request was answered in 2 presses, 3 everywhere else, and nothing had to be opened first.
-- Best for Many kinds of things over years: **Portal with tabs**. State and end date were in view at both sizes on every tab, and no goal took more than 3 presses.
-- Best for Getting a quote approved and an invoice paid: **Quotes and invoices to approve and pay**. Paying took 1 press and objecting to a price 2. The others took 2 to 4 and 3 to 5.
-- Best for Months of work, and clients who ask how it is going: **Project timeline**. Date and state are the title, with no press and no scrolling, and a paper on its step took 1 press.
-- Best for Work that waits for papers from the client: **Shared files with document requests**. Each missing paper has its own box on the first screen, and it is the only one with search: "agreement" finds the contract.
-- Best for One contact and a lot to talk about: **Message thread with requests**. The newest request stands under the message that explains it. It took the most presses for older things: up to 5 on a phone.
+- Best for Many kinds of things over years: **Portal with tabs**. State and end date were in view at both sizes on every tab, no goal took more than 3 presses, and no goal was harder on a phone.
+- Best for Getting a quote approved and an invoice paid: **Quotes and invoices to approve and pay**. Paying took 1 press. The others took 2, and the message thread 3 on a phone.
+- Best for Months of work, and clients who ask how it is going: **Project timeline**. Date and state are the title itself, and a paper on its step took 1 press.
+- Best for Work that waits for papers from the client: **Shared files with document requests**. Saying that a paper is missing took 2 presses, 3 or 4 elsewhere. The newest file took 1, and it is the only one with search.
+- Best for One contact and a lot to talk about: **Message thread with requests**. The newest request and file were in view under the message that explains them. On a phone older requests took one press more than elsewhere.
 
 Goals:
-1. Decide between the two slabs before it holds up the job
-2. Learn which day it will all be over, and whether it is slipping
-3. Dig out the agreement my partner put his name to in November
-4. Settle the bill that is open now, by card
-5. Hard: the lamps cost too much, so object before saying yes, and see later that you did
+1. Will the whole thing be over when they said it would?
+2. Do what they want from me first, and take the black one
+3. Get the newest drawing of the room
+4. Settle the bill, by card
+5. Hard: the policy paper for the house is lost. Let them know before it holds things up
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Next step first | 5/5 | 1.8 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 5.6 | 0 |
+| Next step first | 5/5 | 1.8 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 6 | 0 |
 | Portal with tabs | 5/5 | 2 | 5/5 | 6.2 | 5/5 | 2 | 5/5 | 6.2 | 0 |
-| Quotes and invoices to approve and pay | 5/5 | 1.8 | 5/5 | 5.8 | 5/5 | 1.8 | 5/5 | 5.4 | 0 |
-| Project timeline | 5/5 | 1.8 | 5/5 | 5.8 | 5/5 | 1.8 | 5/5 | 5.4 | 0 |
-| Shared files with document requests | 5/5 | 2.2 | 5/5 | 5.4 | 5/5 | 2.2 | 5/5 | 4.8 | 0 |
-| Message thread with requests | 5/5 | 2.6 | 5/5 | 5.4 | 5/5 | 3.4 | 5/5 | 4.4 | 0 |
+| Quotes and invoices to approve and pay | 5/5 | 1.8 | 5/5 | 5.6 | 5/5 | 1.8 | 5/5 | 5.2 | 0 |
+| Project timeline | 5/5 | 1.8 | 5/5 | 5.8 | 5/5 | 1.8 | 5/5 | 5.6 | 0 |
+| Shared files with document requests | 5/5 | 1.6 | 5/5 | 6 | 5/5 | 1.6 | 5/5 | 5.8 | 0 |
+| Message thread with requests | 5/5 | 1.8 | 5/5 | 5.8 | 5/5 | 2.4 | 5/5 | 5 | 0 |
 
 ## Often used with it
 
-[CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md), [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md), [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md), [Project home pages](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md)
+[Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md), [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md), [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md), [Project home pages](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=client-portal-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.json

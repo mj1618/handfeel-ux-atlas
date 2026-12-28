@@ -3,7 +3,7 @@
 
 Show visitors what a product does for them, so they can find the part they care about.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: features section, feature grid, feature list, benefits section, bento grid, how it works, product tour section, zigzag layout, scrollytelling, all features page, capabilities, what is included.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -25,7 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Alternating feature rows | Two or three | Read down | Claim, three facts, picture | One good one per feature | High | Long: text, picture, text |
 | How it works steps | Three or four steps | Follow the order | What happens and how long | Helpful, not required | Medium | Vertical line with numbers |
 | Feature tabs with screenshot | Three to five | Press to compare | All claims, one picture | One per feature, same size | Low | Becomes an accordion |
-| Bento feature grid | Four to six | Look around | One big, others small | Cropped to fit each tile | Medium | Stacks; size differences vanish |
+| Bento feature grid | Four to six | Look around | One big, others small | Cropped to fit each tile | Medium | Stacks: as long as rows |
 | Grouped feature list | Twelve or more | Search or jump | Everything, very briefly | None | Very high | Groups fold up |
 | Sticky scroll features | Three to five stages | Scroll | One stage at a time | One picture in several states | Very high | Not sticky: plain rows |
 
@@ -33,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Feature grid (`feature-grid`)
 
-Three to six short features in equal columns: an icon, a title and one line. Best for: Several benefits of about the same weight, new products without good pictures, and a quick overview before longer sections. Avoid when: One feature is the reason to buy, or the claim is hard to believe without seeing it.
+Three to six short features in equal columns: an icon, a title and one line. Best for: Several benefits of about the same weight, new products without good pictures, and a quick overview before longer sections. Avoid when: One feature is the reason to buy, or the claim is hard to believe without seeing it. In the test: Everything is read in one glance. You believe it a little less, because nothing is shown.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/feature-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/feature-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/feature-grid.html)
 
 ### 2. Alternating feature rows (`alternating-feature-rows`)
 
-Text and picture side by side, one feature per row, changing sides. Best for: Two or three features that decide the purchase and are easier to show than to describe. Avoid when: You have more than about four, or your pictures would only decorate.
+Text and picture side by side, one feature per row, changing sides. Best for: Two or three features that decide the purchase and are easier to show than to describe. Avoid when: You have more than about four, or your pictures would only decorate. In the test: Calm and convincing: the claim, the fee and the screen stand side by side.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/alternating-feature-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/alternating-feature-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/alternating-feature-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/alternating-feature-rows.html)
 
 ### 3. How it works steps (`how-it-works-steps`)
 
-Three or four numbered steps from start to result, each with its time. Best for: New or unusual services, marketplaces, anything people fear is a lot of work, and products where somebody else has to act too. Avoid when: Everybody knows how it goes, or the features have no order.
+Three or four numbered steps from start to result, each with its time. Best for: New or unusual services, marketplaces, anything people fear is a lot of work, and products where somebody else has to act too. Avoid when: Everybody knows how it goes, or the features have no order. In the test: Takes away the worry about effort. You know what you do, what they do, and how long.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/how-it-works-steps.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/how-it-works-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/how-it-works-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/how-it-works-steps.html)
 
 ### 4. Feature tabs with screenshot (`feature-tabs-with-screenshot`)
 
-Press a feature on the left and the large picture on the right changes. Best for: Three to five parts of one product with pictures of the same shape, on a page that is already long. Avoid when: Everybody must see every picture, or the features have nothing to do with each other.
+Press a feature on the left and the large picture on the right changes. Best for: Three to five parts of one product with pictures of the same shape, on a page that is already long. Avoid when: Everybody must see every picture, or the features have nothing to do with each other. In the test: Compact and quick. The claims are all there, and the picture follows at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-tabs-with-screenshot.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/feature-tabs-with-screenshot.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/feature-tabs-with-screenshot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/feature-tabs-with-screenshot.html)
 
 ### 5. Bento feature grid (`bento-feature-grid`)
 
-Tiles of different sizes, each with a cropped picture; the biggest matters most. Best for: Four to six features of clearly different weight, with a product that looks good in small pieces. Avoid when: All features matter the same, texts are long, or nobody has time to make a picture for each tile.
+Tiles of different sizes, each with a cropped picture; the biggest matters most. Best for: Four to six features of clearly different weight, with a product that looks good in small pieces. Avoid when: All features matter the same, texts are long, or nobody has time to make a picture for each tile. In the test: Lively, and you see at once what matters most. On a phone it is just a long stack.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/bento-feature-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/bento-feature-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/bento-feature-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/bento-feature-grid.html)
 
 ### 6. Grouped feature list (`grouped-feature-list`)
 
-Every feature by name and one line, in groups, with a search box. Best for: The "All features" page, buyers who check one requirement, and products with twelve to a hundred features. Avoid when: It is the first thing visitors see. Lead with a few features and link here.
+Every feature by name and one line, in groups, with a search box. Best for: The "All features" page, buyers who check one requirement, and products with twelve to a hundred features. Avoid when: It is the first thing visitors see. Lead with a few features and link here. In the test: Dry but dependable: type your own word and get a yes, a no or a "costs extra".
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/grouped-feature-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/grouped-feature-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/grouped-feature-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/grouped-feature-list.html)
 
 ### 7. Sticky scroll features (`sticky-scroll-features`)
 
-Texts scroll past while one picture stays in place and changes with them. Best for: One thing that goes through three to five stages, such as an invoice, an order or a report, told once on the page. Avoid when: Features are unrelated, visitors come to look something up, or most of them are on a phone.
+Texts scroll past while one picture stays in place and changes with them. Best for: One thing that goes through three to five stages, such as an invoice, an order or a report, told once on the page. Avoid when: Features are unrelated, visitors come to look something up, or most of them are on a phone. In the test: A clear little story if you go along with it. Slow if you came with a question.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/sticky-scroll-features.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/sticky-scroll-features.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/sticky-scroll-features-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/sticky-scroll-features.html)
 
 ## Pitfalls
@@ -79,6 +79,36 @@ Texts scroll past while one picture stays in place and changes with them. Best f
 - Twelve equal boxes. Show six, and put the rest behind a button or on a page of their own.
 - Features that are planned, or only in a dearer plan, shown as if everybody had them.
 - Every item ending in "Learn more". Make the title the link, or name the subject: "More about reminders".
+- No way on for people whose feature is not in the section. End it with a quiet link to the full list: "All 26 features".
+
+## Test results
+
+agent-driven browser session, same goals on every option. Presses count clicks and taps, not scrolling or typed letters. Zero presses means the answer could be read; the first press then counts as right., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A first overview of several features, also on a phone: **Feature grid**. Three of five goals answered without a press or a scroll at 1280 px, and all six features fit one phone screen (852 px).
+- Best for A claim people doubt, such as a fee or how fast the money comes: **Alternating feature rows**. Fee, time and the screen itself were read side by side without a press at both widths.
+- Best for People who ask how much work it is and how long it takes: **How it works steps**. Each step has its time in bold. The two working days were found without a press and need no reading of small print.
+- Best for Pictures of several features in little height: **Feature tabs with screenshot**. Four features and their pictures in one screen (800 px), one press for each picture, against 1,436 px for three rows.
+- Best for One feature that must stand out, seen mostly on wide screens: **Bento feature grid**. Four of five goals without a press at 1280 px. On a phone it grows to 2,025 px and the sizes no longer say anything.
+- Best for Visitors who come with one exact question: **Grouped feature list**. The hard goal got ease 7 only here: "us dollars" gave one result, marked as costing extra.
+- Best for Telling how one thing changes over time: **Sticky scroll features**. Late, reminded and paid are followed on the same invoice. Choose it for that only: it was the one option that missed a goal.
+
+Goals:
+1. Clients forget about me. Will it nag them, so I never have to?
+2. Somebody settles with Visa tonight. How long until the cash lands?
+3. I mow a lawn all season for the same people. Can they be charged without me lifting a finger?
+4. Before trusting this, I want to inspect the screen clients end up on.
+5. Hard case: my best clients are American and hate converting. Is that handled, or is it extra?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Feature grid | 5/5 | 0.4 | 5/5 | 6.6 | 5/5 | 0.4 | 5/5 | 6.2 | 0 |
+| Alternating feature rows | 5/5 | 0.4 | 5/5 | 5.8 | 5/5 | 0.4 | 5/5 | 5.2 | 0 |
+| How it works steps | 5/5 | 0.4 | 5/5 | 5.6 | 5/5 | 0.4 | 5/5 | 4.6 | 0 |
+| Feature tabs with screenshot | 5/5 | 0.6 | 5/5 | 6 | 5/5 | 0.6 | 5/5 | 5.4 | 0 |
+| Bento feature grid | 5/5 | 0.2 | 5/5 | 6.4 | 5/5 | 0.2 | 5/5 | 5.8 | 0 |
+| Grouped feature list | 5/5 | 0.6 | 5/5 | 5.8 | 5/5 | 1.2 | 5/5 | 5.4 | 0 |
+| Sticky scroll features | 4/5 | 0.6 | 4/5 | 3.6 | 4/5 | 0.6 | 4/5 | 3.2 | 2 |
 
 ## Often used with it
 

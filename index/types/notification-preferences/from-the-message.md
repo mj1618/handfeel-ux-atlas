@@ -4,7 +4,7 @@
 A link in the email opens a page to stop that kind, or get it less often.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Newsletters, tips, offers and digests sent by email, also to people without an account
 - Avoid when: The message is about security, a payment or an order: those are not optional
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Selects for the other emails save on change, with a short message. “Unsubscribe from all four” comes last and has Undo, which restores each old choice.
 - Coming back by the same link shows the present state, not the question again.
 - No survey before unsubscribing. If you ask why, ask afterwards, optional, in one press.
+- After Undo the page offers both ways again: Unsubscribe and “Once a month instead”.
 
 ## States
 
@@ -84,3 +85,12 @@ Most people open it here. One column, both buttons full width and at least 44 px
 - [Notification volume review](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/volume-review.md): See which kinds sent the most last week, how many you opened, and turn those down.
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete something without losing the wrong thing.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+
+## Tested by agents, not by people
+
+- Feel: The shortest way to stop one kind of email, and it says clearly what still comes.
+- Reached 4 of 10 goals, 0.6 presses on average, ease 3.2 of 7
+- Easy: Stopping one kind without signing in; Once a month as the second button; Undo in the same place
+- Hard: Only for bulk email. Sign-offs, times and projects need another page
+- Still open: The demo shows the email and the page together. In real use the page opens by itself, one press later.
+- Verdict: ship

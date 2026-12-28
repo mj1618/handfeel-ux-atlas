@@ -4,12 +4,12 @@
 Text and picture side by side, one feature per row, changing sides.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two or three features that decide the purchase and are easier to show than to describe
 - Avoid when: You have more than about four, or your pictures would only decorate
 - Gains: Claim and proof stand next to each other; Room for facts, limits and prices; Everything is visible without a press
-- Costs: Long, above all on a phone; The eye has to find the start of the text again in each row; Every picture must be made and kept up to date
+- Costs: Long: about two screens on a desktop, two and a half on a phone, for three features; The eye has to find the start of the text again in each row; Every picture must be made and kept up to date
 - Seen in: Airtasker (safety and payment), Shopify, Basecamp (the same idea, one below the other)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/alternating-feature-rows.html (add `?state=aligned`, `?state=picture-missing`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/alternating-feature-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/alternating-feature-rows-phone.jpg)
@@ -21,6 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Text half: title of 24 px, one or two sentences, three facts with ticks, a link that names its subject
 4. Picture half: a quiet panel of the same height in every row (356 px), with a cropped piece of the product in it
 5. Text left in the first row, right in the second, left in the third
+6. At the end, a quiet link to everything the section leaves out: "All 26 features". It opens a plain list in groups, with the dearer plan marked
 
 ## Flow
 
@@ -77,3 +78,11 @@ One column under 860 px: text first, then its picture, in every row. 20 px betwe
 - [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-tabs-with-screenshot.md): Press a feature on the left and the large picture on the right changes.
 - [Sticky scroll features](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/sticky-scroll-features.md): Texts scroll past while one picture stays in place and changes with them.
 - [Product screenshot landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
+
+## Tested by agents, not by people
+
+- Feel: Calm and convincing: the claim, the fee and the screen stand side by side.
+- Reached 10 of 10 goals, 0.4 presses on average, ease 5.5 of 7
+- Easy: The fee and the two days stand right beside the picture; Nothing has to be pressed for the features it shows
+- Hard: Three features take 1,436 px on a desktop and 2,065 px on a phone; What is not among the three is far away
+- Verdict: ship

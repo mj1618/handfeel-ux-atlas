@@ -3,7 +3,7 @@
 
 A Browse button opens a searchable table with columns and filters.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Finding by city, date or number, or by several facts at once
@@ -90,7 +90,7 @@ The dialog is the whole screen. Filters fold behind a button that says how many 
 ## Tested by agents, not by people
 
 - Feel: More to look at than a list, but the only customer field that got anywhere with a city and a date.
-- Reached 8 of 10 goals, 2.7 presses on average, ease 5.4 of 7
+- Reached 10 of 12 goals, 2.4 presses on average, ease 5.7 of 7
 - Easy: Geelong and past 30 days went from 12,480 customers to 34, newest first; Three Sarah Mitchells stood under each other with city, phone and last order; Filters were empty again for the next search
 - Hard: It covers the form; The hard goal took six presses, seven on a phone; Nothing leads on from a name that is not on file
 - Verdict: ship

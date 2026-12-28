@@ -56,7 +56,8 @@
       yes.setAttribute('aria-pressed', v === 'yes'); no.setAttribute('aria-pressed', v === 'no'); no.setAttribute('aria-expanded', v === 'no'); why.hidden = v !== 'no';
       after.textContent = v === 'yes' ? 'Thank you. Your answer is counted.' : v === 'no' ? 'Your answer is counted.' : ''; after.hidden = !v;
     };
-    el.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) vote(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.v); if (e.target.closest('[href="#support"]')) { e.preventDefault(); ui.toast('Opens the contact form with this page’s name filled in'); } });
+    /* The second click of a double click must not take the answer back */
+    el.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b && e.detail < 2) vote(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.v); if (e.target.closest('[href="#support"]')) { e.preventDefault(); ui.toast('Opens the contact form with this page’s name filled in'); } });
     const send = () => { why.hidden = true; no.setAttribute('aria-expanded', false); after.innerHTML = 'Thank you. This goes to the people who write these pages. <a class="ui-link" href="#support">Contact support</a> if you still need an answer.'; };
     why.addEventListener('submit', (e) => { e.preventDefault(); send(); no.focus(); });
     vote(start.vote || ''); if (start.reason) $(`[value="${start.reason}"]`).checked = true; if (start.sent) send();
@@ -70,8 +71,8 @@
     main.append(el);
     const [up, down] = el.querySelectorAll('[data-v]'), note = el.querySelector('.small p'), pop = el.querySelector('.ui-popover');
     const vote = (v) => { up.setAttribute('aria-pressed', v === up); down.setAttribute('aria-pressed', v === down); note.textContent = v ? 'Counted' : ''; };
-    up.onclick = () => vote(up.getAttribute('aria-pressed') === 'true' ? null : up);
-    down.onclick = () => { const on = down.getAttribute('aria-pressed') !== 'true'; vote(on ? down : null); if (on) ui.show(pop, down); };
+    up.onclick = (e) => e.detail < 2 && vote(up.getAttribute('aria-pressed') === 'true' ? null : up);
+    down.onclick = (e) => { if (e.detail > 1) return; const on = down.getAttribute('aria-pressed') !== 'true'; vote(on ? down : null); if (on) ui.show(pop, down); };
     pop.addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) { ui.hide(pop); note.textContent = `Counted: ${b.textContent.toLowerCase()}`; down.focus(); } });
   }
 

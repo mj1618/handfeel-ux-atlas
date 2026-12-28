@@ -3,7 +3,7 @@
 
 Change many values right in the table, and know that they are saved.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: inline editing table, editable data grid, data grid, spreadsheet, table editor, bulk editor, edit in place table, editable table.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -14,55 +14,56 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people would otherwise export to a spreadsheet, or paste from one: **Spreadsheet grid** (`like-a-spreadsheet`). Ranges, paste and fill are why they leave. Anything less sends them back to the export button.
 - If values in a row must be right together, such as price, sale price and cost: **Row edit mode** (`one-row-at-a-time`). The row is checked and saved as one, so it is never half right.
 - If a wrong figure is expensive, or all changes must go live at the same moment: **Batch edits with review** (`change-now-apply-later`). Nothing is live until somebody has seen old and new next to each other.
-- If the same change often belongs to variants or items at the same price: **Apply edit to similar rows** (`same-for-similar-rows`). Add it to inline cell editing. One press replaces five more edits, and it can be ignored.
+- If the same change often belongs to variants or items at the same price: **Apply edit to similar rows** (`same-for-similar-rows`). Add it to inline cell editing. Four equal prices took three presses, against five one by one, and it can be ignored.
+- If a text column can be put together from words already in the other columns: **Fill from examples** (`show-it-how`). Two typed titles filled 14 more in the test, and one press corrected the rows with a second reading. For numbers it does nothing.
 
 ## Compare
 
 | Option | Fastest for | What saves it | Protection from mistakes | To learn | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Inline cell editing | A few scattered values | Leaving the cell | Checked per cell, Undo | Nothing: click a value | Good: boxes per row | Medium: focus, errors, undo |
-| Always-open input column | One value in every row | Leaving the field | Odd numbers are questioned | Nothing: open fields | Best: big field, Next button | Low |
+| Inline cell editing | A few scattered values | Leaving the cell | Bad values refused, Undo | Nothing: click a value | Good: boxes per row | Medium: focus, errors, undo |
+| Always-open input column | One value in every row | Leaving the field | Odd ones questioned, bad ones refused | Nothing: open fields | Best: big field, Next. No Undo button | Low |
 | Spreadsheet grid | Blocks, pasting, filling | Every action, at once | Red cells, undo and redo | Spreadsheet habits needed | Weak: small jobs only | Very high: consider a library |
 | Row edit mode | Several values in one row | Save on the row | The row is checked together | Nothing: Edit, Save | Good: row becomes a form | Low |
-| Batch edits with review | Many changes, one decision | Apply, after a review | Old and new before it is live | A little: nothing is live yet | Good: review fills the screen | High: drafts, conflicts, dates |
-| Apply edit to similar rows | Same change, many variants | Cell at once, others on a press | Shown first, Undo for all | Nothing: it offers itself | Good: bar at the bottom | Medium: rules for similar |
-| Fill from examples | Filling a whole text column | Keep, after looking | Doubtful ones are held back | A little: type two first | Good, for short lists | High: finding the pattern |
+| Batch edits with review | Many changes, one decision | Apply, after a review | Odd ones first in a review | A little: nothing is live yet | Good: review fills the screen | High: drafts, conflicts, dates |
+| Apply edit to similar rows | Same change, many variants | Cell at once, others on a press | Shown first, Undo step by step | Nothing: it offers itself | Good: bar at the bottom | Medium: rules for similar |
+| Fill from examples | Filling a whole text column | Keep, after looking | Doubtful held back; slips are not | A little: type two first | Good, for short lists | High: finding the pattern |
 
 ## Options
 
 ### 1. Inline cell editing (`cell-by-cell`)
 
-Looks like a normal table. Click a value to change it, and it saves itself. Best for: Tables that are read all day and corrected now and then: products, contacts, tasks, invoices. Avoid when: Every row needs a new value (open the column), or values in a row depend on each other (edit the row).
+Looks like a normal table. Click a value to change it, and it saves itself. Best for: Tables that are read all day and corrected now and then: products, contacts, tasks, invoices. Avoid when: Every row needs a new value (open the column), or values in a row depend on each other (edit the row). In the test: Reads like a plain table and behaves like a form exactly where you press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/cell-by-cell.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/cell-by-cell-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/cell-by-cell.html)
 
 ### 2. Always-open input column (`one-column-open`)
 
-One column is a row of open fields: type, Enter, type, Enter, down the list. Best for: One value for every row in one sitting: stock counts, new prices, marks, meter readings, hours. Avoid when: Only a few rows change (open single cells), or three or more columns change (use a spreadsheet grid).
+One column is a row of open fields: type, Enter, type, Enter, down the list. Best for: One value for every row in one sitting: stock counts, new prices, marks, meter readings, hours. Avoid when: Only a few rows change (open single cells), or three or more columns change (use a spreadsheet grid). In the test: The quickest way down a list, and it always says how many are left.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-column-open.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/one-column-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/one-column-open-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/one-column-open.html)
 
 ### 3. Spreadsheet grid (`like-a-spreadsheet`)
 
-Select blocks of cells, copy, paste and drag to fill, with sums at the bottom. Best for: People who live in spreadsheets and change dozens of values at a desk: price lists, budgets, plans. Avoid when: Occasional users, mostly phones, or fewer than about ten changes at a time.
+Select blocks of cells, copy, paste and drag to fill, with sums at the bottom. Best for: People who live in spreadsheets and change dozens of values at a desk: price lists, budgets, plans. Avoid when: Occasional users, mostly phones, or fewer than about ten changes at a time. In the test: Strong at a desk for people who know spreadsheets, cramped on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/like-a-spreadsheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/like-a-spreadsheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/like-a-spreadsheet.html)
 
 ### 4. Row edit mode (`one-row-at-a-time`)
 
-Press Edit and the whole row turns into fields, with Save and Cancel. Best for: Short records whose values must fit together, and admin tables edited now and then. Avoid when: One column changes in many rows, or a record has more than about eight fields: then open a page or a drawer.
+Press Edit and the whole row turns into fields, with Save and Cancel. Best for: Short records whose values must fit together, and admin tables edited now and then. Avoid when: One column changes in many rows, or a record has more than about eight fields: then open a page or a drawer. In the test: Clear and safe for one record, slow as soon as there is a list to do.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-row-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/one-row-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/one-row-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/one-row-at-a-time.html)
 
 ### 5. Batch edits with review (`change-now-apply-later`)
 
-Changes are collected and marked, reviewed as old and new, then applied together. Best for: Price lists, pay rates, tax and budgets: many changes that must be right and go live together. Avoid when: Small daily corrections, or values others need to see at once.
+Changes are collected and marked, reviewed as old and new, then applied together. Best for: Price lists, pay rates, tax and budgets: many changes that must be right and go live together. Avoid when: Small daily corrections, or values others need to see at once. In the test: Calm for a big price change, because old and new stand together before anything is live.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/change-now-apply-later.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/change-now-apply-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/change-now-apply-later-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/change-now-apply-later.html)
 
 ### 6. Apply edit to similar rows (`same-for-similar-rows`)
 
-Change one price and the table offers the same change for similar rows. Best for: Variants, categories and repeated entries, where one change is rarely alone. Avoid when: Rows have little in common, or a wrong extra change would go unnoticed.
+Change one price and the table offers the same change for similar rows. Best for: Variants, categories and repeated entries, where one change is rarely alone. Avoid when: Rows have little in common, or a wrong extra change would go unnoticed. In the test: Inline editing that thinks along: it saves your edit, then offers the obvious rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/same-for-similar-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/same-for-similar-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/same-for-similar-rows.html)
 
 ### 7. Fill from examples (`show-it-how`)
 
-Type two values by hand and the rest of the column is suggested in grey. Best for: Building or cleaning a text column from other columns: titles, codes, names, addresses. Avoid when: A fixed rule exists already (use a formula or a default), or the text needs judgement.
+Type two values by hand and the rest of the column is suggested in grey. Best for: Building or cleaning a text column from other columns: titles, codes, names, addresses. Avoid when: A fixed rule exists already (use a formula or a default), or the text needs judgement. In the test: Feels like a shortcut that explains itself, as long as the words are already in the row.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/show-it-how.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/show-it-how.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/show-it-how-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/show-it-how.html)
 
 ## Pitfalls
@@ -71,12 +72,44 @@ Type two values by hand and the rest of the column is suggested in grey. Best fo
 - Nobody can tell what is editable, because the box only appears on hover. On touch show the box always
 - Escape and clicking away do the same thing. Escape puts back, clicking away saves
 - Columns change width when a cell opens, so the whole table jumps
+- Undo takes back the last saved value but leaves a refused one standing in red. Take the refused one out first
 - The row sorts itself away the moment the value changes. Keep it in place until the next sort
 - Locked cells look like the others and just do nothing. Say why when pressed
 - Pasting stops at the first bad value, or drops bad values without a word
 - Saving says nothing. Show saving, saved and not saved in one fixed place
 - Two people edit the same cell and the last one wins silently
 - Arrow keys move between cells while somebody is correcting a word inside one
+- A message under the active cell covers the next cell down, just where the person is heading. Put it beside the cell
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A value now and then: **Inline cell editing**. Two presses, nothing to learn, and Undo in one
+- Best for One new value in every row: **Always-open input column**. Ten values in 11 presses, with the old ones beside them and a count of what is left
+- Best for The same change for several variants: **Apply edit to similar rows**. Four equal prices in three presses, against five to eight in the others
+- Best for Pasting and filling large blocks at a desk: **Spreadsheet grid**. A fill of any length is one step and one Undo. For four rows it is not faster
+- Best for Changes that are costly to get wrong: **Batch edits with review**. Nothing is live before a review with the odd values first
+- Best for One record whose values belong together: **Row edit mode**. Checked and saved as a whole, but 30 presses for ten rows by keyboard
+- Best for Writing a text column: **Fill from examples**. 24 titles in nine presses with two typed
+
+Goals:
+1. The dark cup now sells for 19.50. Put that in and be sure it stuck
+2. All four cups go up to the same new figure
+3. You got one wrong and have moved on. Get back what was there
+4. New figures for ten lines, one after another, by keyboard
+5. Hard: enter nonsense, letters and then far too little, and see that it cannot slip through
+6. Every item needs a written web name made of words already in its line (only for the option made for text)
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Inline cell editing | 5/5 | 4.6 | 5/5 | 6.4 | 5/5 | 4.6 | 5/5 | 6.4 | 0 |
+| Always-open input column | 5/5 | 4.6 | 5/5 | 6.4 | 5/5 | 4.8 | 5/5 | 6.2 | 0 |
+| Spreadsheet grid | 5/5 | 5 | 5/5 | 6.2 | 5/5 | 5.2 | 5/5 | 4.8 | 0 |
+| Row edit mode | 5/5 | 9 | 5/5 | 5.4 | 5/5 | 7 | 5/5 | 5.4 | 0 |
+| Batch edits with review | 5/5 | 5.2 | 5/5 | 5.8 | 5/5 | 5 | 5/5 | 5.6 | 0 |
+| Apply edit to similar rows | 5/5 | 4.2 | 5/5 | 6.6 | 5/5 | 4.2 | 5/5 | 6.4 | 0 |
+| Fill from examples | 5/6 | 5 | 6/6 | 5.3 | 5/6 | 5.2 | 6/6 | 5.3 | 0 |
 
 ## Often used with it
 

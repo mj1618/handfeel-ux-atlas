@@ -3,13 +3,13 @@
 
 Type a few letters and the list narrows; Enter takes the highlighted row.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Any list over about 15 entries where people know part of the name
-- Avoid when: There are fewer than ten choices: use a select or radio buttons
+- Avoid when: There are fewer than ten choices: use a select or radio buttons. Or it stands in a toolbar or table cell: use a button with a search panel
 - Gains: Two presses and a few letters for a known record; Same speed for 50 rows and 12,480; One field high, fits any form
-- Costs: Little help when only a place or a date is known: a city still leaves 1,547 rows; Two lines per row, so look-alikes need a well chosen second line; Loading, failure and unfinished text all need care
+- Costs: Little help when only a place or a date is known: a city still leaves 1,558 rows; Two lines per row, so look-alikes need a well chosen second line; Loading, failure and unfinished text all need care
 - Seen in: Power Apps lookup columns, Salesforce Lightning lookups, Base UI Combobox
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html (add `?state=empty`, `?state=recent`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=chosen`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type-phone.jpg)
@@ -49,7 +49,7 @@ Rebuild it with the product's own components.
 - Empty
 - Recent: before typing, with the total
 - Typing: matches and the count
-- No match: “No customers match “mitchal””, then “Search for Mitchell” when a close spelling exists, otherwise “Try the company or a phone number”
+- No match: “No customers match “mitchal””, then “Search for Mitchell” when a close spelling exists (more than one wrong letter only if the first is right), otherwise “Try the company or a phone number”
 - Loading: old rows stay under a moving line
 - Failed: “Search failed” and a highlighted “Try again”; the text stays
 - Chosen
@@ -94,6 +94,7 @@ The field opens a full screen: back arrow, text box, the count, then rows of 60 
 ## Also consider
 
 - [Select with descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/selects/rich-rows.md) in Selects: Each option shows a second line, a price, or why it is unavailable.
+- [Button with search panel](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/button-with-search-panel.md): A button shows the value; press it for a small panel with a search box and the list.
 - [Combobox with create option](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/create-if-missing.md): The last row adds what you typed as a new record, after similar names.
 - [Assignee picker with availability](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/who-is-free.md): People listed with status and workload, best choice suggested first.
 - [Table lookup dialog](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/table-lookup.md): A Browse button opens a searchable table with columns and filters.
@@ -108,7 +109,7 @@ The field opens a full screen: back arrow, text box, the count, then rows of 60 
 ## Tested by agents, not by people
 
 - Feel: Quick and quiet when you know a name or a phone number. A dead end when you know neither.
-- Reached 6 of 10 goals, 1.5 presses on average, ease 5 of 7
+- Reached 8 of 12 goals, 1.4 presses on average, ease 5.3 of 7
 - Easy: “mitch” left three Sarahs with company and city, and one press took the right one; “570 313” found the owner of that phone number and Enter took her; After a choice the next name replaced it without clearing
 - Hard: “geelong” gave the first 8 of 1,558, with no dates to choose by; Somebody not on file cannot be added, and leaving the field turns it red
 - Verdict: ship

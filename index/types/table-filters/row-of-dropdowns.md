@@ -3,7 +3,7 @@
 
 The usual filters sit in a row above the list; each button shows what is chosen.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists that everybody narrows by the same few fields: orders, invoices, bookings, contacts
@@ -94,15 +94,16 @@ The search box takes its own line. The filters stay one row that scrolls sideway
 - [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
 - [Toolbars and menu bars](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md): Reach the tools for what is on screen, with the most used closest.
 - [Column header filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/in-the-column-heads.md): Press a column heading to sort or filter that column, as in a spreadsheet.
+- [Hidden by filters count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/hidden-by-filters.md): The end of the list says how many rows each filter hides, and one press shows them.
 - Alternative to [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
+- Alternative to [Button with search panel](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/button-with-search-panel.md) in Search and pick fields: A button shows the value; press it for a small panel with a search box and the list.
 - Alternative to [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
-- Alternative to [Checkbox menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/stays-open.md) in Menus: Tick several options in a row. The page updates at once and the menu stays open.
 
 ## Tested by agents, not by people
 
 - Feel: Nothing to work out. Read the row, press the field, tick, press the next field. The row itself then says why the list is short.
-- Reached 10 of 10 goals, 4.5 presses on average, ease 6.3 of 7
+- Reached 16 of 16 goals, 3.9 presses on average, ease 5.4 of 7
 - Easy: The next dropdown opens with one press while the last one is still open; Set filters read as field and value: "Yearly value: £20,000 or more"; The empty list says what to take out and how many companies come back
-- Hard: Leaving a value out means ticking all the others; On a phone the later fields and the third filter that is on take a swipe
-- Still open: Minor: with three long filters set, the row breaks into two lines at 768 px.; Minor: buttons grow when they are set, so the ones after them move sideways.
+- Hard: Leaving a value out means ticking all the others; On a phone the later fields and the third filter that is on take a swipe; When one row matches a name, nothing says that others of that name are hidden: "1 company of 1,900"
+- Still open: Minor: with three long filters set, the row breaks into two lines at 768 px.; Minor: buttons grow when they are set, so the ones after them move sideways.; Clear all also clears the name that was searched for, so it has to be typed again.
 - Verdict: ship

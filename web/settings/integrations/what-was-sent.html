@@ -20,8 +20,8 @@ body { background: var(--surface); }
 .det { padding: 20px 24px 28px; display: grid; gap: 20px; align-content: start; } .det__head { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: start; } .det__head > div:first-child { flex: 1 1 260px; } .det h2 { margin: 0; font-size: var(--fs-20); line-height: 26px; text-wrap: pretty; } .det h3 { margin: 0 0 8px; font-size: var(--fs-14); } .det__head p { margin: 4px 0 0; color: var(--text-muted); } .det__head > div:first-child ~ a.ui-btn { text-decoration: none; }
 .tries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .tries li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .tries time, .tries li > :last-child { color: var(--text-muted); }
 .ui-code .hd { display: flex; gap: 16px; } .ui-code .hd .ui-tab { padding-inline: 0; margin: 0; } .ui-code__head .ui-tab { min-height: 40px; }
-.find { padding: 10px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; } .find .ui-control { flex: 1; } .back { display: none; } .many { padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; } .many span { flex: 1; }
-@media (max-width: 860px) { .page:has(.log[data-view="detail"]) :is(.ui-figs, .ui-pagehead__lead, #edit) { display: none; } .ui-panes.log { height: auto; } .log[data-view="list"] .det, .log[data-view="detail"] .lst { display: none; } .back { display: inline-flex; justify-self: start; margin: -8px 0 -8px -10px; } .det { padding: 16px; } .row { padding: 12px 14px; } }
+.stop { display: flex; gap: 12px 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 16px; } .stop > span { flex: 1 1 200px; } .find { padding: 10px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; } .find .ui-control { flex: 1; } .back { display: none; } .many { padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; } .many span { flex: 1; }
+@media (max-width: 860px) { .page:has(.log[data-view="detail"]) :is(.ui-figs, .ui-pagehead__lead, #edit) { display: none; } .ui-panes.log { height: auto; } .log[data-view="list"] .row[aria-current="true"] { background: none; box-shadow: none; } .log[data-view="list"] .det, .log[data-view="detail"] .lst { display: none; } .back { display: inline-flex; justify-self: start; margin: -8px 0 -8px -10px; } .det { padding: 16px; } .row { padding: 12px 14px; } }
 @media (max-width: 640px) { .ui-alert:has(> .ui-btn) { flex-wrap: wrap; } .ui-alert > .ui-alert__body { flex-basis: 70%; } .ui-alert > .ui-btn { margin-left: 30px; } .det__head .ui-btn-group { width: 100%; } .det__head .ui-btn-group > :first-child { flex: 1; } .tries li { grid-template-columns: 70px minmax(0, 1fr) auto; } .older { min-height: 44px; } }
 @media (max-width: 640px) { .ui-select > select { height: 44px; } .ui-btn.ui-btn--icon:not(.ui-control *) { min-width: 44px; } }
 </style>
@@ -32,12 +32,22 @@ body { background: var(--surface); }
     <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#webhooks">Webhooks</a></li><li aria-current="page">Northline labels</li></ol></nav>
     <div class="ui-pagehead__title"><h1>Messages to Northline</h1></div>
     <div class="ui-pagehead__actions"><button class="ui-btn" id="edit">Address and events</button></div>
-    <p class="ui-pagehead__lead">Everything sent to <span class="ui-mono ui-small">hooks.northline.example/larkfield</span>. Kept for 30 days.</p>
+    <p class="ui-pagehead__lead">Everything sent to <span class="ui-mono ui-small" id="to" style="overflow-wrap:anywhere"></span>. Kept for 30 days.</p>
   </header>
-  <div class="ui-alert ui-alert--bad" id="off" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Sending is switched off</p><p>Northline did not answer for 3 days, so we stopped on Sunday at 6:10 pm. 38 messages wait here.</p></div><button class="ui-btn ui-btn--sm" id="on">Switch on and send 38</button></div>
+  <div class="ui-alert ui-alert--bad" id="off" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Sending is switched off</p><p id="off-t"></p></div><button class="ui-btn ui-btn--sm" id="on"></button></div>
   <div class="ui-figs" role="tablist" aria-label="Messages" id="figs"></div>
   <div class="ui-panes log" id="log" data-view="list" role="tabpanel" aria-label="Messages"><div class="lst"><div class="find"><div class="ui-control ui-control--sm"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a message" placeholder="Order number or event" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div><div class="many" id="many" hidden></div><ul class="rows" id="rows"></ul></div><div class="det" id="det" tabindex="-1"></div></div>
 </main>
+<dialog class="ui-dialog ui-dialog--sheet" id="d-set">
+  <button class="ui-sheet__grip" type="button"></button>
+  <form id="f-set" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Address and events</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="url">Send to</label><input class="ui-input" id="url" type="url" autocomplete="off" aria-describedby="url-e"><p class="ui-error" id="url-e" hidden><i data-ui-icon="alert sm"></i><span>Start with https:// and a full address</span></p></div>
+    <fieldset class="ui-choices"><legend>When</legend><label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>A shipment is created</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>A shipment is changed</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>A shipment is cancelled</span></label></fieldset>
+    <div class="stop"><span class="ui-choice__text"><span id="stop-t"></span><span class="ui-small ui-muted" id="stop-s"></span></span><button class="ui-btn" type="button" id="stop"></button></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form>
+</dialog>
 <div class="ui-menu" id="how" popover aria-label="Ways to send again"><button class="ui-menu__item" data-how="now"><span class="ui-two"><span>With the order as it is now</span><small>Uses the corrected address</small></span></button><button class="ui-menu__item" data-how="same"><span class="ui-two"><span>Exactly the same message</span><small>Same ID, so Northline can skip a copy</small></span></button></div>
 
 <script>
@@ -52,11 +62,11 @@ const mark = (name, size = '') => `<span class="ui-avatar ui-avatar--square mark
 <script>
 const WHO = { 4311: ['Harbour Café', 'Level 2, Building C, Harbour Hospitality Precinct', '14 Wharf Road'], 4302: ['Penrose Architects', '9 Lygon Street', '9 Lygon Street'], 4287: ['Quince Catering', '81 Smith Street', '81 Smith Street'], 4312: ['Bellbird Primary School', '3 Bellbird Avenue', '3 Bellbird Avenue'] };
 const NAMES = ['Tran Dental', 'Okafor and Daughters', 'Northcote Library', 'Marlow Physio', 'Aldous and Finch', 'Kestrel Fitout and Interior Joinery Pty Ltd', 'Harbour Café'];
-const KNOWN = { 4309: 'Harbour Café, Brunswick', 4306: 'Okafor and Daughters', 4304: 'Aroha Stationery, Auckland', 4302: 'Penrose Architects', 4298: 'Kestrel Fitout and Interior Joinery Pty Ltd', 4291: 'Tran Dental', 4287: 'Quince Catering', 4280: 'Marlow Physio' };
-let all = [], pick, only = 'all', run = 0, tab = 'msg', limit = 14, off = false;
+const KNOWN = { 4309: 'Harbour Café, Brunswick', 4306: 'Okafor and Daughters', 4304: 'Aroha Stationery, Auckland', 4302: 'Penrose Architects', 4298: 'Kestrel Fitout and Interior Joinery Pty Ltd', 4291: 'Tran Dental', 4287: 'Quince Catering', 4286: 'Quince Catering', 4280: 'Marlow Physio' };
+let all = [], pick, only = 'all', run = 0, tab = 'msg', limit = 14, off = '', url = ''; /* off: '' runs, 'silent' we stopped it, 'you' somebody switched it off */
 const T = (t, code, ms, text) => ({ t, code, ms, text });
 function start(state) {
-  run++; only = 'all'; pick = 'm1'; tab = 'msg'; limit = 14; $('q').value = ''; off = state === 'switched-off'; $('log').dataset.view = 'list';
+  run++; only = 'all'; pick = 'm1'; tab = 'msg'; limit = 14; $('q').value = ''; off = state === 'switched-off' ? 'silent' : ''; url = 'https://hooks.northline.example/larkfield'; $('to').textContent = url.slice(8); $('log').dataset.view = 'list';
   const bad = [
     { id: 'm1', order: 4311, ev: 'shipment.created', at: '2:31 pm', state: 'bad', why: 'the address is too long', say: 'Refused', fixed: true, body: '{\n  "error": "address.line1",\n  "message": "At most 35 characters, got 49"\n}', tries: [T('2:37 pm', 422, 214), T('2:32 pm', 422, 198), T('2:31 pm', 422, 221)], next: '3:07 pm' },
     { id: 'm0', order: 4312, ev: 'shipment.created', at: '2:38 pm', state: 'wait', why: 'no answer after 10 seconds', say: 'Trying again', body: '', tries: [T('2:38 pm', 0, 10000)], next: '2:43 pm' },
@@ -70,14 +80,16 @@ function start(state) {
   if (state === 'all-accepted') { all = all.filter((m) => m.state === 'ok'); pick = all[0].id; }
   draw();
 }
-const TOTAL = 412;
+const TOTAL = 412, isBad = (m) => m.state === 'bad' || (m.state === 'busy' && m.was === 'bad');
 const label = { ok: ['Accepted', 'ui-status--done'], bad: ['', 'ui-status--stopped ui-status--bad'], wait: ['Trying again', 'ui-status--part ui-status--warn'], busy: ['Sending', 'ui-status--part ui-status--info'] };
 const elsewhere = () => all.filter((m) => ui.matches(`order ${m.order} ${m.ev} ${m.name}`, $('q').value.trim())).length;
-const hits = () => all.filter((m) => (only === 'all' || (only === 'bad' ? m.state === 'bad' : m.state === 'wait')) && ui.matches(`order ${m.order} ${m.ev} ${m.name}`, $('q').value.trim()));
+/* The open message stays in the filtered list after it went through, so the two sides never disagree */
+const hits = () => all.filter((m) => (only === 'all' || (only === 'bad' ? isBad(m) : m.state === 'wait') || (m.id === pick && (m.again || m.state === 'busy'))) && ui.matches(`order ${m.order} ${m.ev} ${m.name}`, $('q').value.trim()));
 function draw(keep) {
-  const bad = all.filter((m) => m.state === 'bad'), w = all.filter((m) => m.state === 'wait');
-  $('off').hidden = !off;
-  $('figs').innerHTML = [['all', TOTAL, 'Sent in 3 days', ''], ['bad', bad.length, 'Not accepted', bad.length ? 'ui-fig--bad' : ''], ['wait', off ? 38 : w.length, off ? 'Waiting to be sent' : 'Trying again', '']].map(([v, n, t, c]) => `<button class="ui-fig ${c}" role="tab" aria-selected="${only === v}" tabindex="${only === v ? 0 : -1}" data-value="${v}"><b>${n}</b><span>${t}</span></button>`).join('');
+  const bad = all.filter(isBad), w = all.filter((m) => m.state === 'wait');
+  const held = off === 'silent' ? 38 : 0;
+  $('off').hidden = !off; $('off-t').textContent = held ? 'Northline did not answer for 3 days, so we stopped on Sunday at 6:10 pm. 38 messages wait here.' : 'You switched it off just now. Northline gets nothing, and new messages wait here.'; $('on').textContent = held ? 'Switch on and send 38' : 'Switch on';
+  $('figs').innerHTML = [['all', TOTAL, 'Sent in 3 days', ''], ['bad', bad.length, 'Not accepted', bad.length ? 'ui-fig--bad' : ''], ['wait', held || w.length, off ? 'Waiting' : 'Trying again', '']].map(([v, n, t, c]) => `<button class="ui-fig ${c}" role="tab" aria-selected="${only === v}" tabindex="${only === v ? 0 : -1}" data-value="${v}"><b>${n}</b><span>${t}</span></button>`).join('');
   const l = hits(), part = l.slice(0, limit);
   $('rows').innerHTML = part.map((m) => `<li><button class="row" data-id="${m.id}" aria-current="${m.id === pick}"><span class="ui-truncate">Order ${m.order}, ${esc(m.name)}</span><small class="r">${m.at}</small><small class="ui-mono">${m.ev}</small>${m.state === 'ok' ? `<small class="r">${m.again ? 'Accepted now' : ''}</small>` : `<span class="ui-status ${label[m.state][1]}">${m.state === 'bad' ? m.say : label[m.state][0]}</span>`}</button></li>`).join('') + (l.length > limit ? '<li><button class="older">Show older messages</button></li>' : l.length ? '' : `<li class="ui-empty" style="padding:48px 16px"><h3>${$('q').value ? `No message for “${esc($('q').value)}”` : only === 'bad' ? 'Everything was accepted' : 'Nothing is waiting'}</h3>${$('q').value && only !== 'all' && elsewhere() ? `<button class="ui-btn" data-everywhere>Look in all messages (${elsewhere()})</button>` : ''}</li>`);
   $('many').hidden = only !== 'bad' || bad.length < 2; $('many').innerHTML = `<span>${bad.length} not accepted</span><button class="ui-btn ui-btn--sm" data-everyone>Send all ${bad.length} again</button>`;
@@ -89,14 +101,14 @@ function detail() {
   const good = m.state === 'ok', busy = m.state === 'busy', title = good ? 'Accepted' : busy ? 'Sending again' : m.state === 'wait' ? 'Trying again: ' + m.why : `${m.say}: ${m.why}`;
   $('det').innerHTML = `<button class="ui-btn ui-btn--ghost back" data-back>${ui.icon('arrow-left')}All messages</button>
     <div class="det__head"><div><h2>${title}</h2><p><span class="ui-mono ui-small">${m.ev}</span> for <a class="ui-link" href="#order">Order ${m.order}</a>, ${esc(m.name)}</p></div>
-    ${m.fixed && !good ? `<span class="ui-btn-group"><button class="ui-btn ui-btn--primary" data-again="now" ${busy ? 'aria-busy="true"' : ''}><span>Send again</span></button><button class="ui-btn ui-btn--primary ui-btn--icon" data-ui-menu="how" data-ui-align="end" aria-label="Other ways to send again">${ui.icon('chevron-down', 'sm')}</button></span>` : `${m.state !== 'ok' && m.id === 'm2' ? '<a class="ui-btn ui-btn--primary" href="#order">Correct order 4302</a>' : ''}<button class="ui-btn ${good || m.id === 'm2' ? '' : 'ui-btn--primary'}" data-again="same" ${busy ? 'aria-busy="true"' : ''}><span>Send again</span></button>`}</div>
+    ${m.fixed && !good ? `<span class="ui-btn-group"><button class="ui-btn ui-btn--primary" data-again="now" ${busy ? 'aria-busy="true"' : ''}><span>Send again</span></button><button class="ui-btn ui-btn--primary ui-btn--icon" data-ui-menu="how" data-ui-align="end" aria-label="Other ways to send again">${ui.icon('chevron-down', 'sm')}</button></span>` : `${m.state !== 'ok' && m.id === 'm2' ? '<a class="ui-btn ui-btn--primary" href="#order">Correct order 4302</a>' : ''}${m.again && good ? '' : `<button class="ui-btn ${good || m.id === 'm2' ? '' : 'ui-btn--primary'}" data-again="same" ${busy ? 'aria-busy="true"' : ''}><span>Send again</span></button>`}`}</div>
     ${m.fixed && !good ? '<div class="ui-alert ui-alert--info"><i data-ui-icon="info"></i><div class="ui-alert__body"><p>The address in the order was made shorter at 2:39 pm. Sending again uses the new one.</p></div></div>' : ''}
     <section><h3>Tries</h3><ul class="tries">${m.next && !good ? `<li><time>${m.next}</time><span>Next try, by itself</span><span></span></li>` : ''}${m.tries.map((t) => `<li><time>${t.t}</time><span>${t.code ? `<span class="ui-mono ui-small">${t.code}</span> ${t.code === 200 ? 'Accepted' : t.code === 422 ? 'Refused' : 'Error at Northline'}` : 'No answer'}</span><span class="ui-num">${t.ms >= 1000 ? `${(t.ms / 1000).toFixed(1)} s` : `${t.ms} ms`}</span></li>`).join('')}</ul></section>
     <section class="ui-code"><div class="ui-code__head"><div class="hd ui-tabs" role="tablist" aria-label="Contents" style="border:0">${[['msg', 'Message'], ['ans', 'Answer'], ['head', 'Headers']].map(([k, n]) => `<button class="ui-tab" role="tab" data-tab="${k}" aria-selected="${tab === k}" tabindex="${tab === k ? 0 : -1}">${n}</button>`).join('')}</div><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#raw">Copy</button></div><pre id="raw" tabindex="0" role="tabpanel" aria-label="Contents"><code>${tab === 'msg' ? body(m) : tab === 'ans' ? esc(good ? '{\n  "status": "accepted"\n}' : m.body || 'No answer within 10 seconds') : `Content-Type: application/json\nLarkfield-Event: ${m.ev}\nLarkfield-Id: msg_${m.order}_${m.id}\nLarkfield-Signature: t=1798429860,v1=5f0c…a91e`}</code></pre></section>`;
   ui.enhance($('det'));
 }
 async function again(m, how) {
-  const mine = run; if (m.state === 'busy') return; const was = m.state; m.state = 'busy'; draw(); await wait(900); if (mine !== run) return;
+  const mine = run; if (m.state === 'busy') return; const was = m.was = m.state; m.state = 'busy'; draw(); await wait(900); if (mine !== run) return;
   const good = !!(was === 'ok' || m.heals || m.id === 'm0' || (m.fixed && how === 'now')); m.tries.unshift(good ? T('2:40 pm', 200, 186) : T('2:40 pm', 422, 205)); m.state = good ? 'ok' : 'bad'; if (good) { m.again = true; m.next = ''; } draw(); return good;
 }
 document.addEventListener('click', async (e) => {
@@ -107,11 +119,13 @@ document.addEventListener('click', async (e) => {
   if (t.matches('.older')) { limit += 25; draw(); }
   if (t.dataset.tab) { tab = t.dataset.tab; detail(); document.querySelector(`[data-tab="${tab}"]`).focus(); }
   const how = t.dataset.again ?? t.dataset.how; if (how) { if (t.dataset.how) ui.hide($('how')); const good = await again(m, how); if (good === undefined) return; $('det').focus({ preventScroll: true }); ui.toast(good ? `Northline accepted order ${m.order}` : `Refused again: ${m.why}`, { kind: good ? 'good' : 'bad' }); }
-  if (t.matches('[data-everyone]')) { const l = all.filter((x) => x.state === 'bad'), r = await Promise.all(l.map((x) => again(x, 'now'))), n = r.filter(Boolean).length; if (r.includes(undefined)) return; ui.toast(`${n} accepted, ${l.length - n} refused again`, { kind: n === l.length ? 'good' : 'warn' }); const left = all.find((x) => x.state === 'bad'); if (left) { pick = left.id; draw(); } }
-  if (t.id === 'on') { off = false; draw(); ui.toast('Switched on. 38 messages are on their way'); }
-  if (t.id === 'edit') ui.toast('This opens the address, the events and the signing secret');
+  if (t.matches('[data-everyone]')) { const l = all.filter((x) => x.state === 'bad'), r = await Promise.all(l.map((x) => again(x, 'now'))), n = r.filter(Boolean).length; if (r.includes(undefined)) return; ui.toast(`${n} accepted, ${l.length - n} refused again`, { kind: n === l.length ? 'good' : 'warn' }); const left = all.find((x) => x.state === 'bad'); if (left) { pick = left.id; draw(); } (left ? document.querySelector(`[data-id="${left.id}"]`) : document.querySelector('#figs [aria-selected="true"]')).focus({ preventScroll: true }); }
+  if (t.id === 'on') { const held = off === 'silent'; off = ''; draw(); $('edit').focus({ focusVisible: false }); ui.toast(held ? 'Switched on. 38 messages are on their way' : 'Switched on'); }
+  if (t.id === 'edit') { $('url').value = url; $('url').removeAttribute('aria-invalid'); $('url-e').hidden = true; $('stop-t').textContent = off ? 'Sending is switched off' : 'Stop sending to this address'; $('stop-s').textContent = off ? 'New messages wait here' : 'It works at once. Messages wait here for 30 days'; $('stop').textContent = off ? 'Switch on' : 'Switch off'; ui.open('d-set', t); }
+  if (t.id === 'stop') { ui.close('d-set'); if (off) $('on').click(); else { off = 'you'; draw(); ui.say('Sending is switched off'); } }
   if (t.matches('a[href^="#"]')) { e.preventDefault(); ui.toast('This opens another page'); }
 });
+$('f-set').onsubmit = (e) => { e.preventDefault(); const v = $('url').value.trim(), ok = /^https:\/\/\S+\.\S{2,}$/.test(v); $('url-e').hidden = ok; if (!ok) { $('url').setAttribute('aria-invalid', 'true'); return $('url').focus(); } url = v; $('to').textContent = v.slice(8); ui.close('d-set'); ui.toast('Saved. Used from the next message on'); };
 $('figs').addEventListener('ui:change', (e) => { const v = e.detail.value; if (!v || v === only) return; only = v; const l = hits(); if (l.length && !l.some((m) => m.id === pick)) pick = l[0].id; draw(`#figs [data-value="${v}"]`); });
 $('q').addEventListener('input', () => { limit = 14; const l = hits(); if (l.length && !l.some((m) => m.id === pick)) pick = l[0].id; draw(); });
 $('rows').addEventListener('keydown', (e) => { if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return; const l = [...document.querySelectorAll('.row')], i = l.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1); if (!l[i]) return; e.preventDefault(); if (innerWidth >= 860) { pick = l[i].dataset.id; tab = 'msg'; draw(`[data-id="${pick}"]`); document.activeElement.scrollIntoView({ block: 'nearest' }); } else l[i].focus(); });

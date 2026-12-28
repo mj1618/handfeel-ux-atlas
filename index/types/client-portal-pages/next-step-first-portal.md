@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Header: company mark and name, project switcher, phone number, account
-2. Title: how many things need the client, and when the first is due
+2. Title: how many things need the client. Under it when the first is due, and that the work is on time for its end date
 3. Next step, the only box with a border: "Your next step", due date at the right, title at 20 px, one line of reason, then the whole form
 4. The form is the real thing: two stones to choose from, quote lines with a signature, a way to pay, or a drop box
 5. "After that": the other requests by due date, each with title, date, reason and a button
@@ -35,20 +35,22 @@ Rebuild it with the product's own components.
 
 - The request with the earliest date is the next step. A late one is always first
 - The next request does not open by itself. The client presses Next, so the page never changes under the pointer
+- A next step that waits for an answer from the firm also offers Next, so one missing paper does not block the rest
 - For half a second after an answer the page ignores presses, so a double press cannot hit what moved up
 - A message offers Undo for 6 seconds after choosing, approving and sending a file. A card payment has no Undo, so its button carries the amount
-- Order button names the choice: "Order light stone". A choice can be changed until the order goes out, and the line says until when
+- The order button names the choice: "Order light stone". A choice can be changed until the order goes out, and the line says until when
 - The second button is always a way out: "Ask Laura first", "Ask for a change", "I do not have it"
 - What one of the two clients answers counts for both, and the line says who did it: "Daniel approved the extra lighting"
 - Sent is not checked, and a bank transfer on its way is not paid. Each has its own words
 - After "Ask for a change" or "Ask Laura first" the request stays open and says so: "You asked for a change today. The answer comes within one working day."
 - A half-written message, a typed signature and a chosen option survive a closed window and a redraw of the page
+- "I need more time" asks "When can you send it?", which may stay empty. The answer stands on the request: "You said: I need more time, until Mon 11 Jan."
 - "I need more time" and "I do not know what you mean" keep the request open with that answer on it. "Sent another way" and "does not apply" take it off the count
 
 ## States
 
 - Nothing to do: the title says so. What the firm is doing, the next visit and what the client did fill the main column
-- Late: the date turns red with "5 days late", and the reason says what the delay costs
+- Late: the line "on time" goes away, the date turns red with "5 days late", and the reason says what the delay costs
 - Finished: title "Your kitchen is finished", the two papers to keep, and until when the page stays open
 - Link expired: one screen with the masked address and "Send a new link"
 - Staff looking as the client: a bar on top, buttons off
@@ -97,8 +99,8 @@ One column: title, next step, after that, what we are doing, links, contact. The
 
 ## Tested by agents, not by people
 
-- Feel: You arrive and the question is already in front of you. Everything else waits quietly.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 5.9 of 7
-- Easy: The urgent request needs no press to open and two to answer, the fewest of all; The box says what happened and offers the next one by name; With nothing to do, the page says so and shows what the firm is doing
-- Hard: On a phone the state of the work and the files are below the five requests; Every other request opens in a window, so there are two ways to answer
+- Feel: The question is in front of you on arrival, with its date and reason. Nothing to look for.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.1 of 7
+- Easy: The urgent request takes two presses, one fewer than anywhere else; The line under the title says when the first thing is due and that the work is on time; The box names the next request, also when you had to say that a paper takes longer
+- Hard: On a phone the files and the steps are below all five requests; The first request opens in the page, all others in a window, so there are two ways to answer
 - Verdict: ship

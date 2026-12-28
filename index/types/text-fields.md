@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If it has a fixed shape that everybody writes differently, such as a phone number: **Auto-formatting field** (`tidies-what-you-type`). Accept every form, then show what you understood. Masks fight with paste and autofill.
 - If only the server knows whether the answer will do: **Live availability check** (`checks-while-you-type`). People hear that a name is taken while they are still choosing.
 - If the same message is written many times a day: **Textarea with templates** (`filled-from-a-template`). Filling blanks is faster than typing, and a forgotten blank cannot be sent.
+- If your design system already uses floating labels, and the form is short with well-known fields: **Floating label** (`floating-label`). In the test it matched the plain field on four goals. Reading back was worse: labels are small, and long ones are cut off.
 
 ## Compare
 

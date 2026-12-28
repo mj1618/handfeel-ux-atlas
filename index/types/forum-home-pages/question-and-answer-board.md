@@ -4,12 +4,12 @@
 Only questions, each with its number of answers, Solved, and the answer in the list.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Customers or staff who help each other with a product, where most questions have one right answer.
 - Avoid when: People come to chat, to show work or to discuss: without an answer a topic looks unfinished here.
 - Gains: Solved questions show their answer without being opened; "No answer yet" gives helpers a list to work through; Questions that were asked before are caught before the form
-- Costs: Strict: ideas, talk and events need a corner of their own; About six questions fit on a screen; Asking takes two steps instead of one
+- Costs: Strict: ideas, talk and events need a corner of their own; Catching up is weak: no list of what is new, and new answers do not move a question up; About six questions fit on a screen; Asking takes two steps instead of one
 - Seen in: Stack Overflow and Stack Internal, GitHub Discussions (Q&A category)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/question-and-answer-board.html (add `?state=no-answer-yet`, `?state=solved`, `?state=asked-before`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/question-and-answer-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/question-and-answer-board-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Top bar: name, search, "Ask a question", person menu.
 2. Title "Questions" and tabs: Newest, No answer yet (number), Solved, Mine.
-3. A row: at the left a box of 76 px with the number of answers: dashed for 0, plain for some, green with a tick for solved. At the right the question, one line of the answer (or of the question when there is none), subject, writer and age, "6 have this too".
+3. A row: at the left a box of 76 px with the number of answers: dashed for 0, plain for some, green with a tick for solved. At the right the question, two lines of the answer (or one of the question when there is none), subject, writer and age, "6 have this too".
 4. Right column, 248 px: subjects with their size, "Not questions" (Ideas, Business talk), the next event, rules.
 
 ## Flow
@@ -37,10 +37,12 @@ Rebuild it with the product's own components. Not tested yet.
 - A solved question stays open for more answers.
 - "I have this too" adds to the count and follows the question, so nobody writes "same here".
 - Ideas and talk are left out of the main list. In their own corner the box shows "58 want it" instead of answers.
-- Matching for "looks the same": ignore small words, treat words with one meaning as one (wages, salary, pay), count a hit in the title three times, and show nothing unless at least half of the words fit.
+- Matching for "looks the same": ignore small words, treat words with one meaning as one (wages, salary, pay), count a hit in the title three times, and show nothing unless at least half of the words fit and one of them is in the title.
 - New means: started or answered since the last visit. A topic stops being new when it is opened, not when it is scrolled past. "Mark everything as read" is in the person menu, with Undo.
 - A closed board keeps its name, a lock and the number of members in sight. Opening it shows why it is closed and one question to answer, then "Ask to join". Afterwards it says who will read the request, with a way to take it back.
 - Every topic and reply has a menu with Copy link and Report. Report asks for one of four reasons. The reply folds to "You reported this reply. It is hidden for you. Show it again". A reply a moderator took away leaves the line "Removed by a moderator: advertising."
+- Leaving the ask page keeps the draft: "Draft kept" with "Discard". "Ask a question" brings it back until it is posted.
+- There is no filter for new things here. New answers are marked in the row, but an old question with a new answer stays where it was asked.
 
 ## States
 
@@ -59,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The right column becomes a "Subject" select under the tabs. The box shrinks to 56 px, the answer gets two lines, the writer goes. About five questions per screen.
+The right column becomes a "Subject" select under the tabs. The box shrinks to 56 px, the answer gets up to five lines, the writer goes. About four questions per screen.
 
 ## Accessibility
 
@@ -84,3 +86,12 @@ The right column becomes a "Subject" select under the tabs. The box shrinks to 5
 - [Search-first community home](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/search-first-community-home.md): One large search field on top; results show the answer, and asking comes last.
 - [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+
+## Tested by agents, not by people
+
+- Feel: Strict and clear. Good for solving, poor for following what goes on.
+- Reached 8 of 10 goals, 2.5 presses on average, ease 5.6 of 7
+- Easy: The answer can be read in the list; Repeated questions are stopped before the form
+- Hard: No way to see only what is new; Asking takes two steps
+- Still open: What is new since the last visit cannot be listed. That is the price of sorting by when a question was asked; add a tab New if members come back daily.
+- Verdict: ship-with-caveats

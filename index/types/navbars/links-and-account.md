@@ -3,11 +3,11 @@
 
 Logo, a few links with the current one marked, and your account on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Small and medium products and sites whose main pages fit in one line.
-- Avoid when: You have more than six or seven main pages, or each has many subpages.
+- Avoid when: You have more than six or seven main pages, or each has many subpages. Groups of subpages fit under the words: see the navbar with dropdown menus.
 - Gains: Every page is one click away and visible at a glance; Easy to build and to make accessible; Works at 200 percent zoom, where it becomes the phone form
 - Costs: Full after six or seven links; Shows one level only, so subpages need links or tabs on the page; On a phone everything but one link is behind Menu
 - Seen in: GOV.UK services (service navigation), Carbon UI shell header
@@ -86,6 +86,7 @@ Bar with the logo and short name, the most used link (Orders) with its count, an
 
 ## Also consider
 
+- [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/dropdown-menus.md): A few links on top. Those with an arrow open a short menu right under them.
 - [Priority-plus navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/keeps-the-important.md): Links that do not fit move into a More menu, least used first.
 - [Two-row navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/two-rows.md): Areas of the product in the top row, pages of the chosen area below it.
 - [Shrinking sticky navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/slims-down.md): Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
@@ -95,7 +96,7 @@ Bar with the logo and short name, the most used link (Orders) with its count, an
 ## Tested by agents, not by people
 
 - Feel: Nothing to work out. Every page is one press away, and the bar never leaves.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 6.3 of 7
+- Reached 12 of 12 goals, 1.4 presses on average, ease 6 of 7
 - Easy: Reading the current page from the bar; Leaving from far down a page: account, Sign out; Back returns to the page before
 - Hard: One kind of product among many means scrolling; On a phone only Orders can be marked in the bar. For other pages you read the title
 - Verdict: ship

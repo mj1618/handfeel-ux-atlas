@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several people pack at once, or customers collect at a counter: **Live order board** (`live-order-board`). Everybody sees who has which order and what is ready.
 - If twenty or more parcels a day go with one courier: **Bulk shipping labels** (`bulk-labels`). Labels are bought in one go, and only problem orders ask something.
 - If most of the time goes into walking between shelves: **Batch picking list** (`batch-picking`). One walk serves up to 30 orders.
+- If the courier comes at one fixed time, and busy days bring more orders than you can pack: **Packing queue with a van line** (`courier-cut-off-line`). It shows by noon which orders will miss the van, while customers can still be told. The line is an estimate.
 
 ## Compare
 

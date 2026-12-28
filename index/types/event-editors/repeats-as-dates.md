@@ -92,7 +92,7 @@ The rule first, the dates under it with the page as the only scroll. The sentenc
 ## Also consider
 
 - [Full event form](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/full-event-form.md): One page with every field: title, time, repeat, place and notes, with the people beside it.
-- [Recurring invoice](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/by-itself-every-month.md) in Invoice editors: Set the lines and the rhythm once, and see the real dates and amounts to come.
+- [Recurring invoice](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/by-itself-every-month.md) in Invoice editors: Set the lines and the rhythm once, and see the real dates and amounts, sent and to come.
 - [Sentence rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
 - [Year planner](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
 - Alternative to [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/move-or-cancel.md): Choose a new time or cancel, and see beside it who is affected, the fee and the message.

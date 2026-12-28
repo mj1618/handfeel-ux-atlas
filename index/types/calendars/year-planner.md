@@ -3,7 +3,7 @@
 
 Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Leave, projects, school terms, campaigns, seasons and maintenance.
@@ -28,18 +28,19 @@ Rebuild it with the product's own components.
 1. Open: the year people plan. In the last weeks of a year that is the next one
 2. Press a bar: details with Edit and Delete. Drag it to other days: a label says the new dates, the working days and what else is on, then a message with Undo
 3. Drag over days, or press the first and then the last: the bar at the bottom says how long it is and what else is on
-4. Press Add here: the form with both days filled in
+4. After the last day the focus is on Add here. Press it: the form with both days filled in
 5. Choose “2 weeks without a job”: all such stretches are tinted, and the line says how many there are and which is the longest
-6. Press the name of a month: its entries as a list, with dates and full names
+6. Press the name of a month: its entries as a list, with dates and full names. Free stretches are buttons there: a press opens the form with both days filled in
 
 ## Behaviour
 
 - Only entries of a day or longer are drawn. Meetings with a time are left out
 - A bar that crosses the end of a month goes on in the next row, with square ends, and carries its name again
 - A single day is a small solid block without a name. The name comes on hover, on focus and in the list
-- Free time counts whole weeks from Monday to Friday without a job and without a closed day. Leave does not count as a job
+- Free time counts whole weeks from Monday to Friday without a job and without a closed day, from this week on. Leave does not count as a job
 - Working days leave out weekends and closed days
 - Days can be chosen backwards. Escape or Clear ends it
+- The bar at the bottom keeps its room when it is empty, so the days do not move between the first press and the last
 - Dates are plain dates. Time zones and clock changes do not matter here
 - Moving a bar keeps its length in days. Escape puts it back. With a finger there is no dragging: Edit does the same
 
@@ -62,7 +63,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One strip per month with marks at 1, 8, 15, 22 and 29, and bars without words. The whole month is one button that opens its list. Free time is tinted in the strips, and the list of a month names the stretches: “Without a job: 25 Jan – 29 Jan”. Days are chosen in the form.
+One strip per month with marks at 1, 8, 15, 22 and 29, and bars without words. The whole month is one button that opens its list. Free time is tinted in the strips, and the list of a month has a button per stretch, “17 May – 28 May”, that opens the form with both days. Other days are chosen in the form.
 
 ## Accessibility
 
@@ -91,15 +92,16 @@ One strip per month with marks at 1, 8, 15, 22 and 29, and bars without words. T
 - [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
 - [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
 - [Leave and absence](https://mj1618.github.io/handfeel-ui-library/index/types/leave.md): Ask for time off, answer requests, and see who is away.
+- [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
 - Alternative to [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
 - Alternative to [Team absence calendar](https://mj1618.github.io/handfeel-ui-library/index/types/leave/team-absence-calendar.md) in Leave and absence: A row per person across four weeks, with a bar when they are away. Or a list by day.
-- Alternative to [Year calendar leave planner](https://mj1618.github.io/handfeel-ui-library/index/types/leave/year-calendar-leave-planner.md) in Leave and absence: The whole year on one page: drag over days, add several leaves, request them together.
+- Alternative to [Room and resource timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
 
 ## Tested by agents, not by people
 
-- Feel: One look answers what the other options need paging for, and nothing else.
-- Reached 2 of 10 goals, 0.3 presses on average, ease 2 of 7
-- Easy: The free week was visible without a press; A bar moves with one drag and says the working days and what it meets
-- Hard: Useless as the only calendar of a team with appointments; On a phone the bars have no names until a month is opened
-- Still open: Marked weeks are free of jobs, not of leave, so both have to be looked at
+- Feel: One look answers what the others need paging for, and nothing else.
+- Reached 2 of 10 goals, 0.5 presses on average, ease 2.1 of 7
+- Easy: The first empty fortnight took 2 presses, against 5 to 21 elsewhere; The stretch opens the form with both days filled in
+- Hard: Not usable as the only calendar of a team with appointments; On a phone the bars have no names until a month is opened
+- Still open: Marked weeks are free of jobs, not of leave or fairs, so the bars have to be read too
 - Verdict: ship

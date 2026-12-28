@@ -4,7 +4,7 @@
 All topics in one table, the last answered on top, with a line at your last visit.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Active communities whose members come back often, and small ones that do not need boards yet.
 - Avoid when: Most visitors come once from a search engine, with one question and no idea what the place covers.
@@ -39,12 +39,13 @@ Rebuild it with the product's own components. Not tested yet.
 - The line stands only in Latest, and only when there is something above it.
 - "No reply yet" lists questions without any reply. In Latest their 0 is dark and bold, the other numbers are grey.
 - "Top this month" sorts by thanks and "I have this too".
-- A new topic never pushes the list down: a button "Show 1 new topic" waits on top.
+- A new topic never moves the rows: a button "Show 1 new topic" stands in the empty part of the column heads, on a phone it floats above the bottom edge. It shows only where the topic belongs, not in another board.
 - Older topics come by a button. After one load the page suggests search instead.
-- "New topic" opens a dialog: title, board, details. While the title is typed, up to three topics that look the same are listed under it with their state (Solved, 4 replies, No reply yet). Pressing one opens it instead. The board is filled in from the page the person is on; otherwise it starts empty and must be chosen.
-- Matching for "looks the same": ignore small words, treat words with one meaning as one (wages, salary, pay), count a hit in the title three times, and show nothing unless at least half of the words fit.
+- "New topic" opens a dialog: title, board, details. While the title is typed, up to three topics that look the same are listed under it with their state (Solved, 4 replies, No reply yet). Pressing one opens it instead. The board is filled in from the page the person is on; otherwise it starts empty and must be chosen. Closing the dialog keeps what was written: a message says "Draft kept" with "Discard", and "New topic" brings it back until it is posted. Title and board are checked together.
+- Matching for "looks the same": ignore small words, treat words with one meaning as one (wages, salary, pay), count a hit in the title three times, and show nothing unless at least half of the words fit and one of them is in the title.
 - Every topic and reply has a menu with Copy link and Report. Report asks for one of four reasons. The reply folds to "You reported this reply. It is hidden for you. Show it again". A reply a moderator took away leaves the line "Removed by a moderator: advertising."
 - Under about 30 topics, leave out boards, tabs and the menu.
+- Search looks in titles, texts, replies and board names. All words come first. When nothing has them all, it says "Nothing has all these words. Closest:" and lists up to five topics that share the most words. "Ask" with the typed words stands below in both cases.
 
 ## States
 
@@ -89,5 +90,13 @@ Same page. Views and faces go. A row is the title over two lines, then replies, 
 - [Categories with latest topics](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/categories-with-latest-topics.md): Boards stay at the left, the newest topics at the right; a board narrows the list.
 - [Compact headline feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/compact-headline-feed.md) in Feed pages: One text line per post with votes and answers, about 22 on a screen.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- Alternative to [Community spaces with chat](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/community-spaces-with-chat.md): A list of rooms at the left; each opens as a running chat, with threads and kept answers.
 - Alternative to [Channel with topics](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/topics-in-a-channel.md) in Conversations and threads: Every message belongs to a named topic; read one topic at a time.
+- Alternative to [Community spaces with chat](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/community-spaces-with-chat.md): A list of rooms at the left; each opens as a running chat, with threads and kept answers.
+
+## Tested by agents, not by people
+
+- Feel: Calm and quick. The line at the last visit answers the first question without a press.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6.6 of 7
+- Easy: Everything new at a glance; People without a reply are one tab away; Works with 12 members
+- Hard: The closed group is the last entry of a menu; A newcomer does not see which subjects exist
+- Verdict: ship

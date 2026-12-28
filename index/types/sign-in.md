@@ -11,10 +11,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If most people already have a password with you, or you are not sure: **Email and password sign-in** (`email-and-password`). Everyone knows it, and browsers fill in both fields.
 - If people sign in in different ways: password, company, social: **Email-first sign-in** (`email-first`). Nobody has to remember which way they chose. It also leaves room for new ways later.
+- If people come back often, on their own phone or laptop: **Passkey sign-in** (`passkey-first`). One press and a touch, and nothing is typed. Keep another way in: a colleague without a passkey on the device needed eight presses in the test.
 - If people come only a few times a year: **Magic link sign-in** (`link-by-email`). They have forgotten the password anyway.
 - If you want as many sign-ups as possible: **Social sign-in** (`providers-first`). Signing up and signing in are the same press.
 - If you sell to companies with an IT department: **Single sign-on (SSO)** (`company-sign-in`). Staff use their work account, and leavers lose access automatically.
 - If several people share one device: **Account chooser** (`pick-your-account`). Pressing a name is faster than typing an email.
+- If people have your app on their phone, and sign in on a computer that is not theirs or a screen without a keyboard: **QR code sign-in** (`scan-with-your-phone`). Nothing is typed there and nothing stays on it. In the test it took two presses with the phone in hand.
 
 ## Compare
 

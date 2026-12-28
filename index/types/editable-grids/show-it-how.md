@@ -4,12 +4,12 @@
 Type two values by hand and the rest of the column is suggested in grey.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Building or cleaning a text column from other columns: titles, codes, names, addresses.
 - Avoid when: A fixed rule exists already (use a formula or a default), or the text needs judgement.
 - Gains: No formula and no settings: the examples are the rule; Hundreds of cells for two typed ones; Doubtful rows are held back and named; Correcting one corrects the others like it
-- Costs: Only finds patterns that are really in the other columns; Suggestions look finished, so people skim them; Hard to build well; People do not expect it: it needs a line that explains it
+- Costs: Only finds patterns that are really in the other columns; Suggestions look finished, so people skim them; Hard to build well; People do not expect it: it needs a line that explains it; Typed text cannot be checked: a typing slip is saved as it is
 - Seen in: Excel Flash Fill, Google Sheets Smart Fill
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/show-it-how.html (add `?state=start`, `?state=kept`, `?state=no-pattern`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/show-it-how.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/show-it-how-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. A table with the known columns on the left and the column to fill on the right: here product, colour or size, SKU, then online title
-2. One line above that says what to do now
+2. Title, "2 of 24 saved" and Undo. Under it one line that says what to do now
 3. Typed titles in normal text with a small "Typed" at the end
 4. Suggested titles in grey italics
 5. Doubtful suggestions with a warning sign, the reason, Keep, and the other reading as a button
@@ -34,14 +34,15 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Suggestions start after two examples, because one can be read in too many ways
-- A title is taken as pieces of the other columns, in any order, as written, in small letters or in capitals, with fixed text between them
+- A title is taken as pieces of the other columns, in any order, as written, in small letters or in capitals, with fixed text between them. The last word of the product is a piece too, so "Mug" gives "Bowl" for a bowl
 - Among the patterns that fit all examples, the one with the least fixed text wins
 - Nothing is saved until it is kept. Suggestions disappear if the page is closed
-- Doubtful means: a piece is missing in that row ("No colour or size"), another pattern fits the examples just as well, or the result is longer than 48 characters. Doubtful ones are never part of Keep all
+- Doubtful means: a piece is missing in that row ("No colour or size"), another pattern fits the examples just as well, a fixed word belongs only to the product of the examples ("No “mug” in this product"), or the result is longer than 48 characters. Doubtful ones are never part of Keep all
 - Typing over a suggestion makes it an example, and the pattern is worked out again at once
 - Values typed by hand are never changed
-- If no pattern fits: "No pattern found yet", with the advice to type them alike. No suggestion is better than a bad one
+- If most examples agree and one does not, the pattern stays and the bar says "1 typed another way, left as it is". If no two agree: "No pattern found yet", with the advice to type them alike. No suggestion is better than a bad one
 - Not now hides the suggestions until the next title is typed
+- Undo, at the top or with Ctrl or Cmd + Z, goes back one step: a typed title, a choice between two readings, or a whole Keep
 
 ## States
 
@@ -56,6 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Arrow keys, Enter, Escape: as in inline cell editing
 - Enter on a suggestion opens it with the text ready to change; Enter again keeps it
 - Ctrl or Cmd + Enter: keep all that are sure
+- Ctrl or Cmd + Z: back one step
 
 ## On a phone
 
@@ -85,3 +87,12 @@ Each product is a block with the title in a box under it. Doubtful ones have the
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md): Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - [Apply edit to similar rows](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md): Change one price and the table offers the same change for similar rows.
 - [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
+
+## Tested by agents, not by people
+
+- Feel: Feels like a shortcut that explains itself, as long as the words are already in the row.
+- Reached 10 of 12 goals, 5.1 presses on average, ease 5.3 of 7
+- Easy: 24 titles for two typed ones and seven presses after them; Doubtful rows are kept apart, each with its reason; The pattern is said in words
+- Hard: Nothing checks what you type yourself; Useless for figures
+- Still open: Four rows without a colour, or with a long title, have to be kept one at a time
+- Verdict: ship-with-caveats

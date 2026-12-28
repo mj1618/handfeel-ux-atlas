@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: A monthly run for dozens or hundreds of customers with plans, fees or rents, checked by one person.
 - Avoid when: Fewer than about ten invoices, or each one is written by hand: then the invoice list with bulk send is enough.
 - Gains: Attention goes to the few that need it; Last month beside this month shows mistakes; Failures come with the way to fix them
-- Costs: Needs rules for what counts as odd; Amounts can be changed, quantities cannot; Sending needs progress, stopping and a result
+- Costs: Needs rules for what counts as odd; A single customer takes one more press than in a form; Sending needs progress, stopping and a result
 - Seen in: QuickBooks, Xero
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/many-in-one-go.html (add `?state=all-ready`, `?state=sending`, `?state=result`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/many-in-one-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/many-in-one-go-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. What to bill for, and one invoice date. Due dates follow each customer's own terms
 2. "Look at these 3 first": customer, why it is odd, amount, and the buttons that answer it
-3. "48 ready": a table with tick, customer and email, plan, last month, this month, change. A press on a row opens its lines below it, with amounts, an extra line and days to pay
+3. "48 ready": a table with tick, customer and email, plan, last month, this month, change. A press on a row opens its lines below it, with quantities, prices, an extra line, days to pay and Preview
 4. Bar at the bottom: sum, number of invoices, what is held back, and Send 48 invoices
 5. While sending: number done, bar, current customer, Stop after this one
 6. Result: how many went, the failed ones with a field to fix the address, and all sent invoices with their numbers
@@ -27,8 +27,8 @@ Rebuild it with the product's own components.
 
 1. Choose the plans and the date
 2. Answer the odd ones: see the lines and say it is right, add an address, or leave the customer out. Each answer moves it to the ready list or out
-3. Skim the changes, untick any that should wait. Open a row to change an amount or add an extra for that customer
-4. Press Send 48 invoices. The dialog shows sum, date, first and last number
+3. Skim the changes, untick any that should wait. Open a row to change a quantity or price, add an extra, or see the invoice as that customer gets it
+4. Press Send 48 invoices. The dialog shows sum, date, first and last number, and how many are not in this run
 5. Leave the page or watch. At the end, fix the two that did not arrive and send them again
 
 ## Behaviour
@@ -42,7 +42,8 @@ Rebuild it with the product's own components.
 - An invoice whose email fails is still made. Only the email is sent again
 - Undo for an answer goes away once sending starts
 - After an answer the focus goes to the next odd one
-- Correct on a sent invoice cancels it with a credit note and puts the customer back among the odd ones, lines open. Emails that did not arrive wait there too, with their number
+- Correct on a sent invoice opens its lines in a dialog. Nothing is cancelled until Send corrected invoice is pressed: then the new one goes out with the next number, a credit note cancels the old one, and the row says what it replaces. Undo takes both back
+- Emails that did not arrive wait among the odd ones, with their number
 
 ## States
 
@@ -68,6 +69,7 @@ Odd ones become cards with their buttons across the full width. The table become
 - Progress is a progress element with a name. It is not read out for each invoice, the result is announced once
 - The tick for all has the mixed state
 - Change is written as "+104.50" or "Same", not shown by colour
+- Each quantity and price field names its line. After a correction the focus stays on the same customer
 
 ## Wording
 
@@ -85,14 +87,15 @@ Odd ones become cards with their buttons across the full width. The table become
 ## Also consider
 
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
-- [Recurring invoice](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/by-itself-every-month.md): Set the lines and the rhythm once, and see the real dates and amounts to come.
-- Alternative to [Invoice from unbilled work](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/from-work-done.md): Tick the hours, products and costs not billed yet, and the invoice writes itself.
+- [Recurring invoice](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/by-itself-every-month.md): Set the lines and the rhythm once, and see the real dates and amounts, sent and to come.
+- [Exceptions-only review](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
+- [Invoice from unbilled work](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/from-work-done.md): Tick the hours, products and costs not billed yet, and the invoice writes itself.
 
 ## Tested by agents, not by people
 
-- Feel: Fast and safe for the crowd, slow for one customer. The odd ones first is what makes it trustworthy.
-- Reached 8 of 10 goals, 3.4 presses on average, ease 4.6 of 7
-- Easy: 48 invoices leave in two presses, after a dialog with sum and numbers; The result says how many arrived and gives the failed ones a field to fix; An extra or other terms for one customer fit in the opened row
-- Hard: Quantities cannot be changed, only amounts; Correcting one sent invoice takes a second run
-- Still open: Quantities are not shown or editable in the opened row; On a phone the bar does not say how many are held back
-- Verdict: ship-with-caveats
+- Feel: Fast and safe for the crowd, a little slower for one customer. The odd ones first is what earns trust.
+- Reached 10 of 10 goals, 3 presses on average, ease 5.5 of 7
+- Easy: 48 invoices leave in two presses, after a dialog with sum and numbers; One opened row has quantities, extras, terms and a preview; A correction is written first and cancels the old invoice only when it is sent
+- Hard: Preview is one customer at a time; Each customer must be found and opened first
+- Still open: On a phone the bar does not say how many are held back, only the dialog does
+- Verdict: ship

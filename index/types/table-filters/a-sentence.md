@@ -3,7 +3,7 @@
 
 The filter is a readable sentence, and its underlined words are menus.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Reports and lists for people who rarely filter, and any filter that will be read by somebody else

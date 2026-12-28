@@ -4,11 +4,11 @@
 One level for all projects, and a different one for the few that need it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Project tools, chat and code hosts, where people are in ten or more spaces and care about three
 - Avoid when: People work in one place, or the kind of event matters more than the project
-- Gains: Muting a loud project takes two presses; A new project is covered without doing anything; All exceptions are listed in one place
+- Gains: Muting a loud project takes two presses; A new project is covered without doing anything; All exceptions are listed in one place, and reset in one press
 - Costs: A second layer: people must understand “same as all projects”; Exceptions are forgotten, and nobody wonders why a project is silent; Does not separate kinds inside a project unless you add a custom level
 - Seen in: GitLab (global, group and project levels), GitHub (watch level per repository), Jira (own rules for up to 50 spaces), Slack (channel exceptions)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/default-with-exceptions.html (add `?state=none`, `?state=choosing`, `?state=all-projects`, `?state=searching`)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Column of at most 720 px. Card “All projects” with its level at the right and, under the name, how many it covers: “Applies to 20 of 24. 4 have their own level.”
 2. “By project” with a search field.
-3. “Own level (4)”: one row per exception: project, customer, a button with its level.
+3. “Own level (4)” with “Reset all 4” at the right, then one row per exception: project, customer, a button with its level.
 4. “Show the other 20”: the rest, with “Same as all projects” in grey without a border.
 5. The level menu: Same as all projects (with what that is now), then Everything, Only what involves you, Nothing, each with one line.
 
@@ -28,6 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Find the project that is too loud or too important, by scrolling or typing.
 3. Press its level and choose another. It moves to “Own level”.
 4. To undo it later, choose “Same as all projects”.
+5. To start again, press “Reset all 4”: every project follows the general level, with Undo.
 
 ## Behaviour
 
@@ -80,3 +81,11 @@ Project and customer on top, its level as a full-width button below. The menu co
 - [Notification level presets](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+
+## Tested by agents, not by people
+
+- Feel: Easy once you see that a project either follows the general level or has its own.
+- Reached 2 of 10 goals, 1.2 presses on average, ease 1.8 of 7
+- Easy: Finding one of 24 projects by typing; The menu says what “Same as all projects” means now
+- Hard: Changing the general level leaves the exceptions as they are: people have to notice the line that says so
+- Verdict: ship

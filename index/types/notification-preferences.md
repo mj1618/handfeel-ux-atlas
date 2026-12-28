@@ -3,8 +3,8 @@
 
 Let someone choose which notifications they get, where, and when.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: notification settings, email preferences, alert settings, notification matrix, preference centre, unsubscribe page, do not disturb, quiet hours, mute, email frequency, push settings.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+7 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: notification settings, email preferences, alert settings, notification matrix, preference centre, unsubscribe page, do not disturb, quiet hours, mute, email frequency, push settings, notification frequency, digest settings, mute notifications.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -15,54 +15,55 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If most people will never open these settings twice: **Notification level presets** (`three-levels`). One choice of three covers them, with examples of what each lets through.
 - If people are in many projects or channels and care about a few: **Per-project notification settings** (`default-with-exceptions`). The project decides what matters, not the kind of event.
 - If notifications reach phones outside working hours: **Do not disturb schedule** (`quiet-times`). It answers when, not what. Add it next to one of the others.
+- If people complain that they get too many notifications: **Notification volume review** (`volume-review`). It names the loudest kinds and bundles them once a day in one press. Add it to a settings page.
 
 ## Compare
 
-| Option | You decide about | Choices to make | Shows the effect first | When it saves | On a phone |
-|---|---|---|---|---|---|
-| Notification matrix | Kind and channel | Up to three per kind | No | On Save | List, then a sheet |
-| Notification switch list | Kind | One per kind | No | At once | Same, no changes needed |
-| Unsubscribe page | One kind of email | One | Says what stays | At once, with Undo | Two full-width buttons |
-| Notification level presets | How much in total | One of three | Yes, last week’s examples | At once | Choices first, examples below |
-| Per-project notification settings | Project | One, plus the exceptions | Says how many it covers | At once, with Undo | Rows with a sheet |
-| Do not disturb schedule | Hours, days and people | Days, two times, exceptions | Yes, a picture of the week | At once | Same picture, smaller |
-| Notification volume review | The noisiest kinds | One button, or per kind | Yes, before and after | On Save, with Undo | Cards with a bar |
+| Option | You decide about | Choices to make | Can send less often | Shows the effect first | When it saves | On a phone |
+|---|---|---|---|---|---|---|
+| Notification matrix | Kind and channel | Up to three per kind | No | No | On Save | List, then a sheet |
+| Notification switch list | Kind | One per kind | No | No | At once | Same, no changes needed |
+| Unsubscribe page | One kind of email | One | Yes, once a month | Says what stays | At once, with Undo | Two full-width buttons |
+| Notification level presets | How much in total | One of three | No | Yes, last week’s examples | At once | Choices first, examples below |
+| Per-project notification settings | Project | One, plus the exceptions | No | Says how many it covers | At once, with Undo | Rows with a sheet |
+| Do not disturb schedule | Hours, days and people | Days, two times, exceptions | One summary after quiet time | Yes, a picture of the week | At once | Same picture, smaller |
+| Notification volume review | The noisiest kinds | One button, or per kind | Yes, once a day | Yes, before and after | On Save, with Undo | Cards with a bar |
 
 ## Options
 
 ### 1. Notification matrix (`grid-of-kinds`)
 
-A table: kinds of notifications down, channels across, a box where they meet. Best for: Products with two or more channels and people who want exact control. Avoid when: There is one channel, or fewer than about five kinds.
+A table: kinds of notifications down, channels across, a box where they meet. Best for: Products with two or more channels and people who want exact control. Avoid when: There is one channel, or fewer than about five kinds. In the test: Exact and calm on a wide screen. On a phone the same change takes twice as many presses.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/grid-of-kinds.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/grid-of-kinds.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/grid-of-kinds-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/grid-of-kinds.html)
 
 ### 2. Notification switch list (`switch-list`)
 
-One switch for each kind of notification, and all go to the same places. Best for: Most products: up to about 15 kinds, one or two channels. Avoid when: People need email for some things and the phone for others.
+One switch for each kind of notification, and all go to the same places. Best for: Products with up to about 15 kinds and one or two channels. Avoid when: People need email for some things and the phone for others. In the test: Nothing to learn. One press, a small “Saved” beside it, done.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/switch-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/switch-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/switch-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/switch-list.html)
 
 ### 3. Unsubscribe page (`from-the-message`)
 
-A link in the email opens a page to stop that kind, or get it less often. Best for: Newsletters, tips, offers and digests sent by email, also to people without an account. Avoid when: The message is about security, a payment or an order: those are not optional.
+A link in the email opens a page to stop that kind, or get it less often. Best for: Newsletters, tips, offers and digests sent by email, also to people without an account. Avoid when: The message is about security, a payment or an order: those are not optional. In the test: The shortest way to stop one kind of email, and it says clearly what still comes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/from-the-message.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/from-the-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/from-the-message-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/from-the-message.html)
 
 ### 4. Notification level presets (`three-levels`)
 
-Pick one of three levels, and see which of last week’s news it lets through. Best for: People who will not read a list of settings, and the first question during sign-up. Avoid when: Needs differ from person to person, or by channel.
+Pick one of three levels, and see which of last week’s news it lets through. Best for: People who will not read a list of settings, and the first question during sign-up. Avoid when: Needs differ from person to person, or by channel. In the test: Three clear cards, and last week’s news shows at once what each one leaves out.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/three-levels.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/three-levels.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/three-levels-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/three-levels.html)
 
 ### 5. Per-project notification settings (`default-with-exceptions`)
 
-One level for all projects, and a different one for the few that need it. Best for: Project tools, chat and code hosts, where people are in ten or more spaces and care about three. Avoid when: People work in one place, or the kind of event matters more than the project.
+One level for all projects, and a different one for the few that need it. Best for: Project tools, chat and code hosts, where people are in ten or more spaces and care about three. Avoid when: People work in one place, or the kind of event matters more than the project. In the test: Easy once you see that a project either follows the general level or has its own.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/default-with-exceptions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/default-with-exceptions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/default-with-exceptions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/default-with-exceptions.html)
 
 ### 6. Do not disturb schedule (`quiet-times`)
 
-Set the days and hours notifications may arrive; the rest waits. Best for: Products on people’s phones, teams in several time zones, shift work. Avoid when: You only send email, or notifications are rare.
+Set the days and hours notifications may arrive; the rest waits. Best for: Products on people’s phones, teams in several time zones, shift work. Avoid when: You only send email, or notifications are rare. In the test: The picture of the week answers “when will it buzz?” without reading. One odd day takes a dialog.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/quiet-times.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/quiet-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/quiet-times-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/quiet-times.html)
 
 ### 7. Notification volume review (`volume-review`)
 
-New idea, not seen in a product yet. See which kinds sent the most last week, how many you opened, and turn those down. Best for: Busy products where people complain about too many notifications, offered as a check every few months. Avoid when: People get fewer than about 20 a week, or have no history yet.
+New idea, not seen in a product yet. See which kinds sent the most last week, how many you opened, and turn those down. Best for: Busy products where people complain about too many notifications, offered as a check every few months. Avoid when: People get fewer than about 20 a week, or have no history yet. In the test: Starts from the real noise, and shows the new number before anything is saved.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/volume-review.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/volume-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/volume-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/volume-review.html)
 
 ## Pitfalls
@@ -77,6 +78,35 @@ New idea, not seen in a product yet. See which kinds sent the most last week, ho
 - Sending the same thing three times. When it was read in one place, hold it back in the others.
 - A new kind of notification that is on for everybody without being asked for.
 - Times without a time zone. Say which one counts, and what happens when somebody travels.
+
+## Test results
+
+agent-driven browser session, same goals on every option at 1280 and 390 px, pressed by position from screenshots, then by keyboard only. A press is a click, a tap or Enter; typing is not counted. The seven answer different questions (what, where, when, which project), so no option holds all goals. Where a page does not offer a goal it is marked as not reached, with 0 presses and ease 1: that says nothing about how the page does its own job, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Stopping one kind of notification, on any screen: **Notification switch list**. One press at both widths, saved at once. The matrix took two on a computer and four on a phone
+- Best for Some things by email, others on the phone: **Notification matrix**. The only option that could send sign-offs to the inbox and keep them off the phone: two presses at 1280, four at 390
+- Best for Leaving a newsletter or getting it less often: **Unsubscribe page**. One press with the mail app’s button, two by the link in the email, no sign-in, and once a month is offered beside it
+- Best for People who will not read a list of settings: **Notification level presets**. One press changes the level, and the crossed-out news of last week shows the result. Changing one single kind took two presses
+- Best for Many projects, and only a few matter: **Per-project notification settings**. The only one that reached the hard goal: all of one project and nothing else, in six presses at both widths
+- Best for Quiet evenings, weekends and short Fridays: **Do not disturb schedule**. The only one that answers when. A shorter Friday took five presses, and two more to stop what is let through
+- Best for Too many notifications, and nobody knows which ones: **Notification volume review**. The original idea held up. It was the only page for work news that could bundle one kind once a day, in two presses, and it shows 107 a week becoming 81 before saving. It does not replace a settings page: it reached two of the five goals
+
+Goals:
+1. One sort of message comes far too often (chatter on work I only keep an eye on; in the email, the weekly advice). Stop that one and nothing else
+2. I still want to know about that, but bundled now and then, not every single time
+3. When somebody needs my sign-off, tell me in my inbox only, not on my mobile
+4. On Fridays I stop at three. Nothing may buzz after that until the next working day
+5. Hard: one job matters this month. Tell me all of it, and as little as possible about everything else
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Notification matrix | 2/5 | 0.8 | 2/5 | 3 | 2/5 | 1.6 | 2/5 | 2.6 | 0 |
+| Notification switch list | 1/5 | 0.2 | 1/5 | 2.2 | 1/5 | 0.2 | 1/5 | 2.2 | 0 |
+| Unsubscribe page | 2/5 | 0.4 | 2/5 | 3.4 | 2/5 | 0.8 | 2/5 | 3 | 0 |
+| Notification level presets | 1/5 | 0.4 | 1/5 | 1.8 | 1/5 | 0.4 | 1/5 | 1.8 | 0 |
+| Per-project notification settings | 1/5 | 1.2 | 1/5 | 1.8 | 1/5 | 1.2 | 1/5 | 1.8 | 0 |
+| Do not disturb schedule | 1/5 | 1.4 | 1/5 | 1.8 | 1/5 | 1.4 | 1/5 | 1.8 | 0 |
+| Notification volume review | 2/5 | 0.8 | 2/5 | 3.2 | 2/5 | 0.8 | 2/5 | 3.2 | 0 |
 
 ## Often used with it
 

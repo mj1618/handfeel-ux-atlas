@@ -4,7 +4,7 @@
 Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who live in spreadsheets and change dozens of values at a desk: price lists, budgets, plans.
 - Avoid when: Occasional users, mostly phones, or fewer than about ten changes at a time.
@@ -47,6 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Status takes the first letters: "a" becomes Active
 - Only the rows on screen are in the page, plus a few above and below, so 5,000 rows scroll like 50
 - Text selection of the browser is off in the grid; copying always means cells
+- A price below cost is refused like any other bad value. Prices over $99,999 and counts over 99,999 are refused with the reason. If the price is under the cost, Margin says "Loss" and not a large negative percentage
 
 ## States
 
@@ -67,7 +68,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-For small corrections only. Rows are 44 px, number and name stay in view, the rest scrolls sideways. A tap selects, a second tap edits. The block is made larger by dragging a round handle, a normal swipe scrolls. The value is edited in a field at the bottom, beside Fill down, with sum and average above.
+For small corrections only. Rows are 44 px, number and name stay in view, the rest scrolls sideways. A tap selects, a second tap edits. The block is made larger by dragging a round handle, a normal swipe scrolls. The value is edited in a field at the bottom, beside Fill down, with sum and average above. The first tap in that field selects the value, so typing replaces it.
 
 ## Accessibility
 
@@ -100,3 +101,12 @@ For small corrections only. Rows are 44 px, number and name stay in view, the re
 - Alternative to [Weekly timesheet](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/fill-in-the-week.md) in Time tracking and timesheets: One table for the week: jobs down, days across, type the hours.
 - Alternative to [Spreadsheet coding view](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/spreadsheet-coding.md) in Bank reconciliation: Bank lines as a spreadsheet: type an account once and fill it down.
 - Alternative to [Paste from spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
+
+## Tested by agents, not by people
+
+- Feel: Strong at a desk for people who know spreadsheets, cramped on a phone.
+- Reached 10 of 10 goals, 5.1 presses on average, ease 5.5 of 7
+- Easy: A fill or a paste is one step, and one step back; Sum and average without a formula; Bad pasted cells stay red and can be visited one by one
+- Hard: For only four rows a fill takes more presses than typing; On a phone the value is edited far from its cell
+- Still open: On a phone the column head Supplier and SKU are out of sight until you scroll sideways
+- Verdict: ship

@@ -112,6 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
   for (const [box, side] of [['from-box', 0], ['to-box', 1]]) $(box).addEventListener('ui:change', () => {
     const a = mins($('from-box').uiValue), b = mins($('to-box').uiValue); if (a === null || b === null) return; const bad = a === b; $('same').hidden = !bad; $(side ? 'to' : 'from').setAttribute('aria-invalid', bad); if (bad) return;
     $('from').removeAttribute('aria-invalid'); $('to').removeAttribute('aria-invalid'); from = a; to = b; draw(); saved(); });
+  $('own').addEventListener('ui:change', () => { $('osame').hidden = true; $('oto').removeAttribute('aria-invalid'); });
   $('people').addEventListener('ui:change', (e) => { people = [].concat(e.detail.value || []); draw(); saved('', 1); });
   document.addEventListener('change', (e) => { const t = e.target;
     if (t.dataset.t) { through[t.checked ? 'add' : 'delete'](t.dataset.t); draw(); saved('', 1); }
@@ -124,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (b.id === 'lift') { if (paused) paused = null; else lifted = !lifted; draw(); ($('lift') || document.querySelector('.head .ui-btn')).focus({ preventScroll: true }); ui.say($('now').querySelector('b').textContent); }
     if (b.id === 'keep') { zone = 'syd'; moved = false; draw(); $('zone').focus({ preventScroll: true }); ui.toast('The schedule stays on Sydney time'); }
     if (s.day) { editing = +s.day; const o = own.get(editing); $('one-h').textContent = DAYS[editing]; $('one-same').textContent = `Same as the others, ${clock(from)} to ${clock(to)}`; const w = windowOf(editing); $('one').querySelector(`[value="${o ? 'own' : w ? 'same' : 'off'}"]`).checked = true; const [a, z] = o || [from, to]; $('ofrom-box').uiSet(clock(a)); $('oto-box').uiSet(clock(z)); $('osame').hidden = true; $('oto').removeAttribute('aria-invalid'); ui.open('one', b); requestAnimationFrame(() => $('one').querySelector('[name="kind"]:checked').focus()); }
-    if (b.id === 'one-ok') { const k = $('one').querySelector('[name="kind"]:checked').value, a = mins($('ofrom-box').uiValue), z = mins($('oto-box').uiValue); if (k === 'own' && a === z) { $('oto').setAttribute('aria-invalid', 'true'); $('osame').hidden = false; $('oto').focus(); return; } $('oto').removeAttribute('aria-invalid');
+    if (b.id === 'one-ok') { const k = $('one').querySelector('[name="kind"]:checked').value, a = mins($('ofrom-box').uiValue), z = mins($('oto-box').uiValue); if (k === 'own' && a === z) { $('oto').setAttribute('aria-invalid', 'true'); $('osame').hidden = false; $('oto').focus(); $('oto').select(); return; } $('oto').removeAttribute('aria-invalid');
       own.delete(editing); if (k === 'same') days.add(editing); if (k === 'off') days.delete(editing); if (k === 'own') own.set(editing, [a, z]); ui.close('one'); draw(); saved(`${DAYS[editing]} saved`); }
   });
   $('one').addEventListener('close', () => setTimeout(() => document.querySelector(`[data-day="${editing}"]`)?.focus({ preventScroll: true })));

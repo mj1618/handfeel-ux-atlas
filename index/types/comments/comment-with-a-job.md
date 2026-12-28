@@ -87,3 +87,4 @@ The same list. The day stands above the comment instead of at its right. "Give t
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Before and after for each comment](https://mj1618.github.io/handfeel-ui-library/index/types/comments/before-and-after-check.md): A new version comes back: each comment shows its spot before and after. Say right or not yet.
 - Alternative to [Pinned annotations](https://mj1618.github.io/handfeel-ui-library/index/types/comments/on-the-exact-spot.md): Click a spot on a picture or page to leave a numbered pin with a comment.
+- Alternative to [Task assigned to an agent](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/agent-as-assignee.md) in Agents at work: Pick the assistant as the assignee of a task. It reports and asks in the task’s comments.

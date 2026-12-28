@@ -3,7 +3,7 @@
 
 A small month with dots; choose a day and its events are listed beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, side panels and half pages, and any product where the calendar is not the main thing.
@@ -93,7 +93,8 @@ The month is at the top, 46 px per week, and the list under it. Rows show the st
 ## Tested by agents, not by people
 
 - Feel: Calm and the same on every screen: choose a day, read it in full, go on.
-- Reached 10 of 10 goals, 3 presses on average, ease 5.4 of 7
-- Easy: Any day of the month is one press away, with full names; It needs no other form for the phone
-- Hard: Two days cannot be compared; Dots do not separate a busy day from a crammed one
+- Reached 10 of 10 goals, 3.2 presses on average, ease 5.9 of 7
+- Easy: Every goal took the same presses on a phone as on a wide screen; A full day is one press, with nothing cut off
+- Hard: Two days cannot be compared; A day with three entries and one with twelve have the same dots
+- Still open: Three dots stand for three entries or for twelve
 - Verdict: ship

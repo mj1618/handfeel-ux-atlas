@@ -4,7 +4,7 @@
 Three or four numbered steps from start to result, each with its time.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: New or unusual services, marketplaces, anything people fear is a lot of work, and products where somebody else has to act too
 - Avoid when: Everybody knows how it goes, or the features have no order
@@ -20,6 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. A row of steps joined by a thin line: number in a circle, title of 20 px, time in bold, one or two sentences, picture
 3. One line about the usual worry: what happens if the customer does not pay
 4. One main button that starts step 1, with the cost beside it
+5. At the end, a quiet link to everything the section leaves out: "All 26 features". It opens a plain list in groups, with the dearer plan marked
 
 ## Flow
 
@@ -45,7 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: straight to the button. The steps take no focus
+- Tab: straight to the button, then the link to all features. The steps take no focus
 
 ## On a phone
 
@@ -76,3 +77,11 @@ Under 1080 px the line turns and runs down the left side with the numbers on it.
 - [Sticky scroll features](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/sticky-scroll-features.md): Texts scroll past while one picture stays in place and changes with them.
 - [Service start page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+
+## Tested by agents, not by people
+
+- Feel: Takes away the worry about effort. You know what you do, what they do, and how long.
+- Reached 10 of 10 goals, 0.4 presses on average, ease 5.1 of 7
+- Easy: Time until the money arrives is the clearest of all options; The next thing to press is obvious
+- Hard: Reminders are only a line at the end, on a phone after all steps; Says little about anything outside the path
+- Verdict: ship

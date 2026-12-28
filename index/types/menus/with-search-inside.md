@@ -90,8 +90,8 @@ The panel sits at the top of the screen, almost full width and half its height, 
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Combobox with create option](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
 - [Multi-step command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/step-by-step-command.md) in Launchers and command menus: Pick a command, and the same box asks for each detail in turn.
+- Alternative to [Button with search panel](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/button-with-search-panel.md) in Search and pick fields: A button shows the value; press it for a small panel with a search box and the list.
 - Alternative to [Command palette with action panel](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
-- Alternative to [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
 
 ## Tested by agents, not by people
 

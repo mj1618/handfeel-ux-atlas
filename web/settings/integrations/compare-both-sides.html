@@ -59,8 +59,8 @@ const mark = (name, size = '') => `<span class="ui-avatar ui-avatar--square mark
 <script>
 let SAME = 208, SAME_SUM = 58640.15, known = null; /* known: an invoice somebody said is right */
 const D = () => [
-  { k: 'miss', n: 4306, who: 'Okafor and Daughters', at: '27 Dec', a: 86.4 }, { k: 'miss', n: 4298, who: 'Kestrel Fitout and Interior Joinery Pty Ltd', at: '22 Dec', a: 740.3 }, { k: 'miss', n: 4291, who: 'Tran Dental', at: '21 Dec', a: 168 }, { k: 'miss', n: 4287, who: 'Quince Catering', at: '21 Dec', a: 372.15 },
-  { k: 'diff', n: 4311, inv: 3071, who: 'Harbour Café', at: '28 Dec', a: 412.5, b: 375, why: 'The delivery charge is missing' }, { k: 'diff', n: 4304, inv: 3064, who: 'Aroha Stationery, Auckland', at: '23 Dec', a: 1260, b: 1140, why: '1 of 3 items is missing' },
+  { k: 'miss', n: 4305, who: 'Kestrel Fitout and Interior Joinery Pty Ltd', at: '27 Dec', a: 740.3 }, { k: 'miss', n: 4296, who: 'Tran Dental', at: '22 Dec', a: 168 }, { k: 'miss', n: 4295, who: 'Okafor and Daughters', at: '22 Dec', a: 86.4 }, { k: 'miss', n: 4286, who: 'Quince Catering', at: '21 Dec', a: 372.15 },
+  { k: 'diff', n: 4297, inv: 3061, who: 'Harbour Café', at: '22 Dec', a: 412.5, b: 375, why: 'The delivery charge is missing' }, { k: 'diff', n: 4304, inv: 3064, who: 'Aroha Stationery, Auckland', at: '23 Dec', a: 1260, b: 1140, why: '1 of 3 items is missing' },
   { k: 'extra', inv: 3049, who: 'Marlow Physio', at: '18 Dec', b: 310, why: 'Typed in by hand by Amira Haddad' }];
 const GROUPS = { miss: ['Only in Shelfright', 'No error was reported for these'], diff: ['Not the same amount', ''], extra: ['Only in Bramble Books', ''] };
 let data = [], run = 0, mode = 'ready', showSame = false;
@@ -88,7 +88,7 @@ function line(d) {
 async function mend(l) {
   const mine = run; l.forEach((d) => { d.busy = true; }); draw(); await wait(900); if (mine !== run) return; let next = Math.max(3072, ...data.map((d) => d.inv ?? 0));
   l.forEach((d) => { d.busy = false; if (d.k === 'miss') { d.inv = ++next; d.done = 'Sent just now'; } else { d.b = d.a; d.done = 'Changed just now'; } }); draw();
-  ui.say(`${l.length === 1 ? '1 repaired' : `${l.length} repaired`}. ${openOnes().length} left.`); (document.querySelector('[data-all], [data-do], [data-ok]') ?? $('title')).focus({ preventScroll: true });
+  ui.say(`${l.length === 1 ? '1 repaired' : `${l.length} repaired`}. ${openOnes().length} left.`); const last = document.querySelector(`[data-line="${l.at(-1).n ?? l.at(-1).inv}"]`), open = [...document.querySelectorAll('[data-do], [data-ok]')]; (open.find((b) => last.compareDocumentPosition(b) & 4) ?? open[0] ?? $('title')).focus({ preventScroll: true, focusVisible: false });
 }
 async function progress(from, still) { const mine = run; mode = 'busy'; draw(); let n = from; const show = () => { $('work-t').textContent = `${n} of 214 orders compared`; $('work-p').value = n; }; show(); $('check').setAttribute('aria-busy', 'true'); if (still) return; while (n < 214) { await wait(70); if (mine !== run) return; n = Math.min(214, n + 14); show(); } $('check').removeAttribute('aria-busy'); mode = 'ready'; data.filter((d) => d.done).forEach((d) => { if (d.k === 'extra') known = d; else { SAME++; SAME_SUM += d.a; } }); data = data.filter((d) => !d.done); draw(); $('title').focus({ preventScroll: true }); }
 $('check').onclick = () => { if (!$('check').getAttribute('aria-busy')) progress(0); };

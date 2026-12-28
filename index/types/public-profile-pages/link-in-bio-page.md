@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: One address to give to a phone audience: in a social profile, on a poster or behind a code to scan.
 - Avoid when: People should stay and look around, or have to judge the person before they press.
-- Gains: Understood in a second, works with one thumb; Ready in minutes, and good with a single link; The owner sees which links are pressed and moves them; No account needed to read, to follow or to write
+- Gains: Understood in a second, works with one thumb; Ready in minutes, and good with a single link; The owner sees which links are pressed and moves them; No account needed to read, to see prices, to follow or to write
 - Costs: Nothing to stay for: it is a signpost; Every kind of content costs one more press; Follow takes an email address, so it is one step longer than on the other layouts; Empty sides on a wide screen
 - Seen in: Linktree
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/link-in-bio-page.html (add `?state=own`, `?state=new`, `?state=left`, `?state=company`)
@@ -40,6 +40,8 @@ Rebuild it with the product's own components.
 - The large look belongs to the link, so it moves only when it is still the first one
 - Follow means an email when there is a new project or event, because this page is read without an account. The visitor confirms it with a link in the first email. Pressed again it stops, with Undo
 - The page has to open fast on a weak signal: no film, one picture
+- What clients say has the order Newest or Lowest first
+- Back closes an opened picture first and leaves the page only after that
 
 ## States
 
@@ -47,7 +49,7 @@ Rebuild it with the product's own components.
 - New member, nothing shared, no picture: only "Say hello" and the sentence "More links follow when there is something to show"
 - Left the site: grey initials, and a notice "Nerys left Fairfield in June 2026" that says what stays and why. No follow, no message, no services, no reviews. The projects stay readable. Two links stay, pictures and projects
 - An organisation with a 65-letter name: square mark, the name wraps and is never cut, address, opening hours and phone come first in the facts, and "You both know" becomes "Tobias Renn follows the studio"
-- Behind the sign-in: "Book me" opens the services without prices, with Sign in
+- Services: "Book me" opens all prices without an account. Ask opens the message box, already begun with the name of the service
 - Follow without a proper email: the box stays open, "Add an email, such as kit@mail.example", and the error goes with the next letter
 - Message without an email: "Add an email, so that an answer can reach you"
 - Blocked by you (menu, Block): the page keeps the name and one block says what the block does, with Unblock. Unblocking does not bring the follow back, and says so
@@ -94,8 +96,8 @@ This is a phone page. The column fills the width with 16 px at the sides. The fi
 ## Tested by agents, not by people
 
 - Feel: Nothing to learn: read, press, done. It sends people on and tells little itself.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 5.1 of 7
-- Easy: Every link says what is behind it, so no press was wrong; Back lands on the link that was pressed; The email address given to follow is already there when writing
-- Hard: Each proof is a page of its own; Following and writing took one press more than on the other layouts
-- Still open: Prices are only shown after signing in, and the demo stops at that point
+- Reached 10 of 10 goals, 2 presses on average, ease 6 of 7
+- Easy: Every link says what is behind it, so no press was wrong; Prices, reviews and a message need no account; A wrong email address is named under the field
+- Hard: Following and writing took one press more than elsewhere, plus an email address; Whether she is active has to be guessed from a date in a link
+- Still open: Nothing on the page says when she was last active, except the newest project
 - Verdict: ship

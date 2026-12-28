@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the menu opens on a phone: **Bottom action sheet** (`sheet-from-below`). Large rows near the thumb. Use it as the phone form of any other option here.
 - If the list has more than about ten projects, people or labels: **Searchable menu** (`with-search-inside`). Seven typed letters and Enter picked one of 140. A plain menu needed a scroll for ten.
 - If people select several files or rows at a desk, all day: **Right-click context menu** (`right-click-where-you-are`). The menu opens where the hand is. Keep the same menu behind a visible button.
+- If a desktop tool has ten to twenty-five actions in clear groups: **Nested submenus** (`submenus-you-can-reach`). The first level stays short, and with a mouse a grouped row took two presses. Not for phones, where seeing everything and leaving took seven.
 
 ## Compare
 

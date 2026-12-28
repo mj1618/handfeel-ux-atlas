@@ -46,7 +46,7 @@
 </main>
 <div class="ui-popover edit" id="edit" popover></div>
 <div class="ui-menu ui-menu--sheet" id="m-and" popover aria-label="Add to the sentence"></div>
-<dialog class="ui-dialog" id="who"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Orders this would have stopped</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="orders" id="list"></ul></div></dialog>
+<dialog class="ui-dialog" id="who"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Orders this would have caught</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="orders" id="list"></ul></div></dialog>
 <script>
 (() => {
   /* ================================================================ the orders: made up from one seed, so every option has the same 1,900 */
@@ -144,7 +144,7 @@
     id('rule').innerHTML = `${stop(lead, ',')} ${stop(end, '.')} <span class="plus"><button class="ui-btn ui-btn--sm" id="and" data-ui-menu="m-and">${icon('plus', 'sm')}Add</button></span>`;
     $$('#rule [data-ui-popover], #rule [data-ui-menu]').forEach((b) => { b.setAttribute('aria-haspopup', b.dataset.uiMenu ? 'menu' : 'dialog'); b.setAttribute('aria-expanded', false); });
     const use = usable(R.ifs), hits = RECENT.filter((o) => use.every((c) => test(o, c))), done = R.event && R.act;
-    id('proof').innerHTML = !done ? 'Press the underlined words to fill in the sentence.' : on ? `<span>On since today. It has <b>stopped nothing</b> so far.</span>` : R.event !== 'new' ? 'It starts with the next order. Earlier orders stay as they are.' : hits.length ? `<span>In the last 30 days this would have been <b>${plural(hits.length, 'order')}</b>, about ${Math.max(1, Math.round(hits.length / 4.3))} a week.</span><button class="ui-btn ui-btn--link" id="see">See them</button>` : '<span>In the last 30 days this would have been <b>no orders</b>.</span>';
+    id('proof').innerHTML = !done ? 'Press the underlined words to fill in the sentence.' : on ? `<span>On since today. It has <b>caught nothing</b> so far.</span>` : R.event !== 'new' ? 'It starts with the next order. Earlier orders stay as they are.' : hits.length ? `<span>In the last 30 days this would have been <b>${plural(hits.length, 'order')}</b>, about ${Math.max(1, Math.round(hits.length / 4.3))} a week.</span><button class="ui-btn ui-btn--link" id="see">See them</button>` : '<span>In the last 30 days this would have been <b>no orders</b>.</span>';
     id('list').innerHTML = hits.slice(0, 40).map((o) => orderRow(o)).join('');
     id('ready').hidden = !!done || R.ifs.length > 0 || !!R.event;
     id('on').textContent = on ? 'On' : 'Off'; id('save').textContent = on ? 'Turn off rule' : 'Turn on rule'; id('save').classList.toggle('ui-btn--primary', !on);
@@ -195,10 +195,11 @@
   });
   document.addEventListener('click', (e) => { if (e.target.closest('#see')) ui.open('who', e.target.closest('#see')); const r = e.target.closest('[data-ready]'); if (r) { R = READY[+r.dataset.ready][1](); draw('w-event'); } });
   id('ready-list').innerHTML = READY.map(([t], i) => `<li><button type="button" data-ready="${i}"><span>${esc(t)}</span>${icon('chevron-right', 'sm')}</button></li>`).join('');
-  id('save').onclick = () => {
+  id('save').onclick = (e) => {
+    if (e.detail > 1) return; // the second half of a double press
     const first = !R.event ? 'w-event' : R.ifs.findIndex(blank) >= 0 ? `w-if${R.ifs.findIndex(blank)}` : !R.act ? 'w-act' : null;
-    if (!on && first) { missing = true; draw(first); ui.toast('Fill in the red words first', { kind: 'warn' }); return; }
-    on = !on; missing = false; draw('save'); ui.toast(on ? 'Rule is on for new orders' : 'Rule is off', { kind: on ? 'good' : 'info' });
+    if (!on && first) { missing = true; draw(first); ui.toast('Fill in the red words first', { kind: 'warn', replace: 'on' }); return; }
+    on = !on; missing = false; draw('save'); ui.toast(on ? 'Rule is on for new orders' : 'Rule is off', { kind: on ? 'good' : 'info', replace: 'on' });
   };
   draw();
 })();

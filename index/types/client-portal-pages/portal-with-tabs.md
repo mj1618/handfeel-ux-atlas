@@ -92,8 +92,8 @@ The tabs become a strip that scrolls sideways and is cut in the middle of a word
 
 ## Tested by agents, not by people
 
-- Feel: Orderly. State and end date stay on top on every page, and nothing is hard to place.
+- Feel: Orderly and expected. State and end date stay on top, whatever tab is open.
 - Reached 10 of 10 goals, 2 presses on average, ease 6.2 of 7
-- Easy: State and end date are visible from every tab, at both sizes; The number on a tab says where something waits; Back goes to the tab before
-- Hard: The urgent request is a row in a list, so it takes one press more; At 390 px two of six tabs are out of sight at first
+- Easy: State and end date are in view on every tab, at both sizes; The number on a tab says where something waits; Back goes to the tab before
+- Hard: The urgent request is one of five rows, so it takes one press more; At 390 px two of six tabs are out of sight at first
 - Verdict: ship

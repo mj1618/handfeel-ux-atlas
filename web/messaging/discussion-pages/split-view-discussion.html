@@ -75,7 +75,7 @@
   .pane__h { margin-top: 24px; margin-bottom: 0; padding-bottom: 6px; font-size: var(--fs-14); border-bottom: 1px solid var(--line-press); } .pane__list > .post { padding: 14px 0 6px; } .pane__list > .post + .post { border-top: 1px solid var(--line); border-radius: 0; }
   .pane__next { display: flex; justify-content: center; margin-top: 24px; } .pane__next .ui-btn { max-width: 100%; }
   .pane__foot { padding: 12px 40px; border-top: 1px solid var(--line); } .pane__foot > * { max-width: 680px; margin: 0 auto; } .pane__foot .comp { padding: 0; border: 0; border-radius: 0; } .ask { display: flex; width: 100%; align-items: center; height: var(--h-lg); padding: 0 12px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text-muted); font: inherit; font-size: var(--fs-14); cursor: text; }
-  .goback { display: none; } .pane [data-slot]:not(:empty) { padding: 0; } .step, #arrived { left: calc(50% + 200px); top: auto; bottom: 84px; } body:has(.step:not([hidden])) #arrived { bottom: 132px; } .is-writing #arrived { display: none; } body { --toast-bottom: 80px; }
+  .goback { display: none; } .pane [data-slot]:not(:empty) { padding: 0; } .step, #arrived { left: calc(50% + 200px); top: auto; bottom: 84px; } body:has(.step:not([hidden])) #arrived { bottom: 132px; } .is-writing #arrived { display: none; } body { --toast-bottom: 80px; } body:has(.step:not([hidden])) .pane__in { padding-bottom: 96px; }
   @media (max-width: 1039px) { .split { grid-template-columns: 320px minmax(0, 1fr); } .pane__in { padding-inline: 24px; } .pane__foot { padding-inline: 24px; } .side__bar { padding-left: 16px; } .row { padding-left: 16px; } }
   @media (max-width: 859px) {
     .split { grid-template-columns: minmax(0, 1fr); } .cap { padding: 8px 16px 12px; } .side { border: 0; } .pane { display: none; } .is-open .side, .is-open .cap { display: none; } .is-open .pane { display: flex; grid-row: 1 / -1; } .step, #arrived { left: 50%; } body:has(.step:not([hidden])) { --toast-bottom: 136px; }
@@ -267,7 +267,7 @@ document.addEventListener('click', (e) => {
   else if ((b = q('#step [data-d]'))) { const d = +b.dataset.d; if (d) { step(d); (b.disabled ? $(`#step [data-d="${-d}"]`) : b).focus({ preventScroll: true }); } else { $('#step').hidden = true; document.getElementById('p' + stepList()[stepAt]?.n)?.focus({ preventScroll: true }); } }
   else if (q('#back') && typeof from === 'function') { $('#back').hidden = true; from(); }
   else if (q('#back')) { const n = from; $('#back').hidden = true; go(n, { back: false }); }
-  else if (q('#arrived')) { $('#arrived').hidden = true; POSTS.push(LATER); V.added?.(LATER); paint(); go(LATER.n); }
+  else if (q('#arrived')) { $('#arrived').hidden = $('#step').hidden = true; POSTS.push(LATER); V.added?.(LATER); paint(); go(LATER.n); }
   else if (q('#follow')) { S.follow = !S.follow; $('#follow').outerHTML = `<button class="ui-btn" id="follow" aria-pressed="${S.follow}">${icon(S.follow ? 'check' : 'bell')}<span>${S.follow ? 'Following' : 'Follow'}</span></button>`; $('#follow').focus(); ui.toast(S.follow ? 'We tell you about new posts here' : 'You no longer follow this'); }
   else if ((b = q('#pm [data-m]'))) { const n = +b.dataset.n, p = at(n), m = b.dataset.m;
     if (m === 'link') { try { navigator.clipboard?.writeText(`https://mainstreet.example/t/4182#${n}`).catch(() => {}); } catch (x) { /* no clipboard */ } ui.toast(`Link to #${n} copied`); }
@@ -283,7 +283,7 @@ comp.addEventListener('input', () => { keep(); const er = $('#ce', comp); if (er
 document.addEventListener('keydown', (e) => {
   if (comp.contains(e.target)) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send(); } else if (e.key === 'Escape') { e.preventDefault(); shut(); } return; }
   if (e.target.closest('input, textarea, select, dialog, [popover]') || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === 'n' || e.key === 'N') { e.preventDefault(); if (V.toNew && $('#step').hidden) V.toNew(); else step(e.shiftKey ? -1 : 1); }
+  if (e.key === 'n' || e.key === 'N') { e.preventDefault(); if (V.nextNew) V.nextNew(e.shiftKey ? -1 : 1); else if (V.toNew && $('#step').hidden) V.toNew(); else step(e.shiftKey ? -1 : 1); }
   else if (e.key === 'r') { const p = e.target.closest?.('.post'); if (!S.closed) { e.preventDefault(); write(p && !at(+p.dataset.n).gone ? +p.dataset.n : 1); } }
   else V.key?.(e);
 });

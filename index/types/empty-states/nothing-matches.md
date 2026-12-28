@@ -88,6 +88,7 @@ Filters wrap below the search. Suggestions are full-width rows, tall enough for 
 - [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
 - [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md): Says nothing is here yet and gives one button to add the first item.
 - Alternative to [404 page with suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-found-with-ways-on.md) in Error and no-access pages: Offers the page closest to the address you typed, then a search box.
+- Alternative to [Hidden by filters count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/hidden-by-filters.md) in Filters: The end of the list says how many rows each filter hides, and one press shows them.
 
 ## Tested by agents, not by people
 

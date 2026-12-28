@@ -4,12 +4,12 @@
 Changes are collected and marked, reviewed as old and new, then applied together.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Price lists, pay rates, tax and budgets: many changes that must be right and go live together.
 - Avoid when: Small daily corrections, or values others need to see at once.
 - Gains: Nothing goes live by accident; Slips stand out: below cost, up 82%; All changes go live in the same moment, now or on a day; One Undo for the whole set
-- Costs: Two more steps for every small change; People forget to apply: the bar must stay in view; Others may change the same values meanwhile; Drafts have to be stored somewhere
+- Costs: Two more steps for every small change; People forget to apply: the bar must stay in view; Others may change the same values meanwhile; Drafts have to be stored somewhere; Odd values are ticked already: a hurried Apply still sends them
 - Seen in: DevExpress grid, AG Grid, Syncfusion grid
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/change-now-apply-later.html (add `?state=untouched`, `?state=review`, `?state=scheduled`, `?state=applied`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/change-now-apply-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/change-now-apply-later-phone.jpg)
@@ -35,15 +35,16 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Editing works as in inline cell editing: click, type, Enter goes down
 - Typing the old value again removes the mark: it is no change any more
-- With a changed cell open, a line under it shows the live value and "Put $18.00 back"
+- With a changed cell active, a small note beside it shows the live value and "Put $18.00 back". It stands to the right, or left at the edge, so it never covers the next cell down. On a phone it is under the box
 - Calculated cells already use the new values
-- Odd means: below cost, up or down by 40% or more, or changed by somebody else in the meantime. These are allowed but come first in the review. Impossible values never enter the set
+- Odd means: below cost, up or down by 40% or more, or changed by somebody else in the meantime. These are allowed but come first in the review. Letters and amounts over $99,999 never enter the set
 - The button always counts what will really happen: "Apply 8 changes", "Schedule 8 changes"
 - Lines without a tick stay in the table as waiting changes
 - Applying is all or nothing. If it fails nothing is live, and the set is still there
 - Undo all brings the old values back and puts the changes back into the set. A scheduled set can be called off the same way
 - Discard drops the set without asking, and a message offers Bring back
 - The set is stored for the person, so closing the page loses nothing. Opening it again shows the bar
+- Ctrl or Cmd + Z takes back one value at a time until the set is applied or discarded. A refused value goes first
 
 ## States
 
@@ -58,6 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - In the table: as in inline cell editing
+- Ctrl or Cmd + Z: take back the last value
 - Tab from the table: Discard, then Review
 - In the review: Tab and Space for the ticks, Escape goes back to the list and keeps everything
 
@@ -92,3 +94,12 @@ Rows are blocks with two boxes, price and reorder level; a changed box has an ac
 - [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md): Looks like a normal table. Click a value to change it, and it saves itself.
 - Alternative to [Import preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
+
+## Tested by agents, not by people
+
+- Feel: Calm for a big price change, because old and new stand together before anything is live.
+- Reached 10 of 10 goals, 5.1 presses on average, ease 5.7 of 7
+- Easy: Every waiting change shows old and new; The review puts the odd ones first and says why; Undo all brings the whole set back as waiting changes
+- Hard: One small change needs two more presses to go live; Odd values start with a tick, so a hurried Apply sends them
+- Still open: A price below cost is still ticked in the review
+- Verdict: ship

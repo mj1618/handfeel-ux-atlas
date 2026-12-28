@@ -57,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab: Check again, then the group button, then the repair of each row
-- After a repair, focus goes to the next one that is open
+- After a repair, focus goes to the repair of the next open row, never to the button that sends all
 
 ## On a phone
 
@@ -67,7 +67,7 @@ The two columns stay side by side, because that is the point. Each record takes 
 
 - A real table: system names are column heads, groups are row group heads
 - An empty place holds words, not only a pattern
-- Buttons in rows name the order: "Send order 4306"
+- Buttons in rows name the order: "Send order 4305"
 - The result is a status region, and repairs are read out with the number left
 
 ## Wording

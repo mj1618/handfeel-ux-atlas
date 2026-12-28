@@ -4,12 +4,12 @@
 Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Trained people with real either-or logic: segments, fraud rules, permissions, report filters.
 - Avoid when: Three simple conditions do. Then the boxes only frighten people.
 - Gains: Any mix of and and or, without brackets; Count per group shows which part does the work; Groups can be moved as one
-- Costs: Hard for newcomers, even with the words below; Takes much room, most of all on a phone; Easy to build something nobody can check
+- Costs: Newcomers must first see which box a condition belongs in; Takes much room, most of all on a phone; Easy to build something nobody can check: there is a count, and no reason for one record
 - Seen in: Front, HubSpot
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/nested-groups.html (add `?state=three-levels`, `?state=one-group`, `?state=empty-group`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/nested-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/nested-groups-phone.jpg)
@@ -26,19 +26,22 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Add conditions to the outer box
-2. Press + Group for conditions that belong together. The new box starts with the other word (any inside all) and one open condition
-3. Drag a condition by its handle to another box, or choose the box in the More menu
-4. Read the rule in words and compare the counts of the boxes
+2. From plain rows, press + Or group: the conditions there become one box and an open box joined by or stands below it, with Undo
+3. Press + Group for conditions that belong together. The new box starts with the other word (any inside all) and one open condition
+4. Drag a condition by its handle to another box, or choose the box in the More menu
+5. Read the rule in words and compare the counts of the boxes
 
 ## Behaviour
 
 - Three levels at most. + Group is missing on the third, and moves that would go deeper are not offered
+- + Or group is offered only while the outer box says All. It turns the outer box to Any and keeps the meaning of what was there
 - One word joins everything in a box, so and and or never mix in one box
 - More on a condition: Move up, Move down, Move to a named group, Put in a new group, Remove
 - More on a group: the same moves, Ungroup, Remove group
 - While dragging, a line shows the place and the target box has an accent border. A box that would become too deep takes nothing. Escape cancels
 - Every move and removal has Undo in a toast
 - An empty box and an incomplete condition are left out of the rule
+- The first press in a number selects it, so typing replaces it
 
 ## States
 
@@ -52,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab: through the boxes in reading order
-- More menu: does everything that dragging does
+- More menu, also opened with arrow up or down: does everything that dragging does
 - Escape: cancel a drag
 
 ## On a phone
@@ -84,3 +87,12 @@ No handles: moving goes through More. The words and, or stand between the condit
 - [Decision table](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/decision-table.md): Every rule is a table row; the first row that fits decides what happens.
 - [Query language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/typed-query.md) in Filters: Type field:value in one line, with suggestions and errors at the exact word.
 - Alternative to [Workflow canvas](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
+
+## Tested by agents, not by people
+
+- Feel: The only single rule that held the hard wish. You pay by reading boxes and looking for the right plus.
+- Reached 8 of 10 goals, 4.4 presses on average, ease 4.3 of 7
+- Easy: Or group turns plain rows into two boxes in one press, with Undo; The number in each box shows which half does the work; The sentence below says the whole thing, one line per half
+- Hard: Which + Condition belongs to which box takes a second look; No list of orders, so a wrong rule shows only as a number; On a phone the action and the count are well below the first screen
+- Still open: Shows how many match and not which: put the list or the look-up of condition rows beside it in a real product; Turn on rule is at the top and the action far below on a phone
+- Verdict: ship-with-caveats

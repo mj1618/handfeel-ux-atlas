@@ -87,6 +87,7 @@ The box stays at the bottom while the list scrolls. Stop keeps its place at the 
 
 ## Also consider
 
+- [Agent step log](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/steps-in-plain-words.md) in Agents at work: A list of steps in plain words: done, running now and still to come. Open one to see the work.
 - [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
 - [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md): While you type, it lists what it will use, marks what it assumed, and lets you change it.
 

@@ -88,4 +88,5 @@ The same screen. Bubbles up to 88% wide. A press on a bubble opens its menu as a
 - [Conversation inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
 - [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
 - Alternative to [Collapsed email thread](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/collapsed-email-thread.md): Older emails fold to one line each; the newest is open to read.
+- Alternative to [Live chat console](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/live-chat-console.md) in Help desk pages: Up to four chats side by side, each with its own reply box and a clock for who waits.
 - Alternative to [Video call](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/video-call.md): Check sound and picture, join, then keep the call in a small window.

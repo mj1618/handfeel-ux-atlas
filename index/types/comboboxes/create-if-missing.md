@@ -3,7 +3,7 @@
 
 The last row adds what you typed as a new record, after similar names.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms where new customers, suppliers or items turn up mid-task

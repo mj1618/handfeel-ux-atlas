@@ -4,7 +4,7 @@
 Change one price and the table offers the same change for similar rows.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Variants, categories and repeated entries, where one change is rarely alone.
 - Avoid when: Rows have little in common, or a wrong extra change would go unnoticed.
@@ -17,9 +17,10 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. The table and inline cell editing as usual
-2. After an edit, the changed row is tinted
-3. In the similar rows the cell shows the old price struck through, the offered price in the accent colour, and a ticked checkbox
-4. A bar floating at the bottom: "Stoneware mug, White is saved. Do the same for", then up to three groups as buttons, a choice of how when prices differ, "Change 3 more", and a cross
+2. At the top right "Saved" or "1 not saved", and Undo
+3. After an edit, the changed row is tinted
+4. In the similar rows the cell shows the old price struck through, the offered price in the accent colour, and a ticked checkbox
+5. A bar floating at the bottom: "Stoneware mug, White is saved. Do the same for", then up to three groups as buttons, a choice of how when prices differ, "Change 3 more", and a cross
 
 ## Flow
 
@@ -34,12 +35,15 @@ Rebuild it with the product's own components. Not tested yet.
 - Groups, closest first: the other colours or sizes of the same product, everything that had the same old price, everything from the same supplier. Groups with the same rows are shown once, empty ones not at all
 - No group, no bar
 - Rows that have the new price already are not counted
-- If all prices in the group were equal, the offer is the same price. If they differ, it is the same percentage, with the same amount or the same price to choose
+- If all prices in the group were equal, the offer is the same price. If they differ, it is the same percentage, with the same amount or the same price to choose. Colours or sizes that share one price stay together and are offered the same new price
 - Offered prices are rounded to the cent and shown in full before the press
-- Clicking an offered cell takes its tick off or puts it back; the count on the button follows
-- One Undo takes back the extra changes, not the first edit
+- Clicking an offered cell takes its tick off or puts it back; the count on the button follows. Typing a number in an offered cell gives that row its own price, so going down the list by keyboard still works
+- Undo goes back step by step: first the extra changes together, then the first edit. A refused value goes before both
 - The bar covers no row that is part of the edit, and the page scrolls far enough to see the last one
 - If offers are closed three times in a row, stop: "No more offers for today", with Keep offering
+- Rows with a price typed by hand are never offered another one
+- An offered price below cost starts without its tick
+- A typed price below cost is refused. Prices over $99,999 and counts over 99,999 are refused with the reason. If the price is under the cost, Margin says "Loss" and not a large negative percentage
 
 ## States
 
@@ -47,15 +51,17 @@ Rebuild it with the product's own components. Not tested yet.
 - Offer with different prices: a choice of how, "Same rise, +7.1%"
 - Wider group chosen: more rows marked
 - Some ticks off: "Change 2 more"
-- Done: message with Undo
+- Done: message with Undo, which also stays at the top
 - Nothing similar: only "Saved"
 
 ## Keyboard
 
 - Ctrl or Cmd + Enter: accept the offer
 - Escape: close it
+- A number on an offered cell: type its own price
 - Space on an offered cell: tick on or off
 - Tab after the table: groups, how, Change, close
+- Ctrl or Cmd + Z: back one step
 
 ## On a phone
 
@@ -89,3 +95,12 @@ Name and price only. Offered prices show in the rows, and the bar sits at the bo
 - Alternative to [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
 - Alternative to [Ask what the change applies to](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/ask-what-it-applies-to.md) in Saving changes: Save asks how far the change goes: new orders only, existing quotes too, or from a date.
 - Alternative to [Spreadsheet coding view](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/spreadsheet-coding.md) in Bank reconciliation: Bank lines as a spreadsheet: type an account once and fill it down.
+
+## Tested by agents, not by people
+
+- Feel: Inline editing that thinks along: it saves your edit, then offers the obvious rest.
+- Reached 10 of 10 goals, 4.2 presses on average, ease 6.5 of 7
+- Easy: Four equal prices in three presses; New prices are visible in their rows before you agree; Can be ignored: typing on down the list still works
+- Hard: Offers keep appearing while you type different prices; Wide groups reach rows that are off the screen
+- Still open: A refused price has no button to put the old one back, only Undo or Escape
+- Verdict: ship

@@ -3,7 +3,7 @@
 
 A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Years of daily data, or anything finer: sales, energy, prices, traffic, measurements.
@@ -88,6 +88,7 @@ Quick buttons over the full width, then the dates and the comparison. The handle
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
 - [Annotated line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/with-what-happened.md): Notes above the line mark what happened; press one to compare before and after.
 - [Relative date range](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
+- [Indexed line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
 - Alternative to [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md) in Date ranges and periods: A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
 
 ## Tested by agents, not by people

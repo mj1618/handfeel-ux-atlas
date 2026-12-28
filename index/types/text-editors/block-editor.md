@@ -4,12 +4,12 @@
 Every paragraph, list point and picture is a block you can add with /, move or change.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Help pages, wikis, project notes and web pages that mix text with pictures, tables and notes, and are often rearranged.
 - Avoid when: People write letters or long running text, or often select across paragraphs.
-- Gains: Parts move without cutting and pasting; One menu adds everything; A block can turn into another kind without retyping
-- Costs: Selecting text across paragraphs picks whole blocks; / and the handle have to be discovered; The most work to build well
+- Gains: Chosen blocks move in one drag, without cutting and pasting; One menu adds everything; A block can turn into another kind without retyping
+- Costs: A heading moves without the text under it, unless both are chosen first; Selecting text across paragraphs picks whole blocks; / and the handle have to be discovered; The most work to build well
 - Seen in: Notion, WordPress
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/block-editor.html (add `?state=block-chosen`, `?state=moving`, `?state=writing`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/block-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/block-editor-phone.jpg)
@@ -38,12 +38,13 @@ Rebuild it with the product's own components. Not tested yet.
 - Numbers in a list are counted again after every move
 - The / menu searches other names too: "photo" finds Picture. After more than three letters without a match it closes and leaves what was typed
 - The menu opens above the line when there is too little room below
-- Several blocks: drag over them, or hold Shift with the arrow keys. Move, turn into, duplicate and delete then work on all
+- Several blocks: drag over them, or hold Shift with the arrow keys. Move, turn into, duplicate and delete then work on all. A heading alone moves without its text
 - Dragging near the top or bottom edge scrolls. Escape puts the block back
 - Selected words show a small bar with bold, italic and link
 - Pasting makes one block per paragraph, point and table
 - Plus and handle are hidden while typing and come back when the mouse moves
 - One undo for everything, moves and deletes included
+- After a drop the moved blocks stay chosen and in view
 
 ## States
 
@@ -62,10 +63,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Backspace: delete chosen blocks
 - # , ## , - , 1. , [] , > and a space: turn the line into that kind
 - Cmd or Ctrl + A: the block, again for all blocks
+- Tab: out of the article, in one step; in a table to the next cell. The arrow keys go from block to block
 
 ## On a phone
 
-No margin handles. A bar at the bottom always has Add, the kind of this block, move up, move down and delete. Add opens the same menu at the cursor; the kind opens a sheet.
+No margin handles. A bar at the bottom always has Add, the kind of this block, move up, move down and delete. Add opens the same menu at the cursor; the kind opens a sheet. Each press moves one block by one place, so a whole part takes many presses.
 
 ## Accessibility
 
@@ -85,11 +87,21 @@ No margin handles. A bar at the bottom always has Add, the kind of this block, m
 
 - phone: The plus can be dragged into the text and dropped where the new block belongs. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ui-library/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/drag-to-place-add-button/)
 - tablet: Press and hold a block to lift it, then drop it with the same finger or the pencil.
-- terminal: Plain text with signs; keys move the current line up or down.
+- terminal: Plain text with symbols; keys move the current line up or down.
 
 ## Also consider
 
 - [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
+- [Page builders and publishing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md): Make a web page without code, and put it online.
 - Alternative to [Floating toolbar on selection](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
-- Alternative to [Markdown editor with preview](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/markdown-with-preview.md): Type plain text with signs such as ## on the left, and see the page on the right.
+- Alternative to [Markdown editor with preview](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/markdown-with-preview.md): Type plain text with symbols such as ## on the left, and see the page on the right.
+
+## Tested by agents, not by people
+
+- Feel: Quick once / and the handle are known. A blue line shows exactly where a block will land.
+- Reached 10 of 10 goals, 3.8 presses on average, ease 5.7 of 7
+- Easy: / and three letters add a heading; Chosen blocks move in one drag, and one undo puts them back
+- Hard: A heading leaves its text behind unless both are chosen first; Moving a topic on a phone took 8 presses; / and the handle have to be found
+- Still open: On a phone several blocks cannot be chosen and moved together
+- Verdict: ship-with-caveats

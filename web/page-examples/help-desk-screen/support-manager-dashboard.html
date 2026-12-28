@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support manager dashboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* shared by all help desk pages */
+  body { background: var(--surface); }
+  .app { display: flex; flex-direction: column; height: 100dvh; min-width: 0; } .app > main { flex: 1; min-height: 0; min-width: 0; }
+  .app > .ui-navbar { flex: none; } h1, h2, h3, p { text-wrap: pretty; overflow-wrap: anywhere; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+  .pic { flex: none; width: 44px; height: 44px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone, var(--surface)); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic--brown { --tone: color-mix(in oklab, var(--warn) 42%, var(--surface)); } .pic--black { --tone: color-mix(in oklab, var(--text) 52%, var(--surface)); } .pic--green { --tone: color-mix(in oklab, var(--good) 34%, var(--surface)); } .pic--sand { --tone: color-mix(in oklab, var(--warn) 18%, var(--surface)); }
+  .pic .sole { fill: color-mix(in oklab, var(--text) 30%, var(--surface)); }
+  .left { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .app { height: auto; min-height: 100dvh; } .page { width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px 32px 64px; display: grid; gap: 28px; align-content: start; } .page > *, .cols > * { min-width: 0; }
+  .head { display: flex; align-items: flex-start; gap: 16px 24px; flex-wrap: wrap; } .head > div { flex: 1 1 320px; min-width: 0; } .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .head h1:focus { outline: none; } .head p { margin: 4px 0 0; color: var(--text-muted); }
+  h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h2 small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 6px; }
+  .figs { border-block: 1px solid var(--line); padding: 16px 0; } .figs dd { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); flex-wrap: wrap; } .figs dd .ui-delta { font-weight: var(--fw-regular); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px 48px; }
+  .topics, .team, .late { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); } .topics li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: center; } .topics .nm { display: flex; justify-content: space-between; gap: 12px; } .topics .nm b { font-weight: var(--fw-medium); } .topics li > div { min-width: 0; } .topics .was { margin-left: 6px; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+  .track { display: flex; gap: 2px; height: 8px; margin-top: 6px; } .track i { height: 100%; background: var(--c1); border-radius: 2px; min-width: 2px; } .track i.l { background: var(--bad); } .track i.rest { background: var(--surface-2); flex: 1; } .topics .calm i { background: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); }
+  .team li { display: grid; grid-template-columns: 32px minmax(0, 1fr) 120px 88px; gap: 12px; align-items: center; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); } .team .track { margin: 0; } .team .n { text-align: right; font-variant-numeric: tabular-nums; } .team .n small { display: block; font-size: var(--fs-13); }
+  .late__box { grid-column: 1 / -1; } .late__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .ui-table td { vertical-align: middle; } .ui-table .ui-select { min-width: 150px; }
+  .drawer .ui-dialog__body { display: grid; gap: 20px; align-content: start; } .drawer p { margin: 0; } .share { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .share li { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .after { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: var(--fs-13); } .bad-too { color: var(--bad); font-weight: var(--fw-medium); }
+  .who { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); max-height: 208px; overflow-y: auto; } .who li { border-bottom: 1px solid var(--line); } .who label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 4px; cursor: pointer; } .prev { white-space: pre-line; padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); } .prev mark { background: var(--wash-accent); color: inherit; border-radius: 2px; padding: 0 2px; }
+  @media (max-width: 860px) { .page { padding: 16px 16px 96px; gap: 24px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; } .head .ui-btn { width: 100%; } .figs .ui-stats { grid-template-columns: 1fr 1fr; gap: 16px 0; } .figs .ui-stat:nth-child(odd) { padding-left: 0; border: 0; } .late__box { order: -1; } .late__box .ui-tablewrap { margin-inline: -16px; } .team li { grid-template-columns: 32px minmax(0, 1fr) 72px; } .team .track { grid-column: 2 / -1; grid-row: 2; } .topics li { grid-template-columns: minmax(0, 1fr); } .topics li > .ui-btn { justify-self: start; } .share li { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+</style>
+</head>
+<body>
+<div class="app">
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">M</span>Mossback</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#inbox">Inbox</a><a class="ui-tab" href="#chats">Chats</a><a class="ui-tab" href="#calls">Calls</a><a class="ui-tab" href="#ai-drafts">AI drafts</a><a class="ui-tab" href="#team" aria-current="page">Team</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--6" role="img" aria-label="Rachel Dunn, you">RD</span></div>
+</header>
+<div class="ui-topbar" style="padding-inline:16px"><span class="ui-truncate">Team</span></div>
+<main class="page" id="page"></main>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#inbox"><i data-ui-icon="inbox"></i><span>Inbox</span></a><a href="#chats"><i data-ui-icon="chat"></i><span>Chats</span></a><a href="#calls"><i data-ui-icon="phone"></i><span>Calls</span></a><a href="#ai-drafts"><i data-ui-icon="edit"></i><span>AI drafts</span></a><a href="#team" aria-current="page"><i data-ui-icon="users"></i><span>Team</span></a></nav>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer drawer" id="share"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Share out the late ones</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="sharebody"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="share" id="sharego"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer drawer" id="answer" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title">One answer for all</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="answerbody"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="send" id="answergo"></button></div></dialog>
+<script>
+  // Mossback, an online shop for boots and outdoor shoes, on Monday 28 December 2026 at 10:40 am. About 60 messages a day.
+  // Every page of this help desk uses the same team, customers, orders and tickets. The team promises an answer within 4 hours.
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, escape: esc } = ui;
+  const TEAM = { nadia: ['Nadia Haddad', 'NH', 1], tom: ['Tom Whelan', 'TW', 2], ines: ['Ines Carvalho', 'IC', 3], kofi: ['Kofi Mensah', 'KM', 4], grace: ['Grace Liu', 'GL', 5], rachel: ['Rachel Dunn', 'RD', 6] };
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[k][2]}" aria-hidden="true">${TEAM[k][1]}</span>`;
+  const first = (name) => name.split(' ')[0];
+  const initials = (name) => { const w = name.split(' '); return w[0][0] + w.at(-1)[0]; };
+  const span = (m) => { m = Math.abs(m); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; };
+  const leftHtml = (m) => m < 0 ? `<span class="left bad">${span(m)} late</span>` : `<span class="left ${m <= 30 ? 'warn' : 'ui-muted'}">${span(m)} left</span>`;
+  const GOODS = { ridge: ['Ridge Mid boot', 249, 'boot'], fell: ['Fell Low shoe', 189, 'shoe'], harbour: ['Harbour sandal', 119, 'sandal'], sock: ['Wool sock, 2 pairs', 32, 'sock'] };
+  const DRAW = {
+    boot: '<path d="M14 7h13v13c0 4 3 5 7 6 4 1 7 3 7 7v3H14z"/><path class="sole" d="M13 36h29v4H24l-2-1h-3l-1 1h-5z"/><path d="M27 12h-5M27 17h-5M29 23l-4 3" fill="none"/>',
+    broken: '<path d="M14 7h13v13c0 4 3 5 7 6 4 1 7 3 7 7v1l-27-1z"/><path class="sole" d="M13 35l29 6-1 4-28-6z"/><path d="M27 12h-5M27 17h-5M29 23l-4 3" fill="none"/>',
+    shoe: '<path d="M7 20c5 2 10 1 13-3l5 1c3 5 8 7 13 8 3 1 4 3 4 7H7z"/><path class="sole" d="M7 33h35v4H7z"/><path d="M24 22l-4 2M28 25l-4 2" fill="none"/>',
+    sandal: '<path d="M10 30c1-7 4-12 8-14l4 3c-3 3-4 7-4 11zM26 30c1-4 3-7 6-8l5 8z"/><path class="sole" d="M7 30h34v4H7z"/>',
+    sock: '<path d="M18 7h12v18l-9 12c-3 4-9 3-10-1-1-3 1-5 3-7l4-5z"/><path d="M18 12h12" fill="none"/>' };
+  const pic = (kind, tone = 'brown', label = '') => `<svg class="pic pic--${tone}" viewBox="0 0 48 48" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${DRAW[kind]}</svg>`;
+  // customer: name, email, phone, place, customer since, orders, spent
+  const PEOPLE = {
+    hannah: ['Hannah Reid', 'hannah.reid@post.example', '0491 570 156', 'Hobart', 2023, 3, 607], omar: ['Omar Siddiqui', 'omar.siddiqui@post.example', '0491 570 157', 'Melbourne', 2026, 1, 189],
+    peter: ['Peter Novak', 'peter.novak@post.example', '0491 570 158', 'Cairns', 2024, 4, 742], chloe: ['Chloe Lambert', 'chloe.lambert@post.example', '0491 570 159', 'Sydney', 2025, 2, 438],
+    aisha: ['Aisha Karim', 'aisha.karim@post.example', '0491 570 110', 'Perth', 2026, 1, 119], isabelle: ['Isabelle Fontaine-Delacroix', 'isabelle.fontaine-delacroix@post.example', '0491 570 313', 'Canberra', 2022, 7, 1294],
+    martin: ['Martin Hale', 'martin.hale@westbrook-council.example', '(03) 5550 0142', 'Westbrook', 2021, 9, 18420], jun: ['Jun Tanaka', 'jun.tanaka@post.example', '0491 570 737', 'Brisbane', 0, 0, 0],
+    daniel: ['Daniel Costa', 'daniel.costa@post.example', '0491 571 266', 'Adelaide', 2024, 2, 308], ruby: ['Ruby Nolan', 'ruby.nolan@post.example', '0491 571 491', 'Townsville', 2026, 1, 281], elena: ['Elena Rossi', 'elena.rossi@post.example', '0491 571 804', 'Rockhampton', 2022, 5, 911] };
+  // order: bought, goods as [what, colour, size, how many], where it is
+  const ORDERS = {
+    30418: ['Sat 5 Dec', [['ridge', 'Brown', 'EU 39', 1]], 'Delivered Tue 8 Dec'], 30477: ['Sun 27 Dec', [['fell', 'Black', 'EU 44', 1]], 'Not packed yet'], 30421: ['Wed 16 Dec', [['ridge', 'Brown', 'EU 43', 1]], 'In Brisbane since Mon 21 Dec'],
+    30402: ['Fri 11 Dec', [['ridge', 'Black', 'EU 40', 1]], 'Delivered Wed 16 Dec'], 30481: ['Mon 28 Dec', [['harbour', 'Sand', 'EU 38', 1]], 'Not packed yet'], 30390: ['Wed 9 Dec', [['fell', 'Green', 'EU 41', 1]], 'Delivered Mon 14 Dec'],
+    30377: ['Tue 8 Dec', [['ridge', 'Brown', 'EU 40 to 44', 12]], 'Delivered Tue 15 Dec'], 30435: ['Thu 17 Dec', [['ridge', 'Black', 'EU 38', 1], ['sock', 'Green', 'M', 1]], 'In Brisbane since Tue 22 Dec'], 30429: ['Wed 16 Dec', [['fell', 'Green', 'EU 40', 1]], 'In Brisbane since Mon 21 Dec'] };
+  const total = (no) => ORDERS[no][1].reduce((s, [g, , , n]) => s + GOODS[g][1] * n, 0);
+  const goodsHtml = (no) => ORDERS[no][1].map(([g, colour, size, n]) => `<li>${pic(GOODS[g][2], colour.toLowerCase())}<span class="ui-two"><span>${GOODS[g][0]}</span><small>${colour}, ${size}${n > 1 ? `, ${n} pairs` : ''}</small></span><span class="ui-num">${ui.money(GOODS[g][1] * n)}</span></li>`).join('');
+  // change the text in a box the way typing does, so that undo still works
+  const retype = (box, v) => { if (box.value === v) return; box.focus({ preventScroll: true }); box.select(); if (!document.execCommand('insertText', false, v)) box.value = v; };
+
+  const el = (id) => document.getElementById(id), MAX = 12;
+  // 47 people wait for an answer. By topic, by person and by lateness the sums are the same.
+  let TOPICS = [['delay', 'Late parcels to Queensland', 22, 3], ['returns', 'Returns and exchanges', 9, 10], ['pay', 'Payments', 5, 4], ['fault', 'Faulty goods', 4, 5], ['product', 'Questions about a product', 4, 6], ['other', 'Something else', 3, 4]];
+  let TEAMS = { nadia: 8, tom: 11, ines: 7, kofi: 6, grace: 5, '': 10 };
+  const AWAY = { grace: 'Off sick today' };
+  // ticket, customer, about, with, minutes over the promised 4 hours
+  let LATE = [[5190, 'Marcus Webb', 'Refund has not arrived', 'grace', 80, 'pay'], [5194, 'Priscilla Vandenberg-Osei', 'Wrong colour in the box', 'grace', 65, 'returns'], [5196, 'Liam Byrne', 'Where is my parcel?', 'tom', 52, 'delay'], [5199, 'Rosa Delgado', 'Where is my order 30399?', 'tom', 44, 'delay'], [5201, 'Theo Papas', 'Exchange for a smaller size', 'grace', 38, 'returns'], [5204, 'Fatima Zahra', 'Parcel should be here by now', 'tom', 30, 'delay'], [5210, 'Victor Huang', 'Zip on the bag is broken', 'ines', 24, 'fault'], [5213, 'Wendy Clarke', 'Two payments on my card', 'tom', 15, 'pay'], [5218, 'Hannah Reid', 'The sole came off after three weeks', 'nadia', 12, 'fault']];
+  let answered = 31, note = '';
+  const wait = () => TOPICS.reduce((s, t) => s + t[2], 0), lateOf = (k) => LATE.filter((l) => l[3] === k).length;
+  const short = (k) => k ? first(TEAM[k][0]) : 'Nobody';
+  const longest = () => LATE.length ? span(240 + LATE[0][4]) : '2 h 20 min';
+  function draw() {
+    const n = wait(), l = LATE.length, max = Math.max(...TOPICS.map((t) => t[2])), sick = lateOf('grace');
+    const big = TOPICS[0][2] > 10;
+    el('page').innerHTML = `<header class="head"><div><h1 id="title" tabindex="-1">${l ? `${l} ${l === 1 ? 'person waits' : 'people wait'} longer than promised` : 'Everybody gets an answer in time'}</h1><p>${note || (l ? `${sick ? `Grace is off sick, and ${sick} of them are with her. ` : ''}${big ? 'Most new messages are about late parcels to Queensland.' : ''}` : 'Nothing is late, and nobody has more than they can do.')}</p></div>${l ? `<button class="ui-btn ${/shared/.test(note) ? '' : 'ui-btn--primary'}" data-ui-dialog="share">${/shared/.test(note) ? 'Change who has them' : `Share out the ${l} late`}</button>` : ''}</header>
+      <div class="figs"><dl class="ui-stats"><div class="ui-stat"><dt>Waiting for us</dt><dd>${n} <span class="ui-delta">26 last Monday</span></dd></div><div class="ui-stat"><dt>Late, over 4 hours</dt><dd><span class="${l ? 'bad' : ''}">${l}</span> <span class="ui-delta">2 last Monday</span></dd></div><div class="ui-stat"><dt>Longest wait</dt><dd>${longest()}</dd></div><div class="ui-stat"><dt>Answered today</dt><dd>${answered} <span class="ui-delta">38 came in</span></dd></div></dl></div>
+      <div class="cols">
+        <section><h2>What people write about <small>waiting now, normal Monday</small></h2><ul class="topics">${TOPICS.map(([k, t, c, was]) => `<li><div><div class="nm"><b>${t}</b><span class="ui-num"><b>${c}</b><span class="was"> normally ${was}</span></span></div><div class="track ${c > was * 2 ? '' : 'calm'}" aria-hidden="true"><i style="width:${c / Math.max(max, 12) * 100}%"></i></div></div>${k === 'delay' && c > 10 ? '<button class="ui-btn ui-btn--sm" data-ui-dialog="answer">Answer all</button>' : ''}</li>`).join('')}</ul></section>
+        <section><h2>Who has what <small>at most ${MAX} each</small></h2><ul class="team">${Object.entries(TEAMS).map(([k, c]) => { const x = lateOf(k); return `<li>${k ? face(k, 'md') : `<span class="ui-avatar" aria-hidden="true">${icon('inbox', 'sm')}</span>`}<span class="ui-two"><span>${k ? TEAM[k][0] : 'With nobody yet'}</span><small>${AWAY[k] ?? (k ? (c >= MAX ? 'Full' : c >= 11 ? 'Nearly full' : `Room for ${MAX - c}`) : 'Next free person takes it')}</small></span><span class="track" aria-hidden="true">${x ? `<i class="l" style="width:${x / MAX * 100}%"></i>` : ''}<i style="width:${(c - x) / MAX * 100}%"></i><i class="rest"></i></span><span class="n">${c}${x ? `<small class="bad">${x} late</small>` : ''}</span></li>`; }).join('')}</ul></section>
+        ${l ? `<section class="late__box"><div class="late__head"><h2>Late now <small>longest first</small></h2></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Customer</th><th>About</th><th class="is-num">Over by</th><th>With</th></tr></thead><tbody>${LATE.map(([no, c, a, k, m]) => `<tr><td data-m="title">${esc(c)}</td><td data-m="meta">${esc(a)}</td><td class="is-num bad" data-m="end">${span(m)}</td><td data-m="status">${pick(no, k, c)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
+      </div>`; ui.enhance(el('page'));
+  }
+  const pick = (no, k, c, at = '') => `<span class="ui-select ui-select--sm"><select data-give="${no}" data-at="${at}" aria-label="Who answers ${esc(c)}">${Object.keys(TEAM).filter((t) => t !== 'rachel').map((t) => `<option value="${t}" ${t === k ? 'selected' : ''} ${AWAY[t] && t !== k ? 'disabled' : ''}>${TEAM[t][0]}${AWAY[t] ? ', off sick' : ''}</option>`).join('')}</select></span>`;
+  function move(no, to) { const l = LATE.find((x) => x[0] === no); TEAMS[l[3]]--; TEAMS[to]++; l[3] = to; }
+  /* the proposal: people who are here and have the most room; whoever has the ticket keeps it when they are not full */
+  let plan = {};
+  function propose() {
+    const load = { ...TEAMS }; plan = {};
+    LATE.forEach(([no, , , k]) => { load[k]--; }); const put = (no, to) => { plan[no] = to; load[to]++; };
+    LATE.forEach(([no, , , k]) => { if (k && !AWAY[k] && load[k] < 9) put(no, k); });
+    LATE.forEach(([no]) => { if (!(no in plan)) put(no, Object.keys(TEAM).filter((t) => t !== 'rachel' && !AWAY[t]).sort((a, b) => load[a] - load[b])[0]); });
+  }
+  function drawShare() {
+    el('sharebody').innerHTML = `<p>Everybody who is here gets some. Whoever knows the ticket keeps it, unless they have too much.</p><ul class="share">${LATE.map(([no, c, a, k, m]) => `<li><span class="ui-two"><span>${esc(c)}</span><small>${k ? `${short(k)} has it` : 'Nobody has it'}, ${span(m)} over</small></span>${pick(no, plan[no], c, 'plan')}</li>`).join('')}</ul><div><h3 class="ui-small ui-strong" style="margin:0 0 4px">Afterwards</h3><div class="after" id="after"></div></div>`; drawAfter();
+  }
+  function drawAfter() { const t = { ...TEAMS }; LATE.forEach((l) => { t[l[3]]--; t[plan[l[0]]]++; }); el('after').innerHTML = Object.entries(t).filter(([k]) => k && !AWAY[k]).map(([k, n]) => `<span class="${n > MAX ? 'bad-too' : ''}">${short(k)} ${n}${n > MAX ? ', too many' : ''}</span>`).join(''); const moved = LATE.filter((l) => plan[l[0]] !== l[3]).length; el('sharego').textContent = moved ? `Move ${moved} ${moved === 1 ? 'ticket' : 'tickets'}` : 'Keep as it is'; }
+  el('share').addEventListener('ui:open', () => { propose(); drawShare(); });
+  el('share').addEventListener('close', () => { if (el('share').returnValue !== 'share') return; const was = LATE.map((l) => [l[0], l[3]]), moved = LATE.filter((l) => plan[l[0]] !== l[3]); if (!moved.length) return; LATE.forEach(([no]) => move(no, plan[no])); note = `You shared them out just now. ${[...new Set(moved.map((l) => short(l[3])))].join(', ').replace(/, ([^,]*)$/, ' and $1')} got a message.`; draw(); ui.toast(`${moved.length} tickets moved`, { action: 'Undo', ms: 10000, onAction() { was.forEach(([no, k]) => move(no, k)); note = ''; draw(); } }); });
+  /* one answer for everybody with the same trouble */
+  const ASK = [['Peter Novak', 30421, 'Thursday 31 December'], ['Ruby Nolan', 30435, 'Thursday 31 December'], ['Liam Byrne', 30396, 'Wednesday 30 December'], ['Rosa Delgado', 30399, 'Wednesday 30 December'], ['Fatima Zahra', 30404, 'Wednesday 30 December'], ['Beatrix van der Merwe', 30431, 'Thursday 31 December', 'Wants her money back'], ['Caleb Turner', 30433, 'Thursday 31 December'], ['Noor Aziz', 30436, 'Thursday 31 December', 'Asks about a gift card too'], ['Ben Achterberg', 30412, 'Thursday 31 December'], ['Sofia Marchetti', 30415, 'Thursday 31 December'], ['Kenji Watanabe', 30417, 'Thursday 31 December'], ['Amara Nwosu', 30419, 'Thursday 31 December'], ['Emil Sørensen', 30420, 'Thursday 31 December'], ['Greta Lindholm', 30422, 'Thursday 31 December'], ['Samuel Adeyemi', 30424, 'Thursday 31 December'], ['Lucy Tran', 30425, 'Thursday 31 December'], ['Julia Brennan', 30426, 'Thursday 31 December'], ['Oliver Stone', 30427, 'Thursday 31 December'], ['Zara Hussein', 30428, 'Thursday 31 December'], ['Isabel Costa', 30430, 'Thursday 31 December'], ['Grace Moore', 30432, 'Thursday 31 December'], ['Tom Becker', 30434, 'Thursday 31 December']];
+  let out = new Set(ASK.filter((a) => a[3]).map((a) => a[1])), at = 0, words = 'I am sorry your parcel is late. Heavy rain has closed the road north of Brisbane, and your order is waiting there. The courier opens the route again tomorrow.\n\nYou do not need to do anything. If it has not come by then, write to us and we will send a new pair or your money back.';
+  const going = () => ASK.filter((a) => !out.has(a[1]));
+  function drawAnswer() {
+    el('answerbody').innerHTML = `<div class="ui-field"><label class="ui-label" for="words">Your answer</label><textarea class="ui-textarea" id="words" style="field-sizing:content;min-height:148px">${esc(words)}</textarea><p class="ui-help">Name, order and the new day are filled in for each person.</p></div><div><div class="ui-spread"><h3 class="ui-small ui-strong" style="margin:0">What <span id="forwho"></span> gets</h3><span class="ui-row"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-p="-1" aria-label="Person before">${icon('chevron-left', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-p="1" aria-label="Next person">${icon('chevron-right', 'sm')}</button></span></div><p class="prev" id="prev" style="margin-top:6px"></p></div>
+      <div><h3 class="ui-small ui-strong" style="margin:0 0 6px">Who gets it</h3><ul class="who" tabindex="0" role="group" aria-label="Who gets it">${[...ASK].sort((a, b) => !!b[3] - !!a[3]).map(([n, o, , why]) => `<li><label><input class="ui-check" type="checkbox" data-o="${o}" ${out.has(o) ? '' : 'checked'}><span class="ui-two"><span>${esc(n)}</span>${why ? `<small>${why}. Better by hand</small>` : ''}</span><span class="ui-small ui-muted ui-num">${o}</span></label></li>`).join('')}</ul></div>`; drawPrev();
+  }
+  function drawPrev() { const g = going(), a = g[(at % g.length + g.length) % g.length]; el('answergo').textContent = `Send to ${g.length} people`; el('answergo').disabled = !g.length; if (!a) { el('prev').textContent = 'Nobody is ticked.'; return; } el('forwho').textContent = a[0]; el('prev').innerHTML = `Hello <mark>${esc(first(a[0]))}</mark>,\n\n${esc(words)}\n\nOrder <mark>${a[1]}</mark>, now expected on <mark>${a[2]}</mark>.\n\nRachel`; }
+  el('answer').addEventListener('ui:open', drawAnswer);
+  el('answer').addEventListener('close', () => { if (el('answer').returnValue !== 'send') return; const g = going(), before = JSON.stringify([TOPICS, TEAMS, LATE, answered, note]); sendAll(g); draw(); ui.toast(`Sent to ${g.length} people. ${22 - g.length ? `${22 - g.length} left to answer by hand.` : ''}`, { action: 'Undo', ms: 10000, onAction() { [TOPICS, TEAMS, LATE, answered, note] = JSON.parse(before); draw(); } }); });
+  function sendAll(g) {
+    const n = g.length; TOPICS[0][2] -= n; answered += n; let rest = n; const names = g.map((x) => x[0]); LATE = LATE.filter((l) => { if (!names.includes(l[1])) return true; TEAMS[l[3]]--; rest--; return false; });
+    for (const k of ['', 'tom', 'kofi', 'ines', 'nadia']) { const take = Math.min(rest, k === '' ? 9 : k === 'tom' ? 4 : 2); const t = Math.min(take, TEAMS[k] - lateOf(k)); TEAMS[k] -= t; rest -= t; } while (rest > 0) { const k = Object.keys(TEAMS).sort((a, b) => TEAMS[b] - TEAMS[a])[0]; TEAMS[k]--; rest--; }
+    note = `One answer about the late parcels went to ${n} people at 10:41 am.`;
+  }
+  document.addEventListener('input', (e) => { if (e.target.id === 'words') { words = e.target.value; drawPrev(); } });
+  document.addEventListener('change', (e) => { const d = e.target.dataset; if (d.o) { d.o = +d.o; e.target.checked ? out.delete(+d.o) : out.add(+d.o); drawPrev(); } if (d.give) { const no = +d.give; if (d.at === 'plan') { plan[no] = e.target.value; drawAfter(); return; } const l = LATE.find((x) => x[0] === no), was = l[3]; move(no, e.target.value); draw(); $(`[data-give="${no}"]`).focus({ preventScroll: true }); ui.toast(`${l[1]} is with ${short(l[3])} now`, { action: 'Undo', onAction() { move(no, was); draw(); } }); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { at += +b.dataset.p; drawPrev(); } });
+
+  if (ui.state === 'all-in-time') { TOPICS = [['returns', 'Returns and exchanges', 8, 10], ['product', 'Questions about a product', 5, 6], ['pay', 'Payments', 4, 4], ['delay', 'Late parcels', 3, 3], ['fault', 'Faulty goods', 3, 5], ['other', 'Something else', 2, 4]]; TEAMS = { nadia: 5, tom: 6, ines: 4, kofi: 4, grace: 4, '': 2 }; LATE = []; delete AWAY.grace; answered = 36; }
+  if (ui.state === 'answered-together') sendAll(going());
+  draw();
+  if (ui.state === 'share-out') setTimeout(() => ui.open('share'), 60); if (ui.state === 'one-answer') setTimeout(() => ui.open('answer'), 60);
+</script>
+</body>
+</html>

@@ -4,12 +4,12 @@
 All buttons fade away while you type, and only the current paragraph stays dark.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long texts written in long sittings: articles, reports, chapters, course material.
 - Avoid when: The text is short, or layout, tables and pictures are most of the work.
 - Gains: Nothing to look at but the words; The line you write stays at one height; A goal and a note make it easy to stop and go on
-- Costs: Formatting needs keys or typed signs; Dimmed text is harder to check while editing; New people wonder where everything went
+- Costs: Formatting needs shortcuts or typed symbols: twice the presses until they are known; Dimmed text is harder to check while editing; New people wonder where everything went
 - Seen in: iA Writer
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/distraction-free-editor.html (add `?state=writing`, `?state=outline`, `?state=done-for-today`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/distraction-free-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/distraction-free-editor-phone.jpg)
@@ -37,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - "## ", "- ", "1. " and "> " format as you type
 - The goal is one number of words; 0 hides it. Reaching it says nothing until you stop
 - Saves by itself
+- When the list of shortcuts or the outline closes, the cursor and the selected words are still there, and a shortcut pressed while the list is open works at once
 
 ## States
 
@@ -55,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The line stays at 36% of the height, above the keyboard. The bottom strip shows only the count, and the outline comes up as a sheet.
+The line stays at 36% of the height, above the keyboard. The bottom strip shows only the count; while words are selected it becomes a bar with bold, italic, link, heading, list and undo. The outline comes up as a sheet.
 
 ## Accessibility
 
@@ -80,4 +81,12 @@ The line stays at 36% of the height, above the keyboard. The bottom strip shows 
 
 - [Floating toolbar on selection](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
 - [Focus mode layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/one-task-no-distraction.md) in App shells: The menu disappears until one task is finished or left.
-- [Markdown editor with preview](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/markdown-with-preview.md): Type plain text with signs such as ## on the left, and see the page on the right.
+- [Markdown editor with preview](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/markdown-with-preview.md): Type plain text with symbols such as ## on the left, and see the page on the right.
+
+## Tested by agents, not by people
+
+- Feel: Very quiet: the words stay at one height and the rest is gone. Formatting is an interruption.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5.1 of 7
+- Easy: Typing on and on; Stopping: words written today and a note for next time
+- Hard: Making one word bold took twice the presses of the others; Grey paragraphs are tiring when correcting. A switch turns that off
+- Verdict: ship

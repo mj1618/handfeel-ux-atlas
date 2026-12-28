@@ -3,7 +3,7 @@
 
 People listed with status and workload, best choice suggested first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Giving a ticket or task to somebody in a team
@@ -78,6 +78,8 @@ Full screen with the same groups in one scroll, 60 px rows. The question about a
 ## Also consider
 
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Button with search panel](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/button-with-search-panel.md): A button shows the value; press it for a small panel with a search box and the list.
+- [Front desk arrivals list](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
 - [Reschedule overdue items](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/spread-the-overdue.md) in Work queues and triage: Late work is laid over the coming days that have room. You see every new date first.
 - [Meeting time finder](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
 - Alternative to [Assignee picker](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/assignee-picker.md) in People and avatars: Press the avatar to search people and give the task to somebody else.

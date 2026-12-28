@@ -4,7 +4,7 @@
 A sheet of paper under one bar with every tool, and a list of contents at the left.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Policies, guides, contracts, reports and letters, written by people used to a word processor.
 - Avoid when: The page is short, or is rebuilt from many different parts each week. Then blocks move more easily.
@@ -38,9 +38,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Styles are Text, Heading, Small heading and Quote. There is no font, size or colour
 - Bold is switched off in headings, which are bold already
 - With the cursor in a table, its tools appear just below it: add row, add column, delete row, delete column, delete table. The cell has a border
-- Contents update while typing and mark the part that is on screen
+- Contents update while typing and mark the part that is on screen. A part pressed there stays marked until somebody scrolls, because the last parts cannot reach the top
 - It saves by itself a second after the last key: "Saving", then "Saved"
-- Pasting keeps structure and drops looks, with Undo in a message
+- Pasting keeps structure and drops looks, with Undo in a message that goes with the next change. Text moved inside the document needs no message
 - Pressing below the last line goes to the end of the text
 
 ## States
@@ -57,11 +57,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Cmd or Ctrl + Alt + 0, 1, 2: text, heading, small heading
 - Cmd or Ctrl + Shift + 7 or 8: lists; Tab and Shift + Tab: a level in or out
 - In a table: Tab goes to the next cell and adds a row after the last; Enter goes down
-- Alt + F10: to the toolbar, arrow keys inside it
+- Alt + F10: to the toolbar, arrow keys inside it, Escape back to the text
 
 ## On a phone
 
-The sheet fills the screen. A bar at the bottom, above the keyboard, has text style (Aa), bold, list, link, insert and undo. Aa opens a sheet with styles and the rarer tools. Contents is a button in the top bar. Table tools sit just above the bottom bar.
+The sheet fills the screen. A bar at the bottom, above the keyboard, has text style (Aa), bold, list, link, insert and undo. Aa opens a sheet with styles and the rarer tools. Contents is a button in the top bar. Table tools sit just above the bottom bar and scroll sideways.
 
 ## Accessibility
 
@@ -92,3 +92,11 @@ The sheet fills the screen. A bar at the bottom, above the keyboard, has text st
 - Alternative to [Comments beside the text](https://mj1618.github.io/handfeel-ui-library/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
 - Alternative to [Suggested edits](https://mj1618.github.io/handfeel-ui-library/index/types/comments/suggested-edits.md) in Comments and mentions: Change the text yourself. The owner accepts or declines each change.
 - Alternative to [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+
+## Tested by agents, not by people
+
+- Feel: The known word processor without fonts and colours. Nothing had to be looked for.
+- Reached 10 of 10 goals, 3.8 presses on average, ease 6.1 of 7
+- Easy: Every tool is in sight, and undo is always the first button; Contents answer where a topic is and whether it moved
+- Hard: Moving a topic is selecting, cutting and pasting; On a phone half of the tools are behind Aa and the plus; On a phone Delete table is reached by scrolling its bar sideways
+- Verdict: ship

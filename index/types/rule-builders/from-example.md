@@ -4,12 +4,12 @@
 Start from one record and tick which of its facts make the rule.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Bank rules, mail filters, ticket routing and order checks: whenever one case shows what is wanted.
 - Avoid when: There is no typical record yet, or the rule is about something no single record shows.
-- Gains: No typing and no field names to look up; Starts where the need comes up; How common each fact is guides the choice
-- Costs: Too many ticks catch only that one record; Facts the record does not have cannot be used; Needs sensible steps for amounts and text
+- Gains: Hardly any typing and no field names to look up; Starts where the need comes up; How common each fact is guides the choice
+- Costs: Too many ticks catch only that one record; Facts the record does not have cannot be used, only left out; Needs sensible steps for amounts and text
 - Seen in: Gmail, QuickBooks Online
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/from-example.html (add `?state=nothing-ticked`, `?state=only-this-one`, `?state=on`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/from-example.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/from-example-phone.jpg)
@@ -26,18 +26,20 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Press "Make a rule from this" on a record. The facts are listed and one or two are ticked
 2. Tick or untick facts. Count and list follow at once
-3. Loosen an amount: from $981.35 to more than $900, $750 or $500
+3. Loosen an amount: from $981.35 to more than $900, $750 or $500, or type another
 4. Decide whether it also applies to what is waiting now, and turn the rule on
 
 ## Behaviour
 
 - Ticked at the start: the total, first order, and anything unusual such as a different billing address. In a real product, tick facts that are rare and that people used in earlier rules
-- Numbers turn into round steps below the value, the nearest three, with the middle one chosen
+- Numbers turn into round steps below the value, the nearest three, with the middle one chosen. Another amount opens a field "More than $", which must stay below the value of the example
 - An email turns into its ending, text into the part that stays the same from record to record
+- A choice such as delivery method also offers its opposite: "All but pick up in store"
 - A fact with only one meaning shows it as text, one with several has a select
 - How common: share of all records of 30 days with that fact. Under 1 percent is written so
 - The example always matches, whatever is ticked
 - Existing records are changed only when the box is ticked
+- Turn on rule stops at an amount that is too high: "Must be below $981.35"
 
 ## States
 
@@ -55,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Facts stay one list: name and value on the left, how common on the right, and the select below when ticked. Count and similar orders follow.
+The title has its own line, and Use another order and Turn on rule stand side by side below it. Facts stay one list: name and value on the left, how common on the right, and the select below when ticked. Count and similar orders follow.
 
 ## Accessibility
 
@@ -82,3 +84,12 @@ Facts stay one list: name and value on the left, how common on the right, and th
 - [AI rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/describe-in-words.md): Type the rule in your own words and check how each phrase was understood.
 - [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
 - Alternative to [Automation suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/work-still-by-hand.md) in To-do cards and insights: Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work.
+
+## Tested by agents, not by people
+
+- Feel: Quick, because the facts are already on the page. You can only ask for what this one order has.
+- Reached 6 of 10 goals, 2 presses on average, ease 4.4 of 7
+- Easy: How common each fact is tells you which ticks help; It warns when only the example matches, and says what to untick; The example stays on top of the list, so you see it is still caught
+- Hard: Leaving something out means ticking it first and then choosing all but; A case the example does not have needs another example; The list is long on a phone, with the count far below
+- Still open: On a phone the count of similar orders is below eight facts, out of sight while ticking
+- Verdict: ship-with-caveats

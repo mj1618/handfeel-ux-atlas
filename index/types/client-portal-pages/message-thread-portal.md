@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Clients with one named contact and a lot to talk about: agencies, advisers, coaches, small studios.
 - Avoid when: Many contacts, long matters with hundreds of messages, or nobody who answers within a day.
 - Gains: A request comes with the talk that led to it; Asking back is one line, in the same place; Feels like the chat apps clients already use
-- Costs: Older requests and files scroll away, so the pinned list is a must; The pinned list jumps to a card, so an older request takes one press more; Progress shows only when somebody writes about it; Creates the hope of a quick answer, also on Sunday
+- Costs: Older requests and files scroll away, so the pinned list is a must; On a phone the pinned list is behind a bar, so older requests take one press more; Steps and photos are a page away, unless somebody writes about them; Creates the hope of a quick answer, also on Sunday
 - Seen in: YourTradebase, Basecamp
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/message-thread-portal.html (add `?state=nothing-to-do`, `?state=new-project`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/message-thread-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/message-thread-portal-phone.jpg)
@@ -26,14 +26,16 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. The page opens at the newest message.
-2. Answer the card there, or press a line in the pinned list. The thread scrolls to its card and outlines it for a moment.
-3. The form opens in a window. After sending, the card says what happened, and so does the pinned list.
+2. Answer the card there, or press a line in the pinned list. Its form opens, and behind it the thread moves to the message that explains it.
+3. After sending, the card says what happened, and so does the pinned list.
 4. Write a question and press Enter. It shows at once, and the partner can read it too.
 
 ## Behaviour
 
 - The pinned list and the cards are the same requests. Answering one changes both
 - The pinned list goes by date due, the thread by date sent
+- A pinned line that is answered moves the thread to its card and outlines it for a moment
+- A pinned line with an open question says "Laura has your message"
 - The newest open card has the filled button, all others the plain one
 - After an answer the thread stays where it is. After sending a message it goes to the bottom
 - Replies to the notification email land in the same thread
@@ -54,18 +56,18 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Tab: pinned list, links, conversation, cards, message field
-- Enter on a pinned line: goes to the card and puts the focus on its button
+- Enter on a pinned line: opens its form. On an answered one it goes to the card
 - Enter in the message field: sends
 - Escape: closes a window, and the focus returns to the button that opened it
 
 ## On a phone
 
-The left column becomes one bar on top: "5 things need you", with the most urgent one under it. It opens a sheet with the whole list. The message field stays at the bottom.
+The left column becomes one bar on top: "5 things need you", with the most urgent one under it. It opens a sheet with the whole list. A line there opens its form in the same sheet. The message field stays at the bottom.
 
 ## Accessibility
 
 - The conversation is a named region that scrolls with the keys
-- A jump moves the focus to the button in the card, not only the picture
+- A jump to an answered card moves the focus there, not only the picture
 - The outline of a card found from the list goes away by itself and carries no news of its own
 - After an answer the focus moves to the line that says what happened, and the message is read out
 
@@ -90,9 +92,9 @@ The left column becomes one bar on top: "5 things need you", with the most urgen
 
 ## Tested by agents, not by people
 
-- Feel: Familiar as a chat, and each request has its reason above it. Older things take a detour.
-- Reached 10 of 10 goals, 3 presses on average, ease 4.9 of 7
-- Easy: The newest request is in view on arrival, under the message that explains it; What you objected to stands in the talk, in your own words; The field to write is always there, and keeps what you typed
-- Hard: The list at the left scrolls to a card and does not open it, so older requests cost a press more; On a phone papers, dates and invoices are behind the bar on top
+- Feel: Familiar as a chat, and each request has its reason above it. On a phone the rest hides behind a bar.
+- Reached 10 of 10 goals, 2.1 presses on average, ease 5.4 of 7
+- Easy: The newest request and the newest file are in view on arrival, under the message that explains them; A line in the list opens the request and moves the talk to its message; The field to write is always there, and keeps what you typed
+- Hard: On a phone the state of the work, dates and older requests are behind the bar on top; A file that was sent long ago has to be looked up on another page
 - Still open: Tried with seven messages only. A thread of hundreds was not tried, and has no search
 - Verdict: ship-with-caveats

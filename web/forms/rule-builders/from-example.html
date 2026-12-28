@@ -22,19 +22,21 @@
 
   /* this option */
   .build { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+
   .crumb { flex: 1 0 100%; margin-bottom: -8px; } .crumb a { display: inline-block; padding-block: 2px; }
   .facts { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); }
   .fact { display: grid; grid-template-columns: 24px 132px minmax(0, 1fr) 214px 86px; gap: 4px 12px; align-items: center; min-height: 52px; padding: 7px 0; border-bottom: 1px solid var(--line); }
   .fact > label { color: var(--text-muted); cursor: pointer; } .fact__v { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .fact__c { text-align: right; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
-  .fact__r { min-width: 0; } .fact__r.is-off { visibility: hidden; } .fact__r > span:not(.ui-select) { padding-left: 11px; }
+  .fact__r { min-width: 0; } .fact__r.is-off { visibility: hidden; } .fact__r > span:not(.ui-select, .ui-control, .ui-error) { padding-left: 11px; }
   .facts-head { display: grid; grid-template-columns: 24px 132px minmax(0, 1fr) 214px 86px; gap: 12px; padding-bottom: 8px; color: var(--text-muted); font-size: var(--fs-13); } .facts-head > :last-child { text-align: right; } .facts-head > :nth-child(2) { grid-column: 1 / 3; } .facts-head > :first-child { display: none; } .facts-head > :nth-child(4) { padding-left: 11px; }
   .then { display: grid; gap: 14px; margin-top: 20px; } .then > div { display: flex; gap: 12px; align-items: center; } .then .ui-select { flex: 0 1 320px; }
   .seen { display: grid; gap: 14px; padding-left: 32px; border-left: 1px solid var(--line); min-width: 0; } .hint .ui-btn { margin-top: 8px; } .hint p { margin: 0; }
   .orders .is-example .ui-two small { color: var(--accent); }
   @media (max-width: 1080px) { .build { grid-template-columns: minmax(0, 1fr); gap: 28px; } .seen { padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--line-press); } }
   @media (max-width: 640px) {
+    .ui-pagehead__title { flex: 1 0 100%; } .ui-pagehead__actions { flex: 1 0 100%; } .ui-pagehead__actions .ui-btn { flex: 1; } .ui-pagehead__lead { order: 1; } .ui-pagehead__actions { order: 2; }
     .facts-head { display: none; } .fact { grid-template-columns: 24px minmax(0, 1fr) auto; padding: 12px 0; column-gap: 12px; position: relative; } .fact > input { grid-row: 1 / 3; align-self: start; margin-top: 2px; } .fact > label { grid-column: 2; font-size: var(--fs-13); } .fact > label::after { content: ""; position: absolute; inset: 0 0 auto; height: 60px; }
-    .fact__v { grid-column: 2; grid-row: 2; } .fact__c { grid-column: 3; grid-row: 1 / 3; } .fact__r { grid-column: 2 / 4; margin-top: 6px; } .fact__r > span:not(.ui-select) { padding-left: 0; } .fact__r.is-off { display: none; } .then .ui-select { flex: 1; } .then .ui-choice { padding: 8px 0; }
+    .fact__v { grid-column: 2; grid-row: 2; } .fact__c { grid-column: 3; grid-row: 1 / 3; } .fact__r { grid-column: 2 / 4; margin-top: 6px; } .fact__r > span:not(.ui-select, .ui-control, .ui-error) { padding-left: 0; } .fact__r.is-off { display: none; } .then .ui-select { flex: 1; } .then .ui-choice { padding: 8px 0; }
   }
 </style>
 </head>
@@ -137,29 +139,33 @@
     items: () => below(o.items, [1, 2, 5, 10, 20, 30]).map((n) => [C('items', 'more', n), `More than ${n} items`]),
     before: () => (o.before ? [[C('before', 'more', 0), 'Has ordered before']] : [[C('before', 'is', 0), 'First orders']]),
     email: () => [[C('email', 'has', o.email.slice(o.email.indexOf('@'))), `Any address ${o.email.slice(o.email.indexOf('@'))}`]],
+    ship: () => [[C('ship', 'is', [o.ship]), o.ship], ...(o.ship === 'Pick up in store' ? [] : [[C('ship', 'not', ['Pick up in store']), 'All but pick up in store']])],
+    country: () => [[C('country', 'is', [o.country]), o.country], ...(o.country === 'Australia' ? [] : [[C('country', 'not', ['Australia']), 'All but Australia']])],
   }[f] ?? (() => [[C(f, 'is', [o[f]]), o[f]]]))();
+  /** The condition a fact stands for now: one of the ways, or an amount of your own. */
+  const now = (x) => (x.at === 'own' ? C(x.f, 'more', x.own) : x.w[x.at][0]);
   const SHOW = { total: (o) => ui.money(o.total), before: nth, items: (o) => plural(o.items, 'item') };
   const ORDER = ['total', 'before', 'items', 'ship', 'addr', 'pay', 'country', 'email'];
   let ex, on, more = false, first = true;
   function use(no) {
-    const o = RECENT.find((x) => x.no === no); ex = { o, facts: ORDER.map((f) => { const w = ways(o, f); return { f, w, at: Math.min(1, w.length - 1), on: f === 'total' || (f === 'before' && !o.before) || (f === 'addr' && o.addr[0] === 'D') }; }) };
+    const o = RECENT.find((x) => x.no === no); ex = { o, facts: ORDER.map((f) => { const w = ways(o, f); return { f, w, at: FIELDS[f].kind === 'number' ? Math.min(1, w.length - 1) : 0, on: f === 'total' || (f === 'before' && !o.before) || (f === 'addr' && o.addr[0] === 'D') }; }) };
     if (first && ui.state === 'nothing-ticked') ex.facts.forEach((x) => { x.on = false; });
     if (first && ui.state === 'only-this-one') ex.facts.forEach((x) => { x.on = ['total', 'before', 'items', 'ship'].includes(x.f); x.at = 0; });
     on = first && ui.state === 'on'; first = false; more = false; draw();
   }
-  const rule = (skip) => ex.facts.filter((x) => x.on && x !== skip).map((x) => x.w[x.at][0]);
+  const rule = (skip) => ex.facts.filter((x) => x.on && x !== skip).map(now);
   const like = (r) => RECENT.filter((o) => r.every((c) => test(o, c)));
   const share = (c) => { const p = RECENT.filter((o) => test(o, c)).length / RECENT.length * 100; return p < 1 ? 'Under 1%' : `${Math.round(p)}%`; };
   function draw() {
     const { o, facts } = ex, [, end, why] = EXAMPLES.find((x) => x[0] === o.no);
     id('crumb').textContent = `Order #${o.no}`; id('lead').textContent = `#${o.no} from ${o.name} was ${end}: ${why}. Tick what made it worth a check.`;
-    id('facts').innerHTML = facts.map((x, i) => { const n = FIELDS[x.f].name, w = x.w; return `<li class="fact" data-i="${i}"><input class="ui-check" type="checkbox" id="f${i}"${x.on ? ' checked' : ''}><label for="f${i}">${n}</label><span class="fact__v">${esc(SHOW[x.f]?.(o) ?? o[x.f])}</span><span class="fact__r${x.on ? '' : ' is-off'}">${w.length > 1 ? `<span class="ui-select ui-select--sm"><select aria-label="${n}: how close" id="s${i}">${w.map(([, t], k) => `<option value="${k}"${k === x.at ? ' selected' : ''}>${t}</option>`).join('')}</select></span>` : `<span>${esc(w[0][1])}</span>`}</span><span class="fact__c"></span></li>`; }).join('');
+    id('facts').innerHTML = facts.map((x, i) => { const n = FIELDS[x.f].name, w = x.w; return `<li class="fact" data-i="${i}"><input class="ui-check" type="checkbox" id="f${i}"${x.on ? ' checked' : ''}><label for="f${i}">${n}</label><span class="fact__v">${esc(SHOW[x.f]?.(o) ?? o[x.f])}</span><span class="fact__r${x.on ? '' : ' is-off'}">${x.at === 'own' ? `<span class="ui-control ui-control--sm"><span class="ui-control__affix">More than${x.f === 'total' ? ' $' : ''}</span><input class="ui-input ui-input--num" id="s${i}" data-own inputmode="decimal" autocomplete="off" aria-label="${n}: more than" aria-describedby="e${i}" value="${whole(x.own)}"></span><span class="ui-error" id="e${i}" hidden></span>` : w.length > 1 ? `<span class="ui-select ui-select--sm"><select aria-label="${n}: how close" id="s${i}">${w.map(([, t], k) => `<option value="${k}"${k === x.at ? ' selected' : ''}>${t}</option>`).join('')}${FIELDS[x.f].kind === 'number' ? `<option value="own">${x.f === 'total' ? 'Another amount' : 'Another number'}</option>` : ''}</select></span>` : `<span>${esc(w[0][1])}</span>`}</span><span class="fact__c"></span></li>`; }).join('');
     count();
   }
   let speak;
   function count() {
     const r = rule(), hits = r.length ? like(r) : [], n = hits.length, others = n - 1;
-    ex.facts.forEach((x, i) => { $(`[data-i="${i}"] .fact__r`).classList.toggle('is-off', !x.on); $(`[data-i="${i}"] .fact__c`).innerHTML = `${share(x.w[x.on ? x.at : 0][0])}<span class="ui-sr"> of orders</span>`; });
+    ex.facts.forEach((x, i) => { $(`[data-i="${i}"] .fact__r`).classList.toggle('is-off', !x.on); $(`[data-i="${i}"] .fact__c`).innerHTML = `${share(x.on ? now(x) : x.w[0][0])}<span class="ui-sr"> of orders</span>`; });
     id('n').textContent = !r.length ? 'No rule yet' : others ? `${plural(others, 'other order')}` : 'Only this order'; id('of').textContent = !r.length ? 'Tick at least one fact on the left' : others ? `${others === 1 ? 'is' : 'are'} like it, of ${whole(RECENT.length)} in the last 30 days` : `of ${whole(RECENT.length)} in the last 30 days is like this`;
     id('reads').hidden = !r.length; id('reads').innerHTML = `When ${esc(r.map(say).join(' and '))}, <b>${esc(id('act').value)}</b>.`;
     let h = '';
@@ -171,17 +177,31 @@
     id('all').hidden = n <= 5; id('all').textContent = more ? 'Show fewer' : n > 40 ? 'Show 40' : `Show all ${n}`;
     const wait = hits.filter((o) => o.day < 5 && o !== ex.o).length; id('also').hidden = !wait; id('also-t').textContent = `Do it now for ${wait === 1 ? 'the 1 similar order' : `the ${wait} similar orders`} not packed yet`;
     id('on').textContent = on ? 'On' : 'Off'; id('save').textContent = on ? 'Turn off rule' : 'Turn on rule'; id('save').classList.toggle('ui-btn--primary', !on);
-    clearTimeout(speak); speak = setTimeout(() => ui.say(r.length ? `${others} other orders are like it` : 'No rule yet'), 700);
+    clearTimeout(speak); speak = setTimeout(() => ui.say(r.length ? `${plural(others, 'other order')} ${others === 1 ? 'is' : 'are'} like it` : 'No rule yet'), 700);
   }
-  id('facts').addEventListener('change', (e) => { const x = ex.facts[+e.target.closest('[data-i]').dataset.i]; if (e.target.type === 'checkbox') x.on = e.target.checked; else x.at = +e.target.value; more = false; count(); });
+  id('facts').addEventListener('change', (e) => {
+    const i = +e.target.closest('[data-i]').dataset.i, x = ex.facts[i], own = 'own' in e.target.dataset; more = false;
+    if (e.target.type === 'checkbox') x.on = e.target.checked;
+    else if (own) { if (e.target.getAttribute('aria-invalid') !== 'true') e.target.value = whole(x.own); return; } // no redraw here: it would swallow the press that ended the typing
+    else if (e.target.value === 'own') { x.own = now(x).v; x.at = 'own'; draw(); id(`s${i}`).select(); return; }
+    else x.at = +e.target.value;
+    count();
+  });
+  // an amount of your own: it has to stay below the example, or the rule would miss the order it came from
+  id('facts').addEventListener('input', (e) => {
+    if (!('own' in e.target.dataset)) return; const i = +e.target.closest('[data-i]').dataset.i, x = ex.facts[i], v = parseFloat(e.target.value.replace(/[^\d.]/g, '')), high = v >= ex.o[x.f];
+    e.target.setAttribute('aria-invalid', high); id(`e${i}`).hidden = !high; id(`e${i}`).textContent = high ? `Must be below ${SHOW[x.f](ex.o)}` : '';
+    if (!high && !Number.isNaN(v)) { x.own = v; more = false; count(); }
+  });
   id('hint').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (!b) return; const i = +b.dataset.off; ex.facts[i].on = false; id(`f${i}`).checked = false; count(); id(`f${i}`).focus(); });
   id('act').onchange = count; id('all').onclick = () => { more = !more; count(); };
   id('others').innerHTML = `<div class="ui-menu__label">Orders that went wrong lately</div>${EXAMPLES.map(([no, end]) => { const o = RECENT.find((x) => x.no === no); return `<button class="ui-menu__item" data-no="${no}"><span class="ui-two"><span>${esc(o.name)}, ${ui.money(o.total)}</span><small>#${no}, ${end}</small></span></button>`; }).join('')}`;
   id('others').addEventListener('click', (e) => { const b = e.target.closest('[data-no]'); if (b) use(+b.dataset.no); });
   id('crumb').onclick = (e) => { e.preventDefault(); ui.toast('This would go back to the order', { kind: 'info' }); };
-  id('save').onclick = () => {
+  id('save').onclick = (e) => {
+    if (e.detail > 1) return; // the second half of a double press
     if (!on && !rule().length) { ui.toast('Tick at least one fact first', { kind: 'warn' }); id('f0').focus(); return; }
-    on = !on; const now = !id('also').hidden && id('now').checked; count(); ui.toast(on ? (now ? 'Rule is on, also for orders not packed yet' : 'Rule is on for new orders') : 'Rule is off', { kind: on ? 'good' : 'info' });
+    on = !on; const now = !id('also').hidden && id('now').checked; count(); ui.toast(on ? (now ? 'Rule is on, also for orders not packed yet' : 'Rule is on for new orders') : 'Rule is off', { kind: on ? 'good' : 'info', replace: 'on' });
   };
   use(8097);
 })();

@@ -4,12 +4,12 @@
 Tiles of different sizes, each with a cropped picture; the biggest matters most.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Four to six features of clearly different weight, with a product that looks good in small pieces
 - Avoid when: All features matter the same, texts are long, or nobody has time to make a picture for each tile
 - Gains: Shows what matters most before a word is read; Pictures for all features in one or two screens; Lively without any movement
-- Costs: Each tile needs a picture made for its shape; A new feature means a new layout; On a phone it is an ordinary stack
+- Costs: Each tile needs a picture made for its shape; A new feature means a new layout; On a phone it is an ordinary stack, as long as alternating rows
 - Seen in: Common on software home pages, Tabler (recommends it for feature sections)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/bento-feature-grid.html (add `?state=four`, `?state=long-text`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/bento-feature-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/bento-feature-grid-phone.jpg)
@@ -21,6 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. One tile of two by two, wide tiles of two by one, small tiles of one by one. Never more than three sizes
 4. Tile: quiet background, no line; title, one sentence, and a piece of the product that runs off the edge
 5. Small tiles show two rows of real figures in place of a screenshot
+6. At the end, a quiet link to everything the section leaves out: "All 26 features". It opens a plain list in groups, with the dearer plan marked
 
 ## Flow
 
@@ -34,6 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The order in the code is the order of importance, and it is also the order on a phone. No tile is moved by hand
 - A longer text makes its row taller. Nothing is cut but the picture
 - The background of a tile gets a little darker under the pointer. It does not lift or tilt
+- A picture that is cut off fades out over its last 40 px, so no line of text is sliced in half
 
 ## States
 
@@ -73,3 +75,11 @@ One column with 12 px gaps under 640 px, in order of importance; wide tiles put 
 
 - [Feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-grid.md): Three to six short features in equal columns: an icon, a title and one line.
 - [Bento grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
+
+## Tested by agents, not by people
+
+- Feel: Lively, and you see at once what matters most. On a phone it is just a long stack.
+- Reached 10 of 10 goals, 0.2 presses on average, ease 6.1 of 7
+- Easy: Four of five answers without a press; The large tile shows the customer’s screen immediately
+- Hard: On a phone 2,025 px, about as long as alternating rows; Small tiles need very short texts
+- Verdict: ship

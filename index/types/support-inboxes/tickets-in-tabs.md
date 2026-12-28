@@ -82,3 +82,5 @@ No strip. A bar holds a list button and the name of the open ticket with the num
 - [Three-pane support inbox](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/three-pane-support-inbox.md): Waiting tickets at the left, the conversation in the middle, customer and order at the right.
 - [Docked windows](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
 - [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
+- Alternative to [Full ticket page](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/full-ticket-page.md) in Help desk pages: One case fills the page: open tasks on top, then the whole history, with details beside it.
+- Alternative to [Live chat console](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/live-chat-console.md) in Help desk pages: Up to four chats side by side, each with its own reply box and a clock for who waits.

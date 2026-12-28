@@ -112,10 +112,13 @@
       $(`#${id}-e`).hidden = !bad; where.setAttribute('aria-invalid', bad); if (bad) { where.focus(); return; }
       why.hidden = true; sent.hidden = false;
       const said = [...el.querySelectorAll('.reasons :checked')].map((c) => c.value).join(', ');
-      sent.innerHTML = `<p><b>${said || text.value.trim() ? 'Comment sent. Thank you.' : 'Rating kept without a comment.'}</b></p>${said ? `<p class="ui-small ui-muted">${said}</p>` : ''}${call ? `<p>Support has your message and will reply to <b>${ui.escape(where.value.trim())}</b> by Tuesday 29 December.</p>` : ''}<p><button class="ui-btn ui-btn--sm" type="button">Edit comment</button></p>`;
+      sent.innerHTML = `<p><b>${said || text.value.trim() ? 'Comment sent. Thank you.' : 'Rating kept without a comment.'}</b></p>${said ? `<p class="ui-small ui-muted">${said}</p>` : ''}${call ? `<p>Support ${said || text.value.trim() ? 'has your message and ' : ''}will reply to <b>${ui.escape(where.value.trim())}</b> by Tuesday 29 December.</p>` : ''}<p><button class="ui-btn ui-btn--sm" type="button">Edit comment</button></p>`;
       sent.querySelector('button').onclick = () => { sent.hidden = true; why.hidden = false; text.focus(); };
     };
     el.querySelector('.stars').addEventListener('change', () => { ask(); save(); });
+    /* Enter on a star must not send the comment that just opened */
+    el.querySelector('.stars').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!e.target.checked) e.target.click(); } });
+    $(`#${id}-m`).addEventListener('input', (e) => { $(`#${id}-e`).hidden = true; e.target.setAttribute('aria-invalid', false); });
     $('[data-call]').addEventListener('change', (e) => { $('[data-where]').hidden = !e.target.checked; });
     $('form').addEventListener('submit', (e) => { e.preventDefault(); if (value()) { finish(); if (!sent.hidden) sent.focus(); } });
     if (start.value) { ask(); start.fail ? save() : saved(); (start.reasons || []).forEach((r) => { $(`.reasons [value="${r}"]`).checked = true; }); if (start.text) text.value = start.text; if (start.call) { $('[data-call]').checked = true; $('[data-where]').hidden = false; } if (start.sent) finish(); } else idle();

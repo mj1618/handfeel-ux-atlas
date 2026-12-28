@@ -58,7 +58,7 @@
 <!-- handfeel:component:end -->
 <script>
   const $ = (s) => document.getElementById(s), NUMS = [...Array(11).keys()], web = $('web');
-  const st = { score: 8, first: 8, words: '', sent: false };
+  const st = { score: 8, first: 8, words: '', call: false };
   $('links').innerHTML = NUMS.map((n) => `<a href="#score-${n}" data-n="${n}" aria-label="${n}${n === 0 ? ', not at all likely' : n === 10 ? ', extremely likely' : ''}">${n}</a>`).join('');
   const why = (n) => (n <= 6 ? 'What should we do better?' : n <= 8 ? 'What would have made it a 10?' : 'What did we do well?');
   const cap = () => { $('page-cap').textContent = `2. The page that opens after pressing ${st.first}. The answer is already in.`; $('url').textContent = `harrow.example/survey?score=${st.first}`; };
@@ -68,17 +68,18 @@
     web.innerHTML = `<div class="answer"><h1 tabindex="-1" id="h">Your answer: <span class="ui-num" data-score>${st.score}</span> out of 10</h1><p role="status"><i data-ui-icon="check"></i><span data-note>Saved. You can close this page.</span></p></div>
       <form><fieldset class="change rate" style="margin:0;padding:0;border:0;min-width:0"><legend>Not right? Choose another number.</legend><div class="scale">${NUMS.map((n) => `<label><input class="ui-sr" type="radio" name="score" value="${n}" aria-label="${n}"${n === st.score ? ' checked' : ''}>${n}</label>`).join('')}</div><div class="ends ui-small ui-muted"><span>0 is not at all likely</span><span>10 is extremely likely</span></div></fieldset>
       <div class="ui-field"><label class="ui-label" for="t"><span data-why>${why(st.score)}</span> <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="t" maxlength="500"></textarea></div>
+      <label class="ui-choice" data-call><input class="ui-check" type="checkbox"><span class="ui-choice__text"><span>Contact me about this</span><span class="ui-small ui-muted">Support replies to your email within 1 working day</span></span></label>
       <div class="foot"><button class="ui-btn ui-btn--primary">Send comment</button></div></form>`;
-    $('t').value = st.words;
+    $('t').value = st.words; const call = web.querySelector('[data-call]'); call.hidden = st.score > 6; call.firstChild.checked = st.call; call.firstChild.addEventListener('change', (e) => { st.call = e.target.checked; });
     web.querySelector('.scale').addEventListener('change', (e) => pick(+e.target.value));
     $('t').addEventListener('input', (e) => { st.words = e.target.value; });
-    web.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); if (!st.words.trim()) { $('t').focus(); note('Your number is saved. There is no comment to send yet.'); return; } done(); });
+    web.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); if (!st.words.trim() && !(st.call && st.score <= 6)) { $('t').focus(); note('Your number is saved. There is no comment to send yet.'); return; } done(); });
   }
   const note = (t) => { web.querySelector('[data-note]').textContent = t; };
   /* The last number counts. Words already typed stay. */
-  const pick = (n) => { const was = st.score; st.score = n; web.querySelector('[data-score]').textContent = n; web.querySelector('[data-why]').textContent = why(n); note(`Changed from ${was} to ${n} and saved.`); };
+  const pick = (n) => { st.score = n; web.querySelector('[data-call]').hidden = n > 6; web.querySelector('[data-score]').textContent = n; web.querySelector('[data-why]').textContent = why(n); note(n === st.first ? 'Saved. You can close this page.' : `Changed from ${st.first} to ${n} and saved.`); };
   function done() {
-    web.innerHTML = `<div class="answer"><h1 tabindex="-1" id="h">Thank you</h1><p>Your ${st.score} and your comment were sent to our support lead.</p></div><p class="ui-small ui-muted" style="margin:0">“${ui.escape(st.words.trim())}”</p><div class="foot"><button class="ui-btn">Edit answer</button></div>`;
+    web.innerHTML = `<div class="answer"><h1 tabindex="-1" id="h">Thank you</h1><p>${st.words.trim() ? `Your ${st.score} and your comment were sent to our support lead.` : `Your ${st.score} was sent to our support lead.`}${st.call && st.score <= 6 ? ' Support will reply to priya@pellrowe.example by Tuesday 29 December.' : ''}</p></div>${st.words.trim() ? `<p class="ui-small ui-muted" style="margin:0">“${ui.escape(st.words.trim())}”</p>` : ''}<div class="foot"><button class="ui-btn">Edit answer</button></div>`;
     web.querySelector('button').onclick = () => { open(); $('t').focus(); }; $('h').focus({ preventScroll: true });
   }
   function late() {
@@ -86,7 +87,7 @@
     web.innerHTML = '<div class="answer"><h1>This survey closed on 30 November</h1><p>Your number was not saved. You can still tell us how we did.</p></div><div class="foot"><a class="ui-btn ui-btn--primary" href="#write">Write to support</a></div>';
     web.querySelector('a').onclick = (e) => { e.preventDefault(); ui.toast('Opens the contact form'); };
   }
-  $('links').addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); st.score = st.first = +a.dataset.n; st.words = ''; open(); $('h').focus({ preventScroll: true }); if (matchMedia('(max-width: 900px)').matches) $('page').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('links').addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); st.score = st.first = +a.dataset.n; st.words = ''; st.call = false; open(); $('h').focus({ preventScroll: true }); if (matchMedia('(max-width: 900px)').matches) $('page').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('stop').onclick = (e) => { e.preventDefault(); ui.toast('No more survey emails. Order emails still arrive.', { action: 'Undo', onAction() {} }); };
 
   if (ui.state !== 'default') $('main').classList.add('is-one');

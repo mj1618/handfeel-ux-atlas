@@ -4,7 +4,7 @@
 Three to six short features in equal columns: an icon, a title and one line.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Several benefits of about the same weight, new products without good pictures, and a quick overview before longer sections
 - Avoid when: One feature is the reason to buy, or the claim is hard to believe without seeing it
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Heading that sums up the group, up to about 640 px wide, and one line that says what the product is
 2. Three columns with 40 px between columns and 48 px between rows, no boxes
 3. Each item: icon of 24 px, title of 18 px, one line of 16 px in a quieter colour
-4. A small arrow after the title when it is a link
+4. A small arrow after the title when it is a link, and a word mark after it when the feature costs extra: "Plus plan"
 5. Under the grid, only with more than six: "Show 6 more features"
 
 ## Flow
@@ -60,6 +60,7 @@ One column. The icon stands left of the title and the line, 24 px between items,
 - Titles are headings one level below the section heading
 - Icons are decoration and hidden from screen readers
 - The button has aria-expanded
+- With large touch areas, draw the focus ring around the words and not around the whole area, or it crosses the line below
 
 ## Wording
 
@@ -80,3 +81,12 @@ One column. The icon stands left of the title and the line, 24 px between items,
 - [Bento feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/bento-feature-grid.md): Tiles of different sizes, each with a cropped picture; the biggest matters most.
 - [Grouped feature list](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/grouped-feature-list.md): Every feature by name and one line, in groups, with a search box.
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+
+## Tested by agents, not by people
+
+- Feel: Everything is read in one glance. You believe it a little less, because nothing is shown.
+- Reached 10 of 10 goals, 0.4 presses on average, ease 6.4 of 7
+- Easy: Three of five answers without a press or a scroll; Tops of titles stay level even when texts are uneven; Back returns to the same title
+- Hard: Claims stand without proof until you open one; Twelve features is where scanning turns into searching
+- Still open: The state with three features has no way on to the others
+- Verdict: ship

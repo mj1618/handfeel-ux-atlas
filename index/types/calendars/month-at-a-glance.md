@@ -3,7 +3,7 @@
 
 Four to six weeks as a grid of days, with the names of events in each day.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Whole-day things and an overview: deadlines, deliveries, campaigns, leave, and a few appointments a day.
@@ -95,14 +95,15 @@ Cells are too narrow for words. Each day shows as many coloured strips as fit, t
 - [Month with day agenda](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-with-day-agenda.md): A small month with dots; choose a day and its events are listed beside it.
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
 - [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
+- [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
 - Alternative to [Bookings on a calendar](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/bookings-calendar.md) in My bookings and trips pages: Five weeks as a calendar with your bookings in it. Press a day to see them beside it.
 - Alternative to [Year planner](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/year-planner.md): Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
 
 ## Tested by agents, not by people
 
-- Feel: Familiar and quick for whole days; every question about hours sends you into the panel of a day.
-- Reached 10 of 10 goals, 3.2 presses on average, ease 5.5 of 7
-- Easy: A crowded day stands out before anything is pressed; A free week shows as an empty row
-- Hard: Most names are cut, and on a full day three of twelve show; An entry behind “more” has to be moved through the form
+- Feel: Familiar, and quick for whole days and empty weeks. Every question about hours opens a panel first.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 5.6 of 7
+- Easy: Empty weeks show as empty rows; A press on a day proposes its first free hour, so two hours were booked in 3 presses
+- Hard: Moving to another day and another hour takes the form; Names are cut after about 15 characters, and a full day shows three of twelve
 - Still open: Names that start the same look the same in the narrow cells
 - Verdict: ship

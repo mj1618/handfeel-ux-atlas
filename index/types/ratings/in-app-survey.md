@@ -4,12 +4,12 @@
 After a task, a small card in the corner asks one question. You can ignore or close it.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Software and accounts people use often, to learn how one task or the whole product feels
 - Avoid when: People come once, or the page is a payment, an emergency or an error
 - Gains: Asks while the memory is fresh; You know who answered and what they had just done; Work goes on: nothing is blocked
-- Costs: An interruption all the same, so it must be rare; Covers a corner, and on a phone a third of the screen; Only reaches people who still use the product
+- Costs: An interruption all the same, so it must be rare; Covers a corner, and buttons of the last rows until you scroll. On a phone it takes two fifths of the screen once a number is pressed; Only reaches people who still use the product; A low score gets no reply unless you add a way to ask for one
 - Seen in: Vitally, Customer.io
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/in-app-survey.html (add `?state=waiting`, `?state=score-given`, `?state=sent`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/in-app-survey.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/in-app-survey-phone.jpg)
@@ -34,12 +34,15 @@ Rebuild it with the product's own components. Not tested yet.
 - Comes after the end of a task, never on arrival, and never over a dialog or a payment
 - Waits while somebody types: 2 seconds without a key
 - Does not take the focus and does not move the page
+- The corner belongs to the card: messages such as “It is in your basket” appear at the top, or they cover the numbers
+- The page has empty room below its last row, as high as the open card, so every button can be scrolled clear of it
 - Ask a person at most once every 90 days, over all surveys. After two closed cards in a row, stop for a year
 - Closing counts as “not now”. Closing after a score keeps the score
 - One survey at a time. Show it to a part of the users, not to all
 - 1 to 3 asks “What made it hard?”, 4 and 5 “What worked well?”. Changing the score keeps the words
 - The thank-you stays while the pointer is on it
 - “Give feedback” opens the same card on request, whatever the limits say
+- Send comment with no words says “Your score is saved.” and closes like No comment
 
 ## States
 
@@ -85,3 +88,12 @@ A strip at the bottom edge, full width, with the same content, not a full sheet.
 - [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
 - [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
 - Alternative to [Was this helpful](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/helpful-or-not.md): Yes and No under the content. Only No opens a short question.
+
+## Tested by agents, not by people
+
+- Feel: It turns up when you are done, takes one press, and leaves when told to.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.8 of 7
+- Easy: Score and change with one press; The page behind keeps working
+- Hard: The open card covers the buttons of the last rows until you scroll; A bad score ends without a reply
+- Still open: No route from a low score to a person
+- Verdict: ship-with-caveats

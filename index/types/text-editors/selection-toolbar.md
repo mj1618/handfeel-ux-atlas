@@ -4,7 +4,7 @@
 A clean page with no toolbar. Select words and a small one appears above them.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Posts, news, announcements and simple pages where the page should look as it will be published.
 - Avoid when: People format a lot, or rarely write here: they look for buttons and find none.
@@ -85,3 +85,11 @@ The place above the words belongs to the phone's own menu. So the tools sit in a
 - Alternative to [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
 - Alternative to [Rewrite selected text](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
 - Alternative to [Floating selection toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/appears-at-the-selection.md) in Toolbars and menu bars: Select words or a picture and a small bar of tools appears right above.
+
+## Tested by agents, not by people
+
+- Feel: The calmest page of the ordinary editors. For a selected word the tools are right there.
+- Reached 10 of 10 goals, 3.8 presses on average, ease 5.5 of 7
+- Easy: Bold and links: the tools stand beside the word; The page looks like the published one
+- Hard: The toolbar hides the line above the words, often the heading; A new heading has to be typed as text and then selected, or started with #
+- Verdict: ship

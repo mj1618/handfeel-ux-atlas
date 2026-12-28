@@ -43,7 +43,7 @@
   .tone-oak .top { fill: color-mix(in oklab, var(--c4) 58%, var(--surface)); } .tone-walnut .top { fill: color-mix(in oklab, var(--c2) 52%, var(--text)); } .tone-white .top { fill: var(--surface); stroke: var(--line-field); stroke-width: 1; } .tone-white .t2 { fill: color-mix(in oklab, var(--c4) 24%, var(--surface)); } .tone-black .top { fill: var(--text); }
 
   /* one item, opened */
-  .item { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); max-width: 920px; margin-left: 256px; }
+  .item { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); width: 100%; box-sizing: border-box; max-width: 920px; margin-left: 256px; }
   .itembar { display: flex; align-items: center; gap: var(--sp-2); } .itembar .say { margin-left: auto; font-variant-numeric: tabular-nums; }
   .doc .ui-table td { height: auto; padding-block: 9px; vertical-align: top; }
   .doc { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); } .doc h1, .doc h2.t { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; text-wrap: pretty; } .item .doc h1 { font-size: var(--fs-24); line-height: 32px; }
@@ -53,7 +53,7 @@
   .doc dl.facts { margin: 0; display: grid; gap: var(--sp-3); font-size: var(--fs-13); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; }
   .none { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: var(--sp-5); max-width: 640px; padding: var(--sp-6) 0; } .none p { margin: 4px 0 0; color: var(--text-muted); } .none h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-14); line-height: 20px; }
   .none .ui-list__row { min-height: 44px; } .none .ui-list { border-top: 1px solid var(--line); } .none a.ui-list__row > span:first-child { flex: 1; }
-  .pager { display: flex; justify-content: center; padding-top: var(--sp-4); }
+  .pager { display: flex; justify-content: center; padding-top: var(--sp-4); } .pageno { display: none; } @media (max-width: 480px) { .pager .ui-pages__list { display: none; } .pageno { display: block; min-width: 104px; text-align: center; } }
   .ui-page > .none { margin-left: 256px; }
   @media (max-width: 1100px) { .item { margin-inline: auto; } .ui-page > .none { margin-left: 0; } }
   @media (max-width: 860px) {
@@ -200,11 +200,11 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const num = (n) => n.toLocaleString('en-US'), count = (n, one = 'result', many = one + 's') => num(n) + ' ' + (n === 1 ? one : many);
 const placeName = (it) => it.place ? PLACES[it.place][0] : '';
 const norm = (t) => t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9£]+/g, ' ').trim();
-ITEMS.forEach((it) => { it.hT = ' ' + norm(it.title) + ' '; it.hB = ' ' + norm(it.body.join(' ') + '') + ' '; it.hP = ' ' + norm([placeName(it), it.by, it.who, it.kind === 'message' && it.firm, it.when, KINDS[it.kind].one, it.sku, it.status, it.file].filter(Boolean).join(' ')) + ' '; it.hay = it.hT + it.hB + it.hP; });
+ITEMS.forEach((it) => { it.hT = ' ' + norm(it.title) + ' '; it.hB = ' ' + norm(it.body.join(' ') + '') + ' '; it.hP = ' ' + norm([placeName(it), it.by, it.who, it.kind === 'message' && it.firm, it.when, KINDS[it.kind].one, it.sku, it.status, it.open && 'needs a reply', it.file].filter(Boolean).join(' ')) + ' '; it.hay = it.hT + it.hB + it.hP; });
 const VOCAB = [...new Set(ITEMS.flatMap((it) => it.hay.split(' ')))].filter((w) => w.length > 3);
 
 const SMALL = new Set('a an and are at be by can did do does for from how i in is it my of on or our that the there to was we were what when where which who why will with you your'.split(' '));
-const ASKS = new Set('any cost cover covered covers deliver has have if last latest long many me much near newest not still take takes them they this us use used yet'.split(' '));
+const ASKS = new Set('any been being cost cover covered covers deliver gets had has have if last latest long many me much near newest not still take takes them they this us use used yet'.split(' '));
 function parse(q) {
   const phrases = [], not = []; let rest = q.replace(/"([^"]+)"/g, (_, p) => { phrases.push(norm(p)); return ' '; }).replace(/(^|\s)-(\S+)/g, (_, a, w) => { not.push(norm(w)); return ' '; });
   const asks = /^\s*(who|when|where|what|why|how|which|was|is|did|does|do|can)\b/i.test(q) || /\?\s*$/.test(q);
@@ -277,15 +277,15 @@ const where = (it, plain) => { const t = facts1[it.kind](it).join(', '); return 
 const extras = (it) => (it.open ? '<span class="ui-badge">Needs a reply</span>' : '') + (seen.has(it.id) ? `<span class="seen">${ui.icon('check', 'sm')}Opened</span>` : '');
 const meta = (it, plain) => `<p class="meta">${esc(where(it, plain))}${extras(it)}</p>`;
 const row = (it, h = 'h2', plain) => `<li class="hit">${thumb(it)}<div><${h}>${openLink(it)}</${h}>${meta(it, plain)}<p class="snip">${R.mark(snippet(it, R.p))}</p></div></li>`;
-const sortBox = (opts = [['best', 'Best match'], ['old', 'Oldest first'], ['new', 'Newest first']]) => `<label class="sort">Sort by <span class="ui-select"><select id="sort">${opts.map(([v, t]) => `<option value="${v}"${S.s === v ? ' selected' : ''}>${t}</option>`).join('')}</select></span></label>`;
+const sortBox = (opts = [['best', 'Best match'], ['new', 'Newest first'], ['old', 'Oldest first']]) => `<label class="sort">Sort by <span class="ui-select"><select id="sort">${opts.map(([v, t]) => `<option value="${v}"${S.s === v ? ' selected' : ''}>${t}</option>`).join('')}</select></span></label>`;
 document.addEventListener('change', (e) => { if (e.target.id === 'sort') go({ s: e.target.value }, { focus: '#sort', top: false }); });
 const words = () => esc(R.fixed || S.q);
-const notes = () => [R.fixed ? `Nothing was found for <b>${esc(R.from)}</b>, so these are for <b>${esc(R.fixed)}</b>.` : '', R.p.dropped.length && R.all.length ? `Searched for <b>${esc(R.p.words.join(' '))}</b>. ${R.p.unknown.length ? `<b>${esc(R.p.unknown.join(', '))}</b> ${R.p.unknown.length > 1 ? 'do' : 'does'} not appear anywhere.` : 'Small words are left out.'}` : ''].filter(Boolean).map((t) => `<p class="say">${t}</p>`).join('');
+const notes = () => R.near ? '<p class="say">No result has all of your words. These are the ones the answer comes from.</p>' : [R.fixed ? `Nothing was found for <b>${esc(R.from)}</b>, so these are for <b>${esc(R.fixed)}</b>.` : '', R.p.dropped.length && R.all.length ? `Searched for <b>${esc(R.p.words.join(' '))}</b>. ${R.p.unknown.length ? `<b>${esc(R.p.unknown.join(', '))}</b> ${R.p.unknown.length > 1 ? 'do' : 'does'} not appear anywhere.` : 'Small words are left out.'}` : ''].filter(Boolean).map((t) => `<p class="say">${t}</p>`).join('');
 const head = (n, end = sortBox(), extra = '') => `<div class="headstack"><div class="rh"><h1 id="count" tabindex="-1">${count(n)} <span>for ${words()}</span></h1>${end}</div>${notes()}${extra}</div>`;
 function pager(total, per) { const pages = Math.ceil(total / per), n = Math.min(+S.n, pages); if (pages < 2) return ''; const show = new Set([1, pages, n - 1, n, n + 1].filter((x) => x > 0 && x <= pages)); if (n < 4) [2, 3].forEach((x) => x <= pages && show.add(x)); let last = 0, li = '';
   [...show].sort((a, b) => a - b).forEach((x) => { if (last && x - last > 1) li += '<li class="ui-pages__gap">...</li>'; li += `<li>${link({ n: String(x) }, x, `class="ui-btn ui-btn--ghost"${x === n ? ' aria-current="page"' : ''} aria-label="Page ${x}"`)}</li>`; last = x; });
   const arrow = (to, icon, name) => to < 1 || to > pages ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" disabled aria-label="${name}">${ui.icon(icon)}</button>` : link({ n: String(to) }, ui.icon(icon), `class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="${name}"`);
-  return `<nav class="ui-pages pager" aria-label="Pages of results">${arrow(n - 1, 'chevron-left', 'Page before')}<ul class="ui-pages__list">${li}</ul>${arrow(n + 1, 'chevron-right', 'Next page')}</nav>`; }
+  return `<nav class="ui-pages pager" aria-label="Pages of results">${arrow(n - 1, 'chevron-left', 'Page before')}<ul class="ui-pages__list">${li}</ul><span class="pageno">Page ${n} of ${pages}</span>${arrow(n + 1, 'chevron-right', 'Next page')}</nav>`; }
 const pageOf = (list, per) => list.slice((+S.n - 1) * per, +S.n * per);
 
 /* Nothing found, and what to do about it */
@@ -326,7 +326,7 @@ const field = $('#q');
 $('.find').addEventListener('submit', (e) => { e.preventDefault(); const q = field.value.trim(); if (matchMedia('(pointer: coarse)').matches) field.blur(); go({ q, ...(OPT.keepFilters && q === S.q ? {} : NOFILTER()), s: 'best', t: OPT.keepTab ? S.t : '', a: '' }); if (OPT.asked) OPT.asked(); });
 function draw() {
   field.value = S.q; field.dispatchEvent(new Event('input', { bubbles: true }));
-  const r = find(S.q); R = { p: r.p, all: r.list, from: r.from, fixed: r.fixed, mark: marker(r.p) }; R.shown = sorted(R.all.filter((it) => passes(it))); if (!S.i && +S.n < 1) S.n = '1';
+  const r = OPT.near(find(S.q)); R = { near: r.near, p: r.p, all: r.list, from: r.from, fixed: r.fixed, mark: marker(r.p) }; R.shown = sorted(R.all.filter((it) => passes(it))); if (!S.i && +S.n < 1) S.n = '1';
   const it = S.i && ITEMS.find((x) => x.id === S.i), main = $('#main'); main.className = it && !OPT.inPlace ? 'is-item' : '';
   document.title = (it ? it.title : S.q ? S.q + ', search' : 'Search') + ' | Fernhill Office';
   if (it) { seen.add(it.id); last = it.id; }
@@ -342,17 +342,19 @@ if (document.readyState === 'complete') begin(); else addEventListener('DOMConte
 /* What the documents and messages can answer, and how sure it is. Each part names the items it comes from. */
 const src = (title) => ITEMS.find((it) => it.title === title);
 const KNOWN = [
-  { q: /warrant|guarantee|cover|motor.*(break|broke|die|fail)|(break|broke|die|fail).*motor/, big: 'The frame is covered for 5 years and the motor for 2 years, counted from delivery [1].', rest: 'For orders placed before 1 July 2026, the motor is covered for 1 year [2].', from: [['Warranty terms 2026', 'The frame is covered for 5 years and the motor for 2 years, counted from the day of delivery'], ['Warranty terms 2025', 'The frame is covered for 5 years and the motor for 1 year']] },
-  { q: /(how long|when).*(deliver|arrive|ship)|deliver.*how long/, unsure: true, big: 'Two documents say different things.', versions: ['3 to 5 working days, says the page with delivery times [1].', '7 to 10 working days until 8 January, says the courier. This one is newer [2].'], from: [['Delivery times and prices', 'Any standing desk in stock: 3 to 5 working days, to the door'], ['Courier notice for the holidays', 'The courier needs 7 to 10 working days for large items, which includes every standing desk']] },
+  { q: /warrant|guarantee|cover|(repair|fix|replace|mend).*free|free.*(repair|fix|replace|mend)|motor.*(break|broke|die|fail)|(break|broke|die|fail).*motor/, big: 'The frame is covered for 5 years and the motor for 2 years, counted from delivery [1].', rest: 'For orders placed before 1 July 2026, the motor is covered for 1 year [2].', from: [['Warranty terms 2026', 'The frame is covered for 5 years and the motor for 2 years, counted from the day of delivery'], ['Warranty terms 2025', 'The frame is covered for 5 years and the motor for 1 year']] },
+  { q: /(how long|how soon|when).*(deliver|arrive|ship|get here)|deliver.*how long/, unsure: true, big: 'Two documents say different things.', versions: ['3 to 5 working days, says the page with delivery times [1].', '7 to 10 working days until 8 January, says the courier. This one is newer [2].'], from: [['Delivery times and prices', 'Any standing desk in stock: 3 to 5 working days, to the door'], ['Courier notice for the holidays', 'The courier needs 7 to 10 working days for large items, which includes every standing desk']] },
   { q: /e07|not go down|stuck|not move/, big: 'Unplug it for ten minutes, then hold the down button for ten seconds until the display shows RST [1].', rest: 'If it is still stuck, book a repair with the order number.', from: [['Standing desk setup guide', 'Unplug it for ten minutes, then hold the down button for ten seconds']] },
-  { q: /how much.*(hold|lift|carry)/, big: 'It lifts 120 kg [1].', rest: '', from: [['Standing desk 140 cm, oak', 'Remembers four heights and lifts 120 kg']] },
+  { q: /how much.*(hold|lift|carry|weigh)|how (heavy|strong)|(hold|lift|carry|take).*(weight|kg|kilo)/, big: 'It lifts 120 kg [1].', rest: '', from: [['Standing desk 140 cm, oak', 'Remembers four heights and lifts 120 kg']] },
 ];
 const ask = () => { if (!R.p.asks || !R.all.length) return null; return KNOWN.find((k) => k.q.test(norm(S.q))) || { none: true }; };
 let reading = false, hidden = false, thanks = '', timer;
 const OPT = {
+  /* A question in other words than the documents use still gets its answer: its sources are then the results */
+  near(r) { const k = r.p.asks && KNOWN.find((x) => x.q.test(norm(S.q))); return k ? { ...r, near: !r.list.length, list: k.from.map((x) => src(x[0])).filter((it) => !r.list.includes(it)).concat(r.list) } : r; },
   start: { q: 'how long is the warranty on a standing desk' },
   states: { 'not-sure': { q: 'how long does a standing desk take to deliver' }, 'no-answer': { q: 'can I use a standing desk outdoors' }, reading: {}, 'not-a-question': { q: 'standing desk' } },
-  asked() { clearTimeout(timer); thanks = ''; reading = !!(R && ask()) && !hidden; if (S.i) reading = false; if (!reading) return; draw(); if (ui.state === 'reading' && !touched) return; timer = setTimeout(() => { reading = false; draw(); const a = $('.answer'); if (a) ui.say($('.big1', a).textContent.replace(/\[?\d\]?$/, '')); }, touched ? 1500 : 0); },
+  asked() { clearTimeout(timer); thanks = ''; reading = !!(R && ask()) && !hidden; if (S.i) reading = false; if (!reading) return; draw(); if (ui.state === 'reading' && !touched) return; timer = setTimeout(() => { reading = false; draw(); const a = $('.answer'); if (a) ui.say((a.dataset.say || '').replace(/ \[\d\]/g, '')); }, touched ? 1500 : 0); },
   results(main) {
     if (!R.shown.length) return paint(main, `<div class="ui-page ui-page--wide"><div class="col">${nothing()}</div></div>`);
     paint(main, `<div class="ui-page ui-page--wide"><div class="col">${+S.n === 1 ? box() : ''}${head(R.shown.length)}<ol class="hits">${pageOf(R.shown, 20).map((it) => row(it)).join('')}</ol>${pager(R.shown.length, 20)}</div></div>`);
@@ -361,9 +363,9 @@ const OPT = {
 function box() {
   const a = ask(); if (!a) return ''; if (hidden) return `<div><button class="ui-btn ui-btn--sm" type="button" id="showa">${ui.icon('bulb')}Show an answer</button></div>`;
   if (reading) return `<section class="answer" aria-busy="true" aria-label="Answer"><div class="say1"><h2>Reading the 12 best results</h2><div class="wait"><span class="ui-skel" style="width:88%"></span><span class="ui-skel" style="width:62%"></span><span class="ui-skel" style="width:74%;height:10px"></span></div><div class="foot1"><p>The results are already below.</p><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="hidea">Do not wait</button></div></div><div class="from"><span class="ui-skel" style="width:90%"></span><span class="ui-skel" style="width:70%"></span></div></section>`;
-  if (a.none) return `<section class="answer" aria-label="Answer" style="grid-template-columns:minmax(0,1fr)"><div class="say1"><h2>No answer</h2><p class="big1">Nothing here answers this directly.</p><p class="rest">The results below mention <b>${esc(R.p.words.join(' '))}</b>, but not what you asked.</p><div class="ui-stack ui-stack--sm"><span class="say">Questions that do have an answer:</span><div class="tries">${['how long is the warranty on a standing desk', 'how much can a standing desk hold', 'standing desk will not go down?'].map((q) => `<button class="ui-btn ui-btn--sm" type="button" data-ask="${q}">${q[0].toUpperCase() + q.slice(1).replace('?', '')}</button>`).join('')}</div></div></div></section>`;
+  if (a.none) return `<section class="answer" aria-label="Answer" data-say="Nothing here answers this directly." style="grid-template-columns:minmax(0,1fr)"><div class="say1"><h2>No answer</h2><p class="big1">Nothing here answers this directly.</p><p class="rest">The results below mention <b>${esc(R.p.words.join(' '))}</b>. Look there, or ask in other words.</p><div class="ui-stack ui-stack--sm"><span class="say">Questions that do have an answer:</span><div class="tries">${['how long is the warranty on a standing desk', 'how much can a standing desk hold', 'standing desk will not go down?'].map((q) => `<button class="ui-btn ui-btn--sm" type="button" data-ask="${q}">${q[0].toUpperCase() + q.slice(1).replace('?', '')}</button>`).join('')}</div></div></div></section>`;
   const items = a.from.map(([s, quote]) => [src(s), quote]); const cite = (t) => esc(t).replace(/(\S+) \[(\d)\](\.?)/g, (_, w, n, dot) => `<span class="tied">${w}${link({ i: items[n - 1][0].id }, n, `class="cite" aria-label="Source ${n}: ${esc(items[n - 1][0].title)}"`)}${dot}</span>`);
-  return `<section class="answer" aria-label="Answer"><div class="say1"><h2>${a.unsure ? 'No single answer' : 'Answer'}, from ${count(items.length, 'item')}</h2><p class="big1">${cite(a.big)}</p>${a.versions ? `<ul class="versions">${a.versions.map((v) => `<li>${cite(v)}</li>`).join('')}</ul>` : ''}${a.rest ? `<p class="rest">${cite(a.rest)}</p>` : ''}
+  return `<section class="answer" aria-label="Answer" data-say="${esc(a.big)}"><div class="say1"><h2>${a.unsure ? 'No single answer' : 'Answer'}, from ${count(items.length, 'item')}</h2><p class="big1">${cite(a.big)}</p>${a.versions ? `<ul class="versions">${a.versions.map((v) => `<li>${cite(v)}</li>`).join('')}</ul>` : ''}${a.rest ? `<p class="rest">${cite(a.rest)}</p>` : ''}
     <div class="foot1"><p>${thanks || 'Written by AI from the sources shown.'}</p>${thanks ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-vote="1" data-ui-tip="This is right">${ui.icon('thumb-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-vote="0" data-ui-tip="This is wrong">${ui.icon('thumb-down')}</button>`}<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="hidea">Hide answers</button></div></div>
     <ol class="from" aria-label="Sources">${items.map(([it, quote], i) => `<li><span class="cite" aria-hidden="true">${i + 1}</span><div>${link({ i: it.id }, esc(it.title), `class="open" data-id="s-${it.id}"`)}<q>${R.mark(quote)}</q><span class="say">${where(it, true)}</span></div></li>`).join('')}</ol></section>`;
 }

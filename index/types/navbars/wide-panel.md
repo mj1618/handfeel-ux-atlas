@@ -3,11 +3,11 @@
 
 Click Products and a wide panel shows every product group in columns.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
 Rebuild it with the product's own components. 
 
-- Best for: Shops and large sites with ten to sixty groups that people browse.
-- Avoid when: There are fewer than ten destinations, or people know the exact name of what they want.
+- Best for: Shops and large sites with 15 to sixty groups that people browse.
+- Avoid when: There are fewer than about 15 destinations, or people know the exact name of what they want. Short dropdown menus cover less of the page.
 - Gains: The whole range is visible at once and easy to compare; Any group is two clicks away; A group can be listed in more than one way: by kind and by room
 - Costs: Covers part of the page while it is open; Needs a different form on a phone, where a group takes four taps instead of two clicks; Grows into a dumping ground unless somebody owns it
 - Seen in: Stripe (Products), MDN
@@ -84,6 +84,7 @@ Menu opens a panel under the bar that shows one level at a time. First: Products
 
 ## Also consider
 
+- [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/dropdown-menus.md): A few links on top. Those with an arrow open a short menu right under them.
 - [Search-centred navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/search-in-the-middle.md): A wide search field fills the middle, with only a few links beside it.
 - [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
 - [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
@@ -95,7 +96,7 @@ Menu opens a panel under the bar that shows one level at a time. First: Products
 ## Tested by agents, not by people
 
 - Feel: You read a few headings and are there. The panel waits until it is wanted.
-- Reached 10 of 10 goals, 1.7 presses on average, ease 6.3 of 7
+- Reached 12 of 12 goals, 1.9 presses on average, ease 6.3 of 7
 - Easy: Two clicks to the four chairs; Crossing it with the pointer does nothing; Arrow keys move down and across the columns
 - Hard: Four taps to the same group on a phone; The open panel covers the top of the page
 - Verdict: ship

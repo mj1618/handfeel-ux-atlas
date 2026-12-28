@@ -88,3 +88,4 @@ The button is in the top bar beside the search. The panel comes up from the bott
 - [Background upload queue](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
 - [Progress toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
+- [Agent task list](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/all-that-is-running.md) in Agents at work: All jobs on one page: those that need you on top, then those at work, then the finished ones.

@@ -152,6 +152,7 @@
     /* true when the value was taken; 'enter' and 'tab' stay in the cell when it was not */
     function finish(how) {
       const { td, input } = ed, ok = o.commit(td, input.value, how, input.value === input.dataset.start);
+      if (!ok && how !== 'away') input.select(); // typing again replaces the refused value
       if (!ok && how !== 'away') { input.setAttribute('aria-invalid', 'true'); return false; }
       drop(); o.paint(td); return true;
     }
@@ -210,7 +211,9 @@
     $('#look').textContent = `Review ${plural(n, 'change')}`; $('#look').disabled = !n;
   }
   const past = []; // one step per value, until the set is applied or discarded
-  function goBack() { const u = past.pop(); if (!u) return; set(u.r, u.k, u.v, true); hush(); cellOf(u.r, u.k).focus(); ui.say(`${NAMES[u.k]} put back`); }
+  function goBack() {
+    if (bad.size) { const id = [...bad.keys()].at(-1), td = $$('#t td.can').find((x) => key(rowOf(x), x.dataset.k) === id); bad.delete(id); hush(); paint(td); bar(); td.focus(); ui.say('Refused value taken out'); return; } // a refused value goes first
+    const u = past.pop(); if (!u) return; set(u.r, u.k, u.v, true); hush(); cellOf(u.r, u.k).focus(); ui.say(`${NAMES[u.k]} put back`); }
   function set(r, k, v, back) { const id = key(r, k); if (!back) past.push({ r, k, v: pend.get(id) ?? null }); out.delete(id); if (v == null || v === r[k]) pend.delete(id); else pend.set(id, v); if (done) { done = null; $('#after').hidden = true; } paint(cellOf(r, k)); paint(cellOf(r, 'margin')); bar(); }
   const was = (td) => { const r = rowOf(td), k = td.dataset.k, id = key(r, k); return bad.get(id) ? `<p>${esc(bad.get(id).why)}</p><div class="ui-row"><button class="ui-btn ui-btn--sm" data-back>Put ${say(k, now(r, k))} back</button></div>` : pend.has(id) ? `<p>${esc(flag(r, k)) || `Live now: ${say(k, r[k])}`}</p><div class="ui-row"><button class="ui-btn ui-btn--sm" data-back>Put ${say(k, r[k])} back</button></div>` : ''; };
   const peek = (td) => { const h = was(td); if (h) tell(td, h, bad.has(key(rowOf(td), td.dataset.k))); else hush(); };

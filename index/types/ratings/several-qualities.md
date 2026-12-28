@@ -4,12 +4,12 @@
 A short table: rate each named quality from 1 to 5, or say you are not sure.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Suppliers, courses, interviews, rooms and tools, where the weak side matters
 - Avoid when: You want a quick pulse, or cannot name four to six qualities that differ
 - Gains: Shows what is weak, not only that something is; Makes several people judge the same points; Not sure keeps guesses out of the average
-- Costs: Five decisions instead of one; Tired people press the same number in every row; Somebody has to choose and keep the qualities
+- Costs: Every row must be answered, also by those who only want to give an overall score; Tired people press the same number in every row; Somebody has to choose and keep the qualities
 - Seen in: Greenhouse scorecards, Airbnb, Course and supplier evaluations
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/several-qualities.html (add `?state=partial`, `?state=missing`, `?state=compare`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/several-qualities.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/several-qualities-phone.jpg)
@@ -57,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Each quality is a block: the name at the left, the chosen word at the right, and below it the five numbers and Not sure across the full width, 44 px high. The column heads go away because the word appears after the press. In the result the line moves under the name.
+Each quality is a block: the name at the left, the chosen word at the right, and below it the five numbers and Not sure across the full width, 44 px high. The column heads go away, so “1 is poor, 5 is excellent” stands under the title and the exact word appears after the press. In the result the line moves under the name.
 
 ## Accessibility
 
@@ -84,3 +84,12 @@ Each quality is a block: the name at the left, the chosen word at the right, and
 - [Star rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/star-rating.md): Five stars in a row. Press one to give your score, press another to change it.
 - [Star rating with follow-up](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+
+## Tested by agents, not by people
+
+- Feel: Quick row by row, but it wants all of them, and the result is the reward.
+- Reached 6 of 10 goals, 2.7 presses on average, ease 4.5 of 7
+- Easy: Not sure is an honest way out of a row; The result names where you differ most from others
+- Hard: No short way for somebody with one overall opinion; Four red rows at once after an early Save
+- Still open: An overall score alone is not accepted
+- Verdict: ship-with-caveats

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-pane agent workspace</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* shared by all help desk pages */
+  body { background: var(--surface); }
+  .app { display: flex; flex-direction: column; height: 100dvh; min-width: 0; } .app > main { flex: 1; min-height: 0; min-width: 0; }
+  .app > .ui-navbar { flex: none; } h1, h2, h3, p { text-wrap: pretty; overflow-wrap: anywhere; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+  .pic { flex: none; width: 44px; height: 44px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone, var(--surface)); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic--brown { --tone: color-mix(in oklab, var(--warn) 42%, var(--surface)); } .pic--black { --tone: color-mix(in oklab, var(--text) 52%, var(--surface)); } .pic--green { --tone: color-mix(in oklab, var(--good) 34%, var(--surface)); } .pic--sand { --tone: color-mix(in oklab, var(--warn) 18%, var(--surface)); }
+  .pic .sole { fill: color-mix(in oklab, var(--text) 30%, var(--surface)); }
+  .left { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .desk { display: grid; grid-template-columns: 296px minmax(0, 1fr) 320px; }
+  .desk > * { min-width: 0; min-height: 0; }
+  .queue { display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--bg); }
+  .queue__head { padding: 16px 16px 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .queue__head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .rows { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; width: 100%; padding: 10px 16px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .row b { font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .row .left { font-size: var(--fs-13); justify-self: end; } .row .about { color: var(--text-muted); font-size: var(--fs-13); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .row .by { font-size: var(--fs-12); color: var(--text-muted); white-space: nowrap; align-self: center; justify-self: end; }
+  .row:hover { background: var(--wash-1); } .row[aria-current="true"] { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); } .row:focus-visible { outline-offset: -2px; } .row.is-done b, .row.is-done .about { color: var(--text-muted); }
+  .talk { display: flex; flex-direction: column; }
+  .talk__head { padding: 14px 24px; border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; } .talk__head h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .talk__head h2:focus { outline: none; } .talk__head p { margin: 2px 0 0; font-size: var(--fs-13); color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 0 12px; }
+  .thread { flex: 1; min-height: 96px; overflow-y: auto; padding: 20px 24px; display: grid; gap: 20px; align-content: start; }
+  .msg { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px 12px; } .msg > .ui-avatar { grid-row: 1 / 3; } .msg header { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .msg time { font-size: var(--fs-13); color: var(--text-muted); } .msg p { margin: 0 0 8px; max-width: 62ch; white-space: pre-line; } .msg p:last-child { margin: 0; }
+  .msg--ours .msg__text { padding: 10px 14px; border-radius: var(--r-lg); background: var(--surface-2); width: fit-content; max-width: 100%; }
+  .shot { display: inline-flex; margin-top: 8px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: none; cursor: zoom-in; } .shot .pic { width: 112px; height: 84px; padding: 8px; }
+  .event { margin: 0; display: flex; gap: 8px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); }
+  .foot { flex: none; padding: 0 24px 20px; display: grid; gap: 12px; } .foot > * { min-width: 0; }
+  .ready { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .box { border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); } .box:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .box.is-note { background: color-mix(in oklab, var(--warn) 8%, var(--surface)); }
+  .box__top { display: flex; align-items: center; gap: 12px; padding: 8px 8px 0; } .box__top .ui-segment { flex: none; white-space: nowrap; } .box__top .ui-small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .box textarea { display: block; width: 100%; min-height: 76px; max-height: 220px; field-sizing: content; padding: 10px 12px; border: 0; outline: 0; resize: none; background: none; color: inherit; font: inherit; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .withit { display: flex; align-items: center; gap: 8px; margin: 0 8px; padding: 6px 4px 6px 12px; border-radius: var(--r-md); background: var(--wash-accent); } .withit p { margin: 0; flex: 1; min-width: 0; } .withit > .ui-icon { color: var(--accent); flex: none; }
+  .box__end { display: flex; justify-content: space-between; gap: 8px; padding: 8px; } 
+  .after { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .after p { margin: 0; flex: 1 1 200px; } .after .ui-icon.good { flex: none; }
+  .busy { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--line-field); border-radius: var(--r-lg); } .busy h3 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); display: flex; gap: 8px; align-items: center; } .busy blockquote { margin: 0; padding: 10px 14px; border-radius: var(--r-md); background: var(--surface-2); } .busy div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .side { border-left: 1px solid var(--line); overflow-y: auto; padding: 20px; display: grid; gap: 24px; align-content: start; } .side > * { min-width: 0; } .side h3 { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); display: flex; justify-content: space-between; gap: 8px; } .side h3 small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .goods { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; } .goods li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+  .side .ui-dl { font-size: var(--fs-13); } .fixes { display: grid; gap: 8px; margin-top: 16px; } .fixes .ui-btn { justify-content: flex-start; }
+  .fix { margin-top: 16px; padding: 16px; border: 1px solid var(--line-field); border-radius: var(--r-lg); display: grid; gap: 14px; } .fix h4 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); } .fix h4:focus { outline: none; } .fix p { margin: 0; } .fix .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .past { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: var(--fs-13); } .past span { display: block; color: var(--text-muted); }
+  .nothing { grid-column: 2 / -1; display: grid; place-content: center; } .waiting { list-style: none; margin: 16px 0 0; padding: 0; text-align: left; width: min(420px, 80vw); border-top: 1px solid var(--line); } .waiting li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .waiting li > span:last-child { color: var(--text-muted); text-align: right; }
+  .phonebar, .phonetabs { display: none; }
+  @media (max-width: 1100px) { .desk { grid-template-columns: 260px minmax(0, 1fr) 288px; } .talk__head, .thread { padding-inline: 16px; } .foot { padding: 0 16px 16px; } .side { padding: 16px; } }
+  @media (max-width: 860px) {
+    .desk { display: block; overflow: hidden; } .desk > * { height: 100%; } .queue { border: 0; background: var(--surface); padding-bottom: 57px; } .row { padding-block: 12px; min-height: 64px; }
+    .desk[data-show="list"] > :is(.talk, .side), .desk:not([data-show="list"]) > .queue, .desk[data-show="talk"] > .side, .desk[data-show="side"] > .talk { display: none; }
+    .app[data-show="list"] :is(.phonebar, .phonetabs) { display: none; } .app:not([data-show="list"]) > .ui-tabbar { display: none; }
+    .phonebar { display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); flex: none; } .phonebar .ui-two { flex: 1; }
+    .phonetabs { display: flex; padding: 0 16px; border-bottom: 1px solid var(--line); flex: none; }
+    .talk__head { padding: 12px 16px; } .talk__head h2 { font-size: var(--fs-16); line-height: 24px; } .talk__head .ui-btn { display: none; } .side { border: 0; padding: 20px 16px 32px; } .foot { padding: 0 12px 12px; } .nothing { height: 100%; }
+    .box__end .ui-btn-group { min-width: 0; } .ready { flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px; padding: 2px 12px; } .ready .ui-btn { flex: none; } .ready > .ui-small { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app" data-show="list">
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">M</span>Mossback</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#inbox" aria-current="page">Inbox</a><a class="ui-tab" href="#chats">Chats</a><a class="ui-tab" href="#calls">Calls</a><a class="ui-tab" href="#ai-drafts">AI drafts</a><a class="ui-tab" href="#team">Team</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--1" role="img" aria-label="Nadia Haddad, you">NH</span></div>
+</header>
+<div class="phonebar"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Back to the queue"><i data-ui-icon="chevron-left"></i></button><span class="ui-two" id="pname"></span></div>
+<div class="phonetabs ui-tabs" role="group" aria-label="Show"><button class="ui-tab" id="t-talk" aria-current="true">Messages</button><button class="ui-tab" id="t-side" aria-current="false">Order and customer</button></div>
+<main class="desk" id="desk" data-show="list">
+  <section class="queue" aria-label="Your queue"><div class="queue__head"><h1>Your queue</h1><span class="ui-small ui-muted" id="count"></span></div><ul class="rows" id="rows"></ul></section>
+  <section class="talk" id="talk" aria-label="Conversation">
+    <header class="talk__head"><div><h2 id="subject" tabindex="-1"></h2><p id="meta"></p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for this ticket"><i data-ui-icon="more"></i></button></header>
+    <div class="thread" id="thread" tabindex="0" role="region" aria-label="Messages"></div>
+    <div class="foot" data-ui-foot>
+      <div id="notice" hidden></div>
+      <div id="write" class="ui-stack ui-stack--sm">
+        <div class="ready" id="ready"></div>
+        <div class="box" id="box">
+          <div class="box__top"><span class="ui-segment" role="group" aria-label="Kind of message" id="mode"><button aria-pressed="true" data-value="reply">Reply</button><button aria-pressed="false" data-value="note">Team note</button></span><span class="ui-small ui-muted" id="to"></span></div>
+          <textarea id="text" aria-label="Your reply" rows="3"></textarea>
+          <div class="withit" id="withit" hidden></div>
+          <div class="box__end"><button class="ui-btn ui-btn--ghost" data-ui-menu="saved"><i data-ui-icon="bookmark"></i>Saved answers</button><button class="ui-btn ui-btn--primary" id="send">Send</button></div>
+        </div>
+        <p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span>Write the answer first.</span></p>
+      </div>
+    </div>
+  </section>
+  <aside class="side" id="side" aria-label="Order and customer" tabindex="0"></aside>
+  <section class="nothing" id="nothing" hidden></section>
+</main>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#inbox" aria-current="page"><i data-ui-icon="inbox"></i><span>Inbox</span></a><a href="#chats"><i data-ui-icon="chat"></i><span>Chats</span></a><a href="#calls"><i data-ui-icon="phone"></i><span>Calls</span></a><a href="#ai-drafts"><i data-ui-icon="edit"></i><span>AI drafts</span></a><a href="#team"><i data-ui-icon="users"></i><span>Team</span></a></nav>
+</div>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-give="ines"><i data-ui-icon="user"></i><span>Give to Ines</span></button><button class="ui-menu__item" data-give="kofi"><i data-ui-icon="user"></i><span>Give to Kofi</span></button><button class="ui-menu__item" id="later"><i data-ui-icon="clock"></i><span>Put away until tomorrow, 9 am</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="saved" popover aria-label="Saved answers"></div>
+<dialog class="ui-dialog" id="photo"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Photo from Hannah</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="photobody"></div></dialog>
+<script>
+  // Mossback, an online shop for boots and outdoor shoes, on Monday 28 December 2026 at 10:40 am. About 60 messages a day.
+  // Every page of this help desk uses the same team, customers, orders and tickets. The team promises an answer within 4 hours.
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, escape: esc } = ui;
+  const TEAM = { nadia: ['Nadia Haddad', 'NH', 1], tom: ['Tom Whelan', 'TW', 2], ines: ['Ines Carvalho', 'IC', 3], kofi: ['Kofi Mensah', 'KM', 4], grace: ['Grace Liu', 'GL', 5], rachel: ['Rachel Dunn', 'RD', 6] };
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[k][2]}" aria-hidden="true">${TEAM[k][1]}</span>`;
+  const first = (name) => name.split(' ')[0];
+  const initials = (name) => { const w = name.split(' '); return w[0][0] + w.at(-1)[0]; };
+  const span = (m) => { m = Math.abs(m); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; };
+  const leftHtml = (m) => m < 0 ? `<span class="left bad">${span(m)} late</span>` : `<span class="left ${m <= 30 ? 'warn' : 'ui-muted'}">${span(m)} left</span>`;
+  const GOODS = { ridge: ['Ridge Mid boot', 249, 'boot'], fell: ['Fell Low shoe', 189, 'shoe'], harbour: ['Harbour sandal', 119, 'sandal'], sock: ['Wool sock, 2 pairs', 32, 'sock'] };
+  const DRAW = {
+    boot: '<path d="M14 7h13v13c0 4 3 5 7 6 4 1 7 3 7 7v3H14z"/><path class="sole" d="M13 36h29v4H24l-2-1h-3l-1 1h-5z"/><path d="M27 12h-5M27 17h-5M29 23l-4 3" fill="none"/>',
+    broken: '<path d="M14 7h13v13c0 4 3 5 7 6 4 1 7 3 7 7v1l-27-1z"/><path class="sole" d="M13 35l29 6-1 4-28-6z"/><path d="M27 12h-5M27 17h-5M29 23l-4 3" fill="none"/>',
+    shoe: '<path d="M7 20c5 2 10 1 13-3l5 1c3 5 8 7 13 8 3 1 4 3 4 7H7z"/><path class="sole" d="M7 33h35v4H7z"/><path d="M24 22l-4 2M28 25l-4 2" fill="none"/>',
+    sandal: '<path d="M10 30c1-7 4-12 8-14l4 3c-3 3-4 7-4 11zM26 30c1-4 3-7 6-8l5 8z"/><path class="sole" d="M7 30h34v4H7z"/>',
+    sock: '<path d="M18 7h12v18l-9 12c-3 4-9 3-10-1-1-3 1-5 3-7l4-5z"/><path d="M18 12h12" fill="none"/>' };
+  const pic = (kind, tone = 'brown', label = '') => `<svg class="pic pic--${tone}" viewBox="0 0 48 48" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${DRAW[kind]}</svg>`;
+  // customer: name, email, phone, place, customer since, orders, spent
+  const PEOPLE = {
+    hannah: ['Hannah Reid', 'hannah.reid@post.example', '0491 570 156', 'Hobart', 2023, 3, 607], omar: ['Omar Siddiqui', 'omar.siddiqui@post.example', '0491 570 157', 'Melbourne', 2026, 1, 189],
+    peter: ['Peter Novak', 'peter.novak@post.example', '0491 570 158', 'Cairns', 2024, 4, 742], chloe: ['Chloe Lambert', 'chloe.lambert@post.example', '0491 570 159', 'Sydney', 2025, 2, 438],
+    aisha: ['Aisha Karim', 'aisha.karim@post.example', '0491 570 110', 'Perth', 2026, 1, 119], isabelle: ['Isabelle Fontaine-Delacroix', 'isabelle.fontaine-delacroix@post.example', '0491 570 313', 'Canberra', 2022, 7, 1294],
+    martin: ['Martin Hale', 'martin.hale@westbrook-council.example', '(03) 5550 0142', 'Westbrook', 2021, 9, 18420], jun: ['Jun Tanaka', 'jun.tanaka@post.example', '0491 570 737', 'Brisbane', 0, 0, 0],
+    daniel: ['Daniel Costa', 'daniel.costa@post.example', '0491 571 266', 'Adelaide', 2024, 2, 308], ruby: ['Ruby Nolan', 'ruby.nolan@post.example', '0491 571 491', 'Townsville', 2026, 1, 281], elena: ['Elena Rossi', 'elena.rossi@post.example', '0491 571 804', 'Rockhampton', 2022, 5, 911] };
+  // order: bought, goods as [what, colour, size, how many], where it is
+  const ORDERS = {
+    30418: ['Sat 5 Dec', [['ridge', 'Brown', 'EU 39', 1]], 'Delivered Tue 8 Dec'], 30477: ['Sun 27 Dec', [['fell', 'Black', 'EU 44', 1]], 'Not packed yet'], 30421: ['Wed 16 Dec', [['ridge', 'Brown', 'EU 43', 1]], 'In Brisbane since Mon 21 Dec'],
+    30402: ['Fri 11 Dec', [['ridge', 'Black', 'EU 40', 1]], 'Delivered Wed 16 Dec'], 30481: ['Mon 28 Dec', [['harbour', 'Sand', 'EU 38', 1]], 'Not packed yet'], 30390: ['Wed 9 Dec', [['fell', 'Green', 'EU 41', 1]], 'Delivered Mon 14 Dec'],
+    30377: ['Tue 8 Dec', [['ridge', 'Brown', 'EU 40 to 44', 12]], 'Delivered Tue 15 Dec'], 30435: ['Thu 17 Dec', [['ridge', 'Black', 'EU 38', 1], ['sock', 'Green', 'M', 1]], 'In Brisbane since Tue 22 Dec'], 30429: ['Wed 16 Dec', [['fell', 'Green', 'EU 40', 1]], 'In Brisbane since Mon 21 Dec'] };
+  const total = (no) => ORDERS[no][1].reduce((s, [g, , , n]) => s + GOODS[g][1] * n, 0);
+  const goodsHtml = (no) => ORDERS[no][1].map(([g, colour, size, n]) => `<li>${pic(GOODS[g][2], colour.toLowerCase())}<span class="ui-two"><span>${GOODS[g][0]}</span><small>${colour}, ${size}${n > 1 ? `, ${n} pairs` : ''}</small></span><span class="ui-num">${ui.money(GOODS[g][1] * n)}</span></li>`).join('');
+  // change the text in a box the way typing does, so that undo still works
+  const retype = (box, v) => { if (box.value === v) return; box.focus({ preventScroll: true }); box.select(); if (!document.execCommand('insertText', false, v)) box.value = v; };
+
+  const DELAY = (name, no, day) => `Hello ${name},\n\nI am sorry your parcel is late. Heavy rain has closed the road north of Brisbane, and order ${no} is waiting there. The courier opens the route again tomorrow and expects to deliver on ${day}.\n\nYou do not need to do anything. If it has not come by then, write to me and I will send a new pair or your money back.\n\nNadia`;
+  const T = [
+    { no: 5218, c: 'hannah', left: -12, owner: 'nadia', via: 'Email', about: 'The sole came off after three weeks', order: 30418, facts: [['Warranty', 'Until 5 Dec 2028']],
+      talk: [['c', 'Today, 6:28 am', 'Good morning,\n\nI bought these boots on 5 December and have worn them on four walks. Yesterday the sole came off the left one, from the toe to the middle. I have attached a photo.\n\nCan you repair them or send a new pair? We leave for a week of walking on Sunday.', 'broken']],
+      fixes: ['exchange', 'refund'], past: [['Which wax for the leather?', 'Answered 14 March']],
+      ready: [['New pair under warranty', 'Hello Hannah,\n\nI am sorry about that. A sole should not come off after three weeks, and your boots are under warranty.\n\n{fix}\n\nPlease keep the old pair until the new one is there. A return label is in the box, and the return costs you nothing.\n\nNadia', 'exchange'], ['Offer the money back', 'Hello Hannah,\n\nI am sorry about that. A sole should not come off after three weeks.\n\n{fix}\n\nNadia', 'refund']] },
+    { no: 5207, c: 'omar', left: 18, owner: 'nadia', via: 'Email', about: 'Charged twice for order 30477', order: 30477, facts: [['Paid', 'Twice, $189.00 each, Sun 27 Dec']], amount: 189,
+      talk: [['c', 'Today, 6:58 am', 'My card shows $189.00 two times for order 30477. I only bought one pair. Please return the second payment.']],
+      fixes: ['refund'], ready: [['Return the second payment', 'Hello Omar,\n\nYou are right, the payment went through twice.\n\n{fix}\n\nYour order is not affected and leaves today.\n\nNadia', 'refund']] },
+    { no: 5221, c: 'peter', left: 35, owner: 'tom', busy: 'Hello Peter, I am sorry your boots are late. The road north of Brisbane is closed and your parcel', via: 'Email', about: 'Where is my parcel? It was due on Wednesday', order: 30421, delay: 'Thu 31 December',
+      talk: [['c', 'Today, 7:15 am', 'My boots were due last Wednesday. The tracking has said Brisbane for a week. Where are they?']], fixes: ['resend', 'refund'], ready: [] },
+    { no: 5215, c: 'chloe', left: 50, owner: '', via: 'Email', about: 'Can I swap these for a wider fit?', order: 30402, facts: [['Can go back until', 'Fri 15 Jan']],
+      talk: [['c', 'Today, 7:30 am', 'The boots pinch at the sides. The length is right. I have only worn them inside. Do you have a wider one?']], fixes: ['exchange', 'refund', 'label'],
+      ready: [['Offer the next size', 'Hello Chloe,\n\nThe Ridge Mid comes in one width, but half a size more gives about 4 mm of room at the sides.\n\n{fix}\n\nNadia', 'exchange']] },
+    { no: 5224, c: 'aisha', left: 65, owner: '', via: 'Chat', about: 'Please change the delivery address', order: 30481,
+      talk: [['c', 'Today, 7:45 am', 'hi, i typed the wrong flat number for my order this morning. it should be flat 7, not flat 1. 22 Jacaranda Street, East Perth 6004']], fixes: ['address', 'refund'],
+      ready: [['Address is changed', 'Hello Aisha,\n\n{fix} The parcel leaves this afternoon.\n\nNadia', 'address']] },
+    { no: 5226, c: 'isabelle', left: 100, owner: 'nadia', via: 'Email', about: 'The returns label will not print', order: 30390, facts: [['Can go back until', 'Wed 13 Jan']],
+      talk: [['c', 'Today, 8:20 am', 'I get an empty page when I print the returns label. I have tried two printers.']], fixes: ['label', 'refund'], ready: [['Send a new label', 'Hello Isabelle,\n\n{fix} You can also show the code on your phone at any post office, and they print it for you.\n\nNadia', 'label']] },
+    { no: 5102, c: 'martin', left: 130, owner: 'ines', via: 'Email', about: 'Westbrook Regional Council: three of twelve pairs in the wrong size', order: 30377,
+      talk: [['c', 'Thu 17 Dec, 9:14 am', 'Three of the twelve pairs are EU 41 instead of EU 43. We also need the invoice again with our purchase order number, WRC-7718.'], ['ines', 'Thu 17 Dec, 9:40 am', 'Hello Martin,\n\nI am sorry about the mix-up. Three pairs in EU 43 leave today, and a courier will pick up the wrong ones.\n\nInes'], ['c', 'Today, 8:50 am', 'The three right pairs are here, thank you. We are back in the office, so the courier can come any day this week until 3 pm. The invoice with WRC-7718 has not arrived yet.']], fixes: ['exchange', 'refund', 'label'], ready: [] },
+    { no: 5228, c: 'jun', left: 175, owner: '', via: 'Chat', about: 'Are the Ridge Mid boots waterproof?', order: 0,
+      talk: [['c', 'Today, 9:35 am', 'Are the Ridge Mid boots waterproof enough for wet grass and shallow creeks?']], fixes: [], ready: [['Yes, up to the ankle', 'Hello Jun,\n\nYes. The Ridge Mid has a waterproof lining up to the ankle, so wet grass and shallow creeks are fine. Water that comes in over the top stays in, so take them off for deeper crossings.\n\nNadia', '']] },
+    { no: 5231, c: 'ruby', left: 210, owner: '', via: 'Email', about: 'Still no parcel, the tracking has not moved', order: 30435, delay: 'Thu 31 December',
+      talk: [['c', 'Today, 10:10 am', 'Still no parcel and the tracking has not moved since Tuesday. Is it lost?']], fixes: ['resend', 'refund'], ready: [] },
+  ].map((t) => ({ ...t, draft: '', note: '', mode: 'reply', fix: null, sent: null }));
+  const DONE = [['Joel Simmons', 'Asked for the size', 'Comes back tomorrow, 9 am'], ['Mei Lin', 'Waits for a photo', 'Comes back tomorrow, 2 pm'], ['Lars Eriksen', 'New laces are on the way', 'Comes back Wed 30 Dec']];
+  const STOCK = { ridge: [['EU 38', 6], ['EU 38.5', 3], ['EU 39', 14], ['EU 40', 9], ['EU 40.5', 5], ['EU 41', 2], ['EU 42', 0], ['EU 43', 11]] };
+  let open = T[0], picked = null, down = false;
+  const person = (t) => PEOPLE[t.c], el = (id) => document.getElementById(id), text = el('text');
+
+  /* What can be done to an order: the form in the panel, the sentence for the reply, the line above Send */
+  const FIX = {
+    exchange: { name: 'Exchange', icon: 'refresh', verb: 'Send and exchange', start: (t) => ({ size: { hannah: 'EU 39', chloe: 'EU 40.5' }[t.c] ?? 'EU 43' }),
+      form: (t, v) => `<p class="ui-small ui-muted">Same boot, $249.00. Nothing to pay.</p><div class="ui-field"><label class="ui-label" for="f-size">New size</label><span class="ui-select"><select id="f-size" data-v="size">${STOCK.ridge.map(([s, n]) => `<option value="${s}" ${s === v.size ? 'selected' : ''} ${n ? '' : 'disabled'}>${s}, ${n ? `${n} in stock` : 'none until 9 January'}</option>`).join('')}</select></span></div>`,
+      say: (t, v) => `I am sending you a new pair of Ridge Mid boots in ${v.size} today. They should be with you by Thursday.`, line: (t, v) => `New Ridge Mid boots, ${v.size}, leave today`, did: () => 'The new boots are ordered.' },
+    refund: { name: 'Refund', icon: 'cash', verb: 'Send and refund', start: (t) => ({ amount: (t.amount ?? total(t.order)).toFixed(2) }),
+      form: (t, v) => `<div class="ui-field"><label class="ui-label" for="f-amount">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="f-amount" data-v="amount" inputmode="decimal" value="${v.amount}" aria-describedby="f-h"></div><p class="ui-help" id="f-h">${t.amount ? 'The second payment.' : `At most ${ui.money(total(t.order))}.`} Back to the card ending 4471.</p></div>`,
+      bad: (t, v) => { const n = +String(v.amount).replace(/[$,\s]/g, ''); return n > 0 && n <= total(t.order) ? '' : `Type an amount up to ${ui.money(total(t.order))}`; },
+      say: (t, v) => `I have returned ${ui.money(+String(v.amount).replace(/[$,\s]/g, ''))} to your card ending 4471. It takes 3 to 5 working days.`, line: (t, v) => `Refund of ${ui.money(+String(v.amount).replace(/[$,\s]/g, ''))} to the card ending 4471`, did: () => 'The refund is on its way.' },
+    resend: { name: 'Send it again', icon: 'truck', verb: 'Send and ship again', start: () => ({}), form: (t) => `<p>The same goods leave today by a different courier. The late parcel comes back to us.</p>`, say: () => 'I am sending the same order again today, by a different courier. It should be with you by Thursday.', line: (t) => `Order ${t.order} goes out again today`, did: () => 'The order goes out again today.' },
+    address: { name: 'Change the address', icon: 'map-pin', verb: 'Send and change address', start: () => ({ to: 'Flat 7, 22 Jacaranda Street\nEast Perth WA 6004' }), form: (t, v) => `<div class="ui-field"><label class="ui-label" for="f-to">Send it to</label><textarea class="ui-textarea" id="f-to" data-v="to">${esc(v.to)}</textarea><p class="ui-help">Not packed yet, so it can still be changed.</p></div>`, say: (t, v) => `I have changed the address to ${v.to.replace(/\n/g, ', ')}.`, line: (t, v) => `New address: ${v.to.split('\n')[0]}`, did: () => 'The address is changed.' },
+    label: { name: 'New return label', icon: 'receipt', verb: 'Send with label', start: () => ({}), form: () => '<p>A new label goes along with your reply, as a PDF and as a code for the phone.</p>', say: () => 'I have attached a new return label.', line: () => 'Return label, attached', did: () => 'The label is attached.' } };
+
+  function drawRows() {
+    const waiting = T.filter((t) => !t.gone);
+    el('count').textContent = `${waiting.filter((t) => !t.sent).length} waiting`;
+    el('rows').innerHTML = waiting.map((t) => `<li><button class="row ${t.sent ? 'is-done' : ''}" data-no="${t.no}" aria-current="${t === open}"><b>${esc(person(t)[0])}</b>${t.sent ? '<span class="left ui-muted">Answered</span>' : leftHtml(t.left)}<span class="about">${esc(t.about)}</span><span class="by">${t.busy ? 'Tom is writing' : t.owner === '' ? 'Nobody' : t.owner === 'nadia' ? '' : TEAM[t.owner][0].split(' ')[0]}</span></button></li>`).join('') || '<li class="ui-muted" style="padding:16px">Nobody is waiting.</li>';
+  }
+  const msg = (t, [who, at, words, photo]) => `<article class="msg ${who === 'c' ? '' : 'msg--ours'}">${who === 'c' ? `<span class="ui-avatar ui-avatar--${(t.no % 6) + 1}" aria-hidden="true">${initials(person(t)[0])}</span>` : face(who, 'md')}<header><b>${who === 'c' ? esc(person(t)[0]) : TEAM[who][0]}</b><time>${at}</time></header><div class="msg__text"><p>${esc(words)}</p>${photo ? `<button class="shot" id="shot" aria-label="Open the photo: left boot with the sole hanging off">${pic(photo)}</button>` : ''}</div></article>`;
+  function drawTalk() {
+    const t = open, p = person(t);
+    el('subject').textContent = t.about;
+    el('meta').innerHTML = `<span>#${t.no}</span><span>${t.via}</span>${t.sent ? '<span>Answered just now</span>' : `${leftHtml(t.left)}`}<span>${t.owner ? `With ${t.owner === 'nadia' ? 'you' : TEAM[t.owner][0]}` : 'With nobody yet'}</span>`;
+    el('pname').innerHTML = `<span>${esc(p[0])}</span><small>#${t.no}, ${t.sent ? 'answered' : t.left < 0 ? `${span(t.left)} late` : `${span(t.left)} left`}</small>`;
+    el('thread').innerHTML = t.talk.map((m) => msg(t, m)).join('') + (t.notes ?? []).map((n) => `<p class="event">${icon('lock', 'sm')}Your note to the team: ${esc(n)}</p>`).join('');
+    el('thread').scrollTop = 1e6;
+  }
+  function drawFoot() {
+    const t = open, n = el('notice'), done = !!t.sent, busy = !!t.busy && !done;
+    el('write').hidden = done || (busy && t.mode !== 'note');
+    n.hidden = !(done || busy || t.delay) || (busy && t.mode === 'note');
+    if (done) n.innerHTML = `<div class="after">${icon('check-circle').replace('ui-icon', 'ui-icon good')}<p><b>Sent to ${first(person(t)[0])}.</b> ${t.sent.did} ${t.sent.back ? `<button class="ui-link" id="undo">Undo</button>` : ''}</p>${next() ? `<button class="ui-btn ui-btn--primary" id="next">Next: ${esc(person(next())[0])}</button>` : '<button class="ui-btn ui-btn--primary" id="next">Finish</button>'}</div>`;
+    else if (busy) n.innerHTML = `<div class="busy"><h3>${face('tom', 'xs')}Tom is writing an answer now</h3><blockquote>${esc(t.busy)}…</blockquote><div><button class="ui-btn" id="skip">Next ticket</button><button class="ui-btn" id="tellnote">Leave Tom a note</button><button class="ui-btn ui-btn--ghost" id="take">Take it over</button></div></div>`;
+    else if (t.delay && !t.draft) n.innerHTML = `<div class="ui-alert ui-alert--info">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">22 people asked about late parcels to Queensland</p><p>Rachel wrote one answer for all of them at 9:50 am.</p></div><button class="ui-btn ui-btn--sm" id="same">Use her answer</button></div>`;
+    else n.hidden = true;
+    el('box').classList.toggle('is-note', t.mode === 'note');
+    $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === t.mode));
+    el('to').textContent = t.mode === 'note' ? 'Only the team sees it' : `To ${person(t)[1]}`;
+    text.setAttribute('aria-label', t.mode === 'note' ? 'Your note to the team' : 'Your reply'); text.placeholder = t.mode === 'note' ? 'Write to the team' : `Write to ${first(person(t)[0])}`;
+    drawTools();
+  }
+  /* everything around the text box; never the box itself, so undo and the cursor stay */
+  function drawTools() {
+    const t = open, note = t.mode === 'note';
+    el('ready').hidden = note || !!text.value.trim() || !t.ready.length;
+    el('ready').innerHTML = t.ready.length ? `<span class="ui-small ui-muted">Ready answers</span>${t.ready.map(([n], i) => `<button class="ui-btn ui-btn--sm" data-ready="${i}">${n}</button>`).join('')}` : '';
+    el('withit').hidden = note || !t.fix;
+    if (t.fix) el('withit').innerHTML = `${icon(FIX[t.fix.kind].icon, 'sm')}<p>${esc(FIX[t.fix.kind].line(t, t.fix.v))}</p><button class="ui-btn ui-btn--ghost ui-btn--sm" id="fixedit">Change</button><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" id="fixoff" aria-label="Take it off this reply">${icon('x', 'sm')}</button>`;
+    el('send').textContent = note ? 'Save note' : t.fix ? FIX[t.fix.kind].verb : 'Send';
+    el('err').hidden = true;
+  }
+  function drawSide() {
+    const t = open, p = person(t), o = ORDERS[t.order];
+    const form = picked && FIX[picked.kind];
+    el('side').innerHTML = `<section>${o ? `<h3>Order ${t.order} <small>${o[0]}</small></h3>${down ? `<div class="ui-alert ui-alert--warn" style="margin-bottom:12px">${icon('alert')}<div class="ui-alert__body"><p>The shop does not answer. This is the order as it was at 9:12 am.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>` : ''}<ul class="goods">${goodsHtml(t.order)}</ul>
+      <dl class="ui-dl"><dt>Where it is</dt><dd>${o[2]}</dd>${t.delay ? `<dt>Now expected</dt><dd>${t.delay}</dd>` : ''}${(t.facts ?? []).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
+      ${t.sent ? '' : form ? `<form class="fix" id="fixform" novalidate><h4 tabindex="-1" id="fixtitle">${form.name}</h4>${form.form(t, picked.v)}<p class="ui-error" id="fixerr" hidden></p><div class="acts"><button class="ui-btn">${t.fix ? 'Update the reply' : 'Add to the reply'}</button><button class="ui-btn ui-btn--ghost" type="button" id="fixno">Cancel</button></div><p class="ui-small ui-muted">Happens when you send the reply.</p></form>`
+      : `<div class="fixes">${t.fixes.map((k) => `<button class="ui-btn" data-fix="${k}" ${down ? 'disabled' : ''}>${icon(FIX[k].icon)}${FIX[k].name}</button>`).join('')}</div>`}` : `<h3>Asks about</h3><ul class="goods"><li>${pic('boot')}<span class="ui-two"><span>Ridge Mid boot</span><small>Brown or black</small></span><span class="ui-num">$249.00</span></li></ul><dl class="ui-dl"><dt>Lining</dt><dd>Waterproof</dd><dt>Weight</dt><dd>590 g</dd><dt>In stock</dt><dd>50 pairs</dd></dl>`}</section>
+      <section><h3>Customer</h3><dl class="ui-dl"><dt>Lives in</dt><dd>${p[3]}</dd>${p[4] ? `<dt>Customer since</dt><dd>${p[4]}</dd><dt>Orders</dt><dd>${p[5]}, ${ui.money(p[6])}</dd>` : '<dt>Orders</dt><dd>None yet</dd>'}<dt>Phone</dt><dd>${p[2]}</dd></dl></section>
+      ${t.past ? `<section><h3>Earlier</h3><ul class="past">${t.past.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join('')}</ul></section>` : ''}`;
+  }
+  const next = () => T.filter((t) => t !== open && !t.gone && !t.sent && !t.busy).sort((a, b) => a.left - b.left)[0];
+  const show = (what) => { el('app').dataset.show = el('desk').dataset.show = what; el('t-talk').setAttribute('aria-current', what === 'talk'); el('t-side').setAttribute('aria-current', what === 'side'); };
+  function keep() { if (open) open[open.mode === 'note' ? 'note' : 'draft'] = text.value; }
+  function go(t, { focus = true, phone = 'talk' } = {}) {
+    keep(); if (open?.sent && open !== t) open.gone = true;
+    open = t; picked = null; text.value = t.mode === 'note' ? t.note : t.draft; show(phone);
+    drawRows(); drawTalk(); drawFoot(); drawSide(); if (focus) el('subject').focus({ preventScroll: true });
+  }
+  function finished() {
+    keep(); T.forEach((t) => { if (t.sent) t.gone = true; });
+    $$('.talk, .side').forEach((x) => { x.hidden = true; x.style.display = 'none'; }); el('nothing').hidden = false; drawRows(); el('app').dataset.show = 'list';
+    el('nothing').innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h2 class="ui-title">Everybody has an answer</h2><p>You answered 14 people this morning. These three come back by themselves, or as soon as they write.</p><ul class="waiting">${DONE.map(([a, b, c]) => `<li><span class="ui-two"><span>${a}</span><small>${b}</small></span><span class="ui-small">${c}</span></li>`).join('')}</ul></div>`;
+    ui.enhance(el('nothing')); if (matchMedia('(max-width:860px)').matches) { $('.queue').style.display = 'none'; el('nothing').style.height = 'auto'; el('desk').style.overflow = 'auto'; }
+  }
+  /* put a sentence in the reply, or swap the old one */
+  function setFix(kind, v) {
+    const t = open; let now = text.value; const old = t.fix && FIX[t.fix.kind].say(t, t.fix.v), say = kind && FIX[kind].say(t, v);
+    if (old && now.includes(old)) now = now.replace(old, say || '').replace(/\n{3,}/g, '\n\n');
+    else if (say && now.trim()) now = /\n\nNadia\s*$/.test(now) ? now.replace(/\n\nNadia\s*$/, `\n\n${say}\n\nNadia`) : `${now.trimEnd()}\n\n${say}`;
+    else if (say) now = `Hello ${first(person(t)[0])},\n\n${say}\n\nNadia`;
+    t.fix = kind ? { kind, v } : null; retype(text, now); picked = null; drawTools(); drawSide(); if (t.delay) el('notice').hidden = true;
+  }
+  function ready(i) {
+    const [, words, kind] = open.ready[i];
+    if (kind) { const v = FIX[kind].start(open); open.fix = { kind, v }; retype(text, words.replace('{fix}', FIX[kind].say(open, v))); } else retype(text, words);
+    picked = null; drawTools(); drawSide(); text.focus(); text.setSelectionRange(text.value.length, text.value.length); text.scrollTop = 0;
+  }
+  function send() {
+    const t = open; if (!text.value.trim()) { el('err').hidden = false; text.focus(); return; }
+    if (t.mode === 'note') { (t.notes ??= []).push(text.value.trim()); t.note = text.value = ''; t.mode = 'reply'; text.value = t.draft; drawTalk(); drawFoot(); ui.say('Note saved'); return; }
+    t.sent = { did: t.fix ? FIX[t.fix.kind].did() : '', back: true, words: text.value, owner: t.owner }; t.owner = 'nadia'; t.talk.push(['nadia', 'Just now', text.value]); picked = null;
+    drawRows(); drawTalk(); drawFoot(); drawSide(); el('next')?.focus(); ui.say(`Sent to ${person(t)[0]}`);
+    setTimeout(() => { if (t.sent) { t.sent.back = false; if (open === t) el('undo')?.remove(); } }, 10000);
+  }
+  function undo() { const t = open; text.value = t.draft = t.sent.words; t.owner = t.sent.owner; t.sent = null; t.talk.pop(); drawRows(); drawTalk(); drawFoot(); drawSide(); text.focus(); ui.say('Not sent. Your text is back.'); }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.no) go(T.find((t) => t.no === +d.no)); else if (d.ready) ready(+d.ready);
+    else if (d.fix) { picked = { kind: d.fix, v: open.fix?.kind === d.fix ? { ...open.fix.v } : FIX[d.fix].start(open) }; drawSide(); el('fixtitle').focus(); }
+    else if (d.give) { const t = open; const was = t.owner; t.owner = d.give; drawRows(); drawTalk(); ui.toast(`Given to ${TEAM[d.give][0]}`, { action: 'Undo', onAction() { t.owner = was; drawRows(); if (open === t) drawTalk(); } }); }
+    else if (d.saved !== undefined) { const add = SAVED[+d.saved][1]; text.setRangeText((text.value && !/\s$/.test(text.value.slice(0, text.selectionStart)) ? ' ' : '') + add, text.selectionStart, text.selectionEnd, 'end'); drawTools(); setTimeout(() => text.focus()); }
+    else ({ send, undo, next: () => next() ? go(next()) : finished(), skip: () => go(next()), again: () => { down = false; drawSide(); ui.say('The order is up to date'); },
+      fixno: () => { const k = picked.kind; picked = null; drawSide(); $(`[data-fix="${k}"]`)?.focus(); }, fixoff: () => { setFix(null); text.focus(); }, fixedit: () => { picked = { kind: open.fix.kind, v: { ...open.fix.v } }; if (matchMedia('(max-width:860px)').matches) show('side'); drawSide(); el('fixtitle').focus(); },
+      same: () => { retype(text, DELAY(first(person(open)[0]), open.order, open.delay)); el('notice').hidden = true; drawTools(); text.focus(); text.scrollTop = 0; }, tellnote: () => { open.mode = 'note'; text.value = open.note || '@Tom '; drawFoot(); text.focus(); }, take: () => { open.busy = ''; open.owner = 'nadia'; drawRows(); drawTalk(); drawFoot(); text.focus(); ui.toast('It is yours now. Tom has been told and keeps his draft.'); },
+      later: () => { const t = open; t.gone = true; const n = next(); if (n) go(n); else finished(); ui.toast(`${person(t)[0]} comes back tomorrow, 9 am`, n && { action: 'Undo', onAction() { t.gone = false; go(t); } }); }, back: () => { keep(); show('list'); $(`[data-no="${open.no}"]`)?.focus(); }, 't-talk': () => show('talk'), 't-side': () => show('side'),
+      shot: () => { el('photobody').innerHTML = `${pic('broken', 'brown', 'Left boot with the sole hanging off').replace('class="pic', 'style="width:100%;height:auto;max-height:52vh" class="pic')}<p class="ui-small ui-muted">Left boot, sent today at 6:28 am</p>`; ui.open('photo', b); } }[b.id]?.());
+  });
+  el('mode').addEventListener('ui:change', (e) => { keep(); open.mode = e.detail.value; text.value = open.mode === 'note' ? open.note : open.draft; drawFoot(); text.focus(); });
+  text.addEventListener('input', () => { drawTools(); if (open.delay) el('notice').hidden = !!text.value.trim(); });
+  el('side').addEventListener('submit', (e) => { e.preventDefault(); $$('[data-v]', e.target).forEach((f) => { picked.v[f.dataset.v] = f.value; }); const bad = FIX[picked.kind].bad?.(open, picked.v); if (bad) { el('fixerr').hidden = false; el('fixerr').textContent = bad; const f = $('[data-v]', e.target); f.setAttribute('aria-invalid', 'true'); f.focus(); return; } show('talk'); setFix(picked.kind, picked.v); text.focus(); text.scrollTop = 0; });
+  document.addEventListener('keydown', (e) => {
+    if (ui.isKey(e, 'mod+enter') && e.target === text) { e.preventDefault(); send(); return; }
+    if (e.target.closest('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey || $('dialog[open], .ui-menu:popover-open')) return;
+    const list = T.filter((t) => !t.gone), i = list.indexOf(open);
+    if (e.key === 'j' && list[i + 1]) go(list[i + 1]); if (e.key === 'k' && list[i - 1]) go(list[i - 1]); if (e.key === 'r' && !el('write').hidden) { e.preventDefault(); text.focus(); }
+  });
+  const SAVED = [['Return within 30 days', 'You can send anything back within 30 days, unworn, and we pay for the label.'], ['Ask for a photo', 'Could you send me a photo of it, and one of the label inside the tongue?'], ['Care for leather boots', 'Brush them when dry, and wax them every four to six weeks.']];
+  el('saved').innerHTML = SAVED.map(([n, w], i) => `<button class="ui-menu__item" data-saved="${i}"><span class="ui-two"><span>${n}</span><small>${w}</small></span></button>`).join('');
+
+  const at = ui.state, by = (no) => T.find((t) => t.no === no);
+  go({ 'colleague-on-it': by(5221), 'known-delay': by(5231) }[at] ?? T[0], { focus: false, phone: at === 'default' ? 'list' : 'talk' });
+  if (at === 'fix-with-reply') { ready(0); text.blur(); }
+  if (at === 'shop-not-answering') { down = true; drawSide(); show('side'); }
+  if (at === 'all-answered') { T.forEach((t) => { t.gone = true; }); finished(); }
+</script>
+</body>
+</html>

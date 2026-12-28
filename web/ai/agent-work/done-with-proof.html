@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent result with evidence</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  .stage { max-width: 824px; margin: 0 auto; padding: 32px; display: grid; gap: var(--sp-4); }
+  .job { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; }
+  .job__head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3); padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .job__head > div { flex: 1 1 240px; min-width: 0; } .job__head h1, .job__head h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .job__head p { margin: 2px 0 0; color: var(--text-muted); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; background: var(--surface); flex: none; }
+  .mark--done { border-color: transparent; background: var(--surface-2); color: var(--text); } .mark--now { border-color: var(--accent); color: var(--accent); } .mark--stop { border-color: var(--warn); color: var(--warn); }
+  h1:focus, h2:focus, h3:focus { outline: none; } h1:focus-visible, h2:focus-visible, h3:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 0 0 24px; } .job { border-width: 0 0 1px; border-radius: 0; } .job__head { padding: 16px; } .try { padding: 0 16px; } }
+  /* ---- this option ---- */
+  .wide { max-width: 1160px; margin: 0 auto; padding: 32px; display: grid; gap: var(--sp-5); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-6); } .top > div:first-child { flex: 1 1 320px; min-width: 0; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .top p { margin: 2px 0 0; color: var(--text-muted); max-width: 64ch; } .top__do { display: grid; justify-items: end; gap: 4px; }
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; height: 560px; }
+  .list { border-right: 1px solid var(--line); overflow-y: auto; min-width: 0; } .proof { overflow-y: auto; padding: 20px 24px 24px; min-width: 0; }
+  .list h2 { position: sticky; top: 0; z-index: 1; display: flex; gap: var(--sp-2); justify-content: space-between; margin: 0; padding: 10px 16px; background: var(--surface-2); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .list h2 span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .pick { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .pick .ui-list__end { flex: none; }
+  .proof h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .proof__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-3); align-items: center; margin-bottom: var(--sp-4); }
+  .doc { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r-sm); font-size: var(--fs-13); line-height: 20px; box-shadow: none; } .doc__top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; } .doc b { font-size: var(--fs-14); } .doc mark { padding: 1px 4px; background: color-mix(in oklab, var(--warn) 20%, var(--surface)); color: var(--text); text-decoration: none; box-shadow: none; border: 0; margin: 0 -4px; border-radius: 3px; } .doc .ui-totals { margin-top: 10px; }
+  .fields { display: grid; grid-template-columns: max-content minmax(0, 1fr) auto; margin: var(--sp-4) 0; font-size: var(--fs-14); } .fields > * { padding: 7px 0; border-top: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; } .fields dt { padding-right: 24px; color: var(--text-muted); } .fields dd { margin: 0; } .fields .how { padding-left: 12px; color: var(--text-muted); font-size: var(--fs-13); text-align: right; } .fields .hot { color: var(--warn); }
+  .checks { list-style: none; margin: 0; padding: 0; } .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 10px; padding: 10px 16px; border-top: 1px solid var(--line); } .checks li:first-of-type { border-top: 0; } .checks small { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .back { display: none; }
+  @media (max-width: 860px) { .wide { padding: 20px 16px 32px; } .split { grid-template-columns: minmax(0, 1fr); height: auto; border-width: 1px 0; border-radius: 0; margin: 0 -16px; } .list { border: 0; overflow: visible; } .proof { overflow: visible; padding: 12px 16px 24px; } .split:not(.is-open) .proof, .split.is-open .list { display: none; } .back { display: inline-flex; margin-left: -8px; } .top__do { justify-items: stretch; width: 100%; } .top__do p { text-align: center; } .fields { grid-template-columns: max-content minmax(0, 1fr); } .fields .how { grid-column: 2; border: 0; padding: 0 0 7px; margin-top: -6px; text-align: left; } .fields dd:has(+ .how:not(:empty)) { padding-bottom: 6px; } .fields .how:empty { display: none; } }
+</style>
+</head>
+<body>
+<main class="wide">
+  <div data-ui-when="default done left-out not-checked approved" style="display:contents">
+    <header class="top"><div><h1 id="title" tabindex="-1"></h1><p id="lead"></p></div><div class="top__do"><button class="ui-btn ui-btn--primary" id="approve"></button><p class="ui-small" id="note"></p></div></header>
+    <div class="ui-figs" role="tablist" aria-label="Result" id="figs"><button class="ui-fig" role="tab" data-value="entered" aria-controls="split"><b>79</b><span>Entered</span></button><button class="ui-fig" role="tab" data-value="left" aria-controls="split"><b>7</b><span>Left out</span></button><button class="ui-fig" role="tab" data-value="checks" aria-controls="split"><b>2</b><span>Not checked</span></button></div>
+    <div class="split" id="split"><div class="list" id="list" tabindex="-1"></div><section class="proof" id="proof" aria-label="The proof"></section></div>
+  </div>
+  <div class="job" data-ui-when="nothing-found" hidden><div class="ui-empty"><i data-ui-icon="inbox"></i><h3>It found no bills, so nothing was entered</h3><p>It looked in bills@northgate.example for messages with a file since 1 December, and found none. The mailbox itself answered. The last file it holds came on 27 November.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="elsewhere">Look in another mailbox</button><button class="ui-btn" id="dates">Change the dates</button></div></div></div>
+</main>
+<script>
+/* ---- the business: Northgate Home, an online shop for kitchen and table. The same job in every option of this type:
+   86 files came to the bills mailbox in December. 79 become draft bills, 7 are left out. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc, money } = ui;
+const JOB = 'Enter the December supplier bills';
+/* supplier, number, account, days to pay (0: not on the bill), bills, lowest, highest, what for, new supplier */
+const BILLS = [
+  ['Southern Couriers', 'SC-90', 'Postage', 14, 14, 28, 96, 'Parcels to customers'], ['Portside Ceramics', 'PC-44', 'Stock purchases', 30, 9, 240, 1890, 'Stoneware mugs and bowls'],
+  ['Kestrel Packaging', 'KP-208', 'Packaging', 30, 8, 88, 460, 'Boxes and paper'], ['Fenwick Glassworks', 'FG-17', 'Stock purchases', 30, 8, 310, 2140, 'Carafes and tumblers'],
+  ['Alder Office Supplies', 'A-552', 'Office supplies', 14, 7, 19, 180, 'Printer paper and labels'], ['Harlow Linen Mills', 'HL-22', 'Stock purchases', 30, 6, 620, 2480, 'Aprons and tea towels'],
+  ['Marsh Timber', 'M-10', 'Stock purchases', 30, 5, 410, 1650, 'Oak bread boards'], ['Moreton Print and Sign', 'MP-3', 'Advertising', 14, 5, 65, 540, 'Leaflets and window signs'],
+  ['Brightwater Cleaning', 'BW-8', 'Cleaning', 0, 4, 165, 165, 'Weekly clean, showroom'], ['Hazel and Finch Candles', 'HF-0', 'Stock purchases', 30, 4, 180, 720, 'Beeswax candles', 1],
+  ['Delaney Repairs', 'DR-6', 'Repairs', 0, 3, 95, 380, 'Repairs in the warehouse', 1], ['Ashgrove Storage', 'AS-12', 'Rent', 0, 2, 890, 890, 'Storage unit 14'],
+  ['Northern Energy', 'NE-70', 'Electricity', 14, 2, 214, 488, 'Electricity'], ['Cobalt Internet', 'CI-41', 'Phone and internet', 14, 1, 109, 109, 'Internet, December'],
+  ['Tillstone Software', 'TS-9', 'Software', 14, 1, 1188, 1188, 'Stock planning, 12 months from 1 December'],
+].flatMap(([who, no, account, days, n, lo, hi, what, fresh], s) => Array.from({ length: n }, (_, i) => {
+  const share = ((s * 31 + i * 47 + 13) % 89) / 88, total = lo === hi ? lo : Math.round((lo + (hi - lo) * share) * 20) / 20 + (i % 3 ? 0.4 : 0), day = 1 + Math.floor((i + 0.4) * 23 / n);
+  return { who, no: no + String(11 + i * 7 + s), account, days, what, fresh: !!fresh, total: Math.round(total * 100) / 100, day, order: day * 100 + s };
+})).sort((a, b) => a.order - b.order).map((b, id) => ({ ...b, id, date: `${b.day} December`, gst: Math.round(b.total / 11 * 100) / 100 }));
+const sum = (list) => list.reduce((t, b) => t + b.total, 0), of = (who) => BILLS.filter((b) => b.who === who);
+const dueText = (b, days = b.days || 30) => ui.date.text(ui.date.addDays(ui.date.fromIso(`2026-12-${String(b.day).padStart(2, '0')}`), days));
+const LEFT = [
+  { file: 'scan_0219.pdf', kind: 'Cannot be read', why: 'The scan is too dark. It is one page, and only the word "Invoice" is clear.', from: 'warehouse@northgate.example, 9 December' },
+  { file: 'IMG_4471.jpg', kind: 'Cannot be read', why: 'The photo stops above the total. It is from Delaney Repairs, 17 December.', from: 'theo@northgate.example, 17 December' },
+  { file: 'PC-4440 copy.pdf', kind: 'Sent twice', why: 'The same number, date and amount as a Portside Ceramics bill that is entered.', from: 'accounts@portside.example, 21 December' },
+  { file: 'KP-20827.pdf', kind: 'Sent twice', why: 'The same number, date and amount as a Kestrel Packaging bill that is entered.', from: 'billing@kestrel.example, 15 December' },
+  { file: 'reminder SC-9018.pdf', kind: 'Sent twice', why: 'A reminder for a Southern Couriers bill that is entered.', from: 'accounts@southern-couriers.example, 23 December' },
+  { file: 'Statement December.pdf', kind: 'Not a bill', why: 'A statement from Fenwick Glassworks. It lists 8 bills, and all 8 are entered.', from: 'office@fenwick.example, 24 December' },
+  { file: 'Account summary.pdf', kind: 'Not a bill', why: 'A statement from Alder Office Supplies. It lists 7 bills, and all 7 are entered.', from: 'noreply@alder.example, 24 December' },
+];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+const el = (id) => document.getElementById(id), narrow = matchMedia('(max-width: 860px)');
+/* It read every bill twice. Where the two readings differ, or a supplier is new and the amount large, the bill goes to the top and is not approved with the rest. */
+const twice = (no, other) => ({ b: BILLS.find((x) => x.no.startsWith(no)), other });
+const A = twice('PC-44'), B = twice('FG-17'), C = twice('HF-0');
+A.b.doubt = { field: 'total', short: 'Amount read two ways', other: money(A.b.total + 600), long: `The paper has a fold there. The lines above it add up to ${money(A.b.total)}, so it took that.` };
+B.b.doubt = { field: 'date', short: 'Date read two ways', other: `${B.b.day + 6} December`, long: 'Two dates are on the paper. It took the one next to "Invoice date".' };
+C.b.doubt = { field: 'who', short: 'New supplier', other: '', long: 'Not in your list before, so it was added. The bank details on the paper were not entered.' };
+const DOUBT = [A.b, B.b, C.b], REST = BILLS.filter((b) => !b.doubt), CHECKED = [
+  ['Read twice, and both readings agree', '77 of 79', 'The other 2 stand at the top of the list.'], ['The lines add up to the total', '79 of 79', ''], ['Not entered before', '79 of 79', 'Compared with all bills since January 2025.'], ['The supplier is in your list', '72 of 79', '2 suppliers are new and send 7 of the bills. They were added.'],
+], NOT = [
+  { id: 'goods', name: 'Whether the goods arrived', why: 'It cannot see the warehouse list.', do: 'Compare with the warehouse list', long: `A bill can be right on paper for goods that never came. ${BILLS.filter((b) => b.account === 'Stock purchases').length} of the 79 bills are for stock, so these are the ones to compare.`, side: () => BILLS.filter((b) => b.account === 'Stock purchases').sort((a, b) => b.total - a.total).slice(0, 6), head: 'The largest stock bills' },
+  { id: 'prices', name: 'Whether the prices are what you agreed', why: 'It has no price lists.', do: 'Add price lists', long: 'It read what each bill says and did not compare it with an order or a price list. Prices that rose since the last bill from the same supplier are listed here.', side: () => [BILLS.find((b) => b.who === 'Kestrel Packaging'), BILLS.find((b) => b.who === 'Moreton Print and Sign')], head: 'Higher than last month' },
+];
+let tab, chosen, right, sent, entered;
+const row = (key, name, small, end, extra = '') => `<li><button class="ui-list__row pick" data-pick="${key}"${chosen === key ? ' aria-current="true"' : ''}><span class="ui-two"><span>${esc(name)}</span><small>${esc(small)}</small></span><span class="ui-list__end">${extra}${end}</span></button></li>`;
+const tick = (b) => right.has(b.id) ? `<span class="ui-row ui-small ui-muted" style="gap:4px">${icon('check', 'sm')}Right</span>` : '';
+const billRow = (b) => row(`b${b.id}`, b.who, b.doubt && !right.has(b.id) ? b.doubt.short : `${b.no}, ${b.date}`, `<span class="ui-num">${money(b.total)}</span>`, tick(b));
+function drawList() {
+  if (tab === 'entered') el('list').innerHTML = `<h2>Look at these first<span>${DOUBT.filter((b) => !right.has(b.id)).length} of 3 left</span></h2><ul class="ui-list">${DOUBT.map(billRow).join('')}</ul><h2>Read twice, both the same<span>76</span></h2><ul class="ui-list">${REST.map(billRow).join('')}</ul>`;
+  if (tab === 'left') el('list').innerHTML = ['Cannot be read', 'Sent twice', 'Not a bill'].map((k) => { const l = LEFT.filter((f) => f.kind === k); return `<h2>${k}<span>${l.length}</span></h2><ul class="ui-list">${l.map((f) => row(`f${LEFT.indexOf(f)}`, f.file, f.done ?? f.why, '')).join('')}</ul>`; }).join('');
+  if (tab === 'checks') el('list').innerHTML = `<h2>Not checked<span>2</span></h2><ul class="ui-list">${NOT.map((n, i) => row(`n${i}`, n.name, n.why, icon('chevron-right', 'sm'))).join('')}</ul><h2>Checked<span>4</span></h2><ul class="checks">${CHECKED.map(([a, n, s]) => `<li>${icon('check', 'sm')}<span>${a}</span><span class="ui-num">${n}</span>${s && `<small>${s}</small>`}</li>`).join('')}</ul>`;
+}
+const back = '<button class="ui-btn ui-btn--ghost back" data-back>' + icon('arrow-left') + 'All</button>';
+function drawProof() {
+  const i = +chosen?.slice(1), kind = chosen?.[0], p = el('proof');
+  if (kind === 'b') {
+    const b = BILLS[i], d = b.doubt, hit = (f, text) => d?.field === f && !right.has(b.id) ? `<mark>${text}</mark>` : text, plain = b.who === 'Harlow Linen Mills', net = plain ? b.total : b.total - b.gst, extra = net > 150 && b.account === 'Stock purchases' ? 18 : 0, next = DOUBT.find((x) => !right.has(x.id));
+    p.innerHTML = `${back}<div class="proof__head"><h2 tabindex="-1">${esc(b.who)}, ${b.no}</h2><div class="ui-row">${right.has(b.id) ? `<span class="ui-row ui-muted">${icon('check', 'sm')}You said it is right</span>` : `<button class="ui-btn" data-do="wrong">Correct it</button><button class="ui-btn" data-do="right">It is right</button>`}</div></div>
+      ${d && !right.has(b.id) ? `<div class="ui-alert ui-alert--warn" style="margin-bottom:16px">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${d.short}</p><p>${d.long}</p></div></div>` : ''}${right.has(b.id) && next ? `<p style="margin:0 0 16px"><button class="ui-btn" data-next="${next.id}">Next to look at: ${esc(next.who)}</button></p>` : ''}
+      <article class="ui-paper doc" aria-label="The bill as it came"><div class="doc__top"><span><b>${hit('who', b.who === 'Marsh Timber' ? 'T. Marsh' : esc(b.who))}</b><br>Tax invoice ${b.no}</span><span style="text-align:right">Invoice date<br>${hit('date', `${b.date} 2026`)}</span></div><div class="ui-spread"><span>${esc(b.what)}</span><span class="ui-num">${money(net - extra)}</span></div>${extra ? `<div class="ui-spread"><span>Delivery</span><span class="ui-num">${money(extra)}</span></div>` : ''}<dl class="ui-totals">${plain ? '' : `<dt>Before GST</dt><dd>${money(net)}</dd><dt>GST 10%</dt><dd>${money(b.gst)}</dd>`}<div class="ui-totals__sum"><dt>Total AUD</dt><dd>${hit('total', money(b.total))}</dd></div></dl></article>
+      <dl class="fields"><dt>Supplier</dt><dd>${esc(b.who)}</dd><span class="how${d?.field === 'who' && !right.has(b.id) ? ' hot' : ''}">${b.fresh ? 'New, added to your list' : b.who === 'Marsh Timber' ? '“T. Marsh” on the bill, same phone' : 'In your list'}</span><dt>Date</dt><dd>${b.date}</dd><span class="how${d?.field === 'date' && !right.has(b.id) ? ' hot' : ''}">${d?.field === 'date' && !right.has(b.id) ? `Or ${d.other}` : 'Read twice, the same'}</span><dt>Total</dt><dd class="ui-num">${money(b.total)}</dd><span class="how${d?.field === 'total' && !right.has(b.id) ? ' hot' : ''}">${d?.field === 'total' && !right.has(b.id) ? `Or ${d.other}` : 'Read twice, the same'}</span><dt>Due</dt><dd>${dueText(b)}</dd><span class="how">${b.days ? `${b.days} days, on the bill` : 'Not on the bill, 30 days taken'}</span><dt>Account</dt><dd>${b.account}</dd><span class="how">${b.fresh ? 'New supplier, chosen from the words' : 'As in November'}</span></dl>`;
+  } else if (kind === 'f') {
+    const f = LEFT[i], act = { 'Cannot be read': ['Type it in myself', 'Ask for a better copy'], 'Sent twice': ['Enter it anyway'], 'Not a bill': ['Enter it anyway'] }[f.kind];
+    p.innerHTML = `${back}<div class="proof__head"><h2 tabindex="-1">${esc(f.file)}</h2></div><p style="margin:0 0 4px">${esc(f.why)}</p><p class="ui-small ui-muted" style="margin:0 0 16px">From ${f.from}</p>${paper(f, i)}<div class="ui-row ui-row--wrap" style="margin-top:16px">${f.done ? `<span class="ui-row ui-muted">${icon('check', 'sm')}${f.done}</span>` : act.map((a) => `<button class="ui-btn" data-file="${i}" data-say="${a}">${a}</button>`).join('')}</div>`;
+  } else if (kind === 'n') {
+    const n = NOT[i];
+    p.innerHTML = `${back}<div class="proof__head"><h2 tabindex="-1">${n.name}</h2></div><p style="margin:0 0 16px;max-width:60ch">${n.long}</p><h3 class="ui-small ui-muted" style="margin:0 0 4px;font-weight:400">${n.head}</h3><ul class="ui-list ui-list--flush">${n.side().map((b) => `<li class="ui-list__row"><span class="ui-two"><span>${esc(b.who)}</span><small>${b.no}, ${b.date}</small></span><span class="ui-list__end"><span class="ui-num">${money(b.total)}</span></span></li>`).join('')}</ul><button class="ui-btn" style="margin-top:16px" data-later="${n.do}">${n.do}</button>`;
+  } else p.innerHTML = '';
+  el('split').classList.toggle('is-open', narrow.matches && open); p.scrollTop = 0;
+}
+/* What it saw: a dark scan, a photo without its end, or the copy beside the bill that is entered. */
+function paper(f) {
+  if (f.kind === 'Cannot be read') return f.file.startsWith('scan') ? '<div class="doc" style="background:var(--surface-2);height:220px;display:grid;place-items:center" role="img" aria-label="A scan that is almost evenly grey"><span class="ui-muted">Invoice</span></div>' : '<article class="ui-paper doc" style="border-bottom-style:dashed" aria-label="A photo that stops above the total"><div class="doc__top"><span><b>Delaney Repairs</b><br>Tax invoice DR-656</span><span style="text-align:right">Invoice date<br>17 December 2026</span></div><div class="ui-spread"><span>Roller door, warehouse</span><span class="ui-num">2 × $85.00</span></div><p class="ui-small" style="margin:14px 0 0">The photo ends here.</p></article>';
+  if (f.kind === 'Not a bill') { const l = of(f.why.includes('Fenwick') ? 'Fenwick Glassworks' : 'Alder Office Supplies'); return `<article class="ui-paper doc" aria-label="The statement"><div class="doc__top"><span><b>${l[0].who}</b><br>Statement, December 2026</span></div><dl class="ui-totals">${l.map((b) => `<dt>${b.no}, ${b.date}</dt><dd>${money(b.total)}</dd>`).join('')}<div class="ui-totals__sum"><dt>Balance</dt><dd>${money(sum(l))}</dd></div></dl></article>`; }
+  const b = BILLS.find((x) => x.no === (f.file.match(/[A-Z]+-\d+/) ?? [])[0]); return `<div class="ui-tablewrap"><table class="ui-table ui-table--compact"><thead><tr><th><span class="ui-sr">Field</span></th><th>Entered</th><th>This file</th></tr></thead><tbody><tr><td>Number</td><td>${b.no}</td><td>${b.no}</td></tr><tr><td>Date</td><td>${b.date}</td><td>${b.date}</td></tr><tr><td>Total</td><td class="ui-num">${money(b.total)}</td><td class="ui-num">${money(b.total)}</td></tr></tbody></table></div>`;
+}
+function drawHead() {
+  const wait = DOUBT.filter((b) => !right.has(b.id)), n = 79 - wait.length;
+  el('title').textContent = sent ? `${sent} bills approved` : '79 of 86 files are entered as bills';
+  el('lead').textContent = sent ? `${sent < 79 ? `${79 - sent} stay drafts until you have looked at them. ` : ''}Nothing is paid yet. Payments go out when you pay the bills.` : `${money(sum(BILLS))} in drafts. Nothing is approved or paid. 7 files were left out, each with a reason.`;
+  const b = el('approve'); b.hidden = sent >= n && !!sent; b.textContent = sent ? `Approve the other ${n - sent}` : `Approve ${n} bills`; if (sent && n - sent < 1) b.hidden = true;
+  el('note').textContent = sent ? '' : wait.length ? `${wait.length} wait until you have looked` : 'All 3 odd ones are looked at';
+}
+let open = false;
+function draw() { drawHead(); drawList(); drawProof(); }
+function choose(key, focus) { chosen = key; open = true; $$('[data-pick]').forEach((b) => b.dataset.pick === key ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); drawProof(); if (focus || narrow.matches) { $('#proof h2')?.focus(); if (narrow.matches) el('split').scrollIntoView({ block: 'start' }); } }
+const FIRSTS = { entered: () => `b${DOUBT[0].id}`, left: () => 'f0', checks: () => 'n0' };
+el('figs').addEventListener('ui:change', (e) => { if (!e.detail.value || e.detail.value === tab) return; tab = e.detail.value; chosen = FIRSTS[tab](); open = false; drawList(); drawProof(); el('list').scrollTop = 0; });
+el('list').onclick = (e) => { const b = e.target.closest('[data-pick]'); if (b) choose(b.dataset.pick); };
+el('list').onkeydown = (e) => { if (!/^Arrow(Up|Down)$/.test(e.key)) return; const all = $$('[data-pick]', el('list')), b = all[all.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1)]; if (b) { e.preventDefault(); b.focus(); if (!narrow.matches) choose(b.dataset.pick); } };
+el('proof').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if ('back' in b.dataset) { open = false; el('split').classList.remove('is-open'); $(`[data-pick="${chosen}"]`)?.focus(); return; }
+  if (b.dataset.do === 'right') { const id = +chosen.slice(1), y = el('list').scrollTop; right.add(id); drawHead(); drawList(); el('list').scrollTop = y; drawProof(); ($('[data-next]') ?? $('#proof h2')).focus(); ui.say(`Marked as right. ${el('note').textContent}`); }
+  if (b.dataset.next) choose(`b${b.dataset.next}`, true);
+  if (b.dataset.do === 'wrong') correct(BILLS[+chosen.slice(1)]);
+  if (b.dataset.file) { const f = LEFT[+b.dataset.file]; f.done = { 'Type it in myself': 'You type this one in', 'Ask for a better copy': 'Asked for a better copy just now', 'Enter it anyway': 'Entered as a draft, marked as possibly double' }[b.dataset.say]; drawList(); drawProof(); $('#proof h2').focus(); ui.toast(f.done, { action: 'Undo', onAction() { delete f.done; if (tab === 'left') { drawList(); drawProof(); } } }); }
+  if (b.dataset.later) ui.toast(`This opens “${b.dataset.later}”`);
+};
+/* Correcting happens where the value stands, with the paper still in sight. */
+function correct(b) {
+  const box = $('.fields', el('proof')), was = { total: b.total, day: b.day };
+  box.outerHTML = `<form class="ui-stack fix" style="margin-top:16px"><div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="fx-d">Day in December</label><input class="ui-input" id="fx-d" inputmode="numeric" value="${b.day}"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="fx-t">Total</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="fx-t" inputmode="decimal" value="${b.total.toFixed(2)}" aria-describedby="fx-e"></div></div></div><p class="ui-error" id="fx-e" hidden></p><div class="ui-row"><button class="ui-btn ui-btn--primary">Save as right</button><button class="ui-btn" type="button" data-cancel>Cancel</button></div></form>`;
+  $$('[data-do]', el('proof')).forEach((x) => { x.hidden = true; }); const f = $('.fix'), t = $('#fx-t'); (b.doubt?.field === 'date' ? $('#fx-d') : t).select();
+  $('[data-cancel]', f).onclick = () => { drawProof(); $('#proof h2').focus(); };
+  f.onsubmit = (e) => { e.preventDefault(); const v = +t.value.replace(/[$,\s]/g, ''), d = +$('#fx-d').value; const bad = !(v > 0) ? 'Type an amount, such as 1204.50' : !(d >= 1 && d <= 31) ? 'Type a day from 1 to 31' : ''; $('#fx-e').hidden = !bad; $('#fx-e').textContent = bad; if (bad) return (v > 0 ? $('#fx-d') : t).focus(); const set = (o) => { b.total = o.total; b.day = o.day; b.date = `${o.day} December`; b.gst = Math.round(o.total / 11 * 100) / 100; }; set({ total: v, day: d }); right.add(b.id); draw(); $('#proof h2').focus(); ui.toast('Corrected', { action: 'Undo', onAction() { set(was); right.delete(b.id); draw(); } }); };
+}
+el('approve').onclick = () => { const before = sent; sent = 79 - DOUBT.filter((b) => !right.has(b.id)).length; drawHead(); el('title').focus(); ui.toast(`${sent - before} bills approved`, { action: 'Undo', ms: 10000, onAction() { sent = before; drawHead(); } }); };
+el('elsewhere').onclick = () => ui.toast('This lets you choose a mailbox'); el('dates').onclick = () => ui.toast('This lets you change the dates');
+narrow.addEventListener('change', () => { open = false; drawProof(); });
+function begin(state) {
+  right = new Set(); sent = 0; open = false; tab = { 'left-out': 'left', 'not-checked': 'checks' }[state] ?? 'entered'; chosen = FIRSTS[tab](); if (state === 'approved') sent = 76; draw();
+  queueMicrotask(() => { $$('#figs [role="tab"]').forEach((t) => { t.setAttribute('aria-selected', t.dataset.value === tab); t.tabIndex = t.dataset.value === tab ? 0 : -1; }); });
+}
+begin(ui.state); document.addEventListener('ui:state', () => begin(ui.state));
+</script>
+</body>
+</html>

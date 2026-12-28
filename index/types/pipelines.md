@@ -78,7 +78,7 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 
 - Best for One view for a sales team: **Pipeline board**. Three of five goals reached at both widths in one to five presses, and moving a deal was one drag.
 - Best for Never forgetting a customer: **Deal list by next activity**. Four presses at both widths, and the filter names exactly those deals. Ease 7 of 7.
-- Best for Correcting many deals: **Deal table by stage**. The only one to reach four of five goals; next activity took three presses and stage two, in the row.
+- Best for Correcting many deals: **Deal table by stage**. Four of five goals reached; next activity took three presses and stage two, in the row.
 - Best for What a month will bring: **Forecast by close date**. The late signature took one drag, and the page wrote out what both months lost and gained. The table needed nine presses.
 - Best for A weekly look at what moved: **Pipeline changes this week**. The only one that could compare with a week ago, without a press for the totals.
 - Best for Complete details at every stage: **Required fields per stage**. Closing a lost deal scored 7 of 7 and also asked which supplier won. It needs another view beside it to find deals.

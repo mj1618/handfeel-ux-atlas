@@ -4,12 +4,12 @@
 The accepted answer comes right under the question, the others follow by votes.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Questions with an answer: support, how-to, courses, internal help. Visitors come from a search.
 - Avoid when: It is about opinions or news. Votes then decide who is right.
 - Gains: Done in a minute: question, answer, proof that it worked; Side talk stays in closed comments; Weak answers sink by themselves
-- Costs: Early answers collect the votes; a better late one stays low; Somebody has to accept, and many never do; New comments are spread over the page
+- Costs: Early answers collect the votes; a better late one stays low; Somebody has to accept, and many never do; New comments are spread over the page: 9 presses for 9 posts; Objections hide in closed comments
 - Seen in: Stack Overflow (votes decide the order), Microsoft Q&A (accepted answer always first), GitHub Discussions
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/best-answer-first.html (add `?state=unsolved`, `?state=outdated`, `?state=closed`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/best-answer-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/best-answer-first-phone.jpg)
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Every post has a number and an address. The number works as a link when somebody writes #20.
-- What is half written is kept for each post. After Escape the button says "Go on writing".
+- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing".
 - After posting: the page goes to the new post, and a message offers Undo for 6 seconds. Undo brings the text back into the field.
 - Deleted by you: one line in its place with Undo. Deleted by others or removed by a moderator: one line that says which of the two, and the reason. The numbers of the others never change.
 - A reply that arrives while you read waits behind "Show 1 new reply". The page does not move by itself.
@@ -45,6 +45,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Accepting does not move the answer either. It can be undone.
 - Folded to one line: under 5 votes, not new, and more than four answers in all.
 - A comment answers an answer. There is no second level; "To Tom, #21" says whom it is for.
+- While you write, everything that floats at the bottom goes away: messages, the way back, the steps through new posts. A second press on Post, or Escape while it is sending, does nothing.
 
 ## States
 
@@ -63,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The votes move from the left into the row of buttons under the text. Everything else keeps its order.
+The votes move from the left into the row of buttons under the text. The button for the comments gets a line of its own below them. Everything else keeps its order.
 
 ## Accessibility
 
@@ -90,3 +91,11 @@ The votes move from the left into the row of buttons under the text. Everything 
 - [Help article with side navigation](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-article-with-side-navigation.md) in Help centres, articles and portals: The article stands between a list of all articles and the headings of this page.
 - [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
 - Alternative to [Split view](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/split-view-discussion.md): All answers in a list on the left; the one you pick is open on the right.
+
+## Tested by agents, not by people
+
+- Feel: Done before you press anything, as long as the accepted answer is the right one for you.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5.1 of 7
+- Easy: Advice and result are on the first screen; The field opens right under the answer you comment on
+- Hard: Nine presses for nine new posts, one at a time; That the advice failed for somebody shows only after opening 11 comments; Three answers have to be opened to compare the objections
+- Verdict: ship

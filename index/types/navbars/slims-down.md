@@ -3,7 +3,7 @@
 
 Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Long articles, guides and product pages, above all on phones.

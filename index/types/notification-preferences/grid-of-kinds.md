@@ -4,12 +4,12 @@
 A table: kinds of notifications down, channels across, a box where they meet.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with two or more channels and people who want exact control
 - Avoid when: There is one channel, or fewer than about five kinds
 - Gains: Every combination can be seen and set on one page; A whole channel is changed with one press; It is clear what is always sent and what a channel cannot carry
-- Costs: Twelve kinds are already 36 boxes to look at; It does not fit on a phone and needs another form there; It says nothing about how much each box will send
+- Costs: Twelve kinds are already 36 boxes to look at; It does not fit on a phone: there every kind opens a sheet, and one change takes four presses instead of two; It says nothing about how much each box will send
 - Seen in: Jira (in-app, email or both per kind), GitHub (email or on GitHub per category)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/grid-of-kinds.html (add `?state=many`, `?state=required`, `?state=blocked-by-browser`, `?state=save-failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/grid-of-kinds.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/grid-of-kinds-phone.jpg)
@@ -87,3 +87,11 @@ No table. Each kind is a row with its channels in words: “Email, desktop”, o
 - [Notification level presets](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
 - [Checkbox group with select all](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+
+## Tested by agents, not by people
+
+- Feel: Exact and calm on a wide screen. On a phone the same change takes twice as many presses.
+- Reached 4 of 10 goals, 1.2 presses on average, ease 2.8 of 7
+- Easy: Finding the row by its example; Seeing at a glance where each kind goes; The bar at the bottom counts what is not saved
+- Hard: A press on the dash in the first row turns the whole column on before it turns it off; By keyboard every box is its own stop, so the lower groups are far away
+- Verdict: ship

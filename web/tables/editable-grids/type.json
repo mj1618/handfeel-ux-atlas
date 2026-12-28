@@ -52,7 +52,12 @@
     {
       "if": "The same change often belongs to variants or items at the same price",
       "use": "same-for-similar-rows",
-      "because": "Add it to inline cell editing. One press replaces five more edits, and it can be ignored."
+      "because": "Add it to inline cell editing. Four equal prices took three presses, against five one by one, and it can be ignored."
+    },
+    {
+      "if": "A text column can be put together from words already in the other columns",
+      "use": "show-it-how",
+      "because": "Two typed titles filled 14 more in the test, and one press corrected the rows with a second reading. For numbers it does nothing."
     }
   ],
   "compare": {
@@ -68,7 +73,7 @@
       "cell-by-cell": [
         "A few scattered values",
         "Leaving the cell",
-        "Checked per cell, Undo",
+        "Bad values refused, Undo",
         "Nothing: click a value",
         "Good: boxes per row",
         "Medium: focus, errors, undo"
@@ -76,9 +81,9 @@
       "one-column-open": [
         "One value in every row",
         "Leaving the field",
-        "Odd numbers are questioned",
+        "Odd ones questioned, bad ones refused",
         "Nothing: open fields",
-        "Best: big field, Next button",
+        "Best: big field, Next. No Undo button",
         "Low"
       ],
       "like-a-spreadsheet": [
@@ -100,7 +105,7 @@
       "change-now-apply-later": [
         "Many changes, one decision",
         "Apply, after a review",
-        "Old and new before it is live",
+        "Odd ones first in a review",
         "A little: nothing is live yet",
         "Good: review fills the screen",
         "High: drafts, conflicts, dates"
@@ -108,7 +113,7 @@
       "same-for-similar-rows": [
         "Same change, many variants",
         "Cell at once, others on a press",
-        "Shown first, Undo for all",
+        "Shown first, Undo step by step",
         "Nothing: it offers itself",
         "Good: bar at the bottom",
         "Medium: rules for similar"
@@ -116,7 +121,7 @@
       "show-it-how": [
         "Filling a whole text column",
         "Keep, after looking",
-        "Doubtful ones are held back",
+        "Doubtful held back; slips are not",
         "A little: type two first",
         "Good, for short lists",
         "High: finding the pattern"
@@ -137,12 +142,14 @@
     "Nobody can tell what is editable, because the box only appears on hover. On touch show the box always",
     "Escape and clicking away do the same thing. Escape puts back, clicking away saves",
     "Columns change width when a cell opens, so the whole table jumps",
+    "Undo takes back the last saved value but leaves a refused one standing in red. Take the refused one out first",
     "The row sorts itself away the moment the value changes. Keep it in place until the next sort",
     "Locked cells look like the others and just do nothing. Say why when pressed",
     "Pasting stops at the first bad value, or drops bad values without a word",
     "Saving says nothing. Show saving, saved and not saved in one fixed place",
     "Two people edit the same cell and the last one wins silently",
-    "Arrow keys move between cells while somebody is correcting a word inside one"
+    "Arrow keys move between cells while somebody is correcting a word inside one",
+    "A message under the active cell covers the next cell down, just where the person is heading. Put it beside the cell"
   ],
   "usedIn": [
     "stock-control",
@@ -326,13 +333,14 @@
           "Column widths are fixed, so nothing moves when a cell opens",
           "Prices take 19.50, $19.50, +5%, +1.50 and -2, where a plus or minus counts from the present value. Whole numbers take +12 and -2",
           "Check when the cell is left, not on every key. A refused value stays in the cell in red with the reason under it, and nothing is saved",
-          "Enter and Tab stay in a refused cell. Clicking away leaves it red, and the line on top reads \"1 not saved, show\", which leads back to it",
+          "Enter and Tab stay in a refused cell with the text selected, so typing again replaces it. Clicking away leaves it red, and the line on top reads \"1 not saved, show\", which leads back to it",
           "Money is stored and shown with two decimals",
           "If nothing changed, nothing is saved and nothing is shown",
           "The row stays where it is after a change, even if the table is sorted by that column, until the next sort",
-          "Undo takes back one value at a time, in order, and puts the focus on it",
+          "Undo takes back one value at a time, in order, and puts the focus on it. A refused value that was never saved goes first",
           "If somebody else changed the cell while it was open: show their value and name, with \"Use my $19.50\" and \"Keep $19.00\". Do not choose for them",
-          "Without a connection values stay in the table with a mark, and are sent later"
+          "Without a connection values stay in the table with a mark, and are sent later",
+          "Prices over $99,999 and counts over 99,999 are refused with the reason. If the price is under the cost, Margin says \"Loss\" and not a large negative percentage"
         ],
         "states": [
           "Rest, pointed at, focused, open, saving, saved: all shown under the table in the demo",
@@ -424,7 +432,8 @@
           "Only one column at a time",
           "A page of boxes is no pleasure to read",
           "Needs its own screen or mode, apart from the normal table",
-          "Empty and \"the same as before\" must be kept apart"
+          "Empty and \"the same as before\" must be kept apart",
+          "A wrong entry on a phone is retyped, there is no Undo button"
         ]
       },
       "seenIn": [
@@ -435,9 +444,9 @@
         "anatomy": [
           "Title that names the job, \"Update stock\", and a switch for the column to fill: Stock or Prices",
           "Search field that jumps to a product, and a filter with counts: All 24, To do 20, To check 1",
-          "Rows: product with SKU, the present value, the open field, the difference, and at the end \"Saved\" or a small button \"Same\"",
+          "Rows: product with SKU, the present value, the open field, the difference, and at the end \"Saved\" or a small outlined button, Same for counts and Keep for prices",
           "A line under the product name when a value is odd or refused",
-          "Bar at the bottom that stays: \"4 of 24 entered\", a progress bar, and on a phone a large Next button"
+          "Bar at the bottom that stays: \"4 of 24 entered\", a progress bar, a button \"2 to check\" when something is odd or refused, and on a phone a large Next button"
         ],
         "flow": [
           "The first empty field has the focus when the page opens",
@@ -455,7 +464,11 @@
           "To check lists the questioned and the refused ones",
           "With To do switched on, a row stays until you leave it, so nothing jumps while you type",
           "Rows keep the order of the shelf or the list. Entering a value never sorts",
-          "Changing between Stock and Prices keeps what was entered in both"
+          "Changing between Stock and Prices keeps what was entered in both",
+          "The first press in a field selects its value, so typing replaces it. A press on the dollar sign counts as a press in the field",
+          "Undo with Ctrl or Cmd + Z takes back one entry at a time and returns to its row. While a value is half typed, the browser takes back the typing first",
+          "A price below cost is refused. Prices over $99,999 and counts over 99,999 are refused with the reason. If the price is under the cost, Margin says \"Loss\" and not a large negative percentage",
+          "The row in use scrolls clear of the bar at the bottom"
         ],
         "states": [
           "Nothing entered: all fields empty, \"0 of 24 entered\"",
@@ -469,9 +482,10 @@
           "Enter or Down: save and next row. Up or Shift + Enter: save and previous row",
           "=: the same as before, and next",
           "Escape: back to what was saved",
+          "Ctrl or Cmd + Z: take back the last entry",
           "/: search field. Enter there: jump to the match"
         ],
-        "phone": "The best option on a phone. Name, SKU and present value on the left, a 48 px field on the right. Number keyboards have no Enter, so the bar at the bottom has a large Next button that keeps the keyboard open.",
+        "phone": "The best option on a phone. Name, SKU and present value on the left, a 48 px field on the right. Number keyboards have no Enter, so the bar at the bottom has a large Next button that keeps the keyboard open. There is no undo key on a phone: tap the row and type again, the old value stands beside the field.",
         "a11y": [
           "Each field is named: \"Counted, Stoneware mug, Sage\"",
           "The question or reason under the name describes the field",
@@ -585,7 +599,8 @@
           "Click a head cell for the whole column, a row number for the row, the corner for everything",
           "Status takes the first letters: \"a\" becomes Active",
           "Only the rows on screen are in the page, plus a few above and below, so 5,000 rows scroll like 50",
-          "Text selection of the browser is off in the grid; copying always means cells"
+          "Text selection of the browser is off in the grid; copying always means cells",
+          "A price below cost is refused like any other bad value. Prices over $99,999 and counts over 99,999 are refused with the reason. If the price is under the cost, Margin says \"Loss\" and not a large negative percentage"
         ],
         "states": [
           "One cell: \"Price, row 5 of 340\"",
@@ -602,7 +617,7 @@
           "Delete: empty the block. Numbers of items become 0, a price refuses to be empty",
           "Shift + Space: the whole row"
         ],
-        "phone": "For small corrections only. Rows are 44 px, number and name stay in view, the rest scrolls sideways. A tap selects, a second tap edits. The block is made larger by dragging a round handle, a normal swipe scrolls. The value is edited in a field at the bottom, beside Fill down, with sum and average above.",
+        "phone": "For small corrections only. Rows are 44 px, number and name stay in view, the rest scrolls sideways. A tap selects, a second tap edits. The block is made larger by dragging a round handle, a normal swipe scrolls. The value is edited in a field at the bottom, beside Fill down, with sum and average above. The first tap in that field selects the value, so typing replaces it.",
         "a11y": [
           "role grid with aria-rowcount for all rows, aria-rowindex on each, aria-multiselectable and aria-selected",
           "The grid keeps the focus and points at the active cell with aria-activedescendant, so it survives rows being removed while scrolling",
@@ -678,7 +693,7 @@
           "Little to build"
         ],
         "costs": [
-          "Three presses more for a single value",
+          "Two presses for every row, even for a single value",
           "One row at a time: slow for lists",
           "All fields must fit in the width of the table",
           "The row grows, so the rows under it move a little"
@@ -707,12 +722,13 @@
           "With unsaved changes, Edit on another row keeps the first open, moves the focus to its Save button and says \"Save or cancel Stoneware mug, Clay first.\"",
           "The other Edit buttons are not greyed out: pressing one explains why it has to wait",
           "Double-clicking a cell opens the row with the focus in that field",
-          "Checks run on Save: name present, SKU not used twice, sale price below price and above cost. The first problem is named under the row, its field turns red and gets the focus",
+          "Checks run on Save: name present, SKU not used twice, price at or above cost, sale price below price and above cost, no negative or huge amounts. The first problem is named under the row, its field turns red and gets the focus with its value selected",
           "The message goes away as soon as something is typed",
-          "Cancel and Escape drop the changes without asking, and \"Changes not kept\" offers Bring back",
+          "Cancel and Escape drop the changes without asking, and \"Changes not kept\" offers Bring back. Escape works anywhere in the open row, also on its buttons",
           "Save without changes just closes the row",
           "Add product opens an empty row at the top. Only name and price are needed, and the button says Add",
-          "Columns keep their widths, so fields stand exactly under their heads"
+          "Columns keep their widths, so fields stand exactly under their heads",
+          "Undo in the message, or Ctrl or Cmd + Z when no row is open, takes back the last saved row, then the one before"
         ],
         "states": [
           "Rest: plain table",
@@ -726,8 +742,9 @@
         "keyboard": [
           "Tab: through the fields, then Cancel and Save",
           "Enter in a field: save the row",
-          "Escape: cancel",
-          "Rest of the table: ordinary tab order over the Edit buttons"
+          "Escape: cancel, from any field or button of the row",
+          "Rest of the table: ordinary tab order over the Edit buttons",
+          "Ctrl or Cmd + Z with no row open: take back the last saved row"
         ],
         "phone": "In the list each row shows name, price, stock, status and Edit. The open row becomes a form in place: a label above every field, two fields side by side where they are short, and Cancel and Save at full width below.",
         "a11y": [
@@ -797,7 +814,8 @@
           "Two more steps for every small change",
           "People forget to apply: the bar must stay in view",
           "Others may change the same values meanwhile",
-          "Drafts have to be stored somewhere"
+          "Drafts have to be stored somewhere",
+          "Odd values are ticked already: a hurried Apply still sends them"
         ]
       },
       "seenIn": [
@@ -825,15 +843,16 @@
         "behaviour": [
           "Editing works as in inline cell editing: click, type, Enter goes down",
           "Typing the old value again removes the mark: it is no change any more",
-          "With a changed cell open, a line under it shows the live value and \"Put $18.00 back\"",
+          "With a changed cell active, a small note beside it shows the live value and \"Put $18.00 back\". It stands to the right, or left at the edge, so it never covers the next cell down. On a phone it is under the box",
           "Calculated cells already use the new values",
-          "Odd means: below cost, up or down by 40% or more, or changed by somebody else in the meantime. These are allowed but come first in the review. Impossible values never enter the set",
+          "Odd means: below cost, up or down by 40% or more, or changed by somebody else in the meantime. These are allowed but come first in the review. Letters and amounts over $99,999 never enter the set",
           "The button always counts what will really happen: \"Apply 8 changes\", \"Schedule 8 changes\"",
           "Lines without a tick stay in the table as waiting changes",
           "Applying is all or nothing. If it fails nothing is live, and the set is still there",
           "Undo all brings the old values back and puts the changes back into the set. A scheduled set can be called off the same way",
           "Discard drops the set without asking, and a message offers Bring back",
-          "The set is stored for the person, so closing the page loses nothing. Opening it again shows the bar"
+          "The set is stored for the person, so closing the page loses nothing. Opening it again shows the bar",
+          "Ctrl or Cmd + Z takes back one value at a time until the set is applied or discarded. A refused value goes first"
         ],
         "states": [
           "No changes: no bar at all",
@@ -846,6 +865,7 @@
         ],
         "keyboard": [
           "In the table: as in inline cell editing",
+          "Ctrl or Cmd + Z: take back the last value",
           "Tab from the table: Discard, then Review",
           "In the review: Tab and Space for the ticks, Escape goes back to the list and keeps everything"
         ],
@@ -934,6 +954,7 @@
       "spec": {
         "anatomy": [
           "The table and inline cell editing as usual",
+          "At the top right \"Saved\" or \"1 not saved\", and Undo",
           "After an edit, the changed row is tinted",
           "In the similar rows the cell shows the old price struck through, the offered price in the accent colour, and a ticked checkbox",
           "A bar floating at the bottom: \"Stoneware mug, White is saved. Do the same for\", then up to three groups as buttons, a choice of how when prices differ, \"Change 3 more\", and a cross"
@@ -949,26 +970,31 @@
           "Groups, closest first: the other colours or sizes of the same product, everything that had the same old price, everything from the same supplier. Groups with the same rows are shown once, empty ones not at all",
           "No group, no bar",
           "Rows that have the new price already are not counted",
-          "If all prices in the group were equal, the offer is the same price. If they differ, it is the same percentage, with the same amount or the same price to choose",
+          "If all prices in the group were equal, the offer is the same price. If they differ, it is the same percentage, with the same amount or the same price to choose. Colours or sizes that share one price stay together and are offered the same new price",
           "Offered prices are rounded to the cent and shown in full before the press",
-          "Clicking an offered cell takes its tick off or puts it back; the count on the button follows",
-          "One Undo takes back the extra changes, not the first edit",
+          "Clicking an offered cell takes its tick off or puts it back; the count on the button follows. Typing a number in an offered cell gives that row its own price, so going down the list by keyboard still works",
+          "Undo goes back step by step: first the extra changes together, then the first edit. A refused value goes before both",
           "The bar covers no row that is part of the edit, and the page scrolls far enough to see the last one",
-          "If offers are closed three times in a row, stop: \"No more offers for today\", with Keep offering"
+          "If offers are closed three times in a row, stop: \"No more offers for today\", with Keep offering",
+          "Rows with a price typed by hand are never offered another one",
+          "An offered price below cost starts without its tick",
+          "A typed price below cost is refused. Prices over $99,999 and counts over 99,999 are refused with the reason. If the price is under the cost, Margin says \"Loss\" and not a large negative percentage"
         ],
         "states": [
           "Offer with equal prices: one button to press",
           "Offer with different prices: a choice of how, \"Same rise, +7.1%\"",
           "Wider group chosen: more rows marked",
           "Some ticks off: \"Change 2 more\"",
-          "Done: message with Undo",
+          "Done: message with Undo, which also stays at the top",
           "Nothing similar: only \"Saved\""
         ],
         "keyboard": [
           "Ctrl or Cmd + Enter: accept the offer",
           "Escape: close it",
+          "A number on an offered cell: type its own price",
           "Space on an offered cell: tick on or off",
-          "Tab after the table: groups, how, Change, close"
+          "Tab after the table: groups, how, Change, close",
+          "Ctrl or Cmd + Z: back one step"
         ],
         "phone": "Name and price only. Offered prices show in the rows, and the bar sits at the bottom edge with groups on top and one wide button under them.",
         "a11y": [
@@ -1040,7 +1066,8 @@
           "Only finds patterns that are really in the other columns",
           "Suggestions look finished, so people skim them",
           "Hard to build well",
-          "People do not expect it: it needs a line that explains it"
+          "People do not expect it: it needs a line that explains it",
+          "Typed text cannot be checked: a typing slip is saved as it is"
         ]
       },
       "seenIn": [
@@ -1051,7 +1078,7 @@
       "spec": {
         "anatomy": [
           "A table with the known columns on the left and the column to fill on the right: here product, colour or size, SKU, then online title",
-          "One line above that says what to do now",
+          "Title, \"2 of 24 saved\" and Undo. Under it one line that says what to do now",
           "Typed titles in normal text with a small \"Typed\" at the end",
           "Suggested titles in grey italics",
           "Doubtful suggestions with a warning sign, the reason, Keep, and the other reading as a button",
@@ -1066,14 +1093,15 @@
         ],
         "behaviour": [
           "Suggestions start after two examples, because one can be read in too many ways",
-          "A title is taken as pieces of the other columns, in any order, as written, in small letters or in capitals, with fixed text between them",
+          "A title is taken as pieces of the other columns, in any order, as written, in small letters or in capitals, with fixed text between them. The last word of the product is a piece too, so \"Mug\" gives \"Bowl\" for a bowl",
           "Among the patterns that fit all examples, the one with the least fixed text wins",
           "Nothing is saved until it is kept. Suggestions disappear if the page is closed",
-          "Doubtful means: a piece is missing in that row (\"No colour or size\"), another pattern fits the examples just as well, or the result is longer than 48 characters. Doubtful ones are never part of Keep all",
+          "Doubtful means: a piece is missing in that row (\"No colour or size\"), another pattern fits the examples just as well, a fixed word belongs only to the product of the examples (\"No “mug” in this product\"), or the result is longer than 48 characters. Doubtful ones are never part of Keep all",
           "Typing over a suggestion makes it an example, and the pattern is worked out again at once",
           "Values typed by hand are never changed",
-          "If no pattern fits: \"No pattern found yet\", with the advice to type them alike. No suggestion is better than a bad one",
-          "Not now hides the suggestions until the next title is typed"
+          "If most examples agree and one does not, the pattern stays and the bar says \"1 typed another way, left as it is\". If no two agree: \"No pattern found yet\", with the advice to type them alike. No suggestion is better than a bad one",
+          "Not now hides the suggestions until the next title is typed",
+          "Undo, at the top or with Ctrl or Cmd + Z, goes back one step: a typed title, a choice between two readings, or a whole Keep"
         ],
         "states": [
           "Start: empty column and the line that asks for two examples",
@@ -1085,7 +1113,8 @@
         "keyboard": [
           "Arrow keys, Enter, Escape: as in inline cell editing",
           "Enter on a suggestion opens it with the text ready to change; Enter again keeps it",
-          "Ctrl or Cmd + Enter: keep all that are sure"
+          "Ctrl or Cmd + Enter: keep all that are sure",
+          "Ctrl or Cmd + Z: back one step"
         ],
         "phone": "Each product is a block with the title in a box under it. Doubtful ones have their buttons under the text. The bar sits at the bottom edge with both buttons side by side.",
         "a11y": [

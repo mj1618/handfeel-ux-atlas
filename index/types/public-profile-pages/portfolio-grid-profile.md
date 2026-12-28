@@ -35,12 +35,14 @@ Rebuild it with the product's own components.
 
 - Previous and next follow the filter and go around at both ends
 - The large first picture appears only in All, never in a filtered group
-- "Show all 19 reviews" puts the rest under the first three, inside the panel, and the focus goes to the fourth
+- "Show all 19 reviews" puts the rest under the first three, inside the panel, and the focus goes to the fourth. The order (Newest, Lowest first) stands beside the heading and always looks at all 19
 - Follow works at once, no question. The button turns into a plain "Following" with a tick and keeps its width, so Message does not move. The follower count goes up by one. Pressing it again unfollows, with Undo in the message at the bottom
 - Block and Report live in the "more" menu next to the main buttons, on every layout and always in the same order: copy link, block, report
 - Names under the pictures are always visible, not only under a pointer
 - A long name is cut under a picture and complete when it is open
 - The filter row is left out when there is only one type
+- Back closes an opened picture or the About panel first and leaves the page only after that
+- A double press on Follow or Send counts once, and never presses what lies under a box that has just closed
 
 ## States
 
@@ -61,7 +63,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Name and line on top, then Follow, Message and About in one row. The filters scroll sideways and stay under the top bar. The first picture takes the full width, the others two columns. An opened picture comes from below with its facts under it, and About fills the screen.
+Name and line on top, then Follow, Message and About in one row. The filters scroll sideways and stay under the top bar. The first picture takes the full width, the others two columns. An opened picture comes from below with its facts under it, and About fills the screen. The top bar shows the name once the line has gone.
 
 ## Accessibility
 
@@ -95,9 +97,9 @@ Name and line on top, then Follow, Message and About in one row. The filters scr
 
 ## Tested by agents, not by people
 
-- Feel: The work speaks at once and is a pleasure to go through. Everything about trust is one long panel away.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 5.1 of 7
-- Easy: A large picture in one press, and arrow keys go on to the next; Filters by type, and previous and next stay inside the filter
-- Hard: Reviews and checks are under words, facts and services in one panel; Nothing in the grid says how old the work is
-- Still open: Reviews in the panel cannot be ordered by mark; On a phone Follow and Message scroll away
+- Feel: The work speaks at once. Prices and reviews share one long panel, one press away.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 5.7 of 7
+- Easy: The right picture large in one press, and the arrows go on to the next; Previous and next stay inside the chosen filter; Back closes the picture or the panel and leaves you at the same place
+- Hard: Nothing in the grid has a date; The full list of projects is under the last picture
+- Still open: No dates in the grid; On a phone Follow and Message scroll away
 - Verdict: ship-with-caveats

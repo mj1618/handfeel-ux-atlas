@@ -36,9 +36,9 @@ Rebuild it with the product's own components.
 - The part that changed gets a pale mark for 0.7 seconds and scrolls into view if it was outside
 - Pay within holds days, and the page shows the date they lead to. Another date opens a date field for the exact day
 - A deposit larger than the total is lowered to the total, with a note
-- A sent invoice cannot be edited. Correct a copy makes a new draft with the next number, and its status keeps saying which invoice it replaces. Sending it also sends a credit note that cancels the first
+- A sent invoice cannot be edited. Correct a copy makes a new draft with the next number, and its status keeps saying which invoice it replaces. Sending it also sends a credit note that cancels the first. After sending, the page no longer reacts to the pointer
 - The preview stays in place while the form scrolls
-- While a line is open the quantity is marked for typing. A press on another part of the page closes the line and goes there
+- While a line is open the quantity is marked for typing, and a press marks any other figure. A press on another part of the page closes the line and goes there
 
 ## States
 
@@ -91,8 +91,7 @@ Only the form. A bar at the bottom holds the amount due, Preview and Review and 
 ## Tested by agents, not by people
 
 - Feel: Calm and reassuring. The page changes as you type, so there is little left to check before sending.
-- Reached 10 of 10 goals, 3 presses on average, ease 6.1 of 7
-- Easy: The changed line is visible on the page while it is being typed; Email and payment page can be read before sending; Correcting a sent invoice is one button, and the draft keeps saying what it replaces
-- Hard: Only one line is open at a time, so long invoices take longer; An exact due date needs one more choice first; On a phone the page is behind Preview
-- Still open: Saving and Saved are announced to screen readers after every change
+- Reached 10 of 10 goals, 3 presses on average, ease 6.3 of 7
+- Easy: Nothing to open to see what goes out: page, email and payment page are there; The changed line shows on the page while it is typed; Correcting a sent invoice is one button, and the draft keeps saying what it replaces
+- Hard: Only one line is open at a time, so long invoices take longer; A correction takes six presses, the most of all; On a phone the page is behind Preview
 - Verdict: ship

@@ -34,14 +34,14 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Saved as a draft by itself after every change. Pressing a cell marks its text, so typing replaces it
+- Saved as a draft by itself after every change. Pressing a cell, a figure or a date marks all of it, so typing replaces it
 - GST is worked out once on the sum of all lines with GST and then rounded, so it matches the tax return. Lines without GST are summed apart
 - Switching to prices with GST converts what was typed. If rounding moves the total by a cent, a note says by how much
 - A new date moves the due date along. A due date set by hand stays put, even when the customer changes. A due date typed without a year is the next such day after the invoice date, and one that cannot be read stops the sending
 - A number already used is refused at once, names the customer it was used for and offers the next free one
 - Foreign currency: prices are converted once and can be undone. The amount in the home currency is shown small under the total
 - A line is checked when somebody leaves it, not while they type. The list of faults gets shorter with each repair and goes away with the last one
-- A sent invoice is locked. A credit note starts at nothing and takes back some or all of a line. It lowers what is owed. Later ones can only take back what is left, and each is listed in the history with its own number
+- A sent invoice is locked. A credit note starts at nothing. Type how many to take back and the amount follows, or type only an amount when the price was wrong. It cannot be more than what is left on the line, and says so. If more is credited than is still owed, it says how much to pay back. Each one is listed in the history with its own number
 - Other ways to finish: approve without sending, send and start another, leave as a draft
 
 ## States
@@ -51,12 +51,12 @@ Rebuild it with the product's own components.
 - Three faults: list at the top, red fields, the reason under each line
 - Foreign currency: rate and date, no GST, home amount
 - Sent: locked, with payment, history and correction
-- Credit note: quantity to take back per line, new amount owed
+- Credit note: units or an amount per line, a reason, and what is left to pay
 
 ## Keyboard
 
 - Tab: through the facts, then across each line
-- Enter: from product to quantity, from any other field to the next line. Shift + Enter: the line above
+- Enter: from product to quantity, or to the price for a one-off line, where the quantity is 1. From any other field to the next line. Shift + Enter: the line above
 - Arrow up, arrow down: same column, other line
 - Enter in the empty line: on to the note
 - Ctrl or Cmd + Enter: review and send
@@ -71,6 +71,7 @@ Facts stack, two per row where they are short. The table becomes a list with one
 - The fault list takes the focus and is an alert. Its links go to the fields
 - Faults are tied to their field with aria-describedby
 - Saving is announced politely, totals are not read out on every key
+- After sending, the focus goes to the name of the invoice at the top
 
 ## Wording
 
@@ -97,9 +98,8 @@ Facts stack, two per row where they are short. The table becomes a list with one
 
 ## Tested by agents, not by people
 
-- Feel: Quick and exact. Type down the table and it keeps up, but it never looks like the thing you are sending.
-- Reached 10 of 10 goals, 2.5 presses on average, ease 6.3 of 7
-- Easy: Every field of a line is one press or Tab away; A forgotten item goes in the waiting empty row in two presses; Faults, including a date that cannot be read, are listed with links before anything is sent
-- Hard: You have to open Preview to see the page; A long product name is cut off in its cell; A partly wrong invoice ends as two papers: invoice and credit note
-- Still open: Saving and Saved are announced to screen readers after every change
+- Feel: Quick and exact. Type down the table and it keeps up, but you open Preview to see the page you send.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6.2 of 7
+- Easy: A number, an extra line or a new date takes one press and typing; Faults are listed with links, and the list empties as they are fixed; A price that was too high is put right with one amount, and what is left to pay is shown
+- Hard: You have to open Preview to see the page; A long product name is cut off in its cell; A wrong price ends as two papers: invoice and credit note
 - Verdict: ship

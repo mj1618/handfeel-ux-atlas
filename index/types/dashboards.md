@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several roles use it all day and want different things: **Customisable widget dashboard** (`arrange-it-yourself`). One page serves all of them. Start with a good default.
 - If somebody looks after five or more sites or clients: **Table of all locations** (`table-of-all-locations`). The weak site stands near the top with the reason beside it.
 - If the question is why a number is bad: **Cross-filter dashboard** (`press-to-narrow`). Each press filters all charts and the table, down to a single class.
+- If a busy owner reads it once a day, often on a phone, and does not like charts: **Written daily summary** (`the-day-in-sentences`). In the test the income and what has to be settled were both on the first phone screen, in words. It covers one day only, so keep another page for slower changes.
+- If a team shares one screen on the wall, at a front desk, in a kitchen or a warehouse: **Wall display dashboard** (`live-on-the-wall`). The numbers can be read from across the room and update by themselves. Nothing can be looked up on it, so use it beside another dashboard.
 
 ## Compare
 

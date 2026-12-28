@@ -10,11 +10,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If it is an ordinary date in a form, within a year of today: **Date input with calendar** (`type-or-pick`). Fast to type, and the calendar is there for those who need to see the week.
-- If you need a start and an end time: **Time picker with durations** (`times-that-make-sense`). People check the length, so the list shows it beside every end time. If only the length matters, use the duration field.
+- If you need a start and an end time: **Time picker with durations** (`times-that-make-sense`). People check the length, so the list shows it beside every end time.
+- If only the length matters, such as time spent on a task: **Duration field** (`how-long`). People write it their own way: 2h15, 100 and 45 min were all read in the test, and a quarter of an hour more or less took one press.
 - If people know the date by heart, such as a birthday: **Day, month and year fields** (`three-parts`). Nobody pages a calendar back to 1988.
 - If it is a due date or reminder on something in a list: **Quick date menu** (`quick-days`). Most answers are one of six days: two presses.
 - If only some days are possible: **Inline calendar with availability** (`days-explained`). Each day says full, closed or free before anybody asks.
 - If the date is really a distance from another one, such as 14 days before the event: **Relative date** (`relative-date`). When the first date moves, the others move too, after showing you which.
+- If somebody corrects an exact date and time at a desk: a timesheet, a log entry, a publishing time: **Segmented date and time input** (`fixed-parts`). Only the wrong part is touched: a minute was shifted with 2 presses in the test. Avoid it where the answer may be left empty, as clearing it took 13 or more.
+- If a call or meeting is set between people in different time zones: **Time with time zone** (`time-and-place`). Type on either clock and the other follows, so nobody works out the difference, and bad hours are named at once.
 
 ## Compare
 

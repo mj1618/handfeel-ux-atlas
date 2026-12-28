@@ -26,6 +26,7 @@
   .cond__v .ui-control { gap: 4px; }
   .pickv { display: flex; align-items: center; gap: 8px; width: 100%; height: var(--h-lg); padding: 0 8px 0 10px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .pickv:hover { border-color: var(--text-muted); } .pickv > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pickv > .ui-icon { flex: none; color: var(--text-muted); } .pickv.is-none > span { color: var(--text-muted); }
+  .pickv[aria-invalid="true"] { border-color: var(--bad); }
   .cond__more { grid-column: 2 / 5; margin: 0; } .cond__more .ui-btn { margin-left: 4px; }
   #vals { width: 248px; } #vals .ui-choice { padding: 8px 14px; margin: 0; } #vals .ui-choice:hover { background: var(--wash-1); } #vals .ui-choice > span:last-child { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } #vals > div { padding: 6px 0; }
   @media (max-width: 640px) {
@@ -166,8 +167,10 @@
       else if (p === 'op') { const was = c.op; c.op = el.value; if (c.op === 'between') c.v = [c.v, null]; else if (was === 'between') c.v = c.v[0]; else if (was === 'none') c.v = ''; changed(key, true); }
       else if (FIELDS[c.f].kind === 'number') { const n = number(el.value); el.value = n == null ? '' : whole(n); }
     });
+    // the first press in a number selects it, so that typing replaces it
+    root.addEventListener('pointerdown', (e) => { const n = e.target.closest('.ui-input--num'); if (n && n !== document.activeElement) n.addEventListener('click', () => { if (n.selectionStart === n.selectionEnd) n.select(); }, { once: true }); });
     root.addEventListener('input', (e) => {
-      const { el, key, c, p } = at(e); if (!c || !p.startsWith('v')) return;
+      const { el, key, c, p } = at(e); if (!c || !p.startsWith('v')) return; el.removeAttribute('aria-invalid');
       const v = FIELDS[c.f].kind === 'number' ? number(el.value) : el.value.trim();
       if (p === 'v') c.v = v; else c.v[+p[1]] = v; changed(key, false);
     });
@@ -177,7 +180,7 @@
     });
     vals.addEventListener('change', () => {
       const { el, key, c } = open; c.v = $$('input:checked', vals).map((x) => x.value); const b = document.getElementById(el.id) ?? el;
-      $('span', b).textContent = listText(c); b.classList.toggle('is-none', !c.v.length); b.setAttribute('aria-label', `${FIELDS[c.f].name}: ${listText(c)}`); changed(key, false);
+      $('span', b).textContent = listText(c); b.classList.toggle('is-none', !c.v.length); b.removeAttribute('aria-invalid'); b.setAttribute('aria-label', `${FIELDS[c.f].name}: ${listText(c)}`); changed(key, false);
     });
   }
 
@@ -208,7 +211,7 @@
     let hint = '';
     if (!n && !any && use.length > 1) { const [c, k] = use.map((c) => [c, matching(RECENT, use.filter((x) => x !== c)).length]).sort((a, b) => b[1] - a[1])[0]; if (k) hint = `<p>Without “${FIELDS[c.f].name}”, ${plural(k, 'order')} would match.</p><button class="ui-btn ui-btn--sm" data-del="${rule.indexOf(c)}">Remove that condition</button>`; else hint = '<p>No single condition is to blame. Try fewer.</p>'; }
     else if (!n) hint = '<p>Nothing in the last 30 days is like this. The rule can still be right for rare orders.</p>';
-    else if (n === all) hint = `<p>Every new order would be stopped. ${use.length ? 'Check the amount, or add a condition.' : 'Add a condition.'}</p>`;
+    else if (n === all) hint = `<p>Every new order would match. ${use.length ? 'Check the amount, or add a condition.' : 'Add a condition.'}</p>`;
     id('hint').innerHTML = hint && `<div class="ui-alert${n === all ? ' ui-alert--warn' : ''}">${icon(n === all ? 'alert' : 'info')}<div class="ui-alert__body hint">${hint}</div></div>`;
     const shown = more ? hits.slice(0, 40) : hits.slice(0, 5);
     id('list').innerHTML = shown.map((o) => orderRow(o)).join(''); id('list').hidden = !n; id('all').hidden = n <= 5; id('all').textContent = more ? 'Show fewer' : n > 40 ? 'Show 40' : `Show all ${n}`;
@@ -230,15 +233,16 @@
   id('add').onclick = () => { rule.push({ f: '', op: '', v: null }); draw(`c${rule.length - 1}-f`); };
   id('mode').addEventListener('ui:change', (e) => { any = e.detail.value === 'any'; draw(); });
   id('act').onchange = count; id('all').onclick = () => { more = !more; count(); };
-  id('save').onclick = () => {
+  id('save').onclick = (e) => {
+    if (e.detail > 1) return; // the second half of a double press
     const bad = rule.findIndex((c) => gone(c) || blank(c));
-    if (!on && bad >= 0) { const el = id(`c${bad}-v`) ?? id(`c${bad}-list`) ?? id(`c${bad}-f`); el.focus(); el.setAttribute('aria-invalid', true); ui.toast(gone(rule[bad]) ? `Replace ${rule[bad].was.toLowerCase()} first` : 'Fill in the marked condition first', { kind: 'warn' }); return; }
-    on = !on; id('on').textContent = on ? 'On' : 'Off'; id('save').textContent = on ? 'Turn off rule' : 'Turn on rule'; id('save').classList.toggle('ui-btn--primary', !on); ui.toast(on ? 'Rule is on for new orders' : 'Rule is off', { kind: on ? 'good' : 'info' });
+    if (!on && bad >= 0) { const el = id(`c${bad}-v`) ?? id(`c${bad}-list`) ?? id(`c${bad}-f`); el.focus(); el.setAttribute('aria-invalid', true); ui.toast(gone(rule[bad]) ? `Replace ${rule[bad].was.toLowerCase()} first` : 'Fill in the marked condition first', { kind: 'warn', replace: 'on' }); return; }
+    on = !on; id('on').textContent = on ? 'On' : 'Off'; id('save').textContent = on ? 'Turn off rule' : 'Turn on rule'; id('save').classList.toggle('ui-btn--primary', !on); ui.toast(on ? 'Rule is on for new orders' : 'Rule is off', { kind: on ? 'good' : 'info', replace: 'on' });
   };
   const combo = id('combo');
-  const offer = (q) => { const l = RECENT.filter((o) => ui.matches(`${o.no} #${o.no} ${o.name}`, q)).slice(0, 6); $('.ui-listbox', combo).innerHTML = l.map((o) => `<div class="ui-option" role="option" data-value="${o.no}" data-label="#${o.no} ${esc(o.name)}"><span class="ui-two"><span>${esc(o.name)}</span><small>#${o.no}, ${when(o)}</small></span><span class="ui-option__end">${ui.money(o.total)}</span></div>`).join(''); combo.uiRefresh?.(); };
+  const offer = (q) => { const l = RECENT.filter((o) => ui.matches(`${o.no} #${o.no} ${o.name}`, q)).slice(0, 6); $('.ui-listbox', combo).innerHTML = l.map((o) => `<div class="ui-option" role="option" data-value="${o.no}" data-label="#${o.no} ${esc(o.name)}"><span class="ui-two"><span>${esc(o.name)}</span><small>#${o.no}, ${when(o)}</small></span><span class="ui-option__end">${ui.money(o.total)}</span></div>`).join('') || `<p class="ui-listbox__none">No order like this in the last 30 days</p>`; combo.uiRefresh?.(); };
   offer(''); combo.addEventListener('ui:query', (e) => offer(e.detail.text));
-  combo.addEventListener('ui:change', (e) => { asked = RECENT.find((o) => String(o.no) === e.detail.value) ?? null; why(); });
+  combo.addEventListener('ui:change', (e) => { asked = RECENT.find((o) => String(o.no) === e.detail.value) ?? null; why(); if (asked) id('why').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
   draw();
 })();
 </script>

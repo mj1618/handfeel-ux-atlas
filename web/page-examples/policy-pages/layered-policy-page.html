@@ -63,6 +63,7 @@ h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-32); line-
 <header class="dochead"><h1>Terms of service</h1>
 <p class="facts"><b>Version 8</b>, published 14 December 2026.</p>
 <div class="tools"><label class="land"><span>Country</span><span class="ui-select ui-select--sm"><select id="country-short"><option value="au">Australia</option><option value="nz">New Zealand</option><option value="uk">United Kingdom</option></select></span></label><button class="ui-btn ui-btn--sm" data-ui-dialog="changed"><i data-ui-icon="history sm"></i>What changed</button></div>
+<p class="landnote ui-small" id="landnote-short" role="status" hidden></p>
 <p class="lead">The 6 points people ask about most. Open one for more, down to the exact words. The <a class="ui-link" href="#full" data-full>full text</a> is what counts.</p></header>
 <div class="points">
 <section class="pt" id="cancel"><h2><button class="pt__open" aria-expanded="false" aria-controls="cancel-more"><span><b>You can cancel at any time, online</b><span>You keep Oakline until the end of the time you paid for.</span></span><i data-ui-icon="chevron-down"></i></button></h2>
@@ -281,7 +282,7 @@ h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-32); line-
 </ul></div></dialog>
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const setAddress = (hash) => { try { history.pushState(null, '', hash || location.pathname + location.search); } catch { /* opened inside another page */ } };
+const setAddress = (hash) => { if (hash && hash === location.hash) return; try { history.pushState(null, '', hash || location.pathname + location.search); } catch { /* opened inside another page */ } };
 
 /* Go to a clause or a section: it stops below the top edge, a clause is tinted until you go elsewhere. */
 function mark(el) { $$('.cl.is-here').forEach((c) => c.classList.remove('is-here')); if (el?.classList.contains('cl')) el.classList.add('is-here'); }
@@ -323,7 +324,7 @@ document.addEventListener('click', (e) => {
 }, true);
 function toFull(by) { if (short.hidden) return; from = by; y = scrollY; short.hidden = true; full.hidden = false; }
 function toShort() { if (full.hidden) return; full.hidden = true; short.hidden = false; scrollTo(0, y); from?.focus({ preventScroll: true }); }
-$('#country-short').onchange = (e) => setCountry(e.target.value); document.addEventListener('country', () => { $('#country-short').value = document.documentElement.dataset.country; });
+$('#country-short').onchange = (e) => setCountry(e.target.value); document.addEventListener('country', () => { $('#country-short').value = document.documentElement.dataset.country; const n = $('#landnote-short'); n.hidden = $('#landnote').hidden; n.innerHTML = $('#landnote').innerHTML; });
 $('#back').onclick = () => { setAddress(''); toShort(); }; $('#print').onclick = () => print();
 addEventListener('popstate', () => { if (/^#(full|section-|clause-)/.test(location.hash)) { toFull(null); goTo(location.hash); } else toShort(); });
 addEventListener('load', () => {

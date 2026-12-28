@@ -33,7 +33,7 @@ Rebuild it with the product's own components.
 
 - A topic is a jump, not a filter: the other topics stay above and below
 - Marked is the last topic whose heading has passed a line a quarter down the window; at the end of the page the last one
-- A pressed topic stays marked until the person scrolls, touches or presses a key, so the mark does not run through the ones in between
+- A pressed topic stays marked until the page moves again, by wheel, finger, key or scrollbar, so the mark does not run through the ones in between
 - Topics within two windows glide, others are jumped to. With reduced motion all jump
 - Topics and questions have addresses. A press on a topic adds a step to the history
 - A See also or an "often looked for here" link opens the question in its own topic and marks that topic
@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - More than about ten questions in a topic: show the eight asked most and "Show 6 more"
 - If the answer would open below the edge of the window, the page scrolls just far enough to show it, and never so far that the question leaves the top. Otherwise the question does not move
 - Any number of answers can be open; printing opens them all and leaves the topics out
+- Where an answer tells people to contact you, the words are a button that opens the message form right there, with the cursor in the question. On paper they are plain text
 
 ## States
 
@@ -48,7 +49,7 @@ Rebuild it with the product's own components.
 - Topic pressed: at the top and marked
 - Long answer with a table: topics still beside it
 - Link to a question that no longer exists: a note at the top says so and points to the list and to contact. Never an empty page
-- After sending a message: the contact block itself says "Message sent. We will answer name@mail.example by tomorrow evening."
+- After sending a message: from the end of the page, the contact block itself says "Message sent. We will answer name@mail.example by tomorrow evening." From inside an answer a short message says it, and the page stays at that answer
 
 ## Keyboard
 
@@ -89,8 +90,8 @@ The topics stand as six lines of 48 px between the title and the first question,
 
 ## Tested by agents, not by people
 
-- Feel: Calm and quick once the topic is clear. For 30 questions it saves scrolling, not presses.
-- Reached 10 of 10 goals, 1.5 presses on average, ease 5.7 of 7
-- Easy: One press puts the right group at the top, with all its questions in view; The line "Often looked for here" catches a question sought in the wrong topic; On a phone the bar at the top opens the topics from anywhere
-- Hard: You have to guess which topic a voucher belongs to; Contact us is only at the end
+- Feel: Calm: pick a topic and its whole group is in view. With 30 questions it saves scrolling, not presses.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.7 of 7
+- Easy: One press puts the right group at the top; "Often looked for here" caught a question sought in the wrong topic; On a phone the bar on top opens the topics from anywhere
+- Hard: Usually one press more than the accordion; Something that fits no topic has to be looked for in two or three
 - Verdict: ship

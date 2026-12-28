@@ -48,7 +48,7 @@ Rebuild it with the product's own components.
 ## States
 
 - On time: grey badge. Colour is only for a moved date or a wait
-- Late: amber badge "One week later", notice with cause, old dates struck through
+- Late: the line under the title says "5 things from you keep the new date". Amber badge "One week later", notice with cause, old dates struck through
 - New: "It starts when you approve the quote", later steps say "To be agreed"
 - Finished: every step has a check, the last photo closes the page, and the title is in the past tense
 - Nothing needed: "We need nothing from you right now"
@@ -97,8 +97,8 @@ The date moves above the name of the step and the line runs down the left edge. 
 ## Tested by agents, not by people
 
 - Feel: The title answers the question most clients come with. The rest tells the story of the job.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 5.6 of 7
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.7 of 7
 - Easy: The end date is the title, with its state next to it; Photos and papers stand at the step they belong to; A moved date shows the old one, the cause and the price
-- Hard: Requests of the current step stand below the finished ones, so you scroll; The first request shows twice, on top and in its step
+- Hard: Requests of the current step stand below the finished ones, so you scroll; A paper that was changed later still hangs on its old step
 - Still open: With many finished steps the current one moves far down. Fold finished steps in long projects
 - Verdict: ship

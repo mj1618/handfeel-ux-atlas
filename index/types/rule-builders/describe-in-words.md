@@ -4,12 +4,12 @@
 Type the rule in your own words and check how each phrase was understood.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with many fields, where people know what they want and not what it is called. A start for any other builder.
 - Avoid when: Rules are few and simple, or nobody will check the reading.
 - Gains: Quickest start, no fields to look up; Guesses are visible and can be changed with one press; Can be dictated
-- Costs: Needs a model, and can be wrong with confidence; What is possible stays unclear; Checking takes as long as filling in two rows
+- Costs: Needs a model, and can be wrong with confidence; What is possible stays unclear, and unusual wording ends up as Not used; Checking takes as long as filling in two rows
 - Seen in: Jira, Shopify, monday.com
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/describe-in-words.html (add `?state=empty`, `?state=writing`, `?state=not-understood`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/describe-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/describe-in-words-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Question "What should happen, and to which orders?" with a text box of two lines, up to 400 characters
 2. Button Write the rule. Before the first rule: three examples to press
 3. The rule: one line per phrase, with the words of the person at the left and the condition at the right
-4. A vague word shows three readings with their counts, and Other
+4. A vague word shows three readings with their counts, and Other, which opens the amount with its number selected
 5. A phrase without a field: a badge Not used, the reason, Choose a condition
 6. Beside it: number of matches, the rule as a sentence, four orders
 
@@ -27,13 +27,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Write a sentence or press an example
 2. Press Write the rule. The lines of the rule appear after about a second
-3. Check each line. Press another amount for "big", or Change to get the three controls
+3. Check each line. Press another amount for "big", or Change to get the controls. The action has Change too
 4. Choose a condition for what was not understood, or leave it out
 5. Turn on rule
 
 ## Behaviour
 
 - The answer is always made of conditions the product has. It never invents a field
+- One rule at a time. "Also ..." or "or anything ..." is one line, Not used: "This is a second rule. One is written at a time, so leave it out here and write it next."
 - Lines are in the order of the words, the action first
 - A guess is said to be one: "You gave no amount, so $500 is a guess."
 - Write it again keeps what was changed by hand, as long as that phrase is still in the text
@@ -90,3 +91,12 @@ The words of the person stand above each condition instead of at the left. The b
 - Alternative to [Create rule from example](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/from-example.md): Start from one record and tick which of its facts make the rule.
 - Alternative to [Natural language quick add](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/type-a-sentence.md) in Event forms and repeats: Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
 - Alternative to [AI automation builder](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/describe-and-check.md) in Automation builders: Write what should happen in your own words, then answer questions about the drafted steps.
+
+## Tested by agents, not by people
+
+- Feel: The quickest start, and honest about what it did not get. Odd wording comes back as work to do.
+- Reached 6 of 10 goals, 2.2 presses on average, ease 4.6 of 7
+- Easy: Your own words stand beside each condition, so a wrong reading is easy to see; A guess is called a guess, with other amounts one press away; It does not turn on while a phrase is open
+- Hard: A long polite sentence came back with three phrases not used, one of which has a field; Nothing says which fields exist until you press Choose a condition; One rule per text
+- Still open: The demo understands a fixed set of words. In a real product the model does this, and it must also answer in conditions that exist
+- Verdict: ship-with-caveats

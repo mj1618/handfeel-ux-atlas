@@ -11,10 +11,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If it is any ordinary number: **Number input** (`number-input`). Everyone knows how to type in a box. Add a unit and a short hint, nothing else.
 - If it is money: **Currency input** (`typed-money`). People paste amounts in many forms. The field has to read them all and show the currency.
+- If it is a discount, deposit, tip or commission, given as a sum or as a percentage: **Amount or percent field** (`amount-or-percent`). The other form and the total are in view, whichever one is typed.
 - If it is a small whole number that changes by one or two: **Number stepper** (`step-or-type`). Two presses are quicker than opening a keyboard.
 - If people try out values to see the result: **Slider with number input** (`slider-with-number`). Dragging shows many results in a second, and the box takes the exact number.
 - If most people pick one of a few amounts: **Preset amounts** (`common-amounts`). One press is enough, and the amounts show what is normal.
 - If it filters a long list by price: **Range slider with histogram** (`range-over-stock`). The bars show where the products are, so the first range is a sensible one.
+- If people add things up before they type, as in invoices, expenses and quotes: **Calculator field** (`sums-in-the-field`). The field works out 12*45+20 and keeps the sum for checking. Mention it in the hint, because nothing on the field shows that it can.
 
 ## Compare
 

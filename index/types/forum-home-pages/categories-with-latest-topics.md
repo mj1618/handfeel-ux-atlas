@@ -4,7 +4,7 @@
 Boards stay at the left, the newest topics at the right; a board narrows the list.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Middle-sized and large forums used at a desk, with both newcomers and regulars.
 - Avoid when: Most visits are from phones, or there are fewer than five boards.
@@ -39,9 +39,10 @@ Rebuild it with the product's own components. Not tested yet.
 - New means: started or answered since the last visit. A topic stops being new when it is opened, not when it is scrolled past. "Mark everything as read" is in the person menu, with Undo.
 - Keep the order of boards fixed.
 - A closed board keeps its name, a lock and the number of members in sight. Opening it shows why it is closed and one question to answer, then "Ask to join". Afterwards it says who will read the request, with a way to take it back. This happens at the right, the boards stay.
-- "New topic" opens a dialog: title, board, details. While the title is typed, up to three topics that look the same are listed under it with their state (Solved, 4 replies, No reply yet). Pressing one opens it instead. The board is filled in from the page the person is on; otherwise it starts empty and must be chosen. The chosen board is already set.
-- Matching for "looks the same": ignore small words, treat words with one meaning as one (wages, salary, pay), count a hit in the title three times, and show nothing unless at least half of the words fit.
+- "New topic" opens a dialog: title, board, details. While the title is typed, up to three topics that look the same are listed under it with their state (Solved, 4 replies, No reply yet). Pressing one opens it instead. The board is filled in from the page the person is on; otherwise it starts empty and must be chosen. The chosen board is already set. Closing the dialog keeps what was written: a message says "Draft kept" with "Discard", and "New topic" brings it back until it is posted. Title and board are checked together.
+- Matching for "looks the same": ignore small words, treat words with one meaning as one (wages, salary, pay), count a hit in the title three times, and show nothing unless at least half of the words fit and one of them is in the title.
 - Every topic and reply has a menu with Copy link and Report. Report asks for one of four reasons. The reply folds to "You reported this reply. It is hidden for you. Show it again". A reply a moderator took away leaves the line "Removed by a moderator: advertising."
+- Search looks in titles, texts, replies and board names. All words come first. When nothing has them all, it says "Nothing has all these words. Closest:" and lists up to five topics that share the most words. "Ask" with the typed words stands below in both cases.
 
 ## States
 
@@ -82,3 +83,11 @@ Two tabs under the top bar: Latest (open first) and Boards. Choosing a board jum
 - [Latest discussions list](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/latest-discussions-list.md): All topics in one table, the last answered on top, with a line at your last visit.
 - [Forum categories table](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/forum-categories-table.md): A table of boards, each with what it is for, its size and its latest topic.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+
+## Tested by agents, not by people
+
+- Feel: Busy, but the fewest detours. Most things are on the first page already.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.8 of 7
+- Easy: Helping somebody takes three presses; Changing the board keeps the page
+- Hard: Two dense columns to read; On a phone it becomes two tabs
+- Verdict: ship

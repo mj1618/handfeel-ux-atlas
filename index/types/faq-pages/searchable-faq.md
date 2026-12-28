@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: A hundred questions and more, or visitors who arrive with a word: a product, a fee, an error message.
 - Avoid when: There are a dozen questions: reading them is quicker than thinking of a word.
 - Gains: One word and one press, however many questions there are; Finds words inside answers, with the sentence shown before you open it; What people searched for and did not find tells you which answer to write next; Can grow to thousands with the same page
-- Costs: Fails on other words unless you keep a list of them: "postage" and "delivery", "hasn’t arrived" and "Where is my order?"; You must know what to ask. The page does not show what there is; The most work to build and to keep good; On a phone the keyboard covers half of the results; A search that finds the wrong answer looks as sure of itself as one that finds the right one
+- Costs: Fails on other words unless you keep a list of them: "smashed" and "damaged", "money gone" and "When is my card charged?"; You must know what to ask. The page does not show what there is; The most work to build and to keep good; On a phone the keyboard covers half of the results; A search that finds the wrong answer looks as sure of itself as one that finds the right one
 - Seen in: Home Chef, IRS frequently asked questions, PrivateAir help centre
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/searchable-faq.html (add `?state=narrowed`, `?state=misspelled`, `?state=nothing-found`, `?state=old-link`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/searchable-faq.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/searchable-faq-phone.jpg)
@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - Searches from the first letter, without a button, in questions, answers and a hidden list of other words for each question
 - Order: the word in the question, then in the other words, then in the answer. Same rank keeps the usual order
 - All words should match. If the words only turn up somewhere inside an answer, questions that match most of them better are listed too, and first. If no answer has all of them, it shows the ones with most of them and names the missing word: "No answer mentions “engrave”. Showing answers for “name”."
-- Small words (how, do, my, the) are ignored, so a whole sentence can be typed or pasted
+- Small words (how, do, my, the, was, before, already) are ignored, so a whole sentence can be typed or pasted. "Turned up" counts as arrived, "not arrived" as late
 - The start of a word is enough, singular and plural are the same. Words of up to three letters match whole words first, so that "car" does not find "card" while "car" exists
 - Same meaning: postage finds delivery, broken finds damaged, coupon finds discount code. It counts half of the real word, and a match of that kind deep in an answer is left out when better ones are there. The word found is the one that is marked
 - A slip of one letter (two in long words) is put right, and the page says it: "Nothing for “refnud”. Showing “refund”."
@@ -49,6 +49,7 @@ Rebuild it with the product's own components.
 - Typing further down the page brings the first result to stand right under the field, never behind it
 - Contact us takes the typed words along into the message, from the end of the page as well as from "No answer"
 - If the answer would open below the edge of the window, the page scrolls just far enough to show it, and never so far that the question leaves the top. Otherwise the question does not move
+- Where an answer tells people to contact you, the words are a button that opens the message form right there, with the cursor in the question. On paper they are plain text
 
 ## States
 
@@ -60,6 +61,7 @@ Rebuild it with the product's own components.
 - One topic: its questions with All topics at the right
 - From a link to a question: its topic with that question open and marked
 - Link to a question that no longer exists: a note at the top says so and points to the list and to contact. Never an empty page
+- After sending a message: from the end of the page, the contact block itself says "Message sent. We will answer name@mail.example by tomorrow evening." From inside an answer a short message says it, and the page stays at that answer
 
 ## Keyboard
 
@@ -68,6 +70,7 @@ Rebuild it with the product's own components.
 - Enter in the field: opens the first result
 - Enter or Space on a result: opens or closes it
 - Escape in the field: clears it
+- Back after Enter: the results again, with the focus on the result you opened
 
 ## On a phone
 
@@ -93,8 +96,8 @@ The field stays at the top edge, and typing brings it there so that three result
 - tv: Typing is slow there: the microphone key first, then the six asked most.
 - car: By voice only, one short answer, the rest is sent to the phone.
 - terminal: Type to narrow at the left, the answer at the right. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
-- Equivalent to [Search-first community home](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/search-first-community-home.md) in Forum and community home pages: One large search field on top; results show the answer, and asking comes last.
 - Equivalent to [Help widget with search first](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/help-first-widget.md) in Chat widgets and live chat: Opens on a search and articles for this page. A person is one press below.
+- Equivalent to [Search-first community home](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/search-first-community-home.md) in Forum and community home pages: One large search field on top; results show the answer, and asking comes last.
 
 ## Also consider
 
@@ -105,9 +108,9 @@ The field stays at the top edge, and typing brings it there so that three result
 
 ## Tested by agents, not by people
 
-- Feel: Quick when the word is known, and it says so when a word is not found. You have to think of the word first.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 6 of 7
-- Easy: Own words worked in all five searches of the final version; The number of questions does not matter; A search without an answer turns into a message with the words already in it
-- Hard: The page shows only six of the 30 questions before you type or choose a topic; It works because of a hand-made list of other words: before the repair one of these searches opened a wrong answer
-- Still open: How good the search is depends on the list of other words, which has to be kept up; Back from an opened result shows the results again, but the focus is not on the result you came from
+- Feel: No reading and no scrolling when the word is known. When it is not, you are guessing at words.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.4 of 7
+- Easy: One result is already open, so typing is all it takes; It says which word it did not find; A search without an answer turns into a message with the words already in it
+- Hard: Before the repair two of the five searches missed the answer; Of 14 other everyday phrases tried after the repair, 10 had the right question first; "chair leg snapped" and "still waiting" missed
+- Still open: How good the search is depends on the list of other words, which has to be kept up
 - Verdict: ship-with-caveats

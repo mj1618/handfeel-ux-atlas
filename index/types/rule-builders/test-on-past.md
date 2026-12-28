@@ -4,12 +4,12 @@
 Before it goes live, see which past records the rule would have caught, held or missed.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Rules that touch money or customers and where the outcome is known later: fraud, approvals, routing.
 - Avoid when: There is no history, or nobody knows afterwards whether a case was good or bad. Then a count is enough.
 - Gains: Shows the price of a rule, not only its size; Missed cases say why, so the rule gets better; Two versions can be compared
-- Costs: Needs stored history and known outcomes; The past may not be like the future; A second step after building the rule
+- Costs: Needs stored history and known outcomes; The past may not be like the future; A second step after building the rule; Lists show groups of records, not the verdict on one you name
 - Seen in: Stripe Radar, QuickBooks Online
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/test-on-past.html (add `?state=changed`, `?state=running`, `?state=no-history`, `?state=watching`, `?state=on`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/test-on-past.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/test-on-past-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Page head with Turn on rule, and beside it a menu with "Only watch for 2 weeks"
-2. The rule in words, with Change rule
+2. The rule in words, with Change rule, which opens the conditions and the action
 3. "Tried on 1,900 orders from the last 90 days. It would have held 33, about 3 a week."
 4. Three figures that are tabs: Bad orders caught (6 of 23), Good orders held (27), Bad orders missed (17), each with its sum or share
 5. The orders behind the chosen figure
@@ -40,6 +40,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Try another amount changes only the total and keeps the other conditions
 - Watching marks what it would hold and holds nothing. It ends after 14 days with the same three figures
 - A test never changes a record
+- When the action changes, the words change too: good orders held, asked or tagged
+- Turn on rule stops at an incomplete condition and at a rule without conditions, and marks what is missing
 
 ## States
 
@@ -87,3 +89,11 @@ The three figures stay side by side with shorter lines, then the orders, then th
 - Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
 - Alternative to [Automation test run](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
 - Alternative to [Discount tester](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-tester.md) in Discounts and gift cards: Fill a test basket and see which discounts count, and why the others do not.
+
+## Tested by agents, not by people
+
+- Feel: It answers what the others leave open: is this rule worth it? $400 catches one more bad order and holds 14 good ones.
+- Reached 6 of 10 goals, 3.2 presses on average, ease 4.7 of 7
+- Easy: One press tries another amount, with the result for five amounts in view; Each missed order says why it got through; Every figure keeps the first version beside it
+- Hard: Needs records of what went wrong later; No look-up of one order that was let through rightly; Changing the action or a condition is one step away, behind Change rule
+- Verdict: ship

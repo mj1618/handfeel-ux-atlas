@@ -4,12 +4,12 @@
 The headings are there; each asks a question, and your answer becomes the text.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Documents many people write in the same shape: help articles, job ads, briefs, incident reports, procedures.
 - Avoid when: Every text is different, or the writer knows the form by heart.
 - Gains: No blank page; Nothing important is forgotten; All documents of a kind read alike
-- Costs: Somebody has to write good questions; Feels like a form when the subject does not fit; Texts can sound the same
+- Costs: Somebody has to write good questions; The order of the parts cannot be changed; Feels like a form when the subject does not fit; Texts can sound the same
 - Seen in: Confluence, GitHub issue forms
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/guided-template.html (add `?state=new`, `?state=missing`, `?state=preview`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/guided-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/guided-template-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Left: "4 of 7 parts written", a progress line, all parts with a tick, a ring or a dash, and Next empty part
 2. Middle: the title, then each part: heading, question, text
 3. An empty part is a grey area with its question, facts from the settings as buttons, Show an example, and Leave this part out when it is optional
-4. A written part looks like the finished article
+4. A written part is plain text under its question. Facts not used yet stay below it
 5. Top: Write or Preview, and Publish changes
 6. At the end: Add your own part
 
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Open a new document: the cursor is in the first empty part
 2. Read the question, press a fact to put it in, or type
-3. With the first letter the grey area goes; the question stays above the text while the cursor is there
+3. With the first letter the grey area goes. The question stays above the text, so nothing moves when a part is pressed
 4. Press Next empty part, or Cmd or Ctrl + Enter
 5. Press Publish changes: it goes out, or it lists the parts that are still missing
 
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Headings can be changed; the list at the left follows
 - The format buttons (bold, italic, link, lists) stand beside the heading of the part being written
 - Next empty part goes on from the current one and starts again at the top
+- Parts keep the order of the template. Your own parts are added at the end
 
 ## States
 
@@ -56,11 +57,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Cmd or Ctrl + Enter: next empty part
 - Enter in a heading: into its text
 - Tab: through question buttons to the next part
-- Alt + F10: to the format buttons
+- Alt + F10: to the format buttons, Escape back to the text
 
 ## On a phone
 
-The list becomes one line under the top bar: "4 of 7 parts written", which opens the list as a sheet, and Next empty part. The format buttons sit at the bottom.
+The list becomes one line under the top bar: "4 of 7 parts written", which opens the list as a sheet, and Next empty part. The format buttons and undo sit at the bottom.
 
 ## Accessibility
 
@@ -90,3 +91,11 @@ The list becomes one line under the top bar: "4 of 7 parts written", which opens
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
 - Alternative to [Write with AI button](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/write-with-ai-button.md) in Writing and filling-in help: Press a button in an empty field, give a few words, and get a draft to use or discard.
 - Alternative to [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
+
+## Tested by agents, not by people
+
+- Feel: You answer questions, and suddenly the article is there. What is missing is always in sight.
+- Reached 8 of 10 goals, 2.2 presses on average, ease 5.4 of 7
+- Easy: A further topic took 2 presses, the fewest of the editors that are not plain text; Facts from the settings go in with one press; Publishing with a gap leads straight to the gap
+- Hard: Topics cannot change places; The questions stay on the page while writing. Preview shows it without them
+- Verdict: ship

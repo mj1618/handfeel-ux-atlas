@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent step log</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  .stage { max-width: 824px; margin: 0 auto; padding: 32px; display: grid; gap: var(--sp-4); }
+  .job { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; }
+  .job__head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3); padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .job__head > div { flex: 1 1 240px; min-width: 0; } .job__head h1, .job__head h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .job__head p { margin: 2px 0 0; color: var(--text-muted); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; background: var(--surface); flex: none; }
+  .mark--done { border-color: transparent; background: var(--surface-2); color: var(--text); } .mark--now { border-color: var(--accent); color: var(--accent); } .mark--stop { border-color: var(--warn); color: var(--warn); }
+  h1:focus, h2:focus, h3:focus { outline: none; } h1:focus-visible, h2:focus-visible, h3:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 0 0 24px; } .job { border-width: 0 0 1px; border-radius: 0; } .job__head { padding: 16px; } .try { padding: 0 16px; } }
+  /* ---- this option ---- */
+  .log { list-style: none; margin: 0; padding: 8px 24px 16px; }
+  .step { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; position: relative; padding: 10px 0; }
+  .step:not(:last-child)::before { content: ''; position: absolute; left: 11.5px; top: 40px; bottom: -4px; width: 1px; background: var(--line); }
+  .step__row { display: flex; align-items: baseline; gap: var(--sp-3); width: 100%; min-width: 0; padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+  button.step__row { cursor: pointer; border-radius: var(--r-sm); } button.step__row:hover .step__name { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  .step__row > .ui-icon { align-self: center; color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); } [aria-expanded="true"] > .ui-icon { rotate: 90deg; }
+  .step__name { min-width: 0; overflow-wrap: anywhere; } .step--now .step__name { font-weight: var(--fw-strong); } .step--next .step__name { color: var(--text-muted); }
+  .step__time { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .step__sum { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .work { display: grid; gap: var(--sp-3); padding: 8px 0 6px; min-width: 0; }
+  .lines { list-style: none; margin: 0; padding: 0; font-size: var(--fs-13); line-height: 20px; } .lines li { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 5px 0; border-top: 1px solid var(--line); } .lines li:first-child { border-top: 0; }
+  .lines b { font-weight: var(--fw-regular); flex: 1 1 200px; min-width: 0; } .lines span { color: var(--text-muted); } .lines .ui-num { color: var(--text); min-width: 76px; text-align: right; }
+  .said { margin: 0; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; } .said small { display: block; color: var(--text-muted); font-size: var(--fs-12); }
+  .asks { display: grid; gap: var(--sp-3); padding: 14px 16px; margin-top: 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .asks p { margin: 0; } .asks h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; }
+  .tell { display: flex; gap: var(--sp-2); align-items: center; padding: 14px 24px; border-top: 1px solid var(--line); } .tell .ui-input { flex: 1; min-width: 0; }
+  .foot { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: 14px 24px; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .log { padding: 8px 16px 12px; } .tell, .foot { padding: 12px 16px; } button.step__row { min-height: 44px; align-items: center; } .step { padding: 4px 0; } .step__row { min-height: 32px; align-items: center; } .step > .mark { margin-top: 4px; } button.step__row { margin-top: -6px; } .foot .ui-btn { flex: 1 1 auto; } .lines b { flex-basis: 60%; } .lines .ui-num { order: 1; } .lines li:has(.ui-num) > span:not(.ui-num) { order: 2; flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="job" aria-labelledby="title">
+    <header class="job__head"><div><h1 id="title" tabindex="-1"></h1><p id="line"></p></div><button class="ui-btn" id="stop">Stop</button></header>
+    <ol class="log" id="log" aria-label="Steps"></ol>
+    <form class="tell" id="tell"><input class="ui-input ui-input--lg" id="say" aria-label="Tell the assistant something" placeholder="Tell it something, for example: skip Ashgrove Storage" autocomplete="off"><button class="ui-btn ui-btn--lg">Send</button></form>
+    <div class="foot" id="foot" hidden></div>
+  </section>
+  <div class="try" id="try">Try it: <button class="ui-btn ui-btn--sm" data-try="needs-you">Make it ask</button><button class="ui-btn ui-btn--sm" data-try="stuck">Make it get stuck</button><button class="ui-btn ui-btn--sm" data-try="default">Start over</button><span>The demo runs faster than real life.</span></div>
+</main>
+<script>
+/* ---- the business: Northgate Home, an online shop for kitchen and table. The same job in every option of this type:
+   86 files came to the bills mailbox in December. 79 become draft bills, 7 are left out. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc, money } = ui;
+const JOB = 'Enter the December supplier bills';
+/* supplier, number, account, days to pay (0: not on the bill), bills, lowest, highest, what for, new supplier */
+const BILLS = [
+  ['Southern Couriers', 'SC-90', 'Postage', 14, 14, 28, 96, 'Parcels to customers'], ['Portside Ceramics', 'PC-44', 'Stock purchases', 30, 9, 240, 1890, 'Stoneware mugs and bowls'],
+  ['Kestrel Packaging', 'KP-208', 'Packaging', 30, 8, 88, 460, 'Boxes and paper'], ['Fenwick Glassworks', 'FG-17', 'Stock purchases', 30, 8, 310, 2140, 'Carafes and tumblers'],
+  ['Alder Office Supplies', 'A-552', 'Office supplies', 14, 7, 19, 180, 'Printer paper and labels'], ['Harlow Linen Mills', 'HL-22', 'Stock purchases', 30, 6, 620, 2480, 'Aprons and tea towels'],
+  ['Marsh Timber', 'M-10', 'Stock purchases', 30, 5, 410, 1650, 'Oak bread boards'], ['Moreton Print and Sign', 'MP-3', 'Advertising', 14, 5, 65, 540, 'Leaflets and window signs'],
+  ['Brightwater Cleaning', 'BW-8', 'Cleaning', 0, 4, 165, 165, 'Weekly clean, showroom'], ['Hazel and Finch Candles', 'HF-0', 'Stock purchases', 30, 4, 180, 720, 'Beeswax candles', 1],
+  ['Delaney Repairs', 'DR-6', 'Repairs', 0, 3, 95, 380, 'Repairs in the warehouse', 1], ['Ashgrove Storage', 'AS-12', 'Rent', 0, 2, 890, 890, 'Storage unit 14'],
+  ['Northern Energy', 'NE-70', 'Electricity', 14, 2, 214, 488, 'Electricity'], ['Cobalt Internet', 'CI-41', 'Phone and internet', 14, 1, 109, 109, 'Internet, December'],
+  ['Tillstone Software', 'TS-9', 'Software', 14, 1, 1188, 1188, 'Stock planning, 12 months from 1 December'],
+].flatMap(([who, no, account, days, n, lo, hi, what, fresh], s) => Array.from({ length: n }, (_, i) => {
+  const share = ((s * 31 + i * 47 + 13) % 89) / 88, total = lo === hi ? lo : Math.round((lo + (hi - lo) * share) * 20) / 20 + (i % 3 ? 0.4 : 0), day = 1 + Math.floor((i + 0.4) * 23 / n);
+  return { who, no: no + String(11 + i * 7 + s), account, days, what, fresh: !!fresh, total: Math.round(total * 100) / 100, day, order: day * 100 + s };
+})).sort((a, b) => a.order - b.order).map((b, id) => ({ ...b, id, date: `${b.day} December`, gst: Math.round(b.total / 11 * 100) / 100 }));
+const sum = (list) => list.reduce((t, b) => t + b.total, 0), of = (who) => BILLS.filter((b) => b.who === who);
+const dueText = (b, days = b.days || 30) => ui.date.text(ui.date.addDays(ui.date.fromIso(`2026-12-${String(b.day).padStart(2, '0')}`), days));
+const LEFT = [
+  { file: 'scan_0219.pdf', kind: 'Cannot be read', why: 'The scan is too dark. It is one page, and only the word "Invoice" is clear.', from: 'warehouse@northgate.example, 9 December' },
+  { file: 'IMG_4471.jpg', kind: 'Cannot be read', why: 'The photo stops above the total. It is from Delaney Repairs, 17 December.', from: 'theo@northgate.example, 17 December' },
+  { file: 'PC-4440 copy.pdf', kind: 'Sent twice', why: 'The same number, date and amount as a Portside Ceramics bill that is entered.', from: 'accounts@portside.example, 21 December' },
+  { file: 'KP-20827.pdf', kind: 'Sent twice', why: 'The same number, date and amount as a Kestrel Packaging bill that is entered.', from: 'billing@kestrel.example, 15 December' },
+  { file: 'reminder SC-9018.pdf', kind: 'Sent twice', why: 'A reminder for a Southern Couriers bill that is entered.', from: 'accounts@southern-couriers.example, 23 December' },
+  { file: 'Statement December.pdf', kind: 'Not a bill', why: 'A statement from Fenwick Glassworks. It lists 8 bills, and all 8 are entered.', from: 'office@fenwick.example, 24 December' },
+  { file: 'Account summary.pdf', kind: 'Not a bill', why: 'A statement from Alder Office Supplies. It lists 7 bills, and all 7 are entered.', from: 'noreply@alder.example, 24 December' },
+];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* Each step: what it is doing, what it did, the result in one line, how long it took, and the working under it. */
+const line = (a, b, c = '') => `<li><b>${esc(a)}</b><span>${esc(b)}</span>${c && `<span class="ui-num">${c}</span>`}</li>`;
+const billLine = (b) => line(`${b.who}, ${b.no}`, b.account, money(b.total));
+const READ = 84, clock = (n) => `9:0${Math.min(9, 3 + Math.floor(n / 18))} am`;
+const STEPS = [
+  { now: 'Opening the files in the bills mailbox', did: 'Opened the 86 files in the bills mailbox', sum: 'Everything sent to bills@northgate.example since 1 December', time: '20 sec', work: () => [line('PDF files', '71'), line('Photos of paper bills', '12'), line('Files inside a zip', '3')], tech: 'mail.search(to: "bills@northgate.example", since: "2026-12-01")\n→ 74 messages, 86 attachments' },
+  { now: 'Sorting bills from other papers', did: 'Sorted bills from other papers', sum: '84 bills, 2 statements put aside', time: '35 sec', work: () => LEFT.slice(5).map((f) => line(f.file, `${f.why.split('.')[0]}, not a bill`)), tech: 'classify(86 files)\n→ bill: 84, statement: 2' },
+  { now: 'Reading each bill', did: 'Read each bill', sum: '82 read. 2 cannot be read and were put aside', time: '4 min', tech: 'read_document(file) for 84 files\n→ supplier, number, date, due, total, gst\n→ 82 ok, 2 unreadable' },
+  { now: 'Looking for bills sent twice', did: 'Looked for bills sent twice', sum: '3 were sent twice, so each counts once', time: '15 sec', work: () => LEFT.slice(2, 5).map((f) => line(f.file, f.kind)), tech: 'bills.find(number, supplier, since: "2025-01-01")\n→ 3 matches' },
+  { now: 'Saving the bills as drafts', did: 'Saved the bills as drafts', sum: () => `${kept().length} drafts, ${money(sum(kept()))} in all. Nothing is approved or paid`, time: '10 sec', work: () => kept().slice(0, 5).map(billLine).concat(line(`and ${kept().length - 5} more`, '')), tech: 'bills.create(status: "draft") for each bill\n→ all created, 0 errors' },
+];
+const NEXT = ['', '', 'Read each bill: supplier, date, amount and GST', 'Look for bills sent twice', 'Save them as drafts'];
+let job, timer;
+/* "skip" and the name of a supplier is understood here. Anything else is passed on as it is. */
+const kept = () => BILLS.filter((b) => !job.skip.has(b.who)), skipped = (text) => /\b(skip|leave out|ignore|not)\b/i.test(text) && BILLS.find((b) => text.toLowerCase().includes(b.who.toLowerCase().split(' ')[0]))?.who;
+const el = (id) => document.getElementById(id), at = () => STEPS[job.step];
+const mark = (kind, i) => kind === 'done' ? `<span class="mark mark--done">${icon('check', 'sm')}</span>` : kind === 'now' ? (job.mode === 'running' ? '<span class="mark mark--now" style="border:0"><span class="ui-spinner" aria-hidden="true"></span></span>' : `<span class="mark mark--stop">${icon(job.mode === 'asks' ? 'help' : job.mode === 'stuck' ? 'alert' : 'pause', 'sm')}</span>`) : `<span class="mark">${i + 1}</span>`;
+
+/* The working under a step: plain lines first, the technical log only when asked for. */
+function work(i) {
+  const s = STEPS[i], now = i === job.step && job.mode !== 'done', list = i === 2 && !now ? [...LEFT.slice(0, 2).map((f) => line(f.file, f.kind)), line('82 other bills', 'Read')] : i === 2 ? BILLS.slice(Math.max(0, Math.min(job.n, BILLS.length) - 3), Math.min(job.n, BILLS.length)).reverse().map(billLine) : s.work();
+  return `<div class="work" id="work${i}">${now && i === 2 ? `<progress class="ui-progress" max="${READ}" value="${job.n}" aria-label="Bills read"></progress>` : ''}<ul class="lines" data-lines="${i}">${list.join('')}</ul>${job.said.filter((x) => x.step === i).map(said).join('')}${now ? '' : `<div><button class="ui-btn ui-btn--link" data-tech="${i}" aria-expanded="${job.tech.has(i)}">${job.tech.has(i) ? 'Hide' : 'Show'} technical log</button>${job.tech.has(i) ? `<div class="ui-code"><pre tabindex="0"><code>${esc(s.tech)}</code></pre></div>` : ''}</div>`}</div>`;
+}
+const said = (x) => `<p class="said"><small>You, ${x.time}</small>${esc(x.text)}<small>${x.read ? x.answer ? 'Read. It goes on with your answer.' : x.skip ? `Done. ${of(x.skip).length} bills from ${esc(x.skip)} will not be entered.` : 'Read. It does this from the next bill on, and goes over the earlier ones at the end.' : 'It reads this after the bill it is on.'}</small></p>`;
+const TWIN = BILLS.find((b) => b.no === 'PC-4454'), EARLY = money(TWIN.total + 24);
+const out = () => 86 - kept().length;
+const ASK = { q: 'Two bills from Portside Ceramics have the number PC-4454. Which one is right?', why: `One is for ${EARLY}, sent on ${TWIN.day - 2} December. The other is for ${money(TWIN.total)}, sent on ${TWIN.date}.`, ways: [`The later one, ${money(TWIN.total)}`, 'They are two different bills', 'Leave both out'], late: 'It goes on with the other bills meanwhile. Without an answer by 10:00 am it leaves both out and tells you.' };
+
+function draw() {
+  const f = document.activeElement?.dataset ?? {}, back = f.step != null ? `[data-step="${f.step}"]` : f.tech != null ? `[data-tech="${f.tech}"]` : ''; // the focus stays on the same step
+  const { mode, step } = job, over = mode === 'done';
+  el('title').textContent = over ? `${kept().length} bills are entered as drafts` : JOB;
+  el('log').innerHTML = STEPS.map((s, i) => {
+    const kind = over || i < step ? 'done' : i === step ? 'now' : 'next', open = kind !== 'next' && job.open.has(i);
+    if (kind === 'next') return `<li class="step step--next">${mark(kind, i)}<div class="step__row"><span class="step__name">${NEXT[i]}</span></div></li>`;
+    const time = kind === 'done' ? s.time : i === 2 ? '' : 'Now';
+    return `<li class="step step--${kind}"${kind === 'now' ? ' aria-current="step"' : ''}>${mark(kind, i)}<div style="min-width:0"><button class="step__row" data-step="${i}" aria-expanded="${open}"${open ? ` aria-controls="work${i}"` : ''}><span class="step__name">${kind === 'done' ? s.did : s.now}</span>${icon('chevron-right', 'sm')}<span class="step__time"${kind === 'now' && i === 2 ? ' id="count"' : ''}>${time}</span></button>${kind === 'done' ? `<p class="step__sum">${typeof s.sum === 'function' ? s.sum() : s.sum}</p>` : ''}${kind === 'now' ? trouble() : ''}${open ? work(i) : ''}</div></li>`;
+  }).join('');
+  const rest = mode === 'stopped' || over; el('stop').hidden = rest; el('tell').hidden = rest; el('foot').hidden = !rest;
+  el('foot').innerHTML = over ? '<button class="ui-btn ui-btn--primary" data-do="see">See the bills</button><button class="ui-btn" data-do="left">See what was left out</button>' : job.after ? `<button class="ui-btn ui-btn--primary" data-do="go">${job.after === 'keep' ? `Go on with the other ${READ - job.n}` : 'Start again'}</button>` : '<button class="ui-btn ui-btn--primary" data-do="go">Go on from here</button><button class="ui-btn" data-do="keep">Save the ones it read as drafts</button><button class="ui-btn ui-btn--ghost" data-do="drop">Throw them away</button>';
+  tick(); if (back) $(back)?.focus({ preventScroll: true });
+}
+function trouble() {
+  if (job.mode === 'asks') return `<div class="asks" role="group" aria-labelledby="q"><div class="ui-stack ui-stack--sm"><h3 id="q">${ASK.q}</h3><p>${ASK.why}</p></div><div class="ui-row ui-row--wrap">${ASK.ways.map((w, i) => `<button class="ui-btn" data-answer="${i}">${w}</button>`).join('')}</div><p class="ui-small ui-muted">${ASK.late}</p></div>`;
+  if (job.mode === 'stuck') return `<div class="ui-alert ui-alert--warn" style="margin-top:8px">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The mailbox has not answered since 9:05 am</p><p>It tries again every minute. The ${job.n} bills it has read are kept. If this goes on until 9:30 am, it stops and emails you.</p></div><button class="ui-btn ui-btn--sm" data-do="retry">Try now</button></div>`;
+  return '';
+}
+/* Only words and numbers change while it runs: nothing is drawn again under the pointer. */
+function tick() {
+  const { mode, n, step } = job, left = Math.max(1, Math.ceil((READ - n) / 20)), li = $('[data-lines="2"]');
+  el('line').textContent = { running: step === 2 ? `Working since 9:02 am. About ${left} minute${left > 1 ? 's' : ''} left. You can leave this page.` : 'Working since 9:02 am. Less than a minute left.', asks: 'It has a question. It goes on with the rest meanwhile.', stuck: 'Not moving since 9:05 am.', stopped: job.after === 'keep' ? `You stopped it. ${n} bills are saved as drafts, ${READ - n} are not read.` : job.after === 'drop' ? 'You stopped it. Nothing is saved. The 86 files are still in the mailbox.' : step === 4 ? 'You stopped it. 34 of the 79 drafts were saved, and they stay.' : `You stopped it. It read ${n} of ${READ} bills. Nothing is saved in the books yet.`, done: `Finished at 9:07 am, after 5 minutes. ${out()} files were left out, each with a reason.` }[mode];
+  if (el('count')) el('count').textContent = `${n} of ${READ}`;
+  const bar = $('.log progress'); if (bar) bar.value = n;
+  if (li && step === 2 && mode !== 'done') { const b = BILLS[n - 1]; if (b && li.dataset.n !== String(n)) { li.dataset.n = n; li.innerHTML = BILLS.slice(Math.max(0, n - 3), n).reverse().map(billLine).join(''); } }
+}
+function run() {
+  clearInterval(timer); let rest = 0;
+  timer = setInterval(() => {
+    if (hf?.paused || !['running', 'asks'].includes(job.mode)) return;
+    if (job.step === 2 && job.n < READ) { if (job.mode === 'asks' && job.n >= 74) return; job.n++; const wait = job.said.find((x) => !x.read); if (wait) { wait.read = true; if (wait.skip) job.skip.add(wait.skip); const typing = document.activeElement === el('say'); draw(); if (typing) el('say').focus(); } tick(); return; }
+    if (job.mode === 'asks') return;
+    if (++rest < 4) return; rest = 0; // a short step still stays long enough to be read
+    const was = document.activeElement?.dataset?.step; if (!job.touched.has(job.step)) job.open.delete(job.step);
+    if (job.step === 4) { job.mode = 'done'; clearInterval(timer); draw(); ui.say(el('title').textContent); }
+    else { job.step++; draw(); ui.say(at().now); }
+    if (was != null) $(`[data-step="${was}"]`)?.focus();
+  }, calm.matches ? 900 : 480);
+}
+function start(over = {}) { job = { mode: 'running', step: 2, n: 52, open: new Set([2]), touched: new Set(), tech: new Set(), said: [], skip: new Set(), after: '', ...over }; draw(); run(); }
+
+el('log').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.step) { const i = +b.dataset.step; job.touched.add(i); job.open.has(i) ? job.open.delete(i) : job.open.add(i); draw(); $(`[data-step="${i}"]`).focus(); }
+  if (b.dataset.tech) { const i = +b.dataset.tech; job.tech.has(i) ? job.tech.delete(i) : job.tech.add(i); draw(); $(`[data-tech="${i}"]`).focus(); }
+  if (b.dataset.answer) { job.said.push({ step: 2, time: clock(job.n), text: `PC-4454: ${ASK.ways[b.dataset.answer]}`, answer: true, read: false }); job.mode = 'running'; job.open.add(2); draw(); $('[data-step="2"]').focus(); ui.say('Answered. It goes on.'); }
+  if (b.dataset.do === 'retry') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { job.mode = 'running'; draw(); $('[data-step="2"]').focus(); ui.say('The mailbox answers again. It goes on.'); }, 900); }
+};
+el('stop').onclick = () => { job.mode = 'stopped'; draw(); el('title').focus(); ui.say(el('line').textContent); };
+el('tell').onsubmit = (e) => { e.preventDefault(); const text = el('say').value.trim(); if (!text) return el('say').focus(); el('say').value = ''; job.said.push({ step: job.step, time: clock(job.n), text, skip: skipped(text), read: false }); job.open.add(job.step); draw(); ui.say('Sent. It reads this after the bill it is on.'); };
+el('foot').onclick = (e) => {
+  const act = e.target.closest('button')?.dataset.do; if (!act) return;
+  const before = job.after, settle = (after) => { job.after = after; draw(); el('title').focus(); ui.say(el('line').textContent); };
+  if (act === 'go') { if (before === 'drop') job.n = 0; job.after = ''; job.mode = 'running'; draw(); el('title').focus(); ui.say('It goes on.'); }
+  if (act === 'keep') settle('keep');
+  if (act === 'drop') { settle('drop'); ui.toast(`${job.n} readings thrown away`, { action: 'Undo', onAction() { if (job.mode === 'stopped') settle(''); } }); }
+  if (act === 'see') ui.toast('This opens the list of drafts'); if (act === 'left') { job.open = new Set([1, 2, 3]); draw(); $('[data-step="1"]').focus(); }
+};
+if (matchMedia('(max-width: 640px)').matches) el('say').placeholder = 'Tell it something';
+const STATES = { default: () => start(), 'step-open': () => start({ open: new Set([1, 2]), tech: new Set([1]), touched: new Set([1]) }), 'needs-you': () => start({ mode: 'asks', n: 58, open: new Set() }), stuck: () => start({ mode: 'stuck' }), stopped: () => start({ mode: 'stopped' }), done: () => start({ mode: 'done', step: 4, n: READ, open: new Set() }) };
+el('try').onclick = (e) => { const s = e.target.closest('button')?.dataset.try; if (s) (STATES[s])(); };
+document.addEventListener('ui:state', () => (STATES[ui.state] ?? STATES.default)());
+</script>
+</body>
+</html>

@@ -92,6 +92,7 @@ The page takes the full width. Dates and customer open beside their place as bef
 
 - Feel: The most direct: see the wrong thing, press it, type. On a phone lines turn into an ordinary sheet.
 - Reached 10 of 10 goals, 2.6 presses on average, ease 6.6 of 7
-- Easy: The due date opens days and a calendar in one place; Pressing a number marks it, so typing replaces it; Undo and redo for every finished change
+- Easy: Everyday changes take one or two presses, on the page itself; The due date opens days and a calendar in one place; Preview only takes the tint away, so nothing moves
 - Hard: Discount only appears on a phone, in the line sheet; Settings that are not printed have no obvious place
+- Still open: On a phone the tinted boxes of number, dates and reference have different widths
 - Verdict: ship

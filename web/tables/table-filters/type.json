@@ -3,7 +3,7 @@
   "name": "Filters",
   "section": "tables",
   "job": "Narrow a long list, and always see which filters are on.",
-  "summary": "Dropdown bar, add-filter chips, filter sheet, faceted sidebar, quick chips, column filters and typed filters.",
+  "summary": "Dropdown bar, add-filter chips, filter sheet, sidebar, quick chips, column filters, typed filters and hidden counts.",
   "usefulness": 90,
   "aka": [
     "filter bar",
@@ -26,7 +26,10 @@
     "clear filters",
     "filter dropdown",
     "filter list",
-    "narrow a list"
+    "narrow a list",
+    "hidden rows",
+    "filtered out",
+    "items hidden by filters"
   ],
   "tags": [
     "search",
@@ -64,6 +67,26 @@
       "if": "Experts filter all day, and send filters to each other",
       "use": "typed-query",
       "because": "Text is fast to write, exact and easy to pass on."
+    },
+    {
+      "if": "People stop looking when something is not in the list, and enter it a second time",
+      "use": "hidden-by-filters",
+      "because": "The end of the list says what each filter hides. Add it to whichever filter controls you choose."
+    },
+    {
+      "if": "People know spreadsheets, and everything they filter by is a column",
+      "use": "in-the-column-heads",
+      "because": "The filter is where the values are. On a phone it needs another button."
+    },
+    {
+      "if": "People can say what they want but do not know the fields",
+      "use": "ask-in-words",
+      "because": "One line and Enter. The chips it makes must be read each time, because it can guess wrong."
+    },
+    {
+      "if": "The list goes to others who must know at a glance what is in it, as in a report",
+      "use": "a-sentence",
+      "because": "The filters read as one sentence, and its words can be pressed."
     }
   ],
   "compare": {
@@ -147,6 +170,14 @@
         "Yes",
         "At once",
         "Good, words open sheets"
+      ],
+      "hidden-by-filters": [
+        "2, in the bar beside it",
+        "Field names, and what is hidden",
+        "Lists taken for complete",
+        "No",
+        "At once",
+        "Good, last item of the list"
       ]
     }
   },
@@ -161,6 +192,7 @@
   ],
   "pitfalls": [
     "A short list with no visible reason. Whatever the option, the filters that are on must be readable without opening anything",
+    "A filtered list that looks complete. People decide that the order was never entered, and enter it again",
     "\"No results\" and nothing else. Name the filter to blame and offer to take it out",
     "Values that jump to a new place when one is ticked, so that the next press hits the wrong one",
     "A field that is a column in the table but cannot be filtered. People look for it, find nothing, and sort instead",
@@ -329,6 +361,54 @@
       "howUsed": "A facet panel beside the logs lists unique values with a count of logs for each, in groups, with a search for facets.",
       "accessed": "2026-12-28",
       "verified": true
+    },
+    {
+      "title": "Collapsed issue history",
+      "url": "https://linear.app/changelog/2025-04-03-collapsed-issue-history",
+      "publisher": "Linear",
+      "howUsed": "Project lists show counts for items hidden by filters and view options at the end of the list.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "DataTable: hidden by filters text",
+      "url": "https://github.com/raystack/apsara/pull/729",
+      "publisher": "Raystack Apsara",
+      "howUsed": "A line at the foot of a table with the number of items hidden by filters and a Clear Filters button. When the total is not known it only says that some might be hidden.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "ConsoleView.ts",
+      "url": "https://raw.githubusercontent.com/ChromeDevTools/devtools-frontend/main/front_end/panels/console/ConsoleView.ts",
+      "publisher": "Chrome DevTools",
+      "howUsed": "The console toolbar shows how many messages the filters hide (\"5 hidden\").",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Bug 1523842: console toolbar design",
+      "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1523842",
+      "publisher": "Mozilla",
+      "howUsed": "Firefox puts the number of hidden messages on each filter button that is off, \"Info (1)\". The thread asks whether messages hidden by the text search belong in that number.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "New record in filtered view",
+      "url": "https://community.airtable.com/other-questions-13/new-record-in-filtered-view-9160",
+      "publisher": "Airtable Community",
+      "howUsed": "People create blank records without knowing it, because a new record that does not match the filter disappears at once.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Troubleshooting Airtable Interfaces",
+      "url": "https://support.airtable.com/articles/3192544259-troubleshooting-airtable-interfaces",
+      "publisher": "Airtable",
+      "howUsed": "A record that does not match the filter is created, but the person who made it cannot see it.",
+      "accessed": "2026-12-28",
+      "verified": true
     }
   ],
   "variants": [
@@ -437,7 +517,8 @@
         "table-filters/one-press-chips",
         "saved-views",
         "toolbars",
-        "table-filters/in-the-column-heads"
+        "table-filters/in-the-column-heads",
+        "table-filters/hidden-by-filters"
       ],
       "states": [
         "open",
@@ -686,7 +767,8 @@
         "table-filters/one-press-chips",
         "drawers",
         "table-filters/row-of-dropdowns",
-        "table-filters/add-a-filter"
+        "table-filters/add-a-filter",
+        "table-filters/hidden-by-filters"
       ],
       "states": [
         "open",
@@ -914,7 +996,8 @@
         "saved-views",
         "table-filters/row-of-dropdowns",
         "segmented-controls",
-        "table-filters/sheet-with-a-count"
+        "table-filters/sheet-with-a-count",
+        "table-filters/hidden-by-filters"
       ],
       "states": [
         "some",
@@ -922,6 +1005,149 @@
         "dead-ends"
       ],
       "height": 700,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "hidden-by-filters",
+      "name": "Hidden by filters count",
+      "usefulness": 64,
+      "idea": "The end of the list says how many rows each filter hides, and one press shows them.",
+      "bestFor": "Shared lists where a missing row leads to a wrong step: orders, invoices, contacts, stock, tickets",
+      "avoidWhen": "People browse a catalogue and expect most of it to be left out, or counting is too slow even for one total",
+      "tradeoffs": {
+        "gains": [
+          "A list that is not complete says so, in the place where people stop reading",
+          "A search by name tells \"hidden by a filter\" from \"not here at all\", so nothing is entered twice",
+          "Hidden rows can be looked at in one press and put back in one, without losing the filters",
+          "A new row that does not match the filters does not vanish without a word"
+        ],
+        "costs": [
+          "It does not set filters. That takes as many presses as in the bar, chips or sheet beside it",
+          "With three or more filters most rows miss several, and that number says little: 1,774 of 1,896 in the demo",
+          "On a long list the line is far down. The link beside the count has to lead to it",
+          "One more count for each filter after every change"
+        ]
+      },
+      "seenIn": [
+        "Linear (count of hidden items at the end of project lists)",
+        "Raystack Apsara data table (\"items hidden by filters\" with a clear button)",
+        "Chrome DevTools console (number of hidden messages in the toolbar)",
+        "Firefox console (hidden messages counted on each filter button)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The filter controls, in any form. The demo uses a dropdown bar",
+          "The count: \"4 companies\", and beside it the link \"1,896 not shown\", which leads to the end of the list",
+          "The rows that match",
+          "Straight after the last row, a quiet grey block. Title: \"1,896 companies are not shown\". Under it: \"What each filter hides on its own:\". At the right: \"Clear all filters\"",
+          "One line for each filter that hides something: the number, the reason in words, \"Show\". The whole line is the button. \"2 are leads\", \"15 are not Retail\", \"105 are not in Leeds\"",
+          "The last line is for rows that miss more than one filter",
+          "After Show: a group under the matching rows, with a heading (\"15 added that are not Retail\"), \"Hide them again\", and the rows on a light tint"
+        ],
+        "flow": [
+          "Three filters are on and four companies are left. Read on past the last one: \"1,896 companies are not shown\"",
+          "Press \"2 are leads\". Two rows appear under the four, in a group of their own. Nothing above moves, and the filters stay as they are",
+          "Press \"Hide them again\". The group goes, and the focus is back on the line that opened it",
+          "Type \"Oakley Stores\" in the search. No row matches all filters, so the block is all there is: \"Oakley Stores is here, but its status is Lead\". Press \"Show it\"",
+          "Type a name that nobody has: \"No company matches “Harbour Bakery”. It is not hidden by a filter either.\" Press \"Add “Harbour Bakery”\"",
+          "Save it as a lead while the list shows customers. A notice above the list says \"Harbour Bakery was added, but this list hides it\", why, and \"Show it\""
+        ],
+        "behaviour": [
+          "Every hidden row is counted once: under the one filter it fails, or under \"more than one filter\". The lines always add up to the total",
+          "The number on a line is exactly what Show adds. The rows in the group miss that filter and pass all the others",
+          "The name search is not a filter here. It decides what is counted: with \"oakley\" typed, only companies called Oakley are in the numbers",
+          "Lines stand in the order of the filters in the bar, not by size, and a filter that hides nothing on its own has no line",
+          "Show does not change the filter, the page address or the matching rows. The count says \"4 companies +15 added\"",
+          "Several groups can be open, one under the other, each with its own way to hide. All follow the sorting of the list",
+          "Any change of a filter or of the search closes the groups and the notice, and counts again",
+          "A group starts with 20 rows, then \"Show 40 more\". On a long list the block comes after \"40 of 190, Show 40 more\"",
+          "The heading of an open group, with \"Hide them again\", stays at the top of the window while its rows scroll by",
+          "When the link beside the count is pressed and the block is already in view, a ring around the block for about a second answers the press",
+          "The list never waits for these numbers. Rows first, then the total, then the lines. When the lines take longer than two seconds, or the data is too large to count, only the total is shown with \"Clear all filters\"",
+          "Never count what the person may not see. Those rows are in no number, not even the total",
+          "Exports and totals follow the filters. Rows that were only added for a look are not in them"
+        ],
+        "states": [
+          "No filters: no block and no link",
+          "Some hidden: total, one line per filter, one for several",
+          "Shown: a group with its heading. The title now says \"1,881 companies are still not shown\"",
+          "Search finds only hidden rows: one row is named with its reason and \"Show it\". More are counted: \"3 companies match “oakley”, but your filters hide them\" and \"Show all 3\" stands beside \"Clear all filters\"",
+          "Search finds nothing anywhere: says that no filter hides it either, and offers to add it",
+          "Just created and hidden: a notice above the list with the reason, \"Show it\" and a cross. Up to three reasons are named. If the new row is the only one hidden, the block does not say it a second time",
+          "Nothing matches the filters: \"No company matches all 3 filters\", with the same lines below it",
+          "Total only: no lines, for data that is too large to count by filter"
+        ],
+        "keyboard": [
+          "Tab: after the last row come \"Clear all filters\", then each line. On a phone the lines come first and the buttons last, as on the screen",
+          "Enter or Space on a line: shows the rows, and the focus goes to the heading of the new group",
+          "Enter on \"Hide them again\": the focus goes back to the line",
+          "Enter on \"1,896 not shown\": the focus goes to the title of the block"
+        ],
+        "phone": "The block is the last item of the list and as wide as the screen, with lines 48 px high. The link stands under the count at the top. Added rows are tinted cards under their heading.",
+        "a11y": [
+          "The block is a region named by its title",
+          "Each line is one button: \"2 are leads, Show\"",
+          "After a filter change the result is read out once, half a second later: \"4 companies, 1,896 not shown\". The lines are not read out",
+          "Added rows start with a hidden word, \"Added\", so that they are not told by the tint alone",
+          "The notice about a new row is read out, and the focus goes to \"Show it\""
+        ],
+        "copy": [
+          "Say what the rows are, not which rule they break: \"are leads\", \"are not in Leeds\", \"have no overdue call\"",
+          "Up to two chosen values are named. With more it says \"are in other cities\"",
+          "\"Not shown\", not \"excluded\" or \"filtered out\"",
+          "One row gets a full sentence: \"Oakley Stores is here, but its status is Lead\"",
+          "Show and Hide again are a pair. \"Clear\" is only for filters"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "table-filters/sheet-with-a-count",
+          "how": "The same lines as the last item of the list. The filters themselves are in the sheet."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same block, across the full width of the list."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Four customers in Leeds. Oakley Stores is there too, but it is a lead.\""
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "One last row, \"2 more are hidden\". A tap shows them, with no reasons."
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "A line under the table: the filters in words, and how many rows are left out."
+        }
+      ],
+      "alternatives": [
+        "empty-states/nothing-matches",
+        "table-filters/row-of-dropdowns",
+        "table-filters/one-press-chips",
+        "empty-states/found-elsewhere",
+        "saved-views"
+      ],
+      "states": [
+        "some",
+        "shown",
+        "found-hidden",
+        "created",
+        "not-here",
+        "no-match",
+        "total-only",
+        "none"
+      ],
+      "height": 760,
       "width": "full",
       "apps": [
         "any"

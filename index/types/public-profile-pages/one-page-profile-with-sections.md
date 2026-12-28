@@ -19,13 +19,13 @@ Rebuild it with the product's own components.
 1. Header: picture of 112 px, name, place and "Member since", one sentence, counts, people in common, then Follow, Message and the "more" menu under them
 2. Parts with a line above each, in this order: About with facts, Latest (3), Gallery (4 in a row), Projects (4), Services (3), What clients say (2, those with words), Checked by the site
 3. Under each longer part one button that names the number: "Show all 41 projects"
-4. Side column of 248 px that stays: "On this page" with every part and its count, then the next event. Once the header has scrolled away, name, Follow and Message appear on top of it
+4. Side column of 248 px that stays: "On this page" with every part and its count, then the next event. Once the header has scrolled away, name, Follow and Message appear below them, so the list of parts never moves under the pointer
 
 ## Flow
 
 1. Read from the top, or press a part in "On this page".
 2. The page glides to it, and the mark in the list moves along.
-3. Press "Show all 19 reviews" to open the whole list on a page of its own.
+3. Press "Show all 19 reviews" to open the whole list on a page of its own. "Lowest first" puts the unhappy ones on top.
 4. Back returns to the same spot, with the focus on the button that was pressed.
 5. Follow or write from the side column at any time.
 
@@ -38,6 +38,8 @@ Rebuild it with the product's own components.
 - Reviews are picked by having words, newest first, never by having five stars. The average and the number stand above them
 - The full list has its own address, so it can be shared and Back works
 - Follow in the header, in the side column and in the bar on a phone are the same button and change together
+- Back closes an opened picture first and leaves the page only after that
+- A double press on Follow or Send counts once, and never presses what lies under a box that has just closed
 
 ## States
 
@@ -92,9 +94,9 @@ One column without the list of parts. Pictures go two by two. When the header ha
 
 ## Tested by agents, not by people
 
-- Feel: Reads like a short story about somebody. The list of parts makes it quick on a desktop; a phone has only the scroll.
-- Reached 10 of 10 goals, 1.3 presses on average, ease 5.7 of 7
-- Easy: Follow and Message were in reach at every point of the page, at both widths; The list of parts jumps to the checks in one press; Back from the full list lands on the same spot
-- Hard: Two reviews are shown, both with five stars, so a doubt needs another page; On a phone everything after the first part is a scroll of up to four screens
-- Still open: No list of parts on a phone
+- Feel: Reads like a short introduction. The list of parts makes it quick on a desktop, a phone has only the scroll.
+- Reached 10 of 10 goals, 2 presses on average, ease 5.5 of 7
+- Easy: Follow and Message in reach at every point, at both widths; Four parts pressed one after the other in the list, all right; Back from a full list lands on the same spot
+- Hard: The three newest things say nothing about the middle of the year; On a phone the reviews are about three swipes down
+- Still open: No list of parts on a phone; Activity older than the three newest things cannot be reached, only projects
 - Verdict: ship

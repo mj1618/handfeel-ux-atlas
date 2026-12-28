@@ -3,7 +3,7 @@
 
 One small chart for each thing, in a grid; pointing at one reads the same week in all.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Seven to forty things of one kind: product types, shops, regions, servers, staff.
@@ -81,11 +81,13 @@ Two across, lines 80 px high. The week being read sticks to the top while scroll
 
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
 - [Stat with sparkline](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
+- [Indexed line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
+- [Stacked area chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/stacked-area.md): Coloured bands add up to the total; press a band to put it at the bottom.
 
 ## Tested by agents, not by people
 
 - Feel: The eye goes along the shapes and stops at the odd one. Questions about the whole need the table.
-- Reached 4 of 10 goals, 1.7 presses on average, ease 3.3 of 7
+- Reached 8 of 18 goals, 1.4 presses on average, ease 3.1 of 7
 - Easy: The two that fell are in the title and in red; One pointer reads all twelve and their sum; Arrow keys read, Enter opens, Escape goes back to the same chart
 - Hard: A week is only three pixels wide, so the neighbour is easily hit; Long on a phone; Own scale makes the smallest look as big as the largest
 - Verdict: ship

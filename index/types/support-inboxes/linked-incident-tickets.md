@@ -82,3 +82,4 @@ Two views with a switch: Answer, and "Tickets 10, 2 to check". The preview stand
 - [Ticket table for managers](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/ticket-table-for-managers.md): All open tickets in a table, with each person’s load beside it, to share out the work.
 - [Service status pages](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md): Find out whether the problem is on their side or mine, and when it will work again.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- Alternative to [Support manager dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.

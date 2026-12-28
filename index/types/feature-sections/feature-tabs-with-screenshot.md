@@ -4,7 +4,7 @@
 Press a feature on the left and the large picture on the right changes.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Three to five parts of one product with pictures of the same shape, on a page that is already long
 - Avoid when: Everybody must see every picture, or the features have nothing to do with each other
@@ -20,6 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Left, 360 px: a list of three to five buttons, each with a title of 18 px and one line. The chosen one has a tinted background and an accent title
 3. Right: one panel with the picture in the middle and a link below it that names the feature
 4. Variant for short names: the buttons in one row above the picture
+5. At the end, a quiet link to everything the section leaves out: "All 26 features". It opens a plain list in groups, with the dearer plan marked
 
 ## Flow
 
@@ -83,3 +84,11 @@ Under 860 px an accordion with the same buttons: title, line and an arrow, and t
 - [Tabs that become an accordion](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
 - Alternative to [Product screenshot landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
 - Alternative to [Testimonial tabs](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/testimonial-tabs.md) in Testimonials and social proof: Press the customer most like you; one large quote and one figure change below.
+
+## Tested by agents, not by people
+
+- Feel: Compact and quick. The claims are all there, and the picture follows at once.
+- Reached 10 of 10 goals, 0.6 presses on average, ease 5.7 of 7
+- Easy: The whole section fits one screen at 1280 px; Arrow keys change the picture, and the page never moves; On a phone the pressed line stays where it was
+- Hard: Only the first picture is seen without a press
+- Verdict: ship

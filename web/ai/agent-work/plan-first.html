@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent plan you can edit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  .stage { max-width: 824px; margin: 0 auto; padding: 32px; display: grid; gap: var(--sp-4); }
+  .job { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; }
+  .job__head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3); padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .job__head > div { flex: 1 1 240px; min-width: 0; } .job__head h1, .job__head h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .job__head p { margin: 2px 0 0; color: var(--text-muted); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; background: var(--surface); flex: none; }
+  .mark--done { border-color: transparent; background: var(--surface-2); color: var(--text); } .mark--now { border-color: var(--accent); color: var(--accent); } .mark--stop { border-color: var(--warn); color: var(--warn); }
+  h1:focus, h2:focus, h3:focus { outline: none; } h1:focus-visible, h2:focus-visible, h3:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 0 0 24px; } .job { border-width: 0 0 1px; border-radius: 0; } .job__head { padding: 16px; } .try { padding: 0 16px; } }
+  /* ---- this option ---- */
+  .plan { list-style: none; margin: 0; padding: 8px 24px; }
+  .row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; padding: 6px 0; }
+  .row + .row { border-top: 1px solid var(--line); } .row > .mark { margin-top: 6px; }
+  .row textarea { display: block; width: 100%; min-height: 36px; margin: 0 0 0 -9px; padding: 7px 8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; line-height: 20px; resize: none; overflow: hidden; }
+  .row textarea:hover { border-color: var(--line-press); } .row textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; background: var(--surface); }
+  .row__done { margin: 0; padding: 8px 0; overflow-wrap: anywhere; } .row__done small, .row__more { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .row__end { display: flex; align-items: center; gap: 4px; padding-top: 2px; }
+  .ask:not([aria-pressed="true"]) { border-color: transparent; background: none; color: var(--text-muted); font-weight: var(--fw-regular); } .ask:not([aria-pressed="true"]):hover { border-color: var(--line-press); color: var(--text); }
+  .row.is-new { background: color-mix(in oklab, var(--accent) 7%, var(--surface)); box-shadow: -24px 0 0 color-mix(in oklab, var(--accent) 7%, var(--surface)), 24px 0 0 color-mix(in oklab, var(--accent) 7%, var(--surface)); }
+  .touch { margin: 0; padding: 14px 24px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px 24px; font-size: var(--fs-13); line-height: 20px; } .touch dt { color: var(--text-muted); } .touch dd { margin: 0; }
+  .bar { display: grid; gap: var(--sp-3); padding: 14px 24px 20px; border-top: 1px solid var(--line); } .bar form { display: flex; gap: var(--sp-2); } .bar .ui-input { flex: 1; min-width: 0; }
+  .mails { display: grid; gap: var(--sp-3); margin: 4px 0 12px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .mails h3, .mails p { margin: 0; } .mails h3 { font-size: var(--fs-14); line-height: 20px; } .mails .ui-list__row { padding-inline: 0; }
+  @media (max-width: 640px) { .plan { padding: 8px 16px; } .touch, .bar { padding-inline: 16px; } .row { grid-template-columns: 24px minmax(0, 1fr); } .row { grid-template-columns: 24px minmax(0, 1fr) 44px; } .row__end { display: contents; } .row__end > :first-child { grid-area: 2 / 2; justify-self: start; margin-bottom: 6px; } .row__end > .ask { margin-left: -9px; padding-inline: 8px; } .row__end > [data-more] { grid-area: 1 / 3; } .row textarea { min-height: 44px; padding-block: 11px; } .row > .mark { margin-top: 10px; } .bar .ui-btn--primary { flex: 1; } .row.is-new { box-shadow: -16px 0 0 color-mix(in oklab, var(--accent) 7%, var(--surface)), 16px 0 0 color-mix(in oklab, var(--accent) 7%, var(--surface)); } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="job" aria-labelledby="title">
+    <header class="job__head"><div><h1 id="title" tabindex="-1"></h1><p id="line"></p></div><button class="ui-btn" id="stop" hidden>Pause</button></header>
+    <ol class="plan" id="plan" aria-label="Steps of the plan"></ol>
+    <dl class="touch" id="touch"><div><dt>It reads</dt><dd>The mailbox bills@northgate.example</dd></div><div><dt>It adds</dt><dd>About 80 draft bills</dd></div><div><dt>It does not</dt><dd>Approve, pay or change any bill</dd></div></dl>
+    <div class="bar" id="bar"><form id="tell"><input class="ui-input ui-input--lg" id="say" aria-label="Add a step or change the plan in words" placeholder="Add a step in your words, for example: leave out bills under $50" autocomplete="off"><button class="ui-btn ui-btn--lg">Add</button></form><div class="ui-row" id="go"><button class="ui-btn ui-btn--primary" data-do="start">Start</button><button class="ui-btn ui-btn--ghost" data-do="again">Make a new plan</button></div></div>
+  </section>
+  <div class="try" id="try">Try it: <button class="ui-btn ui-btn--sm" data-try="default">Start over</button><span>The demo runs faster than real life.</span></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Step"><button class="ui-menu__item" data-act="up"><i data-ui-icon="arrow-up"></i><span>Move up</span><kbd>Alt ↑</kbd></button><button class="ui-menu__item" data-act="down"><i data-ui-icon="arrow-down"></i><span>Move down</span><kbd>Alt ↓</kbd></button><button class="ui-menu__item" data-act="below"><i data-ui-icon="plus"></i><span>Add a step below</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-act="remove"><i data-ui-icon="trash"></i><span>Remove this step</span></button></div>
+<script>
+/* ---- the business: Northgate Home, an online shop for kitchen and table. The same job in every option of this type:
+   86 files came to the bills mailbox in December. 79 become draft bills, 7 are left out. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc, money } = ui;
+const JOB = 'Enter the December supplier bills';
+/* supplier, number, account, days to pay (0: not on the bill), bills, lowest, highest, what for, new supplier */
+const BILLS = [
+  ['Southern Couriers', 'SC-90', 'Postage', 14, 14, 28, 96, 'Parcels to customers'], ['Portside Ceramics', 'PC-44', 'Stock purchases', 30, 9, 240, 1890, 'Stoneware mugs and bowls'],
+  ['Kestrel Packaging', 'KP-208', 'Packaging', 30, 8, 88, 460, 'Boxes and paper'], ['Fenwick Glassworks', 'FG-17', 'Stock purchases', 30, 8, 310, 2140, 'Carafes and tumblers'],
+  ['Alder Office Supplies', 'A-552', 'Office supplies', 14, 7, 19, 180, 'Printer paper and labels'], ['Harlow Linen Mills', 'HL-22', 'Stock purchases', 30, 6, 620, 2480, 'Aprons and tea towels'],
+  ['Marsh Timber', 'M-10', 'Stock purchases', 30, 5, 410, 1650, 'Oak bread boards'], ['Moreton Print and Sign', 'MP-3', 'Advertising', 14, 5, 65, 540, 'Leaflets and window signs'],
+  ['Brightwater Cleaning', 'BW-8', 'Cleaning', 0, 4, 165, 165, 'Weekly clean, showroom'], ['Hazel and Finch Candles', 'HF-0', 'Stock purchases', 30, 4, 180, 720, 'Beeswax candles', 1],
+  ['Delaney Repairs', 'DR-6', 'Repairs', 0, 3, 95, 380, 'Repairs in the warehouse', 1], ['Ashgrove Storage', 'AS-12', 'Rent', 0, 2, 890, 890, 'Storage unit 14'],
+  ['Northern Energy', 'NE-70', 'Electricity', 14, 2, 214, 488, 'Electricity'], ['Cobalt Internet', 'CI-41', 'Phone and internet', 14, 1, 109, 109, 'Internet, December'],
+  ['Tillstone Software', 'TS-9', 'Software', 14, 1, 1188, 1188, 'Stock planning, 12 months from 1 December'],
+].flatMap(([who, no, account, days, n, lo, hi, what, fresh], s) => Array.from({ length: n }, (_, i) => {
+  const share = ((s * 31 + i * 47 + 13) % 89) / 88, total = lo === hi ? lo : Math.round((lo + (hi - lo) * share) * 20) / 20 + (i % 3 ? 0.4 : 0), day = 1 + Math.floor((i + 0.4) * 23 / n);
+  return { who, no: no + String(11 + i * 7 + s), account, days, what, fresh: !!fresh, total: Math.round(total * 100) / 100, day, order: day * 100 + s };
+})).sort((a, b) => a.order - b.order).map((b, id) => ({ ...b, id, date: `${b.day} December`, gst: Math.round(b.total / 11 * 100) / 100 }));
+const sum = (list) => list.reduce((t, b) => t + b.total, 0), of = (who) => BILLS.filter((b) => b.who === who);
+const dueText = (b, days = b.days || 30) => ui.date.text(ui.date.addDays(ui.date.fromIso(`2026-12-${String(b.day).padStart(2, '0')}`), days));
+const LEFT = [
+  { file: 'scan_0219.pdf', kind: 'Cannot be read', why: 'The scan is too dark. It is one page, and only the word "Invoice" is clear.', from: 'warehouse@northgate.example, 9 December' },
+  { file: 'IMG_4471.jpg', kind: 'Cannot be read', why: 'The photo stops above the total. It is from Delaney Repairs, 17 December.', from: 'theo@northgate.example, 17 December' },
+  { file: 'PC-4440 copy.pdf', kind: 'Sent twice', why: 'The same number, date and amount as a Portside Ceramics bill that is entered.', from: 'accounts@portside.example, 21 December' },
+  { file: 'KP-20827.pdf', kind: 'Sent twice', why: 'The same number, date and amount as a Kestrel Packaging bill that is entered.', from: 'billing@kestrel.example, 15 December' },
+  { file: 'reminder SC-9018.pdf', kind: 'Sent twice', why: 'A reminder for a Southern Couriers bill that is entered.', from: 'accounts@southern-couriers.example, 23 December' },
+  { file: 'Statement December.pdf', kind: 'Not a bill', why: 'A statement from Fenwick Glassworks. It lists 8 bills, and all 8 are entered.', from: 'office@fenwick.example, 24 December' },
+  { file: 'Account summary.pdf', kind: 'Not a bill', why: 'A statement from Alder Office Supplies. It lists 7 bills, and all 7 are entered.', from: 'noreply@alder.example, 24 December' },
+];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+const el = (id) => document.getElementById(id);
+const FIRST = () => [
+  { text: 'Open the 86 files that came to the bills mailbox in December', result: '86 files opened' },
+  { text: 'Put aside statements, bills sent twice and anything I cannot read', result: '79 bills. 7 files put aside, each with a reason' },
+  { text: 'Read the supplier, date, amount and GST from each bill', result: '79 read' },
+  { text: 'Choose an account for each bill, the way you did in November', result: '72 as in November. 7 are from new suppliers' },
+  { text: 'Save the bills as drafts', save: true },
+  { text: 'Email the senders of bills I cannot read and ask for a better copy', result: '2 emails sent', ask: true, lock: 'Emails cannot be taken back', mail: true },
+].map((s, i) => ({ id: i + 1, ask: false, ...s }));
+let job, timer, nextId, cur;
+/* "leave out bills under $50" is understood here, so the result says what was left out. */
+const floor = (s) => /leave out|skip|ignore/i.test(s.text) && !s.skipped ? +(s.text.match(/(?:under|below|less than)\s*\$?\s*(\d+)/i)?.[1] ?? 0) : 0;
+const entered = () => BILLS.filter((b) => job.steps.every((s) => b.total >= floor(s)));
+const result = (s) => s.save ? `${entered().length} drafts, ${money(sum(entered()))}` : floor(s) ? `${BILLS.filter((b) => b.total < floor(s)).length} bills left out` : s.result ?? 'Done';
+
+/* The words of a step are always a text field, so changing one takes one press. The rows are only drawn again when their order or state changes, never while somebody types. */
+function row(s, i) {
+  const at = job.mode === 'plan' ? Infinity : job.step, state = job.mode === 'done' || i < at && job.mode !== 'plan' ? 'done' : i === at ? 'now' : 'next';
+  if (state === 'done') return `<li class="row"><span class="mark mark--done">${icon(s.skipped ? 'minus' : 'check', 'sm')}</span><p class="row__done">${esc(s.text)}<small>${s.skipped ? 'Left out' : esc(result(s))}</small></p></li>`;
+  if (state === 'now' && job.mode !== 'paused') return `<li class="row" aria-current="step">${job.mode === 'asks' ? `<span class="mark mark--stop">${icon('help', 'sm')}</span>` : '<span class="mark" style="border:0"><span class="ui-spinner" aria-hidden="true"></span></span>'}<div style="min-width:0"><p class="row__done ui-strong">${esc(s.text)}</p>${job.mode === 'asks' ? asks(s) : ''}</div></li>`;
+  const n = i + 1;
+  return `<li class="row${s.fresh ? ' is-new' : ''}" data-id="${s.id}"><span class="mark">${n}</span><div style="min-width:0"><textarea rows="1" aria-label="Step ${n}" data-text>${esc(s.text)}</textarea>${s.lock ? `<span class="row__more" style="margin-bottom:6px">${s.lock}.</span>` : s.fresh ? '<span class="row__more" style="margin-bottom:6px">New. Is it in the right place?</span>' : ''}</div><div class="row__end">${s.lock ? '<span class="ui-badge">Always asks first</span>' : `<button class="ui-btn ui-btn--sm ui-btn--toggle ask" data-ask aria-pressed="${s.ask}">Ask me first</button>`}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="more" data-ui-align="end" data-more aria-label="More for step ${n}">${icon('more')}</button></div></li>`;
+}
+function asks(s) {
+  const mails = [['warehouse@northgate.example', 'scan_0219.pdf is too dark to read'], ['theo@northgate.example', 'IMG_4471.jpg stops above the total']];
+  return s.mail ? `<div class="mails"><h3 id="q">Send these 2 emails?</h3><ul class="ui-list">${mails.map((m) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${m[0]}</span><small>“${m[1]}. Could you send it again?”</small></span></li>`).join('')}</ul><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-do="yes">Send 2 emails</button><button class="ui-btn" data-do="no">Leave this step out</button></div></div>` : `<div class="mails"><h3 id="q">Go ahead with this step?</h3><p class="ui-small ui-muted">You asked to be asked. Everything before it is finished and kept.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-do="yes">Go ahead</button><button class="ui-btn" data-do="no">Leave this step out</button></div></div>`;
+}
+const fit = (t) => { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 2}px`; };
+function draw(focus) {
+  const { mode, steps, step } = job, plan = mode === 'plan', later = steps.length - step - 1;
+  el('plan').innerHTML = steps.map(row).join(''); $$('textarea', el('plan')).forEach(fit); head();
+  el('stop').hidden = !['running', 'paused', 'asks'].includes(mode) || mode === 'asks'; el('stop').textContent = mode === 'paused' ? 'Go on' : 'Pause'; el('stop').classList.toggle('ui-btn--primary', mode === 'paused');
+  el('touch').hidden = !plan; el('go').hidden = mode !== 'plan'; el('tell').hidden = mode === 'done'; el('bar').hidden = mode === 'done' || (mode !== 'plan' && later < 0);
+  $('[data-do="start"]').disabled = !steps.length;
+  if (focus) $(focus)?.focus();
+}
+function head() {
+  const { mode, steps, step } = job, asked = steps.filter((s) => s.ask).length;
+  el('title').textContent = mode === 'done' ? 'The plan is finished' : JOB;
+  el('line').textContent = !steps.length ? 'The plan is empty. Add a step below, or make a new plan.' : { plan: `This is the plan. Nothing has been done yet. ${steps.length} steps, about 8 minutes${asked ? `, and it asks you ${asked === 1 ? 'once' : asked === 2 ? 'twice' : `${asked} times`}` : ''}.`, running: `Step ${step + 1} of ${steps.length}. You can still change the steps that have not started.`, asks: `Step ${step + 1} of ${steps.length} is waiting for you.`, paused: `Paused before step ${step + 1}. What is done stays done.`, done: `${steps.filter((s) => !s.skipped).length} of ${steps.length} steps done at 9:11 am. Nothing is approved or paid.` }[mode];
+}
+function run() {
+  clearTimeout(timer); if (job.mode !== 'running') return;
+  if (job.step >= job.steps.length) { job.mode = 'done'; draw(); ui.say('The plan is finished.'); return; }
+  const s = job.steps[job.step]; if (s.ask && !s.ok) { job.mode = 'asks'; keep(); ui.say(`Step ${job.step + 1} is waiting for you.`); return; }
+  const next = () => {
+    if (job.mode !== 'running') return;
+    /* A step somebody is writing in does not start under their hands. */
+    const t = document.activeElement?.closest?.('textarea[data-text]');
+    if (t && find(t.closest('[data-id]').dataset.id) === job.step + 1) { el('line').textContent = `Step ${job.step + 2} waits until you have finished writing it.`; timer = setTimeout(next, 500); return; }
+    job.step++; if (job.step < job.steps.length) keep(); run();
+  };
+  timer = setTimeout(next, calm.matches ? 2600 : 2200);
+}
+/* A step that is being typed in must survive the redraw: same field, same cursor. */
+function keep() {
+  const t = document.activeElement?.closest?.('textarea[data-text]'), id = t?.closest('[data-id]').dataset.id, sel = t && [t.selectionStart, t.selectionEnd], say = document.activeElement === el('say'); draw();
+  const now = id && $(`[data-id="${id}"] textarea`); if (now) { now.focus(); now.setSelectionRange(...sel); } else if (id) el('title').focus(); else if (say) el('say').focus();
+}
+const find = (id) => job.steps.findIndex((s) => s.id === +id), low = () => job.mode === 'plan' ? 0 : job.mode === 'paused' ? job.step : job.step + 1;
+function move(i, by, focus) { const j = i + by; if (j < low() || j >= job.steps.length) return; const [s] = job.steps.splice(i, 1); job.steps.splice(j, 0, s); draw(`[data-id="${s.id}"] ${focus}`); ui.say(`Now step ${j + 1} of ${job.steps.length}`); }
+function add(at, text) { const s = { id: ++nextId, text, ask: false, fresh: !!text, result: 'Done' }; job.steps.forEach((x) => { x.fresh = false; }); job.steps.splice(at, 0, s); return s; }
+function remove(i) { const [s] = job.steps.splice(i, 1); draw(); ($(`[data-id="${job.steps[i]?.id}"] [data-more]`) ?? el('title')).focus(); ui.toast('Step removed', { action: 'Undo', onAction() { job.steps.splice(Math.max(low(), Math.min(i, job.steps.length)), 0, s); if (job.mode === 'done') return; draw(`[data-id="${s.id}"] textarea`); } }); }
+
+el('plan').addEventListener('input', (e) => { const t = e.target.closest('textarea'); if (!t) return; fit(t); job.steps[find(t.closest('[data-id]').dataset.id)].text = t.value.replace(/\n/g, ' '); });
+el('plan').addEventListener('focusin', (e) => { const t = e.target.closest('textarea'); if (t) t.dataset.was = t.value; });
+el('plan').addEventListener('focusout', (e) => { const t = e.target.closest('textarea'); if (t && t.isConnected && !t.value.trim()) { const i = find(t.closest('[data-id]').dataset.id); if (i < 0) return; if (!t.dataset.was) { setTimeout(() => { const k = find(t.closest('[data-id]')?.dataset.id); if (k >= 0) { job.steps.splice(k, 1); keep(); } }, 150); } else { job.steps[i].text = t.value = t.dataset.was; fit(t); } } });
+el('plan').addEventListener('keydown', (e) => {
+  const li = e.target.closest('[data-id]'); if (!li) return; const i = find(li.dataset.id), t = e.target.closest('textarea');
+  if (e.altKey && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); move(i, e.key === 'ArrowUp' ? -1 : 1, t ? 'textarea' : '[data-more]'); return; }
+  if (!t || e.isComposing) return;
+  if (e.key === 'Enter') { e.preventDefault(); if (t.value.trim()) $(`[data-id="${li.dataset.id}"] [data-more]`).focus(); }
+  if (e.key === 'Escape') { t.value = t.dataset.was; job.steps[i].text = t.value; fit(t); }
+});
+el('plan').addEventListener('click', (e) => {
+  const li = e.target.closest('[data-id]'), ask = e.target.closest('[data-ask]'), act = e.target.closest('[data-do]')?.dataset.do;
+  if (ask) { const s = job.steps[find(li.dataset.id)]; s.ask = !s.ask; ask.setAttribute('aria-pressed', s.ask); head(); }
+  if (e.target.closest('[data-more]')) { cur = +li.dataset.id; const i = find(cur); $('[data-act="up"]').disabled = i <= low(); $('[data-act="down"]').disabled = i === job.steps.length - 1; }
+  if (act) { const s = job.steps[job.step]; if (act === 'yes') s.ok = true; else { s.skipped = true; job.step++; } job.mode = 'running'; draw(); el('title').focus(); run(); }
+});
+el('more').onclick = (e) => { const act = e.target.closest('button')?.dataset.act, i = find(cur); if (!act || i < 0) return; queueMicrotask(() => { if (act === 'up') move(i, -1, '[data-more]'); if (act === 'down') move(i, 1, '[data-more]'); if (act === 'remove') remove(i); if (act === 'below') { const s = add(i + 1, ''); draw(`[data-id="${s.id}"] textarea`); } }); };
+/* In a real product the assistant rewrites the plan. Here your words become a step, before the first step that changes something. */
+el('tell').onsubmit = (e) => {
+  e.preventDefault(); const text = el('say').value.trim(); if (!text) return el('say').focus(); el('say').value = '';
+  const save = job.steps.findIndex((s) => s.text.startsWith('Save')), at = Math.max(low(), save < 0 ? job.steps.length : save), s = add(at, text[0].toUpperCase() + text.slice(1)); s.result = 'Done as you wrote it'; draw(); el('say').focus(); ui.say(`Added as step ${at + 1}`);
+};
+el('go').onclick = (e) => { const act = e.target.closest('button')?.dataset.do; if (act === 'start') { job.steps = job.steps.filter((s) => s.text.trim()); job.steps.forEach((s) => { s.fresh = false; }); job.mode = 'running'; job.step = 0; draw(); el('title').focus(); ui.say('Started'); run(); } if (act === 'again') { const old = job; begin(); ui.toast('A new plan. Your changes are gone', { action: 'Undo', onAction() { if (job.mode === 'plan') { job = old; draw(); } } }); } };
+el('stop').onclick = () => { if (job.mode === 'paused') { job.mode = 'running'; draw(); run(); } else { job.mode = 'paused'; clearTimeout(timer); draw(); ui.say('Paused'); } };
+function begin(over = {}) { clearTimeout(timer); nextId = 20; job = { mode: 'plan', step: 0, steps: FIRST(), ...over }; draw(); if (job.mode === 'running') run(); }
+if (matchMedia('(max-width: 640px)').matches) el('say').placeholder = 'Add a step in your words';
+const STATES = { default: () => begin(), changed: () => { begin(); job.steps[2].ask = true; add(4, 'Leave out bills under $50'); draw(); }, running: () => begin({ mode: 'running', step: 2 }), asks: () => begin({ mode: 'asks', step: 5 }), paused: () => begin({ mode: 'paused', step: 3 }), done: () => begin({ mode: 'done', step: 6 }) };
+el('try').onclick = (e) => { if (e.target.closest('button')) begin(); };
+document.addEventListener('ui:state', () => (STATES[ui.state] ?? STATES.default)());
+let wide = innerWidth; addEventListener('resize', () => { if (wide !== innerWidth) { wide = innerWidth; $$('textarea', el('plan')).forEach(fit); } });
+</script>
+</body>
+</html>

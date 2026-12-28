@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button with search panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  /* The button: as wide as what it says, never wider than its place */
+  .val { max-width: 100%; justify-content: space-between; font-weight: var(--fw-regular); }
+  .val > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .val > svg { flex: none; color: var(--text-muted); }
+  .val.is-empty > span { color: var(--text-muted); }
+  .val[aria-expanded="true"] { background: var(--wash-2); border-color: var(--line-field); }
+  .val.is-bad { border-color: var(--bad); }
+  .val--filter.is-on { background: var(--wash-1); border-color: var(--text); }
+  .val--filter b { font-weight: var(--fw-strong); }
+  .val--cell { width: 100%; margin-inline: calc(-1 * var(--sp-2)); padding-inline: var(--sp-2); text-align: left; }
+  .orders .val--cell { width: calc(100% + 2 * var(--sp-2)); max-width: none; color: var(--text); }
+  /* The panel: search box, a thin busy line, the rows, and one line that says how many there are */
+  .pick { position: relative; display: flex; flex-direction: column; min-height: 0; background: var(--surface-float); color: var(--text); }
+  .pick[popover] { position: fixed; inset: auto; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: hidden; }
+  .pick[popover]:not(:popover-open) { display: none; }
+  .pick__find { display: flex; align-items: center; gap: var(--sp-2); flex: none; height: 44px; padding: 0 var(--sp-1) 0 var(--sp-3); border-bottom: 1px solid var(--line); }
+  .pick__find > svg { flex: none; color: var(--text-muted); }
+  .pick__find > input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; }
+  .pick__find > input::placeholder { color: var(--text-muted); opacity: 1; }
+  .pick__find > input::-webkit-search-cancel-button { display: none; }
+  .pick .ui-listbox { flex: 1; min-height: 0; background: inherit; }
+  .pick [role="group"] { background: inherit; }
+  .pick [role="group"] + [role="group"] { margin-top: 4px; }
+  .pick .ui-option { min-height: 48px; }
+  .pick .ui-option[aria-disabled="true"]:hover { background: none; }
+  .pick .ui-two > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick .ui-option__end { max-width: 44%; white-space: normal; text-align: right; line-height: 18px; }
+  .pick .ui-option__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* The row that takes the choice away is always in sight, whatever the list above it does */
+  .pick .pick__last { position: sticky; bottom: -4px; z-index: 1; margin: 4px -4px -4px; padding: 4px; border-top: 1px solid var(--line); }
+  .pick .pick__last .ui-option { min-height: 40px; }
+  .pick__foot { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .pick__for { display: none; }
+  .pick__line { position: relative; height: 0; z-index: 2; }
+  .pick__busy { position: absolute; inset: 0 0 auto; height: 2px; overflow: hidden; background: var(--wash-2); }
+  .pick__busy::after { content: ""; position: absolute; inset: 0; width: 30%; background: var(--accent); animation: slide 1s linear infinite; }
+  @keyframes slide { from { translate: -100% 0; } to { translate: 340% 0; } }
+  @media (prefers-reduced-motion: reduce) { .pick__busy::after { width: 100%; animation: none; opacity: .6; } }
+  .ui-option--note { cursor: default; color: var(--text-muted); }
+  /* One working button with its panel open, and the places where this form belongs beside it */
+  .sheet { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 600px); justify-content: center; gap: 24px 64px; max-width: 1100px; margin: 0 auto; padding: 40px 24px 48px; }
+  .sheet__open { min-height: 430px; }
+  .sheet__more { display: grid; gap: 32px; align-content: start; min-width: 0; }
+  .sheet__forms { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .sheet .ui-field { justify-items: start; }
+  figure { margin: 0; min-width: 0; } figcaption { margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  @media (min-width: 861px) { .sheet__more > figure { min-height: 320px; } } /* a filter that leaves two rows does not move what is below */
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .bar > .val { min-width: 0; } .bar > output { flex: none; color: var(--text-muted); font-size: var(--fs-13); }
+  .orders { table-layout: fixed; } .orders tbody > tr:not(:has(~ tr:not([hidden]))) > td { border-bottom: 0; } .orders th:first-child { width: 84px; } .orders th:last-child { width: 108px; }
+  @media (max-width: 860px) { .sheet { grid-template-columns: minmax(0, 600px); padding: 24px 16px 40px; gap: 32px; } .sheet__open { min-height: 0; } }
+  @media (max-width: 640px) {
+    .sheet__forms { grid-template-columns: minmax(0, 1fr); }
+    .orders th:first-child { width: 68px; } .orders th:last-child { width: 96px; }
+    .full .pick { flex: 1; height: 100%; }
+    .full .pick__find { height: 60px; padding: 0 4px; } .full .pick__find > input { font-size: var(--fs-16); }
+    .pick .ui-option, .pick .pick__last .ui-option { min-height: 60px; } .pick .ui-two > small { white-space: normal; }
+    /* The keyboard covers the bottom of the screen, so the count goes above the rows, after the name of what is being filled in */
+    .full .pick__foot { order: 1; padding: 8px 16px; border-top: 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+    .full .pick__for { display: inline; color: var(--text); } .full .ui-listbox { order: 2; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <figure class="sheet__open"><figcaption id="first">Try it</figcaption>
+    <div class="ui-field"><span class="ui-label" id="main-l">Customer</span><button class="ui-btn val" type="button" id="main"></button></div></figure>
+  <div class="sheet__more">
+    <figure><figcaption>In a toolbar and in table cells</figcaption>
+      <div class="bar"><button class="ui-btn val val--filter" type="button" id="filter"></button><output id="n"></output></div>
+      <div class="ui-tablewrap ui-tablewrap--scroll"><table class="ui-table orders"><thead><tr><th>Order</th><th>Customer</th><th class="is-num">Total</th></tr></thead><tbody id="orders"></tbody></table></div></figure>
+    <div class="sheet__forms">
+      <figure><figcaption>Empty</figcaption><div class="ui-field"><span class="ui-label" id="empty-l">Customer</span><button class="ui-btn val" type="button" id="empty"></button></div></figure>
+      <figure><figcaption>Error</figcaption><div class="ui-field"><span class="ui-label" id="wrong-l">Customer</span><button class="ui-btn val" type="button" id="wrong" aria-describedby="wrong-e"></button><p class="ui-error" id="wrong-e"><i data-ui-icon="alert sm"></i><span>An order needs a customer</span></p></div></figure>
+      <figure><figcaption>Disabled</figcaption><div class="ui-field"><span class="ui-label" id="off-l">Customer</span><button class="ui-btn val" type="button" id="off" disabled aria-describedby="off-h"></button><p class="ui-help" id="off-h">Set by the order</p></div></figure>
+      <figure><figcaption>Long name</figcaption><div class="ui-field"><span class="ui-label" id="long-l">Customer</span><button class="ui-btn val" type="button" id="long"></button></div></figure>
+    </div>
+  </div>
+</main>
+<script>
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = ui.escape, D = ui.date, at = (id) => document.getElementById(id);
+
+  /* ---------- Matching: every word must start a word of the record, in any order. Digits match anywhere. Accents do not matter. ---------- */
+  const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const split = (q) => fold(q).split(/[\s\-,.·’'&]+/).filter(Boolean);
+  const digits = (s) => s.replace(/\D/g, '');
+  /** The words of a record, once with apostrophes and hyphens as spaces and once without them: O’Brien is found by "brien" and by "obrien". */
+  const words = (s) => ` ${split(s).join(' ')} ${fold(s).replace(/[’'\-]/g, '')} `;
+  /** Each typed word needs a word of its own: "sarah s" is not Sarah alone. True when the names have enough words for those that start alike. */
+  const enough = (w, names) => w.every((x) => { const k = w.filter((y) => y.startsWith(x)).length; return k < 2 || split(names).filter((y) => y.startsWith(x)).length >= k; });
+  /** The text as safe HTML with the matching word starts in <mark>. */
+  function hit(text, q) {
+    const w = split(q).sort((a, b) => b.length - a.length); if (!w.length) return esc(text);
+    const plain = [...text].map((c) => fold(c)[0] ?? c).join(''), at = new RegExp(`(^|[^a-z0-9])(${w.map((x) => x.replace(/[^a-z0-9]/g, '\\$&')).join('|')})`, 'g');
+    let out = '', from = 0;
+    for (const m of plain.matchAll(at)) { const a = m.index + m[1].length, b = a + m[2].length; if (a < from) continue; out += `${esc(text.slice(from, a))}<mark>${esc(text.slice(a, b))}</mark>`; from = b; }
+    return out + esc(text.slice(from));
+  }
+  const count = (n) => n.toLocaleString('en-AU');
+
+  /** The first look at the page: the panel is already open. On a phone that would cover everything, so there it waits for a press. */
+  const showing = (state) => state !== 'default' || !matchMedia('(max-width: 640px)').matches;
+
+  /* ---------- Customers: a few written by hand, the rest made up from word lists so that a long list is really long ---------- */
+  const CITIES = [['Sydney', 2000, '02'], ['Melbourne', 3000, '03'], ['Brisbane', 4000, '07'], ['Perth', 6000, '08'], ['Adelaide', 5000, '08'], ['Hobart', 7000, '03'], ['Newcastle', 2300, '02'], ['Geelong', 3220, '03']];
+  const customer = (name, company, email, phone, city, postcode, last, more) => ({ name, company, email, phone, city, postcode: String(postcode), last, ...more });
+  const CUSTOMERS = [
+    customer('Sarah Mitchell', 'Bright Dental', 'sarah@brightdental.example', '0491 570 156', 'Perth', 6000, '2026-12-18'),
+    customer('Sarah Mitchell', 'Mitchell Plumbing', 'office@mitchellplumbing.example', '0491 570 157', 'Sydney', 2010, '2026-11-14'),
+    customer('Sarah Mitchell-Hughes', 'Harbour View Hotel', 's.mitchell@harbourview.example', '0491 570 158', 'Newcastle', 2300, '2025-09-02'),
+    customer('Daniel Cartner', 'Cartner Electrical', 'daniel@cartner.example', '0491 570 159', 'Melbourne', 3000, '2026-12-22'),
+    customer('Danielle Carter', 'Northside Physio', 'danielle@northside.example', '0491 570 110', 'Brisbane', 4005, '2026-12-28'),
+    customer('John Stevens', 'Stevens Catering', 'john@stevenscatering.example', '0491 570 111', 'Melbourne', 3053, '2026-12-20'),
+    customer('Joan Stephens', 'Parkside Books', 'joan@parksidebooks.example', '0491 570 112', 'Geelong', 3220, '2026-10-05'),
+    customer('Rachel Adams', 'Greenleaf Cafe', 'rachel@greenleaf.example', '0491 570 313', 'Perth', 6003, '2026-12-28'),
+    customer('David Lee', 'Lee and Partners Accounting', 'david@leepartners.example', '0491 570 737', 'Sydney', 2000, '2026-12-27'),
+    customer('Seán O’Connor', 'O’Connor Joinery', 'sean@oconnor.example', '0491 571 266', 'Hobart', 7000, '2026-12-23'),
+    customer('Alexandra Papadopoulos-Fitzgerald', 'International Office Furniture and Interiors', 'alexandra@officefurniture.example', '0491 571 491', 'Melbourne', 3004, '2026-12-11'),
+    customer('Robert Kelly', 'Kelly Motors', 'robert@kellymotors.example', '0491 571 804', 'Perth', 6050, '2026-03-03', { stop: 'Account closed' }),
+    customer('Linda Tran', 'Citywide Health', 'linda@citywide.example', '0491 572 549', 'Adelaide', 5000, '2026-12-19', { stop: 'Finance team only' }),
+    customer('Zoë Martin', 'Studio Martin', 'zoe@studiomartin.example', '0491 572 665', 'Adelaide', 5006, '2026-08-17'),
+  ];
+  {
+    let seed = 41; const num = (n) => (seed = (seed * 16807) % 2147483647) % n, any = (list) => list[num(list.length)];
+    const first = 'Aaron Alice Amanda Andrew Anna Anthony Ben Beth Brian Carlos Caroline Chloe Chris Claire David Deepa Diana Elena Eric Fatima Frank George Hannah Helen Ian Isabel Jack Jane Jason Jessica John Julia Karen Kevin Laura Leo Lucy Maria Mark Matthew Megan Michael Mina Nathan Nicole Paul Peter Rebecca Richard Ruth Samuel Sofia Stephen Susan Thomas Victor Wendy William Yusuf'.split(' ');
+    const last = 'Allen Anderson Baker Bennett Brown Campbell Clark Collins Cooper Davis Edwards Evans Foster Garcia Gray Green Hall Harris Hill Hughes Jackson Johnson Jones King Lewis Lopez Martin Martinez Moore Morgan Morris Murphy Nelson Nguyen Parker Phillips Price Reed Roberts Robinson Rogers Scott Shah Singh Smith Stewart Taylor Thompson Turner Walker Ward Watson White Williams Wilson Wood Wright Young'.split(' ');
+    const what = 'Bakery Books Builders Catering Cleaning Clinic Coffee Consulting Dental Design Electrical Fitness Flowers Garage Gardens Homewares Hotel Kitchens Legal Logistics Painting Pharmacy Photography Plumbing Printing Roofing School Security Studio Travel'.split(' ');
+    const where = 'Bayside Central City Coastal Eastside Hillside Lakeside Metro Northern Parkside Riverside Southern Station Sunrise Village Westgate'.split(' ');
+    while (CUSTOMERS.length < 12480) { const a = any(first), b = any(last), [city, code, area] = any(CITIES), firm = `${num(3) ? any(where) : b} ${any(what)}`;
+      CUSTOMERS.push(customer(`${a} ${b}`, firm, `${a}.${b}@${firm.replace(' ', '')}.example`.toLowerCase(), `(${area}) 5550 ${String(num(1e4)).padStart(4, '0')}`, city, code + num(60), D.iso(D.addDays(D.today(), -5 - num(900))))); }
+  }
+  CUSTOMERS.forEach((r, i) => { r.id = i; r.no = `C-${10042 + ((i * 7919) % 89993)}`; r.text = words(`${r.name} ${r.company} ${r.city}`) + r.email; r.nums = `${digits(r.phone)}|${r.no.slice(2)}|${r.postcode}`; });
+  const day = (iso) => (iso === D.iso(D.today()) ? 'Today' : D.text(D.fromIso(iso), iso.slice(0, 4) !== '2026'));
+
+  /** Text matches word starts of name, company, city and the email; a number matches anywhere in phone, customer number or postcode. */
+  function matching(q) {
+    const w = split(q), n = /[a-z]/i.test(q) ? '' : digits(q), mail = q.includes('@') ? fold(q.trim()) : '', no = /^c-?(\d+)$/i.exec(q.trim())?.[1];
+    return CUSTOMERS.filter((r) => (no ? r.no.slice(2).startsWith(no) : n ? r.nums.includes(n) : mail ? r.email.includes(mail) : (w.every((x) => r.text.includes(` ${x}`) || (/\d/.test(x) && r.nums.includes(x))) && enough(w, `${r.name} ${r.company} ${r.city}`))));
+  }
+  function find(q, max = 8) {
+    const w = split(q), all = matching(q), whole = w.join(' ');
+    const score = (r) => { const n = split(r.name).join(' '); return (r.stop ? 8 : 0) + (n === whole ? 0 : n.startsWith(whole) ? 1 : w.some((x) => ` ${n}`.includes(` ${x}`)) ? 2 : 4); };
+    return { total: all.length, rows: all.map((r) => [score(r), r]).sort((a, b) => a[0] - b[0] || (a[1].last < b[1].last ? 1 : -1)).slice(0, max).map((x) => x[1]) };
+  }
+  /** How many letters must change to get from one word to the other. */
+  function apart(a, b) {
+    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { let prev = row[0]; row[0] = i; for (let j = 1; j <= b.length; j++) { const keep = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] !== b[j - 1])); prev = keep; } }
+    return row[b.length];
+  }
+  function hitNumber(text, q) {
+    const want = digits(q); let seen = ''; const at = []; [...text].forEach((c, i) => { if (/\d/.test(c)) { seen += c; at.push(i); } });
+    const from = want.length > 1 ? seen.indexOf(want) : -1; if (from < 0) return esc(text);
+    const a = at[from], b = at[from + want.length - 1] + 1; return `${esc(text.slice(0, a))}<mark>${esc(text.slice(a, b))}</mark>${esc(text.slice(b))}`;
+  }
+  /** The second line of a row. When something else than the name was typed (a phone, an email), it shows that, so the match can be seen. */
+  function detail(r, q) {
+    const n = digits(q), t = q.trim();
+    if (t.includes('@')) { const i = r.email.indexOf(fold(t)); return `${esc(r.email.slice(0, i))}<mark>${esc(r.email.slice(i, i + t.length))}</mark>${esc(r.email.slice(i + t.length))}`; }
+    if (n.length > 1 && !/[abd-z]/i.test(t)) return `${esc(r.company)} · ${/^c/i.test(t) || r.no.includes(n) ? hitNumber(r.no, q) : digits(r.phone).includes(n) ? hitNumber(r.phone, q) : hitNumber(r.postcode, q)}`;
+    return hit(r.company, q);
+  }
+  const customerRow = (r, q = '', on, pick) => ({ record: r, off: !!r.stop, on, run: () => pick(r),
+    html: `<span class="ui-two"><span>${hit(r.name, q)}</span><small>${detail(r, q)}</small></span><span class="ui-option__end">${r.stop ? esc(r.stop) : `<span>${hit(r.city, q)}</span>`}${on ? ui.icon('check', 'sm') : ''}</span>` });
+  const people = (n) => `${count(n)} ${n === 1 ? 'customer' : 'customers'}`;
+
+  /* ---------- The search. It answers from memory, after the time a real one would take. ---------- */
+  const state = ui.state === 'open' ? 'default' : ui.state; let broken = state === 'failed';
+  const speed = (q) => (state === 'loading' && q !== 'sar' ? 6000 : 140);
+  const search = (q) => new Promise((yes, no) => setTimeout(() => (broken ? (broken = false, no(new Error('no answer'))) : yes(find(q))), speed(q)));
+  /** The nearest spelling that does find somebody, for a slip of the finger: each unknown word is swapped for the closest known one.
+      More than one wrong letter counts as a slip only when the first letter is right: Nadia is not Maria. */
+  const KNOWN = [...new Set(CUSTOMERS.flatMap((r) => `${r.name} ${r.company}`.split(/[\s\-]+/)).filter((w) => w.length > 2))].map((w) => [fold(w), w]);
+  function meant(q) {
+    if (/[\d@]/.test(q)) return null; let changed = false;
+    const next = q.trim().split(/\s+/).map((w) => { const f = fold(w); if (KNOWN.some(([k]) => k.startsWith(f))) return w; if (f.length < 4) return w; const best = KNOWN.map(([k, name]) => { const n = apart(f, k); return [n > 1 && k[0] !== f[0] ? 9 : n, name]; }).sort((a, b) => a[0] - b[0])[0]; if (best[0] > (f.length > 6 ? 3 : 2)) return w; changed = true; return best[1]; }).join(' ');
+    return changed && matching(next).length ? next : null;
+  }
+
+  /* ---------- One panel for the whole page. Every button opens the same one, with its own current value. ----------
+     A box beside the button on a wide screen, a full screen on a phone. */
+  const NARROW = matchMedia('(max-width: 640px)');
+  const holder = document.createElement('div');
+  const inside = (id) => `<div class="pick__find">${id === 'full' ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Back">${ui.icon('arrow-left')}</button>` : ui.icon('search', 'sm')}<input type="search" enterkeyhint="search" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="${id}-list" aria-label="Find a customer" placeholder="Name, company or phone" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-wipe tabindex="-1" aria-label="Clear the text" hidden>${ui.icon('x', 'sm')}</button></div>
+      <div class="pick__line"><div class="pick__busy" hidden></div></div><div class="ui-listbox" role="listbox" id="${id}-list" aria-label="Customers"></div><p class="pick__foot"><b class="pick__for"></b><span></span></p>`;
+  holder.innerHTML = `<div class="pick" id="pop" popover="manual" role="dialog">${inside('pop')}</div><dialog class="ui-dialog ui-dialog--command full" id="full"><div class="pick">${inside('full')}</div></dialog>`;
+  document.body.append(...holder.children);
+
+  let ctl = null, live = null, up = false, closedAt = 0, openedAt = 0; // ctl: the button being answered; live: the surface that is open
+  const recent = [4, 7, 8, 3, 0].map((i) => CUSTOMERS[i]);
+
+  function surface(wrap) {
+    const text = $('input', wrap), list = $('[role="listbox"]', wrap), foot = $('.pick__foot > span', wrap), busy = $('.pick__busy', wrap), clear = $('[data-wipe]', wrap);
+    let job = 0, wait, slow, speak, rows = [], pending = false, queued = false;
+    const run = (r) => { if (live !== over || performance.now() - openedAt > 350) r.run(); }; // on a phone the second tap of a double tap lands on a row
+    const nav = ui.listbox(text, list, { first: false, pick: (el) => run(rows[+el.dataset.i]) });
+    const draw = ({ groups, foot: line = '', first = true, say }) => {
+      rows = []; let now = -1;
+      list.innerHTML = groups.map((g) => {
+        const html = g.rows.map((r) => { const i = rows.push(r) - 1; if (r.on) now = i; return `<div class="ui-option${r.note ? ' ui-option--note' : ''}" role="option" id="${list.id}-${i}" data-i="${i}" aria-selected="${!!r.on}"${r.off || r.note ? ' aria-disabled="true"' : ''}>${r.html}</div>`; }).join('');
+        return `<div role="group"${g.last ? ' class="pick__last"' : ''}${g.label ? ` aria-label="${esc(g.label)}"` : ''}>${g.label ? `<div class="ui-listbox__label" aria-hidden="true">${esc(g.label)}</div>` : ''}${html}</div>`;
+      }).join('');
+      foot.textContent = line && me === over && ctl.short ? ` · ${line}` : line; foot.parentElement.hidden = !line && !(me === over && ctl.short); list.scrollTop = 0; if (live === me) fit();
+      nav.set(!first ? (now >= 0 ? list.querySelector(`[data-i="${now}"]`) : null) : nav.all()[0], false);
+      clearTimeout(speak); if (say) speak = setTimeout(() => hf.announce(say), 500);
+      const only = nav.all(); if (queued && only.length === 1 && rows[+only[0].dataset.i].record) run(rows[+only[0].dataset.i]); queued = false;
+    };
+    /** Asks 100 ms after the last key. The old rows stay until the new ones are there; an answer to an older question is thrown away. */
+    const ask = (q, now) => {
+      const mine = ++job; clearTimeout(wait); clearTimeout(slow); busy.hidden = true; clear.hidden = !q;
+      if (!q.trim()) { pending = queued = false; draw(before()); return; }
+      pending = true; slow = setTimeout(() => { busy.hidden = false; }, 400);
+      wait = setTimeout(async () => {
+        let next; try { next = view(q, await search(q)); } catch { next = failed(() => ask(q, true)); }
+        if (mine !== job) return; clearTimeout(slow); busy.hidden = true; pending = false; draw(next);
+      }, now ? 0 : 100);
+    };
+    text.addEventListener('input', () => ask(text.value));
+    clear.addEventListener('pointerdown', (e) => e.preventDefault());
+    clear.addEventListener('click', () => { text.value = ''; text.focus(); ask(''); });
+    text.addEventListener('keydown', (e) => {
+      if (e.isComposing || live !== me) return;
+      if (e.key === 'Enter' && e.repeat) { e.preventDefault(); e.stopImmediatePropagation(); } // the key that opened the panel is still down
+      else if (e.key === 'Enter' && pending) { e.preventDefault(); e.stopImmediatePropagation(); queued = true; }
+      else if (e.key === 'Enter' && !nav.active) { e.preventDefault(); e.stopImmediatePropagation(); if (nav.all().length) nav.set(nav.all()[0]); }
+      else if (e.key === 'Escape' && me === under) { e.preventDefault(); e.stopPropagation(); shut(); }
+      else if (e.key === 'Tab' && me === under) {
+        // Tab goes on from the button, as if the panel stood there. With something typed it takes the highlighted row on its way.
+        const r = !e.shiftKey && !pending && text.value.trim() && nav.active && rows[+nav.active.dataset.i];
+        if (r?.record) run(r); else shut(); if (e.shiftKey) e.preventDefault();
+      }
+    }, true);
+    const me = { wrap, text, ask, stop: () => { job++; clearTimeout(wait); clearTimeout(slow); clearTimeout(speak); busy.hidden = true; pending = queued = false; } };
+    return me;
+  }
+  const pop = at('pop'), full = at('full'), under = surface(pop), over = surface($('.pick', full));
+
+  /** Below the button when there is room, else above it. Above, the height stays the same while the list changes, or the search box would jump about under the typing. */
+  function fit() {
+    if (live !== under) return; const b = ctl.el.getBoundingClientRect(), room = (up ? b.top : innerHeight - b.bottom) - 12, w = Math.min(Math.max(360, b.width), innerWidth - 16);
+    pop.style.width = `${w}px`; pop.style.left = `${Math.max(8, Math.min(b.left, innerWidth - w - 8))}px`;
+    pop.style.maxHeight = `${Math.max(200, Math.min(456, room))}px`; pop.style.height = up ? pop.style.maxHeight : '';
+    pop.style.top = up ? 'auto' : `${b.bottom + 4}px`; pop.style.bottom = up ? `${innerHeight - b.top + 4}px` : 'auto';
+  }
+  function open(c, q = '', quiet) {
+    if (live) shut(true); ctl = c; openedAt = performance.now(); const s = NARROW.matches ? over : under; live = s; c.el.setAttribute('aria-expanded', true);
+    s.text.value = q; (s === under ? pop : full).setAttribute('aria-label', c.title); $('.pick__for', s.wrap).textContent = c.short ?? '';
+    if (s === over) { ui.open(full, c.el); s.ask(q, true); s.text.focus(); return; }
+    const b = c.el.getBoundingClientRect(); up = innerHeight - b.bottom < 330 && b.top > innerHeight - b.bottom;
+    pop.showPopover(); fit(); s.ask(q, true); if (!quiet) s.text.focus({ preventScroll: true });
+  }
+  function shut(quiet) {
+    const s = live; if (!s) return; live = null; s.stop(); ctl.el.setAttribute('aria-expanded', false);
+    if (s === over) ui.close(full); else pop.hidePopover();
+    if (!quiet) ctl.el.focus({ preventScroll: true });
+  }
+  function choose(r) {
+    const c = ctl, was = c.value; shut(); closedAt = performance.now();
+    if (r) { const i = recent.indexOf(r); if (i >= 0) recent.splice(i, 1); recent.unshift(r); recent.length = 5; }
+    if (r === was) return; c.set(r); hf.announce(c.el.innerText); c.change?.(r, was);
+  }
+  document.addEventListener('pointerdown', (e) => { if (live === under && !pop.contains(e.target) && !ctl.el.contains(e.target)) shut(true); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && live === under) { e.preventDefault(); shut(); } });
+  full.addEventListener('close', () => { if (live === over) { live = null; over.stop(); ctl.el.setAttribute('aria-expanded', false); } });
+  addEventListener('resize', fit); addEventListener('scroll', (e) => { if (!pop.contains(e.target)) fit(); }, true);
+  NARROW.addEventListener('change', () => shut(true));
+
+  /* ---------- What the panel says ---------- */
+  const row = (r, q, on) => customerRow(r, q, on, choose);
+  const before = () => ({ first: false, foot: people(CUSTOMERS.length), groups: [
+    ...(ctl.value ? [{ label: 'Chosen', rows: [row(ctl.value, '', true)] }] : []),
+    { label: 'Recent', rows: recent.filter((r) => r !== ctl.value).map((r) => row(r, '')) },
+    ...(ctl.value && ctl.none ? [{ last: true, rows: [{ run: () => choose(null), html: `${ui.icon('x', 'sm')}<span class="ui-option__text">${esc(ctl.none)}</span>` }] }] : [])] });
+  function view(q, { rows, total }) {
+    if (rows.length) return { groups: [{ rows: rows.map((r) => row(r, q, r === ctl.value)) }], foot: total > rows.length ? `First ${rows.length} of ${count(total)}. Type more to narrow it.` : people(total), say: people(total) };
+    const near = meant(q);
+    return { say: `No customers match ${q}. ${near ? `Did you mean ${near}?` : 'Try the company or a phone number.'}`, groups: [{ rows: [{ note: true, html: `<span class="ui-two"><span>No customers match “${esc(q.trim())}”</span>${near ? '' : '<small>Try the company or a phone number</small>'}</span>` },
+      ...(near ? [{ run: () => { live.text.value = near; live.ask(near, true); }, html: `${ui.icon('search')}<span class="ui-option__text">Search for <b>${esc(near)}</b></span>` }] : [])] }] };
+  }
+  const failed = (again) => ({ say: 'Search failed. Press Enter to try again.', groups: [{ rows: [{ note: true, html: `${ui.icon('offline')}<span class="ui-option__text">Search failed</span>` }, { run: again, html: `${ui.icon('refresh')}<span class="ui-option__text">Try again</span>` }] }] });
+
+  /* ---------- The button ---------- */
+  const NAMES = new Map(); for (const r of CUSTOMERS) NAMES.set(r.name, (NAMES.get(r.name) ?? 0) + 1);
+  /** The name alone. When another customer has the same name, the company goes with it: a closed button must say which one. */
+  const label = (r) => (NAMES.get(r.name) > 1 ? `${r.name}, ${r.company}` : r.name);
+  function control(el, o = {}) {
+    const c = { el, value: null, title: 'Choose a customer', ...o, set(r) {
+      c.value = r; const says = r ? label(r) : o.any ?? 'Choose a customer'; el.classList.toggle('is-empty', !r && !o.any); el.classList.toggle('is-on', !!r);
+      el.innerHTML = `<span id="${el.id}-v">${o.lead ? `${o.lead} ` : ''}${o.lead && r ? `<b>${esc(says)}</b>` : esc(says)}</span>${ui.icon('chevron-down', 'sm')}`;
+      const words = el.firstChild; el.title = words.scrollWidth > words.clientWidth ? says : '';
+      if (o.name) el.setAttribute('aria-label', `${says}, ${o.name}`); else if (at(`${el.id}-l`)) el.setAttribute('aria-labelledby', `${el.id}-l ${el.id}-v`);
+      if (r && el.classList.contains('is-bad')) { el.classList.remove('is-bad'); el.removeAttribute('aria-describedby'); at(`${el.id}-e`).hidden = true; }
+    } };
+    el.setAttribute('aria-haspopup', 'dialog'); el.setAttribute('aria-expanded', false); c.set(o.start ?? null);
+    el.addEventListener('click', (e) => {
+      if (e.detail > 1) { if (live === under && ctl === c) under.text.focus({ preventScroll: true }); return; } // a double-click opens once, and its second press must not keep the cursor
+      if (e.detail && performance.now() - closedAt < 350) return; // the second press of a double-click on a row lands here
+      if (live && ctl === c) shut(); else open(c);
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.repeat && /^(Enter| )$/.test(e.key)) e.preventDefault();
+      else if (/^Arrow(Down|Up)$/.test(e.key) && !live) { e.preventDefault(); open(c); }
+      else if (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing && !live) { e.preventDefault(); open(c, e.key); }
+    });
+    return c;
+  }
+
+  const main = control(at('main'), { start: CUSTOMERS[7] });
+  control(at('empty')); control(at('long'), { start: CUSTOMERS[10] }); control(at('off'), { start: CUSTOMERS[7] });
+  at('wrong').classList.add('is-bad'); control(at('wrong'));
+
+  /* ---------- A toolbar filter and a table: the filter narrows the rows, a cell changes the order at once ---------- */
+  const ORDERS = [[4186, 7, 412.5], [4185, 0, 1280], [4184, null, 96.4], [4183, 10, 2045.75], [4182, 7, 188]].map(([no, i, total]) => ({ no, customer: i === null ? null : CUSTOMERS[i], total }));
+  at('orders').innerHTML = `${ORDERS.map((o) => `<tr data-no="${o.no}"><td class="ui-num">#${o.no}</td><td><button class="ui-btn ui-btn--ghost val val--cell" type="button" id="o${o.no}"></button></td><td class="is-num">${ui.money(o.total)}</td></tr>`).join('')}<tr id="nothing" hidden><td colspan="3"><span id="nothing-t" class="ui-muted"></span> <button class="ui-btn ui-btn--link" type="button" id="all">Show all orders</button></td></tr>`;
+  const filter = control(at('filter'), { lead: 'Customer:', any: 'Any', none: 'Any customer', title: 'Show orders of one customer', short: 'Filter', change: narrow });
+  /** Runs only when the filter changes: a row whose customer was just changed stays where it is. */
+  function narrow() {
+    let n = 0; for (const o of ORDERS) { const on = !filter.value || o.customer === filter.value; $(`[data-no="${o.no}"]`).hidden = !on; n += on; }
+    at('n').textContent = `${n} ${n === 1 ? 'order' : 'orders'}`; at('nothing').hidden = n > 0; at('nothing-t').textContent = filter.value ? `No orders for ${label(filter.value)}.` : '';
+  }
+  const cells = ORDERS.map((o) => { const c = control(at(`o${o.no}`), { start: o.customer, none: 'No customer', name: `customer of order ${o.no}`, title: `Customer of order ${o.no}`, short: `Order ${o.no}`,
+    change(r, was) { o.customer = r; ui.toast(`Order ${o.no}: ${r ? label(r) : 'no customer'}`, { action: 'Undo', onAction() { o.customer = was; c.set(was); c.el.focus(); } }); } }); return c; });
+  at('all').addEventListener('click', () => { filter.set(null); narrow(); filter.el.focus(); });
+  narrow();
+
+  addEventListener('DOMContentLoaded', () => {
+    const start = { default: 'sarah mitch', recent: '', 'no-match': 'mitchal', loading: 'sar', failed: 'sarah', 'in-a-cell': '' }[state];
+    if (state === 'empty') main.set(null);
+    if (state === 'chosen') main.set(CUSTOMERS[0]);
+    if (state === 'filtered') { filter.set(CUSTOMERS[7]); narrow(); }
+    if (start === undefined || !showing(ui.state)) return;
+    if (state === 'default') at('first').textContent = 'The button opens a panel with a search box';
+    open(state === 'in-a-cell' ? cells[1] : main, start, hf.preview || state === 'default');
+    if (state === 'loading') setTimeout(() => { live.text.value = 'sarah'; live.ask('sarah', true); }, 500);
+  });
+</script>
+</body>
+</html>

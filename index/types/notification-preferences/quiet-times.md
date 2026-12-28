@@ -4,12 +4,12 @@
 Set the days and hours notifications may arrive; the rest waits.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products on people’s phones, teams in several time zones, shift work
 - Avoid when: You only send email, or notifications are rare
 - Gains: Keeps evenings free without turning anything off; Chosen people and requests still get through; A pause for an hour uses the same mechanism
-- Costs: It says when, not what: it needs one of the other options beside it; Something urgent can wait all night if the exceptions are wrong; Time zones, night shifts and holidays all need an answer
+- Costs: It says when, not what: it needs one of the other options beside it; Something urgent can wait all night if the exceptions are wrong; Other hours for one day take a dialog and about five presses; Time zones, night shifts and holidays all need an answer
 - Seen in: Slack (schedule, pause, people who get through), Basecamp (Work Can Wait), GitHub (working hours for push)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/quiet-times.html (add `?state=active-now`, `?state=let-through`, `?state=paused`, `?state=night-shift`, `?state=travelling`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/quiet-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/quiet-times-phone.jpg)
@@ -42,7 +42,9 @@ Rebuild it with the product's own components. Not tested yet.
 - When you let a kind or a person through during quiet time, what was waiting from them is delivered now.
 - People who write to somebody in quiet time see that, and may notify anyway once a day if that is allowed.
 - Times follow the computer’s time zone. After travelling, a notice says so once and offers to keep the old zone.
-- All changes are saved at once and “Saved” shows beside the heading.
+- All changes are saved at once. “Saved” shows beside the heading of the part that was changed.
+- “Other times” for one day starts from the hours all days share, so leaving early on Friday means changing one field.
+- Let-through kinds are on from the start (requests for approval, “Notify anyway”). They still arrive in quiet time until they are switched off.
 
 ## States
 
@@ -57,9 +59,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: days, From, To, then the seven bars
 - Space on a day button: on or off
-- Typing in From: 9, 930p and 14:30 all work
+- Typing in From or To: 9, 3pm, 930p and 14:30 all find the time in the list; Enter takes it
 - Enter on a bar: open that day
 - Escape: close without changing
+- In the day dialog: arrow keys choose between the same hours, quiet all day and other times
 
 ## On a phone
 
@@ -71,6 +74,7 @@ Day buttons share the width, From and To stand side by side, each bar has its ti
 - Day buttons say pressed or not pressed.
 - The state card and “Saved” are announced.
 - The filled bar is never the only sign: the time is always written out.
+- The day dialog opens with the focus on the present choice. Equal times are refused with a line under the two fields.
 
 ## Wording
 
@@ -90,3 +94,12 @@ Day buttons share the width, From and To stand side by side, each bar has its ti
 - [Notification level presets](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
 - [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
 - Alternative to [Weekly hours form](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/rows-per-day.md) in Opening hours and booking rules: Seven rows with opening and closing times, breaks, and copy to other days.
+
+## Tested by agents, not by people
+
+- Feel: The picture of the week answers “when will it buzz?” without reading. One odd day takes a dialog.
+- Reached 2 of 10 goals, 1.4 presses on average, ease 1.8 of 7
+- Easy: Seeing the whole week, nights included; The sentence at the top says what happens next; Typing 3pm or 14:30
+- Hard: Seven presses for a shorter Friday that is truly quiet; Two kinds are let through from the start, and that stands below the schedule
+- Still open: A shorter Friday still lets approvals through until that switch is turned off. That is the right default for most teams, so the page has to say it, as it does under “Always let through”.
+- Verdict: ship

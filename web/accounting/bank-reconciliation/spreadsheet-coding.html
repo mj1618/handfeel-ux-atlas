@@ -214,7 +214,7 @@ function foot() {
   if (t?.kind === 'fill') html = `<p>${many(t.n, 'more line')} from <b>${E(t.who)}</b> ${t.n === 1 ? 'is' : 'are'} empty.</p><button class="ui-btn ui-btn--sm" type="button" data-tip="fill">Fill ${t.n === 1 ? 'it' : `all ${t.n}`} with ${E(t.acc)}</button>`;
   else if (t?.kind === 'rule') html = `<p>Always use <b>${E(t.acc)}</b> for ${E(t.who)}?</p><button class="ui-btn ui-btn--sm" type="button" data-tip="rule">Make a rule</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-tip="no">Not now</button>`;
   else if (t?.kind === 'said') html = `<p>${ui.icon('check', 'sm')} ${E(t.text)}</p>${t.undo ? '<button class="ui-btn ui-btn--sm" type="button" data-tip="undo">Undo</button>' : ''}`;
-  else if (b > a) html = `<p class="ui-muted">${b - a + 1} selected, ${ui.money(sum(rows.slice(a, b + 1), (r) => r.l.amt) / 100)}</p>`;
+  else if (b > a && innerWidth > 760) html = `<p class="ui-muted">${b - a + 1} selected, ${ui.money(sum(rows.slice(a, b + 1), (r) => r.l.amt) / 100)}</p>`;
   if ($('#tip').innerHTML !== html) $('#tip').innerHTML = html;
 }
 /** Write one value into rows a..b of a column, as one step to undo */
@@ -283,7 +283,7 @@ document.addEventListener('ui:state', (e) => { fresh(); const s = e.detail.state
   if (s === 'default') { const i = rows.findIndex((r) => r.l.who === 'CityPark Garages'); cur.r = anchor = i; }
   if (s === 'filled-down') { anchor = fuel[0]; cur.r = fuel.at(-1); write(fuel, 0, 'Van fuel'); tip = null; }
   if (s === 'rule-offered') { anchor = cur.r = fuel[0]; write(fuel, 0, 'Van fuel'); }
-  draw(); if (s !== 'default' && rows.length && innerWidth > 760) scrollTo(0, 420); });
+  draw(); if (s !== 'default' && rows.length && innerWidth > 760) scrollTo(0, 420); else if (s !== 'default' && rows.length) $('[data-who="Orchard Fuel"]').closest('li').scrollIntoView({ block: 'center' }); });
 </script>
 </body>
 </html>

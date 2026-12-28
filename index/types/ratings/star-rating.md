@@ -4,7 +4,7 @@
 Five stars in a row. Press one to give your score, press another to change it.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One score inside a form, and the average shown on products, people and places
 - Avoid when: You need to know why, or a plain yes or no would do
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Never start with a score filled in
 - Words: 1 Poor, 2 Fair, 3 OK, 4 Good, 5 Excellent. Use the same five everywhere
 - Leaving the stars with the pointer shows the chosen score again
-- Pressing the chosen star again changes nothing. Only Clear takes a rating away, so a double press does no harm
+- Pressing the chosen star again changes nothing. Only Clear takes a rating away, and the “Saved” line with it, so a double press does no harm
 - Your own stars have the accent colour. The average of others is in the text colour, so the two are not mixed up
 - Average: one decimal, stars filled to that fraction. Below 5 reviews show “2 reviews, too few for an average”
 - Half stars are a slider laid over the stars: press, drag, or arrow keys, in steps of 0.5
@@ -92,3 +92,11 @@ The same row: five targets of 44 px fit in 220 px. There is no hover, so the wor
 - [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
 - Alternative to [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/reviews-with-spread.md): The average, a bar for each star, and the reviews. Press a bar to read only those.
 - Alternative to [Multi-criteria rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/several-qualities.md): A short table: rate each named quality from 1 to 5, or say you are not sure.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn. The word beside the number settles what 4 means, and changing it is one press.
+- Reached 6 of 10 goals, 1 presses on average, ease 4.8 of 7
+- Easy: Score and change with one press each; The word appears with the number
+- Hard: No place for a reason; On a phone the words for 2, 3 and 4 show only after a press
+- Verdict: ship

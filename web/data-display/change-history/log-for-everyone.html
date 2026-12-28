@@ -29,10 +29,10 @@
   .day { position: sticky; top: 0; z-index: 1; padding: var(--sp-3) 0 6px; background: var(--surface); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
   .e { border-bottom: 1px solid var(--line); }
   .e__row { display: grid; grid-template-columns: 76px minmax(150px, 210px) minmax(0, 1fr) 20px; gap: 0 var(--sp-4); align-items: start; width: calc(100% + 16px); margin: 0 -8px; padding: 10px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; }
-  .e__row:hover { background: var(--wash-1); }
+  .e__row:hover { background: var(--wash-1); } .e__row:focus-visible { position: relative; z-index: 2; }
   .e time { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .who { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 var(--sp-2); align-items: center; min-width: 0; } .who > :first-child { justify-self: center; } .who span:last-child { overflow-wrap: anywhere; }
-  .what { min-width: 0; overflow-wrap: anywhere; } .what > b { font-weight: var(--fw-strong); } .what .chg { display: block; } .what .is-bad { color: var(--bad); }
+  .what { min-width: 0; overflow-wrap: anywhere; } .what > b { font-weight: var(--fw-strong); } .what .chg { display: block; } .what .in { color: var(--text-muted); } .what .in b { color: var(--text); font-weight: var(--fw-strong); } .what .is-bad { color: var(--bad); }
   .e__row > .ui-icon { color: var(--text-muted); margin-top: 2px; transition: transform var(--dur-2) var(--ease-out); } .e__row[aria-expanded="true"] > .ui-icon { transform: rotate(180deg); }
   .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--sp-4) var(--sp-8); margin: 2px 0 var(--sp-4) 92px; padding: var(--sp-4); border-radius: var(--r-md); background: var(--wash-1); line-height: 20px; }
   .more h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); margin-bottom: var(--sp-2); }
@@ -51,9 +51,9 @@
   <header class="top"><div><h1>Audit log</h1><p>Everything people, rules and imports did in this account</p></div><button class="ui-btn" id="export" data-ui-dialog="out"><i data-ui-icon="download"></i>Export</button></header>
   <div class="filters">
     <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Search the log" placeholder="Name, field or value"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
-    <button class="ui-btn" data-ui-menu="m-who" id="b-who"><span class="ui-truncate"></span><i data-ui-icon="chevron-down sm"></i></button>
-    <button class="ui-btn" data-ui-menu="m-kind" id="b-kind"><span class="ui-truncate"></span><i data-ui-icon="chevron-down sm"></i></button>
-    <button class="ui-btn" data-ui-menu="m-time" id="b-time"><span class="ui-truncate"></span><i data-ui-icon="chevron-down sm"></i></button>
+    <button class="ui-btn ui-btn--lg" data-ui-menu="m-who" id="b-who"><span class="ui-truncate"></span><i data-ui-icon="chevron-down sm"></i></button>
+    <button class="ui-btn ui-btn--lg" data-ui-menu="m-kind" id="b-kind"><span class="ui-truncate"></span><i data-ui-icon="chevron-down sm"></i></button>
+    <button class="ui-btn ui-btn--lg" data-ui-menu="m-time" id="b-time"><span class="ui-truncate"></span><i data-ui-icon="chevron-down sm"></i></button>
   </div>
   <div class="ui-menu ui-menu--sheet" id="m-who" popover></div><div class="ui-menu ui-menu--sheet" id="m-kind" popover></div><div class="ui-menu ui-menu--sheet" id="m-time" popover></div>
   <div class="sum" id="sum"></div>
@@ -133,32 +133,34 @@
   let r = 7; const rnd = (n) => (r = (r * 1103515245 + 12345) % 2147483648) % n, pad = (n) => String(n).padStart(2, '0');
   for (let i = 0; i < 420; i++) { const d = ui.date.addDays(ui.date.today(), -1 - Math.floor(i * .85)), wd = d.getDay(); if (!wd || wd === 6 || (d.getMonth() === 11 && d.getDate() === 25)) continue;
     const at = `${ui.date.iso(d)}T${pad(8 + rnd(9))}:${pad(rnd(60))}`, late = at > '2026-11-30', by = [late ? 'luca' : 'grace', 'owen', 'tamsin', 'luca'][rnd(4)], who = STAFF[rnd(STAFF.length)], n = 24 + rnd(12);
-    [() => add(at, by, 'leave', 'approved leave for', who, '', `${1 + rnd(9)} days`), () => add(at, by, 'pay', 'changed hourly rate of', who, `$${n}.40`, `$${n + 1}.10`), () => add(at, by, 'pay', 'changed hours per week of', who, String(n), '38'), () => add(at, by, 'details', 'changed phone of', who, `0491 570 1${pad(rnd(50))}`, `0491 571 ${200 + rnd(600)}`), () => add(at, by, 'access', 'signed in'), () => add(at, by, 'bank', 'asked for new bank details from', who), () => add(at, by, 'file', 'exported the pay report, 214 staff')][rnd(7)](); }
+    [() => add(at, by, 'leave', 'approved leave for', who, '', `${2 + rnd(8)} days`), () => add(at, by, 'pay', 'changed hourly rate of', who, `$${n}.40`, `$${n + 1}.10`), () => add(at, by, 'pay', 'changed hours per week of', who, String(n), '38'), () => add(at, by, 'details', 'changed phone of', who, `0491 570 1${pad(rnd(50))}`, `0491 571 ${200 + rnd(600)}`), () => add(at, by, 'access', 'signed in'), () => add(at, by, 'bank', 'asked for new bank details from', who), () => add(at, by, 'file', 'exported the pay report, 214 staff')][rnd(7)](); }
   /* one entry for 212 staff, still found by the name of each of them */
-  LOG.find((e) => e.by === 'file').has = [HW, ...STAFF];
+  const OLD = { 'Ravi Deshmukh': 111, 'Chloe Papadakis': 110, 'Tomasz Wieczorek': 113, 'Aisha Rahimi': 114, 'Maria-Alejandra Villanueva Castellanos': 115, 'Jun Takeda': 116, 'Ben Carmody': 117, 'Sofia Lindgren': 118, 'Noah Abara': 119, 'Ella Fitzpatrick': 120, 'Dimitri Kostas': 121, 'Mei Huang': 122 };
+  LOG.find((e) => e.by === 'file').has = [[HW, changesOf(6)], ...STAFF.map((n) => [n, [{ key: 'phone', from: `0491 570 ${OLD[n]}`, to: `491570${OLD[n]}` }]])];
   LOG.sort((a, b) => a.at < b.at ? 1 : a.at > b.at ? -1 : 0); LOG.forEach((e, i) => e.id = 48210 - i);
   const TIMES = { 7: 'Last 7 days', 30: 'Last 30 days', 90: 'Last 90 days', 365: 'Since January' };
   const f = { q: '', who: '', kind: '', time: '30' }; let shown = 40, open = 0;
   const text = (e) => `${WHO[e.by].name} ${e.verb} ${e.on} ${e.from} ${e.to}${e.has ? ' phone home address manager' : ''}`;
-  const inside = (e) => f.q && e.has?.find((n) => ui.matches(`${text(e)} ${n}`, f.q) && !ui.matches(text(e), f.q));
+  const words1 = ([n, c]) => `${n} ${c.map((x) => `${LABEL[x.key]} ${x.from} ${x.to}`).join(' ')}`;
+  const inside = (e) => f.q && !ui.matches(text(e), f.q) && e.has?.find((p) => ui.matches(`${text(e)} ${words1(p)}`, f.q));
   const age = (e) => (ui.date.today() - dOf(e.at)) / 864e5;
-  const hits = () => LOG.filter((e) => (!f.who || e.by === f.who) && (!f.kind || e.kind === f.kind) && age(e) <= +f.time && (ui.matches(text(e), f.q) || inside(e)));
+  const hits = (days = +f.time) => LOG.filter((e) => (!f.who || e.by === f.who) && (!f.kind || e.kind === f.kind) && age(e) <= days && (ui.matches(text(e), f.q) || inside(e)));
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-  const sentence = (e) => `${e.bad ? `<span class="is-bad">${h(cap(e.verb))}</span>` : h(cap(e.verb))}${e.on ? ` <b>${ui.mark(e.on, f.q)}</b>` : ''}`;
-  const value = (e) => inside(e) ? `<span class="chg">Includes ${ui.mark(inside(e), f.q)}: phone, home address, manager</span>` : e.from ? chg(e.from, e.to) : e.to ? `<span class="chg">${h(e.to)}</span>` : '';
+  const sentence = (e) => `${e.bad ? `<span class="is-bad">${h(cap(e.verb))}</span>` : ui.mark(cap(e.verb), f.q)}${e.on ? ` <b>${ui.mark(e.on, f.q)}</b>` : ''}`;
+  const value = (e) => inside(e) ? `<span class="chg in">Includes <b>${ui.mark(inside(e)[0], f.q)}</b></span>${inside(e)[1].map((c) => `<span class="chg"><span class="ui-muted">${ui.mark(LABEL[c.key], f.q)}</span> ${chg(c.from, c.to).replace('class="chg"', '')}</span>`).join('')}` : e.from ? chg(e.from, e.to) : e.to ? `<span class="chg">${h(e.to)}</span>` : '';
   const detail = (e) => { const visit = LOG.filter((x) => x !== e && x.by === e.by && x.at.slice(0, 10) === e.at.slice(0, 10)).slice(0, 5), s = e.on === HW && SAVES.find((x) => x.at === e.at);
     return `<div class="more" id="d${e.id}"><div><h3>This entry</h3><dl class="ui-dl ui-dl--start"><dt>Exact time</dt><dd>${WEEK[dOf(e.at).getDay()]} ${dOf(e.at).getDate()} ${MONTHS[dOf(e.at).getMonth()]} 2026, ${clock(e.at)}</dd><dt>Who</dt><dd>${h([WHO[e.by].name, WHO[e.by].role].filter(Boolean).join('. '))}</dd><dt>From</dt><dd>${h(PLACE[e.by])}</dd>${s?.why ? `<dt>Reason</dt><dd>${h(s.why)}</dd>` : ''}<dt>Entry</dt><dd class="ui-num">${e.id}</dd></dl>
       <div class="acts">${e.on ? `<button class="ui-btn ui-btn--sm" type="button" data-q="${h(e.on)}">Everything about ${h(e.on.split(' ')[0])}</button>` : ''}<button class="ui-btn ui-btn--sm" type="button" data-ui-copy="https://pay.northgate.example/log/${e.id}">Copy link</button></div></div>
-      <div><h3>${WHO[e.by].icon ? 'Also that day' : 'Also in this visit'}</h3>${visit.length ? `<ul class="visit">${visit.map((x) => `<li><time>${clock(x.at)}</time><span>${h(cap(x.verb))}${x.on ? ` ${h(x.on)}` : ''}</span></li>`).join('')}</ul>` : '<p class="ui-muted">Nothing else</p>'}</div></div>`; };
+      ${e.has && !inside(e) ? '<div><h3>What it changed</h3><p>212 phone numbers, 36 home addresses and 6 managers.</p><p class="ui-muted">Search for a name to see that person\'s old and new values.</p></div>' : visit.length ? `<div><h3>${WHO[e.by].icon ? 'Also that day' : 'Also in this visit'}</h3><ul class="visit">${visit.map((x) => `<li><time>${clock(x.at)}</time><span>${h(cap(x.verb))}${x.on ? ` ${h(x.on)}` : ''}</span></li>`).join('')}</ul></div>` : ''}</div>`; };
   const row = (e) => `<li class="e"><button class="e__row" type="button" data-id="${e.id}" aria-expanded="${open === e.id}" ${open === e.id ? `aria-controls="d${e.id}"` : ''}><time datetime="${e.at}">${clock(e.at)}</time><span class="who">${face(e.by)}<span>${ui.mark(WHO[e.by].name, f.q)}</span></span><span class="what">${sentence(e)}${value(e)}</span>${icon('chevron-down', 'sm')}</button>${open === e.id ? detail(e) : ''}</li>`;
   const clean = () => { Object.assign(f, { q: '', who: '', kind: '', time: '30' }); $('#q').value = ''; };
   const words = () => [f.q && `“${f.q}”`, f.who && WHO[f.who].name, f.kind && KINDS[f.kind], TIMES[f.time]].filter(Boolean);
-  const draw = () => { const list = hits(), days = []; let lastDay = '';
+  const draw = () => { const list = hits(), days = [], past = f.q || f.who || f.kind ? hits(365).length - list.length : 0; let lastDay = '';
     list.slice(0, shown).forEach((e) => { const d = e.at.slice(0, 10); if (d !== lastDay) { days.push([d, []]); lastDay = d; } days[days.length - 1][1].push(e); });
-    $('#log').innerHTML = list.length ? days.map(([d, es]) => `<h2 class="day">${day(d, true)}</h2><ol>${es.map(row).join('')}</ol>`).join('') : `<div class="ui-empty"><h3>No entries match</h3><p>${h(words().join(', '))}</p><div class="ui-empty__actions">${+f.time < 365 ? '<button class="ui-btn" id="wider">Look back to January</button>' : ''}<button class="ui-btn" data-clear>Clear filters</button></div></div>`;
+    $('#log').innerHTML = list.length ? days.map(([d, es]) => `<h2 class="day">${day(d, true)}</h2><ol>${es.map(row).join('')}</ol>`).join('') : `<div class="ui-empty"><h3>No entries match</h3><p>${h(words().join(', '))}</p><div class="ui-empty__actions">${past ? `<button class="ui-btn" id="wider">Show ${past} older</button>` : ''}<button class="ui-btn" data-clear>Clear filters</button></div></div>`;
     const set = f.q || f.who || f.kind || f.time !== '30';
     $('#sum').innerHTML = `<span role="status"><b>${list.length} ${list.length === 1 ? 'entry' : 'entries'}</b></span>${set ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-clear>Clear filters</button>' : ''}`;
-    $('#end').innerHTML = `<p>Times are Melbourne time. Entries are kept for 7 years, and nobody can change or delete them.</p>${list.length > shown ? `<button class="ui-btn" id="older">Show ${Math.min(40, list.length - shown)} older</button>` : ''}`;
+    $('#end').innerHTML = `<p>Times are Melbourne time. Entries are kept for 7 years, and nobody can change or delete them.</p>${list.length > shown ? `<button class="ui-btn" id="older">Show ${Math.min(40, list.length - shown)} older</button>` : past && list.length ? `<button class="ui-btn" id="wider">Show ${past} older ${past === 1 ? 'match' : 'matches'}</button>` : ''}`;
     for (const [k, all, set2] of [['who', 'Anyone', f.who && WHO[f.who].name], ['kind', 'Any change', f.kind && KINDS[f.kind]], ['time', '', TIMES[f.time]]]) { const b = $(`#b-${k}`); b.firstElementChild.textContent = set2 || all; b.classList.toggle('is-set', !!set2 && (k !== 'time' || f.time !== '30')); }
     $('#out-t').textContent = `Export ${list.length} ${list.length === 1 ? 'entry' : 'entries'}`; $('#out-f').innerHTML = `<b class="ui-strong">Same filter as on screen</b><br>${h(words().join(', '))}`; $('#export').disabled = !list.length; };
   const menu = (k, items) => { $(`#m-${k}`).innerHTML = items.map(([v, l, sub]) => `<button class="ui-menu__item" role="menuitemradio" type="button" data-set="${k}" data-v="${v}" aria-checked="${f[k] === v}">${icon('check')}<span class="ui-two"><span>${h(l)}</span>${sub ? `<small>${h(sub)}</small>` : ''}</span></button>`).join(''); };

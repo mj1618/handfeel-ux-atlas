@@ -3,7 +3,7 @@
 
 A month that marks the days nobody filled in; save one and the next opens.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Anything due every day: timesheets, daily checks, readings, takings, attendance.
@@ -40,6 +40,7 @@ Rebuild it with the product's own components.
 - The calendar is a proposal: nothing is saved until Save is pressed
 - Hours can be typed as 7.5, 7,5 or 7:30. More than 24 is refused
 - Any day can be chosen and corrected. Undo opens the day again as it was
+- The arrows lead to other months. The count and the button always speak about the month in view
 
 ## States
 
@@ -92,8 +93,9 @@ The month fits the width, with short words: “None”, “4”, a tick with “
 
 ## Tested by agents, not by people
 
-- Feel: A different job done well: it leads from gap to gap and says when the month is complete.
-- Reached 0 of 10 goals, 0.2 presses on average, ease 1.2 of 7
-- Easy: All four open days were filled in 8 presses on a wide screen and 9 on a phone; The button names the day that comes next
-- Hard: Answers none of the planning questions; Works only where every day needs a record
+- Feel: Another job, done well: it leads from gap to gap and says when the month is complete.
+- Reached 2 of 12 goals, 1.4 presses on average, ease 2 of 7
+- Easy: Four days completed in 8 presses on a wide screen and 9 on a phone; The button names the day that comes next
+- Hard: Answers none of the planning questions; What the calendar proposes can fall short of a full day, and the rest has to be typed
+- Still open: On a phone the message after saving covers the month arrows for a few seconds
 - Verdict: ship

@@ -4,12 +4,12 @@
 All replies in the order they came, with a bar at the side that jumps in time.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Talks, announcements, project updates and clubs, where the same people come back.
 - Avoid when: Most visitors come from a search for one answer. It may be number 96.
-- Gains: Reads like a talk, and nothing has to be explained; New posts are always together at the end; Works without votes or anybody who sorts
-- Costs: The best answer is wherever it was written; Two talks at once run through each other; A newcomer has to read a lot
+- Gains: Reads like a talk, and nothing has to be explained; All new posts with one press, together at the end; Works without votes or anybody who sorts
+- Costs: The result of the advice stands 28 posts below the advice; Two talks at once run through each other; A newcomer has to read a lot: 7 screens for 38 posts, 11 on a phone
 - Seen in: Discourse (topic with a timeline), Most forum software
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/chronological-thread.html (add `?state=returning`, `?state=long`, `?state=closed`, `?state=not-sent`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/chronological-thread.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/chronological-thread-phone.jpg)
@@ -29,15 +29,15 @@ Rebuild it with the product's own components. Not tested yet.
 1. Open from a list: at the first new reply. Open from a link: at that post. Open from a search: at the top.
 2. Press "9 new": the page goes to the line before the first new reply.
 3. Drag the handle, or press a point on the bar: number, date and author show while you drag. Let go and you are there.
-4. After a jump "Back to #12" stands at the bottom until it is used.
+4. After a jump "Back to #12" stands at the bottom until it is used, or until you have scrolled a screen and a half further.
 5. Press "To Tom, #2": the older post unfolds in place, with "Go to #2".
-6. Press Reply: the field opens at the bottom of the window. The page can still be scrolled, so you can read again while you write.
+6. Press Reply: the field opens at the bottom of the window, and the page moves so that the post you answer stands above it. The page can still be scrolled, so you can read again while you write.
 7. Post: the reply appears at the end.
 
 ## Behaviour
 
 - Every post has a number and an address. The number works as a link when somebody writes #20.
-- What is half written is kept for each post. After Escape the button says "Go on writing".
+- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing".
 - After posting: the page goes to the new post, and a message offers Undo for 6 seconds. Undo brings the text back into the field.
 - Deleted by you: one line in its place with Undo. Deleted by others or removed by a moderator: one line that says which of the two, and the reason. The numbers of the others never change.
 - A reply that arrives while you read waits behind "Show 1 new reply". The page does not move by itself.
@@ -45,6 +45,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Under 80 posts everything is loaded. Above that a window of 20, more by itself when reading down, by a button when reading up; the page then stays where it was.
 - Numbers count posts, the question is #1.
 - The labels on the bar give way to the handle when they would touch.
+- While you write, everything that floats at the bottom goes away: messages, the way back, the steps through new posts. A second press on Post, or Escape while it is sending, does nothing.
 
 ## States
 
@@ -60,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 - J, K: next, previous post
 - On the bar: Up and Down one post, Page Up and Page Down ten, Home and End
 - R: write a reply to the post in focus
-- N, Shift+N: next, previous new post
+- N, Shift+N: next, previous new post, counted from the post in focus
 - Ctrl or Cmd+Enter: post. Escape: close and keep the draft
 
 ## On a phone
@@ -93,3 +94,12 @@ The bar becomes a strip at the bottom: "#12 of 38" and Reply, with a thin line f
 - [Summary on top](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/summarised-discussion.md): A short summary with links to the posts comes first, the discussion follows.
 - [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
 - Alternative to [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+
+## Tested by agents, not by people
+
+- Feel: Calm and familiar. Coming back is one press; arriving new means a long read.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 4.7 of 7
+- Easy: One press shows all nine new posts, one after the other; The bar at the side goes to any day, also among 812 posts; The post you answer stays in view above the field
+- Hard: "Answered in #2" leads to the advice, but the result is in #30; The failed attempt is 3.5 screens down at a desk, 5.6 on a phone; Finding what suits a certain shop means reading everything
+- Still open: "Answered in #2" does not mention that the person reported a result later
+- Verdict: ship

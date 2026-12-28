@@ -4,9 +4,9 @@
 One switch for each kind of notification, and all go to the same places.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
-- Best for: Most products: up to about 15 kinds, one or two channels
+- Best for: Products with up to about 15 kinds and one or two channels
 - Avoid when: People need email for some things and the phone for others
 - Gains: Nothing to learn: on or off; The same on a phone and on a computer; Each change is saved at once, one failure affects one row
 - Costs: No choice of channel per kind; Turning ten things off takes ten presses; A long list once there are more than about 15
@@ -34,6 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 - At least one place must stay on. Turning off the last one is refused, with a line that points to the main switch.
 - With the main switch off, the list is replaced by a note: since when, that the choices are kept, and what is still sent.
 - New kinds that you add later start switched off, or follow what the person chose for that group.
+- The switches for email and phone also show “Saved” beside them, not a message in the corner.
 
 ## States
 
@@ -48,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The same list, edge to edge with 16 px margins. Examples may take two lines. Rows are at least 60 px high.
+The same list, edge to edge with 16 px margins. Examples may take two lines. “Saved” stands on the line of the name, so the row keeps its height. Rows are at least 60 px high.
 
 ## Accessibility
 
@@ -75,3 +76,11 @@ The same list, edge to edge with 16 px margins. Examples may take two lines. Row
 - [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - Alternative to [Unsubscribe page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/from-the-message.md): A link in the email opens a page to stop that kind, or get it less often.
 - Alternative to [Notification volume review](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/volume-review.md): See which kinds sent the most last week, how many you opened, and turn those down.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn. One press, a small “Saved” beside it, done.
+- Reached 2 of 10 goals, 0.2 presses on average, ease 2.2 of 7
+- Easy: One press, the same on a phone; Turning everything off and getting all choices back
+- Hard: It cannot send one kind to the inbox and keep it off the phone
+- Verdict: ship

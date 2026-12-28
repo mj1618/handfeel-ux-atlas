@@ -14,7 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If many simple products have to be in the system today: **Quick add product** (`quick-add-row`). Name, price, Enter, next. Or paste them from a spreadsheet.
 - If one person cares about words and pictures as shoppers see them: **Product editor with live preview** (`beside-the-shop-page`). Cut names and badly cropped pictures show while there is time to change them.
 - If each category has its own required details, or others list on your site: **Step-by-step product form** (`category-first-steps`). Sellers are asked only what counts for their thing, and see the fee first.
-- If people start with a photo, or with a product that is almost the same: **Product from photo** (`photo-first`). Correcting is quicker than writing. For a similar product take copy-and-change.
+- If people start with a photo of the product: **Product from photo** (`photo-first`). Correcting is quicker than writing.
+- If the new product is almost the same as one you have: next season, another flavour or pack size: **Duplicate and edit the differences** (`copy-and-change`). People fill in only what must differ, and the old name is found where it was left in the new text.
 
 ## Compare
 

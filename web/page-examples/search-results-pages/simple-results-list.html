@@ -43,7 +43,7 @@
   .tone-oak .top { fill: color-mix(in oklab, var(--c4) 58%, var(--surface)); } .tone-walnut .top { fill: color-mix(in oklab, var(--c2) 52%, var(--text)); } .tone-white .top { fill: var(--surface); stroke: var(--line-field); stroke-width: 1; } .tone-white .t2 { fill: color-mix(in oklab, var(--c4) 24%, var(--surface)); } .tone-black .top { fill: var(--text); }
 
   /* one item, opened */
-  .item { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); max-width: 920px; margin-left: 256px; }
+  .item { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); width: 100%; box-sizing: border-box; max-width: 920px; margin-left: 256px; }
   .itembar { display: flex; align-items: center; gap: var(--sp-2); } .itembar .say { margin-left: auto; font-variant-numeric: tabular-nums; }
   .doc .ui-table td { height: auto; padding-block: 9px; vertical-align: top; }
   .doc { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); } .doc h1, .doc h2.t { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; text-wrap: pretty; } .item .doc h1 { font-size: var(--fs-24); line-height: 32px; }
@@ -53,7 +53,7 @@
   .doc dl.facts { margin: 0; display: grid; gap: var(--sp-3); font-size: var(--fs-13); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; }
   .none { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: var(--sp-5); max-width: 640px; padding: var(--sp-6) 0; } .none p { margin: 4px 0 0; color: var(--text-muted); } .none h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-14); line-height: 20px; }
   .none .ui-list__row { min-height: 44px; } .none .ui-list { border-top: 1px solid var(--line); } .none a.ui-list__row > span:first-child { flex: 1; }
-  .pager { display: flex; justify-content: center; padding-top: var(--sp-4); }
+  .pager { display: flex; justify-content: center; padding-top: var(--sp-4); } .pageno { display: none; } @media (max-width: 480px) { .pager .ui-pages__list { display: none; } .pageno { display: block; min-width: 104px; text-align: center; } }
   .ui-page > .none { margin-left: 256px; }
   @media (max-width: 1100px) { .item { margin-inline: auto; } .ui-page > .none { margin-left: 0; } }
   @media (max-width: 860px) {
@@ -194,11 +194,11 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const num = (n) => n.toLocaleString('en-US'), count = (n, one = 'result', many = one + 's') => num(n) + ' ' + (n === 1 ? one : many);
 const placeName = (it) => it.place ? PLACES[it.place][0] : '';
 const norm = (t) => t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9£]+/g, ' ').trim();
-ITEMS.forEach((it) => { it.hT = ' ' + norm(it.title) + ' '; it.hB = ' ' + norm(it.body.join(' ') + '') + ' '; it.hP = ' ' + norm([placeName(it), it.by, it.who, it.kind === 'message' && it.firm, it.when, KINDS[it.kind].one, it.sku, it.status, it.file].filter(Boolean).join(' ')) + ' '; it.hay = it.hT + it.hB + it.hP; });
+ITEMS.forEach((it) => { it.hT = ' ' + norm(it.title) + ' '; it.hB = ' ' + norm(it.body.join(' ') + '') + ' '; it.hP = ' ' + norm([placeName(it), it.by, it.who, it.kind === 'message' && it.firm, it.when, KINDS[it.kind].one, it.sku, it.status, it.open && 'needs a reply', it.file].filter(Boolean).join(' ')) + ' '; it.hay = it.hT + it.hB + it.hP; });
 const VOCAB = [...new Set(ITEMS.flatMap((it) => it.hay.split(' ')))].filter((w) => w.length > 3);
 
 const SMALL = new Set('a an and are at be by can did do does for from how i in is it my of on or our that the there to was we were what when where which who why will with you your'.split(' '));
-const ASKS = new Set('any cost cover covered covers deliver has have if last latest long many me much near newest not still take takes them they this us use used yet'.split(' '));
+const ASKS = new Set('any been being cost cover covered covers deliver gets had has have if last latest long many me much near newest not still take takes them they this us use used yet'.split(' '));
 function parse(q) {
   const phrases = [], not = []; let rest = q.replace(/"([^"]+)"/g, (_, p) => { phrases.push(norm(p)); return ' '; }).replace(/(^|\s)-(\S+)/g, (_, a, w) => { not.push(norm(w)); return ' '; });
   const asks = /^\s*(who|when|where|what|why|how|which|was|is|did|does|do|can)\b/i.test(q) || /\?\s*$/.test(q);
@@ -271,7 +271,7 @@ const where = (it, plain) => { const t = facts1[it.kind](it).join(', '); return 
 const extras = (it) => (it.open ? '<span class="ui-badge">Needs a reply</span>' : '') + (seen.has(it.id) ? `<span class="seen">${ui.icon('check', 'sm')}Opened</span>` : '');
 const meta = (it, plain) => `<p class="meta">${esc(where(it, plain))}${extras(it)}</p>`;
 const row = (it, h = 'h2', plain) => `<li class="hit">${thumb(it)}<div><${h}>${openLink(it)}</${h}>${meta(it, plain)}<p class="snip">${R.mark(snippet(it, R.p))}</p></div></li>`;
-const sortBox = (opts = [['best', 'Best match'], ['old', 'Oldest first'], ['new', 'Newest first']]) => `<label class="sort">Sort by <span class="ui-select"><select id="sort">${opts.map(([v, t]) => `<option value="${v}"${S.s === v ? ' selected' : ''}>${t}</option>`).join('')}</select></span></label>`;
+const sortBox = (opts = [['best', 'Best match'], ['new', 'Newest first'], ['old', 'Oldest first']]) => `<label class="sort">Sort by <span class="ui-select"><select id="sort">${opts.map(([v, t]) => `<option value="${v}"${S.s === v ? ' selected' : ''}>${t}</option>`).join('')}</select></span></label>`;
 document.addEventListener('change', (e) => { if (e.target.id === 'sort') go({ s: e.target.value }, { focus: '#sort', top: false }); });
 const words = () => esc(R.fixed || S.q);
 const notes = () => [R.fixed ? `Nothing was found for <b>${esc(R.from)}</b>, so these are for <b>${esc(R.fixed)}</b>.` : '', R.p.dropped.length && R.all.length ? `Searched for <b>${esc(R.p.words.join(' '))}</b>. ${R.p.unknown.length ? `<b>${esc(R.p.unknown.join(', '))}</b> ${R.p.unknown.length > 1 ? 'do' : 'does'} not appear anywhere.` : 'Small words are left out.'}` : ''].filter(Boolean).map((t) => `<p class="say">${t}</p>`).join('');
@@ -279,7 +279,7 @@ const head = (n, end = sortBox(), extra = '') => `<div class="headstack"><div cl
 function pager(total, per) { const pages = Math.ceil(total / per), n = Math.min(+S.n, pages); if (pages < 2) return ''; const show = new Set([1, pages, n - 1, n, n + 1].filter((x) => x > 0 && x <= pages)); if (n < 4) [2, 3].forEach((x) => x <= pages && show.add(x)); let last = 0, li = '';
   [...show].sort((a, b) => a - b).forEach((x) => { if (last && x - last > 1) li += '<li class="ui-pages__gap">...</li>'; li += `<li>${link({ n: String(x) }, x, `class="ui-btn ui-btn--ghost"${x === n ? ' aria-current="page"' : ''} aria-label="Page ${x}"`)}</li>`; last = x; });
   const arrow = (to, icon, name) => to < 1 || to > pages ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" disabled aria-label="${name}">${ui.icon(icon)}</button>` : link({ n: String(to) }, ui.icon(icon), `class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="${name}"`);
-  return `<nav class="ui-pages pager" aria-label="Pages of results">${arrow(n - 1, 'chevron-left', 'Page before')}<ul class="ui-pages__list">${li}</ul>${arrow(n + 1, 'chevron-right', 'Next page')}</nav>`; }
+  return `<nav class="ui-pages pager" aria-label="Pages of results">${arrow(n - 1, 'chevron-left', 'Page before')}<ul class="ui-pages__list">${li}</ul><span class="pageno">Page ${n} of ${pages}</span>${arrow(n + 1, 'chevron-right', 'Next page')}</nav>`; }
 const pageOf = (list, per) => list.slice((+S.n - 1) * per, +S.n * per);
 
 /* Nothing found, and what to do about it */
@@ -336,7 +336,7 @@ if (document.readyState === 'complete') begin(); else addEventListener('DOMConte
 const OPT = {
   states: { narrowed: { k: ['order'], v: ['To pack'] }, spelling: { q: 'standing dsek' }, 'no-match': { q: 'standing desk purple' }, failed: {} },
   results(main) {
-    const box = (f, name, any, keys) => `<span class="ui-select"><select id="n-${f}" data-one="${f}" aria-label="${name}"><option value="">${any}</option>${keys.map((v) => [v, R.all.filter((it) => FACET[f](it) === v && passes(it, f)).length]).filter(([v, n]) => n || S[f][0] === v).map(([v, n]) => `<option value="${v}"${S[f][0] === v ? ' selected' : ''}>${labelOf(f, v)} (${n})</option>`).join('')}</select></span>`;
+    const box = (f, name, any, keys) => { const has = keys.map((v) => [v, R.all.filter((it) => FACET[f](it) === v && passes(it, f)).length]).filter(([v, n]) => n || S[f][0] === v); return `<span class="ui-select"><select id="n-${f}" data-one="${f}" aria-label="${name}"${has.length ? '' : ' disabled'}><option value="">${any}</option>${has.map(([v, n]) => `<option value="${v}"${S[f][0] === v ? ' selected' : ''}>${labelOf(f, v)} (${n})</option>`).join('')}</select></span>`; };
     const narrow = `<div class="narrow" role="group" aria-label="Narrow the results">${box('k', 'Kind', 'Any kind', Object.keys(KINDS))}${box('d', 'Date', 'Any date', Object.keys(DATES))}${box('v', 'Order status', 'Any order status', ['To pack', 'Sent', 'Delivered', 'Returned'])}<span class="ui-select phoneonly"><select data-order aria-label="Sort by">${[['best', 'Best match'], ['new', 'Newest first'], ['old', 'Oldest first']].map(([v, t]) => `<option value="${v}"${S.s === v ? ' selected' : ''}>${t}</option>`).join('')}</select></span>${filterCount() ? link(NOFILTER(), 'Clear', 'class="ui-btn ui-btn--ghost" data-focus="#n-k" data-keep') : ''}</div>`;
     paint(main, `<div class="ui-page ui-page--wide"><div class="col">${R.shown.length ? head(R.shown.length) + narrow + `<ol class="hits">${pageOf(R.shown, 20).map((it) => row(it)).join('')}</ol>${pager(R.shown.length, 20)}` : (R.all.length ? narrow : '') + nothing()}</div></div>`);
   },

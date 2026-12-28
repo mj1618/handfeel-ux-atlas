@@ -4,12 +4,12 @@
 Every rule is a table row; the first row that fits decides what happens.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Many rules over the same few fields: approval limits, shipping prices, commission, routing, tax.
 - Avoid when: There are only one or two rules, or each rule looks at different fields.
-- Gains: All rules and their order on one page; Gaps and rules that are never used can be found; Fast to add the tenth similar rule
-- Costs: Order has to be understood; More than about six columns do not fit; Every column can only be joined by and
+- Gains: All rules and their order on one page; Either-or needs no boxes, only another row; Gaps and rules that are never used can be found; Fast to add the tenth similar rule
+- Costs: Order has to be understood; More than about six columns do not fit; Not needs its opposite ticked: all delivery methods but one
 - Seen in: Axelor Studio, Laserfiche, Brex, as an ordered list
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/decision-table.html (add `?state=never-used`, `?state=trying`, `?state=one-rule`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/decision-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/decision-table-phone.jpg)
@@ -40,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - New rules are added at the bottom with the first cell open
 - Duplicate puts the copy directly below
 - Remove and move have Undo
+- An order that is not found: "No order like this in the last 30 days"
 
 ## States
 
@@ -53,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: cell by cell
 - Enter: open the editor. Arrows: choose. Enter or Escape: close
-- Alt + arrow up or down on a row: move the rule
+- Alt + arrow up or down on a row: move the rule. Arrow up or down on More: open its menu
 - Focus goes back to the cell
 
 ## On a phone
@@ -87,3 +88,12 @@ Each rule is a block: number, what happens and the count in the first line, then
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
 - Alternative to [Workflow canvas](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
+
+## Tested by agents, not by people
+
+- Feel: The hard wish was just one more row. It feels like too much for a single rule and right for five.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 5.6 of 7
+- Easy: Either-or needs no new idea: add a row; Trying an order marks the rule that decides and each cell that does not fit; It marks a rule that can never apply and offers to move it
+- Hard: Order matters, and you have to know that; There is no not: tick everything else; On a phone an empty condition is behind More
+- Still open: Columns shift by a few pixels when an order is tried, because marks are added
+- Verdict: ship

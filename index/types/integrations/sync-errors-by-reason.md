@@ -11,7 +11,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nine failed orders become three questions; The repair is on the page, not in the other system; Separates what needs a person from what repairs itself
 - Costs: Every cause needs its own text and its own repair; Unknown errors fall into a group that helps little; Shows only what failed, not what was never sent
 - Seen in: HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/sync-errors-by-reason.html (add `?state=one-left`, `?state=very-many`, `?state=nothing-left`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/sync-errors-by-reason.html (add `?state=after-sending`, `?state=very-many`, `?state=nothing-left`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/sync-errors-by-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/sync-errors-by-reason-phone.jpg)
 
 ## Anatomy
@@ -29,13 +29,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The box with the most orders is on top and has the only filled button
 2. Choose the missing value and press "Save and send 5"
-3. The box shows that it is sending, then goes away. A line on top says "4 orders sent just now"
-4. An order that fails again for another cause comes back in its own box on top, marked "New problem after the last try"
-5. Leave out takes one order off the list. It can be put back from the end of the page
+3. While it sends, the box keeps its size and the button shows it. Then a line stands in its place: "4 orders sent just now", with the rule that was saved
+4. An order that fails again for another cause comes back in its own box right below that line, marked "New problem after the last try"
+5. Leave out takes one order off the list, with Undo. It goes back to its old place, now or later from the end of the page
 
 ## Behaviour
 
-- Causes are sorted by number of records. New problems after a try come first, waiting ones last
+- Causes are sorted by number of records. A new problem stands where its order was sent from, waiting ones last
 - A repair is also kept as a rule for later records, and the text says so
 - Where two customers fit, both are shown with what tells them apart, and none is chosen
 - Pressing send with some answered sends those. Pressing with none asks for one
@@ -43,20 +43,22 @@ Rebuild it with the product's own components. Not tested yet.
 - Five records are shown per cause, then "Show all 236 orders"
 - Leaving out is not deleting: the order stays, only the sending stops
 - After repair nothing is claimed before the other system has answered
+- After Leave out the next order moves up under the pointer. A second press within half a second does nothing
 
 ## States
 
 - Default: 9 orders, 3 causes and one that repairs itself
-- One left: after a repair, with a new problem and one choice open
+- After sending: what went through stays as a line, with a new problem and one choice still open
 - Very many: 236 orders with one cause, still one repair
 - Nothing left: says how many orders are through and when it was checked
-- Sending: a bar in the box, its buttons are gone
+- Sending: the button of the box shows it, and its orders cannot be left out
 
 ## Keyboard
 
 - Tab: repair field, button, then the orders
 - Enter in a field does not send. The button does
-- After sending, focus goes to the title of the next box
+- After sending, focus is on the line that says what was sent. Tab goes on to the next box
+- After Leave out, focus is on the same button of the next order
 
 ## On a phone
 

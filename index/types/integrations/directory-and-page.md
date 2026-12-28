@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Products with more than about ten partners, where people come with a job and not a name.
 - Avoid when: There are three or four connections: put them on the status list with a Connect button each.
 - Gains: Found by job as well as by name; Exact reading and changing rights before the sign-in; Members can ask instead of giving up
-- Costs: A page for every app has to be written and kept true; Many cards look alike without good one-line texts; Two places: the directory and the running connections
+- Costs: A page for every app has to be written and kept true; Many cards look alike without good one-line texts; Shows that an app has stopped, but not which others wait or when they run next
 - Seen in: Shopify, Slack, HubSpot
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/directory-and-page.html (add `?state=app-page`, `?state=connected`, `?state=needs-approval`, `?state=nothing-found`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/directory-and-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/directory-and-page-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Title and a search field that names a job in its example: "Name or job, such as invoices"
 2. Kinds on the left with a number each: All, Couriers, Accounting and so on
 3. Two sections of cards: Connected, then More apps
-4. Card: mark, name, kind, a tag when connected, and one line that says what it does
+4. Card: mark, name, kind, a tag for apps already in use (Connected, Stopped or Paused), and one line that says what it does
 5. App page: back link, large mark, name, one line, one button
 6. Then a table "What it reads and changes here": records, may (read only, or read and change), exactly which fields
 7. Below it one line that starts with "Never sees"
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Press Connect. A dialog asks which orders to begin with: only new ones (chosen), or new and open ones
 4. Sign in at the other company
 5. The last step is a first run that has not happened yet: "12 orders go, 1 is left out because it has a tracking number, 1 needs a shorter address"
-6. Press "Turn on and send 12". The page now says Connected, with one next step: make a test label
+6. Press "Turn on and send 12". The page now says Connected, and what was sent. A courier also offers a next step: make a test label
 
 ## Behaviour
 
@@ -42,13 +42,15 @@ Rebuild it with the product's own components. Not tested yet.
 - Optional rights can be left out in the first step, with what is lost
 - Nothing is written before the last button of the connect dialog
 - People who may not connect see "Ask an admin to connect" in the same place. The request holds the app, its rights and their note, and can be taken back
-- A connected app has Manage instead of Connect, which leads to the status list
+- A connected app has Disconnect in place of Connect. It asks first, and says how many waiting records will not be sent
+- The tag is the real state. A connection that has stopped says Stopped here too, never Connected. Its page says since when, why and what waits, with "Sign in again"
 
 ## States
 
 - Default: all apps, connected ones first
 - App page: before connecting
 - Connected: a line with the next step
+- Stopped: the cause, the date and the number waiting, with one button to sign in again
 - Needs approval: who can allow it, and later who was asked and when
 - Nothing found: repeats the word, offers to look in the other kinds, to ask for the app, or to use a key
 
@@ -60,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Kinds become a strip of buttons that scrolls sideways. Cards become plain rows. On the app page the button is full width under the name, and the facts at the side come last.
+Kinds become a strip of buttons that scrolls sideways. Cards become plain rows. On the app page Connect is full width under the name, each line of the access table puts "Read only" beside the record and the exact fields below, and the facts at the side come last.
 
 ## Accessibility
 

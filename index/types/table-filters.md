@@ -4,7 +4,7 @@
 Narrow a long list, and always see which filters are on.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-9 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: filter bar, faceted search, facets, filter chips, advanced filter, query bar, refine, narrow results, filter sheet, quick filters, column filter, multi-select filter, advanced search, narrow down, facet panel, filter by, filter builder, clear filters, filter dropdown, filter list, narrow a list.
+10 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: filter bar, faceted search, facets, filter chips, advanced filter, query bar, refine, narrow results, filter sheet, quick filters, column filter, multi-select filter, advanced search, narrow down, facet panel, filter by, filter builder, clear filters, filter dropdown, filter list, narrow a list, hidden rows, filtered out, items hidden by filters.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -15,6 +15,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people come to look around, in a shop, a catalogue or an archive: **Faceted filter sidebar** (`panel-at-the-side`). Values with counts show what there is before anybody chooses.
 - If the same handful of questions is asked all day: **Quick filter chips** (`one-press-chips`). One press for each. Everything else is out of reach, so put "Add filter" behind the last chip.
 - If experts filter all day, and send filters to each other: **Query language filter** (`typed-query`). Text is fast to write, exact and easy to pass on.
+- If people stop looking when something is not in the list, and enter it a second time: **Hidden by filters count** (`hidden-by-filters`). The end of the list says what each filter hides. Add it to whichever filter controls you choose.
+- If people know spreadsheets, and everything they filter by is a column: **Column header filters** (`in-the-column-heads`). The filter is where the values are. On a phone it needs another button.
+- If people can say what they want but do not know the fields: **Natural-language filter** (`ask-in-words`). One line and Enter. The chips it makes must be read each time, because it can guess wrong.
+- If the list goes to others who must know at a glance what is in it, as in a report: **Sentence filter** (`a-sentence`). The filters read as one sentence, and its words can be pressed.
 
 ## Compare
 
@@ -25,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Filter sheet with result count | 3 | Nothing | Up to 12 fields | No | With the button | Made for it |
 | Faceted filter sidebar | 1 | Fields, values and counts | 5 to 15 fields | No | At once | Becomes a sheet |
 | Quick filter chips | 1 | Every choice | Up to 10 ready filters | No | At once | Good, but later chips hide |
+| Hidden by filters count | 2, in the bar beside it | Field names, and what is hidden | Lists taken for complete | No | At once | Good, last item of the list |
 | Column header filters | 2 | Column names | Fields that are columns | No | At once | Needs another button |
 | Natural-language filter | Type, then Enter | Three examples | Any number of fields | Yes, "not" or "except" | After a short wait | Good, with dictation |
 | Query language filter | Type, then Enter | Fields, once focused | Any number of fields | Yes, "-" or "not" | While typing | Works by tapping suggestions |
@@ -57,22 +62,27 @@ All values are listed beside the results with counts; tick to narrow. Best for: 
 Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off. Best for: A handful of questions that come up every day, phones, and work done standing up. Avoid when: People need their own values or ranges, or more than about ten chips would be needed. In the test: Unbeatable for a question it knows, useless for one it does not. Three of the five goals had no chip.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/one-press-chips.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/one-press-chips.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/one-press-chips-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/one-press-chips.html)
 
-### 6. Column header filters (`in-the-column-heads`)
+### 6. Hidden by filters count (`hidden-by-filters`)
+
+The end of the list says how many rows each filter hides, and one press shows them. Best for: Shared lists where a missing row leads to a wrong step: orders, invoices, contacts, stock, tickets. Avoid when: People browse a catalogue and expect most of it to be left out, or counting is too slow even for one total. In the test: The list admits what it leaves out. Choosing filters is the same as in the bar, but one stops wondering whether a company is missing.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/hidden-by-filters.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/hidden-by-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/hidden-by-filters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/hidden-by-filters.html)
+
+### 7. Column header filters (`in-the-column-heads`)
 
 Press a column heading to sort or filter that column, as in a spreadsheet. Best for: Wide work tables used by people who live in spreadsheets: accounts, stock, logistics. Avoid when: Useful fields are not columns, columns can be hidden, or much of the use is on phones. In the test: Quick and natural for anybody used to spreadsheets: the filter is where the values are. On a phone it is a chain of sheets.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/in-the-column-heads.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/in-the-column-heads.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/in-the-column-heads-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/in-the-column-heads.html)
 
-### 7. Natural-language filter (`ask-in-words`)
+### 8. Natural-language filter (`ask-in-words`)
 
 Type what you want in plain words; it becomes filters you can see and correct. Best for: People who know what they want and not what the fields are called, or many fields and rare visits. Avoid when: The same filter is needed every day, or a wrong reading would be costly and hard to notice. In the test: Impressive when the words are known, and honest about the ones that are not. One still reads the chips each time, and should.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/ask-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/ask-in-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/ask-in-words.html)
 
-### 8. Query language filter (`typed-query`)
+### 9. Query language filter (`typed-query`)
 
 Type field:value in one line, with suggestions and errors at the exact word. Best for: People who filter all day and share filters as text: support, engineering, logs, large archives. Avoid when: Most people come once a week, or the list is used on phones. In the test: The fastest with a keyboard once suggestions do the remembering. On a phone the line is too short to read back what was written.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/typed-query.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/typed-query.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/typed-query-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/typed-query.html)
 
-### 9. Sentence filter (`a-sentence`)
+### 10. Sentence filter (`a-sentence`)
 
 The filter is a readable sentence, and its underlined words are menus. Best for: Reports and lists for people who rarely filter, and any filter that will be read by somebody else. Avoid when: There are more than about six conditions, or the product is translated into many languages. In the test: The clearest answer to "what am I looking at". Pressing a word is odd once, then obvious.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/a-sentence-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/a-sentence.html)
@@ -80,6 +90,7 @@ The filter is a readable sentence, and its underlined words are menus. Best for:
 ## Pitfalls
 
 - A short list with no visible reason. Whatever the option, the filters that are on must be readable without opening anything
+- A filtered list that looks complete. People decide that the order was never entered, and enter it again
 - "No results" and nothing else. Name the filter to blame and offer to take it out
 - Values that jump to a new place when one is ticked, so that the next press hits the wrong one
 - A field that is a column in the table but cannot be filtered. People look for it, find nothing, and sort instead
@@ -104,6 +115,7 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 - Best for Looking around in a large collection on a desktop: **Faceted filter sidebar**. Three values in three presses, with counts in view before the first.
 - Best for The same questions every day: **Quick filter chips**. One press, but three of the five goals had no chip. Put it beside another option.
 - Best for Experts at a keyboard: **Query language filter**. At most four presses for any goal at the desk, the hard one too.
+- Best for Lists where a missing row leads to a wrong step, such as entering a customer twice: **Hidden by filters count**. Asked for a second firm called Station, it said "62 more match" at once. The dropdown bar showed one company and nothing else. Looking at hidden rows and back took 2 presses, against 3 to 5.
 
 Goals:
 1. Just the shops and tech firms that already pay us.
@@ -111,14 +123,18 @@ Goals:
 3. Firms in Milton Keynes I was meant to ring before today.
 4. Somebody left this list short. Say why, let go of one thing, then get everybody back.
 5. Nobody turned up. Get to somebody useful again.
+6. Oakley Stores in Leeds rang. Do we have them already, or do I put them in?
+7. Far too few here. Which ones did a choice of mine keep out? Let me see them next to these, then make it as it was.
+8. Is there really only one firm called Station on our books?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Filter dropdown bar | 5/5 | 3.6 | 5/5 | 6.8 | 5/5 | 5.4 | 5/5 | 5.8 | 0 |
-| Add-filter chips | 5/5 | 4.6 | 5/5 | 6.4 | 5/5 | 5.2 | 5/5 | 6 | 0 |
+| Filter dropdown bar | 8/8 | 3.3 | 8/8 | 5.8 | 8/8 | 4.6 | 8/8 | 5 | 2 |
+| Add-filter chips | 6/8 | 3.5 | 6/8 | 5 | 6/8 | 4.4 | 6/8 | 4.6 | 4 |
 | Filter sheet with result count | 5/5 | 5 | 5/5 | 5.2 | 5/5 | 5.2 | 5/5 | 5.6 | 0 |
 | Faceted filter sidebar | 5/5 | 2.8 | 5/5 | 6.8 | 5/5 | 4.8 | 5/5 | 6 | 0 |
 | Quick filter chips | 2/5 | 0.6 | 2/5 | 3.6 | 2/5 | 0.6 | 2/5 | 3.4 | 0 |
+| Hidden by filters count | 8/8 | 2.9 | 8/8 | 6.8 | 8/8 | 4 | 8/8 | 6.1 | 0 |
 | Column header filters | 5/5 | 3.8 | 5/5 | 6.4 | 5/5 | 6.2 | 5/5 | 5 | 0 |
 | Natural-language filter | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 1.8 | 5/5 | 6 | 0 |
 | Query language filter | 5/5 | 2.4 | 5/5 | 6.2 | 5/5 | 2.4 | 5/5 | 5.4 | 0 |
@@ -126,6 +142,6 @@ Goals:
 
 ## Often used with it
 
-[Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
+[Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=table-filters. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.json

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent task list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  .stage { max-width: 824px; margin: 0 auto; padding: 32px; display: grid; gap: var(--sp-4); }
+  .job { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; }
+  .job__head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3); padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .job__head > div { flex: 1 1 240px; min-width: 0; } .job__head h1, .job__head h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .job__head p { margin: 2px 0 0; color: var(--text-muted); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; background: var(--surface); flex: none; }
+  .mark--done { border-color: transparent; background: var(--surface-2); color: var(--text); } .mark--now { border-color: var(--accent); color: var(--accent); } .mark--stop { border-color: var(--warn); color: var(--warn); }
+  h1:focus, h2:focus, h3:focus { outline: none; } h1:focus-visible, h2:focus-visible, h3:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 0 0 24px; } .job { border-width: 0 0 1px; border-radius: 0; } .job__head { padding: 16px; } .try { padding: 0 16px; } }
+  /* ---- this option ---- */
+  .board { max-width: 960px; margin: 0 auto; padding: 32px; display: grid; gap: var(--sp-5); } .board .ui-pagehead { margin: 0; }
+  .group { min-width: 0; } .group > h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .group > h2 span { color: var(--text-muted); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+  .tasks { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .task { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; padding: 12px 12px 12px 16px; } .task + .task { border-top: 1px solid var(--line); }
+  .task > .mark { margin-top: 0; } .task > .mark--done { background: none; color: var(--text-muted); }
+  .task__name { display: inline-block; min-height: 24px; padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .task__name:hover { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  .task p { margin: 0; overflow-wrap: anywhere; } .task__now { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .task__end { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; min-height: 28px; }
+  .task .ui-progress { width: 96px; } .task__ask { margin-top: 2px !important; } .task__ways { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .task--need { padding-block: 16px; } .task--need .task__late { margin-top: 8px; }
+  .panel .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; } .panel .log li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; } .panel .log small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .credits { display: grid; gap: 4px; min-width: 176px; font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .board { padding: 20px 0 32px; } .board > *, .board [data-ui-when] > header { padding-inline: 16px; } .board > #groups { padding: 0; } .group > h2 { padding: 0 16px; } .tasks { border-width: 1px 0; border-radius: 0; } .task { padding-inline: 16px 8px; } .task .ui-progress { display: none; } .task__name { min-height: 28px; } .task--need { grid-template-columns: 24px minmax(0, 1fr); } .task--need > .task__end { display: none; } .task__ways .ui-btn { flex: 1 1 40%; } .credits { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="title" tabindex="-1">Assistant tasks</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="new">New task</button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-toolbar" id="tools"><span class="ui-segment" role="group" aria-label="Whose tasks" id="whose"><button aria-pressed="true" data-value="mine">Mine</button><button aria-pressed="false" data-value="all">Everyone’s</button></span><div class="ui-toolbar__end credits"><span id="credits"></span><progress class="ui-progress" id="bar" max="1000" aria-label="Credits used this month"></progress></div></div>
+  <div id="alert"></div>
+  <div id="groups" style="display:grid;gap:28px"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer panel" id="task" aria-labelledby="t-name"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="t-name"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="t-body"></div><div class="ui-dialog__foot" id="t-foot"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" aria-labelledby="n-t"><form id="n-form"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="n-t">New task</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="n-what">What should it do?</label><textarea class="ui-textarea" id="n-what" rows="3" autofocus aria-describedby="n-help"></textarea><p class="ui-help" id="n-help">It asks before it sends, pays or deletes anything.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Start</button></div></form></dialog>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Task"><button class="ui-menu__item" data-act="open"><i data-ui-icon="list"></i><span>See the steps</span></button><button class="ui-menu__item" data-act="stop"><i data-ui-icon="stop"></i><span>Stop, keep what is done</span></button></div>
+<script>
+/* ---- the business: Northgate Home, an online shop for kitchen and table. The same job in every option of this type:
+   86 files came to the bills mailbox in December. 79 become draft bills, 7 are left out. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc, money } = ui;
+const JOB = 'Enter the December supplier bills';
+/* supplier, number, account, days to pay (0: not on the bill), bills, lowest, highest, what for, new supplier */
+const BILLS = [
+  ['Southern Couriers', 'SC-90', 'Postage', 14, 14, 28, 96, 'Parcels to customers'], ['Portside Ceramics', 'PC-44', 'Stock purchases', 30, 9, 240, 1890, 'Stoneware mugs and bowls'],
+  ['Kestrel Packaging', 'KP-208', 'Packaging', 30, 8, 88, 460, 'Boxes and paper'], ['Fenwick Glassworks', 'FG-17', 'Stock purchases', 30, 8, 310, 2140, 'Carafes and tumblers'],
+  ['Alder Office Supplies', 'A-552', 'Office supplies', 14, 7, 19, 180, 'Printer paper and labels'], ['Harlow Linen Mills', 'HL-22', 'Stock purchases', 30, 6, 620, 2480, 'Aprons and tea towels'],
+  ['Marsh Timber', 'M-10', 'Stock purchases', 30, 5, 410, 1650, 'Oak bread boards'], ['Moreton Print and Sign', 'MP-3', 'Advertising', 14, 5, 65, 540, 'Leaflets and window signs'],
+  ['Brightwater Cleaning', 'BW-8', 'Cleaning', 0, 4, 165, 165, 'Weekly clean, showroom'], ['Hazel and Finch Candles', 'HF-0', 'Stock purchases', 30, 4, 180, 720, 'Beeswax candles', 1],
+  ['Delaney Repairs', 'DR-6', 'Repairs', 0, 3, 95, 380, 'Repairs in the warehouse', 1], ['Ashgrove Storage', 'AS-12', 'Rent', 0, 2, 890, 890, 'Storage unit 14'],
+  ['Northern Energy', 'NE-70', 'Electricity', 14, 2, 214, 488, 'Electricity'], ['Cobalt Internet', 'CI-41', 'Phone and internet', 14, 1, 109, 109, 'Internet, December'],
+  ['Tillstone Software', 'TS-9', 'Software', 14, 1, 1188, 1188, 'Stock planning, 12 months from 1 December'],
+].flatMap(([who, no, account, days, n, lo, hi, what, fresh], s) => Array.from({ length: n }, (_, i) => {
+  const share = ((s * 31 + i * 47 + 13) % 89) / 88, total = lo === hi ? lo : Math.round((lo + (hi - lo) * share) * 20) / 20 + (i % 3 ? 0.4 : 0), day = 1 + Math.floor((i + 0.4) * 23 / n);
+  return { who, no: no + String(11 + i * 7 + s), account, days, what, fresh: !!fresh, total: Math.round(total * 100) / 100, day, order: day * 100 + s };
+})).sort((a, b) => a.order - b.order).map((b, id) => ({ ...b, id, date: `${b.day} December`, gst: Math.round(b.total / 11 * 100) / 100 }));
+const sum = (list) => list.reduce((t, b) => t + b.total, 0), of = (who) => BILLS.filter((b) => b.who === who);
+const dueText = (b, days = b.days || 30) => ui.date.text(ui.date.addDays(ui.date.fromIso(`2026-12-${String(b.day).padStart(2, '0')}`), days));
+const LEFT = [
+  { file: 'scan_0219.pdf', kind: 'Cannot be read', why: 'The scan is too dark. It is one page, and only the word "Invoice" is clear.', from: 'warehouse@northgate.example, 9 December' },
+  { file: 'IMG_4471.jpg', kind: 'Cannot be read', why: 'The photo stops above the total. It is from Delaney Repairs, 17 December.', from: 'theo@northgate.example, 17 December' },
+  { file: 'PC-4440 copy.pdf', kind: 'Sent twice', why: 'The same number, date and amount as a Portside Ceramics bill that is entered.', from: 'accounts@portside.example, 21 December' },
+  { file: 'KP-20827.pdf', kind: 'Sent twice', why: 'The same number, date and amount as a Kestrel Packaging bill that is entered.', from: 'billing@kestrel.example, 15 December' },
+  { file: 'reminder SC-9018.pdf', kind: 'Sent twice', why: 'A reminder for a Southern Couriers bill that is entered.', from: 'accounts@southern-couriers.example, 23 December' },
+  { file: 'Statement December.pdf', kind: 'Not a bill', why: 'A statement from Fenwick Glassworks. It lists 8 bills, and all 8 are entered.', from: 'office@fenwick.example, 24 December' },
+  { file: 'Account summary.pdf', kind: 'Not a bill', why: 'A statement from Alder Office Supplies. It lists 7 bills, and all 7 are entered.', from: 'noreply@alder.example, 24 December' },
+];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+const el = (id) => document.getElementById(id);
+const TWIN = BILLS.find((b) => b.no === 'PC-4454');
+/* kind: need (waits for a person), run, done, failed. ask: the question with its answers, answered here in the list. */
+const TASKS = () => [
+  { id: 1, kind: 'need', name: JOB, who: 'You', when: '9:02 am', credits: 42, now: 'Reading bills', n: 58, of: 84, unit: 'bills', ask: `Two bills from Portside Ceramics have the number PC-4454, for ${money(TWIN.total)} and ${money(TWIN.total + 24)}. Which one is right?`, ways: [`${money(TWIN.total)}, the later one`, 'Both are right', 'Leave both out'], late: 'It goes on with the other bills. Without an answer by 10:00 am it leaves both out.', steps: [['Opened the 86 files in the bills mailbox', ''], ['Sorted bills from other papers', '84 bills, 2 statements']] },
+  { id: 2, kind: 'need', name: 'Remind customers with overdue invoices', who: 'You', when: '8:40 am', credits: 18, now: 'Sending reminders', n: 0, of: 6, unit: 'reminders', ask: '6 reminders are written and ready to send. The largest is to Bellbird Primary School, $4,290.00, 19 days late.', ways: ['Send 6 reminders', 'Read them first'], read: 1, late: 'Nothing goes out until you say so.', steps: [['Found the overdue invoices', '6 invoices, $11,304.60'], ['Wrote a reminder for each', 'In the words of your last reminder']] },
+  { id: 3, kind: 'failed', name: 'Match the bank lines of last week', who: 'You', when: '7:30 am', credits: 9, now: 'Matching bank lines', n: 31, of: 58, unit: 'lines', ask: 'It stopped after 31 of 58 lines. The bank connection ran out on Sunday and needs your sign-in.', ways: ['Connect the bank again'], late: 'The 31 matched lines are kept.', steps: [['Read the bank lines', '58 lines'], ['Matched them with invoices and bills', '31 matched']] },
+  { id: 4, kind: 'run', name: 'Write descriptions for the autumn products', who: 'You', when: '8:55 am', credits: 64, now: 'Writing descriptions', n: 22, of: 48, unit: 'products', steps: [['Read the product sheets', '48 products']] },
+  { id: 5, kind: 'run', name: 'Compare delivery prices of three couriers', who: 'You', when: '9:06 am', credits: 11, now: 'Reading price lists', n: 1, of: 3, unit: 'couriers', slow: 9, steps: [['Counted your parcels by size', '412 parcels in December']] },
+  { id: 6, kind: 'wait', name: 'Answer the reviews from the weekend', who: 'You', when: '9:08 am', credits: 0, now: 'Starts when one of the others is done', n: 0, of: 14, unit: 'reviews', steps: [] },
+  { id: 7, kind: 'done', name: 'Add the new price list from Fenwick Glassworks', who: 'You', when: '9:00 am', credits: 21, result: '36 prices changed, 2 products not found', odd: 1, steps: [['Read the price list', '38 products'], ['Changed the prices', '36 changed. “Carafe, smoked” and “Tumbler, tall” are not in the shop']] },
+  { id: 8, kind: 'done', name: 'Sort the support inbox by topic', who: 'You', when: '8:15 am', credits: 30, result: '61 messages sorted', steps: [['Read the messages', '61 messages'], ['Gave each a topic', '6 topics']] },
+  { id: 9, kind: 'done', name: 'Write the weekly sales summary', who: 'You', when: 'Yesterday, 5:00 pm', credits: 12, result: 'A page with 3 charts', steps: [['Read the sales of last week', '318 orders'], ['Wrote the page', '']] },
+  { id: 10, kind: 'done', name: 'Find customers who ordered twice and never came back', who: 'You', when: 'Yesterday, 2:20 pm', credits: 26, result: 'A list of 143 customers', steps: [['Read the orders of 2026', '9,204 orders'], ['Made the list', '143 customers']] },
+  { id: 11, kind: 'done', name: 'Check stock counts against the warehouse sheet', who: 'You', when: 'Yesterday, 11:10 am', credits: 17, result: 'Stopped by you after 120 of 260 products', odd: 1, steps: [['Compared the counts', '120 of 260 compared, 7 differ']] },
+  ...[['Translate the return policy into French', 'Mei Tan', '1 page'], ['Update opening hours for the holidays', 'Theo Lang', '4 places changed'], ['Collect invoices for the tax agent', 'Mei Tan', '1 file, 212 invoices'], ['Tidy up product tags', 'Theo Lang', '88 tags became 31']].map(([name, who, result], i) => ({ id: 20 + i, kind: 'done', name, who, when: `Yesterday, ${4 - i}:30 pm`, credits: 14 + i, result, steps: [['Finished', result]] })),
+  { id: 30, kind: 'run', name: 'Prepare the January newsletter', who: 'Mei Tan', when: '8:50 am', credits: 25, now: 'Choosing products', n: 5, of: 8, unit: 'products', slow: 6, steps: [['Read the last 6 newsletters', '']] },
+  { id: 31, kind: 'need', name: 'Refund the parcels lost before Christmas', who: 'Theo Lang', when: '8:20 am', credits: 8, now: 'Refunding', n: 0, of: 4, unit: 'refunds', theirs: 1, ask: 'Waiting for Theo Lang to approve 4 refunds.', ways: [], late: '', steps: [['Found the lost parcels', '4 parcels, $318.20']] },
+];
+let tasks, whose, limit, timer, all, cur, tickNo = 0, moving;
+const used = () => 600 + tasks.reduce((t, x) => t + x.credits, 0) - 352, seen = () => tasks.filter((t) => whose === 'all' || t.who === 'You');
+const GROUPS = [['Needs you', (t) => (t.shown ?? t.kind) === 'need' && !t.theirs || (t.shown ?? t.kind) === 'failed'], ['At work', (t) => ['run', 'wait'].includes(t.shown ?? t.kind) || t.theirs && t.kind === 'need'], ['Done since yesterday', (t) => (t.shown ?? t.kind) === 'done']];
+/* shown keeps a task in the group where it stood until the pointer and the focus have left the list: rows never move under a hand. */
+function row(t) {
+  const by = whose === 'all' && t.who !== 'You' ? `${t.who}, ` : '', name = `<button class="task__name" data-do="open">${esc(t.name)}</button>`, more = `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="more" data-ui-align="end" data-do="more" aria-label="More for ${esc(t.name)}">${icon('more')}</button>`;
+  if (t.kind === 'done') return `<li class="task" data-id="${t.id}"><span class="mark mark--done" style="border:0">${icon(t.odd ? 'info' : 'check', 'sm')}</span><div style="min-width:0">${name}<p class="task__now">${by}${esc(t.result)}</p></div><div class="task__end"><span>${t.when}</span></div></li>`;
+  if ((t.kind === 'need' || t.kind === 'failed') && !t.theirs) return `<li class="task task--need" data-id="${t.id}"><span class="mark mark--stop">${icon(t.kind === 'failed' ? 'alert' : 'help', 'sm')}</span><div style="min-width:0">${name}<p class="task__ask">${t.ask}</p><div class="task__ways">${t.ways.map((w, i) => `<button class="ui-btn" data-way="${i}">${w}</button>`).join('')}</div><p class="task__now task__late">${t.late}</p></div><div class="task__end"><span>${t.when}</span>${more}</div></li>`;
+  const stand = t.theirs && t.kind === 'need' ? t.ask : t.kind === 'wait' || limit ? (limit ? 'Paused, no credits left' : t.now) : `${t.now}, <span data-n>${t.n} of ${t.of}</span>${t.answer ? `. You said: ${t.answer}` : ''}`;
+  return `<li class="task" data-id="${t.id}"${t.tall ? ` style="min-height:${t.tall}px"` : ''}>${t.theirs && t.kind === 'need' ? `<span class="mark">${icon('clock', 'sm')}</span>` : t.kind === 'wait' || limit ? `<span class="mark">${icon(limit ? 'pause' : 'clock', 'sm')}</span>` : '<span class="mark" style="border:0"><span class="ui-spinner" aria-hidden="true"></span></span>'}<div style="min-width:0">${name}<p class="task__now">${by}${stand}</p></div><div class="task__end">${t.kind === 'run' && !limit ? `<progress class="ui-progress" max="${t.of}" value="${t.n}" aria-label="${esc(t.name)}"></progress>` : ''}${more}</div></li>`;
+}
+function draw(focus) {
+  const list = seen(), empty = !tasks.length; el('tools').hidden = empty;
+  const old = document.activeElement?.closest?.('#groups [data-id]')?.dataset.id;
+  el('groups').innerHTML = empty ? `<div class="job"><div class="ui-empty">${ui.art('done')}<h3>No tasks yet</h3><p>Hand over work that takes minutes, such as entering bills or writing product descriptions. You see here how far it is and what it needs from you.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="new">New task</button></div></div></div>` : GROUPS.map(([name, test], g) => {
+    const l = list.filter(test), cut = g === 2 && !all && l.length > 5 ? 5 : l.length; if (!l.length) return g === 0 && ui.state !== 'limit' ? '' : '';
+    return `<section class="group" aria-labelledby="g${g}"><h2 id="g${g}">${name}<span>${counts(list)[g]}</span></h2><ul class="tasks">${l.slice(0, cut).map(row).join('')}</ul>${cut < l.length ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="all" style="margin-top:8px">Show all ${l.length}</button>` : ''}</section>`;
+  }).join('');
+  $('.ui-pagehead__actions').hidden = empty; head(); const to = focus ?? (old && `[data-id="${old}"] .task__name`); if (to) ($(to) ?? el('title')).focus({ preventScroll: true });
+}
+/* The numbers tell the present state, even while an answered row still stands at its old place. */
+const counts = (l) => GROUPS.map(([, test]) => l.filter((t) => test({ ...t, shown: undefined })).length);
+function head() {
+  const l = seen(), c = counts(l), u = Math.min(1000, limit ? 1000 : used());
+  el('lead').textContent = !tasks.length ? '' : `${c[0] ? `${c[0]} need${c[0] === 1 ? 's' : ''} you, ` : 'Nothing needs you, '}${c[1]} at work, ${c[2]} done since yesterday.`;
+  el('credits').textContent = `${u} of 1,000 credits used in December`.replace('1000 of', '1,000 of'); el('bar').value = u; el('bar').classList.toggle('ui-progress--bad', limit);
+  document.title = c[0] ? `(${c[0]}) Assistant tasks` : 'Assistant tasks';
+}
+/* Work goes on: only numbers change in place. Every ten seconds or so something finishes. */
+function tick() {
+  if (hf?.paused || limit || !tasks.length) return; tickNo++;
+  for (const t of tasks) if (t.kind === 'run' && tickNo % (t.slow ?? 3) === 0) {
+    t.n++; if (t.n % 3 === 0) t.credits++; const li = $(`#groups [data-id="${t.id}"]`), c = li && $('[data-n]', li), p = li && $('progress', li); if (c) c.textContent = `${t.n} of ${t.of}`; if (p) p.value = t.n;
+    if (t.n >= t.of) { t.shown = 'run'; t.kind = 'done'; t.when = 'Just now'; t.result = `${t.of} ${t.unit} done`; t.steps.push([t.now, t.result]); const next = tasks.find((x) => x.kind === 'wait'); if (next) { next.kind = 'run'; next.now = 'Writing answers'; } draw(); ui.say(`${t.name} is done`); moving = true; }
+  }
+  const g = el('groups'); if (moving && !g.matches(':hover') && !g.contains(document.activeElement) && !$('.ui-menu:popover-open, dialog[open]')) { moving = false; tasks.forEach((t) => { delete t.shown; delete t.tall; }); tasks.sort((a, b) => (b.when === 'Just now') - (a.when === 'Just now')); draw(); } head();
+}
+function open(t) {
+  cur = t.id; el('t-name').textContent = t.name; const live = t.kind === 'run' || t.kind === 'need' || t.kind === 'failed';
+  el('t-body').innerHTML = `<p class="ui-muted" style="margin:0 0 20px">Started ${t.when === 'Just now' ? 'today' : t.when} by ${t.who === 'You' ? 'you' : t.who}. ${t.credits} credits.</p><ol class="log">${t.steps.map(([a, b]) => `<li><span class="mark mark--done">${icon('check', 'sm')}</span><span>${esc(a)}${b && `<small>${esc(b)}</small>`}</span></li>`).join('')}${live ? `<li aria-current="step"><span class="mark ${t.kind === 'run' ? '' : 'mark--stop'}"${t.kind === 'run' ? ' style="border:0"' : ''}>${t.kind === 'run' ? '<span class="ui-spinner"></span>' : icon(t.kind === 'failed' ? 'alert' : 'help', 'sm')}</span><span><b>${t.now}</b><small>${t.n} of ${t.of} ${t.unit}</small>${t.kind === 'run' || t.theirs ? '' : `<small style="color:var(--text)">${t.ask}</small>`}</span></li>` : ''}${t.kind === 'wait' ? `<li><span class="mark">${icon('clock', 'sm')}</span><span>${t.now}</span></li>` : ''}</ol>`;
+  el('t-foot').innerHTML = t.kind === 'done' ? `<button class="ui-btn" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" data-see>See the result</button>` : `<button class="ui-btn" data-stop>Stop, keep what is done</button><button class="ui-btn" data-ui-close>Close</button>`;
+  ui.open('task');
+}
+function stop(t) { const was = { ...t }; Object.assign(t, { shown: GROUPS[0][1](t) ? 'need' : 'run', kind: 'done', odd: 1, when: 'Just now', result: t.n ? `Stopped by you after ${t.n} of ${t.of} ${t.unit}` : 'Stopped by you before it changed anything' }); moving = true; draw(`[data-id="${t.id}"] .task__name`); ui.toast(`${t.result}. What is done is kept`, { action: 'Go on', onAction() { delete t.odd; Object.assign(t, was); delete t.shown; draw(`[data-id="${t.id}"] .task__name`); } }); }
+const byId = (id) => tasks.find((t) => t.id === +id);
+el('groups').onclick = (e) => {
+  const b = e.target.closest('button'), t = byId(b?.closest('[data-id]')?.dataset.id); if (!b) return;
+  if (b.dataset.do === 'all') { all = true; draw(); $('#g2').parentElement.querySelectorAll('.task__name')[5]?.focus(); }
+  if (b.dataset.do === 'open') open(t); if (b.dataset.do === 'more') cur = t.id;
+  if (b.dataset.way) {
+    if (t.read && b.dataset.way === '1') return open({ ...t, steps: [...t.steps, ['Bellbird Primary School, $4,290.00', '“Our invoice of 9 November has not been paid yet. Could you check it?”'], ['Okafor and Daughters, $2,140.00', '“Our invoice of 20 November has not been paid yet.”'], ['and 4 more', '']] });
+    const was = { ...t }; t.tall = b.closest('.task').offsetHeight; /* keeps its height, so no other button moves under the pointer */ t.shown = 'need'; t.kind = 'run'; t.answer = t.ways[b.dataset.way].toLowerCase().replace('.', '.'); if (t.id === 3) t.answer = ''; moving = true; draw(`[data-id="${t.id}"] .task__name`);
+    ui.toast('Thanks, it goes on', { action: 'Undo', onAction() { Object.assign(t, was); delete t.answer; delete t.shown; delete t.tall; draw(`[data-id="${t.id}"] [data-way]`); } });
+  }
+};
+el('more').onclick = (e) => { const act = e.target.closest('button')?.dataset.act, t = byId(cur); if (!act || !t) return; queueMicrotask(() => act === 'open' ? open(t) : stop(t)); };
+el('t-foot').onclick = (e) => { if (e.target.closest('[data-stop]')) { ui.close('task'); stop(byId(cur)); } if (e.target.closest('[data-see]')) ui.toast('This opens the result with its proof'); };
+el('whose').addEventListener('ui:change', (e) => { whose = e.detail.value; draw(); });
+el('alert').onclick = (e) => { if (e.target.closest('button')) ui.toast('This opens your plan'); };
+el('n-form').onsubmit = (e) => { e.preventDefault(); const v = el('n-what').value.trim(); if (!v) return el('n-what').focus(); el('n-what').value = ''; ui.close('new'); const line = v.split('\n')[0], t = { id: Date.now() % 1e8, kind: limit ? 'wait' : 'run', name: line.length > 80 ? `${line.slice(0, 78)}…` : line, who: 'You', when: '9:10 am', credits: 0, now: 'Working out the steps', n: 1, of: 5, unit: 'steps', slow: 5, steps: [] }; tasks.splice(tasks.findIndex((x) => x.kind === 'run') < 0 ? tasks.length : tasks.findIndex((x) => x.kind === 'run'), 0, t); draw(); setTimeout(() => $(`[data-id="${t.id}"] .task__name`)?.focus(), 60); };
+function begin(name = 'default') {
+  clearInterval(timer); whose = 'mine'; limit = name === 'limit'; all = false; moving = false; tasks = name === 'empty' ? [] : TASKS(); if (name === 'nothing-waiting' || name === 'limit') tasks = tasks.filter((t) => !['need', 'failed'].includes(t.kind) || t.theirs);
+  if (name === 'everyone') whose = 'all'; queueMicrotask(() => $$('#whose button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === whose)));
+  el('alert').innerHTML = limit ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The credits for December are used up</p><p>3 tasks are paused. What they have done is kept. They go on by themselves on 1 January, or as soon as you add credits.</p></div><button class="ui-btn ui-btn--sm">Add credits</button></div>` : ''; el('alert').hidden = !limit;
+  draw(); if (name === 'task-open') queueMicrotask(() => open(byId(1))); timer = setInterval(tick, calm.matches ? 2000 : 1100);
+}
+begin(ui.state); document.addEventListener('ui:state', () => begin(ui.state));
+</script>
+</body>
+</html>

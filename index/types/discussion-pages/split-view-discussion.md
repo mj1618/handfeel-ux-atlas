@@ -4,12 +4,12 @@
 All answers in a list on the left; the one you pick is open on the right.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Courses, reviews and internal discussions at a desk: long answers that are compared, marked or worked through.
 - Avoid when: Most people read on a phone, or answers are one line long.
 - Gains: An overview of all answers while you read one; You can look at other answers while you write yours; What is new shows as a count in the list
-- Costs: Half the width goes to the list; Two places that scroll; On a phone nothing is left of the idea
+- Costs: Half the width goes to the list; Two places that scroll; New posts are spread over the answers: 9 presses for 9; On a phone nothing is left of the idea
 - Seen in: Canvas Discussions (split screen view)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/split-view-discussion.html (add `?state=question`, `?state=answer-open`, `?state=writing`, `?state=closed`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/split-view-discussion.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/split-view-discussion-phone.jpg)
@@ -33,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Every post has a number and an address. The number works as a link when somebody writes #20.
-- What is half written is kept for each post. After Escape the button says "Go on writing".
+- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing".
 - After posting: the page goes to the new post, and a message offers Undo for 6 seconds. Undo brings the text back into the field.
 - Deleted by you: one line in its place with Undo. Deleted by others or removed by a moderator: one line that says which of the two, and the reason. The numbers of the others never change.
 - A reply that arrives while you read waits behind "Show 1 new reply". The page does not move by itself.
@@ -41,6 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - The count of new replies goes away three seconds after an answer was opened.
 - Each side scrolls alone. A new answer starts at its top.
 - The list is 320 px wide between 860 and 1040 px.
+- While you write, everything that floats at the bottom goes away: messages, the way back, the steps through new posts. A second press on Post, or Escape while it is sending, does nothing.
+- "Show 1 new reply" stands at the bottom of the right side, so that it covers neither the title nor "All answers".
 
 ## States
 
@@ -89,3 +91,12 @@ The list is the page. A press opens an answer as its own page with "All answers"
 - [Nested replies](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/nested-replies.md): Each reply is indented under the post it answers, and branches fold away.
 - [Three-pane inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
 - Alternative to [Channel with topics](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/topics-in-a-channel.md) in Conversations and threads: Every message belongs to a named topic; read one topic at a time.
+
+## Tested by agents, not by people
+
+- Feel: Orderly at a desk, like a mail program. On a phone just a list and a page.
+- Reached 10 of 10 goals, 3.9 presses on average, ease 5 of 7
+- Easy: The list shows how many replies and new ones each answer has; The reply field is always in the same place
+- Hard: Nine presses for nine new posts; Objections stay out of sight until the right answer is open; On a phone every comparison goes back through the list or on to the next answer
+- Still open: Won none of the five goals outright; its strength is the overview while reading and writing at a desk
+- Verdict: ship-with-caveats

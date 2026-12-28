@@ -227,7 +227,7 @@ mark { background: color-mix(in oklab, var(--warn) 26%, var(--surface)); color: 
 </ul></div></dialog>
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const setAddress = (hash) => { try { history.pushState(null, '', hash || location.pathname + location.search); } catch { /* opened inside another page */ } };
+const setAddress = (hash) => { if (hash && hash === location.hash) return; try { history.pushState(null, '', hash || location.pathname + location.search); } catch { /* opened inside another page */ } };
 
 /* Go to a clause or a section: it stops below the top edge, a clause is tinted until you go elsewhere. */
 function mark(el) { $$('.cl.is-here').forEach((c) => c.classList.remove('is-here')); if (el?.classList.contains('cl')) el.classList.add('is-here'); }
@@ -282,7 +282,8 @@ let hits = [], now = -1; const plain = new Map($$('.cl p, .part h2').map((el) =>
 function search(q) {
   for (const [el, html] of plain) if ($('mark', el)) el.innerHTML = html;
   q = q.trim(); hits = []; now = -1; const on = q.length > 1; root.classList.toggle('is-finding', on);
-  if (on) {
+  const no = q.match(/^(?:clause\s*)?(\d+)\.(\d+)$/i), exact = no && document.getElementById(`clause-${no[1]}-${no[2]}`); // a quoted clause number goes to that clause
+  if (exact) hits = [exact]; else if (on) {
     const re = new RegExp('(?<![\\p{L}\\p{N}])' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/'/g, "['’]"), 'giu');
     for (const el of plain.keys()) {
       const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = []; while (walk.nextNode()) if (walk.currentNode.parentElement.offsetParent) nodes.push(walk.currentNode);
@@ -290,17 +291,17 @@ function search(q) {
     }
     hits = $$('.part mark');
   }
-  rows.forEach((r, i) => { $('.ui-count', r)?.remove(); const k = on ? $$('mark', parts[i]).length : 0; r.classList.toggle('has-hits', k > 0); if (k) r.insertAdjacentHTML('beforeend', `<span class="ui-count">${k}<span class="ui-sr"> hits</span></span>`); });
+  rows.forEach((r, i) => { $('.ui-count', r)?.remove(); const k = hits.filter((h) => parts[i].contains(h)).length; r.classList.toggle('has-hits', k > 0); if (k) r.insertAdjacentHTML('beforeend', `<span class="ui-count">${k}<span class="ui-sr"> hits</span></span>`); });
   $$('.hits').forEach((h) => { h.hidden = !on; }); count();
 }
-function count() { const t = hits.length ? (now < 0 ? `${hits.length} ${hits.length === 1 ? 'hit' : 'hits'}${narrow.matches ? '' : ', press Enter'}` : `${now + 1} of ${hits.length}`) : 'Not found'; $$('.hits__n').forEach((o) => { o.textContent = t; }); $$('[data-hit]').forEach((b) => { b.disabled = !hits.length; }); }
+function count() { const t = hits[0]?.matches('.cl') ? `${narrow.matches || now >= 0 ? 'Clause' : 'Press Enter for'} ${$('.cl__n', hits[0]).textContent}` : hits.length ? (now < 0 ? `${hits.length} ${hits.length === 1 ? 'hit' : 'hits'}${narrow.matches ? '' : ', press Enter'}` : `${now + 1} of ${hits.length}`) : 'Not found'; $$('.hits__n').forEach((o) => { o.textContent = t; }); $$('[data-hit]').forEach((b) => { b.disabled = !hits.length; }); }
 function step(by) {
   if (!hits.length) return; hits[now]?.classList.remove('is-now');
   if (now < 0) { const y = innerHeight * .2, i = hits.findIndex((h) => h.getBoundingClientRect().top > y); now = by > 0 ? Math.max(i, 0) : (i < 0 ? hits.length : i) - 1; if (now < 0) now = hits.length - 1; } else now = (now + by + hits.length) % hits.length;
-  hits[now].classList.add('is-now'); hits[now].scrollIntoView({ block: 'center' }); held = hits[now].closest('.part'); holdY = scrollY; show(parts.indexOf(held)); count();
+  hits[now].classList.add('is-now'); if (hits[now].matches('.cl')) mark(hits[now]); hits[now].scrollIntoView({ block: 'center' }); held = hits[now].closest('.part'); holdY = scrollY; show(parts.indexOf(held)); count();
 }
 let wait; find.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => search(find.value), 120); });
-find.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(wait); if (!root.classList.contains('is-finding') || now < 0) search(find.value); if (narrow.matches) { ui.close('sheet'); setTimeout(() => step(1), 60); } else step(e.shiftKey ? -1 : 1); } if (e.key === 'Escape' && find.value) { e.preventDefault(); e.stopPropagation(); find.value = ''; find.dispatchEvent(new Event('input', { bubbles: true })); search(''); } });
+find.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(wait); if (!root.classList.contains('is-finding') || now < 0) search(find.value); if (narrow.matches) { if (!hits.length) return; ui.close('sheet'); setTimeout(() => step(1), 60); } else step(e.shiftKey ? -1 : 1); } if (e.key === 'Escape' && find.value) { e.preventDefault(); e.stopPropagation(); find.value = ''; find.dispatchEvent(new Event('input', { bubbles: true })); search(''); } });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-hit]'); if (!b) return; if (b.closest('dialog')) { ui.close('sheet'); setTimeout(() => step(+b.dataset.hit), 60); } else step(+b.dataset.hit); });
 document.addEventListener('country', () => { if (root.classList.contains('is-finding')) search(find.value); $('#paperland').textContent = LANDS[root.dataset.country]; });
 

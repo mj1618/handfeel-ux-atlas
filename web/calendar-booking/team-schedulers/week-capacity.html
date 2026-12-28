@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week capacity grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all options of this type ---- */
+  body { background: var(--surface); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .bar h1 { margin: 0 0 0 var(--sp-1); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .bar__nav { display: flex; gap: var(--sp-2); }
+  .bar__end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-left: auto; min-width: 0; }
+  .num { font-variant-numeric: tabular-nums; }
+  .ask { display: grid; gap: var(--sp-3); width: 304px; }
+  .ask h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .ask p { margin: 0; } .ask .is-no { color: var(--bad); }
+  .ask__do { display: grid; gap: var(--sp-2); } .ask__do .ui-btn { justify-content: center; height: auto; min-height: var(--h-md); padding-block: 5px; white-space: normal; }
+  .ask__foot { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .facts { display: grid; gap: 4px; margin: 0; } .facts > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; overflow-wrap: anywhere; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); } .two > * { min-width: 0; }
+  .note { min-height: 20px; margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .note.is-no { color: var(--bad); }
+  body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select: none; }
+  .ui-popover--sheet .ask { width: 304px; }
+  @media (max-width: 640px) { .ui-popover--sheet .ask { width: auto; } .ask__foot .ui-btn { flex: 1 1 auto; } }
+  /* ---- this option ---- */
+  .app { display: grid; grid-template-columns: 272px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: var(--sp-4) var(--sp-6); height: 100dvh; min-height: 600px; padding: var(--sp-4) var(--sp-5) var(--sp-5); } .app > .bar { grid-column: 1 / -1; }
+  .tray { min-height: 0; overflow: auto; margin: 0 -4px; padding: 0 4px 8px; } .tray__head { display: flex; align-items: baseline; gap: 8px; margin: 0 0 var(--sp-3); padding-top: 4px; } .tray__head h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .tray__head span { color: var(--text-muted); font-size: var(--fs-13); }
+  .cards { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; width: 100%; padding: 9px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); text-align: left; cursor: grab; user-select: none; } .card:hover { background: var(--wash-1); } .card[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .card.is-lifted { opacity: .45; }
+  .card b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .card small { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .card time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hold { margin: 0 0 var(--sp-3); padding: 10px 12px; border-radius: var(--r-md); background: var(--wash-accent); font-size: var(--fs-13); } .hold p { margin: 0 0 8px; }
+  .wk { align-self: start; max-height: 100%; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-lg); overscroll-behavior: contain; outline-offset: -3px; }
+  .wk table { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; table-layout: fixed; } .wk col.is-who { width: 188px; } .wk col.is-shut { width: 84px; }
+  .wk th, .wk td { padding: 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); } .wk tbody tr:last-child > * { border-bottom: 0; } .wk th + th, .wk td { border-left: 1px solid var(--line); }
+  .wk thead th { position: sticky; z-index: 3; top: 0; padding: 9px 12px 11px; background: var(--surface); border-bottom-color: var(--line-press); vertical-align: top; } .wk thead b { display: block; font-weight: var(--fw-strong); line-height: 20px; white-space: nowrap; } .wk thead .is-today b { color: var(--accent); } .wk thead small { display: block; margin-bottom: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; white-space: nowrap; }
+  .wk tbody th { position: sticky; z-index: 2; left: 0; background: var(--surface); } .wk thead th:first-child { left: 0; z-index: 4; } .who { display: flex; align-items: center; gap: 10px; min-width: 0; height: 60px; padding: 0 8px 0 12px; }
+  .cell { display: grid; align-content: center; gap: 7px; width: 100%; height: 60px; padding: 0 12px; border: 0; background: none; text-align: left; cursor: pointer; outline-offset: -3px; font-size: var(--fs-13); line-height: 18px; } .cell:hover { background: var(--wash-1); }
+  .cell__t { display: flex; justify-content: space-between; gap: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; } .cell__t span:last-child { color: var(--text-muted); } .cell__t b { font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; } .cell.is-over .cell__t b { color: var(--bad); }
+  .load { position: relative; display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; background: color-mix(in oklab, var(--text) 9%, var(--surface)); } .load i { flex: 0 0 calc(var(--v) * 1% - 2px); background: color-mix(in oklab, var(--accent) 62%, var(--surface)); } .is-over .load i { background: color-mix(in oklab, var(--bad) 62%, var(--surface)); } .load.is-cap::after { content: ""; position: absolute; left: var(--c); top: 0; bottom: 0; width: 2px; background: var(--text); } .cell.is-tight .cell__t b { color: var(--text-muted); font-weight: var(--fw-regular); } .load i.is-new { background: color-mix(in oklab, var(--accent) 22%, var(--surface)); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .cell.is-fit { box-shadow: inset 0 0 0 1.5px var(--accent); background: color-mix(in oklab, var(--accent) 6%, var(--surface)); } .cell.is-fit:hover, .cell.is-aim { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); } .cell.is-no { cursor: default; color: var(--text-muted); } .cell.is-no .load i { background: color-mix(in oklab, var(--text) 22%, var(--surface)); }
+  .away { display: grid; place-items: center start; height: 60px; padding: 0 12px; background: color-mix(in oklab, var(--text) 5%, var(--surface)); color: var(--text-muted); font-size: var(--fs-13); } .is-shutcol .away { padding: 0; } td.is-shutcol { background: color-mix(in oklab, var(--text) 5%, var(--surface)); }
+  .rows { display: grid; margin: 0; padding: 0; list-style: none; } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); } .rows li:first-child { border-top: 0; } .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .rows time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { position: fixed; z-index: 60; left: 0; top: 0; padding: 6px 10px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); pointer-events: none; box-shadow: var(--shadow); white-space: nowrap; }
+  .days, .list, .dock { display: none; } .ask--wide { width: 340px; } .total { margin: 0; color: var(--text-muted); } .total b { color: var(--text); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  @media (max-width: 900px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; height: auto; } .tray { overflow: visible; } .cards { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } }
+  @media (max-width: 640px) {
+    html { --bar-bottom: 76px; } .app { display: block; padding: var(--sp-3) var(--sp-4) 100px; min-height: 0; } .bar h1 { order: -1; flex: 1; margin: 0; font-size: 18px; } .bar__end { flex: 1 0 100%; } .app > .tray, .wk { display: none; } .ask--wide { width: auto; }
+    .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: var(--sp-3) 0 var(--sp-1); } .days button { display: grid; justify-items: center; gap: 1px; min-height: 58px; padding: 6px 2px; border: 1px solid transparent; border-radius: var(--r-md); background: none; font-size: var(--fs-13); line-height: 18px; cursor: pointer; } .days button b { font-weight: var(--fw-medium); font-size: 14px; } .days small { font-size: var(--fs-12); color: var(--text-muted); } .days [aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); } .days :disabled { color: var(--text-muted); cursor: default; } .days .is-red { color: var(--bad); }
+    .list { display: grid; margin: 0 -16px; padding: 0; list-style: none; } .list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 0 4px; padding-left: 16px; border-top: 1px solid var(--line); } .list .cell { height: 68px; padding: 0 16px 0 6px; font-size: 14px; }  .list .away { background: none; padding: 0 6px; }
+    .dock { position: fixed; z-index: 8; inset: auto 0 0; display: block; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } .dock .ui-spread { flex-wrap: nowrap; }
+  }
+  @media (min-width: 641px) and (max-width: 1040px) { .wk td .cell__t span, .wk .td { display: none; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="bar">
+    <div class="bar__nav"><span class="ui-btn-group" role="group" aria-label="Move"><button class="ui-btn ui-btn--icon" data-go="-7" aria-label="Week before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" data-go="7" aria-label="Next week"><i data-ui-icon="chevron-right"></i></button></span><button class="ui-btn" id="today" data-go="0">This week</button></div>
+    <h1 id="title"></h1><div class="bar__end"><p class="total" id="total" role="status"></p></div>
+  </header>
+  <aside class="tray" id="tray" aria-label="Jobs without a day"></aside>
+  <section class="wk" id="wk" tabindex="0" role="region" aria-label="Hours by person and day"></section>
+  <div class="days" id="days" role="group" aria-label="Day"></div><ul class="list" id="list"></ul>
+  <div class="dock" id="dock"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover role="dialog" aria-label="Day"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="trays" aria-labelledby="trays-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="trays-t">Jobs to plan</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="trays-in"></div></dialog>
+<script>
+/* ---- shared by all options: one garage, one Monday ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { iso, fromIso, addDays, MONTHS, DAYS } = ui.date, esc = ui.escape;
+const TODAY = ui.date.today(), NOW = 9 * 60 + 40, OPEN = 480, SHUT = 1080; // the demo's clock stands at 9:40 am
+const small = () => innerWidth <= 640;
+const hm = (m, half = true) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}${half ? (m < 720 ? '\u00a0am' : '\u00a0pm') : ''}`;
+const span = (a, b) => `${hm(a, (a < 720) !== (b < 720))} \u2013 ${hm(b)}`;
+const dur = (m) => [Math.floor(m / 60) ? `${Math.floor(m / 60)}\u00a0h` : '', m % 60 ? `${m % 60}\u00a0min` : ''].filter(Boolean).join(' ') || '0\u00a0min';
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const shortDay = (d) => `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
+const longDay = (d) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+const SKILLS = { ev: 'EV and hybrid', ac: 'Air con', insp: 'Inspections', diag: 'Diagnostics', tyre: 'Brakes and tyres' };
+const TEAM = [
+  { id: 'pr', name: 'Priya Raman', ini: 'PR', col: 1, can: ['ev', 'diag'], from: 480, to: 1020, lunch: 720 },
+  { id: 'tb', name: 'Tom Becker', ini: 'TB', col: 2, can: ['tyre'], from: 480, to: 1020, lunch: 720 },
+  { id: 'ak', name: 'Aisha Karimi', ini: 'AK', col: 3, can: ['ev', 'ac'], from: 540, to: 1080, lunch: 780 },
+  { id: 'mw', name: 'Marcus Webb', ini: 'MW', col: 4, can: ['insp', 'diag'], from: 480, to: 1020, lunch: 780 },
+  { id: 'ln', name: 'Lena Novak', ini: 'LN', col: 5, can: ['ac', 'tyre'], from: 480, to: 1020, lunch: 720 },
+  { id: 'so', name: 'Samuel Oduya-Fitzgerald', ini: 'SO', col: 6, can: ['insp'], from: 600, to: 1080, lunch: 780 },
+  { id: 'gl', name: 'Grace Lindqvist', ini: 'GL', col: 2, can: ['diag'], from: 480, to: 840, lunch: null },
+  { id: 'hm', name: 'Hannah Moss', ini: 'HM', col: 4, can: ['insp', 'tyre'], from: null, to: null, lunch: null, away: 'Day off' },
+];
+const job = (id, work, who, plate, len, needs, by, at, more = {}) => ({ id, work, who, plate, len, needs, by, at, ...more });
+const JOBS = [
+  job('a1', 'Battery check', 'Owen Hartley', 'KTR 482', 90, 'ev', 'pr', 480, { done: true }),
+  job('a2', 'Hybrid service', 'Mei Tanaka', 'BLN 017', 120, 'ev', 'pr', 600),
+  job('a3', 'Warning light', 'Dylan Marsh', 'ZRA 930', 60, 'diag', 'pr', 780),
+  job('b1', 'Brake pads and discs', 'Ruth Abara', 'HVQ 256', 120, 'tyre', 'tb', 480),
+  job('b2', 'Four new tyres', 'Hartwell Florists', 'DLV 604', 60, 'tyre', 'tb', 630),
+  job('b3', 'Wheel alignment', 'Ines Calloway', 'PWE 771', 60, 'tyre', 'tb', 780),
+  job('c1', 'Air con regas', 'Joan Whitlock', 'MCD 318', 60, 'ac', 'ak', 540),
+  job('c2', 'Hybrid battery test', 'Paul Szymanski', 'FNX 845', 90, 'ev', 'ak', 630),
+  job('c3', 'Full service', 'Bright Street Childcare Centre', 'SBC 102', 120, null, 'ak', 840),
+  job('d1', 'Safety inspection', 'Colin Reyes', 'TGM 563', 60, 'insp', 'mw', 480, { done: true }),
+  job('d2', 'Engine fault', 'Farida Noori', 'QXJ 290', 150, 'diag', 'mw', 555),
+  job('d3', 'Safety inspection', 'Leo Brandt', 'VCK 418', 60, 'insp', 'mw', 840),
+  job('e1', 'Full service', 'Nadia Petrov', 'JHR 657', 120, null, 'ln', 480),
+  job('e2', 'Clutch replacement', 'Ash and Rowe Builders', 'UTE 089', 240, null, 'ln', 750),
+  job('f1', 'Safety inspection', 'Gareth Pugh', 'WLP 334', 60, 'insp', 'so', 600),
+  job('f2', 'Small service', 'Elif Demir', 'RNB 726', 90, null, 'so', 660),
+  job('f3', 'Safety inspection', 'Tessa Moran', 'YDS 951', 60, 'insp', 'so', 900),
+  job('g1', 'Starting problem', 'Victor Lund', 'CEP 143', 90, 'diag', 'gl', 480, { done: true }),
+  job('g2', 'Engine fault', 'Moss and Daughters Cleaning', 'VAN 512', 90, 'diag', 'gl', 660),
+];
+const WAITING = [
+  job('u1', 'Flat tyre', 'Kofi Mensah', 'ARL 208', 30, 'tyre', null, null, { need: 'Customer is waiting', now: true, until: 720 }),
+  job('u2', 'Charging fault', 'Sylvie Laurent', 'EVA 640', 90, 'ev', null, null, { need: 'Pick-up at 5 pm', until: 1020 }),
+  job('u3', 'Safety inspection', 'Brigid Doyle', 'NHO 879', 60, 'insp', null, null, { need: 'Pick-up at 3 pm', until: 900 }),
+  job('u4', 'Air con regas', 'Harbour Taxis', 'TXI 035', 60, 'ac', null, null, { need: 'By Wednesday' }),
+  job('u5', 'Full service', 'Peter Vasquez', 'GKM 462', 120, null, null, null, { need: 'By Thursday' }),
+];
+const first = (p) => p.name.split(' ')[0];
+const person = (id, team = TEAM) => team.find((p) => p.id === id);
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.col}" aria-hidden="true">${p.ini}</span>`;
+const able = (p, j) => !j.needs || p.can.includes(j.needs);
+const hit = (list, a, b) => list.filter((o) => o.at < b && o.at + o.len > a).sort((x, y) => x.at - y.at);
+/* what a person has on: jobs and lunch */
+const busy = (p, jobs, not) => [...jobs.filter((j) => j.by === p.id && j.at !== null && j.id !== not), ...(p.lunch ? [{ id: 'lunch', work: 'Lunch', at: p.lunch, len: 30 }] : [])].sort((a, b) => a.at - b.at);
+/* free stretches from a time on */
+function gaps(p, jobs, not, from = Math.ceil(NOW / 15) * 15) {
+  if (p.from === null || p.off) return []; let at = Math.max(from, p.from); const out = [];
+  for (const b of busy(p, jobs, not)) { if (b.at > at) out.push([at, b.at]); at = Math.max(at, b.at + b.len); }
+  if (p.to > at) out.push([at, p.to]); return out;
+}
+const free = (p, jobs) => gaps(p, jobs).reduce((n, [a, b]) => n + b - a, 0);
+/* everything that speaks against it, in words */
+function trouble(j, p, at, jobs, len = j.len) {
+  const out = [];
+  if (p.off || p.from === null) return [{ kind: 'away', text: `${first(p)} is ${p.off ? 'off sick' : 'off'} today.` }];
+  if (!able(p, j)) out.push({ kind: 'skill', text: `${first(p)} is not trained for ${SKILLS[j.needs].replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase())}.` });
+  const over = hit(busy(p, jobs, j.id), at, at + len);
+  if (over.length) out.push({ kind: 'clash', text: `Overlaps ${over[0].work.replace(/^[A-Z]/, (c) => c.toLowerCase())}, ${span(over[0].at, over[0].at + over[0].len)}${over.length > 1 ? `, and ${over.length - 1} more` : ''}.` });
+  if (at < p.from) out.push({ kind: 'hours', text: `${first(p)} starts at ${hm(p.from)}.` });
+  else if (at + len > p.to) out.push({ kind: 'hours', text: `${first(p)} goes home at ${hm(p.to)}.` });
+  return out;
+}
+/* one change: do it, draw it, say it, offer the way back. S is the state of the option, render() draws it */
+function act(text, fn, to) {
+  const before = JSON.stringify(S); fn(); redraw(); if (to && (document.activeElement === document.body || !document.activeElement?.offsetParent)) $$(to).find((n) => n.offsetParent)?.focus({ preventScroll: true, focusVisible: false }); ui.toast.clear();
+  ui.toast(text, { ms: 10000, action: 'Undo', onAction() { S = JSON.parse(before); if (S.sel && S.sel !== 'cover') S.sel = null; redraw(); ui.say('Undone'); } });
+}
+function redraw() {
+  const k = document.activeElement?.closest?.('[data-k]')?.dataset.k; render();
+  if (k) $$(`[data-k="${k}"]`).find((n) => n.offsetParent)?.focus({ preventScroll: true });
+}
+/* dragging with a mouse or a pen; a finger chooses and taps instead */
+function drags(root, pick, o) {
+  root.addEventListener('pointerdown', (e) => {
+    if (e.button || e.pointerType === 'touch') return; const it = pick(e); if (!it) return;
+    const x = e.clientX, y = e.clientY; let on = false;
+    const move = (ev) => { if (!on) { if (Math.hypot(ev.clientX - x, ev.clientY - y) < 5) return; on = true; document.body.classList.add('is-dragging'); o.begin?.(it); } ev.preventDefault(); o.move(it, ev); };
+    const stop = (ok, ev) => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', no); removeEventListener('keydown', esc_, true);
+      if (!on) return; document.body.classList.remove('is-dragging');
+      const eat = (c) => { c.stopPropagation(); c.preventDefault(); }; addEventListener('click', eat, { capture: true, once: true }); setTimeout(() => removeEventListener('click', eat, true), 50);
+      /* a panel opened during pointerup is closed by that same pointerup, so drop a moment later */
+      ok ? setTimeout(() => o.drop(it, ev)) : o.cancel?.(it);
+    };
+    const up = (ev) => stop(true, ev), no = (ev) => stop(false, ev), esc_ = (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); stop(false, ev); } };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', no); addEventListener('keydown', esc_, true);
+  });
+}
+const times = (a, b, at, step = 15) => { let s = ''; for (let m = a; m <= b; m += step) s += `<option value="${m}"${m === at ? ' selected' : ''}>${hm(m)}</option>`; return s; };
+const field = (id, label, inner) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label>${inner}</div>`;
+const select = (id, inner) => `<span class="ui-select"><select id="${id}">${inner}</select></span>`;
+
+/* ---- this option ---- */
+const MON = '2026-12-28', wj = (work, who, h, by, d, needs = null, need) => ({ id: `w${(wj.n = (wj.n ?? 0) + 1)}`, work, who, len: h * 60, by, d, needs, need });
+const D = { t: '2026-12-29', w: '2026-12-30', h: '2026-12-31', m: '2027-01-04', u: '2027-01-05' };
+let S = { sel: null, jobs: [
+  ...JOBS.map((j) => ({ id: j.id, work: j.work, who: j.who, len: j.len, by: j.by, d: MON, needs: j.needs, done: j.done })),
+  wj('Hybrid service', 'Bellbird Couriers', 2, 'pr', D.t, 'ev'), wj('Warning light', 'Anton Weiss', 1.5, 'pr', D.t, 'diag'), wj('Battery replacement', 'Rosalind Tan', 4, 'pr', D.w, 'ev'), wj('Charging port', 'City Library', 3, 'pr', D.w, 'ev'), wj('Hybrid service', 'Noel Vickers', 2, 'pr', D.h, 'ev'),
+  wj('Brake pads and discs', 'Harbour Taxis', 2, 'tb', D.t, 'tyre'), wj('Suspension', 'Ellis Romero', 4, 'tb', D.t), wj('Four new tyres', 'Harbour Taxis', 1, 'tb', D.t, 'tyre'), wj('Four new tyres', 'Imani Cole', 1, 'tb', D.w, 'tyre'), wj('Wheel bearing', 'Fern Gallagher', 2.5, 'tb', D.w), wj('Brake fluid', 'Yusuf Aydin', 1, 'tb', D.h),
+  wj('Compressor replacement', 'Otto Lindgren', 5, 'ak', D.t, 'ac'), wj('Full service', 'Jules Marchetti', 2, 'ak', D.t), wj('Air con regas', 'Petra Novotna', 1, 'ak', D.w, 'ac'), wj('Hybrid battery test', 'Winston Adeyemi', 1.5, 'ak', D.w, 'ev'), wj('Full service', 'Bright Street Childcare Centre', 2, 'ak', D.h),
+  wj('Fleet inspections', 'Hartwell Florists', 6, 'mw', D.t, 'insp'), wj('Engine fault', 'Quentin Moss', 4, 'mw', D.t, 'diag'), wj('Safety inspection', 'Lola Fraser', 1, 'mw', D.w, 'insp'), wj('Engine fault', 'Silas Boateng', 3, 'mw', D.w, 'diag'), wj('Safety inspection', 'Greta Olsen', 1, 'mw', D.h, 'insp'),
+  wj('Full service', 'Kit Donovan', 2, 'ln', D.t), wj('Gearbox repair', 'Ash and Rowe Builders', 8, 'ln', D.w), wj('Brake pads', 'Mira Shah', 1.5, 'ln', D.h, 'tyre'),
+  wj('Safety inspection', 'Felix Turner', 1, 'so', D.t, 'insp'), wj('Small service', 'Ida Kowalski', 1.5, 'so', D.t), wj('Full service', 'Sam Whitby', 2, 'so', D.w), wj('Safety inspections', 'Bellbird Couriers', 4, 'so', D.w, 'insp'),
+  wj('Starting problem', 'Dora Keane', 1.5, 'gl', D.t, 'diag'), wj('Warning light', 'Abel Ortiz', 1, 'gl', D.h, 'diag'),
+  wj('Safety inspections', 'City Library', 5, 'hm', D.t, 'insp'), wj('Four new tyres', 'Nell Hargreaves', 1, 'hm', D.w, 'tyre'), wj('Wheel alignment', 'Ron Castillo', 1, 'hm', D.w, 'tyre'),
+  wj('Full service', 'Northgate School', 2, 'ln', D.m), wj('Clutch replacement', 'Vera Quill', 4, 'tb', D.m), wj('Engine fault', 'Basil Wren', 3, 'mw', D.u, 'diag'),
+  wj('Engine rebuild', 'Ash and Rowe Builders', 10, null, null, null, 'By Mon 4 January'), wj('Charging fault', 'Sylvie Laurent', 1.5, null, null, 'ev', 'By Tue 29 December'), wj('Air con regas', 'Harbour Taxis', 1, null, null, 'ac', 'By Wed 30 December'), wj('Fleet service, four vans', 'Hartwell Florists', 6, null, null, null, 'By Thu 31 December'), wj('Safety inspection', 'Brigid Doyle', 1, null, null, 'insp', 'Any day'),
+] };
+const AWAY = { 'hm|2026-12-28': 'Day off', 'gl|2026-12-30': 'Leave', 'so|2026-12-31': 'Leave', 'hm|2026-12-31': 'Leave' }, SHUTS = { '2027-01-01': 'New Year’s Day' };
+let start = fromIso(MON), pday = MON;
+const get = (id) => S.jobs.find((j) => j.id === id), who = (id) => person(id), days = () => [0, 1, 2, 3, 4].map((n) => iso(addDays(start, n)));
+const cap = (p, d) => (SHUTS[d] || AWAY[`${p.id}|${d}`] || d < MON ? 0 : p.id === 'gl' ? 360 : 480);
+const on = (pid, d) => S.jobs.filter((j) => j.by === pid && j.d === d), load = (pid, d) => on(pid, d).reduce((n, j) => n + j.len, 0), room = (p, d) => cap(p, d) - load(p.id, d);
+const sd = (d) => shortDay(fromIso(d)), wd = (d) => DAYS[fromIso(d).getDay()];
+
+function cell(p, d) {
+  if (!cap(p, d)) return `<div class="away">${AWAY[`${p.id}|${d}`] ?? (SHUTS[d] ? 'Closed' : 'Past')}</div>`;
+  const s = S.sel && get(S.sel), n = load(p.id, d), c = cap(p, d), r = c - n, base = Math.max(c, n + (s ? s.len : 0)), ok = s && able(p, s);
+  let t = r < 0 ? `${dur(-r)} over` : r === 0 ? 'Full' : `${dur(r)} free`, cls = r < 0 ? 'is-over' : '', more = '';
+  if (s) { const left = r - s.len; if (!ok) { t = 'Not trained'; cls = 'is-no'; } else if (left >= 0) { t = left ? `Fits, ${dur(left)} left` : 'Fits exactly'; cls = 'is-fit'; more = `<i class="is-new" style="--v:${(s.len / base) * 100}"></i>`; } else { t = r > 0 ? `${dur(-left)} too much` : 'No room'; cls = 'is-tight'; } }
+  const max = s && ok && cls === 'is-fit' ? base : Math.max(c, n);
+  return `<button class="cell ${cls}" data-cell="${p.id}|${d}" data-k="${p.id}|${d}" ${cls === 'is-no' ? 'aria-disabled="true"' : ''} aria-label="${esc(`${p.name}, ${wd(d)}: ${dur(n)} of ${dur(c)} planned. ${t}`)}"><span class="cell__t"><b>${t}</b>${s ? '' : `<span>${many(on(p.id, d).length, 'job')}</span>`}</span><span class="load ${max > c ? 'is-cap' : ''}" style="--c:${(c / max) * 100}%">${on(p.id, d).map((j) => `<i style="--v:${(j.len / max) * 100}"></i>`).join('')}${more}</span></button>`;
+}
+const card = (j) => `<li><button class="card" data-k="${j.id}" data-card="${j.id}" aria-pressed="${S.sel === j.id}"><b>${esc(j.work)}</b><time>${dur(j.len)}</time><small>${esc(j.who)}</small><small>${esc(j.need)}</small></button></li>`;
+function render() {
+  const ds = days(), s = S.sel && get(S.sel), wait = S.jobs.filter((j) => !j.by), all = ds.filter((d) => !SHUTS[d]), sum = (f) => TEAM.reduce((n, p) => n + f(p), 0);
+  if (!ds.includes(pday)) pday = ds[0]; const end = fromIso(ds[4]);
+  $('#title').textContent = `${start.getDate()}${start.getMonth() === end.getMonth() ? '' : ` ${MONTHS[start.getMonth()]}`} to ${end.getDate()} ${MONTHS[end.getMonth()]}`;
+  const spare = all.reduce((n, d) => n + sum((p) => Math.max(0, room(p, d))), 0), toPlan = wait.reduce((n, j) => n + j.len, 0);
+  $('#total').innerHTML = `<b>${dur(spare)}</b> free, <b>${dur(toPlan)}</b> still to plan`;
+  $('#today').hidden = small() && ds[0] === MON;
+  const hold = s ? `<div class="hold" role="status"><p>Choose a day for <b>${esc(s.work)}, ${dur(s.len)}</b>${s.needs ? `. Needs ${esc(SKILLS[s.needs])}.` : ''}</p><button class="ui-btn ui-btn--sm" data-cancel>Cancel</button></div>` : '';
+  const list = wait.length ? `<ul class="cards">${wait.map(card).join('')}</ul>` : '<p class="ui-muted">Every job has a day.</p>';
+  $('#tray').innerHTML = `<div class="tray__head"><h2>To plan</h2><span>${wait.length ? `${many(wait.length, 'job')}, ${dur(toPlan)}` : ''}</span></div>${hold}${list}`; $('#trays-in').innerHTML = list;
+  $('#dock').innerHTML = s ? `<div class="ui-spread"><span class="ui-two"><span>${esc(s.work)}, ${dur(s.len)}</span><small>Choose a day and a person</small></span><button class="ui-btn" data-cancel>Cancel</button></div>` : wait.length ? `<button class="ui-btn ui-btn--primary ui-btn--block" data-ui-dialog="trays">Plan a job (${wait.length})</button>` : '<span class="ui-muted">Every job has a day.</span>';
+  $('#wk').innerHTML = `<table><colgroup><col class="is-who">${ds.map((d) => `<col ${SHUTS[d] ? 'class="is-shut"' : ''}>`).join('')}</colgroup><thead><tr><th scope="col"><b>Whole team</b><small>Planned hours</small></th>${ds.map((d) => { const c = sum((p) => cap(p, d)), n = sum((p) => load(p.id, d)); return SHUTS[d] ? `<th scope="col"><b>${sd(d).slice(0, 5).trim()}</b><small>Closed</small></th>` : `<th scope="col" class="${d === MON ? 'is-today' : ''}"><b>${sd(d)}${d === MON ? '<span class="td">, today</span>' : ''}</b><small>${c ? `${Math.round(n / 60)} of ${c / 60} h` : 'Past'}</small><span class="load"><i style="--v:${c ? Math.min(100, (n / c) * 100) : 0}"></i></span></th>`; }).join('')}</tr></thead>
+    <tbody>${TEAM.map((p) => `<tr><th scope="row"><span class="who">${face(p)}<span class="ui-two"><span>${esc(p.name)}</span><small>${esc(p.can.map((k) => SKILLS[k]).join(', '))}</small></span></span></th>${ds.map((d) => `<td class="${SHUTS[d] ? 'is-shutcol' : ''}">${SHUTS[d] ? '' : cell(p, d)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  $('#days').innerHTML = ds.map((d) => { const c = sum((p) => cap(p, d)), r = c - sum((p) => load(p.id, d)); return `<button data-day="${d}" data-k="d-${d}" aria-pressed="${d === pday}" ${SHUTS[d] ? 'disabled' : ''}>${wd(d).slice(0, 3)}<b>${fromIso(d).getDate()}</b><small>${SHUTS[d] ? 'Closed' : s ? `${TEAM.filter((p) => able(p, s) && cap(p, d) && room(p, d) >= s.len).length} fit` : `${Math.round(r / 60)} h free`}</small></button>`; }).join('');
+  const fit = (p) => (s && able(p, s) && room(p, pday) >= s.len ? 0 : 1);
+  $('#list').innerHTML = SHUTS[pday] ? '' : [...TEAM].sort((a, b) => fit(a) - fit(b)).map((p) => `<li>${face(p)}${cell(p, pday).replace('<span class="cell__t"><b>', `<span class="cell__t"><b style="flex:1;color:var(--text);font-weight:var(--fw-medium)">${esc(first(p))}</b><b>`).replace('class="away">', `class="away">${first(p)}: `)}</li>`).join('');
+  rove();
+}
+/* arrow keys walk over the grid */
+function rove(k) { const c = $$('#wk .cell'), at = c.find((n) => n.dataset.cell === k) ?? c.find((n) => n === document.activeElement) ?? (S.sel && c.find((n) => n.classList.contains('is-fit'))) ?? c[0]; c.forEach((n) => { n.tabIndex = n === at ? 0 : -1; }); return at; }
+$('#wk').addEventListener('keydown', (e) => { const n = e.target.closest('.cell'); if (!n || !e.key.startsWith('Arrow')) return; e.preventDefault(); const [dx, dy] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; let td = n.closest('td'), i = td.cellIndex, tr = td.parentNode; for (let g = 0; g < 9; g++) { i += dx; tr = dy > 0 ? tr.nextElementSibling : dy < 0 ? tr.previousElementSibling : tr; const c = tr?.cells[i]?.querySelector('.cell'); if (!tr || i < 1 || i > 5) return; if (c) { rove(c.dataset.cell).focus(); return; } } });
+
+const put = (id, pid, d) => { const j = get(id); act(`${j.work}, ${j.who}: ${first(who(pid))}, ${wd(d)}`, () => { Object.assign(get(id), { by: pid, d }); S.sel = null; }, `[data-cell="${pid}|${d}"]`); };
+/* the free hours from this day on, until the job is used up */
+function parts(j, p, d) { const out = []; let left = j.len; for (let n = 0, at = fromIso(d); n < 21 && left > 0; n++, at = addDays(at, 1)) { if ([0, 6].includes(at.getDay())) continue; const r = Math.min(left, room(p, iso(at))); if (r >= 60) { out.push([iso(at), r]); left -= r; } } return left > 0 ? [] : out; }
+function tooMuch(j, p, d, by) {
+  const r = room(p, d), ps = parts(j, p, d), next = days().concat(days().map((x) => iso(addDays(fromIso(x), 7)))).filter((x) => x >= d).find((x) => room(p, x) >= j.len), alt = TEAM.find((o) => o.id !== p.id && able(o, j) && room(o, d) >= j.len);
+  $('#pop').innerHTML = `<div class="ask"><h2>${esc(first(p))} has ${r > 0 ? `only ${dur(r)}` : 'no time'} on ${wd(d)}</h2><p>${esc(j.work)} takes ${dur(j.len)}.</p><div class="ask__do">${alt ? `<button class="ui-btn" id="o-a">Give to ${first(alt)}, ${wd(d)}</button>` : ''}${next ? `<button class="ui-btn" id="o-n">${first(p)} on ${sd(next)}</button>` : ''}${ps.length > 1 ? `<button class="ui-btn" id="o-s">Split: ${ps.map(([x, m]) => `${wd(x).slice(0, 3)} ${dur(m)}`).join(', ')}</button>` : ''}<button class="ui-btn" id="o-o">All on ${wd(d)}, ${dur(j.len - r)} over</button><button class="ui-btn ui-btn--ghost" data-ui-close>Cancel</button></div></div>`;
+  const go = (id, fn) => { const b = $(id); if (b) b.onclick = () => { ui.hide($('#pop')); fn(); }; };
+  go('#o-a', () => put(j.id, alt.id, d)); go('#o-n', () => put(j.id, p.id, next)); go('#o-o', () => put(j.id, p.id, d));
+  go('#o-s', () => act(`${j.work}, ${j.who}: ${first(p)}, in ${ps.length} parts`, () => { S.jobs = S.jobs.filter((o) => o.id !== j.id); ps.forEach(([x, m], i) => S.jobs.push({ ...j, id: `${j.id}-${i + 1}`, work: `${j.work}, part ${i + 1} of ${ps.length}`, len: m, by: p.id, d: x })); S.sel = null; }, `[data-cell="${p.id}|${ps[0][0]}"]`));
+  ui.show($('#pop'), by, { align: 'start' }); $('#pop button').focus({ focusVisible: false });
+}
+function openDay(p, d, by) {
+  const l = on(p.id, d), r = room(p, d);
+  $('#pop').innerHTML = `<div class="ask ask--wide"><h2>${esc(first(p))}, ${sd(d)}</h2><p class="${r < 0 ? 'is-no' : 'ui-muted'}">${dur(load(p.id, d))} of ${dur(cap(p, d))}${r < 0 ? `, ${dur(-r)} too much` : ''}</p>${l.length ? `<ul class="rows">${l.map((j) => `<li><span>${esc(j.work)}<small>${esc(j.who)}</small></span><time>${dur(j.len)}</time>${j.done ? '<span class="ui-status ui-status--done">Done</span>' : `<button class="ui-btn ui-btn--sm" data-move="${j.id}" aria-label="Move ${esc(j.work)}, ${esc(j.who)}">Move</button>`}</li>`).join('')}</ul>` : '<p>Nothing planned. Choose a job under To plan, or drag one here.</p>'}</div>`;
+  ui.show($('#pop'), by, { align: 'start' });
+}
+const choose = (id) => { S.sel = S.sel === id ? null : id; redraw(); };
+function press(b) { const [pid, d] = b.dataset.cell.split('|'), p = who(pid), s = S.sel && get(S.sel); if (!s) return openDay(p, d, b); if (!able(p, s)) { ui.toast(`${first(p)} is not trained for this`, { ms: 4000 }); return; } room(p, d) + (s.by === pid && s.d === d ? s.len : 0) >= s.len ? put(s.id, pid, d) : tooMuch(s, p, d, b); }
+document.addEventListener('click', (e) => {
+  const t = e.target, c = t.closest('[data-card]'), b = t.closest('[data-cell]'), g = t.closest('[data-go]'), m = t.closest('[data-move]'), dd = t.closest('[data-day]');
+  if (c) { ui.close('trays'); choose(c.dataset.card); } else if (b) press(b); else if (g) { start = +g.dataset.go ? addDays(start, +g.dataset.go) : fromIso(MON); pday = iso(start); render(); }
+  else if (m) { ui.hide($('#pop')); S.sel = m.dataset.move; render(); (small() ? $('#dock button') : $('#tray [data-cancel]'))?.focus({ focusVisible: false }); } else if (dd) { pday = dd.dataset.day; redraw(); }
+  else if (t.closest('[data-cancel]')) { const k = S.sel; S.sel = null; render(); $(`#tray [data-card="${k}"]`)?.focus(); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.sel && !$('#pop').matches(':popover-open')) $('[data-cancel]').click(); });
+let tag = null; const untag = () => { tag?.remove(); tag = null; $$('.is-aim').forEach((n) => n.classList.remove('is-aim')); };
+drags(document.body, (e) => { const n = e.target.closest('.tray [data-card]'); return n && !small() ? { id: n.dataset.card } : null; }, {
+  begin(it) { S.sel = it.id; render(); $(`#tray [data-card="${it.id}"]`).classList.add('is-lifted'); tag = document.createElement('div'); tag.className = 'tag'; document.body.append(tag); },
+  move(it, e) { $$('.is-aim').forEach((n) => n.classList.remove('is-aim')); const n = document.elementFromPoint(e.clientX, e.clientY)?.closest('.cell'); it.to = n; n?.classList.add('is-aim'); const j = get(it.id); tag.textContent = n ? `${first(who(n.dataset.cell.split('|')[0]))}, ${wd(n.dataset.cell.split('|')[1])}: ${$('b', n).textContent.toLowerCase()}` : `${j.work}, ${dur(j.len)}`; tag.style.translate = `${Math.min(innerWidth - tag.offsetWidth - 8, e.clientX + 14)}px ${e.clientY + 14}px`; },
+  drop(it) { untag(); const n = it.to; if (!n) { S.sel = null; render(); return; } press(n); }, cancel() { untag(); S.sel = null; render(); },
+});
+$('#pop').addEventListener('toggle', (e) => { if (e.newState === 'closed') $$('.is-lifted').forEach((n) => n.classList.remove('is-lifted')); });
+
+document.addEventListener('ui:state', () => {
+  const rebuild = S.jobs.find((j) => j.work === 'Engine rebuild').id, tyre = S.jobs.find((j) => j.work === 'Fleet service, four vans').id;
+  if (ui.state === 'choosing') S.sel = tyre; if (ui.state === 'too-long') { S.sel = rebuild; pday = D.w; } if (ui.state === 'all-planned') { S.jobs = S.jobs.filter((j) => j.by); } if (ui.state === 'day-open') pday = D.t;
+  render(); const c = (k) => $$(`[data-cell="${k}"]`).find((n) => n.offsetParent);
+  queueMicrotask(() => { if (ui.state === 'too-long') tooMuch(get(rebuild), who('tb'), D.w, c(`tb|${D.w}`)); if (ui.state === 'day-open') openDay(who('mw'), D.t, c(`mw|${D.t}`)); });
+});
+</script>
+</body>
+</html>

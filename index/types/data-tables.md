@@ -14,7 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people compare figures over many columns: **Sortable table with sticky header** (`sort-and-compare`). Any column sorts, and the header, the names and the totals stay in view.
 - If the first question is how much per category, status or month: **Table with grouped rows** (`grouped-rows`). Each group shows its own count and sums. Collapsed, the table is a summary; search and sorting work inside the groups.
 - If some records need five to twenty more facts: **Table with expandable rows** (`opens-in-the-row`). The row expands in place, so nobody loses their position. With more facts, open a page or a side panel.
-- If trained staff work in one table all day: **Dense data grid with keyboard control** (`dense-for-experts`). Twice the rows and keys for everything. For figures that change every few seconds use live-rows instead.
+- If trained staff work in one table all day: **Dense data grid with keyboard control** (`dense-for-experts`). Twice the rows and keys for everything.
+- If figures change every few seconds while people watch, such as sales today or a support queue: **Live-updating table** (`live-rows`). Changes are marked, and rows keep their place until you press Sort again. Four of the five test goals could not be done in it, so put it beside a full table.
 
 ## Compare
 

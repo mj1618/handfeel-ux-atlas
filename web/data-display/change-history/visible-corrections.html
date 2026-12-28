@@ -97,33 +97,38 @@
     { d: 'Wed 16 Dec', t: '7:00 am to 1:30 pm', v: [8, 6.5], fixes: [{ by: 'Tamsin Ferreira', at: 'Tue 22 Dec, 9:15 am', why: 'Typed wrongly', note: 'left at 1:30 pm' }] },
     { d: 'Thu 17 Dec', t: '7:00 am to 3:00 pm', v: [18] }, { d: 'Fri 18 Dec', t: '7:00 am to 1:00 pm', v: [6] }, { d: 'Sat 19 Dec', t: '8:00 am to 12:00 pm', v: [4], gone: true, fixes: [{ gone: true, why: 'Entered twice', note: 'already paid as overtime', by: 'Owen Baptiste', at: 'Tue 22 Dec, 9:20 am' }] },
   ];
-  let rows = [], edit = -1, fresh = -1; const num = (n) => String(n), cur = (r) => r.gone ? 0 : r.v[r.v.length - 1];
+  let rows = [], edit = -1, drafts = {}; const num = (n) => String(n), cur = (r) => r.gone ? 0 : r.v[r.v.length - 1];
   const line = (r) => (r.fixes || []).map((f) => `<span>${f.gone ? `<b>Struck out: ${h(f.why.toLowerCase())}</b>` : `<b>${h(f.why)}</b>`}${f.note ? `, ${h(f.note)}` : ''}. ${h(f.by)}, ${f.at}</span>`).join('');
-  const form = (r) => `<form class="form" novalidate aria-label="Correct ${r.d}"><div class="form__in"><div class="ui-field"><label class="ui-label" for="hv">Hours</label><input class="ui-input ui-input--num" id="hv" inputmode="decimal" value="${num(cur(r))}" aria-describedby="hv-e"><p class="ui-error" id="hv-e" hidden></p></div>
-      <div class="ui-field"><label class="ui-label" for="why">Reason</label><span class="ui-select"><select id="why" aria-describedby="why-e"><option value="">Choose a reason</option>${REASONS.map((x) => `<option>${x}</option>`).join('')}</select></span><p class="ui-error" id="why-e" hidden></p></div></div>
-      <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="note" maxlength="80"></div>
+  const form = (r, d = drafts[edit] || { hv: num(cur(r)), why: '', note: '' }) => `<form class="form" novalidate aria-label="Fix ${r.d}"><div class="form__in"><div class="ui-field"><label class="ui-label" for="hv">Hours</label><input class="ui-input ui-input--num" id="hv" inputmode="decimal" value="${h(d.hv)}" aria-describedby="hv-e"><p class="ui-error" id="hv-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="why">Reason</label><span class="ui-select"><select id="why" aria-describedby="why-e"><option value="">Choose a reason</option>${REASONS.map((x) => `<option ${x === d.why ? 'selected' : ''}>${x}</option>`).join('')}</select></span><p class="ui-error" id="why-e" hidden></p></div></div>
+      <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="note" maxlength="200" value="${h(d.note)}"></div>
       <div class="form__b"><button class="ui-btn ui-btn--primary">Save correction</button><button class="ui-btn" type="button" data-cancel>Cancel</button><button class="ui-btn ui-btn--danger-quiet" type="button" data-void>Strike out this entry</button></div></form>`;
   const draw = () => {
     $('#rows').innerHTML = rows.map((r, i) => { const old = r.gone ? r.v : r.v.slice(0, -1);
-      return `<li tabindex="-1" data-i="${i}" class="${r.gone ? 'is-void' : ''}"><div class="r ${edit === i || r.gone ? 'r--done' : ''}"><span>${r.d}</span><span>${r.t}</span><span class="n">${old.map((v) => `<span class="ui-sr">was </span><del>${num(v)}</del>`).join('')}${r.gone ? '<span class="ui-sr"> struck out, does not count</span>' : `${old.length ? '<span class="ui-sr"> now </span>' : ''}<b>${num(cur(r))}</b>`}</span>${edit === i || r.gone ? '<span></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit="${i}" aria-label="Correct ${r.d}">Correct</button>`}</div>${r.fixes?.length ? `<div class="fix">${line(r)}</div>` : ''}${edit === i ? form(r) : ''}</li>`; }).join('');
+      return `<li tabindex="-1" data-i="${i}" class="${r.gone ? 'is-void' : ''}"><div class="r ${edit === i || r.gone ? 'r--done' : ''}"><span>${r.d}</span><span>${r.t}</span><span class="n">${old.map((v) => `<span class="ui-sr">was </span><del>${num(v)}</del>`).join('')}${r.gone ? '<span class="ui-sr"> struck out, does not count</span>' : `${old.length ? '<span class="ui-sr"> now </span>' : ''}<b>${num(cur(r))}</b>`}</span>${edit === i || r.gone ? '<span></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit="${i}" aria-label="${drafts[i] ? 'Finish' : 'Fix'} ${r.d}">${drafts[i] ? 'Finish' : 'Fix'}</button>`}</div>${drafts[i] && edit !== i ? '<div class="fix"><span><b>Not saved yet.</b> Press Finish to go on where you left off.</span></div>' : ''}${r.fixes?.length ? `<div class="fix">${line(r)}</div>` : ''}${edit === i ? form(r) : ''}</li>`; }).join('');
     const now = rows.reduce((s, r) => s + cur(r), 0), first = rows.reduce((s, r) => s + r.v[0], 0);
     $('#sum').innerHTML = `${first !== now ? `<span class="ui-sr">was </span><del>${num(first)}</del><span class="ui-sr"> now </span>` : ''}<b>${num(now)}</b>`;
     const c = rows.reduce((s, r) => s + (r.fixes?.length || 0), 0);
     $('#end').textContent = c ? `${c} ${c === 1 ? 'correction' : 'corrections'} since it was approved. The first figures stay readable and are printed too.` : 'Approved timesheets are not overwritten. A correction keeps the old figure beside the new one.'; };
   const err = (id, text) => { const e = $(`#${id}-e`); e.hidden = !text; e.innerHTML = text ? `${icon('alert', 'sm')}<span>${text}</span>` : ''; text ? $(`#${id}`).setAttribute('aria-invalid', 'true') : $(`#${id}`).removeAttribute('aria-invalid'); return !!text; };
   const stamp = { by: 'Tamsin Ferreira', at: 'today, 2:52 pm' };
-  const finish = (i, words) => { edit = -1; const undo = rows[i]; draw(); $(`[data-i="${i}"]`).focus(); toast(words, { action: 'Undo', ms: 10000, onAction() { const f = undo.fixes.pop(); if (f.gone) undo.gone = false; else undo.v.pop(); draw(); $(`[data-edit="${i}"]`).focus(); } }); };
+  const finish = (i, words) => { edit = -1; delete drafts[i]; const undo = rows[i]; draw(); $(`[data-i="${i}"]`).focus(); toast(words, { action: 'Undo', ms: 10000, onAction() { const f = undo.fixes.pop(); if (f.gone) undo.gone = false; else undo.v.pop(); draw(); $(`[data-edit="${i}"]`).focus(); } }); };
   document.addEventListener('submit', (e) => { e.preventDefault(); const r = rows[edit], raw = $('#hv').value.trim().replace(',', '.'), v = +raw, why = $('#why').value;
     const a = err('hv', raw === '' || isNaN(v) || v < 0 ? 'Type the hours as a number, such as 7.5' : v > 24 ? 'A day has 24 hours' : v === cur(r) ? `It says ${num(v)} already. Change it or cancel` : ''), b = err('why', why ? '' : 'Choose a reason. It is shown beside the figure');
     if (a || b) return $(a ? '#hv' : '#why').focus();
     r.v.push(v); (r.fixes ||= []).push({ ...stamp, why, note: $('#note').value.trim() }); finish(edit, `${r.d} corrected to ${num(v)} hours`); });
   document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.edit) { edit = +b.dataset.edit; draw(); $('#hv').focus(); $('#hv').select(); }
-    if (b.hasAttribute('data-cancel')) stop();
+    if (b.hasAttribute('data-cancel')) { delete drafts[edit]; stop(); }
     if (b.hasAttribute('data-void')) { const why = $('#why').value; if (err('why', why ? '' : 'Choose a reason. It is shown beside the figure')) return $('#why').focus(); const r = rows[edit]; r.gone = true; (r.fixes ||= []).push({ ...stamp, why, note: $('#note').value.trim(), gone: true }); finish(edit, `${r.d} struck out`); } });
+  /* what is typed stays when another row is opened; only Cancel and Save clear it */
+  const typed = (e) => { if (!e.target.closest('.form')) return; const r = rows[edit], d = { hv: $('#hv').value, why: $('#why').value, note: $('#note').value };
+    if (d.hv !== num(cur(r)) || d.why || d.note) drafts[edit] = d; else delete drafts[edit];
+    if (['hv', 'why'].includes(e.target.id) && e.target.value) err(e.target.id, ''); };
+  document.addEventListener('input', typed); document.addEventListener('change', typed);
   const stop = () => { const i = edit; edit = -1; draw(); $(`[data-edit="${i}"]`).focus(); };
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && edit >= 0) stop(); });
-  const start = () => { const s = ui.state; rows = BASE(); edit = -1;
+  const start = () => { const s = ui.state; rows = BASE(); edit = -1; drafts = {};
     const fix = (i, v, why, by, at, note) => { rows[i].v.push(v); (rows[i].fixes ||= []).push({ why, by, at, note }); };
     if (s === 'nothing-corrected') { rows[2] = { d: 'Wed 16 Dec', t: '7:00 am to 3:00 pm', v: [8] }; rows[3].v = [8]; rows[5] = { d: 'Sat 19 Dec', t: '8:00 am to 12:00 pm', v: [4] }; }
     if (s === 'correcting') edit = 3;

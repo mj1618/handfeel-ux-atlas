@@ -86,6 +86,7 @@ The bar stays across the full width at 36 px. Rows are 48 px high and drop the c
 - [Treemap with drill-down](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/blocks-you-enter.md): Larger share, larger block. Press a block to see what is inside it.
 - [Stat with breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
 - Alternative to [Grouped and stacked columns](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/parts-of-several-totals.md): One column per total, split into the same few parts, stacked or side by side.
+- Alternative to [Stacked area chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/stacked-area.md) in Line charts and trends: Coloured bands add up to the total; press a band to put it at the bottom.
 
 ## Tested by agents, not by people
 

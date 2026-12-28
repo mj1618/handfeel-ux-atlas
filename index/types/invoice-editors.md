@@ -20,18 +20,18 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | You start from | See the final invoice | Fields per line | Speed for many | Correcting a sent one | Work to build |
 |---|---|---|---|---|---|---|
-| Full-page invoice form | Empty fields | Press Preview | All seven | Fast by keyboard | Credit note per line | Medium |
+| Full-page invoice form | Empty fields | Press Preview | All seven | Fast by keyboard | Credit note, units or amount | Medium |
 | Invoice form with live preview | Empty fields | Always, beside the form | Six, one line at a time | Medium: one line open | Copy that cancels it | Medium |
 | WYSIWYG invoice editor | The empty invoice | It is the form | Five, printed ones | Medium | Copy that cancels it | High: undo, editing in place |
-| Invoice from unbilled work | Work already logged | After making the draft | Quantity only | Very fast | Cancel and bill again | Medium, needs logged work |
-| Recurring invoice | A rule and lines | Preview for each date | Six, in a dialog | Once, then by itself | Not here | High: dates and exceptions |
-| Batch invoicing | Everybody's plan | Lines only | Amount only | Fastest for dozens | Cancel, then next run | High: queue, failures, checks |
+| Invoice from unbilled work | Work already logged | After making the draft | Quantity and price | Very fast | Cancel and bill again | Medium, needs logged work |
+| Recurring invoice | A rule and lines | Preview for each date | Six, in a dialog | Once, then by itself | Corrected one cancels it | High: dates and exceptions |
+| Batch invoicing | Everybody's plan | Preview for each customer | Quantity, price, extra lines | Fastest for dozens | Corrected one cancels it | High: queue, failures, checks |
 
 ## Options
 
 ### 1. Full-page invoice form (`full-page-form`)
 
-Fill in customer, dates and a wide table of lines on one page, then review and send. Best for: Accounting products where each line needs an account, a tax rate and a discount, and people make invoices every day. Avoid when: Most users send a few invoices a month and worry about how they look: show the invoice while they write. In the test: Quick and exact. Type down the table and it keeps up, but it never looks like the thing you are sending.
+Fill in customer, dates and a wide table of lines on one page, then review and send. Best for: Accounting products where each line needs an account, a tax rate and a discount, and people make invoices every day. Avoid when: Most users send a few invoices a month and worry about how they look: show the invoice while they write. In the test: Quick and exact. Type down the table and it keeps up, but you open Preview to see the page you send.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/full-page-form.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/full-page-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/full-page-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/full-page-form.html)
 
 ### 2. Invoice form with live preview (`form-beside-the-paper`)
@@ -46,22 +46,22 @@ Click any part of the finished invoice and type there. There is no separate form
 
 ### 4. Invoice from unbilled work (`from-work-done`)
 
-Tick the hours, products and costs not billed yet, and the invoice writes itself. Best for: Businesses that log work first and bill later: agencies, trades, IT support, clinics, law firms. Avoid when: Nothing is logged before billing, or every invoice is the same: use a form or a recurring invoice. In the test: The least typing of all when the work is logged. You decide what goes on it instead of writing it.
+Tick the hours, products and costs not billed yet, and the invoice writes itself. Best for: Businesses that log work first and bill later: agencies, trades, IT support, clinics, law firms. Avoid when: Nothing is logged before billing, or every invoice is the same: use a form or a recurring invoice. In the test: The least typing when the work is logged. You decide what goes on it instead of writing it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/from-work-done.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/from-work-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/from-work-done-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/from-work-done.html)
 
 ### 5. Recurring invoice (`by-itself-every-month`)
 
-Set the lines and the rhythm once, and see the real dates and amounts to come. Best for: Rent, retainers, support plans and lessons: the same customer, about the same amount, every week or month. Avoid when: The amount depends on what was used or done, or cards are charged by themselves: that is a subscription. In the test: Set once and trust it: the list of real dates shows at once if the rule is wrong.
+Set the lines and the rhythm once, and see the real dates and amounts, sent and to come. Best for: Rent, retainers, support plans and lessons: the same customer, about the same amount, every week or month. Avoid when: The amount depends on what was used or done, or cards are charged by themselves: that is a subscription. In the test: Set once and trust it: the list of real dates shows at once if the rule is wrong.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/by-itself-every-month.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/by-itself-every-month.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/by-itself-every-month-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/by-itself-every-month.html)
 
 ### 6. Batch invoicing (`many-in-one-go`)
 
-Bill all customers together: look at the few odd ones first, then send the rest. Best for: A monthly run for dozens or hundreds of customers with plans, fees or rents, checked by one person. Avoid when: Fewer than about ten invoices, or each one is written by hand: then the invoice list with bulk send is enough. In the test: Fast and safe for the crowd, slow for one customer. The odd ones first is what makes it trustworthy.
+Bill all customers together: look at the few odd ones first, then send the rest. Best for: A monthly run for dozens or hundreds of customers with plans, fees or rents, checked by one person. Avoid when: Fewer than about ten invoices, or each one is written by hand: then the invoice list with bulk send is enough. In the test: Fast and safe for the crowd, a little slower for one customer. The odd ones first is what earns trust.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/many-in-one-go.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/many-in-one-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/many-in-one-go-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/many-in-one-go.html)
 
 ## Pitfalls
 
-- Letting people edit an invoice the customer already has. Lock it and offer a credit note or a corrected copy.
+- Letting people edit an invoice the customer already has. Lock it, and offer a corrected copy or a credit note. A credit note must take an amount, not only a number of units: a wrong price is as common as a return.
 - Sending on the first press. Show amount and address once, then hold the email a few seconds so Undo is real.
 - Rounding tax per line on one screen and on the sum on another, so totals differ by a cent.
 - Losing the draft. Save by itself, and say so.
@@ -71,33 +71,35 @@ Bill all customers together: look at the few odd ones first, then send the rest.
 - Checking a line while it is being typed. Wait until the person leaves it.
 - Making people create a customer or product somewhere else first. Add them from the same field.
 - Finding out that there is no email address after pressing Send. Ask for it in the send dialog and keep it.
+- Cancelling the sent invoice as soon as somebody presses Correct. Let them write the new one first, and cancel the old one when the new one is sent.
+- Putting the cursor inside a figure on a press, so that 1080 is typed into 1,180.00. Mark the whole figure.
 
 ## Test results
 
-agent-driven browser session, same goals on every option, on the final version. Presses count clicks, taps and command keys, not typed letters. Fields and buttons were pressed by name in the last run and by position in the first., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, on the final version. Presses count clicks and taps, not typed keys such as Tab and Enter. Choosing from a list counts as two. Goal 5 started from an invoice already sent. Goals that failed at first were done again after the repair by the same agent, who knew the way by then., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Invoices all day, with accounts, tax and discounts per line: **Full-page invoice form**. A forgotten line took two presses, every field is open at once, and a small mistake after sending took three presses as a credit note.
-- Best for Sending now and then, and wanting to see what the customer gets: **Invoice form with live preview**. All five goals were reached, and it was the only one that showed page, email and payment page while typing.
-- Best for Short invoices by people who think in documents: **WYSIWYG invoice editor**. Lowest number of presses for the four ordinary goals on a wide screen: two each. Allow for more work to build it.
-- Best for Hours, stock or costs are already logged: **Invoice from unbilled work**. The forgotten cost took one tick, and cancelling a sent invoice brings the work back so nothing is lost or billed twice.
-- Best for The same amount for the same customer again and again: **Recurring invoice**. One press starts it and the real dates show the rule. Correct past invoices in the ordinary editor.
-- Best for Dozens of customers in one sitting: **Batch invoicing**. 48 invoices left in two presses and two failed emails came back with a fix. Changing a single customer was slower than in any editor.
+- Best for Invoices all day, with accounts, tax and discounts per line: **Full-page invoice form**. One press and typing for a number, an extra line or a new date. A wrong price after sending took one amount on a credit note.
+- Best for Sending now and then, and wanting to see what the customer gets: **Invoice form with live preview**. Seeing and sending took two presses, because page, email and payment page are already on the screen.
+- Best for Short invoices by people who think in documents: **WYSIWYG invoice editor**. Seven presses on a wide screen for the four everyday goals, as few as the full form, and all on the invoice itself. Allow for more work to build it.
+- Best for Hours, stock or costs are already logged: **Invoice from unbilled work**. The lines are there already. Quantities, prices and one unlogged item went in without leaving the list, and a cancelled invoice gives its work back.
+- Best for The same amount for the same customer again and again: **Recurring invoice**. Real dates show the rule, and one wrong invoice was corrected in four presses without touching the schedule.
+- Best for Dozens of customers in one sitting: **Batch invoicing**. 48 invoices left in two presses, two failed emails came back with a field to fix, and one correction took three presses.
 
 Goals:
-1. They were charged for more of one item than they got. Put it right before it goes out.
-2. We used something small there and forgot to charge for it. Put it in.
-3. They asked for two weeks longer than normal to find the money. Allow it.
-4. Get it to them, and be sure that it left and for how much.
-5. Hard: it is already with them and a number on it is wrong. Fix it so that their books and ours agree.
+1. Charge the school for one more of something it already gets.
+2. Also bill them for a spare cable kit at $95 that nobody has put down yet.
+3. Give them a month to settle instead of two weeks.
+4. See exactly what will reach them, then get it out.
+5. Hard: it has gone out, and one thing was priced too high. Put it right without a mess in the books.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Full-page invoice form | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.6 | 5/5 | 6 | 0 |
-| Invoice form with live preview | 5/5 | 3 | 5/5 | 6.2 | 5/5 | 3 | 5/5 | 6 | 0 |
-| WYSIWYG invoice editor | 5/5 | 2.4 | 5/5 | 6.8 | 5/5 | 2.8 | 5/5 | 6.4 | 0 |
-| Invoice from unbilled work | 5/5 | 2.6 | 5/5 | 6.2 | 5/5 | 2.6 | 5/5 | 5.4 | 0 |
-| Recurring invoice | 4/5 | 1.6 | 4/5 | 5 | 4/5 | 1.6 | 4/5 | 4.8 | 0 |
-| Batch invoicing | 4/5 | 3.4 | 4/5 | 4.6 | 4/5 | 3.4 | 4/5 | 4.6 | 0 |
+| Full-page invoice form | 5/5 | 2.2 | 5/5 | 6.4 | 5/5 | 2.6 | 5/5 | 6 | 0 |
+| Invoice form with live preview | 5/5 | 2.8 | 5/5 | 6.4 | 5/5 | 3.2 | 5/5 | 6.2 | 0 |
+| WYSIWYG invoice editor | 5/5 | 2.2 | 5/5 | 6.8 | 5/5 | 3 | 5/5 | 6.4 | 0 |
+| Invoice from unbilled work | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.8 | 5/5 | 5.6 | 0 |
+| Recurring invoice | 5/5 | 2.6 | 5/5 | 5.8 | 5/5 | 2.8 | 5/5 | 5.4 | 0 |
+| Batch invoicing | 5/5 | 3 | 5/5 | 5.8 | 5/5 | 3 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

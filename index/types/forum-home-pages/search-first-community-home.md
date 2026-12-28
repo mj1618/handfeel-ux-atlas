@@ -4,7 +4,7 @@
 One large search field on top; results show the answer, and asking comes last.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Customer communities of a product, where most visitors have one problem and come once.
 - Avoid when: The community is new: with few answers most searches end in "Nothing about that yet".
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. A grey band: "What do you need help with?", a field of 44 px ("Describe your question"), three things people look for.
 3. "Browse the boards": tiles, four in a row, with name and number of topics. At the right "7 new since yesterday".
 4. Two columns: "Asked most this month" (five) and "Can you help?" (questions without a reply).
-5. "Just now": the six topics with the latest replies. Members, topics, rules.
+5. "Latest": the six topics with the latest replies. Members, topics, rules.
 
 ## Flow
 
@@ -36,13 +36,15 @@ Rebuild it with the product's own components. Not tested yet.
 - Results change while typing, without a press. Enter moves to the first one.
 - Order: all words in the title or text first, solved before unsolved, then by number of people with the same problem. At most eight.
 - If the word was found only in a reply, that reply is shown.
-- Matching for "looks the same": ignore small words, treat words with one meaning as one (wages, salary, pay), count a hit in the title three times, and show nothing unless at least half of the words fit.
-- Nothing found: say the searched words, suggest fewer of them, and offer to ask.
+- Matching for "looks the same": ignore small words, treat words with one meaning as one (wages, salary, pay), count a hit in the title three times, and show nothing unless at least half of the words fit and one of them is in the title.
+- Really nothing: say the searched words, suggest fewer of them, and offer to ask.
+- People type sentences here, not keywords. When no topic has all the words, say so and show up to five that share the most: "Nothing has all of ... These come closest."
 - The three examples under the field are the most frequent searches, not advertising.
-- For members who came more than about five times, make the band lower or start with "Just now".
+- For members who came more than about five times, make the band lower or start with "Latest".
 - New means: started or answered since the last visit. A topic stops being new when it is opened, not when it is scrolled past. "Mark everything as read" is in the person menu, with Undo.
 - A closed board keeps its name, a lock and the number of members in sight. Opening it shows why it is closed and one question to answer, then "Ask to join". Afterwards it says who will read the request, with a way to take it back.
 - Every topic and reply has a menu with Copy link and Report. Report asks for one of four reasons. The reply folds to "You reported this reply. It is hidden for you. Show it again". A reply a moderator took away leaves the line "Removed by a moderator: advertising."
+- "Ask the community" and "New topic" open a dialog with title, board and details. Closing it keeps the draft, with "Discard" in the message.
 
 ## States
 
@@ -85,3 +87,11 @@ Title, field and examples, then the boards two in a row. The lists follow below.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
 - [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
 - Alternative to [Forum categories table](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/forum-categories-table.md): A table of boards, each with what it is for, its size and its latest topic.
+
+## Tested by agents, not by people
+
+- Feel: The fastest way to an answer. For daily visitors the news sits below a large band.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6.3 of 7
+- Easy: The fix was readable without opening a topic; A plain sentence works; Asking takes over the typed words
+- Hard: Questions without a reply are far down on a phone; It is only as good as its search
+- Verdict: ship

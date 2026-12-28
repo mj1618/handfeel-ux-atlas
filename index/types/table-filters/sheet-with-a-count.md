@@ -3,7 +3,7 @@
 
 One button opens all filters in a sheet; "Show 34 companies" applies them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Any list with several filters on a phone, and slow lists where each change costs a wait
@@ -94,6 +94,7 @@ This is the phone form. The sheet covers all but the top 40 px and can be pulled
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
+- [Hidden by filters count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/hidden-by-filters.md): The end of the list says how many rows each filter hides, and one press shows them.
 - Alternative to [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
 
 ## Tested by agents, not by people

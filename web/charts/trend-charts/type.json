@@ -3,7 +3,7 @@
   "name": "Line charts and trends",
   "section": "charts",
   "job": "See how a number changes over time, and read any point exactly.",
-  "summary": "One line, against last year, several lines, many small charts, with notes, with a forecast, with zoom.",
+  "summary": "One line, last year, several lines, stacked, growth from 0%, small charts, notes, forecast, zoom.",
   "usefulness": 78,
   "aka": [
     "line chart",
@@ -16,7 +16,14 @@
     "small multiples",
     "annotated chart",
     "forecast chart",
-    "chart with range slider"
+    "chart with range slider",
+    "stacked area chart",
+    "stacked area graph",
+    "100% stacked area chart",
+    "indexed chart",
+    "rebased chart",
+    "percent change chart",
+    "growth comparison chart"
   ],
   "tags": [
     "chart",
@@ -27,7 +34,10 @@
     "zoom",
     "annotations",
     "tooltip",
-    "legend"
+    "legend",
+    "stacked",
+    "growth",
+    "percent"
   ],
   "decide": [
     {
@@ -46,6 +56,16 @@
       "because": "Names at the line ends are read faster than a legend, and the lines can be compared directly."
     },
     {
+      "if": "The parts add up to a total, and the total matters as much",
+      "use": "stacked-area",
+      "because": "One point gives the total and every share. Only the lowest band and the total can be followed by eye, so take lines when each part counts."
+    },
+    {
+      "if": "People ask what grew fastest, and the sizes are very different",
+      "use": "common-start",
+      "because": "Every line starts at 0%, so small and large are judged alike. In the test the title named the fastest without a press. Keep the amounts beside it."
+    },
+    {
       "if": "There are seven or more things, or one is far bigger than the rest",
       "use": "small-multiples",
       "because": "Each gets its own small chart, so none hides behind another and the odd one stands out. The sum is written above."
@@ -59,6 +79,11 @@
       "if": "Somebody has to plan stock, staff or cash",
       "use": "what-may-come",
       "because": "A likely range shows how far off the plan may be. It says little about the past, so keep another chart beside it."
+    },
+    {
+      "if": "People ask about any stretch of days in long data",
+      "use": "zoom-into-a-stretch",
+      "because": "In the test it was the only one that could add up 10 May to 20 June. It has more controls than the others."
     }
   ],
   "compare": {
@@ -126,6 +151,22 @@
         "Yes, after choosing a year earlier",
         "Long, daily or finer",
         "Works, exact dates are typed"
+      ],
+      "stacked-area": [
+        "What is the total made of?",
+        "Two to five bands, rest grey",
+        "Point: amount and share of each",
+        "Only says it is unfinished",
+        "Parts that add up, none negative",
+        "Good up to five"
+      ],
+      "common-start": [
+        "Which grew most since then?",
+        "Two to six, and the total",
+        "Point: percent and rounded amount",
+        "Yes, with 12 months per point",
+        "Two years for 12-month points",
+        "Good, start is typed"
       ]
     }
   },
@@ -134,14 +175,14 @@
     "Dots on every point (up to about 20 points), or none",
     "Straight or stepped line. Smoothed curves invent values between the points",
     "Scale on the left or right, three to six grid lines",
-    "Every line starts at 100 on a chosen day, to compare the growth of things of different size",
-    "Stacked areas instead of lines when the total matters more than each part. The steadiest part goes to the bottom",
     "Average, goal or limit as a thin labelled line",
     "Highest and lowest point labelled",
     "Day, week or month per point",
     "Values in a box beside the pointer, or in a fixed line above the chart",
     "Line plus bars for a second, related number",
-    "Download as picture or CSV in a menu"
+    "Download as picture or CSV in a menu",
+    "In a stacked area: thin gaps between the bands instead of coloured edges",
+    "In an indexed chart: 100 instead of 0% as the common start. The picture is the same, but 0% needs no explaining"
   ],
   "pitfalls": [
     "Drawing the unfinished week or month like the others: every chart then ends in a crash. Dash it when more than half is over, otherwise leave it out and say so",
@@ -155,7 +196,12 @@
     "Green and red lines. Series colours are names; good and bad are said in words",
     "A title that only names the data. Say what it shows: Sales are 18% ahead of 2025",
     "Drawing the chart again under a finger or the focus. If the pressed line or name is replaced, the box closes at once or the focus is lost: update parts, do not replace them",
-    "A table of twelve months that is cut off neatly after July. It reads as complete"
+    "A table of twelve months that is cut off neatly after July. It reads as complete",
+    "Stacking things that do not add up, such as averages, percentages or visitors who are counted twice. The top edge then means nothing",
+    "Reading the shape of a middle band. It rises when the band below it rises, even if it shrinks itself",
+    "Growth measured from an odd day: a holiday or a sale as the start makes every line look wrong. Start from a longer average",
+    "Names or bands that change places when pressed, without a pause: the second half of a double press then hits another one",
+    "Moving a chosen date to the end of its week or month without saying so"
   ],
   "usedIn": [
     "dashboards",
@@ -233,7 +279,7 @@
       "title": "Time series",
       "url": "https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/time-series/",
       "publisher": "Grafana Labs",
-      "howUsed": "Drag across the chart to zoom, double-click to zoom out, and settings for whether gaps are joined.",
+      "howUsed": "Drag across the chart to zoom, double-click to zoom out, and settings for whether gaps are joined. Series can be stacked as amounts or to 100%, with a warning that stacking can mislead.",
       "accessed": "2026-12-28",
       "verified": true
     },
@@ -242,6 +288,46 @@
       "url": "https://ui.shadcn.com/charts/line",
       "publisher": "shadcn/ui",
       "howUsed": "Opened in the survey: which chart forms and settings have their own example.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "What to consider when creating area charts",
+      "url": "https://www.datawrapper.de/blog/area-charts",
+      "publisher": "Datawrapper",
+      "howUsed": "When stacked areas fit (the total matters as much as the shares, many dates), the most important part at the bottom, tiny parts grouped as others, lines when one part overtakes another.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Stacked area chart",
+      "url": "https://www.cdc.gov/cove/data-visualization-types/stacked-area-chart.html",
+      "publisher": "CDC",
+      "howUsed": "Shows the trend of the whole well but can mislead about single groups; at least six periods, and not when several series jump about.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Compare stocks",
+      "url": "https://www.macrotrends.net/docs/compare-stocks",
+      "publisher": "Macrotrends",
+      "howUsed": "Every line starts at 0% on the first date; ranges from one month to all, and a drag to zoom works the percentages out again from the new start.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Interactive PerfCharts",
+      "url": "https://help.stockcharts.com/charts-and-tools/other-charting-tools/interactive-perfcharts",
+      "publisher": "StockCharts",
+      "howUsed": "Each line shows the percentage change since the left edge of the chart; the start alone can be dragged or moved with the arrow keys.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Compare",
+      "url": "https://www.highcharts.com/docs/stock/compare",
+      "publisher": "Highcharts",
+      "howUsed": "Values shown as a percentage of, or a difference from, the first value in the visible range.",
       "accessed": "2026-12-28",
       "verified": true
     }
@@ -465,7 +551,8 @@
         "zoom-into-a-stretch",
         "stat-tiles/figure-against-usual",
         "stat-tiles/tiles-switch-the-chart",
-        "date-ranges/against-another-period"
+        "date-ranges/against-another-period",
+        "common-start"
       ],
       "states": [
         "default",
@@ -587,7 +674,9 @@
         "small-multiples",
         "this-and-last",
         "stat-tiles/figure-with-its-shape",
-        "bar-share-charts/parts-of-several-totals"
+        "bar-share-charts/parts-of-several-totals",
+        "stacked-area",
+        "common-start"
       ],
       "states": [
         "default",
@@ -604,6 +693,142 @@
         "accounting",
         "support",
         "health"
+      ]
+    },
+    {
+      "id": "stacked-area",
+      "name": "Stacked area chart",
+      "usefulness": 56,
+      "idea": "Coloured bands add up to the total; press a band to put it at the bottom.",
+      "bestFor": "Two to five parts of one total over at least ten or so dates: sales by channel, costs by kind, visits by source, storage by team.",
+      "avoidWhen": "Each part matters by itself, parts overtake each other, or values can be negative: use lines. Fewer than about ten dates: use stacked columns.",
+      "tradeoffs": {
+        "gains": [
+          "The total and what it is made of in one picture",
+          "Amount and share of every part with one point",
+          "One press gives any band a straight base, so its shape can be trusted",
+          "Shares show how the mix shifts, whatever the total does"
+        ],
+        "costs": [
+          "Only the lowest band and the total can be followed exactly",
+          "A middle band seems to rise when the one below it rises: point at two dates to be sure",
+          "Thin bands can hardly be seen, and their names need leads",
+          "Useless for parts that do not add up, or that go below zero"
+        ]
+      },
+      "seenIn": [
+        "Grafana",
+        "Datawrapper"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the whole and its largest part: $1,574,681 in sales, 52% of it from the online store. Below it, in grey: what is counted, per what, split by what, from when to when",
+          "Top right: Amounts or Shares, then Chart or Table",
+          "Split by menu (Channel, Product type). At the right of that row: which month the values belong to",
+          "Plot, 360 px high, scale from zero. One band per part in a pale tint with an edge of 1.5 px in its full colour. Grid lines show faintly through the bands",
+          "On top a dark line of 2 px: the total. It is the strongest thing in the picture",
+          "To the right of the plot, 168 px: All sales at the height of the top edge, then the bands from top to bottom as buttons, each with a square in its colour, its amount and its share. Each stands at the middle of its band’s end; a thin lead joins them when the name had to move",
+          "One sentence below that says what can be read exactly and what cannot"
+        ],
+        "flow": [
+          "Read the top edge: that is the total. Then see which band is thick",
+          "Point at a month: an upright line, a dot on the total, and the amounts and shares beside the names change to that month. No box covers the bands",
+          "Press a band or its name: it slides to the bottom in 260 ms and gets a stronger colour, the others go pale. Its shape now stands on the straight base line",
+          "Press it again, press Back to the usual order, or Escape: the bands slide back",
+          "Press Shares: every month is stretched to 100%. Amount and share swap places beside the names, and the title says how the largest part changed"
+        ],
+        "behaviour": [
+          "Usual order from the bottom: the band whose amount changes least from month to month first, the liveliest on top. So the lower bands push the others about as little as possible",
+          "Bands and names slide away under the pointer, so a second press within 450 ms is ignored. Otherwise a double press picks a neighbour",
+          "The unfinished month does not count for that order. A change of month, unit or window never changes it",
+          "At most five coloured bands. The rest are added up into one grey band on top, named 7 other types. It can be pressed like the others, and the table lists every one of them",
+          "A thing keeps its colour in every chart of the product, also when it moves to the bottom",
+          "The scale is the same whichever band is at the bottom, because the total does not change. In Shares it always runs from 0% to 100%",
+          "The unfinished month is a paler piece of each band with dotted edges, never left out of the total without a word",
+          "Under a mouse the band and its name are marked together, also between two months. The whole column above a month belongs to that month",
+          "Shares have no decimals; above zero but under one is written as under 1%",
+          "A month with a missing part has no true total: leave a gap in all bands and say No data. Never draw the missing part as zero",
+          "Any amount below zero (more refunds than sales): do not stack. Say why, and show lines instead",
+          "In Shares the lowest and the highest band have a straight edge, and the sentence below says so"
+        ],
+        "states": [
+          "Default: five bands and the total. A month being read. One band at the bottom. Shares. Product types with a grey band for the rest. Table",
+          "Table: a row per month, Total first, then a column per part, with amounts or shares as chosen. Up to about 13 rows it shows all of them",
+          "One part only: a plain line chart, no bands",
+          "No data yet: says when the chart will start. No empty axes",
+          "Loading: after one second a grey block as large as the plot. Could not load: says so, with Try again"
+        ],
+        "keyboard": [
+          "Tab: menus, the chart, then the names from top to bottom",
+          "Left and Right on the chart: one point back or on. Page Up and Page Down: a larger step. Home and End: first and last",
+          "Enter or Space on a name: put the band at the bottom, or back",
+          "Escape: puts the month away; pressed again, the usual order"
+        ],
+        "phone": "The names stay beside the plot in a 130 px column, 46 px high each, beside a chart of 330 px, so five bands, the rest and the total fit. A tap on the chart reads the month under the finger. A band is chosen by its name, because thin bands cannot be hit with a finger.",
+        "a11y": [
+          "The plot is a slider over the months. It reads the total first, then each part with amount and share, largest first",
+          "Names are toggle buttons in a list, labelled Bands: press one to put it at the bottom. After a press it says Marketplaces at the bottom",
+          "When the order changes, the focus stays on the same name",
+          "Each name stands at its band and in the order of the bands, so colour is never the only link",
+          "With reduced motion the bands change place without sliding"
+        ],
+        "copy": [
+          "Only the lowest band and the total on top can be followed exactly. The others ride on what lies below them. Press a name to put that band at the bottom",
+          "Amounts and Shares, not Absolute and Normalised",
+          "All sales, not Total: say what was added up",
+          "7 other types, not Other"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The total as a plain line with a list of parts below; a tap on a part shades its share under the line"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "One bar in parts for the current month; the crown moves from month to month"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "dashboards/live-on-the-wall",
+          "how": "Three or four bands with large names in them and the total written out, nothing to press"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Says the total first, then the two largest parts with their shares"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "Names at the band ends and a dark edge between bands, since tints look alike in black and white"
+        }
+      ],
+      "alternatives": [
+        "several-named-lines",
+        "small-multiples",
+        "bar-share-charts/parts-of-several-totals",
+        "bar-share-charts/one-bar-in-parts"
+      ],
+      "states": [
+        "default",
+        "point-read",
+        "at-the-bottom",
+        "shares",
+        "many",
+        "table"
+      ],
+      "height": 580,
+      "width": "container",
+      "apps": [
+        "analytics",
+        "commerce",
+        "accounting",
+        "support",
+        "logistics"
       ]
     },
     {
@@ -833,7 +1058,9 @@
       ],
       "alternatives": [
         "several-named-lines",
-        "stat-tiles/figure-with-its-shape"
+        "stat-tiles/figure-with-its-shape",
+        "common-start",
+        "stacked-area"
       ],
       "states": [
         "default",
@@ -976,6 +1203,147 @@
       ]
     },
     {
+      "id": "common-start",
+      "name": "Indexed line chart",
+      "usefulness": 45,
+      "idea": "Every line starts at 0% and shows how much it grew since the day you pick.",
+      "bestFor": "Comparing the growth of things of very different size: a small and a large shop, channels, plans, regions, funds.",
+      "avoidWhen": "The amounts themselves are the question, there is only one line, or some things have no value at the start.",
+      "tradeoffs": {
+        "gains": [
+          "Small and large are judged by the same measure",
+          "The fastest and the slowest are found at a glance",
+          "Any start can be tried by dragging, and the title says the result",
+          "With 12 months per point the season is gone"
+        ],
+        "costs": [
+          "Hides size: the fastest one may have added the least money",
+          "The start decides the picture, so an odd day misleads",
+          "Whatever began after the start cannot be shown",
+          "No exact month: points hold 12 months or four weeks, and amounts are rounded"
+        ]
+      },
+      "seenIn": [
+        "Macrotrends",
+        "StockCharts",
+        "Highcharts Stock"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the winner, the start and the number: Marketplaces grew most since 29 December 2024: 90% more. Below it: what one point holds",
+          "Top right: Chart or Table",
+          "Row of tools: 3 months, 6 months, 1 year, 2 years; a date field named Start; at the right, Each point: 12 months or 4 weeks",
+          "A line in words: 12 months to 27 December 2026, against the 12 months to 29 December 2024",
+          "Plot, 372 px high. The scale is in percent with a sign (+50%, 0%, −25%), and the 0% line is darker than the grid",
+          "The start: an upright dark line with a label at the top, Start 29 Dec 2024. It is the handle to drag. All lines cross at 0% there",
+          "One line per thing in its own colour, and a thin dark grey line for all of them together, so everybody sees who is ahead of the whole",
+          "To the right of the plot, 184 px: the names as buttons at the height of their line ends, each with the change in bold and the amount in grey: +90% $278k a year",
+          "One sentence below: percentages hide size, the table has the dollars"
+        ],
+        "flow": [
+          "Opens two years back with 12 months per point. The lines fan out from one spot: up is growth, down is loss",
+          "Point at a week: an upright line, and the changes and amounts beside the names go to that week",
+          "Drag the start to the right: all lines are worked out again while dragging, scale and title included. What lies before the start stays visible, paler",
+          "Or press 1 year, or type a date: the chart then begins at that day",
+          "Press a line or its name to bring it out; the others turn grey, the line for all stays. Press again, or Escape, to let go",
+          "Press Table: change, amount at the start, amount now, and the difference in dollars, which often names another winner"
+        ],
+        "behaviour": [
+          "Change = value at the point divided by the value at the start, minus one. Rounded to whole percent",
+          "One point is never one day. 12 months: the sum of the last 52 whole weeks. 4 weeks: the average week of the last four. One quiet day as the start would lift every line",
+          "12 months is the usual choice, because every point then holds each season once and any start is fair",
+          "With 4 weeks and a start that is not a whole number of years ago, the sentence below says that part of the change is the season",
+          "A date goes to the nearest end of a week (Sunday). The field, the label and the title then show that day, and the sentence below says so: Weeks end on Sunday, so 1 Jul 2025 became 29 Jun 2025. The next change of the start clears it",
+          "The earliest start is where the first full point exists, the latest four weeks before the last. A date outside is moved to the nearest possible one, and a sentence says so, also when the change to 12 months moves the start",
+          "A quick button is pressed only while its start is exactly the one shown. The buttons and the field also set the left edge; dragging does not",
+          "The scale is fitted to all lines from the left edge on and always contains 0%. It is not a zero-based scale: the 0% line is the start, not nothing",
+          "Something that opened after the start has no line and says New with its amount. The sentence below names its first day and offers the first start that includes it. With 12 months per point and less than a year of sales, it says that 4 weeks per point can show it",
+          "A thing with almost nothing at the start shoots up and flattens the rest. In a product, leave it out below 1% of the whole at the start, and say so",
+          "Weeks end on Sunday and the data end with the last whole week, so no point is unfinished",
+          "Names are sorted by the height of the line ends and pushed apart. At most six lines and the whole; with more, the rest are grey, as in the multi-line chart",
+          "In a product, keep start and point length in the address of the page"
+        ],
+        "states": [
+          "Default: 12 months per point, two years. A week being read. The start moved into the chart. 4 weeks per point. One thing that started later. Table",
+          "Nothing grew: the title says Nothing grew since, and names the one that held up best",
+          "Less than two years of data: 4 weeks per point and a start one year back, or the first possible one",
+          "A date that cannot be read: the field turns red and says Write it like 28 Dec 2026, and the chart stays as it was",
+          "Loading and errors as in the plain line chart"
+        ],
+        "keyboard": [
+          "Tab: tools, the chart, the start, then the names from top to bottom",
+          "Left and Right on the chart: one point back or on. Page Up and Page Down: a larger step. Home and End: first and last",
+          "On the start: arrows one week, Page Up and Page Down four weeks, Home and End to the limits",
+          "Enter or Space on a name: bring it out, or let go",
+          "Escape: puts the week away; pressed again, all lines back"
+        ],
+        "phone": "Quick buttons over the full width, then the start and the point length, each on a row of its own. The names stand in a 118 px column with short amounts ($278k). The start can be dragged on a target 44 px wide, but at two years a week is under 2 px wide, so an exact day is typed. The table has the change as its first column and scrolls sideways for the rest.",
+        "a11y": [
+          "The plot is a slider over the weeks and reads 12 months to 2 August 2026: Marketplaces 62% more, Online store 29% more",
+          "The start is a slider of its own, Start of the comparison, 29 December 2024. After a drag the new title is read once",
+          "Up and down are said in words, more and less, and never shown by green or red",
+          "Each name stands at its line, so colour is never the only link. When the order changes, the focus stays on the same name"
+        ],
+        "copy": [
+          "90% more, +90% beside the line. Not index 190",
+          "Start, not Base period or Rebase",
+          "Say both spans: 12 months to 27 December 2026, against the 12 months to 29 December 2024",
+          "New, not +100% or a dash, for something without a start value"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "two-finger-range-compare",
+          "how": "Two fingers mark the start and the end; the change between them is written above"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The names in order of growth with their percentages; no lines"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "dashboards/live-on-the-wall",
+          "how": "Fixed start of the year, four lines with large names and percentages at the ends"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Says it as a ranking: since a year ago marketplaces grew most, by about forty percent"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "The start is written in the title, and the amounts stand in a small table below"
+        }
+      ],
+      "alternatives": [
+        "several-named-lines",
+        "small-multiples",
+        "this-and-last",
+        "zoom-into-a-stretch"
+      ],
+      "states": [
+        "default",
+        "point-read",
+        "start-moved",
+        "four-weeks",
+        "started-later",
+        "table"
+      ],
+      "height": 610,
+      "width": "container",
+      "apps": [
+        "analytics",
+        "commerce",
+        "banking",
+        "accounting",
+        "logistics"
+      ]
+    },
+    {
       "id": "zoom-into-a-stretch",
       "name": "Line chart with range zoom",
       "usefulness": 43,
@@ -1082,7 +1450,8 @@
       "alternatives": [
         "this-and-last",
         "with-what-happened",
-        "date-ranges/moving-window"
+        "date-ranges/moving-window",
+        "common-start"
       ],
       "states": [
         "default",

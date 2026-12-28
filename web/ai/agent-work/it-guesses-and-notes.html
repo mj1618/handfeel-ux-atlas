@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent assumptions log</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  .stage { max-width: 824px; margin: 0 auto; padding: 32px; display: grid; gap: var(--sp-4); }
+  .job { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; }
+  .job__head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3); padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .job__head > div { flex: 1 1 240px; min-width: 0; } .job__head h1, .job__head h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .job__head p { margin: 2px 0 0; color: var(--text-muted); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; background: var(--surface); flex: none; }
+  .mark--done { border-color: transparent; background: var(--surface-2); color: var(--text); } .mark--now { border-color: var(--accent); color: var(--accent); } .mark--stop { border-color: var(--warn); color: var(--warn); }
+  h1:focus, h2:focus, h3:focus { outline: none; } h1:focus-visible, h2:focus-visible, h3:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 0 0 24px; } .job { border-width: 0 0 1px; border-radius: 0; } .job__head { padding: 16px; } .try { padding: 0 16px; } }
+  /* ---- this option ---- */
+  .guesses { list-style: none; margin: 0; padding: 0; }
+  .guess { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 18px 24px; } .guess + .guess { border-top: 1px solid var(--line); }
+  .guess h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .guess p { margin: 0; } .guess .why { color: var(--text-muted); }
+  .guess__end { display: flex; gap: var(--sp-2); align-items: flex-start; } .guess__rests { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font-size: var(--fs-13); line-height: 20px; }
+  .guess--done h2 { font-weight: var(--fw-regular); font-size: var(--fs-14); line-height: 20px; } .guess--done { padding-block: 12px; }
+  .guess__state { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .fix, .effect { grid-column: 1 / -1; min-width: 0; margin-top: 10px; } .fix { display: grid; gap: var(--sp-4); padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .fix fieldset { margin: 0; } .will { margin: 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); }
+  .effect .ui-table s { color: var(--text-muted); } .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); padding: 14px 24px; border-top: 1px solid var(--line); } .foot p { flex: 1 1 280px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .guess--new { animation: in var(--dur-3) var(--ease-out); } @keyframes in { from { opacity: 0; } }
+  @media (max-width: 640px) { .guess { grid-template-columns: minmax(0, 1fr); padding: 16px; } .guess__end { margin-top: 8px; } .guess:not(.guess--done) .guess__end .ui-btn { flex: 1; } .guess__rests .ui-btn--link { min-height: 44px; } .foot { padding: 14px 16px; } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="job" aria-labelledby="title">
+    <header class="job__head"><div><h1 id="title" tabindex="-1"></h1><p id="line"></p></div></header>
+    <ul class="guesses" id="list"></ul>
+    <div class="foot" id="foot"><p>It assumes things only where you can change them later. For payments, bank details and emails it stops and asks.</p><button class="ui-btn" id="rest">The others are right</button></div>
+    <div id="none" hidden><div class="ui-empty"><i data-ui-icon="check"></i><h3>It did not have to assume anything</h3><p>Everything it needed was on the bills or in your November bills. 79 bills are entered as drafts.</p><div class="ui-empty__actions"><button class="ui-btn" id="see">See the bills</button></div></div></div>
+  </section>
+  <div class="try" id="try">Try it: <button class="ui-btn ui-btn--sm" data-try="running">While it is still working</button><button class="ui-btn ui-btn--sm" data-try="default">Start over</button></div>
+</main>
+<script>
+/* ---- the business: Northgate Home, an online shop for kitchen and table. The same job in every option of this type:
+   86 files came to the bills mailbox in December. 79 become draft bills, 7 are left out. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc, money } = ui;
+const JOB = 'Enter the December supplier bills';
+/* supplier, number, account, days to pay (0: not on the bill), bills, lowest, highest, what for, new supplier */
+const BILLS = [
+  ['Southern Couriers', 'SC-90', 'Postage', 14, 14, 28, 96, 'Parcels to customers'], ['Portside Ceramics', 'PC-44', 'Stock purchases', 30, 9, 240, 1890, 'Stoneware mugs and bowls'],
+  ['Kestrel Packaging', 'KP-208', 'Packaging', 30, 8, 88, 460, 'Boxes and paper'], ['Fenwick Glassworks', 'FG-17', 'Stock purchases', 30, 8, 310, 2140, 'Carafes and tumblers'],
+  ['Alder Office Supplies', 'A-552', 'Office supplies', 14, 7, 19, 180, 'Printer paper and labels'], ['Harlow Linen Mills', 'HL-22', 'Stock purchases', 30, 6, 620, 2480, 'Aprons and tea towels'],
+  ['Marsh Timber', 'M-10', 'Stock purchases', 30, 5, 410, 1650, 'Oak bread boards'], ['Moreton Print and Sign', 'MP-3', 'Advertising', 14, 5, 65, 540, 'Leaflets and window signs'],
+  ['Brightwater Cleaning', 'BW-8', 'Cleaning', 0, 4, 165, 165, 'Weekly clean, showroom'], ['Hazel and Finch Candles', 'HF-0', 'Stock purchases', 30, 4, 180, 720, 'Beeswax candles', 1],
+  ['Delaney Repairs', 'DR-6', 'Repairs', 0, 3, 95, 380, 'Repairs in the warehouse', 1], ['Ashgrove Storage', 'AS-12', 'Rent', 0, 2, 890, 890, 'Storage unit 14'],
+  ['Northern Energy', 'NE-70', 'Electricity', 14, 2, 214, 488, 'Electricity'], ['Cobalt Internet', 'CI-41', 'Phone and internet', 14, 1, 109, 109, 'Internet, December'],
+  ['Tillstone Software', 'TS-9', 'Software', 14, 1, 1188, 1188, 'Stock planning, 12 months from 1 December'],
+].flatMap(([who, no, account, days, n, lo, hi, what, fresh], s) => Array.from({ length: n }, (_, i) => {
+  const share = ((s * 31 + i * 47 + 13) % 89) / 88, total = lo === hi ? lo : Math.round((lo + (hi - lo) * share) * 20) / 20 + (i % 3 ? 0.4 : 0), day = 1 + Math.floor((i + 0.4) * 23 / n);
+  return { who, no: no + String(11 + i * 7 + s), account, days, what, fresh: !!fresh, total: Math.round(total * 100) / 100, day, order: day * 100 + s };
+})).sort((a, b) => a.order - b.order).map((b, id) => ({ ...b, id, date: `${b.day} December`, gst: Math.round(b.total / 11 * 100) / 100 }));
+const sum = (list) => list.reduce((t, b) => t + b.total, 0), of = (who) => BILLS.filter((b) => b.who === who);
+const dueText = (b, days = b.days || 30) => ui.date.text(ui.date.addDays(ui.date.fromIso(`2026-12-${String(b.day).padStart(2, '0')}`), days));
+const LEFT = [
+  { file: 'scan_0219.pdf', kind: 'Cannot be read', why: 'The scan is too dark. It is one page, and only the word "Invoice" is clear.', from: 'warehouse@northgate.example, 9 December' },
+  { file: 'IMG_4471.jpg', kind: 'Cannot be read', why: 'The photo stops above the total. It is from Delaney Repairs, 17 December.', from: 'theo@northgate.example, 17 December' },
+  { file: 'PC-4440 copy.pdf', kind: 'Sent twice', why: 'The same number, date and amount as a Portside Ceramics bill that is entered.', from: 'accounts@portside.example, 21 December' },
+  { file: 'KP-20827.pdf', kind: 'Sent twice', why: 'The same number, date and amount as a Kestrel Packaging bill that is entered.', from: 'billing@kestrel.example, 15 December' },
+  { file: 'reminder SC-9018.pdf', kind: 'Sent twice', why: 'A reminder for a Southern Couriers bill that is entered.', from: 'accounts@southern-couriers.example, 23 December' },
+  { file: 'Statement December.pdf', kind: 'Not a bill', why: 'A statement from Fenwick Glassworks. It lists 8 bills, and all 8 are entered.', from: 'office@fenwick.example, 24 December' },
+  { file: 'Account summary.pdf', kind: 'Not a bill', why: 'A statement from Alder Office Supplies. It lists 7 bills, and all 7 are entered.', from: 'noreply@alder.example, 24 December' },
+];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+const el = (id) => document.getElementById(id), n = (c, one = 'bill') => `${c} ${one}${c === 1 ? '' : 's'}`;
+/* One entry per assumption: what it took to be true, why, which bills rest on it, and what else it could be.
+   was() and now() give the value that changes; fixed marks the bills a correction must not touch. */
+const G = [
+  { id: 'gst', say: 'The Harlow Linen Mills prices include GST', why: 'The bills show one total and do not mention GST.', bills: of('Harlow Linen Mills'), col: 'Total', was: (b) => money(b.total), ways: [
+    { name: 'GST comes on top', now: (b) => money(b.total * 1.1), will: (l) => `The total of ${n(l.length)} goes up by ${money(sum(l) * 0.1)}, from ${money(sum(l))} to ${money(sum(l) * 1.1)}.` }, { name: 'They charge no GST', col: 'GST', was: (b) => money(b.gst), now: () => '$0.00', will: (l) => `The totals stay. The GST you can claim back goes down by ${money(l.reduce((t, b) => t + b.gst, 0))}.` }], always: 'Harlow Linen Mills' },
+  { id: 'marsh', say: '“T. Marsh” is your supplier Marsh Timber', why: 'The bills say only “T. Marsh”. The phone number is the same as for Marsh Timber.', bills: of('Marsh Timber'), col: 'Supplier', was: () => 'Marsh Timber', ways: [
+    { name: 'Theo Marsh Design', now: () => 'Theo Marsh Design', will: (l) => `${n(l.length)} move to Theo Marsh Design. Their due dates change too, from 30 days to 14, because that is what you agreed with him.` }, { name: 'A supplier that is not in the list yet', now: () => 'T. Marsh (new)', will: (l) => `${n(l.length)} move to a new supplier called T. Marsh. Its bank details stay empty until you fill them in.` }], always: '“T. Marsh”', fixed: 1 },
+  { id: 'due', say: 'Bills without a due date are due after 30 days', why: '3 suppliers do not write a date. Most of your other suppliers give you 30 days.', bills: BILLS.filter((b) => !b.days), col: 'Due', was: (b) => dueText(b, 30), ways: [
+    { name: 'After 14 days', now: (b) => dueText(b, 14), will: (l) => `${n(l.length)} are due 16 days earlier. ${l.filter((b) => b.day + 14 < 32).length} of them are then due before the end of December.` }, { name: 'After 7 days', now: (b) => dueText(b, 7), will: (l) => `${n(l.length)} are due 23 days earlier. ${l.filter((b) => b.day + 7 < 28).length} of them are then late already.` }], always: 'bills without a due date' },
+  { id: 'soft', say: 'The Tillstone Software bill is a cost of December', why: 'It covers 12 months from 1 December, and you booked last year’s in one month.', bills: of('Tillstone Software'), col: 'Cost in December', was: (b) => money(b.total), ways: [
+    { name: 'Spread it over the 12 months', now: (b) => money(b.total / 12), will: (l) => `The cost in December goes down from ${money(sum(l))} to ${money(sum(l) / 12)}. The rest follows month by month until November 2027.` }], always: 'Tillstone Software' },
+  { id: 'post', say: 'Southern Couriers belongs under Postage', why: 'There were no courier bills in November. Postage was the nearest account.', bills: of('Southern Couriers'), col: 'Account', was: () => 'Postage', ways: [
+    { name: 'Delivery to customers', now: () => 'Delivery to customers', will: (l) => `${n(l.length)} move from Postage to Delivery to customers. The amounts stay the same.` }, { name: 'Freight on purchases', now: () => 'Freight on purchases', will: (l) => `${n(l.length)} move from Postage to Freight on purchases. The amounts stay the same.` }], always: 'Southern Couriers' },
+];
+/* The way that is not in the list: typed in words. */
+G.forEach((g) => g.ways.push({ get name() { return S(g)?.words || 'Something else'; }, own: true, now: () => S(g).words, will: (l) => `It applies your words to ${n(l.length)} and shows you each one afterwards.` }));
+let mode, state, show, timer, read;
+const S = (g) => state.get(g.id), touched = (g) => g.bills.slice(g.fixed ?? 0), has = (g) => mode === 'running' ? g.bills.filter((b) => b.id < read) : g.bills;
+const able = (g) => mode === 'running' ? has(g).filter((b) => !g.bills.slice(0, g.fixed ?? 0).includes(b)) : touched(g);
+
+function item(g) {
+  const s = S(g), way = g.ways[s.way], list = able(g), all = has(g), kind = s.kind;
+  const rests = `<p class="guess__rests"><span>${n(all.length)}, <span class="ui-num">${money(sum(all))}</span></span><button class="ui-btn ui-btn--link" data-do="show" aria-expanded="${show.has(g.id)}">${show.has(g.id) ? 'Hide' : 'Show'} ${all.length === 1 ? 'it' : 'them'}</button></p>`;
+  if (kind === 'right') return `<li class="guess guess--done" data-id="${g.id}"><div style="min-width:0"><h2 tabindex="-1">${g.say}</h2><p class="guess__state">${icon('check', 'sm')}You said this is right</p></div><div class="guess__end"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="undo">Undo</button></div></li>`;
+  if (kind === 'fixing') return `<li class="guess" data-id="${g.id}"><div style="min-width:0"><h2 tabindex="-1">${g.say}</h2><p class="guess__state" role="status"><span class="ui-spinner" aria-hidden="true"></span><span data-count>Correcting 0 of ${list.length}</span></p></div></li>`;
+  if (kind === 'fixed') return `<li class="guess guess--done" data-id="${g.id}"><div style="min-width:0"><h2 tabindex="-1"><s class="ui-muted">${g.say}</s></h2><p><b>${esc(way.name)}</b></p><p class="guess__state">${icon('check', 'sm')}<span>${n(list.length)} corrected${mode === 'running' ? ', and the ones still to come follow' : ''}${g.fixed ? `. ${g.fixed} was paid already and stays as it is` : ''}${s.always ? `. It does the same next time` : ''}</span></p></div><div class="guess__end"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="show" aria-expanded="${show.has(g.id)}">${show.has(g.id) ? 'Hide' : 'Show'} the ${n(list.length)}</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="undo">Undo</button></div>${show.has(g.id) ? table(g, all, way) : ''}</li>`;
+  return `<li class="guess${s.fresh ? ' guess--new' : ''}" data-id="${g.id}"><div style="min-width:0"><h2 tabindex="-1">${g.say}</h2><p class="why">${g.why}</p>${rests}</div>${kind === 'open' ? '' : `<div class="guess__end"><button class="ui-btn" data-do="right">Right</button><button class="ui-btn" data-do="change">Change</button></div>`}${show.has(g.id) ? table(g, all) : ''}${kind === 'open' ? form(g, s) : ''}</li>`;
+}
+const table = (g, list, way) => { const was = way?.was ?? g.was; return `<div class="effect ui-tablewrap ui-tablewrap--scroll" style="--max:236px" tabindex="0" role="region" aria-label="Bills that rest on this"><table class="ui-table ui-table--compact ui-table--sticky"><thead><tr><th>Bill</th>${way ? `<th>${way.col ?? g.col} was</th><th>Now</th>` : `<th>Date</th><th>${g.col}</th>`}</tr></thead><tbody>${list.map((b) => { const paid = g.bills.indexOf(b) < (g.fixed ?? 0); return `<tr><td>${b.no}</td>${way ? `<td>${was(b)}</td><td>${paid ? 'Not changed, paid' : `<b>${esc(way.now(b))}</b>`}</td>` : `<td style="white-space:nowrap">${b.day} Dec</td><td>${was(b)}${paid ? ', paid' : ''}</td>`}</tr>`; }).join('')}</tbody></table></div>`; };
+const form = (g, s) => `<form class="fix"><fieldset class="ui-choices"><legend>What is right?</legend>${g.ways.map((w, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w-${g.id}" value="${i}"${s.way === i ? ' checked' : ''}><span>${w.own ? 'Something else' : esc(w.name)}</span></label>`).join('')}</fieldset><div class="ui-field" data-own${g.ways[s.way].own ? '' : ' hidden'}><label class="ui-label" for="own">In your words</label><input class="ui-input" id="own" value="${esc(s.words ?? '')}" aria-describedby="own-e" autocomplete="off"><p class="ui-error" id="own-e" hidden>Write what is right</p></div><p class="will" aria-live="polite">${will(g, s.way)}</p><label class="ui-choice"><input class="ui-check" type="checkbox" name="always"${s.always ? ' checked' : ''}><span>Do the same next time for ${g.always}</span></label><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary">Correct ${n(able(g).length)}</button><button class="ui-btn" type="button" data-do="cancel">Cancel</button></div></form>`;
+const will = (g, i) => `${g.ways[i].will(able(g))}${g.fixed && has(g).length > able(g).length ? ` ${g.fixed} is paid already and stays as it is.` : ''}`;
+
+const shown = () => G.filter((g) => S(g)), open = () => shown().filter((g) => ['new', 'open'].includes(S(g).kind));
+function head() {
+  const left = open().length, all = shown().length;
+  el('title').textContent = mode === 'none' ? 'It assumed nothing' : left ? `It assumed ${left === all ? '' : 'and still waits on '}${left} thing${left === 1 ? '' : 's'}`.replace('assumed and still waits on', 'still wants you to check') : 'You have checked everything it assumed';
+  el('line').textContent = mode === 'running' ? `${JOB}: ${read} of 79 read. A correction also counts for the bills still to come.` : `${JOB}, finished at 9:11 am. The bills are drafts, so all of this can still change.`;
+  el('rest').hidden = !left || left === all || mode === 'running'; el('rest').textContent = left === 1 ? 'The other one is right' : `The other ${left} are right`;
+}
+function draw(id, focus = 'h2') { el('list').innerHTML = shown().map(item).join(''); head(); if (id) $(`[data-id="${id}"] ${focus}`)?.focus(); }
+function set(g, change) { Object.assign(S(g), change); }
+el('list').addEventListener('change', (e) => { const g = G.find((x) => x.id === e.target.closest('[data-id]')?.dataset.id); if (!g) return; if (e.target.type === 'radio') { set(g, { way: +e.target.value }); $('[data-own]').hidden = !g.ways[S(g).way].own; $('.will', e.target.closest('form')).textContent = will(g, S(g).way); } else if (e.target.type === 'checkbox') set(g, { always: e.target.checked }); });
+el('list').addEventListener('submit', (e) => { e.preventDefault(); const g = G.find((x) => x.id === e.target.closest('[data-id]').dataset.id), own = el('own'); if (g.ways[S(g).way].own) { set(g, { words: own.value.trim() }); if (!S(g).words) { el('own-e').hidden = false; own.setAttribute('aria-invalid', 'true'); return own.focus(); } } fix(g); });
+el('list').addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target.closest('.fix')) { const g = G.find((x) => x.id === e.target.closest('[data-id]').dataset.id); set(g, { kind: 'new' }); draw(g.id, '[data-do="change"]'); } });
+el('list').addEventListener('click', (e) => {
+  const act = e.target.closest('[data-do]')?.dataset.do; if (!act) return; const g = G.find((x) => x.id === e.target.closest('[data-id]').dataset.id), s = S(g);
+  if (act === 'show') { show.has(g.id) ? show.delete(g.id) : show.add(g.id); draw(g.id, '[data-do="show"]'); }
+  if (act === 'right') { set(g, { kind: 'right', fresh: false }); show.delete(g.id); draw(g.id); ui.say('Marked as right'); }
+  if (act === 'change') { shown().forEach((x) => { if (S(x).kind === 'open') S(x).kind = 'new'; }); show.delete(g.id); set(g, { kind: 'open', fresh: false }); draw(g.id, 'input:checked'); }
+  if (act === 'cancel') { set(g, { kind: 'new' }); draw(g.id, '[data-do="change"]'); }
+  if (act === 'undo') { const was = s.kind; clearInterval(s.timer); set(g, { kind: 'new', always: false }); show.delete(g.id); draw(g.id); if (was === 'fixed') ui.toast(`${n(able(g).length)} put back as before`); }
+});
+function fix(g) {
+  const total = able(g).length, s = S(g); let i = 0; set(g, { kind: 'fixing' }); draw(g.id);
+  s.timer = setInterval(() => { i++; const c = $(`[data-id="${g.id}"] [data-count]`); if (c) c.textContent = `Correcting ${Math.min(i, total)} of ${total}`; if (i <= total) return; clearInterval(s.timer); const here = $(`[data-id="${g.id}"]`)?.contains(document.activeElement); set(g, { kind: 'fixed' }); show.add(g.id); draw(here ? g.id : null); ui.say(`${n(total)} corrected`); }, total > 6 ? 90 : 160);
+}
+el('rest').onclick = () => { const l = open(); l.forEach((g) => set(g, { kind: 'right' })); draw(); el('title').focus(); ui.toast(`${l.length} marked as right`, { action: 'Undo', onAction() { l.forEach((g) => { if (S(g)?.kind === 'right') set(g, { kind: 'new' }); }); draw(); } }); };
+el('see').onclick = () => ui.toast('This opens the list of drafts');
+function begin(name) {
+  clearInterval(timer); state?.forEach((s) => clearInterval(s.timer)); mode = ['running', 'none'].includes(name) ? name : 'default'; show = new Set(); state = new Map(); read = 30;
+  const fresh = () => ({ kind: 'new', way: 0, always: false });
+  if (mode === 'default') G.forEach((g) => state.set(g.id, fresh()));
+  if (mode === 'running') ['gst', 'post'].forEach((k) => state.set(k, fresh()));
+  if (name === 'changing') set(G[0], { kind: 'open' }); if (name === 'corrected') { set(G[1], { kind: 'fixed', always: true }); show.add('marsh'); set(G[0], { kind: 'right' }); }
+  if (name === 'checked') G.forEach((g, i) => set(g, { kind: i === 1 ? 'fixed' : 'right' }));
+  el('none').hidden = mode !== 'none'; el('foot').hidden = mode === 'none'; draw();
+  if (mode === 'running') timer = setInterval(() => { // counts go up in place; a new one is added below, never above what somebody reads
+    if (hf?.paused) return; read = Math.min(79, read + 1); const add = { 40: 'due', 52: 'marsh', 66: 'soft' }[read];
+    if (add) { state.set(add, { ...fresh(), fresh: true }); G.sort((a, b) => [...state.keys(), 'zz'].indexOf(a.id) - [...state.keys(), 'zz'].indexOf(b.id)); const g = G.find((x) => x.id === add); el('list').insertAdjacentHTML('beforeend', item(g)); ui.say(`It assumed one more thing: ${g.say}`); }
+    shown().forEach((g) => { const r = $(`[data-id="${g.id}"] .guess__rests > span`); if (r) r.innerHTML = `${n(has(g).length)}, <span class="ui-num">${money(sum(has(g)))}</span>`; if (S(g).kind === 'open') { const f = $(`[data-id="${g.id}"] .fix`), w = $('.will', f), text = will(g, S(g).way); if (w.textContent !== text) { w.textContent = text; $('.ui-btn--primary', f).textContent = `Correct ${n(able(g).length)}`; } } }); head();
+    if (read === 79) { clearInterval(timer); mode = 'default'; head(); }
+  }, calm.matches ? 900 : 420);
+}
+const ORDER = G.map((g) => g.id), start = (name) => { G.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)); begin(name); };
+el('try').onclick = (e) => { const s = e.target.closest('button')?.dataset.try; if (s) start(s); };
+start(ui.state); document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

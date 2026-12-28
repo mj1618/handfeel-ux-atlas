@@ -3,66 +3,68 @@
 
 See what people talk about, find an answer, or ask.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: discussion board, community page, message board, community forum, forum index, bulletin board, group home, support community, customer community, Q&A site, topic list, channel list.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+6 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: discussion board, community page, message board, community forum, forum index, bulletin board, group home, support community, customer community, Q&A site, topic list, channel list, forum software, support forum.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you are not sure, or the community is small: **Latest discussions list** (`latest-discussions-list`). It works with 12 members and with 200,000 topics. Boards can be added later as a filter.
 - If you have five or more boards and people use a desk: **Categories with latest topics** (`categories-with-latest-topics`). Newcomers see the subjects, regulars see the news, and nobody has to pick a start page.
-- If subjects are far apart and visitors care about one of them: **Forum categories table** (`forum-categories-table`). A quiet subject keeps its place. Do not start with more boards than you can keep alive.
-- If it is the community of a product and most people come once: **Search-first community home** (`search-first-community-home`). They have one problem. Let them describe it first and ask only if nothing fits.
+- If it is the community of a product and most people come once: **Search-first community home** (`search-first-community-home`). They describe one problem in their own words, read the answer in the results, and ask only if nothing fits.
 - If nearly every topic is a question with a right answer: **Question and answer board** (`question-and-answer-board`). The answer shows in the list, and open questions become a list for helpers.
-- If members know each other and come every day: **Community spaces with chat** (`community-spaces-with-chat`). Writing is easiest here. Give good answers a place to be kept, or they are lost.
+- If subjects are far apart and visitors care about one of them: **Forum categories table** (`forum-categories-table`). A quiet subject keeps its place. Helping costs a press more, and few boards look better than many.
+- If members know each other and come every day: **Community spaces with chat** (`community-spaces-with-chat`). Writing takes two presses. Catching up is slow, and good answers need a place to be kept.
 
 ## Compare
 
 | Option | In sight at 1280 x 800 | Seeing what is new | Finding an old answer | Stopping repeated questions | With a dozen members | On a phone |
 |---|---|---|---|---|---|---|
-| Latest discussions list | 9 topics | Best: line at last visit | Search, or filter by board | Shown while typing the title | Works: leave the boards out | Same list, shorter rows |
+| Latest discussions list | 9 topics | Best: a line and one tab | Search, or filter by board | Shown while typing the title | Works: leave the boards out | Same list, shorter rows |
 | Categories with latest topics | 12 topics and 12 boards | Good: per board and in list | By board, one press | Shown while typing the title | Weak: empty boards show | Splits into two tabs |
-| Forum categories table | 9 boards, one topic each | A number per board | By board, two presses | Shown while typing the title | Worst: looks deserted | Long: five boards a screen |
-| Search-first community home | 12 boards, about 6 topics | Weak: behind one button | Best: type and read | Best: searching comes first | Weak: searches find nothing | Good, but lists sit low |
-| Question and answer board | 6 questions with answers | Marked, but in asking order | Good: answer in the list | Best: a step before posting | Works if questions get answers | Good, about five a screen |
-| Community spaces with chat | 5 to 6 messages | A number per room | Weak: only kept answers | A hint above the field | Best: feels alive | Best: like any chat |
+| Search-first community home | 12 boards, about 6 topics | One press, then one list | Best: answer without opening | Best: searching comes first | Weak: little to find yet | Good, but lists sit low |
+| Question and answer board | 6 questions with answers | Weak: marked, no filter | Good: answer in the list | Best: a step before posting | Works if questions get answers | Good, about four a screen |
+| Forum categories table | 9 boards, one topic each | Per board, or one list | By board, two presses | Shown while typing the title | Worst: looks deserted | Long: five boards a screen |
+| Community spaces with chat | 5 to 6 messages | Weak: room by room | Weak: only kept answers | A hint above the field | Best: feels alive | Good to write, slow to catch up |
 
 ## Options
 
 ### 1. Latest discussions list (`latest-discussions-list`)
 
-All topics in one table, the last answered on top, with a line at your last visit. Best for: Active communities whose members come back often, and small ones that do not need boards yet. Avoid when: Most visitors come once from a search engine, with one question and no idea what the place covers.
+All topics in one table, the last answered on top, with a line at your last visit. Best for: Active communities whose members come back often, and small ones that do not need boards yet. Avoid when: Most visitors come once from a search engine, with one question and no idea what the place covers. In the test: Calm and quick. The line at the last visit answers the first question without a press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/latest-discussions-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/latest-discussions-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/latest-discussions-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/latest-discussions-list.html)
 
 ### 2. Categories with latest topics (`categories-with-latest-topics`)
 
-Boards stay at the left, the newest topics at the right; a board narrows the list. Best for: Middle-sized and large forums used at a desk, with both newcomers and regulars. Avoid when: Most visits are from phones, or there are fewer than five boards.
+Boards stay at the left, the newest topics at the right; a board narrows the list. Best for: Middle-sized and large forums used at a desk, with both newcomers and regulars. Avoid when: Most visits are from phones, or there are fewer than five boards. In the test: Busy, but the fewest detours. Most things are on the first page already.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/categories-with-latest-topics.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/categories-with-latest-topics.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/categories-with-latest-topics-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/categories-with-latest-topics.html)
 
-### 3. Forum categories table (`forum-categories-table`)
+### 3. Search-first community home (`search-first-community-home`)
 
-A table of boards, each with what it is for, its size and its latest topic. Best for: Broad communities with many clearly different subjects, and visitors who come for one of them. Avoid when: There are fewer than about 50 topics, or fewer than five boards: most rows would look dead.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/forum-categories-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/forum-categories-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/forum-categories-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/forum-categories-table.html)
-
-### 4. Search-first community home (`search-first-community-home`)
-
-One large search field on top; results show the answer, and asking comes last. Best for: Customer communities of a product, where most visitors have one problem and come once. Avoid when: The community is new: with few answers most searches end in "Nothing about that yet".
+One large search field on top; results show the answer, and asking comes last. Best for: Customer communities of a product, where most visitors have one problem and come once. Avoid when: The community is new: with few answers most searches end in "Nothing about that yet". In the test: The fastest way to an answer. For daily visitors the news sits below a large band.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/search-first-community-home.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/search-first-community-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/search-first-community-home-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/search-first-community-home.html)
 
-### 5. Question and answer board (`question-and-answer-board`)
+### 4. Question and answer board (`question-and-answer-board`)
 
-Only questions, each with its number of answers, Solved, and the answer in the list. Best for: Customers or staff who help each other with a product, where most questions have one right answer. Avoid when: People come to chat, to show work or to discuss: without an answer a topic looks unfinished here.
+Only questions, each with its number of answers, Solved, and the answer in the list. Best for: Customers or staff who help each other with a product, where most questions have one right answer. Avoid when: People come to chat, to show work or to discuss: without an answer a topic looks unfinished here. In the test: Strict and clear. Good for solving, poor for following what goes on.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/question-and-answer-board.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/question-and-answer-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/question-and-answer-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/question-and-answer-board.html)
+
+### 5. Forum categories table (`forum-categories-table`)
+
+A table of boards, each with what it is for, its size and its latest topic. Best for: Broad communities with many clearly different subjects, and visitors who come for one of them. Avoid when: There are fewer than about 50 topics, or fewer than five boards: most rows would look dead. In the test: Orderly. You see what the place is about, but only one topic for each subject.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/forum-categories-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/forum-categories-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/forum-categories-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/forum-categories-table.html)
 
 ### 6. Community spaces with chat (`community-spaces-with-chat`)
 
-A list of rooms at the left; each opens as a running chat, with threads and kept answers. Best for: Groups who know each other and come daily: teams, courses, paid memberships, up to a few hundred active people. Avoid when: Answers must still be found next year, or by people who are not signed in.
+A list of rooms at the left; each opens as a running chat, with threads and kept answers. Best for: Groups who know each other and come daily: teams, courses, paid memberships, up to a few hundred active people. Avoid when: Answers must still be found next year, or by people who are not signed in. In the test: Easiest to write in, slowest to catch up with.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/community-spaces-with-chat.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/community-spaces-with-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/community-spaces-with-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/community-spaces-with-chat.html)
 
 ## Pitfalls
 
 - A large welcome banner that pushes the topics down on every visit. Let members close it.
 - Twenty boards on the first day. Start with three to five and add one when a subject has filled a page.
+- A search that needs every word. People type sentences: show the closest topics instead of "nothing found".
+- Losing a half-written question when the form is closed.
 - "New" that means "from the last two days". People mean: since I was here.
 - A list that jumps while somebody reads. Hold new topics behind a button.
 - Showing old boards with "0 posts today". Say who will read a question there.
@@ -72,6 +74,33 @@ A list of rooms at the left; each opens as a running chat, with threads and kept
 - Report hidden on a profile page. It belongs in the menu of every reply.
 - Deleting a bad reply without a trace: the answers to it make no sense then.
 - Marking answers by moderators only: most questions then stay "open" for ever.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Members come back often, or you are not sure: **Latest discussions list**. What was new took one press, or none because of the line at the last visit. Its small state, 12 members and 4 topics, still looks like a place in use.
+- Best for Newcomers and regulars on one page, at a desk: **Categories with latest topics**. Fewest presses, or as few as any, in four of five goals, and the person still waiting was found without a filter: 3 presses.
+- Best for Customers with one problem who come once: **Search-first community home**. One press and a plain sentence: the whole fix stood in the results at both widths.
+- Best for Stopping the same question from being asked again: **Question and answer board**. Earlier questions come as a step before the form, with their answers. But only 5 of 7 new things were marked and nothing lists them.
+- Best for Many separate subjects, some of them quiet: **Forum categories table**. Every subject keeps its own row with its purpose, 9 of 12 on the first screen. The price: 4 presses to help somebody, because the front page does not show who waits.
+- Best for A group that talks every day: **Community spaces with chat**. Asking took 2 presses, the least of all. Catching up took 11, and 24 on a phone, against 1 in the lists.
+
+Goals:
+1. What did I miss? Show me that and nothing else.
+2. My money movements have not come in for days. Get the fix.
+3. Find out from the others how to hand a buyer their cash back.
+4. Lend a hand: somebody with a wages problem is still waiting. Write to them.
+5. Hard: you want to know when to charge tax on money you got up front. Do not double up: find out if it came up already and what was said.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Latest discussions list | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.4 | 5/5 | 6.6 | 0 |
+| Categories with latest topics | 5/5 | 2.2 | 5/5 | 6.8 | 5/5 | 2.2 | 5/5 | 6.8 | 0 |
+| Search-first community home | 5/5 | 2.4 | 5/5 | 6.4 | 5/5 | 2.4 | 5/5 | 6.2 | 0 |
+| Question and answer board | 4/5 | 2.4 | 4/5 | 5.6 | 4/5 | 2.6 | 4/5 | 5.6 | 0 |
+| Forum categories table | 5/5 | 2.4 | 5/5 | 6 | 5/5 | 2.4 | 5/5 | 6 | 0 |
+| Community spaces with chat | 5/5 | 3.8 | 5/5 | 5.8 | 5/5 | 7 | 5/5 | 5.6 | 0 |
 
 ## Often used with it
 

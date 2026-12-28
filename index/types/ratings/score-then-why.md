@@ -4,7 +4,7 @@
 Press a star and it is saved. Then a short question appears that fits your score.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: After a delivery, a stay, a repair or a support conversation, when a team will act on the answers
 - Avoid when: The text will be published, or nobody will read the reasons
@@ -54,6 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab: stars, reasons one by one, text, checkbox, Send comment
+- Enter on a star: chooses it. It never sends the comment form that has just opened
 - Arrow keys in the stars: change the score. Focus stays in the stars when the question opens
 - Space on a reason: on or off
 
@@ -71,7 +72,7 @@ Full width card. Reasons are 44 px high and wrap. The question opens under the s
 
 - Ask about the thing, not the company: How is your new chair?
 - Low: What went wrong? High: What did you like?
-- Support has your message and will reply to priya@pellrowe.example by Tuesday 29 December.
+- Support has your message and will reply to priya@pellrowe.example by Tuesday 29 December. Without a message: Support will reply to …
 - Name the button Send comment, because the score is already in
 
 ## The same job elsewhere
@@ -89,3 +90,11 @@ Full width card. Reasons are 44 px high and wrap. The question opens under the s
 - [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
 - Alternative to [NPS survey in email](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/one-to-ten-from-a-message.md): Press a number from 0 to 10 in the email. The page that opens already has your answer.
 - Alternative to [Multi-criteria rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/several-qualities.md): A short table: rate each named quality from 1 to 5, or say you are not sure.
+
+## Tested by agents, not by people
+
+- Feel: The score is in before you notice, and the next question already fits what you pressed.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 5.6 of 7
+- Easy: One press is a complete answer; Reason and call back without typing a word; The confirmation names the day of the reply
+- Hard: The card grows, and Send comment moves down when the contact box is ticked; Nothing says before the press that more will open
+- Verdict: ship

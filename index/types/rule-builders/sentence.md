@@ -4,12 +4,12 @@
 The rule is one readable sentence; press an underlined word to change it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who set up a rule now and then: reminders, alerts, simple order and booking rules.
 - Avoid when: Rules need or, more than about four conditions, or fields that customers define themselves.
 - Gains: Reads as exactly what it will do; Nothing to learn, no empty form; Fits on a phone without change
-- Costs: Every phrase has to be written, and again in each language; Hard to scan with many conditions; Slower for people who make many rules
+- Costs: Every phrase has to be written, and again in each language; Hard to scan with many conditions; Slower for people who make many rules; Does not say why one record is left out
 - Seen in: monday.com
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/sentence.html (add `?state=empty`, `?state=on`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/sentence-phone.jpg)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press an underlined word. A small editor opens under it
 2. Choose, or type an amount. The word in the sentence changes at the same time
 3. Press Add to put in a condition or somebody to tell. It is added with its editor open
-4. Press See them to look at the orders, then Turn on rule
+4. Press See them for the list "Orders this would have caught", then Turn on rule
 
 ## Behaviour
 
@@ -47,7 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Half filled: dashed blanks among the words
 - Filled
 - No match in 30 days: "no orders"
-- On: "It has stopped nothing so far"
+- On: "It has caught nothing so far"
 
 ## Keyboard
 
@@ -88,3 +88,11 @@ The same sentence at 20 px with 44 px between lines. The editor opens as a sheet
 - Alternative to [Discount form with summary](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-form.md) in Discounts and gift cards: Fill in the rule on the left; one sentence on the right says what shoppers get.
 - Alternative to [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
 - Alternative to [Automation templates](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/ready-recipes.md) in Automation builders: Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
+
+## Tested by agents, not by people
+
+- Feel: You read what it does and change the word that is wrong. It stops being enough at the first or.
+- Reached 6 of 10 goals, 2.4 presses on average, ease 5 of 7
+- Easy: No labels to learn: the sentence is the rule; The editor opens under the word, or as a sheet on a phone, and Enter ends it; Red words show exactly what is still open
+- Hard: No reason when one order is left out; The count moves only after the small editor is closed; Only and, and each field once
+- Verdict: ship

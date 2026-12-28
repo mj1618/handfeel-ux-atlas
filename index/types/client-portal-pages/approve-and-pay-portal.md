@@ -9,14 +9,14 @@ Rebuild it with the product's own components.
 - Best for: Trades, cleaners, repair and other service firms: a quote, a yes, an invoice.
 - Avoid when: Money is the smallest part, as in health or legal matters. It then feels like a till.
 - Gains: Approve and pay without opening a PDF; The whole price is in view: agreed, extras, paid, still to pay; Fewest presses for the firm to get its money
-- Costs: Says little about the work: "on time" is a page away; Other requests are pushed to the side; Three or more open documents make a long page
+- Costs: Says little about the work: one line, and the steps are a page away; Other requests are pushed to the side; Three or more open documents make a long page
 - Seen in: Jobber, YourTradebase
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/approve-and-pay-portal.html (add `?state=payment-failed`, `?state=all-paid`, `?state=new-project`, `?state=staff-view`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/approve-and-pay-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/approve-and-pay-portal-phone.jpg)
 
 ## Anatomy
 
-1. Title says what is open: "One quote to approve, one invoice to pay"
+1. Title says what is open: "One quote to approve, one invoice to pay". Under it one line on the work: "The work is on time for Fri 12 Feb."
 2. Two figures at 32 px: to approve and to pay, each with its date
 3. One box per open document, by date: name, amount, number, date, reason
 4. Quote: its lines, a field for the full name as signature, "Approve $1,480.00" and "Ask for a change"
@@ -99,8 +99,8 @@ The two figures stand side by side, then the boxes, the table as cards, and the 
 
 ## Tested by agents, not by people
 
-- Feel: Reads like a good invoice: the sum, the lines, the button. The work itself is elsewhere.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 5.6 of 7
-- Easy: Paying takes one press, objecting takes two: the fewest of all; Lines, total and what the whole job costs are in view before you sign; Every older quote and invoice opens from the table
-- Hard: Whether the work is on time takes a page change; On a phone the page is long, and the links stand at the end
+- Feel: Reads like a good invoice: the sum, the lines, the button. Everything else comes second.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.4 of 7
+- Easy: Paying takes one press, the fewest of all; Lines, total and what the whole job costs are in view before you sign; A double press on Approve does not touch the invoice that moves up
+- Hard: What is due first is not about money, and stands at the side; On a phone the other requests and the links stand below all the money
 - Verdict: ship

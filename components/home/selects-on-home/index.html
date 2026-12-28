@@ -18,10 +18,10 @@
   .slh-dial { position: absolute; left: 0; top: 0; width: 530px; height: 392px; outline: none; touch-action: none; cursor: grab; overflow: hidden; }
   .slh-knob { position: absolute; left: -226px; top: 6px; width: 380px; height: 380px; border-radius: 50%; background: var(--surface-2); box-shadow: inset 0 0 0 10px var(--surface), 0 0 0 1px var(--border); }
   .slh-knob::after { content: ""; position: absolute; right: 22px; top: 186px; width: 44px; height: 8px; border-radius: 4px; background: var(--accent); }
-  .slh-dial:focus-visible .slh-knob { box-shadow: inset 0 0 0 10px var(--surface), 0 0 0 4px var(--accent); }
-  .slh-p { position: absolute; left: 0; top: 0; width: 300px; min-height: 48px; margin-top: -24px; display: flex; align-items: center; gap: 12px; font-size: 21px; line-height: 25px; color: var(--text-muted); transform-origin: 0 50%; transition: transform .22s var(--ease-out), opacity .22s; cursor: pointer; }
+  .slh .slh-dial:focus-visible { outline: 0; } .slh-dial:focus-visible .slh-knob { box-shadow: inset 0 0 0 10px var(--surface), 0 0 0 4px var(--accent); }
+  .slh-p { position: absolute; left: 0; top: 0; width: 300px; min-height: 48px; display: flex; align-items: center; gap: 12px; font-size: 21px; line-height: 25px; color: var(--text-muted); transform-origin: 0 50%; transition: transform .22s var(--ease-out), opacity .22s; cursor: pointer; }
   .slh-p::before { content: ""; flex: none; width: 12px; height: 3px; border-radius: 2px; background: var(--border); }
-  .slh-p.is-on { color: var(--text); font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -.02em; } .slh-p.is-on::before { background: var(--accent); width: 18px; height: 6px; }
+  .slh-p.is-on { color: var(--text); font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -.02em; } .slh-p.is-on.is-long { font-size: 28px; line-height: 30px; } .slh-p.is-on::before { background: var(--accent); width: 18px; height: 6px; }
   .slh-info { position: absolute; right: 24px; top: 28px; width: 232px; height: 364px; display: flex; flex-direction: column; }
   .slh-info strong { font-size: 52px; line-height: 56px; letter-spacing: -.03em; } .slh-info p { margin: 4px 0 0; font-size: 20px; line-height: 28px; } .slh-info p.m { color: var(--text-muted); }
   .slh-info p.is-bad { margin-top: 12px; color: var(--bad); font-weight: 600; font-size: 19px; line-height: 25px; }
@@ -47,7 +47,7 @@
   /* name, minutes, temperature, most kilos, words people say. The one used last comes first. */
   const P = [
     ['Mixed 40°', 75, '40°', 6, 'mixed everything normal usual'], ['Cotton 40°', 150, '40°', 8, 'cotton shirts'], ['Cotton 60°', 170, '60°', 8, 'cotton sixty hot'], ['Towels', 140, '60°', 8, 'towel'], ['Bedding', 160, '60°', 6, 'bedding sheets duvet'],
-    ['Easy care and synthetics', 95, '40°', 5, 'easy synthetics synthetic'], ['Quick wash', 30, '30°', 5, 'quick fast fastest short shortest'], ['Sports', 60, '30°', 5, 'sport gym'], ['Delicates', 50, '30°', 3, 'delicate gentle'], ['Wool and silk', 40, '20°', 2, 'wool silk jumper'], ['Rinse and spin', 18, 'Cold', 8, 'rinse spin'], ['From the phone app', 0, '', 0, 'app download downloaded'],
+    ['Easy care and synthetics', 95, '40°', 5, 'easy synthetics synthetic'], ['Quick wash', 30, '30°', 5, 'quick fast fastest short shortest'], ['Sports', 60, '30°', 5, 'sport gym'], ['Delicates', 50, '30°', 3, 'delicate gentle'], ['Wool and silk', 40, '20°', 2, 'wool silk jumper'], ['Rinse and spin', 35, 'Cold', 8, 'rinse spin'], ['From the phone app', 0, '', 0, 'download downloaded'],
   ];
   let at = 0, app = 'new', running = null, left = 0, wait, mt;
   const N = P.length, off = (i) => { let d = ((i - at) % N + N) % N; return d > N / 2 ? d - N : d; };
@@ -61,26 +61,27 @@
   function draw() {
     els.forEach((el, i) => {
       const d = off(i), a = d * 17 * Math.PI / 180, x = -36 + 208 * Math.cos(a), y = 196 + 208 * Math.sin(a) * 1.02;
-      el.style.transform = `translate(${x}px, ${y}px)`; el.style.opacity = Math.abs(d) <= 3 ? 1 : 0; el.style.visibility = Math.abs(d) <= 3 ? '' : 'hidden';
-      el.classList.toggle('is-on', !d); el.setAttribute('aria-selected', !d);
+      el.style.transform = `translate(${x}px, calc(${y}px - 50%))`; el.style.opacity = Math.abs(d) <= 3 ? 1 : 0; el.style.visibility = Math.abs(d) <= 3 ? '' : 'hidden';
+      el.classList.toggle('is-on', !d); el.classList.toggle('is-long', P[i][0].length > 15); el.setAttribute('aria-selected', !d);
     });
     dial.setAttribute('aria-activedescendant', 'slh-o' + at);
     const p = P[at], bad = why(p); let h;
-    if (at === N - 1) {
+    if (at === N - 1 && app !== 'ok') {
       if (app === 'new') load();
       h = app === 'busy' ? '<p class="m">Looking in the phone app</p>' : '<p>The phone app does not answer.</p><p class="m">All the other programmes work.</p><button type="button" class="slh-go" data-a="retry">Try again</button>';
     } else h = `<strong>${span(p[1])}</strong><p>${p[2]}, up to ${p[3]} kg</p>${bad ? `<p class="is-bad">${bad}</p>` : `<p class="m">Done at ${clock(NOW + p[1])}</p>`}<button type="button" class="slh-go" data-a="start" ${bad ? 'aria-disabled="true"' : ''}>Start</button>`;
     $('info').innerHTML = h;
   }
   function load(again) {
-    app = 'busy'; clearTimeout(wait);
-    wait = setTimeout(() => { if (again) { app = 'ok'; P[N - 1] = ['Baby clothes', 130, '60°', 6, 'baby app']; els[N - 1].firstChild.textContent = 'Baby clothes'; say('Baby clothes came from the phone app.'); } else { app = 'error'; hf.announce('The phone app does not answer'); } draw(); }, 1100);
+    app = 'busy'; clearTimeout(wait); if (again) say('Looking in the phone app again.');
+    wait = setTimeout(() => { if (again) { app = 'ok'; P[N - 1] = ['Baby clothes', 130, '60°', 6, 'baby app']; els[N - 1].firstChild.textContent = 'Baby clothes'; say('Baby clothes came from the phone app.'); } else { app = 'error'; if (at === N - 1) say(appSays()); } draw(); }, 1100);
   }
   const HINT = 'Turn the dial, or say “towels”';
   function say(t, keep) { $('msg').textContent = t; if (!hf.preview && t !== HINT) hf.announce(t); clearTimeout(mt); if (!keep) mt = setTimeout(() => { $('msg').textContent = HINT; $('mic').classList.remove('is-on'); }, 7000); }
-  function turn(n) { if (running !== null) return; at = ((at + n) % N + N) % N; draw(); }
+  const appSays = () => app === 'busy' ? 'Looking in the phone app.' : 'The phone app does not answer. Say “try again”, or another programme.';
+  function turn(n) { if (running !== null) return; at = ((at + n) % N + N) % N; clearTimeout(mt); $('mic').classList.remove('is-on'); $('msg').textContent = HINT; draw(); }
   function start() {
-    const p = P[at]; if (at === N - 1 && app !== 'ok') return; if (why(p)) return say(`${p[0]}: ${why(p).toLowerCase()}, then start.`);
+    const p = P[at]; if (at === N - 1 && app !== 'ok') return say(appSays()); if (why(p)) return say(`Take out ${LOAD - p[3]} kg first, then start ${p[0]}.`);
     running = at; left = p[1]; $('rn').textContent = p[0]; $('rt').textContent = span(left) + ' left'; $('rd').textContent = `Done at ${clock(NOW + p[1])}. The door is locked.`;
     $('pick').hidden = true; $('run').hidden = false; at0 = performance.now(); say(`${p[0]} started.`); if (!hf.preview) $('stop').focus({ preventScroll: true });
   }
@@ -94,8 +95,9 @@
     const t = raw.toLowerCase().replace(/[^a-z0-9 ]/g, ' '), w = t.split(/\s+/); $('mic').classList.remove('is-on');
     if (w.includes('stop')) return running === null ? say('Nothing is running.') : stop();
     if (running !== null) return say(`${P[running][0]} is running. Say “stop” first.`);
-    let best = -1, top = 0; P.forEach((p, i) => { if (i === N - 1 && app !== 'ok') return; const words = (p[0].toLowerCase().replace(/[^a-z0-9 ]/g, '') + ' ' + p[4]).split(' '); const s = new Set(w.filter((x) => x.length > 1 && x !== 'and' && x !== 'wash' && words.some((y) => y === x || y + 's' === x || y === x + 's'))).size; if (s > top) { top = s; best = i; } });
-    if (best >= 0) { at = best; draw(); const p = P[at]; return say(why(p) ? `${p[0]}. ${why(p)}.` : `${p[0]}, done at ${clock(NOW + p[1])}. Say “start”.`); }
+    let best = -1, top = 0; P.forEach((p, i) => { const words = (p[0].toLowerCase().replace(/[^a-z0-9 ]/g, '') + ' ' + p[4]).split(' '); const s = new Set(w.filter((x) => x.length > 1 && !/^(and|the|from|wash)$/.test(x) && words.some((y) => y === x || y + 's' === x || y === x + 's'))).size; if (s > top) { top = s; best = i; } });
+    if (at === N - 1 && app === 'error' && (w.includes('again') || w.includes('retry') || best === N - 1)) { load(true); return draw(); }
+    if (best >= 0) { at = best; draw(); if (at === N - 1 && app !== 'ok') return say(appSays()); const p = P[at]; return say(why(p) ? `${p[0]}. ${why(p)}.` : `${p[0]}, done at ${clock(NOW + p[1])}. Say “start”.`); }
     if (w.includes('start') || w.includes('go')) return start();
     say(`I heard “${raw}”. That is not a programme here.`);
   });
@@ -108,7 +110,7 @@
   let grab = null;
   dial.addEventListener('pointerdown', (e) => { if (e.button) return; dial.setPointerCapture(e.pointerId); grab = { y: e.clientY, x: e.clientX, n: 0, was: at, far: false }; });
   dial.addEventListener('pointermove', (e) => { if (!grab) return; const n = Math.round((grab.y - e.clientY) / 56); if (Math.abs(grab.y - e.clientY) > 10) grab.far = true; if (n !== grab.n) { turn(n - grab.n); grab.n = n; } });
-  dial.addEventListener('pointerup', (e) => { const g = grab; grab = null; if (!g || g.far) return; const el = document.elementsFromPoint(e.clientX, e.clientY).find((x) => x.closest('.slh-p')); if (el) { at = +el.closest('.slh-p').dataset.i; draw(); } });
+  dial.addEventListener('pointerup', (e) => { const g = grab; grab = null; if (!g || g.far) return; const el = document.elementsFromPoint(e.clientX, e.clientY).find((x) => x.closest('.slh-p')); if (el) turn(+el.closest('.slh-p').dataset.i - at); });
   dial.addEventListener('pointercancel', () => { if (grab) { at = grab.was; draw(); } grab = null; });
   let typed = '', tt;
   addEventListener('keydown', (e) => {
@@ -116,7 +118,7 @@
     if (running === null && d) { e.preventDefault(); if (!onDial) dial.focus({ preventScroll: true }); turn(d); }
     else if (e.key === 'Enter' && e.repeat) e.preventDefault();
     else if (e.key === 'Enter' && onDial) { e.preventDefault(); if (running !== null) stop(); else if (performance.now() - at0 > 500) at === N - 1 && app === 'error' ? (load(true), draw()) : start(); }
-    else if (running === null && onDial && /^[a-z]$/i.test(e.key)) { clearTimeout(tt); typed += e.key.toLowerCase(); tt = setTimeout(() => { typed = ''; }, 800); for (let i = typed.length > 1 ? 0 : 1; i <= N; i++) { const k = (at + i) % N; if (P[k][0].toLowerCase().startsWith(typed)) { at = k; draw(); break; } } }
+    else if (running === null && onDial && /^[a-z]$/i.test(e.key)) { clearTimeout(tt); typed += e.key.toLowerCase(); tt = setTimeout(() => { typed = ''; }, 800); for (let i = typed.length > 1 ? 0 : 1; i <= N; i++) { const k = (at + i) % N; if (P[k][0].toLowerCase().startsWith(typed)) { turn(k - at); break; } } }
   });
   setInterval(() => { if (running !== null && left > 1 && !hf.paused) { left--; $('rt').textContent = span(left) + ' left'; } }, 60000);
 

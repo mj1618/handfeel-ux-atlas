@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Developers and support staff who have to find out why something did not arrive.
 - Avoid when: Readers are not technical. Show them the records that failed and why.
 - Gains: Shows exactly what was sent and what came back; Repairs one message without waiting for the next try; Settles which side has the problem
-- Costs: Speaks in codes and fields; Stores what was sent, often with personal data, so it needs an end date; Sending again can make doubles if the other side does not check
+- Costs: Speaks in codes and fields, and shows no amounts or totals; Stores what was sent, often with personal data, so it needs an end date; Sending again can make doubles if the other side does not check
 - Seen in: Stripe, GitHub, Resend, HighLevel
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/what-was-sent.html (add `?state=sent-again`, `?state=switched-off`, `?state=all-accepted`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/what-was-sent.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/what-was-sent-phone.jpg)
@@ -17,13 +17,14 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Way back, title, the address messages go to, and how long they are kept
-2. Three numbers that are also filters: sent in 3 days, not accepted, trying again
-3. Left: search, then messages with order and customer, event, time, and a state only when it was not accepted
-4. Right: result as a title in words, "Refused: the address is too long"
-5. The event and a link to the record
-6. Send again, with a second choice beside it when the record has changed
-7. All tries with time, code and duration, and the next one on top
-8. Message, Answer and Headers as tabs, with Copy
+2. Button "Address and events": a dialog with the address, which events are sent, and Switch off
+3. Three numbers that are also filters: sent in 3 days, not accepted, trying again
+4. Left: search, then messages with order and customer, event, time, and a state only when it was not accepted
+5. Right: result as a title in words, "Refused: the address is too long"
+6. The event and a link to the record
+7. Send again, with a second choice beside it when the record has changed
+8. All tries with time, code and duration, and the next one on top
+9. Message, Answer and Headers as tabs, with Copy
 
 ## Flow
 
@@ -32,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Read the answer. If the record itself is wrong, the main button leads to it
 4. When the record was corrected since, a line says so, and the message shows the old and the new value
 5. Send again uses the record as it is now. The menu beside it sends exactly the same message
-6. A new try appears on top with its code. The title and the numbers change with it
+6. A new try appears on top with its code. The title and the numbers change with it. The message stays in the filtered list as "Accepted now" while it is open
 7. Under "Not accepted", one button sends all of them again and says how many were accepted
 
 ## Behaviour
@@ -45,12 +46,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Messages are kept for 30 days. Keys and secrets are never shown in the headers
 - Search looks at order number, customer and event
 - Fourteen messages at first, then more on request
+- A message that was just accepted has no Send again, so a late second press sends nothing
+- Switching off by hand works at once and can be taken back from the banner. New messages wait
 
 ## States
 
 - Default: one refused message open
 - Sent again: accepted at the fourth try
-- Switched off: a message on top with the number waiting and one button
+- Switched off: a banner says who stopped it, since when and what waits, with one button to go on
 - All accepted: no colour, and the filter says so
 - Nothing found: repeats the word, and offers to look in all messages when a filter is on
 
@@ -62,7 +65,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-First the list only. A message opens in its place with a way back, and the numbers above go away. Send again is full width.
+First the list only, with nothing marked as open. A message opens in its place with a way back, and the numbers above go away. Send again is full width.
 
 ## Accessibility
 

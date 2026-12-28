@@ -47,7 +47,8 @@ html { scroll-padding-bottom: 116px; }
 .pair h4 { margin: 0 0 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); } .pair p { margin: 0; font-size: var(--fs-14); line-height: 23px; text-wrap: pretty; } .pair .none { color: var(--text-muted); }
 .is-one .pair { grid-template-columns: 1fr; } del, ins { border-radius: 2px; text-decoration-thickness: 1px; } del { background: color-mix(in oklab, var(--bad) 13%, var(--surface)); color: var(--text); } ins { background: color-mix(in oklab, var(--good) 17%, var(--surface)); color: var(--text); text-decoration: none; font-weight: var(--fw-medium); } .is-one ins { text-decoration: underline; text-underline-offset: 3px; }
 .same { margin: 0; padding: var(--sp-5) 0; border-top: 1px solid var(--line); color: var(--text-muted); }
-.whole > summary { width: fit-content; list-style: none; } .whole > summary::-webkit-details-marker { display: none; } .whole[open] > summary .ui-icon { transform: rotate(180deg); } .whole .part { padding: var(--sp-5) 0; border-bottom: 1px solid var(--line); } .whole .tools { margin: var(--sp-4) 0 0; } .cl.is-new p::after { content: " Changed in version 8"; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+.in-full { white-space: nowrap; }
+.whole > summary { width: fit-content; list-style: none; } .whole > summary::-webkit-details-marker { display: none; } .whole[open] > summary .ui-icon { transform: rotate(180deg); } .whole .part { padding: var(--sp-5) 0; border-bottom: 1px solid var(--line); } .whole .tools { margin: var(--sp-4) 0 0; } .cl.is-new p::after { content: attr(data-new); color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
 .whole .toc { columns: 2; column-gap: var(--sp-8); margin: var(--sp-5) 0 0; padding: var(--sp-3) 0; border-block: 1px solid var(--line); list-style: none; } .whole .toc a { display: flex; padding: 5px 0; color: var(--text); line-height: 20px; break-inside: avoid; text-underline-offset: 3px; text-decoration-color: var(--line-press); } .whole .toc .n { flex: 0 0 28px; }
 .past { margin-top: var(--sp-10); } .past h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .past li { display: grid; grid-template-columns: 96px 170px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 52px; border-top: 1px solid var(--line); } .past ul { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); } .past b { font-weight: var(--fw-medium); } .past li span { color: var(--text-muted); }
 .answer { position: sticky; bottom: 0; z-index: 10; border-top: 1px solid var(--line); background: var(--surface); } .answer > div { display: flex; align-items: center; gap: var(--sp-3); max-width: 960px; min-height: 68px; margin: 0 auto; padding: var(--sp-3) var(--sp-8); } .answer p { margin: 0 auto 0 0; } .answer p small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; }
@@ -224,7 +225,7 @@ html { scroll-padding-bottom: 116px; }
 <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Decide later</button><button class="ui-btn ui-btn--danger" data-ui-close="leave">Close my account on 31 January</button></div></dialog>
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const setAddress = (hash) => { try { history.pushState(null, '', hash || location.pathname + location.search); } catch { /* opened inside another page */ } };
+const setAddress = (hash) => { if (hash && hash === location.hash) return; try { history.pushState(null, '', hash || location.pathname + location.search); } catch { /* opened inside another page */ } };
 
 /* Go to a clause or a section: it stops below the top edge, a clause is tinted until you go elsewhere. */
 function mark(el) { $$('.cl.is-here').forEach((c) => c.classList.remove('is-here')); if (el?.classList.contains('cl')) el.classList.add('is-here'); }
@@ -346,7 +347,7 @@ function draw() {
     const kind = c.old === null ? 'New' : c.now === null ? 'Removed' : 'Changed', oldName = `Version ${from}`, d = c.old !== null && c.now !== null ? diff(c.old, c.now) : null;
     const two = `<div><h4>${oldName}</h4><p${c.old === null ? ' class="none">There was no such clause.' : `>${d ? write(d, ['same', 'del']) : `<del>${ui.escape(c.old)}</del>`}`}</p></div><div><h4>Version 8</h4><p${c.now === null ? ' class="none">The clause is gone.' : `>${d ? write(d, ['same', 'ins']) : `<ins>${ui.escape(c.now)}</ins>`}`}</p></div>`;
     const one = `<div><h4>${kind === 'New' ? 'New in version 8' : kind === 'Removed' ? 'Removed in version 8' : `Version ${from} to 8`}</h4><p>${d ? write(d, ['same', 'del', 'ins']) : c.old === null ? `<ins>${ui.escape(c.now)}</ins>` : `<del>${ui.escape(c.old)}</del>`}</p></div>`;
-    return `<article class="chg" id="change-${c.n.replace('.', '-')}"><h3>${c.title}</h3><p>${c.why} <span class="ui-muted">${kind === 'Changed' ? 'Clause' : kind + ' clause'} ${c.n}</span></p><div class="pair">${how === 'two' ? two : one}</div></article>`;
+    return `<article class="chg" id="change-${c.n.replace('.', '-')}"><h3>${c.title}</h3><p>${c.why} ${c.now === null ? `<span class="ui-muted">Removed clause ${c.n}</span>` : `<a class="ui-link in-full" href="#clause-${c.n.replace('.', '-')}">${kind === 'New' ? 'New clause' : 'Clause'} ${c.n}</a>`}</p><div class="pair">${how === 'two' ? two : one}</div></article>`;
   };
   $('#doc').classList.toggle('is-one', how === 'one');
   $('#list').innerHTML = (ask.length ? `<h2 class="group">Takes something away ${asking ? '<small>This is why we ask you</small>' : ''}</h2>${ask.map(item).join('')}` : '') + `<h2 class="group">Everything else that changed <small>${rest.length} ${rest.length === 1 ? 'clause' : 'clauses'}</small></h2>${rest.map(item).join('')}`;
@@ -356,7 +357,7 @@ function draw() {
 const setFrom = (v, say) => { from = +v; const n = draw(); if (say) ui.say(`${n} changes since version ${from}`); };
 $('#from').onchange = (e) => setFrom(e.target.value, true); $('#how').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-from]'); if (b) { setFrom(b.dataset.from, true); $('.view').scrollIntoView({ block: 'start' }); $('#from').focus({ preventScroll: true }); } });
-for (const c of CLAUSES) if (c.text[8]) document.getElementById('clause-' + c.n.replace('.', '-')).classList.add('is-new');
+for (const c of CLAUSES) if (c.text[8]) document.getElementById('clause-' + c.n.replace('.', '-')).classList.add('is-new'), $(`#clause-${c.n.replace('.', '-')} p`).dataset.new = at(c, 7) === null ? ' New in version 8' : ' Changed in version 8';
 $('#whole').addEventListener('toggle', () => { $('#whole > summary').firstChild.data = $('#whole').open ? 'Hide the whole text of version 8' : 'Read the whole text of version 8'; });
 
 /* The answer. Agreeing is recorded once; closing the account can be undone until the day. */
@@ -373,6 +374,7 @@ const done = (kind) => { answer(kind); scrollTo(0, 0); $('#status .ui-alert').fo
 $('#agree').onclick = () => done('agreed'); $('#leave').addEventListener('close', () => { if ($('#leave').returnValue === 'leave') done('leaving'); });
 answer(ui.state === 'agreed' ? 'agreed' : ui.state === 'closing-account' ? 'leaving' : ui.state === 'nothing-new' ? 'same' : 'open'); setFrom(ui.state === 'since-version-5' ? 5 : 7);
 /* A link to a clause opens the whole text first: a folded clause cannot be shown. */
+document.addEventListener('click', (e) => { if (e.target.closest('.in-full')) $('#whole').open = true; }, true);
 const toClause = () => { if (!/^#(clause|section)-/.test(location.hash)) return; $('#whole').open = true; goTo(location.hash); };
 addEventListener('load', toClause); addEventListener('popstate', toClause);
 </script>

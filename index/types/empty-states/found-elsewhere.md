@@ -92,6 +92,7 @@ The rows take the full width and are at least 56 px high. The way back stays und
 - [No results state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/nothing-matches.md): Says what was not found and offers to remove one filter at a time.
 - [Grouped global search](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
 - [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
+- Alternative to [Hidden by filters count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/hidden-by-filters.md) in Filters: The end of the list says how many rows each filter hides, and one press shows them.
 
 ## Tested by agents, not by people
 

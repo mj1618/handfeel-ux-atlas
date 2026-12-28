@@ -4,12 +4,12 @@
 Press Edit and the whole row turns into fields, with Save and Cancel.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Short records whose values must fit together, and admin tables edited now and then.
 - Avoid when: One column changes in many rows, or a record has more than about eight fields: then open a page or a drawer.
 - Gains: Obvious to everybody: Edit, Save, Cancel; Values are checked and saved together; No edits by accident; Adding a record works the same way; Little to build
-- Costs: Three presses more for a single value; One row at a time: slow for lists; All fields must fit in the width of the table; The row grows, so the rows under it move a little
+- Costs: Two presses for every row, even for a single value; One row at a time: slow for lists; All fields must fit in the width of the table; The row grows, so the rows under it move a little
 - Seen in: MUI X Data Grid, Ant Design
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/one-row-at-a-time.html (add `?state=error`, `?state=another-row`, `?state=new`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/one-row-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/one-row-at-a-time-phone.jpg)
@@ -34,12 +34,13 @@ Rebuild it with the product's own components. Not tested yet.
 - With unsaved changes, Edit on another row keeps the first open, moves the focus to its Save button and says "Save or cancel Stoneware mug, Clay first."
 - The other Edit buttons are not greyed out: pressing one explains why it has to wait
 - Double-clicking a cell opens the row with the focus in that field
-- Checks run on Save: name present, SKU not used twice, sale price below price and above cost. The first problem is named under the row, its field turns red and gets the focus
+- Checks run on Save: name present, SKU not used twice, price at or above cost, sale price below price and above cost, no negative or huge amounts. The first problem is named under the row, its field turns red and gets the focus with its value selected
 - The message goes away as soon as something is typed
-- Cancel and Escape drop the changes without asking, and "Changes not kept" offers Bring back
+- Cancel and Escape drop the changes without asking, and "Changes not kept" offers Bring back. Escape works anywhere in the open row, also on its buttons
 - Save without changes just closes the row
 - Add product opens an empty row at the top. Only name and price are needed, and the button says Add
 - Columns keep their widths, so fields stand exactly under their heads
+- Undo in the message, or Ctrl or Cmd + Z when no row is open, takes back the last saved row, then the one before
 
 ## States
 
@@ -55,8 +56,9 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: through the fields, then Cancel and Save
 - Enter in a field: save the row
-- Escape: cancel
+- Escape: cancel, from any field or button of the row
 - Rest of the table: ordinary tab order over the Edit buttons
+- Ctrl or Cmd + Z with no row open: take back the last saved row
 
 ## On a phone
 
@@ -89,3 +91,11 @@ In the list each row shows name, price, stock, status and Edit. The open row bec
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
 - [Popover form](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
 - [Expandable line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
+
+## Tested by agents, not by people
+
+- Feel: Clear and safe for one record, slow as soon as there is a list to do.
+- Reached 10 of 10 goals, 8 presses on average, ease 5.4 of 7
+- Easy: Edit, Save and Cancel need no explaining; The row is checked as a whole before anything is saved; Becomes a proper form on a phone
+- Hard: Ten rows by keyboard took 30 presses against 11 in the open cells; On a phone the reason stands under the buttons, not at the field
+- Verdict: ship

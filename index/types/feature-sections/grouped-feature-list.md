@@ -4,12 +4,12 @@
 Every feature by name and one line, in groups, with a search box.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The "All features" page, buyers who check one requirement, and products with twelve to a hundred features
 - Avoid when: It is the first thing visitors see. Lead with a few features and link here
 - Gains: Answers "does it do X?" in seconds; Easy to keep complete: adding a feature is adding a line; Good for search engines and for sales staff
-- Costs: Persuades nobody; Needs a person who keeps names, plans and synonyms right; Looks dry
+- Costs: Persuades nobody: how fast, how much and what it looks like are one press further; Needs a person who keeps names, plans and synonyms right; Looks dry
 - Seen in: Square Invoices (42 features in seven groups), Webflow (categories with jump links), Stripe Invoicing (what is included)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/grouped-feature-list.html (add `?state=searching`, `?state=not-included`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/grouped-feature-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/grouped-feature-list-phone.jpg)
@@ -32,11 +32,12 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Search looks at the name, the line, the group and a hidden list of other words: "late" finds Reminders, "estimate" finds Quotes
-- Every typed word must be the start of a word in that text, so "late" does not find "template". Matches are marked
+- A typed word must be the start of a word in that text, so "late" does not find "template". A plural finds the singular. Small words (can, we, to, the) are ignored, so whole questions work. Matches are marked
+- If no feature has all the words, the ones with the most of them are shown and it says so: "No feature has all these words. The closest one:"
 - Things people look for that you do not have get an honest answer: "Payroll is not included", with the way round
 - Groups are what people do (Getting paid), not what your teams are called. Four to seven groups, most used first
 - Most used features first in each group, not by alphabet
-- The left list marks the group that is on screen
+- The left list marks the group that is on screen, from the first moment, and the last one at the end of the page
 - Collect what people search for without a result. It is the best list of missing words and missing features
 
 ## States
@@ -45,11 +46,12 @@ Rebuild it with the product's own components. Not tested yet.
 - Searching (?state=searching): "late", with the number of matches
 - Known gap (?state=not-included): "payroll", says no and what to do instead
 - Nothing found: repeats the word and offers "Show all 26 features"
+- No exact match: the closest features, with a line that says so
 
 ## Keyboard
 
 - Tab: search field, groups, then the links in the list
-- Escape in the field: empties it (browsers do this in a search field)
+- Escape in the field: empties it. Handle the key yourself, do not rely on the browser
 - Enter on a group: scroll to it, and the focus goes to its heading
 
 ## On a phone
@@ -82,3 +84,11 @@ The left list goes away and the groups fold up: name, number and an arrow, with 
 - [Feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-grid.md): Three to six short features in equal columns: an icon, a title and one line.
 - [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
 - [Help topics grid](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
+
+## Tested by agents, not by people
+
+- Feel: Dry but dependable: type your own word and get a yes, a no or a "costs extra".
+- Reached 10 of 10 goals, 0.9 presses on average, ease 5.6 of 7
+- Easy: Finds features by everyday words, also from a whole question; Says plainly what is not included
+- Hard: How fast and how much is a press further, two on a phone; Works only as well as its hidden list of other words
+- Verdict: ship

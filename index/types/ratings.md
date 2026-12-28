@@ -3,74 +3,74 @@
 
 Let someone say how good something was, or see what others thought and why.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 8 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: star rating, rate, review, reviews, customer reviews, product reviews, feedback, feedback widget, was this page helpful, thumbs up, thumbs down, NPS, net promoter score, CSAT, customer satisfaction, CES, customer effort score, survey, microsurvey, scorecard, rating breakdown, rating histogram, score.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you need one score in a form or a list: **Star rating** (`star-rating`). Everybody knows it, and it needs no explaining. Start here.
-- If you will act on the reasons for a bad score: **Star rating with follow-up** (`score-then-why`). The stars count at once, and the question about why fits the score.
-- If other customers will read what people write: **Write a review** (`write-a-review`). Stars, words and photos together, with a check before it is public.
+- If you will act on the reasons for a bad score: **Star rating with follow-up** (`score-then-why`). The stars count at once, the question fits the score, and a low one can ask for contact.
+- If other customers will read what people write: **Write a review** (`write-a-review`). Stars, words and photos together, with a check before it is public. Let people send only the stars too.
 - If people read reviews before they buy or book: **Reviews with rating breakdown** (`reviews-with-spread`). They look for the bad ones first. One press on a bar shows them.
-- If you want to know whether a page or an answer worked: **Was this helpful** (`helpful-or-not`). Two buttons take a second, and only No leads to a question.
+- If you want to know whether a page or an answer worked: **Was this helpful** (`helpful-or-not`). One press answers it, and only No leads to a question.
 - If you want an opinion from people who are using your product now: **In-app survey card** (`in-app-survey`). It asks right after the task, in a corner, without stopping the work.
 - If you want an opinion from people who are not in your product: **NPS survey in email** (`one-to-ten-from-a-message`). They answer in the email itself, so a single press is enough.
-- If the parts matter more than the sum: suppliers, courses, interviews: **Multi-criteria rating** (`several-qualities`). A weak spot shows up that one overall score would hide.
+- If the parts matter more than the sum: suppliers, courses, interviews: **Multi-criteria rating** (`several-qualities`). A weak spot shows up that one overall score would hide. It asks for every row, so expect fewer answers.
 
 ## Compare
 
-| Option | What the person does | Time it takes | What you learn | Who sees it | Main risk |
-|---|---|---|---|---|---|
-| Star rating | Presses one of 5 stars | 2 seconds | A score, no reason | Your choice | Averages hide the reason |
-| Reviews with rating breakdown | Reads, filters and sorts | 1 to 5 minutes | What buyers liked and disliked | Everybody | Looks thin under 5 reviews |
-| Star rating with follow-up | Stars, then reasons fitted to them | 2 to 30 seconds | A score and its cause | The team | Low scores nobody answers |
-| Write a review | Stars, words, photos, then submits | 2 to 5 minutes | A full story in their words | Everybody, after a check | Most people never finish it |
-| Was this helpful | Presses Yes or No | 1 second | Which pages fail | The team | Mostly unhappy people answer |
-| In-app survey card | Presses 1 to 5 in a card | 2 to 20 seconds | How one task went | The team | Annoys when shown too often |
-| NPS survey in email | Presses a number in an email | 2 to 20 seconds | Loyalty over time | The team | Mail scanners press links too |
-| Multi-criteria rating | Rates 4 to 6 named qualities | 1 to 2 minutes | Strong and weak sides | Team, or everybody as averages | Same number for every row |
+| Option | What the person does | Presses for a plain score | Low score can reach a person | What you learn | Who sees it | Main risk |
+|---|---|---|---|---|---|---|
+| Star rating | Presses one of 5 stars | 2, with Submit | No | A score, no reason | Your choice | Averages hide the reason |
+| Reviews with rating breakdown | Reads, filters and sorts | None, it is for reading | No | What buyers liked and disliked | Everybody | Looks thin under 5 reviews |
+| Star rating with follow-up | Stars, then reasons fitted to them | 1 | Yes, contact box at 1 to 2 | A score and its cause | The team | Low scores nobody answers |
+| Write a review | Stars, words, photos, then submits | 3, it wants words first | No | A full story in their words | Everybody, after a check | Most people never finish it |
+| Was this helpful | Presses Yes or No | 1, but only Yes or No | Yes, link to support | Which pages fail | The team | Mostly unhappy people answer |
+| In-app survey card | Presses 1 to 5 in a card | 1 | No, only a comment | How one task went | The team | Annoys when shown too often |
+| NPS survey in email | Presses a number in an email | 1 | Yes, contact box at 0 to 6 | Loyalty over time | The team | Mail scanners press links too |
+| Multi-criteria rating | Rates 4 to 6 named qualities | 6, every row and Save | No | Strong and weak sides | Team, or everybody as averages | Same number for every row |
 
 ## Options
 
 ### 1. Star rating (`star-rating`)
 
-Five stars in a row. Press one to give your score, press another to change it. Best for: One score inside a form, and the average shown on products, people and places. Avoid when: You need to know why, or a plain yes or no would do.
+Five stars in a row. Press one to give your score, press another to change it. Best for: One score inside a form, and the average shown on products, people and places. Avoid when: You need to know why, or a plain yes or no would do. In the test: Nothing to learn. The word beside the number settles what 4 means, and changing it is one press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/star-rating.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/star-rating.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/star-rating-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/star-rating.html)
 
 ### 2. Reviews with rating breakdown (`reviews-with-spread`)
 
-The average, a bar for each star, and the reviews. Press a bar to read only those. Best for: Shops, bookings and marketplaces, where people read the bad reviews before they decide. Avoid when: There are fewer than five reviews: show the plain list.
+The average, a bar for each star, and the reviews. Press a bar to read only those. Best for: Shops, bookings and marketplaces, where people read the bad reviews before they decide. Avoid when: There are fewer than five reviews: show the plain list. In the test: The bar for one star is the first thing you press, and it answers with exactly those reviews.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/reviews-with-spread.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/reviews-with-spread.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/reviews-with-spread-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/reviews-with-spread.html)
 
 ### 3. Star rating with follow-up (`score-then-why`)
 
-Press a star and it is saved. Then a short question appears that fits your score. Best for: After a delivery, a stay, a repair or a support conversation, when a team will act on the answers. Avoid when: The text will be published, or nobody will read the reasons.
+Press a star and it is saved. Then a short question appears that fits your score. Best for: After a delivery, a stay, a repair or a support conversation, when a team will act on the answers. Avoid when: The text will be published, or nobody will read the reasons. In the test: The score is in before you notice, and the next question already fits what you pressed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/score-then-why.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/score-then-why.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/score-then-why-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/score-then-why.html)
 
 ### 4. Write a review (`write-a-review`)
 
-Stars, headline, text and photos in one form, with a preview of what others will see. Best for: Public reviews of products, places, courses and people, where the words help the next buyer. Avoid when: You only want a score or feedback for your team: a form this long loses most people.
+Stars, headline, text and photos in one form, with a preview of what others will see. Best for: Public reviews of products, places, courses and people, where the words help the next buyer. Avoid when: You only want a score or feedback for your team: a form this long loses most people. In the test: A calm form that shows you the finished review while you write, name included.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/write-a-review.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/write-a-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/write-a-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/write-a-review.html)
 
 ### 5. Was this helpful (`helpful-or-not`)
 
-Yes and No under the content. Only No opens a short question. Best for: Help pages, documentation, chat and AI answers, search results. Avoid when: You need to know how good, not only whether it worked.
+Yes and No under the content. Only No opens a short question. Best for: Help pages, documentation, chat and AI answers, search results. Avoid when: You need to know how good, not only whether it worked. In the test: So small that answering costs less than deciding whether to answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/helpful-or-not.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/helpful-or-not.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/helpful-or-not-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/helpful-or-not.html)
 
 ### 6. In-app survey card (`in-app-survey`)
 
-After a task, a small card in the corner asks one question. You can ignore or close it. Best for: Software and accounts people use often, to learn how one task or the whole product feels. Avoid when: People come once, or the page is a payment, an emergency or an error.
+After a task, a small card in the corner asks one question. You can ignore or close it. Best for: Software and accounts people use often, to learn how one task or the whole product feels. Avoid when: People come once, or the page is a payment, an emergency or an error. In the test: It turns up when you are done, takes one press, and leaves when told to.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/in-app-survey.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/in-app-survey.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/in-app-survey-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/in-app-survey.html)
 
 ### 7. NPS survey in email (`one-to-ten-from-a-message`)
 
-Press a number from 0 to 10 in the email. The page that opens already has your answer. Best for: Asking customers now and then whether they would recommend you, when they are not in your product. Avoid when: The person is in the product already, or you want to know how one task went.
+Press a number from 0 to 10 in the email. The page that opens already has your answer. Best for: Asking customers now and then whether they would recommend you, when they are not in your product. Avoid when: The person is in the product already, or you want to know how one task went. In the test: The page greets you with your own number, so you know at once that it arrived.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/one-to-ten-from-a-message.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/one-to-ten-from-a-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/one-to-ten-from-a-message-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/one-to-ten-from-a-message.html)
 
 ### 8. Multi-criteria rating (`several-qualities`)
 
-A short table: rate each named quality from 1 to 5, or say you are not sure. Best for: Suppliers, courses, interviews, rooms and tools, where the weak side matters. Avoid when: You want a quick pulse, or cannot name four to six qualities that differ.
+A short table: rate each named quality from 1 to 5, or say you are not sure. Best for: Suppliers, courses, interviews, rooms and tools, where the weak side matters. Avoid when: You want a quick pulse, or cannot name four to six qualities that differ. In the test: Quick row by row, but it wants all of them, and the result is the reward.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/several-qualities.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/several-qualities.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/several-qualities-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/several-qualities.html)
 
 ## Pitfalls
@@ -81,12 +81,44 @@ A short table: rate each named quality from 1 to 5, or say you are not sure. Bes
 - Asking only happy customers for a public review. Regulators and review sites treat it as misleading. Offer everybody the same way.
 - Hiding or delaying low ratings. People look for them, and trust a shop less when there are none.
 - Losing the score when somebody skips the comment. Save the score at the first press; words are always optional.
+- Demanding words. Somebody who only wants to give stars leaves when the form refuses them.
 - Red to green colours on the scale. They push people towards one end, and mean nothing to those who cannot tell them apart.
 - Stars made of plain pictures. A keyboard or a screen reader cannot use them. Build them on radio buttons.
 - Stars that only react on hover, so a phone user never learns what 3 means. Show the word after the press.
 - Asking the same person again next week. Remember the answer and the closed card, per person and not per browser.
 - A “contact me” box with nobody behind it. Promise only what the team can keep.
 - Counting a survey link the moment it is fetched. Mail security tools open every link in an email.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One score in a form or an order list: **Star rating**. Two presses with Submit, one to change it, no wrong turns at either width.
+- Best for A bad score that should end with somebody helping: **Star rating with follow-up**. Score, reason and a request for contact took four presses and no typing. Stars alone, the in-app card and the review form had no way to ask for a reply.
+- Best for Reading what went wrong for others before buying: **Reviews with rating breakdown**. One press on the 1 star bar showed the three reviews, at both widths. No other option shows reasons.
+- Best for Words and photos for the next buyer: **Write a review**. The only one that publishes a full story, with the exact phone number or word to take out named before it is sent. For a plain score it took three presses and one refusal.
+- Best for Finding out which help pages fail: **Was this helpful**. One press, and after No a link to support. It could not express fairly good.
+- Best for An opinion right after a task in your product: **In-app survey card**. One press to answer, one to close, and the next reorder did not bring it back.
+- Best for Asking people who are not in your product: **NPS survey in email**. One press in the email was a complete answer, and a wrong number was put right with one more.
+- Best for Judging a supplier, a course or a candidate: **Multi-criteria rating**. The only one that shows the weak side by name. Not for a quick opinion: a single overall score was refused.
+
+Goals:
+1. You were fairly pleased with it, not thrilled. Let them know.
+2. Your finger hit the wrong one. Put it right.
+3. It let you down. Say what the matter was and get somebody to come back to you.
+4. Before you pay: find out what the disappointed ones complain about.
+5. You are busy. Get on with your work and say nothing.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Star rating | 3/5 | 1 | 4/5 | 4.8 | 3/5 | 1 | 4/5 | 4.8 | 0 |
+| Reviews with rating breakdown | 2/5 | 0.2 | 2/5 | 3.4 | 2/5 | 0.2 | 2/5 | 3.4 | 0 |
+| Star rating with follow-up | 4/5 | 1.2 | 4/5 | 5.6 | 4/5 | 1.2 | 4/5 | 5.6 | 0 |
+| Write a review | 3/5 | 1.4 | 4/5 | 4.6 | 3/5 | 1.4 | 4/5 | 4.6 | 2 |
+| Was this helpful | 3/5 | 1 | 4/5 | 4.6 | 3/5 | 1 | 4/5 | 4.6 | 0 |
+| In-app survey card | 3/5 | 0.8 | 4/5 | 4.8 | 3/5 | 0.8 | 4/5 | 4.8 | 0 |
+| NPS survey in email | 4/5 | 1.2 | 4/5 | 5.6 | 4/5 | 1.2 | 4/5 | 5.6 | 0 |
+| Multi-criteria rating | 3/5 | 2.8 | 4/5 | 4.4 | 3/5 | 2.6 | 4/5 | 4.6 | 1 |
 
 ## Often used with it
 

@@ -3,7 +3,7 @@
 
 Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: A handful of questions that come up every day, phones, and work done standing up
@@ -82,6 +82,7 @@ One row that scrolls sideways to the edge of the screen, 40 px chips with a 44 p
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
 - [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
 - [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
+- [Hidden by filters count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/hidden-by-filters.md): The end of the list says how many rows each filter hides, and one press shows them.
 - Alternative to [Saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
 - Alternative to [Range slider with histogram](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/range-over-stock.md) in Number, money and slider fields: Two handles under a bar chart that shows how many items sit at each price.
 

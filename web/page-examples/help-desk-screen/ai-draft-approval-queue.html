@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI draft approval queue</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* shared by all help desk pages */
+  body { background: var(--surface); }
+  .app { display: flex; flex-direction: column; height: 100dvh; min-width: 0; } .app > main { flex: 1; min-height: 0; min-width: 0; }
+  .app > .ui-navbar { flex: none; } h1, h2, h3, p { text-wrap: pretty; overflow-wrap: anywhere; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+  .pic { flex: none; width: 44px; height: 44px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone, var(--surface)); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic--brown { --tone: color-mix(in oklab, var(--warn) 42%, var(--surface)); } .pic--black { --tone: color-mix(in oklab, var(--text) 52%, var(--surface)); } .pic--green { --tone: color-mix(in oklab, var(--good) 34%, var(--surface)); } .pic--sand { --tone: color-mix(in oklab, var(--warn) 18%, var(--surface)); }
+  .pic .sole { fill: color-mix(in oklab, var(--text) 30%, var(--surface)); }
+  .left { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .work { display: grid; grid-template-columns: 264px minmax(0, 1fr); } .work > * { min-width: 0; min-height: 0; }
+  .list { border-right: 1px solid var(--line); background: var(--bg); overflow-y: auto; padding-bottom: 24px; } .list h1 { margin: 0; padding: 16px 16px 4px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .list h2 { margin: 0; padding: 16px 16px 6px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); display: flex; justify-content: space-between; } .list ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .row { display: block; width: 100%; padding: 9px 16px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row b, .row span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .row b { font-weight: var(--fw-medium); } .row span { font-size: var(--fs-13); color: var(--text-muted); } .row:hover { background: var(--wash-1); } .row[aria-current="true"] { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); } .row:focus-visible { outline-offset: -2px; }
+  .one { display: flex; flex-direction: column; } .scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 24px 32px 32px; }
+  .top h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top h2:focus { outline: none; } .top p { margin: 2px 0 0; font-size: var(--fs-13); color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 0 12px; }
+  .pair { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 32px; margin-top: 24px; } .pair > * { min-width: 0; } .pair h3, .facts h3 { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); display: flex; justify-content: space-between; gap: 8px; align-items: center; min-height: 28px; } .words { margin: 0; white-space: pre-line; }
+  .draft { border: 1px solid var(--line-field); border-radius: var(--r-lg); padding: 16px 18px; } .draft .words { max-width: 60ch; } .draft textarea { display: block; width: 100%; min-height: 200px; field-sizing: content; padding: 0; border: 0; outline: 0; resize: none; background: none; color: inherit; font: inherit; } .draft:focus-within { border-color: var(--accent); }
+  .f { padding: 2px 1px; border: 0; background: none; color: inherit; font: inherit; text-align: left; display: inline; cursor: pointer; border-bottom: 1.5px dotted var(--text-muted); } .f.is-no { border-bottom: 2px solid var(--warn); background: color-mix(in oklab, var(--warn) 14%, var(--surface)); } .f:not(.is-no):is(:hover, .is-on) { background: var(--wash-accent); border-bottom-color: var(--accent); }
+  .goods { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); } .goods li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+  .facts { margin-top: 20px; } .facts ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .facts li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 6px; border-bottom: 1px solid var(--line); align-items: start; } .facts li.is-on { background: var(--wash-accent); } .facts li > .ui-icon { margin-top: 2px; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .facts li .acts { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .alsodo { margin-top: 16px; display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-md); background: var(--wash-accent); } .alsodo p { margin: 0; } .alsodo .ui-icon { color: var(--accent); margin-top: 2px; flex: none; }
+  .bar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 32px; border-top: 1px solid var(--line); background: var(--surface); } .bar .sp { margin-left: auto; } .bar .ui-kbd { margin-left: 4px; } 
+  .teach { margin-top: 16px; display: grid; gap: 12px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .teach p { margin: 0; } .teach h3 { margin: 0; min-height: 0; } .none { grid-column: 1 / -1; display: grid; place-content: center; } .sum { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); text-align: left; } .sum li { display: flex; justify-content: space-between; gap: 24px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .phonebar { display: none; }
+  @media (max-width: 1040px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 24px; } .bar .ui-kbd { display: none; } }
+  @media (max-width: 860px) { .work { display: block; } .work > * { height: 100%; } .list { border: 0; background: var(--surface); padding-bottom: 80px; } .row { padding-block: 12px; } .app[data-show="list"] .one, .app[data-show="one"] .list, .app[data-show="one"] .ui-tabbar, .app[data-show="list"] .phonebar { display: none; } .phonebar { display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); flex: none; } .phonebar .ui-truncate { flex: 1; } .scroll { padding: 16px 16px 24px; } .pair { margin-top: 16px; } .pair .goods { margin-top: 12px; padding-top: 12px; } .bar { padding: 10px 12px; flex-wrap: nowrap; } .bar .sp { margin: 0; } .bar .ui-btn { flex: 1 1 auto; padding-inline: 10px; } .bar .deskonly { display: none; } .draft { padding: 14px; } }
+</style>
+</head>
+<body>
+<div class="app" id="app" data-show="one">
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">M</span>Mossback</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#inbox">Inbox</a><a class="ui-tab" href="#chats">Chats</a><a class="ui-tab" href="#calls">Calls</a><a class="ui-tab" href="#ai-drafts" aria-current="page">AI drafts</a><a class="ui-tab" href="#team">Team</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--1" role="img" aria-label="Nadia Haddad, you">NH</span></div>
+</header>
+<div class="phonebar"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Back to the list"><i data-ui-icon="chevron-left"></i></button><span class="ui-truncate" id="pcount"></span></div>
+<main class="work" id="work">
+  <section class="list" id="list" aria-label="Drafts"></section>
+  <section class="one" id="one" aria-label="Draft"><div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Message and draft"></div><div class="bar" id="bar" data-ui-foot></div></section>
+  <section class="none" id="none" hidden></section>
+</main>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#inbox"><i data-ui-icon="inbox"></i><span>Inbox</span></a><a href="#chats"><i data-ui-icon="chat"></i><span>Chats</span></a><a href="#calls"><i data-ui-icon="phone"></i><span>Calls</span></a><a href="#ai-drafts" aria-current="page"><i data-ui-icon="edit"></i><span>AI drafts</span></a><a href="#team"><i data-ui-icon="users"></i><span>Team</span></a></nav>
+</div>
+<script>
+  // Mossback, an online shop for boots and outdoor shoes, on Monday 28 December 2026 at 10:40 am. About 60 messages a day.
+  // Every page of this help desk uses the same team, customers, orders and tickets. The team promises an answer within 4 hours.
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, escape: esc } = ui;
+  const TEAM = { nadia: ['Nadia Haddad', 'NH', 1], tom: ['Tom Whelan', 'TW', 2], ines: ['Ines Carvalho', 'IC', 3], kofi: ['Kofi Mensah', 'KM', 4], grace: ['Grace Liu', 'GL', 5], rachel: ['Rachel Dunn', 'RD', 6] };
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[k][2]}" aria-hidden="true">${TEAM[k][1]}</span>`;
+  const first = (name) => name.split(' ')[0];
+  const initials = (name) => { const w = name.split(' '); return w[0][0] + w.at(-1)[0]; };
+  const span = (m) => { m = Math.abs(m); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; };
+  const leftHtml = (m) => m < 0 ? `<span class="left bad">${span(m)} late</span>` : `<span class="left ${m <= 30 ? 'warn' : 'ui-muted'}">${span(m)} left</span>`;
+  const GOODS = { ridge: ['Ridge Mid boot', 249, 'boot'], fell: ['Fell Low shoe', 189, 'shoe'], harbour: ['Harbour sandal', 119, 'sandal'], sock: ['Wool sock, 2 pairs', 32, 'sock'] };
+  const DRAW = {
+    boot: '<path d="M14 7h13v13c0 4 3 5 7 6 4 1 7 3 7 7v3H14z"/><path class="sole" d="M13 36h29v4H24l-2-1h-3l-1 1h-5z"/><path d="M27 12h-5M27 17h-5M29 23l-4 3" fill="none"/>',
+    broken: '<path d="M14 7h13v13c0 4 3 5 7 6 4 1 7 3 7 7v1l-27-1z"/><path class="sole" d="M13 35l29 6-1 4-28-6z"/><path d="M27 12h-5M27 17h-5M29 23l-4 3" fill="none"/>',
+    shoe: '<path d="M7 20c5 2 10 1 13-3l5 1c3 5 8 7 13 8 3 1 4 3 4 7H7z"/><path class="sole" d="M7 33h35v4H7z"/><path d="M24 22l-4 2M28 25l-4 2" fill="none"/>',
+    sandal: '<path d="M10 30c1-7 4-12 8-14l4 3c-3 3-4 7-4 11zM26 30c1-4 3-7 6-8l5 8z"/><path class="sole" d="M7 30h34v4H7z"/>',
+    sock: '<path d="M18 7h12v18l-9 12c-3 4-9 3-10-1-1-3 1-5 3-7l4-5z"/><path d="M18 12h12" fill="none"/>' };
+  const pic = (kind, tone = 'brown', label = '') => `<svg class="pic pic--${tone}" viewBox="0 0 48 48" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${DRAW[kind]}</svg>`;
+  // customer: name, email, phone, place, customer since, orders, spent
+  const PEOPLE = {
+    hannah: ['Hannah Reid', 'hannah.reid@post.example', '0491 570 156', 'Hobart', 2023, 3, 607], omar: ['Omar Siddiqui', 'omar.siddiqui@post.example', '0491 570 157', 'Melbourne', 2026, 1, 189],
+    peter: ['Peter Novak', 'peter.novak@post.example', '0491 570 158', 'Cairns', 2024, 4, 742], chloe: ['Chloe Lambert', 'chloe.lambert@post.example', '0491 570 159', 'Sydney', 2025, 2, 438],
+    aisha: ['Aisha Karim', 'aisha.karim@post.example', '0491 570 110', 'Perth', 2026, 1, 119], isabelle: ['Isabelle Fontaine-Delacroix', 'isabelle.fontaine-delacroix@post.example', '0491 570 313', 'Canberra', 2022, 7, 1294],
+    martin: ['Martin Hale', 'martin.hale@westbrook-council.example', '(03) 5550 0142', 'Westbrook', 2021, 9, 18420], jun: ['Jun Tanaka', 'jun.tanaka@post.example', '0491 570 737', 'Brisbane', 0, 0, 0],
+    daniel: ['Daniel Costa', 'daniel.costa@post.example', '0491 571 266', 'Adelaide', 2024, 2, 308], ruby: ['Ruby Nolan', 'ruby.nolan@post.example', '0491 571 491', 'Townsville', 2026, 1, 281], elena: ['Elena Rossi', 'elena.rossi@post.example', '0491 571 804', 'Rockhampton', 2022, 5, 911] };
+  // order: bought, goods as [what, colour, size, how many], where it is
+  const ORDERS = {
+    30418: ['Sat 5 Dec', [['ridge', 'Brown', 'EU 39', 1]], 'Delivered Tue 8 Dec'], 30477: ['Sun 27 Dec', [['fell', 'Black', 'EU 44', 1]], 'Not packed yet'], 30421: ['Wed 16 Dec', [['ridge', 'Brown', 'EU 43', 1]], 'In Brisbane since Mon 21 Dec'],
+    30402: ['Fri 11 Dec', [['ridge', 'Black', 'EU 40', 1]], 'Delivered Wed 16 Dec'], 30481: ['Mon 28 Dec', [['harbour', 'Sand', 'EU 38', 1]], 'Not packed yet'], 30390: ['Wed 9 Dec', [['fell', 'Green', 'EU 41', 1]], 'Delivered Mon 14 Dec'],
+    30377: ['Tue 8 Dec', [['ridge', 'Brown', 'EU 40 to 44', 12]], 'Delivered Tue 15 Dec'], 30435: ['Thu 17 Dec', [['ridge', 'Black', 'EU 38', 1], ['sock', 'Green', 'M', 1]], 'In Brisbane since Tue 22 Dec'], 30429: ['Wed 16 Dec', [['fell', 'Green', 'EU 40', 1]], 'In Brisbane since Mon 21 Dec'] };
+  const total = (no) => ORDERS[no][1].reduce((s, [g, , , n]) => s + GOODS[g][1] * n, 0);
+  const goodsHtml = (no) => ORDERS[no][1].map(([g, colour, size, n]) => `<li>${pic(GOODS[g][2], colour.toLowerCase())}<span class="ui-two"><span>${GOODS[g][0]}</span><small>${colour}, ${size}${n > 1 ? `, ${n} pairs` : ''}</small></span><span class="ui-num">${ui.money(GOODS[g][1] * n)}</span></li>`).join('');
+  // change the text in a box the way typing does, so that undo still works
+  const retype = (box, v) => { if (box.value === v) return; box.focus({ preventScroll: true }); box.select(); if (!document.execCommand('insertText', false, v)) box.value = v; };
+
+  const el = (id) => document.getElementById(id);
+  // a draft is text with claims in it: [words, number of the fact below]
+  const D = [
+    { c: 'isabelle', no: 5226, left: 100, about: 'The returns label will not print', group: 'ready', order: 30390, msg: 'Hello,\n\nI get an empty page when I print the returns label for my green shoes. I have tried two printers. Can you send me another one? I have time to go to the post office tomorrow.',
+      draft: ['Hello Isabelle,\n\nI am sorry the label came out empty. A new one is attached.\n\nYou do not need a printer: show the code in this email at ', ['any post office', 1], ', and they print the label for you. You have until ', ['Wednesday 13 January', 0], ' to send the shoes back, and ', ['the return is free', 2], '.\n\nNadia'],
+      facts: [['Can go back until Wed 13 January', 'Order 30390, delivered 14 Dec, plus 30 days'], ['Post offices print labels from a code', 'Help article: Send something back'], ['Returns are free in Australia', 'Help article: Send something back']], does: 'Attaches a new return label for order 30390' },
+    { c: 'aisha', no: 5224, left: 65, about: 'Please change the delivery address', group: 'ready', order: 30481, msg: 'hi, i typed the wrong flat number for my order this morning. it should be flat 7, not flat 1. 22 Jacaranda Street, East Perth 6004',
+      draft: ['Hello Aisha,\n\nI have changed the address to ', ['Flat 7, 22 Jacaranda Street, East Perth 6004', 1], '. Your sandals ', ['leave this afternoon', 0], '.\n\nNadia'], facts: [['Not packed yet, leaves today', 'Order 30481, paid 7:41 am'], ['Flat 7, 22 Jacaranda Street', 'Her message, and the address exists']], does: 'Changes the address of order 30481' },
+    { c: 'jun', no: 5228, left: 175, about: 'Are the Ridge Mid boots waterproof?', group: 'ready', order: 0, msg: 'Are the Ridge Mid boots waterproof enough for wet grass and shallow creeks?',
+      draft: ['Hello Jun,\n\nYes. The Ridge Mid has ', ['a waterproof lining up to the ankle', 0], ', so wet grass and shallow creeks are fine. Water that comes in over the top stays in, so take them off for deeper crossings.\n\nNadia'], facts: [['Waterproof lining up to the ankle', 'Product page: Ridge Mid boot']] },
+    { c: 'omar', no: 5207, left: 18, about: 'Charged twice for order 30477', group: 'check', why: 'Money goes back', order: 30477, msg: 'My card shows $189.00 two times for order 30477. I only bought one pair. Please return the second payment.',
+      draft: ['Hello Omar,\n\nYou are right, ', ['the payment went through twice', 0], '. I have returned ', ['$189.00', 1], ' to your card ending 4471. It takes ', ['3 to 5 working days', 2], '.\n\nYour order is not affected and leaves today.\n\nNadia'], facts: [['Two payments, one order', 'Payments, Sun 27 Dec, 8:02 pm and 8:02 pm'], ['Second payment is $189.00', 'Payments, card ending 4471'], ['Refunds take 3 to 5 working days', 'Help article: Refunds']], does: 'Refunds $189.00 to the card ending 4471', money: true },
+    { c: 'chloe', no: 5215, left: 50, about: 'Can I swap these for a wider fit?', group: 'check', why: 'One fact not found', order: 30402, msg: 'The boots pinch at the sides. The length is right. I have only worn them inside. Do you have a wider one?',
+      draft: ['Hello Chloe,\n\nYes, you can swap them until ', ['Friday 15 January', 0], '. The Ridge Mid ', ['also comes in a wide fit', 1], '. Shall I send you EU 40 in wide?\n\nNadia'], facts: [['Can go back until Fri 15 January', 'Order 30402, delivered 16 Dec, plus 30 days'], ['The Ridge Mid comes in a wide fit', 'Not on the product page and not in stock. The AI guessed it from another boot.', 'no', 'comes in one width, but half a size more gives about 4 mm of room at the sides', 'Swap for EU 40.5']] },
+    { c: 'hannah', no: 5218, left: -12, about: 'The sole came off after three weeks', group: 'you', why: 'Fault under warranty', order: 30418, msg: 'Good morning,\n\nI bought these boots on 5 December and have worn them on four walks. Yesterday the sole came off the left one, from the toe to the middle.\n\nCan you repair them or send a new pair? We leave for a week of walking on Sunday.', draft: null, reason: 'Faults are always answered by a person. You set this rule in October.' } ];
+  const GROUPS = [['ready', 'Ready to send'], ['check', 'Look twice'], ['you', 'Left for you']];
+  let open = D[0], editing = false, stats = { same: 0, changed: 0, own: 0 }, lock = 0, teach = null;
+  const plain = (d) => d.draft.map((x) => typeof x === 'string' ? x : x[0]).join('');
+  const left = () => D.filter((d) => !d.done);
+  const unsure = (d) => d.draft && !d.text && d.facts.some((f) => f[2] === 'no');
+  function drawList() {
+    el('list').innerHTML = `<h1>${left().length} to look at</h1>` + GROUPS.map(([g, n]) => { const l = left().filter((d) => d.group === g); return l.length ? `<h2><span>${n}</span><span>${l.length}</span></h2><ul>${l.map((d) => `<li><button class="row" data-no="${d.no}" aria-current="${d === open}"><b>${PEOPLE[d.c][0]}</b><span>${d.why ? `${d.why}. ` : ''}${d.about}</span></button></li>`).join('')}</ul>` : ''; }).join('');
+    el('pcount').textContent = open ? `${left().indexOf(open) + 1} of ${left().length}` : '';
+  }
+  const claim = (d, x) => typeof x === 'string' ? esc(x) : `<button class="f ${d.facts[x[1]][2] === 'no' ? 'is-no' : ''}" data-f="${x[1]}" aria-describedby="fact-${x[1]}">${esc(x[0])}</button>`;
+  function draw() {
+    const d = open, p = PEOPLE[d.c];
+    el('scroll').innerHTML = `<header class="top"><h2 id="title" tabindex="-1">${d.about}</h2><p><span>${p[0]}</span><span>#${d.no}</span>${leftHtml(d.left)}</p></header>
+      <div class="pair"><section><h3>${first(p[0])} wrote</h3><p class="words">${esc(d.msg)}</p>${d.order ? `<ul class="goods">${goodsHtml(d.order)}</ul><p class="ui-small ui-muted" style="margin:8px 0 0">Order ${d.order}. ${ORDERS[d.order][2]}</p>` : ''}</section>
+      <section>${d.draft ? `<h3>${editing ? 'Your version' : d.text ? 'Your version' : 'Draft by the AI'}${editing ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" data-a="restore">Back to the draft</button>' : ''}</h3><div class="draft">${editing ? `<textarea id="text" aria-label="The answer">${esc(d.text ?? plain(d))}</textarea>` : `<p class="words">${d.text ? esc(d.text) : d.draft.map((x) => claim(d, x)).join('')}</p>`}</div>
+        ${d.does ? `<div class="alsodo">${icon(d.money ? 'cash' : 'check-circle', 'sm')}<p><b>${d.does}</b><br><span class="ui-small ui-muted">Happens when you send, and not before.</span></p></div>` : ''}
+        <div class="facts"><h3>What it is based on</h3><ul>${d.facts.map(([t, s, no, fix, name], i) => `<li id="fact-${i}" data-fact="${i}">${icon(no && !d.text ? 'alert' : 'check', 'sm').replace('ui-icon', `ui-icon ${no && !d.text ? 'warn' : 'good'}`)}<span>${no && d.text ? 'Comes in one width' : t}<small>${no && d.text ? 'You corrected this' : s}</small></span>${no ? '' : `<button class="ui-link ui-small" style="padding-block:3px" data-a="source" aria-label="Open ${esc(s)}">Open</button>`}${no && !d.text && !editing ? `<span class="acts"><button class="ui-btn ui-btn--sm" data-a="useFix">Say: one width, half a size more</button></span>` : ''}</li>`).join('')}</ul></div>`
+      : `<h3>No draft</h3><p class="words">${d.reason}</p><div class="draft" style="margin-top:12px"><textarea id="text" aria-label="Your answer" placeholder="Write to ${first(p[0])}"></textarea></div>`}</section></div>`;
+    drawBar(); drawList();
+  }
+  function drawBar() {
+    const d = open, key = (k) => `<kbd class="ui-kbd" data-ui-kbd="${k}"></kbd>`;
+    el('bar').innerHTML = d.draft && !editing ? `<button class="ui-btn ui-btn--primary" data-a="send" ${unsure(d) ? 'aria-disabled="true" aria-describedby="whynot"' : ''}>${d.money ? 'Send and refund $189.00' : 'Send'}</button><button class="ui-btn" data-a="edit">Change</button><button class="ui-btn deskonly" data-a="own">Write it myself</button>${unsure(d) ? '<span class="ui-small warn deskonly" id="whynot">Settle the marked fact first</span>' : `<span class="ui-small ui-muted deskonly">${ui.keyText('enter')} sends, E changes</span>`}<button class="ui-btn ui-btn--ghost sp" data-a="skip">Skip</button>`
+      : `<button class="ui-btn ui-btn--primary" data-a="send">${d.money ? 'Send and refund $189.00' : 'Send'}</button>${d.draft ? '<button class="ui-btn" data-a="stop">Stop changing</button>' : ''}<button class="ui-btn ui-btn--ghost sp" data-a="skip">Skip</button>`;
+  }
+  function go(d, focus = true) { open = d; editing = false; if (!d) return finish(); draw(); el('scroll').scrollTop = 0; if (focus) el('title').focus({ preventScroll: true }); }
+  const nextOf = (d) => { const l = [...left()], i = l.indexOf(d); return l.filter((x) => x !== d && !x.skipped)[Math.min(i, l.length - 2)] ?? l.find((x) => x !== d && !x.skipped) ?? l.find((x) => x !== d); };
+  function send() {
+    const d = open, t = el('text')?.value.trim(); if (Date.now() < lock) return;
+    if (unsure(d) && !editing) { $('.f.is-no').focus(); mark(+$('.f.is-no').dataset.f); ui.say('Settle the marked fact first'); return; }
+    if ((editing || !d.draft) && !t) { el('text').focus(); ui.toast('Write the answer first', { kind: 'warn' }); return; }
+    const was = d.text, changed = editing ? t !== plain(d) : !!d.text; if (editing) d.text = t;
+    const kind = !d.draft ? 'own' : changed ? 'changed' : 'same'; stats[kind]++; const to = nextOf(d); d.done = true; lock = Date.now() + 700; go(to);
+    ui.toast(`Sent to ${PEOPLE[d.c][0]}${d.does ? `. ${d.does.replace('Attaches', 'Attached').replace('Changes', 'Changed').replace('Refunds', 'Refunded')}` : ''}`, { action: 'Undo', ms: 10000, onAction() { d.done = false; stats[kind]--; if (kind !== 'changed') d.text = was; el('none').hidden = true; el('list').hidden = el('one').hidden = false; go(d); } });
+  }
+  function finish() {
+    el('list').hidden = el('one').hidden = true; el('none').hidden = false; el('app').dataset.show = 'list'; const s = ui.state === 'all-looked-at' ? { same: 21, changed: 4, own: 3 } : stats;
+    el('none').innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h2 class="ui-title">Every draft is looked at</h2><p>New ones come in as people write. The AI sends nothing by itself.</p><ul class="sum"><li><span>Sent as written</span><b class="ui-num">${s.same}</b></li><li><span>Sent after a change</span><b class="ui-num">${s.changed}</b></li><li><span>Written by you</span><b class="ui-num">${s.own}</b></li></ul></div>`; ui.enhance(el('none'));
+  }
+  const mark = (i) => { $$('.f').forEach((f) => f.classList.toggle('is-on', +f.dataset.f === i)); $$('[data-fact]').forEach((f) => f.classList.toggle('is-on', +f.dataset.fact === i)); };
+  function edit(own) { editing = true; const d = open; draw(); const t = el('text'); if (own) { t.focus(); t.select(); if (!document.execCommand('delete')) t.value = ''; } else { t.focus(); t.setSelectionRange(0, 0); } }
+  const ACTS = { send, edit: () => edit(), own: () => edit(true), stop: () => { const t = el('text').value.trim(); if (t && t !== plain(open)) open.text = t; editing = false; draw(); $('[data-a="send"]').focus(); }, restore: () => { delete open.text; editing = false; draw(); $('[data-a="edit"]').focus(); },
+    skip: () => { open.skipped = true; const n = nextOf(open); if (n) go(n); else ui.toast('This is the last one'); }, source: () => ui.toast('The page it comes from opens beside the draft'),
+    useFix: () => { const d = open, no = d.facts.findIndex((f) => f[2] === 'no'); d.text = d.draft.map((x) => typeof x === 'string' ? x.replace('Shall I send you EU 40 in wide?', 'Shall I send you EU 40.5?') : x[1] === no ? d.facts[no][3] : x[0]).join(''); draw(); $('.facts').insertAdjacentHTML('beforebegin', `<div class="teach" id="teach"><p><b>Tell the AI for next time?</b><br><span class="ui-small ui-muted">“The Ridge Mid comes in one width. For more room, offer half a size more.”</span></p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" data-a="teach">Yes, remember it</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-a="noteach">Only this once</button></div></div>`); $('[data-a="teach"]').focus(); },
+    teach: () => { el('teach').innerHTML = `<p>Saved. It is used from the next draft on. Rachel can see and change it under Rules.</p>`; $('[data-a="send"]').focus(); }, noteach: () => { el('teach').remove(); $('[data-a="send"]').focus(); } };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.no) { el('app').dataset.show = 'one'; go(D.find((d) => d.no === +b.dataset.no)); } else if (b.dataset.f) { mark(+b.dataset.f); $(`[data-fact="${b.dataset.f}"]`).scrollIntoView({ block: 'nearest' }); } else if (b.id === 'back') { el('app').dataset.show = 'list'; $('.row[aria-current="true"]')?.focus(); } else ACTS[b.dataset.a]?.();
+  });
+  document.addEventListener('pointerover', (e) => { const f = e.target.closest('.f'); if (f) mark(+f.dataset.f); });
+  document.addEventListener('focusin', (e) => { if (e.target.matches('.f')) mark(+e.target.dataset.f); });
+  document.addEventListener('keydown', (e) => {
+    if (e.target.matches('textarea')) { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); send(); } if (e.key === 'Escape' && editing) ACTS.stop(); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey || !open || el('one').hidden) return; const free = !e.target.closest('button, a');
+    if (e.key === 'Enter' && free && !e.repeat) { e.preventDefault(); send(); } if (e.key === 'e' && open.draft && !editing) { e.preventDefault(); edit(); } if (e.key === 's') ACTS.skip();
+  });
+  const by = (no) => D.find((d) => d.no === no), st = ui.state;
+  if (st === 'all-looked-at') { D.forEach((d) => { d.done = true; }); finish(); }
+  else { go({ 'fact-not-found': by(5215), 'money-goes-back': by(5207), 'left-for-you': by(5218) }[st] ?? D[0], false); if (st === 'changing') edit(), document.activeElement.blur(); if (st === 'fact-not-found') mark(1); }
+</script>
+</body>
+</html>

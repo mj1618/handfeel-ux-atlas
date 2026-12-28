@@ -4,11 +4,11 @@
 A short summary with links to the posts comes first, the discussion follows.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long discussions that people join late, and decisions that have to be understood later.
 - Avoid when: Under about 15 posts, or where every word counts: complaints, legal and personal matters.
-- Gains: Caught up in two minutes; A press on a number shows the words behind a line; A second summary holds only what is new to you
+- Gains: Advice, exceptions and result on one screen; A press on a number shows the words behind a line; A second summary holds only what is new to you, with one press
 - Costs: It can be wrong or unfair to somebody; It ages with every new post; People answer the summary and not the posts
 - Seen in: Discourse (topic summary by AI)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/summarised-discussion.html (add `?state=source-open`, `?state=out-of-date`, `?state=reported`, `?state=closed`, `?state=empty`)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Read the first two sentences.
 2. Press a number: the post opens under the line with the words marked that the line stands on. Press again or Escape to close.
-3. "Show in the discussion" goes to the post, and "Back to" returns.
+3. "Show in the discussion" goes to the post, and "Back to the summary" returns to the same line.
 4. Press "9 new": the summary changes to what is new since the last visit.
 5. "The summary gets this wrong" marks the line for everybody until a moderator has looked.
 
@@ -41,9 +41,10 @@ Rebuild it with the product's own components. Not tested yet.
 - One post is open at a time.
 - Under 15 replies there is no summary and the question is shown in full.
 - People can report a line, and the person quoted can say that it is not what they meant. The line stays, with that remark.
-- What is half written is kept for each post. After Escape the button says "Go on writing".
+- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing".
 - After posting: the page goes to the new post, and a message offers Undo for 6 seconds. Undo brings the text back into the field.
 - Deleted by you: one line in its place with Undo. Deleted by others or removed by a moderator: one line that says which of the two, and the reason. The numbers of the others never change.
+- While you write, everything that floats at the bottom goes away: messages, the way back, the steps through new posts. A second press on Post, or Escape while it is sending, does nothing.
 
 ## States
 
@@ -59,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: from number to number
 - Enter: open or close the post. Escape: close it and return to the number
 - R: write a reply to the post in focus
-- N, Shift+N: next, previous new post
+- N: the summary of what is new
 - Ctrl or Cmd+Enter: post. Escape: close and keep the draft
 
 ## On a phone
@@ -93,3 +94,12 @@ The summary runs from edge to edge. The numbers are 28 px high with a 44 px targ
 - [While you were away summary](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 - [AI answer above results](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/answer-above-results.md) in Search results pages: Ask a question: a short written answer with its sources stands above the list.
 - Alternative to [Grouped by solution](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/grouped-by-solution.md): Each suggestion once, with how many tried it and how many it worked for.
+
+## Tested by agents, not by people
+
+- Feel: The fastest way in. Trust comes from pressing a number and seeing the marked words.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.2 of 7
+- Easy: Two sentences give the advice and the result; What is new since the last visit is five lines; A number opens the post in place, so nothing is lost
+- Hard: The opened post has no Reply: first Show in the discussion; Answering is far from the summary; A new post makes the summary old at once
+- Still open: The source card has no Reply button of its own
+- Verdict: ship

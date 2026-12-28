@@ -3,7 +3,7 @@
 
 Notes above the line mark what happened; press one to compare before and after.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Explaining jumps to people who were not there: launches, price changes, outages, campaigns.

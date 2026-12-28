@@ -87,5 +87,6 @@ Lanes under each other as short lists: project name, dates, and a thin bar on on
 
 - [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/bars-and-links.md): Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
 - [Now, next, later roadmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/rough-road-map.md): Three columns say what comes first, without promising dates. Customers see the same page.
+- [Room and resource timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
 - [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Project timeline with dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/project-timeline-with-dependencies.md) in Project management pages: Tasks as bars on a calendar; move one and see what else moves before you save.

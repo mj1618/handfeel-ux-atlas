@@ -4,12 +4,12 @@
 A table of boards, each with what it is for, its size and its latest topic.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Broad communities with many clearly different subjects, and visitors who come for one of them.
 - Avoid when: There are fewer than about 50 topics, or fewer than five boards: most rows would look dead.
 - Gains: Shows at a glance what can be talked about here; A quiet subject keeps its place instead of sinking; People learn where a question belongs before they ask
-- Costs: One more press before a list of topics; Only the latest topic of each board is in sight; Empty and old boards make the whole place look dead
+- Costs: One more press before a list of topics; Only the latest topic of each board is in sight; Empty and old boards make the whole place look dead; The front page does not show who still waits for a reply
 - Seen in: Shopify Community, Discourse Meta, Discussions on Python.org
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/forum-categories-table.html (add `?state=board-open`, `?state=closed-board`, `?state=quiet-board`, `?state=up-to-date`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/forum-categories-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/forum-categories-table-phone.jpg)
@@ -40,8 +40,9 @@ Rebuild it with the product's own components. Not tested yet.
 - At most 12 boards. More: fold groups, or put boards inside boards.
 - A quiet board says so without apology: "A small board. 28 people get an email about every new topic, so a question here is read."
 - A closed board keeps its name, a lock and the number of members in sight. Opening it shows why it is closed and one question to answer, then "Ask to join". Afterwards it says who will read the request, with a way to take it back.
-- "New topic" opens a dialog: title, board, details. While the title is typed, up to three topics that look the same are listed under it with their state (Solved, 4 replies, No reply yet). Pressing one opens it instead. The board is filled in from the page the person is on; otherwise it starts empty and must be chosen. On the page of a board, that board is already chosen.
+- "New topic" opens a dialog: title, board, details. While the title is typed, up to three topics that look the same are listed under it with their state (Solved, 4 replies, No reply yet). Pressing one opens it instead. The board is filled in from the page the person is on; otherwise it starts empty and must be chosen. On the page of a board, that board is already chosen. Closing the dialog keeps what was written: a message says "Draft kept" with "Discard", and "New topic" brings it back until it is posted. Title and board are checked together.
 - Every topic and reply has a menu with Copy link and Report. Report asks for one of four reasons. The reply folds to "You reported this reply. It is hidden for you. Show it again". A reply a moderator took away leaves the line "Removed by a moderator: advertising."
+- Search looks in titles, texts, replies and board names. All words come first. When nothing has them all, it says "Nothing has all these words. Closest:" and lists up to five topics that share the most words. "Ask" with the typed words stands below in both cases.
 
 ## States
 
@@ -82,3 +83,11 @@ Each board is a block: name and number, description, latest topic. About five fi
 - [Categories with latest topics](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/categories-with-latest-topics.md): Boards stay at the left, the newest topics at the right; a board narrows the list.
 - [Search-first community home](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/search-first-community-home.md): One large search field on top; results show the answer, and asking comes last.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+
+## Tested by agents, not by people
+
+- Feel: Orderly. You see what the place is about, but only one topic for each subject.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6 of 7
+- Easy: Quiet subjects keep their place; The latest topic can be opened directly
+- Hard: Does not show who still waits for a reply; Twelve boards fill two screens on a phone
+- Verdict: ship

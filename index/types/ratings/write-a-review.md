@@ -4,12 +4,12 @@
 Stars, headline, text and photos in one form, with a preview of what others will see.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Public reviews of products, places, courses and people, where the words help the next buyer
 - Avoid when: You only want a score or feedback for your team: a form this long loses most people
 - Gains: Words and photos that help others decide; The preview answers “will my name be on it?” before sending; Private details and insults are caught before they are public
-- Costs: Takes minutes, so few people finish; Needs checking by a person and rules that are fair to bad reviews; Nothing counts until it is submitted
+- Costs: The most work of all options: stars alone take three presses; Needs checking by a person and rules that are fair to bad reviews; Nothing counts until it is submitted
 - Seen in: Judge.me, WooCommerce, Airbnb
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/write-a-review.html (add `?state=filled`, `?state=error`, `?state=personal-details`, `?state=waiting`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/write-a-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/write-a-review-phone.jpg)
@@ -29,12 +29,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Choose stars, then write. The preview follows every key
 2. Add photos by pressing or dropping; they appear at once in form and preview
-3. Submit review: the page becomes “Review sent”, what happens next, and the review under “Waiting to be published”
+3. Submit review: the page becomes “Review sent”, what happens next, and the review under “Waiting to be published”. With stars and nothing else it asks for a few words and offers Send only the stars, which ends in “Stars sent”
 4. Edit review opens the form again with everything in it; Delete review offers Undo
 
 ## Behaviour
 
-- Check on submit, not while typing. An error goes when its field changes
+- Check on submit, not while typing. Each problem stands at its own field, headline or text, and goes when that field changes
 - Phone numbers and email addresses: name the one found and ask to take it out
 - Insults: name the word and ask to take it out. Several problems are all named at once. A low rating is never a reason to stop a review
 - The draft (stars, headline, text) is kept 0.8 seconds after the last change, and comes back with “Your draft is back”. It is removed after submitting
@@ -46,7 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Empty: “Your words appear here as you type.” in the preview
 - Filled: preview complete
-- Error: “Choose 1 to 5 stars” and “Write a few words, or go back and leave only the stars”
+- Error: “Choose 1 to 5 stars” and “Write a few words”. When the stars are given and all else is empty, a Send only the stars button stands under the error
 - Private details: the sentence with the number to take out
 - Waiting: sent, not public yet, with Edit and Delete
 
@@ -86,3 +86,12 @@ One column. The preview follows below the button, since stars and words are alre
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
 - [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
+
+## Tested by agents, not by people
+
+- Feel: A calm form that shows you the finished review while you write, name included.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 4.6 of 7
+- Easy: The preview answers who will see what; Errors name the exact number or word to take out
+- Hard: Stars alone are refused at first; No way to ask the shop for help with the problem
+- Still open: A complaint about a faulty product ends in a public review, with no link to support
+- Verdict: ship-with-caveats

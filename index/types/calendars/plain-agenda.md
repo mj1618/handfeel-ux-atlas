@@ -3,11 +3,11 @@
 
 Only days with something on them, one under the other, starting today.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: What comes next, on any screen. Also for search results, printing and screen readers.
-- Avoid when: People look for free time: a list cannot show it.
+- Avoid when: People look for free time: a list cannot show it unless the gaps get rows of their own.
 - Gains: Full names, places and people, nothing cut off; Any number of entries in a day; Search and filters fit in naturally; The least work to build
 - Costs: Gaps and lengths have to be read, not seen; A busy week is a long scroll; No moving by dragging, and a new event has no day to start from
 - Seen in: Google Calendar, Apple Calendar, Teamup
@@ -21,7 +21,7 @@ Rebuild it with the product's own components.
 3. Month as a heading
 4. One block per day: number and weekday at the left, which stay in view while the day scrolls, rows at the right
 5. Row: dot, time, name. Under the name the place, the people, the last day of long entries, and any overlap
-6. Line for longer gaps: “Nothing new for 7 days”
+6. Line for longer gaps, with the empty days: “Nothing on Sat 15 May to Sun 30 May, 16 days”. While something long is running: “Nothing new for 7 days”
 7. At the end: a button for the next four weeks and how far the list goes
 
 ## Flow
@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 1. Open: today at the top, with a line for now
 2. Scroll on, or press “Show the next four weeks”
 3. Press a row: details with Edit and Delete
-4. Type in the search: past and future entries that match, the words marked, with the count above
+4. Type in the search: past and future entries that match, the words marked, with the count above. A date such as “17 dec” or “17/12” lists that day
 5. Clear the search: the list is back, at today
 
 ## Behaviour
@@ -39,7 +39,7 @@ Rebuild it with the product's own components.
 - Order in a day: whole-day first, then by start time
 - The first view covers three weeks. Each press adds four, and the focus goes to the first new row
 - Loading earlier days must not move what is being read: keep the scroll position
-- Search looks in names, places, people and calendars. Every word has to be found, in any order. It respects the calendars that are switched off
+- Search looks in names, places, people and calendars. Every word has to be found, in any order. What reads as a date shows everything on that day, also long entries that run over it. It respects the calendars that are switched off
 - What is over today is grey but stays, so the day still adds up
 - After saving, the list scrolls to the entry and the focus is on it
 
@@ -73,7 +73,7 @@ The same list. The number and weekday stand above each other at the left, and th
 ## Wording
 
 - Title: Upcoming
-- Gap: “Nothing new for 7 days”
+- Gap: “Nothing on Sat 15 May to Sun 30 May, 16 days”
 - End: “Nothing is planned after Thursday 28 January 2027.”
 - Not found: No event with “Lighthouse”
 
@@ -90,6 +90,7 @@ The same list. The number and weekday stand above each other at the left, and th
 ## Also consider
 
 - [Month with day agenda](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-with-day-agenda.md): A small month with dots; choose a day and its events are listed beside it.
+- [Agenda with free gaps](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/agenda-with-free-gaps.md): A day-by-day list where each free gap is its own row, with a button to fill it.
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
 - [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
 - [Event listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md): Find an event to go to, on a day that suits you and near enough.
@@ -98,9 +99,9 @@ The same list. The number and weekday stand above each other at the left, and th
 
 ## Tested by agents, not by people
 
-- Feel: Reads like a letter from the days ahead: good for what comes next, poor for finding room.
-- Reached 10 of 10 goals, 3 presses on average, ease 4.6 of 7
-- Easy: Tomorrow is on screen without a press; Search finds an event by name, place or person in the past and the future
-- Hard: Free time is only what the list leaves out; Adding takes the most presses of the options that can do it
+- Feel: Good for what comes next and for looking things up. Finding room is mental arithmetic.
+- Reached 14 of 14 goals, 3.9 presses on average, ease 4.8 of 7
+- Easy: The day after tomorrow was read without a press; The search takes a name, a place or a date
+- Hard: Free hours are only what the list leaves out; A new event starts without a day
 - Still open: Changing the date in the form keeps the first proposed time, which can then overlap; the form says so
 - Verdict: ship

@@ -4,14 +4,14 @@
 Each suggestion once, with how many tried it and how many it worked for.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. In every other layout the same fix is scattered over many posts, and votes count who liked it, not who tried it. Here each fix is one row with "Worked for 26 of 30" and when it fits. Closest: Kialo groups arguments for and against a claim, and health sites count reports for each treatment. It fails when nobody sorts the posts, when a post holds two fixes, or with too few reports.
 
 - Best for: Problems with a handful of known fixes that many people try: product support, shop owners, home, health routines.
 - Avoid when: There is one right answer, or people only exchange opinions and nobody tries anything.
 - Gains: 37 replies become five rows; Results count, not votes, and failures are visible; You can report back with one press
-- Costs: Posts have to be put under the right suggestion; Says little until about five people have tried; The talk is cut into parts
+- Costs: Posts have to be put under the right suggestion; Advice given in a reply does not get its own row; Says little until about five people have tried; The talk is cut into parts
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/grouped-by-solution.html (add `?state=one-open`, `?state=few-reports`, `?state=closed`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/grouped-by-solution.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/grouped-by-solution-phone.jpg)
 
@@ -20,7 +20,7 @@ A new idea of this library, not seen in a product yet. In every other layout the
 1. Title line ("5 suggestions in 37 replies") and question.
 2. "99 reports from shops that tried one. Best results first."
 3. A row for each suggestion: "Worked for 26 of 30" with a bar; its name; "Accepted by Priya"; new and all posts; "Good if" and "Not if".
-4. Opened: "Have you tried this?" with It worked, It did not, Tell how it went. Then the posts under It worked, It did not work, Not tried yet, each with its replies.
+4. Opened: "Have you tried this?" with It worked, It did not, Tell how it went. If both groups have posts, "Skip to what did not work". Then the posts under It worked, It did not work, Not tried yet, each with its replies.
 5. Last row: Everything else, for posts that suggest nothing.
 6. "Your way is not here? Suggest something else"
 
@@ -41,10 +41,11 @@ A new idea of this library, not seen in a product yet. In every other layout the
 - "Good if" and "Not if" are written by a moderator from the posts, one line each.
 - A new suggestion gets its own row. It needs a name of at most 50 characters.
 - Several rows can be open.
-- What is half written is kept for each post. After Escape the button says "Go on writing".
+- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing".
 - After posting: the page goes to the new post, and a message offers Undo for 6 seconds. Undo brings the text back into the field.
 - Deleted by you: one line in its place with Undo. Deleted by others or removed by a moderator: one line that says which of the two, and the reason. The numbers of the others never change.
 - A reply that arrives while you read waits behind "Show 1 new reply". The page does not move by itself.
+- While you write, everything that floats at the bottom goes away: messages, the way back, the steps through new posts. A second press on Post, or Escape while it is sending, does nothing.
 
 ## States
 
@@ -90,3 +91,12 @@ Name and conditions first, the result with its bar below them. The opened row us
 - [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/best-answer-first.md): The accepted answer comes right under the question, the others follow by votes.
 - [Summary on top](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/summarised-discussion.md): A short summary with links to the posts comes first, the discussion follows.
 - [Guided troubleshooter](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/guided-troubleshooter.md) in Help centres, articles and portals: One question at a time leads to the likely cause and its cure, or to a person.
+
+## Tested by agents, not by people
+
+- Feel: Five rows instead of 37 replies. You compare results first and read stories second.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5.3 of 7
+- Easy: Good if and Not if rule out what does not suit without a press; A heading and a button lead to the failures
+- Hard: The letter post that would suit cheap things is advice in a reply and has no row; You have to know which suggestion a person belongs to before you can answer them; Nine presses for nine new posts
+- Still open: Needs somebody who sorts posts and writes the conditions; The idea in newIdea held up: it needed no press to see what suits, which no other layout managed without reading posts or a summary
+- Verdict: ship-with-caveats

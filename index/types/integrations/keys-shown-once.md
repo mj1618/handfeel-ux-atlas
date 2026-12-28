@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Title, one line on what a key is for, and one filled button, "Create key"
 2. Table: used by (name and the last four characters), may, last used, ends, menu
 3. Form: "What will use it?", a grid of records with Nothing, Read and Change, and an end date
-4. Dialog with the key, a Copy button, a short example call, and where to keep it
+4. Dialog with the key, a Copy button, a short example call to something this key may read, and where to keep it
 5. After replacing: a line under the row with the end of the old key and when it was last used
 
 ## Flow
@@ -41,6 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Switching off asks, and says when and from where the key was last used. It works at once and cannot be taken back
 - Switched-off keys stay listed for 30 days
 - A replaced key keeps its name and rights
+- "Copied" is said only when the browser really copied. Otherwise the key is selected, and a message says to copy it with the keyboard
+- The second half of a double press cannot close the dialog with the key
 
 ## States
 
@@ -53,8 +55,9 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Enter in the form: create
+- Enter on the row menu: opens it on the first action, arrows move
 - Arrow keys: move between Nothing, Read and Change in a row
-- Escape on the shown key: warns once if it was not copied
+- Escape on the shown key: warns, and does not close it, until the key was copied
 - Focus starts on Copy when the key is shown
 
 ## On a phone

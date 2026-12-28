@@ -141,6 +141,7 @@
     /* true when the value was taken; 'enter' and 'tab' stay in the cell when it was not */
     function finish(how) {
       const { td, input } = ed, ok = o.commit(td, input.value, how, input.value === input.dataset.start);
+      if (!ok && how !== 'away') input.select(); // typing again replaces the refused value
       if (!ok && how !== 'away') { input.setAttribute('aria-invalid', 'true'); return false; }
       drop(); o.paint(td); return true;
     }
@@ -184,10 +185,12 @@
   const all = () => { $$('#body td').forEach(paint); $$('#body tr').forEach((tr) => tr.classList.toggle('is-src', of?.r.id === +tr.dataset.id)); };
 
   const past = [], hand = new Set(); // hand: rows with a price typed by the person. They are never offered another one
-  const keepStep = (l) => { past.push(l); $('#undo').disabled = false; };
+  const keepStep = (l) => { past.push(l); };
+  function status() { $('#undo').disabled = !past.length && !bad.size; $('#saved').innerHTML = bad.size ? `${ui.icon('alert', 'sm')} ${bad.size} not saved` : past.length ? `${ui.icon('check', 'sm')} Saved` : ''; }
   function goBack() {
+    if (bad.size) { const id = [...bad.keys()].at(-1), td = cellOf(byId(id)); bad.delete(id); hush(); paint(td); status(); td.focus(); ui.say('Refused price taken out'); return; } // a refused value goes first
     const l = past.pop(); if (!l) return; l.forEach((x) => { x.r.price = x.was; if (x.typed) hand.delete(x.r.id); }); of = null; ui.toast.clear(); all(); drawOffer();
-    $('#undo').disabled = !past.length; cellOf(l[0].r).focus(); ui.say(l.length > 1 ? `${l.length} prices put back` : 'Price put back');
+    status(); cellOf(l[0].r).focus(); ui.say(l.length > 1 ? `${l.length} prices put back` : 'Price put back');
   }
   $('#undo').onclick = goBack;
   document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.matches('.cellin')) { e.preventDefault(); goBack(); } });
@@ -211,13 +214,13 @@
   function close(back) { const r = of?.r; if (++closed === 3) ui.toast('No more offers for today', { kind: 'info', action: 'Keep offering', onAction: () => { closed = 0; } }); of = null; all(); drawOffer(); if (back && r) cellOf(r).focus(); }
   function changed(r, from) {
     ui.toast.clear(); keepStep([{ r, was: from, typed: !hand.has(r.id) }]); hand.add(r.id);
-    const groups = findSimilar(r, from); $('#saved').innerHTML = `${ui.icon('check', 'sm')} Saved`;
+    const groups = findSimilar(r, from); status();
     if (!groups.length || closed >= 3) { of = null; all(); drawOffer(); return; }
     of = { r, from, to: r.price, groups, g: 0, off: new Set(), how: 'same' }; pick(0); ui.say(`Saved. ${groups[0].name} could change too`);
   }
   function go() {
     const l = of.groups[of.g].rows.filter((r) => !of.off.has(r.id)).map((r) => ({ r, was: r.price, to: target(r) })); if (!l.length) return; const src = of.r;
-    closed = 0; keepStep(l); l.forEach((x) => { x.r.price = x.to; }); of = null; all(); drawOffer(); cellOf(src).focus();
+    closed = 0; keepStep(l); status(); l.forEach((x) => { x.r.price = x.to; }); of = null; all(); drawOffer(); cellOf(src).focus();
     ui.toast(`${plural(l.length, 'more price')} changed`, { action: 'Undo', onAction: () => { if (past.at(-1) === l) goBack(); } });
   }
   const grid = cellGrid($('#t'), {
@@ -227,9 +230,9 @@
     press: (td) => { if (td.dataset.k === 'price') tick(rowOf(td)); },
     commit: (td, text, how, same) => {
       const r = rowOf(td); if (same) return !bad.has(r.id) || how === 'away'; const a = readPrice(text, r.price); if (!a.why && a.value < r.cost) a.why = `Below cost. It costs you ${money(r.cost)} to buy.`;
-      if (a.why) { bad.set(r.id, { text, why: a.why }); tell(td, `<p>${esc(a.why)}</p><p class="ui-muted">Not saved.</p>`, true); ui.say(a.why); return false; }
-      bad.delete(r.id); hush(); const from = r.price; if (a.value !== from) { r.price = a.value; td.classList.remove('is-open'); setTimeout(() => changed(r, from)); } return true;
-    }, cancel: (td) => { bad.delete(rowOf(td).id); hush(); } });
+      if (a.why) { bad.delete(r.id); bad.set(r.id, { text, why: a.why }); status(); tell(td, `<p>${esc(a.why)}</p><p class="ui-muted">Not saved.</p>`, true); ui.say(a.why); return false; }
+      bad.delete(r.id); status(); hush(); const from = r.price; if (a.value !== from) { r.price = a.value; td.classList.remove('is-open'); setTimeout(() => changed(r, from)); } return true;
+    }, cancel: (td) => { bad.delete(rowOf(td).id); status(); hush(); } });
   function tick(r) { if (of.off.has(r.id)) of.off.delete(r.id); else of.off.add(r.id); const td = cellOf(r); paint(td); drawOffer(); }
   $('#body').addEventListener('change', (e) => { if (e.target.matches('.ui-check')) { const td = e.target.closest('td'); tick(rowOf(td)); td.focus(); } });
   $('#offer').addEventListener('click', (e) => { const g = e.target.closest('[data-g]'); if (g) { pick(+g.dataset.g); $(`[data-g="${of.g}"]`).focus(); } else if (e.target.closest('#go')) go(); else if (e.target.closest('#no')) close(true); });

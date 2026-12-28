@@ -52,9 +52,9 @@
   <div class="two" id="write"><div><div class="what"><span class="thumb" id="thumb"></span><div><h1>Write a review</h1><p class="ui-muted">Ergonomic office chair, delivered 21 December</p></div></div>
   <form id="form" novalidate>
     <fieldset class="rate" id="rate" aria-describedby="rate-e"><legend>Your rating</legend><div class="rate__line"><div class="stars" id="stars"></div><span id="word" class="ui-muted">1 is poor, 5 is excellent</span></div><p class="ui-error" id="rate-e" hidden><i data-ui-icon="alert sm"></i><span>Choose 1 to 5 stars</span></p></fieldset>
-    <div class="ui-field"><label class="ui-label" for="title">Headline <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="title" maxlength="80" placeholder="The one thing others should know" autocomplete="off"></div>
+    <div class="ui-field"><label class="ui-label" for="title">Headline <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="title" maxlength="80" placeholder="The one thing others should know" autocomplete="off" aria-describedby="title-e"><p class="ui-error" id="title-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
     <div class="ui-field"><label class="ui-label" for="text">Your review</label><textarea class="ui-textarea" id="text" maxlength="2000" aria-describedby="text-h text-e"></textarea>
-      <p class="ui-error" id="text-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-help" id="text-h">What do you use it for? What surprised you? What would you change?</p></div>
+      <p class="ui-error" id="text-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><p id="only" hidden style="margin:4px 0"><button class="ui-btn ui-btn--sm" type="button">Send only the stars</button></p><p class="ui-help" id="text-h">What do you use it for? What surprised you? What would you change?</p></div>
     <div class="ui-field"><span class="ui-label">Photos <span class="ui-label__hint">Optional, up to 5</span></span><label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="image"></i><b>Add photos</b><span>of the chair in use</span><input type="file" multiple accept="image/*" aria-label="Add photos"></label><p class="ui-error" id="pics-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><div class="pics" id="pics" hidden></div></div>
     <fieldset class="ui-choices"><legend>Shown as</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="as" value="Priya R." checked><span>Priya R.</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="as" value="Name hidden"><span>Hide my name. Only the shop sees it.</span></label></fieldset>
     <div class="foot"><button class="ui-btn ui-btn--primary" id="send">Submit review</button><p class="ui-small ui-muted" id="kept" role="status"></p></div>
@@ -76,8 +76,8 @@
   let photos = [], edit = false;
   const stars = () => +(document.querySelector('[name=stars]:checked')?.value || 0), as = () => document.querySelector('[name=as]:checked').value;
 
-  const review = () => `${stars() ? average(stars(), 18) : average(0, 18, 'No stars yet')}${$('title').value.trim() ? `<h3>${esc($('title').value.trim())}</h3>` : ''}
-    <p${$('text').value.trim() ? '' : ' class="ui-muted"'}>${esc($('text').value.trim()) || 'Your words appear here as you type.'}</p>${photos.length ? `<div class="pics">${photos.map((p) => `<span class="pic"><img src="${p.url}" alt="Your photo"></span>`).join('')}</div>` : ''}
+  const review = (done) => `${stars() ? average(stars(), 18) : average(0, 18, 'No stars yet')}${$('title').value.trim() ? `<h3>${esc($('title').value.trim())}</h3>` : ''}
+    ${done && !$('text').value.trim() ? '' : `<p${$('text').value.trim() ? '' : ' class="ui-muted"'}>${esc($('text').value.trim()) || 'Your words appear here as you type.'}</p>`}${photos.length ? `<div class="pics">${photos.map((p) => `<span class="pic"><img src="${p.url}" alt="Your photo"></span>`).join('')}</div>` : ''}
     <p class="ui-small ui-muted">${as()}, bought it, 28 Dec 2026</p>`;
   const see = () => { $('seen').innerHTML = review(); $('word').textContent = stars() ? `${stars()} out of 5: ${WORDS[stars()]}` : '1 is poor, 5 is excellent'; $('word').className = stars() ? '' : 'ui-muted'; };
   /* A draft survives a closed tab */
@@ -88,16 +88,19 @@
   const wrong = (id, text) => { const e = $(id); e.hidden = !text; if (text) e.querySelector('span').textContent = text; };
   /* Checked on submit, and said in words the writer can act on. A bad rating is never held back. */
   const check = () => {
-    const x = `${$('title').value} ${$('text').value}`, rude = x.match(/\b(idiots?|stupid|morons?)\b/i), phone = x.match(/\+?\d[\d ]{7,}\d/), mail = x.match(/\S+@\S+\.\S+/);
-    const t = !$('text').value.trim() ? 'Write a few words, or go back and leave only the stars' : [(phone || mail) && `Take out ${[phone && `the phone number ${phone[0].trim()}`, mail && `the email address ${mail[0]}`].filter(Boolean).join(' and ')}. Everybody can read reviews.`, rude && `Take out “${rude[0]}”. Reviews that insult people are not published.`].filter(Boolean).join(' ');
+    const remove = (x) => { const rude = x.match(/\b(idiots?|stupid|morons?)\b/i), phone = x.match(/\+?\d[\d ]{7,}\d/), mail = x.match(/\S+@\S+\.\S+/); return [(phone || mail) && `Take out ${[phone && `the phone number ${phone[0].trim()}`, mail && `the email address ${mail[0]}`].filter(Boolean).join(' and ')}. Everybody can read reviews.`, rude && `Take out “${rude[0]}”. Reviews that insult people are not published.`].filter(Boolean).join(' '); };
+    /* Each problem is named at the field it is in */
+    const h = remove($('title').value), empty = !$('text').value.trim(), bare = empty && !$('title').value.trim() && !photos.length;
+    const t = empty ? 'Write a few words' : remove($('text').value);
     wrong('rate-e', stars() ? '' : 'Choose 1 to 5 stars'); $('rate').classList.toggle('is-bad', !stars());
-    wrong('text-e', t); $('text').setAttribute('aria-invalid', !!t);
-    if (!stars()) document.querySelector('[name=stars]').focus(); else if (t) $('text').focus();
-    return stars() && !t;
+    wrong('title-e', h); $('title').setAttribute('aria-invalid', !!h);
+    wrong('text-e', t); $('text').setAttribute('aria-invalid', !!t); $('only').hidden = !(bare && stars());
+    if (!stars()) document.querySelector('[name=stars]').focus(); else if (h) $('title').focus(); else if (t) $('text').focus();
+    return stars() && !t && !h;
   };
   const sent = () => {
     $('write').hidden = true; $('sent').hidden = false; try { localStorage.removeItem(KEY); } catch { /* none */ } clearTimeout(timer);
-    $('sent').innerHTML = `<div class="state"><h1 class="ui-title" tabindex="-1" id="ok">${edit ? 'Changes sent' : 'Review sent'}</h1><p>The shop checks it for insults and personal details, usually within 1 day. We email you when it is public.</p></div><section class="seen"><h2>Waiting to be published</h2><div class="rev">${review()}</div></section><div class="foot"><button class="ui-btn" id="back">Edit review</button><button class="ui-btn ui-btn--danger-quiet" id="del">Delete review</button></div>`;
+    $('sent').innerHTML = `<div class="state"><h1 class="ui-title" tabindex="-1" id="ok">${edit ? 'Changes sent' : $('text').value.trim() ? 'Review sent' : 'Stars sent'}</h1><p>${$('text').value.trim() ? 'The shop checks it for insults and personal details, usually within 1 day. We email you when it is public.' : 'They count in the average within 1 day. You can still add words.'}</p></div><section class="seen"><h2>Waiting to be published</h2><div class="rev">${review(true)}</div></section><div class="foot"><button class="ui-btn" id="back">Edit review</button><button class="ui-btn ui-btn--danger-quiet" id="del">Delete review</button></div>`;
     $('back').onclick = () => { edit = true; $('send').textContent = 'Send changes'; $('kept').textContent = ''; $('sent').hidden = true; $('write').hidden = false; $('text').focus(); };
     $('del').onclick = () => { $('sent').hidden = true; $('write').hidden = false; const was = [stars(), $('title').value, $('text').value, photos]; document.querySelector('[name=stars]:checked').checked = false; photos = []; fill(0, '', ''); drawPics(); edit = false; $('send').textContent = 'Submit review'; $('stars').querySelector('input').focus(); ui.toast('Review deleted', { action: 'Undo', onAction() { photos = was[3]; fill(was[0], was[1], was[2]); drawPics(); sent(); } }); };
     $('ok').focus({ preventScroll: true });
@@ -105,7 +108,8 @@
   const drawPics = () => { $('pics').hidden = !photos.length; $('pics').innerHTML = photos.map((p, i) => `<span class="pic"><img src="${p.url}" alt="${esc(p.name)}"><button type="button" data-out="${i}" aria-label="Remove ${esc(p.name)}">${ui.icon('x', 'sm')}</button></span>`).join(''); see(); };
   $('drop').addEventListener('ui:files', (e) => { const list = [...e.detail.files], good = list.filter((f) => f.type.startsWith('image/')), room = 5 - photos.length; photos.push(...good.slice(0, room).map((f) => ({ name: f.name, url: URL.createObjectURL(f) }))); wrong('pics-e', good.length < list.length ? 'Only pictures can be added here' : good.length > room ? '5 photos is the most. The others were left out.' : ''); drawPics(); });
   $('pics').addEventListener('click', (e) => { const b = e.target.closest('[data-out]'); if (b) { photos.splice(+b.dataset.out, 1); wrong('pics-e', ''); drawPics(); $('drop').querySelector('input').focus(); } });
-  $('form').addEventListener('input', (e) => { see(); keep(); if (e.target.name === 'stars') { wrong('rate-e', ''); $('rate').classList.remove('is-bad'); } if (e.target.id === 'text') { wrong('text-e', ''); $('text').setAttribute('aria-invalid', false); } });
+  $('form').addEventListener('input', (e) => { see(); keep(); if (e.target.name === 'stars') { wrong('rate-e', ''); $('rate').classList.remove('is-bad'); } if (['title', 'text'].includes(e.target.id)) { wrong(`${e.target.id}-e`, ''); e.target.setAttribute('aria-invalid', false); $('only').hidden = true; } });
+  $('only').firstChild.onclick = () => { wrong('text-e', ''); $('text').setAttribute('aria-invalid', false); $('only').hidden = true; sent(); };
   $('form').addEventListener('submit', (e) => { e.preventDefault(); if (check()) sent(); });
 
   const GOOD = [4, 'Great chair, slow assembly', 'I use it eight hours a day and my back is much better. Assembly took an hour because the pictures in the manual are small.'];

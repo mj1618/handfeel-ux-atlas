@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacked area chart: sales by channel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .tools .ui-segment button { white-space: nowrap; }
+  .ui-legend li::before { width: 14px; height: 3px; border-radius: 2px; }
+  .plot { position: relative; height: 300px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .is-open { stroke-dasharray: 2 5; } .ui-chart__dot.is-open { fill: var(--surface); stroke: var(--_s, var(--c1)); stroke-dasharray: none; }
+  .was { stroke-width: 1.5; } .cross { stroke: var(--text); shape-rendering: crispEdges; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .ui-chart__tip { min-width: 184px; z-index: 3; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .numbers { --max: 520px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } .numbers { --max: 520px; } }
+
+  /* this option */
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-6); min-height: var(--h-md); } .bar p { margin: 0; color: var(--text-muted); } .bar p b { color: var(--text); font-weight: var(--fw-strong); }
+  .by { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); } .by .ui-select { width: 148px; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 168px; } .wrap[hidden] { display: none; } .plot { height: 360px; }
+  .names { position: relative; margin: 0; padding: 0; list-style: none; } .names li { position: absolute; left: 0; right: 0; top: 0; }
+  .name { display: grid; align-content: center; width: 100%; height: 40px; margin: 0; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; text-align: left; color: var(--text); line-height: 18px; } button.name { cursor: pointer; }
+  .name span { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); font-weight: var(--fw-medium); white-space: nowrap; } .name span::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 2px; background: var(--_s); } .name.is-all span { font-weight: var(--fw-strong); } .name.is-all span::before { height: 2px; border-radius: 0; background: var(--text); }
+  .name small { padding-left: 16px; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  button.name:hover, .name.is-over { background: var(--wash-1); } .name:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .name[aria-pressed="true"] { background: var(--wash-3); }
+  .lead { fill: none; stroke: var(--line-press); stroke-width: 1; }
+  .band { stroke: none; fill: color-mix(in oklab, var(--_s) 58%, var(--surface)); } .band.is-part { fill: color-mix(in oklab, var(--_s) 30%, var(--surface)); } .band.is-rest { fill: color-mix(in oklab, var(--_s) 24%, var(--surface)); } .band.is-low { fill: color-mix(in oklab, var(--_s) 82%, var(--surface)); } .band.is-low.is-part { fill: color-mix(in oklab, var(--_s) 52%, var(--surface)); } .band.is-over { fill: color-mix(in oklab, var(--_s) 72%, var(--surface)); }
+  .edge { fill: none; stroke: var(--_s); stroke-width: 1.5; stroke-linejoin: round; } .all { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; } .grid-over { stroke: var(--text); stroke-opacity: .09; stroke-width: 1; shape-rendering: crispEdges; }
+  .on-band { cursor: pointer; } .dot-all { fill: var(--text); stroke: var(--surface); stroke-width: 2; } .span { stroke: var(--text); stroke-width: 1.5; }
+  @media (max-width: 640px) { .wrap { grid-template-columns: minmax(0, 1fr) 130px; } .plot { height: 330px; } .name { height: 46px; padding: 0 0 0 6px; } .name span { white-space: normal; line-height: 15px; font-size: var(--fs-12); } .name small { font-size: var(--fs-12); } .by { width: 100%; } .by .ui-select { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+      <div class="tools"><span class="ui-segment" id="unit" role="group" aria-label="Height shows"><button type="button" data-value="amount" aria-pressed="true">Amounts</button><button type="button" data-value="share" aria-pressed="false">Shares</button></span>
+        <span class="ui-segment" id="view" role="group" aria-label="Show as"><button type="button" data-value="chart" aria-pressed="true">Chart</button><button type="button" data-value="table" aria-pressed="false">Table</button></span></div></header>
+    <div class="bar"><div class="by"><label for="by">Split by</label><span class="ui-select ui-select--sm"><select id="by"><option value="channel">Channel</option><option value="type">Product type</option></select></span></div><p id="when"></p></div>
+    <div class="wrap" id="wrap"><div class="plot" id="plot" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="12"><svg aria-hidden="true"></svg></div><ul class="names" id="names" aria-label="Bands: press one to put it at the bottom"></ul></div>
+    <div id="numbers" hidden></div>
+    <p class="foot" id="foot"></p>
+  </section>
+</main>
+
+<script>
+  /* An online homewares shop. Net sales by day, 1 January 2024 to 28 December 2026, up to 2:40 pm on the last day.
+     Made by rule so that every option of this type adds up to the same numbers. */
+  const MON = ui.date.MONTHS, DAY1 = ui.date.fromIso('2024-01-01'), LAST = 1092; // LAST is today, still open
+  const dateOf = (i) => ui.date.addDays(DAY1, i), dayNo = (iso) => Math.round((Date.UTC(...iso.split('-').map((n, k) => (k === 1 ? n - 1 : +n))) - Date.UTC(2024, 0, 1)) / 864e5);
+  const CHANNELS = [['Online store', 1380, .17], ['Fitzroy shop', 880, -.03], ['Marketplaces', 330, .38], ['Trade customers', 350, .05], ['Phone orders', 150, -.22]];
+  const SEASON = [.88, .83, .9, .95, 1.02, .93, .9, .92, .97, 1.05, 1.34, 1.42], WEEK = [.92, 1.06, 1, .98, 1, 1.03, 1.01];
+  const daily = (() => {
+    let seed = 20261228; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const E = Object.fromEntries(['2026-05-04', '2026-06-09', '2026-06-11', '2026-07-20', '2026-07-27', '2026-09-01', '2026-10-12'].map((d) => [d, dayNo(d)]));
+    const out = CHANNELS.map(() => []), drift = CHANNELS.map(() => 0);
+    for (let i = 0; i <= LAST; i++) {
+      const d = dateOf(i), m = d.getMonth(), dd = d.getDate(), w = d.getDay(), t = i / 365, k = m + (dd - 15) / 30.4, a = Math.floor(k);
+      let s = SEASON[(a + 12) % 12] * (1 - k + a) + SEASON[(a + 13) % 12] * (k - a);
+      if (m === 11) s *= dd === 25 ? .06 : dd === 24 ? .7 : dd > 26 ? .72 : dd > 20 ? .95 : 1.04; if (m === 0 && dd < 4) s *= .7;
+      const friday = m === 10 && dd >= 23 && dd <= 30 ? (w === 5 ? 2.5 : 1.45) : 1;
+      CHANNELS.forEach(([, base, grow], c) => {
+        drift[c] = drift[c] * .93 + (rnd() - .5) * .05;
+        let v = base * (1 + grow) ** t * s * WEEK[w] * (1 + drift[c] + (rnd() - .5) * .22);
+        if (c < 3) v *= friday; if (c === 3) v *= w % 6 ? 1.4 : .05;
+        if (c === 0) { if (i >= E['2026-05-04']) v *= 1.15; if (i >= E['2026-06-09'] && i <= E['2026-06-11']) v *= .12; if (i >= E['2026-07-20'] && i < E['2026-07-27']) v *= 1.75; if (i >= E['2026-09-01'] && i < E['2026-10-12']) v *= .84; }
+        out[c].push(Math.round(i === LAST ? v * .6 : v));
+      });
+    }
+    return out;
+  })();
+  const total = daily[0].map((_, i) => daily.reduce((t, c) => t + c[i], 0));
+  const sum = (a, from = 0, to = a.length - 1) => { let t = 0; for (let i = from; i <= to; i++) t += a[i]; return t; };
+  /* The same sales by product type instead of by channel: size, yearly growth, how much summer (1) or winter (-1) matters. The parts add up to the total. */
+  const TYPES = [['Kitchenware', 21, .02, 0], ['Furniture', 17, -.1, 0], ['Bedding', 13, .06, -.35], ['Lighting', 11, .16, -.2], ['Garden', 8, .1, .7], ['Rugs', 7, -.24, -.2], ['Storage', 6, .02, .15], ['Candles and scents', 5, .34, -.15], ['Bathroom', 4.4, .03, 0], ['Children’s room', 3.4, -.02, 0], ['Outdoor cooking', 2.4, .22, .85], ['Stationery', 1.8, -.3, .1]];
+  const byType = TYPES.map(() => []);
+  total.forEach((all, i) => {
+    const w = i / 7, sun = Math.cos((i - 5) / 365 * 2 * Math.PI);
+    const part = TYPES.map(([, size, grow, warm], c) => size * (1 + grow) ** (i / 365) * (1 + warm * sun * .8) * (1 + .11 * Math.sin(w * 1.7 + c * 2.3) * Math.sin(w * .61 + c) + .05 * Math.cos(w * 2.9 + c * 5)));
+    const of = sum(part); let up = 0, was = 0; part.forEach((p, c) => { up += p; const r = Math.round(all * up / of); byType[c].push(r - was); was = r; });
+  });
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const dollars = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, tick = (n) => (Math.abs(n) >= 1e6 ? `${n < 0 ? '−' : ''}$${Math.abs(n) / 1e6}m` : Math.abs(n) >= 1000 ? `${n < 0 ? '−' : ''}$${Math.abs(n) / 1000}k` : dollars(n));
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const short = (i, year) => { const d = dateOf(i); return `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`; };
+  /* Round steps for the scale: 1, 2, 2.5 or 5 times a power of ten. */
+  function scale(hi, parts = 4) { const raw = Math.max(1, hi) / parts, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .82) * m; return { step, top: Math.ceil(hi / step - .001) * step }; }
+  const line = (p) => (p.length ? `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}` : '');
+  /* Reading a point: mouse, finger and arrow keys all go through here. */
+  function reader(el, { count, at, read, page = 3, start }) {
+    let i = null; const go = (v) => { if (v !== i) { i = v; read(i); } }, from = (e) => clamp(at(e.clientX - el.getBoundingClientRect().left), 0, count() - 1);
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && !e.target.closest('button')) go(from(e)); });
+    el.addEventListener('pointermove', (e) => { if (!e.target.closest('button')) go(from(e)); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); }); // the path: drawing again has already replaced the line that was touched
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? start?.() ?? count() - 1); });
+    el.addEventListener('blur', () => go(null));
+    el.addEventListener('keydown', (e) => {
+      if (e.target !== el) return; const k = i ?? count() - 1, to = { ArrowLeft: k - 1, ArrowDown: k - 1, ArrowRight: k + 1, ArrowUp: k + 1, PageDown: k - page, PageUp: k + page, Home: 0, End: count() - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(clamp(to, 0, count() - 1)); } else if (e.key === 'Escape' && i !== null) { e.preventDefault(); go(null); }
+    });
+    return { get i() { return i; }, go, again: () => read(i) };
+  }
+  function placeTip(tip, x, W, html) { tip.hidden = false; tip.innerHTML = html; tip.style.top = '4px'; const w = tip.offsetWidth; tip.style.left = `${clamp(x > W / 2 ? x - w - 12 : x + 12, 0, Math.max(0, W - w))}px`; }
+  /* Chart or table: the same numbers, one press apart. */
+  function table(box, head, rows, name) {
+    box.innerHTML = `<div class="ui-tablewrap ui-tablewrap--scroll numbers" tabindex="0" role="region" aria-label="${ui.escape(name)}"><table class="ui-table ui-table--compact ui-table--sticky"><thead><tr>${head.map((h, k) => `<th scope="col" class="${k ? 'is-num' : 'is-pin'}">${ui.escape(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, k) => (k ? `<td class="is-num">${c}</td>` : `<th scope="row" class="is-pin" style="font-weight:400">${ui.escape(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  function views(show, first) {
+    const set = (v) => { $$('#view button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v))); show(v); };
+    $$('#view button').forEach((b) => b.addEventListener('click', () => set(b.dataset.value))); set(first);
+  }
+  const ends = [...Array(12)].map((_, m) => [dayNo(`2026-${String(m + 1).padStart(2, '0')}-01`), m === 11 ? LAST : dayNo(`2026-${String(m + 2).padStart(2, '0')}-01`) - 1]);
+  const lines = (names, days) => names.map(([name], i) => ({ name, v: ends.map(([a, b]) => sum(days[i], a, b)) })).map((s) => ({ ...s, year: sum(s.v) })).sort((a, b) => b.year - a.year);
+  const SETS = { channel: lines(CHANNELS, daily), type: lines(TYPES, byType) }, MOST = 5;
+  /* A colour belongs to a thing, the same as in the line chart. More than five things: the small ones become one grey band. */
+  const BANDS = {};
+  for (const [k, set] of Object.entries(SETS)) {
+    const big = set.slice(0, MOST).map((s, i) => ({ ...s, c: i + 1 })), small = set.slice(MOST);
+    /* The band that moves least from month to month lies at the bottom, so it pushes the others up and down as little as possible. December is not whole and does not count. */
+    const moves = (s) => sum(s.v.slice(1, 11).map((v, i) => Math.abs(v - s.v[i])));
+    BANDS[k] = big.sort((a, b) => moves(a) - moves(b));
+    if (small.length) BANDS[k].push({ name: `${small.length} other types`, c: 0, v: MON.map((_, i) => sum(small.map((s) => s.v[i]))), year: sum(small.map((s) => s.year)) });
+  }
+  let by = ui.state === 'many' ? 'type' : 'channel', share = ui.state === 'shares', low = null, over = null, seen = null, geo, base = null, run = 0;
+  const plot = $('#plot'), svg = $('svg', plot), all = (i) => sum(BANDS[by].map((d) => d.v[i])), pct = (n) => (n > 0 && n < .01 ? 'under 1%' : `${Math.round(n * 100)}%`);
+  const stack = () => (low ? [low, ...BANDS[by].filter((d) => d !== low)] : BANDS[by]);
+  const size = (d, i) => (share ? d.v[i] / all(i) : d.v[i]);
+  const bottoms = () => { const at = Array(12).fill(0), out = new Map(); stack().forEach((d) => { out.set(d, [...at]); at.forEach((_, i) => { at[i] += size(d, i); }); }); return out; };
+
+  function words() {
+    const set = SETS[by], one = set[0], year = sum(set.map((s) => s.year)), of = (i) => one.v[i] / all(i);
+    $('#t').textContent = share ? `${one.name} went from ${pct(of(0))} of sales in January to ${pct(of(10))} in November` : `${dollars(year)} in sales, ${pct(one.year / year)} of it ${by === 'channel' ? 'from the' : 'in'} ${one.name.toLowerCase()}`;
+    $('#sub').textContent = `${share ? 'Share of net sales' : 'Net sales'} per month by ${by === 'channel' ? 'channel' : 'product type'}, 1 January to 28 December 2026`; $('#by').value = by;
+    $('#foot').innerHTML = `${low ? `${ui.escape(low.name)} now stand${/s$/.test(low.name) ? '' : 's'} on the straight base line, so the shape is true. <button class="ui-link" type="button" id="back">Back to the usual order</button>.` : `Only the lowest band ${share ? 'and the highest have a straight edge' : 'and the total on top can be followed exactly'}. The others ride on what lies below them. Press a name to put that band at the bottom.`} December is paler because it is not over.`;
+    table($('#numbers'), ['Month', 'Total', ...set.map((s) => s.name)], MON.map((m, i) => [`${m}${i === 11 ? ' to the 28th' : ''}`, dollars(all(i)), ...set.map((s) => (share ? pct(s.v[i] / all(i)) : dollars(s.v[i])))]), 'Net sales per month');
+  }
+  /* Bands slide to their new place, so the eye can follow the one that was pressed. */
+  function move(slow) {
+    const to = bottoms(), from = base; cancelAnimationFrame(run);
+    if (!slow || !from || matchMedia('(prefers-reduced-motion: reduce)').matches) { base = to; return draw(); }
+    let t0; const step = (t) => { t0 ??= t; const k = Math.min(1, (t - t0) / 260), e = 1 - (1 - k) ** 3; base = new Map([...to].map(([d, b]) => [d, b.map((v, i) => from.get(d)[i] + (v - from.get(d)[i]) * e)])); draw(); if (k < 1) run = requestAnimationFrame(step); };
+    run = requestAnimationFrame(step);
+  }
+  function draw() {
+    const W = plot.clientWidth, H = plot.clientHeight; if (!W) return;
+    const set = stack(), sums = MON.map((_, i) => all(i)), { step, top } = share ? { step: .25, top: 1 } : scale(Math.max(...sums)), phone = W < 420, L = phone ? 46 : 48, B = 28, T = 12, R = phone ? 14 : 28, slot = (W - L - R) / 11, x = (i) => L + slot * i, y = (v) => T + (H - T - B) * (1 - v / top);
+    geo = { L, slot, y, T, B, H, W, R }; let s = '', over1 = '';
+    for (let v = 0; v <= top + 1e-9; v += step) {
+      const at = `x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"`; if (v) { s += `<line class="ui-chart__grid" ${at}/>`; over1 += `<line class="grid-over" ${at}/>`; }
+      s += `<text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${share ? pct(v) : tick(v)}</text>`;
+    }
+    s += MON.map((m, i) => (phone ? i % 3 : W < 560 ? i % 2 : 0) ? '' : `<text class="ui-chart__tick" x="${x(i)}" y="${H - 6}" text-anchor="middle">${m.slice(0, 3)}</text>`).join('');
+    let edges = '';
+    set.forEach((d) => {
+      const lo = base.get(d), up = d.v.map((_, i) => [x(i), y(lo[i] + size(d, i))]), dn = lo.map((v, i) => [x(i), y(v)]), cls = `band ui-s${d.c}${low ? (d === low ? ' is-low' : ' is-rest') : ''}${d === over ? ' is-over' : ''}`;
+      s += `<path class="${cls}" d="${line([...up.slice(0, 11), ...dn.slice(0, 11).reverse()])}Z"/><path class="${cls} is-part" d="${line([...up.slice(10), ...dn.slice(10).reverse()])}Z"/>`;
+      edges += `<path class="edge ui-s${d.c}" d="${line(up.slice(0, 11))}"/><path class="edge is-open ui-s${d.c}" d="${line(up.slice(10))}"/>`;
+    });
+    const tops = sums.map((v, i) => [x(i), y(share ? 1 : v)]);
+    s += over1 + edges + `<line class="ui-chart__base" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/><path class="all" d="${line(tops.slice(0, 11))}"/><path class="all is-open" d="${line(tops.slice(10))}"/>`;
+    if (seen !== null) s += `<line class="cross" x1="${x(seen)}" x2="${x(seen)}" y1="${T}" y2="${H - B}"/><circle class="dot-all" cx="${x(seen)}" cy="${tops[seen][1]}" r="5"/>`;
+
+    /* Each name stands at the middle of its band's end, the total at the top edge; pushed apart so that none covers another. */
+    const box = $('#names'), tall = innerWidth <= 640 ? 46 : 40, mid = (d) => y(base.get(d)[11] + size(d, 11) / 2), end = bottoms();
+    const at = [{ d: null, want: tops[11][1] - tall / 2, order: Infinity, y: tops[11][1] }, ...set.map((d) => ({ d, want: mid(d) - tall / 2, order: end.get(d)[11], y: mid(d) }))].sort((a, b) => b.order - a.order);
+    if (share) at[0].want -= tall; let from = -8;
+    at.forEach((a) => { a.top = Math.max(a.want, from); from = a.top + tall; }); let high = H - B + 24; for (const a of [...at].reverse()) { a.top = Math.min(a.top, high - tall); high = a.top; }
+    s += at.map((a) => `<path class="lead" d="M${x(11) + 4} ${a.y}L${W - R / 2} ${a.y}L${W - 2} ${a.top + tall / 2}"/>`).join('');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+    /* The buttons are only made again when their order changes, and then the focus goes back to the same name. */
+    const i = seen ?? 11, had = document.activeElement?.dataset?.n, key = at.map((a) => a.d?.name).join('|');
+    if (box.key !== key) { box.key = key; box.innerHTML = at.map((a) => (a.d ? `<li><button class="name ui-s${a.d.c}" type="button" data-n="${ui.escape(a.d.name)}"><span>${ui.escape(a.d.name)}</span><small></small></button></li>` : '<li><div class="name is-all"><span>All sales</span><small></small></div></li>')).join(''); if (had) $$('button', box).find((b) => b.dataset.n === had)?.focus(); }
+    $$('.name', box).forEach((b, n) => {
+      const { d, top: t } = at[n]; b.parentElement.style.transform = `translateY(${t.toFixed(1)}px)`;
+      $('small', b).textContent = !d ? dollars(sums[i]) : share ? `${pct(d.v[i] / sums[i])}, ${dollars(d.v[i])}` : `${dollars(d.v[i])}, ${pct(d.v[i] / sums[i])}`;
+      if (d) { b.setAttribute('aria-pressed', String(d === low)); b.classList.toggle('is-over', d === over); }
+    });
+    $('#when').innerHTML = `<b>${MON[i]}</b>${i === 11 ? ' so far, 1 to 28' : ''}`;
+    plot.setAttribute('aria-label', `Net sales per month by ${by === 'channel' ? 'channel' : 'product type'}, stacked`); plot.setAttribute('aria-valuenow', i + 1);
+    plot.setAttribute('aria-valuetext', `${MON[i]}${i === 11 ? ' so far' : ''}: ${dollars(sums[i])} in all. ${[...set].sort((a, b) => b.v[i] - a.v[i]).map((d) => `${d.name} ${dollars(d.v[i])}, ${pct(d.v[i] / sums[i])}`).join('. ')}`);
+  }
+  const point = reader(plot, { count: () => 12, at: (px) => Math.round((px - geo.L) / geo.slot), read: (i) => { seen = i; if (i === null) hover(null); draw(); } });
+  const hover = (d) => { over = d; plot.classList.toggle('on-band', !!d); };
+  /* The band under the pointer, also between two months. */
+  const under = (e) => {
+    const r = plot.getBoundingClientRect(), px = (e.clientX - r.left - geo.L) / geo.slot, py = e.clientY - r.top; if (px < 0 || px > 11) return null;
+    const a = Math.min(10, Math.floor(px)), k = px - a, mix = (f) => f(a) * (1 - k) + f(a + 1) * k;
+    return stack().find((d) => py <= geo.y(mix((i) => base.get(d)[i])) && py >= geo.y(mix((i) => base.get(d)[i] + size(d, i)))) ?? null;
+  };
+  plot.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { const o = under(e); if (o !== over) { hover(o); draw(); } } });
+  const put = (d) => { low = d; hover(null); words(); move(true); ui.say(d ? `${d.name} at the bottom` : 'Usual order'); };
+  /* Bands and names slide away under the pointer, so the second half of a double press would hit another one. Keys have no such trouble. */
+  let pressed = -1e4; const again = (e) => { const soon = e.detail && e.timeStamp - pressed < 450; if (!soon) pressed = e.timeStamp; return soon; };
+  /* A finger taps the chart to read a month; there a band is chosen by its name. */
+  plot.addEventListener('click', (e) => { if (e.pointerType === 'touch' || again(e)) return; const o = under(e); if (o) put(o === low ? null : o); });
+  $('#names').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !again(e)) { const d = BANDS[by].find((s) => s.name === b.dataset.n); put(d === low ? null : d); } });
+  $('#foot').addEventListener('click', (e) => { if (e.target.id === 'back') { const n = low.name; put(null); $$('#names button').find((b) => b.dataset.n === n)?.focus(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && low && seen === null && !e.defaultPrevented) put(null); });
+  $('#by').addEventListener('change', (e) => { by = e.target.value; low = over = null; words(); move(); });
+  $('#unit').addEventListener('ui:change', (e) => { share = e.detail.value === 'share'; words(); move(); });
+  if (ui.state === 'at-the-bottom') low = BANDS.channel.find((s) => s.name === 'Marketplaces');
+  if (share) $$('#unit button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === 'share')));
+  words(); base = bottoms();
+  views((v) => { $('#wrap').hidden = v !== 'chart'; $('#numbers').hidden = v === 'chart'; $('#when').hidden = $('#foot').hidden = v !== 'chart'; draw(); }, ui.state === 'table' ? 'table' : 'chart');
+  new ResizeObserver(() => draw()).observe(plot);
+  if (ui.state === 'point-read') point.go(10);
+</script>
+</body>
+</html>

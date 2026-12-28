@@ -11,10 +11,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If mail of all kinds, read at a desk through the day (or you are not sure): **Three-pane inbox** (`three-pane`). All five test goals took 2 to 7 presses at 1280 px. The list stays beside the message, so there is nothing to go back to.
 - If there is a lot, and much of it is cleared without reading: **Full-width list** (`full-width-list`). 16 messages in view against 7 in three panes, with a tick on every row. The price is a page change for each message you read.
-- If short messages with customers or colleagues you write to again and again: **Conversation inbox** (`chat-style`). The whole history with a person is in one place, and the box to answer is always open. If answers take days, look at board-by-stage.
+- If short messages with customers or colleagues you write to again and again: **Conversation inbox** (`chat-style`). The whole history with a person is in one place, and the box to answer is always open.
 - If automatic mail buries the messages from people: **Split inbox** (`split-by-kind`). People come first, and 6 newsletters went with 2 presses, against 7 in a list with ticks.
 - If people get more than they can read, and you can run a language model on it: **AI summary inbox** (`summary-first`). Who needs an answer today was on top with no press at all. Keep a plain inbox one press away for what it misses.
 - If you already have a list, and people want to get through what is new: **One message at a time** (`one-at-a-time`). Add it as a button on the list, not instead of it. It removes choosing, but the urgent message was seventh in the queue.
+- If a few messages each take days, such as quotes or applications, and people work on a wide screen: **Kanban inbox** (`board-by-stage`). The cards show whose move it is and since when: seeing who needs an answer took no press at 1280 px. Automatic mail does not fit.
 
 ## Compare
 

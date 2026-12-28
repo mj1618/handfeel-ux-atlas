@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Hiring, renting, lessons and selling between people who do not know each other.
 - Avoid when: Nothing is at stake between the two people. On a social site it turns members into scores.
 - Gains: Answers "can I rely on them?" on the first screen; Every figure has its number and date, so it can be judged; A bad review with a good answer builds more trust than none; Proof and request stand side by side
-- Costs: Hard on newcomers, who start with "None yet"; Checks and reviews have to be collected, renewed and guarded against fakes; The work comes last, two to three screens down; Little of the person comes through
+- Costs: Hard on newcomers, who start with "None yet"; Checks and reviews have to be collected, renewed and guarded against fakes; The work comes last, two to three screens down; Little of the person comes through, and only one price shows at a time
 - Seen in: Airbnb
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/trust-profile.html (add `?state=new`, `?state=bad-review`, `?state=own`, `?state=private`, `?state=left`, `?state=company`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/trust-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/trust-profile-phone.jpg)
@@ -22,7 +22,7 @@ Rebuild it with the product's own components.
 4. "What clients say": average, five bars with counts, order (Newest, Lowest first), then the reviews with who, what and when
 5. "In Nerys’s own words": line, text, facts, people in common
 6. "Recent work": three pictures (four on a phone) with date and client under them, and "See all 41 projects"
-7. Side column that stays, 320 px: which service, between which dates, "Ask to book", and how the payment is protected
+7. Side column that stays, 320 px: which service with its price and time under it, between which dates, "Ask to book", and how the payment is protected
 
 ## Flow
 
@@ -42,6 +42,9 @@ Rebuild it with the product's own components.
 - Answer time is measured over the last 90 days. Without enough messages it says "Not known yet"
 - Block and Report live in the "more" menu next to the main buttons, on every layout and always in the same order: copy link, block, report
 - Asking costs nothing and binds nobody, and Undo is offered. A full service can be seen in the list but not chosen
+- Choosing another service changes the price and time under it at once
+- Back closes an opened picture first and leaves the page only after that
+- A double press on Follow or Send counts once, and never presses what lies under a box that has just closed
 
 ## States
 
@@ -63,7 +66,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The four figures become two by two. The request box becomes a bar at the bottom, "4 services available, 4.9 of 5, 38 jobs", with "Ask to book", which opens the same fields from below. After asking, the bar says what was asked for.
+The four figures become two by two. The request box becomes a bar at the bottom, "4 services, from $350, 4.9 of 5, 38 jobs", with "Ask to book", which opens the same fields from below. After asking, the bar says what was asked for. The top bar shows the name once the header has gone.
 
 ## Accessibility
 
@@ -99,9 +102,9 @@ The four figures become two by two. The request box becomes a bar at the bottom,
 
 ## Tested by agents, not by people
 
-- Feel: Calm and factual. The doubt is answered before it is asked, and the bad news is as easy to find as the good.
-- Reached 10 of 10 goals, 1 presses on average, ease 5.7 of 7
-- Easy: Four checks with how and when are on the first screen, at both widths; The worst review took one press; A bar with 0 cannot be pressed, and one with 1 shows that review
-- Hard: Her work is at the very end; Little on the first screen says what she has done lately
-- Still open: A second Ask to book for the same service replaces the first without saying so
+- Feel: Calm and factual. The bad news is as easy to find as the good, and what it costs stands beside the button.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 5.2 of 7
+- Easy: The least happy customer in one press, at both widths; Asking to book says at once what was asked for, with Undo; A bar with 0 cannot be pressed
+- Hard: Her work is the last thing on the page; Comparing prices means choosing one service after the other
+- Still open: A second Ask to book for the same service replaces the first without saying so; The services cannot be compared side by side by a member
 - Verdict: ship

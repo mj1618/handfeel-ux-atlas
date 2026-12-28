@@ -32,7 +32,7 @@
   .days-list { display: grid; margin: 0; padding: 0; list-style: none; }
   .row { display: grid; grid-template-columns: 8px 136px minmax(0, 1fr); gap: 10px; align-items: baseline; width: 100%; min-height: 32px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; }
   .row:hover { background: var(--wash-1); } .row > .dot { translate: 0 -1px; } .row time { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: var(--fs-13); } .row b { font-weight: var(--fw-regular); overflow-wrap: anywhere; }
-  #ed #f-when-e { color: var(--bad); }
+  #ed #f-when-e { color: var(--bad); margin: 0; } .note { min-height: 20px; margin: -12px 0 -6px; } /* its line is kept free, so Save does not move under the pointer when a message appears */
   .when { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); } .when > .ui-field { min-width: 0; }
   @media (max-width: 860px) {
     .bar h1 { order: -1; flex: 1; margin: 0; } .bar__end { flex: 0 0 100%; margin: 0; } .bar__end > .cals { flex: 1; }
@@ -68,7 +68,7 @@
   <header class="bar">
     <h1>Upcoming</h1>
     <button class="ui-btn" id="today">Today</button>
-    <div class="ui-control ag__find"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find by name, place or person" aria-label="Find an event" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <div class="ui-control ag__find"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find by name, place or date" aria-label="Find an event" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
     <div class="bar__end"><div class="cals" id="cals" role="group" aria-label="Calendars shown"></div><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New event</button></div>
   </header>
   <div id="list"></div>
@@ -181,7 +181,7 @@ const over = (e) => { const c = clashes(e); return c.length ? `Overlaps ${c[0].t
 /* changes: do it, draw it, say it, offer the way back */
 const clearToasts = () => $('.ui-toasts')?.replaceChildren(); // only the last change can be taken back
 function change(text, fn) {
-  const before = JSON.stringify(E); fn(); redraw(); clearToasts(); ui.toast(text, { action: 'Undo', onAction() { E = JSON.parse(before); redraw(); ui.say('Undone'); } });
+  const before = JSON.stringify(E); fn(); redraw(); clearToasts(); ui.toast(text, { ms: small() ? 6000 : 10000, action: 'Undo', onAction() { E = JSON.parse(before); redraw(); ui.say('Undone'); } });
 }
 /* events that did not arrive: say so, or the calendar looks free */
 function notLoaded() {
@@ -218,8 +218,8 @@ document.body.insertAdjacentHTML('beforeend', `
       <div class="ui-field"><label class="ui-label" for="f-a">Starts</label><div class="ui-combo" data-ui-time="15" data-min="6am" data-max="9pm" id="f-a-c"><div class="ui-control"><input class="ui-input" id="f-a"></div><div class="ui-listbox" role="listbox" aria-label="Start times"></div></div></div>
       <div class="ui-field"><label class="ui-label" for="f-b">Ends</label><div class="ui-combo" data-ui-time="15" data-min="6am" data-max="10pm" id="f-b-c"><div class="ui-control"><input class="ui-input" id="f-b"></div><div class="ui-listbox" role="listbox" aria-label="End times"></div></div></div>
     </div>
-    <p class="ui-error" id="f-when-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
-    <div class="ui-small clash" id="f-clash" role="status" hidden></div>
+    <div class="note"><p class="ui-error" id="f-when-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <div class="ui-small clash" id="f-clash" role="status" hidden></div></div>
     <div class="ui-field"><label class="ui-label" for="f-where">Where <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="f-where" autocomplete="off"></div>
   </div>
   <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="f-save">Save event</button></div>
@@ -252,7 +252,7 @@ function edit(e, closed) {
   $('#ed-t').textContent = isNew ? 'New event' : 'Edit event'; $('#f-save').textContent = isNew ? 'Save event' : 'Save changes';
   $('#f-title').value = e.title ?? ''; $('#f-where').value = e.where ?? ''; $('#f-cal').value = e.cal ?? 'meet'; $('#f-all').checked = e.start === null;
   ui.open('ed'); $('#f-from-d').uiSet(e.from); $('#f-to-d').uiSet(e.to ?? e.from);
-  $('#f-a-c').uiSet(clock(e.start ?? 540)); $('#f-b-c').uiSet(clock(e.end ?? 600)); /* set, so the list of times opens at this one */ $$('.ui-listbox__none', $('#ed')).forEach((n) => { n.textContent = 'Any time works, like 4 pm'; }); for (const i of ['title', 'when']) $(`#f-${i}-e`).hidden = true; $('#f-title').removeAttribute('aria-invalid');
+  $('#f-a-c').uiSet(clock(e.start ?? 540)); $('#f-b-c').uiSet(clock(e.end ?? 600)); /* set, so the list of times opens at this one */ $$('.ui-listbox__none', $('#ed')).forEach((n) => { n.textContent = 'Any time works, like 4 pm'; }); for (const i of ['title', 'when']) $(`#f-${i}-e`).hidden = true; for (const i of ['a', 'b']) $(`#f-${i}`).removeAttribute('aria-invalid'); $('#f-title').removeAttribute('aria-invalid');
   shape(); $('#f-title').focus();
 }
 const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
@@ -267,6 +267,12 @@ function shape() {
 }
 let lastA = null;
 $('#ed').addEventListener('focusin', (x) => { if (x.target.id === 'f-a') lastA = read(x.target.value); });
+/* a date or a time is replaced, not added to: the first press selects what is there */
+const PICKS = '#f-from, #f-to, #f-a, #f-b'; let fresh = null;
+$('#ed').addEventListener('focusin', (x) => { const i = x.target; if (!i.matches(PICKS)) return; fresh = i; setTimeout(() => { if (document.activeElement === i) i.select(); }); });
+$('#ed').addEventListener('click', (x) => { if (x.target === fresh) x.target.select(); fresh = null; });
+/* a time nobody can read stays as it was typed and says so; the time box alone would put the old one back without a word */
+$('#ed').addEventListener('blur', (x) => { const i = x.target, v = i.value; if (!i.matches?.('#f-a, #f-b')) return; i.removeAttribute('aria-invalid'); if (read(v) !== null) return; setTimeout(() => { if (document.activeElement === i || !$('#ed').open) return; i.value = v; i.setAttribute('aria-invalid', 'true'); $('#f-when-e').hidden = false; $('#f-when-e span').textContent = 'Write the times like 9:30 am'; shape(); }); }, true);
 for (const t of ['change', 'ui:change', 'focusout']) $('#ed').addEventListener(t, (x) => {
   if (t !== 'focusout') $('#f-when-e').hidden = true;
   if (x.target.closest?.('#f-a-c')) { const a = read($('#f-a').value), b = read($('#f-b').value); if (a !== null && lastA !== null && a !== lastA && b !== null) { $('#f-b-c').uiSet(clock(Math.min(1320, b + a - lastA))); lastA = a; } } // the length stays
@@ -276,7 +282,7 @@ $('#ed form').addEventListener('submit', (x) => {
   x.preventDefault(); const d = draftOf(), all = d.start === null && $('#f-all').checked;
   $('#f-title-e').hidden = !!d.title; $('#f-title').toggleAttribute('aria-invalid', !d.title); if (!d.title) $('#f-title').setAttribute('aria-invalid', 'true');
   const bad = !d.from ? 'Choose a day' : all ? (d.to < d.from ? 'The last day is before the first day' : '') : d.start === null || d.end === null ? 'Write the times like 9:30 am' : d.end <= d.start ? `It ends before it starts. Choose a time after ${hm(d.start)}` : '';
-  $('#f-when-e').hidden = !bad; $('#f-when-e span').textContent = bad; if (!d.title) return $('#f-title').focus(); if (bad) return $(all ? '#f-to' : '#f-b').focus();
+  $('#f-when-e').hidden = !bad; $('#f-when-e span').textContent = bad; if (!d.title) return $('#f-title').focus(); const odd = $(all ? '#f-from[aria-invalid], #f-to[aria-invalid]' : '#f-from[aria-invalid]'); if (odd) return odd.focus(); /* its own message says how to write it */ if (bad) return $(all ? '#f-to' : d.start === null ? '#f-a' : '#f-b').focus();
   const was = editing; savedAt = performance.now(); ui.close('ed'); shown.add(d.cal); drawCals();
   if (was.id) change(`Saved. ${d.title}, ${when(d)}`, () => { Object.assign(byId(was.id), d); }); else change(`Added ${d.title}, ${when(d)}`, () => { E.push({ ...d, id: nextId++ }); });
   after?.(d); requestAnimationFrame(() => { const n = $(`[data-ev="${was.id ?? nextId - 1}"]:not([aria-hidden] *)`) ?? $(`[data-day="${d.from}"]`), r = n?.getBoundingClientRect(); n?.focus({ focusVisible: false, preventScroll: true }); if (n?.matches('.e, .entry, .it, .b') && (r.top < 140 || r.bottom > innerHeight - 180)) n.scrollIntoView({ block: 'center' }); }); // where it landed is in view, clear of the message
@@ -294,20 +300,23 @@ const typing = (e) => e.target.closest('input, textarea, select, dialog, [popove
 let from = T, until = iso(addDays(TODAY, 21)), query = '';
 /* An entry stands on its first day. A long one also stands under today, and on each of its days that has something else, so no day looks emptier than it is. */
 function render() {
-  const lastDay = E.reduce((m, e) => (e.from > m ? e.from : m), T), hits = visible().filter((e) => !query || ui.matches(`${e.title} ${e.where} ${e.who} ${CALS[e.cal]}`, query)), days = new Map();
+  const lastDay = E.reduce((m, e) => (e.from > m ? e.from : m), T), named = visible().filter((e) => !query || ui.matches(`${e.title} ${e.where} ${e.who} ${CALS[e.cal]}`, query)), days = new Map();
+  const asked = query && !named.length && iso(ui.date.parse(query)), hits = asked ? on(asked) : named; // nothing has that name: a date, such as 17 dec, shows its day
   const put = (d, e) => (days.get(d) ?? days.set(d, []).get(d)).push(e), a = query ? '0' : from, b = query ? '9' : until;
-  if (!query && from <= T) days.set(T, []); for (const e of hits) { if (e.from >= a && e.from <= b) put(e.from, e); else if (!query && e.from < a && e.to >= a) put(a, e); if (!query && e.from < T && e.from >= a && e.to >= T) put(T, e); }
+  if (!query && from <= T) days.set(T, []); for (const e of hits) { if (asked || (e.from >= a && e.from <= b)) put(asked || e.from, e); else if (!query && e.from < a && e.to >= a) put(a, e); if (!query && e.from < T && e.from >= a && e.to >= T) put(T, e); }
   if (!query) for (const [d, list] of days) for (const e of hits) if (e.from < d && e.to >= d && !list.includes(e)) list.push(e);
-  let html = '', month = '', prev = null; const mark = (t) => (query ? ui.mark(t, query) : esc(t));
+  let html = '', month = '', prev = null; const mark = (t) => (query && !asked ? ui.mark(t, query) : esc(t));
   for (const [d, list] of [...days].sort((x, y) => x[0].localeCompare(y[0]))) {
     const date = fromIso(d), m = `${MONTHS[date.getMonth()]} ${date.getFullYear()}`, free = prev ? diff(prev, d) - 1 : 0;
-    if (free > 3 && !query) html += `<div class="gapline"><span>Nothing new for ${free} days</span></div>`; if (m !== month) html += `<h2 class="mon">${m}</h2>`; month = m; prev = d;
+    if (free > 3 && !query) { // days with nothing at all, after the last long entry has ended
+      const busyTo = hits.filter((e) => e.from <= prev).reduce((x, e) => (e.to > x ? e.to : x), prev), a1 = addDays(fromIso(busyTo), 1), z1 = addDays(date, -1), empty = diff(iso(a1), iso(z1)) + 1;
+      html += `<div class="gapline"><span>${empty > 3 ? `Nothing on ${shortDay(a1)} to ${shortDay(z1)}, ${empty} days` : `Nothing new for ${free} days`}</span></div>`; } if (m !== month) html += `<h2 class="mon">${m}</h2>`; month = m; prev = d;
     let line = !query && d === T; const now = `<li class="nowline" aria-label="Now, ${hm(NOW)}">${hm(NOW)}</li>`;
     html += `<section class="dayrow${d === T ? ' is-today' : ''}"><h3 aria-label="${d === T ? 'Today, ' : ''}${longDay(date)}"><b>${date.getDate()}</b>${DAYS[date.getDay()].slice(0, 3)}</h3><ul class="days-list">${list.sort(order).map((e) => { let n = ''; if (line && e.start !== null && e.end > NOW) { n = now; line = false; } const c = over(e), long = e.from !== e.to, extra = [e.where, e.who, long ? `Until ${shortDay(fromIso(e.to))}` : ''].filter(Boolean).join(' · ');
       return `${n}<li><button type="button" class="it is-${e.cal}${e.to < T || (d === T && e.end !== null && e.end <= NOW) ? ' is-past' : ''}" data-ev="${e.id}"><i class="dot"></i><time>${e.start === null ? (long ? (e.from < d ? `Day ${diff(e.from, d) + 1} of ${diff(e.from, e.to) + 1}` : many(diff(e.from, e.to) + 1, 'day')) : 'All day') : span(e.start, e.end)}</time><b>${mark(e.title)}</b>${extra ? `<small>${mark(extra)}</small>` : ''}${c ? `<small class="clash">${esc(c)}</small>` : ''}</button></li>`; }).join('')}${line ? now : ''}${list.length ? '' : '<li class="it"><span></span><time>Nothing today</time></li>'}</ul></section>`;
   }
   const more = lastDay > until;
-  if (query) html = html ? `<p class="ui-muted ui-small" role="status">${many([...days.values()].flat().length, 'event')} with “${esc(query)}”, past and to come</p>${html}` : `<div class="nil" role="status"><h2>No event with “${esc(query)}”</h2><p>Looked in names, places and people, past and to come.</p><button class="ui-btn" id="clear">Show all events</button></div>`;
+  if (query) html = html ? `<p class="ui-muted ui-small" role="status">${many([...days.values()].flat().length, 'event')} ${asked ? `on ${longDay(fromIso(asked))}` : `with “${esc(query)}”, past and to come`}</p>${html}` : `<div class="nil" role="status"><h2>${asked ? `Nothing on ${longDay(fromIso(asked))}` : `No event with “${esc(query)}”`}</h2><p>${asked ? 'The day is free.' : 'Looked in names, places, people and dates, past and to come.'}</p><button class="ui-btn" id="clear">Show all events</button></div>`;
   else html = `<button class="ui-btn ui-btn--ghost ui-btn--sm earlier" id="earlier">${ui.icon('chevron-up', 'sm')}Show earlier events</button>${html}<div class="tail">${more ? `<button class="ui-btn" id="more">Show the next four weeks</button><p>Shown until ${longDay(fromIso(until))}</p>` : `<p>Nothing is planned after ${longDay(fromIso(lastDay))}.</p>`}</div>`;
   $('#list').innerHTML = html;
 }

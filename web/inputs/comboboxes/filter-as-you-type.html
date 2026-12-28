@@ -262,14 +262,15 @@
   const people = (n) => `${count(n)} ${n === 1 ? 'customer' : 'customers'}`;
 
   /* ---------- The search. It answers from memory, after the time a real one would take. ---------- */
-  const state = ui.state; let broken = state === 'failed';
+  const state = ui.state === 'typing' ? 'default' : ui.state; let broken = state === 'failed';
   const speed = (q) => (state === 'loading' && q !== 'sar' ? 6000 : 140);
   const search = (q) => new Promise((yes, no) => setTimeout(() => (broken ? (broken = false, no(new Error('no answer'))) : yes(find(q))), speed(q)));
-  /** The nearest spelling that does find somebody, for a slip of the finger: each unknown word is swapped for the closest known one. */
+  /** The nearest spelling that does find somebody, for a slip of the finger: each unknown word is swapped for the closest known one.
+      More than one wrong letter counts as a slip only when the first letter is right: Nadia is not Maria. */
   const KNOWN = [...new Set(CUSTOMERS.flatMap((r) => `${r.name} ${r.company}`.split(/[\s\-]+/)).filter((w) => w.length > 2))].map((w) => [fold(w), w]);
   function meant(q) {
     if (/[\d@]/.test(q)) return null; let changed = false;
-    const next = q.trim().split(/\s+/).map((w) => { const f = fold(w); if (KNOWN.some(([k]) => k.startsWith(f))) return w; if (f.length < 4) return w; const best = KNOWN.map(([k, name]) => [apart(f, k), name]).sort((a, b) => a[0] - b[0])[0]; if (best[0] > (f.length > 6 ? 3 : 2)) return w; changed = true; return best[1]; }).join(' ');
+    const next = q.trim().split(/\s+/).map((w) => { const f = fold(w); if (KNOWN.some(([k]) => k.startsWith(f))) return w; if (f.length < 4) return w; const best = KNOWN.map(([k, name]) => { const n = apart(f, k); return [n > 1 && k[0] !== f[0] ? 9 : n, name]; }).sort((a, b) => a[0] - b[0])[0]; if (best[0] > (f.length > 6 ? 3 : 2)) return w; changed = true; return best[1]; }).join(' ');
     return changed && matching(next).length ? next : null;
   }
   const make = (root, more = {}) => {
@@ -300,7 +301,7 @@
     const start = { default: 'sarah mitch', 'no-match': 'mitchal', loading: 'sar', failed: 'sarah' }[state];
     if (state === 'chosen') field.set(CUSTOMERS[0], true);
     if (state === 'recent') { field.open('', true); return; }
-    if (!start || !showing(state)) return;
+    if (!start || !showing(ui.state)) return;
     at('first').textContent = 'Typing narrows the list';
     if (hf.preview) field.box.classList.add('is-focus'); else if (state !== 'default') field.input.focus({ preventScroll: true });
     field.type(start, true); if (state === 'loading') setTimeout(() => field.retype('sarah'), 500);

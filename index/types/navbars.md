@@ -4,16 +4,17 @@
 See where you are and get to the main pages, search and your account.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 95 of 100, which is how likely a normal product needs this. Also called: top nav, header, navigation bar, mega menu, site header, app bar, top bar, priority navigation, sticky header.
+7 options, most useful first. Usefulness 95 of 100, which is how likely a normal product needs this. Also called: top nav, header, navigation bar, mega menu, dropdown navbar, site header, app bar, top bar, priority navigation, sticky header.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you have three to six main pages: **Simple navbar** (`links-and-account`). Every page is one click away and nothing has to open. Start here.
-- If you have ten or more product groups that people browse: **Mega menu** (`wide-panel`). Two clicks reach any group, and nobody has to know its name.
+- If you have eight to 25 pages that fall into a few clear groups: **Navbar with dropdown menus** (`dropdown-menus`). Two clicks reach any page, the bar stays one line, and most of the page stays in view.
+- If you have more than about 25 pages or product groups, and people browse and compare them: **Mega menu** (`wide-panel`). The whole range is in view at once. Two clicks reach any group, and nobody has to know its name.
 - If people know what they want, or there are hundreds of items: **Search-centred navbar** (`search-in-the-middle`). One click and a few letters, on a phone too, if the search knows synonyms.
 - If your tool has several areas, each with its own pages: **Two-row navbar** (`two-rows`). You see both levels all the time: the area and its pages.
-- If you have seven to twelve links, or the width changes a lot: **Priority-plus navbar** (`keeps-the-important`). The bar shows as many links as fit, and you choose which ones go first.
+- If you have seven to twelve links that form no groups, or the width changes a lot: **Priority-plus navbar** (`keeps-the-important`). The bar shows as many links as fit, and you choose which ones go first.
 - If the page is a long read: **Shrinking sticky navbar** (`slims-down`). The bar gets out of the way while people read.
 
 ## Compare
@@ -21,7 +22,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | Links it can hold | Visible without a click | Clicks to a subpage | Height | On a phone | Current page shown on a phone |
 |---|---|---|---|---|---|---|
 | Simple navbar | 3 to 6 | All links | 2 | 56 px | One link and a Menu button | Only if it is Orders |
-| Mega menu | 10 to 60 | 3 to 5 top links | 2 | 56 px, about 360 open | Menu, one level at a time | In the menu only |
+| Navbar with dropdown menus | 8 to 25 | 3 to 6 words | 2 | 56 px, about 270 open | One link, Menu with folding groups | Only if it is Orders |
+| Mega menu | 15 to 60 | 3 to 5 top links | 2 | 56 px, about 360 open | Menu, one level at a time | In the menu only |
 | Search-centred navbar | Any number, by typing | Search and 2 or 3 links | 1, after typing | 64 px, 112 on a phone | Search field on its own row | In the menu only |
 | Two-row navbar | 6 areas, 7 pages each | All areas, pages of this one | 1, or 2 across areas | 96 px, 48 after scrolling | Area menu and scrolling tabs | Always |
 | Priority-plus navbar | 5 to 12 | As many as fit | 1, or 2 under More | 56 px | 2 or 3 links and More | Always |
@@ -31,30 +33,35 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Simple navbar (`links-and-account`)
 
-Logo, a few links with the current one marked, and your account on the right. Best for: Small and medium products and sites whose main pages fit in one line. Avoid when: You have more than six or seven main pages, or each has many subpages. In the test: Nothing to work out. Every page is one press away, and the bar never leaves.
+Logo, a few links with the current one marked, and your account on the right. Best for: Small and medium products and sites whose main pages fit in one line. Avoid when: You have more than six or seven main pages, or each has many subpages. Groups of subpages fit under the words: see the navbar with dropdown menus. In the test: Nothing to work out. Every page is one press away, and the bar never leaves.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/links-and-account.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/links-and-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/links-and-account-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/links-and-account.html)
 
-### 2. Mega menu (`wide-panel`)
+### 2. Navbar with dropdown menus (`dropdown-menus`)
 
-Click Products and a wide panel shows every product group in columns. Best for: Shops and large sites with ten to sixty groups that people browse. Avoid when: There are fewer than ten destinations, or people know the exact name of what they want. In the test: You read a few headings and are there. The panel waits until it is wanted.
+A few links on top. Those with an arrow open a short menu right under them. Best for: Sites and products with eight to 25 pages in two to five clear groups. Avoid when: A group needs more than about eight links or a second level. Use a mega menu, or a sidebar in a work tool. In the test: Familiar at once. A short list opens where you clicked, and the page behind it stays readable.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/dropdown-menus.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/dropdown-menus.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/dropdown-menus-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/dropdown-menus.html)
+
+### 3. Mega menu (`wide-panel`)
+
+Click Products and a wide panel shows every product group in columns. Best for: Shops and large sites with 15 to sixty groups that people browse. Avoid when: There are fewer than about 15 destinations, or people know the exact name of what they want. Short dropdown menus cover less of the page. In the test: You read a few headings and are there. The panel waits until it is wanted.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/wide-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/wide-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/wide-panel.html)
 
-### 3. Search-centred navbar (`search-in-the-middle`)
+### 4. Search-centred navbar (`search-in-the-middle`)
 
 A wide search field fills the middle, with only a few links beside it. Best for: Large catalogues, records and help centres, where people know roughly what they want. Avoid when: People browse without knowing the words, or there are fewer than about fifty items. In the test: Type what you mean and the prices are already in the list. The same on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/search-in-the-middle.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/search-in-the-middle.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/search-in-the-middle-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/search-in-the-middle.html)
 
-### 4. Two-row navbar (`two-rows`)
+### 5. Two-row navbar (`two-rows`)
 
 Areas of the product in the top row, pages of the chosen area below it. Best for: Work tools with three to six areas that each have pages of their own. Avoid when: One level is enough, or an area has more than seven pages. Then put the pages in a sidebar. In the test: Two levels, never confused. Tables get the full width and the pages stay on top.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/two-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/two-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/two-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/two-rows.html)
 
-### 5. Priority-plus navbar (`keeps-the-important`)
+### 6. Priority-plus navbar (`keeps-the-important`)
 
 Links that do not fit move into a More menu, least used first. Best for: Five to twelve links on widths you cannot predict: side-by-side windows, zoom, long translations. Avoid when: There are fewer than five links, or nearly everybody is on a phone. In the test: A simple navbar that copes with any width. The current page is always there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/keeps-the-important.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/keeps-the-important.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/keeps-the-important-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/keeps-the-important.html)
 
-### 6. Shrinking sticky navbar (`slims-down`)
+### 7. Shrinking sticky navbar (`slims-down`)
 
 Shrinks to a slim title bar as you scroll down, and returns when you scroll up. Best for: Long articles, guides and product pages, above all on phones. Avoid when: Pages are short, or people jump between pages all the time, as in a work tool. In the test: Calm for a long read. The title stays, and the menu button brings the links back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/slims-down.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/slims-down.html)
@@ -65,6 +72,8 @@ Shrinks to a slim title bar as you scroll down, and returns when you scroll up. 
 - Marking the current page with colour only, or not marking it on a subpage.
 - Opening a mega menu the moment the pointer crosses it, or closing it while the pointer is on its way to a link.
 - A click that closes what hovering opened a moment before. The first click after a hover should keep the menu open.
+- A dropdown inside a dropdown. When a list needs a second level, use a mega menu or put the pages on the page.
+- A word that opens a list and is also a link. On a touch screen nobody can tell which will happen: let it open the list, and put the page first inside.
 - Letting links wrap to a second line. Decide what leaves first, before somebody zooms to 200 percent.
 - Making the current link bolder without reserving the width, so all the others jump on every page.
 - Giving site links the menu role. They are a list of links, and Tab should walk through them.
@@ -73,10 +82,11 @@ Shrinks to a slim title bar as you scroll down, and returns when you scroll up. 
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Second, fresh round: pictures first, then presses on places, then all five goals again on the final version at 1280 and 390 px, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Second, fresh round: pictures first, then presses on places, then all five goals again on the final version at 1280 and 390 px. The navbar with dropdown menus was added later: a fresh agent did all goals on it and on its two neighbours, and goal 6 only on these three, 2026-12-28. Tests were done by agents, not by people.
 
 - Best for Three to six main pages, any product: **Simple navbar**. Every page took one press at 1280 px and two on a phone. Nothing to open or learn.
-- Best for Browsing many groups on a wide screen: **Mega menu**. Two clicks showed only the four chairs. Bars with plain links showed all 32 products. On a phone it took four taps.
+- Best for Eight to 25 pages in a few clear groups: **Navbar with dropdown menus**. Two clicks to four chairs, like the mega menu, with far less of the page covered. On a phone three taps instead of four.
+- Best for Browsing many groups on a wide screen: **Mega menu**. Two clicks showed only the four chairs, and toner was found without guessing a group first. Plain links showed all 32 products. On a phone it took four taps.
 - Best for Finding one thing in a large range, above all on a phone: **Search-centred navbar**. One press and the word "seat" at both widths, against two to four taps for the others on a phone. It needs synonyms.
 - Best for Work tools with several areas and long tables: **Two-row navbar**. Area and page were marked at both widths, and unpaid invoices took one tap on a phone, the fewest of all.
 - Best for Seven to twelve links, or widths you cannot predict: **Priority-plus navbar**. Nine links at 1200 px and two at 390 px with no separate menu, and the current page never left the bar.
@@ -88,11 +98,13 @@ Goals:
 3. Find something to sit on at work and see what it costs.
 4. Look up the phone number they have on file for you.
 5. You are far down a long page and somebody else needs this computer: log off.
+6. Pages come out pale: get what the machine needs and see what it costs.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Simple navbar | 5/5 | 1.2 | 5/5 | 6.8 | 5/5 | 1.6 | 5/5 | 5.8 | 0 |
-| Mega menu | 5/5 | 1.4 | 5/5 | 7 | 5/5 | 2 | 5/5 | 5.6 | 0 |
+| Simple navbar | 6/6 | 1.2 | 6/6 | 6.5 | 6/6 | 1.7 | 6/6 | 5.5 | 0 |
+| Navbar with dropdown menus | 6/6 | 1.5 | 6/6 | 6.8 | 6/6 | 2 | 6/6 | 5.7 | 0 |
+| Mega menu | 6/6 | 1.5 | 6/6 | 7 | 6/6 | 2.3 | 6/6 | 5.5 | 0 |
 | Search-centred navbar | 5/5 | 1.2 | 5/5 | 6.6 | 5/5 | 1.4 | 5/5 | 6 | 0 |
 | Two-row navbar | 5/5 | 1.2 | 5/5 | 6.8 | 5/5 | 1.4 | 5/5 | 6.4 | 0 |
 | Priority-plus navbar | 5/5 | 1.2 | 5/5 | 6.8 | 5/5 | 1.6 | 5/5 | 6.2 | 0 |
@@ -100,6 +112,6 @@ Goals:
 
 ## Often used with it
 
-[Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [Phone navigation](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md)
+[Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md), [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [Phone navigation](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=navbars. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.json

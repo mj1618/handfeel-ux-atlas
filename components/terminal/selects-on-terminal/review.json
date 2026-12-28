@@ -1,0 +1,155 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "developer setting up a shop from a laptop, types ahead without waiting",
+      "tasks": [
+        {
+          "task": "Create a web app in Tokyo with SQLite",
+          "completed": true,
+          "steps": 6,
+          "note": "Typed web, tok and sqli, each with Enter, waiting for the regions to load. Typing tok before they had loaded lost it."
+        },
+        {
+          "task": "Go back and change the region",
+          "completed": true,
+          "steps": 3,
+          "note": "Esc, move, Enter. Going back twice and forward again put the cursor on the first region instead of the one chosen."
+        },
+        {
+          "task": "Use a database you already have",
+          "completed": true,
+          "steps": 5,
+          "note": "Two failures of the lookup are handled: no answer, then Esc or a second try finds shop-orders and Enter uses it."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "Letters typed while the regions load were lost. Typing 'par' too early left only 'r', and the next Enter chose Frankfurt, which the screen says cannot be changed later.",
+          "fixed": true,
+          "fix": "Typing is kept while the list loads and filters it on arrival."
+        },
+        {
+          "severity": "major",
+          "what": "A second quick Enter on the last question started everything again and wiped the result and the command to copy.",
+          "fixed": true,
+          "fix": "Only n runs it again, as the footer says."
+        },
+        {
+          "severity": "major",
+          "what": "The place in the list was lost: clearing a filter that matched nothing, or going back two questions and forward, moved the cursor from Tokyo to Frankfurt without a word.",
+          "fixed": true,
+          "fix": "Each question remembers its answer, and an emptied filter returns to the line you were on."
+        },
+        {
+          "severity": "minor",
+          "what": "'Choose something else' after the database lookup kept the old filter, so new typing was added to it and matched nothing. Seen while testing the fixes.",
+          "fixed": true,
+          "fix": "Esc there also clears the filter and stays on the same line."
+        },
+        {
+          "severity": "minor",
+          "what": "The typed filter and the matching letters were red in the paper theme and read as an error.",
+          "fixed": true,
+          "fix": "The filter has the text colour and matches are underlined."
+        },
+        {
+          "severity": "minor",
+          "what": "With the cursor on the last visible line, the arrow that shows there is more below disappeared.",
+          "fixed": true,
+          "fix": "One more line stays visible past the cursor, with its arrow."
+        },
+        {
+          "severity": "minor",
+          "what": "The footer offered Enter and the arrows where they did nothing (no match, MySQL off) and did not offer Esc while loading, though it worked.",
+          "fixed": true,
+          "fix": "The footer lists only keys that work now."
+        },
+        {
+          "severity": "minor",
+          "what": "The number of matches and 'nothing matches' were not announced.",
+          "fixed": true,
+          "fix": "Both are announced while typing."
+        },
+        {
+          "severity": "minor",
+          "what": "At 480 px wide the footer was cut off before Ctrl+C.",
+          "fixed": true,
+          "fix": "The footer wraps."
+        },
+        {
+          "severity": "minor",
+          "what": "At 480 px wide the line about the database that was found is cut off at the right.",
+          "fixed": false,
+          "fix": ""
+        },
+        {
+          "severity": "minor",
+          "what": "Only the long list says 'type to filter'. The short lists filter too, but nothing on the screen says so.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "developer starting a project from a laptop, keyboard only",
+    "feel": "I typed three letters while the regions were still loading and Tokyo was waiting under the cursor; each answer folded away behind me.",
+    "easy": [
+      "Typing ahead is safe: par, typed while the regions loaded, filtered the list to Paris when it arrived.",
+      "Clearing a filter or going back a question kept the cursor on the line I was on (Paris, Oregon).",
+      "The footer lists only the keys that work now, so on MySQL, which is off, Enter disappears from it.",
+      "The failed account lookup keeps the other answers and offers r and Esc by name."
+    ],
+    "hard": [
+      "The last Enter creates the project at once. There is no review, although the region screen says it cannot be changed later, and Esc no longer goes back.",
+      "Only the region list says \"type to filter\". The two short lists filter too, but nothing shows it.",
+      "With Sydney chosen, the lookup offered a database in Frankfurt and accepted it without remarking on the distance."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Create a web app in Tokyo with SQLite",
+        "completed": true,
+        "steps": 7,
+        "note": "Enter, tok, Enter, Down, Enter is enough (5). Two more were a detour to MySQL and back to see why it is off."
+      },
+      {
+        "task": "Go back and change the region",
+        "completed": true,
+        "steps": 3,
+        "note": "Esc, syd, Enter, from the database question. It opened on the region chosen before."
+      },
+      {
+        "task": "Use a database you already have",
+        "completed": true,
+        "steps": 4,
+        "note": "Typed already, Enter, no answer, r, then Enter used shop-orders."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 24,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.19
+    },
+    "openIssues": [
+      "No blind first-use result exists for this everyday component, so first-use clarity is unproven.",
+      "Minor: the short lists do not say that typing filters them.",
+      "Minor: at 480 px the line about the database that was found is cut off at the right. At 390 px the chosen region, the no-answer error and the reason MySQL is off are cut off too.",
+      "Minor: no review before creating, although the region cannot be changed later."
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

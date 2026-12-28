@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Businesses that log work first and bill later: agencies, trades, IT support, clinics, law firms.
 - Avoid when: Nothing is logged before billing, or every invoice is the same: use a form or a recurring invoice.
 - Gains: Nothing is retyped and little is forgotten; The same hour cannot be billed twice; Each line can be traced to who did what
-- Costs: Only as good as what was logged; Needs time, stock and costs in one product; No free lines: something never logged must be logged first
+- Costs: Only as good as what was logged; Needs time, stock and costs in one product; Something typed in by hand is on no job, so it has no history
 - Seen in: Clockify, Cliniko
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/from-work-done.html (add `?state=nothing-chosen`, `?state=one-line`, `?state=many`, `?state=nothing-left`, `?state=draft-made`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/from-work-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/from-work-done-phone.jpg)
@@ -18,14 +18,15 @@ Rebuild it with the product's own components.
 
 1. Customer, and "Work done up to" with a date. At the right: how many items are not billed and what they come to
 2. Groups with a tick for all: Visits and hours, Products delivered, Plans and fixed fees, Costs to pass on
-3. Row: tick, date, what and who, quantity in a small field, amount
-4. Beside it: the invoice so far, with how hours are grouped, days to pay, lines, GST and amount due
-5. After Create invoice: the draft page, and beside it the list of what each amount came from
+3. Row: tick, date, what and who, quantity and price in small fields, amount. Hours show their rate as text
+4. Below the groups: Add something not logged. What is added gets its own group, Added by hand
+5. Beside it: the invoice so far, with how hours are grouped, days to pay, lines, GST and amount due
+6. After Create invoice: the draft page, and beside it the list of what each amount came from
 
 ## Flow
 
 1. Choose the customer. The list shows how much each one has waiting
-2. Everything finished is ticked already. Untick what should wait
+2. Everything finished is ticked already. Untick what should wait, and add what nobody logged
 3. Choose how hours appear: one line per visit, per person, or one for everything
 4. Press Create invoice. The items are now marked as billed
 5. Check the draft and send it, or go back with Change what is on it
@@ -35,13 +36,14 @@ Rebuild it with the product's own components.
 - Work on a job that is not finished starts unticked and says so. So do small costs, which need a decision
 - Something already billed stays in the list, locked, with a link to its invoice. That answers "did we bill this?"
 - Grouping changes the lines only, never the total
-- A wrong quantity is put right in the row. What was logged stays beside it: "logged as 6"
+- A wrong quantity or price is put right in the row. What it was stays beside it: "logged as 6", "was 1,180.00"
 - Moving the date hides later work and sets the ticks afresh
 - Shift and a press ticks everything in between
 - Items are marked as billed when the draft is made, not when it is sent, so two people cannot bill the same work
 - Deleting the draft gives all items back, with Undo
-- A sent invoice cannot be changed. Cancel and bill again sends a credit note and brings its work back, ticked, for a new invoice
+- A sent invoice cannot be changed. Cancel and bill again sends a credit note and brings its work back, ticked, with quantities and prices to correct, for a new invoice. Undo takes the credit note back
 - A deposit the customer paid is taken off by itself, but never more than the total
+- Adding by hand asks for a name, quantity, price and GST. The new line is ticked, and the focus goes back to the button for the next one
 
 ## States
 
@@ -65,7 +67,7 @@ The list takes the whole width, with date and quantity under the name. The invoi
 ## Accessibility
 
 - Each group is a region with a name. Its tick has the mixed state
-- The name is the label of the tick, and a press anywhere in the row works too. The quantity field names its item
+- The name is the label of the tick, and a press anywhere in the row works too. The quantity and price fields name their item
 - The new total is announced after each tick
 - Locked rows are plain text with a link, not switched-off ticks
 
@@ -91,9 +93,8 @@ The list takes the whole width, with date and quantity under the name. The invoi
 
 ## Tested by agents, not by people
 
-- Feel: The least typing of all when the work is logged. You decide what goes on it instead of writing it.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 5.8 of 7
-- Easy: A forgotten cost is waiting in the list, one tick away; A wrong quantity is put right in the row, and what was logged stays visible; After sending, one button brings the work back for a new invoice
-- Hard: Something nobody logged cannot be added here; Three presses to send, because a draft is made first; On a phone the list is long before the days to pay come into view
-- Still open: No way to add a line that was never logged
-- Verdict: ship-with-caveats
+- Feel: The least typing when the work is logged. You decide what goes on it instead of writing it.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6.1 of 7
+- Easy: Quantity and price are put right in the row, and what was logged stays visible; Something nobody logged goes in with a name and a price; After sending, one button brings the work back for a new invoice
+- Hard: The page itself is only seen after making a draft; Add something not logged is below the list, so a long list hides it; On a phone the days to pay come after the whole list
+- Verdict: ship

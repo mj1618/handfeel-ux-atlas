@@ -4,7 +4,7 @@
 See which kinds sent the most last week, how many you opened, and turn those down.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Settings ask people to guess: nobody knows how much a switch will send, or what they would miss without it. This page starts from what was sent, turns the loudest kinds down in one press, and replays last week under the new choice before saving. Closest: Gmail’s list of senders by how often they write, without summaries, opened counts or a before and after. It could fail when last week was unusual, or when people read notifications without opening them.
 
@@ -20,7 +20,7 @@ A new idea of this library, not seen in a product yet. Settings ask people to gu
 
 1. Column of at most 928 px. Heading “Review your notifications”, one line of explanation.
 2. Summary between two lines: “107 last week”, the finding “Status changes, comments and new files: 85 sent, 5 opened.”, and the button “Send all 3 once a day”. After a change, a second number appears: “27 a week from now on”.
-3. One row per kind, most first: name with “What was sent”, a bar with the count, “1 of 46” opened, and a choice of Each one, Once a day, Off.
+3. One row per kind, most first: name with “What was sent”, a bar with the count, “1 of 46” opened, and a choice of Each one, Once a day, Off (the weekly summary: Every Monday, Off).
 4. Under an open row: the real notifications, with “You opened it” on those that were opened.
 5. Save bar: “3 kinds changed: 107 a week becomes 27”, Discard, Save.
 
@@ -41,6 +41,7 @@ A new idea of this library, not seen in a product yet. Settings ask people to gu
 - Opened means they went to the thing from the notification. No hidden pictures in emails to track reading.
 - Security alerts and receipts are always sent and not counted.
 - Offer it from the bell or a digest when more than about 50 a week arrive, at most every three months.
+- The weekly summary has two choices, Every Monday and Off: a digest cannot go into the daily one.
 
 ## States
 
@@ -83,3 +84,12 @@ Each kind is a block: name and “opened 1 of 46”, the bar with its count, the
 - [Notification switch list](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/switch-list.md): One switch for each kind of notification, and all go to the same places.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
 - Alternative to [Unsubscribe page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/from-the-message.md): A link in the email opens a page to stop that kind, or get it less often.
+
+## Tested by agents, not by people
+
+- Feel: Starts from the real noise, and shows the new number before anything is saved.
+- Reached 4 of 10 goals, 0.8 presses on average, ease 3.2 of 7
+- Easy: Seeing which three kinds make most of the noise; Bundling one kind once a day; Checking what would have waited
+- Hard: No choice of email or phone per kind; A long page on a phone, one block per kind
+- Still open: Needs counts of sent and opened per person. The demo’s numbers are invented.
+- Verdict: ship

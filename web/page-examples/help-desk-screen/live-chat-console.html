@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live chat console</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* shared by all help desk pages */
+  body { background: var(--surface); }
+  .app { display: flex; flex-direction: column; height: 100dvh; min-width: 0; } .app > main { flex: 1; min-height: 0; min-width: 0; }
+  .app > .ui-navbar { flex: none; } h1, h2, h3, p { text-wrap: pretty; overflow-wrap: anywhere; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+  .pic { flex: none; width: 44px; height: 44px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone, var(--surface)); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic--brown { --tone: color-mix(in oklab, var(--warn) 42%, var(--surface)); } .pic--black { --tone: color-mix(in oklab, var(--text) 52%, var(--surface)); } .pic--green { --tone: color-mix(in oklab, var(--good) 34%, var(--surface)); } .pic--sand { --tone: color-mix(in oklab, var(--warn) 18%, var(--surface)); }
+  .pic .sole { fill: color-mix(in oklab, var(--text) 30%, var(--surface)); }
+  .left { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .chats { display: flex; flex-direction: column; } .chats > * { min-width: 0; }
+  .strip { display: flex; align-items: center; gap: 16px; padding: 12px 24px; border-bottom: 1px solid var(--line); flex: none; } .strip h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .strip .ui-choice { margin-left: auto; }
+  .knock { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 24px; border-bottom: 1px solid var(--line); background: var(--wash-accent); flex: none; } .knock p { margin: 0; flex: 1 1 260px; }
+  .cols { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .chat { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--line); } .chat:first-child { border-left: 0; } .chat:focus-within .chat__head { box-shadow: inset 0 2px var(--accent); }
+  .chat__head { padding: 14px 16px 12px; border-bottom: 1px solid var(--line); } .chat__top { display: flex; align-items: center; gap: 8px; min-height: var(--h-sm); } .chat__top h2 { margin: 0; flex: 1; min-width: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chat__facts { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: var(--fs-13); } .chat__facts .pic { width: 36px; height: 36px; padding: 3px; } .chat__facts .ui-two { flex: 1; }
+  .wait { font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .log { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; } .log > :first-child { margin-top: auto; } .ui-bubble { max-width: 88%; } .typing { color: var(--text-muted); font-style: normal; font-size: var(--fs-13); padding: 2px 4px; min-height: 24px; } .typing b { font-weight: var(--fw-medium); } .sys { align-self: center; text-align: center; color: var(--text-muted); font-size: var(--fs-13); padding: 4px 0; }
+  .chat__foot { padding: 0 12px 12px; display: grid; gap: 8px; } .in { display: flex; align-items: flex-end; gap: 4px; border: 1px solid var(--line-field); border-radius: var(--r-lg); padding: 4px; } .in:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .in textarea { flex: 1; min-width: 0; min-height: 32px; max-height: 140px; field-sizing: content; padding: 6px 8px; border: 0; outline: 0; resize: none; background: none; color: inherit; font: inherit; } .in textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .chat [hidden] { display: none; } .pickbox { width: 288px; } .end { display: grid; gap: 14px; align-content: center; flex: 1; padding: 24px 20px; } .end h3, .end p { margin: 0; } .end h3 { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .goods { list-style: none; margin: 0 0 16px; padding: 0; } .goods li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+  .none { flex: 1; display: grid; place-content: center; } .phonestrip { display: none; }
+  @media (max-width: 860px) {
+    .strip { padding: 10px 16px; } .knock { padding: 12px 16px; } .chats { padding-bottom: 57px; } .cols { display: block; } .chat { height: 100%; border: 0; } .chat[data-front="false"] { display: none; } .chat:focus-within .chat__head { box-shadow: none; }
+    .phonestrip { display: flex; border-bottom: 1px solid var(--line); flex: none; } .phonestrip button { flex: 1; min-width: 0; display: grid; gap: 0; padding: 8px 10px; min-height: 52px; border: 0; border-bottom: 2px solid transparent; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .phonestrip button[aria-pressed="true"] { border-color: var(--accent); } .phonestrip b { font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .chat__top h2 { font-size: var(--fs-16); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">M</span>Mossback</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#inbox">Inbox</a><a class="ui-tab" href="#chats" aria-current="page">Chats</a><a class="ui-tab" href="#calls">Calls</a><a class="ui-tab" href="#ai-drafts">AI drafts</a><a class="ui-tab" href="#team">Team</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--1" role="img" aria-label="Nadia Haddad, you">NH</span></div>
+</header>
+<main class="chats">
+  <div class="strip"><h1 id="n"></h1><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="on" checked><span>Take new chats</span></label></div>
+  <div class="knock" id="knock" hidden></div>
+  <div class="phonestrip" id="phonestrip" role="group" aria-label="Your chats"></div>
+  <div class="cols" id="cols"></div>
+  <div class="none" id="none" hidden></div>
+</main>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#inbox"><i data-ui-icon="inbox"></i><span>Inbox</span></a><a href="#chats" aria-current="page"><i data-ui-icon="chat"></i><span>Chats</span></a><a href="#calls"><i data-ui-icon="phone"></i><span>Calls</span></a><a href="#ai-drafts"><i data-ui-icon="edit"></i><span>AI drafts</span></a><a href="#team"><i data-ui-icon="users"></i><span>Team</span></a></nav>
+</div>
+<div class="ui-popover ui-popover--flush pickbox" id="pick" popover aria-label="Saved answers"><div class="ui-listbox" id="picklist" role="listbox" aria-label="Saved answers"></div></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="mail"><i data-ui-icon="mail"></i><span>Carry on by email</span></button><button class="ui-menu__item" data-do="give"><i data-ui-icon="user"></i><span>Give to Tom</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="end"><i data-ui-icon="check"></i><span>End the chat</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="order"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Order 30481, Aisha Karim</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="goods" id="ordergoods"></ul><div class="ui-field"><label class="ui-label" for="addr">Send it to</label><textarea class="ui-textarea" id="addr" autofocus>Flat 1, 22 Jacaranda Street
+East Perth WA 6004</textarea><p class="ui-help">Not packed yet, so it can still be changed.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="save">Save address</button></div></dialog>
+<script>
+  // Mossback, an online shop for boots and outdoor shoes, on Monday 28 December 2026 at 10:40 am. About 60 messages a day.
+  // Every page of this help desk uses the same team, customers, orders and tickets. The team promises an answer within 4 hours.
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, escape: esc } = ui;
+  const TEAM = { nadia: ['Nadia Haddad', 'NH', 1], tom: ['Tom Whelan', 'TW', 2], ines: ['Ines Carvalho', 'IC', 3], kofi: ['Kofi Mensah', 'KM', 4], grace: ['Grace Liu', 'GL', 5], rachel: ['Rachel Dunn', 'RD', 6] };
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[k][2]}" aria-hidden="true">${TEAM[k][1]}</span>`;
+  const first = (name) => name.split(' ')[0];
+  const initials = (name) => { const w = name.split(' '); return w[0][0] + w.at(-1)[0]; };
+  const span = (m) => { m = Math.abs(m); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; };
+  const leftHtml = (m) => m < 0 ? `<span class="left bad">${span(m)} late</span>` : `<span class="left ${m <= 30 ? 'warn' : 'ui-muted'}">${span(m)} left</span>`;
+  const GOODS = { ridge: ['Ridge Mid boot', 249, 'boot'], fell: ['Fell Low shoe', 189, 'shoe'], harbour: ['Harbour sandal', 119, 'sandal'], sock: ['Wool sock, 2 pairs', 32, 'sock'] };
+  const DRAW = {
+    boot: '<path d="M14 7h13v13c0 4 3 5 7 6 4 1 7 3 7 7v3H14z"/><path class="sole" d="M13 36h29v4H24l-2-1h-3l-1 1h-5z"/><path d="M27 12h-5M27 17h-5M29 23l-4 3" fill="none"/>',
+    broken: '<path d="M14 7h13v13c0 4 3 5 7 6 4 1 7 3 7 7v1l-27-1z"/><path class="sole" d="M13 35l29 6-1 4-28-6z"/><path d="M27 12h-5M27 17h-5M29 23l-4 3" fill="none"/>',
+    shoe: '<path d="M7 20c5 2 10 1 13-3l5 1c3 5 8 7 13 8 3 1 4 3 4 7H7z"/><path class="sole" d="M7 33h35v4H7z"/><path d="M24 22l-4 2M28 25l-4 2" fill="none"/>',
+    sandal: '<path d="M10 30c1-7 4-12 8-14l4 3c-3 3-4 7-4 11zM26 30c1-4 3-7 6-8l5 8z"/><path class="sole" d="M7 30h34v4H7z"/>',
+    sock: '<path d="M18 7h12v18l-9 12c-3 4-9 3-10-1-1-3 1-5 3-7l4-5z"/><path d="M18 12h12" fill="none"/>' };
+  const pic = (kind, tone = 'brown', label = '') => `<svg class="pic pic--${tone}" viewBox="0 0 48 48" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${DRAW[kind]}</svg>`;
+  // customer: name, email, phone, place, customer since, orders, spent
+  const PEOPLE = {
+    hannah: ['Hannah Reid', 'hannah.reid@post.example', '0491 570 156', 'Hobart', 2023, 3, 607], omar: ['Omar Siddiqui', 'omar.siddiqui@post.example', '0491 570 157', 'Melbourne', 2026, 1, 189],
+    peter: ['Peter Novak', 'peter.novak@post.example', '0491 570 158', 'Cairns', 2024, 4, 742], chloe: ['Chloe Lambert', 'chloe.lambert@post.example', '0491 570 159', 'Sydney', 2025, 2, 438],
+    aisha: ['Aisha Karim', 'aisha.karim@post.example', '0491 570 110', 'Perth', 2026, 1, 119], isabelle: ['Isabelle Fontaine-Delacroix', 'isabelle.fontaine-delacroix@post.example', '0491 570 313', 'Canberra', 2022, 7, 1294],
+    martin: ['Martin Hale', 'martin.hale@westbrook-council.example', '(03) 5550 0142', 'Westbrook', 2021, 9, 18420], jun: ['Jun Tanaka', 'jun.tanaka@post.example', '0491 570 737', 'Brisbane', 0, 0, 0],
+    daniel: ['Daniel Costa', 'daniel.costa@post.example', '0491 571 266', 'Adelaide', 2024, 2, 308], ruby: ['Ruby Nolan', 'ruby.nolan@post.example', '0491 571 491', 'Townsville', 2026, 1, 281], elena: ['Elena Rossi', 'elena.rossi@post.example', '0491 571 804', 'Rockhampton', 2022, 5, 911] };
+  // order: bought, goods as [what, colour, size, how many], where it is
+  const ORDERS = {
+    30418: ['Sat 5 Dec', [['ridge', 'Brown', 'EU 39', 1]], 'Delivered Tue 8 Dec'], 30477: ['Sun 27 Dec', [['fell', 'Black', 'EU 44', 1]], 'Not packed yet'], 30421: ['Wed 16 Dec', [['ridge', 'Brown', 'EU 43', 1]], 'In Brisbane since Mon 21 Dec'],
+    30402: ['Fri 11 Dec', [['ridge', 'Black', 'EU 40', 1]], 'Delivered Wed 16 Dec'], 30481: ['Mon 28 Dec', [['harbour', 'Sand', 'EU 38', 1]], 'Not packed yet'], 30390: ['Wed 9 Dec', [['fell', 'Green', 'EU 41', 1]], 'Delivered Mon 14 Dec'],
+    30377: ['Tue 8 Dec', [['ridge', 'Brown', 'EU 40 to 44', 12]], 'Delivered Tue 15 Dec'], 30435: ['Thu 17 Dec', [['ridge', 'Black', 'EU 38', 1], ['sock', 'Green', 'M', 1]], 'In Brisbane since Tue 22 Dec'], 30429: ['Wed 16 Dec', [['fell', 'Green', 'EU 40', 1]], 'In Brisbane since Mon 21 Dec'] };
+  const total = (no) => ORDERS[no][1].reduce((s, [g, , , n]) => s + GOODS[g][1] * n, 0);
+  const goodsHtml = (no) => ORDERS[no][1].map(([g, colour, size, n]) => `<li>${pic(GOODS[g][2], colour.toLowerCase())}<span class="ui-two"><span>${GOODS[g][0]}</span><small>${colour}, ${size}${n > 1 ? `, ${n} pairs` : ''}</small></span><span class="ui-num">${ui.money(GOODS[g][1] * n)}</span></li>`).join('');
+  // change the text in a box the way typing does, so that undo still works
+  const retype = (box, v) => { if (box.value === v) return; box.focus({ preventScroll: true }); box.select(); if (!document.execCommand('insertText', false, v)) box.value = v; };
+
+  const el = (id) => document.getElementById(id), LIMIT = 4;
+  // wait: seconds since the customer wrote and nobody answered; null: your turn is done
+  const ALL = {
+    aisha: { c: 'aisha', on: 'Order page', order: 30481, wait: 95, facts: 'Order 30481, not packed yet', draft: '',
+      log: [['them', 'hello?'], ['me', 'Good morning, this is Nadia. How can I help?'], ['them', 'hi, i typed the wrong flat number for my order this morning'], ['me', 'Hello Aisha, that is easy to fix. What should it be?'], ['them', 'flat 7, not flat 1'], ['them', '22 Jacaranda Street, East Perth 6004']], next: ['perfect, thank you!!', 'does it still arrive this week?', 'great'] },
+    jun: { c: 'jun', on: 'Ridge Mid boot', order: 0, wait: 20, facts: 'Looks at Ridge Mid boot, $249.00', draft: 'Yes, the lining is waterproof up to the ankle',
+      log: [['them', 'Good morning'], ['me', 'Good morning, this is Nadia. How can I help?'], ['them', 'I walk my dogs before work, so my shoes are always wet.'], ['them', 'Are the Ridge Mid boots waterproof enough for wet grass and shallow creeks?']], next: ['Good. And do they run small? I wear EU 42 in most shoes.', 'OK, I will take 42. Thanks'] },
+    daniel: { c: 'daniel', on: 'Basket', order: 0, wait: null, facts: 'Basket $308.00, 2 things', draft: '', typing: 'it says expired but the email said until 31 dec',
+      log: [['them', 'Is the sale still on?'], ['me', 'Hello Daniel, this is Nadia. Yes, until Thursday 31 December.'], ['them', 'The code WINTER10 does not work'], ['me', 'Sorry about that. What does the basket say when you type it?']], next: ['It works now. Thanks!'] },
+    mei: { c: 'mei', on: 'Fell Low shoe', order: 0, wait: 8, facts: 'Looks at Fell Low shoe, $189.00', draft: '', log: [['them', 'Hi! I am between EU 38 and 39. Which one should I take?']], next: ['38.5 it is, thank you'] } };
+  PEOPLE.mei = ['Mei Lin', 'mei.lin@post.example', '', 'Melbourne', 2025, 1, 32];
+  const ANSWERS = [['Size between two', 'Between two sizes, take the larger one. The insole takes up a few millimetres after the first walks.'], ['Free returns', 'You can send them back within 30 days, unworn, and we pay for the label.'], ['New discount code', 'Here is a fresh code for you: WINTER10-B. It takes 10% off and is good until 31 December.'], ['Address changed', 'Done, I have changed the address. The parcel leaves this afternoon.'], ['Delivery time', 'Orders leave the same day until 2 pm and take 2 to 4 working days.']];
+  let chats = ['aisha', 'jun', 'daniel'], knock = false, front = 'aisha', menuFor = null, on = true;
+  const name = (k) => PEOPLE[ALL[k].c][0];
+  const clock = (s) => s < 60 ? `${s} s` : `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ''}`;
+  const waitHtml = (k) => { const w = ALL[k].wait; return ALL[k].ended ? '<span class="ui-muted">Ended</span>' : ALL[k].gone ? '<span class="ui-muted">Left</span>' : w === null ? '<span class="ui-muted">Answered</span>' : `<span class="${w >= 60 ? 'warn' : ''}">Waits ${clock(w)}</span>`; };
+  const lines = (k) => { const c = ALL[k]; return c.log.map(([who, w]) => who === 'sys' ? `<p class="sys">${esc(w)}</p>` : `<div class="ui-bubble ${who === 'me' ? 'ui-bubble--me' : ''}">${esc(w)}</div>`).join(''); };
+
+  /* one column; the text box is made once and never drawn again */
+  function add(k) {
+    const c = ALL[k], box = document.createElement('section'); box.className = 'chat'; box.dataset.k = k; box.setAttribute('aria-label', `Chat with ${name(k)}`);
+    box.innerHTML = `<header class="chat__head"><div class="chat__top"><h2>${esc(name(k))}</h2><span class="wait"></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="more" data-ui-align="end" data-menu="${k}" aria-label="More for ${esc(name(k))}">${icon('more', 'sm')}</button></div>
+      <div class="chat__facts">${c.order ? pic(GOODS[ORDERS[c.order][1][0][0]][2], ORDERS[c.order][1][0][1].toLowerCase()) : pic(k === 'mei' ? 'shoe' : k === 'daniel' ? 'sandal' : 'boot', k === 'mei' ? 'green' : 'brown')}<span class="ui-two"><span>${c.facts}</span><small>${PEOPLE[c.c][3]}, ${PEOPLE[c.c][5] ? `${PEOPLE[c.c][5]} order${PEOPLE[c.c][5] > 1 ? 's' : ''} before` : 'first visit'}</small></span>${c.order ? '<button class="ui-btn ui-btn--sm" data-ui-dialog="order">Open order</button>' : ''}</div></header>
+      <div class="log" tabindex="0" role="log" aria-label="Messages with ${esc(name(k))}"></div><div class="typing" style="padding-inline:16px"></div>
+      <div class="chat__foot" data-ui-foot><div class="in"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-saved="${k}" aria-label="Saved answers">${icon('bookmark', 'sm')}</button><textarea rows="1" aria-label="Write to ${esc(name(k))}" placeholder="Write, or # for saved answers">${esc(c.draft)}</textarea><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-send="${k}" aria-label="Send to ${esc(name(k))}">${icon('send', 'sm')}</button></div></div>`;
+    el('cols').append(box); draw(k);
+  }
+  const col = (k) => $(`.chat[data-k="${k}"]`);
+  function draw(k) {
+    const c = ALL[k], box = col(k); if (!box) return;
+    $('.wait', box).innerHTML = waitHtml(k); const log = $('.log', box); log.innerHTML = lines(k); log.scrollTop = 1e6;
+    $('.typing', box).innerHTML = c.typing ? `<b>Is typing:</b> ${esc(c.typing)}` : '';
+    if (c.gone) $('textarea', box).placeholder = 'Your answer goes by email';
+  }
+  function head() {
+    const n = chats.length; el('n').textContent = n ? `${n} of ${LIMIT} chats` : 'No chats';
+    el('phonestrip').innerHTML = chats.map((k) => `<button aria-pressed="${k === front}" data-front-k="${k}"><b>${first(name(k))}</b><span class="wait">${waitHtml(k).replace('Waits ', '')}</span></button>`).join(''); el('phonestrip').hidden = !n;
+    $$('.chat').forEach((b) => { b.dataset.front = b.dataset.k === front; });
+    el('none').hidden = n > 0; el('cols').hidden = !n;
+    if (!n) el('none').innerHTML = `<div class="ui-empty"><i data-ui-art="chat"></i><h2 class="ui-title">${on ? 'Nobody is in the chat' : 'You take no new chats'}</h2><p>${on ? 'New chats open here by themselves, with a sound. Seven people chatted with you today.' : 'Visitors see “Leave us a message” while nobody takes chats.'}</p>${on ? '' : '<div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="takeagain">Take new chats</button></div>'}</div>`, ui.enhance(el('none'));
+    el('knock').hidden = !knock; if (knock) el('knock').innerHTML = `<p><b>Mei Lin</b> waits <span class="wait" id="kw">${clock(ALL.mei.wait)}</span>. “${ALL.mei.log[0][1]}”</p><button class="ui-btn ui-btn--sm" id="topass">Pass to Tom</button><button class="ui-btn ui-btn--sm ui-btn--primary" id="totake">Take the chat</button>`;
+  }
+  function send(k) {
+    const c = ALL[k], box = $('textarea', col(k)), v = box.value.trim(); if (!v || c.ended) { box.focus(); return; }
+    box.value = ''; c.log.push(['me', v]); c.wait = null;
+    if (c.gone) { c.log.push(['sys', `Sent to ${PEOPLE[c.c][1]}`]); draw(k); head(); return; }
+    draw(k); head(); const say = c.next.shift(); if (!say) return;
+    // the customer types, then sends
+    [0.4, 0.75, 1].forEach((p, i) => setTimeout(() => { if (c.ended) return; c.typing = say.slice(0, Math.ceil(say.length * p)); draw(k); }, 1400 + i * 700));
+    setTimeout(() => { if (c.ended) return; c.typing = ''; c.log.push(['them', say]); c.wait = 0; draw(k); head(); ui.say(`${first(name(k))}: ${say}`); }, 3900);
+  }
+  function end(k, how) {
+    const c = ALL[k], box = col(k); c.back = [c.wait, c.typing]; c.ended = true; c.typing = ''; c.wait = null; if (!box) return;
+    if (how === 'give') { remove(k); ui.toast(`${name(k)} is with Tom now. He sees the whole chat.`); return; }
+    $$('.typing, .log, .chat__foot, [data-menu]', box).forEach((x) => { x.hidden = true; }); $('.wait', box).innerHTML = waitHtml(k);
+    const back = `<button class="ui-btn ui-btn--ghost" type="button" data-back="${k}">Back to the chat</button>`;
+    box.insertAdjacentHTML('beforeend', how === 'mail' ? `<form class="end" data-end="${k}"><h3 tabindex="-1">Carry on by email</h3><p class="ui-muted">${first(name(k))} gets the chat so far, and the ticket stays with you.</p><div class="ui-field"><label class="ui-label" for="m-${k}">Email</label><input class="ui-input" id="m-${k}" type="email" value="${PEOPLE[c.c][1]}"></div><div class="ui-field"><label class="ui-label" for="p-${k}">You promise an answer by</label><span class="ui-select"><select id="p-${k}"><option>Today, 5 pm</option><option>Tomorrow, noon</option></select></span></div><button class="ui-btn">Make a ticket</button>${back}</form>`
+      : `<form class="end" data-end="${k}"><h3 tabindex="-1">What was it about?</h3><fieldset class="ui-choices"><legend class="ui-sr">Topic</legend>${['Order change', 'Product question', 'Discount code', 'Something else'].map((t, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="t-${k}" ${i === (k === 'aisha' ? 0 : k === 'daniel' ? 2 : 1) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</fieldset><button class="ui-btn">Save and close</button>${back}</form>`); $('.end h3', box).focus(); head();
+  }
+  function backTo(k) {
+    const c = ALL[k], box = col(k); c.ended = false; [c.wait, c.typing] = c.back; $('.end', box).remove();
+    $$('.typing, .log, .chat__foot, [data-menu]', box).forEach((x) => { x.hidden = false; }); draw(k); head(); $('textarea', box).focus();
+  }
+  function remove(k) { const i = chats.indexOf(k); chats = chats.filter((x) => x !== k); col(k)?.remove(); front = chats[Math.min(i, chats.length - 1)]; head(); if (front && !matchMedia('(max-width:860px)').matches) $('textarea', col(front))?.focus(); }
+  function take() { knock = false; if (chats.length >= LIMIT) return; chats.push('mei'); front = 'mei'; add('mei'); head(); $('textarea', col('mei')).focus(); }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.menu) menuFor = d.menu; else if (d.send) { send(d.send); $('textarea', col(d.send)).focus(); } else if (d.frontK) { front = d.frontK; head(); $$('.chat').forEach((x) => { const l = $('.log', x); if (l) l.scrollTop = 1e6; }); }
+    else if (d.do) setTimeout(() => end(menuFor, d.do)); else if (d.back) backTo(d.back); else if (d.saved) openPick(d.saved, '');
+    else if (b.id === 'totake') take(); else if (b.id === 'topass') { knock = false; head(); ui.toast('Tom has the chat with Mei Lin'); } else if (b.id === 'takeagain') { on = el('on').checked = true; head(); }
+  });
+  document.addEventListener('submit', (e) => { e.preventDefault(); const k = e.target.dataset.end; if (!k) return; const mail = $('input[type=email]', e.target); if (mail && !/^\S+@\S+\.\S+$/.test(mail.value)) { mail.setAttribute('aria-invalid', 'true'); mail.focus(); return; } const by = $('select', e.target)?.value; remove(k); ui.toast(mail ? `Ticket #5234 for ${name(k)}, answer due ${by.toLowerCase()}` : `Chat with ${name(k)} is saved`); });
+  el('on').addEventListener('change', () => { on = el('on').checked; if (!on && knock) { knock = false; } head(); });
+  /* saved answers: # in the text box, or the bookmark */
+  let picking = null, active = 0, hits = [];
+  function openPick(k, q) {
+    picking = k; hits = ANSWERS.filter(([n, w]) => ui.matches(`${n} ${w}`, q)); active = 0; if (!hits.length) return ui.hide(el('pick'));
+    drawPick(); const t = $('textarea', col(k)); ui.show(el('pick'), t.closest('.in'), { manual: true }); t.focus();
+  }
+  const drawPick = () => { el('picklist').innerHTML = hits.map(([n, w], i) => `<div class="ui-option ${i === active ? 'is-active' : ''}" role="option" aria-selected="${i === active}" data-i="${i}"><span class="ui-two"><span>${n}</span><small>${w}</small></span></div>`).join(''); };
+  const closePick = () => { if (picking) ui.hide(el('pick')); picking = null; };
+  function usePick(i) { const t = $('textarea', col(picking)), at = t.value.lastIndexOf('#'); t.focus(); t.setSelectionRange(at < 0 ? t.value.length : at, t.value.length); const w = `${at < 0 && /\S$/.test(t.value) ? ' ' : ''}${hits[i][1]}`; if (!document.execCommand('insertText', false, w)) t.setRangeText(w); closePick(); }
+  el('picklist').addEventListener('pointerdown', (e) => { const o = e.target.closest('[data-i]'); if (o) { e.preventDefault(); usePick(+o.dataset.i); } });
+  document.addEventListener('pointerdown', (e) => { if (picking && !e.target.closest('.pickbox, [data-saved]')) closePick(); });
+  el('cols').addEventListener('input', (e) => { const k = e.target.closest('.chat')?.dataset.k, m = e.target.matches('textarea') && e.target.value.match(/#([^#\n]*)$/); if (m) openPick(k, m[1]); else closePick(); });
+  document.addEventListener('keydown', (e) => {
+    const t = e.target, k = t.closest?.('.chat')?.dataset.k;
+    if (picking) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); active = (active + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length; drawPick(); return; } if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); usePick(active); return; } if (e.key === 'Escape') { e.preventDefault(); closePick(); return; } }
+    if (t.matches('.in textarea') && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(k); }
+    if (e.altKey && /^Digit[1-4]$/.test(e.code) && chats[+e.code.at(-1) - 1]) { e.preventDefault(); front = chats[+e.code.at(-1) - 1]; head(); $('textarea', col(front))?.focus(); }
+    if (e.altKey && e.code === 'Digit0') { const w = chats.filter((x) => ALL[x].wait !== null).sort((a, b) => ALL[b].wait - ALL[a].wait)[0]; if (w) { e.preventDefault(); front = w; head(); $('textarea', col(w)).focus(); } }
+  });
+  el('cols').addEventListener('focusin', (e) => { const k = e.target.closest('.chat')?.dataset.k; if (k && k !== front) { front = k; head(); } });
+  el('ordergoods').innerHTML = goodsHtml(30481);
+  el('order').addEventListener('close', () => { if (el('order').returnValue !== 'save') return; ALL.aisha.log.push(['sys', `Address changed to ${el('addr').value.trim().replace(/\n/g, ', ')}. Aisha has not been told yet.`]); draw('aisha'); });
+  setInterval(() => { [...chats, ...(knock ? ['mei'] : [])].forEach((k) => { const c = ALL[k]; if (c.wait !== null) c.wait++; const w = col(k) && $('.wait', col(k)); if (w) w.innerHTML = waitHtml(k); const p = $(`[data-front-k="${k}"] .wait`); if (p) p.innerHTML = waitHtml(k).replace('Waits ', ''); }); if (knock) el('kw').textContent = clock(ALL.mei.wait); }, 1000);
+
+  if (ui.state === 'new-chat') knock = true;
+  if (ui.state === 'four-chats') chats.push('mei');
+  if (ui.state === 'customer-left') { ALL.aisha.gone = true; ALL.aisha.wait = null; ALL.aisha.log.push(['sys', 'Aisha closed the page 2 minutes ago. Your answer goes to her by email.']); }
+  if (ui.state === 'no-chats') chats = [];
+  if (ui.state === 'not-taking') { chats = []; on = el('on').checked = false; }
+  front = chats[0]; chats.forEach(add); head(); if (ui.state === 'chat-ended') end('daniel', 'end'), document.activeElement.blur(), front = 'daniel', head();
+</script>
+</body>
+</html>

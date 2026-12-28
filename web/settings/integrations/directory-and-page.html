@@ -26,9 +26,10 @@ body { background: var(--surface); }
 .data { width: 100%; border-collapse: collapse; } .data :is(th, td) { padding: 10px 12px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); font-weight: inherit; } .data thead th { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); padding-top: 0; } .data td:first-child { font-weight: var(--fw-medium); width: 26%; } .data td:nth-child(2) { width: 24%; }
 .bul { margin: 0; padding-left: 18px; display: grid; gap: 6px; } .never { margin: 12px 0 0; display: flex; gap: 8px; color: var(--text-muted); } .never .ui-icon { flex: none; }
 .first { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .first li { display: grid; grid-template-columns: 44px minmax(0, 1fr); padding: 9px 0; border-bottom: 1px solid var(--line); } .first b { font-variant-numeric: tabular-nums; }
-.ask { display: grid; gap: 8px; }
+.on .ui-status { font-size: var(--fs-13); }
 @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; } .cats { position: static; display: flex; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; gap: 6px; } .cats .ui-nav__item { width: auto; flex: none; border: 1px solid var(--line-press); min-height: 44px; } }
-@media (max-width: 640px) { .ui-alert:has(> .ui-btn) { flex-wrap: wrap; } .ui-alert > .ui-alert__body { flex-basis: 70%; } .ui-alert > .ui-btn { margin-left: 30px; } .grid { gap: 0; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line); } .app { border-width: 0 0 1px; border-radius: 0; padding-inline: 0; min-height: 0; } .app p { grid-column: 2; margin-top: 2px; } .top .ui-btn--primary { width: 100%; height: 44px; } }
+@media (max-width: 640px) { .data thead { position: absolute; clip-path: inset(50%); } .data tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0; border-bottom: 1px solid var(--line); } .data tbody td { border: 0; padding: 0; width: auto !important; } .data td:last-child { grid-column: 1 / -1; color: var(--text-muted); } .top .ui-btn { height: 44px; }
+  .ui-alert:has(> .ui-btn) { flex-wrap: wrap; } .ui-alert > .ui-alert__body { flex-basis: 70%; } .ui-alert > .ui-btn { margin-left: 30px; } .grid { gap: 0; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line); } .app { border-width: 0 0 1px; border-radius: 0; padding-inline: 0; min-height: 0; } .app p { grid-column: 2; margin-top: 2px; } .top .ui-btn--primary { width: 100%; height: 44px; } }
 @media (max-width: 640px) { .ui-select > select { height: 44px; } .ui-btn.ui-btn--icon:not(.ui-control *) { min-width: 44px; } }
 </style>
 </head>
@@ -45,6 +46,11 @@ body { background: var(--surface); }
   <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="con-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
   <div class="ui-dialog__body ui-stack" id="con-b"></div>
   <div class="ui-dialog__foot"><button class="ui-btn" id="con-back">Cancel</button><button class="ui-btn ui-btn--primary" id="con-go"><span></span></button></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="d-cut">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cut-t"></h2></div><div class="ui-dialog__body"><p id="cut-b" style="margin:0"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Disconnect</button></div>
 </dialog>
 <dialog class="ui-dialog ui-dialog--sheet" id="d-ask">
   <button class="ui-sheet__grip" type="button"></button>
@@ -75,29 +81,34 @@ const APPS = [
   ['Clearview Charts', 6, 'Sales, stock and margins in one report.', 'analytics dashboard bi'], ['Sheetlink', 6, 'Fills a spreadsheet with orders every night.', 'excel export table'], ['Forecaster', 6, 'Works out what to order from last year’s sales.', 'stock planning'],
   ['Cabinet', 7, 'Saves every invoice and packing slip in a folder.', 'documents storage pdf'], ['Signwell Forms', 7, 'Collects a signature for trade accounts.', 'documents contract'],
 ].map(([name, cat, does, words, on], i) => ({ id: i, name, cat, does, words, on: !!on }));
+const WAS_ON = APPS.filter((a) => a.on), BOOKS = APPS.find((a) => a.name === 'Bramble Books'), MAIL = APPS.find((a) => a.name === 'Postbox Mail');
+/* A card never says Connected while the connection has stopped */
+const how = (a) => a.stopped ? '<span class="ui-status ui-status--stopped ui-status--bad">Stopped</span>' : a.paused ? '<span class="ui-status ui-status--stopped">Paused</span>' : `${ui.icon('check', 'sm')}Connected`;
 const SWIFT = 2; /* the app the states open */
 let cat = -1, canAdd = true, asked = new Set(), app = null, step = 0, choice = 'new', run = 0, scroll = 0;
 
 function start(state) {
-  run++; ['d-con', 'd-ask'].forEach((d) => $(d).open && ui.close(d)); cat = -1; asked = new Set(); choice = 'new'; canAdd = state !== 'needs-approval'; APPS[SWIFT].on = state === 'connected'; $('q').value = state === 'nothing-found' ? 'fax' : ''; app = null;
+  run++; ['d-con', 'd-ask', 'd-cut'].forEach((d) => $(d).open && ui.close(d)); cat = -1; asked = new Set(); choice = 'new'; canAdd = state !== 'needs-approval'; APPS.forEach((a) => { a.on = WAS_ON.includes(a); a.stopped = a === BOOKS; a.paused = a === MAIL; a.phone = true; a.again = false; a.fresh = ''; }); APPS[SWIFT].on = state === 'connected'; $('q').value = state === 'nothing-found' ? 'fax' : ''; app = null;
   if (['app-page', 'connected', 'needs-approval'].includes(state)) return show(APPS[SWIFT]); browse();
 }
-const card = (a) => { const q = $('q').value.trim(); return `<li><button class="app" data-app="${a.id}">${mark(a.name)}<b>${ui.mark(a.name, q)}</b><small class="kind">${CATS[a.cat]}${a.on ? `<span class="on">${ui.icon('check', 'sm')}Connected</span>` : ''}</small><p>${ui.mark(a.does, q)}</p></button></li>`; };
+const card = (a) => { const q = $('q').value.trim(); return `<li><button class="app" data-app="${a.id}">${mark(a.name)}<b>${ui.mark(a.name, q)}</b><small class="kind">${CATS[a.cat]}${a.on ? `<span class="on">${how(a)}</span>` : ''}</small><p>${ui.mark(a.does, q)}</p></button></li>`; };
 function browse() {
   app = null; $('browse').hidden = false; $('detail').hidden = true;
-  const q = $('q').value.trim(), hit = APPS.filter((a) => ui.matches(`${a.name} ${a.does} ${CATS[a.cat]} ${a.words}`, q)), list = hit.filter((a) => cat < 0 || a.cat === cat);
+  const q = $('q').value.trim(), hit = APPS.filter((a) => ui.matches(`${a.name} ${a.does} ${CATS[a.cat]} ${a.words}${a.cat ? '' : ' post parcel delivery'}`, q)), list = hit.filter((a) => cat < 0 || a.cat === cat);
   $('cats').innerHTML = [-1, ...CATS.keys()].map((c) => `<button class="ui-nav__item" aria-pressed="${c === cat}" data-cat="${c}"><span>${c < 0 ? 'All' : CATS[c]}</span><small>${c < 0 ? hit.length : hit.filter((a) => a.cat === c).length}</small></button>`).join('');
   const on = list.filter((a) => a.on), off = list.filter((a) => !a.on), sect = (t, l) => l.length ? `<section class="sect"><h2>${t}<span>${l.length}</span></h2><ul class="grid">${l.map(card).join('')}</ul></section>` : '';
   $('count').textContent = q || cat >= 0 ? `${many(list.length, 'app')} found` : '';
   $('results').innerHTML = list.length ? (q || cat >= 0 ? `<section class="sect"><h2>${cat < 0 ? 'Found' : CATS[cat]}<span>${list.length}</span></h2><ul class="grid">${[...off, ...on].sort((a, b) => ui.matches(b.name, q) - ui.matches(a.name, q)).map(card).join('')}</ul></section>` : sect('Connected', on) + sect('More apps', off))
     : `<div class="ui-empty"><h3>No app for “${esc(q)}”${cat >= 0 ? ` in ${CATS[cat]}` : ''}</h3><p>Tell us what you need, or connect it yourself with an API key.</p><div class="ui-empty__actions">${cat >= 0 && hit.length ? `<button class="ui-btn ui-btn--primary" data-cat="-1">Show ${many(hit.length, 'app')} in other groups</button>` : `<button class="ui-btn ui-btn--primary" data-suggest>Ask for “${esc(q)}”</button>`}<button class="ui-btn" data-clearall>Clear the search</button></div></div>`;
 }
+const thing = (a) => a.cat === 4 ? 'customers' : 'orders'; /* what an app begins with */
 const COURIER = { access: [['Orders', 'Reads', 'Number, weight and delivery date, once an order is packed'], ['Customers', 'Reads', 'Name, delivery address and phone of those orders'], ['Tracking', 'Changes', 'Adds a tracking number and marks the order as sent']], never: 'Prices, payments, invoices and customers without an order.' };
 const generic = (a) => ({ access: [['Orders', 'Reads', 'Number, date, items and total'], ['Customers', 'Reads', 'Name and email of those orders'], ...(a.cat === 1 || a.cat === 2 || a.cat === 3 ? [['Payments', 'Changes', 'Marks an order as paid']] : [])], never: 'Staff records, passwords and bank details.' });
+const MAILING = { access: [['Customers', 'Reads', 'Name and email of those who said yes to news']], never: 'Orders, prices, invoices and customers who said no.' };
 function show(a) {
-  app = a; const d = a.id === SWIFT ? COURIER : generic(a), sent = asked.has(a.id);
-  const act = a.on ? '<button class="ui-btn" data-manage>Manage</button>' : canAdd ? '<button class="ui-btn ui-btn--primary" data-connect>Connect</button>' : sent ? '<button class="ui-btn" data-unask>Cancel request</button>' : '<button class="ui-btn ui-btn--primary" data-ask>Ask an admin to connect</button>';
-  const note = a.on ? `<div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Connected</p><p>${a.id === SWIFT ? choice === 'open' ? '12 open orders were sent. New ones follow by themselves.' : 'The next order you pack gets its label from Swiftlane.' : 'It runs by itself. Look in Connections to see that it works.'}</p></div>${a.id === SWIFT ? '<button class="ui-btn ui-btn--sm" data-test>Make a test label</button>' : ''}</div>` : sent ? '<div class="ui-alert ui-alert--info"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p>You asked Isobel Tan and Marcus Webb just now. You get an email when one of them answers.</p></div></div>' : !canAdd ? '<div class="ui-alert ui-alert--info"><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>Only owners and admins can connect apps here.</p></div></div>' : '';
+  app = a; const d = a.cat === 0 ? COURIER : a.cat === 4 ? MAILING : generic(a), sent = asked.has(a.id);
+  const act = a.on ? (canAdd ? '<button class="ui-btn" data-cut>Disconnect</button>' : '') : canAdd ? '<button class="ui-btn ui-btn--primary" data-connect>Connect</button>' : sent ? '<button class="ui-btn" data-unask>Cancel request</button>' : '<button class="ui-btn ui-btn--primary" data-ask>Ask an admin to connect</button>';
+  const note = a.stopped && a.on ? `<div class="ui-alert ui-alert--bad"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Stopped since Tuesday 22 December</p><p>${esc(a.name)} signed us out, because its password was changed. 14 invoices are waiting here.</p></div>${canAdd ? '<button class="ui-btn ui-btn--primary ui-btn--sm" data-reconnect><span>Sign in again</span></button>' : ''}</div>` : a.paused && a.on ? '<div class="ui-alert ui-alert--info"><i data-ui-icon="pause"></i><div class="ui-alert__body"><p class="ui-alert__title">Paused</p><p>Chloe Nguyen paused it on Friday 18 December.</p></div></div>' : a.on ? `<div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Connected</p><p>${a.fresh === 'open' ? `12 ${thing(a)} were sent. New ones follow by themselves.` : a.id === SWIFT ? 'The next order you pack gets its label from Swiftlane.' : a.fresh ? `Turned on just now. New ${thing(a)} follow by themselves.` : a.again ? 'You are signed in again. The 14 waiting invoices were sent.' : 'It runs by itself. The last run was a few minutes ago.'}</p></div>${a.id === SWIFT ? '<button class="ui-btn ui-btn--sm" data-test>Make a test label</button>' : ''}</div>` : sent ? '<div class="ui-alert ui-alert--info"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p>You asked Isobel Tan and Marcus Webb just now. You get an email when one of them answers.</p></div></div>' : !canAdd ? '<div class="ui-alert ui-alert--info"><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>Only owners and admins can connect apps here.</p></div></div>' : '';
   $('detail').innerHTML = `<button class="ui-btn ui-btn--ghost back" data-back>${ui.icon('arrow-left')}All integrations</button>
     <header class="top">${mark(a.name, 'xl')}<div><h1 tabindex="-1">${esc(a.name)}</h1><p>${esc(a.does)}</p></div>${act}</header>${note}
     <div class="ui-with-aside"><div class="ui-stack ui-stack--lg">
@@ -110,16 +121,16 @@ function show(a) {
 function conStep(n) {
   step = n; const a = app, go = $('con-go'); go.removeAttribute('aria-busy'); $('con-t').textContent = [`Connect ${a.name}`, `First run: nothing has been sent yet`][n];
   go.firstElementChild.textContent = [`Sign in to ${a.name}`, choice === 'new' ? 'Turn it on' : 'Turn on and send 12'][n]; $('con-back').textContent = n ? 'Back' : 'Cancel';
-  $('con-b').innerHTML = n === 0 ? `<fieldset class="ui-choices"><legend>Which orders should it start with?</legend>
+  $('con-b').innerHTML = n === 0 ? `<fieldset class="ui-choices"><legend>Which ${thing(a)} should it start with?</legend>
       <label class="ui-choice"><input class="ui-radio" type="radio" name="from" value="new" ${choice === 'new' ? 'checked' : ''}><span class="ui-choice__text"><span>Only new ones</span><span class="ui-small ui-muted">Everything from now on</span></span></label>
-      <label class="ui-choice"><input class="ui-radio" type="radio" name="from" value="open" ${choice === 'open' ? 'checked' : ''}><span class="ui-choice__text"><span>New ones and the 14 open orders</span><span class="ui-small ui-muted">You see what would happen before it does</span></span></label></fieldset>
-      ${a.id === SWIFT ? '<label class="ui-choice"><input class="ui-check" type="checkbox" checked><span class="ui-choice__text"><span>Give the courier the phone number</span><span class="ui-small ui-muted">Drivers call when nobody opens. You can leave it out</span></span></label>' : ''}<p class="ui-small ui-muted" style="margin:0">You sign in at ${esc(a.name)}. We never see the password.</p>`
-    : choice === 'new' ? `<p style="margin:0">You are signed in. No order is touched now. The next one that is ready goes to ${esc(a.name)}.</p>` : `<ul class="first"><li><b>12</b><span>open orders go to ${esc(a.name)}</span></li><li><b>1</b><span>is left out, because it has a tracking number: Order 4298</span></li><li><b>1</b><span>needs a shorter address first: Order 4311, Harbour Café</span></li></ul><p class="ui-small ui-muted" style="margin:0">You can take each one back until the courier picks it up.</p>`;
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="from" value="open" ${choice === 'open' ? 'checked' : ''}><span class="ui-choice__text"><span>New ones and the 14 ${a.cat === 4 ? 'who said yes to news' : 'open orders'}</span><span class="ui-small ui-muted">You see what would happen before it does</span></span></label></fieldset>
+      ${a.id === SWIFT ? `<label class="ui-choice"><input class="ui-check" id="con-phone" type="checkbox" ${a.phone ? 'checked' : ''}><span class="ui-choice__text"><span>Give the courier the phone number</span><span class="ui-small ui-muted">Drivers call when nobody opens. You can leave it out</span></span></label>` : ''}<p class="ui-small ui-muted" style="margin:0">You sign in at ${esc(a.name)}. We never see the password.</p>`
+    : choice === 'new' ? `<p style="margin:0">You are signed in. Nothing is sent now. ${a.cat === 4 ? 'The next customer who says yes to news' : 'The next order that is ready'} goes to ${esc(a.name)}.</p>` : a.cat ? `<ul class="first"><li><b>12</b><span>${thing(a)} go to ${esc(a.name)}</span></li><li><b>2</b><span>are left out, because they are already there</span></li></ul>` : `<ul class="first"><li><b>12</b><span>open orders go to ${esc(a.name)}</span></li><li><b>1</b><span>is left out, because it has a tracking number: Order 4298</span></li><li><b>1</b><span>needs a shorter address first: Order 4311, Harbour Café</span></li></ul><p class="ui-small ui-muted" style="margin:0">You can take each one back until the courier picks it up.</p>`;
 }
 $('con-go').onclick = async () => {
   const go = $('con-go'), mine = run; if (go.getAttribute('aria-busy')) return; go.setAttribute('aria-busy', 'true');
-  if (step === 0) { choice = document.querySelector('[name=from]:checked').value; await wait(900); if (mine === run) { conStep(1); go.focus(); } return; }
-  await wait(700); if (mine !== run) return; app.on = true; ui.close('d-con'); show(app); $('detail').querySelector('h1').focus(); ui.say(`${app.name} is connected`);
+  if (step === 0) { choice = document.querySelector('[name=from]:checked').value; if ($('con-phone')) app.phone = $('con-phone').checked; await wait(900); if (mine === run) { conStep(1); go.focus(); } return; }
+  await wait(700); if (mine !== run) return; app.on = true; app.fresh = choice; ui.close('d-con'); show(app); $('detail').querySelector('h1').focus(); ui.say(`${app.name} is connected`);
 };
 $('con-back').onclick = () => step ? conStep(0) : ui.close('d-con');
 $('f-ask').onsubmit = (e) => { e.preventDefault(); asked.add(app.id); ui.close('d-ask'); show(app); ui.toast('Request sent'); };
@@ -133,10 +144,13 @@ document.addEventListener('click', (e) => {
   if (t.matches('[data-connect]')) { choice = 'new'; conStep(0); ui.open('d-con', t); }
   if (t.matches('[data-ask]')) { $('ask-t').textContent = `Ask for ${app.name}`; ui.open('d-ask', t); }
   if (t.matches('[data-unask]')) { asked.delete(app.id); show(app); ui.toast('Request cancelled'); }
-  if (t.matches('[data-manage]')) ui.toast(`This opens ${app.name} in Connections`);
+  if (t.matches('[data-cut]')) { $('cut-t').textContent = `Disconnect ${app.name}?`; $('cut-b').textContent = `Everything already in ${app.name} and here stays. Nothing new moves between them.${app.stopped ? ' The 14 waiting invoices will not be sent.' : ''}`; ui.open('d-cut', t); }
+  if (t.matches('[data-reconnect]') && !t.getAttribute('aria-busy')) signIn(t);
   if (t.matches('[data-test]')) ui.toast('Test label made. It costs nothing and no courier comes');
   if (t.matches('a[href^="#"]')) { e.preventDefault(); ui.toast('This opens a page about it'); }
 });
+async function signIn(btn) { const mine = run, a = app; btn.setAttribute('aria-busy', 'true'); await wait(1100); if (mine !== run) return; a.stopped = false; a.again = true; if (app !== a) return; show(a); $('detail').querySelector('h1').focus({ preventScroll: true }); ui.say(`${a.name} works again. 14 invoices were sent`); }
+$('d-cut').addEventListener('close', () => { if ($('d-cut').returnValue !== 'yes') return; app.on = app.stopped = app.paused = app.again = false; app.fresh = ''; show(app); $('detail').querySelector('h1').focus({ preventScroll: true }); ui.toast(`${app.name} is disconnected`); });
 $('q').addEventListener('input', browse);
 document.addEventListener('ui:state', (e) => start(e.detail.state));
 </script>

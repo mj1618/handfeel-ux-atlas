@@ -21,7 +21,7 @@ Rebuild it with the product's own components.
 3. Row of tabs: Latest, Projects 41, Gallery 24, Services 6, Reviews 19, About. The number stands after the name
 4. Latest: the things they did, newest first. Beside it the next event and how fast they answer
 5. Projects: search, order (Newest, A to Z) and rows with a small picture, title, type and client, date and how long it took
-6. Gallery: a grid of pictures. Services: rows with price, time, "Available" or "Full until 1 March", and Ask. Reviews: rows with stars, the average beside them (above them on a phone). About: words at the left, facts and checks at the right
+6. Gallery: a grid of pictures. Services: rows with price, time, "Available" or "Full until 1 March", and Ask. Reviews: rows with stars; the average and the order (Newest, Lowest first) beside them, above them on a phone. About: words at the left, facts and checks at the right
 
 ## Flow
 
@@ -42,6 +42,8 @@ Rebuild it with the product's own components.
 - Latest shows 8, then "Show older" adds 8 more. Projects shows 12, then 12 more, with "12 of 41"
 - Events and recommendations are one line. Posts and answers get their text, and a finished project gets text and picture
 - Asking to book needs a service and two dates. The row then says "Asked for 11 to 22 January", and Undo is offered. A full service has no Ask button
+- Back closes an opened picture first and leaves the page only after that
+- A double press on Follow or Send counts once, and never presses what lies under a box that has just closed
 
 ## States
 
@@ -99,9 +101,9 @@ Picture of 72 px beside the name, then line, counts, people in common and two eq
 
 ## Tested by agents, not by people
 
-- Feel: Familiar at once. Counts in the tabs say where to press. Proof is split over two tabs.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 5.7 of 7
-- Easy: The first press was right for every goal; The tabs stay at the top, so changing from pictures to reviews never needs a scroll; On a desktop Follow and Message stay in the row of tabs
-- Hard: The two less happy reviews have to be found by eye among 19; On a phone two of the six tabs cannot be read without moving the row
-- Still open: On a phone Follow and Message are out of reach once the header has scrolled away; The reviews have no order and no filter
+- Feel: Known at once. The number in each tab says where to press, and the tabs stay while you read.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.2 of 7
+- Easy: Any kind of thing in one press from any point of the page; The price of every service stands in one list; The arrow keys go through the tabs, and the address follows
+- Hard: A date in the middle of the year means pressing Show older and scrolling; On a phone two of the six tabs start out of sight
+- Still open: On a phone Follow and Message are out of reach once the header has scrolled away
 - Verdict: ship

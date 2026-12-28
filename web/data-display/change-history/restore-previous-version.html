@@ -28,7 +28,7 @@
   .doc { max-width: 720px; margin: 0 auto; padding: var(--sp-5) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
   .doc:focus { outline: none; }
   .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); }
-  .group h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .group h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); padding: 0 8px 6px; margin-inline: -8px; border-bottom: 1px solid var(--line); }
   .f { display: grid; grid-template-columns: 24px minmax(96px, 132px) minmax(0, 1fr); gap: 0 var(--sp-2); padding: 10px 8px; margin: 0 -8px; border-bottom: 1px solid var(--line); line-height: 20px; }
   .f:last-child { border-bottom: 0; }
   .is-now .f { grid-template-columns: minmax(96px, 156px) minmax(0, 1fr); } .is-now .f > span:first-child { display: none; }
@@ -119,12 +119,13 @@
   const differs = () => { const v = recordAt(at), n = now(); return KEYS.filter((k) => v[k] !== n[k]); };
   /* bank details never come back this way: the person confirms them */
   const canPut = () => differs().filter((k) => k !== 'bank'), chosen = () => canPut().filter((k) => !off.has(k));
-  const lastBy = (k) => { const s = SAVES.findLast((x) => k in x.set); return s ? `${WHO[s.by].name}, ${day(s.at).replace('Today', 'today')}` : ''; };
+  const lastBy = (k) => { const s = SAVES.findLast((x) => k in x.set); return s ? `${WHO[s.by].name}, ${day(s.at).replace('Today', 'today')}${s.why && !s.back ? `: ${s.why.charAt(0).toLowerCase()}${s.why.slice(1)}` : ''}` : ''; };
   const many = (n) => `${n} ${n === 1 ? 'field' : 'fields'}`;
   const drawList = () => $$('[data-list]').forEach((el) => { el.innerHTML = `<ul>${SAVES.map((s, i) => { const c = Object.keys(s.set);
     return `<li><button class="v" type="button" data-ver="${i}" ${i === at ? 'aria-current="true"' : ''}>${face(s.by)}<span><b>${when(s.at)}</b><small>${i === last() ? 'How it is now. ' : ''}${h(WHO[s.by].name)}${s.made ? ' created the record' : s.why && s.back ? `: ${s.why}` : `: ${c.length > 2 ? many(c.length) : c.map((k) => LABEL[k].toLowerCase()).join(', ')}`}</small></span></button></li>`; }).reverse().join('')}</ul>`; });
   const drawButtons = () => { const n = chosen().length, all = canPut().length, view = ui.state === 'view-only';
     $$('[data-restore]').forEach((b) => { b.hidden = at === last() || view; b.disabled = !n; b.textContent = !n ? 'Restore' : n === all ? `Restore ${n === 1 ? '1 field' : `all ${n} fields`}` : `Restore ${n} of ${all} fields`; });
+    const box = $('#every'); if (box) { box.checked = n === all; box.indeterminate = n > 0 && n < all; }
     $('.foot').hidden = at === last() || view; $('#latest').hidden = at === last(); };
   const row = (k, v, n) => { const same = v[k] === n[k], view = ui.state === 'view-only';
     if (same) return `<div class="f"><span></span><span class="f__l">${LABEL[k]}</span><span>${h(v[k])}</span></div>`;
@@ -135,12 +136,13 @@
     $('#sub').textContent = at === last() ? 'The record as it is now' : `The record as it was after ${WHO[s.by].name} saved it at ${clock(s.at)}`;
     $('#doc').innerHTML = `${done && at === last() ? `<div class="ui-alert ui-alert--good" role="status">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${done.n === 1 ? '1 field' : `${done.n} fields`} restored from ${done.day}</p><p>${h(done.names)}. Everything else stayed as it was.</p></div><button class="ui-btn ui-btn--sm" id="undo">Undo</button></div>` : ''}
       ${ui.state === 'view-only' && at !== last() ? `<div class="ui-alert">${icon('lock')}<div class="ui-alert__body"><p>You can look at versions. Payroll managers can restore them.</p></div></div>` : ''}
-      ${at === last() ? (done ? '' : '<p class="ui-muted">Choose an earlier version to see what was different then.</p>') : d.length ? `<div class="tools"><p><b class="ui-strong">${many(d.length)} ${d.length === 1 ? 'was' : 'were'} different</b> then</p><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="diff" ${diffOnly ? 'checked' : ''}><span>Only what differs</span></label></div>` : '<p>Same as now. There is nothing to restore.</p>'}
+      ${at === last() ? (done ? '' : '<p class="ui-muted">Choose an earlier version to see what was different then.</p>') : d.length ? `<div class="tools">${canPut().length > 1 && ui.state !== 'view-only' ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="every" aria-label="Restore all of them"><span><b class="ui-strong">${many(d.length)} differed</b> then</span></label>` : `<p><b class="ui-strong">${many(d.length)} differed</b> then</p>`}<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="diff" ${diffOnly ? 'checked' : ''}><span>Only what differs</span></label></div>` : '<p>Same as now. There is nothing to restore.</p>'}
       ${FIELDS.map(([name, f]) => { const keys = f.map(([k]) => k).filter((k) => at === last() || !diffOnly || d.includes(k)); return keys.length ? `<section class="group"><h2>${name}</h2>${keys.map((k) => row(k, v, n)).join('')}</section>` : ''; }).join('')}`;
     $('#doc').classList.toggle('is-now', at === last()); drawButtons(); };
   const all = () => { drawList(); draw(); };
   document.addEventListener('change', (e) => { const t = e.target;
     if (t.dataset.k) { t.checked ? off.delete(t.dataset.k) : off.add(t.dataset.k); t.closest('.f').classList.toggle('is-on', t.checked); drawButtons(); ui.say($('[data-restore]').textContent); }
+    if (t.id === 'every') { t.checked ? off.clear() : canPut().forEach((k) => off.add(k)); draw(); $('#every').focus(); ui.say($('[data-restore]').textContent); }
     if (t.id === 'diff') { diffOnly = t.checked; draw(); $('#diff').focus(); } });
   document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.ver) { const inList = !!b.closest('.vers'), inSheet = !!b.closest('dialog'); at = b.dataset.ver === 'last' ? last() : +b.dataset.ver; off.clear(); done = null; all(); scrollTo(0, 0); if (inSheet) ui.close('sheet'); if (inList) $(`.vers [data-ver="${at}"]`).focus(); else $('#doc').focus({ preventScroll: true }); ui.say(`${$('#title').textContent}. ${differs().length} fields differ from now`); }

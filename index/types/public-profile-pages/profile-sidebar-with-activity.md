@@ -40,6 +40,9 @@ Rebuild it with the product's own components.
 - The list starts with 8 entries, "Show older" adds 8. A chosen month shows all of its entries
 - The person picks up to three things. Without a choice, that block is not there
 - The left column scrolls with the page. It is longer than most windows, so it does not stick
+- The page behind Reviews 19 has the order Newest or Lowest first
+- Back closes an opened picture first and leaves the page only after that
+- A double press on Follow or Send counts once, and never presses what lies under a box that has just closed
 
 ## States
 
@@ -60,7 +63,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Picture of 72 px beside the name, then line, buttons, counts and people in common. All other facts fold into "More about Nerys". Then the strip with one letter per month, the list, and the picked things last as a row that scrolls sideways.
+Picture of 72 px beside the name, then line, buttons, counts and people in common. All other facts fold into "Services, reviews and facts", which then reads "Show less". The top bar shows the name once the header has gone. Then the strip with one letter per month, the list, and the picked things last as a row that scrolls sideways.
 
 ## Accessibility
 
@@ -94,9 +97,9 @@ Picture of 72 px beside the name, then line, buttons, counts and people in commo
 
 ## Tested by agents, not by people
 
-- Feel: The bars and the dates say she is busy before anything is pressed. Proof is there, low in the side column.
-- Reached 10 of 10 goals, 1.2 presses on average, ease 5.8 of 7
-- Easy: Who she is and how active is one look, at both widths; Pressing a month shows only that month, and an empty month says so; Three chosen pictures at the top open large in one press on a desktop
-- Hard: On a phone the checks and the way to the reviews are folded away; The buttons leave the screen with the left column
+- Feel: A look says whether she is still around, and one press on a month says with what.
+- Reached 10 of 10 goals, 2.1 presses on average, ease 6.6 of 7
+- Easy: The only layout that answered the question about June in one press; Each kind has its own page, one press away on a desktop; An empty month says that it is empty
+- Hard: On a phone all links to work, services and reviews are behind one fold; Follow and Message leave the screen with the left column
 - Still open: Follow and Message are out of reach further down, at both widths
 - Verdict: ship

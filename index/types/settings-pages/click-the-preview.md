@@ -102,6 +102,8 @@ The invoice is on top, redrawn in one column so that it stays readable. Every pa
 - [Searchable settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/find-the-setting.md): Type a word, see matching settings with their values, and jump to the right row.
 - [WYSIWYG invoice editor](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/write-on-the-invoice.md) in Invoice editors: Click any part of the finished invoice and type there. There is no separate form.
 - [Appearance settings with previews](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
+- Alternative to [Section-based page builder](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/section-builder.md) in Page builders and publishing: Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
+- Alternative to [Inline visual editing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/inline-editing.md) in Page builders and publishing: Press a text or picture on the finished page and change it right there. The design stays locked.
 
 ## Tested by agents, not by people
 

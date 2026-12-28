@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task assigned to an agent</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  .stage { max-width: 824px; margin: 0 auto; padding: 32px; display: grid; gap: var(--sp-4); }
+  .job { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; }
+  .job__head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3); padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .job__head > div { flex: 1 1 240px; min-width: 0; } .job__head h1, .job__head h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .job__head p { margin: 2px 0 0; color: var(--text-muted); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; background: var(--surface); flex: none; }
+  .mark--done { border-color: transparent; background: var(--surface-2); color: var(--text); } .mark--now { border-color: var(--accent); color: var(--accent); } .mark--stop { border-color: var(--warn); color: var(--warn); }
+  h1:focus, h2:focus, h3:focus { outline: none; } h1:focus-visible, h2:focus-visible, h3:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 0 0 24px; } .job { border-width: 0 0 1px; border-radius: 0; } .job__head { padding: 16px; } .try { padding: 0 16px; } }
+  /* ---- this option ---- */
+  body { background: var(--surface); }
+  .rec { max-width: 1080px; margin: 0 auto; padding: 28px 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 0 48px; }
+  .rec__main { min-width: 0; } .rec h1 { margin: 4px 0 8px; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .rec h2 { margin: 28px 0 12px; font-size: var(--fs-16); line-height: 24px; }
+  .side { display: grid; align-content: start; gap: 2px; margin: 0; } .side > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; min-height: 40px; } .side dt { color: var(--text-muted); font-size: var(--fs-13); } .side dd { margin: 0; min-width: 0; } .side .ui-btn { max-width: 100%; margin-left: -10px; padding-inline: 10px; } .side .ui-btn .ui-person { min-width: 0; } .side__note { margin: 8px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .bot { background: var(--strong); color: var(--on-strong); }
+  .feed { display: grid; gap: 16px; } .event { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 12px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .event > .ui-icon { justify-self: center; margin-top: 2px; }
+  .feed .ui-comment__body { overflow-wrap: anywhere; } .feed .ui-comment { min-width: 0; } .feed .ui-comment__body p { margin: 0 0 8px; } .tag { color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-regular); }
+  .live { border: 1px solid var(--line); border-radius: var(--r-md); } .live__top { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .live__top > span:nth-of-type(2) { flex: 1; min-width: 0; } .live__top .ui-icon { color: var(--text-muted); } .live__top[aria-expanded="true"] > .ui-icon:last-child { rotate: 90deg; }
+  .live ol { list-style: none; margin: 0; padding: 4px 12px 10px 42px; font-size: var(--fs-13); line-height: 20px; border-top: 1px solid var(--line); } .live li { display: flex; flex-wrap: wrap; gap: 0 12px; justify-content: space-between; padding: 6px 0; } .live li span { color: var(--text-muted); }
+  .ways { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .write { display: grid; gap: 8px; margin-top: 20px; } .write .ui-row { justify-content: space-between; }
+  @media (max-width: 860px) { .rec { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 32px; } .side { order: -1; margin-top: 12px; padding: 4px 0 12px; border-block: 1px solid var(--line); } .rec__main { display: contents; } .rec__head { order: -2; } .rec__feed { order: 1; } }
+</style>
+</head>
+<body>
+<main class="rec">
+  <div class="rec__main">
+    <div class="rec__head"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Accounts</a></li><li><a href="#x">Month end, December</a></li></ol></nav><h1 id="title" tabindex="-1">Enter the December supplier bills</h1><p style="margin:0;max-width:64ch">All bills in the bills mailbox since 1 December, entered as drafts under the same accounts as in November. Do not approve anything, I do that on Tuesday.</p></div>
+    <div class="rec__feed"><h2>Activity</h2><div class="feed" id="feed"></div>
+      <form class="write" id="write"><textarea class="ui-textarea" id="say" rows="2" aria-label="Write a comment" placeholder="Write a comment. The assistant reads it too"></textarea><div class="ui-row"><span class="ui-small ui-muted" id="hint"></span><button class="ui-btn">Comment</button></div></form></div>
+  </div>
+  <dl class="side" aria-label="Details">
+    <div><dt>Status</dt><dd id="status"></dd></div>
+    <div><dt>Assigned to</dt><dd><button class="ui-btn ui-btn--ghost" id="who" data-ui-menu="people"></button></dd></div>
+    <div><dt>Responsible</dt><dd><span class="ui-person"><span class="ui-avatar ui-avatar--5 ui-avatar--sm">PI</span><span>Priya Iyer</span></span></dd></div>
+    <div><dt>Due</dt><dd>Tuesday 29 Dec</dd></div>
+    <p class="side__note" id="note"></p>
+  </dl>
+</main>
+<div class="ui-menu ui-menu--sheet" id="people" popover aria-label="Assign to">
+  <div class="ui-menu__label">People</div><button class="ui-menu__item" role="menuitemradio" data-who="Priya Iyer"><i data-ui-icon="check"></i><span>Priya Iyer (you)</span></button><button class="ui-menu__item" role="menuitemradio" data-who="Mei Tan"><i data-ui-icon="check"></i><span>Mei Tan</span></button><button class="ui-menu__item" role="menuitemradio" data-who="Theo Lang"><i data-ui-icon="check"></i><span>Theo Lang</span></button>
+  <div class="ui-menu__label">AI</div><button class="ui-menu__item" role="menuitemradio" data-who="Assistant"><i data-ui-icon="check"></i><span class="ui-two"><span>Assistant</span><small>Starts at once, asks here</small></span></button>
+  <div class="ui-menu__sep"></div><button class="ui-menu__item" role="menuitemradio" data-who=""><i data-ui-icon="check"></i><span>Nobody</span></button></div>
+<script>
+/* ---- the business: Northgate Home, an online shop for kitchen and table. The same job in every option of this type:
+   86 files came to the bills mailbox in December. 79 become draft bills, 7 are left out. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc, money } = ui;
+const JOB = 'Enter the December supplier bills';
+/* supplier, number, account, days to pay (0: not on the bill), bills, lowest, highest, what for, new supplier */
+const BILLS = [
+  ['Southern Couriers', 'SC-90', 'Postage', 14, 14, 28, 96, 'Parcels to customers'], ['Portside Ceramics', 'PC-44', 'Stock purchases', 30, 9, 240, 1890, 'Stoneware mugs and bowls'],
+  ['Kestrel Packaging', 'KP-208', 'Packaging', 30, 8, 88, 460, 'Boxes and paper'], ['Fenwick Glassworks', 'FG-17', 'Stock purchases', 30, 8, 310, 2140, 'Carafes and tumblers'],
+  ['Alder Office Supplies', 'A-552', 'Office supplies', 14, 7, 19, 180, 'Printer paper and labels'], ['Harlow Linen Mills', 'HL-22', 'Stock purchases', 30, 6, 620, 2480, 'Aprons and tea towels'],
+  ['Marsh Timber', 'M-10', 'Stock purchases', 30, 5, 410, 1650, 'Oak bread boards'], ['Moreton Print and Sign', 'MP-3', 'Advertising', 14, 5, 65, 540, 'Leaflets and window signs'],
+  ['Brightwater Cleaning', 'BW-8', 'Cleaning', 0, 4, 165, 165, 'Weekly clean, showroom'], ['Hazel and Finch Candles', 'HF-0', 'Stock purchases', 30, 4, 180, 720, 'Beeswax candles', 1],
+  ['Delaney Repairs', 'DR-6', 'Repairs', 0, 3, 95, 380, 'Repairs in the warehouse', 1], ['Ashgrove Storage', 'AS-12', 'Rent', 0, 2, 890, 890, 'Storage unit 14'],
+  ['Northern Energy', 'NE-70', 'Electricity', 14, 2, 214, 488, 'Electricity'], ['Cobalt Internet', 'CI-41', 'Phone and internet', 14, 1, 109, 109, 'Internet, December'],
+  ['Tillstone Software', 'TS-9', 'Software', 14, 1, 1188, 1188, 'Stock planning, 12 months from 1 December'],
+].flatMap(([who, no, account, days, n, lo, hi, what, fresh], s) => Array.from({ length: n }, (_, i) => {
+  const share = ((s * 31 + i * 47 + 13) % 89) / 88, total = lo === hi ? lo : Math.round((lo + (hi - lo) * share) * 20) / 20 + (i % 3 ? 0.4 : 0), day = 1 + Math.floor((i + 0.4) * 23 / n);
+  return { who, no: no + String(11 + i * 7 + s), account, days, what, fresh: !!fresh, total: Math.round(total * 100) / 100, day, order: day * 100 + s };
+})).sort((a, b) => a.order - b.order).map((b, id) => ({ ...b, id, date: `${b.day} December`, gst: Math.round(b.total / 11 * 100) / 100 }));
+const sum = (list) => list.reduce((t, b) => t + b.total, 0), of = (who) => BILLS.filter((b) => b.who === who);
+const dueText = (b, days = b.days || 30) => ui.date.text(ui.date.addDays(ui.date.fromIso(`2026-12-${String(b.day).padStart(2, '0')}`), days));
+const LEFT = [
+  { file: 'scan_0219.pdf', kind: 'Cannot be read', why: 'The scan is too dark. It is one page, and only the word "Invoice" is clear.', from: 'warehouse@northgate.example, 9 December' },
+  { file: 'IMG_4471.jpg', kind: 'Cannot be read', why: 'The photo stops above the total. It is from Delaney Repairs, 17 December.', from: 'theo@northgate.example, 17 December' },
+  { file: 'PC-4440 copy.pdf', kind: 'Sent twice', why: 'The same number, date and amount as a Portside Ceramics bill that is entered.', from: 'accounts@portside.example, 21 December' },
+  { file: 'KP-20827.pdf', kind: 'Sent twice', why: 'The same number, date and amount as a Kestrel Packaging bill that is entered.', from: 'billing@kestrel.example, 15 December' },
+  { file: 'reminder SC-9018.pdf', kind: 'Sent twice', why: 'A reminder for a Southern Couriers bill that is entered.', from: 'accounts@southern-couriers.example, 23 December' },
+  { file: 'Statement December.pdf', kind: 'Not a bill', why: 'A statement from Fenwick Glassworks. It lists 8 bills, and all 8 are entered.', from: 'office@fenwick.example, 24 December' },
+  { file: 'Account summary.pdf', kind: 'Not a bill', why: 'A statement from Alder Office Supplies. It lists 7 bills, and all 7 are entered.', from: 'noreply@alder.example, 24 December' },
+];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+const el = (id) => document.getElementById(id), TWIN = BILLS.find((b) => b.no === 'PC-4454'), FACE = { 'Priya Iyer': ['PI', 5], 'Mei Tan': ['MT', 2], 'Theo Lang': ['TL', 3] };
+const face = (who, size = '') => who === 'Assistant' ? `<span class="ui-avatar ui-avatar--square bot ${size}">${icon('sparkle', 'sm')}</span>` : `<span class="ui-avatar ui-avatar--${FACE[who][1]} ${size}">${FACE[who][0]}</span>`;
+/* The feed holds four kinds of entries: event (somebody changed a field), talk (a comment), ask (a comment with answers), live (the one line that says what the assistant does now). */
+let feed, who, stage, n, timer, clock;
+const now = () => `9:${String(clock++).padStart(2, '0')} am`;
+const event = (text, ic = 'edit') => feed.push({ kind: 'event', text, ic, time: now() }), talk = (by, html, more = {}) => feed.push({ kind: 'talk', by, html, time: now(), ...more });
+const STATUS = { todo: ['To do', ''], work: ['In progress', '--part'], ask: ['Waiting for you', '--part ui-status--warn'], review: ['Ready to check', '--part ui-status--info'], done: ['Done', '--done'] };
+/* The steps under a live line: finished, or where it stands now. again: a second round after a comment. */
+const LINES = (x, run) => x.again ? [['Read your comment', ''], ['Going over the bills again', run ? `<b data-n>${n}</b> of 84` : '84 of 84']] : [['Opened the 86 files in the bills mailbox', ''], ['Sorted bills from other papers', '84 bills, 2 statements'], ...(!run && !x.end ? [['Read each bill', '82 read, 2 cannot be read'], ['Looked for bills sent twice', '3 found'], ['Saved the bills as drafts', '79 drafts']] : [['Reading each bill', run ? `<b data-n>${n}</b> of 84` : `${x.at} of 84`]])];
+function entry(x, i) {
+  if (x.kind === 'event') return `<p class="event">${icon(x.ic, 'sm')}<span>${x.text}, <time>${x.time}</time></span></p>`;
+  if (x.kind === 'live') { const run = who === 'Assistant' && ['work', 'ask'].includes(stage) && x === feed.findLast((y) => y.kind === 'live'); const text = run ? `${x.again ? 'Going over the bills again' : 'Reading each bill'}, <span data-n>${n}</span> of 84` : x.end ?? (x.again ? 'Went over the bills again' : 'Worked for 9 minutes, 5 steps'); return `<div class="live"><button class="live__top" data-live="${i}" aria-expanded="${!!x.open}">${run ? '<span class="ui-spinner" aria-hidden="true"></span>' : `<span>${icon(x.end ? 'stop' : 'check', 'sm')}</span>`}<span>${text}</span><span class="ui-small ui-muted">${x.open ? 'Hide steps' : 'Show steps'}</span>${icon('chevron-right', 'sm')}</button>${x.open ? `<ol>${LINES(x, run).map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join('')}</ol>` : ''}</div>`; }
+  const ask = x.ask && !x.answer;
+  return `<article class="ui-comment" data-i="${i}">${face(x.by)}<div class="ui-comment__head"><b>${x.by}</b>${x.by === 'Assistant' ? '<span class="tag">AI</span>' : ''}<time>${x.time}</time></div><div class="ui-comment__body">${x.html}${ask ? `<div class="ways">${x.ask.map((a, k) => `<button class="ui-btn" data-way="${k}">${a}</button>`).join('')}</div>` : ''}${x.review && stage === 'review' && x === feed.findLast((y) => y.review) ? `<div class="ways"><button class="ui-btn ui-btn--primary" data-ok>Accept and close</button><button class="ui-btn" data-back>Send back with a comment</button></div>` : ''}</div></article>`;
+}
+function draw(focus) {
+  const [s, mark] = STATUS[stage]; el('feed').innerHTML = feed.map(entry).join('');
+  el('status').innerHTML = `<span class="ui-status ${mark ? `ui-status${mark}` : ''}">${s}</span>`;
+  el('who').innerHTML = who ? `<span class="ui-person">${face(who, 'ui-avatar--sm')}<span class="ui-truncate">${who}</span></span>${icon('chevron-down', 'sm')}` : `<span class="ui-muted">Nobody</span>${icon('chevron-down', 'sm')}`; el('who').setAttribute('aria-label', `Assigned to ${who || 'nobody'}. Change`);
+  $$('#people [data-who]').forEach((b) => b.setAttribute('aria-checked', b.dataset.who === who));
+  el('note').textContent = who === 'Assistant' ? stage === 'done' ? '' : 'The assistant does the work. Priya answers for the result. Assign it to a person to stop it.' : stage === 'todo' ? 'Assign it to the assistant, and it starts at once.' : '';
+  if (who === 'Assistant' && ['ask', 'review'].includes(stage)) el('note').innerHTML = `<button class="ui-btn ui-btn--link" style="margin-left:0;padding-inline:0" id="jump">${stage === 'ask' ? 'Go to the question' : 'Go to the result'}</button>`;
+  el('say').placeholder = who === 'Assistant' && stage !== 'done' ? 'Write a comment. The assistant reads it too' : 'Write a comment';
+  el('hint').textContent = who === 'Assistant' && stage !== 'done' ? stage === 'review' ? 'A comment sends it back to work' : 'It reads comments after the bill it is on' : '';
+  if (focus) $(focus)?.focus();
+}
+function work() {
+  clearInterval(timer); timer = setInterval(() => {
+    if (hf?.paused || who !== 'Assistant' || !['work', 'ask'].includes(stage)) return;
+    if (n < 84 && !(stage === 'ask' && n >= 80)) { n++; $$('[data-n]').forEach((c) => { c.textContent = n; }); if (n === 58 && !feed.some((x) => x.ask)) ask(); const wait = feed.find((x) => x.unread); if (wait && n % 3 === 0) { wait.unread = false; talk('Assistant', '<p style="margin:0">Understood. I do it that way from the next bill on, and go over the earlier ones at the end.</p>'); keep(); ui.say('The assistant answered your comment'); } }
+    else if (stage === 'work') { finish(); keep(); ui.say('The assistant is finished. Ready to check.'); }
+  }, calm.matches ? 900 : 420);
+}
+/* New entries come in below; what somebody is on keeps the focus. */
+function keep() { const a = document.activeElement, sel = a?.dataset?.live != null ? `[data-live="${a.dataset.live}"]` : a?.dataset?.way != null ? `[data-way="${a.dataset.way}"]` : ''; draw(sel); }
+function ask() { stage = 'ask'; talk('Assistant', `<p style="margin:0">Two bills from Portside Ceramics have the number PC-4454: one for ${money(TWIN.total)}, one for ${money(TWIN.total + 24)}. Which one is right? I go on with the others meanwhile. Without an answer by 10:00 am I leave both out.</p>`, { ask: [`${money(TWIN.total)}, the later one`, 'Both are right', 'Leave both out'] }); keep(); ui.say('The assistant has a question'); }
+function finish() { stage = 'review'; n = 84; talk('Assistant', `<p>79 of 86 files are entered as drafts, ${money(sum(BILLS))} in all. 7 are left out: 3 were sent twice, 2 cannot be read and 2 are statements.</p><p>I did not check whether the goods arrived.</p><div class="files"><a class="ui-btn ui-btn--sm" href="#x">${icon('receipt', 'sm')}79 draft bills</a><a class="ui-btn ui-btn--sm" href="#x">${icon('file', 'sm')}7 files left out</a></div>`, { review: true }); event('Assistant changed the status to Ready to check'); }
+function assign(to) {
+  if (to === who) return; const was = who; who = to; event(`You assigned this to ${to || 'nobody'}`, 'user');
+  if (was === 'Assistant' && ['work', 'ask'].includes(stage)) { const live = feed.findLast((x) => x.kind === 'live'); if (live) live.at = n; if (live) live.end = `Stopped after ${n} of 84 bills. They are kept as drafts`; stage = to ? 'work' : 'todo'; clearInterval(timer); feed.forEach((x) => { if (x.ask && !x.answer) x.answer = 'stopped'; }); }
+  if (to === 'Assistant') { stage = 'work'; const first = n === 0; talk('Assistant', `<p style="margin:0">${first ? 'I am on it. I enter the bills as drafts and approve nothing. If something is unclear I ask here.' : `I go on from bill ${n + 1}.`}</p>`); feed.push({ kind: 'live' }); work(); }
+  draw(); el('who').focus(); ui.say(to === 'Assistant' ? 'The assistant has started' : `Assigned to ${to || 'nobody'}`);
+}
+el('people').onclick = (e) => { const b = e.target.closest('[data-who]'); if (b) queueMicrotask(() => assign(b.dataset.who)); };
+el('feed').onclick = (e) => {
+  const b = e.target.closest('button, a'); if (!b) return; if (b.matches('a')) { e.preventDefault(); ui.toast('This opens the bills'); }
+  if (b.dataset.live) { const x = feed[b.dataset.live]; x.open = !x.open; draw(`[data-live="${b.dataset.live}"]`); }
+  if (b.dataset.way) { const x = feed[+b.closest('[data-i]').dataset.i]; reply(x, x.ask[b.dataset.way]); draw(); el('say').focus({ preventScroll: true }); }
+  if ('ok' in b.dataset) { stage = 'done'; event('You accepted the result and closed this', 'check'); draw(); el('title').focus({ preventScroll: true }); ui.toast('Closed', { action: 'Undo', onAction() { stage = 'review'; feed.pop(); draw(); } }); }
+  if ('back' in b.dataset) { el('say').focus(); el('say').placeholder = 'What should be different?'; }
+};
+function reply(x, text) { x.answer = text; talk('Priya Iyer', `<p style="margin:0">${esc(text)}</p>`); talk('Assistant', '<p style="margin:0">Thanks. I go on.</p>'); stage = 'work'; }
+el('note').onclick = (e) => { if (e.target.closest('#jump')) { const b = $$('.ways button', el('feed')).at(stage === 'ask' ? -3 : -2); b.closest('.ui-comment').scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); } };
+el('write').onsubmit = (e) => {
+  e.preventDefault(); const text = el('say').value.trim(); if (!text) return el('say').focus(); el('say').value = '';
+  const q = stage === 'ask' && feed.findLast((x) => x.ask && !x.answer);
+  if (q) reply(q, text); else { talk('Priya Iyer', `<p style="margin:0">${esc(text)}</p>`, { unread: who === 'Assistant' && stage === 'work' }); if (stage === 'review' && who === 'Assistant') { stage = 'work'; n = 70; event('Status changed to In progress'); talk('Assistant', '<p style="margin:0">I look at it again and change what you wrote. The drafts stay until I am done.</p>'); feed.push({ kind: 'live', again: true }); work(); } }
+  draw(); el('say').focus();
+};
+el('say').onkeydown = (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); el('write').requestSubmit(); } };
+function begin(name = 'default') {
+  clearInterval(timer); feed = []; who = ''; stage = 'todo'; n = 0; clock = 0;
+  feed.push({ kind: 'event', text: 'You created this task', ic: 'plus', time: 'Yesterday, 4:12 pm' }, { kind: 'talk', by: 'Mei Tan', html: '<p style="margin:0">Delaney Repairs is new. I agreed with them on 30 days.</p>', time: 'Yesterday, 4:15 pm' }); clock = 2;
+  if (name !== 'not-started') { who = 'Assistant'; stage = 'work'; n = 24; event('You assigned this to Assistant', 'user'); clock = 2; talk('Assistant', '<p style="margin:0">I am on it. I enter the bills as drafts and approve nothing. If something is unclear I ask here.</p>'); feed.push({ kind: 'live' }); clock = 6; }
+  if (name === 'asks') { n = 58; ask(); } if (['review', 'done'].includes(name)) { clock = 11; finish(); } if (name === 'done') { stage = 'done'; event('You accepted the result and closed this', 'check'); }
+  if (name === 'taken-back') { n = 52; who = 'Mei Tan'; event('You assigned this to Mei Tan', 'user'); Object.assign(feed.findLast((x) => x.kind === 'live'), { at: 52, end: 'Stopped after 52 of 84 bills. They are kept as drafts' }); }
+  draw(); if (['work', 'ask'].includes(stage) && who === 'Assistant') work();
+}
+begin(ui.state); document.addEventListener('ui:state', () => begin(ui.state));
+</script>
+</body>
+</html>

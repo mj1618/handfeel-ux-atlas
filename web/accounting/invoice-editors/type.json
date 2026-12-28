@@ -85,7 +85,7 @@
         "Press Preview",
         "All seven",
         "Fast by keyboard",
-        "Credit note per line",
+        "Credit note, units or amount",
         "Medium"
       ],
       "form-beside-the-paper": [
@@ -107,7 +107,7 @@
       "from-work-done": [
         "Work already logged",
         "After making the draft",
-        "Quantity only",
+        "Quantity and price",
         "Very fast",
         "Cancel and bill again",
         "Medium, needs logged work"
@@ -117,15 +117,15 @@
         "Preview for each date",
         "Six, in a dialog",
         "Once, then by itself",
-        "Not here",
+        "Corrected one cancels it",
         "High: dates and exceptions"
       ],
       "many-in-one-go": [
         "Everybody's plan",
-        "Lines only",
-        "Amount only",
+        "Preview for each customer",
+        "Quantity, price, extra lines",
         "Fastest for dozens",
-        "Cancel, then next run",
+        "Corrected one cancels it",
         "High: queue, failures, checks"
       ]
     }
@@ -141,7 +141,7 @@
     "Order of the finish button: Send first, or Approve first where a second person checks"
   ],
   "pitfalls": [
-    "Letting people edit an invoice the customer already has. Lock it and offer a credit note or a corrected copy.",
+    "Letting people edit an invoice the customer already has. Lock it, and offer a corrected copy or a credit note. A credit note must take an amount, not only a number of units: a wrong price is as common as a return.",
     "Sending on the first press. Show amount and address once, then hold the email a few seconds so Undo is real.",
     "Rounding tax per line on one screen and on the sum on another, so totals differ by a cent.",
     "Losing the draft. Save by itself, and say so.",
@@ -150,7 +150,9 @@
     "Keeping the due date when the invoice date moves.",
     "Checking a line while it is being typed. Wait until the person leaves it.",
     "Making people create a customer or product somewhere else first. Add them from the same field.",
-    "Finding out that there is no email address after pressing Send. Ask for it in the send dialog and keep it."
+    "Finding out that there is no email address after pressing Send. Ask for it in the send dialog and keep it.",
+    "Cancelling the sent invoice as soon as somebody presses Correct. Let them write the new one first, and cancel the old one when the new one is sent.",
+    "Putting the cursor inside a figure on a press, so that 1080 is typed into 1,180.00. Mark the whole figure."
   ],
   "usedIn": [
     "accounting-screen",
@@ -323,14 +325,14 @@
           "For ten seconds Undo stops the email and brings the draft back"
         ],
         "behaviour": [
-          "Saved as a draft by itself after every change. Pressing a cell marks its text, so typing replaces it",
+          "Saved as a draft by itself after every change. Pressing a cell, a figure or a date marks all of it, so typing replaces it",
           "GST is worked out once on the sum of all lines with GST and then rounded, so it matches the tax return. Lines without GST are summed apart",
           "Switching to prices with GST converts what was typed. If rounding moves the total by a cent, a note says by how much",
           "A new date moves the due date along. A due date set by hand stays put, even when the customer changes. A due date typed without a year is the next such day after the invoice date, and one that cannot be read stops the sending",
           "A number already used is refused at once, names the customer it was used for and offers the next free one",
           "Foreign currency: prices are converted once and can be undone. The amount in the home currency is shown small under the total",
           "A line is checked when somebody leaves it, not while they type. The list of faults gets shorter with each repair and goes away with the last one",
-          "A sent invoice is locked. A credit note starts at nothing and takes back some or all of a line. It lowers what is owed. Later ones can only take back what is left, and each is listed in the history with its own number",
+          "A sent invoice is locked. A credit note starts at nothing. Type how many to take back and the amount follows, or type only an amount when the price was wrong. It cannot be more than what is left on the line, and says so. If more is credited than is still owed, it says how much to pay back. Each one is listed in the history with its own number",
           "Other ways to finish: approve without sending, send and start another, leave as a draft"
         ],
         "states": [
@@ -339,11 +341,11 @@
           "Three faults: list at the top, red fields, the reason under each line",
           "Foreign currency: rate and date, no GST, home amount",
           "Sent: locked, with payment, history and correction",
-          "Credit note: quantity to take back per line, new amount owed"
+          "Credit note: units or an amount per line, a reason, and what is left to pay"
         ],
         "keyboard": [
           "Tab: through the facts, then across each line",
-          "Enter: from product to quantity, from any other field to the next line. Shift + Enter: the line above",
+          "Enter: from product to quantity, or to the price for a one-off line, where the quantity is 1. From any other field to the next line. Shift + Enter: the line above",
           "Arrow up, arrow down: same column, other line",
           "Enter in the empty line: on to the note",
           "Ctrl or Cmd + Enter: review and send"
@@ -353,7 +355,8 @@
           "The lines are a table with column headers, and every field names its column and line: \"Quantity, line 3\"",
           "The fault list takes the focus and is an alert. Its links go to the fields",
           "Faults are tied to their field with aria-describedby",
-          "Saving is announced politely, totals are not read out on every key"
+          "Saving is announced politely, totals are not read out on every key",
+          "After sending, the focus goes to the name of the invoice at the top"
         ],
         "copy": [
           "Button: \"Review and send\", because nothing leaves yet. In the dialog: \"Send invoice\"",
@@ -444,9 +447,9 @@
           "The part that changed gets a pale mark for 0.7 seconds and scrolls into view if it was outside",
           "Pay within holds days, and the page shows the date they lead to. Another date opens a date field for the exact day",
           "A deposit larger than the total is lowered to the total, with a note",
-          "A sent invoice cannot be edited. Correct a copy makes a new draft with the next number, and its status keeps saying which invoice it replaces. Sending it also sends a credit note that cancels the first",
+          "A sent invoice cannot be edited. Correct a copy makes a new draft with the next number, and its status keeps saying which invoice it replaces. Sending it also sends a credit note that cancels the first. After sending, the page no longer reacts to the pointer",
           "The preview stays in place while the form scrolls",
-          "While a line is open the quantity is marked for typing. A press on another part of the page closes the line and goes there"
+          "While a line is open the quantity is marked for typing, and a press marks any other figure. A press on another part of the page closes the line and goes there"
         ],
         "states": [
           "Filled in, with the invoice beside it",
@@ -649,7 +652,7 @@
         "costs": [
           "Only as good as what was logged",
           "Needs time, stock and costs in one product",
-          "No free lines: something never logged must be logged first"
+          "Something typed in by hand is on no job, so it has no history"
         ]
       },
       "seenIn": [
@@ -660,13 +663,14 @@
         "anatomy": [
           "Customer, and \"Work done up to\" with a date. At the right: how many items are not billed and what they come to",
           "Groups with a tick for all: Visits and hours, Products delivered, Plans and fixed fees, Costs to pass on",
-          "Row: tick, date, what and who, quantity in a small field, amount",
+          "Row: tick, date, what and who, quantity and price in small fields, amount. Hours show their rate as text",
+          "Below the groups: Add something not logged. What is added gets its own group, Added by hand",
           "Beside it: the invoice so far, with how hours are grouped, days to pay, lines, GST and amount due",
           "After Create invoice: the draft page, and beside it the list of what each amount came from"
         ],
         "flow": [
           "Choose the customer. The list shows how much each one has waiting",
-          "Everything finished is ticked already. Untick what should wait",
+          "Everything finished is ticked already. Untick what should wait, and add what nobody logged",
           "Choose how hours appear: one line per visit, per person, or one for everything",
           "Press Create invoice. The items are now marked as billed",
           "Check the draft and send it, or go back with Change what is on it"
@@ -675,13 +679,14 @@
           "Work on a job that is not finished starts unticked and says so. So do small costs, which need a decision",
           "Something already billed stays in the list, locked, with a link to its invoice. That answers \"did we bill this?\"",
           "Grouping changes the lines only, never the total",
-          "A wrong quantity is put right in the row. What was logged stays beside it: \"logged as 6\"",
+          "A wrong quantity or price is put right in the row. What it was stays beside it: \"logged as 6\", \"was 1,180.00\"",
           "Moving the date hides later work and sets the ticks afresh",
           "Shift and a press ticks everything in between",
           "Items are marked as billed when the draft is made, not when it is sent, so two people cannot bill the same work",
           "Deleting the draft gives all items back, with Undo",
-          "A sent invoice cannot be changed. Cancel and bill again sends a credit note and brings its work back, ticked, for a new invoice",
-          "A deposit the customer paid is taken off by itself, but never more than the total"
+          "A sent invoice cannot be changed. Cancel and bill again sends a credit note and brings its work back, ticked, with quantities and prices to correct, for a new invoice. Undo takes the credit note back",
+          "A deposit the customer paid is taken off by itself, but never more than the total",
+          "Adding by hand asks for a name, quantity, price and GST. The new line is ticked, and the focus goes back to the button for the next one"
         ],
         "states": [
           "Several kinds of work, one unfinished, one already billed",
@@ -699,7 +704,7 @@
         "phone": "The list takes the whole width, with date and quantity under the name. The invoice so far comes below the list, and a bar keeps number of lines, amount due and Create invoice in reach. The draft shows the page first, then where it came from.",
         "a11y": [
           "Each group is a region with a name. Its tick has the mixed state",
-          "The name is the label of the tick, and a press anywhere in the row works too. The quantity field names its item",
+          "The name is the label of the tick, and a press anywhere in the row works too. The quantity and price fields name their item",
           "The new total is announced after each tick",
           "Locked rows are plain text with a link, not switched-off ticks"
         ],
@@ -755,7 +760,7 @@
       "name": "Recurring invoice",
       "usefulness": 50,
       "origin": "sourced",
-      "idea": "Set the lines and the rhythm once, and see the real dates and amounts to come.",
+      "idea": "Set the lines and the rhythm once, and see the real dates and amounts, sent and to come.",
       "bestFor": "Rent, retainers, support plans and lessons: the same customer, about the same amount, every week or month.",
       "avoidWhen": "The amount depends on what was used or done, or cards are charged by themselves: that is a subscription.",
       "tradeoffs": {
@@ -767,7 +772,7 @@
         "costs": [
           "A mistake repeats until somebody notices",
           "Prices go out of date quietly",
-          "Cannot correct an invoice that has already gone out"
+          "No price or account changes for many schedules at once"
         ]
       },
       "seenIn": [
@@ -778,8 +783,8 @@
         "anatomy": [
           "Left: customer, the lines on every invoice with one total, then When: every 1 month, first on, ends, goes out, due",
           "Two choices: Send it, or Make a draft and tell me",
-          "Right: Next invoices, the rule as a sentence, then the next six dates with due date and amount",
-          "Each date has a menu: Change lines, Skip this one, Preview",
+          "Right: what was already sent, with number and paid or not paid, then the next six dates with due date and amount. Above it the rule as a sentence",
+          "Each date to come has a menu: Change lines, Skip this one, Preview. Each sent one: See the invoice, Correct it",
           "Top bar: Not started, Running, Paused or Ended, and Start schedule or Pause"
         ],
         "flow": [
@@ -787,7 +792,8 @@
           "Set the rhythm and the first date, and read the dates at the right",
           "Choose whether it is sent or waits as a draft",
           "Press Start schedule. A note says when the first one goes out, with Undo",
-          "Later: open a date, change a quantity or price or add a line, and choose only this one or this and every one after it"
+          "Later: open a date, change a quantity or price or add a line, and choose only this one or this and every one after it",
+          "A sent one was wrong: Correct it, change the lines, and press Send corrected invoice"
         ],
         "behaviour": [
           "Dates are counted from the first one, never from the one before, so the day does not drift. The 31st uses the last day of a shorter month",
@@ -797,11 +803,11 @@
           "A new rhythm makes new dates. Changes made to single dates are then dropped, with a note and a way back",
           "Without an email address it cannot be set to send",
           "Pause stops everything after today and keeps the settings. It never changes invoices already sent",
-          "Changes to a running schedule count from the next invoice. One already sent is corrected as an ordinary invoice, not here"
+          "Changes to a running schedule count from the next invoice. A sent one is corrected on its own: the new one keeps its date, gets the next number, and a credit note cancels the old one. The dates to come do not change. Undo takes both back"
         ],
         "states": [
           "New, not started",
-          "Running, with one date skipped, one changed and a new amount from April",
+          "Running, with one paid, one late, one date skipped, one changed and a new amount from April",
           "On the last day of the month, six times, as drafts a week early",
           "Paused: no dates to come",
           "Ended: a strip says when and offers Start again"
@@ -879,7 +885,7 @@
         ],
         "costs": [
           "Needs rules for what counts as odd",
-          "Amounts can be changed, quantities cannot",
+          "A single customer takes one more press than in a form",
           "Sending needs progress, stopping and a result"
         ]
       },
@@ -891,7 +897,7 @@
         "anatomy": [
           "What to bill for, and one invoice date. Due dates follow each customer's own terms",
           "\"Look at these 3 first\": customer, why it is odd, amount, and the buttons that answer it",
-          "\"48 ready\": a table with tick, customer and email, plan, last month, this month, change. A press on a row opens its lines below it, with amounts, an extra line and days to pay",
+          "\"48 ready\": a table with tick, customer and email, plan, last month, this month, change. A press on a row opens its lines below it, with quantities, prices, an extra line, days to pay and Preview",
           "Bar at the bottom: sum, number of invoices, what is held back, and Send 48 invoices",
           "While sending: number done, bar, current customer, Stop after this one",
           "Result: how many went, the failed ones with a field to fix the address, and all sent invoices with their numbers"
@@ -899,8 +905,8 @@
         "flow": [
           "Choose the plans and the date",
           "Answer the odd ones: see the lines and say it is right, add an address, or leave the customer out. Each answer moves it to the ready list or out",
-          "Skim the changes, untick any that should wait. Open a row to change an amount or add an extra for that customer",
-          "Press Send 48 invoices. The dialog shows sum, date, first and last number",
+          "Skim the changes, untick any that should wait. Open a row to change a quantity or price, add an extra, or see the invoice as that customer gets it",
+          "Press Send 48 invoices. The dialog shows sum, date, first and last number, and how many are not in this run",
           "Leave the page or watch. At the end, fix the two that did not arrive and send them again"
         ],
         "behaviour": [
@@ -913,7 +919,8 @@
           "An invoice whose email fails is still made. Only the email is sent again",
           "Undo for an answer goes away once sending starts",
           "After an answer the focus goes to the next odd one",
-          "Correct on a sent invoice cancels it with a credit note and puts the customer back among the odd ones, lines open. Emails that did not arrive wait there too, with their number"
+          "Correct on a sent invoice opens its lines in a dialog. Nothing is cancelled until Send corrected invoice is pressed: then the new one goes out with the next number, a credit note cancels the old one, and the row says what it replaces. Undo takes both back",
+          "Emails that did not arrive wait among the odd ones, with their number"
         ],
         "states": [
           "Three odd, 48 ready",
@@ -932,7 +939,8 @@
           "The odd ones and the ready ones have headings with their numbers",
           "Progress is a progress element with a name. It is not read out for each invoice, the result is announced once",
           "The tick for all has the mixed state",
-          "Change is written as \"+104.50\" or \"Same\", not shown by colour"
+          "Change is written as \"+104.50\" or \"Same\", not shown by colour",
+          "Each quantity and price field names its line. After a correction the focus stays on the same customer"
         ],
         "copy": [
           "The button counts: \"Send 48 invoices\"",
@@ -961,8 +969,8 @@
       "alternatives": [
         "bulk-actions/some-cannot",
         "by-itself-every-month",
-        "pay-runs/only-what-changed",
-        "bank-reconciliation/only-the-doubtful"
+        "bank-reconciliation/exceptions-only-review",
+        "from-work-done"
       ],
       "states": [
         "default",

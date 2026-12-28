@@ -4,12 +4,12 @@
 Yes and No under the content. Only No opens a short question.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Help pages, documentation, chat and AI answers, search results
 - Avoid when: You need to know how good, not only whether it worked
-- Gains: The smallest thing you can ask: one press, one second; Points straight at the page that needs work; Fits under a chat answer as two icons
-- Costs: Few people press it, and unhappy ones press more often; No scale: a nearly good page and a bad one look the same; A count without reasons does not say what to fix
+- Gains: The smallest thing you can ask: one press; Points straight at the page that needs work; Fits under a chat answer as two icons
+- Costs: Few people press it, and unhappy ones press more often; No room for “fairly good”: a pleased person and a lukewarm one both press Yes
 - Seen in: GOV.UK, Help centres and documentation sites, AI chat products
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/helpful-or-not.html (add `?state=yes`, `?state=no-reason`, `?state=thanks`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/helpful-or-not.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/helpful-or-not-phone.jpg)
@@ -30,7 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- The first press counts. The reason is extra, and leaving it does not lose the answer
+- The first press counts, and a double press counts once. The reason is extra, and leaving it does not lose the answer
 - It opens downwards, so what somebody was reading does not move
 - Send works with nothing chosen
 - No always offers a way on: contact support, with the page name filled in
@@ -83,3 +83,11 @@ The question stands above two buttons that share the width, 44 px high. The rest
 - [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
 - [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
 - Alternative to [Reactions and quick poll](https://mj1618.github.io/handfeel-ui-library/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.
+
+## Tested by agents, not by people
+
+- Feel: So small that answering costs less than deciding whether to answer.
+- Reached 6 of 10 goals, 1 presses on average, ease 4.6 of 7
+- Easy: One press, and Yes asks nothing more; A way to support stands beside Send
+- Hard: No middle answer; Send and Contact support are two paths, so the reason has to be sent as well
+- Verdict: ship

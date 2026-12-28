@@ -3,7 +3,7 @@
  "name": "Calendars",
  "section": "calendar-booking",
  "job": "See what is on which day, find a gap, and move things.",
- "summary": "Month, week by the hour, list, day with a task tray, year planner, and a check for missing days.",
+ "summary": "Month, week by the hour, list, list with free gaps, day with tasks, year planner, and missing days.",
  "usefulness": 73,
  "aka": [
   "event calendar",
@@ -18,7 +18,10 @@
   "year view",
   "planner",
   "time blocking",
-  "timeboxing"
+  "timeboxing",
+  "free time finder",
+  "open slots list",
+  "appointment calendar"
  ],
  "tags": [
   "dates",
@@ -50,6 +53,11 @@
    "because": "It skips empty days and is easy to search and read aloud."
   },
   {
+   "if": "People ask when there is room as often as what is on, and a time grid does not fit",
+   "use": "agenda-with-free-gaps",
+   "because": "Every gap is a row with its length and a button, on a phone as on a desk."
+  },
+  {
    "if": "Work has a length but no time yet",
    "use": "day-and-unplanned",
    "because": "The list of open tasks and the free hours stand side by side."
@@ -79,13 +87,13 @@
     "Whole days, 4 to 6 weeks",
     "Free days, not hours",
     "Three or four, then “more”",
-    "Click a day, drag across days",
+    "Press a day, drag across days",
     "Strips only, day opens below",
     "Medium"
    ],
    "week-with-hours": [
     "Hours, length and overlaps",
-    "Best for hours",
+    "Best by eye, wide screens",
     "Side by side, gets narrow",
     "Draw, drag, pull the end",
     "One day at a time",
@@ -101,17 +109,25 @@
    ],
    "plain-agenda": [
     "What comes next",
-    "Poor: only long gaps",
+    "Empty days, never hours",
     "Good: a list has no limit",
     "Form only",
     "Very good",
     "Low"
    ],
+   "agenda-with-free-gaps": [
+    "What comes next, and free hours",
+    "Best by length, across days",
+    "Good: short gaps stay hidden",
+    "Press a gap; move in form",
+    "Very good, but a long scroll",
+    "Medium: working out the gaps"
+   ],
    "day-and-unplanned": [
     "One day and open tasks",
-    "Best: free time is labelled",
+    "Labelled, one day at a time",
     "Good, side by side",
-    "Drag, or press free time",
+    "Drag, draw, or press",
     "Good: choose task, then time",
     "High: dragging and free time"
    ],
@@ -153,7 +169,8 @@
   "Storing local times without a zone. On the day the clocks change, a 9 am meeting must stay at 9 am.",
   "Opening at midnight, or on 1 January. Open at now, with the working hours in view.",
   "An empty screen while events are loading, or after they failed: it reads as a free day.",
-  "Proposing 1 pm for every new event. Propose the first hour that is free on that day."
+  "Proposing 1 pm for every new event. Propose the first hour that is free on that day.",
+  "Saving the old date or time without a word when the new one cannot be read. Keep what was typed, say what is wrong, and do not save."
  ],
  "usedIn": [
   "booking-screen",
@@ -296,6 +313,30 @@
    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/grid/",
    "publisher": "W3C",
    "howUsed": "Arrow keys move between cells, and the grid is one stop for Tab. Used by every month here.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "My Timeline is Incomplete or Missing",
+   "url": "https://help.structured.app/en/articles/5723906",
+   "publisher": "Structured",
+   "howUsed": "In the full layout of the timeline, bigger unplanned stretches show between the tasks and a task can be added in them. A simplified layout shows only how long they are. Basis for agenda-with-free-gaps.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Free Slots",
+   "url": "https://community.obsidian.md/plugins/free-slots",
+   "publisher": "Obsidian Community",
+   "howUsed": "Lists open times inside set working hours and leaves out gaps shorter than 30, 60, 90 or 120 minutes. Basis for the choice of the shortest gap in agenda-with-free-gaps.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "How to See Available Slots in Your Schedule",
+   "url": "https://help.adit.com/portal/en/kb/articles/how-to-see-available-slots-in-your-schedule",
+   "publisher": "Adit",
+   "howUsed": "A dental practice picks an appointment length, and the schedule shows and counts the open slots of that length. Shows that people look for room by length.",
    "accessed": "2026-12-28",
    "verified": true
   }
@@ -474,7 +515,7 @@
     ],
     "costs": [
      "Short and overlapping entries have little room for words",
-     "Shows one week, so planning ahead means paging",
+     "Shows one week, so looking for a free week months ahead means paging",
      "The most work to build well: layout, dragging, keys",
      "On a phone only one day fits, so gaps in a week are read day by day"
     ]
@@ -488,7 +529,7 @@
    ],
    "spec": {
     "anatomy": [
-     "Bar: arrows, Today, the dates of the week (with both years when it crosses New Year), key of calendars, New event",
+     "Bar: arrows, Today, a small calendar to go to any date, the dates of the week (with both years when it crosses New Year), key of calendars, New event",
      "Day heads that stay when scrolling: weekday and number, today in a filled round",
      "Whole-day strip under the heads, with bars across several days",
      "Hours at the left, seven columns, one hour is 52 px. Outside 8 am to 6 pm, weekends and closed days are on grey",
@@ -513,7 +554,9 @@
      "An entry that crosses midnight is drawn in both days, with “from 10 pm” and “until 2 am”",
      "On the day the clocks change, the grid still has 24 rows. The missing hour is marked, and the doubled hour shows its entries side by side",
      "In another time zone the hours follow the viewer. The details also give the time at the place of the event",
-     "New event proposes the first free hour of the day, not a fixed time"
+     "New event proposes the first free hour of the day, not a fixed time",
+     "In the form, a time that cannot be read stays as it was typed, with “Write the times like 9:30 am”. Nothing is saved until it is right. Every calendar here has this form",
+     "Undo stays for 10 seconds, on a phone for 6, where the message covers part of the day"
     ],
     "states": [
      "Default: a week with single, short and overlapping entries",
@@ -573,6 +616,7 @@
    ],
    "alternatives": [
     "day-and-unplanned",
+    "agenda-with-free-gaps",
     "month-at-a-glance",
     "team-schedulers",
     "slot-pickers",
@@ -762,7 +806,7 @@
    "origin": "sourced",
    "idea": "Only days with something on them, one under the other, starting today.",
    "bestFor": "What comes next, on any screen. Also for search results, printing and screen readers.",
-   "avoidWhen": "People look for free time: a list cannot show it.",
+   "avoidWhen": "People look for free time: a list cannot show it unless the gaps get rows of their own.",
    "tradeoffs": {
     "gains": [
      "Full names, places and people, nothing cut off",
@@ -788,14 +832,14 @@
      "Month as a heading",
      "One block per day: number and weekday at the left, which stay in view while the day scrolls, rows at the right",
      "Row: dot, time, name. Under the name the place, the people, the last day of long entries, and any overlap",
-     "Line for longer gaps: “Nothing new for 7 days”",
+     "Line for longer gaps, with the empty days: “Nothing on Sat 15 May to Sun 30 May, 16 days”. While something long is running: “Nothing new for 7 days”",
      "At the end: a button for the next four weeks and how far the list goes"
     ],
     "flow": [
      "Open: today at the top, with a line for now",
      "Scroll on, or press “Show the next four weeks”",
      "Press a row: details with Edit and Delete",
-     "Type in the search: past and future entries that match, the words marked, with the count above",
+     "Type in the search: past and future entries that match, the words marked, with the count above. A date such as “17 dec” or “17/12” lists that day",
      "Clear the search: the list is back, at today"
     ],
     "behaviour": [
@@ -804,7 +848,7 @@
      "Order in a day: whole-day first, then by start time",
      "The first view covers three weeks. Each press adds four, and the focus goes to the first new row",
      "Loading earlier days must not move what is being read: keep the scroll position",
-     "Search looks in names, places, people and calendars. Every word has to be found, in any order. It respects the calendars that are switched off",
+     "Search looks in names, places, people and calendars. Every word has to be found, in any order. What reads as a date shows everything on that day, also long entries that run over it. It respects the calendars that are switched off",
      "What is over today is grey but stays, so the day still adds up",
      "After saving, the list scrolls to the entry and the focus is on it"
     ],
@@ -831,7 +875,7 @@
     ],
     "copy": [
      "Title: Upcoming",
-     "Gap: “Nothing new for 7 days”",
+     "Gap: “Nothing on Sat 15 May to Sun 30 May, 16 days”",
      "End: “Nothing is planned after Thursday 28 January 2027.”",
      "Not found: No event with “Lighthouse”"
     ]
@@ -870,6 +914,7 @@
    ],
    "alternatives": [
     "month-with-day-agenda",
+    "agenda-with-free-gaps",
     "week-with-hours",
     "stacked-lists",
     "event-discovery-pages"
@@ -906,6 +951,154 @@
     780
    ],
    "previewPhone": "web/calendar-booking/calendars/previews/plain-agenda-phone.jpg"
+  },
+  {
+   "id": "agenda-with-free-gaps",
+   "name": "Agenda with free gaps",
+   "usefulness": 52,
+   "origin": "sourced",
+   "idea": "A day-by-day list where each free gap is its own row, with a button to fill it.",
+   "bestFor": "Small teams and people who book as they go: “when can I fit in an hour?”, on a phone, in a side panel, or with a screen reader.",
+   "avoidWhen": "Days are mostly whole-day entries, there are no working hours, or people move events around all day: use the week.",
+   "tradeoffs": {
+    "gains": [
+     "Free time is written out with its length, nothing to work out",
+     "Filling a gap needs no date and no start time, and cannot cause an overlap",
+     "Choose a length, and shorter gaps go away and the first match is named",
+     "Works the same on a phone and in a screen reader"
+    ],
+    "costs": [
+     "Up to twice as many rows as a plain agenda: two days ahead is three swipes on a phone",
+     "All rows are the same height, so a long gap does not look long",
+     "Needs working hours, or the night counts as free",
+     "No moving by dragging",
+     "A day with a whole-day job or leave still says “10 h free”"
+    ]
+   },
+   "seenIn": [
+    "Structured"
+   ],
+   "spec": {
+    "anatomy": [
+     "Bar that stays: title, Today, a small calendar to go to any date, “Free for at least” with 30 min, 1 h, 2 h, 3 h, and New event as a plain button",
+     "Under it, only when a length above 30 min is chosen: “First 2 h: Wed 30 Dec, 1:30 pm”, as a link into the list",
+     "Button “Show earlier days”, and the key of calendars, which also filters",
+     "Month as a heading",
+     "One block per working day: number and weekday at the left, which stay in view while the day scrolls, rows at the right",
+     "Whole-day entries first, as quiet lines without a fill: they do not use up hours",
+     "Event: filled in the colour of its calendar. Time, name, then place and people, then any overlap",
+     "Free gap: white with a dashed outline. Time, “1 h 30 min free”, and at the right the button Add",
+     "Closed days: one thin line. Saturday and Sunday share one",
+     "At the end: a button for the next two weeks and how far the list goes"
+    ],
+    "flow": [
+     "Open: today at the top, with a line for now. Events and gaps follow each other by time",
+     "Press Add, or anywhere in the gap: the row opens in place into a small form with the title in focus",
+     "Type a title. The length is already chosen, and the button says the result: “Add, 1:30 – 3:30 pm”",
+     "Change the length (30 min, 1 h, 2 h, whole gap) or the start if needed, then press Enter or the button",
+     "The event stands there, what is left of the gap stands before or after it, and a message offers Undo for 10 seconds",
+     "Looking for longer: choose 2 h. Shorter gaps go, the bar names the first match, and a press on it goes there and puts a ring on its Add button. The length is then already 2 h",
+     "Press an event: details with Edit and Delete. After deleting, the two gaps around it become one"
+    ],
+    "behaviour": [
+     "A gap is the time between opening and closing (8 am to 6 pm here) that no event covers. Overlapping events count as one busy stretch",
+     "Today, gaps start at now, rounded up to the next quarter of an hour. Days that are over show events only",
+     "Gaps under 30 minutes never get a row, so a day of back-to-back visits stays a list of visits",
+     "A day without a long enough gap says so: “No gap of 2 h or more. The longest is 1 h 30 min.” With nothing left: “No free time left”",
+     "Empty working days are listed too, as “Free all day”. With a whole-day entry on them, such as an install or leave, they say “10 h free”. Empty days in the past are left out",
+     "An event in a calendar that is switched off still takes its time, as a thin line: “9:30 – 11:30 am, Taken, Jobs hidden”. Hiding must never free an hour",
+     "Proposed length: the one chosen in the bar, at least 1 hour, or the whole gap when it is shorter. Proposed start: the start of the gap",
+     "Start times come in quarters of an hour and stop where the event would leave the gap. A longer length moves the start back if it has to",
+     "“More details” opens the full form with title, day and times filled in. There an overlap is possible, and the form says so",
+     "Only one gap is open at a time. A title already typed goes along when another gap is pressed or another length is chosen. Cancel and Escape drop it",
+     "The first view covers two weeks, each press adds two, and the search for the first match looks 60 days ahead"
+    ],
+    "states": [
+     "Default: today and two weeks, all gaps from 30 minutes",
+     "Two hours: shorter gaps are gone, days without a match say how long their longest gap is, the first match is named",
+     "Filling: one gap is open as a form. Without a title it asks for one and stays open",
+     "Crowded day: twelve visits with 10 minutes between them, and only the three real gaps",
+     "Empty: every working day says “Free all day”, and today how much is left",
+     "Not loaded: no gap is shown, since missing events would look like free time. “Events could not be loaded. These days may not be free.” with Try again",
+     "Loading: grey rows under real day heads, and no gaps yet"
+    ],
+    "keyboard": [
+     "G: next free gap",
+     "Tab, or arrow down and up: row by row",
+     "Enter on a gap: open it. Enter in the title: add the event",
+     "Escape: close the gap or the details, back to the row",
+     "N: new event. T: today"
+    ],
+    "phone": "The same list. In each row the time stands above the name, and Add is 44 px high at the right. Number and weekday stand above each other at the left. The choice of length has its own line in the bar. New event stays in the bar: a floating button would cover the Add buttons. An open gap uses the full width. Opening a gap clears the last message, which would cover the buttons of the form.",
+    "a11y": [
+     "Headings for months and days, each day is a list",
+     "The Add button reads the whole gap: “Add an event, Wednesday 30 December, 1:30 – 6 pm, 4 h 30 min free”",
+     "Free and taken differ in words and outline, not only in colour",
+     "A new length announces the first match with its day",
+     "After adding, the focus is on the new event. After deleting or Undo, on the gap that is free again"
+    ],
+    "copy": [
+     "Gap: “1 h 30 min free”, never “Available” or “Open slot”",
+     "Whole day: “Free all day”",
+     "Button: “Add, 1:30 – 3:30 pm”",
+     "No match: “No gap of 3 h or more. The longest is 2 h.”",
+     "Without a title: “Give it a title, such as Site visit”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "calendars-on-phone",
+     "how": "The same list works as it is; the phone calendar shows one day by the hour, with a week strip"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "calendars-on-watch",
+     "how": "The free time between two events is written out as you turn from one to the next"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "calendars-on-kiosk",
+     "how": "One room, one gap: free until when, and buttons for how long you need it"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“When do I have two hours?” answers with the first gap, then asks what to put there"
+    }
+   ],
+   "alternatives": [
+    "plain-agenda",
+    "week-with-hours",
+    "day-and-unplanned",
+    "event-editors"
+   ],
+   "states": [
+    "default",
+    "two-hours",
+    "filling",
+    "crowded-day",
+    "empty",
+    "not-loaded"
+   ],
+   "height": 800,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "team-schedulers/staff-columns-day",
+     "as": "equivalent"
+    }
+   ],
+   "path": "web/calendar-booking/calendars/agenda-with-free-gaps.html",
+   "preview": "web/calendar-booking/calendars/previews/agenda-with-free-gaps.jpg",
+   "previewSize": [
+    884,
+    836
+   ],
+   "previewPhone": "web/calendar-booking/calendars/previews/agenda-with-free-gaps-phone.jpg"
   },
   {
    "id": "day-and-unplanned",
@@ -948,7 +1141,8 @@
      "If no stretch is long enough, the list says so under the task: “Needs 3 h. The longest free time today is 1 h 30 min.” It offers the first day with enough room, or two parts",
      "Drag a placed task to another time, or back to the list. The cross does the same",
      "Every step says what happened and offers Undo",
-     "Press an appointment: its details, with Edit and Delete. Press free time: the form for a new event, one hour from the half hour that was pressed"
+     "Press an appointment: its details, with Edit and Delete. Drag it to another hour: it moves, with Undo",
+     "Press free time: the form for a new event, one hour from the half hour that was pressed. Draw over free time to set the length as well"
     ],
     "behaviour": [
      "Free time runs from now, rounded up to a quarter, to the end of the working day. Weekends and closed days have none",
@@ -972,7 +1166,7 @@
     "keyboard": [
      "Tab: through the list, then the day",
      "Enter on a task: choose it and mark the times. Enter on a time: put it there",
-     "Arrow up, down on a placed task: 15 minutes earlier or later",
+     "Arrow up, down on a placed task: 15 minutes earlier or later. Alt + arrow up or down does it on an appointment",
      "Delete: back to the list",
      "Escape: give up choosing or dragging"
     ],
@@ -1019,6 +1213,7 @@
    ],
    "alternatives": [
     "week-with-hours",
+    "agenda-with-free-gaps",
     "team-schedulers",
     "task-lists",
     "kanban",
@@ -1049,8 +1244,8 @@
      "as": "equivalent"
     },
     {
-     "ref": "my-bookings-pages/trip-itinerary-by-day",
-     "as": "equivalent"
+     "ref": "team-schedulers/people-across-the-day",
+     "as": "alternative"
     }
    ],
    "path": "web/calendar-booking/calendars/day-and-unplanned.html",
@@ -1098,17 +1293,18 @@
      "Open: the year people plan. In the last weeks of a year that is the next one",
      "Press a bar: details with Edit and Delete. Drag it to other days: a label says the new dates, the working days and what else is on, then a message with Undo",
      "Drag over days, or press the first and then the last: the bar at the bottom says how long it is and what else is on",
-     "Press Add here: the form with both days filled in",
+     "After the last day the focus is on Add here. Press it: the form with both days filled in",
      "Choose “2 weeks without a job”: all such stretches are tinted, and the line says how many there are and which is the longest",
-     "Press the name of a month: its entries as a list, with dates and full names"
+     "Press the name of a month: its entries as a list, with dates and full names. Free stretches are buttons there: a press opens the form with both days filled in"
     ],
     "behaviour": [
      "Only entries of a day or longer are drawn. Meetings with a time are left out",
      "A bar that crosses the end of a month goes on in the next row, with square ends, and carries its name again",
      "A single day is a small solid block without a name. The name comes on hover, on focus and in the list",
-     "Free time counts whole weeks from Monday to Friday without a job and without a closed day. Leave does not count as a job",
+     "Free time counts whole weeks from Monday to Friday without a job and without a closed day, from this week on. Leave does not count as a job",
      "Working days leave out weekends and closed days",
      "Days can be chosen backwards. Escape or Clear ends it",
+     "The bar at the bottom keeps its room when it is empty, so the days do not move between the first press and the last",
      "Dates are plain dates. Time zones and clock changes do not matter here",
      "Moving a bar keeps its length in days. Escape puts it back. With a finger there is no dragging: Edit does the same"
     ],
@@ -1127,7 +1323,7 @@
      "Escape: give up the chosen days",
      "N: new event"
     ],
-    "phone": "One strip per month with marks at 1, 8, 15, 22 and 29, and bars without words. The whole month is one button that opens its list. Free time is tinted in the strips, and the list of a month names the stretches: “Without a job: 25 Jan – 29 Jan”. Days are chosen in the form.",
+    "phone": "One strip per month with marks at 1, 8, 15, 22 and 29, and bars without words. The whole month is one button that opens its list. Free time is tinted in the strips, and the list of a month has a button per stretch, “17 May – 28 May”, that opens the form with both days. Other days are chosen in the form.",
     "a11y": [
      "Each month is a named section",
      "Bars are buttons that say name and dates, so the cut-off name does not matter",
@@ -1199,7 +1395,7 @@
      "as": "alternative"
     },
     {
-     "ref": "leave/year-calendar-leave-planner",
+     "ref": "team-schedulers/stays-across-weeks",
      "as": "alternative"
     }
    ],
@@ -1258,7 +1454,8 @@
      "A short day that is saved on purpose is not opened again in this run. It keeps its dashed mark",
      "The calendar is a proposal: nothing is saved until Save is pressed",
      "Hours can be typed as 7.5, 7,5 or 7:30. More than 24 is refused",
-     "Any day can be chosen and corrected. Undo opens the day again as it was"
+     "Any day can be chosen and corrected. Undo opens the day again as it was",
+     "The arrows lead to other months. The count and the button always speak about the month in view"
     ],
     "states": [
      "Default: gaps, the first one open",
@@ -1432,24 +1629,28 @@
  "review": {
   "method": "agent-driven browser session, same goals on every option",
   "date": "2026-12-28",
-  "tester": "web test agent, not the builder",
+  "tester": "second web test agent, not the builder and not the first tester",
   "goals": [
-   "What have we got on tomorrow?",
-   "Find two quiet hours on Wednesday and put a staff catch-up there.",
-   "The insurer rang: shift today's chat with them to Thursday, same time.",
-   "One day in the middle of this month was crammed. What came last on it?",
-   "Find the first five working days in a row next year with nobody off and no fit-out running."
+   "What is on the day after tomorrow, and is anybody away?",
+   "Find two spare hours before New Year and put a chat with the accountant there.",
+   "The 11 o'clock visit today cannot happen: put it tomorrow at 3 and see whether it collides.",
+   "How did the busiest day of this month end: what was last on the 17th, and at what time?",
+   "A big project needs two whole weeks next year with nothing else on. When is the first chance?",
+   "A three-hour drawing job has no time yet. Fit it into this week.",
+   "Find the working days this month without a full record, and complete them.",
+   "When can we next sit down for three hours without a break? Put the budget workshop there.",
+   "Squeeze a half-hour chat with Rosa into the first hole left this afternoon."
   ],
   "options": {
    "month-at-a-glance": {
-    "feel": "Familiar and quick for whole days; every question about hours sends you into the panel of a day.",
+    "feel": "Familiar, and quick for whole days and empty weeks. Every question about hours opens a panel first.",
     "easy": [
-     "A crowded day stands out before anything is pressed",
-     "A free week shows as an empty row"
+     "Empty weeks show as empty rows",
+     "A press on a day proposes its first free hour, so two hours were booked in 3 presses"
     ],
     "hard": [
-     "Most names are cut, and on a full day three of twelve show",
-     "An entry behind “more” has to be moved through the form"
+     "Moving to another day and another hour takes the form",
+     "Names are cut after about 15 characters, and a full day shows three of twelve"
     ],
     "verdict": "ship",
     "openIssues": [
@@ -1461,20 +1662,20 @@
      "presses": 3.2,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 5.5,
+     "ease": 5.6,
      "byWidth": {
       "390": {
        "goals": 5,
        "reached": 5,
-       "presses": 3.2,
+       "presses": 3.4,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 5.4
+       "ease": 5.6
       },
       "1280": {
        "goals": 5,
        "reached": 5,
-       "presses": 3.2,
+       "presses": 3,
        "wrongTurns": 0,
        "firstPressRight": 5,
        "ease": 5.6
@@ -1483,42 +1684,42 @@
     }
    },
    "week-with-hours": {
-    "feel": "The most direct of all on a wide screen: gaps, lengths and clashes are simply there to see.",
+    "feel": "The most direct on a wide screen: gaps, lengths and clashes are simply there to see.",
     "easy": [
-     "Two free hours are seen and drawn in one movement",
-     "Moving an event takes one drag and says where it lands"
+     "Moving to another day and hour is one drag",
+     "Two free hours are seen and drawn in one movement"
     ],
     "hard": [
-     "Looking weeks ahead is paging",
-     "On a phone the other days are only dots"
+     "A free fortnight months ahead took 21 presses",
+     "On a phone the other days are only dots, and every busy day has the same one"
     ],
     "verdict": "ship",
     "openIssues": [
-     "On a phone the strip gives every busy day the same dot, one event or twelve"
+     "On a phone the strip gives a day with one event and a day with twelve the same dot"
     ],
     "tested": {
-     "goals": 10,
-     "reached": 10,
-     "presses": 2.8,
+     "goals": 14,
+     "reached": 14,
+     "presses": 5.2,
      "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 5.6,
+     "firstPressRight": 14,
+     "ease": 5.4,
      "byWidth": {
       "390": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 3.8,
+       "goals": 7,
+       "reached": 7,
+       "presses": 6.1,
        "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 4.8
+       "firstPressRight": 7,
+       "ease": 4.7
       },
       "1280": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 1.8,
+       "goals": 7,
+       "reached": 7,
+       "presses": 4.3,
        "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6.4
+       "firstPressRight": 7,
+       "ease": 6.1
       }
      }
     }
@@ -1526,145 +1727,189 @@
    "month-with-day-agenda": {
     "feel": "Calm and the same on every screen: choose a day, read it in full, go on.",
     "easy": [
-     "Any day of the month is one press away, with full names",
-     "It needs no other form for the phone"
+     "Every goal took the same presses on a phone as on a wide screen",
+     "A full day is one press, with nothing cut off"
     ],
     "hard": [
      "Two days cannot be compared",
-     "Dots do not separate a busy day from a crammed one"
+     "A day with three entries and one with twelve have the same dots"
     ],
     "verdict": "ship",
-    "openIssues": [],
+    "openIssues": [
+     "Three dots stand for three entries or for twelve"
+    ],
     "tested": {
      "goals": 10,
      "reached": 10,
-     "presses": 3,
+     "presses": 3.2,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 5.4,
+     "ease": 5.9,
      "byWidth": {
       "390": {
        "goals": 5,
        "reached": 5,
-       "presses": 3,
+       "presses": 3.2,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 5.4
+       "ease": 5.8
       },
       "1280": {
        "goals": 5,
        "reached": 5,
-       "presses": 3,
+       "presses": 3.2,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 5.4
+       "ease": 6
       }
      }
     }
    },
    "plain-agenda": {
-    "feel": "Reads like a letter from the days ahead: good for what comes next, poor for finding room.",
+    "feel": "Good for what comes next and for looking things up. Finding room is mental arithmetic.",
     "easy": [
-     "Tomorrow is on screen without a press",
-     "Search finds an event by name, place or person in the past and the future"
+     "The day after tomorrow was read without a press",
+     "The search takes a name, a place or a date"
     ],
     "hard": [
-     "Free time is only what the list leaves out",
-     "Adding takes the most presses of the options that can do it"
+     "Free hours are only what the list leaves out",
+     "A new event starts without a day"
     ],
     "verdict": "ship",
     "openIssues": [
      "Changing the date in the form keeps the first proposed time, which can then overlap; the form says so"
     ],
     "tested": {
+     "goals": 14,
+     "reached": 14,
+     "presses": 3.9,
+     "wrongTurns": 0,
+     "firstPressRight": 14,
+     "ease": 4.8,
+     "byWidth": {
+      "390": {
+       "goals": 7,
+       "reached": 7,
+       "presses": 4,
+       "wrongTurns": 0,
+       "firstPressRight": 7,
+       "ease": 4.7
+      },
+      "1280": {
+       "goals": 7,
+       "reached": 7,
+       "presses": 3.9,
+       "wrongTurns": 0,
+       "firstPressRight": 7,
+       "ease": 4.9
+      }
+     }
+    }
+   },
+   "agenda-with-free-gaps": {
+    "feel": "The question “when can I fit this in?” is answered in words, on a phone as well as on a desk.",
+    "easy": [
+     "Choosing 2 h named the first match at once",
+     "Adding needed no date and no start time"
+    ],
+    "hard": [
+     "Long: today alone fills a phone screen",
+     "Useless for whole weeks, because long jobs do not use up hours"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "After a long title is added, the message covers part of the next rows on a narrow window"
+    ],
+    "tested": {
      "goals": 10,
      "reached": 10,
-     "presses": 3,
+     "presses": 4.2,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 4.6,
+     "ease": 5.2,
      "byWidth": {
       "390": {
        "goals": 5,
        "reached": 5,
-       "presses": 3,
+       "presses": 4.2,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 4.4
+       "ease": 5.2
       },
       "1280": {
        "goals": 5,
        "reached": 5,
-       "presses": 3,
+       "presses": 4.2,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 4.8
+       "ease": 5.2
       }
      }
     }
    },
    "day-and-unplanned": {
-    "feel": "Good company for one working day; it has no answer to questions about weeks.",
+    "feel": "Good company for one working day. Questions about other days mean stepping through them.",
     "easy": [
-     "A task goes to a free hour in one drag, or three presses on a phone",
-     "Says when a task is too long for the day, and offers the next day with room or two parts"
+     "The three-hour job found its place in 3 presses",
+     "Every free stretch says how long it is"
     ],
     "hard": [
      "No sign of which other days are full or free",
-     "Every task needs a length before it is any use"
+     "Every task needs a length first"
     ],
     "verdict": "ship",
     "openIssues": [
+     "A 15-minute task right before an appointment is drawn beside it, as if they overlapped",
      "Side-by-side entries on a phone show only the start of the name"
     ],
     "tested": {
-     "goals": 10,
-     "reached": 8,
-     "presses": 3,
-     "wrongTurns": 2,
-     "firstPressRight": 8,
-     "ease": 4.3,
+     "goals": 16,
+     "reached": 14,
+     "presses": 3.5,
+     "wrongTurns": 0,
+     "firstPressRight": 14,
+     "ease": 4.9,
      "byWidth": {
       "390": {
-       "goals": 5,
-       "reached": 4,
-       "presses": 2.8,
+       "goals": 8,
+       "reached": 7,
+       "presses": 3.6,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 4.4
+       "firstPressRight": 7,
+       "ease": 4.9
       },
       "1280": {
-       "goals": 5,
-       "reached": 4,
-       "presses": 3.2,
-       "wrongTurns": 2,
-       "firstPressRight": 4,
-       "ease": 4.2
+       "goals": 8,
+       "reached": 7,
+       "presses": 3.4,
+       "wrongTurns": 0,
+       "firstPressRight": 7,
+       "ease": 4.9
       }
      }
     }
    },
    "year-planner": {
-    "feel": "One look answers what the other options need paging for, and nothing else.",
+    "feel": "One look answers what the others need paging for, and nothing else.",
     "easy": [
-     "The free week was visible without a press",
-     "A bar moves with one drag and says the working days and what it meets"
+     "The first empty fortnight took 2 presses, against 5 to 21 elsewhere",
+     "The stretch opens the form with both days filled in"
     ],
     "hard": [
-     "Useless as the only calendar of a team with appointments",
+     "Not usable as the only calendar of a team with appointments",
      "On a phone the bars have no names until a month is opened"
     ],
     "verdict": "ship",
     "openIssues": [
-     "Marked weeks are free of jobs, not of leave, so both have to be looked at"
+     "Marked weeks are free of jobs, not of leave or fairs, so the bars have to be read too"
     ],
     "tested": {
      "goals": 10,
      "reached": 2,
-     "presses": 0.3,
+     "presses": 0.5,
      "wrongTurns": 0,
      "firstPressRight": 2,
-     "ease": 2,
+     "ease": 2.1,
      "byWidth": {
       "390": {
        "goals": 5,
@@ -1672,12 +1917,12 @@
        "presses": 0.6,
        "wrongTurns": 0,
        "firstPressRight": 1,
-       "ease": 1.8
+       "ease": 2
       },
       "1280": {
        "goals": 5,
        "reached": 1,
-       "presses": 0,
+       "presses": 0.4,
        "wrongTurns": 0,
        "firstPressRight": 1,
        "ease": 2.2
@@ -1686,40 +1931,42 @@
     }
    },
    "which-days-are-missing": {
-    "feel": "A different job done well: it leads from gap to gap and says when the month is complete.",
+    "feel": "Another job, done well: it leads from gap to gap and says when the month is complete.",
     "easy": [
-     "All four open days were filled in 8 presses on a wide screen and 9 on a phone",
+     "Four days completed in 8 presses on a wide screen and 9 on a phone",
      "The button names the day that comes next"
     ],
     "hard": [
      "Answers none of the planning questions",
-     "Works only where every day needs a record"
+     "What the calendar proposes can fall short of a full day, and the rest has to be typed"
     ],
     "verdict": "ship",
-    "openIssues": [],
+    "openIssues": [
+     "On a phone the message after saving covers the month arrows for a few seconds"
+    ],
     "tested": {
-     "goals": 10,
-     "reached": 0,
-     "presses": 0.2,
+     "goals": 12,
+     "reached": 2,
+     "presses": 1.4,
      "wrongTurns": 0,
      "firstPressRight": 2,
-     "ease": 1.2,
+     "ease": 2,
      "byWidth": {
       "390": {
-       "goals": 5,
-       "reached": 0,
-       "presses": 0.2,
+       "goals": 6,
+       "reached": 1,
+       "presses": 1.5,
        "wrongTurns": 0,
        "firstPressRight": 1,
-       "ease": 1.2
+       "ease": 2
       },
       "1280": {
-       "goals": 5,
-       "reached": 0,
-       "presses": 0.2,
+       "goals": 6,
+       "reached": 1,
+       "presses": 1.3,
        "wrongTurns": 0,
        "firstPressRight": 1,
-       "ease": 1.2
+       "ease": 2
       }
      }
     }
@@ -1729,32 +1976,42 @@
    {
     "for": "Days made of appointments, on a wide screen",
     "option": "week-with-hours",
-    "why": "Two free hours were found and booked in 2 presses, against 6 to 8 elsewhere; moving a call took 1 drag, against 5 or 6 presses."
+    "why": "Two free hours were found and booked in 2 presses, against 3 to 8 elsewhere; moving a call took 1 drag, against 5 or 6 presses."
    },
    {
     "for": "Whole-day things and an overview of the month",
     "option": "month-at-a-glance",
-    "why": "The crammed day and the free week were each found in 1 press, at both sizes."
+    "why": "The busiest day opened in 1 press and an empty fortnight showed as two empty rows, at both sizes."
    },
    {
     "for": "Phones, side panels and half pages",
     "option": "month-with-day-agenda",
-    "why": "All five goals took the same presses at 390 px as at 1280 px, and the chosen day showed full names, which the month view cannot do at that width."
+    "why": "All five shared goals took the same presses at 390 px as at 1280 px, with full names."
+   },
+   {
+    "for": "Finding room for something, on any screen",
+    "option": "agenda-with-free-gaps",
+    "why": "It named the first free 2 hours after 1 press, at 390 px as at 1280 px. Whole free weeks took 10 presses."
    },
    {
     "for": "Only what comes next, and looking something up",
     "option": "plain-agenda",
-    "why": "Tomorrow was answered with 0 presses, but adding an event took 8, the most of all."
+    "why": "The day after tomorrow took 0 presses, and a past day 1 press and typing its date."
+   },
+   {
+    "for": "Finding room for something of a known length, above all on a phone",
+    "option": "agenda-with-free-gaps",
+    "why": "At 390 px three free hours took 4 presses, against 6 in the week and the day view and 8 in the plain agenda. At 1280 px the week needed only 2."
    },
    {
     "for": "Fitting open tasks around fixed appointments",
     "option": "day-and-unplanned",
-    "why": "A task went to a free hour in 1 drag, or 3 presses on a phone. The free week could not be found."
+    "why": "A three-hour job that did not fit today was placed in 3 presses, 4 on a phone."
    },
    {
     "for": "Leave, projects and free weeks across a year",
     "option": "year-planner",
-    "why": "The free week was visible with 0 presses. The four questions about single days had no answer."
+    "why": "The first empty fortnight took 2 presses, against 5 to 21. The four questions about single days had no answer."
    },
    {
     "for": "Finding and filling days without a record",
@@ -1852,6 +2109,138 @@
     "severity": "minor",
     "what": "The key called today and later days “Not a working day”.",
     "fix": "It now says “Nothing due”."
+   },
+   {
+    "option": "which-days-are-missing",
+    "severity": "major",
+    "what": "The arrows to other months did nothing.",
+    "fix": "They work, and earlier months have their records."
+   },
+   {
+    "option": "which-days-are-missing",
+    "severity": "minor",
+    "what": "A future month offered to add hours ahead of time, which was not possible.",
+    "fix": "It says that days are asked for once they are over."
+   },
+   {
+    "option": "month-at-a-glance",
+    "severity": "major",
+    "what": "A date or time that could not be read was dropped without a word, and Save stored the old one.",
+    "fix": "The text stays, the message says how to write it, and nothing is saved until it is right, in every option with this form."
+   },
+   {
+    "option": "month-at-a-glance",
+    "severity": "minor",
+    "what": "Typing into a date or time added to what was there.",
+    "fix": "The first press selects the old value, in every option with this form."
+   },
+   {
+    "option": "month-at-a-glance",
+    "severity": "minor",
+    "what": "The form jumped when the overlap message came, so a press could miss Save.",
+    "fix": "The line for the message is always kept free, in every option with this form."
+   },
+   {
+    "option": "month-at-a-glance",
+    "severity": "minor",
+    "what": "Undo was offered for only 6 seconds.",
+    "fix": "10 seconds on a wide screen; 6 on a phone, where it covers part of the days."
+   },
+   {
+    "option": "month-at-a-glance",
+    "severity": "minor",
+    "what": "On a phone the focus was lost when an entry was opened from the list of a day.",
+    "fix": "It goes to Edit."
+   },
+   {
+    "option": "week-with-hours",
+    "severity": "minor",
+    "what": "A day some weeks away could only be reached by paging.",
+    "fix": "A small calendar in the bar."
+   },
+   {
+    "option": "day-and-unplanned",
+    "severity": "major",
+    "what": "Dragging an appointment did nothing, and drawing over free time made one hour at the end of the drag.",
+    "fix": "Appointments move by dragging or with Alt and the arrows; drawing sets start and length."
+   },
+   {
+    "option": "day-and-unplanned",
+    "severity": "minor",
+    "what": "On a phone the last message covered the task being placed.",
+    "fix": "Messages go away when a task is chosen."
+   },
+   {
+    "option": "plain-agenda",
+    "severity": "minor",
+    "what": "A day in the past took scrolling through everything before it.",
+    "fix": "The search understands dates, such as “17 dec”."
+   },
+   {
+    "option": "plain-agenda",
+    "severity": "minor",
+    "what": "The line for a gap counted days while a job was still running, so it was no help in finding free weeks.",
+    "fix": "It names the days on which nothing is on."
+   },
+   {
+    "option": "year-planner",
+    "severity": "major",
+    "what": "Weeks that are already over were counted as free time.",
+    "fix": "Only this week and later ones count."
+   },
+   {
+    "option": "year-planner",
+    "severity": "minor",
+    "what": "The days moved down when the first one was pressed, so the second press could hit another day.",
+    "fix": "The bar at the bottom keeps its room."
+   },
+   {
+    "option": "year-planner",
+    "severity": "minor",
+    "what": "After choosing days by keyboard, the button to add was far away.",
+    "fix": "The focus goes to Add here; Escape goes back to the days."
+   },
+   {
+    "option": "year-planner",
+    "severity": "minor",
+    "what": "On a phone a free stretch was only text, and its days had to be typed into the form.",
+    "fix": "Each stretch is a button that opens the form with both days."
+   },
+   {
+    "option": "agenda-with-free-gaps",
+    "severity": "major",
+    "what": "After a double press on Add the title lost the cursor, and typing a name with an N in it opened another form.",
+    "fix": "A press on the empty parts of the open row leaves the cursor in the title."
+   },
+   {
+    "option": "agenda-with-free-gaps",
+    "severity": "minor",
+    "what": "The picture of a gap being filled showed no form: it was below the edge.",
+    "fix": "It opens scrolled to that day."
+   },
+   {
+    "option": "agenda-with-free-gaps",
+    "severity": "minor",
+    "what": "A title already typed was lost without a word when another gap was pressed or another length chosen.",
+    "fix": "The title goes along to the next gap; Cancel and Escape drop it."
+   },
+   {
+    "option": "agenda-with-free-gaps",
+    "severity": "minor",
+    "what": "On a phone the message about the last event lay on the buttons of the next form.",
+    "fix": "Opening a gap clears it."
+   },
+   {
+    "option": "agenda-with-free-gaps",
+    "severity": "minor",
+    "what": "The link to the first match went to the right day, but nothing marked the gap.",
+    "fix": "A ring on its Add button."
+   },
+   {
+    "option": "agenda-with-free-gaps",
+    "severity": "minor",
+    "what": "After Undo the focus was on an unrelated event.",
+    "fix": "It goes to the gap that is free again."
    }
   ]
  }

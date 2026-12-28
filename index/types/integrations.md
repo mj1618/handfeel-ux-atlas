@@ -15,18 +15,19 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If customers write their own scripts: **API key manager** (`keys-shown-once`). Each script gets its own small rights, and can be cut off alone.
 - If fields differ from company to company: **Field mapping** (`match-the-fields`). Only the customer knows where a value belongs.
 - If two systems must agree to the cent: **Compare both systems** (`compare-both-sides`). A missing record reports no error. Only a comparison finds it.
+- If developers ask why a message did not arrive: **Webhook delivery log** (`what-was-sent`). Only the message and the answer to it show which side has the problem.
 
 ## Compare
 
 | Option | Answers the question | Unit shown | For whom | Finds silent gaps | Repair happens | Work to build |
 |---|---|---|---|---|---|---|
 | Connection status list | Does it run? | A connection | Everybody | No | By signing in again | Low |
-| Integration directory | What can I connect? | An app | Everybody | No | Not here | Medium: texts per app |
+| Integration directory | What can I connect? | An app | Everybody | No | On the app page: sign in again | Medium: texts per app |
 | Sync errors grouped by cause | Why did these not arrive? | A cause with its records | Office staff | No, only refused ones | Here, once per cause | High: a repair per cause |
 | API key manager | Who has access by code? | A key | Developers | No | By replacing the key | Medium |
-| Field mapping | What goes where? | A field | Whoever knows both systems | No | Before sending | High: kinds, rules, test |
+| Field mapping | What goes where? | A field | Whoever knows both systems | No | Before sending, for later records | High: kinds, rules, test |
 | Compare both systems | Is everything there? | A pair of records | Accounts, operations | Yes | Here, per pair | High: reads both sides |
-| Webhook delivery log | What exactly was said? | A message | Developers, support | No | By sending again | Medium |
+| Webhook delivery log | What exactly was said? | A message | Developers, support | No, only refused messages | By sending again | Medium |
 
 ## Options
 

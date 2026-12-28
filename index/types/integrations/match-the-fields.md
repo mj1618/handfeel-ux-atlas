@@ -30,7 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Go through the lines that need you: a needed field with nothing that fits, a doubtful guess, a value without a partner
 3. Choosing a field changes the record at the side at once, and the changed line is marked there
 4. Step through other orders to see odd ones: no email, a very long name, export
-5. Press Test. It says "7 of 8 orders would go through" and names the one that would not. Show it opens that order at the side
+5. Press Test. It says "7 of 8 orders would go through", then each reason once with the number of orders it stops. Show it opens one of them at the side
 6. Press Save matching. If something is open, focus goes to it. It is used from the next order on
 
 ## Behaviour
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A field of the wrong kind can be chosen, and the line says why it cannot work: "Customer email is not an amount"
 - Errors are shown after a choice or after Save, not on arrival. The count at the bottom is always there
 - Test uses recent real records and sends nothing. Any change clears its result
+- Orders that fail for the same reason are one line in the result, not one line each
 - Existing invoices are not changed by a new matching
 - When a field disappears on either side, the connection pauses and this page marks the line
 

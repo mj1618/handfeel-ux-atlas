@@ -3,7 +3,7 @@
 
 Each line has its name and value at its end; press one to turn the others grey.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to six named things in one unit: channels, shops, products, teams, plans.
@@ -87,13 +87,15 @@ The names stay beside the plot in a 126 px column, 46 px high each and in two li
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
 - [Stat with sparkline](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
 - [Grouped and stacked columns](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/parts-of-several-totals.md) in Bar and share charts: One column per total, split into the same few parts, stacked or side by side.
+- [Stacked area chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/stacked-area.md): Coloured bands add up to the total; press a band to put it at the bottom.
+- [Indexed line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
 - Alternative to [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
 - Alternative to [Metric explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
 
 ## Tested by agents, not by people
 
 - Feel: Name and amount sit together at the line, so nothing has to be matched. A jump can be traced to one line.
-- Reached 4 of 10 goals, 1.2 presses on average, ease 3.6 of 7
+- Reached 6 of 18 goals, 1.3 presses on average, ease 3.3 of 7
 - Easy: No box over the lines while pointing; A highlighted line stays while month after month is read; The sum is always there
 - Hard: Two lines of nearly the same height only part when one is highlighted; Small series look flat; Names keep the order of the last month while another one is read
 - Still open: The link to the small charts only shows a message in the demo

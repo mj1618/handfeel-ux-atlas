@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Open the page. A stopped connection stands on top with its text already open
 2. Press "Show the 14 invoices" to see number, customer and amount of each
 3. Press Reconnect. A dialog says that sign-in happens at the other company, and asks what to do with the waiting records: send them (chosen) or only reconnect
-4. Sign in and allow access at the other company. Choosing another company than before is refused, with the right one named
+4. Sign in and allow access at the other company. The company used before is chosen already. Choosing another one is refused, with the right one named
 5. Back on the list the row reads "Signed in again. 5 of 14 invoices sent." with a bar
 6. When all are through: "Working again. All 14 invoices, $4,816.20, are in Bramble Books." The row stays where the person is looking and shows this line until the next visit
 7. If they chose only to reconnect, the row keeps "14 invoices still wait here" with a Send button
@@ -56,11 +56,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: connection name, then its buttons, then its menu
 - Enter on a name: open the side panel
+- Enter or an arrow key on the row menu: opens it on the first action, arrows move, Escape goes back to the button
 - Escape: close the panel, menu or dialog, focus goes back
 
 ## On a phone
 
-Each row is a card: name and menu, then state on the left and what waits (or when it last worked) on the right. The next run moves into the panel. Reconnect and Show stand side by side. Dialogs come up from the bottom.
+Each row is a card: name and account with the menu at the right edge, then state on the left and "14 invoices waiting" (or when it last worked) on the right. The next run is left out. Reconnect and Show stand side by side. Dialogs and the row menu come up from the bottom.
 
 ## Accessibility
 

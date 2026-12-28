@@ -4,7 +4,7 @@
   "section": "inputs",
   "usefulness": 90,
   "job": "Find one record or person in a long list by typing a little, and pick it.",
-  "summary": "Type a little to find a record: plain, with create, by availability, in a table, from a register, or by code.",
+  "summary": "Type a little to find a record: plain, from a button, with create, by availability, in a table or register, or by code.",
   "aka": [
     "combobox",
     "autocomplete",
@@ -20,7 +20,10 @@
     "SKU lookup",
     "company lookup",
     "business search",
-    "company autofill"
+    "company autofill",
+    "select panel",
+    "button combobox",
+    "popover combobox"
   ],
   "tags": [
     "search",
@@ -33,6 +36,11 @@
       "if": "The list has more than about 15 entries and people know part of the name",
       "use": "filter-as-you-type",
       "because": "A few letters and Enter. Start here and add the others when a real need shows up."
+    },
+    {
+      "if": "The choice stands in a toolbar, a filter or a table cell",
+      "use": "button-with-search-panel",
+      "because": "The button is only as wide as its value, and the search box appears when it is needed."
     },
     {
       "if": "New customers or items turn up while a form is being filled in",
@@ -63,6 +71,7 @@
   "compare": {
     "criteria": [
       "Best clue to have",
+      "Room when closed",
       "Presses, known record",
       "When nothing fits",
       "Telling look-alikes apart",
@@ -71,13 +80,23 @@
     "rows": {
       "filter-as-you-type": [
         "Part of a name or phone",
+        "A full text field",
         "Two, plus typing",
         "Nearest spelling, or a hint",
         "Company and city in the row",
         "Full-screen list"
       ],
+      "button-with-search-panel": [
+        "Part of a name or phone",
+        "As wide as its value",
+        "Two, plus typing",
+        "Nearest spelling, or a hint",
+        "Company added to a shared name",
+        "Full-screen list"
+      ],
       "create-if-missing": [
         "The full name",
+        "A full text field",
         "Two, plus typing",
         "Adds it on the spot",
         "Similar names shown first",
@@ -85,6 +104,7 @@
       ],
       "who-is-free": [
         "None needed",
+        "A full text field",
         "Two, no typing",
         "A team can take it",
         "Team and status in the row",
@@ -92,6 +112,7 @@
       ],
       "table-lookup": [
         "Any fact, even a postcode",
+        "Text field and a button",
         "Two, plus typing",
         "Names the filter to remove",
         "Seven columns side by side",
@@ -99,6 +120,7 @@
       ],
       "paste-or-scan-to-find": [
         "The code itself",
+        "One tall field",
         "One scan",
         "Offers codes that nearly match",
         "Asks when two share a code",
@@ -106,6 +128,7 @@
       ],
       "company-lookup": [
         "Company name, or its number",
+        "The field and five it fills",
         "Two, plus typing",
         "Plain fields, typed by hand",
         "Town, number, active or closed",
@@ -121,7 +144,8 @@
     "Keyboard hints at the foot of the list",
     "“Assign to me” as the first row of a people list",
     "The chosen record as text, a chip or a small card",
-    "A type switch in front when several kinds of record share one field"
+    "A type switch in front when several kinds of record share one field",
+    "In a filter button, the field name in front: “Customer: Rachel Adams”"
   ],
   "pitfalls": [
     "Two records with the same name and nothing in the row to tell them apart.",
@@ -133,7 +157,8 @@
     "Hiding records people may not use. They think it is gone and make another. Show it, with the reason.",
     "A create row with no look at similar names, which fills the list with duplicates.",
     "Enter picking Danielle Carter for somebody who typed Daniel Carter.",
-    "Filling a form from a lookup over what the person typed, or leaving the last company’s number behind when they choose another."
+    "Filling a form from a lookup over what the person typed, or leaving the last company’s number behind when they choose another.",
+    "A closed button that says only “Sarah Mitchell” when there are three of them."
   ],
   "usedIn": [
     "form-layouts",
@@ -150,7 +175,8 @@
     "form-validation",
     "dialogs",
     "address-fields",
-    "search-boxes"
+    "search-boxes",
+    "table-filters"
   ],
   "sources": [
     {
@@ -240,6 +266,38 @@
       "howUsed": "Shows the danger of overwriting: existing data is replaced unless each item is unticked, after a warning.",
       "accessed": "2026-12-28",
       "verified": true
+    },
+    {
+      "title": "Select",
+      "url": "https://base-ui.com/react/components/select.md",
+      "publisher": "Base UI",
+      "howUsed": "A select whose popup holds a text input for filtering. A click or a key puts the focus in it, touch does not, so the keyboard stays away; Shift+Tab goes back to the button.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Select panel guidelines",
+      "url": "https://primer.style/product/components/select-panel/guidelines/",
+      "publisher": "GitHub Primer",
+      "howUsed": "A button that shows the current choice needs a label, inside it or beside it. The current choice stands on top when the panel opens, and one choice closes it.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Combobox",
+      "url": "https://ui.shadcn.com/docs/components/combobox",
+      "publisher": "shadcn/ui",
+      "howUsed": "Popup form: a button opens the combobox and its text input moves inside the popup.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Relations and rollups",
+      "url": "https://www.notion.com/help/relations-and-rollups",
+      "publisher": "Notion",
+      "howUsed": "In a table, a press on the cell opens a menu; you search it for the related page and press its name.",
+      "accessed": "2026-12-28",
+      "verified": true
     }
   ],
   "created": "2026-12-28",
@@ -264,7 +322,7 @@
       ],
       "idea": "Type a few letters and the list narrows; Enter takes the highlighted row.",
       "bestFor": "Any list over about 15 entries where people know part of the name",
-      "avoidWhen": "There are fewer than ten choices: use a select or radio buttons",
+      "avoidWhen": "There are fewer than ten choices: use a select or radio buttons. Or it stands in a toolbar or table cell: use a button with a search panel",
       "tradeoffs": {
         "gains": [
           "Two presses and a few letters for a known record",
@@ -272,7 +330,7 @@
           "One field high, fits any form"
         ],
         "costs": [
-          "Little help when only a place or a date is known: a city still leaves 1,547 rows",
+          "Little help when only a place or a date is known: a city still leaves 1,558 rows",
           "Two lines per row, so look-alikes need a well chosen second line",
           "Loading, failure and unfinished text all need care"
         ]
@@ -314,7 +372,7 @@
           "Empty",
           "Recent: before typing, with the total",
           "Typing: matches and the count",
-          "No match: “No customers match “mitchal””, then “Search for Mitchell” when a close spelling exists, otherwise “Try the company or a phone number”",
+          "No match: “No customers match “mitchal””, then “Search for Mitchell” when a close spelling exists (more than one wrong letter only if the first is right), otherwise “Try the company or a phone number”",
           "Loading: old rows stay under a moving line",
           "Failed: “Search failed” and a highlighted “Try again”; the text stays",
           "Chosen",
@@ -372,6 +430,7 @@
       ],
       "alternatives": [
         "selects/rich-rows",
+        "button-with-search-panel",
         "create-if-missing",
         "who-is-free",
         "table-lookup",
@@ -379,6 +438,145 @@
         "company-lookup",
         "search-boxes/suggests-as-you-type",
         "launchers/jump-box"
+      ]
+    },
+    {
+      "id": "button-with-search-panel",
+      "name": "Button with search panel",
+      "usefulness": 86,
+      "width": "full",
+      "height": 660,
+      "apps": [
+        "any"
+      ],
+      "origin": "sourced",
+      "states": [
+        "open",
+        "empty",
+        "recent",
+        "no-match",
+        "loading",
+        "failed",
+        "chosen",
+        "filtered",
+        "in-a-cell"
+      ],
+      "idea": "A button shows the value; press it for a small panel with a search box and the list.",
+      "bestFor": "Toolbars, filters, table cells and side panels, where a text field is too wide",
+      "avoidWhen": "People fill in a long form with the keyboard: a field they can type into straight away is plainer",
+      "tradeoffs": {
+        "gains": [
+          "As small as its value: fits a toolbar or a table cell",
+          "The current choice stays in sight while you look for another",
+          "One panel can serve every row of a table"
+        ],
+        "costs": [
+          "Looks like a menu, so nobody sees that they can type until it is open",
+          "The closed button has no room for a phone number or city, and no cross: swapping or emptying takes two presses, one in a text field",
+          "The panel covers what is below it, such as the next rows of a table"
+        ]
+      },
+      "seenIn": [
+        "GitHub Primer select panel",
+        "shadcn/ui Combobox, popup form",
+        "Base UI Select with a filter",
+        "Notion relation cells"
+      ],
+      "spec": {
+        "anatomy": [
+          "Button, 32 px high, 40 px for a finger: the value, then a chevron. As wide as its value, never wider than its place",
+          "In a form a label stands above it. In a toolbar the label is inside: “Customer: Any”. In a table the column heading is the label",
+          "Toolbar button with a filter on: darker border, light fill, the value in bold",
+          "In a table cell: no border until the pointer or the focus is on it; the chevron always shows",
+          "Panel, 4 px under the button, left edges in line, 360 px wide or as wide as the button if that is more, at most 456 px high",
+          "Search box on top, 44 px: magnifier, text, and a cross once there is text",
+          "Rows, 48 px: name; company on the second line; city at the end; a tick on the current choice",
+          "Where the value may be empty, a last row under a line, always in sight: “Any customer” or “No customer”. It shows before typing, and only when something is chosen",
+          "Last line: how many there are"
+        ],
+        "flow": [
+          "Press the button. The panel opens with the cursor in an empty search box, the current choice on top and highlighted, then the recent ones",
+          "Press a recent one, or type: the rows change about a quarter of a second after the last key, and the first is highlighted",
+          "Enter or a click takes the row. The panel closes, the button shows the new value and has the focus again",
+          "To change it, do the same again. There is no old text to clear"
+        ],
+        "behaviour": [
+          "The button shows the name alone. When another customer has the same name it adds the company: “Sarah Mitchell, Bright Dental”. Text that does not fit ends in dots and shows in full on hover",
+          "Searching, sorting, the limit of 8 rows, slow and failed answers: as in Autocomplete combobox",
+          "The button keeps the current value until another row is taken",
+          "Escape, a press outside or a second press on the button closes the panel and changes nothing. What was typed is gone; the next search starts empty",
+          "Recent: the last five customers chosen, latest first, shared by all the buttons on the page",
+          "In a form the choice waits for Save. In a filter and in a table cell it works at once; the cell answers with “Order 4184: Rachel Adams” and Undo",
+          "A row whose customer was just changed stays where it is, also when the filter no longer fits, until the filter is changed",
+          "Less than 330 px free below and more above: the panel opens above the button. Its height then stays the same while the list changes, so the search box does not move under the typing",
+          "At the right edge of the window the panel moves left until it fits",
+          "Double-clicks count once: a second press on the button does not close the panel, and one on a row cannot open the button that was under the panel. On a phone the rows wait 350 ms after opening, so a double tap on the button chooses nobody",
+          "One panel is enough for the page: it is moved to the button that was pressed"
+        ],
+        "states": [
+          "Open: matches and the count",
+          "Empty: “Choose a customer” in grey; for a filter “Customer: Any” in normal colour",
+          "Recent: before typing",
+          "No match: “No customers match “mitchal””, then “Search for Mitchell” when a close spelling exists (more than one wrong letter only if the first is right), otherwise “Try the company or a phone number”",
+          "Loading: old rows stay under a moving line",
+          "Failed: “Search failed” and a highlighted “Try again”; the text stays",
+          "Chosen",
+          "Filtered: the toolbar button is marked and the count follows. No rows: “No orders for David Lee.” and “Show all orders”",
+          "In a table cell",
+          "Error: red border and “An order needs a customer” below",
+          "Disabled, with the reason below"
+        ],
+        "keyboard": [
+          "On the button, Enter, Space, Down or Up: open",
+          "On the button, a letter or digit: open and search with it, so Tab and typing work as in a text field",
+          "Down, Up, Page Down, Page Up: move the highlight, going round at the ends",
+          "Enter: take the highlighted row; when none is highlighted, highlight the first. An extra Enter after opening keeps the current choice",
+          "Tab: go on to what follows the button. With something typed it takes the highlighted row first",
+          "Shift+Tab: back to the button, nothing changed",
+          "Escape: close, back to the button"
+        ],
+        "phone": "The button stays as it is. It opens a full screen: back arrow, search box, one line with what is being filled in and the count (“Order 4184 · 12,480 customers”), then rows of 60 px. That line matters in a table, because the row can no longer be seen. The arrow goes back without choosing.",
+        "a11y": [
+          "The button has aria-haspopup dialog and aria-expanded. Its name is label and value: “Customer Rachel Adams”; in a table “Rachel Adams, customer of order 4182”",
+          "The panel is a dialog with a name, such as “Customer of order 4182”, that does not block the page",
+          "Inside: a text box with role combobox and a listbox, focus stays in the text box, aria-activedescendant follows the highlight",
+          "The new value is announced after a choice; the count half a second after typing stops",
+          "Error and the reason for disabled are tied to the button with aria-describedby"
+        ],
+        "copy": [
+          "Empty says what to do: “Choose a customer”, not “Select…”",
+          "A filter that is off says “Any”, never an empty button",
+          "The placeholder in the search box names what can be typed: “Name, company or phone”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Full screen with the search box on top and the name of what is being filled in. Built into this option."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Same panel. Leave the keyboard down until the search box is touched, so the recent ones stay in sight."
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The button opens a side list with recent ones first; letters from the remote come second."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Change the customer of order 4182 to Rachel Adams.” Read back the old and the new name."
+        }
+      ],
+      "alternatives": [
+        "filter-as-you-type",
+        "menus/with-search-inside",
+        "table-filters/row-of-dropdowns",
+        "selects/quiet-in-the-sentence",
+        "who-is-free"
       ]
     },
     {
@@ -602,6 +800,7 @@
       ],
       "alternatives": [
         "filter-as-you-type",
+        "button-with-search-panel",
         "team-schedulers/who-is-here",
         "triage-queues/spread-the-overdue",
         "event-editors/find-a-time-for-all"

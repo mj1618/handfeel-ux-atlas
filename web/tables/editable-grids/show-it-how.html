@@ -28,7 +28,7 @@
   .note p { margin: 0; } .note.is-bad p:first-child { color: var(--bad); font-weight: var(--fw-medium); } .note .ui-row { margin-top: 8px; }
   @media (max-width: 640px) { .cellin { font-size: 16px; } }
   .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 32px; } .top h1 { flex: 1; }
-  .c-sku { width: 130px; } .c-opt { width: 130px; } .c-new { width: 40%; }
+  .c-sku { width: 110px; } .c-opt { width: 120px; } .c-new { width: 48%; }
   th.is-to { color: var(--text); }
   .cells .to .v { gap: 10px; } .cells .to { border-left: 1px solid var(--line); }
   .guess .v > span:first-child { color: var(--text-muted); font-style: italic; } .guess .v { justify-content: space-between; }
@@ -203,8 +203,8 @@
   const cellOf = (r) => $(`#body tr[data-id="${r.id}"] .to`), rowOf = (td) => byId(td.closest('tr').dataset.id);
   const guess = (r) => {
     if (!fit || val.has(r.id) || quiet) return null; const plan = fit[0].plan, gone = plan.filter((p) => typeof p !== 'string' && !p.get(r));
-    let text = build(plan, r).replace(/\s+/g, ' ').trim(); if (gone.length) text = cap(text.replace(/^[,\s-]+|[,\s-]+$/g, ''));
-    const other = [...new Set(fit.slice(1, 12).filter((w) => w.fixed === fit[0].fixed).map((w) => build(w.plan, r)))].find((t) => t !== text);
+    const tidy = (t) => { t = t.replace(/\s+/g, ' ').trim(); return gone.length ? cap(t.replace(/^[,\s-]+|[,\s-]+$/g, '')) : t; }, text = tidy(build(plan, r));
+    const other = [...new Set(fit.slice(1, 12).filter((w) => w.fixed === fit[0].fixed).map((w) => tidy(build(w.plan, r))))].find((t) => t !== text);
     const own = plan.filter((p) => typeof p === 'string').flatMap((p) => p.toLowerCase().match(/[a-z]{3,}/g) ?? []).find((w) => [...mine].every((i) => low(full(byId(i))).includes(w)) && !low(full(r)).includes(w)); // a fixed word that came from the examples' own product
     return { text, other, why: own ? `No “${own}” in this product` : gone.length ? 'No colour or size' : other ? 'or' : text.length > 48 ? 'Long title' : '' };
   };
@@ -248,7 +248,7 @@
       mark();
       const taught = !same || !fit; val.set(r.id, t); if (taught) mine.add(r.id); td.classList.remove('is-open'); setTimeout(taught && (mine.size < 6 || !fit) ? relearn : all); return true;
     } });
-  $('#body').addEventListener('click', (e) => { const b = e.target.closest('[data-ok]'); if (b) { const r = rowOf(b); keep([r]); cellOf(r).focus(); } const a = e.target.closest('[data-alt]'); if (a) { const r = rowOf(a); mark(); val.set(r.id, a.dataset.alt); mine.add(r.id); relearn(); cellOf(r).focus(); } });
+  $('#body').addEventListener('click', (e) => { const b = e.target.closest('[data-ok]'); if (b) { const r = rowOf(b); keep([r]); cellOf(r).focus(); } const a = e.target.closest('[data-alt]'); if (a) { const r = rowOf(a); ui.toast.clear(); mark(); val.set(r.id, a.dataset.alt); mine.add(r.id); relearn(); cellOf(r).focus(); } });
   $('#offer').addEventListener('click', (e) => { if (e.target.closest('#yes')) { keep(list.filter((r) => { const g = guess(r); return g && !g.why; })); const d = $('#body .doubt') ?? $('#body .to'); d.focus(); } else if (e.target.closest('#no')) { quiet = true; note2 = ''; all(); $('#body .to').focus(); } });
   document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter') && $('#yes')) { e.preventDefault(); $('#yes').click(); } });
 

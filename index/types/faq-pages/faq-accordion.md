@@ -44,6 +44,7 @@ Rebuild it with the product's own components.
 - Printing opens every answer first and closes them again afterwards. Buttons and links to other questions are left out
 - With 8 questions or fewer: no topic headings, no count, no Open all
 - An answer that depends on the country shows both countries by name inside the one answer, never a choice to make first
+- Where an answer tells people to contact you, the words are a button that opens the message form right there, with the cursor in the question. On paper they are plain text
 
 ## States
 
@@ -52,7 +53,7 @@ Rebuild it with the product's own components.
 - Opened by a link: that question open and marked
 - Six questions: one plain list without topics
 - Link to a question that no longer exists: a note at the top says so and points to the list and to contact. Never an empty page
-- After sending a message: the contact block itself says "Message sent. We will answer name@mail.example by tomorrow evening."
+- After sending a message: from the end of the page, the contact block itself says "Message sent. We will answer name@mail.example by tomorrow evening." From inside an answer a short message says it, and the page stays at that answer
 
 ## Keyboard
 
@@ -99,8 +100,8 @@ The same single column with 16 px at the edges. Lines are 56 px and wrap to two 
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to learn: read down, press, read. The only effort is scrolling past the topics you do not need.
-- Reached 10 of 10 goals, 0.8 presses on average, ease 5.4 of 7
-- Easy: The answer opens right under the question, at both widths; Several answers stay open, and Open all answers shows everything at once; Tab, Enter and Space do everything
-- Hard: A question in a later topic is two screens away, with nothing on top that says so; Contact us is only at the end
+- Feel: Nothing to learn: read down, press, read. All the effort is in scrolling past topics you do not need.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 5.1 of 7
+- Easy: The answer opens right under the question, at both widths; Several answers stay open and can be compared; Tab, Enter and Space do everything
+- Hard: Later topics are two screens away, with nothing on top that says so; To be sure that something is not covered you read all 30 lines
 - Verdict: ship

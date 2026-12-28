@@ -58,6 +58,11 @@
       "if": "Two systems must agree to the cent",
       "use": "compare-both-sides",
       "because": "A missing record reports no error. Only a comparison finds it."
+    },
+    {
+      "if": "Developers ask why a message did not arrive",
+      "use": "what-was-sent",
+      "because": "Only the message and the answer to it show which side has the problem."
     }
   ],
   "compare": {
@@ -83,7 +88,7 @@
         "An app",
         "Everybody",
         "No",
-        "Not here",
+        "On the app page: sign in again",
         "Medium: texts per app"
       ],
       "sync-errors-by-reason": [
@@ -107,7 +112,7 @@
         "A field",
         "Whoever knows both systems",
         "No",
-        "Before sending",
+        "Before sending, for later records",
         "High: kinds, rules, test"
       ],
       "compare-both-sides": [
@@ -122,7 +127,7 @@
         "What exactly was said?",
         "A message",
         "Developers, support",
-        "No",
+        "No, only refused messages",
         "By sending again",
         "Medium"
       ]
@@ -369,7 +374,7 @@
           "Open the page. A stopped connection stands on top with its text already open",
           "Press \"Show the 14 invoices\" to see number, customer and amount of each",
           "Press Reconnect. A dialog says that sign-in happens at the other company, and asks what to do with the waiting records: send them (chosen) or only reconnect",
-          "Sign in and allow access at the other company. Choosing another company than before is refused, with the right one named",
+          "Sign in and allow access at the other company. The company used before is chosen already. Choosing another one is refused, with the right one named",
           "Back on the list the row reads \"Signed in again. 5 of 14 invoices sent.\" with a bar",
           "When all are through: \"Working again. All 14 invoices, $4,816.20, are in Bramble Books.\" The row stays where the person is looking and shows this line until the next visit",
           "If they chose only to reconnect, the row keeps \"14 invoices still wait here\" with a Send button"
@@ -394,9 +399,10 @@
         "keyboard": [
           "Tab: connection name, then its buttons, then its menu",
           "Enter on a name: open the side panel",
+          "Enter or an arrow key on the row menu: opens it on the first action, arrows move, Escape goes back to the button",
           "Escape: close the panel, menu or dialog, focus goes back"
         ],
-        "phone": "Each row is a card: name and menu, then state on the left and what waits (or when it last worked) on the right. The next run moves into the panel. Reconnect and Show stand side by side. Dialogs come up from the bottom.",
+        "phone": "Each row is a card: name and account with the menu at the right edge, then state on the left and \"14 invoices waiting\" (or when it last worked) on the right. The next run is left out. Reconnect and Show stand side by side. Dialogs and the row menu come up from the bottom.",
         "a11y": [
           "A real table with group headings",
           "State is a word beside a mark, never a colour alone",
@@ -473,7 +479,7 @@
         "costs": [
           "A page for every app has to be written and kept true",
           "Many cards look alike without good one-line texts",
-          "Two places: the directory and the running connections"
+          "Shows that an app has stopped, but not which others wait or when they run next"
         ]
       },
       "seenIn": [
@@ -487,7 +493,7 @@
           "Title and a search field that names a job in its example: \"Name or job, such as invoices\"",
           "Kinds on the left with a number each: All, Couriers, Accounting and so on",
           "Two sections of cards: Connected, then More apps",
-          "Card: mark, name, kind, a tag when connected, and one line that says what it does",
+          "Card: mark, name, kind, a tag for apps already in use (Connected, Stopped or Paused), and one line that says what it does",
           "App page: back link, large mark, name, one line, one button",
           "Then a table \"What it reads and changes here\": records, may (read only, or read and change), exactly which fields",
           "Below it one line that starts with \"Never sees\"",
@@ -499,7 +505,7 @@
           "Press Connect. A dialog asks which orders to begin with: only new ones (chosen), or new and open ones",
           "Sign in at the other company",
           "The last step is a first run that has not happened yet: \"12 orders go, 1 is left out because it has a tracking number, 1 needs a shorter address\"",
-          "Press \"Turn on and send 12\". The page now says Connected, with one next step: make a test label"
+          "Press \"Turn on and send 12\". The page now says Connected, and what was sent. A courier also offers a next step: make a test label"
         ],
         "behaviour": [
           "Search looks at name, text, kind and hidden words (shipping, post and parcel all find couriers). Matching letters are marked",
@@ -508,12 +514,14 @@
           "Optional rights can be left out in the first step, with what is lost",
           "Nothing is written before the last button of the connect dialog",
           "People who may not connect see \"Ask an admin to connect\" in the same place. The request holds the app, its rights and their note, and can be taken back",
-          "A connected app has Manage instead of Connect, which leads to the status list"
+          "A connected app has Disconnect in place of Connect. It asks first, and says how many waiting records will not be sent",
+          "The tag is the real state. A connection that has stopped says Stopped here too, never Connected. Its page says since when, why and what waits, with \"Sign in again\""
         ],
         "states": [
           "Default: all apps, connected ones first",
           "App page: before connecting",
           "Connected: a line with the next step",
+          "Stopped: the cause, the date and the number waiting, with one button to sign in again",
           "Needs approval: who can allow it, and later who was asked and when",
           "Nothing found: repeats the word, offers to look in the other kinds, to ask for the app, or to use a key"
         ],
@@ -522,7 +530,7 @@
           "Tab: kinds, then cards in reading order",
           "Enter on a card: open its page. Focus goes to the app name, and back to the card on return"
         ],
-        "phone": "Kinds become a strip of buttons that scrolls sideways. Cards become plain rows. On the app page the button is full width under the name, and the facts at the side come last.",
+        "phone": "Kinds become a strip of buttons that scrolls sideways. Cards become plain rows. On the app page Connect is full width under the name, each line of the access table puts \"Read only\" beside the record and the exact fields below, and the facts at the side come last.",
         "a11y": [
           "Cards are buttons in a list, named by the app first",
           "Kinds are toggle buttons with aria-pressed",
@@ -616,31 +624,33 @@
         "flow": [
           "The box with the most orders is on top and has the only filled button",
           "Choose the missing value and press \"Save and send 5\"",
-          "The box shows that it is sending, then goes away. A line on top says \"4 orders sent just now\"",
-          "An order that fails again for another cause comes back in its own box on top, marked \"New problem after the last try\"",
-          "Leave out takes one order off the list. It can be put back from the end of the page"
+          "While it sends, the box keeps its size and the button shows it. Then a line stands in its place: \"4 orders sent just now\", with the rule that was saved",
+          "An order that fails again for another cause comes back in its own box right below that line, marked \"New problem after the last try\"",
+          "Leave out takes one order off the list, with Undo. It goes back to its old place, now or later from the end of the page"
         ],
         "behaviour": [
-          "Causes are sorted by number of records. New problems after a try come first, waiting ones last",
+          "Causes are sorted by number of records. A new problem stands where its order was sent from, waiting ones last",
           "A repair is also kept as a rule for later records, and the text says so",
           "Where two customers fit, both are shown with what tells them apart, and none is chosen",
           "Pressing send with some answered sends those. Pressing with none asks for one",
           "A corrected value is written in both systems, and the text says so",
           "Five records are shown per cause, then \"Show all 236 orders\"",
           "Leaving out is not deleting: the order stays, only the sending stops",
-          "After repair nothing is claimed before the other system has answered"
+          "After repair nothing is claimed before the other system has answered",
+          "After Leave out the next order moves up under the pointer. A second press within half a second does nothing"
         ],
         "states": [
           "Default: 9 orders, 3 causes and one that repairs itself",
-          "One left: after a repair, with a new problem and one choice open",
+          "After sending: what went through stays as a line, with a new problem and one choice still open",
           "Very many: 236 orders with one cause, still one repair",
           "Nothing left: says how many orders are through and when it was checked",
-          "Sending: a bar in the box, its buttons are gone"
+          "Sending: the button of the box shows it, and its orders cannot be left out"
         ],
         "keyboard": [
           "Tab: repair field, button, then the orders",
           "Enter in a field does not send. The button does",
-          "After sending, focus goes to the title of the next box"
+          "After sending, focus is on the line that says what was sent. Tab goes on to the next box",
+          "After Leave out, focus is on the same button of the next order"
         ],
         "phone": "Boxes stand below each other. The field and the button are full width. Each order has the customer above and the number below, with the amount and Leave out at the right.",
         "a11y": [
@@ -682,7 +692,7 @@
       ],
       "states": [
         "default",
-        "one-left",
+        "after-sending",
         "very-many",
         "nothing-left"
       ],
@@ -724,7 +734,7 @@
           "Title, one line on what a key is for, and one filled button, \"Create key\"",
           "Table: used by (name and the last four characters), may, last used, ends, menu",
           "Form: \"What will use it?\", a grid of records with Nothing, Read and Change, and an end date",
-          "Dialog with the key, a Copy button, a short example call, and where to keep it",
+          "Dialog with the key, a Copy button, a short example call to something this key may read, and where to keep it",
           "After replacing: a line under the row with the end of the old key and when it was last used"
         ],
         "flow": [
@@ -743,7 +753,9 @@
           "Last used is shown to the minute on the first day, then as a date. A key unused for three months is pointed out",
           "Switching off asks, and says when and from where the key was last used. It works at once and cannot be taken back",
           "Switched-off keys stay listed for 30 days",
-          "A replaced key keeps its name and rights"
+          "A replaced key keeps its name and rights",
+          "\"Copied\" is said only when the browser really copied. Otherwise the key is selected, and a message says to copy it with the keyboard",
+          "The second half of a double press cannot close the dialog with the key"
         ],
         "states": [
           "Default: four keys, one ending soon and one unused for months",
@@ -754,8 +766,9 @@
         ],
         "keyboard": [
           "Enter in the form: create",
+          "Enter on the row menu: opens it on the first action, arrows move",
           "Arrow keys: move between Nothing, Read and Change in a row",
-          "Escape on the shown key: warns once if it was not copied",
+          "Escape on the shown key: warns, and does not close it, until the key was copied",
           "Focus starts on Copy when the key is shown"
         ],
         "phone": "Rows become cards with rights, last use and end below each other. The grid of rights keeps its three columns with 44 px targets. Copy stays beside the key.",
@@ -844,7 +857,7 @@
           "Go through the lines that need you: a needed field with nothing that fits, a doubtful guess, a value without a partner",
           "Choosing a field changes the record at the side at once, and the changed line is marked there",
           "Step through other orders to see odd ones: no email, a very long name, export",
-          "Press Test. It says \"7 of 8 orders would go through\" and names the one that would not. Show it opens that order at the side",
+          "Press Test. It says \"7 of 8 orders would go through\", then each reason once with the number of orders it stops. Show it opens one of them at the side",
           "Press Save matching. If something is open, focus goes to it. It is used from the next order on"
         ],
         "behaviour": [
@@ -854,6 +867,7 @@
           "A field of the wrong kind can be chosen, and the line says why it cannot work: \"Customer email is not an amount\"",
           "Errors are shown after a choice or after Save, not on arrival. The count at the bottom is always there",
           "Test uses recent real records and sends nothing. Any change clears its result",
+          "Orders that fail for the same reason are one line in the result, not one line each",
           "Existing invoices are not changed by a new matching",
           "When a field disappears on either side, the connection pauses and this page marks the line"
         ],
@@ -982,13 +996,13 @@
         ],
         "keyboard": [
           "Tab: Check again, then the group button, then the repair of each row",
-          "After a repair, focus goes to the next one that is open"
+          "After a repair, focus goes to the repair of the next open row, never to the button that sends all"
         ],
         "phone": "The two columns stay side by side, because that is the point. Each record takes four short lines. Send stands in the empty place itself, other repairs go below the pair.",
         "a11y": [
           "A real table: system names are column heads, groups are row group heads",
           "An empty place holds words, not only a pattern",
-          "Buttons in rows name the order: \"Send order 4306\"",
+          "Buttons in rows name the order: \"Send order 4305\"",
           "The result is a status region, and repairs are read out with the number left"
         ],
         "copy": [
@@ -1051,7 +1065,7 @@
           "Settles which side has the problem"
         ],
         "costs": [
-          "Speaks in codes and fields",
+          "Speaks in codes and fields, and shows no amounts or totals",
           "Stores what was sent, often with personal data, so it needs an end date",
           "Sending again can make doubles if the other side does not check"
         ]
@@ -1066,6 +1080,7 @@
       "spec": {
         "anatomy": [
           "Way back, title, the address messages go to, and how long they are kept",
+          "Button \"Address and events\": a dialog with the address, which events are sent, and Switch off",
           "Three numbers that are also filters: sent in 3 days, not accepted, trying again",
           "Left: search, then messages with order and customer, event, time, and a state only when it was not accepted",
           "Right: result as a title in words, \"Refused: the address is too long\"",
@@ -1080,7 +1095,7 @@
           "Read the answer. If the record itself is wrong, the main button leads to it",
           "When the record was corrected since, a line says so, and the message shows the old and the new value",
           "Send again uses the record as it is now. The menu beside it sends exactly the same message",
-          "A new try appears on top with its code. The title and the numbers change with it",
+          "A new try appears on top with its code. The title and the numbers change with it. The message stays in the filtered list as \"Accepted now\" while it is open",
           "Under \"Not accepted\", one button sends all of them again and says how many were accepted"
         ],
         "behaviour": [
@@ -1091,12 +1106,14 @@
           "After 3 days without an answer sending is switched off, with an email. Messages wait and are sent when it is switched on",
           "Messages are kept for 30 days. Keys and secrets are never shown in the headers",
           "Search looks at order number, customer and event",
-          "Fourteen messages at first, then more on request"
+          "Fourteen messages at first, then more on request",
+          "A message that was just accepted has no Send again, so a late second press sends nothing",
+          "Switching off by hand works at once and can be taken back from the banner. New messages wait"
         ],
         "states": [
           "Default: one refused message open",
           "Sent again: accepted at the fourth try",
-          "Switched off: a message on top with the number waiting and one button",
+          "Switched off: a banner says who stopped it, since when and what waits, with one button to go on",
           "All accepted: no colour, and the filter says so",
           "Nothing found: repeats the word, and offers to look in all messages when a filter is on"
         ],
@@ -1105,7 +1122,7 @@
           "Arrow down and up in the list: next and previous message, which opens at once",
           "Left and right on the tabs and numbers: move between them"
         ],
-        "phone": "First the list only. A message opens in its place with a way back, and the numbers above go away. Send again is full width.",
+        "phone": "First the list only, with nothing marked as open. A message opens in its place with a way back, and the numbers above go away. Send again is full width.",
         "a11y": [
           "The numbers are tabs that filter the list",
           "The open message has aria-current",

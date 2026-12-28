@@ -87,6 +87,7 @@ This is the phone form. From about 860 px show the same groups as a sidebar that
 - tv: A panel at the left that opens when the remote moves left past the first item.
 - voice: "What is in the menu?" reads the group names first, then one group.
 - Equivalent to [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
+- Equivalent to [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/dropdown-menus.md) in Navbars: A few links on top. Those with an arrow open a short menu right under them.
 
 ## Also consider
 
@@ -94,7 +95,6 @@ This is the phone form. From about 860 px show the same groups as a sidebar that
 - [Menu as the home screen](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/one-list-then-in.md): The first screen is a list of all places. Each one opens full screen, with Back.
 - [Simple navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/links-and-account.md) in Navbars: Logo, a few links with the current one marked, and your account on the right.
 - Alternative to [Bottom tab bar with More](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bar-with-more.md): Four places in the bar, the rest in a sheet under More. You choose which four.
-- Alternative to [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/tabs-below-on-phone.md) in App shells: A sidebar on a computer, a bar with four places at the bottom of a phone.
 
 ## Tested by agents, not by people
 

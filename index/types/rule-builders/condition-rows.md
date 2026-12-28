@@ -4,12 +4,12 @@
 Field, comparison and value in rows, with the number and names that match beside them.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Segments, order rules, inbox rules and any other list of records that exists already.
 - Avoid when: And and or must be mixed, or there is nothing to count because the rule is about future events only.
-- Gains: One pattern for every field and every product; Mistakes show at once in the count; Each row shows how much it narrows
-- Costs: Looks like a form, so people must translate their wish into fields; The count needs a fast query; One level of logic only
+- Gains: One pattern for every field and every product; Mistakes show at once in the count; Each row shows how much it narrows; One missing record can be looked up, with the condition that keeps it out
+- Costs: Looks like a form, so people must translate their wish into fields; The count needs a fast query; One level of logic only: a second case with or means a second rule
 - Seen in: HubSpot, Klaviyo, Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/condition-rows.html (add `?state=one-row`, `?state=none-match`, `?state=all-match`, `?state=removed-field`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/condition-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/condition-rows-phone.jpg)
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press Add condition. A new row appears with the field select focused
 2. Choose a field. The comparison and value controls change to suit it, with a usual value filled in
 3. Set the value. Count, list and sentence follow with each key
-4. Look through the matches. Look up an order that should be there and read which condition fails
+4. Look through the matches. Look up an order that should be there: each condition says Yes or No with its value for that order
 5. Choose the action and press Turn on rule. The badge says On and a toast says for new orders
 
 ## Behaviour
@@ -43,15 +43,18 @@ Rebuild it with the product's own components. Not tested yet.
 - Remove acts at once, with Undo in a toast for 6 s
 - In a real product wait 300 ms after the last key before asking for the count, and keep the old number until the new one is there
 - Turn on rule stops at the first incomplete condition, marks it and puts the focus there
+- The first press in a number selects it, so typing replaces it
+- Turn on rule takes a double press as one
 
 ## States
 
 - No conditions: "the rule applies to every order"
 - One row, many rows
 - Nothing matches: the number says No orders, and a note names the condition without which most would match, with a button that removes it
-- Everything matches: a warning that every new order would be stopped
+- Everything matches: a warning that every new order would match
 - Field removed: the old name stays in the select, a red line says since when it is gone, and the rule cannot be turned on
 - On: the button becomes Turn off rule
+- Looked-up order not found: "No order like this in the last 30 days"
 
 ## Keyboard
 
@@ -94,3 +97,12 @@ Each condition takes two lines: field and remove, then comparison and value (thr
 - Alternative to [Vertical step builder](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
 - Alternative to [Create rule from example](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/from-example.md): Start from one record and tick which of its facts make the rule.
 - Alternative to [Rule test on past records](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/test-on-past.md): Before it goes live, see which past records the rule would have caught, held or missed.
+
+## Tested by agents, not by people
+
+- Feel: The safe choice: every press moves the count, and a missing order tells you which condition kept it out.
+- Reached 8 of 10 goals, 3.2 presses on average, ease 5.2 of 7
+- Easy: The count, the list and the sentence follow every key; Looking up one order gives a yes or no for each condition, with the value of that order; When nothing matches, it names the condition to take out
+- Hard: A new condition costs 8 presses: field, comparison, value list; A second case with or does not fit in the same rule; On a phone the count is below the rows, out of sight while you change them
+- Still open: On a phone the count is not in view while a condition is changed
+- Verdict: ship

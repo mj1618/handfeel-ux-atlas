@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Inline visual editing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The customer's page. Always light, whatever the theme of the editor, and it adapts to its own width, not the window's. */
+  .site.ui-paper { container-type: inline-size; max-width: none; margin: 0; padding: 0; border-radius: 0; box-shadow: none; font-size: 15px; line-height: 1.55; --earth: color-mix(in oklab, var(--c2) 42%, var(--c4)); --sand: color-mix(in oklab, var(--earth) 12%, var(--surface)); --wall: color-mix(in oklab, var(--earth) 20%, var(--surface)); --floor: color-mix(in oklab, var(--earth) 36%, var(--surface)); --sofa: color-mix(in oklab, var(--c1) 62%, var(--surface)); --sofa-2: color-mix(in oklab, var(--c1) 78%, var(--text)); --wood: color-mix(in oklab, var(--c2) 58%, var(--text) 12%); --glow: color-mix(in oklab, var(--c4) 42%, var(--surface)); --leaf: color-mix(in oklab, var(--c6) 66%, var(--surface)); --ink: color-mix(in oklab, var(--text) 82%, var(--surface)); }
+  .site p, .site h2, .site h3, .site ul { margin: 0; padding: 0; } .site h2, .site h3, .s-brand { font-family: ui-serif, Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; }
+  .site h2 { font-size: 24px; line-height: 1.2; } .site p { text-wrap: pretty; overflow-wrap: anywhere; } .site svg.pic { display: block; width: 100%; height: 100%; }
+  .s-head { display: flex; align-items: center; gap: 6px 20px; padding: 14px 24px; border-bottom: 1px solid var(--line); font-size: 13px; } .s-brand { font-size: 19px; line-height: 24px; } .s-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-left: auto; }
+  .s-banner { display: grid; grid-template-columns: 1fr; } .s-banner .s-copy { display: grid; align-content: center; justify-items: start; gap: 14px; padding: 28px 24px; } .s-banner .s-pic { min-height: 220px; height: 100%; } .s-banner h2 { font-size: 30px; line-height: 1.12; } .s-banner p { font-size: 16px; }
+  .s-btn { display: inline-block; padding: 10px 20px; border-radius: 3px; background: var(--text); color: var(--surface); font-weight: 600; font-size: 14px; line-height: 20px; }
+  .s-part { display: grid; gap: 16px; padding: 28px 24px; } .s-goods { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; list-style: none; } .s-goods .s-pic { aspect-ratio: 1; margin-bottom: 8px; } .s-goods b { display: block; font-weight: 600; font-size: 14px; line-height: 20px; } .s-goods span { font-size: 14px; font-variant-numeric: tabular-nums; } .s-goods s { color: var(--text-muted); margin-left: 6px; }
+  .s-split { display: grid; gap: 18px; padding: 28px 24px; } .s-split .s-pic { aspect-ratio: 4 / 3; } .s-split .s-copy { display: grid; align-content: center; justify-items: start; gap: 10px; }
+  .s-faq > div { border-top: 1px solid var(--line); padding: 12px 0; } .s-faq h3 { font-family: inherit; font-size: 15px; line-height: 22px; letter-spacing: 0; } .s-faq div p { color: var(--text-muted); font-size: 14px; }
+  .s-sign { display: grid; justify-items: start; gap: 12px; padding: 28px 24px; } .s-mail { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 420px; } .s-mail > span:first-child { flex: 1 1 160px; padding: 9px 12px; border: 1px solid var(--line-field); border-radius: 3px; background: var(--surface); color: var(--text-muted); font-size: 14px; line-height: 20px; }
+  .s-foot { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 18px 24px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: 13px; } .s-foot > :first-child { margin-right: auto; } .is-sand { background: var(--sand); } .is-dark { background: var(--text); color: var(--surface); } .is-dark .s-btn { background: var(--surface); color: var(--text); } .is-dark .s-faq p, .is-dark s { color: inherit; }
+  @container (min-width: 540px) { .s-head, .s-foot { padding-inline: 32px; } .s-banner { grid-template-columns: 1fr 1fr; } .s-banner .s-copy { padding: 40px 32px; } .s-banner .s-pic { min-height: 300px; } .s-banner.is-left .s-pic { order: -1; } .s-part, .s-sign { padding: 36px 32px; } .s-goods { grid-template-columns: repeat(4, 1fr); } .s-split { grid-template-columns: 1fr 1fr; gap: 32px; padding: 36px 32px; } .s-split.is-left .s-pic { order: -1; } }
+  @container (min-width: 800px) { .site h2 { font-size: 28px; } .s-head, .s-foot { padding-inline: 48px; } .s-banner h2 { font-size: 42px; } .s-banner p { font-size: 17px; } .s-banner .s-copy { padding: 56px 48px; gap: 18px; } .s-banner .s-pic { min-height: 380px; } .s-part, .s-sign, .s-split { padding: 48px; } .s-split { gap: 48px; } }
+body { background: var(--bg); } html { scroll-padding: 120px 0 96px; }
+  .bar { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px 12px; min-height: 56px; padding: 6px 16px 6px 8px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar > :first-child, .bar > :last-child { display: flex; align-items: center; gap: 4px; min-width: 0; } .bar > :last-child { justify-content: flex-end; } .bar h1 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .bar .ui-two { min-width: 0; } #publish { margin-left: 8px; }
+  .stage { padding: 24px 24px 96px; } .page.site.ui-paper { max-width: 1080px; margin: 0 auto; box-shadow: 0 0 0 1px var(--line); }
+  .spot { position: relative; max-width: 100%; } .s-pic > .spot { height: 100%; } .s-pic .spot > :first-child { height: 100%; } .page.is-edit .spot { cursor: text; } .page.is-edit .spot[data-kind="pic"], .page.is-edit .spot[data-kind="button"], .page.is-edit .locked { cursor: pointer; }
+  .page.is-edit .spot::after, .page.is-edit .locked::after { content: ''; position: absolute; inset: -6px -8px; border-radius: 4px; pointer-events: none; } .spot[data-kind="pic"]::after { inset: 0 !important; border-radius: 0 !important; } .page.is-edit .spot:hover::after, .page.is-edit .spot:focus-within::after, .page.is-edit .locked:hover::after, .page.is-edit .locked:focus-within::after { box-shadow: inset 0 0 0 1px var(--line-field); } .page.is-edit .spot.is-on::after { box-shadow: inset 0 0 0 2px var(--accent); }
+  @media (hover: none) { .page.is-edit .spot::after { box-shadow: inset 0 0 0 1px var(--line); } }
+  .pen { position: absolute; z-index: 3; top: -6px; right: -8px; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 0 4px 0 4px; background: var(--primary); color: var(--on-primary); cursor: pointer; opacity: 0; } .spot[data-kind="pic"] .pen, .locked .pen { top: 0; right: 0; border-radius: 0 0 0 4px; } .page.is-edit :is(.spot, .locked):hover > .pen, .pen:focus-visible { opacity: 1; } .page:not(.is-edit) .pen, .is-on > .pen { display: none; } .locked .pen { background: var(--ink); color: var(--surface); }
+  .spot [contenteditable="true"] { outline: 0; min-width: 24px; } .spot .is-empty::before { content: attr(data-empty); color: var(--text-muted); font-weight: 400; } .page:not(.is-edit) .is-empty { display: none; } .locked { position: relative; } .s-copy a, .s-part a { color: inherit; } .s-foot .spot { margin-right: auto; }
+  .busy { position: absolute; z-index: 3; top: calc(100% + 10px); white-space: nowrap; left: -8px; display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px 2px 3px; border: 1px solid var(--line-field); border-radius: 99px; background: var(--surface); color: var(--text); font: 12px/18px var(--font-ui); cursor: pointer; } .page:not(.is-edit) .busy { display: none; }
+  .tool { position: fixed; z-index: 15; display: flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .tool[hidden] { display: none; } .tool p { margin: 0; padding: 0 8px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); white-space: nowrap; } .tool p.is-long { color: var(--warn); } .tool i { width: 1px; height: 20px; margin: 0 4px; background: var(--line); } .tool .ui-btn--sm.ui-btn--icon { min-width: 32px; }
+  #picbox { width: 336px; } .pics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .pics button { padding: 2px; border: 2px solid transparent; border-radius: var(--r-md); background: none; cursor: pointer; min-width: 0; } .pics button[aria-pressed="true"] { border-color: var(--accent); } .pics .site.ui-paper { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; container-type: normal; }
+  .diff { margin: 0; padding: 0; list-style: none; } .diff li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .diff small { font-size: var(--fs-13); color: var(--text-muted); } .diff p { margin: 0; overflow-wrap: anywhere; } .diff s { color: var(--text-muted); } .diff .ui-btn { grid-column: 2; grid-row: 1 / 4; }
+  @media (max-width: 860px) { .bar { grid-template-columns: minmax(0, 1fr) auto; padding-right: 12px; } #mode { order: 3; grid-column: 1 / -1; display: flex; margin: 0 4px 2px 8px; } #mode button { flex: 1; height: 40px; } .slim { display: none; } .stage { padding: 0 0 96px; } .page.site.ui-paper { box-shadow: none; } #publish { margin-left: 4px; }
+    .tool { inset: auto 0 0 !important; border-width: 1px 0 0; border-radius: 0; box-shadow: none; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); flex-wrap: wrap; } .tool p { flex: 1 1 0; white-space: normal; padding: 0 4px; } .pen { width: 44px; height: 44px; } #picbox { width: auto; } }
+</style>
+</head>
+<body>
+<header class="bar"><div><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#pages" aria-label="Back to pages"><i data-ui-icon="arrow-left"></i></a><span class="ui-two"><h1 class="ui-truncate">Summer sale</h1><small id="saved"></small></span></div>
+  <span class="ui-segment" role="group" aria-label="Mode" id="mode"><button type="button" aria-pressed="true" value="edit">Edit</button><button type="button" aria-pressed="false" value="view">View</button></span>
+  <div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon slim" type="button" id="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z"><i data-ui-icon="redo"></i></button><button class="ui-btn ui-btn--primary" type="button" id="publish">Publish</button></div></header>
+<main class="stage"><div class="page site ui-paper is-edit" id="page"></div></main>
+<div class="tool" id="tool" role="toolbar" aria-label="Text" hidden><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-cmd="bold" aria-pressed="false" data-ui-tip="Bold" data-ui-tip-key="mod+b"><i data-ui-icon="bold"></i></button><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-cmd="italic" aria-pressed="false" data-ui-tip="Italic" data-ui-tip-key="mod+i"><i data-ui-icon="italic"></i></button><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="linkbtn" data-ui-tip="Link"><i data-ui-icon="link"></i></button><i id="toolsep"></i><p id="fit" role="status"></p><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="cancel" data-ui-tip="Put the old text back" data-ui-tip-key="escape">Cancel</button><button class="ui-btn ui-btn--sm" type="button" id="done">Done</button></div>
+<div class="ui-popover ui-popover--sheet" id="picbox" popover aria-label="Picture"><div class="ui-stack"><div class="pics" id="pics" role="group" aria-label="Your pictures"></div><label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b>Upload a picture</b><input type="file" accept="image/*" aria-label="Upload a picture" id="up"></label><div class="ui-field"><label class="ui-label" for="alt">Description</label><input class="ui-input" id="alt" autocomplete="off" aria-describedby="alt-h"><p class="ui-help" id="alt-h">Read aloud to people who cannot see the picture.</p></div><button class="ui-btn" type="button" data-ui-close>Done</button></div></div>
+<div class="ui-popover ui-popover--sheet" id="btnbox" popover aria-label="Button"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="b-text">Button text</label><input class="ui-input" id="b-text" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="b-to">Goes to</label><span class="ui-select"><select id="b-to"><option>Sale collection</option><option>New in</option><option>Delivery</option><option>Contact</option></select></span></div><button class="ui-btn" type="button" data-ui-close>Done</button></div></div>
+<div class="ui-popover ui-popover--sheet" id="linkbox" popover aria-label="Link"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="l-to">Link goes to</label><span class="ui-select"><select id="l-to"><option>Delivery</option><option>Returns</option><option>Sale collection</option><option>Contact</option></select></span></div><div class="ui-row"><button class="ui-btn" type="button" id="l-set">Add link</button><button class="ui-btn ui-btn--ghost" type="button" id="l-off">Remove link</button></div></div></div>
+<div class="ui-popover ui-popover--sheet" id="why" popover aria-label="Not changed here"><div class="ui-stack ui-stack--sm"><b id="why-t"></b><p style="margin:0" id="why-p"></p><div><button class="ui-btn" type="button" data-ui-close id="why-b"></button></div></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="pub" aria-labelledby="pub-h"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pub-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="diff" id="diff"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Keep editing</button><button class="ui-btn ui-btn--primary" type="button" id="go">Publish now</button></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+/* Drawn pictures, so the demo needs no files. */
+const THING = {
+  sofa: '<path fill="var(--sofa-2)" d="M0 40q0-14 14-14h152q14 0 14 14v46H0z"/><rect fill="var(--sofa)" x="18" y="10" width="70" height="50" rx="12"/><rect fill="var(--sofa)" x="92" y="10" width="70" height="50" rx="12"/><rect fill="var(--sofa)" x="16" y="56" width="148" height="24" rx="8"/><rect fill="var(--sofa-2)" x="-6" y="36" width="24" height="50" rx="11"/><rect fill="var(--sofa-2)" x="162" y="36" width="24" height="50" rx="11"/><path stroke="var(--wood)" stroke-width="5" stroke-linecap="round" d="M10 88v12M170 88v12"/>',
+  chair: '<path stroke="var(--wood)" stroke-width="5" stroke-linecap="round" d="M14 84 6 108M82 84l8 24"/><rect fill="var(--leaf)" x="14" y="0" width="68" height="66" rx="22"/><rect fill="color-mix(in oklab, var(--leaf) 80%, var(--ink))" x="4" y="54" width="88" height="32" rx="14"/>',
+  table: '<path stroke="var(--wood)" stroke-width="6" stroke-linecap="round" d="M14 10 6 64M76 10l8 54M14 40h62"/><rect fill="var(--wood)" x="-4" y="0" width="98" height="10" rx="5"/>',
+  lamp: '<path fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" d="M70 150V50Q70 0 30 8 14 12 10 34"/><path fill="var(--ink)" d="M50 146h40v6H50z"/><path fill="var(--glow)" d="M-12 58Q-10 32 10 32t22 26z"/>',
+  plant: '<path fill="var(--leaf)" d="M24 50Q-6 40 0 8q26 6 24 42zM26 50Q22 10 50-6 60 34 26 50z"/><path fill="var(--wood)" d="M8 48h34l-5 32H13z"/>',
+  rug: '<ellipse fill="var(--sofa)" opacity=".5" cx="0" cy="0" rx="130" ry="26"/><ellipse fill="none" stroke="var(--surface)" stroke-width="3" cx="0" cy="0" rx="108" ry="19"/>',
+  frame: '<rect fill="var(--surface)" stroke="var(--wood)" stroke-width="4" width="56" height="70"/><circle fill="var(--glow)" cx="28" cy="28" r="12"/><path fill="var(--leaf)" d="M6 64 24 44l12 12 8-8 6 16z"/>',
+  shelf: '<path fill="var(--wood)" d="M0 0h110v7H0zM0 58h110v7H0zM0 116h110v7H0zM0 0h7v140H0zM103 0h7v140h-7z"/><path fill="var(--sofa)" d="M16 24h10v34H16zM28 18h8v40h-8z"/><path fill="var(--leaf)" d="M38 28h9v30h-9zM70 86h24v30H70z"/><path fill="var(--glow)" d="M64 34h28v24H64zM16 80h12v36H16z"/>',
+  van: '<path fill="var(--sofa)" d="M0 10Q0 0 10 0h120v84H0z"/><path fill="var(--sofa-2)" d="M130 22h34l28 34v28h-62z"/><path fill="var(--glow)" d="M140 32h20l16 22h-36z"/><circle fill="var(--ink)" cx="38" cy="86" r="16"/><circle fill="var(--ink)" cx="154" cy="86" r="16"/><circle fill="var(--surface)" cx="38" cy="86" r="6"/><circle fill="var(--surface)" cx="154" cy="86" r="6"/>',
+};
+const put = (name, x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${THING[name]}</g>`;
+const PICS = {
+  room: { name: 'Living room', alt: 'A blue sofa with a floor lamp and a side table', draw: '<path fill="var(--wall)" d="M0 0h400v210H0z"/><path fill="var(--floor)" d="M0 210h400v90H0z"/>' + put('frame', 78, 42) + put('rug', 196, 252) + put('sofa', 74, 134, 1.1) + put('lamp', 272, 78, 1.02) + put('plant', 22, 160, .95) },
+  sofa: { name: 'Linen sofa', alt: 'Blue linen sofa with two seats', draw: '<path fill="var(--sand)" d="M0 0h400v300H0z"/>' + put('sofa', 74, 96, 1.4) },
+  table: { name: 'Side table', alt: 'Round oak side table', draw: '<path fill="var(--sand)" d="M0 0h400v300H0z"/>' + put('table', 118, 96, 1.8) },
+  lamp: { name: 'Floor lamp', alt: 'Curved black floor lamp', draw: '<path fill="var(--sand)" d="M0 0h400v300H0z"/>' + put('lamp', 146, 36, 1.5) },
+  chair: { name: 'Armchair', alt: 'Green armchair on wooden legs', draw: '<path fill="var(--sand)" d="M0 0h400v300H0z"/>' + put('chair', 112, 60, 1.8) },
+  shelf: { name: 'Shelf', alt: 'Oak shelf with books and a vase', draw: '<path fill="var(--wall)" d="M0 0h400v300H0z"/><path fill="var(--floor)" d="M0 236h400v64H0z"/>' + put('shelf', 122, 40, 1.45) },
+  van: { name: 'Delivery van', alt: 'Blue delivery van in front of a house', draw: '<path fill="var(--sand)" d="M0 0h400v230H0z"/><path fill="var(--floor)" d="M0 230h400v70H0z"/><path fill="var(--wall)" d="M210 90h150v140H210z"/><path fill="var(--wood)" d="M196 92 285 34l89 58zM300 160h34v70h-34z"/>' + put('van', 44, 138, 1.05) },
+};
+const pic = (id, alt = '') => `<svg class="pic" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'}>${(PICS[id] || PICS.room).draw}</svg>`;
+const GOODS = [['Linen sofa', 'sofa', 1490, 2190], ['Oak side table', 'table', 189, 270], ['Arc floor lamp', 'lamp', 229, 320], ['Wing armchair', 'chair', 540, 760]].map(([name, pic, price, was]) => ({ name, pic, price, was }));
+const cost = (n) => '$' + n.toLocaleString('en-AU');
+/* Undo and redo over one plain object. Typing in the same field counts as one step until there is a pause. */
+function memory(now, draw) {
+  let past = [], next = [], last = '', at = 0;
+  const go = (from, to) => { if (!from.length) return; const step = from.pop(), key = document.activeElement; to.push({ label: step.label, was: JSON.stringify(now) }); now = JSON.parse(step.was); last = ''; draw(step.label); if (key?.disabled) document.getElementById(key.id === 'undo' ? 'redo' : 'undo')?.focus(); return step.label; };
+  return { get now() { return now; }, get back() { return past.at(-1)?.label; }, get on() { return next.at(-1)?.label; },
+    change(label, fn, key = '') { const was = JSON.stringify(now); fn(now); if (JSON.stringify(now) === was) return; const t = performance.now(); if (!(key && key === last && t - at < 1200)) past.push({ label, was }); next = []; last = key; at = t; draw(label, key); },
+    undo: () => go(past, next), redo: () => go(next, past) };
+}
+const typing = (t) => t.closest?.('input:not([type=checkbox], [type=radio]), textarea, [contenteditable="true"]');
+
+/* Everything that may change on this page. The design, the prices and the order are not in this list. */
+const SPOTS = {
+  heading: ['Heading', 'line'], text: ['Text under the heading', 'rich'], button: ['Button', 'button'], picture: ['Large picture', 'pic'],
+  goods: ['Heading of the products', 'line'], room: ['Heading about delivery', 'line'], roomText: ['Text about delivery', 'rich'], roomPic: ['Picture about delivery', 'pic'],
+  faq: ['Heading of the questions', 'line'], q1: ['Question 1', 'line'], a1: ['Answer 1', 'rich'], q2: ['Question 2', 'line'], a2: ['Answer 2', 'rich'], address: ['Footer', 'line'],
+};
+const LIVE = { heading: 'The summer sale starts Friday', text: 'Up to 40% off sofas, tables and lighting. Ends Saturday 16 January.', button: { text: 'Shop the sale', to: 'Sale collection' }, picture: { id: 'room', alt: PICS.room.alt }, goods: 'Popular in the sale', room: 'Delivered to your room', roomText: 'Large items arrive in 5 to 10 working days. We carry them in and <b>take the packaging away</b>.', roomPic: { id: 'van', alt: PICS.van.alt }, faq: 'Questions', q1: 'Can I return a sale item?', a1: 'Yes, within 30 days. Read more under <a href="#returns">Returns</a>.', q2: 'Can I use a gift card?', a2: 'Yes, online and in our shops.', address: 'Fernway, 14 Harbour Street, Melbourne' };
+let live = structuredClone(LIVE), mode = 'edit', now = null, box = null, range = null;
+const page = memory(structuredClone(LIVE), () => { fill(); bar(); });
+const kind = (key) => SPOTS[key][1], words = (html) => { const d = document.createElement('div'); d.innerHTML = String(html).replace(/<br>/g, ' '); return d.textContent; };
+const spotEl = (key) => $(`[data-spot="${key}"]`), bodyOf = (key) => spotEl(key).firstElementChild, show = (key, v) => (kind(key) === 'pic' ? (PICS[v.id]?.name || 'Your picture') + (v.alt ? ', “' + v.alt + '”' : ', no description') : kind(key) === 'button' ? v.text + ' → ' + v.to : words(v) || 'Empty');
+
+const spot = (key, tag, cls = '') => `<div class="spot" data-spot="${key}" data-kind="${kind(key)}"><${tag} class="${cls}" data-empty="Empty: visitors see nothing here"></${tag}><button class="pen" type="button" aria-label="Change ${SPOTS[key][0].toLowerCase()}">${ui.icon('edit', 'sm')}</button></div>`;
+by('page').innerHTML = `<div class="s-head"><b class="s-brand">Fernway</b><span class="s-nav"><span>Living</span><span>Dining</span><span>Lighting</span><span>Sale</span></span></div>
+<div class="s-banner is-sand"><div class="s-copy">${spot('heading', 'h2')}${spot('text', 'p')}${spot('button', 'span', 's-btn')}</div><div class="s-pic">${spot('picture', 'div')}</div></div>
+<div class="s-part">${spot('goods', 'h2')}<ul class="s-goods">${GOODS.map((g, i) => `<li class="locked" data-good="${i}"><div class="s-pic">${pic(g.pic)}</div><b>${g.name}</b><span>${cost(g.price)}<s>${cost(g.was)}</s></span><button class="pen" type="button" aria-label="${g.name}: where this comes from">${ui.icon('lock', 'sm')}</button></li>`).join('')}</ul></div>
+<div class="s-split is-left is-sand"><div class="s-copy">${spot('room', 'h2')}${spot('roomText', 'p')}</div><div class="s-pic">${spot('roomPic', 'div')}</div></div>
+<div class="s-part">${spot('faq', 'h2')}<div class="s-faq"><div>${spot('q1', 'h3')}${spot('a1', 'p')}</div><div>${spot('q2', 'h3')}${spot('a2', 'p')}</div></div></div>
+<div class="s-foot">${spot('address', 'span')}<span>Delivery</span><span>Returns</span><span>Contact</span></div>`;
+
+/* Writes values into the page. The text with the cursor in it is left alone. */
+function fill() { for (const key in SPOTS) { if (key === now?.key) continue; const el = bodyOf(key), v = page.now[key]; if (kind(key) === 'pic') el.innerHTML = v.src ? `<img src="${v.src}" alt="${esc(v.alt)}" style="display:block;width:100%;height:100%;object-fit:cover">` : pic(v.id, v.alt); else if (kind(key) === 'button') el.textContent = v.text || 'Button without text'; else { if (el.innerHTML !== v) el.innerHTML = v; el.classList.toggle('is-empty', !v); } } }
+const changed = () => Object.keys(SPOTS).filter((key) => JSON.stringify(page.now[key]) !== JSON.stringify(live[key]));
+function bar() { const n = changed().length; by('undo').disabled = !page.back; by('redo').disabled = !page.on; by('saved').textContent = n ? 'Draft saved, ' + many(n, 'change') + ' not live' : 'Live. Press any text or picture to change it'; by('publish').setAttribute('aria-disabled', !n); by('publish').textContent = n ? 'Publish' : 'Published'; }
+
+/* Writing on the page. Only what these texts may hold is kept: bold, italic, links and line breaks. */
+const clean = (el, rich) => { const walk = (n) => [...n.childNodes].map((c) => { if (c.nodeType === 3) return esc(c.data.replace(/\u00a0/g, ' ')); if (c.nodeType !== 1) return ''; const t = c.tagName, inner = walk(c); if (!rich) return inner; if (t === 'BR') return '<br>'; if (/^(B|STRONG)$/.test(t) && inner) return `<b>${inner}</b>`; if (/^(I|EM)$/.test(t) && inner) return `<i>${inner}</i>`; if (t === 'A' && inner) return `<a href="${esc(c.getAttribute('href') || '#')}">${inner}</a>`; return inner; }).join(''); return walk(el).replace(/(<br>)+$/, '').trim(); };
+function write(key, at) {
+  if (now?.key === key) return; finish(); const el = bodyOf(key); el.contentEditable = 'true'; el.classList.remove('is-empty'); el.setAttribute('role', 'textbox'); el.setAttribute('aria-label', SPOTS[key][0]); if (kind(key) === 'rich') el.setAttribute('aria-multiline', 'true'); spotEl(key).classList.add('is-on'); now = { key, el, was: page.now[key] };
+  el.focus({ preventScroll: true }); const s = getSelection(); let r = at && document.caretRangeFromPoint?.(at.x, at.y); if (!r || !el.contains(r.startContainer)) { r = document.createRange(); r.selectNodeContents(el); if (at) r.collapse(false); } s.removeAllRanges(); s.addRange(r);
+  const rich = kind(key) === 'rich'; $$('[data-cmd]').forEach((b) => (b.hidden = !rich)); by('linkbtn').hidden = by('toolsep').hidden = !rich; by('tool').hidden = false; fit(); seat();
+  if (key === 'address') ui.say('The footer is on all 14 pages');
+}
+function finish(keep = true, focus = false) {
+  if (!now) return; const { key, el, was } = now; now = null; el.contentEditable = 'false'; el.removeAttribute('contenteditable'); el.removeAttribute('role'); el.removeAttribute('aria-label'); el.removeAttribute('aria-multiline'); spotEl(key).classList.remove('is-on'); by('tool').hidden = true;
+  const v = keep ? clean(el, kind(key) === 'rich') : was; if (v !== was) { page.change('changing ' + SPOTS[key][0].toLowerCase(), (p) => { p[key] = v; }); ui.say('Saved in the draft'); } fill(); bar(); if (focus) $('.pen', spotEl(key)).focus();
+}
+/* How many lines this text takes on a phone, measured, not guessed. */
+function fit() { const { key, el } = now, p = by('fit'); if (key === 'address') { p.className = ''; p.textContent = 'On all 14 pages'; return; } const probe = document.createElement('div'); probe.className = 'site ui-paper'; probe.style.cssText = 'position:absolute;left:-999px;top:0;width:360px;visibility:hidden'; const copy = el.cloneNode(true); copy.removeAttribute('contenteditable'); probe.innerHTML = `<div class="${key === 'heading' || key === 'text' ? 's-banner' : ''}"><div class="s-copy" style="padding:0 24px"></div></div>`; $('.s-copy', probe).append(copy); document.body.append(probe); const lines = Math.max(1, Math.round(copy.getBoundingClientRect().height / parseFloat(getComputedStyle(copy).lineHeight))); probe.remove(); const long = kind(key) === 'line' && lines > 3; p.className = long ? 'is-long' : ''; p.textContent = many(lines, 'line') + ' on a phone' + (long ? ', make it shorter' : ''); }
+function seat() { if (!now || innerWidth <= 860) return; const t = by('tool'), r = now.el.getBoundingClientRect(), h = t.offsetHeight; let y = r.top - h - 12; if (y < 64) y = Math.min(innerHeight - h - 8, r.bottom + 12); t.style.left = Math.max(8, Math.min(innerWidth - t.offsetWidth - 8, r.left - 8)) + 'px'; t.style.top = y + 'px'; }
+addEventListener('scroll', seat, { passive: true }); addEventListener('resize', seat);
+
+const why = (at, title, text, button = 'All right') => { by('why-t').textContent = title; by('why-p').textContent = text; by('why-b').textContent = button; ui.show(by('why'), at); };
+function open(key, at, focusPen) {
+  if (key === held) return why(spotEl(key), 'Malik Osei is writing here', 'He started at 2:38 pm. You can change this text as soon as he is done.', 'Tell me when it is free');
+  if (kind(key) === 'pic' || kind(key) === 'button') { finish(); box = key; spotEl(key).classList.add('is-on'); const v = page.now[key]; if (kind(key) === 'pic') { gallery(); by('alt').value = v.alt; ui.show(by('picbox'), innerWidth > 860 ? $('.pen', spotEl(key)).parentElement : spotEl(key), { side: 'left' }); $('[aria-pressed="true"]', by('pics'))?.focus({ preventScroll: true }); } else { by('b-text').value = v.text; by('b-to').value = v.to; ui.show(by('btnbox'), spotEl(key)); by('b-text').focus(); by('b-text').select(); } return; }
+  write(key, at);
+}
+const gallery = () => { by('pics').innerHTML = Object.entries(PICS).map(([id, p]) => `<button type="button" data-pic="${id}" aria-pressed="${page.now[box].id === id}" aria-label="${p.name}"><span class="site ui-paper">${pic(id)}</span></button>`).join(''); };
+for (const id of ['picbox', 'btnbox']) by(id).addEventListener('toggle', (e) => { if (e.newState === 'closed' && box) { const key = box; box = null; spotEl(key).classList.remove('is-on'); if (document.activeElement === document.body || by(id).contains(document.activeElement)) $('.pen', spotEl(key)).focus({ preventScroll: true }); } });
+by('pics').addEventListener('click', (e) => { const b = e.target.closest('[data-pic]'); if (!b) return; page.change('changing the picture', (p) => { p[box] = { id: b.dataset.pic, alt: PICS[b.dataset.pic].alt }; }); by('alt').value = page.now[box].alt; $$('button', by('pics')).forEach((x) => x.setAttribute('aria-pressed', x === b)); });
+by('up').addEventListener('change', (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { page.change('uploading a picture', (p) => { p[box] = { id: 'own', src: r.result, alt: '' }; }); by('alt').value = ''; by('alt').focus(); gallery(); }; r.readAsDataURL(f); });
+by('alt').addEventListener('input', () => page.change('describing the picture', (p) => { p[box].alt = by('alt').value; }, 'alt' + box));
+by('b-text').addEventListener('input', () => page.change('changing the button', (p) => { p[box].text = by('b-text').value; }, 'bt')); by('b-to').addEventListener('change', () => page.change('changing where the button goes', (p) => { p[box].to = by('b-to').value; })); by('b-text').addEventListener('keydown', (e) => { if (e.key === 'Enter') ui.hide(by('btnbox')); });
+
+by('page').addEventListener('click', (e) => {
+  const a = e.target.closest('a'); if (a) e.preventDefault();
+  if (mode === 'view') { const b = e.target.closest('.s-btn'); if (a || b) ui.toast('Opens ' + (b ? page.now.button.to : a.textContent) + ' for visitors'); return; }
+  const good = e.target.closest('[data-good]'); if (good) { finish(); const g = GOODS[good.dataset.good]; return why(good, 'From the product ' + g.name, 'Name, picture and price come from your products. Change them there and every page follows.', 'Open the product'); }
+  const s = e.target.closest('.spot'); if (!s) return finish(); if (now && s.contains(now.el)) return; open(s.dataset.spot, e.detail && !e.target.closest('.pen') ? { x: e.clientX, y: e.clientY } : null);
+});
+document.addEventListener('pointerdown', (e) => { if (now && !e.target.closest('.spot.is-on, #tool, #linkbox')) finish(); });
+by('tool').addEventListener('mousedown', (e) => e.preventDefault());
+by('tool').addEventListener('click', (e) => { const b = e.target.closest('[data-cmd]'); if (b) { document.execCommand(b.dataset.cmd); marks(); fit(); } });
+const marks = () => $$('[data-cmd]').forEach((b) => b.setAttribute('aria-pressed', document.queryCommandState(b.dataset.cmd)));
+document.addEventListener('selectionchange', () => { if (now) marks(); });
+by('done').onclick = () => finish(true, true); by('cancel').onclick = () => finish(false, true);
+by('linkbtn').onclick = () => { const s = getSelection(); range = s.rangeCount ? s.getRangeAt(0).cloneRange() : null; if (!range || range.collapsed) { const a = s.anchorNode?.parentElement?.closest('a'); if (a) { range = document.createRange(); range.selectNodeContents(a); } else { ui.toast('Select the words that should be a link first'); return; } } ui.show(by('linkbox'), by('linkbtn')); by('l-to').focus(); };
+const linkTo = (cmd, v) => { ui.hide(by('linkbox')); now.el.focus({ preventScroll: true }); const s = getSelection(); s.removeAllRanges(); s.addRange(range); document.execCommand(cmd, false, v); }; by('l-set').onclick = () => linkTo('createLink', '#' + by('l-to').value.toLowerCase().replace(/ /g, '-')); by('l-off').onclick = () => linkTo('unlink');
+by('page').addEventListener('input', () => { if (now) { fit(); seat(); } });
+by('page').addEventListener('paste', (e) => { if (!now) return; e.preventDefault(); const t = e.clipboardData.getData('text/plain'); document.execCommand('insertText', false, kind(now.key) === 'line' ? t.replace(/\s+/g, ' ') : t); });
+by('page').addEventListener('keydown', (e) => {
+  if (!now || !e.target.isContentEditable) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return finish(false, true); }
+  if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (kind(now.key) === 'line' || e.metaKey || e.ctrlKey) finish(true, true); else document.execCommand('insertLineBreak'); }
+  if (e.key === 'Tab') { e.preventDefault(); const all = Object.keys(SPOTS).filter((k) => k !== held && /line|rich/.test(kind(k))), next = all[all.indexOf(now.key) + (e.shiftKey ? -1 : 1)]; if (next) { write(next); bodyOf(next).scrollIntoView({ block: 'nearest' }); seat(); } else finish(true, true); }
+  if (kind(now?.key || 'heading') === 'line' && (ui.isKey(e, 'mod+b') || ui.isKey(e, 'mod+i'))) e.preventDefault();
+});
+const step = (dir) => { finish(); const l = page[dir](); if (l) ui.say((dir === 'undo' ? 'Undone: ' : 'Done again: ') + l); }; by('undo').onclick = () => step('undo'); by('redo').onclick = () => step('redo');
+document.addEventListener('keydown', (e) => { if (typing(e.target) || $('dialog[open]')) return; if (ui.isKey(e, 'mod+z')) { e.preventDefault(); step('undo'); } if (ui.isKey(e, 'mod+shift+z') || ui.isKey(e, 'mod+y')) { e.preventDefault(); step('redo'); } });
+const setMode = (v) => { finish(); mode = v; by('page').classList.toggle('is-edit', v === 'edit'); $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.value === v)); }; by('mode').addEventListener('ui:change', (e) => setMode(e.detail.value));
+
+const list = () => { const c = changed(); if (!c.length) return ui.close('pub'); by('pub-h').textContent = 'Publish ' + many(c.length, 'change'); by('diff').innerHTML = c.map((key) => `<li><small>${SPOTS[key][0]}${key === 'address' ? ', on all 14 pages' : ''}</small><p><s>${esc(show(key, live[key]))}</s></p><p>${esc(show(key, page.now[key]))}</p><button class="ui-btn ui-btn--sm" type="button" data-back="${key}" aria-label="Put back ${SPOTS[key][0].toLowerCase()}">Put back</button></li>`).join(''); };
+by('publish').onclick = () => { finish(); if (!changed().length) return; list(); ui.open('pub', by('publish')); };
+by('diff').addEventListener('click', (e) => { const key = e.target.closest('[data-back]')?.dataset.back; if (!key) return; page.change('putting back ' + SPOTS[key][0].toLowerCase(), (p) => { p[key] = structuredClone(live[key]); }); ui.say(SPOTS[key][0] + ' put back'); list(); ($('[data-back]') || by('go')).focus(); });
+by('go').onclick = async () => { const b = by('go'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); await wait(800); live = structuredClone(page.now); b.removeAttribute('aria-busy'); ui.close('pub'); bar(); ui.toast('Live at fernway.example/summer-sale', { kind: 'good' }); };
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+
+const held = ui.state === 'someone-else' ? 'roomText' : ''; fill(); bar();
+if (held) { spotEl(held).insertAdjacentHTML('beforeend', '<button class="busy" type="button"><span class="ui-avatar ui-avatar--xs ui-avatar--2" aria-hidden="true">MO</span>Malik is writing here</button>'); bodyOf(held).scrollIntoView({ block: 'center' }); }
+const pick = (key, word) => { write(key); const el = bodyOf(key), at = el.textContent.indexOf(word); if (at >= 0) { const r = document.createRange(); r.setStart(el.firstChild, at); r.setEnd(el.firstChild, at + word.length); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } };
+if (ui.state === 'default') setTimeout(() => pick('heading', 'Friday'), 60);
+if (ui.state === 'text') setTimeout(() => pick('text', 'Saturday 16 January'), 60);
+if (ui.state === 'picture') setTimeout(() => open('picture'), 60);
+if (ui.state === 'button') setTimeout(() => open('button'), 60);
+if (ui.state === 'product') setTimeout(() => { $('[data-good]').scrollIntoView({ block: 'center' }); $('[data-good] .pen').click(); }, 60);
+if (ui.state === 'review') setTimeout(() => { page.change('changing the heading', (p) => { p.heading = 'The summer sale is on'; }); page.change('changing the text', (p) => { p.text = LIVE.text.replace('Saturday 16', 'Sunday 17'); }); by('publish').click(); }, 60);
+});
+</script>
+</body>
+</html>

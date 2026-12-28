@@ -4,12 +4,12 @@
 A list of rooms at the left; each opens as a running chat, with threads and kept answers.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Groups who know each other and come daily: teams, courses, paid memberships, up to a few hundred active people.
 - Avoid when: Answers must still be found next year, or by people who are not signed in.
 - Gains: Writing costs nothing: no title, no board, no form; Feels alive with very few people; Events, members and room are together on one screen
-- Costs: Questions scroll away, also the ones nobody answered; The same question comes back every week; Every room is one more unread number
+- Costs: Questions scroll away, also the ones nobody answered; Catching up means going through every unread room and then every thread with new replies; The same question comes back every week; Every room is one more unread number
 - Seen in: Circle (chat spaces), Discourse (chat beside topics), Slack (channels and threads)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/community-spaces-with-chat.html (add `?state=thread-open`, `?state=quiet-room`, `?state=closed-room`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/community-spaces-with-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/community-spaces-with-chat-phone.jpg)
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Open: the last room, at the line "New".
 2. Press a room: it opens at its first unread message, the cursor is in the field, its number goes away.
-3. Write and press Enter. While a question is typed, "Answered before: ..." appears above the field and opens that thread.
+3. Write and press Enter. While a question is typed, "Answered before: ..." or "Asked before: ..." appears above the field and opens that thread.
 4. Press "7 replies" or Reply: the thread opens at the right, the room stays.
 5. Press "Keep as answer" under a good reply: it is listed for everybody under "Kept answers".
 6. Close the thread with the cross or Escape: the focus returns to the message.
@@ -86,3 +86,12 @@ Three screens: rooms with their last line, the room, the thread. Each has a way 
 - [Three-column social layout](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/three-column-social-layout.md) in Feed pages: Groups at the left, the feed in the middle, events and people at the right.
 - [Conversation inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
 - [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+
+## Tested by agents, not by people
+
+- Feel: Easiest to write in, slowest to catch up with.
+- Reached 10 of 10 goals, 5.4 presses on average, ease 5.7 of 7
+- Easy: A question is out after two presses; A closed group stands in the same list as the other rooms
+- Hard: Reading all that is new took 11 presses, 24 on a phone; Unanswered questions scroll away without a mark
+- Still open: No single place lists new thread replies of all rooms.
+- Verdict: ship-with-caveats

@@ -20,7 +20,7 @@ body { background: var(--surface); }
 .tb .fix td { height: auto; padding: 0 12px 20px 56px; } .tb tbody tr.has-fix > td { border-bottom: 0; } .tb tbody tr:is(.has-fix, .fix):hover { background: none; }
 .fix p { margin: 0 0 12px; max-width: 82ch; text-wrap: pretty; } .fix__row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .held { margin: 14px 0 0; max-width: 620px; border-top: 1px solid var(--line); } .held li { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); } .held { list-style: none; padding: 0; } .held li > :nth-child(2) { flex: 1; min-width: 0; } .held li > :first-child { width: 76px; }
-.soft { color: var(--text-muted); }
+.soft { color: var(--text-muted); } .narrow { display: none; }
 .prog { display: grid; gap: 8px; max-width: 420px; }
 .fine { display: flex; align-items: center; gap: 8px; margin: 0; } .fine .ui-icon { color: var(--good); }
 .runs { list-style: none; margin: 0; padding: 0; } .runs li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-13); } .runs li:last-child { border: 0; }
@@ -28,10 +28,11 @@ body { background: var(--surface); }
 .provider { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 16px; display: grid; gap: 14px; }
 #d-info .ui-dialog__body { display: grid; gap: 24px; align-content: start; } #d-info h3 { margin: 0 0 8px; font-size: var(--fs-14); font-weight: var(--fw-strong); }
 @container ui-table (max-width: 640px) {
+  .tb .narrow { display: inline; }
   .tb tbody .ui-table__group td { display: block !important; grid-column: 1 / -1; padding-left: 14px; } .tb tbody tr.ui-table__group { padding: 8px 0 !important; }
-  .tb tbody td { width: auto !important; } .tb tbody tr { grid-template-columns: minmax(0, 1fr) auto !important; }
-  .tb [data-m="title"] { grid-column: 1 !important; } .tb [data-m="end"] { grid-column: 2 !important; }
-  .tb [data-m="status"] { grid-column: 1 !important; grid-row: 2 !important; padding-left: 44px !important; margin: 0 !important; } .tb [data-m="meta-end"] { grid-column: 2 !important; }
+  .tb tbody td { width: auto !important; } .tb tbody tr:not(.ui-table__group) { grid-template-columns: auto minmax(0, 1fr) 44px !important; padding-right: 2px !important; } .tb .c-more .ui-btn { margin-right: -12px; }
+  .tb [data-m="title"] { grid-column: 1 / 3 !important; } .tb [data-m="end"] { grid-column: 3 !important; padding: 0 !important; }
+  .tb [data-m="status"] { grid-column: 1 !important; grid-row: 2 !important; padding-left: 44px !important; margin: 0 !important; } .tb [data-m="meta-end"] { grid-column: 2 / -1 !important; }
   .tb .has-fix { padding-bottom: 6px !important; border-bottom: 0 !important; } .tb .fix { padding-top: 6px !important; } .tb .fix td { display: block !important; grid-column: 1 / -1; padding: 0 0 6px; }
 }
 @media (max-width: 640px) { .fix__row .ui-btn--primary { flex: 1; } }
@@ -108,8 +109,8 @@ const row = (c) => {
     <td data-m="title"><button class="name" data-info="${c.id}">${mark(c.name)}<span class="ui-two"><span>${esc(c.name)}</span><small>${esc(c.account)}</small></span></button></td>
     <td class="c-state" data-m="status"><span class="ui-status ${cls}">${word}</span></td>
     <td class="c-last"${c.held ? "" : ' data-m="meta-end"'}>${c.last}</td><td class="c-next soft">${c.next}</td>
-    <td class="c-wait"${c.held ? ' data-m="meta-end"' : ""}>${c.held ? many(c.held, c.unit) : '<span class="soft">None</span>'}</td>
-    <td class="c-more" data-m="end">${canFix ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-more="${c.id}" aria-label="More for ${esc(c.name)}, ${esc(c.account)}"><i data-ui-icon="more"></i></button>` : ''}</td></tr>${fix ? `<tr class="fix"><td colspan="6">${fixText(c)}</td></tr>` : ''}`;
+    <td class="c-wait"${c.held ? ' data-m="meta-end"' : ""}>${c.held ? `${many(c.held, c.unit)}<span class="narrow"> waiting</span>` : '<span class="soft">None</span>'}</td>
+    <td class="c-more" data-m="end">${canFix ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-more="${c.id}" aria-haspopup="menu" aria-label="More for ${esc(c.name)}, ${esc(c.account)}"><i data-ui-icon="more"></i></button>` : ''}</td></tr>${fix ? `<tr class="fix"><td colspan="6">${fixText(c)}</td></tr>` : ''}`;
 };
 function fixText(c) {
   if (c.state === 'sending') return `<div class="prog"><span>Signed in again. ${done} of 14 invoices sent.</span><progress class="ui-progress" max="14" value="${done}" aria-label="Sending invoices"></progress></div>`;
@@ -147,7 +148,7 @@ let hold = false;
 $('fix-go').onclick = async () => {
   const go = $('fix-go'); if (go.getAttribute('aria-busy')) return;
   const mine = run; go.setAttribute('aria-busy', 'true');
-  if (step === 0) { hold = document.querySelector('[name=then]:checked').value === 'hold'; await wait(800); if (mine === run) { fixStep(1); document.querySelector('[name=org]').focus(); } return; }
+  if (step === 0) { hold = document.querySelector('[name=then]:checked').value === 'hold'; await wait(800); if (mine === run) { fixStep(1); document.querySelector('[name=org]:checked').focus(); } return; }
   const org = document.querySelector('[name=org]:checked').value; await wait(700); if (mine !== run) return;
   if (org === 'trade') return fixStep(1, true);
   ui.close('d-fix'); const c = by('books');
@@ -157,7 +158,7 @@ $('fix-go').onclick = async () => {
 async function send() {
   const mine = run, c = by('books'); Object.assign(c, { state: 'sending', last: 'Just now', next: 'After these', held: 14, fresh: true }); done = 0; draw();
   document.querySelector('[data-info="books"]').focus(); ui.say('Signed in again. Sending 14 invoices.');
-  while (done < 14) { await wait(240); if (mine !== run) return; done++; c.held = 14 - done; if (done < 14) { const p = document.querySelector('.prog'); if (p) { p.firstElementChild.textContent = `Signed in again. ${done} of 14 invoices sent.`; p.lastElementChild.value = done; } } }
+  while (done < 14) { await wait(240); if (mine !== run || !list.includes(c)) return; done++; c.held = 14 - done; if (done < 14) { const p = document.querySelector('.prog'); if (p) { p.firstElementChild.textContent = `Signed in again. ${done} of 14 invoices sent.`; p.lastElementChild.value = done; } } }
   Object.assign(c, { state: 'ok', next: 'In 15 minutes', held: 0 }); const had = document.activeElement?.dataset.info; draw(); if (had) document.querySelector(`[data-info="${had}"]`)?.focus(); ui.say('Bramble Books works again. All 14 invoices were sent.');
 }
 
@@ -173,7 +174,7 @@ document.addEventListener('click', (e) => {
 function menu(c, btn) {
   target = c; const item = (act, icon, text, cls = '') => `<button class="ui-menu__item ${cls}" data-act="${act}">${ui.icon(icon)}<span>${text}</span></button>`;
   $('m-more').innerHTML = `<div class="ui-menu__label">${esc(c.name)}</div>${item('info', 'history', 'Details and last runs')}${c.state === 'ok' || c.state === 'retry' ? item('run', 'refresh', c.state === 'retry' ? 'Try again now' : 'Run now') + item('pause', 'pause', 'Pause') : ''}${c.state === 'paused' ? item('resume', 'play', 'Resume') : ''}<div class="ui-menu__sep"></div>${item('cut', 'plug', 'Disconnect', 'ui-menu__item--danger')}`;
-  ui.show($('m-more'), btn, { align: 'end' });
+  ui.show($('m-more'), btn, { align: 'end' }); $('m-more').querySelector('.ui-menu__item').focus({ focusVisible: false });
 }
 $('m-more').addEventListener('click', async (e) => {
   const act = e.target.closest('[data-act]')?.dataset.act, c = target, mine = run; if (!act) return; ui.hide($('m-more'));

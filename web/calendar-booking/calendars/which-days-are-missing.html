@@ -32,7 +32,7 @@
   .days-list { display: grid; margin: 0; padding: 0; list-style: none; }
   .row { display: grid; grid-template-columns: 8px 136px minmax(0, 1fr); gap: 10px; align-items: baseline; width: 100%; min-height: 32px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; }
   .row:hover { background: var(--wash-1); } .row > .dot { translate: 0 -1px; } .row time { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: var(--fs-13); } .row b { font-weight: var(--fw-regular); overflow-wrap: anywhere; }
-  #ed #f-when-e { color: var(--bad); }
+  #ed #f-when-e { color: var(--bad); margin: 0; } .note { min-height: 20px; margin: -12px 0 -6px; } /* its line is kept free, so Save does not move under the pointer when a message appears */
   .when { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); } .when > .ui-field { min-width: 0; }
   @media (max-width: 860px) {
     .bar h1 { order: -1; flex: 1; margin: 0; } .bar__end { flex: 0 0 100%; margin: 0; } .bar__end > .cals { flex: 1; }
@@ -185,7 +185,7 @@ const over = (e) => { const c = clashes(e); return c.length ? `Overlaps ${c[0].t
 /* changes: do it, draw it, say it, offer the way back */
 const clearToasts = () => $('.ui-toasts')?.replaceChildren(); // only the last change can be taken back
 function change(text, fn) {
-  const before = JSON.stringify(E); fn(); redraw(); clearToasts(); ui.toast(text, { action: 'Undo', onAction() { E = JSON.parse(before); redraw(); ui.say('Undone'); } });
+  const before = JSON.stringify(E); fn(); redraw(); clearToasts(); ui.toast(text, { ms: small() ? 6000 : 10000, action: 'Undo', onAction() { E = JSON.parse(before); redraw(); ui.say('Undone'); } });
 }
 /* events that did not arrive: say so, or the calendar looks free */
 function notLoaded() {
@@ -222,8 +222,8 @@ document.body.insertAdjacentHTML('beforeend', `
       <div class="ui-field"><label class="ui-label" for="f-a">Starts</label><div class="ui-combo" data-ui-time="15" data-min="6am" data-max="9pm" id="f-a-c"><div class="ui-control"><input class="ui-input" id="f-a"></div><div class="ui-listbox" role="listbox" aria-label="Start times"></div></div></div>
       <div class="ui-field"><label class="ui-label" for="f-b">Ends</label><div class="ui-combo" data-ui-time="15" data-min="6am" data-max="10pm" id="f-b-c"><div class="ui-control"><input class="ui-input" id="f-b"></div><div class="ui-listbox" role="listbox" aria-label="End times"></div></div></div>
     </div>
-    <p class="ui-error" id="f-when-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
-    <div class="ui-small clash" id="f-clash" role="status" hidden></div>
+    <div class="note"><p class="ui-error" id="f-when-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <div class="ui-small clash" id="f-clash" role="status" hidden></div></div>
     <div class="ui-field"><label class="ui-label" for="f-where">Where <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="f-where" autocomplete="off"></div>
   </div>
   <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="f-save">Save event</button></div>
@@ -256,7 +256,7 @@ function edit(e, closed) {
   $('#ed-t').textContent = isNew ? 'New event' : 'Edit event'; $('#f-save').textContent = isNew ? 'Save event' : 'Save changes';
   $('#f-title').value = e.title ?? ''; $('#f-where').value = e.where ?? ''; $('#f-cal').value = e.cal ?? 'meet'; $('#f-all').checked = e.start === null;
   ui.open('ed'); $('#f-from-d').uiSet(e.from); $('#f-to-d').uiSet(e.to ?? e.from);
-  $('#f-a-c').uiSet(clock(e.start ?? 540)); $('#f-b-c').uiSet(clock(e.end ?? 600)); /* set, so the list of times opens at this one */ $$('.ui-listbox__none', $('#ed')).forEach((n) => { n.textContent = 'Any time works, like 4 pm'; }); for (const i of ['title', 'when']) $(`#f-${i}-e`).hidden = true; $('#f-title').removeAttribute('aria-invalid');
+  $('#f-a-c').uiSet(clock(e.start ?? 540)); $('#f-b-c').uiSet(clock(e.end ?? 600)); /* set, so the list of times opens at this one */ $$('.ui-listbox__none', $('#ed')).forEach((n) => { n.textContent = 'Any time works, like 4 pm'; }); for (const i of ['title', 'when']) $(`#f-${i}-e`).hidden = true; for (const i of ['a', 'b']) $(`#f-${i}`).removeAttribute('aria-invalid'); $('#f-title').removeAttribute('aria-invalid');
   shape(); $('#f-title').focus();
 }
 const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
@@ -271,6 +271,12 @@ function shape() {
 }
 let lastA = null;
 $('#ed').addEventListener('focusin', (x) => { if (x.target.id === 'f-a') lastA = read(x.target.value); });
+/* a date or a time is replaced, not added to: the first press selects what is there */
+const PICKS = '#f-from, #f-to, #f-a, #f-b'; let fresh = null;
+$('#ed').addEventListener('focusin', (x) => { const i = x.target; if (!i.matches(PICKS)) return; fresh = i; setTimeout(() => { if (document.activeElement === i) i.select(); }); });
+$('#ed').addEventListener('click', (x) => { if (x.target === fresh) x.target.select(); fresh = null; });
+/* a time nobody can read stays as it was typed and says so; the time box alone would put the old one back without a word */
+$('#ed').addEventListener('blur', (x) => { const i = x.target, v = i.value; if (!i.matches?.('#f-a, #f-b')) return; i.removeAttribute('aria-invalid'); if (read(v) !== null) return; setTimeout(() => { if (document.activeElement === i || !$('#ed').open) return; i.value = v; i.setAttribute('aria-invalid', 'true'); $('#f-when-e').hidden = false; $('#f-when-e span').textContent = 'Write the times like 9:30 am'; shape(); }); }, true);
 for (const t of ['change', 'ui:change', 'focusout']) $('#ed').addEventListener(t, (x) => {
   if (t !== 'focusout') $('#f-when-e').hidden = true;
   if (x.target.closest?.('#f-a-c')) { const a = read($('#f-a').value), b = read($('#f-b').value); if (a !== null && lastA !== null && a !== lastA && b !== null) { $('#f-b-c').uiSet(clock(Math.min(1320, b + a - lastA))); lastA = a; } } // the length stays
@@ -280,7 +286,7 @@ $('#ed form').addEventListener('submit', (x) => {
   x.preventDefault(); const d = draftOf(), all = d.start === null && $('#f-all').checked;
   $('#f-title-e').hidden = !!d.title; $('#f-title').toggleAttribute('aria-invalid', !d.title); if (!d.title) $('#f-title').setAttribute('aria-invalid', 'true');
   const bad = !d.from ? 'Choose a day' : all ? (d.to < d.from ? 'The last day is before the first day' : '') : d.start === null || d.end === null ? 'Write the times like 9:30 am' : d.end <= d.start ? `It ends before it starts. Choose a time after ${hm(d.start)}` : '';
-  $('#f-when-e').hidden = !bad; $('#f-when-e span').textContent = bad; if (!d.title) return $('#f-title').focus(); if (bad) return $(all ? '#f-to' : '#f-b').focus();
+  $('#f-when-e').hidden = !bad; $('#f-when-e span').textContent = bad; if (!d.title) return $('#f-title').focus(); const odd = $(all ? '#f-from[aria-invalid], #f-to[aria-invalid]' : '#f-from[aria-invalid]'); if (odd) return odd.focus(); /* its own message says how to write it */ if (bad) return $(all ? '#f-to' : d.start === null ? '#f-a' : '#f-b').focus();
   const was = editing; savedAt = performance.now(); ui.close('ed'); shown.add(d.cal); drawCals();
   if (was.id) change(`Saved. ${d.title}, ${when(d)}`, () => { Object.assign(byId(was.id), d); }); else change(`Added ${d.title}, ${when(d)}`, () => { E.push({ ...d, id: nextId++ }); });
   after?.(d); requestAnimationFrame(() => { const n = $(`[data-ev="${was.id ?? nextId - 1}"]:not([aria-hidden] *)`) ?? $(`[data-day="${d.from}"]`), r = n?.getBoundingClientRect(); n?.focus({ focusVisible: false, preventScroll: true }); if (n?.matches('.e, .entry, .it, .b') && (r.top < 140 || r.bottom > innerHeight - 180)) n.scrollIntoView({ block: 'center' }); }); // where it landed is in view, clear of the message
@@ -297,7 +303,7 @@ const typing = (e) => e.target.closest('input, textarea, select, dialog, [popove
 /* ---- this option ---- */
 const FULL = 7.5, WHAT = ['Install, Curlew Media', 'Install, Kestrel Dental', 'Quotes and site visits', 'Showroom', 'Office and admin', 'Warehouse']; let month = new Date(2026, 11, 1, 12), at = null;
 const [CUR, KES, QUO, SHO, OFF, WAR] = WHAT, LOG = { '2026-12-01': [[CUR, 7.5]], '2026-12-02': [[CUR, 5.5], [QUO, 2]], '2026-12-03': [[CUR, 7.5]], '2026-12-04': [[QUO, 4]], '2026-12-07': [[OFF, 7.5]], '2026-12-08': [[QUO, 4.5], [OFF, 3]], '2026-12-10': [[OFF, 7.5]], '2026-12-11': [[OFF, 3], [QUO, 4.5]], '2026-12-14': [[KES, 7], [OFF, .5]], '2026-12-15': [[KES, 8]], '2026-12-16': [[KES, 6.5], [QUO, 1]], '2026-12-18': [[OFF, 7.5]], '2026-12-21': 'Leave', '2026-12-23': [[QUO, 3], [OFF, 4.5]], '2026-12-24': [[OFF, 7.5]] };
-for (let d = new Date(2026, 10, 2, 12); d.getMonth() === 10; d = addDays(d, 1)) if (d.getDay() % 6) LOG[iso(d)] = [[OFF, 7.5]];
+for (let d = new Date(2025, 0, 2, 12); iso(d) < '2026-12-01'; d = addDays(d, 1)) if (d.getDay() % 6) LOG[iso(d)] = [[OFF, 7.5]];
 /* what the calendar knows about that day: a proposal, never an entry */
 const guess = (day) => { const m = new Map(); for (const e of E.filter((x) => x.start !== null && x.from === day)) { const k = e.cal === 'job' || /Install|Handover/.test(e.title) ? OFF : /[Ss]howroom/.test(e.title) ? SHO : /Warehouse/.test(e.title) ? WAR : /Team|Lease|Invoice/.test(e.title) ? OFF : QUO; m.set(k, (m.get(k) ?? 0) + (e.end - e.start) / 60); } return [...m]; };
 const events = (day) => E.filter((x) => x.start !== null && x.from === day).sort(order);
@@ -318,7 +324,7 @@ function draw() {
     return `<td><button type="button" role="gridcell" class="d is-${k}" data-day="${d}" tabindex="${d === tab ? 0 : -1}" aria-selected="${d === at}"${d === T ? ' aria-current="date"' : ''} aria-label="${longDay(fromIso(d))}, ${{ none: 'no hours', part: `${n1(total(l))} of ${FULL} hours`, full: `complete, ${n1(total(l))} hours`, off: typeof l === 'string' ? l : 'not a working day', later: 'not due yet' }[k]}"><b>${fromIso(d).getDate()}</b><span>${t}</span></button></td>`; }).join('')}</tr>`).join('')}</tbody>`;
 }
 function form() {
-  if (!at) { const todo = open(); return `<div class="done">${todo.length || !daysIn().some((d) => kind(d) === 'full') ? `<h2>${todo.length ? 'Choose a day' : 'Nothing here yet'}</h2><p>${todo.length ? 'Marked days still need hours. After each one, the next opens by itself.' : 'Choose a day to add hours ahead of time.'}</p>` : `<h2>${MONTHS[month.getMonth()]} is up to date</h2><p>${daysIn().at(-1) >= T ? 'Today and later days are asked for once they are over.' : 'Every working day has its hours.'}</p>`}</div>`; }
+  if (!at) { const todo = open(); return `<div class="done">${todo.length || !daysIn().some((d) => kind(d) === 'full') ? `<h2>${todo.length ? 'Choose a day' : 'Nothing here yet'}</h2><p>${todo.length ? 'Marked days still need hours. After each one, the next opens by itself.' : 'These days are asked for once they are over.'}</p>` : `<h2>${MONTHS[month.getMonth()]} is up to date</h2><p>${daysIn().at(-1) >= T ? 'Today and later days are asked for once they are over.' : 'Every working day has its hours.'}</p>`}</div>`; }
   const k = kind(at), ev2 = events(at), g = guess(at), sum = total(lines), before = [...Array(6)].map((_, i) => iso(addDays(fromIso(at), -i - 1))).find((d) => Array.isArray(LOG[d])), after2 = following(at);
   return `<form class="f" novalidate><h2>${longDay(fromIso(at))}<small>${typeof LOG[at] === 'string' ? `Marked as ${LOG[at].toLowerCase()}` : k === 'none' ? 'No hours yet' : k === 'part' ? `${n1(FULL - total(LOG[at]))} h short of a full day` : k === 'full' ? 'Complete' : 'Not due yet'}</small></h2>
     ${ev2.length && k !== 'full' ? `<div class="hint"><p>In your calendar</p><ul>${ev2.slice(0, 4).map((e) => `<li><span>${esc(e.title)}</span><span>${dur(e.end - e.start)}</span></li>`).join('')}${ev2.length > 4 ? `<li><span>and ${ev2.length - 4} more</span><span>${dur(ev2.slice(4).reduce((s, e) => s + e.end - e.start, 0))}</span></li>` : ''}</ul><button type="button" class="ui-btn ui-btn--sm" data-guess>Use these, ${n1(total(g))} h</button></div>` : ''}
@@ -347,7 +353,8 @@ document.addEventListener('click', (x) => {
 $('#fills').addEventListener('close', () => { if (at) { const d = at; at = null; draw(); $(`[data-day="${d}"]`)?.focus({ focusVisible: false }); } });
 $('#m').addEventListener('keydown', (x) => { const b = x.target.closest('[data-day]'), n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[x.key]; if (!n || !b) return; x.preventDefault(); const t = $(`[data-day="${iso(addDays(fromIso(b.dataset.day), n))}"]`); if (t) { b.tabIndex = -1; t.tabIndex = 0; t.focus(); } });
 const turn = (n) => { month = addMonths(month, n); start(); };
-const start = () => { const d = wide() && open()[0]; if (d) choose(d, false); else { at = null; render(); } }; // the first gap stands ready beside the month $('#prev').onclick = () => turn(-1); $('#next').onclick = () => turn(1);
+const start = () => { const d = wide() && open()[0]; if (d) choose(d, false); else { at = null; render(); } }; // the first gap stands ready beside the month
+$('#prev').onclick = () => turn(-1); $('#next').onclick = () => turn(1);
 let was = wide(); addEventListener('resize', () => { if (wide() !== was) { was = wide(); if (was && $('#fills').open) { const d = at; at = null; ui.close('fills'); at = d; } else if (!was) at = null; render(); } });
 if (ui.state === 'complete') { LOG['2026-12-04'] = [[QUO, 7.5]]; LOG['2026-12-09'] = [[QUO, 3.5], [SHO, 4]]; LOG['2026-12-17'] = [[SHO, 7.5]]; LOG['2026-12-22'] = [[WAR, 4], [QUO, 3.5]]; }
 if (ui.state === 'future-month') month = addMonths(month, 1);

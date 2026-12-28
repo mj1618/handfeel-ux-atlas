@@ -4,7 +4,7 @@
 Looks like a normal table. Click a value to change it, and it saves itself.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tables that are read all day and corrected now and then: products, contacts, tasks, invoices.
 - Avoid when: Every row needs a new value (open the column), or values in a row depend on each other (edit the row).
@@ -39,13 +39,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Column widths are fixed, so nothing moves when a cell opens
 - Prices take 19.50, $19.50, +5%, +1.50 and -2, where a plus or minus counts from the present value. Whole numbers take +12 and -2
 - Check when the cell is left, not on every key. A refused value stays in the cell in red with the reason under it, and nothing is saved
-- Enter and Tab stay in a refused cell. Clicking away leaves it red, and the line on top reads "1 not saved, show", which leads back to it
+- Enter and Tab stay in a refused cell with the text selected, so typing again replaces it. Clicking away leaves it red, and the line on top reads "1 not saved, show", which leads back to it
 - Money is stored and shown with two decimals
 - If nothing changed, nothing is saved and nothing is shown
 - The row stays where it is after a change, even if the table is sorted by that column, until the next sort
-- Undo takes back one value at a time, in order, and puts the focus on it
+- Undo takes back one value at a time, in order, and puts the focus on it. A refused value that was never saved goes first
 - If somebody else changed the cell while it was open: show their value and name, with "Use my $19.50" and "Keep $19.00". Do not choose for them
 - Without a connection values stay in the table with a mark, and are sent later
+- Prices over $99,999 and counts over 99,999 are refused with the reason. If the price is under the cost, Margin says "Loss" and not a large negative percentage
 
 ## States
 
@@ -100,3 +101,12 @@ Each row becomes a block: the name, then price, stock and status as three boxes 
 - Alternative to [Deal table by stage](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/table-by-stage.md) in Sales pipelines: Deals as rows under each stage. Change stage, value or date in the row.
 - Alternative to [Batch edits with review](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/change-now-apply-later.md): Changes are collected and marked, reviewed as old and new, then applied together.
 - Alternative to [Apply edit to similar rows](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md): Change one price and the table offers the same change for similar rows.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a plain table and behaves like a form exactly where you press.
+- Reached 10 of 10 goals, 4.6 presses on average, ease 6.4 of 7
+- Easy: One value is a click and Enter; Enter goes down with the next value ready to be replaced; A refused value stays in red, with the reason and a way back
+- Hard: Four equal prices are typed four times; Enter on the last row stays there, so blind typing writes over it
+- Still open: At the last row Enter does not say that the list has ended
+- Verdict: ship

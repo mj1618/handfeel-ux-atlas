@@ -3,7 +3,7 @@
 
 One line over time. Point at it, or use the arrow keys, to read a value.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: One number over time on a dashboard, a report or a record: sales, visits, tickets, weight, balance.

@@ -76,6 +76,7 @@
   .rail { position: sticky; top: 88px; align-self: start; grid-column: 2; grid-row: 1 / span 9; font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
   .rail__end { display: block; min-height: 24px; padding: 2px 0; border: 0; background: none; color: var(--text-muted); cursor: pointer; } .rail__end:hover { color: var(--text); text-decoration: underline; }
   .track { position: relative; height: min(340px, 46vh); margin: 6px 0; cursor: pointer; touch-action: none; border-radius: var(--r-sm); } .track::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--line-press); }
+  .track:focus-visible { outline: none; } .track:focus-visible .thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
   .track__new { position: absolute; left: 0; width: 2px; background: var(--accent); }
   .track__tick { position: absolute; left: 10px; translate: 0 -50%; display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 0 2px; border: 0; background: none; color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; cursor: pointer; } .track__tick:hover { color: var(--text); text-decoration: underline; } .track__tick::before { content: ""; position: absolute; left: -10px; width: 8px; height: 2px; background: currentColor; } .track__tick .ui-icon { width: 14px; height: 14px; } .track__tick.is-new { color: var(--accent); }
   .thumb { position: absolute; left: -2px; translate: 0 -50%; display: grid; padding: 2px 8px 2px 14px; background: var(--surface); border-radius: var(--r-sm); line-height: 18px; pointer-events: none; white-space: nowrap; } .thumb::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; border-radius: 3px; background: var(--text); } .thumb b { font-weight: var(--fw-strong); } .thumb small { font-size: var(--fs-12); color: var(--text-muted); }
@@ -274,7 +275,7 @@ document.addEventListener('click', (e) => {
   else if ((b = q('#step [data-d]'))) { const d = +b.dataset.d; if (d) { step(d); (b.disabled ? $(`#step [data-d="${-d}"]`) : b).focus({ preventScroll: true }); } else { $('#step').hidden = true; document.getElementById('p' + stepList()[stepAt]?.n)?.focus({ preventScroll: true }); } }
   else if (q('#back') && typeof from === 'function') { $('#back').hidden = true; from(); }
   else if (q('#back')) { const n = from; $('#back').hidden = true; go(n, { back: false }); }
-  else if (q('#arrived')) { $('#arrived').hidden = true; POSTS.push(LATER); V.added?.(LATER); paint(); go(LATER.n); }
+  else if (q('#arrived')) { $('#arrived').hidden = $('#step').hidden = true; POSTS.push(LATER); V.added?.(LATER); paint(); go(LATER.n); }
   else if (q('#follow')) { S.follow = !S.follow; $('#follow').outerHTML = `<button class="ui-btn" id="follow" aria-pressed="${S.follow}">${icon(S.follow ? 'check' : 'bell')}<span>${S.follow ? 'Following' : 'Follow'}</span></button>`; $('#follow').focus(); ui.toast(S.follow ? 'We tell you about new posts here' : 'You no longer follow this'); }
   else if ((b = q('#pm [data-m]'))) { const n = +b.dataset.n, p = at(n), m = b.dataset.m;
     if (m === 'link') { try { navigator.clipboard?.writeText(`https://mainstreet.example/t/4182#${n}`).catch(() => {}); } catch (x) { /* no clipboard */ } ui.toast(`Link to #${n} copied`); }
@@ -290,7 +291,7 @@ comp.addEventListener('input', () => { keep(); const er = $('#ce', comp); if (er
 document.addEventListener('keydown', (e) => {
   if (comp.contains(e.target)) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send(); } else if (e.key === 'Escape') { e.preventDefault(); shut(); } return; }
   if (e.target.closest('input, textarea, select, dialog, [popover]') || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === 'n' || e.key === 'N') { e.preventDefault(); if (V.toNew && $('#step').hidden) V.toNew(); else step(e.shiftKey ? -1 : 1); }
+  if (e.key === 'n' || e.key === 'N') { e.preventDefault(); if (V.nextNew) V.nextNew(e.shiftKey ? -1 : 1); else if (V.toNew && $('#step').hidden) V.toNew(); else step(e.shiftKey ? -1 : 1); }
   else if (e.key === 'r') { const p = e.target.closest?.('.post'); if (!S.closed) { e.preventDefault(); write(p && !at(+p.dataset.n).gone ? +p.dataset.n : 1); } }
   else V.key?.(e);
 });
@@ -317,6 +318,7 @@ S.under = 'Reply'; V.slot = () => $('#dock');
 V.over = (el, n) => { document.body.style.setProperty('--dock', comp.offsetHeight + 'px'); if (!el || n === 1 && !editing) return; const r = el.getBoundingClientRect(), d = Math.min(r.bottom - (innerHeight - comp.offsetHeight - 8), r.top - 72); if (d > 0) scrollBy({ top: d, behavior: 'instant' }); };
 V.order = (l) => l;
 V.toNew = () => { const n = firstNew(); if (n) { go(n); $('.mark--new')?.scrollIntoView({ block: 'start' }); } };
+V.nextNew = (d) => { const l = fresh(), at0 = +document.activeElement.closest?.('.post')?.dataset.n || cur, t = d > 0 ? l.find((p) => p.n > at0) : l.findLast((p) => p.n < at0); if (t) { go(t.n, { back: false }); cur = t.n; } };
 V.reveal = (n) => { if (!all() && n > 1 && (n < win[0] || n > win[1])) { win = [Math.max(1, n - 4), n + CHUNK]; paint(); } };
 V.added = (p) => { if (!all()) win[1] = p.n; };
 function days(a, b) { return Math.round((Date.parse(b.t.slice(0, 10)) - Date.parse(a.t.slice(0, 10))) / 864e5); }

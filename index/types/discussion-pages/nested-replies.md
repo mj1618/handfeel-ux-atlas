@@ -4,12 +4,12 @@
 Each reply is indented under the post it answers, and branches fold away.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Large open discussions among strangers, comments on articles and posts.
 - Avoid when: Few replies, or people who come back daily and want to see what is new.
 - Gains: You always see who answers whom; A side talk or a quarrel is folded with one press; Several talks can run at once
-- Costs: New replies are spread over the tree; Early branches keep the top places; Deep levels get narrow, above all on a phone
+- Costs: New replies are spread over the tree: 9 presses for 9 posts; Early branches keep the top places; Deep levels get narrow, above all on a phone
 - Seen in: Reddit, Hacker News
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/nested-replies.html (add `?state=folded`, `?state=one-branch`, `?state=closed`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/nested-replies.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/nested-replies-phone.jpg)
@@ -33,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Every post has a number and an address. The number works as a link when somebody writes #20.
-- What is half written is kept for each post. After Escape the button says "Go on writing".
+- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing".
 - After posting: the page goes to the new post, and a message offers Undo for 6 seconds. Undo brings the text back into the field.
 - Deleted by you: one line in its place with Undo. Deleted by others or removed by a moderator: one line that says which of the two, and the reason. The numbers of the others never change.
 - A reply that arrives while you read waits behind "Show 1 new reply". The page does not move by itself.
@@ -43,6 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Six levels at a desk, three on a phone. After that: "Open this branch: 3 replies".
 - Replies with fewer than 3 votes are one line, unless they are new.
 - Folding keeps the post you pressed where it is.
+- While you write, everything that floats at the bottom goes away: messages, the way back, the steps through new posts. A second press on Post, or Escape while it is sending, does nothing.
 
 ## States
 
@@ -89,3 +90,12 @@ Indent of 16 px, and the text uses the full width of its level under the avatar.
 - [Chronological thread](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/chronological-thread.md): All replies in the order they came, with a bar at the side that jumps in time.
 - [Split view](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/split-view-discussion.md): All answers in a list on the left; the one you pick is open on the right.
 - Alternative to [Thread side panel](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
+
+## Tested by agents, not by people
+
+- Feel: Reads like overhearing talks. Good for sides and objections, poor for catching up.
+- Reached 10 of 10 goals, 2.9 presses on average, ease 4.9 of 7
+- Easy: The failed attempt stands right under the advice, with the talk that followed; No press needed to see who answers whom
+- Hard: Nine presses for nine new posts, and on a phone some open a branch as its own page; Deep branches on a phone need another press; 4 screens at a desk, 7 on a phone
+- Still open: On a phone, stepping through new posts changes between the whole tree and single branches
+- Verdict: ship

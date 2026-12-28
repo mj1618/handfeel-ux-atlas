@@ -4,22 +4,23 @@
 Pick one of three levels, and see which of last week’s news it lets through.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who will not read a list of settings, and the first question during sign-up
 - Avoid when: Needs differ from person to person, or by channel
 - Gains: One decision instead of twelve; The effect is visible: real examples and a number per week; New kinds of notifications fit into a level without asking again
-- Costs: Three levels never fit everybody exactly; The levels need a clear line between them, and that is hard to draw; Real examples need a few days of history
+- Costs: Three levels never fit everybody exactly; The levels need a clear line between them, and that is hard to draw; Real examples need a few days of history; Stopping one kind means opening the list under the cards
 - Seen in: Basecamp (everything, or only what is meant for you), GitLab (watch, participate, on mention, disabled), Slack (everything, or mentions and direct messages)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/three-levels.html (add `?state=customised`, `?state=everything`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/three-levels.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/three-levels-phone.jpg)
 
 ## Anatomy
 
-1. Two columns from 760 px. Left: three cards with a radio button: name, “about 18 a week” at the right, one line that lists what is in it.
-2. “Adjust single kinds” under the cards, folded: a switch per kind with its number last week.
-3. Right: “Last week: 18 of 107 sent to you”, then nine real items with their day. Sent ones have a tick, the others are crossed out.
-4. Last line: what is crossed out still waits under the bell, and what is always sent.
+1. Heading “Notifications” and one line: “Choose how much you want to hear by email and on your phone. Changes save by themselves.”
+2. Two columns from 760 px. Left: three cards with a radio button: name, “about 18 a week” at the right, one line that lists what is in it.
+3. “Adjust single kinds” under the cards, folded: a switch per kind with its number last week.
+4. Right: “Last week: 18 of 107 sent to you”, then nine real items with their day. Sent ones have a tick, the others are crossed out.
+5. Last line: what is crossed out still waits under the bell (left out when nothing is crossed out), and what is always sent.
 
 ## Flow
 
@@ -35,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - If the adjusted switches match another level exactly, that level becomes the chosen one.
 - Choosing a level drops the adjustments, and the message has Undo.
 - The nine items are picked so that every kind is shown at least once. They keep their place when the level changes.
+- Every change is saved at once. One message says what was saved and replaces the one before it.
 
 ## States
 
@@ -78,3 +80,11 @@ One column: the three cards, “Adjust single kinds”, then last week’s list.
 - [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone choose one of a few options, with all of them in view.
 - Alternative to [Notification matrix](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/grid-of-kinds.md): A table: kinds of notifications down, channels across, a box where they meet.
 - Alternative to [Do not disturb schedule](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/quiet-times.md): Set the days and hours notifications may arrive; the rest waits.
+
+## Tested by agents, not by people
+
+- Feel: Three clear cards, and last week’s news shows at once what each one leaves out.
+- Reached 2 of 10 goals, 0.4 presses on average, ease 1.8 of 7
+- Easy: Understanding a level from the crossed-out examples; The number per week on each card
+- Hard: Changing one single kind means opening the list under the cards; No answer for channel, time or project
+- Verdict: ship

@@ -4,12 +4,12 @@
 Press a number from 0 to 10 in the email. The page that opens already has your answer.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Asking customers now and then whether they would recommend you, when they are not in your product
 - Avoid when: The person is in the product already, or you want to know how one task went
-- Gains: One press answers it, so more people do; The first answer is kept even if the page is closed; The same question over years shows a trend
-- Costs: One number for everything: it does not say what to fix; Mail security tools open links, so false answers must be filtered; Eleven targets are tight on a phone
+- Gains: One press answers it, so more people do; The first answer is kept even if the page is closed; The same question over years shows a trend; A low number can lead to a reply from a person
+- Costs: One number for everything: it does not say what to fix; Mail security tools open links, so false answers must be filtered; Eleven targets need two rows on a phone
 - Seen in: GetFeedback by SurveyMonkey, Vitally, Zendesk, with fewer steps
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/one-to-ten-from-a-message.html (add `?state=landed`, `?state=changed`, `?state=sent`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/one-to-ten-from-a-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/one-to-ten-from-a-message-phone.jpg)
@@ -22,13 +22,13 @@ Rebuild it with the product's own components. Not tested yet.
 4. Foot: how often you ask, and a link to stop
 5. Page: “Your answer: 8 out of 10” as the title, “Saved. You can close this page.”
 6. The same scale with 8 marked, to change it
-7. One question that fits the number, a text box, Send comment
+7. One question that fits the number, a text box, and for 0 to 6 a checkbox “Contact me about this” with the answer time, then Send comment
 
 ## Flow
 
 1. Press 8 in the email: the browser opens the page with 8 in the title, already saved
-2. Close it, or press another number: “Changed from 8 to 6 and saved.”
-3. Write a line and send: “Thank you” with the number and the words, and Edit answer
+2. Close it, or press another number: “Changed from 8 to 6 and saved.” The old number is always the one from the email
+3. Write a line, tick the contact box or both, and send: “Thank you” with the number, the words, who replies by when, and Edit answer
 
 ## Behaviour
 
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The link works for 30 days. After that the page says so and offers another way
 - Send at most twice a year, some days after delivery and not on the same day as another email
 - The email must work with pictures switched off: the boxes are text
+- The contact box works without a comment. With neither, Send comment says that the number is saved and there is nothing to send yet
 
 ## States
 
@@ -84,3 +85,11 @@ The boxes stand in two rows, 0 to 5 and 6 to 10, each 48 px high, so no one hits
 - [In-app survey card](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/in-app-survey.md): After a task, a small card in the corner asks one question. You can ignore or close it.
 - [Star rating with follow-up](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
 - [Auto-advance choices](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
+
+## Tested by agents, not by people
+
+- Feel: The page greets you with your own number, so you know at once that it arrived.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 5.6 of 7
+- Easy: Answered from the email; A wrong number is corrected on the page that opens
+- Hard: Eleven steps make 7 or 8 a guess; The question is about the shop, while the problem was the chair
+- Verdict: ship

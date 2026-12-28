@@ -4,7 +4,7 @@
 A text box with five buttons on top: bold, italic, two lists and link.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Descriptions, answers, notes and instructions inside a form, up to a few paragraphs.
 - Avoid when: The text needs headings, pictures or tables, or is one plain sentence. Then use a full editor, or a plain text field.
@@ -31,8 +31,8 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - The box starts at about five lines, grows with the text to 340 px, then scrolls inside
-- With the cursor inside a word, Bold and Italic work on the whole word: no need to select it
-- Pasted text keeps lists, links and bold. Fonts, sizes and colours go, and headings become bold lines. The hint says so
+- With the cursor inside a word, Bold and Italic work on the whole word, and the cursor stays where it was: no need to select it
+- Pasted text keeps lists, links and bold. Fonts, sizes and colours go, and headings become bold lines. The hint says so and offers Undo. Text moved inside the box says nothing
 - An address pasted over selected words turns them into a link
 - "- " and "1. " at the start of a line begin a list. Enter on an empty point ends it
 - An address without https:// gets it, and an email address becomes a mail link
@@ -52,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Cmd or Ctrl + B, I, K: bold, italic, link
 - Cmd or Ctrl + Shift + 7 or 8: numbered or bulleted list
 - Cmd or Ctrl + Z, with Shift to redo
-- Alt + F10: to the buttons; arrow keys move between them
+- Alt + F10: to the buttons; arrow keys move between them; Escape goes back to the text
 - Tab: to the next field
 
 ## On a phone
@@ -70,7 +70,7 @@ The same five buttons, 44 px each, stay on top of the box. Text is 16 px so the 
 
 - The label names the thing, not the editor: "Return instructions"
 - The hint says where the text will be seen: "Printed on the packing slip."
-- After pasting: "Pasted without its fonts and colours. Lists and links stay."
+- After pasting: "Pasted without its fonts and colours. Lists and links stay. Undo"
 
 ## The same job elsewhere
 
@@ -82,5 +82,13 @@ The same five buttons, 44 px each, stay on top of the box. Text is 16 px so the 
 
 - [Textarea with counter](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/grows-and-counts.md) in Text fields: The box grows as you type and counts. Text over the limit is marked, not cut off.
 - [Floating toolbar on selection](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
-- [Markdown editor with preview](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/markdown-with-preview.md): Type plain text with signs such as ## on the left, and see the page on the right.
+- [Markdown editor with preview](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/markdown-with-preview.md): Type plain text with symbols such as ## on the left, and see the page on the right.
 - Alternative to [Basic toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/basic-toolbar.md) in Toolbars and menu bars: One row of grouped tools above the content. All of them are always in sight.
+
+## Tested by agents, not by people
+
+- Feel: Like every other field: select, press, done. It says plainly what happened to pasted text.
+- Reached 8 of 10 goals, 3.4 presses on average, ease 5.3 of 7
+- Easy: All five buttons are in sight and understood at once; Pasted text arrives clean, with Undo right under the box; Too much text is marked and never cut
+- Hard: No topics with their own heading; On a phone there is no undo button, except after pasting
+- Verdict: ship

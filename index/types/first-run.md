@@ -14,7 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people do not know yet if the product suits them: **Sample workspace** (`sample-workspace`). They can try real work before they type anything. Also good beside any other option.
 - If your customers have a website, and their name, logo and prices appear in what you make: **Set up from your website** (`from-your-website`). They check facts instead of typing them. Keep a way in for those without a site.
 - If every business differs, and a wrong guess is easy to put right: **Describe it, get a draft** (`describe-it`). A sentence covers cases no template has. Mark every guess in the draft.
-- If new customers already have work in hand: jobs, bookings, orders or tasks: **Set up from your first entries** (`set-up-from-first-entries`). They end with real work in the product and no set-up questions. For content and shops, use the interest picker.
+- If new customers already have work in hand: jobs, bookings, orders or tasks: **Set up from your first entries** (`set-up-from-first-entries`). They end with real work in the product and no set-up questions.
+- If the first page is a choice out of thousands: things to read, watch, learn or buy: **Interest picker** (`interest-picker`). A few presses fill it with things people like, and nothing is typed. It needs plenty of tagged content.
 
 ## Compare
 
