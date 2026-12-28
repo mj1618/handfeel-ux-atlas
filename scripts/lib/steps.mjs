@@ -48,14 +48,20 @@ export function runnable(js) {
 /** "mod+k", as data-ui-key writes it: Command on a Mac, Control elsewhere. */
 const real = (key) => String(key).replace(/^mod(?=\+)|(?<=\+)mod(?=\+)/gi, process.platform === 'darwin' ? 'Meta' : 'Control');
 
-/** "Control+Shift+z" to its keys. The plus key itself is "+" or "Control++". */
+/** The names of keys in the case that Playwright wants. A single character stays as it is: "a" and "A" are two keys. */
+const NAMES = new Map(['Shift Control Alt Meta ControlOrMeta Enter Tab Escape Space Backspace Delete Insert Home End PageUp PageDown ArrowUp ArrowDown ArrowLeft ArrowRight CapsLock NumLock ScrollLock ContextMenu PrintScreen Pause',
+  'ShiftLeft ShiftRight ControlLeft ControlRight AltLeft AltRight MetaLeft MetaRight Backquote Minus Equal Backslash BracketLeft BracketRight Semicolon Quote Comma Period Slash AltGraph',
+  ...Array.from({ length: 24 }, (_, i) => `F${i + 1}`), ...Array.from({ length: 10 }, (_, i) => `Digit${i} Numpad${i}`), ...[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((c) => `Key${c}`)].join(' ').split(' ').map((k) => [k.toLowerCase(), k]));
+const named = (part) => (part.length > 1 ? NAMES.get(part.toLowerCase()) ?? part : part);
+
+/** "Control+Shift+z" to its keys, "control+shift+z" too. The plus key itself is "+" or "Control++". */
 export function chord(key) {
   key = real(key);
   const parts = [];
   let part = '';
   for (const ch of String(key)) { if (ch === '+' && part) { parts.push(part); part = ''; } else part += ch; }
   parts.push(part);
-  return parts;
+  return parts.map(named);
 }
 
 const quote = (s) => s.trim().split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join('\\s+');
@@ -144,9 +150,8 @@ export function createHands({ page, cdp, viewport, wheelScale = 1, touch: wantTo
 
   /* ---- keys ---- */
   async function press(key) {
-    const parts = chord(key);
-    if (!parts.some((k) => held.includes(k))) return page.keyboard.press(real(key));
-    await withKeys(parts.filter((k) => !held.includes(k)), async () => {});
+    // Not page.keyboard.press: when that does not know the last key, the modifiers before it stay down.
+    await withKeys(chord(key).filter((k) => !held.includes(k)), async () => {});
   }
   /** Holds keys while fn runs and always lets go of them. */
   async function withKeys(keys, fn) {
