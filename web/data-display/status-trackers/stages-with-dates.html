@@ -61,6 +61,7 @@
     <div id="note" hidden></div>
     <div id="way"></div>
     <div class="last"><p id="latest"></p><span class="ui-row"><button class="ui-btn ui-btn--sm" id="more" aria-expanded="false" aria-controls="ups"></button><button class="ui-btn ui-btn--sm" id="help">Contact us</button></span></div>
+    <p class="fine" id="sent" hidden>You wrote to us just now. We answer by 5 pm on the next working day.</p>
     <ol class="ups" id="ups" aria-label="All updates, newest first" hidden></ol>
   </section>
   <section class="forms" aria-label="Other forms and states">
@@ -69,6 +70,9 @@
     <div><div class="form"><h2>Delivered</h2><div id="f-done"></div></div><div class="form"><h2>Skipped stage: the customer collects</h2><div id="f-skip"></div></div><div class="form"><h2>Cancelled part way</h2><div id="f-stop"></div></div><div class="form"><h2>Sent back: the return gets its own stages</h2><div id="f-back"></div></div></div>
   </section>
 </main>
+<dialog class="ui-dialog ui-dialog--sheet" id="write" aria-labelledby="write-t" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="write-t">Contact us about order #1048</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" rows="4" autofocus aria-describedby="msg-e"></textarea><p class="ui-error" id="msg-e" hidden><i data-ui-icon="alert sm"></i><span>Write a message first.</span></p></div><p class="fine">Or call <a class="ui-link" href="tel:+61355500142">(03) 5550 0142</a>, 8 am to 6 pm.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send">Send message</button></div></dialog>
 <!-- handfeel:component:end -->
 <script>
 {
@@ -90,7 +94,7 @@
   let now, ups, checked;
   const drawUps = () => { $('#ups').innerHTML = ups.map(([t, w, d]) => `<li><time>${t}</time><span>${h(w)}${d ? `<small>${h(d)}</small>` : ''}</span></li>`).join(''); $('#latest').innerHTML = `<b class="ui-strong">${h(ups[0][1])}</b> <span class="ui-muted">${ups[0][0]}</span>`; label(); };
   const label = () => { const open = !$('#ups').hidden; $('#more').textContent = open ? 'Hide updates' : `Show all ${ups.length} updates`; $('#more').setAttribute('aria-expanded', open); };
-  const draw = (name) => { now = S[name] || S.default; ups = [...now.ups]; checked = false;
+  const draw = (name) => { now = S[name] || S.default; ups = [...now.ups]; checked = false; $('#sent').hidden = true;
     $('#title').textContent = now.title; $('#lead').textContent = now.lead; $('#at').textContent = now.at || 'Updated 2:46 pm'; $('#again').hidden = !!now.at;
     $('#way').innerHTML = trk(now.way, 'Progress of order 1048'); const n = now.note; $('#note').hidden = !n; $('#help').hidden = !!(n && n[3]);
     if (n) $('#note').innerHTML = `<div class="ui-alert ui-alert--${n[0]}">${ui.icon(n[0] === 'warn' ? 'alert' : 'info')}<div class="ui-alert__body"><p class="ui-alert__title">${n[1]}</p><p>${n[2]}</p></div>${n[3] ? `<button class="ui-btn ui-btn--sm" id="ask">${n[3]}</button>` : ''}</div>`;
@@ -100,7 +104,9 @@
     setTimeout(() => { b.removeAttribute('aria-busy'); $('#at').textContent = 'Updated 2:52 pm';
       if (now.fresh && !checked) { checked = true; ups.unshift(now.fresh); drawUps(); ui.say(`New update: ${now.fresh[1]}`); }
       else ui.toast(now.fresh ? 'Nothing new since 2:50 pm. The next update comes on Wednesday morning.' : 'Nothing new. We write to you by 5 pm tomorrow.'); }, 700); };
-  document.addEventListener('click', (e) => { if (e.target.closest('#ask, #help')) ui.toast('Your message window opens here, with order #1048 filled in.'); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('#ask, #help'); if (b) { $('#msg').value = ''; $('#msg-e').hidden = true; $('#msg').removeAttribute('aria-invalid'); ui.open('write', b); } });
+  $('#msg').oninput = () => { $('#msg-e').hidden = true; $('#msg').removeAttribute('aria-invalid'); };
+  $('#send').onclick = () => { const bad = !$('#msg').value.trim(); $('#msg-e').hidden = !bad; $('#msg').setAttribute('aria-invalid', bad); if (bad) { $('#msg').focus(); return; } ui.close('write'); $('#sent').hidden = false; ui.toast('Message sent'); };
   $('#f-down').innerHTML = trk(S.default.way.map((s) => s.slice(0, 4)), 'The same order, down the page', true);
   $('#f-done').innerHTML = trk(S.delivered.way.map(([n, s, t]) => [n, s, t.split(',')[0]]), 'A delivered order');
   $('#f-skip').innerHTML = trk([['Ordered', 'done', 'Wed 23 Dec'], ['Packed', 'done', 'Thu 24 Dec'], ['Delivery', 'skip', 'Not needed'], ['Ready to collect', 'now', 'Until Mon 4 Jan']], 'An order to collect');

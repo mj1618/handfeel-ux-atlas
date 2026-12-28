@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Seven to forty things of one kind: product types, shops, regions, servers, staff.
 - Avoid when: There are only two to six: one chart with named lines compares them better.
 - Gains: No line hides another, and no colours to learn; The odd one out is found by looking; Grows from six to forty without changing
-- Costs: Close values cannot be compared across charts; Needs a decision between own scale and same scale; Long on a phone
+- Costs: Close values cannot be compared across charts; Needs a decision between own scale and same scale; Long on a phone; A single week is hard to hit; the exact numbers are in the table
 - Seen in: Power BI
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/small-multiples.html (add `?state=week-read`, `?state=same-scale`, `?state=fell-most`, `?state=opened`, `?state=table`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/small-multiples.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/small-multiples-phone.jpg)
@@ -19,13 +19,13 @@ Rebuild it with the product's own components.
 1. Title that counts: 10 of 12 product types grew. Rugs and stationery fell
 2. Top right: Own scale or Same scale, then Charts or Table. Below: Sort by, and which week is being read with the sum of all charts in it
 3. A grid of four across with thin lines between, no boxes
-4. In each: name, total (semibold), change on the year before, then the line, 84 px high, with its highest value at the top, zero at the bottom, Jan and Dec below
+4. In each: name, total (semibold), change on the year before, then the line, 104 px high, with its highest value at the top, zero at the bottom, Jan and Dec below
 5. Pressed: a dialog with the large chart, a full scale and the year before in grey, its own Chart or Table switch for the weekly numbers, and buttons to the chart before and the next
 
 ## Flow
 
 1. Look for a shape that differs from its neighbours
-2. Point at any chart: the same week is marked in all twelve, the totals change to the amounts of that week, and the line above the grid gives their sum
+2. Point at any chart: the same week is marked in all twelve, the totals change to the amounts of that week, marked that week, and the line above the grid gives their sum
 3. Sort by Fell most to bring the problems to the front
 4. Press a chart to see it large, and move on to the next from there
 
@@ -37,7 +37,7 @@ Rebuild it with the product's own components.
 - All lines have one colour. Only a fall is written in red, in words
 - Sort by: Most sales, Grew most, Fell most, Name. In a product, remember the choice
 - In a product with more than 20: show the first 20 after sorting, and Show all. The demo has twelve
-- The table has a row per thing (total, year before, change, highest week) and a last row for all of them. The weekly numbers are in the table of the opened chart
+- The table has a row per thing (total, year before, change, highest week with its date) and a last row for all of them. The weekly numbers are in the table of the opened chart
 
 ## States
 
@@ -55,7 +55,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Two across, lines 64 px high. The week being read sticks to the top while scrolling. A tap on a line reads, a tap on a name opens the large chart as a sheet. The table leaves out the highest week.
+Two across, lines 80 px high. The week being read sticks to the top while scrolling. A tap on a line reads, a tap on a name opens the large chart as a sheet. The table leaves out the highest week.
 
 ## Accessibility
 
@@ -84,8 +84,8 @@ Two across, lines 64 px high. The week being read sticks to the top while scroll
 
 ## Tested by agents, not by people
 
-- Feel: You look for the odd shape and find it. One total for everything has to be looked for.
-- Reached 8 of 10 goals, 3.4 presses on average, ease 3.7 of 7
-- Easy: One pointer reads all twelve and their sum; The two that fell are named in the title and written in red; The opened chart has the year before in grey
-- Hard: On a phone the last two rows are below the fold; Own scale makes stationery look as big as kitchenware until the sentence below is read
+- Feel: The eye goes along the shapes and stops at the odd one. Questions about the whole need the table.
+- Reached 4 of 10 goals, 1.7 presses on average, ease 3.3 of 7
+- Easy: The two that fell are in the title and in red; One pointer reads all twelve and their sum; Arrow keys read, Enter opens, Escape goes back to the same chart
+- Hard: A week is only three pixels wide, so the neighbour is easily hit; Long on a phone; Own scale makes the smallest look as big as the largest
 - Verdict: ship

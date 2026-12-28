@@ -87,8 +87,8 @@ Rebuild it with the product's own components.
 
 ## Tested by agents, not by people
 
-- Feel: The band keeps you from trusting one number. Ticking a plan and seeing the line move is the best moment.
-- Reached 8 of 10 goals, 0.9 presses on average, ease 4.2 of 7
-- Easy: The range is in the title in plain dollars; A plan shows its effect as a sum; Past forecasts can be checked
-- Hard: You have to think of Past forecasts to judge the last weeks; Little of the past fits on a phone
+- Feel: Made for looking ahead. The likely range is easier to believe than one number, and ticking a plan answers at once.
+- Reached 2 of 10 goals, 1 presses on average, ease 2.3 of 7
+- Easy: Sum and range are in the title; The effect of a plan is written as an amount; Past forecasts show how far to trust it
+- Hard: Poor for questions about the past; Little of the past fits on a phone
 - Verdict: ship

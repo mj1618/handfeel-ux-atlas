@@ -4,12 +4,12 @@
 Three large figures come first; charts and text below explain each one.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Readers who have to defend a price to somebody else, and products whose effect can be counted
 - Avoid when: Nobody counted before the change, or the gain is how people feel about their work
-- Gains: Useful after five seconds; Figures can be checked and copied with their source; Shows cost and own time next to the gain; Little to write: every part has the same form
-- Costs: Needs counts from before the change, so plan it before the customer starts; Weak or rounded figures do harm here; Says little about the people and the way there; Readers doubt large figures: how it was counted must be one press away
+- Gains: The gain is read on the first screen, without a press; Figures can be checked and copied with their source; Shows cost and own time next to the gain; Little to write: every part has the same form
+- Costs: Needs counts from before the change, so plan it before the customer starts; Weak or rounded figures do harm here; Says little about the people and the way there; Readers doubt large figures: how it was counted must be one press away; What was hard and what it cost come after all charts, far down on a phone
 - Seen in: Stripe (three figures above the text), GitHub (four figures on a featured story), Sanity and Mews (figures over the opening picture)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/results-first-case-study.html (add `?state=how-counted`, `?state=one-figure`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/results-first-case-study.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/results-first-case-study-phone.jpg)
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Exactly three figures, the strongest first. Two are fine; with four the row turns into noise
 - Show the change, not only the end: "14 → 4 h", "58 → 91%", "−$830". Percentages always with the counts below
 - Before is grey, after is the accent colour, in every chart. No third colour, no green for good
-- Charts start at zero. Hours by location: pairs of bars. Shares: two full bars. Money per week: one bar per week, so that people see how much it varies
+- Charts start at zero. Hours by location: pairs of bars. Shares: two full bars. Money per week: one bar per week, so that people see how much it varies, with a gap where weeks were left out between the two periods
 - A figure with another possible cause says so in its own part and under "How this was counted"
 - The copied text always carries period, source and cost, so the figures never travel alone
 - If copying is not allowed by the browser, a message says to select the text by hand
@@ -60,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Figures become three rows: the figure at the left (34 px, 138 px wide), what it means at the right. All three fit on the first screen. Buttons take the full width. Text comes before each chart. The counting table becomes one block per figure with "What counts:", "Before:" and "After:".
+Figures become three rows: the figure at the left (34 px, 138 px wide), what it means at the right. All three fit on the first screen. Buttons take the full width. Text comes before each chart. The counting table becomes one block per figure with "What counts:", "Before:" and "After:". Product, Customers and Pricing move from the header to the footer.
 
 ## Accessibility
 
@@ -89,3 +89,11 @@ Figures become three rows: the figure at the left (34 px, 138 px wide), what it 
 - [Problem, solution, result case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/problem-solution-result-story.md): Tells one customer’s story in three parts, with a box of facts at the side.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
 - [Mission and impact page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/mission-and-impact-page.md) in About pages: One aim on top, then yearly figures against goals, each with how it was counted.
+
+## Tested by agents, not by people
+
+- Feel: Direct. The first screen answers what was gained and who says so.
+- Reached 8 of 10 goals, 0.2 presses on average, ease 5 of 7
+- Easy: Figures, period and who counted are read without a press; One press shows how each figure was counted; The copied text carries period, source and cost
+- Hard: Cost and difficulties come after all the charts; Works only with counts from before the change
+- Verdict: ship

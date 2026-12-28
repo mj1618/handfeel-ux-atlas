@@ -41,26 +41,27 @@
   }
   .wrap { max-width: 824px; gap: var(--sp-6); }
   .late { display: grid; gap: var(--sp-4); padding: var(--sp-6); border-radius: var(--r-lg); background: color-mix(in oklab, var(--warn) 9%, var(--surface)); box-shadow: 0 0 0 1px color-mix(in oklab, var(--warn) 34%, var(--surface)) inset; } .late.is-calm { background: var(--surface-2); box-shadow: none; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px var(--sp-4); }
   .tag { display: flex; align-items: center; gap: 6px; font-weight: var(--fw-strong); color: var(--warn); } .is-calm .tag { color: var(--text); }
   h1 { text-wrap: balance !important; }
   .late h1 { font-size: 28px; line-height: 36px; } .was { margin-top: 4px !important; font-size: var(--fs-16); line-height: 24px; } .was s { color: var(--text-muted); }
   .why { max-width: 620px; }
   .ask { display: grid; gap: var(--sp-4); } .ask .ui-choice__text > span:first-child { font-weight: var(--fw-medium); }
-  .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-2); margin: 0 var(--sp-4) var(--sp-4) 40px; padding: 0; border: 0; } .days legend { padding: 0 0 var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); }
+  .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-2); margin: var(--sp-3) var(--sp-4) var(--sp-4) 40px; padding: 0; border: 0; } .days legend { padding: 0 0 var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); }
   .days + .ui-choice { border-top: 1px solid var(--line); }
   .days label { position: relative; display: grid; gap: 0; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; line-height: 20px; } .days input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; } .days label:has(:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash-accent); } .days label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .days small { font-size: var(--fs-13); color: var(--text-muted); }
   .go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .go .fine { flex: 1 1 300px; }
   .prog { padding-top: var(--sp-5); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
-  @media (max-width: 640px) { .late { padding: var(--sp-4); } .late h1 { font-size: 24px; line-height: 30px; } .go .ui-btn { width: 100%; } .days { grid-template-columns: 1fr 1fr; margin: 0 var(--sp-3) var(--sp-4); } }
+  @media (max-width: 640px) { .late { padding: var(--sp-4); } .late h1 { font-size: 24px; line-height: 30px; } .go .ui-btn { width: 100%; } .days { grid-template-columns: 1fr 1fr; margin: var(--sp-3) var(--sp-3) var(--sp-4); } }
 </style>
 </head>
 <body>
 <!-- handfeel:component:start -->
 <main class="wrap">
-  <section class="late" id="late" aria-labelledby="title"><p class="tag" id="tag"></p><div><h1 id="title" tabindex="-1"></h1><p class="was" id="was"></p></div><p class="why" id="why"></p><div id="undo" hidden><button class="ui-btn">Change my answer</button></div></section>
+  <section class="late" id="late" aria-labelledby="title"><div class="head"><p class="tag" id="tag"></p><p class="fine" id="at"></p></div><div><h1 id="title" tabindex="-1"></h1><p class="was" id="was"></p></div><p class="why" id="why"></p><div id="undo" hidden><button class="ui-btn">Change my answer</button></div></section>
   <form class="ask" id="ask"><h2 id="q"></h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="q" id="opts"></div>
-    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"><span></span></button><p class="fine" id="else"></p></div></form>
-  <section class="prog" aria-label="Progress"><div id="way"></div><p class="fine">Order #1048: 24 café chairs, 6 tables and 24 seat cushions. Questions? Call (03) 5550 0142, 8 am to 6 pm.</p></section>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"><span></span></button><button class="ui-btn ui-btn--lg" id="keep" type="button" hidden>Keep my answer</button><p class="fine" id="else"></p></div></form>
+  <section class="prog" aria-label="Progress"><div id="way"></div><p class="fine">Order #1048: 24 café chairs, 6 tables and 24 seat cushions. Questions? Call <a class="ui-link" href="tel:+61355500142">(03) 5550 0142</a>, 8 am to 6 pm.</p></section>
 </main>
 <!-- handfeel:component:end -->
 <script>
@@ -87,19 +88,20 @@
     failed: { tag: 'We came, but nobody was there', title: 'Your order is back at the depot', was: 'We rang the bell today at 10:42 am and waited 10 minutes.', why: 'The boxes are too large to leave outside. The next free truck is on Thursday.', q: 'How would you like to get it?',
       opts: [['again', 'Deliver it again on Thursday', '31 December, 9 am to 1 pm', 'Deliver on Thursday', 'Arriving Thursday 31 December', 'Between 9 am and 1 pm. We call you when the truck is an hour away.'], day, depot], none: 'If we hear nothing by Monday 4 January, it goes back to the shop and you get a refund.',
       way: [O, P, ['Tried to deliver', 'late', 'Today, 10:42 am'], ['Delivered', 'next', 'Your choice']] } };
-  let s, pick, dayAt = 0;
+  let s, pick, dayAt = 0, given;
   const btn = () => { const o = s.opts.find((x) => x[0] === pick); $('#go span').textContent = pick === 'day' ? `Deliver on ${DAYS[dayAt][0]}` : o[3]; $('#go').className = `ui-btn ui-btn--lg ${pick === 'cancel' ? 'ui-btn--danger' : 'ui-btn--primary'}`; const d = $('.days'); if (d) d.hidden = pick !== 'day'; };
   const draw = (name) => { s = S[name] || S.default; pick = s.opts[0][0]; dayAt = 0;
-    $('#late').classList.remove('is-calm'); $('#tag').innerHTML = `${ui.icon('alert')}<span>${s.tag}</span>`; $('#title').textContent = s.title; $('#was').innerHTML = s.was; $('#why').textContent = s.why; $('#undo').hidden = true; $('#ask').hidden = false; $('#q').textContent = s.q; $('#else').textContent = s.none;
+    $('#late').classList.remove('is-calm'); $('#tag').innerHTML = `${ui.icon('alert')}<span>${s.tag}</span>`; $('#at').textContent = 'Updated 2:46 pm'; $('#title').textContent = s.title; $('#was').innerHTML = s.was; $('#why').textContent = s.why; $('#undo').hidden = true; $('#ask').hidden = false; $('#keep').hidden = true; $('#q').textContent = s.q; $('#else').textContent = s.none;
     $('#opts').innerHTML = s.opts.map(([id, t, d], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${id}"${i ? '' : ' checked'}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${d}</span></span></label>${id === 'day' ? `<fieldset class="days" hidden><legend>Free days</legend>${DAYS.map(([n, t], j) => `<label><input type="radio" name="day" value="${j}"${j ? '' : ' checked'}><span>${n}</span><small>${t}</small></label>`).join('')}</fieldset>` : ''}`).join('');
     $('#way').innerHTML = trk(s.way, 'Progress of order 1048'); btn(); };
-  const answer = () => { const o = s.opts.find((x) => x[0] === pick), d = DAYS[dayAt]; $('#late').classList.add('is-calm'); $('#tag').innerHTML = `${ui.icon('check')}<span>You chose: ${pick === 'day' ? 'another day' : o[1].replace(/^Yes, d/, 'D').replace(/^./, (c) => c.toLowerCase())}</span>`;
+  const answer = () => { given = [pick, dayAt]; $('#at').textContent = 'Updated 2:52 pm'; const o = s.opts.find((x) => x[0] === pick), d = DAYS[dayAt]; $('#late').classList.add('is-calm'); $('#tag').innerHTML = `${ui.icon('check')}<span>You chose: ${pick === 'day' ? 'another day' : o[1].replace(/^Yes, d/, 'D').replace(/^./, (c) => c.toLowerCase())}</span>`;
     $('#title').textContent = pick === 'day' ? `Arriving ${d[0].replace('Mon', 'Monday').replace('Tue', 'Tuesday').replace('Wed', 'Wednesday').replace('Thu', 'Thursday')}` : o[4]; $('#was').textContent = pick === 'day' ? `Between ${d[1].replace(' to ', ' and ')}.` : ''; $('#why').textContent = o[5]; $('#ask').hidden = true; $('#undo').hidden = false;
     const w = s.way.slice(0, 2); $('#way').innerHTML = trk(pick === 'cancel' ? [...w, ['Cancelled', 'stop', 'Today, 2:52 pm']] : pick === 'collect' ? [...w, ['Delivery', 'skip', 'Not needed'], ['Ready to collect', 'next', 'Tomorrow, 8 am']] : [...w, ['On the way', 'now', 'Held up today'], ['Delivered', 'next', pick === 'day' ? d[0].replace('uary', '') : pick === 'wait' && s === S['no-date'] ? 'New day by 5 pm' : 'Thu 31 Dec']], 'Progress of order 1048');
     $('#title').focus({ preventScroll: true }); };
   $('#opts').addEventListener('change', (e) => { if (e.target.name === 'way') pick = e.target.value; else dayAt = +e.target.value; btn(); });
   $('#ask').onsubmit = (e) => { e.preventDefault(); const b = $('#go'); if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); answer(); }, 500); };
-  $('#undo button').onclick = () => { const p = pick, d = dayAt; draw(ui.state === 'answered' ? 'default' : ui.state); pick = p; $('#else').textContent = 'If you do nothing, your last answer stays.'; dayAt = d; $(`#opts [value="${p}"]`).checked = true; const x = $(`.days [value="${d}"]`); if (x) x.checked = true; btn(); $(`#opts [value="${p}"]`).focus({ preventScroll: true }); };
+  $('#undo button').onclick = () => { const p = pick, d = dayAt; draw(ui.state === 'answered' ? 'default' : ui.state); pick = p; $('#else').textContent = 'If you do nothing, your last answer stays.'; $('#keep').hidden = false; dayAt = d; $(`#opts [value="${p}"]`).checked = true; const x = $(`.days [value="${d}"]`); if (x) x.checked = true; btn(); $(`#opts [value="${p}"]`).focus({ preventScroll: true }); };
+  $('#keep').onclick = () => { [pick, dayAt] = given; answer(); };
   const start = () => { draw(ui.state); if (ui.state === 'answered') { pick = 'collect'; answer(); $('#title').blur(); } };
   start(); document.addEventListener('ui:state', start);
 }

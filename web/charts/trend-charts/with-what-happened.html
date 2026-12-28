@@ -59,7 +59,7 @@ body { background: var(--surface); }
 </main>
 <div class="ui-popover card__note" id="note" popover role="dialog" aria-labelledby="note-t"></div>
 <div class="ui-popover card__note" id="form" popover role="dialog" aria-label="Add a note"><form class="ui-stack" novalidate>
-  <div class="ui-field"><label class="ui-label" for="what">What happened</label><input class="ui-input" id="what" maxlength="60" autocomplete="off" placeholder="New delivery partner" aria-describedby="what-e"><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Write a few words</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="what">What happened</label><input class="ui-input" id="what" autocomplete="off" placeholder="New delivery partner" aria-describedby="what-e"><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Write a few words</span></p></div>
   <div class="ui-field"><label class="ui-label" for="day">Date</label><div class="ui-control" data-ui-date><input class="ui-input" id="day" data-min="2025-12-29" data-max="2026-12-27"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
   <div class="ui-row"><button class="ui-btn ui-btn--primary" type="submit">Save note</button><button class="ui-btn" type="button" data-ui-close>Cancel</button></div></form></div>
 
@@ -201,13 +201,13 @@ body { background: var(--surface); }
 
   /* Adding: press the button, then the week. */
   const what = $('#what');
-  const mode = (v) => { adding = v; plot.classList.toggle('is-adding', v); $('#add .ui-icon').style.display = v ? 'none' : ''; $('#add span').textContent = v ? 'Cancel' : 'Add a note'; $('#add').setAttribute('aria-pressed', String(v)); if (v) $('#foot').textContent = 'Press the week it happened in, or use the arrow keys and Enter.'; else words(); draw(); };
+  const mode = (v) => { adding = v; plot.classList.toggle('is-adding', v); $('#add .ui-icon').style.display = v ? 'none' : ''; $('#add span').textContent = v ? 'Cancel' : 'Add a note'; $('#add').setAttribute('aria-pressed', String(v)); if (v) $('#foot').textContent = matchMedia('(hover: none)').matches ? 'Tap the week it happened in.' : 'Press the week it happened in, or use the arrow keys and Enter.'; else words(); draw(); };
   $('#add').addEventListener('click', () => { mode(!adding); if (adding) { ui.say($('#foot').textContent); if (matchMedia('(hover: none)').matches === false) plot.focus({ preventScroll: true }); } });
   function ask(i) { mode(false); seen = i; draw(); const a = $('#anchor'); a.style.left = `${geo.x(i)}px`; a.style.top = `${geo.y(weeks[i])}px`; what.value = ''; $('#what-e').hidden = true; what.removeAttribute('aria-invalid'); const d = dateOf(W0 + i * 7); $('#form [data-ui-date]').uiSet(ui.date.iso(d)); ui.show(form, a); setTimeout(() => what.focus(), 30); }
   plot.addEventListener('click', (e) => { if (adding) ask(clamp(Math.floor((e.clientX - plot.getBoundingClientRect().left - geo.L) / geo.slot), 0, N - 1)); });
   plot.addEventListener('keydown', (e) => { if (adding && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ask(seen ?? N - 1); } else if (adding && e.key === 'Escape') { mode(false); $('#add').focus(); } });
   $('form', form).addEventListener('submit', (e) => {
-    e.preventDefault(); if (!what.value.trim()) { $('#what-e').hidden = false; what.setAttribute('aria-invalid', 'true'); what.focus(); return; }
+    e.preventDefault(); const long = what.value.trim().length; if (!long || long > 60) { $('#what-e span').textContent = long ? `60 characters at most, this has ${long}` : 'Write a few words'; $('#what-e').hidden = false; what.setAttribute('aria-invalid', 'true'); what.focus(); return; }
     const n = { what: what.value.trim(), from: $('#form [data-ui-date]').uiValue || ui.date.iso(dateOf(W0 + (seen ?? N - 1) * 7)), text: '', by: 'you' }; NOTES.push(n); ui.hide(form); seen = null; draw(); words();
     const k = groups.findIndex((g) => g.notes.some(([m]) => m === n)); $(`.pin[data-k="${k}"]`)?.focus(); ui.toast('Note saved. Everyone who sees this chart sees it.', { action: 'Undo', onAction() { NOTES = NOTES.filter((m) => m !== n); draw(); words(); } });
   });

@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: 3 to 5 short parts finished in one go: checkouts, bookings, quick set-ups, sign-ups.
 - Avoid when: A part is longer than a screen, there are more than about 5, or people need papers and have to come back on other days.
 - Gains: Earlier answers stay in sight, so it needs no review page; Changing one part leaves the others as they are; All the titles are there from the start, so the length is clear; One page to build, with no moving between pages
-- Costs: The page grows and shrinks, and must be kept from jumping; Long parts push the rest out of sight; Browser Back needs extra work: people expect it to open the part before; A good summary line has to be written for every part
+- Costs: The page grows and shrinks, and must be kept from jumping; Long parts push the rest out of sight; Browser Back needs extra work: people expect it to open the part before; A good summary has to be written for every part, and what it leaves out is not checked again before sending
 - Seen in: Nike, Everlane and Gap checkouts, as shown by Baymard Institute, WooCommerce MultiStep Checkout
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/folds-as-you-go.html (add `?state=first`, `?state=reopened`, `?state=folded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go-phone.jpg)
@@ -90,9 +90,9 @@ The same page. The fields of the open part start at the left edge instead of und
 
 ## Tested by agents, not by people
 
-- Feel: Light and quick. What you did stays in sight as one line, so you never wonder what you wrote.
-- Reached 10 of 10 goals, 4.4 presses on average, ease 6.2 of 7
+- Feel: Light and quick. What you did stays in sight as a line or two, so you never wonder what you wrote.
+- Reached 10 of 10 goals, 4.4 presses on average, ease 6.5 of 7
 - Easy: The answers so far are always there to read; Extra questions appear in place, under the answer that calls for them; The finished page is its own review
-- Hard: The Business part is longer than a screen, so its button starts out of sight; Folding moves the page, more so on a phone
+- Hard: The Business part is longer than a screen, so its button starts out of sight; Folding moves the page, more so on a phone; The short summary leaves things out, such as the other owner’s email
 - Still open: The demo keeps answers in memory only: reloading the page starts it again. A product has to store them.
 - Verdict: ship

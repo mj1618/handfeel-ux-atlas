@@ -4,7 +4,7 @@
 Questions and answers in the customer’s words, with a film that follows the text.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Services where people buy trust: advice, care, teaching, agencies, and customers who speak well
 - Avoid when: Readers are in a hurry, or the customer only gives you polished sentences
@@ -59,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Title, film, person, three picks, then the questions. As soon as the film has scrolled out of view the bar with play, time and current question moves to the lower edge and stays there; captions and speed wait at the film. The page keeps 120 px free at the bottom.
+Title, film, person, three picks, then the questions. As soon as the film has scrolled out of view the bar with play, time and current question moves to the lower edge and stays there; captions and speed wait at the film. The page keeps 120 px free at the bottom. Product, Customers and Pricing move from the header to the footer.
 
 ## Accessibility
 
@@ -89,3 +89,12 @@ Title, film, person, three picks, then the questions. As soon as the film has sc
 - [Player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
 - [Founder letter page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/founder-letter-page.md) in About pages: A signed letter in one column says why the company exists; plain facts follow.
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
+
+## Tested by agents, not by people
+
+- Feel: Personal and frank. The three picks save it from being long.
+- Reached 8 of 10 goals, 0.8 presses on average, ease 5.3 of 7
+- Easy: Questions work as headings and match what people ask; The text is complete without the film; Scrolling away while it plays is respected, and one press brings you back
+- Hard: Figures sit inside sentences, their source is in small type at the end; The demo has no sound or film, only a clock that stands in for it
+- Still open: The film is simulated; try captions and following again with a real one
+- Verdict: ship

@@ -16,7 +16,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Page head: title, one sentence with the number of countries and the rule for overlaps, and the main button “Add zone”
+1. Page head: title, the number of countries, the rule for overlaps, a link to the places people tried to order from, and the main button “Add zone”
 2. Only when needed: a warning that names the postcodes that are in two zones, with one button per zone
 3. One row per zone. Left, 300 px: name, places, “Edit zone”. Right: its rates
 4. A rate row: name, delivery time and weight limit under it; at the right the price, and “Free from $120.00” under it

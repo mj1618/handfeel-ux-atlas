@@ -122,7 +122,7 @@ Goals:
 
 ## On other devices
 
-[Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/number-fields-on-phone/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/number-fields-on-car/component.json), [Console](https://mj1618.github.io/handfeel-ui-library/components/console/number-fields-on-console/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/component.json), [Terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/number-fields-on-terminal/component.json)
+[Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/number-fields-on-phone/component.json), [Tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/number-fields-on-tablet/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/number-fields-on-car/component.json), [Console](https://mj1618.github.io/handfeel-ui-library/components/console/number-fields-on-console/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/component.json), [Terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/number-fields-on-terminal/component.json)
 
 ## Often used with it
 

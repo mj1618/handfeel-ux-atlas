@@ -87,8 +87,8 @@ The two switches share a line, the legend and the menu follow, then the chart at
 
 ## Tested by agents, not by people
 
-- Feel: The only one where every question had an answer within one press. The grey line stays quiet until you need it.
-- Reached 10 of 10 goals, 0.8 presses on average, ease 6.4 of 7
-- Easy: The difference is worked out in the box; Title, legend and lines count the same days; Running total is one press away
-- Hard: A season has to be added up month by month; The box is tall and hides two or three months beside the one being read
+- Feel: The verdict comes first and the difference is worked out for you. The grey line never gets in the way.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 5 of 7
+- Easy: Title, legend and lines count the same days; The Difference column fits on a phone; Running total is one press away
+- Hard: The tall box hides two or three months beside the one being read; Shows that a jump is unusual, not why
 - Verdict: ship

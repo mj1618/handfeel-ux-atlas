@@ -93,9 +93,9 @@ Label above the answer, Change at the right with a 44 px target. The open row ta
 
 ## Tested by agents, not by people
 
-- Feel: Like reading a printed form with a pencil in hand: one thing is wrong, you fix it right there and read on.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 6.1 of 7
-- Easy: One answer is fixed in two presses, without leaving the page; “Changed. Before: 0491 570 156” proves what was changed; Missing answers are listed on top, each one a link
+- Feel: Like proofreading a printed form: you spot one wrong line, fix it on the spot and read on.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6.6 of 7
+- Easy: One answer is fixed in two presses, without leaving the page; “Changed. Before: 0491 570 156” proves what was changed; It names the questions that come or go when an answer changes
 - Hard: On a phone it is several screens of scrolling before Send; The tick is easy to forget, though pressing Send says so at once
-- Still open: It is the last step of another form. Used alone it needs answers from somewhere else.; The demo keeps answers in memory only: reloading the page starts it again.
+- Still open: It is the last step of another form. Used alone it needs answers from somewhere else.; The demo keeps answers in memory only: reloading the page starts it again. A product has to store them.
 - Verdict: ship

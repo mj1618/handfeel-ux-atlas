@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .slw { position: relative; width: 100%; height: 100%; min-height: 248px; background: var(--bg); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .slw section { position: absolute; inset: 0; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 5px; }
+  .slw [hidden] { display: none !important; }
+  .slw button { border: 0; padding: 0; background: var(--surface); color: var(--text); text-align: left; cursor: pointer; touch-action: manipulation; }
+  .slw :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .slw svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* The two closed selects. The one the crown moves has the outline and a small up-and-down mark. */
+  .slw-pick { position: relative; flex: 1; min-height: 60px; border-radius: 16px; }
+  .slw .slw-pick { padding: 7px 26px 7px 12px; }
+  .slw-pick small { display: block; font-size: 12px; line-height: 15px; color: var(--text-muted); }
+  .slw-pick b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 16px; line-height: 19px; font-weight: 650; overflow-wrap: anywhere; }
+  .slw-pick svg { position: absolute; right: 9px; top: 50%; margin-top: -9px; color: var(--text-muted); }
+  .slw-pick.is-on { box-shadow: inset 0 0 0 2px var(--accent); } .slw-pick.is-on svg { color: var(--accent); }
+  .slw .slw-pick.is-plain { background: none; cursor: default; }
+  .slw-pick.is-empty b { color: var(--text-muted); font-weight: 500; }
+  .slw .slw-go { flex: none; height: 48px; border-radius: 24px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 650; text-align: center; }
+  .slw .slw-go:focus-visible { outline-color: var(--text); outline-offset: -5px; }
+
+  /* The open list. The crown moves the names under a fixed bar in the middle. */
+  .slw .slw-list { padding: 0; gap: 0; }
+  .slw-top { flex: none; height: 44px; padding: 4px 12px 0 6px; display: flex; align-items: center; gap: 2px; font-size: 15px; font-weight: 650; }
+  .slw .slw-top button { width: 40px; height: 40px; background: none; } .slw-top svg { margin: auto; }
+  .slw-top span { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .slw-roll { position: relative; flex: 1; overflow: hidden; touch-action: none; cursor: grab; outline: none; }
+  .slw-roll::before { content: ""; position: absolute; left: 8px; right: 14px; top: 78px; height: 48px; border-radius: 14px; background: var(--accent); }
+  .slw-roll:focus-visible::before { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+  .slw-rows { position: absolute; left: 8px; right: 14px; top: 78px; transition: transform .16s var(--ease-out); }
+  .slw-row { height: 48px; padding: 0 8px 0 12px; display: flex; align-items: center; gap: 6px; font-size: 15px; line-height: 17px; font-weight: 550; color: var(--text); }
+  .slw-row span { flex: 1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .slw-row svg { flex: none; color: var(--accent); }
+  .slw-row.is-mid { color: var(--on-accent); font-weight: 650; } .slw-row.is-mid svg { color: inherit; }
+  .slw-bar { position: absolute; right: 4px; top: 30px; bottom: 34px; width: 4px; border-radius: 2px; background: var(--surface-2); }
+  .slw-bar i { position: absolute; left: 0; width: 4px; border-radius: 2px; background: var(--text-muted); }
+
+  .slw-run { align-items: center; justify-content: center; text-align: center; }
+  .slw-run strong { font-size: 44px; line-height: 48px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .slw-run p { margin: 0; font-size: 14px; line-height: 18px; } .slw-run p + p { color: var(--text-muted); font-size: 13px; }
+  .slw .slw-run button { width: 100%; margin-top: 12px; text-align: center; background: var(--surface-2); color: var(--text); }
+  @media (prefers-reduced-motion: reduce) { .slw-rows { transition: none; } }
+</style>
+
+<main class="slw">
+  <section id="slw-form" aria-label="New timer">
+    <button type="button" class="slw-pick" data-f="project"></button>
+    <button type="button" class="slw-pick" data-f="task"></button>
+    <button type="button" class="slw-go" id="slw-go">Start timer</button>
+  </section>
+  <section id="slw-list" class="slw-list" hidden>
+    <div class="slw-top"><button type="button" id="slw-back" aria-label="Back, change nothing"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button><div id="slw-title"></div><span id="slw-n"></span></div>
+    <div class="slw-roll" id="slw-roll" role="listbox" tabindex="0"><div class="slw-rows" id="slw-rows"></div><div class="slw-bar" aria-hidden="true"><i id="slw-thumb"></i></div></div>
+  </section>
+  <section id="slw-run" class="slw-run" hidden aria-label="Timer running"><strong id="slw-clock">0:00</strong><p id="slw-rp"></p><p id="slw-rt"></p><button type="button" class="slw-go" id="slw-stop">Stop</button></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('slw-' + id), esc = (t) => t.replace(/[<>&"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  /* The last ones used come first, because on a wrist it is nearly always one of them. Then by name. */
+  const usual = ['Design', 'Development', 'Meeting', 'Support', 'Testing', 'Writing'];
+  const PROJECTS = [
+    ['Website redesign', usual], ['Northside Dental', ['Phone call', 'Site visit', 'Quote']], ['Admin', ['Paperwork']],
+    ['Annual report', usual], ['Customer survey', usual], ['Mobile app', usual],
+    ['Office move', 'fail'], ['Online shop', usual], ['Rebranding for Westbrook and Partners', usual],
+    ['Staff training', ['Preparation', 'Session']], ['Stocktake', []], ['Trade fair', usual],
+  ];
+  const v = { project: 'Website redesign', task: 'Development' };
+  const names = PROJECTS.map((p) => p[0]);
+  let on = 'project', open = null, at = 0, load = 'ok', failed = false, screen = 'form', timer, wait, since = -1e4;
+  const tasks = () => PROJECTS.find((p) => p[0] === v.project)[1];
+  const options = (f) => f === 'project' ? names : load === 'ok' && Array.isArray(tasks()) ? tasks() : failed ? usual : [];
+  const ARROWS = '<svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="m3.5 6.5 3.5-4 3.5 4M3.5 11.5l3.5 4 3.5-4"/></svg>';
+  const TICK = '<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="m3.5 9.6 3.6 3.6 7.4-8"/></svg>';
+
+  function cell(f) {
+    const b = document.querySelector(`[data-f=${f}]`), o = options(f), label = f === 'project' ? 'Project' : 'Task';
+    let text = v[f], plain = false, empty = false;
+    if (f === 'task' && load === 'busy') [text, plain, empty] = ['Loading tasks', true, true];
+    else if (f === 'task' && load === 'error') [text, empty] = ['Not loaded. Tap to try again', true];
+    else if (!o.length) [text, plain, empty] = ['None in this project', true, true];
+    else if (o.length === 1) plain = true;   // one option is not a question
+    b.innerHTML = `<small>${label}</small><b>${esc(text)}</b>${plain || load === 'error' && f === 'task' ? '' : ARROWS}`;
+    b.classList.toggle('is-plain', plain); b.classList.toggle('is-empty', empty); b.classList.toggle('is-on', on === f && !plain);
+    if (plain) { b.setAttribute('aria-disabled', 'true'); b.removeAttribute('aria-haspopup'); } else { b.removeAttribute('aria-disabled'); b.setAttribute('aria-haspopup', 'listbox'); }
+    b.setAttribute('aria-label', `${label}: ${text}`);
+  }
+  /* Only the outline: rewriting a button while a finger is on it would swallow the tap. */
+  const mark = (f) => { on = f; for (const b of document.querySelectorAll('.slw-pick')) b.classList.toggle('is-on', b.dataset.f === f && !b.classList.contains('is-plain')); };
+  const draw = () => { cell('project'); cell('task'); };
+
+  function setProject(name) {
+    if (name === v.project) return;
+    v.project = name; clearTimeout(wait); load = 'ok';
+    const t = tasks();
+    if (t === 'fail' && !failed) { load = 'busy'; v.task = ''; wait = setTimeout(() => { load = 'error'; draw(); hf.announce('Tasks could not be loaded'); }, 900); }
+    else { const o = options('task'); if (!o.includes(v.task)) v.task = o[0] || ''; }
+  }
+  function retry() { load = 'busy'; draw(); wait = setTimeout(() => { failed = true; load = 'ok'; v.task = usual[0]; draw(); hf.announce('Tasks loaded'); }, 900); }
+
+  function show(name) { screen = name; since = performance.now(); for (const s of ['form', 'list', 'run']) $(s).hidden = s !== name; }
+  const focus = (el) => { if (!hf.preview) el.focus({ preventScroll: true }); };
+
+  function openList(f) {
+    const o = options(f); if (f === 'task' && load === 'error') return retry(); if (o.length < 2) return;
+    on = open = f; at = Math.max(0, o.indexOf(v[f]));   // opens on the current choice
+    $('title').textContent = f === 'project' ? 'Project' : 'Task';
+    $('roll').setAttribute('aria-label', f === 'project' ? 'Project' : 'Task');
+    $('rows').innerHTML = o.map((t, i) => `<div class="slw-row" role="option" id="slw-o${i}" data-i="${i}" aria-selected="${t === v[f]}"><span>${esc(t)}</span>${t === v[f] ? TICK : ''}</div>`).join('');
+    $('rows').style.transition = 'none'; show('list'); roll(); void $('rows').offsetHeight; $('rows').style.transition = '';
+    focus($('roll'));
+  }
+  function roll(px = 0) {
+    const o = options(open), rows = $('rows').children;
+    $('rows').style.transform = `translateY(${-at * 48 + px}px)`;
+    for (let i = 0; i < rows.length; i++) rows[i].classList.toggle('is-mid', i === at);
+    $('roll').setAttribute('aria-activedescendant', 'slw-o' + at);
+    $('n').textContent = `${at + 1} of ${o.length}`;
+    const h = Math.max(18, 140 / o.length); $('thumb').style.cssText = `height:${h}px;top:${(140 - h) * at / Math.max(1, o.length - 1)}px`;
+  }
+  function choose(i) {
+    const f = open, name = options(f)[i]; if (!name) return;
+    if (f === 'project') setProject(name); else v.task = name;
+    close(); hf.announce(`${f === 'project' ? 'Project' : 'Task'}: ${name}`);
+  }
+  function close() { const f = open; open = null; draw(); show('form'); focus(document.querySelector(`[data-f=${f}]`)); }
+
+  /* Crown up is towards the top of the list. On the form it turns the outlined value without opening it. */
+  function turn(n) {
+    if (screen === 'list') { at = Math.min(options(open).length - 1, Math.max(0, at + n)); roll(); }
+    else if (screen === 'form') {
+      const o = options(on), i = o.indexOf(v[on]); if (o.length < 2) return;
+      const name = o[Math.min(o.length - 1, Math.max(0, i + n))]; if (name === v[on]) return;
+      if (on === 'project') setProject(name); else v.task = name;
+      draw(); hf.announce(name);
+    }
+  }
+  let sum = 0, last = 0;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; e.preventDefault();
+    const now = performance.now(); if (now - last > 400 || e.deltaY * sum < 0) sum = 0; last = now;
+    sum += Math.abs(e.deltaY) >= 100 ? e.deltaY / 100 : e.deltaY / 40;
+    const n = Math.trunc(sum + Math.sign(sum) * 1e-6); if (n) { sum -= n; turn(n); }
+  }, { passive: false });
+
+  /* A second tap within 0.4 s was meant for the screen that has just gone. */
+  document.querySelector('.slw').addEventListener('click', (e) => { if (performance.now() - since < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
+  for (const b of document.querySelectorAll('.slw-pick')) {
+    b.addEventListener('focus', () => { if (options(b.dataset.f).length > 1) mark(b.dataset.f); });
+    b.addEventListener('click', () => openList(b.dataset.f));
+  }
+  $('back').onclick = close;
+  let grab = null;
+  $('roll').addEventListener('pointerdown', (e) => { if (e.button) return; $('roll').setPointerCapture(e.pointerId); grab = { y: e.clientY, at, far: false }; });
+  $('roll').addEventListener('pointermove', (e) => {
+    if (!grab) return; const d = e.clientY - grab.y; if (Math.abs(d) > 8) grab.far = true; if (!grab.far) return;
+    const n = options(open).length; at = Math.min(n - 1, Math.max(0, grab.at - Math.round(d / 48)));
+    $('rows').style.transition = 'none'; roll(Math.max(-20, Math.min(20, d + (at - grab.at) * 48)));
+  });
+  $('roll').addEventListener('pointerup', (e) => {
+    if (!grab) return; const g = grab; grab = null; $('rows').style.transition = ''; roll();
+    if (g.far || performance.now() - since < 400) return;
+    const i = at + Math.floor((e.clientY - $('roll').getBoundingClientRect().top - 78) / 48); choose(i);
+  });
+  $('roll').addEventListener('pointercancel', () => { if (grab) { at = grab.at; grab = null; $('rows').style.transition = ''; roll(); } });
+
+  let secs = 0;
+  $('go').onclick = () => {
+    if (load === 'busy') return hf.announce('Tasks are still loading');
+    show('run'); secs = 0; $('clock').textContent = '0:00'; $('rp').textContent = v.project; $('rt').textContent = v.task; focus($('stop')); hf.announce(`Timer started. ${v.project}${v.task ? ', ' + v.task : ''}`);
+    clearInterval(timer); timer = setInterval(() => { if (hf.paused) return; secs++; $('clock').textContent = Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0'); }, 1000);
+  };
+  $('stop').onclick = () => { clearInterval(timer); show('form'); focus($('go')); hf.announce('Timer stopped'); };
+
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const d = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+    if (e.key === 'Enter' && e.repeat) return e.preventDefault();
+    if (screen === 'list') {
+      if (d) { e.preventDefault(); turn(d); }
+      else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); at = e.key === 'Home' ? 0 : options(open).length - 1; roll(); }
+      else if ((e.key === 'Enter' || e.key === ' ') && document.activeElement !== $('back')) { e.preventDefault(); if (performance.now() - since > 250) choose(at); }
+      else if (e.key === 'Escape') { e.preventDefault(); close(); }
+    } else if (screen === 'form' && d) { e.preventDefault(); turn(d); }
+  });
+
+  draw();
+  if (hf.preview) {
+    openList('project'); at = 1; roll();
+    if (!hf.reducedMotion) { const path = [2, 3, 4, 3, 2, 1]; let i = 0; setInterval(() => { if (!hf.paused) { at = path[i++ % path.length]; roll(); } }, 1100); }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

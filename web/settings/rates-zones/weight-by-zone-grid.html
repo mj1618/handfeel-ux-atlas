@@ -19,16 +19,19 @@ body { background: var(--surface); }
 .warn { display: grid; gap: 8px; } .warn p { margin: 0; } .warn li { margin: 0; } .warn ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; } .warn .ui-link { margin-left: 6px; }
 .gridwrap { border: 1px solid var(--line-field); border-radius: var(--r-md); overflow: auto; } #grid { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 760px; }
 #grid th { font-weight: var(--fw-medium); font-size: var(--fs-13); text-align: right; padding: 8px 12px; background: var(--bg); vertical-align: bottom; } #grid thead th { border-bottom: 1px solid var(--line-press); } #grid thead small { display: block; color: var(--text-muted); font-weight: var(--fw-regular); }
-#grid tbody th { position: sticky; left: 0; z-index: 1; text-align: left; white-space: nowrap; font-size: var(--fs-14); } #grid thead th:first-child { position: sticky; left: 0; z-index: 2; text-align: left; }
+#grid tbody th { vertical-align: middle; padding-right: 40px; position: sticky; left: 0; z-index: 1; text-align: left; white-space: nowrap; font-size: var(--fs-14); } #grid thead th:first-child { position: sticky; left: 0; z-index: 2; text-align: left; }
 #grid tbody tr + tr > * { border-top: 1px solid var(--line); } #grid td { padding: 0; border-left: 1px solid var(--line); height: 44px; width: 14.5%; }
 #grid td input { height: 43px; min-height: 0; padding: 0 12px; font-size: var(--fs-14); } #grid td input::placeholder { color: var(--text-muted); }
 #grid td.ch { background: var(--wash-accent); } #grid td.ch input { font-weight: var(--fw-strong); } #grid td:is(.gap, .odd) { box-shadow: inset 0 0 0 2px var(--warn); } #grid td.bad { box-shadow: inset 0 0 0 2px var(--bad); }
-#grid .rm { opacity: 0; vertical-align: middle; margin: -6px -6px -6px 6px; } #grid tr:is(:hover, :focus-within) .rm, #grid .rm:focus-visible { opacity: 1; }
+#grid td.bad input:focus { outline-color: var(--bad); }
+#grid .rm { opacity: 0; position: absolute; right: 4px; top: 50%; translate: 0 -50%; } #grid tr:is(:hover, :focus-within) .rm, #grid .rm:focus-visible { opacity: 1; }
 .read { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; margin: 0; color: var(--text-muted); font-size: var(--fs-13); min-height: 20px; } .read b { color: var(--text); font-weight: var(--fw-medium); }
 .pop { display: grid; gap: 16px; width: min(320px, 80vw); } .pop h2 { margin: 0; font-size: var(--fs-16); } .pop p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
 .all { display: grid; gap: 12px; }
-@media (hover: none) { #grid .rm { opacity: 1; } }
-@media (max-width: 640px) { #zone-w { display: grid; } #grid { min-width: 0; } #grid thead { display: none; } #grid td { display: none; } #grid td.show { display: table-cell; width: 52%; height: 48px; } #grid td input { height: 47px; font-size: 16px; } .keys { display: none; } .bar .ui-segment { margin-right: 0; width: 100%; } .bar .ui-segment button { flex: 1; } .bar > .ui-btn { flex: 1; } .read { min-height: 40px; } .ui-savebar { flex-wrap: wrap; } .ui-savebar p { flex-basis: 100%; } .ui-savebar .ui-btn { flex: 1; } #grid .rm { opacity: 1; } }
+@media (hover: none) { #grid td.bad input:focus { outline-color: var(--bad); }
+#grid .rm { opacity: 1; } }
+@media (max-width: 640px) { #zone-w { display: grid; } #grid { min-width: 0; } #grid thead { display: none; } #grid td { display: none; } #grid td.show { display: table-cell; width: 52%; height: 48px; } #grid td input { height: 47px; font-size: 16px; } .keys { display: none; } .bar .ui-segment { margin-right: 0; width: 100%; } .bar .ui-segment button { flex: 1; } .bar > .ui-btn { flex: 1; } .read { min-height: 40px; } .ui-savebar { flex-wrap: wrap; } .ui-savebar p { flex-basis: 100%; } .ui-savebar .ui-btn { flex: 1; } #grid td.bad input:focus { outline-color: var(--bad); }
+#grid .rm { opacity: 1; } }
 </style>
 </head>
 <body>
@@ -87,7 +90,7 @@ const TABLES = {
 };
 if (ui.state === 'gap') TABLES.std.p[3][3] = null, TABLES.std.p[4][4] = 47;
 if (ui.state === 'one-band') Object.assign(TABLES, { std: { w: [22], p: [[null, null, null, null, null, null]] } });
-let saved = structuredClone(TABLES), now = structuredClone(TABLES), m = 'std', col = 1, bad = new Map();
+let saved = structuredClone(TABLES), now = structuredClone(TABLES), m = 'std', col = 1, last = null, bad = new Map();
 if (ui.state === 'changed') { now.std.p[2][1] = 13.5; now.std.p[3][1] = 17; now.std.p[2][4] = 34; now.std.p[3][4] = 53; }
 const T = () => now[m], was = (r, c) => { const i = saved[m].w.indexOf(T().w[r]); return i < 0 ? null : saved[m].p[i][c]; };
 const band = (r, w = T().w) => r ? `${w[r - 1]} to ${kg(w[r])}` : `Up to ${kg(w[0])}`;
@@ -117,7 +120,7 @@ function readout(el = document.activeElement) {
 function put(r, c, text) { const v = num(text), k = `${r}-${c}`; if (String(text).trim() && !/^[–-]$/.test(String(text).trim()) && v === null) bad.set(k, String(text).trim()); else { bad.delete(k); T().p[r][c] = v === null ? null : Math.round(v * 100) / 100; } }
 const tidy = (el) => { if (!bad.has(`${el.dataset.r}-${el.dataset.c}`)) el.value = T().p[el.dataset.r][el.dataset.c]?.toFixed(2) ?? ''; };
 const paint = () => $('grid').querySelectorAll('input').forEach(tidy);
-$('grid').addEventListener('focusin', (e) => { if (e.target.matches('input')) { e.target.select(); readout(e.target); } });
+$('grid').addEventListener('focusin', (e) => { if (e.target.matches('input')) { last = e.target; e.target.select(); readout(e.target); } });
 $('grid').addEventListener('input', (e) => { const { r, c } = e.target.dataset; put(+r, +c, e.target.value); marks(); });
 $('grid').addEventListener('focusout', (e) => { if (e.target.matches('input')) tidy(e.target); });
 $('grid').addEventListener('keydown', (e) => {
@@ -153,7 +156,7 @@ $('wf').onsubmit = (e) => { e.preventDefault(); const v = num($('wn').value), tw
   const back = snap(), at = T().w.filter((w) => w < v).length; T().w.splice(at, 0, v); T().p.splice(at, 0, COLS.map(() => null)); $('wn').value = ''; ui.hide($('addw')); build(); cell(at, matchMedia('(max-width: 640px)').matches ? col : 0).focus(); ui.toast(`Row up to ${kg(v)} added`, { action: 'Undo', onAction: back }); };
 $('wn').oninput = () => { $('wn-e').hidden = true; };
 $('drop').onclick = () => { const back = snap(); now = structuredClone(saved); bad.clear(); build(); ui.toast('Changes discarded', { action: 'Undo', onAction: back }); };
-$('save').onclick = () => { if (bad.size) { const [r, c] = [...bad.keys()][0].split('-'); col = +c; marks(); cell(r, c).focus(); return; } const n = changes(), old = structuredClone(saved); saved = structuredClone(now); marks(); ui.toast(`${many(n, 'change')} saved. New orders use these prices.`, { action: 'Undo', onAction: () => { saved = old; now = structuredClone(old); build(); } }); };
+$('save').onclick = () => { if (bad.size) { const [r, c] = [...bad.keys()][0].split('-'); col = +c; marks(); cell(r, c).focus(); return; } const n = changes(), old = structuredClone(saved); saved = structuredClone(now); marks(); (last?.isConnected ? last : cell(0, col)).focus(); ui.toast(`${many(n, 'change')} saved. New orders use these prices.`, { action: 'Undo', onAction: () => { saved = old; now = structuredClone(old); build(); } }); };
 build();
 </script>
 </body>

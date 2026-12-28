@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .slv { position: relative; height: 100%; min-height: 720px; overflow: hidden; background: #0b1420; color: var(--text); user-select: none; -webkit-user-select: none; }
+  .slv [hidden] { display: none !important; }
+  .slv-film { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .slv-steam { animation: slv-up 6s linear infinite; } @keyframes slv-up { from { transform: translateY(14px); opacity: 0; } 40% { opacity: .5; } to { transform: translateY(-40px); opacity: 0; } }
+  /* Subtitles belong to the film: white on black whatever the theme. */
+  .slv-line { position: absolute; left: 48px; width: 700px; bottom: 236px; text-align: center; } .slv-line span { display: inline-block; padding: 6px 18px 8px; background: #000; color: #fff; font-size: 32px; line-height: 40px; border-radius: 6px; }
+  .slv-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 208px; padding: 22px 48px 34px; background: var(--bg); }
+  .slv-head { display: flex; align-items: baseline; gap: 16px; font-size: 24px; line-height: 32px; color: var(--text-muted); } .slv-head b { font-size: 30px; color: var(--text); } .slv-head span:last-child { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .slv-track { height: 8px; margin: 14px 0 20px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .slv-track i { display: block; height: 100%; background: var(--text-muted); }
+  .slv-btns { display: flex; gap: 16px; } .slv-btns button { height: 72px; padding: 0 26px; border: 0; border-radius: 14px; background: var(--surface); color: var(--text); font-size: 24px; display: flex; align-items: center; gap: 12px; cursor: pointer; white-space: nowrap; }
+  .slv-btns small { font-size: 24px; color: var(--text-muted); } .slv-btns .slv-end { margin-left: auto; }
+  .slv-btns [data-f=audio] { width: 330px; } .slv-btns [data-f=subs] { width: 390px; } .slv-btns b { font-weight: 650; overflow: hidden; text-overflow: ellipsis; }
+  .slv-btns button.is-on { background: var(--accent); color: var(--on-accent); transform: scale(1.06); } .is-on small { color: inherit; } .slv-btns button.is-open { box-shadow: inset 0 0 0 3px var(--accent); }
+  .slv-btns button[aria-disabled] { background: none; box-shadow: inset 0 0 0 2px var(--border); } .slv-btns button[aria-disabled].is-on { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 4px var(--text-muted); }
+  .slv :focus-visible { outline: 0; }   /* the filled, larger button is the focus */
+  .slv-list { position: absolute; bottom: 134px; width: 500px; padding: 18px 14px 14px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); animation: slv-in .2s var(--ease-out); }
+  @keyframes slv-in { from { opacity: 0; transform: translateY(24px); } }
+  .slv-list h2 { margin: 0 16px 10px; font-size: 24px; line-height: 32px; font-weight: 600; color: var(--text-muted); display: flex; justify-content: space-between; } .slv-list h2 span { font-weight: 500; }
+  .slv-view { height: 408px; overflow: hidden; } .slv-roll { transition: transform .18s var(--ease-out); }
+  .slv-o { height: 68px; padding: 0 16px; display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; border-radius: 12px; font-size: 28px; line-height: 30px; cursor: pointer; } .slv-o small { display: block; font-size: 24px; line-height: 27px; color: var(--text-muted); }
+  .slv-o svg, .slv-btns svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .slv-o svg { color: var(--accent); }
+  .slv-o[aria-disabled] { color: var(--text-muted); }
+  .slv-o.is-at { background: var(--accent); color: var(--on-accent); } .slv-o.is-at small, .slv-o.is-at svg { color: inherit; } .slv-o.is-at[aria-disabled] { background: var(--surface-2); color: var(--text); }
+  .slv-msg { position: absolute; left: 48px; top: 40px; max-width: 760px; padding: 16px 26px; border-radius: 14px; background: var(--surface); font-size: 28px; line-height: 36px; box-shadow: var(--shadow); } .slv-msg.is-bad { box-shadow: inset 0 0 0 4px var(--bad), var(--shadow); }
+  @media (prefers-reduced-motion: reduce) { .slv-roll { transition: none; } .slv-list, .slv-steam { animation: none; } }
+</style>
+
+<main class="slv" id="slv">
+  <svg class="slv-film" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1280" height="720" fill="#152436"/><rect x="90" y="60" width="420" height="300" rx="6" fill="#294c68"/><path d="M90 290q90-60 190-20t230-30v120H90z" fill="#1d3a4c"/><circle cx="420" cy="130" r="30" fill="#e7d9b0"/><path d="M300 60v300M90 210h420" stroke="#101c2a" stroke-width="12"/>
+    <path d="M700 0v110" stroke="#0b1420" stroke-width="6"/><path d="M640 160q60-90 120 0z" fill="#d99a4a"/><path d="M640 160 470 520h460L760 160z" fill="#e8b766" opacity=".13"/>
+    <rect y="455" width="1280" height="265" fill="#3a2a22"/><rect y="455" width="1280" height="12" fill="#543c2e"/>
+    <path d="M820 470v-70q0-80 70-90 70 10 70 90v70z" fill="#8a4b3a"/><circle cx="890" cy="262" r="46" fill="#c98f6b"/><path d="M842 262q0-62 50-60 48 0 46 58-26-30-52-28-30 2-44 30z" fill="#241a18"/>
+    <path d="M560 470v-62q0-74 64-84 64 10 64 84v62z" fill="#38647a"/><circle cx="624" cy="278" r="43" fill="#e0b08c"/><path d="M580 276q-2-58 46-56 46 2 42 60-10-34-44-36-34 2-44 32z" fill="#8c5a32"/>
+    <rect x="735" y="430" width="52" height="34" rx="6" fill="#dfe6ea"/><path d="M787 438q18 2 14 14-4 8-14 6" fill="none" stroke="#dfe6ea" stroke-width="5"/><path class="slv-steam" d="M752 420q-8-14 0-26t0-24M770 420q-8-14 0-26t0-24" fill="none" stroke="#dfe6ea" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div class="slv-line" id="slv-line"></div>
+  <div class="slv-msg" id="slv-msg" hidden></div>
+  <div class="slv-bar">
+    <div class="slv-head"><b>The Corner Bakery</b><span id="slv-ep"></span><span id="slv-time"></span></div>
+    <div class="slv-track"><i id="slv-prog"></i></div>
+    <div class="slv-btns" id="slv-btns"><button type="button" id="slv-play"></button><button type="button" data-f="audio"></button><button type="button" data-f="subs"></button><button type="button" id="slv-next" class="slv-end"></button></div>
+  </div>
+  <div class="slv-list" id="slv-list" role="listbox" tabindex="-1" hidden><h2><span id="slv-h"></span><span id="slv-n"></span></h2><div class="slv-view" id="slv-view"><div class="slv-roll" id="slv-roll"></div></div></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('slv-' + id), TICK = '<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4.6 4.6L19 7.4"/></svg>';
+  /* [name, second line, reason it is off]. The languages of this home come first, then the rest by name. */
+  const EP = [
+    { t: 'Episode 3, Early start', audio: [['English', 'Original'], ['English', 'With scenes described'], ['German'], ['Spanish'], ['French', '', 'From 1 June']],
+      subs: [['Off'], ['English'], ['English', 'With sounds described'], ['German'], ['Spanish'], ['Chinese, simplified'], ['Danish'], ['Dutch'], ['Finnish'], ['French'], ['Italian'], ['Japanese'], ['Norwegian'], ['Polish'], ['Portuguese, Brazil'], ['Swedish']] },
+    { t: 'Episode 4, The new oven', audio: [['English', 'Original']], subs: [] },
+  ];
+  const LINES = { 'English': ['We open at six tomorrow.', 'Then I need more coffee.'], 'German': ['Morgen öffnen wir um sechs.', 'Dann brauche ich mehr Kaffee.'], 'Spanish': ['Mañana abrimos a las seis.', 'Entonces necesito más café.'], 'French': ['Demain, on ouvre à six heures.', 'Alors il me faut plus de café.'], 'Italian': ['Domani apriamo alle sei.', 'Allora mi serve altro caffè.'], 'Dutch': ['Morgen gaan we om zes uur open.', 'Dan heb ik meer koffie nodig.'], 'Danish': ['Vi åbner klokken seks i morgen.', 'Så har jeg brug for mere kaffe.'], 'Swedish': ['Vi öppnar klockan sex i morgon.', 'Då behöver jag mer kaffe.'], 'Norwegian': ['Vi åpner klokken seks i morgen.', 'Da trenger jeg mer kaffe.'], 'Finnish': ['Avaamme huomenna kuudelta.', 'Sitten tarvitsen lisää kahvia.'], 'Polish': ['Jutro otwieramy o szóstej.', 'To potrzebuję więcej kawy.'], 'Portuguese, Brazil': ['Amanhã abrimos às seis.', 'Então preciso de mais café.'], 'Chinese, simplified': ['我们明天六点开门。', '那我需要更多咖啡。'], 'Japanese': ['明日は六時に開店です。', 'じゃあ、コーヒーがもっと要るね。'] };
+  let ep = 0, v = { audio: 0, subs: 0 }, on = 2, open = null, at = 0, playing = true, sec = 754, tries = 0, wait, mt, shown = 0;
+  const btns = [...$('btns').children], opts = (f) => EP[ep][f], full = (o) => o[1] && o[1] !== 'Original' ? `${o[0]}, ${o[1][0].toLowerCase() + o[1].slice(1)}` : o[0];
+  const clock = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+
+  function draw() {
+    $('ep').textContent = EP[ep].t; $('time').textContent = `${clock(sec)} of 42:00`; $('prog').style.width = sec / 25.2 + '%';
+    $('play').innerHTML = playing ? 'Pause' : 'Play';
+    for (const f of ['audio', 'subs']) {
+      const b = $('btns').querySelector(`[data-f=${f}]`), o = opts(f), label = f === 'audio' ? 'Audio' : 'Subtitles', few = o.length < 2;
+      b.innerHTML = `<small>${label}</small><b>${o.length ? o[v[f]][0] : 'None'}</b>`; b.setAttribute('aria-label', `${label}: ${o.length ? full(o[v[f]]) : 'none for this episode'}`);
+      few ? b.setAttribute('aria-disabled', 'true') : b.removeAttribute('aria-disabled'); few ? b.removeAttribute('aria-haspopup') : b.setAttribute('aria-haspopup', 'listbox');
+      b.setAttribute('aria-expanded', open === f);
+    }
+    $('next').textContent = ep ? 'Episode 3' : 'Next episode';
+    mark(); line();
+  }
+  const mark = () => btns.forEach((b, i) => { b.classList.toggle('is-on', i === on && !open); b.classList.toggle('is-open', !!open && b.dataset.f === open); });
+  function line() {
+    const o = opts('subs')[v.subs], t = o && LINES[o[0]] && Math.floor(sec / 4) % 3 < 2 ? LINES[o[0]][Math.floor(sec / 4) % 3] : '';
+    $('line').innerHTML = t ? `<span>${o[1] && Math.floor(sec / 4) % 3 ? '(yawns) ' : ''}${t}</span>` : '';
+  }
+  function say(t, bad, stay) { $('msg').textContent = t; $('msg').hidden = false; $('msg').classList.toggle('is-bad', !!bad); hf.announce(t); clearTimeout(mt); if (!stay) mt = setTimeout(() => { $('msg').hidden = true; }, 5000); }
+  const focus = (el) => { if (!hf.preview) el.focus({ preventScroll: true }); };
+
+  function openList(f) {
+    const o = opts(f), b = $('btns').querySelector(`[data-f=${f}]`);
+    if (o.length < 2) return say(f === 'audio' ? 'This episode has English sound only' : 'This episode has no subtitles');
+    open = f; at = v[f]; shown = performance.now(); $('msg').hidden = true;
+    $('h').textContent = f === 'audio' ? 'Audio' : 'Subtitles'; $('list').setAttribute('aria-label', $('h').textContent);
+    $('roll').innerHTML = o.map(([n, d, off], i) => `<div class="slv-o" role="option" id="slv-o${i}" data-i="${i}" aria-selected="${i === v[f]}" ${off ? 'aria-disabled="true"' : ''}><span>${i === v[f] ? TICK : ''}</span><span>${n}${off || d ? `<small>${off || d}</small>` : ''}</span></div>`).join('');
+    $('list').hidden = false; $('view').style.height = Math.min(6, o.length) * 68 + 'px';
+    const x = b.offsetLeft; $('list').style.left = Math.min(x, 1280 - 548) + 'px';
+    $('roll').style.transition = 'none'; top = Math.max(0, at - 2); move(0); void $('roll').offsetHeight; $('roll').style.transition = '';
+    draw(); focus($('list'));
+  }
+  let top = 0;
+  function move(d) {
+    const o = opts(open), n = o.length; at = Math.max(0, Math.min(n - 1, at + d));
+    if (at < top + 1) top = at - 1; if (at > top + 4) top = at - 4; top = Math.max(0, Math.min(top, n - 6));   // a neighbour is always in view
+    $('roll').style.transform = `translateY(${-top * 68}px)`; $('n').textContent = n > 6 ? `${at + 1} of ${n}` : '';
+    [...$('roll').children].forEach((r, i) => r.classList.toggle('is-at', i === at)); $('list').setAttribute('aria-activedescendant', 'slv-o' + at);
+  }
+  function close() { const f = open; open = null; $('list').hidden = true; draw(); focus($('btns').querySelector(`[data-f=${f}]`)); }
+  function choose(i) {
+    const f = open, o = opts(f)[i]; if (!o || performance.now() - shown < 350) return;
+    if (o[2]) return say(`${o[0]} comes ${o[2][0].toLowerCase() + o[2].slice(1)}`);
+    clearTimeout(wait);
+    if (f === 'subs' && o[0] === 'Japanese' && !tries++) {   // the file does not arrive the first time: what was on stays on
+      close(); say('Getting Japanese subtitles', false, true); const kept = v.subs;
+      wait = setTimeout(() => say(`Could not get Japanese subtitles. ${opts('subs')[kept][0] === 'Off' ? 'They stay off' : opts('subs')[kept][0] + ' stays on'}. Choose Japanese to try again.`, true), 1500); return;
+    }
+    v[f] = i; close(); say(f === 'subs' ? (i ? `Subtitles in ${full(o)}` : 'Subtitles are off') : `Sound in ${full(o)}`);
+  }
+  function press(i) {
+    on = i; const b = btns[i]; draw(); focus(b);
+    if (b.dataset.f) openList(b.dataset.f); else if (b === $('play')) { playing = !playing; draw(); }
+    else { clearTimeout(wait); ep = 1 - ep; v = { audio: 0, subs: 0 }; sec = ep ? 32 : 754; $('msg').hidden = true; draw(); hf.announce(EP[ep].t); }
+  }
+  btns.forEach((b, i) => { b.addEventListener('click', () => { if (open) close(); press(i); }); b.addEventListener('focus', () => { on = i; mark(); }); });
+  $('roll').addEventListener('click', (e) => { const r = e.target.closest('.slv-o'); if (r) { at = +r.dataset.i; move(0); choose(at); } });
+  $('list').addEventListener('wheel', (e) => { e.preventDefault(); move(Math.sign(e.deltaY)); }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const k = e.key; if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (open) {
+      if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); move(k === 'ArrowDown' ? 1 : -1); }
+      else if (k === 'Enter' || k === ' ') { e.preventDefault(); if (!e.repeat) choose(at); }
+      else if (k === 'Escape' || k === 'Tab') { e.preventDefault(); close(); }
+      else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); close(); on = Math.max(0, Math.min(3, on + (k === 'ArrowRight' ? 1 : -1))); focus(btns[on]); draw(); }
+      return;
+    }
+    if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); on = Math.max(0, Math.min(3, on + (k === 'ArrowRight' ? 1 : -1))); focus(btns[on]); draw(); }
+    else if (k === 'ArrowUp' && btns[on].dataset.f) { e.preventDefault(); openList(btns[on].dataset.f); }   // the list opens upwards, so up opens it
+    else if (k === 'Enter' && document.activeElement === document.body) { e.preventDefault(); press(on); }
+    else if (k === 'Enter' && e.repeat) e.preventDefault();
+  });
+  setInterval(() => { if (playing && !hf.paused) { sec = sec < 2520 ? sec + 1 : 0; $('time').textContent = `${clock(sec)} of 42:00`; $('prog').style.width = sec / 25.2 + '%'; line(); } }, 1000);
+  sec = 752; draw();
+  if (hf.preview) { v.subs = 1; openList('subs'); if (!hf.reducedMotion) { const p = [1, 1, 1, -1, -1, -1]; let i = 0; setInterval(() => { if (!hf.paused) move(p[i++ % 6]); }, 1200); } }
+  else btns[2].focus({ preventScroll: true });
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

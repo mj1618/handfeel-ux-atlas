@@ -4,7 +4,7 @@
 Shows the switch week by week: what was done, by whom, and what went wrong.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products that replace something people use every day, where buyers fear the switch: accounting, scheduling, HR, tills
 - Avoid when: People can start alone in an hour, or nobody kept track of dates and hours
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Title with number of locations and weeks; one sentence with the number of people and how it was done
-2. The plan: weeks as columns with their dates, one row per location with a bar from its first day, a last row with the customer’s own hours per week and a mark "Problem" where there was one
+2. The plan: weeks as columns with their dates, one row per location with a bar from its first day, a last row with the customer’s own hours per week and a mark "Problem" where there was one, which is a link to that week
 3. One line of totals below: hours of the customer, hours of the vendor and whether they cost extra, number of problems, what the stripes mean
 4. "Week by week" with a switch: All weeks, Problems only
 5. One row per week: at the left number and dates; in the middle a title, two or three sentences and, if there was one, a tinted box with the problem, what happened and how it was solved; at the right who worked how many hours, the vendor last and in grey
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The visitor sees at a glance how long it took and that one location went first
 2. They read the hours in the last row and compare them with their own team
-3. A press on a week goes to that week
+3. A press on a week, or on the mark "Problem" below it, goes to that week
 4. "Problems only" leaves the weeks with a problem. This is the part that gets read out in meetings
 5. They end at the results and the advice
 
@@ -52,18 +52,18 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: weeks in the plan, switch, button
-- Enter on a week: go to it
+- Tab: weeks in the plan, marks "Problem", switch, button
+- Enter on a week or a mark: go to it
 - Space or Enter on the switch: show all or problems only
 
 ## On a phone
 
-The plan keeps six columns with "Week 1" to "Week 6" without dates; the name of each location stands above its bar; problems show only the mark. Below, each week is one block: number and dates in one line, text, problem, hours.
+The plan keeps six columns with "Week 1" to "Week 6" without dates; the name of each location stands above its bar; problems show only the sign, 44 px high to press. Below, each week is one block: number and dates in one line, text, problem, hours. Product, Customers and Pricing move from the header to the footer.
 
 ## Accessibility
 
 - The plan is a summary: everything in it stands in words in the weeks below
-- Week links are named with dates and "one problem"
+- Week links are named with dates and "one problem"; a mark is named "Problem in week 3:" and what happened
 - Problems carry a sign and the word, not only a colour
 - The weeks are an ordered list; changes by the switch are announced
 
@@ -85,3 +85,12 @@ The plan keeps six columns with "Week 1" to "Week 6" without dates; the name of 
 - [Problem, solution, result case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/problem-solution-result-story.md): Tells one customer’s story in three parts, with a box of facts at the side.
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
 - [Company history timeline](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-history-timeline.md) in About pages: The years run down the page, each with a title, a short text and often a picture.
+
+## Tested by agents, not by people
+
+- Feel: Honest. You see the size of the job before you read a word of the story.
+- Reached 8 of 10 goals, 0.4 presses on average, ease 5.1 of 7
+- Easy: Effort per week and in total on the first screen; A press on a problem opens the week it happened in; Works while the project is still going on
+- Hard: The gain comes last and nothing at the top leads to it; On a phone the plan is dense and shows problems only as a sign
+- Still open: No short way from the top to the results
+- Verdict: ship

@@ -194,7 +194,16 @@ body { background: var(--surface); }
   });
   $$('#quick button').forEach((q) => q.addEventListener('click', () => (+q.dataset.d ? to(END - q.dataset.d + 1, END) : to(0, END))));
   $('#with').addEventListener('change', (e) => { withWhat = e.target.value; words(); draw(); ui.say($('#sub').textContent); }); $('#with').value = withWhat;
-  dates.addEventListener('ui:change', (e) => { const [p, q] = String(e.detail.value ?? '').split('/'); if (p && q) { const x = dayNo(p), y = dayNo(q); if (x !== a || y !== b) to(x, y); } });
+  /* The box also takes a whole month or year: "March", "March 2026", "2025". Written out as two days before the box reads it. */
+  dates.addEventListener('change', (e) => {
+    const m = /^([a-z]{3,})?\s*(\d{4})?$/i.exec(e.target.value.trim()); if (!m || !m[1] && !m[2]) return; const mo = m[1] ? MON.findIndex((x) => x.toLowerCase().startsWith(m[1].toLowerCase())) : 0; if (mo < 0) return;
+    const now = dateOf(LAST), y = +(m[2] ?? now.getFullYear() - (mo > now.getMonth())); e.target.value = `1 ${MON[mo]} ${y} – ${m[1] ? new Date(y, mo + 1, 0).getDate() : 31} ${MON[m[1] ? mo : 11]} ${y}`;
+  }, true);
+  dates.addEventListener('change', () => { const w = $('.ui-error span', dates.parentElement); if (w) w.textContent = 'Write it like 10 May – 20 Jun 2026, or March 2026'; });
+  dates.addEventListener('ui:change', (e) => {
+    const [p, q = p] = String(e.detail.value ?? '').split('/'); if (!p) return words(); const x = clamp(dayNo(p), 0, END), y = clamp(dayNo(q), 0, END); if (x === a && y === b) return words();
+    to(x, y); if (y - x + 1 < LEAST) { $('#foot').textContent = `The shortest stretch is ${LEAST} days, so this shows ${range(a, b)}.`; ui.say($('#foot').textContent); }
+  });
   views((v) => { view = v; plot.hidden = v !== 'chart'; $('#numbers').hidden = v === 'chart'; words(); draw(); }, ui.state === 'table' ? 'table' : 'chart');
   new ResizeObserver(draw).observe(plot); addEventListener('load', words);
   if (ui.state === 'point-read') point.go(60);

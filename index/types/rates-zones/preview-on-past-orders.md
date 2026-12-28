@@ -18,7 +18,7 @@ A new idea of this library, not seen in a product yet. Rate settings let you cha
 ## Anatomy
 
 1. Left, 280 px and in view while scrolling: zone, the standard price and the free delivery limit, each with today's value under it, the time to compare with, then “Use these prices” and “Put back”
-2. Right, top: the result as a heading: “You would have collected $310 less”, with both sums, the number of orders and what carriers charged
+2. Right, top: the result as a heading: “You would have collected $597 more”, with both sums, the number of orders and what carriers charged
 3. A chart of orders by total in $10 steps, with a line at the old and the new limit. Orders that change between free and paid are in the accent colour
 4. Four figures that filter: all orders, pay more, pay less, no change
 5. The orders, biggest change first: who, where to, total, paid, would pay, change
@@ -28,7 +28,7 @@ A new idea of this library, not seen in a product yet. Rate settings let you cha
 1. The form opens with today's prices and the result says what they brought in
 2. Type a new price or limit. Heading, chart, figures and table follow with each key
 3. Press “Pay more” to see who would be hit
-4. Press “Use these prices”. New orders use them from now on. The message has Undo for ten seconds, which also brings the tried prices back
+4. Press “Use these prices”. New orders use them from now on, while the result stays about the past orders and what they really paid. The message has Undo for ten seconds, which also brings the tried prices back
 5. Or “Put back” to return to today's prices
 
 ## Behaviour
@@ -70,8 +70,8 @@ One column: form, result, chart, figures, orders as cards with the change at the
 
 ## Wording
 
-- Heading: “You would have collected $310 less”. Past and conditional, because it is not a forecast
-- Name the limits: “from the same 182 orders to Australia”
+- Heading: “You would have collected $597 more”. Past and conditional, because it is not a forecast
+- Name the limits: “from the same 183 orders to Australia”
 - After: “New orders use these prices. Orders already placed keep theirs.”
 
 ## The same job elsewhere

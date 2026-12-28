@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Move on with Enter, Tab or the arrows. Changed cells get a tint and bold figures
 3. Or copy a block in a spreadsheet and paste into the top left cell of where it belongs
 4. Or press “Raise prices”: choose all zones or one, a percentage and rounding. An example shows one price before and after
-5. Press “Save prices”. New orders use them; Undo is in the message
+5. Press “Save prices”. New orders use them, Undo is in the message, and the focus goes back to the last cell
 
 ## Behaviour
 

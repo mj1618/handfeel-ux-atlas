@@ -4,7 +4,7 @@
 Lists all stories as cards; filter by trade, size and use to find one like you.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: About ten stories or more, and products sold to several trades or sizes of business
 - Avoid when: You have three to six stories: show them all in one list, without filters
@@ -24,6 +24,7 @@ Rebuild it with the product's own components. Not tested yet.
 6. Cards in three columns: logo on a quiet tile, the outcome as title, then trade, place, locations, employees
 7. "Show 9 more of 14", centred
 8. Closing line with the filled button
+9. An opened story, in the same page: back link, title, the figure, problem, solution, result; the large story also has what was hard, setup time and the periods. Logo and facts at the side
 
 ## Flow
 
@@ -36,7 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - One value per filter; the filters work together (and). Changes apply at once, without a button
 - A count says how many stories you get if you press it now, with the other filters as they are
-- Search looks through name, place, title, trade and the text, waits 150 ms after typing, and marks the hits
+- Search looks through name, place, title, trade and the text, waits 150 ms after typing, and marks the hits. Every story also carries a few unseen words for its trade, so that "dentist" finds "Tansy Court Dental"
 - Filters and search stand in the address (?trade=shop&use=multi) and replace the entry, so Back leaves the page instead of undoing filters
 - Order: chosen by the editor, newest first behind the featured one. No sorting by the visitor
 - Nine cards at first, nine more per press; focus goes to the first new card. Any filter starts again at nine
@@ -46,7 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Normal: 24 stories, one large
 - Filtered (?state=filtered): count, clear, copy link, no large story
-- Nothing fits (?state=no-match): says what was asked for in words, then one row per filter that can be dropped, with the number of stories it brings back, most first; then "See all 24 stories" and "Ask us for a customer like you". Reached by search or an old link
+- Nothing fits (?state=no-match): says what was asked for in words, then one row per filter that can be dropped, with the number of stories it brings back, most first; then "See all 24 stories" and "Ask us for a customer like you". Reached by search or an old link. A long search is cut to 40 characters in the message
 - Three stories (?state=few-stories): no filters and no large one; full-width rows with logo, title, facts and the problem in one sentence
 - Customer without a name: the tile shows the trade as text instead of a logo
 
@@ -59,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Trades scroll sideways and show a cut-off word at the edge. Search takes the full width, the two lists stand side by side below it and use the phone’s own picker. Cards become rows: small logo with the name, title, facts, separated by lines.
+Trades scroll sideways and show a cut-off word at the edge. Search takes the full width, the two lists stand side by side below it and use the phone’s own picker. Cards become rows: small logo with the name, title, facts, separated by lines. The number of stories has a line of its own, with "Clear filters" and "Copy link to this list" below it. Product, Customers and Pricing move from the header to the footer.
 
 ## Accessibility
 
@@ -88,3 +89,11 @@ Trades scroll sideways and show a cut-off word at the edge. Search takes the ful
 - [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
 - [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
+
+## Tested by agents, not by people
+
+- Feel: Quick. One press on a trade and the list is short enough to read.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.4 of 7
+- Easy: The only option that finds a business like yours; Counts show what each filter will bring; Going back keeps filters, place and focus
+- Hard: The proof itself is one page deeper; On a phone the facts of an opened story stand below its text
+- Verdict: ship

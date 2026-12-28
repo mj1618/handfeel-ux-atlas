@@ -70,7 +70,7 @@ Rows keep country and rate on one line, with the number of overrides below. The 
 ## Wording
 
 - Say “Automatic” and “Your override”, never “system” and “custom”
-- Sales, not advice: “$18,420.00 of sales”. Add that registering is a question for an accountant
+- Sales, not advice: “$18,420 of sales”. Add that registering is a question for an accountant
 - After stopping: “Orders to Canada are no longer taxed. Tell the tax office as well.”
 
 ## The same job elsewhere

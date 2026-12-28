@@ -39,14 +39,14 @@ Rebuild it with the product's own components.
 - Always add: Other things may have changed too. Two dates next to each other prove nothing
 - Notes are numbered by date. A name without room to its right stands to the left of its number
 - At most three rows. Notes that would need a fourth share one pin with a range of numbers (4–5); pressing it lists them
-- A note has up to 60 characters and one date, or a first and last date. It belongs to the figures, so it shows on every chart of the same data
+- A note has up to 60 characters and one date, or a first and last date. A longer text is never cut off: it stays in the field, and saving says 60 characters at most, this has 104. It belongs to the figures, so it shows on every chart of the same data
 - Reading a week that has a note adds its name to the box
 
 ## States
 
 - Default: five notes
 - Note open
-- Adding: a form at the chosen week; empty text is refused with Write a few words
+- Adding: a form at the chosen week; empty text is refused with Write a few words, a long one with its length
 - No notes yet: the plain chart and one sentence that says how to add the first
 - Many notes: shared pins
 - In a product, for people who may only read: Add a note and Remove are left out
@@ -91,8 +91,8 @@ Only numbers above the chart, as pins of 32 px. The notes follow as a list with 
 
 ## Tested by agents, not by people
 
-- Feel: The names above the line are read first. Every jump with a note is explained, and one without it bothers you.
-- Reached 6 of 10 goals, 0.8 presses on average, ease 4.2 of 7
-- Easy: A press on a note gives before, during and after with the difference in words; Adding a note takes one form with two fields; On a phone the list below does the same as the numbers above
-- Hard: The one drop that mattered had no note; On a phone a finger is wider than several weeks; On a wide screen the open card covers later months
+- Feel: The only one that says why. The reason is read before the number.
+- Reached 4 of 10 goals, 1.1 presses on average, ease 3.3 of 7
+- Easy: The reason is at the peak itself; Before, during and after are worked out; Adding a note took a press on the week, a few words and Save
+- Hard: Knows only what somebody wrote down; On a phone two notes share one pin and names move to the list; The open card covers later weeks on a wide screen
 - Verdict: ship

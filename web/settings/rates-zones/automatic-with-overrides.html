@@ -48,7 +48,7 @@ section > .ui-heading { margin-bottom: 4px; }
 <dialog class="ui-dialog ui-dialog--sheet" id="od" data-ui-strict aria-labelledby="od-t"><button class="ui-sheet__grip" type="button"></button>
   <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="od-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
   <div class="ui-dialog__body drawer">
-    <div class="ui-field"><label class="ui-label" for="what">What is taxed differently</label><span class="ui-select"><select id="what" aria-describedby="what-e"></select></span><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="what">What is taxed differently</label><span class="ui-select"><select id="what" autofocus aria-describedby="what-e"></select></span><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
     <div class="pair"><div class="ui-field" id="where-w"><label class="ui-label" for="where">Where</label><span class="ui-select"><select id="where"></select></span></div>
       <div class="ui-field"><label class="ui-label" for="rate">Your rate</label><div class="ui-control"><input class="ui-input ui-input--num" id="rate" inputmode="decimal" autocomplete="off" aria-describedby="rate-e"><span class="ui-control__affix">%</span></div></div></div>
     <p class="ui-error" id="rate-e" hidden><i data-ui-icon="alert sm"></i><span>Enter a rate from 0 to 100</span></p>
@@ -61,7 +61,7 @@ section > .ui-heading { margin-bottom: 4px; }
 <dialog class="ui-dialog ui-dialog--sheet" id="cd" data-ui-strict aria-labelledby="cd-t"><button class="ui-sheet__grip" type="button"></button>
   <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cd-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
   <div class="ui-dialog__body drawer">
-    <div class="ui-field"><label class="ui-label" for="reg">Registration number</label><input class="ui-input" id="reg" autocomplete="off" aria-describedby="reg-h reg-e"><p class="ui-help" id="reg-h">Printed on invoices to this country.</p><p class="ui-error" id="reg-e" hidden><i data-ui-icon="alert sm"></i><span>Enter the number from your registration letter</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="reg">Registration number</label><input class="ui-input" id="reg" autocomplete="off" autofocus aria-describedby="reg-h reg-e"><p class="ui-help" id="reg-h">Printed on invoices to this country.</p><p class="ui-error" id="reg-e" hidden><i data-ui-icon="alert sm"></i><span>Enter the number from your registration letter</span></p></div>
     <div class="ui-field"><label class="ui-label" for="from">Start collecting on</label><div class="ui-control" data-ui-date id="from-c"><input class="ui-input" id="from" data-value="2026-12-28" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
     <p class="says" id="csays" aria-live="polite"></p>
   </div>
@@ -110,6 +110,7 @@ const SALES = [['United States', 61380], ['Singapore', 18420], ['Japan', 9760], 
 let shut = new Set(Object.keys(on).filter((c) => c !== 'United Kingdom')), cur = null, land = '', noteOff = false;
 if (ui.state === 'override-not-needed') over.push({ id: 4, land: 'New Zealand', what: 'Delivery', where: 0, rate: 15, why: '' });
 if (ui.state === 'two-taxes') shut = new Set(Object.keys(on).filter((c) => c !== 'Canada'));
+const dollars = (n) => `$${n.toLocaleString('en-AU')}`;
 const pc = (n) => n === null ? 'By address' : `${+n.toFixed(3)}%`, whereName = (c, i) => i ? TAX[c].rows[i][0] : TAX[c].rows.length > 1 ? 'Other provinces' : 'Whole country';
 const mine = (c) => over.filter((o) => o.land === c);
 function draw() {
@@ -119,7 +120,7 @@ function draw() {
     ${t.rows.map((r, i) => `<tr><td>${i ? r[0] : t.rows.length > 1 ? 'Everything, in other provinces' : os.length ? 'Everything else' : 'Everything you sell, and delivery'}<small>${r[1]}</small></td><td>Automatic</td><td class="ui-num">${pc(r[2])}</td><td></td></tr>`).join('')}
     ${os.map((o) => `<tr class="mine"><td>${o.what}<small>${esc([t.rows.length > 1 ? whereName(c, o.where) : '', o.why].filter(Boolean).join(' · ')) || 'No reason noted'}</small></td><td>Your override</td><td class="ui-num"><s aria-label="instead of ${pc(t.rows[o.where][2])}">${pc(t.rows[o.where][2])}</s><b>${pc(o.rate)}</b></td><td><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-edit="${o.id}" aria-label="Edit override for ${o.what}">${ui.icon('edit', 'sm')}</button></td></tr>`).join('')}
     </tbody></table><div class="bar"><button class="ui-btn ui-btn--sm act" data-new="${c}">${ui.icon('plus', 'sm')}Add an override</button><span class="reg">${on[c].reg ?? t.reg} <button class="ui-link" data-stop="${c}" style="margin-left:8px">Stop collecting</button></span></div></div></details>`; }).join('');
-  $('off').innerHTML = SALES.filter(([c]) => !on[c]).map(([c, s]) => `<div class="no"><span>${c}<small>${s ? `${money(s)} of sales` : 'No sales yet'}</small></span><button class="ui-btn ui-btn--sm act" data-start="${c}" aria-label="Start collecting tax in ${c}">Start collecting</button></div>`).join('') + `<div class="no"><span>Hong Kong, South Korea, France and Ireland<small>${money(5130)} of sales together</small></span></div>`;
+  $('off').innerHTML = SALES.filter(([c]) => !on[c]).map(([c, s]) => `<div class="no"><span>${c}<small>${s ? `${dollars(s)} of sales` : 'No sales yet'}</small></span><button class="ui-btn ui-btn--sm act" data-start="${c}" aria-label="Start collecting tax in ${c}">Start collecting</button></div>`).join('') + `<div class="no"><span>Hong Kong, South Korea, France and Ireland<small>${dollars(5130)} of sales together</small></span></div>`;
   const same = over.find((o) => o.rate === TAX[o.land].rows[o.where][2]);
   $('note').hidden = !same || noteOff; if (same) $('note').innerHTML = `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">One override does nothing now</p><p>Your ${pc(same.rate)} for ${same.what.toLowerCase()} in ${same.land} is the same as the automatic rate. If you keep it, you will miss the next change there.</p></div><button class="ui-btn ui-btn--sm act" data-drop="${same.id}">Remove it</button></div>`;
 }

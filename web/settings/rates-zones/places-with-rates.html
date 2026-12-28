@@ -33,7 +33,7 @@ body { background: var(--surface); }
 .says { margin: 0; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); }
 .none { padding: 12px 0; color: var(--text-muted); margin: 0; }
 .big { columns: 3 180px; column-gap: 24px; } .big h3 { margin: 0 0 4px; font-size: var(--fs-14); break-after: avoid; } .big div { break-inside: avoid-column; margin-bottom: 16px; } .big p { margin: 0; line-height: 24px; color: var(--text-muted); }
-@media (max-width: 760px) { .zone { grid-template-columns: minmax(0, 1fr); } .rates { margin: 0; } .rate, .un, .zone .foot { padding-inline: 0; } .hole { margin-inline: 0; } .c { min-height: 44px; } .zone__head { display: flex; gap: 12px; justify-content: space-between; } }
+@media (max-width: 760px) { .zone { grid-template-columns: minmax(0, 1fr); } .rates { margin: 0; } .rate, .un, .zone .foot { padding-inline: 0; } .hole { margin-inline: 0; } .c { min-height: 44px; } .zone__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; } .zone__in > button { grid-column: 2; grid-row: 1 / 3; align-self: start; } .zone__in > p { margin-bottom: 0; } }
 </style>
 </head>
 <body>
@@ -51,7 +51,7 @@ body { background: var(--surface); }
 <dialog class="ui-dialog ui-dialog--drawer" id="zd" data-ui-strict aria-labelledby="zd-t">
   <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="zd-t">Edit zone</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
   <div class="ui-dialog__body drawer">
-    <div class="ui-field"><label class="ui-label" for="zn">Name <span class="ui-label__hint">Only you see it</span></label><input class="ui-input" id="zn" autocomplete="off" aria-describedby="zn-e"><p class="ui-error" id="zn-e" hidden><i data-ui-icon="alert sm"></i><span>Give the zone a name</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="zn">Name <span class="ui-label__hint">Only you see it</span></label><input class="ui-input" id="zn" autocomplete="off" autofocus aria-describedby="zn-e"><p class="ui-error" id="zn-e" hidden><i data-ui-icon="alert sm"></i><span>Give the zone a name</span></p></div>
     <div class="ui-field"><label class="ui-label" for="zf">Countries <span class="ui-label__hint" id="zc" aria-live="polite"></span></label>
       <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="zf" type="search" placeholder="Find a country" autocomplete="off"></div>
       <div class="pick" id="zp"></div>
@@ -65,12 +65,12 @@ body { background: var(--surface); }
 <dialog class="ui-dialog ui-dialog--sheet" id="rd" data-ui-strict aria-labelledby="rd-t"><button class="ui-sheet__grip" type="button"></button>
   <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rd-t">Add a rate</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
   <div class="ui-dialog__body drawer">
-    <div class="ui-field"><label class="ui-label" for="rn">Name customers see</label><input class="ui-input" id="rn" autocomplete="off"></div>
+    <div class="ui-field"><label class="ui-label" for="rn">Name customers see</label><input class="ui-input" id="rn" autocomplete="off" autofocus></div>
     <div class="pair"><div class="ui-field"><label class="ui-label" for="rp">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="rp" inputmode="decimal" autocomplete="off" aria-describedby="rp-e"></div></div>
       <div class="ui-field"><label class="ui-label" for="ry">Delivery time</label><input class="ui-input" id="ry" placeholder="3 to 6 days" autocomplete="off"></div></div>
     <p class="ui-error" id="rp-e" hidden><i data-ui-icon="alert sm"></i><span>Enter a price, or 0 for free delivery</span></p>
     <div class="when"><label class="ui-choice"><input class="ui-check" type="checkbox" id="rf"><span>Free from an order total</span></label>
-      <div class="ui-field" id="rf-w" hidden><label class="ui-label" for="rft">Free from</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="rft" inputmode="decimal" autocomplete="off"></div></div></div>
+      <div class="ui-field" id="rf-w" hidden><label class="ui-label" for="rft">Order total</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="rft" inputmode="decimal" autocomplete="off"></div></div></div>
     <div class="when"><label class="ui-choice"><input class="ui-check" type="checkbox" id="rw"><span>Only for some weights</span></label>
       <div class="pair" id="rw-w" hidden><div class="ui-field"><label class="ui-label" for="rwa">Over</label><div class="ui-control"><input class="ui-input ui-input--num" id="rwa" inputmode="decimal" placeholder="0" autocomplete="off"><span class="ui-control__affix">kg</span></div></div>
         <div class="ui-field"><label class="ui-label" for="rwb">Up to and including</label><div class="ui-control"><input class="ui-input ui-input--num" id="rwb" inputmode="decimal" placeholder="No limit" autocomplete="off"><span class="ui-control__affix">kg</span></div></div></div>
@@ -121,10 +121,10 @@ const readPost = (t) => { const out = []; for (const p of t.split(/[,;\n]+/).map
 const clashes = () => { const out = []; zones.forEach((a, i) => zones.slice(i + 1).forEach((b) => { if (!a.post || !b.post || a.places[0] !== b.places[0]) return; for (const [x, y] of a.post) for (const [p, q] of b.post) if (x <= q && p <= y) out.push({ a, b, r: [Math.max(x, p), Math.min(y, q)] }); })); return out; };
 const holes = (z) => { const w = z.rates.map((r) => [r.min ?? 0, r.max ?? Infinity]).sort((a, b) => a[0] - b[0]); const out = []; let to = 0; for (const [a, b] of w) { if (a > to) out.push([to, a]); to = Math.max(to, b); } return out; };
 const cond = (r) => r.min ? r.max ? `${r.min} to ${kg(r.max)}` : `Over ${kg(r.min)}` : r.max ? `Up to ${kg(r.max)}` : 'Any weight';
-const placeLine = (z) => z.post ? `${z.places[0]}, postcodes ${list(z.post.map(range))}` : z.places.length === 1 && zones.some((x) => x !== z && x.post && x.places[0] === z.places[0]) ? `${z.places[0]}, all other postcodes` : open.has(z.id) || z.places.length < 7 ? esc(list(z.places)) : `${esc(z.places.slice(0, 5).join(', '))} and <button class="ui-link" data-more="${z.id}">${z.places.length - 5} more</button>`;
+const placeLine = (z) => !z.post && z.places.length === 1 && z.name === z.places[0] && !zones.some((x) => x !== z && x.post && x.places[0] === z.places[0]) ? 'The whole country' : z.post ? `${z.places[0]}, postcodes ${list(z.post.map(range))}` : z.places.length === 1 && zones.some((x) => x !== z && x.post && x.places[0] === z.places[0]) ? z.name === z.places[0] ? 'All other postcodes' : `${z.places[0]}, all other postcodes` : open.has(z.id) || z.places.length < 7 ? esc(list(z.places)) : `${esc(z.places.slice(0, 5).join(', '))} and <button class="ui-link" data-more="${z.id}">${z.places.length - 5} more</button>`;
 function draw() {
   const has = cover(), out = ALL.filter((c) => !has.has(c)), tried = Object.keys(TRIED).filter((c) => !has.has(c)), rest = out.length - tried.length;
-  $('lead').textContent = zones.length ? `You deliver to ${many(has.size, 'country', 'countries')}. If an address fits two zones, the one with postcodes applies.` : '';
+  $('lead').innerHTML = !zones.length ? '' : `You deliver to ${many(has.size, 'country', 'countries')}. If an address fits two zones, the one with postcodes applies.${tried.length ? ` <button class="ui-link" data-jump>People in ${many(tried.length, 'other country', 'other countries')} tried to order</button>` : ''}`;
   $('add').hidden = !zones.length;
   const cl = clashes()[0];
   $('clash').innerHTML = cl ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Postcodes ${range(cl.r)} are in two zones</p><p>${esc(cl.a.name)} applies now, because it is higher in the list. Where do they belong?</p><div class="ui-row ui-row--wrap" style="margin-top:12px"><button class="ui-btn ui-btn--sm act" data-keep="a">${esc(cl.a.name)}</button><button class="ui-btn ui-btn--sm act" data-keep="b">${esc(cl.b.name)}</button></div></div></div>` : '';
@@ -132,9 +132,9 @@ function draw() {
   if (!zones.length) { $('view').innerHTML = `<div class="ui-empty"><i data-ui-art="box"></i><h3>Nobody can check out yet</h3><p>Say where you deliver and what it costs. Most shops start with their own country.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-first>Add Australia</button><button class="ui-btn" data-other>Choose other countries</button></div></div>`; return; }
   $('view').innerHTML = `<div class="zones">${zones.map((z) => `<section class="zone" aria-label="${esc(z.name)}"><div class="zone__in"><h2>${esc(z.name)}</h2><p>${placeLine(z)}</p><button class="ui-btn ui-btn--sm act" data-edit="${z.id}" aria-label="Edit zone ${esc(z.name)}">Edit zone</button></div><div>
     ${z.rates.length ? `<ul class="rates">${z.rates.map((r) => `<li><button class="rate" data-rate="${r.id}" data-in="${z.id}"><span>${esc(r.name)}<small>${esc([r.days, cond(r)].filter(Boolean).join(' · '))}</small></span><span class="rate__p"><b class="ui-num">${r.price ? money(r.price) : 'Free'}</b>${r.free ? `<small>Free from ${money(r.free)}</small>` : ''}</span></button></li>`).join('')}</ul>` : `<p class="hole" style="margin-top:0"><i data-ui-icon="alert sm"></i><span>No rates yet. People here cannot order until you add one.</span></p>`}
-    ${z.rates.length ? holes(z).map(([a, b]) => `<p class="hole"><i data-ui-icon="alert sm"></i><span>Nothing covers ${a} to ${kg(b)}. Those orders cannot be sent here.</span></p>`).join('') : ''}
+    ${z.rates.length ? holes(z).map(([a, b]) => `<p class="hole"><i data-ui-icon="alert sm"></i><span>Nothing covers ${a ? `${a} to` : 'up to'} ${kg(b)}. Those orders cannot be sent here.</span></p>`).join('') : ''}
     <div class="foot"><button class="ui-btn ui-btn--ghost ui-btn--sm act" style="margin-left:-10px" data-newrate="${z.id}"><i data-ui-icon="plus sm"></i>Add a rate</button></div></div></section>`).join('')}
-    ${out.length ? `<section class="zone" aria-label="Not covered"><div class="zone__in"><h2>Not covered</h2><p>People here see “We do not deliver to your country yet”.</p></div><div style="margin-top:-8px" class="unw">
+    ${out.length ? `<section class="zone" id="not" tabindex="-1" aria-label="Not covered"><div class="zone__in"><h2>Not covered</h2><p>People here see “We do not deliver to your country yet”.</p></div><div style="margin-top:-8px" class="unw">
       ${tried.map((c) => `<div class="un"><span>${c}<small>${TRIED[c]} people tried to order in the last 30 days</small></span><button class="ui-btn ui-btn--sm act" data-put="${c}" data-ui-menu="to" data-ui-align="end" aria-label="Add ${c} to a zone">Add to a zone<i data-ui-icon="chevron-down sm"></i></button></div>`).join('')}
       <div class="un un--all"><span>${tried.length ? `${many(rest, 'other country', 'other countries')}, nobody tried` : many(rest, 'country', 'countries') + ', nobody tried lately'}</span><button class="ui-btn ui-btn--ghost ui-btn--sm act" data-ui-dialog="all">See them</button><button class="ui-btn ui-btn--sm act" data-rest>Add the rest as one zone</button></div></div></section>` : ''}</div>`;
   $('all-b').innerHTML = Object.entries(WORLD).map(([k, v]) => [k, v.filter((c) => !has.has(c))]).filter(([, v]) => v.length).map(([k, v]) => `<div><h3>${k}</h3>${v.map((c) => `<p>${esc(c)}</p>`).join('')}</div>`).join('');
@@ -211,7 +211,7 @@ $('add').onclick = () => openZone(null);
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.edit) openZone(Z(d.edit)); else if (d.newrate) openRate(Z(d.newrate)); else if (d.rate) openRate(Z(d.in), Z(d.in).rates.find((r) => r.id === d.rate));
-  else if (d.more) { open.add(d.more); draw(); } else if ('other' in d) openZone(null);
+  else if (d.more) { open.add(d.more); draw(); } else if ('jump' in d) { $('not').scrollIntoView({ block: 'center' }); $('not').focus({ preventScroll: true }); } else if ('other' in d) openZone(null);
   else if ('first' in d) { const back = snap(); zones = [{ id: 'aus', name: 'Australia', places: ['Australia'], post: null, rates: [] }]; draw(); said('Australia added. Now give it a rate.', back); openRate(zones[0]); }
   else if ('rest' in d) { const back = snap(), has = cover(), z = { id: 'rest', name: 'Everywhere else', places: ALL.filter((c) => !has.has(c)), post: null, rates: [] }; zones.push(z); draw(); said('Everywhere else added. It needs a rate.', back); openRate(z); }
   else if (d.keep) { const back = snap(), { a, b: two, r } = clashes()[0], lose = d.keep === 'a' ? two : a, win = d.keep === 'a' ? a : two; lose.post = lose.post.flatMap(([x, y]) => [[x, Math.min(y, r[0] - 1)], [Math.max(x, r[1] + 1), y]].filter(([p, q]) => p <= q)); draw(); said(`Postcodes ${range(r)} now belong to ${win.name} only`, back); }
@@ -220,6 +220,8 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-put]'); if (!b) return; menuFor = b.dataset.put;
   $('to').innerHTML = `<div class="ui-menu__label">Add ${esc(menuFor)} to</div>${zones.filter((z) => !z.post).map((z) => `<button class="ui-menu__item" data-zone="${z.id}"><span>${esc(z.name)}</span><span class="ui-menu__end">${z.rates[0] ? `from ${money(Math.min(...z.rates.map((r) => r.price)))}` : 'no rates'}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-fresh><i data-ui-icon="plus"></i><span>New zone</span></button>`; }, true);
+/* the button that opened a panel may be gone: put the focus on a safe one */
+for (const id of ['zd', 'rd']) $(id).addEventListener('close', () => setTimeout(() => { if (document.activeElement === document.body && !$('add').hidden) $('add').focus({ preventScroll: true }); }, 30));
 draw();
 if (ui.state === 'editing') addEventListener('load', () => openZone(Z('eur'), ['Italy']));
 </script>

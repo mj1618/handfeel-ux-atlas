@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: Two to six named things in one unit: channels, shops, products, teams, plans.
 - Avoid when: There are more than six that matter equally, or one is ten times the rest: use small multiples.
-- Gains: No looking back and forth to a legend; Names, values and order in one place; One line can be followed without losing the others
+- Gains: No looking back and forth to a legend; Names, values and order in one place; One line can be followed without losing the others; A jump can be traced to the line it came from
 - Costs: The names take a fifth of the width; Lines that lie close together need the press to be told apart; Small series look flat next to a large one; The sum of all lines is only written, not drawn
 - Seen in: Datawrapper, Grafana
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/several-named-lines.html (add `?state=point-read`, `?state=one-in-focus`, `?state=too-many`, `?state=table`)
@@ -44,7 +44,7 @@ Rebuild it with the product's own components.
 ## States
 
 - Default: five lines
-- One brought out: colour and thickness for one, grey for the rest, and the header says which
+- One highlighted: colour and thickness for one, grey for the rest. The header keeps the sum of all lines
 - Too many: five named, seven grey, with a link to the same figures as small charts
 - Two lines on the same height: names one below the other, with leads
 - Loading and errors as in the plain line chart
@@ -58,7 +58,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The names stay beside the plot in a 126 px column, 46 px high each and in two lines when long. Six of them fit beside a chart of 320 px.
+The names stay beside the plot in a 126 px column, 46 px high each and in two lines when long. Six of them fit beside a chart of 320 px. A tap on the chart reads the month under the finger. A line is picked by its name; only a grey line without a name can be tapped itself.
 
 ## Accessibility
 
@@ -86,12 +86,13 @@ The names stay beside the plot in a 126 px column, 46 px high each and in two li
 - [Small multiples](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/small-multiples.md): One small chart for each thing, in a grid; pointing at one reads the same week in all.
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
 - [Stat with sparkline](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
+- [Grouped and stacked columns](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/parts-of-several-totals.md) in Bar and share charts: One column per total, split into the same few parts, stacked or side by side.
 
 ## Tested by agents, not by people
 
-- Feel: No legend to look up. Names turn into a readout while you point, and nothing covers the lines.
-- Reached 6 of 10 goals, 1 presses on average, ease 4.1 of 7
-- Easy: A press on a name turns the rest grey; Two lines on the same height still have separate names
-- Hard: Marketplaces and Fitzroy shop lie on top of each other until one is pressed; Phone orders looks flat beside the online store; Names keep the order of the last month, so in July $20,500 stands above $23,482
+- Feel: Name and amount sit together at the line, so nothing has to be matched. A jump can be traced to one line.
+- Reached 4 of 10 goals, 1.2 presses on average, ease 3.6 of 7
+- Easy: No box over the lines while pointing; A highlighted line stays while month after month is read; The sum is always there
+- Hard: Two lines of nearly the same height only part when one is highlighted; Small series look flat; Names keep the order of the last month while another one is read
 - Still open: The link to the small charts only shows a message in the demo
 - Verdict: ship

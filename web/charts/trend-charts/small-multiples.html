@@ -33,16 +33,16 @@ body { background: var(--surface); }
   .by { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); } .by .ui-select { width: 164px; }
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .grid[hidden] { display: none; }
   .cell { position: relative; min-width: 0; padding: 12px 16px 10px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); } .cell:nth-child(4n) { border-right: 0; padding-right: 0; } .cell:nth-child(4n + 1) { padding-left: 0; }
-  .open { display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: var(--r-sm); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .open:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; } .open:hover .t { text-decoration: underline; text-underline-offset: 3px; }
+  .open { display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: var(--r-sm); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .open:focus-visible { outline: none; } .open:focus-visible::after { content: ""; position: absolute; inset: 4px 4px 3px; border: 2px solid var(--accent); border-radius: var(--r-md); pointer-events: none; } .cell:nth-child(4n + 1) .open::after { left: -8px; } .cell:nth-child(4n) .open::after { right: -8px; } .open:hover .t { text-decoration: underline; text-underline-offset: 3px; }
   .t { display: block; font-weight: var(--fw-medium); line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .f { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; line-height: 20px; font-variant-numeric: tabular-nums; } .f b { font-weight: var(--fw-strong); } .f small { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; } .f small.is-down { color: var(--bad); }
-  .small { position: relative; height: 84px; margin-top: 6px; touch-action: pan-y; } .small svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .small { position: relative; height: 104px; margin-top: 6px; touch-action: pan-y; } .small svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .small .ui-chart__line { stroke-width: 1.75; } .small .ui-chart__dot { stroke-width: 1.5; }
   .big-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } #big-n .numbers { --max: 308px; }
   @media (max-width: 640px) { .numbers .ui-table :is(th, td) { padding-inline: 8px; } .numbers .ui-table tbody th { white-space: normal; } #numbers .ui-table :is(th, td):last-child { display: none; } #big-n .numbers { --max: 240px; } }
   .ui-dialog .plot { height: 300px; } .ui-dialog .ui-dialog__body { display: grid; gap: var(--sp-3); } .ui-dialog .ui-legend { font-size: var(--fs-14); }
-  @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cell:nth-child(n) { padding: 12px 12px 10px; border-right: 1px solid var(--line); } .cell:nth-child(2n) { padding-right: 0; border-right: 0; } .cell:nth-child(2n + 1) { padding-left: 0; } }
-  @media (max-width: 640px) { .small { height: 64px; } .tools { width: 100%; } .tools > .ui-segment { flex: 1 1 auto; } .tools > .ui-segment button { flex: 1 1 auto; padding-inline: 8px; } .by { width: 100%; } .by .ui-select { flex: 1; } .when { position: sticky; top: 0; z-index: 2; width: 100%; padding: 6px 0; background: var(--surface); } .bar { display: contents; } .ui-dialog .plot { height: 240px; } }
+  @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cell:nth-child(n) { padding: 12px 12px 10px; border-right: 1px solid var(--line); } .cell:nth-child(2n) { padding-right: 0; border-right: 0; } .cell:nth-child(2n + 1) { padding-left: 0; } .cell:nth-child(n) .open::after { left: 4px; right: 4px; } .cell:nth-child(2n + 1) .open::after { left: -8px; } .cell:nth-child(2n) .open::after { right: -8px; } }
+  @media (max-width: 640px) { .small { height: 80px; } .tools { width: 100%; } .tools > .ui-segment { flex: 1 1 auto; } .tools > .ui-segment button { flex: 1 1 auto; padding-inline: 8px; } .by { width: 100%; } .by .ui-select { flex: 1; } .when { position: sticky; top: 0; z-index: 2; width: 100%; padding: 6px 0; background: var(--surface); } .bar { display: contents; } .ui-dialog .plot { height: 240px; } }
 </style>
 </head>
 <body>
@@ -137,11 +137,12 @@ body { background: var(--surface); }
   const SORTS = { most: (a, b) => b.year - a.year, up: (a, b) => b.change - a.change, down: (a, b) => a.change - b.change, az: (a, b) => a.name.localeCompare(b.name) };
   const note = (s) => (s.change === 0 ? 'Same as last year' : `${Math.abs(s.change)}% ${s.change > 0 ? 'more' : 'less'}`), week = (i) => `Week of ${short(W0 + i * 7)}`;
 
+  const best = (v) => { const hi = Math.max(...v); return `${short(W0 + v.indexOf(hi) * 7)}, ${dollars(hi)}`; };
   const all12 = () => { const c = Math.round((sum(ALL.map((s) => s.year)) / sum(ALL.map((s) => sum(s.b))) - 1) * 100); return `${c > 0 ? '+' : c < 0 ? '−' : ''}${Math.abs(c)}%`; };
   function build() {
     order = [...ALL].sort(SORTS[sort]); $('#sort').value = sort;
     $('#grid').innerHTML = order.map((s, i) => `<li class="cell"><button type="button" class="open" data-i="${i}" aria-label="${ui.escape(s.name)}, ${dollars(s.year)}, ${note(s)} than last year. Open"><span class="t">${ui.escape(s.name)}</span><span class="f"><b></b><small></small></span></button><div class="small" data-i="${i}"><svg aria-hidden="true"></svg></div></li>`).join('');
-    table($('#numbers'), ['Product type', '52 weeks', 'Before', 'Change', 'Highest week'], order.map((s) => [s.name, dollars(s.year), dollars(sum(s.b)), `${s.change > 0 ? '+' : s.change < 0 ? '−' : ''}${Math.abs(s.change)}%`, dollars(Math.max(...s.v))]).concat([['All twelve', dollars(sum(ALL.map((s) => s.year))), dollars(sum(ALL.map((s) => sum(s.b)))), all12(), dollars(Math.max(...ALL[0].v.map((_, w) => sum(ALL.map((s) => s.v[w])))))]]), 'Net sales by product type');
+    table($('#numbers'), ['Product type', '52 weeks', 'Before', 'Change', 'Highest week'], order.map((s) => [s.name, dollars(s.year), dollars(sum(s.b)), `${s.change > 0 ? '+' : s.change < 0 ? '−' : ''}${Math.abs(s.change)}%`, best(s.v)]).concat([['All twelve', dollars(sum(ALL.map((s) => s.year))), dollars(sum(ALL.map((s) => sum(s.b)))), all12(), best(ALL[0].v.map((_, w) => sum(ALL.map((s) => s.v[w]))))]]), 'Net sales by product type');
     draw();
   }
   function draw() {
@@ -156,7 +157,7 @@ body { background: var(--surface); }
       const d = seen ?? (own ? k : null); if (d !== null) g += `<circle class="ui-chart__dot ui-s1" cx="${x(d)}" cy="${y(s.v[d])}" r="${seen === null ? 3.5 : 4.5}"/>`;
       const svg = $('svg', el); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = g;
       const f = $('.f', el.parentElement); $('b', f).textContent = dollars(seen === null ? s.year : s.v[seen]);
-      const sm = $('small', f); sm.textContent = seen === null ? note(s) : 'this week'; sm.className = seen === null && s.change < 0 ? 'is-down' : '';
+      const sm = $('small', f); sm.textContent = seen === null ? note(s) : 'that week'; sm.className = seen === null && s.change < 0 ? 'is-down' : '';
     });
     $('#when').innerHTML = seen === null ? 'Whole year, compared with 2025' : `<b>${week(seen)}</b>: ${dollars(sum(ALL.map((s) => s.v[seen])))} in all`;
     $('#foot').textContent = own ? 'Each chart has its own scale, so compare the shapes, not the heights. The number at the top is its highest week.' : 'All charts share one scale, so the heights can be compared. Small types look flat.';

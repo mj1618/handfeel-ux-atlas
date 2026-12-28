@@ -45,7 +45,7 @@ Rebuild it with the product's own components.
 
 - Default, one point being read, and table
 - One point: a dot with its value, no line
-- Loading: after one second a grey block at the final height; title and tools stay in place
+- Loading: after one second a grey block as large as the plot; title and tools stay in place
 - No data yet: says when the line will start and where to look until then. No empty axes
 - Could not load: says so, with Try again. Never an empty chart, which would read as zero
 
@@ -87,8 +87,8 @@ Full width, 260 px high, every second month named. Touch or slide sideways to re
 
 ## Tested by agents, not by people
 
-- Feel: You read the title and are done. Pointing anywhere above a month is enough, and the box is where you look.
-- Reached 6 of 10 goals, 0.8 presses on average, ease 4.9 of 7
-- Easy: The whole column reads, not only the dot; The arrow keys say each month and its amount; The unfinished month looks different from the others
-- Hard: It cannot say whether a drop is normal; The box covers the neighbouring months while you read one near the end
+- Feel: You read the title and point at a month. It is quick and calm, and stops at the first why.
+- Reached 4 of 10 goals, 0.8 presses on average, ease 3.6 of 7
+- Easy: The highest month needs no press; Anywhere above a month is close enough, also with a finger; The table shows all twelve rows at once
+- Hard: No word on whether the year was good; The box covers the neighbouring months near the end of the line
 - Verdict: ship

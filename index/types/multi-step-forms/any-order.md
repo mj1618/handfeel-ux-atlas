@@ -94,9 +94,9 @@ The state goes under the name in its own line, and the main button takes the ful
 
 ## Tested by agents, not by people
 
-- Feel: Like a good to-do list: it takes in and out presses, but it is clear at once what is left and who you wait for.
-- Reached 10 of 10 goals, 6.2 presses on average, ease 6 of 7
+- Feel: Like a good to-do list: a press in and a press out each time, but what is left and who you wait for is clear.
+- Reached 10 of 10 goals, 6 presses on average, ease 5.8 of 7
 - Easy: The main button always knows a sensible next task; Waiting for somebody has its own state, with name and what happens next; You can stop at any place without a thought
-- Hard: Every task costs a press in and a press back; Long for something that could be done in one go; A task that waits for another cannot be opened, so somebody can end up with nothing to do
+- Hard: Every task costs a press in and a press back; Long for something that could be done in one go; A task that waits for another cannot be opened, so somebody can end up with nothing to do; With all done, Send is at the very end of the list, out of sight at first
 - Still open: The demo keeps answers in memory only: reloading the page starts it again. A product has to store them.
 - Verdict: ship

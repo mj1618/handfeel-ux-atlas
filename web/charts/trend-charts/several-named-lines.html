@@ -40,7 +40,7 @@ body { background: var(--surface); }
   .lead { fill: none; stroke: var(--line-press); stroke-width: 1; }
   .ui-chart__line { transition: stroke-width var(--dur-1); } .rest { stroke: var(--_g); stroke-width: 1.5; } .plot, .names { --_g: color-mix(in oklab, var(--text-muted) 38%, var(--surface)); } .names .is-quiet { --_s: var(--_g); } .names .is-quiet span { font-weight: var(--fw-regular); color: var(--text-muted); }
   .strong { stroke-width: 3; }
-  .pick { width: 280px; } .pick p { margin: 0 0 var(--sp-2); } .pick .ui-choices { max-height: 320px; overflow: auto; }
+  .pick { width: 280px; } .pick p { margin: 0 0 var(--sp-2); } .pick .ui-choices { max-height: min(460px, 60vh); overflow: auto; }
   @media (max-width: 640px) { .wrap { grid-template-columns: minmax(0, 1fr) 126px; } .plot { height: 320px; } .name { height: 46px; padding: 0 0 0 6px; } .name span { white-space: normal; line-height: 15px; font-size: var(--fs-12); } .name small { font-size: var(--fs-12); } .by { width: 100%; } .by .ui-select { flex: 1; } }
 </style>
 </head>
@@ -142,7 +142,7 @@ body { background: var(--surface); }
   }
   function draw() {
     const W = plot.clientWidth, H = plot.clientHeight; if (!W) return;
-    const set = SETS[by], { step, top } = scale(Math.max(...set.flatMap((s) => s.v))), phone = W < 420, L = phone ? 40 : 48, B = 28, T = 12, R = phone ? 14 : 28, slot = (W - L - R) / 11, x = (i) => L + slot * i, y = (v) => T + (H - T - B) * (1 - v / top);
+    const set = SETS[by], { step, top } = scale(Math.max(...set.flatMap((s) => s.v))), phone = W < 420, L = phone ? 46 : 48, B = 28, T = 12, R = phone ? 14 : 28, slot = (W - L - R) / 11, x = (i) => L + slot * i, y = (v) => T + (H - T - B) * (1 - v / top);
     geo = { L, slot, y, T, B, H }; let s = '';
     for (let v = 0; v <= top; v += step) s += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${tick(v)}</text>`;
     s += MON.map((m, i) => (phone ? i % 3 : W < 560 ? i % 2 : 0) ? '' : `<text class="ui-chart__tick" x="${x(i)}" y="${H - 6}" text-anchor="middle">${m.slice(0, 3)}</text>`).join('');
@@ -167,7 +167,7 @@ body { background: var(--surface); }
       const a = at[n], out = a.d === focus; b.parentElement.style.transform = `translateY(${a.top.toFixed(1)}px)`; b.className = `name ui-s${a.d.c || 0}${focus && !out ? ' is-quiet' : ''}`;
       if (out && !a.d.c) b.style.setProperty('--_s', 'var(--text)'); else b.style.removeProperty('--_s'); b.setAttribute('aria-pressed', String(a.d === kept)); $('small', b).textContent = dollars(a.d.v[i]);
     });
-    $('#when').innerHTML = `<b>${MON[i]}</b>${i === 11 ? ' so far, 1 to 28' : ''}${kept ? `. ${ui.escape(kept.name)} brought out` : `: ${dollars(sum(set.map((d) => d.v[i])))} in all`}`;
+    $('#when').innerHTML = `<b>${MON[i]}</b>${i === 11 ? ' so far, 1 to 28' : ''}: ${dollars(sum(set.map((d) => d.v[i])))} in all`;
     plot.setAttribute('aria-label', `Net sales per month by ${by === 'channel' ? 'channel' : 'product type'}`); plot.setAttribute('aria-valuenow', i + 1);
     plot.setAttribute('aria-valuetext', `${MON[i]}${i === 11 ? ' so far' : ''}: ${(focus ? [focus] : [...named()].sort((a, b) => b.v[i] - a.v[i])).map((d) => `${d.name} ${dollars(d.v[i])}`).join(', ')}${focus ? '' : `. ${dollars(sum(set.map((d) => d.v[i])))} in all`}`);
   }
@@ -184,8 +184,9 @@ body { background: var(--surface); }
   /* The line nearest to the pointer comes out; a press keeps it. */
   const nearest = (e) => { const r = plot.getBoundingClientRect(), i = clamp(Math.round((e.clientX - r.left - geo.L) / geo.slot), 0, 11), v = SETS[by].map((s) => [s, Math.abs(geo.y(s.v[i]) - (e.clientY - r.top))]).sort((a, b) => a[1] - b[1])[0]; return v[1] < 22 ? v[0] : null; };
   plot.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !kept) { const o = nearest(e); if (o !== over) { over = o; draw(); } } });
-  plot.addEventListener('click', (e) => { const o = nearest(e); if (o || kept) keep(o && o !== kept ? o : null); });
-  const keep = (s) => { kept = s; over = null; draw(); ui.say(s ? `${s.name} brought out` : 'All lines'); };
+  /* A finger taps the chart to read a month, so there it only takes a grey line without a name. Named lines are picked, and let go, by their name. */
+  plot.addEventListener('click', (e) => { const o = nearest(e); if (e.pointerType === 'touch' && (!o || o.c)) return; if (o || kept) keep(o && o !== kept ? o : null); });
+  const keep = (s) => { kept = s; over = null; draw(); ui.say(s ? `${s.name} highlighted` : 'All lines'); };
   $('#names').addEventListener('click', (e) => { const b = e.target.closest('.name'); if (b) { const s = SETS[by].find((d) => d.name === b.dataset.n); keep(s === kept ? null : s); } });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && kept && !$('#pick').matches(':popover-open')) keep(null); });
   $('#by').addEventListener('change', (e) => { by = e.target.value; kept = over = null; words(); boxes(); draw(); });

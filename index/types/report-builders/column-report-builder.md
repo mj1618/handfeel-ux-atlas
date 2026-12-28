@@ -47,7 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Default: this month by channel
 - Two groups: channel, then category
 - Only totals: no single rows
-- Without groups: one list of refunds, largest amount of columns
+- Without groups: one plain list, here the refunds of the month
 - Field removed: a notice names the missing column, who deleted it and when. All else keeps working
 - Nothing: "No rows match these filters. Your columns are kept."
 

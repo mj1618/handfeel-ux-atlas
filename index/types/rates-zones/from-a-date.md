@@ -71,7 +71,7 @@ The list fills the screen; a press opens the rate with “All rates” to go bac
 
 - Button: “Plan a change”, and “Change from 1 Dec 2026” when the date has passed
 - Effect: “Orders from 1 Feb 2027 use $13.50.” Then: “Orders before that day keep $12.00, also when you refund or copy them later.”
-- Gap: “No rate from 1 Jan 2027. Customers cannot choose this in that time.”
+- Gap: “No rate from 1 Jan 2027. Customers cannot choose this from that day.”
 
 ## The same job elsewhere
 

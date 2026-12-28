@@ -98,9 +98,9 @@ The line becomes one row under the header, 48 px: “Step 4 of 7 Payments”, mi
 
 ## Tested by agents, not by people
 
-- Feel: Calm and predictable. You always know which step you are on, what comes next and about how long it takes.
+- Feel: Calm and predictable: where you are, what comes next and how long it takes are always on the screen.
 - Reached 10 of 10 goals, 5.1 presses on average, ease 6.3 of 7
 - Easy: Step, total and minutes are on every screen; The button names the next step, or says it goes back to Review; An added step shows in the line at once and is explained under the answer
-- Hard: Changing one phone number means opening the whole Details step; On a phone the other steps are behind a press; Earlier answers are out of sight until Review
+- Hard: One wrong phone number means going back to a whole step; On a phone the other steps are behind a press; Earlier answers are out of sight until Review
 - Still open: The demo keeps answers in memory only: reloading the page starts it again. A product has to store them.
 - Verdict: ship

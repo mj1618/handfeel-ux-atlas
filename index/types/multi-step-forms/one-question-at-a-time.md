@@ -97,9 +97,9 @@ Continue sticks to the bottom at full width. The numbers and “or press Enter�
 
 ## Tested by agents, not by people
 
-- Feel: Effortless per page and long overall. Nothing to misread, but you press and press.
-- Reached 10 of 10 goals, 6.1 presses on average, ease 6 of 7
+- Feel: No effort on any page, but it is long: you press, and press again.
+- Reached 10 of 10 goals, 6.4 presses on average, ease 6.3 of 7
 - Easy: One thing to decide, with the reason under it; The number keys and Enter are very quick on a desktop; It says what an answer did: “so there are 2 short questions about the other one”
-- Hard: The most presses of all, 21 on a phone; No sense of the parts, only a number; Other answers can only be seen in a separate list
+- Hard: The most presses for the same questions, 21 on a phone; No sense of the parts, only a number; Other answers can only be seen in a separate list
 - Still open: The demo keeps answers in memory only: reloading the page starts it again. A product has to store them.
 - Verdict: ship

@@ -97,7 +97,7 @@ Goals:
 
 ## On other devices
 
-[Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/selects-on-phone/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/selects-on-kiosk/component.json), [Home](https://mj1618.github.io/handfeel-ui-library/components/home/selects-on-home/component.json), [Terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/selects-on-terminal/component.json)
+[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/selects-on-watch/component.json), [Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/selects-on-phone/component.json), [TV](https://mj1618.github.io/handfeel-ui-library/components/tv/selects-on-tv/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/selects-on-kiosk/component.json), [Home](https://mj1618.github.io/handfeel-ui-library/components/home/selects-on-home/component.json), [Terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/selects-on-terminal/component.json)
 
 ## Often used with it
 

@@ -4,7 +4,7 @@
 Tells one customer’s story in three parts, with a box of facts at the side.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Purchases that take weeks and more than one person: sales sends the link, everybody reads as far as they need
 - Avoid when: The figures are the whole point, or you need twenty of these: they all start to sound alike
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. The visitor reads the title and the three columns, and knows the story in about 15 seconds
+1. The visitor reads the title and the three columns; that is the whole story in short
 2. They compare the facts at the side with their own business
 3. A press on Problem, Solution or Result goes to that part. The part gets its own address, so it can be sent
 4. They read on, or press "Book a call": a small dialog asks for the email address and, if they like, a question. After it: who writes, to which address and until when
@@ -62,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column in this order: title, sentence, the three short parts as rows, picture, facts in two columns, then the text. The header keeps the name and "Book a call". The table stays a table (three short columns); a table with words becomes blocks with "Before:" and "After:".
+One column in this order: title, sentence, the three short parts as rows, picture, facts in two columns, then the text. The header keeps the name and "Book a call". The table stays a table (three short columns); a table with words becomes blocks with "Before:" and "After:". Product, Customers and Pricing move from the header to the footer.
 
 ## Accessibility
 
@@ -93,3 +93,11 @@ One column in this order: title, sentence, the three short parts as rows, pictur
 - [Implementation timeline case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/implementation-timeline-case-study.md): Shows the switch week by week: what was done, by whom, and what went wrong.
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
 - [Selected case studies](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/selected-case-studies.md) in Portfolio pages: Three to five projects told in full on the page, each beside a large picture.
+
+## Tested by agents, not by people
+
+- Feel: Calm and familiar. The three columns tell the story; the rest is there for whoever wants it.
+- Reached 8 of 10 goals, 0.6 presses on average, ease 4.8 of 7
+- Easy: The three short parts are also links to the long ones; The facts stay in view beside the text; Still a complete page without a name or without figures
+- Hard: What was hard has no link from the top; On a phone the number of employees comes after the picture
+- Verdict: ship

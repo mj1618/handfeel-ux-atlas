@@ -3,7 +3,7 @@
 
 Show a visitor how a customer like them used the product, and what came of it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: case study, customer story, success story, customer stories page, customers page, client story, reference customer, testimonials page, customer spotlight, proof page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -12,44 +12,44 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you are writing your first case studies: **Problem, solution, result case study** (`problem-solution-result-story`). Everybody knows the order, sales can send it, and it still works without figures. Start here when in doubt.
 - If your reader has to defend the price to somebody else: **Results-first case study** (`results-first-case-study`). Figures, period and source stand on the first screen and can be copied into an email. Needs before and after counts.
 - If you have about ten stories or more: **Customer story index with filters** (`story-index-with-filters`). People look for a business like theirs. This is the list; each story still needs one of the other four layouts.
-- If buyers fear the switch more than the price: **Implementation timeline case study** (`implementation-timeline-case-study`). It shows weeks, hours and problems, which the other layouts put in one sentence.
-- If the customer speaks well and your figures are soft: **Customer interview page** (`customer-interview-page`). Trust comes from the person and their words. Costs the reader the most time.
+- If buyers fear the switch more than the price: **Implementation timeline case study** (`implementation-timeline-case-study`). Weeks, hours and problems stand in one picture, and a press on a problem opens it. The results come last.
+- If the customer speaks well and your figures are soft: **Customer interview page** (`customer-interview-page`). Trust comes from the person and their words. Offer three questions to start with, because the whole takes longest.
 
 ## Compare
 
-| Option | First screen shows | Answers | Time to the main point | You need | Still works without figures | On a phone |
+| Option | First screen shows | Answers | Finding what went wrong | You need | Still works without figures | On a phone |
 |---|---|---|---|---|---|---|
-| Problem, solution, result case study | Problem, solution, result in short | What happened, start to end? | 15 seconds for the short version | One customer who agrees | Yes, results in words | Good, facts move under the picture |
-| Results-first case study | Three large figures | Was it worth the money? | 5 seconds | Counts from before and after | No | Good, figures become rows |
-| Customer story index with filters | Filters and one large story | Who here is like me? | One or two presses, then read | Ten stories, tagged alike | Yes, titles carry it | Good, cards become a list |
-| Customer interview page | A face, a quote, eight questions | What is it really like? | 1 minute with the three picks | A good speaker, film optional | Yes | Good, player stays at the bottom |
-| Implementation timeline case study | A plan with weeks and hours | What will switching take? | 15 seconds for the plan | Dates and hours, kept during setup | Yes, hours of work remain | Fair, plan is dense |
+| Problem, solution, result case study | Problem, solution, result in short | What happened, start to end? | Scroll, after the results | One customer who agrees | Yes, results in words | Good, facts move under the picture |
+| Results-first case study | Three large figures | Was it worth the money? | Scroll to the end | Counts from before and after | No | Good, figures become rows |
+| Customer story index with filters | Filters and one large story | Who here is like me? | Open the story, then scroll | Ten stories, tagged alike | Yes, titles carry it | Good, cards become a list |
+| Customer interview page | A face, a quote, eight questions | What is it really like? | One press | A good speaker, film optional | Yes | Good, player stays at the bottom |
+| Implementation timeline case study | A plan with weeks and hours | What will switching take? | One press on the plan | Dates and hours, kept during setup | Yes, hours of work remain | Fair, plan is dense |
 
 ## Options
 
 ### 1. Problem, solution, result case study (`problem-solution-result-story`)
 
-Tells one customer’s story in three parts, with a box of facts at the side. Best for: Purchases that take weeks and more than one person: sales sends the link, everybody reads as far as they need. Avoid when: The figures are the whole point, or you need twenty of these: they all start to sound alike.
+Tells one customer’s story in three parts, with a box of facts at the side. Best for: Purchases that take weeks and more than one person: sales sends the link, everybody reads as far as they need. Avoid when: The figures are the whole point, or you need twenty of these: they all start to sound alike. In the test: Calm and familiar. The three columns tell the story; the rest is there for whoever wants it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/problem-solution-result-story.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/problem-solution-result-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/problem-solution-result-story-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/problem-solution-result-story.html)
 
 ### 2. Results-first case study (`results-first-case-study`)
 
-Three large figures come first; charts and text below explain each one. Best for: Readers who have to defend a price to somebody else, and products whose effect can be counted. Avoid when: Nobody counted before the change, or the gain is how people feel about their work.
+Three large figures come first; charts and text below explain each one. Best for: Readers who have to defend a price to somebody else, and products whose effect can be counted. Avoid when: Nobody counted before the change, or the gain is how people feel about their work. In the test: Direct. The first screen answers what was gained and who says so.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/results-first-case-study.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/results-first-case-study.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/results-first-case-study-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/results-first-case-study.html)
 
 ### 3. Customer story index with filters (`story-index-with-filters`)
 
-Lists all stories as cards; filter by trade, size and use to find one like you. Best for: About ten stories or more, and products sold to several trades or sizes of business. Avoid when: You have three to six stories: show them all in one list, without filters.
+Lists all stories as cards; filter by trade, size and use to find one like you. Best for: About ten stories or more, and products sold to several trades or sizes of business. Avoid when: You have three to six stories: show them all in one list, without filters. In the test: Quick. One press on a trade and the list is short enough to read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/story-index-with-filters.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/story-index-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/story-index-with-filters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/story-index-with-filters.html)
 
 ### 4. Customer interview page (`customer-interview-page`)
 
-Questions and answers in the customer’s words, with a film that follows the text. Best for: Services where people buy trust: advice, care, teaching, agencies, and customers who speak well. Avoid when: Readers are in a hurry, or the customer only gives you polished sentences.
+Questions and answers in the customer’s words, with a film that follows the text. Best for: Services where people buy trust: advice, care, teaching, agencies, and customers who speak well. Avoid when: Readers are in a hurry, or the customer only gives you polished sentences. In the test: Personal and frank. The three picks save it from being long.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/customer-interview-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/customer-interview-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/customer-interview-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/customer-interview-page.html)
 
 ### 5. Implementation timeline case study (`implementation-timeline-case-study`)
 
-Shows the switch week by week: what was done, by whom, and what went wrong. Best for: Products that replace something people use every day, where buyers fear the switch: accounting, scheduling, HR, tills. Avoid when: People can start alone in an hour, or nobody kept track of dates and hours.
+Shows the switch week by week: what was done, by whom, and what went wrong. Best for: Products that replace something people use every day, where buyers fear the switch: accounting, scheduling, HR, tills. Avoid when: People can start alone in an hour, or nobody kept track of dates and hours. In the test: Honest. You see the size of the job before you read a word of the story.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/implementation-timeline-case-study.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/implementation-timeline-case-study.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/implementation-timeline-case-study-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/implementation-timeline-case-study.html)
 
 ## Pitfalls
@@ -64,6 +64,31 @@ Shows the switch week by week: what was done, by whom, and what went wrong. Best
 - Filters over five stories, or filter values that lead to nothing.
 - Film that starts by itself, has no captions, or is the only place where the content exists.
 - A form in front of the story. It is there to be passed on; let it be read and copied freely.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A reader who must justify the price: **Results-first case study**. The only option where gain, period and who counted were all read on the first screen, at both widths, without a press. The figures can be copied with their sources.
+- Best for Finding a customer like yourself: **Customer story index with filters**. The only option that found the dental practice: one press on Clinics. All others hold a single story.
+- Best for Buyers who fear the switch: **Implementation timeline case study**. Own hours were read on the first screen without a press, and problems were one press away. But the gain comes last.
+- Best for A first case study, or one without figures: **Problem, solution, result case study**. The whole story is in three short columns, each a link to its part, and the versions without a name or figures still read as complete pages.
+- Best for Trust in a person, and open words about what went wrong: **Customer interview page**. What went wrong and how much work it was were one press each from the list of three questions. Figures and their source are harder to find.
+
+Goals:
+1. Is this company anything like mine: which trade, how many people?
+2. What did they gain, and who worked that out?
+3. Tell me what hurt along the way, before I sign.
+4. How many hours will this take from my own people?
+5. Hard case: we are a dentist’s with about twenty people. Is anybody like us in here?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Problem, solution, result case study | 4/5 | 0.6 | 5/5 | 5 | 4/5 | 0.6 | 5/5 | 4.6 | 0 |
+| Results-first case study | 4/5 | 0.2 | 5/5 | 5.2 | 4/5 | 0.2 | 5/5 | 4.8 | 0 |
+| Customer story index with filters | 5/5 | 0.8 | 5/5 | 5.4 | 5/5 | 0.8 | 5/5 | 5.4 | 0 |
+| Customer interview page | 4/5 | 0.8 | 5/5 | 5.6 | 4/5 | 0.8 | 5/5 | 5 | 0 |
+| Implementation timeline case study | 4/5 | 0.4 | 5/5 | 5.2 | 4/5 | 0.4 | 5/5 | 5 | 0 |
 
 ## Often used with it
 

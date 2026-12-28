@@ -8,8 +8,8 @@ Rebuild it with the product's own components.
 
 - Best for: Years of daily data, or anything finer: sales, energy, prices, traffic, measurements.
 - Avoid when: There are fewer than about 60 points. A period menu is enough then.
-- Gains: Overview and detail at the same time; Any stretch in one drag; Two stretches can be laid over each other
-- Costs: The drag across the chart has to be discovered; On a phone the handles only find the rough place; exact dates are typed; The amount per point changes with the zoom
+- Gains: Overview and detail at the same time; Any stretch in one drag, or typed to the day, and its sum in the title; Two stretches can be laid over each other
+- Costs: The drag across the chart has to be discovered; On a phone the handles only find the rough place; exact dates are typed; The amount per point changes with the zoom; More controls and presses than a fixed period
 - Seen in: Highcharts Stock, Grafana
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/zoom-into-a-stretch.html (add `?state=all`, `?state=compared`, `?state=point-read`, `?state=table`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/zoom-into-a-stretch.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/zoom-into-a-stretch-phone.jpg)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components.
 2. Drag across the main chart with the mouse: the stretch is tinted while a box shows its dates, days and sum. Let go and it fills the chart
 3. Double-click the chart, or press All, to see everything again
 4. Drag a handle to make the stretch longer or shorter, drag the frame to move it, press beside it to jump there
-5. Or type dates, or press 30 d
+5. Or type dates (10 May to 20 June), a whole month (March) or a year (2025), or press 30 d
 6. Compare with A year earlier: that stretch lies behind in grey, and the line below the title says how much more or less it was
 
 ## Behaviour
@@ -42,11 +42,13 @@ Rebuild it with the product's own components.
 - A year earlier is 364 days back, so Mondays lie on Mondays. The days before is the stretch of the same length just before
 - A finger on the main chart reads values and does not zoom; zooming is done with the handles
 - In a product, keep the stretch in the address of the page, so it can be shared
+- Fewer than 7 days typed: the chart shows 7 from the first day, and the sentence below says so. Days after the last known one are left off
 
 ## States
 
 - Default: 90 days. All: three years by week. Compared: two lines and a legend with both dates
 - Nothing to compare with: the legend says since when there is data
+- A date that cannot be read: the field turns red and says Write it like 10 May – 20 Jun 2026, or March 2026. The chart stays as it was
 - Table: the days or weeks of the stretch, latest first, with the slim chart still above it. The line about dragging goes
 - Loading finer data: the coarse line stays until it is there
 
@@ -89,9 +91,9 @@ Quick buttons over the full width, then the dates and the comparison. The handle
 
 ## Tested by agents, not by people
 
-- Feel: Slower to start, but it answers what the others cannot: any stretch, to the day, against another year.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 5.8 of 7
-- Easy: Dates can be typed in many ways; The title adds up whatever is shown; Dragging across the chart shows days and sum before you let go
-- Hard: Nothing but one sentence tells you that you can drag; On a phone the handles are only rough; More controls above the chart than in any other option
-- Still open: A date that cannot be read is answered with "Write it like 28 Dec 2026", though the field wants two dates. The sentence comes from the kit
-- Verdict: ship-with-caveats
+- Feel: A tool more than a picture. It asks for a choice first and then answers questions the others cannot.
+- Reached 8 of 10 goals, 2.3 presses on average, ease 5.2 of 7
+- Easy: The title adds up whatever is shown; The date field takes two days, a month or a year; Dragging shows days and sum before letting go
+- Hard: More controls than any other option; Only a sentence says that the chart can be dragged; On a phone the handles are only rough, so dates are typed
+- Still open: When the title goes from two lines to one on a phone, the buttons below it move up by a line
+- Verdict: ship
