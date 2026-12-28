@@ -67,15 +67,21 @@ const MONTHS = ui.date.MONTHS, BUYERS = [[HOTEL, 5200], ['Marchetti Catering', 3
 const SEASON = [.9, .92, 1, .98, 1.02, .95, .97, 1.04, 1.06, 1.1, 1.18, 1.05];
 /* What a customer bought in a month of 2026, without GST. No customer means all of them. */
 const sales = (month, who) => BUYERS.reduce((n, [name, base], c) => n + (who && who !== name ? 0 : Math.round(base * SEASON[month] * (1 + ((c * 7 + month * 11) % 9 - 4) / 50))), 0);
-const whoIn = (q) => { const t = q.toLowerCase(); return BUYERS.find(([n]) => t.includes(n.toLowerCase()))?.[0] ?? BUYERS.find(([n]) => t.includes(n.split(' ')[n.startsWith('The ') ? 1 : 0].toLowerCase()))?.[0]; };
+const first = (n) => n.split(' ')[n.startsWith('The ') ? 1 : 0];
+/* The customer a question names. Of two with the same first word, the one that owes something. */
+const whoIn = (q) => { const l = BUYERS.map(([n]) => n), some = l.filter((n) => new RegExp(`\\b${first(n)}\\b`, 'i').test(q)); return l.find((n) => q.toLowerCase().includes(n.toLowerCase())) ?? some.find((n) => OVERDUE.some((i) => i.who === n)) ?? some[0]; };
 const days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
 const reminder = (i) => `Hello, invoice ${i.no} for ${money(i.sum)} was due on ${i.due} and is still open. Could you tell us when to expect the payment? If it is already on its way, please ignore this.`;
 
 /* A prepared answer. Blocks: text with **strong** words, { quote }, { rows: [[name, detail, amount]] }, { from }. */
 function answer(q) {
   const t = q.toLowerCase(), who = whoIn(q), of = OVERDUE.find((i) => i.who === who);
-  if (/remind|draft|write|letter|email/.test(t)) { const i = of ?? OVERDUE[0]; return ['Here is a draft. I have not sent it.', { quote: reminder(i) }, { from: `From ${i.no}` }]; }
-  if (/compare|sales|sold|sell|revenue|best/.test(t)) {
+  if (/remind|draft|write|letter|email/.test(t)) {
+    const to = who ?? q.match(/\b(?:to|for)\s+((?:[A-Z][\w’']*\s?)+)/)?.[1].trim();
+    if (to && !of) return [who ? `**${who} has nothing overdue,** so I wrote nothing.` : `**You have no customer called ${to},** so I wrote nothing.`, { from: 'From your customers and invoices, today' }];
+    const i = of ?? OVERDUE[0]; return [of ? `Here is a draft to **${i.who}**. I have not sent it.` : `You named nobody, so this draft is to **${i.who}**, late the longest. I have not sent it.`, { quote: reminder(i) }, { from: `From ${i.no}` }];
+  }
+  if (/compare|sales|sold|sell|buy|bought|revenue|best/.test(t)) {
     const said = MONTHS.map((m, i) => [t.indexOf(m.toLowerCase()), i]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0]).map(([, i]) => i), [a, b] = [said[0] ?? 11, said[1] ?? Math.max(0, (said[0] ?? 11) - 1)], x = sales(a, who), y = sales(b, who), up = Math.round((x / y - 1) * 100);
     return [`**${MONTHS[a]} came to ${money(x)}${a === 11 ? ' so far' : ''}, ${up === 0 ? 'about the same as' : `${Math.abs(up)}% ${up > 0 ? 'more' : 'less'} than`} ${MONTHS[b]}.**`, { rows: [[MONTHS[a], a === 11 ? '1 to 28 December' : '2026', money(x)], [MONTHS[b], '2026', money(y)]] }, { from: `${who ?? 'All customers'}, without GST` }];
   }
@@ -88,6 +94,7 @@ const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const block = (b) => typeof b === 'string' ? `<p>${strong(b)}</p>` : b.quote ? `<blockquote>${esc(b.quote)}</blockquote>` : b.from ? `<p class="from">${esc(b.from)}</p>` : `<ul class="ui-list ui-list--flush">${b.rows.map(([n, d, a]) => `<li class="ui-list__row"><span class="ui-two"><span>${esc(n)}</span><small>${esc(d)}</small></span><span class="ui-list__end ui-num">${esc(a)}</span></li>`).join('')}</ul>`;
 /* The question, then the answer, piece by piece. stop() keeps what is there; carryOn() writes the rest. */
 function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through your invoices', done, now } = {}) {
+  if (!now) $$('[data-more]', talk).forEach((p) => { p.textContent = 'You stopped it here.'; }); // one answer at a time
   if (q) talk.insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(q)}${about ? `<small>${esc(about)}</small>` : ''}</div>`);
   const el = document.createElement('div'); el.className = 'reply'; talk.append(el);
   if (now) { el.innerHTML = blocks.map(block).join(''); return { el, stop() {} }; }
@@ -98,7 +105,7 @@ function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through
     if (at < blocks.length) { el.insertAdjacentHTML('beforeend', block(blocks[at++])); show(); timer = setTimeout(step, 700); } else { ui.say('The answer is ready.'); done?.(true); }
   };
   timer = setTimeout(step, 1400); show();
-  return { el, stop() { clearTimeout(timer); $('.doing', el)?.remove(); el.insertAdjacentHTML('beforeend', `<p class="from">You stopped it here. <button class="words" type="button">Carry on</button></p>`); const more = el.lastElementChild; $('button', more).onclick = () => { more.remove(); done?.(false); step(); }; ui.say('Stopped. What was written is kept.'); done?.(true); } };
+  return { el, stop() { clearTimeout(timer); $('.doing', el)?.remove(); el.insertAdjacentHTML('beforeend', `<p class="from" data-more>You stopped it here. <button class="words" type="button">Carry on</button></p>`); const more = el.lastElementChild; $('button', more).onclick = () => { more.remove(); done?.(false); step(); }; ui.say('Stopped. What was written is kept.'); done?.(true); } };
 }
 
 /* The box. Grows with the text, sends with Enter, and its Send button becomes Stop while an answer is on its way. */
@@ -140,28 +147,31 @@ const token = (o) => `<span class="ui-token${o.bad ? ' ui-token--bad' : ''}" dat
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const PERIOD = { lastq: ['July to September 2026', range(6, 8)], thisq: ['October to December 2026, so far', range(9, 11)], last3: ['September to November 2026', range(8, 10)], thism: ['December 2026, so far', [11]], lastm: ['November 2026', [10]], thisy: ['January to December 2026, so far', range(0, 11)], fy: ['From 1 July 2026, so far', range(6, 11)] };
 MONTHS.forEach((m, i) => { PERIOD[`m${i}`] = [`${m} 2026${i === 11 ? ', so far' : ''}`, [i]]; });
-const NAMES = { period: 'Period', who: 'Customer', gst: 'Amounts', late: 'How late' }, GST = { ex: 'Without GST', inc: 'With GST' }, LATE = { 1: '1 day or more', 7: '7 days or more', 14: '14 days or more', 21: '21 days or more' };
+const NAMES = { period: 'Period', who: 'Customer', gst: 'Amounts', late: 'How late', order: 'List first', tone: 'Tone' }, ORDER = { sum: 'The largest', late: 'The latest' }, TONE = { polite: 'Polite', firm: 'Firm' }, GST = { ex: 'Without GST', inc: 'With GST' }, LATE = { 1: '1 day or more', 7: '7 days or more', 14: '14 days or more', 21: '21 days or more' };
 const ALWAYS = { lastq: 'the last quarter', thisq: 'this quarter', last3: 'the last 3 full months', thism: 'this month', lastm: 'last month', thisy: 'this calendar year', fy: 'this financial year' };
-const always = (f, v) => (f === 'period' ? ALWAYS[v] : f === 'who' && v !== 'all' ? v : label(f, v).toLowerCase().replace('gst', 'GST')); // a period is remembered as “this month”, not as December
-const label = (f, v) => ({ period: () => PERIOD[v][0], who: () => (v === 'all' ? 'All customers' : v), gst: () => GST[v], late: () => LATE[v] })[f]();
+const always = (f, v) => (f === 'who' && got.topic === 'remind' ? '' : f === 'tone' ? `a ${v} tone` : f === 'period' ? ALWAYS[v] : f === 'who' && v !== 'all' ? v : label(f, v).toLowerCase().replace('gst', 'GST')); // a period is remembered as “this month”, not as December
+const label = (f, v) => ({ period: () => PERIOD[v][0], who: () => (v === 'all' ? 'All customers' : v), gst: () => GST[v], late: () => LATE[v], order: () => ORDER[v], tone: () => TONE[v] })[f]();
 /* What to offer in the menu: the other ways people mean the same words come first */
-const offer = (f, v, said) => ({ period: () => [...new Set([v, ...(/quarter/i.test(said) ? ['lastq', 'thisq', 'last3'] : /year/i.test(said) ? ['thisy', 'fy'] : []), 'thism', 'lastm', 'lastq', 'fy', 'thisy'])], who: () => (said && unsureWho(said) ? unsureWho(said) : ['all', ...BUYERS.map(([n]) => n)]), gst: () => ['ex', 'inc'], late: () => ['1', '7', '14', '21'] })[f]();
+const offer = (f, v, said) => ({ period: () => [...new Set([v, ...(/quarter/i.test(said) ? ['lastq', 'thisq', 'last3'] : /year/i.test(said) ? ['thisy', 'fy'] : []), 'thism', 'lastm', 'lastq', 'fy', 'thisy'])], order: () => ['sum', 'late'], tone: () => ['polite', 'firm'], who: () => (said && unsureWho(said) ? unsureWho(said) : got.topic === 'remind' ? OVERDUE.map((i) => i.who) : ['all', ...BUYERS.map(([n]) => n)]), gst: () => ['ex', 'inc'], late: () => ['1', '7', '14', '21'] })[f]();
 const unsureWho = (word) => { const l = BUYERS.filter(([n]) => n.toLowerCase().startsWith(word.toLowerCase())); return l.length > 1 ? l.map(([n]) => n) : null; };
 /* Read the question. Each field gets a value, the words it came from, or nothing: then the default is used and shown as assumed. */
 function readIt(q) {
-  const t = q.toLowerCase(), topic = /sale|sell|sold|buy|bought|revenue|spen[dt]/.test(t) ? 'sales' : /owe|overdue|late|unpaid|outstanding/.test(t) ? 'owed' : null; if (!topic) return null;
+  const t = q.toLowerCase(), topic = /remind|draft|write|letter/.test(t) ? 'remind' : /sale|sell|sold|buy|bought|revenue|spen[dt]/.test(t) ? 'sales' : /owe|overdue|late|unpaid|outstanding/.test(t) ? 'owed' : null; if (!topic) return null;
   const said = {}, hit = (f, re, v) => { const m = !said[f] && q.match(re); if (m) said[f] = { v, word: m[0].trim(), at: m.index + m[0].indexOf(m[0].trim()) }; };
   if (topic === 'sales') {
     hit('period', /(last|previous) quarter/i, 'lastq'); hit('period', /this quarter/i, 'thisq'); hit('period', /(last|past) (3|three) months/i, 'last3'); hit('period', /last month/i, 'lastm'); hit('period', /this month/i, 'thism'); hit('period', /financial year/i, 'fy'); hit('period', /this year|2026/i, 'thisy');
     MONTHS.forEach((m, i) => hit('period', new RegExp(`\\b(${m}|${m.slice(0, 3)})\\b`, m === 'May' ? '' : 'i'), `m${i}`));
     hit('gst', /\b(without|ex|excl\w*|before)\.? gst/i, 'ex'); hit('gst', /\b(with|inc\w*)\.? gst/i, 'inc');
-  } else { const m = q.match(/(more than|over|at least)? ?(\d+) days/i); if (m) said.late = { v: ['21', '14', '7', '1'].find((n) => +m[2] >= +n) ?? '1', word: m[0].trim(), at: m.index + (m[0].length - m[0].trimStart().length) }; }
+  } else if (topic === 'remind') { hit('tone', /\b(polite|friendly|kind)(ly)?\b/i, 'polite'); hit('tone', /\b(firm|strict)(ly)?\b/i, 'firm');
+  } else { hit('order', /\b(the )?(most|biggest|largest|highest)\b/i, 'sum'); hit('order', /\b(the )?(longest|oldest|latest)\b/i, 'late'); const m = q.match(/(more than|over|at least)? ?(\d+) days/i); if (m) said.late = { v: ['21', '14', '7', '1'].find((n) => +m[2] >= +n) ?? '1', word: m[0].trim(), at: m.index + (m[0].length - m[0].trimStart().length) }; }
   const name = BUYERS.map(([n]) => n).sort((a, b) => b.length - a.length).find((n) => t.includes(n.toLowerCase())); if (name) said.who = { v: name, word: q.substr(t.indexOf(name.toLowerCase()), name.length), at: t.indexOf(name.toLowerCase()) };
   else for (const [n] of BUYERS) { const w = n.split(' ')[n.startsWith('The ') ? 1 : 0], i = t.search(new RegExp(`\\b${w.toLowerCase()}\\b`)); if (i >= 0) { said.who = { v: unsureWho(w) ? null : n, word: q.substr(i, w.length), at: i }; break; } }
-  return { topic, said, fields: topic === 'sales' ? ['period', 'who', 'gst'] : ['late', 'who'] };
+  const other = topic === 'remind' && !said.who && q.match(/\b(?:to|for)\s+([A-Z][\w’']+)/); if (other) said.who = { v: null, word: other[1], at: other.index + other[0].length - other[1].length }; // a name that is no customer
+  return { topic, said, fields: { sales: ['period', 'who', 'gst'], owed: ['late', 'who', 'order'], remind: ['who', 'tone'] }[topic] };
 }
-const USUAL = { period: 'thism', who: 'all', gst: 'ex', late: '1' }; let usual = {}, picked = {}, got = null, words = {}, timer, run;
-const value = (f) => picked[f] ?? got.said[f]?.v ?? (got.said[f] ? null : usual[f] ?? USUAL[f]);
+const USUAL = { period: 'thism', who: 'all', gst: 'ex', late: '1', order: 'sum', tone: 'polite' }; let usual = {}, picked = {}, got = null, words = {}, timer, run;
+const mine = (f) => (f === 'who' && got.topic === 'remind' ? null : usual[f]); // a usual customer is for questions, never for who gets a letter
+const value = (f) => picked[f] ?? got.said[f]?.v ?? (got.said[f] ? null : mine(f) ?? (f === 'who' && got.topic === 'remind' ? OVERDUE[0].who : USUAL[f]));
 const box = promptBox($('#dock'), {
   label: 'Your question', placeholder: 'How much did we sell last month?',
   inside: '', typed: () => { box.paint([]); clearTimeout(timer); timer = setTimeout(draw, 350); }, whileBusy: () => box.note('An answer is being written. Stop it first, or wait a moment.'), stop: () => run?.stop(),
@@ -169,14 +179,15 @@ const box = promptBox($('#dock'), {
     clearTimeout(timer); draw(); const open = got?.fields.find((f) => value(f) === null); if (open) { box.note(`${icon('info', 'sm')}<span>Choose which ${got.said[open].word} you mean, then send.</span>`, 'warn'); return $(`[data-f="${open}"]`).click(); }
     const keep = got && { picked: { ...picked } }, blocks = got ? reply() : answer(text);
     box.set(''); picked = {}; words = {}; draw(); box.work(true);
-    run = ask($('#talk'), text, { blocks, doing: keep ? 'Adding up your invoices' : undefined, done: (end) => { box.work(!end); if (end && keep) again(text, keep.picked); } });
+    run = ask($('#talk'), text, { blocks, doing: !keep ? undefined : /remind|draft|write|letter/i.test(text) ? 'Writing the reminder' : 'Adding up your invoices', done: (end) => { box.work(!end); if (end && keep) again(text, keep.picked); } });
   },
 });
 $('.pb', $('#dock')).insertAdjacentHTML('beforeend', '<div class="uses" id="uses" role="group" aria-labelledby="uses-h" hidden></div>');
 box.marks = () => (got ? got.fields.filter((f) => got.said[f] && !picked[f]).map((f) => ({ start: got.said[f].at, end: got.said[f].at + got.said[f].word.length })).sort((a, b) => a.start - b.start) : []);
 function reply() {
   const v = Object.fromEntries(got.fields.map((f) => [f, value(f)])), who = v.who === 'all' ? null : v.who;
-  if (got.topic === 'owed') { const l = OVERDUE.filter((i) => i.late >= +v.late && (!who || i.who === who)), s = l.reduce((n, i) => n + i.sum, 0); return l.length ? [`**${l.length} ${l.length === 1 ? 'invoice is' : 'invoices are'} late, ${money(s)} in all.**`, { rows: l.slice(0, 3).map((i) => [i.who, `${i.no}, ${days(i.late)} late`, money(i.sum)]) }, { from: `Used: ${label('late', v.late)} late, ${label('who', v.who).toLowerCase() === 'all customers' ? 'all customers' : v.who}${l.length > 3 ? `. The 3 latest of ${l.length}` : ''}` }] : [`**Nothing is that late${who ? ` for ${who}` : ''}.**`, { from: `Used: ${label('late', v.late)}` }]; }
+  if (got.topic === 'remind') { const i = OVERDUE.find((x) => x.who === who), used = { from: `Used: ${who}, ${v.tone}` }; return i ? [`Here is a draft to **${who}**. I have not sent it.`, { quote: v.tone === 'firm' ? `Invoice ${i.no} for ${money(i.sum)} is now ${days(i.late)} late. Please pay it within 7 days, or call us today.` : reminder(i) }, used] : [`**${who} has nothing overdue,** so I wrote nothing.`, used]; }
+  if (got.topic === 'owed') { const l = OVERDUE.filter((i) => i.late >= +v.late && (!who || i.who === who)).sort((a, b) => b[v.order] - a[v.order]), s = l.reduce((n, i) => n + i.sum, 0); return l.length ? [`**${l.length} ${l.length === 1 ? 'invoice is' : 'invoices are'} late, ${money(s)} in all.**`, { rows: l.slice(0, 3).map((i) => [i.who, `${i.no}, ${days(i.late)} late`, money(i.sum)]) }, { from: `Used: ${label('late', v.late)} late, ${label('who', v.who).toLowerCase() === 'all customers' ? 'all customers' : v.who}${l.length > 3 ? `. ${v.order === 'sum' ? 'The 3 largest' : 'The 3 latest'} of ${l.length}` : ''}` }] : [`**Nothing is that late${who ? ` for ${who}` : ''}.**`, { from: `Used: ${label('late', v.late)}` }]; }
   const k = v.gst === 'inc' ? 1.1 : 1, m = PERIOD[v.period][1], of = (l) => l.reduce((n, i) => n + sales(i, who), 0) * k, total = of(m), top = who || m.length > 1 ? m.map((i) => [`${MONTHS[i]}${i === 11 ? ', so far' : ''}`, who ?? 'All customers', of([i])]) : BUYERS.map(([n]) => [n, MONTHS[m[0]], sales(m[0], n) * k]).sort((a, b) => b[2] - a[2]);
   return [`**${who ? `${who} bought ${money(total)} worth` : `Sales came to ${money(total)}`}.**`, { rows: top.slice(0, 6).map(([a, b, c]) => [a, b, money(c)]) }, { from: `Used: ${label('period', v.period)}, ${who ?? 'all customers'}, ${v.gst === 'inc' ? 'with' : 'without'} GST` }];
 }
@@ -186,8 +197,8 @@ function draw() {
   if (got) for (const f of got.fields) { const w = got.said[f]?.word; if (w !== words[f]) { if (w) delete picked[f]; words[f] = w; } } // new words win over an earlier choice
   el.hidden = !got; box.note(got ? '' : q.trim() ? '<span>Nothing to set for this question.</span>' : '<span>What it will use for your question shows here before you send.</span>');
   if (got) {
-    const free = got.fields.filter((f) => !got.said[f] && !picked[f] && !usual[f]).length, html = `<h2 id="uses-h">It will use</h2>${got.fields.map((f) => { const v = value(f), s = got.said[f]; return `<div class="use"><span id="k-${f}">${NAMES[f]}</span><button class="ui-btn ui-btn--sm" type="button" data-f="${f}" aria-haspopup="menu"><span>${v === null ? `Which ${esc(s.word)}?` : esc(label(f, v))}</span>${icon('chevron-down', 'sm')}</button><span class="use__why">${v === null ? '<span class="ui-badge ui-badge--warn">Choose one</span>' : picked[f] ? 'You chose this' : s ? `From “${esc(s.word)}”` : usual[f] ? 'Your usual' : '<span class="ui-badge ui-badge--accent">Assumed</span>'}</span></div>`; }).join('')}`;
-    if (el.dataset.is !== html) { const at = document.activeElement?.dataset?.f; el.innerHTML = html; el.dataset.is = html; $$('.use .ui-btn', el).forEach((b) => b.setAttribute('aria-label', `${NAMES[b.dataset.f]}: ${b.textContent.trim()}, ${b.nextElementSibling.textContent}. Change`)); if (at) $(`[data-f="${at}"]`, el)?.focus(); ui.say(free ? `It will assume ${got.fields.filter((f) => !got.said[f] && !picked[f] && !usual[f]).map((f) => label(f, value(f))).join(', ')}` : 'Nothing is assumed'); }
+    const free = got.fields.filter((f) => !got.said[f] && !picked[f] && !mine(f)).length, html = `<h2 id="uses-h">It will use</h2>${got.fields.map((f) => { const v = value(f), s = got.said[f]; return `<div class="use"><span id="k-${f}">${NAMES[f]}</span><button class="ui-btn ui-btn--sm" type="button" data-f="${f}" aria-haspopup="menu"><span>${v === null ? `Which ${esc(s.word)}?` : esc(label(f, v))}</span>${icon('chevron-down', 'sm')}</button><span class="use__why">${v === null ? '<span class="ui-badge ui-badge--warn">Choose one</span>' : picked[f] ? 'You chose this' : s ? `From “${esc(s.word)}”` : mine(f) ? 'Your usual' : '<span class="ui-badge ui-badge--accent">Assumed</span>'}</span></div>`; }).join('')}`;
+    if (el.dataset.is !== html) { const at = document.activeElement?.dataset?.f; el.innerHTML = html; el.dataset.is = html; $$('.use .ui-btn', el).forEach((b) => b.setAttribute('aria-label', `${NAMES[b.dataset.f]}: ${b.textContent.trim()}, ${b.nextElementSibling.textContent}. Change`)); if (at) $(`[data-f="${at}"]`, el)?.focus(); ui.say(free ? `It will assume ${got.fields.filter((f) => !got.said[f] && !picked[f] && !mine(f)).map((f) => label(f, value(f))).join(', ')}` : 'Nothing is assumed'); }
   } else el.dataset.is = '';
   box.draw();
 }

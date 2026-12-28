@@ -4,12 +4,12 @@
 Upload your logo and choose from the colours found in it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: First set-up of branding, by somebody who has a logo file and no codes
 - Avoid when: People have a brand guide: a code is exact, a picture is close
 - Gains: Nobody has to know a code; The page looks like the company after one upload; Works without a server: the picture can be read in the browser
-- Costs: A blurred or photographed logo gives colours that are slightly off; A black logo gives nothing to choose from; The most used colour is not always the brand colour
+- Costs: A blurred or photographed logo gives colours that are slightly off; A black logo gives nothing to choose from; The most used colour is not always the brand colour; No field for a code: somebody who has one is stuck
 - Seen in: Copper (fills in two brand colours from the logo), Duda (up to eight colours from the logo in the theme picker)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/from-logo.html (add `?state=no-logo`, `?state=black-only`, `?state=many-colours`, `?state=wrong-file`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/from-logo.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/from-logo-phone.jpg)
@@ -81,3 +81,12 @@ The result is a low strip that sticks to the top: band, amount, button. The drop
 - [Ready-made colour themes](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/ready-made-themes.md): Choose a finished set of four matching colours, then change one if you like.
 - [Set up from your website](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/from-your-website.md) in First-run questions and templates: Enter your web address; name, logo, hours and services are found for you to check.
 - [Brand colour with contrast check](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/contrast-checked.md): Says where text in or on your colour is hard to read, and fixes it in one press.
+
+## Tested by agents, not by people
+
+- Feel: A small wonder on first use: drop the file and the invoice looks like yours.
+- Reached 8 of 10 goals, 0.8 presses on average, ease 5.4 of 7
+- Easy: One upload filled in both colours, and both codes matched the file exactly; A small patch that was left out can be pressed in the logo; A PDF and an all white logo each got a message that says what to do
+- Hard: A code from a designer has nowhere to go; A picture with many tones gives two swatches called Red and two called Blue; Pressing a spot in the logo needs a pointer
+- Still open: Colours that are missing cannot be added with the keyboard.
+- Verdict: ship-with-caveats

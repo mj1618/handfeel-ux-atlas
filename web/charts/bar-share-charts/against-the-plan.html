@@ -21,7 +21,7 @@
   /* A chart made of rows: a real table, so the numbers are the chart. */
   .bars { display: block; width: 100%; } .bars :is(thead, tbody, tfoot) { display: block; }
   .bars tr { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: var(--sp-4); min-height: 36px; padding: 0 var(--sp-2); margin: 0 calc(-1 * var(--sp-2)); border-radius: var(--r-sm); }
-  .bars tbody tr:hover { background: var(--wash-1); } .bars :is(th, td) { padding: 0; font-weight: var(--fw-regular); text-align: left; min-width: 0; line-height: 20px; }
+  @media (hover: hover) { .bars tbody tr:hover { background: var(--wash-1); } } .bars :is(th, td) { padding: 0; font-weight: var(--fw-regular); text-align: left; min-width: 0; line-height: 20px; }
   .bars thead tr { min-height: 28px; color: var(--text-muted); font-size: var(--fs-13); } .bars .is-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .bars tfoot tr { border-top: 1px solid var(--line-press); border-radius: 0; margin-top: var(--sp-1); min-height: 44px; } .bars tfoot :is(th, td) { font-weight: var(--fw-strong); } .bars .soft { color: var(--text-muted); }
   .track { position: relative; height: 20px; } .track > * { position: absolute; top: 0; height: 100%; } .bar { background: var(--c1); border-radius: 0 3px 3px 0; } .bar.is-below { border-radius: 3px 0 0 3px; } .bar.is-rest { background: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); }
@@ -122,7 +122,7 @@
   $('#chart').addEventListener('click', (e) => { const b = e.target.closest('[data-set]'); if (b) { setting = b.dataset.set; draw(); } });
   const quit = () => { const n = setting; setting = null; draw(); $(`[data-set="${CSS.escape(n)}"]`)?.focus(); };
   $('#chart').addEventListener('keydown', (e) => { if (e.key === 'Escape' && setting) { e.preventDefault(); quit(); } });
-  $('#chart').addEventListener('submit', (e) => { e.preventDefault(); const n = Number($('.set input').value.replace(/[^\d.]/g, '')), x = DATA[what].list.find((y) => y.name === setting); if (!(n > 0)) { $('.set input').setAttribute('aria-invalid', 'true'); ui.say('Enter an amount above zero'); return; } x.plan = Math.round(n); setting = null; draw(); const th = $(`[data-k="${CSS.escape(x.name)}"] th`); th.tabIndex = -1; th.style.outline = 'none'; th.focus({ preventScroll: true }); ui.toast(`Plan for ${x.name}: ${dollars(x.plan)}`, { action: 'Undo', onAction() { x.plan = null; draw(); } }); });
+  $('#chart').addEventListener('submit', (e) => { e.preventDefault(); const n = Math.round(Number($('.set input').value.replace(/[^\d.]/g, ''))), x = DATA[what].list.find((y) => y.name === setting); if (!(n > 0)) { $('.set input').setAttribute('aria-invalid', 'true'); ui.say('Enter an amount above zero'); return; } x.plan = n; setting = null; draw(); const th = $(`[data-k="${CSS.escape(x.name)}"] th`); th.tabIndex = -1; th.style.outline = 'none'; th.focus({ preventScroll: true }); ui.toast(`Plan for ${x.name}: ${dollars(x.plan)}`, { action: 'Undo', onAction() { x.plan = null; draw(); } }); });
   $('#ask button').addEventListener('click', () => { DATA.sales.list.forEach((x) => { x.plan = x.was || null; }); draw(); ui.toast('Last year is now the plan', { action: 'Undo', onAction() { DATA.sales.list.forEach((x) => { x.plan = null; }); draw(); } }); });
   onPick('what', (v) => { what = v; setting = null; draw(); }); onPick('unit', (v) => { unit = v; draw(); });
   draw();

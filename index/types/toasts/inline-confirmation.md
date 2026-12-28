@@ -87,9 +87,9 @@ The same rows. "Paid" shrinks to the tick alone, and Undo keeps a 44 px target. 
 
 ## Tested by agents, not by people
 
-- Feel: The calmest one: the answer is where you pressed and nothing runs out.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 6.7 of 7
-- Easy: The only option that did all five goals at both widths; Fewest presses for the hard goal and after the break; Nothing is covered on a phone
-- Hard: Finished rows stay in the way until they are hidden, so the list needs scrolling; A failed row that is out of sight is only a red number on the tab
+- Feel: The calmest one: the answer is where you pressed, nothing moves and nothing runs out.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.8 of 7
+- Easy: The only option that did all five goals at both widths; Fewest presses for the hard goal and after the break; Enter, Enter, Shift+Tab, Enter takes back the last one without a mouse
+- Hard: Finished rows stay between the open ones until they are hidden, so a longer list needs scrolling; A failed row that is out of sight is only a red number on the tab; After "Hide them" the way back is the Paid tab
 - Still open: A late error is easy to miss when the person has left the list
 - Verdict: ship

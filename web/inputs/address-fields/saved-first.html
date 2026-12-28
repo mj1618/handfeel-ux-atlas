@@ -41,12 +41,12 @@
   let book = [
     { id: 'home', name: 'Home', who: me, line2: 'Flat 5', line1: '14 Mill Lane', town: 'Ashbridge', code: 'AX4 2LN', def: true, used: '12 Dec' },
     { id: 'work', name: 'Work', who: me, line2: 'Pell & Rowe, 2nd floor', line1: '51 High Street', town: 'Ashbridge', code: 'AX4 1NG', used: '3 Nov' },
-    { id: 'mum', name: 'Mum and Dad', who: 'Lakshmi Raghunathan', line2: '', line1: '8 Church Row', town: 'Lower Cray', code: 'AX7 3JU', used: '18 Oct' },
+    { id: 'mum', name: 'Mum and Dad', who: 'Lakshmi Raghunathan', line2: '', line1: '27 Station Road', town: 'Ashbridge', code: 'AX4 1AD', used: '18 Oct' },
   ];
   if (s === 'one') book = book.slice(0, 1);
   if (s === 'none') book = [];
   if (s === 'many' || s === 'cannot-deliver') book.push({ id: 'isle', name: 'Holiday house', who: me, line2: '', line1: 'Seaview, Harbour Road', town: 'St Orran', code: 'AX19 7TT', used: '2 Aug', no: 'We do not deliver to AX19. The nearest pick-up point is Port Cray.' });
-  if (s === 'many') [['Malik Osei', '3 Station Road', 'AX4 1AA'], ['Warehouse', 'Unit 12, Kingfisher Court', 'AX4 8QE'], ['Rosa and Tom', '27 Station Road', 'AX4 1AD'], ['Imogen Kerr-Whitfield', '40 Millbrook Road', 'AX4 6RD'], ['Bellbird Primary School, front office', '1 School Lane', 'AX4 5EW'], ['Ailsa McKinnon', '19 Orchard Rise', 'AX4 7PL'], ['Old flat', '6 Quay Street', 'AX4 3AH'], ['Uncle Dev', '72 London Road', 'AX4 9BB']].forEach(([name, line1, code], i) => book.push({ id: `x${i}`, name, who: /Warehouse|School|Old/.test(name) ? me : name, line2: '', line1, town: 'Ashbridge', code }));
+  if (s === 'many') [['Malik Osei', '3 Station Road', 'AX4 1AA'], ['Warehouse', 'Unit 12, Kingfisher Court', 'AX4 8QE'], ['Rosa and Tom', '9 Kingfisher Court', 'AX4 8QE'], ['Imogen Kerr-Whitfield', '40 Millbrook Road', 'AX4 6RD'], ['Bellbird Primary School, front office', '1 School Lane', 'AX4 5EW'], ['Ailsa McKinnon', '19 Orchard Rise', 'AX4 7PL'], ['Old flat', '6 Quay Street', 'AX4 3AH'], ['Uncle Dev', '72 London Road', 'AX4 9BB']].forEach(([name, line1, code], i) => book.push({ id: `x${i}`, name, who: /Warehouse|School|Old/.test(name) ? me : name, line2: '', line1, town: 'Ashbridge', code }));
   const ok = () => book.filter((a) => !a.no);
   let sel = (ok().find((a) => a.def) ?? ok()[0])?.id ?? '', edit = null, all = false, q = '', same = true, bill = sel, done = false;
   const line = (a) => [a.line2, a.line1, a.town, a.code.replace(' ', '\u00a0')].filter(Boolean).join(', ');
@@ -64,20 +64,25 @@
       root.innerHTML = `<section class="done"><div><h2>Deliver to</h2><p><b>${esc(a.name)}</b></p><p>${esc(a.who)}</p><p>${esc(line(a))}</p></div><button class="ui-btn" type="button" data-change>Change</button></section><p class="ui-small ui-muted" style="margin:0">Billing address: ${same ? 'same as delivery' : esc(line(b))}</p>`;
       $('[data-change]').focus(); return;
     }
+    root.innerHTML = `<fieldset class="book"><legend>Deliver to</legend>${(all || q) && !edit ? `<div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" value="${esc(q)}" placeholder="Name, street or postcode" aria-label="Find a saved address"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>` : ''}<div class="places">${places()}</div></fieldset>
+      ${book.length ? `<div class="bill"><label class="ui-choice"><input class="ui-check" type="checkbox" id="same"${same ? ' checked' : ''}><span>Use the same address for the bill</span></label>${billing()}</div><div>${label()}</div>` : ''}`;
+    if (focus) $(focus)?.focus();
+  }
+  const billing = () => same ? '' : `<div class="ui-field"><label class="ui-label" for="bill">Billing address</label><span class="ui-select"><select id="bill">${book.map((a) => `<option value="${a.id}"${a.id === bill ? ' selected' : ''}>${esc(a.name)}: ${esc(line(a))}</option>`).join('')}</select></span></div>`;
+  /* The rows on their own, so that searching never rebuilds the search field */
+  function places() {
     const hits = book.filter((a) => !q || ui.matches(`${a.name} ${a.who} ${line(a)} ${a.code}`, q)), cut = !all && !q && book.length > SHOW + 1;
     const shown = cut ? [...hits.slice(0, SHOW), ...hits.slice(SHOW).filter((a) => a.id === sel)] : hits;
     const rows = shown.map((a) => edit === a.id ? form(a) : `<div class="place"><label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="${a.id}"${a.id === sel ? ' checked' : ''}${a.no ? ` disabled aria-describedby="why-${a.id}"` : ''}><span class="ui-choice__text"><span class="place__name">${q ? ui.mark(a.name, q) : esc(a.name)}${a.def ? '<span class="ui-badge">Default</span>' : ''}${a.once ? '<span class="ui-badge">This order only</span>' : ''}</span>${a.who !== a.name ? `<span>${esc(a.who)}</span>` : ''}<span class="ui-muted">${q ? ui.mark(line(a), q) : esc(line(a))}</span>${a.no ? `<span class="why" id="why-${a.id}">${esc(a.no)}</span>` : ''}</span></label><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit="${a.id}" aria-label="Edit ${esc(a.name)}">Edit</button></div>`).join('');
-    root.innerHTML = `<fieldset class="book"><legend>Deliver to</legend>${all || q ? `<div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" value="${esc(q)}" placeholder="Name, street or postcode" aria-label="Find a saved address"></div>` : ''}<div class="places">${rows || (q ? `<p class="none">No saved address matches “${esc(q)}”</p>` : '')}${cut ? `<button class="ui-btn ui-btn--ghost add" type="button" data-all>${ui.icon('chevron-down')}Show all ${book.length} addresses</button>` : ''}${edit === 'new' ? form({ who: '', name: '' }) : `<button class="ui-btn ui-btn--ghost add" type="button" data-new>${ui.icon('plus')}Add a new address</button>`}</div></fieldset>
-      ${book.length ? `<div class="bill"><label class="ui-choice"><input class="ui-check" type="checkbox" id="same"${same ? ' checked' : ''}><span>Use the same address for the bill</span></label>${same ? '' : `<div class="ui-field"><label class="ui-label" for="bill">Billing address</label><span class="ui-select"><select id="bill">${book.map((a) => `<option value="${a.id}"${a.id === bill ? ' selected' : ''}>${esc(a.name)}: ${esc(line(a))}</option>`).join('')}</select></span></div>`}</div><div>${label()}</div>` : ''}`;
-    if (focus) $(focus)?.focus();
+    return `${rows || (q ? `<p class="none">No saved address matches “${esc(q)}”</p>` : '')}${cut ? `<button class="ui-btn ui-btn--ghost add" type="button" data-all>${ui.icon('chevron-down')}Show all ${book.length} addresses</button>` : ''}${edit === 'new' ? form({ who: '', name: '' }) : `<button class="ui-btn ui-btn--ghost add" type="button" data-new>${ui.icon('plus')}Add a new address</button>`}`;
   }
   const label = () => { const a = book.find((x) => x.id === sel); return a ? `<button class="ui-btn ui-btn--primary go" type="button" data-go${edit ? ' hidden' : ''}>Deliver to ${esc(a.name)}</button>` : ''; };
   root.addEventListener('change', (e) => {
     if (e.target.name === 'to') { sel = e.target.value; const g = $('[data-go]'); if (g) g.textContent = `Deliver to ${book.find((a) => a.id === sel).name}`; }
-    if (e.target.id === 'same') { same = e.target.checked; bill = same ? sel : (book.find((a) => a.def)?.id ?? sel); draw('#same'); }
+    if (e.target.id === 'same') { same = e.target.checked; bill = same ? sel : (book.find((a) => a.def)?.id ?? sel); $('.bill .ui-field')?.remove(); $('.bill').insertAdjacentHTML('beforeend', billing()); }
     if (e.target.id === 'bill') bill = e.target.value;
   });
-  root.addEventListener('input', (e) => { if (e.target.id === 'find') { q = e.target.value; const at = e.target.selectionStart; draw('#find'); $('#find').setSelectionRange(at, at); ui.say(`${root.querySelectorAll('.place').length} addresses`); } else if (e.target.value?.trim()) { const er = document.getElementById(`${e.target.id}-e`); if (er) { er.hidden = true; e.target.removeAttribute('aria-invalid'); } } });
+  root.addEventListener('input', (e) => { if (e.target.id === 'find') { q = e.target.value; $('.places').innerHTML = places(); const n = root.querySelectorAll('.place').length; ui.say(`${n} ${n === 1 ? 'address' : 'addresses'}`); } else if (e.target.value?.trim()) { const er = document.getElementById(`${e.target.id}-e`); if (er) { er.hidden = true; e.target.removeAttribute('aria-invalid'); } } });
   root.addEventListener('click', (e) => {
     const t = e.target.closest('button'); if (!t) return;
     if (t.dataset.edit) { edit = t.dataset.edit; draw('#f-who'); }
@@ -90,8 +95,8 @@
   });
   root.addEventListener('submit', (e) => {
     e.preventDefault(); const v = Object.fromEntries(['who', 'line1', 'line2', 'town', 'code', 'name'].map((k) => [k, document.getElementById(`f-${k}`).value.trim()])); let first;
-    v.code = v.code.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^(.+)(.{3})$/, '$1 $2');
-    for (const [k, t] of [['who', 'Enter the full name'], ['line1', 'Enter the street and number'], ['town', 'Enter the town or city'], ['code', 'Enter the postcode']]) { const er = document.getElementById(`f-${k}-e`), i = document.getElementById(`f-${k}`); er.hidden = !!v[k]; er.lastElementChild.textContent = t; if (!v[k]) { i.setAttribute('aria-invalid', true); first ??= i; } }
+    v.code = v.code.toUpperCase().replace(/[^A-Z0-9 ]/g, '').replace(/^([A-Z]{1,2}\d[A-Z\d]?) *(\d[A-Z]{2})$/, '$1 $2');
+    for (const [k, t] of [['who', 'Enter the full name'], ['line1', 'Enter the street and number'], ['town', 'Enter the town or city'], ['code', 'Enter the postcode']]) { const er = document.getElementById(`f-${k}-e`), i = document.getElementById(`f-${k}`); const half = k === 'code' && v.code && !/^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/.test(v.code); er.hidden = !!v[k] && !half; er.lastElementChild.textContent = half ? 'Enter the full postcode, such as AX4 2LN' : t; if (!v[k] || half) { i.setAttribute('aria-invalid', true); first ??= i; } }
     if (first) { first.focus(); return; }
     v.name ||= v.line1; const def = document.getElementById('f-def')?.checked;
     let a = book.find((x) => x.id === edit); if (a) Object.assign(a, v); else { a = { id: `n${Date.now()}`, ...v, once: !document.getElementById('f-keep').checked }; book.push(a); all = all || book.length > SHOW + 1 && all; }

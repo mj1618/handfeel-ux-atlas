@@ -1,0 +1,143 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "operator with thin gloves, called over to a fast line",
+      "tasks": [
+        {
+          "task": "Change the speed to 45 without being signed in",
+          "completed": true,
+          "steps": 9,
+          "note": "After the PIN the speed was open at once. The last line names the change."
+        },
+        {
+          "task": "Change the seal temperature, which needs a supervisor",
+          "completed": true,
+          "steps": 7,
+          "note": "Done with the PIN of the supervisor. As operator, the need for a supervisor showed only after signing in."
+        },
+        {
+          "task": "Stop the line without signing in, then start it",
+          "completed": true,
+          "steps": 6,
+          "note": "The line started with the last digit of the PIN, without a press on Start."
+        },
+        {
+          "task": "Find out who made the last change",
+          "completed": true,
+          "steps": 0,
+          "note": "It stands under the chart."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "The badge or the last digit of the PIN started the machine by itself.",
+          "fixed": true,
+          "fix": "Signing in only unlocks Start line. It asks whether everybody is clear, and the start needs its own press."
+        },
+        {
+          "severity": "major",
+          "what": "After a minute an open value was thrown away. The only warning was a small grey counter, and afterwards the screen said nothing.",
+          "fixed": true,
+          "fix": "The last 15 seconds are a warning in words and announced. Afterwards the panel says that it signed out and which value was not changed."
+        },
+        {
+          "severity": "major",
+          "what": "Seal temperature had the same padlock as the rest and asked for your badge. That it needs a supervisor came one step too late.",
+          "fixed": true,
+          "fix": "The list and the first prompt name the supervisor."
+        },
+        {
+          "severity": "minor",
+          "what": "After Cancel, Set and Sign out the keyboard focus was lost.",
+          "fixed": true,
+          "fix": "It goes back to the button that opened the step."
+        },
+        {
+          "severity": "minor",
+          "what": "The last change was announced again at every redraw, and Stop on a stopped line replaced it.",
+          "fixed": true,
+          "fix": "It is written only when it changes, and Stop on a stopped line leaves it alone."
+        },
+        {
+          "severity": "minor",
+          "what": "At the highest value plus did nothing and gave no reason, and an unchanged value offered Keep it beside Cancel.",
+          "fixed": true,
+          "fix": "The line below says that this is the highest or the lowest. The button names the value: Keep 42."
+        },
+        {
+          "severity": "minor",
+          "what": "Small text in the badge field had a contrast of 4.28 in the nightwatch theme.",
+          "fixed": true,
+          "fix": "It uses the normal text colour."
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "shift operator at a running line, supervisor two machines away",
+    "feel": "I pressed Change, typed my PIN and was in the speed already, not back at the start. Stop never asked who I was.",
+    "easy": [
+      "Signing in is part of the change: after the PIN the setting I had pressed was open.",
+      "Stop line worked at once without an account, and also while a value was open.",
+      "Start line asks for a badge, then whether everybody is clear, and still needs its own press.",
+      "The supervisor agrees for one change only, and the last line names both people: Anna Keller, agreed by Maria Lindqvist."
+    ],
+    "hard": [
+      "Only the very last change is shown. After I stopped the line and then changed the speed, who had stopped it was nowhere to be found.",
+      "A saved value has no undo. Going back means Change again and stepping to the old number from memory or from the last line.",
+      "For the seal temperature an operator goes through the same badge and PIN screen twice. Only the title and one line of small text change."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 5,
+      "forgiveness": 4,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Change the speed to 45 without being signed in",
+        "completed": true,
+        "steps": 11,
+        "note": "Change, four digits, plus three times and Set to 45 would be 9. I went one too far on purpose and came back. The button always names the value it will set."
+      },
+      {
+        "task": "Change the seal temperature, which needs a supervisor",
+        "completed": true,
+        "steps": 6,
+        "note": "Change, my badge, the supervisor’s badge, minus twice, Set to 148. My own PIN in the second step was refused with a clear reason."
+      },
+      {
+        "task": "Stop the line without signing in, then start it",
+        "completed": true,
+        "steps": 7,
+        "note": "Stop is one press. Starting took Start line, four digits and Start line again."
+      },
+      {
+        "task": "Find out who made the last change",
+        "completed": true,
+        "steps": 0,
+        "note": "It stands under the chart with old value, new value, name and time. Together with the warning before signing out this is why feedback is 5."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 56,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.02
+    },
+    "openIssues": [
+      "No blind first-use result exists yet, and an everyday component needs one before the verdict can be ship.",
+      "There is no list of earlier changes: each new one replaces the line, and a stop is lost from view after the next setting.",
+      "The three Change buttons have the same name for a screen reader. Only their place says which setting they belong to.",
+      "Use with gloves, the real badge reader and the real emergency stop cannot be judged in a browser."
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

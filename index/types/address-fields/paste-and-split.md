@@ -11,7 +11,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One paste instead of seven; Works without an address service; Nothing is lost: what found no place is listed
 - Costs: The split is a guess, and somebody has to look at it; Takes more room than a form alone; Rules for every country take work
 - Seen in: Pirate Ship
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/paste-and-split.html (add `?state=two-addresses`, `?state=incomplete`, `?state=nothing-found`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/paste-and-split.html (add `?state=empty`, `?state=two-addresses`, `?state=incomplete`, `?state=nothing-found`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/paste-and-split.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/paste-and-split-phone.jpg)
 
 ## Anatomy

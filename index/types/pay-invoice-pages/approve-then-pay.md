@@ -4,7 +4,7 @@
 Check the invoice, add a note, and send it to a colleague who pays.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. An invoice page only offers Pay, and approval lives in the accounting tools of larger companies. A small company forwards the email, and the payer has to ask whether it is right. Here the invoice page takes the approval, the note and the booking, and hands them to the payer. Closest: approving from an email, and naming another payer. We found no product where the receiver does both on the page. It could fail if the link reaches the wrong hands, or if approvals must stay in the company system.
 
@@ -39,7 +39,7 @@ A new idea of this library, not seen in a product yet. An invoice page only offe
 - Approving takes no money and does not mark the invoice as paid
 - The payer can ask the approver a question. The invoice waits, and the answer is added to the note
 - "Something is wrong" goes to the sender with a reason and a sentence. Nobody is asked to pay, and reminders stop
-- Priya can take it back until it is paid. The payer's page then says so
+- Priya can take it back until it is paid. The payer's page then says so, and her note and booking are still filled in
 - "I pay it myself" turns the panel into the payment on the same page
 - The sender sees that it was approved and by whom, not the notes between colleagues
 - Reminders go to the person who has it now
@@ -78,6 +78,7 @@ Invoice first, then the panel. A bar at the bottom shows the amount and "Pass it
 - "Take it back", not "Revoke approval"
 - Email subject: "Priya Nair approved this. Please pay Alder Joinery $4,620.00"
 - "Only Priya sees it. Alder Joinery does not."
+- "with your note" only when there is one
 
 ## The same job elsewhere
 
@@ -92,3 +93,12 @@ Invoice first, then the panel. A bar at the bottom shows the amount and "Pass it
 - [Share checkout with the payer](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
 - [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
 - [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
+
+## Tested by agents, not by people
+
+- Feel: The best way to hand a bill on, and a detour for somebody who just wants to pay.
+- Reached 10 of 10 goals, 2.7 presses on average, ease 5.2 of 7
+- Easy: One press sends it to the person who paid last time; The payer sees who approved it, the note and the booking; "Something is wrong" goes to the sender instead of into a payment
+- Hard: Four presses to pay it yourself, six on a phone; The payer still has to do the whole payment after that
+- Still open: Only right where one person checks and another pays. Others lose two presses; Needs the sender to look after names and emails of people at the customer
+- Verdict: ship-with-caveats

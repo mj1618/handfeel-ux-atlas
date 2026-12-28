@@ -90,9 +90,8 @@ Areas become folding rows with their tasks right under them, one open at a time.
 
 ## Tested by agents, not by people
 
-- Feel: A long list that does not feel long. The area names do the sorting.
-- Reached 10 of 10 goals, 2 presses on average, ease 6 of 7
-- Easy: Finding a task by its subject; Leaving a task half done and seeing what is missing; The filled button when no area stands out
-- Hard: Judging how long the rest takes; Areas that are closed hide their waiting tasks behind a short “1 waiting”
-- Still open: No total time for the tasks that are left.
+- Feel: Eleven tasks look like four small jobs. Orderly rather than exciting, and easy to come back to.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.6 of 7
+- Easy: Finding a task by its subject; Carrying on with the next task without looking for it; Seeing half-done and waiting work
+- Hard: The minutes of a single task are not shown on a phone; A locked task is only text, without a link to what it waits for
 - Verdict: ship

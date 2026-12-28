@@ -11,7 +11,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press for a known address, none for the default; The person sees who gets it and where before paying; New and edited addresses stay in the same place
 - Costs: Needs an account and a place to keep the addresses; Old addresses pile up and get picked by mistake; A long list pushes the button down the page
 - Seen in: Shop Pay, Stripe Address Element with contacts
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/saved-first.html (add `?state=none`, `?state=many`, `?state=new`, `?state=edit`, `?state=cannot-deliver`, `?state=chosen`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/saved-first.html (add `?state=one`, `?state=none`, `?state=many`, `?state=new`, `?state=edit`, `?state=cannot-deliver`, `?state=chosen`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/saved-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/saved-first-phone.jpg)
 
 ## Anatomy

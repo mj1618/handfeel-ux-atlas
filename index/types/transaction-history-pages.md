@@ -3,26 +3,26 @@
 
 Find a payment, understand what it was, and sort or prove it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: transactions page, payment history, account activity, bank feed, activity feed, statement page, ledger list, payments list, spending breakdown, recurring payments.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If people look now and then what came in and went out, mostly on a phone: **Transactions grouped by day** (`transactions-grouped-by-day`). They remember the day, not the sum. It needs no learning. Not sure? Start here.
-- If lines are checked against a statement, or somebody asks why the balance is what it is: **Transaction table with running balance** (`transaction-table-with-running-balance`). Only this layout shows the balance after every line, and where a month starts and ends.
+- If lines are checked against a statement, or somebody asks why the balance is what it is: **Transaction table with running balance** (`transaction-table-with-running-balance`). The balance stands beside every line. In the other layouts it takes a search and opening the payment.
 - If somebody has to add receipts, categories or answers to many payments in one go: **Transaction list with detail panel** (`transaction-list-with-detail-panel`). The next unfinished payment is one press away, and the place in the list is never lost.
-- If the question is where the money went, and whether that is more than usual: **Spending by category** (`spending-by-category`). The sums lead. It is only as good as the sorting, so moving a payment must be easy.
-- If the question is what we pay again and again, and what got dearer: **Transactions by merchant** (`transactions-by-merchant`). A price rise or a payment that did not come only shows when one name is one line.
+- If the question is where the money went, and whether that is more than usual: **Spending by category** (`spending-by-category`). The one layout that names the dearer category and its cause in one press. It is only as good as the sorting.
+- If the question is what we pay again and again, and what got dearer: **Transactions by merchant** (`transactions-by-merchant`). It gives the old price, the new one and the yearly cost before anybody searches. Elsewhere you must already suspect the name.
 - If you want two of them: **Transactions grouped by day** (`transactions-grouped-by-day`). Make the list by day or the table the page, and category and merchant a second tab. Keep one search and one payment panel for all.
 
 ## Compare
 
 | Option | Check against a paper statement | Add ten receipts in a row | See where the money went | Notice a price rise | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Transactions grouped by day | Day sums only, no balance | Open, close, open the next | In and out per month | No | Same list, nothing lost | Low |
-| Transaction table with running balance | Yes, line by line | Open, close, open the next | Filter one category at a time | No | Balance under each sum | Medium: balance must be right |
-| Transaction list with detail panel | Balance of one payment only | Attach, Next, Attach, Next | No | No | List, then a page each | Highest: list, panel, work piles |
+| Transactions grouped by day | Day sums only, no balance | Open, close, open the next | One category at a time, monthly | Only if you search the name | Same list, nothing lost | Low |
+| Transaction table with running balance | Yes, line by line | Open, close, open the next | Filter one category at a time | Only if you search the name | Balance under each sum | Medium: balance must be right |
+| Transaction list with detail panel | Balance of one payment only | Attach, Next, Attach, Next | No | Only if you search the name | List, then a page each | Highest: list, panel, work piles |
 | Spending by category | No, order is lost | Open, close, open the next | Yes, compared with usual | Only for a whole category | Bars move under the names | Medium, plus good sorting |
 | Transactions by merchant | No, order is lost | One name at a time | By name, not by purpose | Yes, and missing payments | Months strip is left out | High: names and rhythm |
 
@@ -30,27 +30,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Transactions grouped by day (`transactions-grouped-by-day`)
 
-Payments listed under their day, newest first, with what came in and went out that day. Best for: Everybody who just wants to look: bank apps, wallets, small businesses, phones. Avoid when: People tick lines off against a statement, or compare sums across weeks.
+Payments listed under their day, newest first, with what came in and went out that day. Best for: Everybody who just wants to look: bank apps, wallets, small businesses, phones. Avoid when: People tick lines off against a statement, or compare sums across weeks. In the test: Calm and familiar. You find a payment by its day or its sum, and the phone has the same list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-grouped-by-day.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transactions-grouped-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transactions-grouped-by-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/transactions-grouped-by-day.html)
 
 ### 2. Transaction table with running balance (`transaction-table-with-running-balance`)
 
-One month as a table: date, name, out, in, and the balance after every line. Best for: Bookkeepers, treasurers and owners who check the account against a statement. Avoid when: Most people come on a phone, or several accounts are mixed in one list.
+One month as a table: date, name, out, in, and the balance after every line. Best for: Bookkeepers, treasurers and owners who check the account against a statement. Avoid when: Most people come on a phone, or several accounts are mixed in one list. In the test: Dry and exact. The balance is simply there, and searching for a balance finds its line.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transaction-table-with-running-balance.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transaction-table-with-running-balance.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transaction-table-with-running-balance-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/transaction-table-with-running-balance.html)
 
 ### 3. Transaction list with detail panel (`transaction-list-with-detail-panel`)
 
-A list at the left; the chosen payment with receipt, category and note at the right. Best for: Working through many: receipts at the end of the month, card payments of a team. Avoid when: People come for a quick look, or mostly on a phone.
+A list at the left; the chosen payment with receipt, category and note at the right. Best for: Working through many: receipts at the end of the month, card payments of a team. Avoid when: People come for a quick look, or mostly on a phone. In the test: A workplace. The next payment is always one press away and the list never moves.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transaction-list-with-detail-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transaction-list-with-detail-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transaction-list-with-detail-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/transaction-list-with-detail-panel.html)
 
 ### 4. Spending by category (`spending-by-category`)
 
-Categories with sum and bar, largest first. Each opens to show its payments. Best for: Owners and private people who ask where the money went this month. Avoid when: People look for one payment, or half of the payments have no category.
+Categories with sum and bar, largest first. Each opens to show its payments. Best for: Owners and private people who ask where the money went this month. Avoid when: People look for one payment, or half of the payments have no category. In the test: It answers before you ask: the words "more than usual" do the work, not the bars.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/spending-by-category.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/spending-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/spending-by-category-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/spending-by-category.html)
 
 ### 5. Transactions by merchant (`transactions-by-merchant`)
 
-One line per payee: how often, usual sum, twelve small bars and what comes next. Best for: Finding forgotten subscriptions, price rises and payments that did not come. Avoid when: Most payees are paid only once, or people look for a certain day.
+One line per payee: how often, usual sum, twelve small bars and what comes next. Best for: Finding forgotten subscriptions, price rises and payments that did not come. Avoid when: Most payees are paid only once, or people look for a certain day. In the test: It tells you things you did not think of asking. For a single payment it is one step longer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-by-merchant.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transactions-by-merchant.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transactions-by-merchant-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/transactions-by-merchant.html)
 
 ## Pitfalls
@@ -65,6 +65,31 @@ One line per payee: how often, usual sum, twelve small bars and what comes next.
 - The same sum twice with no hint whether that is a mistake or two coffees.
 - Export that ignores the filters, or leaves out the bank text.
 - Comparing a month that is not over with a whole one: "38% less than November" on the 12th means nothing.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for People look up a payment now and then, also on a phone: **Transactions grouped by day**. Every look-up took 2 to 5 presses at both widths, and nothing is lost on the phone.
+- Best for Checking the balance, or explaining it: **Transaction table with running balance**. The balance after the wages was there without a press. The others needed 3 or 4.
+- Best for Working through many payments at a desk: **Transaction list with detail panel**. Fewest presses to look up and sort (4) and to get a proof (3), because the first result opens itself.
+- Best for What cost more this month, and why: **Spending by category**. One press at both widths. By day it took 13 at 1280 and a lot of guessing, and failed at 390; the other three did not get there.
+- Best for Subscriptions and price rises: **Transactions by merchant**. Old price, new price and yearly cost are on the page before any press. The others need the name first.
+
+Goals:
+1. A name I have never heard of took 64.90. Who bought it and where, then put it with the meals.
+2. The office shop says our 418.60 never arrived. Get something I can send them.
+3. One kind of cost jumped this month. Which, and what did it?
+4. Pixelform costs us more than it did. Since when, and how much?
+5. How much money was left right after the wages went out on 9 December?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Transactions grouped by day | 5/5 | 5.4 | 4/5 | 4.8 | 4/5 | 3.4 | 4/5 | 4.6 | 6 |
+| Transaction table with running balance | 4/5 | 2.4 | 4/5 | 5.4 | 4/5 | 2.2 | 4/5 | 4.8 | 0 |
+| Transaction list with detail panel | 4/5 | 2.4 | 4/5 | 5.2 | 4/5 | 2.8 | 4/5 | 4.6 | 0 |
+| Spending by category | 5/5 | 3 | 5/5 | 6 | 5/5 | 3 | 5/5 | 5.8 | 0 |
+| Transactions by merchant | 4/5 | 2.8 | 4/5 | 4.8 | 4/5 | 2.8 | 4/5 | 4.8 | 0 |
 
 ## Often used with it
 

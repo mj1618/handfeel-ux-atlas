@@ -37,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Only one line is open. Escape or Close puts it back unchanged
 - A mouse or finger choice closes the line at once. With arrow keys it closes on Enter, so nobody chooses by passing over
 - If another address changes the price or the day, a note says "The total is now $174.00 instead of $155.50" before anybody pays
+- A refused card opens its line with "This card was not accepted. Nothing was taken." and the focus on "Add a card". Address and day stay as they were, and Pay still works for a second try
 - An expired card is not chosen quietly: its line says so, its choices are open and Pay waits
 - Pay also waits while a new address or card is half filled in
 - Ask for the security code or a sign-in again after a long time, on a new device or for a new address
@@ -47,6 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Default: three lines, ready to pay
 - Change address: saved addresses open
 - Card expired: marked line, other cards, "Add a card"
+- Refused: the card line is open with the reason, and Add a card has the focus
 - Price changed: note with the old and the new total
 - Paid, with a way to cancel
 

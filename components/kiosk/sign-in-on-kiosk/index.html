@@ -25,7 +25,7 @@
   .sik-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; } .sik-pad button { height: 96px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-size: 40px; font-weight: 600; } .sik-pad button:active { background: var(--accent); color: var(--on-accent); } .sik-pad .is-word { font-size: 24px; }
   .sik-card { margin-top: 40px; padding: 36px; border-radius: 28px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); } .sik-card b { display: block; font-size: 72px; line-height: 80px; font-weight: 700; letter-spacing: -.02em; } .sik-card div { margin-top: 18px; padding-top: 18px; border-top: 2px solid var(--border); font-weight: 600; }
   .sik-shop { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 32px; } .sik-shop button { height: 210px; padding: 24px; border-radius: 22px; background: color-mix(in srgb, var(--c) 20%, var(--surface)); text-align: left; font-weight: 700; display: flex; flex-direction: column; justify-content: flex-end; } .sik-shop small { font-size: 20px; line-height: 28px; font-weight: 500; } .sik-shop button.is-in { box-shadow: inset 0 0 0 5px var(--c); }
-  .sik-still { position: absolute; inset: 0; display: grid; place-content: center; gap: 24px; padding: 60px; text-align: center; background: color-mix(in srgb, var(--bg) 94%, transparent); } .sik-still b { font-size: 150px; line-height: 150px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sik-still { position: absolute; inset: 0; display: grid; place-content: center; gap: 24px; padding: 60px; text-align: center; background: var(--bg); } .sik-still b { font-size: 150px; line-height: 150px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .sik button:focus-visible { outline-width: 5px; outline-offset: 4px; }
   @media (prefers-reduced-motion: reduce) { .sik * { animation: none !important; } }
 </style>
@@ -38,7 +38,7 @@
   const eur = (n) => '€' + n.toFixed(2);
   const PIC = `<svg viewBox="0 0 320 330" aria-hidden="true"><g class="is-phone"><rect x="96" y="20" width="128" height="236" rx="22" fill="var(--text)"/><rect x="105" y="30" width="110" height="216" rx="14" fill="var(--surface)"/><g fill="var(--text)"><path d="M124 88h72v8h-72zM124 100h72v4h-72zM124 108h72v10h-72zM124 122h72v4h-72zM124 130h72v8h-72zM124 142h72v5h-72z"/></g><circle cx="160" cy="58" r="12" fill="var(--accent)"/><rect x="132" y="164" width="56" height="8" rx="4" fill="var(--border)"/></g><path d="M50 270h220l22 44a8 8 0 0 1-8 12H36a8 8 0 0 1-8-12z" fill="var(--text)"/><path d="M80 292h160" stroke="var(--bad)" stroke-width="7" stroke-linecap="round"/></svg>`;
   const GOODS = [['Coffee', 3.2, 4], ['Sandwich', 6.4, 2], ['Orange juice', 3.9, 6], ['Fruit salad', 4.8, 5]];
-  let at = '', num = '', bad = '', me = null, cart = [], voucher = false, quiet = 0, tick = 0, still = 0;
+  let at = '', num = '', bad = '', me = null, cart = [], voucher = false, quiet = 0, tick = 0, still = 0, shownAt = 0;
   const b = (go, t, c = '') => `<button type="button" class="sik-big ${c}" data-go="${go}">${t}</button>`;
   const total = () => Math.max(0, cart.reduce((s, i) => s + GOODS[i][1], 0) - (voucher ? 5 : 0));
   const PAGES = {
@@ -51,16 +51,21 @@
     bye: () => `<h1 tabindex="-1">Thank you${me?.full ? ', Anna' : ''}</h1><p>${me ? `You collected ${Math.round(total() * 10)} points. ` : ''}This screen forgets you when you are done.</p><div class="sik-card"><p>Your order number</p><b>47</b></div><div class="sik-two">${b('leave', 'Done', 'is-main')}</div>`,
   };
   function show(next) {
+    if (next !== at || still) shownAt = performance.now();
+    if (next === 'ask') num = '';
     at = next; quiet = 0; still = 0;
     root.innerHTML = `<header class="sik-bar"><b>Corner Café</b>${me && at !== 'bye' ? `<button type="button" data-go="leave">${me.full ? 'Not Anna' : 'Not you'}? Sign out</button>` : at === 'shop' ? '<button type="button" data-go="ask">Collect points</button>' : at === 'ask' ? '' : at === 'bye' ? '' : '<button type="button" data-go="leave">Start again</button>'}</header><section class="sik-body">${PAGES[at]()}</section>`;
     if (at === 'phone') paint();
     if (!hf.preview) root.querySelector('h1').focus({ preventScroll: true });
   }
-  function paint() { document.getElementById('sik-n').innerHTML = num ? num.replace(/(\d{4})(\d{1,3})?(\d*)/, (m, a, c, d) => [a, c, d].filter(Boolean).join(' ')) : '<span>0151 234 5678</span>'; const m = document.getElementById('sik-m'); m.textContent = bad; m.classList.toggle('is-bad', !!bad); }
-  function digit(n) { if (at !== 'phone') return; bad = ''; num = n === 'del' ? num.slice(0, -1) : (num + n).slice(0, 12); paint(); }
+  function paint() { document.getElementById('sik-n').innerHTML = num ? num.replace(/(\d{4})(\d{1,3})?(\d*)/, (m, a, c, d) => [a, c, d].filter(Boolean).join(' ')) : '<span>10 or 11 digits</span>'; const m = document.getElementById('sik-m'); m.textContent = bad; m.classList.toggle('is-bad', !!bad); }
+  function digit(n) { if (at !== 'phone') return; bad = ''; num = n === 'del' ? num.slice(0, -1) : (num + n).slice(0, 11); paint(); }
   function leave() { me = null; num = ''; cart = []; voucher = false; bad = ''; show('ask'); }
   root.addEventListener('click', (e) => {
     quiet = 0;
+    /* The second press of a double press must not hit what has just appeared under the finger. */
+    if (performance.now() - shownAt < 450) return;
+    if (still) return show(at);
     const n = e.target.closest('[data-n]'); if (n) return digit(n.dataset.n);
     const add = e.target.closest('[data-add]'); if (add) { cart.push(+add.dataset.add); show('shop'); root.querySelector(`[data-add="${add.dataset.add}"]`).focus({ preventScroll: true }); hf.announce(`${GOODS[add.dataset.add][0]} added`); return; }
     const go = e.target.closest('[data-go]')?.dataset.go; if (!go) return;
@@ -72,17 +77,16 @@
     else if (go === 'voucher') { voucher = true; show('shop'); }
     else if (go === 'pay') { if (cart.length) show('bye'); }
     else if (go === 'leave') leave();
-    else if (go === 'stay') show(at);
     else { if (go === 'phone') bad = ''; show(go); }
   });
-  addEventListener('keydown', (e) => { quiet = 0; if (e.ctrlKey || e.metaKey) return; if (still) { if (e.key !== 'Tab') { e.preventDefault(); show(at); } return; } if (/^\d$/.test(e.key)) digit(e.key); else if (e.key === 'Backspace') digit('del'); else if (e.key === 'Escape') { if (at === 'phone') show('ask'); else if (at === 'you' || at === 'new') show('phone'); } });
+  addEventListener('keydown', (e) => { quiet = 0; if (e.ctrlKey || e.metaKey) return; if (still) { if (e.key !== 'Tab') { e.preventDefault(); show(at); } return; } if (e.key === 'Enter' && at === 'phone' && !e.target.closest('button')) return root.querySelector('[data-go="find"]').click(); if (/^\d$/.test(e.key)) digit(e.key); else if (e.key === 'Backspace') digit('del'); else if (e.key === 'Escape') { if (at === 'phone') show('ask'); else if (at === 'you' || at === 'new') show('phone'); } });
   /* Nobody touches it: ask once, then forget the person. Thank-you pages go sooner. */
   function second() {
     if (at === 'ask' && !cart.length || hf.paused) return;
     quiet++;
     if (at === 'bye') { if (quiet >= 8) leave(); return; }
     if (still) { still--; const n = document.getElementById('sik-c'); if (n) n.textContent = still; if (!still) { leave(); hf.announce('Signed out'); } return; }
-    if (quiet >= 25) { still = 10; root.insertAdjacentHTML('beforeend', `<div class="sik-still" role="alertdialog" aria-labelledby="sik-q"><h1 id="sik-q">Are you still there?</h1><b id="sik-c" aria-hidden="true">10</b><p>Then this screen forgets ${me ? 'you' : 'the order'}.</p><button type="button" class="sik-big is-main" data-go="stay">Yes, carry on</button></div>`); if (!hf.preview) root.querySelector('[data-go="stay"]').focus({ preventScroll: true }); }
+    if (quiet >= 25) { still = 10; [...root.children].forEach((c) => { c.inert = true; }); root.insertAdjacentHTML('beforeend', `<div class="sik-still" role="alertdialog" aria-labelledby="sik-q"><h1 id="sik-q">Are you still there?</h1><b id="sik-c" aria-hidden="true">10</b><p>Then this screen forgets ${me ? 'you' : 'the order'}.</p><button type="button" class="sik-big is-main" data-go="stay">Yes, carry on</button></div>`); if (!hf.preview) root.querySelector('[data-go="stay"]').focus({ preventScroll: true }); }
   }
   show('ask');
   if (!hf.preview) tick = setInterval(second, 1000);

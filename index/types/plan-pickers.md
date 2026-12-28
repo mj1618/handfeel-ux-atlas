@@ -82,35 +82,37 @@ Pick the plan, then send a link so the person with the company card can pay. Bes
 - A checkout that only the holder of the card can finish. People send screenshots to finance, or borrow the card
 - A pricing page that sells a second plan at full price to somebody who already pays. Send them to the change page, which counts what is paid
 - Looking at another plan hides a change that is already planned, so people think it was taken back
+- The page for changing a plan falls back to the home currency or the full price for somebody who paid in another one or with a discount
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Choosing between two to four plans for the first time: **Pricing cards**. The right plan was marked with a reason and taken in 2 presses at both widths, ease 7 and 6.
-- Best for A paying customer who wants to move up, move down or leave: **Plan change with proration**. What would be lost was named in 1 press with the customer's own numbers, and leaving was a row in the same list. Ease 7 for both at 1280.
-- Best for A price that depends on how many people or how much they use: **Pricing calculator**. The bill for forty took 1 press at ease 7. On cards and in the table the sum was left to the reader, ease 2 to 3.
-- Best for Buyers who must have particular features: **Feature comparison table**. One switch left only what the lowest plan lacks, ease 7. The calculator, the trial line and the shared checkout could not answer it.
-- Best for Customers who need very different features: **Base plan plus add-ons**. Each feature has its own price and can be left out. It cost 4 presses where cards took 2, so use it only when needs really differ.
-- Best for Asking for a card before a free trial: **Trial timeline**. When, how much and how to stop were readable with 0 presses, ease 7. The other four goals failed, so choose the plan first.
-- Best for The one who chooses the plan does not hold the company card: **Share checkout with the payer**. The only one of seven where the card holder could pay without a login: 1 press when the address is known, 3 when it is typed, ease 7 and 6. The goals about a larger team and about what the lowest plan lacks failed here, so put it behind another option.
+- Best for Choosing between two to four plans for the first time: **Pricing cards**. The plan that fits was marked with a reason and paid in 2 presses at both widths, ease 7 and 6. The feature the boss wanted was readable with 0 presses at 1280.
+- Best for A paying customer who wants to move up, move down or leave: **Plan change with proration**. The amount now and the next one were on the page with 0 presses, ease 7. The others needed 1 press, except the trial line.
+- Best for A price that depends on how many people or how much they use: **Pricing calculator**. Forty people took 1 press and a number: Business, $78.00, ease 7. With cards and the table the same answer was mental arithmetic, ease 2 to 3.
+- Best for Buyers who must have particular features: **Feature comparison table**. It listed the wanted feature for every plan with 0 presses at both widths, ease 6. Cards hide it behind a press on a phone. The calculator, the trial line and the shared checkout could not answer.
+- Best for Customers who need very different features: **Base plan plus add-ons**. The one wanted feature had its own price and took 1 press, ease 7 and 6. Taking the least cost 4 presses where cards took 2, so use it only when needs really differ.
+- Best for Asking for a card before a free trial: **Trial timeline**. What leaves the bank and when was readable with 0 presses, ease 7. Four of six goals failed, so the plan must be chosen before.
+- Best for The one who chooses the plan does not hold the company card: **Share checkout with the payer**. The only one of seven where Dana could pay without a login: 1 press, or 2 when the address is typed, ease 7 and 6. The goals about a feature and a larger team failed, so put it behind another option.
 
 Goals:
-1. There are twelve of us with six jobs on the go. Take the smallest thing that covers us.
-2. Find out when money next leaves our bank, how much, and how we get out of it.
-3. We are hiring and will be forty by winter. What is the bill then? (hard case)
-4. If we took the lowest one, what would we have to do without?
-5. My boss holds the card and has no login. Get this settled without borrowing it.
+1. There are a dozen of us with six jobs running. Take the least we can spend that covers it.
+2. We want to settle twelve months in one go. How much, and do it.
+3. The boss wants the work laid out as bars along the dates. What is the cheapest way to get that?
+4. We will be about forty by winter. Which one is right then, and what will it cost? (hard case)
+5. Dana in accounts holds the Visa and has no login. Get it settled.
+6. What leaves the bank now, and what later, before I agree to anything?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Pricing cards | 4/5 | 0.6 | 4/5 | 4.4 | 4/5 | 0.8 | 4/5 | 4 | 0 |
-| Plan change with proration | 3/5 | 0.8 | 3/5 | 4.6 | 3/5 | 0.8 | 3/5 | 4.4 | 2 |
-| Feature comparison table | 4/5 | 0.8 | 4/5 | 4.4 | 4/5 | 1 | 4/5 | 4 | 0 |
-| Pricing calculator | 3/5 | 0.8 | 3/5 | 4.4 | 3/5 | 0.8 | 3/5 | 4.4 | 0 |
-| Base plan plus add-ons | 4/5 | 1.2 | 4/5 | 4.6 | 4/5 | 1.2 | 4/5 | 4.4 | 0 |
-| Trial timeline | 1/5 | 0 | 1/5 | 2.4 | 1/5 | 0 | 1/5 | 2.4 | 0 |
-| Share checkout with the payer | 3/5 | 1 | 3/5 | 4.4 | 3/5 | 1 | 3/5 | 4.2 | 0 |
+| Pricing cards | 5/6 | 1.2 | 5/6 | 5 | 5/6 | 1.2 | 5/6 | 4.5 | 1 |
+| Plan change with proration | 4/6 | 1 | 4/6 | 4.5 | 4/6 | 1 | 4/6 | 4.3 | 2 |
+| Feature comparison table | 5/6 | 1 | 5/6 | 4.7 | 5/6 | 1.2 | 5/6 | 4.5 | 0 |
+| Pricing calculator | 4/6 | 1.2 | 4/6 | 5 | 4/6 | 1.2 | 4/6 | 5 | 0 |
+| Base plan plus add-ons | 5/6 | 1.7 | 5/6 | 5.2 | 5/6 | 1.7 | 5/6 | 5 | 0 |
+| Trial timeline | 2/6 | 0.5 | 2/6 | 3 | 2/6 | 0.5 | 2/6 | 3 | 0 |
+| Share checkout with the payer | 4/6 | 1.2 | 4/6 | 4.5 | 4/6 | 1.2 | 4/6 | 4.3 | 0 |
 
 ## Often used with it
 

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperature in a car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .nfa { height: 100%; min-height: 480px; padding: 20px 24px; display: grid; grid-template: minmax(0, 1fr) 92px / 1fr 1fr; gap: 16px 20px; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .nfa button { border: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .nfa-side { display: grid; grid-template: auto 1fr 132px / 1fr 1fr; gap: 0 16px; padding: 18px; border-radius: 26px; background: var(--surface); }
+  .nfa-side.is-on { box-shadow: inset 0 0 0 4px var(--accent); }
+  .nfa-side h2 { margin: 0; grid-column: 1 / 3; text-align: center; font-size: 24px; line-height: 30px; font-weight: 600; color: var(--text-muted); } .nfa-side.is-on h2 { color: var(--text); }
+  .nfa-side > div { grid-column: 1 / 3; align-self: center; text-align: center; font-size: 132px; line-height: 140px; font-weight: 600; letter-spacing: -.045em; border-radius: 16px; touch-action: none; } .nfa-side > div small { font-size: .5em; vertical-align: .62em; letter-spacing: 0; margin-left: .04em; }
+  .nfa .nfa-side button { border-radius: 20px; background: var(--surface-2); display: grid; place-items: center; } .nfa .nfa-side button:active, .nfa .nfa-side button.is-hit { background: var(--accent); color: var(--on-accent); } .nfa-side svg { width: 56px; height: 56px; stroke: currentColor; stroke-width: 6; stroke-linecap: round; } .nfa-side button.is-end svg { opacity: .3; }
+  .nfa-side .is-stop { animation: nfa-stop 220ms; } @keyframes nfa-stop { 40% { transform: translateY(-7px); } }
+  .nfa footer { grid-column: 1 / 3; display: flex; align-items: center; gap: 16px; } .nfa footer button { height: 84px; border-radius: 42px; background: var(--surface); font-size: 22px; font-weight: 650; } .nfa-mic { width: 84px; flex: none; display: grid; place-items: center; } .nfa-mic svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } .nfa footer .nfa-mic.is-live { background: var(--accent); color: var(--on-accent); }
+  .nfa footer p { flex: 1; min-width: 0; margin: 0; font-size: 24px; line-height: 30px; } .nfa footer #nfa-undo { padding: 0 32px; color: var(--accent); } .nfa footer #nfa-both { padding: 0 32px; flex: none; } .nfa footer #nfa-both[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+  .nfa [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .nfa * { animation: none !important; } }
+</style>
+
+<main class="nfa" aria-label="Temperature">
+  <section class="nfa-side" data-s="0"></section>
+  <section class="nfa-side" data-s="1"></section>
+  <footer>
+    <button type="button" class="nfa-mic" id="nfa-mic" aria-label="Say a temperature"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+    <p id="nfa-msg"></p>
+    <button type="button" id="nfa-undo" hidden>Undo</button>
+    <button type="button" id="nfa-both" aria-pressed="false">Same for both</button>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('nfa-' + id), LOW = 16, HIGH = 28, STEP = .5, WHO = ['Driver', 'Passenger'];
+  const t = [21.5, 20]; let on = 0, both = false, before = null, talk = 0;
+  const sides = [...document.querySelectorAll('.nfa-side')], deg = (n) => String(n) + '°', near = (n) => Math.round(n / STEP) * STEP;
+  sides.forEach((el, i) => { el.innerHTML = `<h2>${WHO[i]}</h2><div role="spinbutton" tabindex="0" aria-label="${WHO[i]} temperature" aria-valuemin="${LOW}" aria-valuemax="${HIGH}"></div><button type="button" data-d="-1" aria-label="${WHO[i]} cooler"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 24h30"/></svg></button><button type="button" data-d="1" aria-label="${WHO[i]} warmer"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 24h30M24 9v30"/></svg></button>`; });
+  function draw() {
+    sides.forEach((el, i) => {
+      el.classList.toggle('is-on', both || i === on); const n = el.children[1]; n.innerHTML = `${t[i]}<small>°</small>`; n.setAttribute('aria-valuenow', t[i]); n.setAttribute('aria-valuetext', `${t[i]} degrees`);
+      el.children[2].classList.toggle('is-end', t[i] <= LOW); el.children[3].classList.toggle('is-end', t[i] >= HIGH);
+    });
+    $('both').setAttribute('aria-pressed', both); $('undo').hidden = !before;
+  }
+  const tell = (m, aloud = true) => { $('msg').textContent = m; if (aloud) hf.announce(m); };
+  let sayT;
+  function step(i, d) {
+    before = null; on = i; const was = t[i], to = Math.max(LOW, Math.min(HIGH, was + d * STEP));
+    if (both) t[0] = t[1] = to; else t[i] = to;
+    if (to === was) { const n = sides[i].children[1]; n.classList.remove('is-stop'); void n.offsetWidth; n.classList.add('is-stop'); tell(d > 0 ? `${HIGH}° is the warmest` : `${LOW}° is the coolest`); } else { tell('', false); clearTimeout(sayT); sayT = setTimeout(() => hf.announce(`${both ? 'Both' : WHO[i]} ${to} degrees`), 500); }
+    draw();
+  }
+  function keep() { before = { t: [...t], both, on }; }
+  function undo() { if (!before) return; [t[0], t[1]] = before.t; both = before.both; on = before.on; before = null; draw(); tell(both ? `Both back to ${deg(t[0])}` : `Back to ${deg(t[0])} and ${deg(t[1])}`); if (!hf.preview) $('both').focus({ preventScroll: true }); }
+  function same() { keep(); if (both) { both = false; before = null; tell('Each side on its own'); } else { both = true; t[0] = t[1] = t[on]; tell(`Both ${deg(t[0])}`); } draw(); }
+
+  /* Voice. It answers with what it did, and does nothing when it is not sure. */
+  const W = { sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, thirty: 30, fifteen: 15, ten: 10 };
+  function hear(raw) {
+    clearTimeout(talk); $('mic').classList.remove('is-live');
+    const s = raw.toLowerCase().replace(/(\d),(\d)/g, '$1.$2').replace(/\b(twenty|thirty)[ -](one|two|three|four|five|six|seven|eight|nine)\b/g, (_, a, b) => W[a] + W[b]).replace(/\b[a-z]+\b/g, (w) => W[w] ?? w).replace(/(\d+) (?:point 5|and a half)/g, '$1.5');
+    if (/\bundo\b|put it back/.test(s)) return before ? undo() : tell('There is nothing to undo');
+    const all = /\bboth\b|everyone|everybody|whole car/.test(s), who = /passenger/.test(s) ? 1 : /driver|\bmy\b|\bme\b/.test(s) ? 0 : both || all ? -1 : 0, name = who < 0 ? 'Both' : WHO[who];
+    const m = s.match(/(?:minus |-)?\d+(?:\.\d+)?/), by = /(\d+(?:\.\d+)?) degrees? (?:warmer|cooler|colder|hotter|up|down)|(?:up|down|by) (?:by )?(\d+(?:\.\d+)?) degrees?/.exec(s), up = /warmer|hotter|\bup\b|i'?m (?:too )?(?:cold|freezing)|too cold/.test(s), down = /cooler|colder|\bdown\b|i'?m (?:too )?(?:hot|warm)|too (?:hot|warm)/.test(s);
+    const now = t[Math.max(0, who)]; let to;
+    if (by && (up || down)) to = now + (up ? 1 : -1) * +(by[1] || by[2]); else if (m) to = +m[0].replace('minus ', '-'); else if (up !== down) to = now + (up ? 1 : -1);
+    else return tell(/temperature|warm|degrees|how/.test(s) ? `${name === 'Both' ? 'Both are' : name + ' is'} at ${deg(now)}. Say the one you want.` : 'Say “22 degrees” or “warmer”');
+    to = near(to); if (to < LOW || to > HIGH) return tell(m && !by ? `${deg(to)} is not possible. It goes from ${LOW}° to ${HIGH}°.` : up ? `${HIGH}° is the warmest` : `${LOW}° is the coolest`);
+    keep(); if (who < 0) { both = true; t[0] = t[1] = to; } else { if (both) both = false; t[who] = to; on = who; } draw(); tell(`${name} ${deg(to)}, it was ${deg(who < 0 ? before.t[0] : before.t[who])}`);
+  }
+  hf.on('voice', hear);
+  const SAY = ['Set it to 22 degrees', 'Passenger warmer', 'Both 21']; let line = 0;
+  $('mic').onclick = () => { if ($('mic').classList.contains('is-live')) { clearTimeout(talk); $('mic').classList.remove('is-live'); return tell('Stopped listening'); } $('mic').classList.add('is-live'); before = null; draw(); tell('Listening…'); talk = setTimeout(() => hear(SAY[line++ % SAY.length]), 1400); };
+  $('undo').onclick = undo; $('both').onclick = same;
+
+  let rep; const stop = () => { clearTimeout(rep); clearInterval(rep); };
+  sides.forEach((el, i) => {
+    el.addEventListener('pointerdown', (e) => { const b = e.target.closest('button'); if (!b) { on = i; return draw(); } const d = +b.dataset.d; step(i, d); stop(); rep = setTimeout(() => { rep = setInterval(() => step(i, d), 220); }, 500); });
+    el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && e.detail === 0) step(i, +b.dataset.d); }); // Enter and Space
+    el.children[1].addEventListener('focus', () => { on = i; draw(); });
+  });
+  for (const x of ['pointerup', 'pointercancel', 'blur']) addEventListener(x, stop);
+  let turned = 0;
+  addEventListener('wheel', (e) => { e.preventDefault(); turned -= e.deltaY; while (Math.abs(turned) >= 40) { const d = Math.sign(turned); turned -= d * 40; step(on, d); } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); step(on, e.key === 'ArrowUp' ? 1 : -1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); on = e.key === 'ArrowLeft' ? 0 : 1; draw(); sides[on].children[1].focus({ preventScroll: true }); }
+    if (e.key === 'Enter' && !document.activeElement.closest('button')) { e.preventDefault(); if (!e.repeat) { on = 1 - on; draw(); sides[on].children[1].focus({ preventScroll: true }); hf.announce(`${WHO[on]} ${t[on]} degrees`); } }
+    if (e.key === 'Escape') undo();
+  });
+  draw();
+  if (hf.preview) { let i = 0; const seq = [1, 1, 0, 0, -1, -1, 0, 0]; setInterval(() => { if (hf.paused || hf.reducedMotion) return; const d = seq[i++ % 8]; if (d) { t[0] += d * STEP; draw(); } }, 700); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

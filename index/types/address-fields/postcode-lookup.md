@@ -11,7 +11,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The shortest typing of all: seven characters; People in the United Kingdom have used it for years; One search per address, so the cost is easy to foresee
 - Costs: No use to people who do not know the postcode; A block of flats makes a long list; Only fits countries with small postcodes
 - Seen in: GOV.UK services, Loqate Postcode Lookup, Ideal Postcodes
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/postcode-lookup.html (add `?state=chosen`, `?state=not-found`, `?state=manual`, `?state=unavailable`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/postcode-lookup.html (add `?state=empty`, `?state=chosen`, `?state=not-found`, `?state=manual`, `?state=unavailable`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/postcode-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/postcode-lookup-phone.jpg)
 
 ## Anatomy

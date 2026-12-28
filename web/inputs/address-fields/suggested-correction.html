@@ -21,8 +21,8 @@
   .version address { flex: 1; font-style: normal; font-size: var(--fs-16); line-height: 28px; margin-bottom: 6px; }
   .version address span { display: block; }
   /* The mark is a tint and a line, so it does not depend on colour */
-  ins { padding: 1px 4px; margin-inline: -4px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--accent) 14%, var(--surface)); color: var(--text); font-weight: var(--fw-strong); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  del { padding: 1px 4px; margin-inline: -4px; border-radius: var(--r-sm); background: var(--wash-2); color: var(--text); text-decoration: underline wavy; text-decoration-color: var(--text-muted); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  ins { padding: 1px 2px; margin-inline: -2px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--accent) 14%, var(--surface)); color: var(--text); font-weight: var(--fw-strong); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  del { padding: 1px 2px; margin-inline: -2px; border-radius: var(--r-sm); background: var(--wash-2); color: var(--text); text-decoration: underline wavy; text-decoration-color: var(--text-muted); text-underline-offset: 4px; text-decoration-thickness: 1px; }
   .back { margin: 16px 0 0 -3px; }
   .one { max-width: 440px; margin-inline: auto; } .one .ui-fields { gap: 16px 12px; margin-top: 20px; } .is-code .ui-input { max-width: 180px; }
   .one .ui-row { margin-top: 20px; }
@@ -38,19 +38,20 @@
 <!-- handfeel:component:end -->
 <script>
   const root = document.getElementById('root'), $ = (s) => root.querySelector(s), esc = ui.escape, s = ui.state;
-  let v = { line1: '14 Mil Lane', line2: 'Flat 5', town: 'Ashbrige', code: 'AX4 2NL' }, best = null, tries = 0, down = s === 'checker-down';
+  let v = { line1: '14 Mil Lane', line2: 'Flat 5', town: 'Ashbrige', code: 'AX4 2NL' }, best = null, kept = '', down = s === 'checker-down';
   /* The address file: one line per building, with the flats it holds */
   const FILE = [['14 Mill Lane', 'Ashbridge', 'AX4 2LN', 8], ['12 Mill Lane', 'Ashbridge', 'AX4 2LN'], ['16 Mill Lane', 'Ashbridge', 'AX4 2LN'], ['51 High Street', 'Ashbridge', 'AX4 1NG'], ['8 Church Row', 'Lower Cray', 'AX7 3JU'], ['27 Station Road', 'Ashbridge', 'AX4 1AD']];
   const flatten = (t) => t.toLowerCase().replace(/[^a-z0-9]/g, '');
   const dist = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return d[a.length][b.length]; };
-  const tidy = (c) => c.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^(.+)(.{3})$/, '$1 $2');
+  const tidy = (c) => c.toUpperCase().replace(/[^A-Z0-9 ]/g, '').replace(/^([A-Z]{1,2}\d[A-Z\d]?) *(\d[A-Z]{2})$/, '$1 $2');
+  const same = (a) => LINES.map((k) => flatten(a[k])).join('|');
   const LINES = ['line2', 'line1', 'town', 'code'];
   function check() {
     const num = (t) => /\d+\w?/.exec(t)?.[0].toLowerCase();
     const r = FILE.map((f) => ({ f, d: dist(flatten(v.line1), flatten(f[0])) + dist(flatten(v.town), flatten(f[1])) + dist(flatten(v.code), flatten(f[2])) })).filter((x) => num(x.f[0]) === num(v.line1)).sort((a, b) => a.d - b.d)[0];
     if (!r || r.d > 7) return { kind: 'unknown' };
     const fixed = { line1: r.f[0], line2: v.line2.trim(), town: r.f[1], code: r.f[2] };
-    if (r.f[3] && !v.line2.trim()) return { kind: 'flat', fixed, flats: r.f[3] };
+    if (r.f[3] && !v.line2.trim()) return { kind: 'flat', fixed, flats: r.f[3], off: r.d > 0 };
     return r.d === 0 ? { kind: 'same', fixed } : { kind: 'close', fixed };
   }
   /* Mark whole words: people read words, not letters */
@@ -70,7 +71,7 @@
   }
   function askFlat(r) {
     best = r.fixed;
-    put(`<form class="one" id="g" novalidate><h1 class="ui-title">Which flat?</h1><p class="lead">${esc(best.line1)} has ${r.flats} flats. The driver needs the number.</p><div class="ui-field flat"><label class="ui-label" for="flat">Flat number</label><input class="ui-input" id="flat" autocomplete="off" aria-describedby="flat-e"><p class="ui-error" id="flat-e" hidden>${ui.icon('alert', 'sm')}<span>Enter the flat number, or say there is none</span></p></div><div class="ui-row"><button class="ui-btn ui-btn--primary">Continue</button><button class="ui-btn" type="button" data-use="noflat">There is no flat number</button></div></form>`, '#flat');
+    put(`<form class="one" id="g" novalidate><h1 class="ui-title">Which flat?</h1><p class="lead">${esc(best.line1)} has ${r.flats} flats. The driver needs the number.</p><div class="ui-field flat"><label class="ui-label" for="flat">Flat number</label><input class="ui-input" id="flat" autocomplete="off" aria-describedby="flat-e"><p class="ui-error" id="flat-e" hidden>${ui.icon('alert', 'sm')}<span>Enter the flat number, or say there is none</span></p></div><div class="ui-row"><button class="ui-btn ui-btn--primary">Continue</button><button class="ui-btn" type="button" data-use="noflat">There is no flat number</button></div><button class="ui-btn ui-btn--link back" type="button" data-edit>Edit the address</button></form>`, '#flat'); $('#g').dataset.off = r.off ? '1' : '';
   }
   function unknown() {
     put(`<section class="one"><h1 class="ui-title">We cannot find this address</h1><p class="lead">Check it for typing errors. If the building is new, it may not be in the address file yet.</p><address class="plain">${lines(v)}</address><div class="ui-row"><button class="ui-btn ui-btn--primary" data-edit>Edit the address</button><button class="ui-btn" data-use="mine">It is correct, use it</button></div></section>`);
@@ -82,25 +83,29 @@
   }
   async function submit() {
     for (const k of ['line1', 'line2', 'town', 'code']) v[k] = document.getElementById(k).value.trim(); v.code = tidy(v.code);
+    /* A flat typed in front of the street goes to its own field */
+    const m = /^((?:flat|unit|apartment|apt)\.?\s*\w+)\s*[, ]\s*(\S.*)$/i.exec(v.line1); if (m && !v.line2) { v.line2 = m[1]; v.line1 = m[2]; }
     const e = {}; if (!v.line1) e.line1 = 'Enter the street and number'; if (!v.town) e.town = 'Enter the town or city'; if (!v.code) e.code = 'Enter the postcode';
     if (Object.keys(e).length) { form(e); return; }
     const b = $('#next'); if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', true); await new Promise((r) => setTimeout(r, 500)); if (!b.isConnected) return;
     if (down) { done(v, 'We could not check this address right now. Please read it once more.'); return; }
+    if (kept === same(v)) { done(v, 'Kept as you entered it'); return; }
     const r = check(); best = r.fixed;
     if (r.kind === 'same') done(r.fixed); else if (r.kind === 'close') compare(); else if (r.kind === 'flat') askFlat(r); else unknown();
   }
-  root.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'f') submit(); else { const t = document.getElementById('flat').value.trim(); if (!t) { $('#flat-e').hidden = false; $('#flat').setAttribute('aria-invalid', true); $('#flat').focus(); return; } done({ ...best, line2: /^\d+\w?$/.test(t) ? `Flat ${t}` : t }); } });
+  root.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'f') submit(); else { const t = document.getElementById('flat').value.trim(); if (!t) { $('#flat-e').hidden = false; $('#flat').setAttribute('aria-invalid', true); $('#flat').focus(); return; } const line2 = /^\d+\w?$/.test(t) ? `Flat ${t}` : t; if (e.target.dataset.off) { v.line2 = line2; best = { ...best, line2 }; compare(); } else done({ ...best, line2 }); } });
   root.addEventListener('input', (e) => { const er = document.getElementById(`${e.target.id}-e`); if (er && !er.hidden && e.target.value.trim()) { er.hidden = true; e.target.removeAttribute('aria-invalid'); } });
   root.addEventListener('click', (e) => {
     const u = e.target.closest('[data-use]')?.dataset.use;
-    if (u === 'best') done(best, 'Changed to the suggested address'); if (u === 'mine') done(v, 'Kept as you entered it'); if (u === 'noflat') done({ ...best, line2: '' }, 'No flat number');
+    if (u === 'best') done(best, 'Changed to the suggested address'); if (u === 'mine') { kept = same(v); done(v, 'Kept as you entered it'); }
+    if (u === 'noflat') { if ($('#g').dataset.off) compare(); else { done({ ...best, line2: '' }, 'No flat number'); kept = same(v); } }
     if (e.target.closest('[data-edit]')) form();
   });
   if (s === 'form' || down) form();
   else if (s === 'missing-flat') { v = { line1: '14 Mill Lane', line2: '', town: 'Ashbridge', code: 'AX4 2LN' }; askFlat(check()); }
   else if (s === 'not-found') { v = { line1: '6 Orchard Rise', line2: 'Plot 6', town: 'Ashbridge', code: 'AX4 7QZ' }; unknown(); }
   else { best = check().fixed; if (s === 'corrected') done(best, 'Changed to the suggested address'); else if (s === 'kept') done(v, 'Kept as you entered it'); else compare(); }
-  if (s !== 'default') document.activeElement.blur();
+  if (!['default', 'suggestion'].includes(s)) document.activeElement.blur();
 </script>
 </body>
 </html>

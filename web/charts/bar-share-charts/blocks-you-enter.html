@@ -99,6 +99,11 @@
       const label = can ? `<span class="cap"><b>${esc(i.name)}</b>${num ? `<span>${w > 150 && !tight ? `${dollars(i.v)}, ` : ''}${share(i.v, node.v)}</span>` : ''}</span>` : num ? `<span class="cap"><span>${share(i.v, node.v).replace('under ', '<')}</span></span>` : '';
       return `<${tag} class="cell${tight ? ' is-tight' : ''}${i.rest ? ' is-rest' : ''}" ${i.parts ? `type="button" tabindex="${n ? -1 : 0}" aria-label="${esc(i.name)}, ${dollars(i.v)}, ${share(i.v, node.v)}. Open"` : ''} data-n="${esc(i.name)}" style="left:${x}px;top:${y}px;width:${Math.max(1, w - 2)}px;height:${Math.max(1, h - 2)}px">${subs}${label}</${tag}>`; }).join(''); return el;
   }
+  /* Measured, not guessed: a label that does not fit whole gets smaller, then loses the figure, then the name. */
+  function fit(el) {
+    $$('.cell', el).forEach((c) => { const cap = $('.cap', c); if (!cap) return; const spills = () => cap.offsetHeight > c.clientHeight || cap.scrollWidth > Math.min(cap.clientWidth, c.clientWidth); if (!spills()) return; c.classList.add('is-tight'); if (!spills()) return;
+      const b = $('b', cap), s = $(':scope > span', cap); if (b && s) { cap.replaceChildren(b); if (!spills()) return; cap.replaceChildren(s); if (!spills()) return; } cap.hidden = true; });
+  }
   const rectOf = (c) => ({ x: c.offsetLeft, y: c.offsetTop, w: c.offsetWidth, h: c.offsetHeight }), inTo = (r) => `translate(${r.x}px, ${r.y}px) scale(${r.w / map.clientWidth}, ${r.h / map.clientHeight})`, cellOf = (n, el = map) => $$('.cell', el).find((c) => c.dataset.n === n);
   function words() {
     const n = here(), d = path.length - 1, list = shown(n), top = list[0], kinds = n.rest ? (n.parts[0].parts ? 'categories' : 'products') : root === FLAT ? 'products' : KIND[d] ?? 'products';
@@ -110,8 +115,8 @@
     const minus = n.parts.filter((p) => p.v <= 0); $('#foot').textContent = [minus.length ? `${minus[0].name} (${dollars(minus[0].v)}) has no block: more was refunded than sold.` : '', d === 0 && root === TREE ? `Press a block to see the ${KIND[1]} inside it.` : !list.some((i) => i.parts) ? 'These are single products; there is nothing further inside.' : ''].filter(Boolean).join(' ');
   }
   function render(old, r, inwards) {
-    const el = layer(here()), prev = $('.layer', map); if (!prev || calm || !r) { map.replaceChildren(el); return; }
-    const ease = { duration: 320, easing: 'cubic-bezier(.3, .7, .2, 1)' }; if (inwards) { map.append(el); el.animate([{ transform: inTo(r), opacity: .2 }, { transform: 'none', opacity: 1 }], ease).finished.then(() => prev.remove(), () => prev.remove()); } else { map.prepend(el); const c = cellOf(old, el), to = c ? rectOf(c) : r; prev.animate([{ transform: 'none', opacity: 1 }, { transform: inTo(to), opacity: 0 }], ease).finished.then(() => prev.remove(), () => prev.remove()); }
+    const el = layer(here()), prev = $('.layer', map); if (!prev || calm || !r) { map.replaceChildren(el); fit(el); return; }
+    const ease = { duration: 320, easing: 'cubic-bezier(.3, .7, .2, 1)' }; if (inwards) { map.append(el); fit(el); el.animate([{ transform: inTo(r), opacity: .2 }, { transform: 'none', opacity: 1 }], ease).finished.then(() => prev.remove(), () => prev.remove()); } else { map.prepend(el); fit(el); const c = cellOf(old, el), to = c ? rectOf(c) : r; prev.animate([{ transform: 'none', opacity: 1 }, { transform: inTo(to), opacity: 0 }], ease).finished.then(() => prev.remove(), () => prev.remove()); }
   }
   let busy = 0;
   function enter(name, keep) { const next = shown(here()).find((p) => p.name === name); if (!next?.parts || Date.now() < busy) return; busy = Date.now() + 260; const c = cellOf(name), r = c ? rectOf(c) : null; path.push(next); words(); render(null, r, true); ui.say(`${next.name}, ${dollars(next.v)}, ${shown(next).length} blocks`); if (keep) ($('.layer:last-child button.cell', map) ?? $('#up')).focus({ preventScroll: true }); }

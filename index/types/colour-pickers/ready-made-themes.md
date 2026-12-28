@@ -4,11 +4,11 @@
 Choose a finished set of four matching colours, then change one if you like.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops, booking pages, invoices and forms made by people without a designer or a brand guide
 - Avoid when: There is a brand with fixed colours, or only one colour is needed
-- Gains: A good result in one press; Header, button, background and text always fit together; Still open for one own colour
+- Gains: A good result in one press; Header, button, background and text always fit together; Still open for your own colours, one by one, also by code
 - Costs: Many customers end up looking alike; You have to design and test every set; Changing one colour can break a good set
 - Seen in: Squarespace (themes that change colours, fonts and buttons), Shopify (palettes and colour schemes for a whole theme)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/ready-made-themes.html (add `?state=one-colour-changed`, `?state=text-too-light`)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Eight cards, four across. Each is a tiny page in its four colours: header, two lines of text, button, background. The name stands below
-2. Change one colour: four fields in a row, Header, Button, Background, Text
+2. Change one colour: Header, Button, Background, Text. Each has a square that opens the picker and a field with the code
 3. Reset theme, only after a change
 4. A line on readability
 5. Beside it the real invoice
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Press a card: the whole invoice changes at once
 2. Try the others. Nothing is saved yet, so trying is free
-3. Press Button under Change one colour and choose another: the card shows the new colour too and says Changed
+3. Under Change one colour paste a code for the button, or press its square: the card shows the new colour too and says Changed
 4. Go to another theme and come back: the change is still there
 5. Reset theme takes it back, with Undo in the message
 6. Save theme
@@ -35,6 +35,8 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Changes are kept for each theme until the page is left
+- Six digits apply while typing, everything else on leaving the field or on Enter: 3 digits, rgb(), three numbers
+- A code that is not understood stays in the field with an error, and the theme keeps the last good colour
 - Setting a colour back to its first value removes the word Changed
 - Text on the header and on the button is white where that gives 4.5 to 1, and black where it does not
 - Text on the background is the only pair people can break. Below 4.5 there is a warning, and saving still works
@@ -44,24 +46,25 @@ Rebuild it with the product's own components. Not tested yet.
 ## States
 
 - A theme chosen: ring, tick, name in bold
-- Changed: the word under the name, and Reset theme
+- Changed: the word stands in the header of the card, so nothing below moves, and Reset theme appears
 - Text too light: The text is hard to read on this background. Choose a darker text or a lighter background.
 - Saved: Theme saved: Terracotta, with your changes
+- Wrong code: Header: use 6 letters or numbers, such as #0B7A82.
 
 ## Keyboard
 
-- Tab: to the chosen card, the four colours, Reset, Save
+- Tab: the chosen card, Reset, then square and code of each of the four colours, Save
 - Arrow keys on the cards: next theme, shown at once
-- Enter or Space on a colour: open the picker
+- Enter or Space on a square: open the picker
 
 ## On a phone
 
-The invoice is a low strip that sticks to the top. Cards stand three across, two on the narrowest phones. The four colours stay in one row.
+The invoice is a low strip that sticks to the top. Cards stand three across, two on the narrowest phones. The four colours stand two by two, square and code side by side.
 
 ## Accessibility
 
 - Cards are a radio group named by theme; the tiny page is hidden from screen readers
-- Each colour field is named: Button colour
+- Square and code have their own names: Pick the button colour, Button colour code
 - Reset puts the focus on the chosen card
 
 ## Wording
@@ -80,3 +83,12 @@ The invoice is a low strip that sticks to the top. Cards stand three across, two
 - [Appearance settings with previews](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
 - [Colours from your logo](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/from-logo.md): Upload your logo and choose from the colours found in it.
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
+
+## Tested by agents, not by people
+
+- Feel: The biggest change for one press, and trying costs nothing. The result looks designed every time.
+- Reached 8 of 10 goals, 0.8 presses on average, ease 5.7 of 7
+- Easy: One press changed header, button, background and text together; Changes to a theme are still there when you come back to it; Text on the header and the button looks after itself
+- Hard: You have to know which of the four parts your colour belongs to; Text and background can still be made unreadable. There is a warning, but it saves
+- Still open: On a phone the message after Reset theme covers the colour fields for a few seconds.
+- Verdict: ship

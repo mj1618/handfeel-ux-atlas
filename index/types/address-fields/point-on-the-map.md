@@ -11,7 +11,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works where no address exists; Shows the driver the right door, not the middle of the plot; You can check your delivery area on the spot
 - Costs: Slower than typing, and hard on a small screen; People misjudge where they are on a map; Needs a map service, and a typed way for people who cannot use the map
 - Seen in: Curri
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/point-on-the-map.html (add `?state=outside-area`, `?state=location-off`, `?state=saved`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/point-on-the-map.html (add `?state=moved`, `?state=outside-area`, `?state=location-off`, `?state=saved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/point-on-the-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/point-on-the-map-phone.jpg)
 
 ## Anatomy

@@ -11,7 +11,7 @@ Rebuild it with the product's own components.
 - Gains: The one who chose the plan can finish without the card, and no card number is passed around; The payer gets the reason, the price and the way out on one page, without an account or a seat; The asker can see whether the page was opened, and gets an answer also when it is no
 - Costs: A payment request by email looks like fraud, so asker, address and code must be plain; The plan waits for somebody else, for days sometimes. Decide what works meanwhile; A second set of pages to build: payer, invoice, refusal, ended link; It does not help to choose: no features, and no price for a larger team. Put it behind cards or a table
 - Seen in: Surfer: Share this checkout, daily.dev Recruiter: payment link for finance, Stape: payment link in billing
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/share-checkout-with-payer.html (add `?state=pay-myself`, `?state=waiting`, `?state=payer-page`, `?state=card-refused`, `?state=by-invoice`, `?state=not-now`, `?state=link-ended`, `?state=paid`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/share-checkout-with-payer.html (add `?state=pay-myself`, `?state=waiting`, `?state=payer-page`, `?state=card-refused`, `?state=by-invoice`, `?state=not-now`, `?state=link-ended`, `?state=paid`, `?state=no-permission`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/share-checkout-with-payer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/share-checkout-with-payer-phone.jpg)
 
 ## Anatomy
@@ -68,7 +68,7 @@ Rebuild it with the product's own components.
 - Not now: the reason and message, "Change and ask again", "Ask someone else"
 - Link ended: only that it ended, with "Ask Imogen for a new link"
 - Paid: plan, next payment, who pays and gets the receipts, where to cancel
-- No permission: somebody who may not change the plan sees who can, without the form
+- No permission: a member who may not change the plan reads "Only Imogen can choose a plan", until when the team can work, who can choose, and one button to ask, which then says "Asked today". No plans, prices or form
 
 ## Keyboard
 
@@ -79,7 +79,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One column: plans, who pays, form, buttons, and the email last, folded to its heading. The payer page has the request first and the form below it, with full-width buttons at the end. "Why not now?" comes up from the bottom. Expect the payer to open the page on a phone.
+One column: plans, who pays, address, note, then the email folded to its heading, then the buttons. So the email is seen before it is sent. The payer page has the request first and the form below it, with full-width buttons at the end. "Why not now?" comes up from the bottom. Expect the payer to open the page on a phone.
 
 ## Accessibility
 
@@ -116,8 +116,8 @@ One column: plans, who pays, form, buttons, and the email last, folded to its he
 ## Tested by agents, not by people
 
 - Feel: Considerate to both sides. Asking for money feels normal, and the wait has a status.
-- Reached 6 of 10 goals, 1 presses on average, ease 4.3 of 7
-- Easy: The email is there to read before it goes; The payer can pay, ask for an invoice or say no with a reason; Reminding, changing and withdrawing are one press each
-- Hard: It does not help to choose; The payer form is long on a phone, about three screens; On a phone the email is folded below the button, so it is easy to send it unread
-- Still open: Holds up only as the last step behind another option, not as the page where people compare; The view for somebody without permission to change the plan is described, not built
+- Reached 8 of 12 goals, 1.2 presses on average, ease 4.4 of 7
+- Easy: The email is there to read before it goes, on a phone too; The payer can pay, ask for an invoice or say no with a reason; Reminding, changing and withdrawing are one press each, and withdrawing has Undo
+- Hard: It does not help to choose: no features and no price for a larger team; The payer page is about two screens long on a phone
+- Still open: Holds up only as the last step behind another option, not as the page where people compare
 - Verdict: ship-with-caveats

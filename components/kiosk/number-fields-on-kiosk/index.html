@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amount to add at a kiosk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .nfk { height: 100%; min-height: 1080px; padding: 44px 44px 36px; display: grid; grid-template-rows: auto 1fr 88px; gap: 28px; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .nfk button { border: 0; cursor: pointer; color: inherit; background: none; touch-action: manipulation; } .nfk button:focus-visible { outline: 6px solid var(--accent); outline-offset: 4px; }
+  .nfk h1 { margin: 0; font-size: 50px; line-height: 58px; letter-spacing: -.025em; } .nfk header p { margin: 10px 0 0; font-size: 28px; line-height: 36px; color: var(--text-muted); }
+  .nfk-body { display: grid; gap: 20px; min-height: 0; }
+  .nfk-body.is-pick { grid-template: 1fr 1fr 150px / 1fr 1fr; padding-top: 40px; }
+  .nfk .is-pick button { border-radius: 22px; background: var(--accent); color: var(--on-accent); font-size: 84px; line-height: 88px; font-weight: 700; letter-spacing: -.03em; } .nfk .is-pick button span { display: block; font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: 0; margin-top: 10px; }
+  .nfk .is-pick button.nfk-oth { grid-column: 1 / 3; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 3px var(--border); font-size: 36px; line-height: 44px; letter-spacing: -.01em; }
+  .nfk button:active { filter: brightness(.85); }
+  .nfk-body.is-type { grid-template-rows: 130px 92px 1fr 116px; gap: 16px; }
+  .nfk-amt { display: flex; align-items: center; justify-content: center; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 4px var(--accent); font-size: 88px; font-weight: 700; letter-spacing: -.03em; } .nfk-amt.is-bad { box-shadow: inset 0 0 0 5px var(--bad); } .nfk-amt i { font-style: normal; font-weight: 500; color: var(--text-muted); }
+  .nfk-rule { margin: 0; display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 26px; line-height: 34px; color: var(--text-muted); text-align: center; } .nfk-rule.is-bad { color: var(--bad); font-weight: 650; text-align: left; justify-content: space-between; } .nfk .nfk-rule button { flex: none; min-height: 84px; padding: 0 28px; border-radius: 18px; font-weight: 700; color: var(--text); background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); }
+  .nfk-pad { display: grid; grid-template: repeat(4, 1fr) / repeat(3, 1fr); gap: 12px; } .nfk .nfk-pad button { border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-size: 46px; font-weight: 600; } .nfk .nfk-pad button:active { background: var(--accent); color: var(--on-accent); filter: none; }
+  .nfk .nfk-go { border-radius: 20px; background: var(--accent); color: var(--on-accent); font-size: 38px; font-weight: 700; } .nfk .nfk-go[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); }
+  .nfk-body.is-pay { align-content: center; justify-items: center; text-align: center; gap: 30px; font-size: 32px; } .nfk-body.is-pay svg { width: 460px; height: 380px; } .nfk .nfk-reader { border-radius: 30px; padding: 0; cursor: default; } .nfk-body.is-pay p { margin: 0; max-width: 560px; line-height: 42px; } .nfk-body.is-pay strong { font-size: 40px; }
+  .nfk-hand { animation: nfk-tap 2.2s var(--ease-out) infinite; } @keyframes nfk-tap { 0%, 15% { transform: translate(46px, -34px); } 55%, 80% { transform: none; } 100% { transform: translate(46px, -34px); } }
+  .nfk .nfk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; } .nfk .nfk-two button { min-height: 130px; border-radius: 20px; font-size: 30px; font-weight: 700; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); }
+  .nfk-body.is-done svg { width: 190px; height: 190px; color: var(--good); } .nfk-body.is-done b { font-size: 92px; line-height: 100px; letter-spacing: -.03em; display: block; }
+  .nfk footer { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .nfk .nfk-foot { border-radius: 18px; font-size: 28px; font-weight: 650; box-shadow: inset 0 0 0 3px var(--border); } .nfk .nfk-foot:only-child, .nfk .nfk-foot[hidden] + .nfk-foot { grid-column: 1 / 3; }
+  .nfk-idle { position: fixed; inset: 0; z-index: 3; display: grid; place-content: center; gap: 28px; padding: 60px; text-align: center; background: var(--bg); font-size: 32px; } .nfk-idle strong { font-size: 60px; } .nfk .nfk-idle button { height: 130px; padding: 0 60px; border-radius: 20px; font-size: 38px; font-weight: 700; background: var(--accent); color: var(--on-accent); }
+  .nfk [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .nfk-hand { animation: none; } }
+</style>
+
+<main class="nfk">
+  <header><h1 id="nfk-h"></h1><p id="nfk-p"></p></header>
+  <div class="nfk-body" id="nfk-body"></div>
+  <footer><button type="button" class="nfk-foot" id="nfk-back">Back</button><button type="button" class="nfk-foot" id="nfk-stop">Cancel</button></footer>
+  <div class="nfk-idle" id="nfk-idle" role="alertdialog" aria-label="Still there?" hidden><strong>Still there?</strong><span id="nfk-left"></span><button type="button">Yes, carry on</button></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('nfk-' + id), body = $('body');
+  const START = 3.4, HOLDS = 150, LEAST = 5, READY = [10, 20, 50, 100];
+  let has = START, step = 'pick', from = 'pick', amount = 0, typed = '', ready = 0, timer;
+  const money = (n) => '$' + n.toFixed(2), most = () => Math.floor(HOLDS - has);
+  const say = (t) => hf.announce(t);
+  const DEL = '<svg width="58" height="46" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h15a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-7-8zM13 8l6 6M19 8l-6 6"/></svg>';
+  const READER = `<svg viewBox="0 0 460 380" aria-hidden="true"><rect x="70" y="190" width="320" height="176" rx="26" fill="var(--surface)" stroke="var(--border)" stroke-width="4"/><g fill="none" stroke="var(--text)" stroke-width="9" stroke-linecap="round"><path d="M196 300q16-22 0-44M222 312q26-34 0-68M248 324q36-46 0-92"/></g><g class="nfk-hand"><rect x="190" y="62" width="216" height="136" rx="16" fill="var(--accent)" transform="rotate(-12 298 130)"/><rect x="214" y="106" width="38" height="30" rx="6" fill="var(--on-accent)" opacity=".85" transform="rotate(-12 298 130)"/><path d="M214 166h92" stroke="var(--on-accent)" stroke-width="8" stroke-linecap="round" opacity=".85" transform="rotate(-12 298 130)"/></g></svg>`;
+  function problem() { const n = +typed; if (n > most()) return [`A card holds $${HOLDS}. You can add $${most()} at most.`, most()]; if (typed && n < LEAST && (n * 10 > most() || typed === '0')) return [`The least you can add is $${LEAST}.`, LEAST]; return null; }
+  function go(s, focus = true) {
+    clearTimeout(timer); step = s; ready = performance.now() + 300; // a second touch of a double tap must not answer the next screen
+    draw(); if (focus && !hf.preview) (body.querySelector('button') || $('stop')).focus({ preventScroll: true });
+  }
+  function draw() {
+    body.className = 'nfk-body is-' + (['pay', 'busy', 'no', 'done'].includes(step) ? 'pay' : step) + (step === 'done' ? ' is-done' : '');
+    $('back').hidden = ['pick', 'busy', 'no', 'done'].includes(step); $('stop').hidden = step === 'busy'; $('stop').textContent = step === 'done' ? 'Finish' : 'Cancel';
+    $('p').textContent = `On your travel card now: ${money(has)}`;
+    if (step === 'pick') {
+      $('h').textContent = 'How much to add?';
+      const fit = READY.filter((n) => n <= most());
+      body.innerHTML = fit.map((n) => `<button type="button" data-n="${n}">$${n}<span>You will have ${money(has + n)}</span></button>`).join('') + (most() >= LEAST ? '<button type="button" class="nfk-oth" data-n="other">Another amount</button>' : '<p class="nfk-rule" style="grid-column:1/3">Your card is full.</p>');
+    }
+    if (step === 'type') {
+      $('h').textContent = 'How much to add?';
+      body.innerHTML = `<div class="nfk-amt" id="nfk-amt" role="textbox" aria-readonly="true" aria-label="Amount in dollars" aria-describedby="nfk-rule"></div><p class="nfk-rule" id="nfk-rule"></p><div class="nfk-pad" role="group" aria-label="Number keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `<button type="button" data-k="${k}">${k}</button>`).join('')}<button type="button" data-k="clear" style="font-size:28px">Clear</button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Delete last figure">${DEL}</button></div><button type="button" class="nfk-go" id="nfk-go"></button>`;
+      fill();
+    }
+    if (step === 'pay' || step === 'busy') {
+      $('h').textContent = `Pay $${amount}`; $('p').textContent = `Your travel card will have ${money(has + amount)}`;
+      body.innerHTML = `<button type="button" class="nfk-reader" aria-label="Hold your bank card to the reader" ${step === 'busy' ? 'disabled' : ''}>${READER}</button><strong>${step === 'busy' ? 'Asking your bank…' : 'Hold your bank card to the reader'}</strong><p>${step === 'busy' ? 'Keep your card there' : 'Nothing is charged before that'}</p>`;
+      if (step === 'busy') body.querySelector('.nfk-hand').style.animation = 'none';
+    }
+    if (step === 'no') {
+      $('h').textContent = 'Your bank said no'; body.innerHTML = `<p><strong>Nothing was charged.</strong></p><p>Try another bank card, or add less than $${amount}.</p><div class="nfk-two"><button type="button" data-a="again">Try another card</button><button type="button" data-a="less">Change the amount</button></div>`;
+    }
+    if (step === 'done') {
+      $('h').textContent = `$${amount} added`; $('p').textContent = 'You can travel straight away.';
+      body.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m7.6 12.4 3 3 6-6.6"/></svg><p>Your travel card now has<b>${money(has)}</b></p>`;
+    }
+  }
+  function fill() {
+    const bad = problem(), n = +typed, ok = typed && !bad && n >= LEAST;
+    $('amt').innerHTML = typed ? '$' + typed : '<i>$</i>'; $('amt').classList.toggle('is-bad', !!bad); $('amt').setAttribute('aria-valuetext', typed ? `${typed} dollars` : 'Empty');
+    const r = $('rule'); r.classList.toggle('is-bad', !!bad); r.innerHTML = bad ? `<span>${bad[0]}</span><button type="button" data-k="fix">Use $${bad[1]}</button>` : ok ? `You will have ${money(has + n)}` : `From $${LEAST} to $${most()}, whole dollars`;
+    $('go').textContent = ok ? `Add $${n}` : 'Add'; $('go').setAttribute('aria-disabled', !ok);
+  }
+  let sayT; function key(k) {
+    if (k === 'fix') typed = String(problem()[1]); else if (k === 'clear') typed = ''; else if (k === 'del') typed = typed.slice(0, -1);
+    else if (typed.length < 3) typed = typed === '0' ? k : typed + k; else return say('Three figures at most');
+    fill(); clearTimeout(sayT); sayT = setTimeout(() => say(typed ? `${typed} dollars. ${$('rule').firstChild.textContent}` : 'Empty'), 500);
+  }
+  function choose(n, by) { amount = n; from = by; go('pay'); say(`Pay ${n} dollars. Hold your bank card to the reader.`); }
+  function pay() {
+    go('busy', false); say('Asking your bank');
+    timer = setTimeout(() => { if (amount >= 100) { go('no'); return say('Your bank said no. Nothing was charged.'); } has = +(has + amount).toFixed(2); go('done', false); if (!hf.preview) $('stop').focus({ preventScroll: true }); say(`${amount} dollars added. Your card now has ${money(has)}.`); }, 1300);
+  }
+  function over() { typed = ''; amount = 0; go('pick', false); }
+  body.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || performance.now() < ready && !b.dataset.k) return;
+    if (b.dataset.n === 'other') { typed = ''; return go('type'); }
+    if (b.dataset.n) return choose(+b.dataset.n, 'pick');
+    if (b.dataset.k) { key(b.dataset.k); if (b.dataset.k === 'fix') $('go').focus({ preventScroll: true }); return; }
+    if (b.id === 'nfk-go') return b.getAttribute('aria-disabled') === 'true' ? say($('rule').textContent) : choose(+typed, 'type');
+    if (b.classList.contains('nfk-reader')) return pay();
+    if (b.dataset.a === 'again') return go('pay'); if (b.dataset.a === 'less') return go(from);
+  });
+  $('back').onclick = () => go(step === 'pay' ? from : 'pick');
+  $('stop').onclick = () => { const paid = step === 'done'; over(); say(paid ? 'Finished' : 'Cancelled. Nothing was charged.'); };
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || !$('idle').hidden) return;
+    if (step === 'type' && (/^\d$/.test(e.key) || e.key === 'Backspace')) { e.preventDefault(); return key(e.key === 'Backspace' ? 'del' : e.key); }
+    if (e.key === 'Escape' && step !== 'busy') return $('back').hidden ? $('stop').click() : $('back').click();
+    const all = [...document.querySelectorAll('.nfk-body button:not(:disabled), .nfk footer button:not([hidden])')], a = document.activeElement, i = all.indexOf(a);
+    if (!/^Arrow/.test(e.key) || !all.length) return; e.preventDefault(); if (i < 0) return all[0].focus();
+    /* The nearest button in the direction of the arrow. */
+    const c = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = c(a), side = /Left|Right/.test(e.key), sign = /Right|Down/.test(e.key) ? 1 : -1;
+    const near = all.map((el) => { const [p, q] = c(el), d = (side ? p - x : q - y) * sign, o = Math.abs(side ? q - y : p - x); return [d > 8 && (!side || o < 40) ? d + o * .6 : Infinity, el]; }).sort((m, n) => m[0] - n[0])[0]; if (near[0] < Infinity) near[1].focus();
+  });
+  /* Somebody walked away: ask, then clear the screen for the next person. */
+  let idle, count; const watch = () => { clearTimeout(idle); if (hf.preview) return; idle = setTimeout(() => {
+    if (step === 'pick') return; if (step === 'done') { has = START; return over(); } if (step === 'busy') return watch();
+    let left = 15; const tell = () => { $('left').textContent = `This screen clears in ${left} seconds`; }; $('idle').hidden = false; tell(); $('idle').querySelector('button').focus();
+    count = setInterval(() => { if (--left) return tell(); clearInterval(count); $('idle').hidden = true; over(); }, 1000);
+  }, step === 'done' ? 12000 : 45000); };
+  $('idle').querySelector('button').onclick = () => { clearInterval(count); $('idle').hidden = true; watch(); (body.querySelector('button') || $('stop')).focus({ preventScroll: true }); };
+  for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => setTimeout(watch), true);
+  hf.on('pause', () => clearTimeout(idle));
+  draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

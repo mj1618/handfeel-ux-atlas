@@ -4,12 +4,12 @@
 The amount in large figures, who asks for it, and one Pay button. Details are folded.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Phones, consumers and small or expected sums: a repair, a lesson, a booking, a link sent by text message.
 - Avoid when: Somebody has to check many lines, or a company needs the tax details in view before it pays.
 - Gains: Two presses with a saved card; Fits one phone screen without scrolling; Who, how much and by when in one look
-- Costs: Lines are folded, so mistakes are found later; Looks like any payment request, so the sender must be easy to recognise; Ways to pay are hidden until Pay is pressed
+- Costs: Lines are folded, so mistakes are found later; The tax number and address of the sender are folded, so the name and phone number must be easy to recognise; Ways to pay are hidden until Pay is pressed
 - Seen in: Stripe payment links, PayPal money requests, GOV.UK Pay
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/amount-first-payment-link.html (add `?state=details-open`, `?state=choose-card`, `?state=card-refused`, `?state=waiting`, `?state=paid`, `?state=already-paid`, `?state=link-ended`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/amount-first-payment-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/amount-first-payment-link-phone.jpg)
@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. The amount in 48 px, and the due day under it
 5. Three facts: what for, invoice number, already paid
 6. One full-width button "Pay $4,620.00"
-7. Below it, folded, "What this is for" with lines, tax, total and the invoice to download. Opening it does not move the button
+7. Below it, folded, "What this is for" with lines, tax, total, what is left, the sender's tax number and address, and the invoice to download. Opening it does not move the button
 8. Quiet buttons below: Ask a question, Not for you?
 9. The payment sheet: card saved on this device, another card, bank transfer, where the receipt goes, and the button with the amount
 
@@ -43,6 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The link works until 30 days after the due day. After that it does not say who the invoice was for or how much it was, and offers a new link by email
 - The answer to a request for a new link is the same whether the address is known or not
 - Paid already: no button, the day it was paid and the receipt
+- Not for you? asks once before it tells the sender, and offers the link to copy for somebody whose colleague pays
 
 ## States
 
@@ -50,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - details-open: the lines unfolded
 - choose-card: the payment sheet
 - card-refused: the sheet with another card and the message
-- waiting: a transfer is on its way
+- waiting: a transfer is on its way, and where the receipt will go
 - paid: the receipt
 - already-paid: nothing to pay, with the day
 - link-ended: ask for a new link
@@ -93,3 +94,12 @@ This is its home. The button is fixed at the bottom, under the thumb, and the wa
 - [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
 - [Express wallet checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
 - [Share checkout with the payer](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
+
+## Tested by agents, not by people
+
+- Feel: Fast. One look, one button, then a sheet that says which card is charged.
+- Reached 10 of 10 goals, 2 presses on average, ease 5.6 of 7
+- Easy: Two presses with the saved card, nothing typed; A refused card is replaced in two presses; On a phone all of it fits one screen
+- Hard: You cannot see that a transfer is possible until you press Pay; Lines and tax number take a press
+- Still open: The page says nothing about ways to pay before the first press on Pay
+- Verdict: ship

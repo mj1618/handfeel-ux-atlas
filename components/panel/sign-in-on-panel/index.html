@@ -20,8 +20,9 @@
   .six-chart { min-height: 0; background: var(--surface); border-radius: 6px; box-shadow: inset 0 0 0 1px var(--border); padding: 14px 18px; display: grid; grid-template-rows: auto 1fr; } .six-chart svg { width: 100%; height: 100%; min-height: 0; }
   .six-log { display: flex; gap: 12px; align-items: baseline; font-size: 17px; min-height: 24px; } .six-log span { color: var(--text-muted); white-space: nowrap; }
   .six-side { background: var(--surface); border-left: 1px solid var(--border); padding: 24px; display: flex; flex-direction: column; min-width: 0; } .six-side h2 { font-size: 22px; line-height: 28px; }
+  .six-user small.is-soon { font-weight: 600; color: var(--warn); } .six p.six-note { margin-top: 20px; color: var(--text); font-weight: 600; } .six-set small { font-size: 16px; color: var(--text-muted); }
   .six-set { display: flex; align-items: center; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--border); } .six-set b { display: block; font-size: 28px; line-height: 34px; font-weight: 500; font-variant-numeric: tabular-nums; } .six-set button { margin-left: auto; display: flex; align-items: center; gap: 10px; min-width: 146px; justify-content: center; }
-  .six-badge { display: flex; align-items: center; gap: 20px; width: 100%; min-height: 132px !important; margin: 16px 0 14px; text-align: left; background: color-mix(in srgb, var(--accent) 12%, var(--surface)) !important; box-shadow: inset 0 0 0 2px var(--accent) !important; font-size: 20px !important; } .six-badge small { display: block; font-weight: 400; font-size: 16px; line-height: 20px; color: var(--text-muted); }
+  .six-badge { display: flex; align-items: center; gap: 20px; width: 100%; min-height: 132px !important; margin: 16px 0 14px; text-align: left; background: color-mix(in srgb, var(--accent) 12%, var(--surface)) !important; box-shadow: inset 0 0 0 2px var(--accent) !important; font-size: 20px !important; } .six-badge small { display: block; font-weight: 400; font-size: 16px; line-height: 20px; color: var(--text); }
   .six-dots { display: flex; gap: 12px; align-items: center; min-height: 28px; margin: 4px 0 10px; } .six-dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--text-muted); } .six-dots i.is-in { background: var(--text); border-color: var(--text); } .six-dots span { color: var(--text-muted); } .six-dots span.is-bad { color: var(--bad); font-weight: 600; }
   .six-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .six-pad button { min-height: 60px; font-size: 24px; } .six-pad .is-word { font-size: 17px; }
   .six-edit { display: grid; grid-template-columns: 84px 1fr 84px; gap: 12px; align-items: center; margin: 26px 0 8px; text-align: center; } .six-edit button { height: 84px; font-size: 38px; } .six-edit b { font-size: 68px; line-height: 76px; font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -32,7 +33,7 @@
 <main class="six" id="six"><header class="six-top"><h1>Packing line 3</h1><span class="six-state" id="six-state"></span><div class="six-user" id="six-user"></div></header>
   <div class="six-mid"><section class="six-read"><div class="six-vals"><div>Speed<b><span id="six-v1"></span> <small>packs/min</small></b></div><div>Seal temperature<b><span id="six-v2"></span> <small>°C</small></b></div><div>Packs today<b id="six-v3"></b></div></div>
     <div class="six-chart"><span>Packs per minute, last hour</span><svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50h600M0 100h600M0 150h600" stroke="var(--border)" vector-effect="non-scaling-stroke"/><path d="M0 74l40-6 40 10 40-4 40 2 40-12 40 8 30 4 12 96 40 0 14-94 44-8 40 6 40-4 40 8 40-6 40 2 60-2" fill="none" stroke="var(--accent)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div><div class="six-log" id="six-log" role="status"></div></section><aside class="six-side" id="six-side"></aside></div>
-  <footer class="six-foot"><button type="button" class="six-stop" data-go="stop">Stop line</button><button type="button" class="six-start" data-go="start" id="six-start"></button><p id="six-free">Stop works for everybody, always</p><span class="six-warn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3.500L22 20.500H2zM12 10v5M12 17.800v.1"/></svg>Film roll ends in 12 min</span></footer></main>
+  <footer class="six-foot"><button type="button" class="six-stop" id="six-stop" data-go="stop">Stop line</button><button type="button" class="six-start" data-go="start" id="six-start"></button><p id="six-free">Stop works for everybody, always</p><span class="six-warn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3.500L22 20.500H2zM12 10v5M12 17.800v.1"/></svg>Film roll ends in 12 min</span></footer></main>
 
 <script>
 (() => {
@@ -41,48 +42,55 @@
   const BADGE = '<svg width="76" height="84" viewBox="0 0 76 84" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" aria-hidden="true"><rect x="6" y="18" width="46" height="60" rx="6" fill="var(--surface)"/><path d="M22 18V8h14v10M16 66h26"/><circle cx="29" cy="42" r="9"/><path d="M60 38q8 10 0 20M67 31q14 17 0 34"/></svg>';
   const STAFF = { 1234: { name: 'Anna Keller', role: 'Operator', level: 1 }, 1470: { name: 'Maria Lindqvist', role: 'Supervisor', level: 2 } };
   const SETS = { speed: { name: 'Speed', unit: 'packs/min', v: 42, step: 1, min: 20, max: 60, level: 1 }, temp: { name: 'Seal temperature', unit: '°C', v: 150, step: 1, min: 120, max: 180, level: 2 }, size: { name: 'Pack size', unit: 'g', v: 250, step: 50, min: 100, max: 500, level: 1 } };
-  const IDLE = 60;
-  let me = null, want = null, second = null, pin = '', msg = '', bad = false, draft = 0, running = true, left = 0, packs = 18420, log = 'No changes since 06:00, start of shift';
+  const IDLE = 60, SOON = 15;
+  let began = false, me = null, want = null, second = null, pin = '', msg = '', bad = false, draft = 0, running = true, left = 0, shownAt = 0, note = '', packs = 18420, log = 'No changes since 06:00, start of shift';
   const paintTop = () => {
     $('state').textContent = running ? 'Running' : 'Stopped'; $('state').classList.toggle('is-off', !running);
     $('user').innerHTML = me ? `<span><b>${me.name}, ${me.role.toLowerCase()}</b><small id="six-left"></small></span><button type="button" data-go="out">Sign out</button>` : '<span><b>View only</b><small>Nobody is signed in</small></span><button type="button" class="is-main" data-go="in">Sign in</button>';
     $('v1').textContent = running ? SETS.speed.v : 0; $('v2').textContent = SETS.temp.v - 2; $('v3').textContent = packs.toLocaleString('en');
-    $('start').innerHTML = `${me ? '' : LOCK}Start line`; $('start').disabled = running; $('start').style.opacity = running ? .55 : 1; $('log').innerHTML = `<span>Last change</span>${log}`; clock();
+    $('start').innerHTML = `${me ? '' : LOCK}Start line`; $('start').disabled = running; $('start').style.opacity = running ? .55 : 1; $('start').classList.toggle('is-main', !!me && !running); const l = `<span>Last change</span>${log}`; if ($('log').innerHTML !== l) $('log').innerHTML = l; clock();
   };
-  const clock = () => { const l = $('left'); if (l) l.textContent = `Signs out after ${left} s without a touch`; };
+  const clock = () => { const l = $('left'); if (!l) return; const soon = left <= SOON; l.classList.toggle('is-soon', soon); l.textContent = soon ? `Signing out in ${left} s. Touch to stay` : `Signs out after ${left} s without a touch`; };
   const need = () => second === 'ask' ? 'Supervisor needed' : want === 'start' ? 'Sign in to start the line' : want ? `Sign in to change ${SETS[want].name.toLowerCase()}` : 'Sign in';
-  function list() {
-    want = second = null; pin = '';
-    side.innerHTML = `<h2 tabindex="-1">Settings</h2>${Object.entries(SETS).map(([k, s]) => `<div class="six-set"><span>${s.name}<b>${s.v} ${s.unit}</b></span><button type="button" data-set="${k}">${me && me.level >= s.level ? '' : LOCK}Change</button></div>`).join('')}<p style="margin-top:20px">${me ? (me.level > 1 ? 'You can change all settings.' : 'You can change speed and pack size. The temperature needs a supervisor as well.') : 'Everybody can read. To change something, press Change and sign in.'}</p>`;
+  /* After a step closes, focus goes back to the button that opened it. */
+  function list(back = want, say = '') {
+    const inside = side.contains(document.activeElement) || !document.activeElement || document.activeElement === document.body || $('user').contains(document.activeElement);
+    want = second = null; pin = ''; note = say; shownAt = performance.now();
+    side.innerHTML = `<h2 tabindex="-1">Settings</h2>${Object.entries(SETS).map(([k, s]) => `<div class="six-set"><span>${s.name}${s.level > 1 ? ' <small>· supervisor</small>' : ''}<b>${s.v} ${s.unit}</b></span><button type="button" data-set="${k}">${me && me.level >= s.level ? '' : LOCK}Change</button></div>`).join('')}${note ? `<p class="six-note">${note}</p>` : ''}<p style="margin-top:20px">${me ? (me.level > 1 ? 'You can change all settings.' : 'You can change speed and pack size. The temperature needs a supervisor as well.') : 'Everybody can read. To change something, press Change and sign in.'}</p>`;
     paintTop();
+    if (inside && !hf.preview && began) (back === 'start' ? $('start') : side.querySelector(back ? `[data-set="${back}"]` : 'h2')).focus({ preventScroll: true });
+    began = true;
   }
   function ask(m = '', isBad = false) {
-    msg = m; bad = isBad;
-    side.innerHTML = `<h2 tabindex="-1">${need()}</h2>${second === 'ask' ? `<p style="margin-top:4px">For this one change. ${me.name} stays signed in.</p>` : ''}<button type="button" class="six-badge" data-go="badge">${BADGE}<span>Hold ${second === 'ask' ? 'their' : 'your'} badge here<small>Reader on the right of the screen</small></span></button><div class="six-dots" id="six-dots" role="status"></div><div class="six-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-n="${n}">${n}</button>`).join('')}<button type="button" class="is-word" data-go="cancel">Cancel</button><button type="button" data-n="0">0</button><button type="button" class="is-word" data-n="del">Delete</button></div>`;
+    msg = m; bad = isBad; shownAt = performance.now();
+    side.innerHTML = `<h2 tabindex="-1">${need()}</h2>${second === 'ask' ? `<p style="margin-top:4px">For this one change. ${me.name} stays signed in.</p>` : want && want !== 'start' && SETS[want].level > 1 ? '<p style="margin-top:4px">This setting needs a supervisor.</p>' : ''}<button type="button" class="six-badge" data-go="badge">${BADGE}<span>Hold ${second === 'ask' ? 'their' : 'your'} badge here<small>Reader on the right of the screen</small></span></button><div class="six-dots" id="six-dots" role="status"></div><div class="six-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-n="${n}">${n}</button>`).join('')}<button type="button" class="is-word" data-go="cancel">Cancel</button><button type="button" data-n="0">0</button><button type="button" class="is-word" data-n="del">Delete</button></div>`;
     dots(); if (!hf.preview) side.querySelector('h2').focus({ preventScroll: true });
   }
   function dots() { const d = $('dots'); if (d) d.innerHTML = pin || !msg ? `${[0, 1, 2, 3].map((i) => `<i class="${i < pin.length ? 'is-in' : ''}"></i>`).join('')}<span>${pin ? '' : `or type ${second === 'ask' ? 'their' : 'your'} PIN`}</span>` : `<span class="${bad ? 'is-bad' : ''}">${msg}</span>`; }
   function come(p) {
+    if (!$('dots')) return;
     pin = '';
     if (second === 'ask') { if (p.level < 2) return ask(`${p.name} is not a supervisor`, true); second = p; return edit(); }
     me = p; left = IDLE; hf.announce(`Signed in as ${p.name}, ${p.role}`);
-    if (want === 'start') { start(); return list(); }
+    if (want === 'start') return list('start', 'Everybody clear of the machine? Then press Start line.');
     if (!want) return list();
     if (me.level < SETS[want].level) { second = 'ask'; paintTop(); return ask(); }
     paintTop(); edit();
   }
   function edit() {
-    const s = SETS[want]; draft = s.v;
-    side.innerHTML = `<h2 tabindex="-1">${s.name}</h2><p>${second ? `Agreed by ${second.name}` : `Now ${s.v} ${s.unit}`}</p><div class="six-edit" role="group" aria-label="${s.name}"><button type="button" data-by="-1" aria-label="Less">−</button><b id="six-d" role="status"></b><button type="button" data-by="1" aria-label="More">+</button></div><p style="text-align:center">${s.unit}, from ${s.min} to ${s.max}</p><div class="six-ends"><button type="button" data-go="cancel">Cancel</button><button type="button" class="is-main" data-go="save" id="six-save"></button></div>`;
+    const s = SETS[want]; draft = s.v; shownAt = performance.now();
+    side.innerHTML = `<h2 tabindex="-1">${s.name}</h2><p>Now ${s.v} ${s.unit}${second ? `. Agreed by ${second.name}` : ''}</p><div class="six-edit" role="group" aria-label="${s.name}"><button type="button" data-by="-1" aria-label="Less">−</button><b id="six-d" role="status"></b><button type="button" data-by="1" aria-label="More">+</button></div><p id="six-range" style="text-align:center"></p><div class="six-ends"><button type="button" data-go="cancel">Cancel</button><button type="button" class="is-main" data-go="save" id="six-save"></button></div>`;
     by(0); if (!hf.preview) side.querySelector('[data-by="1"]').focus({ preventScroll: true });
   }
-  function by(d) { const s = SETS[want]; draft = Math.min(s.max, Math.max(s.min, draft + d * s.step)); $('d').textContent = draft; $('save').textContent = draft === s.v ? 'Keep it' : `Set to ${draft}`; }
+  function by(d) { const s = SETS[want]; draft = Math.min(s.max, Math.max(s.min, draft + d * s.step)); $('d').textContent = draft; $('save').textContent = draft === s.v ? `Keep ${s.v}` : `Set to ${draft}`; $('range').textContent = draft === s.max ? `${s.max} ${s.unit} is the highest` : draft === s.min ? `${s.min} ${s.unit} is the lowest` : `${s.unit}, from ${s.min} to ${s.max}`; }
   function start() { running = true; log = `Line started by ${me.name}, 10:42`; }
-  function digit(n) { if (!$('dots')) return; msg = ''; pin = n === 'del' ? pin.slice(0, -1) : (pin + n).slice(0, 4); dots(); if (pin.length === 4) { const p = STAFF[pin]; if (p) setTimeout(() => come(p), 150); else { pin = ''; msg = 'This PIN is not known here'; bad = true; dots(); hf.announce(msg); } } }
-  function signOut(why) { me = null; list(); hf.announce(why); }
+  function digit(n) { if (!$('dots') || pin.length === 4) return; msg = ''; pin = n === 'del' ? pin.slice(0, -1) : (pin + n).slice(0, 4); dots(); if (pin.length === 4) { const p = STAFF[pin]; if (p) setTimeout(() => come(p), 150); else { pin = ''; msg = 'This PIN is not known here'; bad = true; dots(); hf.announce(msg); } } }
+  function signOut(why, idle) { const s = SETS[want], lost = idle && $('d') && draft !== s.v ? ` ${s.name} stays at ${s.v} ${s.unit}.` : ''; me = null; list(want, idle ? `Signed out after a minute without a touch.${lost}` : ''); hf.announce(why + lost); }
   root.addEventListener('click', (e) => {
     if (me) { left = IDLE; clock(); }
     const el = e.target.closest('button'); if (!el) return;
+    /* The second press of a double press must not hit what has just appeared under the finger. Stop always works. */
+    if (side.contains(el) && performance.now() - shownAt < 450) return;
     if (el.dataset.n) return digit(el.dataset.n);
     if (el.dataset.by) return by(+el.dataset.by);
     if (el.dataset.set) { want = el.dataset.set; second = null; if (!me) return ask(); if (me.level < SETS[want].level) { second = 'ask'; return ask(); } return edit(); }
@@ -91,16 +99,16 @@
     else if (go === 'badge') come(second === 'ask' ? STAFF[1470] : STAFF[1234]);
     else if (go === 'cancel') list();
     else if (go === 'out') signOut('Signed out. View only.');
-    else if (go === 'stop') { running = false; log = `Line stopped${me ? ' by ' + me.name : ' at the panel'}, 10:42`; paintTop(); hf.announce('Line stopped'); }
-    else if (go === 'start') { if (me) { start(); paintTop(); } else { want = 'start'; ask(); } }
+    else if (go === 'stop') { if (running) { running = false; log = `Line stopped${me ? ' by ' + me.name : ' at the panel'}, 10:42`; paintTop(); } hf.announce('Line stopped'); }
+    else if (go === 'start') { if (me) { start(); if ($('d') || $('dots')) paintTop(); else { list('start'); $('stop').focus({ preventScroll: true }); } } else { want = 'start'; ask(); } }
     else if (go === 'save') { const s = SETS[want]; if (draft !== s.v) { log = `${s.name} ${s.v} to ${draft} ${s.unit}, ${me.name}${second ? ', agreed by ' + second.name : ''}, 10:42`; s.v = draft; hf.announce('Saved'); } list(); }
   });
-  addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey) return; if (me) left = IDLE; if ($('d')) { if (e.key === 'ArrowUp') { e.preventDefault(); by(1); } if (e.key === 'ArrowDown') { e.preventDefault(); by(-1); } } if (/^\d$/.test(e.key)) digit(e.key); else if (e.key === 'Backspace') digit('del'); else if (e.key === 'Escape') list(); });
+  addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey) return; if (me) left = IDLE; if ($('d')) { if (e.key === 'ArrowUp') { e.preventDefault(); by(1); } if (e.key === 'ArrowDown') { e.preventDefault(); by(-1); } } if (/^\d$/.test(e.key)) digit(e.key); else if (e.key === 'Backspace') digit('del'); else if (e.key === 'Escape' && ($('d') || $('dots'))) list(); });
   let turn = 0;
   addEventListener('wheel', (e) => { if (e.ctrlKey || !$('d')) return; e.preventDefault(); left = IDLE; turn += e.deltaY; if (Math.abs(turn) >= 40) { by(-Math.sign(turn)); turn = 0; } }, { passive: false });
   list();
   if (hf.preview) { want = 'speed'; ask(); }
-  else setInterval(() => { if (hf.paused) return; if (running) { packs++; $('v3').textContent = packs.toLocaleString('en'); } if (me) { left--; if (left <= 0) signOut('Signed out after a minute without a touch'); else clock(); } }, 1000);
+  else setInterval(() => { if (hf.paused) return; if (running) { packs++; $('v3').textContent = packs.toLocaleString('en'); } if (me) { left--; if (left <= 0) signOut('Signed out after a minute without a touch.', true); else { clock(); if (left === SOON) hf.announce(`Signing out in ${SOON} seconds. Touch to stay.`); } } }, 1000);
 })();
 </script>
 <!-- handfeel:component:end -->

@@ -17,7 +17,7 @@
   .bar__brand { display: flex; align-items: center; gap: 10px; }
   .bar__end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); }
   .bar .ui-btn { min-width: 0; }
-  .pg { gap: var(--sp-5); padding-top: var(--sp-6); }
+  .pg { gap: var(--sp-6); padding-top: var(--sp-6); }
   .pg p { margin: 0; text-wrap: pretty; }
   .pg h1, .pg h2, .pg h3 { margin: 0; }
   .pg h1:focus, .pg h2:focus { outline: 0; }
@@ -36,8 +36,8 @@
   .blk > .ui-link, .blk p > .ui-link { justify-self: start; padding: 3px 0; }
   .blk .ui-btn { justify-self: start; }
   .fact { display: grid; gap: 2px; color: inherit; text-decoration: none; }
-  .fact b, .fact strong { font-weight: var(--fw-strong); }
-  a.fact:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .fact b { font-weight: var(--fw-strong); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 4px; }
+  a.fact:hover b { text-decoration-color: currentColor; }
   .rows { list-style: none; margin: 0; padding: 0; }
   .rows > li + li { border-top: 1px solid var(--line); }
   .rw { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-2); margin-inline: calc(var(--sp-2) * -1); border-radius: var(--r-md); color: inherit; text-decoration: none; }
@@ -57,6 +57,7 @@
   .mk--miss { border: 1.5px dashed var(--line-field); }
   .note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); }
   .note > div { flex: 1 1 300px; min-width: 0; display: grid; gap: 2px; }
+  .hd__p, .only-small { display: none; }
   .prog { display: grid; gap: 6px; }
   .prog .ui-progress { width: 100%; }
   /* one lesson, assignment or class */
@@ -86,6 +87,8 @@
   .feed { display: grid; gap: var(--sp-6); max-width: 760px; grid-template-columns: minmax(0, 1fr); }
   .feed > * + * { padding-top: var(--sp-6); border-top: 1px solid var(--line); }
   @media (max-width: 860px) {
+    .hd__p { display: grid; gap: 6px; flex: 1 0 100%; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .hd__p .ui-progress { width: 100%; }
+    .blk--p { display: none !important; } .side > .blk--p:first-child + * { padding-top: 0; border-top: 0; } .hd > .ui-btn { margin-top: var(--sp-1); } .only-small { display: inline-flex; }
     .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
     .two > .side { padding-top: var(--sp-6); border-top: 1px solid var(--line); }
     .bar { padding: 0 var(--sp-4); }
@@ -127,7 +130,7 @@
 <script>
 {
   const HOME = 'Stream', TABS = ['lessons', 'work'], PRE = {};
-  let start, drawn;
+  let start, drawn, topBtn = () => '';
   /* ---- the course: the same in every option of this type ---- */
   const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, ic = (n) => ui.icon(n, 'sm'), D = ui.date;
   const MODS = ['', 'Getting started', 'Invoices and getting paid', 'Bills and expenses', 'Bank reconciliation', 'Reports and year end'];
@@ -248,8 +251,11 @@
   const row = (i, nx = next()) => `<li><a class="rw ${isDone(i) && !S.teacher ? 'is-done' : locked(i) ? 'is-lock' : i === nx && !S.teacher ? 'is-next' : ''}" href="${go(i)}">${mark(i, nx).replace(/<span class="ui-sr">(.*?)<\/span>$/, '')}<span class="rw__t"><span>${mark(i, nx).match(/<span class="ui-sr">.*?<\/span>$/)[0]}${esc(label(i))}</span><small>${meta(i)}</small></span><span class="rw__e">${status(i)}</span></a></li>`;
   const rows = (l) => `<ul class="rows">${l.map((i) => row(i)).join('')}</ul>`;
   /* ---- the small blocks every option has, each in its own place ---- */
-  const progress = (h = 'h2') => S.teacher ? `<section class="blk"><h2>The group</h2><p>18 of 22 people are up to date.</p><p class="ui-muted">4 are more than a week behind.</p><button class="ui-btn" data-do="nudge">Write to the 4</button></section>` : `<section class="blk"><${h}>How far you are</${h}><div class="prog"><p>${nLessons()} of 29 lessons done</p><progress class="ui-progress" max="29" value="${nLessons()}" aria-label="Lessons done"></progress></div>${paceLine()}</section>`;
-  const paceLine = () => { const b = behind(); return `<p class="ui-small ui-muted">${allDone() ? (nowWeek() > 10 ? `Finished on ${dt(D.addDays(wk(10), 6))}.` : 'You are done before the group.') : S.late ? 'You joined today, in week 5.' : S.name === 'first-day' ? 'The course starts today.' : b.length ? `The group is ${b.length} lessons ahead.` : 'You are up to date with the group.'}</p>`; };
+  /* below 860 px the bar stands under the course name, on every tab */
+  const lineP = () => S.teacher ? '' : `<div class="hd__p"><p>${nLessons()} of 29 lessons done. ${paceText()}</p><progress class="ui-progress" max="29" value="${nLessons()}" aria-label="Lessons done"></progress></div>`;
+  const progress = (h = 'h2') => S.teacher ? `<section class="blk"><h2>The group</h2><p>18 of 22 people are up to date.</p><p class="ui-muted">4 are more than a week behind.</p><button class="ui-btn" data-do="nudge">Write to the 4</button></section>` : `<section class="blk blk--p"><${h}>How far you are</${h}><div class="prog"><p>${nLessons()} of 29 lessons done</p><progress class="ui-progress" max="29" value="${nLessons()}" aria-label="Lessons done"></progress></div>${paceLine()}</section>`;
+  const paceText = () => { const b = behind(); return allDone() ? (nowWeek() > 10 ? `Finished on ${dt(D.addDays(wk(10), 6))}.` : 'You are done before the group.') : S.late ? 'You joined today, in week 5.' : S.name === 'first-day' ? 'The course starts today.' : b.length ? `The group is ${b.length} lessons ahead.` : 'You are up to date with the group.'; };
+  const paceLine = () => `<p class="ui-small ui-muted">${paceText()}</p>`;
   const dueBlock = () => { const a = nextWork(); return `<section class="blk"><h2>${a && isLate(a) ? 'Late' : 'Due next'}</h2>${a ? `<a class="fact" href="${go(a)}"><b>${esc(label(a))}</b><span class="${isLate(a) ? 'late' : 'ui-muted'}">${isLate(a) ? 'Was due' : 'Due'} ${dt(due(a))}, ${near(due(a))}</span></a>` : `<p>Nothing left to hand in.</p>`}</section>`; };
   const classBlock = () => { const c = nextClass(); return `<section class="blk"><h2>${c ? 'Next class' : 'Classes'}</h2>${c ? `<a class="fact" href="${go(c)}"><b>${dt(due(c))}, 7:00 pm</b><span>${esc(c.t)}</span></a><p class="ui-small ui-muted">Bring: ${BRING[c.w]}</p>` : `<p>All 10 classes are over.</p><a class="ui-link" href="${go(by('c10'))}">Watch the last recording</a>`}</section>`; };
   const markNow = () => { const m = WORK.filter((a) => S.work[a.id]?.s === 'marked'); const w = m.reduce((n, a) => n + a.weight, 0); return w ? Math.round(m.reduce((n, a) => n + a.weight * S.work[a.id].mark, 0) / w) : null; };
@@ -270,12 +276,12 @@
     if (S.name !== 'behind' || b.length < 4) return ''; return `<div class="note"><div><p class="ui-strong">You are ${b.length} lessons behind the group, about ${hm(b.reduce((n, i) => n + i.m, 0))}</p><p class="ui-muted">Late assignments are still marked until ${dt(D.addDays(wk(9), 6))}, with 10 points less.</p></div>${S.asked ? '<p class="ui-muted">You asked Tom for new dates today.</p>' : '<button class="ui-btn" data-do="ask" id="ask">Ask Tom for new dates</button>'}</div>`; };
   const cont = (cls = 'ui-btn--primary', text) => { const n = next(); if (!n || S.teacher) return ''; return `<a class="ui-btn ${cls}" href="${go(n)}">${text || (nLessons() || S.pos[n.id] ? 'Carry on' : 'Start') + (n.k === 'work' ? ` with assignment ${n.n}` : ` with lesson ${n.n}`)}</a>`; };
   const groupLine = () => `Tuesday evening group${S.teacher ? ', you teach it' : ' with Tom Whitfield'}. ${nowWeek() > 10 ? `Finished ${md(D.addDays(wk(10), 6))}` : `Week ${nowWeek()} of 10`}`;
-  const head = (btn = '') => `<header class="hd"><div class="hd__t"><h1 tabindex="-1">Bookkeeping basics</h1><p class="ui-muted">${groupLine()}</p></div>${btn}</header>`;
+  const head = (btn = '') => `<header class="hd"><div class="hd__t"><h1 tabindex="-1">Bookkeeping basics</h1><p class="ui-muted">${groupLine()}</p></div>${lineP()}${btn}</header>`;
   const NAMES = { home: HOME, lessons: 'Lessons', work: 'Assignments', msgs: 'Messages' };
   const tabs = (on) => `<nav class="ui-tabs tabs" aria-label="Course">${['home', ...TABS].map((t) => `<a class="ui-tab" href="${t === 'home' ? '#/' : '#/t/' + t}" ${t === on ? 'aria-current="page"' : ''}>${NAMES[t]}${t === 'msgs' && !S.read ? ' <span class="ui-count ui-count--accent"><span class="ui-sr">New: </span>1</span>' : ''}</a>`).join('')}</nav>`;
   /* ---- the other tabs ---- */
   const workRow = (a) => `<li><a class="rw ${locked(a) ? 'is-lock' : isDone(a) ? 'is-done' : ''}" href="${go(a)}">${mark(a).replace(/<span class="ui-sr">(.*?)<\/span>$/, '')}<span class="rw__t"><span>${esc(label(a))}</span><small>${isDone(a) ? (S.work[a.id].s === 'marked' ? 'Marked' : `Handed in ${near(S.work[a.id].on)}, not marked yet`) : locked(a) ? whyLocked(a.mod) : `${a.weight}% of the final mark`}</small></span><span class="rw__e">${isDone(a) || excused(a) || isLate(a) ? status(a) : `Due ${dt(due(a))}`}</span></a></li>`;
-  const postHtml = (p) => { const r = [...p.r, ...(S.replies[p.id] || [])]; return `<article class="post" aria-label="${esc(p.who)}, ${dt(p.on)}"><div class="post__by"><span class="ui-avatar ui-avatar--${p.who[0] === 'T' ? 2 : p.who[0] === 'N' ? 5 : 3}">${p.av || 'TW'}</span><span class="ui-two"><span>${esc(p.who)}${p.who[0] === 'T' ? ' <span class="ui-badge">Teacher</span>' : ''}</span><small>${days(p.on) ? dt(p.on) : 'Today'}</small></span></div><p class="post__x">${esc(p.x)}</p>${p.a.length ? `<div class="att">${p.a.map(by).map((i) => `<a href="${go(i)}">${ic(i.k === 'class' && isPast(i) ? 'video' : ICON[i.k])}<span class="ui-two"><span>${esc(label(i))}</span><small>${meta(i)}</small></span><span class="ui-small ui-muted">${status(i)}</span></a>`).join('')}</div>` : ''}${r.length ? `<div class="rep">${r.map(([n, , , x]) => `<p><b class="ui-strong">${esc(n)}</b> ${esc(x)}</p>`).join('')}</div>` : ''}<form class="say" data-reply="${p.id}"><input class="ui-input" id="r-${p.id}" aria-label="Reply to ${esc(p.who)}" placeholder="Write a reply" autocomplete="off"><button class="ui-btn">Reply</button></form></article>`; };
+  const postHtml = (p) => { const r = [...p.r, ...(S.replies[p.id] || [])]; return `<article class="post" aria-label="${esc(p.who)}, ${dt(p.on)}"><div class="post__by"><span class="ui-avatar ui-avatar--${p.who[0] === 'T' ? 2 : p.who[0] === 'N' ? 5 : 3}">${p.av || 'TW'}</span><span class="ui-two"><span>${esc(p.who)}${p.who[0] === 'T' ? ' <span class="ui-badge">Teacher</span>' : ''}</span><small>${days(p.on) ? dt(p.on) : 'Today'}</small></span></div><p class="post__x">${esc(p.x)}</p>${p.a.length ? `<div class="att">${p.a.map(by).map((i) => `<a href="${go(i)}">${ic(i.k === 'class' && isPast(i) ? 'video' : ICON[i.k])}<span class="ui-two"><span>${esc(label(i))}</span><small>${meta(i)}</small></span><span class="ui-small ui-muted">${status(i)}</span></a>`).join('')}</div>` : ''}${r.length ? `<div class="rep">${r.map(([n, , , x]) => `<p><b class="ui-strong">${esc(n)}</b> ${esc(x)}</p>`).join('')}</div>` : ''}<form class="say" data-reply="${p.id}"><input class="ui-input" id="r-${p.id}" aria-label="Reply to ${esc(p.who)}" placeholder="Write a reply" autocomplete="off" value="${esc(S.draft?.[p.id] || '')}"><button class="ui-btn">Reply</button></form></article>`; };
   /* a drawn still for a video: a bill beside a line in the books */
   const still = `<svg class="still" viewBox="0 0 320 190" aria-hidden="true"><rect x="14" y="8" width="124" height="174" rx="6"/><path class="s-l s-d" d="M30 32h44"/><path class="s-l" d="M30 50h70M30 78h52M106 78h16M30 96h60M106 96h16M30 114h40M106 114h16"/><path class="s-l s-d" d="M30 150h28M94 150h28"/><rect x="176" y="50" width="130" height="90" rx="6"/><path class="s-l" d="M190 72h30M274 72h18M190 95h44M274 95h18M190 118h24M274 118h18"/><path class="s-l s-d" d="M146 95h20m-7-7l7 7-7 7"/></svg>`;
   const VIEW = {
@@ -314,7 +320,7 @@
   function draw(move) {
     const [r, a] = parts(), i = r === 'i' && by(a); let html, title;
     if (i) { html = onePage(i); title = label(i); } else if (r === 'c' && OTHER[a]) { html = other(a); title = OTHER[a][0]; }
-    else if (r === 't' && VIEW[a]) { html = head() + tabs(a) + VIEW[a](); title = NAMES[a]; } else { html = home(r, a); title = 'Bookkeeping basics'; }
+    else if (r === 't' && VIEW[a]) { html = head(topBtn()) + tabs(a) + VIEW[a](); title = NAMES[a]; } else { html = home(r, a); title = 'Bookkeeping basics'; }
     const f = document.activeElement, keep = !move && f?.id && $('#main').contains(f) ? '#' + CSS.escape(f.id) : !move && f?.matches?.('#main a') ? `#main a[href="${f.getAttribute('href')}"]` : '';
     $('#main').innerHTML = html; document.title = title + ', Northgate College'; ui.enhance?.($('#main')); drawn?.();
     if (keep) ($(keep) || $('#main h1'))?.focus({ preventScroll: true });
@@ -339,14 +345,14 @@
     if (d === 'cert') ui.toast('Certificate saved as Bookkeeping basics, Nadia Rahman.pdf');
     if (d === 'nudge') ui.toast('A message to 4 people is ready in your drafts');
     if (d === 'takeback') { const old = S.work[i.id]; delete S.work[i.id]; draw(); $('#main h1').focus({ preventScroll: true }); ui.toast(`You can change it until ${dt(due(i))}`, { action: 'Hand it in again', onAction() { S.work[i.id] = old; draw(); $('#main h1').focus({ preventScroll: true }); } }); } });
-  document.addEventListener('input', (e) => { if (e.target.id === 'seek') { stop(); tick(+e.target.value); if (cur() && !isDone(cur())) $('#play span').textContent = `Play from ${e.target.value}:00`; } });
+  document.addEventListener('input', (e) => { const re = e.target.closest('[data-reply]'); if (re) (S.draft ??= {})[re.dataset.reply] = e.target.value; if (e.target.id === 'seek') { stop(); tick(+e.target.value); if (cur() && !isDone(cur())) $('#play span').textContent = `Play from ${e.target.value}:00`; } });
   document.addEventListener('change', (e) => { const i = cur(), t = e.target; if (t.dataset.tick != null) { const s = S.ticks[i.id] ??= new Set(); t.checked ? s.add(+t.dataset.tick) : s.delete(+t.dataset.tick); if (s.size === 3) { finish(i); draw(); $('#nx')?.focus({ preventScroll: true }); } }
     if (t.id === 'ff' && t.files[0]) { $('#fn').textContent = t.files[0].name; document.querySelectorAll('[name=f]').forEach((r) => { r.checked = false; }); } if (t.name === 'f') { $('#ff').value = ''; $('#fn').textContent = 'Or choose another file'; } if ($('#fe')) $('#fe').hidden = true; });
   document.addEventListener('submit', (e) => { e.preventDefault(); const f = e.target, i = cur();
     if (f.id === 'quiz') { const a = [0, 1, 2].map((k) => f.elements['q' + k].value), miss = a.findIndex((v) => v === ''); if (miss >= 0) { $('#qe').hidden = false; $('#qe').textContent = `Answer question ${miss + 1} first.`; f.elements['q' + miss][0].focus(); return; }
       const bad = QS[i.mod].filter((q, k) => +a[k] !== q[2]); S.score[i.mod] = isDone(i) ? Math.max(S.score[i.mod] || 0, 3 - bad.length) : 3 - bad.length; S.retry = false; if (bad.length <= 1 || isDone(i)) { delete S.again[i.mod]; finish(i, i.mod < 5 ? `Passed. Module ${i.mod + 1} is open` : 'Passed. That was the last check'); } else S.again[i.mod] = [...new Set(bad.map((q) => 'l' + q[3]))]; if (bad.length > 1) S.redone?.clear(); draw(true); scrollTo(0, 0); $('#main h1').focus({ preventScroll: true }); }
     if (f.id === 'hand') { const v = f.elements.f.value || $('#ff').files[0]?.name; if (!v) { $('#fe').hidden = false; $('#fe').textContent = 'Choose your file first.'; $('#f0').focus(); return; } S.work[i.id] = { s: 'sent', on: D.today(), file: v }; draw(true); scrollTo(0, 0); $('#main h1').focus({ preventScroll: true }); ui.say(`Assignment ${i.n} is handed in`); }
-    if (f.dataset.reply) { const x = f.querySelector('input').value.trim(); if (!x) return f.querySelector('input').focus(); (S.replies[f.dataset.reply] ??= []).push([ME, 'NR', 5, x]); draw(); $('#r-' + f.dataset.reply)?.focus({ preventScroll: true }); ui.say('Reply posted'); } });
+    if (f.dataset.reply) { const x = f.querySelector('input').value.trim(); if (!x) return f.querySelector('input').focus(); (S.replies[f.dataset.reply] ??= []).push([ME, 'NR', 5, x]); delete S.draft?.[f.dataset.reply]; draw(); $('#r-' + f.dataset.reply)?.focus({ preventScroll: true }); ui.say('Reply posted'); } });
   addEventListener('hashchange', travel);
   const boot = () => { stop(); preset(PRE[ui.state] ?? ui.state); start?.(); document.body.dataset.st = ui.state; if (parts()[0]) history.replaceState(null, '', location.pathname + location.search); route = null; list = '#/'; travel(); };
   document.addEventListener('ui:state', boot);
@@ -356,11 +362,12 @@
   function home() {
     const l = base().filter((p) => S.pick === 'all' || S.pick === 'tom' && p.who === 'Tom Whitfield' || S.pick === 'q' && p.who !== 'Tom Whitfield');
     const n = next(), me = `<section class="blk"><h2>${n ? 'Your next lesson' : 'You are done'}</h2>${n ? `<a class="fact" href="${go(n)}"><b>${esc(label(n))}</b><span class="ui-muted">${KIND[n.k]}, ${left(n) || hm(n.m)}</span></a>${cont()}` : `<p>Final mark ${markNow()} of 100.</p><button class="ui-btn ui-btn--primary" data-do="cert">${ic('download')}Download certificate</button>`}</section>`;
-    return `<div class="home">${head()}${tabs('home')}${catchUp(false)}<div class="two two--l"><aside class="side" aria-label="Your course">${me}${allDone() ? '' : dueBlock() + classBlock()}<div class="only-wide">${progress()}</div></aside><div class="stream"><div class="ask">${S.box ? `<form class="ask__f" id="askf" novalidate><div class="ui-field"><label class="ui-label" for="askx">Your question to the group</label><textarea class="ui-textarea" id="askx" rows="3" placeholder="Tom and 21 other people can read it"></textarea></div><div class="ui-row"><button type="button" class="ui-btn" data-box="0" id="askc">Cancel</button><button class="ui-btn ui-btn--soft">Post question</button></div></form>` : `<div class="ui-spread"><span class="ui-segment" role="group" aria-label="Show">${[['all', 'All'], ['tom', 'From Tom'], ['q', 'Questions']].map(([v, t]) => `<button value="${v}" aria-pressed="${S.pick === v}">${t}</button>`).join('')}</span><button class="ui-btn" data-box="1" id="askb">Ask the group</button></div>`}</div>${l.length ? `<div class="feed feed--in">${l.map(postHtml).join('')}</div>` : `<div class="ui-empty"><i data-ui-art="chat"></i><h3>${S.pick === 'all' ? 'No messages yet' : 'Nothing here yet'}</h3><p>What Tom and the group write turns up here, newest first.</p></div>`}</div></div></div>`;
+    return `<div class="home">${head()}${tabs('home')}${catchUp(false)}<div class="two two--l"><aside class="side" aria-label="Your course">${me}${allDone() ? '' : dueBlock() + classBlock()}<div class="only-wide">${progress()}</div></aside><div class="stream"><div class="ask">${S.box ? `<form class="ask__f" id="askf" novalidate><div class="ui-field"><label class="ui-label" for="askx">Your question to the group</label><textarea class="ui-textarea" id="askx" rows="3" placeholder="Tom and 21 other people can read it">${esc(S.ask || '')}</textarea></div><div class="ui-row"><button type="button" class="ui-btn" data-box="0" id="askc">Cancel</button><button class="ui-btn ui-btn--soft">Post question</button></div></form>` : `<div class="ui-spread"><span class="ui-segment" role="group" aria-label="Show">${[['all', 'All'], ['tom', 'From Tom'], ['q', 'Questions']].map(([v, t]) => `<button value="${v}" aria-pressed="${S.pick === v}">${t}</button>`).join('')}</span><button class="ui-btn" data-box="1" id="askb">Ask the group</button></div>`}</div>${l.length ? `<div class="feed feed--in">${l.map(postHtml).join('')}</div>` : `<div class="ui-empty"><i data-ui-art="chat"></i><h3>${S.pick === 'all' ? 'No messages yet' : 'Nothing here yet'}</h3><p>What Tom and the group write turns up here, newest first.</p></div>`}</div></div></div>`;
   }
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-box]'); if (b) { S.box = b.dataset.box === '1'; draw(); $(S.box ? '#askx' : '#askb').focus(); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-box]'); if (b) { S.box = b.dataset.box === '1'; S.ask = ''; draw(); $(S.box ? '#askx' : '#askb').focus(); } });
+  document.addEventListener('input', (e) => { if (e.target.id === 'askx') S.ask = e.target.value; });
   document.addEventListener('ui:change', (e) => { if (e.target.closest('.ui-segment') && e.detail?.value) { S.pick = e.detail.value; draw(); $(`.ui-segment [value="${S.pick}"]`)?.focus({ preventScroll: true }); } });
-  document.addEventListener('submit', (e) => { if (e.target.id !== 'askf') return; const x = $('#askx').value.trim(); if (!x) return $('#askx').focus(); const p = { id: 'me' + S.mine.length, who: ME, av: 'NR', on: D.today(), x, a: [], r: [] }; S.mine.unshift(p); S.box = false; S.pick = 'all'; draw(); $('#askb').focus({ preventScroll: true }); ui.toast('Your question is posted', { action: 'Undo', onAction() { S.mine = S.mine.filter((q) => q !== p); draw(); $('#askb')?.focus({ preventScroll: true }); } }); });
+  document.addEventListener('submit', (e) => { if (e.target.id !== 'askf') return; const x = $('#askx').value.trim(); if (!x) return $('#askx').focus(); const p = { id: 'me' + S.mine.length, who: ME, av: 'NR', on: D.today(), x, a: [], r: [] }; S.mine.unshift(p); S.box = false; S.ask = ''; S.pick = 'all'; draw(); $('#askb').focus({ preventScroll: true }); ui.toast('Your question is posted', { action: 'Undo', onAction() { S.mine = S.mine.filter((q) => q !== p); draw(); $('#askb')?.focus({ preventScroll: true }); } }); });
   boot();
 }
 </script>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select in a phone app</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .slp { position: relative; height: 100%; min-height: 844px; background: var(--bg); color: var(--text); overflow: hidden; font-size: 17px; line-height: 22px; user-select: none; -webkit-user-select: none; }
+  .slp button, .slp input { font: inherit; color: inherit; border: 0; background: none; margin: 0; }
+  .slp button { cursor: pointer; touch-action: manipulation; }
+  .slp svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .slp [hidden] { display: none !important; }
+  .slp :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .slp-page { position: absolute; inset: 0; padding-top: 52px; background: var(--bg); display: flex; flex-direction: column; transition: transform .28s var(--ease-out), visibility .28s; }
+  .slp-nav { flex: none; height: 48px; display: grid; grid-template-columns: 96px 1fr 96px; align-items: center; text-align: center; font-weight: 650; }
+  .slp-nav button { height: 48px; padding: 0 16px; color: var(--accent); font-weight: 400; } .slp-nav button:first-child { justify-self: start; } .slp-nav button:last-child { justify-self: end; font-weight: 650; }
+  .slp-form { padding: 16px; }
+  .slp-card { background: var(--surface); border-radius: 12px; overflow: hidden; }
+  .slp-r { position: relative; width: 100%; min-height: 54px; padding: 8px 14px 8px 16px; display: flex; align-items: center; gap: 12px; text-align: left; }
+  .slp-r + .slp-r::before { content: ""; position: absolute; left: 16px; right: 0; top: 0; border-top: 1px solid var(--border); }
+  .slp-r > span:first-child { flex: none; } .slp-v { flex: 1; min-width: 0; text-align: right; color: var(--text-muted); overflow-wrap: anywhere; } .slp-v small { display: block; font-size: 13px; line-height: 17px; }
+  .slp-r svg { flex: none; color: var(--text-muted); } .slp-r.is-open { background: var(--surface-2); }
+  .slp-v.is-ask { color: var(--accent); } .slp-r.is-bad .slp-v { color: var(--bad); }
+  .slp-r input { flex: 1; min-width: 0; height: 38px; padding: 0 4px; text-align: right; border-radius: 6px; }
+  .slp-r[aria-disabled] { cursor: default; }
+  .slp-note { margin: 8px 16px 24px; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+
+  /* The menu grows out of the row's value. The current choice opens on the row itself. */
+  .slp-catch { position: absolute; inset: 0; z-index: 2; }
+  .slp-menu { position: absolute; z-index: 3; right: 16px; width: 272px; padding: 6px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); transform-origin: 85% var(--oy, 0); animation: slp-in .18s var(--ease-out); outline: none; touch-action: none; }
+  @keyframes slp-in { from { opacity: 0; transform: scale(.7); } }
+  .slp-o { min-height: 46px; padding: 7px 12px 7px 8px; display: grid; grid-template-columns: 22px 1fr; gap: 6px; align-items: center; border-radius: 10px; cursor: pointer; }
+  .slp-o small { display: block; font-size: 13px; line-height: 17px; color: var(--text-muted); } .slp-o svg { width: 18px; color: var(--accent); }
+  .slp-o.is-at { background: var(--accent); color: var(--on-accent); } .slp-o.is-at small, .slp-o.is-at svg { color: inherit; }
+  .slp-o[aria-disabled=true] { color: var(--text-muted); } .slp-o.is-at[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); }
+  .slp-bone { height: 46px; display: grid; align-items: center; padding: 0 16px 0 36px; } .slp-bone::after { content: ""; height: 12px; border-radius: 6px; background: var(--surface-2); }
+  .slp-fail { padding: 12px 14px 6px; font-size: 15px; line-height: 21px; } .slp-fail button { display: block; width: 100%; height: 46px; margin-top: 8px; color: var(--accent); font-weight: 600; border-radius: 10px; background: var(--surface-2); }
+
+  /* Long lists get a page of their own. */
+  #slp-page2 { transform: translateX(100%); visibility: hidden; } .is-second #slp-page2 { transform: none; visibility: visible; } .is-second #slp-page1 { transform: translateX(-28%); visibility: hidden; }
+  .slp-search { flex: none; margin: 8px 16px 12px; height: 44px; padding: 0 12px; display: flex; gap: 8px; align-items: center; border-radius: 12px; background: var(--surface-2); color: var(--text-muted); } .slp-search:focus-within { outline: 2px solid var(--accent); }
+  .slp-search input { flex: 1; min-width: 0; height: 44px; padding: 0; outline: 0; color: var(--text); user-select: text; -webkit-user-select: text; } .slp-search input::placeholder { color: var(--text-muted); opacity: 1; }
+  .slp-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 36px 40px 16px; scrollbar-width: none; position: relative; } .slp-scroll::-webkit-scrollbar { display: none; }
+  .slp-scroll h2 { margin: 0; padding: 14px 4px 6px; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--text-muted); position: sticky; top: 0; background: var(--bg); }
+  .slp-c { width: 100%; min-height: 50px; padding: 6px 4px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; border-bottom: 1px solid var(--border) !important; } .slp-c svg { color: var(--accent); flex: none; } .slp-c[aria-selected=true] { font-weight: 650; }
+  .slp-index { position: absolute; right: 0; top: 172px; bottom: 34px; width: 36px; display: flex; flex-direction: column; touch-action: none; cursor: pointer; color: var(--accent); font-size: 12px; line-height: 1; font-weight: 650; }
+  .slp-index span { flex: 1; display: grid; place-items: center; } .slp-index .is-at { background: var(--accent); color: var(--on-accent); border-radius: 9px 0 0 9px; }
+  .slp-none { padding: 40px 12px; text-align: center; color: var(--text-muted); } .slp-none b { display: block; color: var(--text); }
+  .slp-toast { position: absolute; left: 16px; right: 16px; bottom: 34px; z-index: 5; padding: 14px 18px; border-radius: 14px; background: var(--text); color: var(--bg); font-size: 16px; }
+  @media (prefers-reduced-motion: reduce) { .slp-page { transition: none; } .slp-menu { animation: none; } }
+</style>
+
+<main class="slp" id="slp">
+  <div class="slp-page" id="slp-page1">
+    <div class="slp-nav"><button type="button" id="slp-cancel">Cancel</button><span>New customer</span><button type="button" id="slp-save">Save</button></div>
+    <div class="slp-form">
+      <div class="slp-card"><label class="slp-r"><span>Company</span><input value="Parker Architects" autocomplete="off" spellcheck="false"></label><button type="button" class="slp-r" data-f="country" aria-haspopup="dialog"></button></div>
+      <p class="slp-note" id="slp-n1">Decides the tax on every invoice.</p>
+      <div class="slp-card" id="slp-rows"><button type="button" class="slp-r" data-f="terms" aria-haspopup="listbox"></button><button type="button" class="slp-r" data-f="price" aria-haspopup="listbox"></button><button type="button" class="slp-r" data-f="send" aria-haspopup="listbox"></button><div class="slp-r"><span>Ships from</span><span class="slp-v">Main warehouse</span></div></div>
+      <p class="slp-note">New invoices start with these. You can change them on each invoice.</p>
+      <div class="slp-card"><button type="button" class="slp-r" data-f="lang" aria-haspopup="listbox"></button><button type="button" class="slp-r" data-f="remind" aria-haspopup="listbox"></button></div>
+      <p class="slp-note">For everything this customer gets by email.</p>
+    </div>
+  </div>
+  <div class="slp-page" id="slp-page2" role="dialog" aria-label="Country">
+    <div class="slp-nav"><button type="button" id="slp-back" aria-label="Back, change nothing"><svg width="22" height="22" viewBox="0 0 22 22"><path d="m14 4-7 7 7 7"/></svg></button><span>Country</span><i></i></div>
+    <label class="slp-search"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="8" cy="8" r="5.5"/><path d="m12.2 12.2 3.6 3.6"/></svg><input id="slp-q" placeholder="Search" aria-label="Search countries" autocomplete="off" spellcheck="false"></label>
+    <div class="slp-scroll" id="slp-scroll" role="listbox" aria-label="Countries"></div>
+    <div class="slp-index" id="slp-index" aria-hidden="true"></div>
+  </div>
+  <div class="slp-toast" id="slp-toast" hidden></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('slp-' + id), root = document.getElementById('slp'), row = (f) => root.querySelector(`[data-f=${f}]`);
+  const ARROWS = '<svg width="16" height="22" viewBox="0 0 16 22" aria-hidden="true"><path d="m4 8.5 4-4 4 4M4 13.5l4 4 4-4"/></svg>', NEXT = '<svg width="16" height="22" viewBox="0 0 16 22" aria-hidden="true"><path d="m6 6 5 5-5 5"/></svg>', TICK = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.8 4 4 8-9"/></svg>';
+  /* [name, second line, reason it is off] */
+  const F = {
+    terms: { label: 'Payment terms', v: '14 days', o: [['On receipt'], ['7 days'], ['14 days'], ['30 days'], ['60 days', '', 'Needs an approved credit limit']] },
+    price: { label: 'Price list', v: '', state: 'new', o: [['Standard'], ['Trade', '10% off'], ['Schools, charities and public offices', '15% off'], ['Winter sale', '', 'Ended 28 February']] },
+    send: { label: 'Send invoices by', v: 'Email', o: [['Email'], ['Post'], ['Email and post']] },
+    lang: { label: 'Language', v: 'English', o: [['English'], ['French'], ['German'], ['Italian'], ['Spanish']] },
+    remind: { label: 'Reminders', v: '3 days late', o: [['Never'], ['On the due date'], ['3 days late'], ['7 days late'], ['14 days late']] },
+  };
+  const COUNTRIES = 'Argentina,Australia,Austria,Bangladesh,Belgium,Bosnia and Herzegovina,Brazil,Bulgaria,Canada,Chile,China,Colombia,Croatia,Cyprus,Czechia,Denmark,Ecuador,Egypt,Estonia,Finland,France,Germany,Ghana,Greece,Hungary,Iceland,India,Indonesia,Ireland,Israel,Italy,Japan,Jordan,Kenya,Latvia,Lithuania,Luxembourg,Malaysia,Malta,Mexico,Morocco,Nepal,Netherlands,New Zealand,Nigeria,Norway,Pakistan,Peru,Philippines,Poland,Portugal,Romania,Saint Vincent and the Grenadines,Saudi Arabia,Serbia,Singapore,Slovakia,Slovenia,South Africa,South Korea,Spain,Sri Lanka,Sweden,Switzerland,Thailand,Tunisia,Turkey,Uganda,Ukraine,United Arab Emirates,United Kingdom,United States,Uruguay,Vietnam,Zambia'.split(',');
+  const RECENT = ['Australia', 'New Zealand', 'United Kingdom'];
+  let country = '', bad = false, toast;
+
+  function draw() {
+    for (const f in F) { const s = F[f]; row(f).innerHTML = `<span>${s.label}</span><span class="slp-v ${s.v ? '' : 'is-ask'}">${s.v || 'Choose'}</span>${ARROWS}`; }
+    row('country').innerHTML = `<span>Country</span><span class="slp-v ${country ? '' : 'is-ask'}">${country || 'Choose'}</span>${NEXT}`;
+    row('country').classList.toggle('is-bad', bad); $('n1').textContent = bad ? 'Choose a country first. It decides the tax on every invoice.' : 'Decides the tax on every invoice.'; $('n1').style.color = bad ? 'var(--bad)' : '';
+  }
+  const focus = (el) => { if (!hf.preview) el.focus({ preventScroll: true }); };
+  const say = (t) => { $('toast').textContent = t; $('toast').hidden = false; hf.announce(t); clearTimeout(toast); toast = setTimeout(() => { $('toast').hidden = true; }, 3500); };
+
+  /* ---- Short lists: a menu on the row ---- */
+  let m = null;   // { f, el, at }
+  const items = () => [...m.el.querySelectorAll('.slp-o')];
+  function openMenu(f) {
+    if (m) closeMenu(); hideToast();
+    const el = document.createElement('div'), c = document.createElement('div');
+    c.className = 'slp-catch'; el.className = 'slp-menu'; el.tabIndex = -1; el.setAttribute('role', 'listbox'); el.setAttribute('aria-label', F[f].label);
+    c.addEventListener('click', () => closeMenu(true));
+    el.addEventListener('click', (e) => { const o = e.target.closest('.slp-o'); if (o) pick(+o.dataset.i); });
+    root.append(c, el); m = { f, el, c, at: -1 }; row(f).classList.add('is-open'); row(f).setAttribute('aria-expanded', 'true');
+    if (F[f].state === 'new') load(f); else fill();
+    focus(el);
+  }
+  function load(f) {
+    const s = F[f], mine = m;
+    m.el.innerHTML = '<div class="slp-bone"></div><div class="slp-bone"></div><div class="slp-bone"></div>'; m.el.setAttribute('aria-busy', 'true'); place(0); hf.announce('Loading price lists');
+    setTimeout(() => {
+      s.tries = (s.tries || 0) + 1; if (s.tries > 1) s.state = '';
+      if (m !== mine) return; m.el.removeAttribute('aria-busy');
+      if (s.tries > 1) return fill();
+      m.el.innerHTML = '<div class="slp-fail" role="alert">Could not load the price lists. The rest of the form is kept.<button type="button">Try again</button></div>'; place(0);
+      const b = m.el.querySelector('button'); b.onclick = () => { load(f); focus(m.el); }; focus(b);
+    }, 1000);
+  }
+  function fill() {
+    const s = F[m.f];
+    m.el.innerHTML = s.o.map(([n, d, off], i) => `<div class="slp-o" role="option" id="slp-o${i}" data-i="${i}" aria-selected="${n === s.v}" ${off ? 'aria-disabled="true"' : ''}><span>${n === s.v ? TICK : ''}</span><span>${n}${off || d ? `<small>${off || d}</small>` : ''}</span></div>`).join('');
+    const i = s.o.findIndex((o) => o[0] === s.v); place(Math.max(0, i)); light(i);
+  }
+  function place(i) {
+    const r = row(m.f).getBoundingClientRect(), box = root.getBoundingClientRect(), it = items()[i];
+    const y = it ? it.offsetTop + it.offsetHeight / 2 : 29, top = Math.max(60, Math.min(r.top - box.top + r.height / 2 - y, root.clientHeight - m.el.offsetHeight - 34));
+    m.el.style.top = top + 'px'; m.el.style.setProperty('--oy', (r.top - box.top + r.height / 2 - top) + 'px');
+  }
+  function light(i) {
+    if (!m) return; m.at = i; items().forEach((o, n) => o.classList.toggle('is-at', n === i));
+    if (i >= 0) m.el.setAttribute('aria-activedescendant', 'slp-o' + i); else m.el.removeAttribute('aria-activedescendant');
+  }
+  function pick(i) {
+    const s = F[m.f], o = s.o[i]; if (!o) return closeMenu(true);
+    if (o[2]) { hf.announce(`${o[0]}: ${o[2]}`); return; }
+    s.v = o[0]; const l = s.label; draw(); closeMenu(true); hf.announce(`${l}: ${o[0]}`);
+  }
+  function closeMenu(back) { if (!m) return; const f = m.f; m.el.remove(); m.c.remove(); m = null; row(f).classList.remove('is-open'); row(f).removeAttribute('aria-expanded'); if (back) focus(row(f)); }
+
+  /* One movement: press the row, slide to the name, let go. A short tap leaves the menu open instead. */
+  let press = null, byPointer = 0;
+  const under = (e) => { if (!m) return -1; const el = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.slp-o'); return el && m.el.contains(el) ? +el.dataset.i : -1; };
+  for (const f in F) {
+    const b = row(f);
+    b.style.touchAction = 'none';
+    b.addEventListener('pointerdown', (e) => { if (e.button || e.isPrimary === false) return; e.preventDefault(); b.setPointerCapture(e.pointerId); byPointer = performance.now(); press = { y: e.clientY, x: e.clientX, far: false }; openMenu(f); });
+    b.addEventListener('pointermove', (e) => { if (!press || !m) return; if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 12) press.far = true; if (press.far) light(under(e)); });
+    b.addEventListener('pointerup', (e) => { byPointer = performance.now(); const p = press; press = null; if (!p || !p.far || !m) return; if (m.el.querySelector('.slp-bone,.slp-fail')) return; const i = under(e); i < 0 ? closeMenu(true) : pick(i); });
+    b.addEventListener('pointercancel', () => { press = null; closeMenu(); });
+    b.addEventListener('click', () => { if (performance.now() - byPointer > 400) openMenu(f); });   // Enter, Space, screen reader
+  }
+  root.addEventListener('pointermove', (e) => { if (m && !press && (e.pointerType === 'mouse' || e.buttons)) { const i = under(e); if (i >= 0) light(i); } });
+
+  /* ---- Long lists: a page of their own ---- */
+  const norm = (t) => t.toLowerCase(), alias = { 'United Kingdom': 'uk great britain england scotland wales', 'United States': 'usa us america', Netherlands: 'holland', Czechia: 'czech republic', 'United Arab Emirates': 'uae', Turkey: 'turkiye' };
+  const line = (n) => `<button type="button" class="slp-c" role="option" aria-selected="${n === country}" data-c="${n}">${n}${n === country ? TICK : ''}</button>`;
+  function list() {
+    const q = norm($('q').value.trim()); let h = '', letter = '';
+    const hit = COUNTRIES.filter((n) => !q || norm(n).split(' ').some((w) => w.startsWith(q)) || norm(n).startsWith(q) || (alias[n] || '').split(' ').some((w) => w.startsWith(q)));
+    if (!q) h = '<h2>Used lately</h2>' + RECENT.map(line).join('');
+    for (const n of hit) { if (!q && n[0] !== letter) { letter = n[0]; h += `<h2 data-l="${letter}">${letter}</h2>`; } h += line(n); }
+    $('scroll').innerHTML = hit.length ? h : `<div class="slp-none"><b>No country starts with “${$('q').value.trim().replace(/[<>&"]/g, '')}”</b>Check the spelling, or clear the search.</div>`;
+    $('index').hidden = !!q; if (q) hf.announce(hit.length === 1 ? '1 country' : `${hit.length} countries`);
+  }
+  const letters = [...new Set(COUNTRIES.map((n) => n[0]))]; $('index').innerHTML = letters.map((l) => `<span>${l}</span>`).join('');
+  function jump(e) {
+    const r = $('index').getBoundingClientRect(), i = Math.max(0, Math.min(letters.length - 1, Math.floor((e.clientY - r.top) / r.height * letters.length)));
+    [...$('index').children].forEach((s, n) => s.classList.toggle('is-at', n === i));
+    const h = $('scroll').querySelector(`[data-l=${letters[i]}]`), next = h.nextElementSibling; $('scroll').scrollTop = next.offsetTop - h.offsetHeight;
+  }
+  $('index').addEventListener('pointerdown', (e) => { $('index').setPointerCapture(e.pointerId); $('index').dataset.d = 1; jump(e); });
+  $('index').addEventListener('pointermove', (e) => { if ($('index').dataset.d) jump(e); });
+  for (const t of ['pointerup', 'pointercancel']) $('index').addEventListener(t, () => { delete $('index').dataset.d; [...$('index').children].forEach((s) => s.classList.remove('is-at')); });
+  function openPage() { hideToast(); $('q').value = ''; list(); $('scroll').scrollTop = 0; root.classList.add('is-second'); if (country && !RECENT.includes(country)) { const el = [...$('scroll').querySelectorAll('.slp-c')].find((b) => b.dataset.c === country); $('scroll').scrollTop = el.offsetTop - 150; } setTimeout(() => focus($('back')), 30); }
+  function closePage() { root.classList.remove('is-second'); setTimeout(() => focus(row('country')), 30); }
+  const hideToast = () => { $('toast').hidden = true; };
+  row('country').onclick = openPage; $('back').onclick = closePage; $('q').oninput = () => { list(); $('scroll').scrollTop = 0; };
+  $('scroll').onclick = (e) => { const b = e.target.closest('.slp-c'); if (!b) return; country = b.dataset.c; bad = false; draw(); closePage(); hf.announce(`Country: ${country}`); };
+  $('save').onclick = () => { if (!country) { bad = true; draw(); focus(row('country')); return hf.announce('Choose a country first'); } say('Customer saved'); };
+  $('cancel').onclick = () => { country = ''; bad = false; F.terms.v = '14 days'; F.price.v = ''; F.send.v = 'Email'; F.lang.v = 'English'; F.remind.v = '3 days late'; draw(); say('Back to an empty form'); };
+
+  let typed = '', tt;
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (m) {
+      const n = items().length; if (e.target.closest?.('.slp-fail') && e.key !== 'Escape') return;
+      const to = { ArrowDown: Math.min(n - 1, m.at + 1), ArrowUp: Math.max(0, m.at - 1), Home: 0, End: n - 1 }[e.key];
+      if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); closeMenu(true); }
+      else if (to !== undefined) { e.preventDefault(); if (n) light(to); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (n && m.at >= 0 && !e.repeat) pick(m.at); }
+      else if (e.key.length === 1) { clearTimeout(tt); typed += norm(e.key); tt = setTimeout(() => { typed = ''; }, 700); const i = F[m.f].o.findIndex((o) => norm(o[0]).startsWith(typed)); if (i >= 0) light(i); }
+    } else if (root.classList.contains('is-second')) {
+      if (e.key === 'Escape') { e.preventDefault(); closePage(); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const all = [...$('scroll').querySelectorAll('.slp-c')], i = all.indexOf(document.activeElement); e.preventDefault(); if (e.key === 'ArrowUp' && i <= 0) return $('q').focus(); const b = all[Math.min(all.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1))]; if (b) { b.focus({ preventScroll: true }); const s = $('scroll'); if (b.offsetTop < s.scrollTop + 40) s.scrollTop = b.offsetTop - 60; else if (b.offsetTop + 50 > s.scrollTop + s.clientHeight) s.scrollTop = b.offsetTop + 70 - s.clientHeight; } }
+      else if (e.key === 'Enter' && document.activeElement === $('q')) { const b = $('scroll').querySelector('.slp-c'); if (b && $('q').value.trim()) b.click(); }
+    }
+  });
+
+  if (hf.preview) country = 'Australia';
+  draw();
+  if (hf.preview) { openMenu('terms'); if (!hf.reducedMotion) { const p = [2, 3, 3, 1, 2]; let i = 0; setInterval(() => { if (!hf.paused) light(p[i++ % p.length]); }, 1200); } }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -25,7 +25,8 @@
   .list__back { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 40px; padding: 6px 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .list__back:hover { background: var(--wash-1); }
   .list__none { margin: 0; padding: 12px 12px 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
   .manual { position: sticky; bottom: -4px; border-top: 1px solid var(--line); border-radius: 0 !important; margin: 4px -4px -4px; padding: 8px 12px; background: var(--surface-float); } .manual.is-active { background: linear-gradient(var(--wash-2), var(--wash-2)) var(--surface-float); }
-  .note { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .note .ui-btn { height: auto; min-height: 24px; font-size: inherit; line-height: inherit; }
   .is-code .ui-input { max-width: 180px; }
   .go { margin-top: 20px; }
   @media (max-width: 860px) { main { grid-template-columns: minmax(0, 480px); padding: 24px 16px 40px; gap: 40px; } .list .ui-option { min-height: 56px; } .list__back { min-height: 48px; } }
@@ -46,7 +47,7 @@
     { s: '14 Mill Lane', p: 'AX4 2LN', flats: ['Flat 1', 'Flat 2', 'Flat 3', 'Flat 4', 'Flat 5', 'Flat 6', 'Flat 7', 'Flat 8'] },
     { s: '14A Mill Lane', p: 'AX4 2LN' }, { s: '14 Millbrook Road', p: 'AX4 6RD' }, { s: '140 Mill Street', p: 'AX4 1BT' },
     { s: '14 Mill Lane', t: 'Lower Cray', p: 'AX7 3HP' }, { s: '12 Mill Lane', p: 'AX4 2LN' }, { s: '16 Mill Lane', p: 'AX4 2LN' }, { s: 'The Old Mill, Mill Lane', p: 'AX4 2LW' },
-    { s: '3 Station Road', p: 'AX4 1AA' }, { s: '27 Station Road', p: 'AX4 1AD' }, { s: '9 Kingfisher Court', p: 'AX4 8QE' }, { s: '51 High Street', p: 'AX4 1NG' }, { s: '51 High Street', t: 'Lower Cray', p: 'AX7 1DD' }, { s: '8 Church Row', p: 'AX4 3JU' },
+    { s: '3 Station Road', p: 'AX4 1AA' }, { s: '27 Station Road', p: 'AX4 1AD' }, { s: '9 Kingfisher Court', p: 'AX4 8QE' }, { s: '51 High Street', p: 'AX4 1NG' }, { s: '51 High Street', t: 'Lower Cray', p: 'AX7 1DD' }, { s: '8 Church Row', t: 'Lower Cray', p: 'AX7 3JU' },
   ].map((a) => ({ t: A, ...a }));
   const near = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, miss = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; } else { if (++miss > 1) return false; if (a[i + 1] === b[j]) i++; else if (a[i] === b[j + 1]) j++; else { i++; j++; } } } return true; };
   const words = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
@@ -66,57 +67,62 @@
       ${f('line2', 'Flat, company or floor', 'address-line2', 'Optional')}${f('town', 'Town or city', 'address-level2')}${f('code', 'Postcode', 'postal-code', '', 'is-code')}</div>
       <div class="go"><button class="ui-btn${n === 'live' ? ' ui-btn--primary' : ''}">Save address</button></div>`;
     const $ = (k) => document.getElementById(`${n}-${k}`), input = $('line1'), list = $('list'), box = form.querySelector('.list'), back = form.querySelector('.list__back'), none = form.querySelector('.list__none'), note = $('note');
-    let found = [], inside = null, timer, before = null, ours = null;
+    let found = [], inside = null, asked = '', timer, before = null, ours = null;
     const nav = ui.listbox(input, list, { pick, first: false });
-    const open = (on) => { box.hidden = !on; input.setAttribute('aria-expanded', on); if (!on) { inside = null; nav.set(null); } };
+    const open = (on) => { box.hidden = !on; input.setAttribute('aria-expanded', on); if (!on) { if (inside && input.value === `${inside.s}, `) input.value = asked; inside = null; nav.set(null); } };
     const manualRow = '<div class="ui-option manual" role="option" data-manual><i data-ui-icon="edit"></i><span class="ui-option__text">Enter the address manually</span></div>';
     const say = (html) => { note.hidden = !html; note.innerHTML = html; };
 
+    const flatOf = (a) => { const t = splitFlat(input.value)[0].toLowerCase(); return (t && a.flats?.find((x) => x.toLowerCase() === t)) || ''; };
+    const after = () => input.value.slice(inside.s.length + 1).trim(), unit = (t) => (/^\d+\w?$/.test(t) ? `Flat ${t}` : t);
+    const enter = (a) => { asked = input.value; inside = a; input.value = `${a.s}, `; draw(); nav.set(nav.all()[0]); };
+    const leave = () => { inside = null; input.value = asked; draw(); };
     function draw() {
       const q = splitFlat(input.value)[1];
       back.hidden = !inside; none.hidden = true;
       if (inside) {
         back.querySelector('span').textContent = `${inside.s}, ${inside.flats.length} flats`;
-        list.innerHTML = inside.flats.map((x, i) => `<div class="ui-option" role="option" data-flat="${i}"><span class="ui-option__text">${x}</span></div>`).join('') + '<div class="ui-option" role="option" data-flat="-1"><span class="ui-option__text">My flat is not listed</span></div>';
-        ui.say(`${inside.flats.length} flats at ${inside.s}`);
+        /* What is typed after the building narrows its flats: 5 leaves Flat 5 */
+        const t = after(), hits = inside.flats.map((x, i) => [x, i]).filter(([x]) => words(t).every((w) => words(x).some((y) => y.startsWith(w))));
+        list.innerHTML = hits.map(([x, i]) => `<div class="ui-option" role="option" data-flat="${i}"><span class="ui-option__text">${x}</span></div>`).join('') + `<div class="ui-option" role="option" data-flat="-1"><span class="ui-option__text">${hits.length || !t ? 'My flat is not listed' : `Use “${esc(unit(t))}”, it is not listed`}</span></div>`;
+        ui.say(hits.length ? `${hits.length} ${hits.length === 1 ? 'flat' : 'flats'} at ${inside.s}` : `${unit(t)} is not listed`);
       } else {
         found = fails ? [] : find(q);
         if (fails) { none.hidden = false; none.textContent = 'Suggestions are not available right now. Your typing is kept.'; }
         else if (!found.length) { none.hidden = false; none.textContent = 'No match. New buildings can take a few months to show up here.'; }
         const re = words(q).sort((a, b) => b.length - a.length).map((w) => w.replace(/[^a-z0-9]/g, '')).join('|');
         const hi = (s) => (re ? s.split(new RegExp(`\\b(${re})`, 'i')).map((p, i) => (i % 2 ? `<mark>${esc(p)}</mark>` : esc(p))).join('') : esc(s));
-        list.innerHTML = found.map((a, i) => `<div class="ui-option" role="option" data-i="${i}"><span class="ui-two"><span>${hi(a.s)}</span><small>${hi(a.t)}, ${esc(a.p)}</small></span>${a.flats ? `<span class="ui-option__end">${a.flats.length} flats${ui.icon('chevron-right', 'sm')}</span>` : ''}</div>`).join('') + manualRow;
-        ui.say(found.length ? `${found.length} addresses` : none.textContent);
+        list.innerHTML = found.map((a, i) => `<div class="ui-option" role="option" data-i="${i}"><span class="ui-two"><span>${flatOf(a) ? `<mark>${flatOf(a)}</mark>, ` : ''}${hi(a.s)}</span><small>${hi(a.t)}, ${hi(a.p)}</small></span>${a.flats && !flatOf(a) ? `<span class="ui-option__end">${a.flats.length} flats${ui.icon('chevron-right', 'sm')}</span>` : ''}</div>`).join('') + manualRow;
+        ui.say(found.length ? `${found.length} ${found.length === 1 ? 'address' : 'addresses'}` : none.textContent);
       }
       open2(); nav.refresh();
     }
     const open2 = () => { box.hidden = false; input.setAttribute('aria-expanded', true); };
     function fill(a, flat) {
       const typed = splitFlat(input.value)[0];
-      before = { line1: input.value, line2: $('line2').value, town: $('town').value, code: $('code').value };
+      before = { line1: inside ? asked : input.value, line2: $('line2').value, town: $('town').value, code: $('code').value };
       input.value = a.s; $('town').value = a.t; $('code').value = a.p;
-      if (flat || typed) $('line2').value = flat || typed;
-      ours = { town: a.t, code: a.p, ...(flat && { line2: flat }) };
+      const unitNow = flat || typed; if (unitNow) $('line2').value = unitNow; else if (ours?.line2 && $('line2').value === ours.line2) $('line2').value = ''; /* the flat of the pick before */
+      ours = { town: a.t, code: a.p, ...(unitNow && { line2: unitNow }) };
       ['line1', 'line2', 'town', 'code'].forEach((k) => error(k, ''));
       open(false); say('Filled in for you. Change anything that is wrong. <button class="ui-btn ui-btn--link" type="button" data-undo>Undo</button>');
       ui.say(`Filled in: ${flat ? `${flat}, ` : ''}${a.s}, ${a.t}, ${a.p}`);
     }
     function pick(o) {
       if ('manual' in o.dataset) { open(false); /* what an earlier pick filled in belongs to another address */ if (ours) for (const [k, v] of Object.entries(ours)) if ($(k).value === v) $(k).value = ''; ours = null; const [flat, rest] = splitFlat(input.value); if (flat && !$('line2').value) { $('line2').value = flat; input.value = rest; } say(''); (input.value.trim() ? $($('town').value ? 'code' : 'town') : input).focus(); return; }
-      if (inside) { const a = inside, i = +o.dataset.flat; fill(a, a.flats[i] ?? ''); if (i < 0) { $('line2').focus(); say('Add your flat below.'); } return; }
-      const a = found[+o.dataset.i], typed = splitFlat(input.value)[0];
-      const known = a.flats?.find((x) => x.toLowerCase() === typed.toLowerCase());
-      if (a.flats && !known) { inside = a; draw(); nav.set(nav.all()[0]); } else fill(a, known);
+      if (inside) { const a = inside, i = +o.dataset.flat, t = unit(after()), own = i < 0 && t && !words(t).every((w) => a.flats.some((x) => words(x).some((y) => y.startsWith(w)))); fill(a, a.flats[i] ?? (own ? t : '')); if (i < 0 && !own) { $('line2').focus(); say('Add your flat below.'); } return; }
+      const a = found[+o.dataset.i], known = flatOf(a);
+      if (a.flats && !known) enter(a); else fill(a, known);
     }
-    input.addEventListener('input', () => { inside = null; say(''); error('line1', ''); clearTimeout(timer); if (words(input.value).join('').length < 3) { open(false); return; } timer = setTimeout(draw, 150); });
+    input.addEventListener('input', () => { if (inside && input.value.startsWith(`${inside.s},`)) { draw(); nav.set(nav.all()[0]); return; } inside = null; say(''); error('line1', ''); clearTimeout(timer); if (words(input.value).join('').length < 3) { open(false); return; } timer = setTimeout(draw, 150); });
     input.addEventListener('focus', () => { if (input.dataset.quiet) return; });
     input.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !box.hidden) { e.preventDefault(); if (inside) { inside = null; draw(); } else open(false); }
+      if (e.key === 'Escape' && !box.hidden) { e.preventDefault(); if (inside) leave(); else open(false); }
       if (e.key === 'ArrowDown' && box.hidden && words(input.value).join('').length > 2) { e.preventDefault(); draw(); nav.set(nav.all()[0]); }
-      if (e.key === 'ArrowLeft' && inside) { e.preventDefault(); inside = null; draw(); }
+      if (e.key === 'ArrowLeft' && inside && !after()) { e.preventDefault(); leave(); }
     }, true);
     back.addEventListener('pointerdown', (e) => e.preventDefault());
-    back.addEventListener('click', () => { inside = null; draw(); input.focus(); });
+    back.addEventListener('click', () => { leave(); input.focus(); });
     form.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget) && e.relatedTarget !== input && e.relatedTarget) open(false); });
     document.addEventListener('pointerdown', (e) => { if (!form.querySelector('.where').contains(e.target)) open(false); });
     form.addEventListener('click', (e) => { if (e.target.closest('[data-undo]')) { Object.entries(before).forEach(([k, v]) => { $(k).value = v; }); say(''); input.focus(); ui.say('Undone'); } });
@@ -128,11 +134,11 @@
       for (const [k, t] of Object.entries(missing)) { const bad = !$(k).value.trim(); error(k, bad ? t : ''); if (bad) first ??= k; }
       if (first) $(first).focus(); else ui.toast('Address saved', { kind: 'good' });
     });
-    return { type(t, sub) { input.value = t; draw(); if (sub) { inside = found[0]; draw(); } }, input };
+    return { type(t, sub) { input.value = t; draw(); if (sub) enter(found[0]); }, input };
   }
 
   const FULL = { line1: '14 Mill Lane', line2: 'Flat 5', town: A, code: 'AX4 2LN' };
-  const s = ui.state, live = Field(document.getElementById('live'), { start: s === 'filled' ? FULL : {}, fails: s === 'unavailable' });
+  const s = ui.state === 'typing' ? 'default' : ui.state, live = Field(document.getElementById('live'), { start: s === 'filled' ? FULL : {}, fails: s === 'unavailable' });
   if (s === 'default') { document.querySelector('.after').hidden = false; Field(document.getElementById('after'), { start: FULL }); }
   const title = document.querySelector('.cell > h2'); title.textContent = { default: 'Typing', empty: 'Try it', flats: 'A building with flats', filled: 'After choosing an address', 'not-found': 'No match', unavailable: 'Suggestions not available' }[s] ?? 'Typing';
   if (s === 'default') live.type('14 mill'); if (s === 'flats') live.type('14 mill', true); if (s === 'not-found') live.type('Plot 6 Orchard Rise'); if (s === 'unavailable') live.type('14 mill');

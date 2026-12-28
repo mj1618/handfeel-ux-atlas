@@ -73,15 +73,21 @@ const MONTHS = ui.date.MONTHS, BUYERS = [[HOTEL, 5200], ['Marchetti Catering', 3
 const SEASON = [.9, .92, 1, .98, 1.02, .95, .97, 1.04, 1.06, 1.1, 1.18, 1.05];
 /* What a customer bought in a month of 2026, without GST. No customer means all of them. */
 const sales = (month, who) => BUYERS.reduce((n, [name, base], c) => n + (who && who !== name ? 0 : Math.round(base * SEASON[month] * (1 + ((c * 7 + month * 11) % 9 - 4) / 50))), 0);
-const whoIn = (q) => { const t = q.toLowerCase(); return BUYERS.find(([n]) => t.includes(n.toLowerCase()))?.[0] ?? BUYERS.find(([n]) => t.includes(n.split(' ')[n.startsWith('The ') ? 1 : 0].toLowerCase()))?.[0]; };
+const first = (n) => n.split(' ')[n.startsWith('The ') ? 1 : 0];
+/* The customer a question names. Of two with the same first word, the one that owes something. */
+const whoIn = (q) => { const l = BUYERS.map(([n]) => n), some = l.filter((n) => new RegExp(`\\b${first(n)}\\b`, 'i').test(q)); return l.find((n) => q.toLowerCase().includes(n.toLowerCase())) ?? some.find((n) => OVERDUE.some((i) => i.who === n)) ?? some[0]; };
 const days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
 const reminder = (i) => `Hello, invoice ${i.no} for ${money(i.sum)} was due on ${i.due} and is still open. Could you tell us when to expect the payment? If it is already on its way, please ignore this.`;
 
 /* A prepared answer. Blocks: text with **strong** words, { quote }, { rows: [[name, detail, amount]] }, { from }. */
 function answer(q) {
   const t = q.toLowerCase(), who = whoIn(q), of = OVERDUE.find((i) => i.who === who);
-  if (/remind|draft|write|letter|email/.test(t)) { const i = of ?? OVERDUE[0]; return ['Here is a draft. I have not sent it.', { quote: reminder(i) }, { from: `From ${i.no}` }]; }
-  if (/compare|sales|sold|sell|revenue|best/.test(t)) {
+  if (/remind|draft|write|letter|email/.test(t)) {
+    const to = who ?? q.match(/\b(?:to|for)\s+((?:[A-Z][\w’']*\s?)+)/)?.[1].trim();
+    if (to && !of) return [who ? `**${who} has nothing overdue,** so I wrote nothing.` : `**You have no customer called ${to},** so I wrote nothing.`, { from: 'From your customers and invoices, today' }];
+    const i = of ?? OVERDUE[0]; return [of ? `Here is a draft to **${i.who}**. I have not sent it.` : `You named nobody, so this draft is to **${i.who}**, late the longest. I have not sent it.`, { quote: reminder(i) }, { from: `From ${i.no}` }];
+  }
+  if (/compare|sales|sold|sell|buy|bought|revenue|best/.test(t)) {
     const said = MONTHS.map((m, i) => [t.indexOf(m.toLowerCase()), i]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0]).map(([, i]) => i), [a, b] = [said[0] ?? 11, said[1] ?? Math.max(0, (said[0] ?? 11) - 1)], x = sales(a, who), y = sales(b, who), up = Math.round((x / y - 1) * 100);
     return [`**${MONTHS[a]} came to ${money(x)}${a === 11 ? ' so far' : ''}, ${up === 0 ? 'about the same as' : `${Math.abs(up)}% ${up > 0 ? 'more' : 'less'} than`} ${MONTHS[b]}.**`, { rows: [[MONTHS[a], a === 11 ? '1 to 28 December' : '2026', money(x)], [MONTHS[b], '2026', money(y)]] }, { from: `${who ?? 'All customers'}, without GST` }];
   }
@@ -94,6 +100,7 @@ const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const block = (b) => typeof b === 'string' ? `<p>${strong(b)}</p>` : b.quote ? `<blockquote>${esc(b.quote)}</blockquote>` : b.from ? `<p class="from">${esc(b.from)}</p>` : `<ul class="ui-list ui-list--flush">${b.rows.map(([n, d, a]) => `<li class="ui-list__row"><span class="ui-two"><span>${esc(n)}</span><small>${esc(d)}</small></span><span class="ui-list__end ui-num">${esc(a)}</span></li>`).join('')}</ul>`;
 /* The question, then the answer, piece by piece. stop() keeps what is there; carryOn() writes the rest. */
 function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through your invoices', done, now } = {}) {
+  if (!now) $$('[data-more]', talk).forEach((p) => { p.textContent = 'You stopped it here.'; }); // one answer at a time
   if (q) talk.insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(q)}${about ? `<small>${esc(about)}</small>` : ''}</div>`);
   const el = document.createElement('div'); el.className = 'reply'; talk.append(el);
   if (now) { el.innerHTML = blocks.map(block).join(''); return { el, stop() {} }; }
@@ -104,7 +111,7 @@ function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through
     if (at < blocks.length) { el.insertAdjacentHTML('beforeend', block(blocks[at++])); show(); timer = setTimeout(step, 700); } else { ui.say('The answer is ready.'); done?.(true); }
   };
   timer = setTimeout(step, 1400); show();
-  return { el, stop() { clearTimeout(timer); $('.doing', el)?.remove(); el.insertAdjacentHTML('beforeend', `<p class="from">You stopped it here. <button class="words" type="button">Carry on</button></p>`); const more = el.lastElementChild; $('button', more).onclick = () => { more.remove(); done?.(false); step(); }; ui.say('Stopped. What was written is kept.'); done?.(true); } };
+  return { el, stop() { clearTimeout(timer); $('.doing', el)?.remove(); el.insertAdjacentHTML('beforeend', `<p class="from" data-more>You stopped it here. <button class="words" type="button">Carry on</button></p>`); const more = el.lastElementChild; $('button', more).onclick = () => { more.remove(); done?.(false); step(); }; ui.say('Stopped. What was written is kept.'); done?.(true); } };
 }
 
 /* The box. Grows with the text, sends with Enter, and its Send button becomes Stop while an answer is on its way. */
@@ -163,6 +170,9 @@ const short = (n) => (n.length > 32 ? `${n.slice(0, 30)}…` : n);
 function reply(q, list) {
   const has = (id) => list.some((r) => r.t.id === id), t = q.toLowerCase(), rest = list.filter((r) => !['mail', 'inv', 'march'].includes(r.t.id)).map((r) => r.t.name);
   if (!list.length) return answer(q);
+  const of = OVERDUE.find((i) => list.some((r) => r.t.name === i.who || r.t.name === i.no)), src = of && { from: `From ${list.map((r) => r.t.name).join(', ')}` };
+  if (of && /remind|draft|write|letter/.test(t)) return [...answer(`Write a reminder to ${of.who}`).slice(0, 2), src];
+  if (of && /owe|how much|due/.test(t) && !/who|which/.test(t)) return [`**${of.who} owes ${money(of.sum)} on ${of.no}, ${days(of.late)} late.**`, src];
   if (/price|cost|more|5%/.test(t) && has('price')) return ['**14 prices go up by more than 5% on 1 January.** The largest is the 750 ml bottle, from $1.10 to $1.24.', { from: 'From Price list 2027.pdf, pages 3 and 7' }];
   if (/2031|marchetti|not been paid|why|paid|late/.test(t) && has('mail')) return ['**They are waiting for a corrected invoice.** On 2 December they wrote that INV-2031 has the wrong order number on it. Nobody has answered.', { quote: '“We cannot pass it for payment with this order number. Please send it again.”' }, { from: `From Emails with Marchetti Catering, 2 December${has('inv') ? ', and INV-2031' : ''}${rest.length ? `. Not needed: ${rest.join(', ')}` : ''}` }];
   if (/2031|marchetti|why|paid|late/.test(t) && (has('inv') || has('march'))) return ['**INV-2031 is 28 days late, but nothing here says why.** The reason may be in their emails: add them and ask again.', { from: `From ${list.map((r) => r.t.name).join(', ')}` }];

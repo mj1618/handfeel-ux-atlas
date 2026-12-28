@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .slt { height: 100%; min-height: 420px; padding: 16px 22px; background: var(--bg); color: var(--text); font: 16px/24px var(--font-mono); overflow: hidden; display: flex; flex-direction: column; }
+  .slt [hidden] { display: none !important; }
+  .slt div { white-space: pre; } .slt b { font-weight: 700; }
+  .slt-m { color: var(--text-muted); } .slt-a { color: var(--accent); } .slt-g { color: var(--good); } .slt-r { color: var(--bad); }
+  .slt-q { display: flex; } .slt-q input { flex: 1; min-width: 0; margin: 0 0 0 1ch; padding: 0; border: 0; outline: 0; background: none; color: var(--accent-2); font: inherit; caret-color: var(--accent); caret-shape: block; } .slt-q input::placeholder { color: var(--text-muted); opacity: 1; }
+  .slt-o { cursor: pointer; overflow: hidden; text-overflow: ellipsis; } .slt-o.is-at { color: var(--accent); font-weight: 700; } .slt-o.is-at .slt-m { font-weight: 400; }
+  .slt-o mark { background: none; color: var(--accent-2); font-weight: 700; }
+  .slt-o[aria-disabled] { color: var(--text-muted); }
+  .slt-d { margin-top: 0; } .slt-d.slt-wrap { white-space: pre-wrap; }
+  .slt-k { margin-top: auto; color: var(--text-muted); } .slt-k b { color: var(--text); }
+</style>
+
+<main class="slt" id="slt" aria-label="Terminal">
+  <div><span class="slt-m">~/work $</span> stack new shop</div>
+  <div id="slt-hist"></div>
+  <div class="slt-q" id="slt-q"><span><span class="slt-a">?</span> <b id="slt-t"></b></span><input id="slt-in" role="combobox" aria-expanded="true" aria-controls="slt-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
+  <div id="slt-list" role="listbox"></div>
+  <div class="slt-d slt-wrap" id="slt-d"></div>
+  <div class="slt-k" id="slt-k"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('slt-' + id), esc = (t) => String(t).replace(/[<>&"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const SHOW = 8, SPIN = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏';
+  /* value (goes in the command), name, what it means, reason it is off */
+  const REGIONS = 'eu-west|Frankfurt,eu-west-2|London,eu-west-3|Paris,eu-north|Stockholm,eu-south|Milan,eu-central|Warsaw,us-east|Virginia,us-east-2|Ohio,us-west|Oregon,us-west-2|San Francisco,ca-central|Montreal,sa-east|Sao Paulo,ap-south|Mumbai,ap-southeast|Singapore,ap-southeast-2|Sydney,ap-southeast-3|Jakarta,ap-southeast-4|Melbourne,ap-northeast|Tokyo,ap-northeast-2|Seoul,ap-northeast-3|Osaka,ap-east|Hong Kong,me-south|Bahrain,me-central|Dubai,af-south|Cape Town'.split(',').map((r) => { const [v, n] = r.split('|'); return [v, n]; });
+  const Q = [
+    { key: 'template', ask: 'What are you building?', o: [['web', 'Web app', 'Pages, sign-in and a database. The usual start.'], ['api', 'API only', 'Routes and a database, no pages.'], ['static', 'Static site', 'Plain files, no server. Free to run.'], ['worker', 'Background worker', 'Runs jobs from a queue or on a schedule.'], ['empty', 'Empty project', 'Only the settings file.']] },
+    { key: 'region', ask: 'Where should it run?', slow: 'Asking for the regions', o: REGIONS, note: 'Choose the one nearest to your customers. It cannot be changed later.' },
+    { key: 'db', ask: 'Which database?', o: [['postgres', 'PostgreSQL', 'The usual choice. Backed up every night.'], ['sqlite', 'SQLite', 'One file beside the app. Good up to a few hundred visitors a day.'], ['mysql', 'MySQL', '', 'needs the Team plan'], ['existing', 'One I already have', 'Looks in your account first.'], ['none', 'No database', 'You can add one later: stack add db']] },
+  ];
+  let step = 0, ans = [], view = [], at = 0, top = 0, state = 'ask', wait, spin, seen = false, tries = 0;   // state: ask, busy, error, one, done, stopped
+  const input = $('in'), q = () => Q[step];
+
+  function filter(keep) {
+    const f = input.value.trim().toLowerCase(), was = keep && view[at];
+    view = q().o.filter((o) => (o[1] + ' ' + o[0]).toLowerCase().includes(f));
+    at = Math.max(0, was ? view.indexOf(was) : view.findIndex((o) => !o[3])); top = 0; draw();
+  }
+  function begin(n) {
+    step = n; input.value = ''; state = 'ask'; clearTimeout(wait);
+    const old = ans[n]; ans.length = n; view = q().o; at = Math.max(0, old ? view.indexOf(old.o) : 0); top = 0;
+    if (q().slow && !seen) { state = 'busy'; wait = setTimeout(() => { seen = true; state = 'ask'; draw(); hf.announce(`${q().ask} ${q().o.length} choices`); }, 1000); }
+    draw(); if (!hf.preview) input.focus({ preventScroll: true });
+  }
+  const hit = (t) => { const f = input.value.trim(), i = f ? t.toLowerCase().indexOf(f.toLowerCase()) : -1; return i < 0 ? esc(t) : `${esc(t.slice(0, i))}<mark>${esc(t.slice(i, i + f.length))}</mark>${esc(t.slice(i + f.length))}`; };
+
+  function draw() {
+    $('hist').innerHTML = ans.map((a, i) => `<div><span class="slt-g">✔</span> ${Q[i].ask} <span class="slt-a">${esc(a.text)}</span></div>`).join('');
+    const asking = state === 'ask'; $('q').hidden = state === 'done' || state === 'stopped'; input.readOnly = !asking; input.placeholder = asking && view.length > SHOW ? 'type to filter' : '';
+    $('t').textContent = q().ask; input.setAttribute('aria-label', q().ask); $('list').setAttribute('aria-label', q().ask);
+    let list = '', d = '', k = [];
+    if (asking) {
+      if (at < top) top = at; if (at >= top + SHOW) top = at - SHOW + 1;
+      const pad = Math.max(...q().o.map((o) => o[1].length)) + 2, long = view.length > SHOW;
+      list = view.slice(top, top + SHOW).map((o, j) => { const i = top + j, edge = long && (j === 0 && top > 0 ? '↑' : j === SHOW - 1 && top + SHOW < view.length ? '↓' : ''); return `<div class="slt-o ${i === at ? 'is-at' : ''}" role="option" id="slt-o${i}" data-i="${i}" aria-selected="${i === at}" ${o[3] ? 'aria-disabled="true"' : ''}>${i === at ? '❯' : edge || ' '} ${hit(o[1])}${' '.repeat(pad - o[1].length)}<span class="slt-m">${o[3] ? `(${o[3]})` : step === 1 ? hit(o[0]) : ''}</span></div>`; }).join('');
+      if (!view.length) list = `<div role="option" aria-disabled="true" aria-selected="false">  Nothing matches “${esc(input.value)}”. <span class="slt-m">Esc clears it.</span></div>`;
+      else d = `<span class="slt-m">${long || input.value ? `  ${at + 1} of ${view.length}${input.value ? ' that match' : ''}\n` : '\n'}  ${q().note || view[at][2] || (view[at][3] ? `Not available: ${view[at][3]}` : '')}</span>`;
+      k = [['↑↓', 'move'], ['Enter', 'choose'], input.value ? ['Esc', 'clear filter'] : step ? ['Esc', 'previous question'] : null, ['Ctrl+C', 'cancel']];
+    } else if (state === 'busy') { list = `<div><span class="slt-a" id="slt-spin">⠋</span> ${step === 2 ? 'Looking for your databases' : q().slow}</div>`; k = [['Ctrl+C', 'cancel']]; }
+    else if (state === 'error') { list = '<div class="slt-r">✖ No answer from your account after 10 seconds.</div><div class="slt-m">  Your other answers are kept.</div>'; k = [['r', 'try again'], ['Esc', 'choose something else'], ['Ctrl+C', 'cancel']]; }
+    else if (state === 'one') { list = '<div>  Found one: <span class="slt-a"><b>shop-orders</b></span> <span class="slt-m">PostgreSQL in Frankfurt, 1.2 GB</span></div>'; k = [['Enter', 'use it'], ['Esc', 'choose something else'], ['Ctrl+C', 'cancel']]; }
+    else if (state === 'done') { list = `<div> </div><div><span class="slt-g">✔</span> <b>Created ~/work/shop</b></div><div> </div><div class="slt-m">Next time, without questions:</div><div>  stack new shop --template ${ans[0].v} \\</div><div>    --region ${ans[1].v} --db ${ans[2].v}</div>`; k = [['n', 'run it again']]; }
+    else { list = '<div> </div><div>Cancelled. Nothing was created.</div>'; k = [['n', 'run it again']]; }
+    $('list').innerHTML = list; $('d').innerHTML = d; $('k').innerHTML = k.filter(Boolean).map(([a, b]) => `<b>${a}</b> ${b}`).join('   ');
+    const live = asking && view.length; live ? input.setAttribute('aria-activedescendant', 'slt-o' + at) : input.removeAttribute('aria-activedescendant'); input.setAttribute('aria-expanded', !!live);
+    clearInterval(spin); if (state === 'busy' && !hf.reducedMotion) { let i = 0; spin = setInterval(() => { const s = $('spin'); if (s) s.textContent = SPIN[++i % 10]; }, 90); }
+  }
+  function next(v, text, o) { ans[step] = { v, text, o }; if (step < Q.length - 1) begin(step + 1); else { state = 'done'; draw(); hf.announce('Created ~/work/shop'); } }
+  function choose() {
+    const o = view[at]; if (!o) return; if (o[3]) return hf.announce(`${o[1]} ${o[3]}`);
+    if (o[0] === 'existing') return look();
+    next(o[0], step === 1 ? `${o[1]} (${o[0]})` : o[1], o);
+  }
+  function look() { state = 'busy'; draw(); wait = setTimeout(() => { state = tries++ ? 'one' : 'error'; draw(); hf.announce(state === 'one' ? 'Found one: shop-orders. Enter uses it.' : 'No answer from your account. Press r to try again.'); }, 1200); }
+  function cancel() { clearTimeout(wait); state = 'stopped'; draw(); hf.announce('Cancelled. Nothing was created.'); }
+  const again = () => { ans = []; tries = 0; begin(0); };
+  function move(n) { if (!view.length) return; at = (at + n + view.length) % view.length; draw(); hf.announce(`${view[at][1]}${view[at][3] ? ', ' + view[at][3] : ''}`); }
+
+  input.oninput = () => filter();
+  $('list').onclick = (e) => { const r = e.target.closest('.slt-o'); if (r) { at = +r.dataset.i; draw(); choose(); } };
+  $('list').addEventListener('wheel', (e) => { if (state === 'ask') { e.preventDefault(); const n = Math.max(0, Math.min(view.length - 1, at + Math.sign(e.deltaY))); if (n !== at) { at = n; draw(); } } }, { passive: false });
+  document.getElementById('slt').onclick = () => { if (!hf.preview && !String(getSelection())) input.focus({ preventScroll: true }); };
+  addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (e.ctrlKey && k.toLowerCase() === 'c') { if (String(getSelection()) || state === 'done' || state === 'stopped') return; e.preventDefault(); return cancel(); }
+    if (e.metaKey || e.altKey || e.ctrlKey && !/^[np]$/.test(k)) return;
+    if (state === 'done' || state === 'stopped') { if (k === 'n' || k === 'Enter' && !e.repeat) { e.preventDefault(); again(); } return; }
+    if (state === 'error' && k === 'r') { e.preventDefault(); return look(); }
+    if (state === 'one' && k === 'Enter' && !e.repeat) { e.preventDefault(); return next('shop-orders', 'shop-orders', Q[2].o[3]); }
+    if (k === 'Escape' && state !== 'ask') { e.preventDefault(); if (state === 'busy' && step === 1) return begin(0); clearTimeout(wait); state = 'ask'; return draw(); }
+    if (state !== 'ask') return;
+    if (k === 'ArrowDown' || e.ctrlKey && k === 'n') { e.preventDefault(); move(1); } else if (k === 'ArrowUp' || e.ctrlKey && k === 'p') { e.preventDefault(); move(-1); }
+    else if (k === 'PageDown' || k === 'PageUp') { e.preventDefault(); at = Math.max(0, Math.min(view.length - 1, at + (k === 'PageDown' ? SHOW : -SHOW))); draw(); }
+    else if (k === 'Enter') { e.preventDefault(); if (!e.repeat) choose(); }
+    else if (k === 'Escape') { e.preventDefault(); if (input.value) { input.value = ''; filter(true); } else if (step) begin(step - 1); }
+    else if (k.length === 1 && document.activeElement !== input) input.focus({ preventScroll: true });
+  });
+
+  if (hf.preview) {
+    seen = true; ans = [{ text: 'Web app' }]; step = 1; view = REGIONS; at = 2; draw();
+    if (!hf.reducedMotion) { const p = [1, 1, 1, -1, -1, -1]; let i = 0; setInterval(() => { if (!hf.paused) { at += p[i++ % 6]; draw(); } }, 1000); }
+  } else begin(0);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

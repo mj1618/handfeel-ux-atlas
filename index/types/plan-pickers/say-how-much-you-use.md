@@ -89,7 +89,7 @@ Numbers first, then the answer, then the other plans. A bar at the bottom keeps 
 ## Tested by agents, not by people
 
 - Feel: The most direct answer to "what will we pay?". The plan is a result, not a puzzle.
-- Reached 6 of 10 goals, 0.8 presses on average, ease 4.4 of 7
+- Reached 8 of 12 goals, 1.2 presses on average, ease 5 of 7
 - Easy: One number changes plan, price and the comparison with the others; It says at which size the next plan is cheaper
 - Hard: Features cannot be looked up
 - Still open: No features: link to a comparison table beside it

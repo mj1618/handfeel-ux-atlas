@@ -4,7 +4,7 @@
 Says where text in or on your colour is hard to read, and fixes it in one press.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One brand colour that the app then uses on invoices, emails, a shop or a booking page
 - Avoid when: The colour is only decoration, or people choose from colours you have already tested
@@ -16,7 +16,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. The colour field with its code
+1. The colour field with its code. After a change, beside it: Back to #F0B429, with a small square in the saved colour
 2. Lighter or darker: ten shades of the same colour in one strip, light to dark. The exact colour takes the place of the nearest shade
 3. Under the strip two lines: Too light for white text, and White text works. They meet where the contrast passes 4.5
 4. Two checks, each with a sample Aa, the place, the contrast and a verdict: Text on your colour; Links and amounts on white
@@ -30,10 +30,12 @@ Rebuild it with the product's own components. Not tested yet.
 2. Press Make the text readable. Text on the colour turns dark, links take the nearest darker shade. The colour stays the same, and the sentence says so with both codes
 3. Undo in the same place brings the old state back
 4. Or press a shade further right: the colour itself becomes darker and the checks pass without a fix
-5. Save
+5. Back to #F0B429 returns to the saved colour in one press
+6. Save
 
 ## Behaviour
 
+- Pressing the field selects the whole code, ready for a paste. It understands 3 or 6 digits with or without #, rgb() and three numbers
 - Contrast by WCAG, rounded down to one decimal. Limit 4.5 for all text
 - White text where it passes. Dark text only after the fix, and only where white fails. Take true black for it: with a softer black some middle tones pass with neither
 - The shade for links is the same hue made darker in small steps until it reaches 4.5 on white
@@ -52,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: colour square, code, the chosen shade, the fix, Save
+- Tab: colour square, code, Back to the saved colour, the chosen shade, the fix, Save
 - Arrow keys on the shades: next lighter or darker one, chosen at once
 - The focus stays on the button when it turns from the fix into Undo
 
@@ -83,3 +85,12 @@ The invoice becomes a low strip that sticks to the top: header, amount, button a
 - [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
 - [Ready-made colour themes](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/ready-made-themes.md): Choose a finished set of four matching colours, then change one if you like.
+
+## Tested by agents, not by people
+
+- Feel: It answers a question you had not asked yet, and the invoice beside it proves the answer.
+- Reached 8 of 10 goals, 1 presses on average, ease 5.6 of 7
+- Easy: Hard to read is said in words, next to the place where it happens; One press made both places readable, and Undo sat in the same spot; A colour that already works gives one calm line and no button
+- Hard: More on the screen than somebody needs who only wants to type a code; With a very light colour the label White text works breaks into two lines
+- Still open: The square opens the colour picker of the browser, which looks different in each one.
+- Verdict: ship

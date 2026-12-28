@@ -97,8 +97,8 @@ Same card, 12 px from the edge. The time moves under the name, the picture goes,
 
 ## Tested by agents, not by people
 
-- Feel: Calm and direct: one button to press, and even a locked row gives a useful answer.
-- Reached 10 of 10 goals, 2.3 presses on average, ease 6.8 of 7
-- Easy: The next thing to do is open, with its button; A locked row links to what it waits for; Folding and unfolding
-- Hard: Six rows and an open step push the figures of the home page below 600 px
+- Feel: Calm and obvious. One step is open, its button is the only filled one, and the rest waits in sight.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6.8 of 7
+- Easy: Doing the first step; Seeing how much is left, in steps and minutes; Finding out why card payments cannot start yet
+- Hard: On a phone the card fills the first screen, so the figures of the home page start below it
 - Verdict: ship

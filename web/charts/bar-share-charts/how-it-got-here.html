@@ -25,7 +25,8 @@
   .step > * { position: absolute; } .block { background: var(--c1); border-radius: 3px; } .is-down .block { background: var(--c2); } .is-total .block { background: color-mix(in oklab, var(--text) 62%, var(--surface)); }
   .link { background: var(--line-field); } .num { font-weight: var(--fw-medium); white-space: nowrap; font-variant-numeric: tabular-nums; } button.step .num { text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 3px var(--surface); } .is-total .num { font-weight: var(--fw-strong); font-size: var(--fs-13); }
   .step[aria-expanded="true"] :is(.name, .num), button.step:hover :is(.name, .num) { background: none !important; text-shadow: none; }
-  .cut { background: var(--surface); }
+  .is-flat .step[aria-expanded="true"] :is(.name, .num) { background: color-mix(in srgb, var(--text) 7%, var(--surface)) !important; } .is-flat button.step:hover:not([aria-expanded="true"]) :is(.name, .num) { background: color-mix(in srgb, var(--text) 4%, var(--surface)) !important; }
+  .inside { scroll-margin: var(--sp-4) 0; } .cut { background: var(--surface); }
   .is-moving :is(.block, .num, .link) { transition: left 320ms var(--ease-out), bottom 320ms var(--ease-out), width 320ms var(--ease-out), height 320ms var(--ease-out); }
   .inside { border-top: 1px solid var(--line-press); padding-top: var(--sp-4); } .inside h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .inside .top { display: flex; align-items: start; justify-content: space-between; gap: var(--sp-4); margin-bottom: var(--sp-2); } .inside .top p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
   .why { list-style: none; margin: 0; padding: 0; } .why li { display: grid; grid-template-columns: 240px minmax(0, 1fr) 80px 176px; align-items: center; gap: var(--sp-4); min-height: 36px; } .why .track { position: relative; height: 14px; } .why .track > * { position: absolute; top: 0; height: 100%; } .why .bar { background: var(--c1); border-radius: 0 3px 3px 0; } .why .bar.is-less { background: var(--c2); border-radius: 3px 0 0 3px; } .why .zero { width: 1px; background: var(--line-field); top: -11px; height: 36px; } .why .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -89,7 +90,7 @@
   const els = $$('.step', plot), runs = STEPS.slice(0, -1).map((s) => s.b), low = Math.min(...runs), high = Math.max(...runs, TOTAL);
   function draw(move = false) {
     const W = plot.clientWidth, flat = W < 640, near = view.from === 'near', step = near ? 1e5 : 5e5, lo = near ? Math.floor((low - (high - low) * .1) / step) * step : 0, top = Math.ceil(high / step) * step, n = STEPS.length, B = 56, T = 22, H = flat ? n * 52 + 24 : 400, L = flat ? 0 : 48, long = flat ? W : H - T - B, pos = (v) => (Math.max(v, lo) - lo) / (top - lo) * long;
-    plot.style.height = `${H}px`; plot.classList.toggle('is-moving', move && !calm); let g = '';
+    plot.style.height = `${H}px`; plot.classList.toggle('is-moving', move && !calm); plot.classList.toggle('is-flat', flat); let g = '';
     for (let v = lo; v <= top + 1; v += step) { const p = pos(v), strong = v === lo ? 'var(--line-field)' : 'var(--line)'; g += flat ? `<span style="position:absolute;left:${Math.min(p, W - 1)}px;top:0;height:${n * 52}px;border-left:1px solid ${strong}"></span><span style="position:absolute;bottom:0;${p > W - 30 ? 'right:0' : p ? `left:${p}px;transform:translateX(-50%)` : 'left:0'}">${tick(v)}</span>` : `<span style="position:absolute;left:${L}px;right:0;bottom:${B + p}px;border-top:1px solid ${strong}"></span><span style="position:absolute;left:0;width:${L - 10}px;text-align:right;bottom:${B + p - 8}px">${tick(v)}</span>`; }
     grid.innerHTML = g; const cw = (W - L) / n, thick = Math.min(52, cw * .62);
     els.forEach((el, i) => {
@@ -114,8 +115,10 @@
     view.open = view.open === i ? null : i; const box = $('#inside'), s = STEPS[view.open]; box.hidden = !s;
     if (s) { const list = s.parts.map((p) => ({ ...p, d: p.v - p.was })).filter((p) => p.d).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)), hi = Math.max(0, ...list.map((p) => p.d)), lo = Math.min(0, ...list.map((p) => p.d)), span = hi - lo, z = -lo / span * 100;
       box.innerHTML = `<div class="top"><div><h2>${esc(s.name)}: ${signed(s.d)}</h2><p>${s.minor ? 'Each of these changed by less than 1% of last year’s sales.' : `${list.length} ${list.length === 1 ? 'product' : 'products'}, largest change first`}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close"><i data-ui-icon="x"></i></button></div><ul class="why">${list.map((p) => `<li><span>${esc(p.name)}</span><div class="track">${lo < 0 ? `<span class="zero" style="left:${z}%"></span>` : ''}<span class="bar${p.d < 0 ? ' is-less' : ''}" style="left:${p.d < 0 ? z + p.d / span * 100 : z}%;width:max(2px, ${Math.abs(p.d) / span * 100}%)"></span></div><b class="n" style="font-weight:var(--fw-medium)">${signed(p.d)}</b><span class="n ui-muted">${p.was > 0 ? `${dollars(p.was)} to ${dollars(p.v)}` : `New, ${dollars(p.v)}`}</span></li>`).join('')}</ul>`; }
-    draw(); if (focus) els[i].focus();
+    draw(); if (focus) els[i].focus(); if (s && seen) box.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
   }
+  /* The products open under the chart. On a phone that is below the fold, so they are brought into view. */
+  let seen = false;
   const roam = (i) => { at = Math.max(1, Math.min(STEPS.length - 2, i)); els.forEach((e, k) => { if (e.tagName === 'BUTTON') e.tabIndex = k === at ? 0 : -1; }); };
   plot.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { roam(+b.dataset.i); show(at); } });
   plot.addEventListener('keydown', (e) => { const to = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 1, End: STEPS.length - 2 }[e.key]; if (to !== undefined) { e.preventDefault(); roam(to); els[at].focus(); } });
@@ -123,7 +126,7 @@
   $('#inside').addEventListener('click', (e) => { if (e.target.closest('[data-shut]')) show(view.open, true); });
   onPick('from', (v) => { view.from = v; draw(true); });
   draw(); if (ui.state === 'step-open') { roam(2); show(2); } if (ui.state === 'smaller-changes') { roam(STEPS.length - 2); show(at); }
-  new ResizeObserver(() => draw()).observe($('.demo'));
+  seen = true; new ResizeObserver(() => draw()).observe($('.demo'));
 </script>
 </body>
 </html>

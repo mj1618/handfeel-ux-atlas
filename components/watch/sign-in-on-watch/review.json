@@ -1,0 +1,136 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "commuter on a full train, one hand on the pole",
+      "tasks": [
+        {
+          "task": "Sign in with the account shown",
+          "completed": true,
+          "steps": 1,
+          "note": "One press, then ring, tick and the hours of the day."
+        },
+        {
+          "task": "Your phone is not nearby: sign in with a code",
+          "completed": true,
+          "steps": 3,
+          "note": "The failed phone try offers the code as well."
+        },
+        {
+          "task": "Run the timer without an account and then keep the time",
+          "completed": true,
+          "steps": 5,
+          "note": "Needed scrolling to find Not now. The screen for saving said 0:05 was saved, but the hours afterwards were still 5:20."
+        },
+        {
+          "task": "Sign out again",
+          "completed": true,
+          "steps": 2,
+          "note": "The row with the name leads there."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "A double press on Stop also hit Sign in, which appeared in the same place, and signed Anna in.",
+          "fixed": true,
+          "fix": "Presses in the first 450 ms of a new screen are ignored. Retried: the offer to sign in stays."
+        },
+        {
+          "severity": "major",
+          "what": "Not now after Stop dropped the time: the next start began at zero, and signing in later did not add it.",
+          "fixed": true,
+          "fix": "The time stays on the watch, the button says Continue timer, and signing in later adds it. Retried: 0:00:06 became 5:20:06."
+        },
+        {
+          "severity": "major",
+          "what": "The timer showed minutes and seconds, the day hours and minutes, in the same form. After saving 0:05 the day still said 5:20, so the time looked lost.",
+          "fixed": true,
+          "fix": "Both show hours, minutes and seconds."
+        },
+        {
+          "severity": "major",
+          "what": "Not now was below the edge of the first screen, and nothing showed that it was there.",
+          "fixed": true,
+          "fix": "Other ways and Not now share one row and are visible without scrolling."
+        },
+        {
+          "severity": "minor",
+          "what": "Signing out was silent, and the live region still said signed in. The timer also kept counting behind the screen.",
+          "fixed": true,
+          "fix": "Signing out is announced, stops the timer and saves its time."
+        },
+        {
+          "severity": "minor",
+          "what": "The code and the account screens had no heading, and the second account showed the hours of the first.",
+          "fixed": true,
+          "fix": "Both have a heading that gets focus. Each account has its own hours."
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "consultant between two meetings, phone left on the desk",
+    "feel": "One press and a short ring later my hours were there. Typing never came up, and the time I ran without an account was still waiting for me.",
+    "easy": [
+      "Signing in is one press: the account is already on the screen and the line below says why no password is asked.",
+      "The timer works before signing in. After Not now it says Kept on this watch only, and signing in later added the time to the day: 5:20:00 became 5:20:06.",
+      "When the phone was out of reach, the same screen offered Show a code, so I did not have to go back."
+    ],
+    "hard": [
+      "Signing out while the timer runs stops it. The time is saved, but no screen says so: only signing in again showed 5:20:06.",
+      "Signing in while a timer runs shows the plain Sign in to Plainbook title. Nothing there says that the timer goes on.",
+      "The code screen has a web address and eight letters on two lines. All of it has to be read from the wrist and typed elsewhere before the time shown."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 5,
+      "comfort": 4,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Sign in with the account shown",
+        "completed": true,
+        "steps": 1,
+        "note": "One press, no typing: that is why efficiency is 5. About three seconds later the hours of the day were on the screen."
+      },
+      {
+        "task": "Your phone is not nearby: sign in with a code",
+        "completed": true,
+        "steps": 3,
+        "note": "Other ways, Use my phone, and Show a code after the phone was not found. Going straight to the code takes 2. The typing on the other device is played by a tap on the code."
+      },
+      {
+        "task": "Run the timer without an account and then keep the time",
+        "completed": true,
+        "steps": 4,
+        "note": "Not now, Start timer, Stop, Sign in. A double press on Stop did not sign me in."
+      },
+      {
+        "task": "Sign out again",
+        "completed": true,
+        "steps": 2,
+        "note": "The row with the name, then Sign out. The next screen is the first one again; signed out is only announced, not shown."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 44,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.19
+    },
+    "openIssues": [
+      "No blind first-use result exists yet, and an everyday component needs one before the verdict can be ship.",
+      "Signing out with a running timer stops and saves it without a visible word.",
+      "Presses in the first moment of a new screen are ignored on purpose. Whether that feels like a missed press on a real watch is not tested.",
+      "Crown feel, haptics and reading the code at arm’s length cannot be judged in a browser."
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

@@ -4,12 +4,12 @@
 One month as a table: date, name, out, in, and the balance after every line.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Bookkeepers, treasurers and owners who check the account against a statement
 - Avoid when: Most people come on a phone, or several accounts are mixed in one list
-- Gains: Can be checked line by line against paper: start, lines, end; Shows when the account ran low, and which payment did it; About 15 lines on a screen, twice as many as by day
-- Costs: The balance only makes sense in date order, so search and sorting have to leave it out; Dry: six columns of figures for somebody who wants to know "was that the cafe?"; Your balance must match the bank to the cent, or nobody trusts the page
+- Gains: Can be checked line by line against paper: start, lines, end; Shows when the account ran low, and which payment did it; About 13 lines on a screen at 1280 by 800, twice as many as by day
+- Costs: The balance only makes sense in date order, so search and sorting have to leave it out; Dry: six columns of figures for somebody who wants to know "was that the cafe?"; Your balance must match the bank to the cent, or nobody trusts the page; On a phone there is no sorting, and a balance early in the month is a long scroll away
 - Seen in: QuickBooks Online (account register), YNAB (running balance in the web app), Paper statements of most banks
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/transaction-table-with-running-balance.html (add `?state=filtered`, `?state=sorted-by-amount`, `?state=own-card`, `?state=no-match`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transaction-table-with-running-balance.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transaction-table-with-running-balance-phone.jpg)
@@ -36,21 +36,26 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Newest first. Pressing Date turns it round; the start balance then moves to the top, and every balance stays with its line.
 - Pressing Out or In sorts the month by sum. The balance column goes, and a line says why, with "Sort by date" beside it.
-- Search and filters show the whole year without balances: lines between the matches are missing. Each match has "See balance", which opens its month with the line in the middle, lit up for a moment.
+- Search and filters show the whole year without balances: lines between the matches are missing. Each match has "See balance", which opens its month with the line in the middle, tinted so it is easy to find.
+- Searched for a balance: the line says "Balance 94,255.77" in place of "See balance".
 - The foot adds up what is shown, without waiting payments.
 - The month opens again as you left it when you clear a search.
 - The whole line can be pressed; marking text in it with the mouse does not open it.
 - What a search means: "418.60" is that exact sum, also as one part of a split or in the original currency. "418" is $418 and any cents. "over 500", "100 to 200", "24 dec", "24/12", "today" and "november" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.
+- A cross in the search box empties it and stays visible as long as there is text.
 - A line under the toolbar says how the search was understood, how many were found and what they add up to, in and out apart: "5 transactions of $18.50 in 2026, Out $92.50". It works 120 ms after the last key.
 - Filter panel: direction, category, paid by, receipt missing. It works at once; its button says "Show 20 transactions". Each filter stays visible as a chip that takes it off.
 - Names: show the name people know and keep the bank text with it. A name given to a payee counts for all its payments, old and new.
 - Waiting payments are not in the balance and not in any sum. They look quieter and say "Waiting". They can change or vanish until they are booked.
 - One short remark per payment, the worst first: Reported, Charged twice?, Unknown name, Money back for 15 Dec, Paid back in full, Receipt missing.
+- Unknown name: "Ask Elodie" sends one question to the card holder and turns into "Asked Elodie", so it cannot go out twice.
 - Charged twice? appears when the same card pays the same sum to the same name within minutes. Two answers: "Both are right", or "Report the second one".
 - Money back is its own line and links to the payment it belongs to, and the other way round. In sums it is taken off the spending.
 - A receipt that came by email with the same sum and day is offered with one button, Attach. Nothing is attached without that press.
 - Split: two parts to start with. Type one sum and the other takes the rest. It cannot be saved until the parts add up to the payment.
+- Under a category filter a split payment counts only with its part in that category and says "Part of $418.60".
 - Every change is made at once and answered with a message that offers Undo.
+- The category can be chosen by typing its name. One Undo goes back to the category it had before, not through each step.
 - Export saves what is on the screen, with the same search and filters, as CSV: one line per part of a split, with bank text and receipt name.
 
 ## States
@@ -100,4 +105,15 @@ Every line becomes two: name and sum, under it the day and the balance after tha
 ## Also consider
 
 - [Transactions grouped by day](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-grouped-by-day.md): Payments listed under their day, newest first, with what came in and went out that day.
+- [Statement tick-off](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/statement-tick-off.md) in Bank reconciliation: Tick every entry that is on the statement until the difference is 0.00, then close.
 - [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
+- [General ledger account view](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/general-ledger-account-view.md) in Financial reports and ledgers: One account at a time: every entry in date order, with the balance after it.
+
+## Tested by agents, not by people
+
+- Feel: Dry and exact. The balance is simply there, and searching for a balance finds its line.
+- Reached 8 of 10 goals, 2.3 presses on average, ease 5.1 of 7
+- Easy: Reading the balance after any payment; Finding a line by its balance
+- Hard: It never says what is unusual; A long way down on a phone
+- Still open: On a phone the names are 24 px high as targets; the whole line can be pressed as well.
+- Verdict: ship

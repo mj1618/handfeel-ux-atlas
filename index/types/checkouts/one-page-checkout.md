@@ -30,7 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. The page opens with delivery already set to the cheapest way and the total complete
 2. Fill in from top to bottom, or let the browser do it
 3. Choosing a delivery day changes the total and the button at once
-4. Press Pay. If something is missing: a box above the button counts the fields and links to each, and the focus is on the first
+4. Press Pay. If something is missing: a box above the button counts the fields and links to each, and the focus is on the first. The box shrinks with each correction and goes away with the last
 5. Otherwise the button works for a second or two, and the page turns into the confirmation with the order number
 
 ## Behaviour
@@ -54,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Abroad: other fields, one delivery way, a note about duty
 - Gift card: part paid, "To pay now" below the total
 - Refused: message above the payment methods, "Nothing was taken"
-- Paid: number, arrival, address, amount and where the receipt went
+- Paid: number, arrival, address, amount and where the receipt went. "Back to basket" is gone from the bar
 
 ## Keyboard
 

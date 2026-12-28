@@ -4,7 +4,7 @@
 Amount, account and reference, each with a Copy button, and a code for the bank app.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Businesses that never pay by card, large sums where card fees hurt, and countries where transfer is the habit.
 - Avoid when: Money must arrive at once, or the customers are consumers on a phone who expect a wallet.
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Under the reference: why it matters
 4. A line about safety: this is the account you paid last time, and we never change it by email
 5. Buttons: "I have sent it", and "Pay by card instead"
-6. Quiet: See the invoice, Copy all as text
+6. Quiet: See the invoice, which opens it over the page with Download PDF, and Copy all as text
 7. Beside it: a code to scan with the bank app, and what happens next in three steps with days
 
 ## Flow
@@ -57,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: from one Copy button to the next, in the order of the bank form
 - Enter or Space: copy
-- Escape: close the card form
+- Escape: close the card form or the invoice
 
 ## On a phone
 
@@ -89,3 +89,12 @@ The label sits above its value, with Copy at the right of each row. The code is 
 - [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
 - [Payment pending page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
 - [Copy and reveal fields](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/copy-and-reveal.md) in Details and inline editing: Each value has a Copy button. Secrets stay hidden until you press Show.
+
+## Tested by agents, not by people
+
+- Feel: Made for sitting beside a bank page. Copy, paste, next, and the page keeps the place.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.4 of 7
+- Easy: All five details in view, each with its own Copy; One press to say it was sent, and then it says when it arrives; Says that the account is the one used before
+- Hard: The page can only believe that the money was sent; What was bought is a press away
+- Still open: The code was not scanned with a bank app in this test
+- Verdict: ship

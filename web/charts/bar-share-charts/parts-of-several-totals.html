@@ -31,6 +31,7 @@
   .in { font-size: 12px; line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .col:not(.is-on) :is(.in, .sum) { text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 3px var(--surface); } .sum .of { color: var(--text-muted); font-weight: var(--fw-regular); }
   .ui-chart__tip { min-width: 200px; z-index: 3; } .ui-chart__tip p { display: flex; justify-content: space-between; gap: var(--sp-4); margin: 4px 0 0; padding-top: 4px; border-top: 1px solid var(--line); }
   .is-moving :is(.seg, .col, .sum, .in) { transition: left 320ms var(--ease-out), top 320ms var(--ease-out), bottom 320ms var(--ease-out), width 320ms var(--ease-out), height 320ms var(--ease-out); }
+  .is-flat .col.is-on :is(.name, .sum) { background: color-mix(in srgb, var(--text) 7%, var(--surface)) !important; }
   .numbers :is(td, th) { white-space: nowrap; }
 </style>
 </head>
@@ -92,12 +93,12 @@
   function draw(move = false) {
     const W = plot.clientWidth; if (!W) return; const flat = W < 640, { mode, first } = view, order = [first, ...[0, 1, 2, 3].filter((k) => k !== first)], seq = rank(), n = GROUPS.length;
     const hi = mode === 'share' ? 1 : mode === 'side' ? Math.max(...GROUPS.flatMap((g) => g.by)) : Math.max(...GROUPS.map((g) => g.v)), { step, top } = mode === 'share' ? { step: .25, top: 1 } : scale(hi, flat ? 3 : 4);
-    const slot = flat ? (mode === 'side' ? 84 : 62) : 0, H = flat ? slot * n + 22 : 372; plot.style.height = `${H}px`; plot.classList.toggle('is-moving', move && !calm);
+    const slot = flat ? (mode === 'side' ? 84 : 62) : 0, H = flat ? slot * n + 22 : 372; plot.style.height = `${H}px`; plot.classList.toggle('is-moving', move && !calm); plot.classList.toggle('is-flat', flat);
     const L = flat ? 0 : 48, T = flat ? 0 : 22, B = flat ? 22 : 44, long = flat ? W - (mode === 'side' ? 4 : 0) : H - T - B;
     Object.assign(area.style, { left: `${L}px`, right: 0, top: `${T}px`, height: `${H - T - B}px` });
     let g = ''; for (let v = 0; v <= top + 1e-9; v += step) { const p = v / top, text = mode === 'share' ? `${v * 100}%` : tick(v); g += flat ? `<span style="position:absolute;left:${p * W}px;top:0;height:${H - 22}px;border-left:1px solid ${v ? 'var(--line)' : 'var(--line-field)'}"></span><span style="position:absolute;top:${H - 17}px;${p > .95 ? 'right:0' : p ? `left:${p * W}px;transform:translateX(-50%)` : 'left:0'}">${text}</span>` : `<span style="position:absolute;left:${L}px;right:0;bottom:${B + p * long}px;border-top:1px solid ${v ? 'var(--line)' : 'var(--line-field)'}"></span><span style="position:absolute;left:0;width:${L - 10}px;text-align:right;bottom:${B + p * long - 8}px">${text}</span>`; }
     grid.innerHTML = g; Object.assign(grid.style, { inset: 0 });
-    const cw = (W - L) / n, thick = flat ? 20 : Math.min(56, cw * .4), one = flat ? 9 : Math.min(22, (cw - 24) / 4 - 2);
+    const cw = (W - L) / n, thick = flat ? 20 : Math.min(56, cw * .35), one = flat ? 9 : Math.min(22, (cw - 24) / 4 - 2);
     place = { flat, cw, slot, L, seq };
     cols.forEach((el, i) => {
       const d = GROUPS[i], at = seq.indexOf(i); el.classList.toggle('is-on', view.on === at);

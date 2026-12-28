@@ -92,7 +92,7 @@
     form.addEventListener('focusout', (e) => { const k = keyOf(e.target); if (!['line1', 'town', 'code'].includes(k) || !data[k].trim()) return; if (k === 'code') tidy(); else { data[k] = e.target.value = data[k].trim(); show(k, problem(k)); } if (k === 'line1') soft(); });
     form.addEventListener('click', (e) => {
       if (e.target.closest('[data-more]')) { open = true; draw('line2'); soft(); }
-      if (e.target.closest('[data-change]')) draw('line1');
+      if (e.target.closest('[data-change]')) { draw('line1'); cap.textContent = 'Changing it'; }
     });
     form.addEventListener('submit', (e) => {
       e.preventDefault(); if (!live) return;
@@ -100,10 +100,11 @@
       const c = COUNTRIES[data.country], town = data.town.trim();
       const lines = [data.line2, data.line1, ...({ GB: [town, data.code], IE: [town, data.code], DE: [`${data.code} ${town}`], HK: [town], JP: [`${town}, ${data.region} ${data.code}`] }[data.country] ?? [`${town}, ${data.region} ${data.code}`]), c.name].map((s) => s.trim()).filter(Boolean);
       form.innerHTML = `<div class="saved"><p class="ui-strong">Address saved</p><address>${lines.map(esc).join('<br>')}</address><button class="ui-btn" type="button" data-change>Change</button></div>`;
-      form.querySelector('button').focus(); ui.say('Address saved');
+      form.querySelector('button').focus(); ui.say('Address saved'); cap.textContent = 'Saved';
     });
     const check = () => { const keys = COUNTRIES[data.country].order.split(' ').map((p) => (p === 'line' ? 'line1' : p)); let first = ''; for (const k of keys) { const p = problem(k); show(k, p); if (p && !first) first = k; } return first; };
 
+    const cap = form.previousElementSibling;
     draw();
     if ('check' in form.dataset) { check(); soft(); }
     if (live) {

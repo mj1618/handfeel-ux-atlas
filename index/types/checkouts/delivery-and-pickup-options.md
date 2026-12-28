@@ -21,16 +21,19 @@ Rebuild it with the product's own components. Not tested yet.
 3. Soonest or Cheapest, to sort the list
 4. The list. Each row: choice mark, day in bold with the hour below, name with one useful fact below, price at the right ("Free" as a word)
 5. Under the chosen row: opening hours for the shop, three nearby places with distance and closing time, or a grid of days and 2-hour slots
-6. Line with the cut-off: "These days hold until 2 pm today"
+6. Line with the cut-off: "These days hold until 5 pm today"
 7. Foot: the choice in words, and Continue
 8. Summary with the total, which follows each choice
+9. Next page: Payment. The choice in one frame with Change, then only the fields that way needs, then the card and "Pay $146.00"
 
 ## Flow
 
 1. The list is there at once, from the address or the last postcode
 2. Choose a row. It opens what else it needs, and the total changes
 3. For a pickup point: choose a place. For the van: choose a slot, and the row’s day changes to it
-4. Continue. If the place or slot is missing, the message appears right there
+4. Continue. If the place or slot is missing, the message appears right there. Otherwise the payment page opens with the choice on top
+5. Collecting asks for name, mobile and email. Delivery asks for name, email and street; suburb and postcode are known already
+6. Change, or Back in the browser, returns to the list. What was typed on the payment page is kept
 
 ## Behaviour
 
@@ -41,7 +44,8 @@ Rebuild it with the product's own components. Not tested yet.
 - If the days cannot be worked out within a few seconds, show the speed ("3 to 5 working days") instead of nothing
 - Full slots stay visible as "Full", so people see that the day exists
 - A slot is held for 15 minutes once chosen. If it goes, only the slot is asked for again
-- Collecting needs no address, only a name and a phone number
+- Collecting needs no address, only a name, a phone number and an email
+- A refused card says "Nothing was taken" above the card fields and keeps everything else
 
 ## States
 
@@ -51,6 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Interstate: two ways, and why the others are missing
 - None: nothing goes there. The basket is kept, another postcode or a question to the shop
 - Slot gone: which one filled up, and the rest unchanged
+- Payment: collecting chosen, so the page asks who collects and not where to send it
 
 ## Keyboard
 

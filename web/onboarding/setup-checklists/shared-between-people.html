@@ -57,8 +57,8 @@
   <form id="iform" novalidate>
     <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="i-t">Invite a colleague</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
     <div class="ui-dialog__body"><p style="margin:0 0 16px">They see this plan, and you can give them tasks.</p><div class="ui-fields">
-      <div class="ui-field"><label class="ui-label" for="i-name">Name</label><input class="ui-input" id="i-name" autocomplete="off" autofocus aria-describedby="i-name-e"><p class="ui-error" id="i-name-e" hidden><i data-ui-icon="alert sm"></i><span>Enter a name</span></p></div>
-      <div class="ui-field"><label class="ui-label" for="i-mail">Email</label><input class="ui-input" id="i-mail" type="email" autocomplete="off" aria-describedby="i-mail-e"><p class="ui-error" id="i-mail-e" hidden><i data-ui-icon="alert sm"></i><span>Enter an email address, such as sam@brightwater.example</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="inv-name">Name</label><input class="ui-input" id="inv-name" autocomplete="off" autofocus aria-describedby="inv-name-e"><p class="ui-error" id="inv-name-e" hidden><i data-ui-icon="alert sm"></i><span>Enter a name</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="inv-mail">Email</label><input class="ui-input" id="inv-mail" type="email" autocomplete="off" aria-describedby="inv-mail-e"><p class="ui-error" id="inv-mail-e" hidden><i data-ui-icon="alert sm"></i><span>Enter an email address, such as sam@brightwater.example</span></p></div>
     </div></div>
     <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Send invitation</button></div>
   </form>
@@ -157,13 +157,13 @@
     note('Your bank account is confirmed', up ? {} : { action: 'Turn on cards', onAction() { openTask('cards', document.getElementById('r-cards')); } }); }
   /* A new colleague: from the top of the page, or from "Who does it", and then the task is theirs */
   let forTask = false;
-  function invite(by, task) { forTask = task; $('#iform').reset(); for (const x of ['i-name', 'i-mail']) flag(document.getElementById(x), false); ui.open('inv', by); $('#i-name').focus(); }
+  function invite(by, task) { forTask = task; $('#iform').reset(); for (const x of ['inv-name', 'inv-mail']) flag(document.getElementById(x), false); ui.open('inv', by); $('#inv-name').focus(); }
   $('#iform').oninput = (e) => { if (e.target.getAttribute('aria-invalid') === 'true') flag(e.target, !okay(e.target)); };
-  const okay = (el) => el.id === 'i-mail' ? /^\S+@\S+\.\S+$/.test(el.value) : el.value.trim() !== '';
-  $('#iform').onsubmit = (e) => { e.preventDefault(); if (!$('#inv').open) return; const wrong = [$('#i-name'), $('#i-mail')].filter((el) => flag(el, !okay(el))); if (wrong.length) return wrong[0].focus();
-    const n = $('#i-name').value.trim().replace(/[<>&"]/g, ''), id = 'new' + Object.keys(WHO).length; WHO[id] = [n, n.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase(), Object.keys(WHO).length % 6 + 1, mine()];
+  const okay = (el) => el.id === 'inv-mail' ? /^\S+@\S+\.\S+$/.test(el.value) : el.value.trim() !== '';
+  $('#iform').onsubmit = (e) => { e.preventDefault(); if (!$('#inv').open) return; const wrong = [$('#inv-name'), $('#inv-mail')].filter((el) => flag(el, !okay(el))); if (wrong.length) return wrong[0].focus();
+    const n = $('#inv-name').value.trim().replace(/[<>&"]/g, ''), id = 'new' + Object.keys(WHO).length; WHO[id] = [n, n.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase(), Object.keys(WHO).length % 6 + 1, mine()];
     ui.close('inv'); if (forTask) { T(openId).who = id; draw(); fill(); $('#t-who').focus(); } else draw('invite');
-    note(`Invitation sent to ${$('#i-mail').value.trim()}${forTask ? `. ${n} does this now` : ''}`); };
+    note(`Invitation sent to ${$('#inv-mail').value.trim()}${forTask ? `. ${n} does this now` : ''}`); };
   function remind(id) { reminded.add(id); const t = T(id); note(`Email sent to ${WHO[t.who][0]} about “${t.name.toLowerCase()}”`); }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;

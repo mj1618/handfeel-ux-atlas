@@ -4,12 +4,12 @@
 Payments listed under their day, newest first, with what came in and went out that day.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Everybody who just wants to look: bank apps, wallets, small businesses, phones
 - Avoid when: People tick lines off against a statement, or compare sums across weeks
 - Gains: Reads like a diary: people find a payment by the day they remember; Waiting payments stand apart on top, so the balance is no riddle; The same page on a phone, with nothing taken away
-- Costs: No balance after each line; Quiet days take as much room as busy ones: about 8 payments on a screen; Sums far apart in time cannot be compared
+- Costs: No balance after each line; Quiet days take as much room as busy ones: about 6 payments on a screen; Sums far apart in time cannot be compared
 - Seen in: Monzo (one feed in time order), Revolut and Emma (day headings, named by users in the Emma community)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/transactions-grouped-by-day.html (add `?state=searched`, `?state=unknown-payment`, `?state=no-match`, `?state=empty`, `?state=failed`, `?state=loading`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transactions-grouped-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transactions-grouped-by-day-phone.jpg)
@@ -37,19 +37,24 @@ Rebuild it with the product's own components. Not tested yet.
 - Inside a day the newest is on top. Days without a payment are left out.
 - The day heading stays at the top of the screen while its payments scroll by.
 - The page opens with the current month. Older months are added one by one, or up to the month you press.
+- During a search or filter the months at the right count only what was found. Months without a match cannot be pressed, and pressing one scrolls inside the results.
 - A month name appears between two months.
 - More than 200 matches: the newest 200, and a line that says so.
 - What a search means: "418.60" is that exact sum, also as one part of a split or in the original currency. "418" is $418 and any cents. "over 500", "100 to 200", "24 dec", "24/12", "today" and "november" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.
+- A cross in the search box empties it and stays visible as long as there is text.
 - A line under the toolbar says how the search was understood, how many were found and what they add up to, in and out apart: "5 transactions of $18.50 in 2026, Out $92.50". It works 120 ms after the last key.
 - Filter panel: direction, category, paid by, receipt missing. It works at once; its button says "Show 20 transactions". Each filter stays visible as a chip that takes it off.
 - Names: show the name people know and keep the bank text with it. A name given to a payee counts for all its payments, old and new.
 - Waiting payments are not in the balance and not in any sum. They look quieter and say "Waiting". They can change or vanish until they are booked.
 - One short remark per payment, the worst first: Reported, Charged twice?, Unknown name, Money back for 15 Dec, Paid back in full, Receipt missing.
+- Unknown name: "Ask Elodie" sends one question to the card holder and turns into "Asked Elodie", so it cannot go out twice.
 - Charged twice? appears when the same card pays the same sum to the same name within minutes. Two answers: "Both are right", or "Report the second one".
 - Money back is its own line and links to the payment it belongs to, and the other way round. In sums it is taken off the spending.
 - A receipt that came by email with the same sum and day is offered with one button, Attach. Nothing is attached without that press.
 - Split: two parts to start with. Type one sum and the other takes the rest. It cannot be saved until the parts add up to the payment.
+- Under a category filter a split payment counts only with its part in that category and says "Part of $418.60".
 - Every change is made at once and answered with a message that offers Undo.
+- The category can be chosen by typing its name. One Undo goes back to the category it had before, not through each step.
 - Export saves what is on the screen, with the same search and filters, as CSV: one line per part of a split, with bank text and receipt name.
 
 ## States
@@ -68,6 +73,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Arrow down from the search box: first result. Arrow up and down: line by line
 - Enter: open the payment. Escape: close it, focus back on the line
 - After "Show November" the focus is on the first new line
+- Tab: the twelve months come before the list, so nobody has to pass every payment to reach them
 
 ## On a phone
 
@@ -100,3 +106,11 @@ The months at the right become a small month picker beside the search box. A lin
 - [Transaction table with running balance](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transaction-table-with-running-balance.md): One month as a table: date, name, out, in, and the balance after every line.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - [Single account feed](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/single-account-feed.md) in Bank account overview pages: One balance in large type, buttons to pay, and the newest payments right below.
+
+## Tested by agents, not by people
+
+- Feel: Calm and familiar. You find a payment by its day or its sum, and the phone has the same list.
+- Reached 9 of 10 goals, 4.4 presses on average, ease 4.7 of 7
+- Easy: A look-up by sum, name or day; The same on a phone
+- Hard: Comparing categories: one filter at a time; The balance is only inside a payment
+- Verdict: ship

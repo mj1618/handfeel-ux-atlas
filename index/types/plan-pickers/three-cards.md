@@ -97,8 +97,7 @@ The columns become one stacked frame in the same order. Name and price share the
 ## Tested by agents, not by people
 
 - Feel: Quick and calm. One plan is marked with a reason, and the whole choice is one look.
-- Reached 8 of 10 goals, 0.7 presses on average, ease 4.2 of 7
+- Reached 10 of 12 goals, 1.2 presses on average, ease 4.8 of 7
 - Easy: The marked plan says why it fits, and the one that is too small says why not; Yearly changes the prices and nothing moves; A plan that is paid monthly can be turned to yearly from its own card
-- Hard: What a larger team would pay is left to you; On a phone the features are folded, so comparing means opening lists
-- Still open: After paying in another currency, the change page still shows Australian dollars
+- Hard: What a larger team would pay is left to you: two sums and a comparison; On a phone the features are folded, so comparing means opening lists
 - Verdict: ship

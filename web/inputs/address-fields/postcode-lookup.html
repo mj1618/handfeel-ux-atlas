@@ -40,10 +40,12 @@
 </main>
 <!-- handfeel:component:end -->
 <script>
-  const esc = ui.escape, T = 'Ashbridge';
+  const esc = ui.escape, townOf = (c) => (c.startsWith('AX7') ? 'Lower Cray' : 'Ashbridge');
   const BOOK = {
     'AX4 2LN': ['10 Mill Lane', '11 Mill Lane', '12 Mill Lane', 'Pell & Rowe, 13 Mill Lane', ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `Flat ${n}, 14 Mill Lane`), '14A Mill Lane', '15 Mill Lane', 'Mill Lane Dental Practice, 16 Mill Lane', '17 Mill Lane'],
     'AX4 2LW': ['The Old Mill, Mill Lane'],
+    'AX4 1AD': ['21 Station Road', '23 Station Road', '25 Station Road', '27 Station Road', '29 Station Road', 'Bellbird Dental, 31 Station Road'],
+    'AX7 3JU': ['6 Church Row', '7 Church Row', '8 Church Row', '9 Church Row'],
     'AX4 1NG': ['49 High Street', '51 High Street', '53 High Street'],
   };
   const tidy = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^(.+)(\d[A-Z]{2})$/, '$1 $2');
@@ -60,10 +62,10 @@
     function ask(error) { rows = []; form.innerHTML = askRow() + manualLink('Enter the address manually'); if (error) bad(error); }
     const bad = (t) => { const e = $('e'); e.hidden = !t; e.lastElementChild.textContent = t; t ? $('code').setAttribute('aria-invalid', true) : $('code').removeAttribute('aria-invalid'); };
     function results() {
-      form.innerHTML = askRow() + `<div class="found"><h3 id="${n}-h">${rows.length} addresses at ${code}</h3><div class="pick">${rows.length > 8 ? `<div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="${n}-filter" type="search" placeholder="Number or name" aria-label="Narrow the list by number or name" autocomplete="off"></div>` : ''}<ul aria-labelledby="${n}-h" tabindex="-1">${listHtml()}</ul></div></div>` + manualLink('My address is not in the list');
+      form.innerHTML = askRow() + `<div class="found"><h3 id="${n}-h">${rows.length} addresses at ${code}</h3><div class="pick">${rows.length > 8 ? `<div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="${n}-filter" type="search" placeholder="Number or name" aria-label="Narrow the list by number or name" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>` : ''}<ul aria-labelledby="${n}-h" tabindex="-1">${listHtml()}</ul></div></div>` + manualLink('My address is not in the list');
     }
     function chosen(r) {
-      const at = r.split(', '); form.innerHTML = `<div class="ui-field"><span class="ui-label">Address</span><div class="chosen"><address>${[...at, T, code].map(esc).join('<br>')}</address><div><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit>Edit</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-again>Change</button></div></div></div>`;
+      const at = r.split(', '); form.innerHTML = `<div class="ui-field"><span class="ui-label">Address</span><div class="chosen"><address>${[...at, townOf(code), code].map(esc).join('<br>')}</address><div><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit>Edit</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-again>Change</button></div></div></div>`;
       form.dataset.line = r;
     }
     function manual(v = {}) {
@@ -88,12 +90,12 @@
       find();
     });
     const kept = {}; const $2 = (k) => kept[k] ?? '';
-    form.addEventListener('input', (e) => { const k = e.target.id.slice(n.length + 1); if (k === 'filter') { form.querySelector('ul').innerHTML = listHtml(e.target.value); ui.say(`${form.querySelectorAll('.row').length} addresses`); } else if (k === 'code') bad(''); else { kept[k] = e.target.value; const er = $(`${k}-e`); if (er && e.target.value.trim()) { er.hidden = true; e.target.removeAttribute('aria-invalid'); } } });
+    form.addEventListener('input', (e) => { const k = e.target.id.slice(n.length + 1); if (k === 'filter') { form.querySelector('ul').innerHTML = listHtml(e.target.value); { const c = form.querySelectorAll('.row').length; ui.say(c ? `${c} ${c === 1 ? 'address' : 'addresses'} left` : 'No address left'); } } else if (k === 'code') bad(''); else { kept[k] = e.target.value; const er = $(`${k}-e`); if (er && e.target.value.trim()) { er.hidden = true; e.target.removeAttribute('aria-invalid'); } } });
     form.addEventListener('keydown', (e) => { if (!/^Arrow(Down|Up)$/.test(e.key) || !form.querySelector('.pick')) return; const l = [...form.querySelectorAll('.row')], i = l.indexOf(document.activeElement); if (i < 0 && document.activeElement !== $('filter')) return; e.preventDefault(); const to = i + (e.key === 'ArrowDown' ? 1 : -1); to < 0 ? $('filter')?.focus() : l[Math.min(to, l.length - 1)]?.focus(); });
     form.addEventListener('click', (e) => {
       const p = e.target.closest('[data-pick]');
       if (p) { chosen(p.dataset.pick); form.querySelector('[data-again]').focus(); ui.say(`Chosen: ${p.dataset.pick}`); }
-      if (e.target.closest('[data-manual]')) { const typed = $('filter')?.value ?? ''; const v = { mcode: tidy($('code').value), town: rows.length ? T : '', line1: rows.length ? `${/^\d+\w?$/.test(typed) ? `${typed} ` : ''}` : '' }; Object.assign(kept, { line1: '', line2: '', town: '' }, v); manual(v); $('line1').focus(); }
+      if (e.target.closest('[data-manual]')) { const typed = $('filter')?.value ?? ''; const v = { mcode: tidy($('code').value), town: rows.length ? townOf(code) : '', line1: rows.length ? `${/^\d+\w?$/.test(typed) ? `${typed} ` : ''}` : '' }; Object.assign(kept, { line1: '', line2: '', town: '' }, v); manual(v); $('line1').focus(); }
       if (e.target.closest('[data-edit]')) { const lines = form.querySelector('address').innerHTML.split('<br>').map((x) => new DOMParser().parseFromString(x, 'text/html').body.textContent), v = { mcode: lines.at(-1), town: lines.at(-2), line1: lines.at(-3), line2: lines.slice(0, -3).join(', ') }; Object.assign(kept, v); manual(v); $('line1').focus(); }
       if (e.target.closest('[data-again]')) { rows = BOOK[code] ?? []; rows.length > 1 ? results() : ask(); $('code').focus(); $('code').select(); }
     });
@@ -105,7 +107,7 @@
   else if (s === 'chosen') { l.set('AX4 2LN'); l.chosen('Flat 5, 14 Mill Lane'); }
   else if (s === 'not-found') { l.set('AX4 9ZZ'); l.ask('No addresses found at AX4 9ZZ. Check it, or enter the address manually.'); }
   else if (s === 'unavailable') { l.set('AX4 2LN'); l.fail(); l.ask('Postcode search is not working right now. Enter the address manually.'); }
-  else if (s === 'manual') { l.set('AX4 2LN'); const v = { mcode: 'AX4 2LN', town: T, line1: '14B Mill Lane' }; Object.assign(l.kept, v); l.manual(v); }
+  else if (s === 'manual') { l.set('AX4 2LN'); const v = { mcode: 'AX4 2LN', town: 'Ashbridge', line1: '14B Mill Lane' }; Object.assign(l.kept, v); l.manual(v); }
   else { l.set('AX4 2LN'); l.results(); document.querySelector('.after').hidden = false; const a = Lookup(document.getElementById('after')); a.set('AX4 2LN'); a.chosen('Flat 5, 14 Mill Lane'); }
 </script>
 </body>

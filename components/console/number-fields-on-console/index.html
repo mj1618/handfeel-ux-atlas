@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many to buy, with a gamepad</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .nfc { height: 100%; min-height: 540px; display: grid; grid-template: 68px 1fr 60px / minmax(0, 1fr) 404px; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .nfc button { border: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .nfc header { grid-column: 1 / 3; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; } .nfc h1 { margin: 0; font: 700 26px/32px var(--font-display); letter-spacing: -.01em; } .nfc-purse { font-size: 20px; font-weight: 700; display: flex; gap: 8px; align-items: center; } .nfc-coin { width: 20px; height: 20px; border-radius: 50%; background: var(--c4); box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--c4) 60%, var(--text)); }
+  .nfc-list { padding: 4px 16px 0 20px; outline: 0; } .nfc-item { display: grid; grid-template-columns: 44px minmax(0, 1fr) 76px 100px; gap: 12px; align-items: center; height: 62px; padding: 0 16px 0 10px; border-radius: 10px; font-size: 19px; cursor: pointer; } .nfc-item svg { width: 40px; height: 40px; } .nfc-item em { font-style: normal; text-align: right; font-weight: 700; } .nfc-item small { font-size: 15px; color: var(--text-muted); text-align: right; }
+  .nfc-item[aria-selected=true] { background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--text-muted); } .nfc-item[aria-selected=true] small { color: var(--text); } .nfc-list.is-on .nfc-item[aria-selected=true] { background: var(--accent); color: var(--on-accent); box-shadow: none; } .nfc-list.is-on [aria-selected=true] small { color: inherit; }
+  .nfc-box { margin: 4px 24px 8px 4px; padding: 18px 20px 16px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); display: grid; grid-template-rows: auto 1fr auto; outline: 0; text-align: center; } .nfc-box.is-on { box-shadow: inset 0 0 0 4px var(--accent); }
+  .nfc-box h2 { margin: 0; font-size: 21px; line-height: 28px; } .nfc-box h2 + p { margin: 2px 0 0; font-size: 16px; color: var(--text-muted); }
+  .nfc-pick { align-self: center; display: grid; grid-template: 44px 104px 44px / 64px 1fr 64px; align-items: center; } .nfc-pick strong { grid-area: 2 / 2; font-size: 104px; line-height: 104px; letter-spacing: -.04em; } .nfc-pick button { width: 64px; height: 64px; border-radius: 12px; display: grid; place-items: center; } .nfc-pick svg { width: 30px; height: 30px; fill: currentColor; }
+  .nfc-pick [data-d="-1"] { grid-area: 2 / 1; } .nfc-pick [data-d="1"] { grid-area: 2 / 3; } .nfc .nfc-pick [data-d="10"], .nfc .nfc-pick [data-d="-10"] { width: 130px; height: 44px; justify-self: center; grid-column: 2; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 700; } .nfc-pick [data-d="10"] { grid-row: 1; } .nfc-pick [data-d="-10"] { grid-row: 3; } .nfc-pick [data-d="10"] svg, .nfc-pick [data-d="-10"] svg { width: 18px; height: 18px; }
+  .nfc-pick button.is-end { color: var(--text-muted); } .nfc-pick button.is-end svg { opacity: .3; } .nfc-pick button:active, .nfc-pick .is-hit { color: var(--accent); }
+  .nfc-pick.is-stop strong { animation: nfc-stop 200ms; } @keyframes nfc-stop { 40% { transform: translateX(var(--to, 8px)); } }
+  .nfc-sum { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 18px; text-align: left; } .nfc-sum dt { color: var(--text-muted); } .nfc-sum dd { margin: 0; text-align: right; font-weight: 700; } .nfc-why { grid-column: 1 / 3; min-height: 24px; font-size: 16px; font-weight: 650; color: var(--warn); }
+  .nfc-none { align-self: center; font-size: 21px; line-height: 29px; font-weight: 650; padding: 0 20px; }
+  .nfc footer { grid-column: 1 / 3; display: flex; align-items: center; gap: 6px; padding: 0 20px; background: var(--surface-2); } .nfc footer button { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; font-size: 17px; font-weight: 600; border-radius: 8px; } .nfc footer kbd { min-width: 28px; height: 28px; border-radius: 14px; display: grid; place-items: center; background: var(--text); color: var(--bg); font: 700 15px var(--font-ui); } .nfc-msg { flex: 1; text-align: right; font-size: 17px; font-weight: 650; color: var(--good); }
+  @media (prefers-reduced-motion: reduce) { .nfc * { animation: none !important; } }
+</style>
+
+<main class="nfc">
+  <header><h1>Shop</h1><span class="nfc-purse"><i class="nfc-coin" aria-hidden="true"></i><span id="nfc-purse"></span></span></header>
+  <div class="nfc-list" id="nfc-list" role="listbox" aria-label="For sale" tabindex="0"></div>
+  <section class="nfc-box" id="nfc-box"></section>
+  <footer id="nfc-foot"></footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('nfc-' + id), svg = (d) => `<svg viewBox="0 0 40 40" aria-hidden="true">${d}</svg>`;
+  const ICON = {
+    bandage: svg('<g transform="rotate(-40 20 20)"><rect x="3" y="12" width="34" height="16" rx="8" fill="var(--c2)"/><rect x="13" y="12" width="14" height="16" fill="var(--surface)"/></g>'),
+    battery: svg('<rect x="11" y="8" width="18" height="28" rx="4" fill="var(--c6)"/><rect x="16" y="4" width="8" height="5" rx="1" fill="var(--c6)"/><path d="m21 13-6 10h5l-1 8 6-11h-5z" fill="var(--surface)"/>'),
+    rope: svg('<g fill="none" stroke="var(--c4)" stroke-width="5"><circle cx="19" cy="19" r="13"/><circle cx="19" cy="19" r="6"/><path d="M30 26l6 10"/></g>'),
+    water: svg('<path d="M15 4h10v6c5 2 6 6 6 10v13a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V20c0-4 1-8 6-10z" fill="var(--c1)"/><rect x="9" y="20" width="22" height="7" fill="var(--surface)"/>'),
+    lantern: svg('<path d="M14 9a6 6 0 0 1 12 0" fill="none" stroke="var(--c3)" stroke-width="3"/><rect x="10" y="9" width="20" height="5" rx="2" fill="var(--c3)"/><rect x="12" y="14" width="16" height="16" fill="var(--c4)"/><rect x="9" y="30" width="22" height="6" rx="2" fill="var(--c3)"/>'),
+    tent: svg('<path d="M20 6 3 34h34z" fill="var(--c5)"/><path d="M20 16 12 34h16z" fill="var(--surface)"/>'),
+  };
+  const ITEMS = [['bandage', 'Bandage', 'bandages', 25, 4, 20], ['battery', 'Battery', 'batteries', 15, 3, 60], ['rope', 'Rope, 10 m', 'ropes', 60, 1, 5], ['water', 'Water bottle', 'water bottles', 10, 6, 6], ['lantern', 'Lantern', 'lanterns', 1500, 0, 1], ['tent', 'Tent', 'tents', 220, 0, 2]].map(([key, name, many, price, own, room]) => ({ key, name, many, price, own, room }));
+  let coins = 1240, at = 0, n = 1, on = 'list', msg = '', why = '', undo = null, guard = 0;
+  const num = (x) => x.toLocaleString('en-US'), it = () => ITEMS[at], name = (x, q) => q === 1 ? '1 ' + x.name.toLowerCase().replace(',', '') : `${q} ${x.many}`;
+  const pay = (x) => Math.floor(coins / x.price), most = (x) => Math.max(0, Math.min(pay(x), x.room - x.own));
+  const block = (x) => x.own >= x.room ? `Your bag is full: ${x.own} of ${x.room}` : pay(x) < 1 ? `You need ${num(x.price - coins)} more coins` : '';
+  const limit = (x) => x.room - x.own <= pay(x) ? `Your bag holds ${x.room}` : 'That is all your coins buy';
+  const ARROW = { 1: 'M9 5l12 10L9 25z', '-1': 'M21 5 9 15l12 10z', 10: 'M15 7l10 14H5z', '-10': 'M15 23 5 9h20z' };
+  const arrow = (d) => `<button type="button" tabindex="-1" data-d="${d}" aria-label="${Math.abs(d)} ${d > 0 ? 'more' : 'fewer'}" class="${d > 0 && n >= most(it()) || d < 0 && n <= 1 ? 'is-end' : ''}"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="${ARROW[d]}"/></svg>${Math.abs(d) === 10 ? (d > 0 ? '+10' : '−10') : ''}</button>`;
+  function draw() {
+    const x = it(), stop = block(x), max = most(x);
+    $('purse').textContent = `${num(coins)} coins`;
+    const list = $('list'); list.classList.toggle('is-on', on === 'list'); list.setAttribute('aria-activedescendant', 'nfc-i' + at);
+    list.innerHTML = ITEMS.map((y, i) => `<div class="nfc-item" role="option" id="nfc-i${i}" data-i="${i}" aria-selected="${i === at}">${ICON[y.key]}<span>${y.name}</span><em>${num(y.price)}</em><small>you have ${y.own}</small></div>`).join('');
+    const box = $('box'); box.classList.toggle('is-on', on === 'many');
+    if (!box.firstChild || box.dataset.at !== at + stop) { box.dataset.at = at + stop; box.innerHTML = `<div><h2></h2><p></p></div><div class="nfc-mid"></div><dl class="nfc-sum"></dl>`; }
+    box.querySelector('h2').textContent = x.name; box.querySelector('p').textContent = `${num(x.price)} coins each`;
+    const mid = box.querySelector('.nfc-mid');
+    if (stop) { mid.className = 'nfc-mid nfc-none'; mid.textContent = stop; } else { mid.className = 'nfc-mid nfc-pick'; mid.innerHTML = arrow(10) + arrow(-1) + `<strong>${n}</strong>` + arrow(1) + arrow(-10); }
+    box.querySelector('dl').innerHTML = stop ? '' : `<dt>Costs</dt><dd>${num(n * x.price)}</dd><dt>Coins left</dt><dd>${num(coins - n * x.price)}</dd><div class="nfc-why">${why}</div>`;
+    if (stop) for (const a of ['role', 'tabindex', 'aria-label', 'aria-valuenow', 'aria-valuemin', 'aria-valuemax', 'aria-valuetext']) box.removeAttribute(a);
+    else { box.setAttribute('role', 'spinbutton'); box.tabIndex = on === 'many' ? 0 : -1; box.setAttribute('aria-label', `How many: ${x.name}`); box.setAttribute('aria-valuemin', 1); box.setAttribute('aria-valuemax', max); box.setAttribute('aria-valuenow', n); box.setAttribute('aria-valuetext', `${n}, costs ${num(n * x.price)}, ${num(coins - n * x.price)} left`); }
+    const p = (k, t, act) => `<button type="button" tabindex="-1" data-a="${act}"><kbd>${k}</kbd>${t}</button>`;
+    $('foot').innerHTML = (on === 'many' ? p('A', `Buy ${n} for ${num(n * x.price)}`, 'buy') + p('Y', `As many as I can: ${max}`, 'max') + p('B', 'Back', 'back') : (stop ? '' : p('A', 'Choose how many', 'open')) + (undo ? p('X', 'Undo', 'undo') : '')) + `<span class="nfc-msg">${msg}</span>`;
+  }
+  const focus = (id) => { if (!hf.preview) $(id).focus({ preventScroll: true }); };
+  function change(d) {
+    const x = it(), max = most(x), was = n; n = Math.max(1, Math.min(max, n + d)); why = n === max && d > 0 ? limit(x) : '';
+    const stuck = n === was; draw();
+    const pick = $('box').querySelector('.nfc-pick'); if (stuck) { pick.style.setProperty('--to', d > 0 ? '8px' : '-8px'); pick.classList.add('is-stop'); setTimeout(() => pick.classList.remove('is-stop'), 210); if (why) hf.announce(why); }
+    pick.querySelector(`[data-d="${d}"]`)?.classList.add('is-hit');
+  }
+  function act(a) {
+    const x = it();
+    if (a === 'open') { if (block(x)) return hf.announce(block(x)); on = 'many'; n = 1; msg = why = ''; guard = performance.now() + 220; draw(); focus('box'); }
+    if (a === 'back') { on = 'list'; n = 1; why = ''; draw(); focus('list'); }
+    if (a === 'max') { n = most(x); why = limit(x); draw(); }
+    if (a === 'buy') { if (performance.now() < guard) return; undo = { at, n, cost: n * x.price }; coins -= undo.cost; x.own += n; msg = `Bought ${name(x, n)} for ${num(undo.cost)}`; hf.announce(msg); on = 'list'; n = 1; why = ''; draw(); focus('list'); }
+    if (a === 'undo' && undo && on === 'list') { coins += undo.cost; ITEMS[undo.at].own -= undo.n; at = undo.at; msg = 'Given back'; undo = null; hf.announce(msg); draw(); }
+  }
+  function move(d) { at = (at + d + ITEMS.length) % ITEMS.length; n = 1; msg = why = ''; draw(); }
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key, many = on === 'many';
+    const d = many ? { ArrowLeft: -1, ArrowRight: 1, ArrowUp: 10, ArrowDown: -10 }[k] : { ArrowUp: -1, ArrowDown: 1 }[k];
+    if (d) { e.preventDefault(); return many ? change(d) : move(d); }
+    const a = { Enter: many ? 'buy' : 'open', Escape: many ? 'back' : '', y: many ? 'max' : '', x: many ? '' : 'undo' }[k.length === 1 ? k.toLowerCase() : k];
+    if (a) { e.preventDefault(); if (!e.repeat) act(a); }
+  });
+  $('list').addEventListener('click', (e) => { const r = e.target.closest('.nfc-item'); if (!r) return; const i = +r.dataset.i; if (i !== at || on === 'many') { at = i; msg = ''; } act('open'); if (block(it())) { on = 'list'; draw(); } });
+  $('foot').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) act(b.dataset.a); });
+  let rep; const stopRep = () => { clearTimeout(rep); clearInterval(rep); };
+  $('box').addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; const d = +b.dataset.d; if (on !== 'many') { act('open'); } change(d); stopRep(); rep = setTimeout(() => { rep = setInterval(() => change(d), 90); }, 420); });
+  for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, stopRep);
+  if (hf.preview) {
+    on = 'many'; n = 5; draw(); let i = 0; const seq = [1, 1, 1, 0, 0, 0, -1, -1, -1, 0, 0, 0];
+    setInterval(() => { if (hf.paused || hf.reducedMotion) return; const d = seq[i++ % seq.length]; if (d) change(d); else draw(); }, 600);
+  } else { draw(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

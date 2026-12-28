@@ -103,8 +103,8 @@ Each task is two lines: name and date, then the person, with the action below. A
 ## Tested by agents, not by people
 
 - Feel: Clear about whose turn it is and what a delay costs. More a small project than a checklist.
-- Reached 6 of 10 goals, 1.6 presses on average, ease 4.4 of 7
-- Easy: Finding your own tasks among ten; Seeing what a late task does to the date; Moving a date and reading the effect at once
-- Hard: It tracks a bank connection but cannot start it; A long page on a phone; the other side starts below the fold
-- Still open: Tasks done in the product, such as the bank, have no link to the place where they are done.; No way to put the plan away.
-- Verdict: ship-with-caveats
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.2 of 7
+- Easy: Finding your own tasks among eleven; Bringing in a colleague and giving them a task; Seeing what a late task does to the date
+- Hard: No estimate of the work itself, only dates; A long page on a phone; the other side starts below the fold
+- Still open: Nothing puts the plan away. That is fine for a page both companies open by link; do not use it as a card inside the product.
+- Verdict: ship

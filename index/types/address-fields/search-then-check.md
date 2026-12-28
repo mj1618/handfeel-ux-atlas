@@ -11,7 +11,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Three or four presses instead of four typed fields; Spelling, town and postcode come out right; People still see and can correct every field
 - Costs: Needs a paid address service, with a price per search; Flat numbers are often missing from the data; A wrong pick fills four fields at once
 - Seen in: Shopify checkout, Stripe Address Element, ServiceM8
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/search-then-check.html (add `?state=flats`, `?state=filled`, `?state=not-found`, `?state=unavailable`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/search-then-check.html (add `?state=empty`, `?state=flats`, `?state=filled`, `?state=not-found`, `?state=unavailable`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/search-then-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/search-then-check-phone.jpg)
 
 ## Anatomy

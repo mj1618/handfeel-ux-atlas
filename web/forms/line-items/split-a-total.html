@@ -207,7 +207,8 @@
       if (f === 'name') { go(l, 'amt'); return; }
       if (empty(l)) { if (!accept(l)) { if (!l.name.trim()) go(l, 'name'); return; } }
       spare(); if (okTotal() && left() === 0) { ready = Date.now() + 500; by('post').focus(); return; }
-      const n = lines.slice(i + 1).find(empty) ?? (left() > 0 ? lines.find(empty) : lines[i + 1]); n ? go(n, n.name ? 'amt' : 'name') : t.select();
+      let n = lines.slice(i + 1).find(empty); if (!n && left() > 0) { n = fresh(); lines.push(n); by('lines').insertAdjacentHTML('beforeend', html(n, lines.length - 1)); paint(); } n ??= lines[i + 1]; // always down: a line left open above stays there
+      n ? go(n, n.name ? 'amt' : 'name') : t.select();
     } else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && l) { const n = lines[i + (e.key === 'ArrowUp' ? -1 : 1)]; if (n) { e.preventDefault(); go(n, f); } }
     else if (e.key === 'Escape' && t.value !== was) { t.value = was; t.dispatchEvent(new Event('input', { bubbles: true })); t.select(); }
   });

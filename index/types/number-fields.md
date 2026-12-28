@@ -120,6 +120,10 @@ Goals:
 | Range slider with histogram | 5/5 | 3.2 | 5/5 | 5.8 | 5/5 | 3.8 | 4/5 | 5.2 | 1 |
 | Calculator field | 5/5 | 3.8 | 5/5 | 6.4 | 5/5 | 4 | 5/5 | 6.2 | 0 |
 
+## On other devices
+
+[Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/number-fields-on-phone/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/number-fields-on-car/component.json), [Console](https://mj1618.github.io/handfeel-ui-library/components/console/number-fields-on-console/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/component.json), [Terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/number-fields-on-terminal/component.json)
+
 ## Often used with it
 
 [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md)

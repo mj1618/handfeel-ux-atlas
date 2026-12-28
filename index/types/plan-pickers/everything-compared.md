@@ -90,7 +90,7 @@ Two plans at a time. The head becomes two pickers with price and button. Picking
 ## Tested by agents, not by people
 
 - Feel: Thorough and orderly. The place to check what is missing, slow for deciding.
-- Reached 8 of 10 goals, 0.9 presses on average, ease 4.2 of 7
+- Reached 10 of 12 goals, 1.1 presses on average, ease 4.6 of 7
 - Easy: Everything the lowest plan lacks is one press away; Plan names and buttons stay on top
-- Hard: Long: a feature near the end needs a scroll; On a phone the third plan is out of sight
+- Hard: "Workload by person" and "Timeline view" sound alike to somebody with a vague need; A larger team is a sum you do yourself, and on a phone the third plan must be fetched first
 - Verdict: ship

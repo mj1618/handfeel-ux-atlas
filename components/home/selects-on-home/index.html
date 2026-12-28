@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme dial on a washing machine</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .slh { position: relative; height: 100%; min-height: 480px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .slh [hidden] { display: none !important; }
+  .slh button { border: 0; background: var(--surface-2); color: var(--text); cursor: pointer; touch-action: manipulation; }
+  .slh svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  .slh :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  /* The knob sits half outside the screen. The names stand round it and turn past its pointer. */
+  .slh-dial { position: absolute; left: 0; top: 0; width: 530px; height: 392px; outline: none; touch-action: none; cursor: grab; overflow: hidden; }
+  .slh-knob { position: absolute; left: -226px; top: 6px; width: 380px; height: 380px; border-radius: 50%; background: var(--surface-2); box-shadow: inset 0 0 0 10px var(--surface), 0 0 0 1px var(--border); }
+  .slh-knob::after { content: ""; position: absolute; right: 22px; top: 186px; width: 44px; height: 8px; border-radius: 4px; background: var(--accent); }
+  .slh-dial:focus-visible .slh-knob { box-shadow: inset 0 0 0 10px var(--surface), 0 0 0 4px var(--accent); }
+  .slh-p { position: absolute; left: 0; top: 0; width: 300px; min-height: 48px; margin-top: -24px; display: flex; align-items: center; gap: 12px; font-size: 21px; line-height: 25px; color: var(--text-muted); transform-origin: 0 50%; transition: transform .22s var(--ease-out), opacity .22s; cursor: pointer; }
+  .slh-p::before { content: ""; flex: none; width: 12px; height: 3px; border-radius: 2px; background: var(--border); }
+  .slh-p.is-on { color: var(--text); font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -.02em; } .slh-p.is-on::before { background: var(--accent); width: 18px; height: 6px; }
+  .slh-info { position: absolute; right: 24px; top: 28px; width: 232px; height: 364px; display: flex; flex-direction: column; }
+  .slh-info strong { font-size: 52px; line-height: 56px; letter-spacing: -.03em; } .slh-info p { margin: 4px 0 0; font-size: 20px; line-height: 28px; } .slh-info p.m { color: var(--text-muted); }
+  .slh-info p.is-bad { margin-top: 12px; color: var(--bad); font-weight: 600; font-size: 19px; line-height: 25px; }
+  .slh .slh-go { margin-top: auto; height: 84px; border-radius: 20px; background: var(--accent); color: var(--on-accent); font-size: 26px; font-weight: 700; } .slh .slh-go[aria-disabled=true] { background: none; box-shadow: inset 0 0 0 2px var(--border); color: var(--text-muted); font-size: 20px; }
+  .slh-say { position: absolute; left: 24px; right: 24px; bottom: 16px; height: 60px; padding: 4px; display: flex; align-items: center; gap: 14px; border-radius: 30px; background: var(--surface); font-size: 18px; line-height: 23px; } .slh .slh-say button { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; } .slh .slh-say button.is-on { background: var(--accent); color: var(--on-accent); }
+  .slh-run { position: absolute; inset: 0 0 88px; padding: 44px 48px 0; display: grid; grid-template-columns: 1fr 232px; grid-template-rows: auto auto 1fr; align-content: start; } .slh-run b { font-size: 34px; line-height: 42px; grid-column: 1 / 3; } .slh-run strong { font-size: 108px; line-height: 124px; letter-spacing: -.04em; grid-column: 1 / 3; } .slh-run p { margin: 6px 0 0; font-size: 22px; line-height: 30px; color: var(--text-muted); } .slh-run button { align-self: end; height: 84px; border-radius: 20px; font-size: 26px; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .slh-p { transition: none; } }
+</style>
+
+<main class="slh">
+  <div id="slh-pick">
+    <div class="slh-dial" id="slh-dial" role="listbox" tabindex="0" aria-label="Washing programme"><div class="slh-knob"></div></div>
+    <div class="slh-info" id="slh-info"></div>
+  </div>
+  <div class="slh-run" id="slh-run" hidden><b id="slh-rn"></b><strong id="slh-rt"></strong><p id="slh-rd"></p><button type="button" id="slh-stop">Stop</button></div>
+  <div class="slh-say"><button type="button" id="slh-mic" aria-label="Speak"><svg width="26" height="26" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button><span id="slh-msg"></span></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('slh-' + id);
+  const NOW = 14 * 60 + 10, LOAD = 5;      // the demo's clock stands still at 2:10 pm; the drum weighs 5 kg
+  /* name, minutes, temperature, most kilos, words people say. The one used last comes first. */
+  const P = [
+    ['Mixed 40°', 75, '40°', 6, 'mixed everything normal usual'], ['Cotton 40°', 150, '40°', 8, 'cotton shirts'], ['Cotton 60°', 170, '60°', 8, 'cotton sixty hot'], ['Towels', 140, '60°', 8, 'towel'], ['Bedding', 160, '60°', 6, 'bedding sheets duvet'],
+    ['Easy care and synthetics', 95, '40°', 5, 'easy synthetics synthetic'], ['Quick wash', 30, '30°', 5, 'quick fast fastest short shortest'], ['Sports', 60, '30°', 5, 'sport gym'], ['Delicates', 50, '30°', 3, 'delicate gentle'], ['Wool and silk', 40, '20°', 2, 'wool silk jumper'], ['Rinse and spin', 18, 'Cold', 8, 'rinse spin'], ['From the phone app', 0, '', 0, 'app download downloaded'],
+  ];
+  let at = 0, app = 'new', running = null, left = 0, wait, mt;
+  const N = P.length, off = (i) => { let d = ((i - at) % N + N) % N; return d > N / 2 ? d - N : d; };
+  const span = (m) => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '');
+  const clock = (m) => { const h = Math.floor(m / 60) % 24; return (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
+  const dial = $('dial');
+  P.forEach((p, i) => { const el = document.createElement('div'); el.className = 'slh-p'; el.id = 'slh-o' + i; el.setAttribute('role', 'option'); el.dataset.i = i; el.innerHTML = `<span>${p[0]}</span>`; dial.append(el); });
+  const els = [...dial.querySelectorAll('.slh-p')];
+  const why = (p) => p[3] < LOAD ? `Too full. Take out ${LOAD - p[3]} kg` : '';
+
+  function draw() {
+    els.forEach((el, i) => {
+      const d = off(i), a = d * 17 * Math.PI / 180, x = -36 + 208 * Math.cos(a), y = 196 + 208 * Math.sin(a) * 1.02;
+      el.style.transform = `translate(${x}px, ${y}px)`; el.style.opacity = Math.abs(d) <= 3 ? 1 : 0; el.style.visibility = Math.abs(d) <= 3 ? '' : 'hidden';
+      el.classList.toggle('is-on', !d); el.setAttribute('aria-selected', !d);
+    });
+    dial.setAttribute('aria-activedescendant', 'slh-o' + at);
+    const p = P[at], bad = why(p); let h;
+    if (at === N - 1) {
+      if (app === 'new') load();
+      h = app === 'busy' ? '<p class="m">Looking in the phone app</p>' : '<p>The phone app does not answer.</p><p class="m">All the other programmes work.</p><button type="button" class="slh-go" data-a="retry">Try again</button>';
+    } else h = `<strong>${span(p[1])}</strong><p>${p[2]}, up to ${p[3]} kg</p>${bad ? `<p class="is-bad">${bad}</p>` : `<p class="m">Done at ${clock(NOW + p[1])}</p>`}<button type="button" class="slh-go" data-a="start" ${bad ? 'aria-disabled="true"' : ''}>Start</button>`;
+    $('info').innerHTML = h;
+  }
+  function load(again) {
+    app = 'busy'; clearTimeout(wait);
+    wait = setTimeout(() => { if (again) { app = 'ok'; P[N - 1] = ['Baby clothes', 130, '60°', 6, 'baby app']; els[N - 1].firstChild.textContent = 'Baby clothes'; say('Baby clothes came from the phone app.'); } else { app = 'error'; hf.announce('The phone app does not answer'); } draw(); }, 1100);
+  }
+  const HINT = 'Turn the dial, or say “towels”';
+  function say(t, keep) { $('msg').textContent = t; if (!hf.preview && t !== HINT) hf.announce(t); clearTimeout(mt); if (!keep) mt = setTimeout(() => { $('msg').textContent = HINT; $('mic').classList.remove('is-on'); }, 7000); }
+  function turn(n) { if (running !== null) return; at = ((at + n) % N + N) % N; draw(); }
+  function start() {
+    const p = P[at]; if (at === N - 1 && app !== 'ok') return; if (why(p)) return say(`${p[0]}: ${why(p).toLowerCase()}, then start.`);
+    running = at; left = p[1]; $('rn').textContent = p[0]; $('rt').textContent = span(left) + ' left'; $('rd').textContent = `Done at ${clock(NOW + p[1])}. The door is locked.`;
+    $('pick').hidden = true; $('run').hidden = false; at0 = performance.now(); say(`${p[0]} started.`); if (!hf.preview) $('stop').focus({ preventScroll: true });
+  }
+  let at0 = 0;
+  function stop() { if (running === null || performance.now() - at0 < 500) return; running = null; $('pick').hidden = false; $('run').hidden = true; draw(); at0 = performance.now(); say('Stopped. The door is open.'); if (!hf.preview) dial.focus({ preventScroll: true }); }
+  $('info').onclick = (e) => { const b = e.target.closest('button'); if (!b || performance.now() - at0 < 500) return; if (b.dataset.a === 'retry') { load(true); draw(); dial.focus({ preventScroll: true }); } else start(); };
+  $('stop').onclick = stop;
+  $('mic').onclick = () => { $('mic').classList.add('is-on'); say('Say a programme, “the shortest one”, “start” or “stop”'); };
+
+  hf.on('voice', (raw) => {
+    const t = raw.toLowerCase().replace(/[^a-z0-9 ]/g, ' '), w = t.split(/\s+/); $('mic').classList.remove('is-on');
+    if (w.includes('stop')) return running === null ? say('Nothing is running.') : stop();
+    if (running !== null) return say(`${P[running][0]} is running. Say “stop” first.`);
+    let best = -1, top = 0; P.forEach((p, i) => { if (i === N - 1 && app !== 'ok') return; const words = (p[0].toLowerCase().replace(/[^a-z0-9 ]/g, '') + ' ' + p[4]).split(' '); const s = new Set(w.filter((x) => x.length > 1 && x !== 'and' && x !== 'wash' && words.some((y) => y === x || y + 's' === x || y === x + 's'))).size; if (s > top) { top = s; best = i; } });
+    if (best >= 0) { at = best; draw(); const p = P[at]; return say(why(p) ? `${p[0]}. ${why(p)}.` : `${p[0]}, done at ${clock(NOW + p[1])}. Say “start”.`); }
+    if (w.includes('start') || w.includes('go')) return start();
+    say(`I heard “${raw}”. That is not a programme here.`);
+  });
+
+  let sum = 0, last = 0;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; e.preventDefault(); const now = performance.now(); if (now - last > 400 || e.deltaY * sum < 0) sum = 0; last = now;
+    sum += Math.abs(e.deltaY) >= 100 ? e.deltaY / 100 : e.deltaY / 40; const n = Math.trunc(sum + Math.sign(sum) * 1e-6); if (n) { sum -= n; turn(n); }
+  }, { passive: false });
+  let grab = null;
+  dial.addEventListener('pointerdown', (e) => { if (e.button) return; dial.setPointerCapture(e.pointerId); grab = { y: e.clientY, x: e.clientX, n: 0, was: at, far: false }; });
+  dial.addEventListener('pointermove', (e) => { if (!grab) return; const n = Math.round((grab.y - e.clientY) / 56); if (Math.abs(grab.y - e.clientY) > 10) grab.far = true; if (n !== grab.n) { turn(n - grab.n); grab.n = n; } });
+  dial.addEventListener('pointerup', (e) => { const g = grab; grab = null; if (!g || g.far) return; const el = document.elementsFromPoint(e.clientX, e.clientY).find((x) => x.closest('.slh-p')); if (el) { at = +el.closest('.slh-p').dataset.i; draw(); } });
+  dial.addEventListener('pointercancel', () => { if (grab) { at = grab.was; draw(); } grab = null; });
+  let typed = '', tt;
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key], onDial = document.activeElement === dial || document.activeElement === document.body;
+    if (running === null && d) { e.preventDefault(); if (!onDial) dial.focus({ preventScroll: true }); turn(d); }
+    else if (e.key === 'Enter' && e.repeat) e.preventDefault();
+    else if (e.key === 'Enter' && onDial) { e.preventDefault(); if (running !== null) stop(); else if (performance.now() - at0 > 500) at === N - 1 && app === 'error' ? (load(true), draw()) : start(); }
+    else if (running === null && onDial && /^[a-z]$/i.test(e.key)) { clearTimeout(tt); typed += e.key.toLowerCase(); tt = setTimeout(() => { typed = ''; }, 800); for (let i = typed.length > 1 ? 0 : 1; i <= N; i++) { const k = (at + i) % N; if (P[k][0].toLowerCase().startsWith(typed)) { at = k; draw(); break; } } }
+  });
+  setInterval(() => { if (running !== null && left > 1 && !hf.paused) { left--; $('rt').textContent = span(left) + ' left'; } }, 60000);
+
+  $('msg').textContent = HINT;
+  if (hf.preview) { at = 6; if (!hf.reducedMotion) { const p = [1, 1, -1, -1, -1, 1]; let i = 0; setInterval(() => { if (!hf.paused) turn(p[i++ % 6]); }, 1300); } }
+  draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

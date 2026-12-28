@@ -37,7 +37,7 @@
   {
    "if": "Lines are checked against a statement, or somebody asks why the balance is what it is",
    "use": "transaction-table-with-running-balance",
-   "because": "Only this layout shows the balance after every line, and where a month starts and ends."
+   "because": "The balance stands beside every line. In the other layouts it takes a search and opening the payment."
   },
   {
    "if": "Somebody has to add receipts, categories or answers to many payments in one go",
@@ -47,12 +47,12 @@
   {
    "if": "The question is where the money went, and whether that is more than usual",
    "use": "spending-by-category",
-   "because": "The sums lead. It is only as good as the sorting, so moving a payment must be easy."
+   "because": "The one layout that names the dearer category and its cause in one press. It is only as good as the sorting."
   },
   {
    "if": "The question is what we pay again and again, and what got dearer",
    "use": "transactions-by-merchant",
-   "because": "A price rise or a payment that did not come only shows when one name is one line."
+   "because": "It gives the old price, the new one and the yearly cost before anybody searches. Elsewhere you must already suspect the name."
   },
   {
    "if": "You want two of them",
@@ -73,8 +73,8 @@
    "transactions-grouped-by-day": [
     "Day sums only, no balance",
     "Open, close, open the next",
-    "In and out per month",
-    "No",
+    "One category at a time, monthly",
+    "Only if you search the name",
     "Same list, nothing lost",
     "Low"
    ],
@@ -82,7 +82,7 @@
     "Yes, line by line",
     "Open, close, open the next",
     "Filter one category at a time",
-    "No",
+    "Only if you search the name",
     "Balance under each sum",
     "Medium: balance must be right"
    ],
@@ -90,7 +90,7 @@
     "Balance of one payment only",
     "Attach, Next, Attach, Next",
     "No",
-    "No",
+    "Only if you search the name",
     "List, then a page each",
     "Highest: list, panel, work piles"
    ],
@@ -255,7 +255,7 @@
     ],
     "costs": [
      "No balance after each line",
-     "Quiet days take as much room as busy ones: about 8 payments on a screen",
+     "Quiet days take as much room as busy ones: about 6 payments on a screen",
      "Sums far apart in time cannot be compared"
     ]
    },
@@ -285,19 +285,24 @@
      "Inside a day the newest is on top. Days without a payment are left out.",
      "The day heading stays at the top of the screen while its payments scroll by.",
      "The page opens with the current month. Older months are added one by one, or up to the month you press.",
+     "During a search or filter the months at the right count only what was found. Months without a match cannot be pressed, and pressing one scrolls inside the results.",
      "A month name appears between two months.",
      "More than 200 matches: the newest 200, and a line that says so.",
      "What a search means: \"418.60\" is that exact sum, also as one part of a split or in the original currency. \"418\" is $418 and any cents. \"over 500\", \"100 to 200\", \"24 dec\", \"24/12\", \"today\" and \"november\" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.",
+     "A cross in the search box empties it and stays visible as long as there is text.",
      "A line under the toolbar says how the search was understood, how many were found and what they add up to, in and out apart: \"5 transactions of $18.50 in 2026, Out $92.50\". It works 120 ms after the last key.",
      "Filter panel: direction, category, paid by, receipt missing. It works at once; its button says \"Show 20 transactions\". Each filter stays visible as a chip that takes it off.",
      "Names: show the name people know and keep the bank text with it. A name given to a payee counts for all its payments, old and new.",
      "Waiting payments are not in the balance and not in any sum. They look quieter and say \"Waiting\". They can change or vanish until they are booked.",
      "One short remark per payment, the worst first: Reported, Charged twice?, Unknown name, Money back for 15 Dec, Paid back in full, Receipt missing.",
+     "Unknown name: \"Ask Elodie\" sends one question to the card holder and turns into \"Asked Elodie\", so it cannot go out twice.",
      "Charged twice? appears when the same card pays the same sum to the same name within minutes. Two answers: \"Both are right\", or \"Report the second one\".",
      "Money back is its own line and links to the payment it belongs to, and the other way round. In sums it is taken off the spending.",
      "A receipt that came by email with the same sum and day is offered with one button, Attach. Nothing is attached without that press.",
      "Split: two parts to start with. Type one sum and the other takes the rest. It cannot be saved until the parts add up to the payment.",
+     "Under a category filter a split payment counts only with its part in that category and says \"Part of $418.60\".",
      "Every change is made at once and answered with a message that offers Undo.",
+     "The category can be chosen by typing its name. One Undo goes back to the category it had before, not through each step.",
      "Export saves what is on the screen, with the same search and filters, as CSV: one line per part of a split, with bank text and receipt name."
     ],
     "states": [
@@ -313,7 +318,8 @@
      "/: to the search box. Escape there empties it",
      "Arrow down from the search box: first result. Arrow up and down: line by line",
      "Enter: open the payment. Escape: close it, focus back on the line",
-     "After \"Show November\" the focus is on the first new line"
+     "After \"Show November\" the focus is on the first new line",
+     "Tab: the twelve months come before the list, so nobody has to pass every payment to reach them"
     ],
     "phone": "The months at the right become a small month picker beside the search box. A line has the name with one quiet word under it (the remark, or else the category) and the sum. The payment fills the screen, with a cross in the corner.",
     "a11y": [
@@ -392,12 +398,13 @@
     "gains": [
      "Can be checked line by line against paper: start, lines, end",
      "Shows when the account ran low, and which payment did it",
-     "About 15 lines on a screen, twice as many as by day"
+     "About 13 lines on a screen at 1280 by 800, twice as many as by day"
     ],
     "costs": [
      "The balance only makes sense in date order, so search and sorting have to leave it out",
      "Dry: six columns of figures for somebody who wants to know \"was that the cafe?\"",
-     "Your balance must match the bank to the cent, or nobody trusts the page"
+     "Your balance must match the bank to the cent, or nobody trusts the page",
+     "On a phone there is no sorting, and a balance early in the month is a long scroll away"
     ]
    },
    "seenIn": [
@@ -426,21 +433,26 @@
     "behaviour": [
      "Newest first. Pressing Date turns it round; the start balance then moves to the top, and every balance stays with its line.",
      "Pressing Out or In sorts the month by sum. The balance column goes, and a line says why, with \"Sort by date\" beside it.",
-     "Search and filters show the whole year without balances: lines between the matches are missing. Each match has \"See balance\", which opens its month with the line in the middle, lit up for a moment.",
+     "Search and filters show the whole year without balances: lines between the matches are missing. Each match has \"See balance\", which opens its month with the line in the middle, tinted so it is easy to find.",
+     "Searched for a balance: the line says \"Balance 94,255.77\" in place of \"See balance\".",
      "The foot adds up what is shown, without waiting payments.",
      "The month opens again as you left it when you clear a search.",
      "The whole line can be pressed; marking text in it with the mouse does not open it.",
      "What a search means: \"418.60\" is that exact sum, also as one part of a split or in the original currency. \"418\" is $418 and any cents. \"over 500\", \"100 to 200\", \"24 dec\", \"24/12\", \"today\" and \"november\" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.",
+     "A cross in the search box empties it and stays visible as long as there is text.",
      "A line under the toolbar says how the search was understood, how many were found and what they add up to, in and out apart: \"5 transactions of $18.50 in 2026, Out $92.50\". It works 120 ms after the last key.",
      "Filter panel: direction, category, paid by, receipt missing. It works at once; its button says \"Show 20 transactions\". Each filter stays visible as a chip that takes it off.",
      "Names: show the name people know and keep the bank text with it. A name given to a payee counts for all its payments, old and new.",
      "Waiting payments are not in the balance and not in any sum. They look quieter and say \"Waiting\". They can change or vanish until they are booked.",
      "One short remark per payment, the worst first: Reported, Charged twice?, Unknown name, Money back for 15 Dec, Paid back in full, Receipt missing.",
+     "Unknown name: \"Ask Elodie\" sends one question to the card holder and turns into \"Asked Elodie\", so it cannot go out twice.",
      "Charged twice? appears when the same card pays the same sum to the same name within minutes. Two answers: \"Both are right\", or \"Report the second one\".",
      "Money back is its own line and links to the payment it belongs to, and the other way round. In sums it is taken off the spending.",
      "A receipt that came by email with the same sum and day is offered with one button, Attach. Nothing is attached without that press.",
      "Split: two parts to start with. Type one sum and the other takes the rest. It cannot be saved until the parts add up to the payment.",
+     "Under a category filter a split payment counts only with its part in that category and says \"Part of $418.60\".",
      "Every change is made at once and answered with a message that offers Undo.",
+     "The category can be chosen by typing its name. One Undo goes back to the category it had before, not through each step.",
      "Export saves what is on the screen, with the same search and filters, as CSV: one line per part of a split, with bank text and receipt name."
     ],
     "states": [
@@ -494,9 +506,9 @@
    ],
    "alternatives": [
     "transactions-grouped-by-day",
-    "bank-reconciliation/find-the-difference",
+    "bank-reconciliation/statement-tick-off",
     "data-tables/dense-for-experts",
-    "financial-reports/account-line-by-line"
+    "financial-reports/general-ledger-account-view"
    ],
    "states": [
     "default",
@@ -530,7 +542,8 @@
     "gains": [
      "Attach, Next, Attach, Next: no window opens or closes",
      "Three small piles say what is left to do, with a count",
-     "Everything needed to decide is on one screen"
+     "Everything needed to decide is on one screen",
+     "A search opens its first result at once, which saves one press on every look-up"
     ],
     "costs": [
      "Two thirds of the screen show one payment",
@@ -560,6 +573,7 @@
     ],
     "behaviour": [
      "A finished payment keeps its place with a tick until you leave the pile. Nothing moves under the pointer.",
+     "A search inside a pile stays in the pile. If the matches lie outside it, the list says so and offers \"Show all 12\".",
      "Next jumps over finished ones, and starts again at the first that was skipped.",
      "No receipt: booked card payments without a file. Not sorted: no category. To check: charged twice or unknown name.",
      "On opening, the first payment is chosen, so the right side is never empty.",
@@ -568,16 +582,20 @@
      "Messages appear above the foot, never on top of the Next button.",
      "120 lines at first, more with a button.",
      "What a search means: \"418.60\" is that exact sum, also as one part of a split or in the original currency. \"418\" is $418 and any cents. \"over 500\", \"100 to 200\", \"24 dec\", \"24/12\", \"today\" and \"november\" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.",
+     "A cross in the search box empties it and stays visible as long as there is text.",
      "A line under the toolbar says how the search was understood, how many were found and what they add up to, in and out apart: \"5 transactions of $18.50 in 2026, Out $92.50\". It works 120 ms after the last key.",
      "Filter panel: direction, category, paid by, receipt missing. It works at once; its button says \"Show 20 transactions\". Each filter stays visible as a chip that takes it off.",
      "Names: show the name people know and keep the bank text with it. A name given to a payee counts for all its payments, old and new.",
      "Waiting payments are not in the balance and not in any sum. They look quieter and say \"Waiting\". They can change or vanish until they are booked.",
      "One short remark per payment, the worst first: Reported, Charged twice?, Unknown name, Money back for 15 Dec, Paid back in full, Receipt missing.",
+     "Unknown name: \"Ask Elodie\" sends one question to the card holder and turns into \"Asked Elodie\", so it cannot go out twice.",
      "Charged twice? appears when the same card pays the same sum to the same name within minutes. Two answers: \"Both are right\", or \"Report the second one\".",
      "Money back is its own line and links to the payment it belongs to, and the other way round. In sums it is taken off the spending.",
      "A receipt that came by email with the same sum and day is offered with one button, Attach. Nothing is attached without that press.",
      "Split: two parts to start with. Type one sum and the other takes the rest. It cannot be saved until the parts add up to the payment.",
+     "Under a category filter a split payment counts only with its part in that category and says \"Part of $418.60\".",
      "Every change is made at once and answered with a message that offers Undo.",
+     "The category can be chosen by typing its name. One Undo goes back to the category it had before, not through each step.",
      "Export saves what is on the screen, with the same search and filters, as CSV: one line per part of a split, with bank text and receipt name."
     ],
     "states": [
@@ -613,7 +631,7 @@
    "equivalents": [
     {
      "formFactor": "phone",
-     "ref": "bills-expenses/photo-and-done",
+     "ref": "bills-expenses/receipt-photo-claim",
      "how": "Turn it round: ask for the photo right after the card was used, so there is no pile at the end of the month."
     },
     {
@@ -630,7 +648,7 @@
    "alternatives": [
     "list-and-detail/two-panes",
     "index-pages/table-with-side-preview",
-    "bills-expenses/paper-beside-the-fields",
+    "bills-expenses/bill-capture-beside-document",
     "triage-queues/one-at-a-time"
    ],
    "states": [
@@ -707,17 +725,22 @@
      "A moved payment keeps its place as a line with Undo until the month changes.",
      "Several categories can be open. Eight payments each, then \"Show all 21\".",
      "A search keeps the categories, shows only the matches and opens them.",
+     "Matches inside a category are newest first, so a change over time can be read down the list. Without a search the largest is first.",
      "What a search means: \"418.60\" is that exact sum, also as one part of a split or in the original currency. \"418\" is $418 and any cents. \"over 500\", \"100 to 200\", \"24 dec\", \"24/12\", \"today\" and \"november\" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.",
+     "A cross in the search box empties it and stays visible as long as there is text.",
      "A line under the toolbar says how the search was understood, how many were found and what they add up to, in and out apart: \"5 transactions of $18.50 in 2026, Out $92.50\". It works 120 ms after the last key.",
      "Filter panel: direction, category, paid by, receipt missing. It works at once; its button says \"Show 20 transactions\". Each filter stays visible as a chip that takes it off.",
      "Names: show the name people know and keep the bank text with it. A name given to a payee counts for all its payments, old and new.",
      "Waiting payments are not in the balance and not in any sum. They look quieter and say \"Waiting\". They can change or vanish until they are booked.",
      "One short remark per payment, the worst first: Reported, Charged twice?, Unknown name, Money back for 15 Dec, Paid back in full, Receipt missing.",
+     "Unknown name: \"Ask Elodie\" sends one question to the card holder and turns into \"Asked Elodie\", so it cannot go out twice.",
      "Charged twice? appears when the same card pays the same sum to the same name within minutes. Two answers: \"Both are right\", or \"Report the second one\".",
      "Money back is its own line and links to the payment it belongs to, and the other way round. In sums it is taken off the spending.",
      "A receipt that came by email with the same sum and day is offered with one button, Attach. Nothing is attached without that press.",
      "Split: two parts to start with. Type one sum and the other takes the rest. It cannot be saved until the parts add up to the payment.",
+     "Under a category filter a split payment counts only with its part in that category and says \"Part of $418.60\".",
      "Every change is made at once and answered with a message that offers Undo.",
+     "The category can be chosen by typing its name. One Undo goes back to the category it had before, not through each step.",
      "Export saves what is on the screen, with the same search and filters, as CSV: one line per part of a split, with bank text and receipt name."
     ],
     "states": [
@@ -773,8 +796,7 @@
    "alternatives": [
     "transactions-by-merchant",
     "bar-share-charts",
-    "budgets-forecasts/pots-of-money",
-    "financial-reports/statement-that-opens"
+    "financial-reports/expandable-financial-statement"
    ],
    "states": [
     "default",
@@ -825,7 +847,7 @@
     "anatomy": [
      "Page head: the title \"Transactions\", Export at the right, and one line with the account, the money in it and the sum that is still waiting.",
      "Search and Filter in one row. The search box takes a name, a sum or a day, always over the whole year. At the right end Paid out or Paid in, and the order: most money, most often, latest, name.",
-     "Worth a look: up to three kinds of news, one line each with Look and a cross. \"Pixelform went up from $89.00 to $104.00 a month, $180.00 more a year\". \"Quayside Insurance was expected about 23 Dec and has not come\". \"MRW Holdings is a name we do not know, paid twice\".",
+     "Worth a look: up to three kinds of news, one line each with Look and a cross. \"Pixelform went up from $89.00 to $104.00 a month, $180.00 more a year\". \"Quayside Insurance was expected about 23 Dec and has not come\". \"MRW Holdings is a name we do not know, with 2 payments this year\".",
      "Repeats: \"17 payees, about $36,352 a month\". Columns: name with category, rhythm (Monthly), usual sum with \"Up $15.00 since 19 Nov\" under it, twelve small bars, next day, sum of the year.",
      "Everybody else: the same columns, with \"187 times\", smallest and largest sum, and the last day.",
      "Opened under its line. Left: the bars large, the bank texts that belong to the name, the name with Change, the category for all. Right: the payments, newest first, eight and then all.",
@@ -848,17 +870,22 @@
      "Different bank texts of one shop belong to one name; opened, all of them are listed.",
      "A news line that was closed stays away. Undo brings it back.",
      "With a search, up to three payees are open at once, with only the matches.",
+     "If matches lie on the other side, a button says so: \"1 more under Paid in\".",
      "What a search means: \"418.60\" is that exact sum, also as one part of a split or in the original currency. \"418\" is $418 and any cents. \"over 500\", \"100 to 200\", \"24 dec\", \"24/12\", \"today\" and \"november\" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.",
+     "A cross in the search box empties it and stays visible as long as there is text.",
      "A line under the toolbar says how the search was understood, how many were found and what they add up to, in and out apart: \"5 transactions of $18.50 in 2026, Out $92.50\". It works 120 ms after the last key.",
      "Filter panel: direction, category, paid by, receipt missing. It works at once; its button says \"Show 20 transactions\". Each filter stays visible as a chip that takes it off.",
      "Names: show the name people know and keep the bank text with it. A name given to a payee counts for all its payments, old and new.",
      "Waiting payments are not in the balance and not in any sum. They look quieter and say \"Waiting\". They can change or vanish until they are booked.",
      "One short remark per payment, the worst first: Reported, Charged twice?, Unknown name, Money back for 15 Dec, Paid back in full, Receipt missing.",
+     "Unknown name: \"Ask Elodie\" sends one question to the card holder and turns into \"Asked Elodie\", so it cannot go out twice.",
      "Charged twice? appears when the same card pays the same sum to the same name within minutes. Two answers: \"Both are right\", or \"Report the second one\".",
      "Money back is its own line and links to the payment it belongs to, and the other way round. In sums it is taken off the spending.",
      "A receipt that came by email with the same sum and day is offered with one button, Attach. Nothing is attached without that press.",
      "Split: two parts to start with. Type one sum and the other takes the rest. It cannot be saved until the parts add up to the payment.",
+     "Under a category filter a split payment counts only with its part in that category and says \"Part of $418.60\".",
      "Every change is made at once and answered with a message that offers Undo.",
+     "The category can be chosen by typing its name. One Undo goes back to the category it had before, not through each step.",
      "Export saves what is on the screen, with the same search and filters, as CSV: one line per part of a split, with bank text and receipt name."
     ],
     "states": [
@@ -943,5 +970,426 @@
  "path": "web/accounting/transaction-history-pages",
  "doc": "index/types/transaction-history-pages.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option",
+  "date": "2026-12-28",
+  "tester": "web test agent, not the builder. Routes found by hand, then replayed by script on the final files for the numbers. A press is a click, a tap or Enter; typing a term counts as one, a choice in a select as two.",
+  "goals": [
+   "A name I have never heard of took 64.90. Who bought it and where, then put it with the meals.",
+   "The office shop says our 418.60 never arrived. Get something I can send them.",
+   "One kind of cost jumped this month. Which, and what did it?",
+   "Pixelform costs us more than it did. Since when, and how much?",
+   "How much money was left right after the wages went out on 9 December?"
+  ],
+  "options": {
+   "transactions-grouped-by-day": {
+    "feel": "Calm and familiar. You find a payment by its day or its sum, and the phone has the same list.",
+    "easy": [
+     "A look-up by sum, name or day",
+     "The same on a phone"
+    ],
+    "hard": [
+     "Comparing categories: one filter at a time",
+     "The balance is only inside a payment"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 9,
+     "presses": 4.4,
+     "wrongTurns": 6,
+     "firstPressRight": 8,
+     "ease": 4.7,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 3.4,
+       "wrongTurns": 1,
+       "firstPressRight": 4,
+       "ease": 4.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 5.4,
+       "wrongTurns": 5,
+       "firstPressRight": 4,
+       "ease": 4.8
+      }
+     }
+    }
+   },
+   "transaction-table-with-running-balance": {
+    "feel": "Dry and exact. The balance is simply there, and searching for a balance finds its line.",
+    "easy": [
+     "Reading the balance after any payment",
+     "Finding a line by its balance"
+    ],
+    "hard": [
+     "It never says what is unusual",
+     "A long way down on a phone"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "On a phone the names are 24 px high as targets; the whole line can be pressed as well."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 2.3,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 5.1,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2.2,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2.4,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.4
+      }
+     }
+    }
+   },
+   "transaction-list-with-detail-panel": {
+    "feel": "A workplace. The next payment is always one press away and the list never moves.",
+    "easy": [
+     "Fewest presses for a look-up at 1280",
+     "Working through a pile"
+    ],
+    "hard": [
+     "No overview of the money",
+     "On a phone the gain is gone"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "On a phone, opening a payment inside the pile \"Not sorted\" was not tried."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 2.6,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 4.9,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2.4,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.2
+      }
+     }
+    }
+   },
+   "spending-by-category": {
+    "feel": "It answers before you ask: the words \"more than usual\" do the work, not the bars.",
+    "easy": [
+     "Seeing what cost more, and why",
+     "Moving a payment where it belongs"
+    ],
+    "hard": [
+     "Finding one payment without the search",
+     "Wages make all other bars short"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 3,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.9,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "transactions-by-merchant": {
+    "feel": "It tells you things you did not think of asking. For a single payment it is one step longer.",
+    "easy": [
+     "A price rise, with date and yearly cost",
+     "A regular payment that did not come"
+    ],
+    "hard": [
+     "Anything about one day",
+     "What a kind of cost adds up to"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 2.8,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 4.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.8
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "People look up a payment now and then, also on a phone",
+    "option": "transactions-grouped-by-day",
+    "why": "Every look-up took 2 to 5 presses at both widths, and nothing is lost on the phone."
+   },
+   {
+    "for": "Checking the balance, or explaining it",
+    "option": "transaction-table-with-running-balance",
+    "why": "The balance after the wages was there without a press. The others needed 3 or 4."
+   },
+   {
+    "for": "Working through many payments at a desk",
+    "option": "transaction-list-with-detail-panel",
+    "why": "Fewest presses to look up and sort (4) and to get a proof (3), because the first result opens itself."
+   },
+   {
+    "for": "What cost more this month, and why",
+    "option": "spending-by-category",
+    "why": "One press at both widths. By day it took 13 at 1280 and a lot of guessing, and failed at 390; the other three did not get there."
+   },
+   {
+    "for": "Subscriptions and price rises",
+    "option": "transactions-by-merchant",
+    "why": "Old price, new price and yearly cost are on the page before any press. The others need the name first."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "spending-by-category",
+    "severity": "blocker",
+    "what": "Move could not be used with the keyboard: the menu opened empty and the focus was lost.",
+    "fix": "The menu is filled before it opens. Enter, arrows, first letter and Escape work, and the focus comes back."
+   },
+   {
+    "option": "transactions-grouped-by-day",
+    "severity": "major",
+    "what": "Typing a category name into the field of a payment stopped after the first letter, because the field was drawn again.",
+    "fix": "The field stays as it is while in use, and one Undo goes back to the category from before."
+   },
+   {
+    "option": "transaction-table-with-running-balance",
+    "severity": "major",
+    "what": "Typing a category name into the field of a payment stopped after the first letter, because the field was drawn again.",
+    "fix": "The field stays as it is while in use, and one Undo goes back to the category from before."
+   },
+   {
+    "option": "transaction-list-with-detail-panel",
+    "severity": "major",
+    "what": "Typing a category name into the field of a payment stopped after the first letter, because the field was drawn again.",
+    "fix": "The field stays as it is while in use, and one Undo goes back to the category from before."
+   },
+   {
+    "option": "spending-by-category",
+    "severity": "major",
+    "what": "Typing a category name into the field of a payment stopped after the first letter, because the field was drawn again.",
+    "fix": "The field stays as it is while in use, and one Undo goes back to the category from before."
+   },
+   {
+    "option": "transactions-by-merchant",
+    "severity": "major",
+    "what": "Typing a category name into the field of a payment stopped after the first letter, because the field was drawn again.",
+    "fix": "The field stays as it is while in use, and one Undo goes back to the category from before."
+   },
+   {
+    "option": "transactions-grouped-by-day",
+    "severity": "major",
+    "what": "With a category filter a split payment counted with its whole sum.",
+    "fix": "It counts and shows only its part, with \"Part of $418.60\"."
+   },
+   {
+    "option": "transaction-table-with-running-balance",
+    "severity": "major",
+    "what": "With a category filter a split payment counted with its whole sum.",
+    "fix": "It counts and shows only its part, with \"Part of $418.60\"."
+   },
+   {
+    "option": "transaction-list-with-detail-panel",
+    "severity": "major",
+    "what": "With a category filter a split payment counted with its whole sum.",
+    "fix": "It counts and shows only its part, with \"Part of $418.60\"."
+   },
+   {
+    "option": "spending-by-category",
+    "severity": "major",
+    "what": "With a category filter a split payment counted with its whole sum.",
+    "fix": "It counts and shows only its part, with \"Part of $418.60\"."
+   },
+   {
+    "option": "transactions-by-merchant",
+    "severity": "major",
+    "what": "With a category filter a split payment counted with its whole sum.",
+    "fix": "It counts and shows only its part, with \"Part of $418.60\"."
+   },
+   {
+    "option": "transactions-grouped-by-day",
+    "severity": "major",
+    "what": "During a search the months at the right kept the sums of all payments, and pressing one threw the search away.",
+    "fix": "They count what was found; pressing one scrolls inside the results."
+   },
+   {
+    "option": "transaction-table-with-running-balance",
+    "severity": "major",
+    "what": "On a phone the \"nothing found\" message was squeezed into a table column.",
+    "fix": "It stands on its own, outside the table."
+   },
+   {
+    "option": "spending-by-category",
+    "severity": "major",
+    "what": "Search results inside a category were sorted by sum, so days were mixed and the wanted month could be hidden.",
+    "fix": "Results are newest first."
+   },
+   {
+    "option": "transaction-list-with-detail-panel",
+    "severity": "major",
+    "what": "A search inside a pile said nothing was found although the full list had matches.",
+    "fix": "It says that they are outside the pile and offers to show them."
+   },
+   {
+    "option": "transactions-grouped-by-day",
+    "severity": "minor",
+    "what": "The cross that empties the search vanished without focus.",
+    "fix": "A cross that stays as long as there is text."
+   },
+   {
+    "option": "transaction-table-with-running-balance",
+    "severity": "minor",
+    "what": "The cross that empties the search vanished without focus.",
+    "fix": "A cross that stays as long as there is text."
+   },
+   {
+    "option": "transaction-list-with-detail-panel",
+    "severity": "minor",
+    "what": "The cross that empties the search vanished without focus.",
+    "fix": "A cross that stays as long as there is text."
+   },
+   {
+    "option": "spending-by-category",
+    "severity": "minor",
+    "what": "The cross that empties the search vanished without focus.",
+    "fix": "A cross that stays as long as there is text."
+   },
+   {
+    "option": "transactions-by-merchant",
+    "severity": "minor",
+    "what": "The cross that empties the search vanished without focus.",
+    "fix": "A cross that stays as long as there is text."
+   },
+   {
+    "option": "transactions-grouped-by-day",
+    "severity": "minor",
+    "what": "The same question could be sent to the card holder twice.",
+    "fix": "The button turns into \"Asked Elodie\"."
+   },
+   {
+    "option": "transaction-table-with-running-balance",
+    "severity": "minor",
+    "what": "The same question could be sent to the card holder twice.",
+    "fix": "The button turns into \"Asked Elodie\"."
+   },
+   {
+    "option": "transaction-list-with-detail-panel",
+    "severity": "minor",
+    "what": "The same question could be sent to the card holder twice.",
+    "fix": "The button turns into \"Asked Elodie\"."
+   },
+   {
+    "option": "spending-by-category",
+    "severity": "minor",
+    "what": "The same question could be sent to the card holder twice.",
+    "fix": "The button turns into \"Asked Elodie\"."
+   },
+   {
+    "option": "transactions-by-merchant",
+    "severity": "minor",
+    "what": "The same question could be sent to the card holder twice.",
+    "fix": "The button turns into \"Asked Elodie\"."
+   },
+   {
+    "option": "transactions-grouped-by-day",
+    "severity": "minor",
+    "what": "With the keyboard the months came after every payment in the list.",
+    "fix": "They come before the list in the order of focus."
+   },
+   {
+    "option": "transaction-table-with-running-balance",
+    "severity": "minor",
+    "what": "The button with the balance stuck out of the last column.",
+    "fix": "The column is wider, and the result line names the balance."
+   },
+   {
+    "option": "transaction-list-with-detail-panel",
+    "severity": "minor",
+    "what": "The list opened in the middle of a day, with half a line on top.",
+    "fix": "It starts at a day heading."
+   },
+   {
+    "option": "transactions-by-merchant",
+    "severity": "minor",
+    "what": "Matches on the side of money in stayed unmentioned.",
+    "fix": "A button says \"1 more under Paid in\"."
+   },
+   {
+    "option": "transactions-by-merchant",
+    "severity": "minor",
+    "what": "Sums in the opened payee did not line up with the year column.",
+    "fix": "Same right edge."
+   }
+  ]
+ }
 }

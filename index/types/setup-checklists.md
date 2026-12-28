@@ -21,7 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Checklist card on the home page | 4 to 7 | A card on the home page | Suggested, one step open | One person or a team | Folds to one line | Good |
 | Required steps, then optional ones | 2 to 4, then extras | Its own page | Required first | One person | Finish later, strip leads back | Good |
-| Floating checklist widget | 4 to 7 | A corner of every page | Free, next one marked | One person | Small button, or closed | Fair: one line above the tab bar |
+| Floating checklist widget | 4 to 7 | A corner of every page | Free, next one marked | One person | Small button, or closed | Good: one line above the tabs |
 | Setup page grouped by area | 8 to 20 | Its own page, kept in Settings | Free, by area | One person or a team | Finish later, line leads back | Good, areas fold |
 | Shared onboarding plan | 8 to 30 | A page both companies open | By date and dependency | Two companies | Cannot, come back by link | Fair: many rows |
 
@@ -29,22 +29,22 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Checklist card on the home page (`card-with-one-open`)
 
-All steps in one card on the home page, with the next one open. Best for: New accounts with 4 to 7 short steps and a home page people come back to. Avoid when: There are more than 7 steps, or people spend their day on other pages than home. In the test: Calm and direct: one button to press, and even a locked row gives a useful answer.
+All steps in one card on the home page, with the next one open. Best for: New accounts with 4 to 7 short steps and a home page people come back to. Avoid when: There are more than 7 steps, or people spend their day on other pages than home. In the test: Calm and obvious. One step is open, its button is the only filled one, and the rest waits in sight.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/card-with-one-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/card-with-one-open-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/card-with-one-open.html)
 
 ### 2. Required steps, then optional ones (`musts-then-extras`)
 
-Three required steps, then “You can start now”, with the optional ones kept quiet below. Best for: Products with a clear minimum: sending an invoice, opening a shop, taking a booking. Avoid when: Every step is optional, or people can use the product without any setup. In the test: The title answers “can I start?” before the list is read, and “You can send invoices now” comes early.
+Three required steps, then “You can start now”, with the optional ones kept quiet below. Best for: Products with a clear minimum: sending an invoice, opening a shop, taking a booking. Avoid when: Every step is optional, or people can use the product without any setup. In the test: The clearest answer to “what do I still have to do?”. The moment of being ready comes early and feels earned.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/musts-then-extras.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/musts-then-extras.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/musts-then-extras-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/musts-then-extras.html)
 
 ### 3. Floating checklist widget (`follows-you-around`)
 
-A small guide in the corner of every page that leads you to each step. Best for: Steps that are done in different parts of the product, on a computer. Avoid when: Most people start on a phone, or a chat button already has the corner. In the test: Like somebody pointing at the right button. Pleasant at a desk, in the way on a phone.
+A small guide in the corner of every page that leads you to each step. Best for: Steps that are done in different parts of the product, on a computer. Avoid when: Most people start on a phone, or a chat button already has the corner. In the test: Like somebody pointing at the right button. Helpful on a computer; on a phone the one line stays out of the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/follows-you-around.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/follows-you-around.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/follows-you-around-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/follows-you-around.html)
 
 ### 4. Setup page grouped by area (`setup-page-by-area`)
 
-Areas on the left with their progress, the tasks of one area on the right. Best for: Larger setups of 8 to 20 tasks, done over days or by different people. Avoid when: There are fewer than 8 tasks, or they have to be done in one order. In the test: A long list that does not feel long. The area names do the sorting.
+Areas on the left with their progress, the tasks of one area on the right. Best for: Larger setups of 8 to 20 tasks, done over days or by different people. Avoid when: There are fewer than 8 tasks, or they have to be done in one order. In the test: Eleven tasks look like four small jobs. Orderly rather than exciting, and easy to come back to.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/setup-page-by-area.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/setup-page-by-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/setup-page-by-area-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/setup-page-by-area.html)
 
 ### 5. Shared onboarding plan (`shared-between-people`)
@@ -68,26 +68,26 @@ Every task has a person and a date, and both companies see the same page. Best f
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Most products: a handful of short steps: **Checklist card on the home page**. All five goals reached without a wrong turn, 2 or 3 presses for the first job, and the only one whose locked step explains itself and links on.
-- Best for A clear minimum before people can start: **Required steps, then optional ones**. What is left was answered by the title, at 0 presses. Weak when somebody comes for an optional step: 8 presses and a dead press first.
-- Best for Eight tasks or more: **Setup page grouped by area**. With 11 tasks it still took 4 presses to get cards moving, the fewest of all, with no wrong turn.
-- Best for Steps spread over the pages of a desktop product: **Floating checklist widget**. All goals reached, and it shows where the real button is. It costs one press more per step and covers half a phone.
-- Best for Two companies doing the work together: **Shared onboarding plan**. The only one with people and dates: a late task named itself and its effect. It failed two of the five goals, so it is wrong for one person alone.
+- Best for Most products: a handful of short steps: **Checklist card on the home page**. All five goals without a wrong turn. The first job took 2 presses, and it is the only one whose locked step opens, explains itself and links to what it needs.
+- Best for A clear minimum before people can start: **Required steps, then optional ones**. The title alone says what is left and how long it takes. Inviting a colleague early took 2 presses, once optional steps were no longer locked.
+- Best for Eight tasks or more: **Setup page grouped by area**. With 11 tasks the first job still took 2 presses and getting the bank connected took 4, with no wrong turn.
+- Best for Steps spread over the pages of a desktop product: **Floating checklist widget**. All goals reached, and it shows where the real button is. It costs one press more for the first job, and up to one more again on a phone.
+- Best for Two companies doing the work together: **Shared onboarding plan**. The only one with people and dates. Inviting somebody took 2 presses. It gives no minutes and cannot be put away, so it is wrong for one person alone.
 
 Goals:
-1. I have just joined and have two minutes. Get the opening job off my plate.
-2. I want clients to tap a Visa. Find out what stops me, and get that moving.
-3. How much is there still to go?
-4. Not today. Get it out of my sight, then bring it back tomorrow.
-5. Hard: something I gave was wrong or overdue. Find out what, and put it right.
+1. I am new here. Get the first thing out of the way.
+2. Get my office manager in here to help.
+3. How much is left for me, and how long will it take?
+4. Hard: I want people to pay me by Visa. Find what stands in the way and get as far as possible today.
+5. No time now. Get this out of my sight, then find it again.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Checklist card on the home page | 5/5 | 2.2 | 5/5 | 6.8 | 5/5 | 2.4 | 5/5 | 6.8 | 0 |
-| Required steps, then optional ones | 5/5 | 2.8 | 4/5 | 6.2 | 5/5 | 2.8 | 4/5 | 6.2 | 2 |
-| Floating checklist widget | 5/5 | 2.6 | 5/5 | 6.2 | 5/5 | 2.6 | 5/5 | 5.8 | 0 |
-| Setup page grouped by area | 5/5 | 2 | 5/5 | 6 | 5/5 | 2 | 5/5 | 6 | 0 |
-| Shared onboarding plan | 3/5 | 1.6 | 4/5 | 4.4 | 3/5 | 1.6 | 4/5 | 4.4 | 2 |
+| Checklist card on the home page | 5/5 | 2.4 | 5/5 | 6.8 | 5/5 | 2.4 | 5/5 | 6.8 | 0 |
+| Required steps, then optional ones | 5/5 | 2.2 | 5/5 | 6.6 | 5/5 | 2.2 | 5/5 | 6.6 | 0 |
+| Floating checklist widget | 5/5 | 2.6 | 5/5 | 6.2 | 5/5 | 3.4 | 5/5 | 5.6 | 0 |
+| Setup page grouped by area | 5/5 | 2.2 | 5/5 | 6.6 | 5/5 | 2.2 | 5/5 | 6.6 | 0 |
+| Shared onboarding plan | 4/5 | 1.6 | 4/5 | 5.2 | 4/5 | 1.6 | 4/5 | 5.2 | 0 |
 
 ## Often used with it
 

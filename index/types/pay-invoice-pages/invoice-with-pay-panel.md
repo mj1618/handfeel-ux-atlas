@@ -4,7 +4,7 @@
 The whole invoice on the left, the amount and the ways to pay on the right.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most invoices to businesses. The person can check every line and pay without leaving the page.
 - Avoid when: The sum is small and known, or nearly everybody opens it on a phone. Then the amount and one button do it.
@@ -43,7 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - With bank transfer the button says "I have sent the transfer". It stops the reminders and shows "Waiting for $4,620.00"; "I have not sent it" takes it back
 - The link stays the same for the life of the invoice. Opened after payment it shows the receipt, not a form
 - A corrected invoice does not take money any more. Its page leads to the new one
-- Not for you? asks once, then tells the sender and hides the invoice
+- Not for you? asks once, then tells the sender and hides the invoice. The same question offers the link to copy, for somebody whose colleague pays
 
 ## States
 
@@ -97,3 +97,11 @@ One column: title, invoice, then payment. A bar at the bottom shows the amount, 
 - [Forward to the person who pays](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/approve-then-pay.md): Check the invoice, add a note, and send it to a colleague who pays.
 - [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
 - [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete. The bill and the payment sit side by side, so there is nothing to look for.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 5.5 of 7
+- Easy: Every line, the tax number and what is left are in view before any press; The refusal says nothing was taken and keeps the card number; After paying, the same page is the receipt
+- Hard: On a phone the payment is a full screen further down; the bar brings you there; Passing it to a colleague is hidden under "Not for you?"
+- Verdict: ship

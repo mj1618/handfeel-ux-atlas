@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<html lang="en-AU" data-ui-toasts="left" data-theme="plain" data-today="2026-12-28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,6 +37,7 @@
   .is-blank .grip { cursor: default; } .is-blank .grip > * { visibility: hidden; }
   .sum { align-content: center; padding: 0 10px; text-align: right; }
   .ln .more { align-self: center; justify-self: center; } .is-blank .more { visibility: hidden; }
+  .grid .ui-cells__row > * { grid-template-columns: minmax(0, 1fr); } /* a long name stays in its cell */
   .item { position: relative; } .item .ui-cell { text-overflow: ellipsis; padding-right: 96px; } .item .ui-cell:focus { padding-right: 10px; }
   .item small { position: absolute; right: 10px; top: 10px; line-height: 20px; color: var(--text-muted); font-size: var(--fs-13); pointer-events: none; } .item .ui-cell:focus + small { display: none; }
   .ln .err { padding: 6px 10px 8px 54px; border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--bad) 5%, var(--surface)); }
@@ -131,7 +132,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
     if (!l.name.trim()) return { field: 'name', say: 'Say what this line is for.' };
     if (l.qty === '') return { field: 'qty', say: 'Add a quantity.' };
     if (isNaN(q)) return { field: 'qty', say: `“${l.qty}” is not a number. Type the quantity in figures, such as 12.` };
-    if (l.price === '') return { field: 'price', say: /^[a-z]{2,3}-[\w-]+$/i.test(l.name.trim()) ? `Nothing has the code ${l.name.trim()}. Pick the item, or add a price.` : 'Add a price, or 0 if it is free.' };
+    if (l.price === '') { const odd = /^[a-z]{2,3}-[\w-]+$/i.test(l.name.trim()); return { field: odd ? 'name' : 'price', say: odd ? `Nothing has the code ${l.name.trim()}. Pick the item, or add a price.` : 'Add a price, or 0 if it is free.' }; }
     if (isNaN(p)) return { field: 'price', say: `“${l.price}” is not a price. Type it like 46.50.` };
     if (isNaN(d) || d < 0 || d > 100) return { field: 'disc', say: 'Use a discount from 0 to 100.' };
     return null;
@@ -195,7 +196,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
         if (!isOpen()) { if (e.key === 'ArrowDown' && (e.altKey ? e.shiftKey : !e.target.value.trim())) { e.preventDefault(); open(e.target); mark(0); return true; } return false; }
         const n = opts().length;
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (e.altKey) return false; e.preventDefault(); mark(((at < 0 && e.key === 'ArrowUp' ? 0 : at) + (e.key === 'ArrowDown' ? 1 : -1) + n) % n); return true; }
-        if (e.key === 'Enter' && at >= 0) { e.preventDefault(); choose(opts()[at]); return true; }
+        if (at >= 0 && (e.key === 'Enter' || (e.key === 'Tab' && !e.shiftKey && opts()[at].dataset.code))) { e.preventDefault(); choose(opts()[at]); return true; } // Tab takes the marked product too; a one-off is only taken as typed
         if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return true; }
         return false;
       } };
@@ -204,8 +205,12 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   /* A name that was typed and not chosen: the price list if it is the same word, otherwise a one-off item. */
   const typedName = (l, text) => { const x = same(text); if (x && x.code !== l.code) take(l, x); else if (!x) { l.name = text.trim(); if (l.code && l.name !== item(l.code)?.name) l.code = l.unit = ''; } };
   const tidy = (l, f) => { const n = num(l[f]); if (!isNaN(n) && l[f] !== '') l[f] = f === 'price' ? fixed(n) : String(n); };
-  /* A number box is there to be replaced: one press marks all of it, a second press places the cursor. */
-  document.addEventListener('focusin', (e) => { if (e.target.matches('input.ui-input--num')) e.target.select(); });
+  /* A number box is there to be replaced: one press marks all of it, a second press places the cursor.
+     A box that got the focus by itself is marked already, so the first press on it must leave the mark: otherwise typing 15 into 12 makes 1512. */
+  let hot = null, pressing = false;
+  document.addEventListener('mousedown', (e) => { if (e.target === hot && hot === document.activeElement && hot.selectionEnd - hot.selectionStart === hot.value.length) e.preventDefault(); hot = null; pressing = true; setTimeout(() => { pressing = false; }); }, true);
+  document.addEventListener('mouseup', () => { pressing = false; }, true);
+  document.addEventListener('focusin', (e) => { const num1 = e.target.matches('input:is(.ui-input--num, .ui-cell--num)'); if (num1 || (!pressing && e.target.matches('[data-item][aria-invalid=true]'))) e.target.select(); hot = num1 && !pressing ? e.target : null; });
   const errHtml = (say) => `<i data-ui-icon="alert sm"></i><span>${esc(say)}</span>`;
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
   /* ---- phone: one line at a time in a sheet. Every change counts at once; Done checks the line. ---- */
@@ -246,7 +251,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   let lines = [], cur = null, was = '';
   const at = (l) => lines.indexOf(l), cell = (l, f) => $(`[data-id="${l.id}"] [data-f="${f}"]`, grid);
   const ln = (el) => { const r = el.closest('[data-id]'); return r && lines.find((l) => l.id === +r.dataset.id); };
-  const bar = saveBar({ lines: () => lines, show(l, now) { if (small.matches) return sheet.open(l, `Line ${at(l) + 1}`); mend(l); const c = cell(l, fault(l)?.field ?? 'name'); c.focus(); c.closest('.ln').scrollIntoView({ block: 'nearest' }); } });
+  const bar = saveBar({ lines: () => lines, show(l, now) { if (small.matches) return sheet.open(l, `Line ${at(l) + 1} of ${lines.length}`); mend(l); const c = cell(l, fault(l)?.field ?? 'name'); c.focus(); c.closest('.ln').scrollIntoView({ block: 'nearest' }); } });
   const box = (l, i, f, label, more = '') => `<input class="ui-cell ui-cell--num" data-f="${f}" inputmode="decimal" autocomplete="off" aria-label="${label}, line ${i + 1}" value="${esc(l[f])}" ${more}>`;
   const html = (l, i) => `<div class="ln${blank(l) ? ' is-blank' : ''}" role="rowgroup" data-id="${l.id}"><div class="ui-cells__row" role="row">
       <div role="cell"><button class="grip" type="button" tabindex="-1" aria-label="Drag to move line ${i + 1}"><span>${i + 1}</span><i data-ui-icon="grip sm"></i></button></div>
@@ -254,7 +259,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
       <div role="cell">${box(l, i, 'qty', 'Quantity')}</div><div role="cell">${box(l, i, 'price', 'Price')}</div><div role="cell">${box(l, i, 'disc', 'Discount in percent')}</div>
       <div role="cell"><select class="ui-cell" data-f="tax" aria-label="GST, line ${i + 1}"><option value="gst"${l.tax === 'gst' ? ' selected' : ''}>10%</option><option value="none"${l.tax === 'none' ? ' selected' : ''}>None</option></select></div>
       <div role="cell" class="sum ui-num"></div><div role="cell"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon more" type="button" data-ui-menu="row" data-ui-align="end" aria-label="More for line ${i + 1}"><i data-ui-icon="more"></i></button></div></div></div>`;
-  const rowBad = (l) => { const f = l.seen ? fault(l) : null; return f?.field === 'price' && l.price === '' && l.odd === l.name ? { ...f, say: `Nothing has the code ${l.odd}. Pick the item, or add a price.` } : f; };
+  const rowBad = (l) => { const f = l.seen ? fault(l) : null; return f?.field === 'price' && l.price === '' && l.odd === l.name ? { ...f, field: 'name', say: `Nothing has the code ${l.odd}. Pick the item, or add a price.` } : f; };
   function mend(l) { // amount, error and unit of one line, without touching what is being typed
     const r = $(`[data-id="${l.id}"]`, grid); if (!r) return; const f = rowBad(l), a = amount(l);
     $('.sum', r).textContent = a === null ? (blank(l) ? '' : '–') : cash(a); $('.item small', r).textContent = l.unit === 'each' ? '' : l.unit;
@@ -328,13 +333,13 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
       const i = at(l); lines.splice(i, 1); lines.splice(to > i ? to - 1 : to, 0, l); draw(); ui.say(`${l.name} is now line ${at(l) + 1}`); };
     g.addEventListener('pointermove', move); g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
   });
-  by('add').onclick = () => { if (small.matches) { const l = fresh(); lines.push(l); sheet.open(l, `Line ${lines.length}`); } else { draw(); go(lines.at(-1), 'name'); } };
+  by('add').onclick = () => { if (small.matches) { const l = fresh(); lines.push(l); sheet.open(l, `Line ${lines.length} of ${lines.length}`); } else { draw(); go(lines.at(-1), 'name'); } };
 
   /* ---- phone: rows to read, one sheet to type in ---- */
   function drawRows() { rows.innerHTML = lines.map((l, i) => { const f = rowBad(l), a = amount(l); return `<li><button class="ui-list__row" type="button" data-id="${l.id}"><span class="ui-two"><span>${esc(l.name || `Line ${i + 1}`)}</span><small class="${f ? 'is-bad' : ''}">${f ? esc(f.say) : `${esc(l.qty)} × ${esc(l.price)}${+l.disc ? `, ${esc(l.disc)}% off` : ''}${l.tax === 'none' ? ', no GST' : ''}`}</small></span><span class="ui-list__end"><span class="ui-num">${a === null ? '–' : cash(a)}</span><i data-ui-icon="chevron-right sm"></i></span></button></li>`; }).join('') || '<li class="ui-list__row ui-muted">No lines yet</li>'; }
   rows.onclick = (e) => { const l = e.target.closest('button') && ln(e.target); if (l) sheet.open(l, `Line ${at(l) + 1} of ${lines.length}`); };
   const sheet = lineSheet({ changed() { drawRows(); sum(); }, remove, move(l, d) { const i = at(l), to = i + d; if (!lines[to]) return ''; lines.splice(to, 0, ...lines.splice(i, 1)); drawRows(); bar.dirty(); ui.say(`Now line ${to + 1}`); return `Line ${to + 1} of ${lines.length}`; }, closed(l) { if (blank(l)) lines = lines.filter((x) => x !== l); drawRows(); sum(); },
-    next(l) { let i = at(l) + 1; if (blank(l)) return null; if (!lines[i]) lines.push(fresh()); drawRows(); return [lines[i], `Line ${i + 1}`]; } });
+    next(l) { let i = at(l) + 1; if (blank(l)) return null; if (!lines[i]) lines.push(fresh()); drawRows(); return [lines[i], `Line ${i + 1} of ${lines.length}`]; } });
   by('s-name').addEventListener('paste', (e) => { const text = e.clipboardData.getData('text'); if (!isRows(text)) return; e.preventDefault(); picks.close(); by('sheet').close(); if (!lines.length || !blank(lines.at(-1))) lines.push(fresh()); pasteRows(lines.at(-1), text); });
   small.addEventListener('change', draw);
 

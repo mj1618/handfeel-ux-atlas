@@ -96,9 +96,8 @@ One column. The button goes under the text of its row, 44 px high. In the ready 
 
 ## Tested by agents, not by people
 
-- Feel: The title answers “can I start?” before the list is read, and “You can send invoices now” comes early.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 6.2 of 7
-- Easy: Knowing what is left, and for what; Seeing that the rest can wait; Correcting what the bank refused
-- Hard: Reaching an optional step early: every required one comes first; Locked optional lines do nothing when pressed
-- Still open: Pressing a locked optional line gives no answer; the reason is in the heading above it.
+- Feel: The clearest answer to “what do I still have to do?”. The moment of being ready comes early and feels earned.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.6 of 7
+- Easy: Knowing what is really needed; Doing an optional step early; Leaving and coming back
+- Hard: The minutes cover the required steps only, so the whole job looks shorter than it is
 - Verdict: ship

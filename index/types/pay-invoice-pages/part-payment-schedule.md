@@ -4,7 +4,7 @@
 The price as a list of dated payments. The one due now is open, ready to pay.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Large jobs paid in steps: building, joinery, events, travel, treatment plans, custom orders.
 - Avoid when: There is one payment. If only a deposit was taken, one line on a normal invoice says it.
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. The payments from first to last. Each has a mark, a name with its share, the amount, the due day and what sets it off
 4. Paid ones: day, how, and a receipt button
 5. The one due now is open: this payment or everything left, card or bank transfer, receipt address, button
-6. Later ones: "Nothing to do yet. We email you a week before."
+6. Later ones: "Nothing to do yet. We email you a week before." With everything left chosen: "Included in what you pay now."
 7. Beside it: what the whole price is for, line by line, and the invoice
 
 ## Flow
@@ -89,3 +89,12 @@ One column. The bar with the shares stays on top, the list follows, and what the
 - [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
 - [Project timeline](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+
+## Tested by agents, not by people
+
+- Feel: Clear about where you are in a long job. The open payment is long, but nothing in it is a riddle.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 4.8 of 7
+- Easy: What is paid, due now and later is plain at once; Only the payment due now is chosen, so nobody pays all by mistake
+- Hard: At 1280 by 860 the Pay button is below the first screen; No way to ask a question or pass it on, only the phone number
+- Still open: Pay is below the fold on a laptop; No question to the sender and no way to hand it to a colleague on the page
+- Verdict: ship

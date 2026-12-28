@@ -73,15 +73,21 @@ const MONTHS = ui.date.MONTHS, BUYERS = [[HOTEL, 5200], ['Marchetti Catering', 3
 const SEASON = [.9, .92, 1, .98, 1.02, .95, .97, 1.04, 1.06, 1.1, 1.18, 1.05];
 /* What a customer bought in a month of 2026, without GST. No customer means all of them. */
 const sales = (month, who) => BUYERS.reduce((n, [name, base], c) => n + (who && who !== name ? 0 : Math.round(base * SEASON[month] * (1 + ((c * 7 + month * 11) % 9 - 4) / 50))), 0);
-const whoIn = (q) => { const t = q.toLowerCase(); return BUYERS.find(([n]) => t.includes(n.toLowerCase()))?.[0] ?? BUYERS.find(([n]) => t.includes(n.split(' ')[n.startsWith('The ') ? 1 : 0].toLowerCase()))?.[0]; };
+const first = (n) => n.split(' ')[n.startsWith('The ') ? 1 : 0];
+/* The customer a question names. Of two with the same first word, the one that owes something. */
+const whoIn = (q) => { const l = BUYERS.map(([n]) => n), some = l.filter((n) => new RegExp(`\\b${first(n)}\\b`, 'i').test(q)); return l.find((n) => q.toLowerCase().includes(n.toLowerCase())) ?? some.find((n) => OVERDUE.some((i) => i.who === n)) ?? some[0]; };
 const days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
 const reminder = (i) => `Hello, invoice ${i.no} for ${money(i.sum)} was due on ${i.due} and is still open. Could you tell us when to expect the payment? If it is already on its way, please ignore this.`;
 
 /* A prepared answer. Blocks: text with **strong** words, { quote }, { rows: [[name, detail, amount]] }, { from }. */
 function answer(q) {
   const t = q.toLowerCase(), who = whoIn(q), of = OVERDUE.find((i) => i.who === who);
-  if (/remind|draft|write|letter|email/.test(t)) { const i = of ?? OVERDUE[0]; return ['Here is a draft. I have not sent it.', { quote: reminder(i) }, { from: `From ${i.no}` }]; }
-  if (/compare|sales|sold|sell|revenue|best/.test(t)) {
+  if (/remind|draft|write|letter|email/.test(t)) {
+    const to = who ?? q.match(/\b(?:to|for)\s+((?:[A-Z][\w’']*\s?)+)/)?.[1].trim();
+    if (to && !of) return [who ? `**${who} has nothing overdue,** so I wrote nothing.` : `**You have no customer called ${to},** so I wrote nothing.`, { from: 'From your customers and invoices, today' }];
+    const i = of ?? OVERDUE[0]; return [of ? `Here is a draft to **${i.who}**. I have not sent it.` : `You named nobody, so this draft is to **${i.who}**, late the longest. I have not sent it.`, { quote: reminder(i) }, { from: `From ${i.no}` }];
+  }
+  if (/compare|sales|sold|sell|buy|bought|revenue|best/.test(t)) {
     const said = MONTHS.map((m, i) => [t.indexOf(m.toLowerCase()), i]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0]).map(([, i]) => i), [a, b] = [said[0] ?? 11, said[1] ?? Math.max(0, (said[0] ?? 11) - 1)], x = sales(a, who), y = sales(b, who), up = Math.round((x / y - 1) * 100);
     return [`**${MONTHS[a]} came to ${money(x)}${a === 11 ? ' so far' : ''}, ${up === 0 ? 'about the same as' : `${Math.abs(up)}% ${up > 0 ? 'more' : 'less'} than`} ${MONTHS[b]}.**`, { rows: [[MONTHS[a], a === 11 ? '1 to 28 December' : '2026', money(x)], [MONTHS[b], '2026', money(y)]] }, { from: `${who ?? 'All customers'}, without GST` }];
   }
@@ -94,6 +100,7 @@ const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const block = (b) => typeof b === 'string' ? `<p>${strong(b)}</p>` : b.quote ? `<blockquote>${esc(b.quote)}</blockquote>` : b.from ? `<p class="from">${esc(b.from)}</p>` : `<ul class="ui-list ui-list--flush">${b.rows.map(([n, d, a]) => `<li class="ui-list__row"><span class="ui-two"><span>${esc(n)}</span><small>${esc(d)}</small></span><span class="ui-list__end ui-num">${esc(a)}</span></li>`).join('')}</ul>`;
 /* The question, then the answer, piece by piece. stop() keeps what is there; carryOn() writes the rest. */
 function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through your invoices', done, now } = {}) {
+  if (!now) $$('[data-more]', talk).forEach((p) => { p.textContent = 'You stopped it here.'; }); // one answer at a time
   if (q) talk.insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(q)}${about ? `<small>${esc(about)}</small>` : ''}</div>`);
   const el = document.createElement('div'); el.className = 'reply'; talk.append(el);
   if (now) { el.innerHTML = blocks.map(block).join(''); return { el, stop() {} }; }
@@ -104,7 +111,7 @@ function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through
     if (at < blocks.length) { el.insertAdjacentHTML('beforeend', block(blocks[at++])); show(); timer = setTimeout(step, 700); } else { ui.say('The answer is ready.'); done?.(true); }
   };
   timer = setTimeout(step, 1400); show();
-  return { el, stop() { clearTimeout(timer); $('.doing', el)?.remove(); el.insertAdjacentHTML('beforeend', `<p class="from">You stopped it here. <button class="words" type="button">Carry on</button></p>`); const more = el.lastElementChild; $('button', more).onclick = () => { more.remove(); done?.(false); step(); }; ui.say('Stopped. What was written is kept.'); done?.(true); } };
+  return { el, stop() { clearTimeout(timer); $('.doing', el)?.remove(); el.insertAdjacentHTML('beforeend', `<p class="from" data-more>You stopped it here. <button class="words" type="button">Carry on</button></p>`); const more = el.lastElementChild; $('button', more).onclick = () => { more.remove(); done?.(false); step(); }; ui.say('Stopped. What was written is kept.'); done?.(true); } };
 }
 
 /* The box. Grows with the text, sends with Enter, and its Send button becomes Stop while an answer is on its way. */
@@ -151,22 +158,26 @@ const LINE = {
 };
 let steps, notes, waiting, later, phase, style, extra, timer, open, serial = 0; // phase: working, stopping, stopped, finished
 const box = promptBox($('#dock'), {
-  label: 'Say something to the work in progress', placeholder: '', start: '', typed: () => draw(),
-  end: `<button class="ui-btn" type="button" id="later">Do it after</button>`, send: (text) => tell(text),
+  label: 'Say something to the work in progress', placeholder: '', start: '', typed: () => draw(), whileBusy: () => box.note('An answer is being written. Stop it first, or wait a moment.'),
+  end: `<button class="ui-btn" type="button" id="later">After this job</button>`, send: (text) => tell(text),
 });
 $('#dock').insertAdjacentHTML('afterbegin', '<ul class="wait" id="wait" aria-label="Waiting to be read"></ul>');
 const doing = () => steps.find((s) => s.state === 'now'), todo = () => steps.filter((s) => s.state === 'todo' || s.state === 'now'), done = () => steps.filter((s) => s.state === 'done');
 /* What a remark means here. The demo understands length, tone, leaving somebody out, and adding a line. */
 function meaning(text) {
   const t = text.toLowerCase(), out = OVERDUE.find((i) => i.who.toLowerCase().split(/\s+/).some((w) => w.length > 4 && t.includes(w)));
+  if (/\b(only|just)\b/.test(t) && out) return { only: out.no, says: '' };
   if (/skip|leave out|without|not? |except|ignore/.test(t) && out) return { skip: out.no, says: `Leaving out ${out.who}` };
   if (/short|brief|less|word|sentence/.test(t)) return { style: 'short', says: 'Writing them shorter' }; if (/firm|strict|hard|serious/.test(t)) return { style: 'firm', says: 'Writing them firmer' }; if (/friend|nice|kind|soft|warm|polite/.test(t)) return { style: 'friendly', says: 'Writing them friendlier' };
   if (/phone|number|call/.test(t)) return { extra: 'Our number is 03 5550 0142.', says: 'Adding the phone number' }; if (/bank|account|pay(ment)? (link|details)|link/.test(t)) return { extra: 'You can pay from the link on the invoice.', says: 'Adding how to pay' };
-  return { says: 'Keeping that in mind' };
+  if (/\?$|^(who|what|when|where|why|how|which|is|are|do|does|did|can)\b/.test(t.trim())) return { answers: answer(text).filter((b) => typeof b === 'string').join(' ').replaceAll('**', '') };
+  return { says: 'Nothing changed: it is not clear what to do differently. Say it another way, or press Stop' };
 }
 function tell(text) {
   box.set('');
   if (phase === 'finished') { run(text); return; }
+  const m = meaning(text); // a question is answered at once, beside the work
+  if (m.answers) { notes.push({ after: done().length, text, answers: m.answers }); ui.say(m.answers); draw(); return; }
   waiting.push({ id: ++serial, text }); ui.say(phase === 'stopped' ? 'Read when you carry on.' : 'Read after the reminder it is writing now.');
   if (phase === 'stopped') carryOn(); else draw();
 }
@@ -175,6 +186,7 @@ function takeIn() { // between two steps, never in the middle of one
   for (const w of waiting.splice(0)) {
     const m = meaning(w.text), before = done().map((s) => s.no); if (m.style) style = m.style; if (m.extra) extra = m.extra;
     const s = m.skip && steps.find((x) => x.no === m.skip); let says = m.says; if (s?.state === 'todo') s.state = 'skipped'; else if (s) says = `${s.who} was written already. It is not sent, so you can leave it out later`;
+    if (m.only) { const l = todo().filter((x) => x.no !== m.only), it = steps.find((x) => x.no === m.only); l.forEach((x) => { x.state = 'skipped'; }); says = `${it.state === 'done' ? `${it.who} is written already` : `Only ${it.who} from here`}. ${l.length} left out`; }
     notes.push({ after: before.length, text: w.text, says, redo: (m.style || m.extra) && before.length ? before : null }); ui.say(`Read. ${says}.`);
   }
 }
@@ -192,7 +204,7 @@ function draw() {
   $('#job-p').textContent = busy ? `${d} of ${all} written, ${left > 1 ? `about ${Math.max(1, Math.round(left * 5 / 10) * 10)} seconds left` : 'nearly done'}. Nothing is sent.` : phase === 'stopped' ? `Stopped. ${d} written and kept, ${left} not started. Nothing was sent.` : `All ${all} are written. Nothing was sent.`;
   $('#bar').value = d; $('#bar').max = all;
   const h = $('#halt'); h.hidden = phase === 'finished'; if (h.dataset.is !== phase) { h.dataset.is = phase; h.innerHTML = busy ? `${icon('stop')}Stop` : `${icon('play')}Carry on`; }
-  let n = 0; const told = (at) => notes.filter((x) => x.after === at && !x.shown && (x.shown = 1)).map((x) => `<li class="is-told"><div class="told"><span>You: <b>${esc(x.text)}</b></span><span class="ui-muted">Read. ${esc(x.says)}.</span>${x.redo ? `<button class="words" type="button" data-redo="${notes.indexOf(x)}">Redo the ${x.redo.length === 1 ? 'one' : x.redo.length} before it</button>` : ''}</div></li>`).join('');
+  let n = 0; const told = (at) => notes.filter((x) => x.after === at && !x.shown && (x.shown = 1)).map((x) => `<li class="is-told"><div class="told"><span>You: <b>${esc(x.text)}</b></span><span class="ui-muted">${x.answers ? esc(x.answers) : `Read. ${esc(x.says)}.`}</span>${x.redo ? `<button class="words" type="button" data-redo="${notes.indexOf(x)}">Redo the ${x.redo.length === 1 ? 'one' : x.redo.length} before it</button>` : ''}</div></li>`).join('');
   notes.forEach((x) => { x.shown = 0; }); const at = document.activeElement?.dataset?.open;
   $('#steps').innerHTML = steps.map((s) => { const row = s.state === 'done' ? `<li><button class="step" type="button" data-open="${s.no}" aria-expanded="${open === s.no}">${icon('check')}<span class="step__name">${esc(s.who)}</span><small>${s.again ? 'Written again' : 'Written'}</small></button>${open === s.no ? `<blockquote>${esc(s.text)}</blockquote>` : ''}</li>` : s.state === 'now' ? `<li><div class="step" aria-current="step"><span class="ui-spinner" aria-hidden="true"></span><span class="step__name">${esc(s.who)}</span><small>Writing</small></div></li>` : `<li class="is-todo"><div class="step"><i></i><span class="step__name">${esc(s.who)}</span><small>${s.state === 'skipped' ? 'Left out' : ''}</small></div></li>`; const before = told(n); if (s.state === 'done') n++; return before + row; }).join('') + told(n);
   if (at) $(`[data-open="${at}"]`)?.focus();

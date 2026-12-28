@@ -8,7 +8,7 @@ const { repo, scratch, date, types, notes = '' } = args
 const S = { type: 'object', required: ['built', 'existing', 'leftOut'], properties: { built: { type: 'array', items: { type: 'object', required: ['id', 'device', 'idea'], properties: { id: { type: 'string' }, device: { type: 'string' }, idea: { type: 'string' } } } }, existing: { type: 'array', items: { type: 'string' }, description: 'ids of pieces that already do it' }, leftOut: { type: 'array', items: { type: 'string' }, description: 'device: reason' }, problems: { type: 'string' } } }
 const T = { type: 'object', required: ['ok', 'open'], properties: { ok: { type: 'array', items: { type: 'string' } }, open: { type: 'array', items: { type: 'string' }, description: 'id: unsolved major problem' } } }
 const stage = (file, ids, key) => `Your full instructions are in ${repo}/prompts/${file}, below the "---" line. Read that file first and follow it exactly.
-Placeholder values: {{REPO}}=${repo} {{BATCH}}=${key} {{IDS}}=${ids.join(', ')} {{SCRATCH}}=${scratch}/${key} {{DATE}}=${date}
+Placeholder values: {{REPO}}=${repo} {{BATCH}}=${key} {{IDS}}=${ids.join(', ')} {{SCRATCH}}=${scratch}/${key} {{DATE}}=${date} {{BLIND}}=none
 These are device versions of a web type. Also apply docs/webkit-spec.md section 4.1: clear in five seconds, everyday content. ${notes}`
 const chunk = (a, n) => a.reduce((r, x, i) => (i % n ? r[r.length - 1].push(x) : r.push([x]), r), [])
 const out = await pipeline(types,

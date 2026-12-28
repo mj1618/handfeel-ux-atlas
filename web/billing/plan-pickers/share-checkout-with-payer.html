@@ -53,7 +53,7 @@
     .cols, #track .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
     .panel { padding: var(--sp-4); }
     .head2 .ui-segment { width: 100%; display: flex; } .head2 .ui-segment > button { flex: 1; }
-    #ask .cols > .left { display: contents; } #ask .mail { order: 3; }
+    #ask .cols > .left { display: contents; }
   }
   @media (max-width: 640px) { .ui-segment > button { height: 44px; } .acts .ui-btn { flex: 1 1 auto; } .mail > summary { min-height: 44px; } }
   @media (max-width: 480px) { .top__who { display: none; } #sides-l { position: absolute; clip-path: inset(50%); } }
@@ -62,7 +62,7 @@
 <body>
 <header class="top">
   <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
-  <span class="ui-row" id="me"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+  <span class="ui-row" id="me"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" id="me-a" aria-label="Signed in as Imogen Kaur">IK</span></span>
 </header>
 <div class="sides" id="sides" hidden><span class="ui-small ui-muted" id="sides-l">See both screens</span><span class="ui-segment" role="group" aria-labelledby="sides-l" id="side"><button type="button" value="asker" aria-pressed="true">Imogen, who asks</button><button type="button" value="payer" aria-pressed="false" id="side-p">Dana, who pays</button></span></div>
 
@@ -163,7 +163,7 @@ const GRACE = addDays(today, 14), ENDS = addDays(today, 30); // the team works o
 const KNOWN = { 'dana@harrowfinch.example': 'Dana' }; // a name only when we know it, never guessed from an address
 const DRAFT = 'Our trial has ended. We plan 6 projects here with 12 people and want to keep going.';
 const MAIL = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/;
-let pick, by, req, side, editing = false; // req: the request that was sent, or null
+let pick, by, req, side, editing = false, member = ''; // req: the request that was sent, or null
 let code = 'HF-7Q2K';
 const codeFor = (to) => (!req || (live() && to === req.to) ? code : code === 'HF-7Q2K' ? 'HF-3M9T' : 'HF-7Q2K');
 const cost = (r = { pick, by }) => priceOf(plan(r.pick), r.by, US.members), every = (r) => (r.by === 'year' ? 'every year' : 'every month');
@@ -224,6 +224,9 @@ function drawAsk() {
   $('#mail-link').textContent = `worklist.example/pay/${codeFor(to)}`;
   $('#mail-safe').innerHTML = 'Not sure this is real? Ask Imogen, or go to worklist.example/pay yourself and type <span style="white-space:nowrap">' + codeFor(to) + '</span>.';
 }
+// In one column the email stands before the button, so it is seen before it goes.
+const narrow = matchMedia('(max-width: 860px)'), placeMail = () => (narrow.matches ? $('#p-other .go').before($('#mail')) : $('#ask .left').append($('#mail')));
+narrow.addEventListener('change', placeMail); placeMail();
 $('#list').addEventListener('change', (e) => { pick = e.target.value; drawAsk(); });
 $('#period').addEventListener('ui:change', (e) => { by = e.detail.value; drawAsk(); });
 $('#who').addEventListener('change', drawAsk); $('#who').addEventListener('input', drawAsk);
@@ -327,6 +330,12 @@ $('#noform').addEventListener('submit', (e) => {
   ui.close('no'); req = { ...req, status: why === 'stranger' ? 'stranger' : 'declined', why, reply: $('#reply').value.trim() }; draw();
 });
 function drawEnd() {
+  // Somebody who may not change the plan: who can, what happens meanwhile, and one way to ask. No form, no prices to weigh.
+  if (member) {
+    $('#end-t').textContent = 'Only Imogen can choose a plan'; $('#end-l').textContent = `Your trial has ended. You can work as before until ${day(GRACE)}. After that, reading only.`;
+    $('#end-f').innerHTML = row('Who can', 'Imogen Kaur, owner<small>imogen@harrowfinch.example</small>') + row('Your role', 'Member'); $('#end-f').hidden = $('#end-a').hidden = false;
+    $('#end-a').innerHTML = member === 'asked' ? '<button class="ui-btn" type="button" disabled>Asked today</button>' : btn('nudge', 'Ask Imogen to choose', 'ui-btn--primary'); return;
+  }
   const r = req, p = plan(r.pick), sum = money(cost(r));
   const [t, l, f = '', a = ''] = {
     paid: [`Paid ${sum}. Thank you`, `${p.name} has started for ${US.name}, and Imogen has been told.`,
@@ -340,15 +349,15 @@ function drawEnd() {
   }[r.status];
   $('#end-t').textContent = t; $('#end-l').innerHTML = l; $('#end-f').innerHTML = f; $('#end-f').hidden = !f; $('#end-a').innerHTML = a; $('#end-a').hidden = !a;
 }
-$('#end-a').addEventListener('click', (e) => { const w = e.target.closest('[data-do]')?.dataset.do; if (w === 'back') { req.status = 'opened'; how = 'card'; draw(); } if (w === 'wants') { req.wants = true; draw(); } });
+$('#end-a').addEventListener('click', (e) => { const w = e.target.closest('[data-do]')?.dataset.do; if (w === 'back') { req.status = 'opened'; how = 'card'; draw(); } if (w === 'wants') { req.wants = true; draw(); } if (w === 'nudge') { member = 'asked'; draw(); ui.toast('Imogen gets an email'); } });
 
 /* Which page is on the screen */
 function draw(focus) {
   if (side === 'payer' && req.status === 'waiting') req.status = 'opened';
-  const view = side === 'payer' ? (req.status === 'opened' ? 'pay' : 'end') : !req || editing || req.status === 'withdrawn' ? 'ask' : 'track';
+  const view = member ? 'end' : side === 'payer' ? (req.status === 'opened' ? 'pay' : 'end') : !req || editing || req.status === 'withdrawn' ? 'ask' : 'track';
   for (const v of ['ask', 'track', 'pay', 'end']) $(`#${v}`).hidden = v !== view;
-  $('#me').hidden = side === 'payer';
-  $('#sides').hidden = !req || (req.status === 'mine' && !req.asked);
+  $('#me').hidden = side === 'payer'; $('#me-a').textContent = member ? 'TB' : 'IK'; $('#me-a').setAttribute('aria-label', `Signed in as ${member ? 'Tom Barrett' : 'Imogen Kaur'}`);
+  $('#sides').hidden = !!member || !req || (req.status === 'mine' && !req.asked);
   $$('#side button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === side)));
   $('#side-p').textContent = req?.to && nameOf(req.to) !== req.to ? `${nameOf(req.to)}, who pays` : 'The payer';
   if (view === 'pay' && !$('#rc').value) $('#rc').value = req.to;
@@ -360,7 +369,7 @@ $('#side').addEventListener('ui:change', (e) => { clearToasts(); side = e.detail
 
 document.addEventListener('ui:state', () => {
   const s = ui.state;
-  pick = 'pro'; by = 'month'; req = null; code = 'HF-7Q2K'; side = 'asker'; editing = false; how = 'card';
+  pick = 'pro'; by = 'month'; req = null; code = 'HF-7Q2K'; side = 'asker'; editing = false; how = 'card'; member = s === 'no-permission' ? 'yes' : '';
   $('#to').value = 'dana@harrowfinch.example'; $('#note').value = DRAFT; $('#who [value=other]').checked = true; $('#rc').value = ''; $('#refused').hidden = true;
   $('#mail').open = innerWidth > 860;
   const sent = { pick, by, to: $('#to').value, note: DRAFT, status: 'waiting' };

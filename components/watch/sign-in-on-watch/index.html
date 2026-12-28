@@ -14,7 +14,7 @@
   .siw-page::-webkit-scrollbar { display: none; }
   .siw-page.is-mid { justify-content: center; }
   .siw h1 { margin: 0; padding: 0 14px; font-size: 16px; line-height: 20px; font-weight: 600; }
-  .siw h1:focus { outline: 0; }
+  .siw h1:focus { outline: 0; } .siw h1.is-long { padding: 0; }
   .siw p { margin: 0; padding: 0 6px; font-size: 13px; line-height: 17px; color: var(--text-muted); }
   .siw button { flex: none; min-height: 44px; width: 100%; border: 0; border-radius: 22px; padding: 4px 14px; background: var(--surface-2); color: var(--text); font-size: 15px; line-height: 18px; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: transform var(--dur-1) var(--ease-out); }
   .siw button:active { transform: scale(.96); }
@@ -24,7 +24,7 @@
   .siw button.is-row small { display: block; font-size: 12px; line-height: 15px; font-weight: 400; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .siw button.is-line { background: none; color: var(--accent); }
   .siw-who { display: flex; align-items: center; gap: 9px; padding: 4px 4px 6px; text-align: left; }
-  .siw-who span { min-width: 0; } .siw-who b { display: block; font-size: 16px; font-weight: 600; }
+  .siw-who span { min-width: 0; } .siw-who b, .siw .siw-who h1 { display: block; padding: 0; font-size: 16px; line-height: 18px; font-weight: 600; }
   .siw-who small { display: block; font-size: 12px; line-height: 15px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .siw-face { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--accent-2); color: var(--on-accent-2); font-size: 16px; font-weight: 600; font-style: normal; }
   .siw-ring { position: relative; width: 84px; height: 84px; margin: 0 auto 6px; display: grid; place-items: center; }
@@ -34,8 +34,8 @@
   .siw-ring svg { width: 40px; height: 40px; }
   @keyframes siw-turn { to { transform: rotate(1turn); } }
   .siw button.siw-code { min-height: 0; background: none; border-radius: 12px; padding: 0; font-family: var(--font-mono); font-size: 36px; line-height: 42px; letter-spacing: .1em; font-weight: 600; }
-  .siw p.siw-url { color: var(--text); font-weight: 600; padding: 0; }
-  .siw-big { font-size: 50px; line-height: 56px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .siw-pair { flex: none; display: grid; grid-template-columns: 1.15fr 1fr; gap: 6px; } .siw .siw-pair button { padding: 4px; font-size: 14px; }
+  .siw-big { font-size: 44px; line-height: 56px; letter-spacing: -.02em; font-weight: 600; font-variant-numeric: tabular-nums; }
   .siw p b { color: var(--text); font-weight: 600; }
   @media (prefers-reduced-motion: reduce) { .siw button { transition: none; } .siw-ring::after { animation: none; border-color: var(--accent); } }
 </style>
@@ -48,38 +48,40 @@
   const PEOPLE = { anna: ['Anna Keller', 'anna@keller.example', 'AK'], studio: ['Keller Studio', 'info@keller.example', 'KS'] };
   const tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.500l5.500 5.500L20 7"/></svg>';
   const phone = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M11 18.500h2"/></svg>';
-  let me = null, who = 'anna', at = 'ask', from = 'ask', timer = 0, clock = 0;
-  let phoneNear = false, saved = 5 * 3600 + 20 * 60, ran = 0, running = false, unsaved = false;
-  const hm = (s) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}`;
-  const ms = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  let kept = 0, me = null, who = 'anna', at = 'ask', from = 'ask', timer = 0, clock = 0;
+  let phoneNear = false, ran = 0, running = false, unsaved = false, shownAt = 0;
+  const saved = { anna: 5 * 3600 + 20 * 60, studio: 2 * 3600 + 5 * 60 };
+  /* One format for the timer and the day, so a saved time can be seen in the sum. */
+  const hms = (s) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   const b = (go, text, cls = '') => `<button type="button" data-go="${go}" class="${cls}">${text}</button>`;
   const face = () => `<i class="siw-face" aria-hidden="true">${PEOPLE[who][2]}</i>`;
 
   const PAGES = {
-    ask: () => `<h1 tabindex="-1">${unsaved ? `Sign in to keep ${ms(ran)}` : 'Sign in to Plainbook'}</h1>
+    ask: () => `<h1 tabindex="-1" class="is-long">${unsaved ? `Sign in to keep ${hms(ran)}` : 'Sign in to Plainbook'}</h1>
       <div class="siw-who">${face()}<span><b>${PEOPLE[who][0]}</b><small>${PEOPLE[who][1]}</small></span></div>
-      ${b('sign', 'Sign in', 'is-main')}<p>No password. Your watch is unlocked.</p>${b('ways', 'Other ways')}${b('guest', 'Not now', 'is-line')}`,
+      ${b('sign', 'Sign in', 'is-main')}<p>No password. Your watch is unlocked.</p><div class="siw-pair">${b('ways', 'Other ways')}${b('guest', 'Not now')}</div>`,
     ways: () => { const o = who === 'anna' ? 'studio' : 'anna'; return `<h1 tabindex="-1">Other ways</h1>
       ${b('other', `${PEOPLE[o][0]}<small>${PEOPLE[o][1]}</small>`, 'is-row')}${b('phone', 'Use my phone<small>Say yes there</small>', 'is-row')}${b('code', 'Show a code<small>Type it on any device</small>', 'is-row')}${b('ask', 'Back', 'is-line')}`; },
     phone: () => `<div class="siw-ring">${phone}</div><h1 tabindex="-1">Look at your phone</h1><p>Say yes there to sign in this watch.</p>${b('ways', 'Cancel')}`,
     far: () => `<h1 tabindex="-1">Your phone is out of reach</h1><p>Bring it closer, or use a code.</p>${b('phone', 'Try again', 'is-main')}${b('code', 'Show a code')}`,
-    code: () => `<p>On any phone or computer, open</p><p class="siw-url">plainbook.example/go</p>
+    code: () => `<p>On any phone or computer, open</p><h1 tabindex="-1" class="is-long">plainbook.example/go</h1>
       <button type="button" class="siw-code" data-go="typed" aria-label="Your code: B D W P, H Q P K">BDWP<br>HQPK</button><p>Works until 10:52</p>${b('ways', 'Cancel')}`,
     sign: () => `<div class="siw-ring">${face()}</div><h1 tabindex="-1">Signing in…</h1>`,
     done: () => `<div class="siw-ring is-done">${tick}</div><h1 tabindex="-1">Signed in</h1><p>${PEOPLE[who][0]}</p>`,
-    home: () => `<h1 tabindex="-1">${running ? 'Timer' : me ? 'Hours today' : 'Timer'}</h1><div class="siw-big" id="siw-n">${running ? ms(ran) : me ? hm(saved) : ms(ran)}</div>
-      ${b('timer', running ? 'Stop' : 'Start timer', 'is-main')}<p>${me ? 'Website redesign' : 'Works without an account'}</p>${me ? b('me', `${PEOPLE[who][0]}<small>Signed in</small>`, 'is-row') : b('ask', 'Sign in')}`,
-    me: () => `<div class="siw-who">${face()}<span><b>${PEOPLE[who][0]}</b><small>${PEOPLE[who][1]}</small></span></div><p>You stay signed in while the watch is on your wrist and unlocked.</p>${b('out', 'Sign out')}${b('home', 'Back', 'is-line')}`,
-    kept: () => `<div class="siw-ring is-done">${tick}</div><h1 tabindex="-1">Signed in</h1><p>Your <b>${ms(ran)}</b> is saved to Website redesign.</p>`,
+    home: () => `<h1 tabindex="-1">${me && !running ? 'Hours today' : 'Timer'}</h1><div class="siw-big" id="siw-n">${hms(me && !running ? saved[me] : ran)}</div>
+      ${b('timer', running ? 'Stop' : unsaved ? 'Continue timer' : 'Start timer', 'is-main')}<p>${me ? 'Website redesign' : unsaved ? 'Kept on this watch only' : 'Works without an account'}</p>${me ? b('me', `${PEOPLE[who][0]}<small>Signed in</small>`, 'is-row') : b('ask', 'Sign in')}`,
+    me: () => `<div class="siw-who">${face()}<span><h1 tabindex="-1">${PEOPLE[who][0]}</h1><small>${PEOPLE[who][1]}</small></span></div><p>You stay signed in while the watch is on your wrist and unlocked.</p>${b('out', 'Sign out')}${b('home', 'Back', 'is-line')}`,
+    kept: () => `<div class="siw-ring is-done">${tick}</div><h1 tabindex="-1">Signed in</h1><p>Your <b>${hms(kept)}</b> is saved to Website redesign.</p>`,
   };
   const MID = ['phone', 'sign', 'done', 'kept', 'far'];
 
   function show(next, quiet) {
     clearTimeout(timer);
+    if (next !== at) shownAt = performance.now();
     at = next;
     root.innerHTML = `<div class="siw-page ${MID.includes(at) ? 'is-mid' : ''}">${PAGES[at]()}</div>`;
     if (!hf.preview && !quiet) (root.querySelector('h1') || root.querySelector('button')).focus({ preventScroll: true });
-    const then = (ms, go) => { timer = setTimeout(go, ms); };
+    const then = (wait, go) => { timer = setTimeout(go, wait); };
     if (at === 'sign') then(1100, signedIn);
     if (at === 'done' || at === 'kept') then(1700, () => show('home'));
     if (at === 'phone') then(2600, () => { if (phoneNear) signedIn(); else { phoneNear = true; show('far'); } });
@@ -87,22 +89,23 @@
   function signedIn() {
     me = who;
     navigator.userActivation?.hasBeenActive && navigator.vibrate?.(30);
-    if (unsaved) { saved += ran; unsaved = false; show('kept'); hf.announce('Signed in. Your time is saved.'); } else { show('done'); hf.announce(`Signed in as ${PEOPLE[who][0]}`); }
+    if (unsaved) { kept = ran; saved[me] += ran; ran = 0; unsaved = false; show('kept'); hf.announce('Signed in. Your time is saved.'); } else { show('done'); hf.announce(`Signed in as ${PEOPLE[who][0]}`); }
   }
   function act(go) {
     if (go === 'other') { who = who === 'anna' ? 'studio' : 'anna'; show('sign'); }
     else if (go === 'typed') show('sign');
-    else if (go === 'guest') { unsaved = false; show('home'); }
-    else if (go === 'out') { me = null; ran = 0; running = false; show('ask'); }
+    else if (go === 'guest') show('home');
+    else if (go === 'out') { clearInterval(clock); if (running) saved[me] += ran; me = null; ran = 0; running = false; show('ask'); hf.announce('Signed out'); }
     else if (go === 'timer') {
       running = !running;
       clearInterval(clock);
-      if (running) { ran = 0; clock = setInterval(() => { ran++; const n = document.getElementById('siw-n'); if (n && at === 'home') n.textContent = ms(ran); }, 1000); show('home'); }
-      else if (me) { saved += ran; show('home'); }
+      if (running) { if (!unsaved) ran = 0; unsaved = false; clock = setInterval(() => { ran++; const n = document.getElementById('siw-n'); if (n && at === 'home') n.textContent = hms(ran); }, 1000); show('home'); }
+      else if (me) { saved[me] += ran; ran = 0; show('home'); hf.announce('Time saved'); }
       else { unsaved = ran > 0; show(unsaved ? 'ask' : 'home'); }
     } else show(go);
   }
-  root.addEventListener('click', (e) => { const el = e.target.closest('[data-go]'); if (el) act(el.dataset.go); });
+  /* The second press of a double press must not hit what has just slid under the finger. */
+  root.addEventListener('click', (e) => { if (performance.now() - shownAt < 450) return; const el = e.target.closest('[data-go]'); if (el) act(el.dataset.go); });
   /* The crown scrolls. Synthetic wheel events do not, so it is done here for both. */
   addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); root.firstElementChild.scrollBy({ top: e.deltaY, behavior: 'instant' }); }, { passive: false });
   addEventListener('keydown', (e) => {

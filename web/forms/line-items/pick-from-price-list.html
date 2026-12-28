@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<html lang="en-AU" data-ui-toasts="left" data-theme="plain" data-today="2026-12-28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,7 +27,7 @@
   @media (max-width: 480px) { #picks { width: calc(100vw - 32px); } #picks .ui-option { min-height: 48px; } }
   .work { display: grid; grid-template-columns: 150px minmax(0, 1fr) 400px; gap: var(--sp-6); align-items: start; }
   .cats { position: sticky; top: 16px; display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; } .cats button { width: 100%; min-height: 32px; padding: 5px 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); font: inherit; text-align: left; cursor: pointer; } .cats button:hover { background: var(--wash-1); color: var(--text); } .cats button[aria-pressed="true"] { background: var(--wash-2); color: var(--text); font-weight: var(--fw-medium); }
-  .seek { position: sticky; top: 0; z-index: 3; display: grid; gap: 6px; padding: 16px 0 10px; margin-top: -16px; background: var(--surface); }
+  .seek .ui-input:not(:placeholder-shown) ~ .ui-kbd { display: none; } .seek { position: sticky; top: 0; z-index: 3; display: grid; gap: 6px; padding: 16px 0 10px; margin-top: -16px; background: var(--surface); }
   .goods { border-top: 1px solid var(--line-press); } .goods h3 { margin: 0; padding: 18px 0 6px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); }
   .good { display: grid; grid-template-columns: minmax(0, 1fr) 84px 116px; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px 8px; margin-inline: -8px; scroll-margin-block: 110px 90px; } .good + .good { box-shadow: inset 0 1px var(--line); } .good.is-active { background: var(--wash-2); border-radius: var(--r-md); }
   .good > .ui-btn, .good > .ui-stepper { justify-self: end; } .good .ui-stepper > .ui-input.ui-input { width: 44px; height: 30px; } .good .ui-stepper > .ui-btn { --_h: 30px; }
@@ -37,7 +37,7 @@
   @media (max-width: 1100px) { .work { grid-template-columns: minmax(0, 1fr) 340px; } .cats { position: static; grid-column: 1 / -1; display: flex; overflow-x: auto; gap: 6px; padding-bottom: 4px; } .cats button { width: auto; white-space: nowrap; border: 1px solid var(--line-press); } }
   @media (max-width: 860px) {
     .work { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .side { position: static; max-height: none; border: 0; } .side h2, .side .ui-totals { padding-inline: 0; } .side .ui-list__row { padding-inline: 0; min-height: 60px; } .side .ui-list { overflow: visible; }
-    #open { display: flex; } .cats, .shelf { display: none; } .cats button { min-height: 40px; padding-inline: 14px; } .cats { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); }
+    #open { display: flex; order: -1; } .cats, .shelf { display: none; } .cats button { min-height: 40px; padding-inline: 14px; } .cats { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); }
     .picking :is(.side, #open, .bar:not(.pickbar), .ui-pagehead) { display: none; } .picking .cats { display: flex; } .picking .shelf { display: block; } .picking .pickbar { display: flex; } .picking .pickhead { display: flex; } .seek { top: 0; margin-top: 0; padding-top: 4px; }
     .seek .ui-help, .seek .ui-kbd { display: none; } .picking .shelf { min-height: calc(100dvh - 190px); } .good { grid-template-columns: minmax(0, 1fr) auto; min-height: 60px; scroll-margin-block: 130px 90px; } .good .cost { display: none; } .good .ui-stepper > .ui-input.ui-input { height: 38px; } .good .ui-stepper > .ui-btn { --_h: 38px; }
   }
@@ -129,7 +129,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
     if (!l.name.trim()) return { field: 'name', say: 'Say what this line is for.' };
     if (l.qty === '') return { field: 'qty', say: 'Add a quantity.' };
     if (isNaN(q)) return { field: 'qty', say: `“${l.qty}” is not a number. Type the quantity in figures, such as 12.` };
-    if (l.price === '') return { field: 'price', say: /^[a-z]{2,3}-[\w-]+$/i.test(l.name.trim()) ? `Nothing has the code ${l.name.trim()}. Pick the item, or add a price.` : 'Add a price, or 0 if it is free.' };
+    if (l.price === '') { const odd = /^[a-z]{2,3}-[\w-]+$/i.test(l.name.trim()); return { field: odd ? 'name' : 'price', say: odd ? `Nothing has the code ${l.name.trim()}. Pick the item, or add a price.` : 'Add a price, or 0 if it is free.' }; }
     if (isNaN(p)) return { field: 'price', say: `“${l.price}” is not a price. Type it like 46.50.` };
     if (isNaN(d) || d < 0 || d > 100) return { field: 'disc', say: 'Use a discount from 0 to 100.' };
     return null;
@@ -193,7 +193,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
         if (!isOpen()) { if (e.key === 'ArrowDown' && (e.altKey ? e.shiftKey : !e.target.value.trim())) { e.preventDefault(); open(e.target); mark(0); return true; } return false; }
         const n = opts().length;
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (e.altKey) return false; e.preventDefault(); mark(((at < 0 && e.key === 'ArrowUp' ? 0 : at) + (e.key === 'ArrowDown' ? 1 : -1) + n) % n); return true; }
-        if (e.key === 'Enter' && at >= 0) { e.preventDefault(); choose(opts()[at]); return true; }
+        if (at >= 0 && (e.key === 'Enter' || (e.key === 'Tab' && !e.shiftKey && opts()[at].dataset.code))) { e.preventDefault(); choose(opts()[at]); return true; } // Tab takes the marked product too; a one-off is only taken as typed
         if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return true; }
         return false;
       } };
@@ -202,8 +202,12 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   /* A name that was typed and not chosen: the price list if it is the same word, otherwise a one-off item. */
   const typedName = (l, text) => { const x = same(text); if (x && x.code !== l.code) take(l, x); else if (!x) { l.name = text.trim(); if (l.code && l.name !== item(l.code)?.name) l.code = l.unit = ''; } };
   const tidy = (l, f) => { const n = num(l[f]); if (!isNaN(n) && l[f] !== '') l[f] = f === 'price' ? fixed(n) : String(n); };
-  /* A number box is there to be replaced: one press marks all of it, a second press places the cursor. */
-  document.addEventListener('focusin', (e) => { if (e.target.matches('input.ui-input--num')) e.target.select(); });
+  /* A number box is there to be replaced: one press marks all of it, a second press places the cursor.
+     A box that got the focus by itself is marked already, so the first press on it must leave the mark: otherwise typing 15 into 12 makes 1512. */
+  let hot = null, pressing = false;
+  document.addEventListener('mousedown', (e) => { if (e.target === hot && hot === document.activeElement && hot.selectionEnd - hot.selectionStart === hot.value.length) e.preventDefault(); hot = null; pressing = true; setTimeout(() => { pressing = false; }); }, true);
+  document.addEventListener('mouseup', () => { pressing = false; }, true);
+  document.addEventListener('focusin', (e) => { const num1 = e.target.matches('input:is(.ui-input--num, .ui-cell--num)'); if (num1 || (!pressing && e.target.matches('[data-item][aria-invalid=true]'))) e.target.select(); hot = num1 && !pressing ? e.target : null; });
   const errHtml = (say) => `<i data-ui-icon="alert sm"></i><span>${esc(say)}</span>`;
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
   /* ---- phone: one line at a time in a sheet. Every change counts at once; Done checks the line. ---- */
@@ -243,9 +247,11 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   let lines = [], cat = 'All', active = null, fresher = null;
   const has = (code) => lines.find((l) => l.code === code), lineEl = (l) => $(`[data-id="${l.id}"]`, mine);
   const bar = saveBar({ lines: () => lines, show(l) { sheet.open(l, l.name || 'Line'); } });
+  /* The number that starts “24 inch monitor” belongs to the name, not to how many */
+  const sized = (t) => { const m = t.trim().toLowerCase().match(/^(\d+)\s+(\S+)/); return !!m && LIST.some((x) => ` ${x.name.toLowerCase()}`.includes(` ${m[1]} ${m[2]}`)); };
   /* "12 chair" is a number to add and something to look for */
-  const ask = () => { const m = q.value.trim().match(/^(\d{1,4})\s*(?:x|×)?\s+(.+)$/i); return m ? { n: +m[1], text: m[2] } : { n: 1, text: q.value.trim() }; };
-  const control = (x) => { const l = has(x.code); return l ? `<span class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-less aria-label="One fewer, ${esc(x.name)}"><i data-ui-icon="minus sm"></i></button><input class="ui-input" data-many inputmode="decimal" autocomplete="off" aria-label="Quantity, ${esc(x.name)}" value="${esc(l.qty)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-more aria-label="One more, ${esc(x.name)}"><i data-ui-icon="plus sm"></i></button></span>` : `<button class="ui-btn ui-btn--sm" type="button" data-more aria-label="Add ${esc(x.name)}">Add</button>`; };
+  const ask = () => { const m = q.value.trim().match(/^(\d{1,4})\s*(?:x|×)?\s+(.+)$/i); return m && !sized(q.value) ? { n: +m[1], text: m[2] } : { n: 1, text: q.value.trim() }; };
+  const control = (x) => { const l = has(x.code), { n } = ask(); return l ? `<span class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-less aria-label="One fewer, ${esc(x.name)}"><i data-ui-icon="minus sm"></i></button><input class="ui-input" data-many inputmode="decimal" autocomplete="off" aria-label="Quantity, ${esc(x.name)}" value="${esc(l.qty)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-more aria-label="One more, ${esc(x.name)}"><i data-ui-icon="plus sm"></i></button></span>` : `<button class="ui-btn ui-btn--sm" type="button" data-more aria-label="Add ${n > 1 ? `${n} ` : ''}${esc(x.name)}">Add${n > 1 ? ` ${n}` : ''}</button>`; };
   const good = (x, t) => `<div class="good" data-code="${x.code}" id="g-${x.code}${t === null ? '-o' : ''}"><span class="ui-two ui-two--wrap"><span>${ui.mark(x.name, t || '')}</span><small>${ui.mark(x.code, t || '')}<span class="in-row">, ${cash(x.price)}</span>${x.unit === 'each' ? '' : `, ${esc(x.unit)}`}</small></span><span class="ui-num cost" style="text-align:right">${cash(x.price)}</span>${control(x)}</div>`;
   function drawGoods() {
     const { text } = ask(), hits = (text ? find(text) : LIST).filter((x) => cat === 'All' || x.group === cat); let html = '';
@@ -274,6 +280,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   goods.addEventListener('input', (e) => { if (!e.target.matches('[data-many]')) return; const l = has(e.target.closest('.good').dataset.code); l.qty = e.target.value; drawMine(); });
   goods.addEventListener('change', (e) => { if (!e.target.matches('[data-many]')) return; const l = has(e.target.closest('.good').dataset.code); if (num(l.qty) === 0) return drop(l); l.seen = true; tidy(l, 'qty'); swap(l.code); drawMine(); });
   goods.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-many]')) { e.preventDefault(); q.focus(); q.select(); } });
+  q.addEventListener('focus', () => { if (q.value) q.select(); }); // back in the box after an add: the next word replaces the last one
   q.addEventListener('input', drawGoods);
   q.addEventListener('keydown', (e) => {
     const all = $$('.good', goods), i = all.indexOf(active);

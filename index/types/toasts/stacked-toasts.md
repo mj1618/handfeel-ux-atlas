@@ -90,7 +90,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 
 - Feel: Handy when you notice the wrong one late, busy for everything else.
 - Reached 8 of 10 goals, 2.1 presses on average, ease 4.5 of 7
-- Easy: Each action keeps its own Undo; Nothing moves while the pile is open; Tapping a row button folds an open pile and still counts
+- Easy: Each action keeps its own Undo; Nothing moves while the pile is open; F6, Tab, Enter reaches and undoes the third one from the keyboard
 - Hard: Older toasts are three card edges until the pile is opened; After 10 seconds without a look they are all gone; Five or six similar cards have to be read to find the right one
 - Still open: The whole pile goes about 10 seconds after the last press unless somebody opens it
 - Verdict: ship

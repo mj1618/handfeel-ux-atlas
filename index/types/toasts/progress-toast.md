@@ -93,8 +93,8 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 ## Tested by agents, not by people
 
 - Feel: You always know how far it is and what became of it.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 4.8 of 7
-- Easy: Working, done, partly and stopped cannot be mixed up; The part that had gone out was not sent twice; A double press on Cancel only cancels; Closing the result list returns to the button that started it
+- Reached 10 of 10 goals, 2.4 presses on average, ease 4.9 of 7
+- Easy: Working, done, partly and stopped cannot be mixed up; After a cancel or a stop only the rest is sent, from the toast or from the page; A double press on Cancel only cancels; Closing the result list returns to the button that started it
 - Hard: With a second toast on a phone, half of the short list is covered; A job toast adds nothing for single quick actions
 - Still open: On a phone, two toasts at once cover much of a short list
 - Verdict: ship

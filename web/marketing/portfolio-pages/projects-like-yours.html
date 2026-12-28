@@ -346,7 +346,7 @@
   let me = { what: 'ext', cost: 300000, hard: 'dark' };
   const kindOf = (q) => WHAT[Object.entries(q.fits).sort((a, b) => b[1] - a[1])[0][0]][1];
   const apart = (q) => me.cost ? Math.abs(Math.log2(q.cost / me.cost)) : 0;
-  const score = (q) => (q.fits[me.what] || 0) * 50 + (me.cost ? 30 - apart(q) * (q.cost > me.cost ? 30 : 15) * (me.hard === 'money' && q.cost > me.cost ? 2 : 1) : 0) + (q.hard.includes(me.hard) ? 20 : 0);
+  const score = (q) => (q.fits[me.what] || 0) * 50 + (me.cost ? 30 - apart(q) * (q.cost > me.cost ? 25 : 15) * (me.hard === 'money' && q.cost > me.cost ? 2 : 1) : 0) + (q.hard.includes(me.hard) ? 20 : 0);
   const money = (q) => { if (!me.cost) return ''; const k = q.cost / me.cost; return k > 1.9 ? `cost ${k >= 2.6 ? Math.round(k) + ' times' : 'about twice'} as much` : k < .55 ? 'cost half as much or less' : k > 1.15 ? `cost ${Math.round((k - 1) * 100)}% more` : k < .87 ? `cost ${Math.round((1 - k) * 100)}% less` : 'cost about the same'; };
   const over = (q) => { const t = money(q).replace(/^cost /, ''); return t[0].toUpperCase() + t.slice(1); };
   const why = (q) => { const parts = [(q.fits[me.what] || 0) >= .8 ? 'Same kind of work' : (q.fits[me.what] || 0) > 0 ? 'Related work' : 'Different kind of work', money(q), q.hard.includes(me.hard) ? HARD[me.hard][1].toLowerCase() + ' too' : ''].filter(Boolean); return parts.join(', ') + '.'; };

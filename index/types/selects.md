@@ -95,6 +95,10 @@ Goals:
 | Cascading select | 5/5 | 2.6 | 5/5 | 6.8 | 5/5 | 3.8 | 5/5 | 5.6 | 0 |
 | Tree select | 5/5 | 3 | 5/5 | 6.6 | 5/5 | 3.4 | 5/5 | 6.4 | 0 |
 
+## On other devices
+
+[Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/selects-on-phone/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/selects-on-kiosk/component.json), [Home](https://mj1618.github.io/handfeel-ui-library/components/home/selects-on-home/component.json), [Terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/selects-on-terminal/component.json)
+
 ## Often used with it
 
 [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md)

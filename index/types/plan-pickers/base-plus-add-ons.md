@@ -91,8 +91,8 @@ One column with the bill at the end. A bar at the bottom shows the number of ext
 ## Tested by agents, not by people
 
 - Feel: Like a shopping list with an honest receipt. More to decide, but nothing is hidden.
-- Reached 8 of 10 goals, 1.2 presses on average, ease 4.5 of 7
+- Reached 10 of 12 goals, 1.7 presses on average, ease 5.1 of 7
 - Easy: Every cost has its own line and the total follows at once; An add-on that needs another adds it and says so
-- Hard: Many small decisions; The button under the bill moves when a line is added on a wide screen
+- Hard: Many small decisions: four presses for the least, where cards took two; The button under the bill moves up or down with every line on a wide screen
 - Still open: On a wide screen the button moves down as the bill grows
 - Verdict: ship

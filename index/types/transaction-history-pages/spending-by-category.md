@@ -4,7 +4,7 @@
 Categories with sum and bar, largest first. Each opens to show its payments.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Owners and private people who ask where the money went this month
 - Avoid when: People look for one payment, or half of the payments have no category
@@ -43,17 +43,22 @@ Rebuild it with the product's own components. Not tested yet.
 - A moved payment keeps its place as a line with Undo until the month changes.
 - Several categories can be open. Eight payments each, then "Show all 21".
 - A search keeps the categories, shows only the matches and opens them.
+- Matches inside a category are newest first, so a change over time can be read down the list. Without a search the largest is first.
 - What a search means: "418.60" is that exact sum, also as one part of a split or in the original currency. "418" is $418 and any cents. "over 500", "100 to 200", "24 dec", "24/12", "today" and "november" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.
+- A cross in the search box empties it and stays visible as long as there is text.
 - A line under the toolbar says how the search was understood, how many were found and what they add up to, in and out apart: "5 transactions of $18.50 in 2026, Out $92.50". It works 120 ms after the last key.
 - Filter panel: direction, category, paid by, receipt missing. It works at once; its button says "Show 20 transactions". Each filter stays visible as a chip that takes it off.
 - Names: show the name people know and keep the bank text with it. A name given to a payee counts for all its payments, old and new.
 - Waiting payments are not in the balance and not in any sum. They look quieter and say "Waiting". They can change or vanish until they are booked.
 - One short remark per payment, the worst first: Reported, Charged twice?, Unknown name, Money back for 15 Dec, Paid back in full, Receipt missing.
+- Unknown name: "Ask Elodie" sends one question to the card holder and turns into "Asked Elodie", so it cannot go out twice.
 - Charged twice? appears when the same card pays the same sum to the same name within minutes. Two answers: "Both are right", or "Report the second one".
 - Money back is its own line and links to the payment it belongs to, and the other way round. In sums it is taken off the spending.
 - A receipt that came by email with the same sum and day is offered with one button, Attach. Nothing is attached without that press.
 - Split: two parts to start with. Type one sum and the other takes the rest. It cannot be saved until the parts add up to the payment.
+- Under a category filter a split payment counts only with its part in that category and says "Part of $418.60".
 - Every change is made at once and answered with a message that offers Undo.
+- The category can be chosen by typing its name. One Undo goes back to the category it had before, not through each step.
 - Export saves what is on the screen, with the same search and filters, as CSV: one line per part of a split, with bank text and receipt name.
 
 ## States
@@ -105,3 +110,12 @@ The bar goes under the name, and the difference takes the place of the number of
 
 - [Transactions by merchant](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-by-merchant.md): One line per payee: how often, usual sum, twelve small bars and what comes next.
 - [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
+- [Expandable financial statement](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
+
+## Tested by agents, not by people
+
+- Feel: It answers before you ask: the words "more than usual" do the work, not the bars.
+- Reached 10 of 10 goals, 3 presses on average, ease 5.9 of 7
+- Easy: Seeing what cost more, and why; Moving a payment where it belongs
+- Hard: Finding one payment without the search; Wages make all other bars short
+- Verdict: ship

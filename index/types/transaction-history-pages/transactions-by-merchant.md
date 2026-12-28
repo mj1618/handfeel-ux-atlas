@@ -4,7 +4,7 @@
 One line per payee: how often, usual sum, twelve small bars and what comes next.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Finding forgotten subscriptions, price rises and payments that did not come
 - Avoid when: Most payees are paid only once, or people look for a certain day
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Page head: the title "Transactions", Export at the right, and one line with the account, the money in it and the sum that is still waiting.
 2. Search and Filter in one row. The search box takes a name, a sum or a day, always over the whole year. At the right end Paid out or Paid in, and the order: most money, most often, latest, name.
-3. Worth a look: up to three kinds of news, one line each with Look and a cross. "Pixelform went up from $89.00 to $104.00 a month, $180.00 more a year". "Quayside Insurance was expected about 23 Dec and has not come". "MRW Holdings is a name we do not know, paid twice".
+3. Worth a look: up to three kinds of news, one line each with Look and a cross. "Pixelform went up from $89.00 to $104.00 a month, $180.00 more a year". "Quayside Insurance was expected about 23 Dec and has not come". "MRW Holdings is a name we do not know, with 2 payments this year".
 4. Repeats: "17 payees, about $36,352 a month". Columns: name with category, rhythm (Monthly), usual sum with "Up $15.00 since 19 Nov" under it, twelve small bars, next day, sum of the year.
 5. Everybody else: the same columns, with "187 times", smallest and largest sum, and the last day.
 6. Opened under its line. Left: the bars large, the bank texts that belong to the name, the name with Change, the category for all. Right: the payments, newest first, eight and then all.
@@ -43,17 +43,22 @@ Rebuild it with the product's own components. Not tested yet.
 - Different bank texts of one shop belong to one name; opened, all of them are listed.
 - A news line that was closed stays away. Undo brings it back.
 - With a search, up to three payees are open at once, with only the matches.
+- If matches lie on the other side, a button says so: "1 more under Paid in".
 - What a search means: "418.60" is that exact sum, also as one part of a split or in the original currency. "418" is $418 and any cents. "over 500", "100 to 200", "24 dec", "24/12", "today" and "november" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.
+- A cross in the search box empties it and stays visible as long as there is text.
 - A line under the toolbar says how the search was understood, how many were found and what they add up to, in and out apart: "5 transactions of $18.50 in 2026, Out $92.50". It works 120 ms after the last key.
 - Filter panel: direction, category, paid by, receipt missing. It works at once; its button says "Show 20 transactions". Each filter stays visible as a chip that takes it off.
 - Names: show the name people know and keep the bank text with it. A name given to a payee counts for all its payments, old and new.
 - Waiting payments are not in the balance and not in any sum. They look quieter and say "Waiting". They can change or vanish until they are booked.
 - One short remark per payment, the worst first: Reported, Charged twice?, Unknown name, Money back for 15 Dec, Paid back in full, Receipt missing.
+- Unknown name: "Ask Elodie" sends one question to the card holder and turns into "Asked Elodie", so it cannot go out twice.
 - Charged twice? appears when the same card pays the same sum to the same name within minutes. Two answers: "Both are right", or "Report the second one".
 - Money back is its own line and links to the payment it belongs to, and the other way round. In sums it is taken off the spending.
 - A receipt that came by email with the same sum and day is offered with one button, Attach. Nothing is attached without that press.
 - Split: two parts to start with. Type one sum and the other takes the rest. It cannot be saved until the parts add up to the payment.
+- Under a category filter a split payment counts only with its part in that category and says "Part of $418.60".
 - Every change is made at once and answered with a message that offers Undo.
+- The category can be chosen by typing its name. One Undo goes back to the category it had before, not through each step.
 - Export saves what is on the screen, with the same search and filters, as CSV: one line per part of a split, with bank text and receipt name.
 
 ## States
@@ -107,3 +112,11 @@ A line has the name, the sum of the year, and one quiet line: "Monthly, $129.00"
 - [Spending by category](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/spending-by-category.md): Categories with sum and bar, largest first. Each opens to show its payments.
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+
+## Tested by agents, not by people
+
+- Feel: It tells you things you did not think of asking. For a single payment it is one step longer.
+- Reached 8 of 10 goals, 2.8 presses on average, ease 4.8 of 7
+- Easy: A price rise, with date and yearly cost; A regular payment that did not come
+- Hard: Anything about one day; What a kind of cost adds up to
+- Verdict: ship

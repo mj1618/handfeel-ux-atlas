@@ -4,12 +4,12 @@
 A toolbar button puts on the last colour. Its arrow opens brand and standard colours.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Editors for text, emails, tables and slides, where people apply colour many times in a row
 - Avoid when: The colour is a setting that is chosen once
 - Gains: The same colour again is one press; Brand colours come first, so documents stay on brand; Small: one button in a toolbar
-- Costs: The two halves of the button have to be learned; The open menu covers part of the page; Selection, focus and undo are hard to get right
+- Costs: The two halves of the button have to be learned; The open menu covers part of the page; Selection, focus and undo are hard to get right; A colour of your own can be unreadable, without a warning
 - Seen in: Google Docs (preset, custom and eyedropper in the toolbar), Canva (document, brand and default colours in one flyout)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/text-colour-menu.html (add `?state=menu-closed`, `?state=nothing-selected`, `?state=other-colour`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/text-colour-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/text-colour-menu-phone.jpg)
@@ -31,12 +31,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- The selection is remembered before the menu opens and put back after it, on every way out
+- The selection is remembered before the menu opens and put back when a colour is used, on Escape and on the button. Typing a code moves the selection of the browser into the field, so this has to be done by hand. A press in the text itself puts the cursor there instead
 - Automatic is the normal text colour, and it does not replace the last colour on the bar
 - Every colour offered can be read on white as text. That is why there is no yellow here: yellow belongs in a highlight menu
 - The bar starts with red, later with the last colour used
 - At most eight colours under Others, the newest first; a colour that is already offered above is not repeated
 - Colours are applied by the editor as one step of its history
+- The code field understands 3 or 6 digits with or without #, rgb() and three numbers. It does not check whether the colour can be read
 
 ## States
 
@@ -81,3 +82,12 @@ The menu is a sheet from the bottom, below the text, so the selected words stay 
 - [Swatch palette](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/preset-swatches.md): A small grid of ready colours. Press one and it is chosen.
 - [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
 - [Floating toolbar on selection](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md) in Text and block editors: A clean page with no toolbar. Select words and a small one appears above them.
+
+## Tested by agents, not by people
+
+- Feel: Quick once you know the two halves of the button. The words stay selected through everything.
+- Reached 8 of 10 goals, 2.2 presses on average, ease 5.2 of 7
+- Easy: The same colour again is one press; Brand colours come first; Undo takes a colour off in one step
+- Hard: Nothing on screen explains that the letter and the arrow do different things; On a wide screen the open menu covers the ends of the lines; A colour of your own is not checked
+- Still open: The arrow keys do not move along the toolbar. Tab does.
+- Verdict: ship

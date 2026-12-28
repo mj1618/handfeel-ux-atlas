@@ -4,7 +4,7 @@
 All open invoices with tick boxes. Pay one, some or all of them in one payment.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Regular customers with several open invoices: wholesale, trades, agencies, schools, property.
 - Avoid when: Customers normally have one invoice. Show that invoice and not a list with one row.
@@ -34,10 +34,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Oldest due day first
 - Only overdue invoices are ticked at the start. Ticking all would push people to pay early
-- An amount is what is left at first. More than that, or zero, is an error next to the field, and Pay leads to it
+- An amount is what is left at first. More than that, or zero, is an error next to the field. Until it is right there is no total: To pay shows a dash, and Pay reads "Check INV-2031" and leads to the field
 - Taking a tick away sets the amount back to what is left
-- Credit is taken off by itself, up to the sum, and is named in the list
-- A transfer has one reference for the whole selection. It changes when the selection does
+- Credit is taken off by itself, up to the sum, and is named in the list. When it covers everything, the ways to pay go away and the button is "Use the credit"
+- A transfer has one reference for the customer, NGD-2812, not an invoice number. The amount follows the ticks
 - Search hides rows. It never changes what is ticked, and the sum counts hidden rows too
 - Pressing a number opens that invoice over the page, with the ticks kept
 - An invoice paid in part stays in the list with what is left
@@ -62,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Each row becomes a card: tick and number, what for, due, what is left, and the amount to change when ticked. A bar at the bottom shows the sum and leads to the payment.
+Each row becomes a card: tick and number, what for, due, what is left, and the amount to change when ticked. A bar at the bottom shows the sum and leads to the payment. While an amount is wrong the bar says "Check an amount" and leads there.
 
 ## Accessibility
 
@@ -90,3 +90,12 @@ Each row becomes a card: tick and number, what for, due, what is left, and the a
 - [Account statement](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/several-to-pay.md) in Billing, payment methods and cancelling: All open invoices to tick and pay together, and a running balance of everything below.
 - [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
 - [Batch bill payment](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
+
+## Tested by agents, not by people
+
+- Feel: Sensible bookkeeping: what is late is ticked, and the sum follows every change.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 4.8 of 7
+- Easy: One payment and one receipt for five invoices; A part of an invoice can be paid, and it says what stays open; A credit is taken off by itself
+- Hard: Three presses to pay all, four on a phone; No way to ask a question or pass it on, only the phone number
+- Still open: No question to the sender and no way to hand it to a colleague on the page
+- Verdict: ship

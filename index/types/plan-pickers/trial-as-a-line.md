@@ -90,7 +90,7 @@ The line stands upright with the text to its right. Form below it in one column.
 ## Tested by agents, not by people
 
 - Feel: Reassuring. The date of the first charge is plain before a card number is asked for.
-- Reached 2 of 10 goals, 0 presses on average, ease 2.4 of 7
+- Reached 4 of 12 goals, 0.5 presses on average, ease 3 of 7
 - Easy: Three dates tell the whole deal; The reminder email can be read before signing up; Cancelling is one press and can be taken back
 - Hard: It says nothing about other plans or features
 - Still open: Works only after a plan has been chosen elsewhere

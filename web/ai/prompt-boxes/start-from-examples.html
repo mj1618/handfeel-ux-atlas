@@ -69,15 +69,21 @@ const MONTHS = ui.date.MONTHS, BUYERS = [[HOTEL, 5200], ['Marchetti Catering', 3
 const SEASON = [.9, .92, 1, .98, 1.02, .95, .97, 1.04, 1.06, 1.1, 1.18, 1.05];
 /* What a customer bought in a month of 2026, without GST. No customer means all of them. */
 const sales = (month, who) => BUYERS.reduce((n, [name, base], c) => n + (who && who !== name ? 0 : Math.round(base * SEASON[month] * (1 + ((c * 7 + month * 11) % 9 - 4) / 50))), 0);
-const whoIn = (q) => { const t = q.toLowerCase(); return BUYERS.find(([n]) => t.includes(n.toLowerCase()))?.[0] ?? BUYERS.find(([n]) => t.includes(n.split(' ')[n.startsWith('The ') ? 1 : 0].toLowerCase()))?.[0]; };
+const first = (n) => n.split(' ')[n.startsWith('The ') ? 1 : 0];
+/* The customer a question names. Of two with the same first word, the one that owes something. */
+const whoIn = (q) => { const l = BUYERS.map(([n]) => n), some = l.filter((n) => new RegExp(`\\b${first(n)}\\b`, 'i').test(q)); return l.find((n) => q.toLowerCase().includes(n.toLowerCase())) ?? some.find((n) => OVERDUE.some((i) => i.who === n)) ?? some[0]; };
 const days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
 const reminder = (i) => `Hello, invoice ${i.no} for ${money(i.sum)} was due on ${i.due} and is still open. Could you tell us when to expect the payment? If it is already on its way, please ignore this.`;
 
 /* A prepared answer. Blocks: text with **strong** words, { quote }, { rows: [[name, detail, amount]] }, { from }. */
 function answer(q) {
   const t = q.toLowerCase(), who = whoIn(q), of = OVERDUE.find((i) => i.who === who);
-  if (/remind|draft|write|letter|email/.test(t)) { const i = of ?? OVERDUE[0]; return ['Here is a draft. I have not sent it.', { quote: reminder(i) }, { from: `From ${i.no}` }]; }
-  if (/compare|sales|sold|sell|revenue|best/.test(t)) {
+  if (/remind|draft|write|letter|email/.test(t)) {
+    const to = who ?? q.match(/\b(?:to|for)\s+((?:[A-Z][\w’']*\s?)+)/)?.[1].trim();
+    if (to && !of) return [who ? `**${who} has nothing overdue,** so I wrote nothing.` : `**You have no customer called ${to},** so I wrote nothing.`, { from: 'From your customers and invoices, today' }];
+    const i = of ?? OVERDUE[0]; return [of ? `Here is a draft to **${i.who}**. I have not sent it.` : `You named nobody, so this draft is to **${i.who}**, late the longest. I have not sent it.`, { quote: reminder(i) }, { from: `From ${i.no}` }];
+  }
+  if (/compare|sales|sold|sell|buy|bought|revenue|best/.test(t)) {
     const said = MONTHS.map((m, i) => [t.indexOf(m.toLowerCase()), i]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0]).map(([, i]) => i), [a, b] = [said[0] ?? 11, said[1] ?? Math.max(0, (said[0] ?? 11) - 1)], x = sales(a, who), y = sales(b, who), up = Math.round((x / y - 1) * 100);
     return [`**${MONTHS[a]} came to ${money(x)}${a === 11 ? ' so far' : ''}, ${up === 0 ? 'about the same as' : `${Math.abs(up)}% ${up > 0 ? 'more' : 'less'} than`} ${MONTHS[b]}.**`, { rows: [[MONTHS[a], a === 11 ? '1 to 28 December' : '2026', money(x)], [MONTHS[b], '2026', money(y)]] }, { from: `${who ?? 'All customers'}, without GST` }];
   }
@@ -90,6 +96,7 @@ const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const block = (b) => typeof b === 'string' ? `<p>${strong(b)}</p>` : b.quote ? `<blockquote>${esc(b.quote)}</blockquote>` : b.from ? `<p class="from">${esc(b.from)}</p>` : `<ul class="ui-list ui-list--flush">${b.rows.map(([n, d, a]) => `<li class="ui-list__row"><span class="ui-two"><span>${esc(n)}</span><small>${esc(d)}</small></span><span class="ui-list__end ui-num">${esc(a)}</span></li>`).join('')}</ul>`;
 /* The question, then the answer, piece by piece. stop() keeps what is there; carryOn() writes the rest. */
 function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through your invoices', done, now } = {}) {
+  if (!now) $$('[data-more]', talk).forEach((p) => { p.textContent = 'You stopped it here.'; }); // one answer at a time
   if (q) talk.insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(q)}${about ? `<small>${esc(about)}</small>` : ''}</div>`);
   const el = document.createElement('div'); el.className = 'reply'; talk.append(el);
   if (now) { el.innerHTML = blocks.map(block).join(''); return { el, stop() {} }; }
@@ -100,7 +107,7 @@ function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through
     if (at < blocks.length) { el.insertAdjacentHTML('beforeend', block(blocks[at++])); show(); timer = setTimeout(step, 700); } else { ui.say('The answer is ready.'); done?.(true); }
   };
   timer = setTimeout(step, 1400); show();
-  return { el, stop() { clearTimeout(timer); $('.doing', el)?.remove(); el.insertAdjacentHTML('beforeend', `<p class="from">You stopped it here. <button class="words" type="button">Carry on</button></p>`); const more = el.lastElementChild; $('button', more).onclick = () => { more.remove(); done?.(false); step(); }; ui.say('Stopped. What was written is kept.'); done?.(true); } };
+  return { el, stop() { clearTimeout(timer); $('.doing', el)?.remove(); el.insertAdjacentHTML('beforeend', `<p class="from" data-more>You stopped it here. <button class="words" type="button">Carry on</button></p>`); const more = el.lastElementChild; $('button', more).onclick = () => { more.remove(); done?.(false); step(); }; ui.say('Stopped. What was written is kept.'); done?.(true); } };
 }
 
 /* The box. Grows with the text, sends with Enter, and its Send button becomes Stop while an answer is on its way. */
@@ -144,6 +151,8 @@ const TRIES = ['Which overdue invoice should I chase first?', 'Write a reminder 
 const NEW = ['Write a first invoice email to [a new customer|new]', 'What should an invoice say in [Australia|land]?', 'What can I do when a customer has not paid after [14 days|terms]?'];
 const NEXT = { remind: ['Make it shorter', 'What does [Marchetti Catering|who] owe us?'], sales: ['Compare [November|month] sales with [October|month]', 'How much did [Marchetti Catering|who] buy in [December|month]?'], other: ['Write a reminder to [Marchetti Catering|who] about their overdue invoice', 'What falls due this week?'] };
 const OPTIONS = { who: OVERDUE.map((i) => i.who), month: ['December', 'November', 'October', 'September'], new: ['a new customer', 'a regular customer'], land: ['Australia', 'New Zealand'], terms: ['7 days', '14 days', '30 days'] };
+/* A new account has nothing to look at, so the answers are general and say so */
+const started = (q) => (/write|email/i.test(q) ? ['Here is a draft. Fill in the two gaps before you send it.', { quote: 'Hello, thank you for your order. Our invoice for [amount] is attached and is due on [date]. Please write back if anything looks wrong.' }] : /not paid|after/i.test(q) ? ['**Send a short reminder first, then call.** Agree on a date in writing if a second reminder does not help.', { from: 'General advice. You have no invoices yet' }] : ['**Put your business name, ABN, the date, a number, what you sold and the total on it.** Say when it is due.', { from: 'General advice. You have no invoices yet' }]);
 const parse = (s) => { const parts = []; let text = ''; for (const bit of s.split(/(\[[^\]]+\])/)) { const m = bit.match(/^\[(.+)\|(.+)\]$/); if (m) { parts.push({ start: text.length, end: text.length + m[1].length, kind: m[2] }); text += m[1]; } else text += bit; } return { text, parts }; };
 const pretty = (s) => esc(s).replace(/\[([^|\]]+)\|[^\]]+\]/g, '<span class="part">$1</span>');
 let pool = TRIES, page = 0, parts = [], before = '', run, asked = '', lastWho = 'Marchetti Catering';
@@ -153,7 +162,7 @@ const box = promptBox($('#dock'), {
   send(text) {
     asked = text; parts = []; before = ''; box.set(''); lastWho = whoIn(text) ?? lastWho; box.work(true); pool = null; draw();
     const short = /^make it shorter/i.test(text), i = OVERDUE.find((x) => x.who === lastWho) ?? OVERDUE[0];
-    run = ask($('#talk'), text, { blocks: ui.state === 'new-account' && !/remind|write/i.test(text) ? ['There are no invoices yet, so this is general advice.', 'Put your business name, ABN, the date, a number, what you sold and the total on every invoice. Say when it is due.'] : short ? ['Shorter. I have not sent it.', { quote: `Hello, ${i.no} for ${money(i.sum)} is ${days(i.late)} late. When can we expect it?` }, { from: `From ${i.no}` }] : answer(text),
+    run = ask($('#talk'), text, { blocks: ui.state === 'new-account' ? started(text) : short ? ['Shorter. I have not sent it.', { quote: `Hello, ${i.no} for ${money(i.sum)} is ${days(i.late)} late. When can we expect it?` }, { from: `From ${i.no}` }] : answer(text),
       done: (end) => { box.work(!end); if (end) { const k = /remind|write|shorter/i.test(asked) ? 'remind' : /sales|buy/i.test(asked) ? 'sales' : 'other'; pool = NEXT[k].filter((s) => parse(s).text !== asked).map((s) => s.replace('Marchetti Catering', lastWho)); page = 0; draw(); scrollTo(0, document.documentElement.scrollHeight); } } });
   },
 });

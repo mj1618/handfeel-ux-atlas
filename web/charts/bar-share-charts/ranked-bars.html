@@ -21,7 +21,7 @@
   /* A chart made of rows: a real table, so the numbers are the chart. */
   .bars { display: block; width: 100%; } .bars :is(thead, tbody, tfoot) { display: block; }
   .bars tr { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: var(--sp-4); min-height: 36px; padding: 0 var(--sp-2); margin: 0 calc(-1 * var(--sp-2)); border-radius: var(--r-sm); }
-  .bars tbody tr:hover { background: var(--wash-1); } .bars :is(th, td) { padding: 0; font-weight: var(--fw-regular); text-align: left; min-width: 0; line-height: 20px; }
+  @media (hover: hover) { .bars tbody tr:hover { background: var(--wash-1); } } .bars :is(th, td) { padding: 0; font-weight: var(--fw-regular); text-align: left; min-width: 0; line-height: 20px; }
   .bars thead tr { min-height: 28px; color: var(--text-muted); font-size: var(--fs-13); } .bars .is-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .bars tfoot tr { border-top: 1px solid var(--line-press); border-radius: 0; margin-top: var(--sp-1); min-height: 44px; } .bars tfoot :is(th, td) { font-weight: var(--fw-strong); } .bars .soft { color: var(--text-muted); }
   .track { position: relative; height: 20px; } .track > * { position: absolute; top: 0; height: 100%; } .bar { background: var(--c1); border-radius: 0 3px 3px 0; } .bar.is-below { border-radius: 3px 0 0 3px; } .bar.is-rest { background: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); }
@@ -134,7 +134,7 @@
   let wide = innerWidth > 640; addEventListener('resize', () => { if (wide !== innerWidth > 640) { wide = !wide; if ($('#none').hidden) draw(); } });
 
   /* The other forms, small. */
-  const mini = (list, { max, cls = '' } = {}) => { const hi = max ?? Math.max(...list.map((x) => x[1] ?? 0)); return `<div class="mini mini--rows">${list.map(([n, v, t]) => `<div><span class="ui-truncate">${n}</span><div class="track">${v === null ? '' : `<span class="bar ${cls}" style="left:0;width:max(2px, calc(${(v / hi).toFixed(3)} * var(--m)))"></span>`}<span class="v" style="left:calc(${v === null ? 0 : (v / hi).toFixed(3)} * var(--m) + ${v === null ? 0 : 6}px)">${t}</span></div></div>`).join('')}</div>`; };
+  const mini = (list, { max, cls = '' } = {}) => { const hi = max ?? Math.max(...list.map((x) => x[1] ?? 0)); return `<div class="mini mini--rows">${list.map(([n, v, t]) => `<div><span class="ui-truncate">${n}</span><div class="track">${v === null ? '' : `<span class="bar ${cls}" style="left:0;width:${v ? `max(2px, calc(${(v / hi).toFixed(3)} * var(--m)))` : 0}"></span>`}<span class="v" style="left:calc(${v === null ? 0 : (v / hi).toFixed(3)} * var(--m) + ${v === null ? 0 : 6}px)">${t}</span></div></div>`).join('')}</div>`; };
   const WEEK = [['Mon', 251], ['Tue', 229], ['Wed', 221], ['Thu', 224], ['Fri', 233], ['Sat', 208], ['Sun', 209]], DIFF = CATS.filter((c) => ['Rugs', 'Lighting', 'Bathroom', 'Tableware'].includes(c.name)).map((c) => [c.name, c.v - c.was]).sort((a, b) => b[1] - a[1]);
   const FORMS = [
     ['Columns', 'For days, ages and other fixed orders', `<div class="cols">${WEEK.map(([d, v]) => `<div><i style="height:${v / 251 * 78}px"></i><span>${d[0]}<span>${d.slice(1)}</span></span></div>`).join('')}</div>`],

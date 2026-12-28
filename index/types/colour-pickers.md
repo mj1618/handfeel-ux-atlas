@@ -3,18 +3,18 @@
 
 Let someone choose a colour that fits, or enter an exact one.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: color picker, colour picker, color field, colour field, swatches, swatch picker, hex input, colour palette, brand colour, brand color, contrast checker, text colour, font color, highlight colour, label colour, eyedropper, colour scheme, color theme, theme picker, colours from logo, palette extraction, branding settings.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If the colour only has to tell things apart: labels, calendars, rows: **Swatch palette** (`preset-swatches`). One press, and every colour on offer already works. Nobody has to know what a hex code is.
-- If people have an exact colour from a brand guide or a designer: **Colour field with hex input and picker** (`full-picker`). They paste the code. Show the picker only when they open it.
-- If text will be printed on the chosen colour, or in it: **Brand colour with contrast check** (`contrast-checked`). It finds unreadable text while it is still easy to fix, and leaves the brand colour alone.
+- If the colour only has to tell things apart: labels, calendars, rows: **Swatch palette** (`preset-swatches`). One press, one press back, and every colour on offer already works. Nobody has to know what a code is.
+- If people have an exact colour from a brand guide or a designer: **Colour field with hex input and picker** (`full-picker`). They press the field and paste the code. Show the picker only when they open it.
+- If text will be printed on the chosen colour, or in it: **Brand colour with contrast check** (`contrast-checked`). The only option that says so when text is hard to read. One press fixes it and leaves the brand colour alone.
 - If people colour words or cells again and again while they write: **Text colour menu** (`text-colour-menu`). The last colour is one press away, and the selection stays where it was.
 - If several colours must go together and people have no brand yet: **Ready-made colour themes** (`ready-made-themes`). Choosing one finished set is easier than matching four colours.
-- If people set up their branding for the first time and have a logo: **Colours from your logo** (`from-logo`). Everybody has the logo file, few know its codes.
+- If people set up their branding for the first time and have a logo: **Colours from your logo** (`from-logo`). Everybody has the logo file, few know its codes. One upload fills in both colours.
 
 ## Compare
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Swatch palette (`preset-swatches`)
 
-A small grid of ready colours. Press one and it is chosen. Best for: Labels, tags, calendars, folders, table rows: anything where the colour only tells things apart. Avoid when: People need the exact colour of their brand.
+A small grid of ready colours. Press one and it is chosen. Best for: Labels, tags, calendars, folders, table rows: anything where the colour only tells things apart. Avoid when: People need the exact colour of their brand. In the test: Nothing to learn. You see ten colours, press one, and its name confirms it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/preset-swatches.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/preset-swatches.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/preset-swatches-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/preset-swatches.html)
 
 ### 2. Colour field with hex input and picker (`full-picker`)
 
-Type or paste a colour code, or press the square and drag to a colour. Best for: Brand settings, page and email editors, design tools: people who have a code, or want any colour. Avoid when: The colour only tells things apart. Swatches are faster and safer.
+Type or paste a colour code, or press the square and drag to a colour. Best for: Brand settings, page and email editors, design tools: people who have a code, or want any colour. Avoid when: The colour only tells things apart. Swatches are faster and safer. In the test: The fastest way in for a code. By eye it is a bit of a lottery, and Before is a comfort.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/full-picker.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/full-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/full-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/full-picker.html)
 
 ### 3. Brand colour with contrast check (`contrast-checked`)
 
-Says where text in or on your colour is hard to read, and fixes it in one press. Best for: One brand colour that the app then uses on invoices, emails, a shop or a booking page. Avoid when: The colour is only decoration, or people choose from colours you have already tested.
+Says where text in or on your colour is hard to read, and fixes it in one press. Best for: One brand colour that the app then uses on invoices, emails, a shop or a booking page. Avoid when: The colour is only decoration, or people choose from colours you have already tested. In the test: It answers a question you had not asked yet, and the invoice beside it proves the answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/contrast-checked.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/contrast-checked.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/contrast-checked-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/contrast-checked.html)
 
 ### 4. Text colour menu (`text-colour-menu`)
 
-A toolbar button puts on the last colour. Its arrow opens brand and standard colours. Best for: Editors for text, emails, tables and slides, where people apply colour many times in a row. Avoid when: The colour is a setting that is chosen once.
+A toolbar button puts on the last colour. Its arrow opens brand and standard colours. Best for: Editors for text, emails, tables and slides, where people apply colour many times in a row. Avoid when: The colour is a setting that is chosen once. In the test: Quick once you know the two halves of the button. The words stay selected through everything.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/text-colour-menu.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/text-colour-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/text-colour-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/text-colour-menu.html)
 
 ### 5. Ready-made colour themes (`ready-made-themes`)
 
-Choose a finished set of four matching colours, then change one if you like. Best for: Shops, booking pages, invoices and forms made by people without a designer or a brand guide. Avoid when: There is a brand with fixed colours, or only one colour is needed.
+Choose a finished set of four matching colours, then change one if you like. Best for: Shops, booking pages, invoices and forms made by people without a designer or a brand guide. Avoid when: There is a brand with fixed colours, or only one colour is needed. In the test: The biggest change for one press, and trying costs nothing. The result looks designed every time.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/ready-made-themes.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/ready-made-themes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/ready-made-themes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/ready-made-themes.html)
 
 ### 6. Colours from your logo (`from-logo`)
 
-Upload your logo and choose from the colours found in it. Best for: First set-up of branding, by somebody who has a logo file and no codes. Avoid when: People have a brand guide: a code is exact, a picture is close.
+Upload your logo and choose from the colours found in it. Best for: First set-up of branding, by somebody who has a logo file and no codes. Avoid when: People have a brand guide: a code is exact, a picture is close. In the test: A small wonder on first use: drop the file and the invoice looks like yours.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/from-logo.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/from-logo.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/from-logo-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/from-logo.html)
 
 ## Pitfalls
@@ -68,10 +68,38 @@ Upload your logo and choose from the colours found in it. Best for: First set-up
 - White text on every brand colour, also on yellow
 - Changing somebody's brand colour without asking, to make a contrast rule pass
 - Refusing a pasted code because of a missing #, small letters or rgb()
+- A code field that does not select its content when pressed: the pasted code lands in the middle of the old one
 - A picker that covers the thing being coloured
 - Losing the text selection when the colour menu opens
 - No way back to the colour from before
 - Colour as the only sign of a meaning
+
+## Test results
+
+Agent-driven browser session (Chromium, headless), same goals on every option, at 1280 px with a mouse and at 390 px with touch. Presses count clicks and taps, not typing or pasting; choosing a file counts as one. The options were used before their code was read. The numbers are from the final version, by the same agent, who knew the screens by then; what went wrong before is under "fixed"., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Labels, calendars, rows: the colour only tells things apart: **Swatch palette**. 1 press to change and 1 to change back, ease 7 at both widths. It cannot take an exact colour.
+- Best for Somebody has the exact code: **Colour field with hex input and picker**. 1 press and a paste, ease 7. It also read rgb(), hsl(), three numbers and colour names.
+- Best for A brand colour that will carry text, above all a light one: **Brand colour with contrast check**. The only option that said a lemon is hard to read. Fixed in 2 presses with the colour unchanged. Codes go in as fast as in the plain field.
+- Best for Colouring words again and again while writing: **Text colour menu**. 1 press for the last colour, 2 for another one, and the words stayed selected.
+- Best for No brand yet, and it should look good now: **Ready-made colour themes**. 1 press changed four matching colours. Exact codes for single parts still go in with 1 press.
+- Best for A logo but no codes: **Colours from your logo**. 1 upload set both colours to the exact codes in the file. With a code in hand you are stuck: offer a code field beside it.
+
+Goals:
+1. This one is dull. Give me something different, fast.
+2. The designer wrote 1D4ED8. It has to be exactly that.
+3. That was worse. Restore what we had.
+4. Ours is a pale lemon. Will people still make out the words?
+5. It should match the sign on our van.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Swatch palette | 3/5 | 0.8 | 3/5 | 4.6 | 3/5 | 0.8 | 3/5 | 4.6 | 0 |
+| Colour field with hex input and picker | 3/5 | 1.2 | 3/5 | 4.8 | 3/5 | 1.2 | 3/5 | 4.8 | 0 |
+| Brand colour with contrast check | 4/5 | 1 | 4/5 | 5.6 | 4/5 | 1 | 4/5 | 5.6 | 0 |
+| Text colour menu | 4/5 | 2.2 | 4/5 | 5.2 | 4/5 | 2.2 | 4/5 | 5.2 | 0 |
+| Ready-made colour themes | 4/5 | 0.8 | 4/5 | 5.8 | 4/5 | 0.8 | 4/5 | 5.6 | 0 |
+| Colours from your logo | 4/5 | 0.8 | 4/5 | 5.4 | 4/5 | 0.8 | 4/5 | 5.4 | 0 |
 
 ## Often used with it
 

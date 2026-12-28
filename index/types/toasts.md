@@ -41,7 +41,7 @@ Says what happened and gives you a few seconds to take it back. Best for: Quick,
 
 ### 3. Inline confirmation (`inline-confirmation`)
 
-No toast: the row or button you pressed says it worked, with Undo beside it. Best for: Working down a list, copy buttons and small saves: anything that stays on the screen after the press. Avoid when: The thing must leave at once, the result comes after people have gone to another page, or finished rows would push the work out of sight. In the test: The calmest one: the answer is where you pressed and nothing runs out.
+No toast: the row or button you pressed says it worked, with Undo beside it. Best for: Working down a list, copy buttons and small saves: anything that stays on the screen after the press. Avoid when: The thing must leave at once, the result comes after people have gone to another page, or finished rows would push the work out of sight. In the test: The calmest one: the answer is where you pressed, nothing moves and nothing runs out.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/inline-confirmation.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/inline-confirmation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/inline-confirmation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/inline-confirmation.html)
 
 ### 4. Progress toast (`progress-toast`)
@@ -78,27 +78,27 @@ Several toasts pile up; open the pile to undo any one of them. Best for: Clearin
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Working down a list that stays on the screen: **Inline confirmation**. The only one that did all five goals. Reversing the third of five took 6 presses in all, and 1 press after 20 seconds.
+- Best for Working down a list that stays on the screen: **Inline confirmation**. The only one that did all five goals. Reversing the third of five took 6 presses in all, and 1 press after 30 seconds.
 - Best for Reversible actions whose item leaves the screen: **Toast with undo**. 1 press to do it and 1 to take it back, in the same place every time. After 8 seconds it took 2 presses through the Paid tab.
-- Best for Saves that can fail after the person has moved on: **Persistent error toast**. The failed invoice was named and saved with 1 press, and the error was still there after 20 seconds.
+- Best for Saves that can fail after the person has moved on: **Persistent error toast**. The failed invoice was named and saved with 1 press, and the error was still there after 30 seconds.
 - Best for Noticing late that an earlier one was wrong, when rows cannot stay: **Stacked toasts**. 6 presses at 1280 px against 7 with a single toast, and no change of tab. On a phone it was 7 and 7.
-- Best for Sending or exporting many things while work goes on: **Progress toast**. A job that stopped at 34 of 80 was finished with 1 press, without sending any twice.
+- Best for Sending or exporting many things while work goes on: **Progress toast**. A job that stopped at 34 of 80 was finished with 1 press and sent nothing twice, even after the toast was closed.
 - Best for Small news that needs no answer: **Basic toast**. 1 press and a clear answer. It could not take anything back, so it did 2 of the 5 goals.
 
 Goals:
-1. The money from the customer at the top has arrived. Put that on record and be sure it went through.
-2. Wrong customer. Put it back the way it was.
-3. Get through five customers quickly, then reverse only the third.
-4. One of them did not go through. Find out which and get it fixed.
-5. The phone rang for 20 seconds. Reverse what you did before it (presses counted after the call).
+1. The first customer in the list has settled up. Put that on record and be sure it went through.
+2. That was the wrong customer. Put it back the way it was.
+3. Do five customers quickly, then reverse only the third.
+4. Something did not go through. Find out what and get it done.
+5. Look away for 30 seconds after one of them, then reverse it (presses counted after the break).
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
 | Basic toast | 2/5 | 0.4 | 2/5 | 2.8 | 2/5 | 0.4 | 2/5 | 3 | 0 |
-| Toast with undo | 4/5 | 2.2 | 4/5 | 4.2 | 4/5 | 2.2 | 4/5 | 4 | 1 |
-| Inline confirmation | 5/5 | 2.2 | 5/5 | 6.8 | 5/5 | 2.2 | 5/5 | 6.6 | 0 |
-| Progress toast | 5/5 | 2.4 | 5/5 | 5.2 | 5/5 | 2.4 | 5/5 | 4.4 | 1 |
-| Persistent error toast | 5/5 | 2.4 | 5/5 | 5.8 | 5/5 | 2.4 | 5/5 | 5.4 | 0 |
+| Toast with undo | 4/5 | 2.2 | 4/5 | 4.2 | 4/5 | 2.2 | 4/5 | 4.2 | 0 |
+| Inline confirmation | 5/5 | 2.2 | 5/5 | 6.8 | 5/5 | 2.2 | 5/5 | 6.8 | 0 |
+| Progress toast | 5/5 | 2.4 | 5/5 | 5.2 | 5/5 | 2.4 | 5/5 | 4.6 | 0 |
+| Persistent error toast | 5/5 | 2.4 | 5/5 | 5.8 | 5/5 | 2.4 | 5/5 | 5.8 | 0 |
 | Stacked toasts | 4/5 | 2 | 4/5 | 4.6 | 4/5 | 2.2 | 4/5 | 4.4 | 0 |
 
 ## Often used with it

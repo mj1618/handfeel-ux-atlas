@@ -61,8 +61,15 @@
     const src = all.slice(from, to), out = {}, used = [];
     const take = (k, re, make = (m) => m[1]) => { const m = re.exec(src); if (!m) return null; if (used.some(([a, b]) => m.index < b && m.index + m[0].length > a)) return null; out[k] = { v: make(m).trim(), a: from + m.index, b: from + m.index + m[0].length }; used.push([m.index, m.index + m[0].length]); return m; };
     const street = take('line1', STREET); take('code', CODE, (m) => `${m[1]} ${m[2]}`.toUpperCase()); take('phone', PHONE); take('line2', FLAT);
-    const pieces = []; const re = /[^\n]+/g; let m;
+    let pieces = []; const re = /[^\n]+/g; let m;
     while ((m = re.exec(src))) { let at = m.index; const cuts = used.filter(([a, b]) => a >= at && b <= at + m[0].length).sort((x, y) => x[0] - y[0]); const end = at + m[0].length; for (const [a, b] of [...cuts, [end, end]]) { const raw = src.slice(at, a), t = raw.replace(/^[\s,;.]+|[\s,;]+$/g, ''); if (/\w/.test(t)) pieces.push({ t, a: from + at + raw.indexOf(t), b: from + at + raw.indexOf(t) + t.length }); at = b; } }
+    /* No street that looks like one (Plot 3, Orchard Way): the last part before the postcode is the town, what stands before it is the address */
+    if (!street && out.code) {
+      const top = all.lastIndexOf('\n\n', out.code.a), near = pieces.filter((p) => p.a > top && p.b <= out.code.a && !TALK.test(p.t) && !FIRM.test(p.t)), last = near.at(-1);
+      const cut = last ? last.t.lastIndexOf(',') : -1, piece = (p, i, j) => { const raw = p.t.slice(i, j), t = raw.trim(); return { v: t, a: p.a + i + raw.indexOf(t), b: p.a + i + raw.indexOf(t) + t.length }; };
+      if (near.length > 1) { const a = near.at(-2); out.town = piece(last, 0, last.t.length); out.line1 = piece(a, 0, a.t.length); pieces = pieces.filter((p) => p !== a && p !== last); }
+      else if (cut > 0) { out.town = piece(last, cut + 1, last.t.length); out.line1 = piece(last, 0, cut); pieces = pieces.filter((p) => p !== last); }
+    }
     const anchor = out.line1?.a ?? out.code?.a;
     const left = pieces.filter((p) => {
       const give = (k) => { out[k] = { v: p.t, a: p.a, b: p.b }; return false; };
@@ -102,6 +109,8 @@
     $('shade').innerHTML = `${h}${esc(text.value.slice(at))}\n`;
   }
   const count = () => { const n = Object.keys(part).length; ui.say(n ? `${n} fields filled in${rest.length ? `, ${rest.length} lines not used` : ''}` : 'No address in this text'); };
+  /* Pasting over everything is a new address: what was changed by hand belonged to the old one */
+  text.addEventListener('paste', () => { if (text.selectionEnd - text.selectionStart >= text.value.trimEnd().length) { own = {}; moved = new Set(); pickBlock = 0; } });
   text.addEventListener('input', () => { read(); count(); });
   $('clear').onclick = () => { const was = text.value, o = { ...own }, m = moved; text.value = ''; own = {}; moved = new Set(); pickBlock = 0; read(); text.focus(); ui.toast('Cleared', { action: 'Undo', onAction() { text.value = was; own = o; moved = m; read(); } }); };
   /* A paste works anywhere on the page, and a whole address pasted into one field is split too */
@@ -117,7 +126,7 @@
   let putting = null;
   f.addEventListener('click', (e) => {
     const b = e.target.closest('[data-put]'); if (!b) return; putting = rest[+b.dataset.put];
-    $('put').innerHTML = `<div class="ui-menu__label">Add to</div>${['note', 'company', 'line2', 'name', 'town'].map((k) => `<button class="ui-menu__item" role="menuitem" data-to="${k}"><span>${FIELDS[k][0]}</span></button>`).join('')}`;
+    $('put').innerHTML = `<div class="ui-menu__label">Add to</div>${['note', 'company', 'line1', 'line2', 'name', 'town'].map((k) => `<button class="ui-menu__item" role="menuitem" data-to="${k}"><span>${FIELDS[k][0]}</span></button>`).join('')}`;
     ui.show($('put'), b, { align: 'end' }); $('put').querySelector('button').focus();
   });
   $('put').addEventListener('click', (e) => { const k = e.target.closest('[data-to]')?.dataset.to; if (!k) return; const was = val(k), p = putting; own[k] = [was, p.t].filter(Boolean).join(k === 'note' ? '. ' : ', '); moved.add(p.t); ui.hide($('put')); read(); $(k).focus(); ui.say(`Added to ${FIELDS[k][0]}`); });

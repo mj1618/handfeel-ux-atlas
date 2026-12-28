@@ -45,6 +45,7 @@ Rebuild it with the product's own components.
 - While a change is planned, another plan says "This replaces the change to Starter on 9 January", the current plan offers "Keep Pro instead", and going back to the planned row shows its confirmation again
 - A customer sent here from a pricing page arrives with the plan they pressed, the period they pressed and the team size they typed
 - The unused days are counted from what was really paid, not from today's price for a team that has grown since. The amount today is never below zero
+- Currency and discount come from what was paid, and every amount on the page uses them. A discount is named in the line under the next payment
 
 ## States
 
@@ -100,7 +101,7 @@ One column: list, projects, panel. A bar at the bottom always shows the amount t
 ## Tested by agents, not by people
 
 - Feel: Trustworthy. Two dates with two amounts answer the money question before the button does.
-- Reached 6 of 10 goals, 0.8 presses on average, ease 4.5 of 7
-- Easy: The amount today is two lines that add up; Going down names what stops and says what is kept; A planned change stays marked, and can be taken back or replaced
-- Hard: On a phone the list of projects stands between the plan and what is lost; Prices only for the team as it is now
+- Reached 8 of 12 goals, 1 presses on average, ease 4.4 of 7
+- Easy: The amount today is two lines that add up; Going down names what stops, with the customer's own numbers, and says what is kept; Turning the same plan to yearly takes off what is already paid
+- Hard: It does not say which plan fits, only what each change costs; Prices only for the team as it is now; On a phone the list of projects stands between the plan and what is lost
 - Verdict: ship

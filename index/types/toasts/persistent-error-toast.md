@@ -94,7 +94,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 ## Tested by agents, not by people
 
 - Feel: Nothing gets lost: what failed waits for you, the rest is in the list.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 5.6 of 7
-- Easy: The failed invoice is named in the toast, in the row and in the list; Trying again and failing again says how many tries; The list doubles as a way back for older actions
-- Hard: The error covers three rows on a phone until it is dealt with; You have to know that Messages also holds Undo
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.8 of 7
+- Easy: The failed invoice is named in the toast, in the row and in the list; A retry that works has its own Undo, also for three at once; The list doubles as a way back for older actions
+- Hard: The error covers about two rows on a phone until it is dealt with; You have to know that Messages also holds Undo
 - Verdict: ship

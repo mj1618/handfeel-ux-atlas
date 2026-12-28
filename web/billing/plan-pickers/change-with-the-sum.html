@@ -89,7 +89,18 @@ const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => 
 const plan = (id) => PLANS.find((p) => p.id === id);
 // The year is said only when it could be mistaken: more than half a year away.
 const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${Math.abs(d - today) > 180 * 864e5 ? ` ${d.getFullYear()}` : ''}`;
-const money = (n) => ui.money(n);
+// Somebody who paid in another currency or with a discount keeps both here. Each currency has its own price list.
+const MONEY = {
+  AUD: { sign: '$', tax: 'GST', starter: 24, pro: 48, business: 78, extra: [4, 4, 1.5] },
+  NZD: { sign: 'NZ$', tax: 'GST', starter: 26, pro: 52, business: 84, extra: [4.5, 4.5, 1.6] },
+  GBP: { sign: '£', tax: 'VAT', starter: 13, pro: 26, business: 42, extra: [2.2, 2.2, 0.8] },
+};
+let cur = 'AUD', off = 0;
+function usePrices(code, less) {
+  cur = MONEY[code] ? code : 'AUD'; off = less > 0 && less < 1 ? less : 0;
+  PLANS.forEach((p, i) => { p.month = MONEY[cur][p.id] * (1 - off); p.extra = MONEY[cur].extra[i] * (1 - off); });
+}
+const money = (n) => ui.money(n, MONEY[cur].sign);
 const count = (n, one, many) => `${n} ${n === 1 ? one : many || `${one}s`}`;
 const per = (period) => (period === 'year' ? 'a year' : 'a month');
 // A year costs ten months. Members above the number included are charged one by one.
@@ -163,7 +174,7 @@ function drawSum(q, end) {
   const first = q.kind === 'now' ? `<section class="when"><h2>Today</h2><strong>${money(q.today)}</strong><dl><dt>${name}, ${q.fresh ? '12 months' : `${count(q.left, 'day')} to ${day(end)}`}</dt><dd>${money(q.full)}</dd><dt>Unused days of ${nameNow}, already paid</dt><dd>${money(-q.unused)}</dd></dl></section>`
     : `<section class="when"><h2>Today</h2><strong>${money(0)}</strong><p>${nameNow} is paid until ${day(end)} and stays as it is until then.</p></section>`;
   const second = dangerous ? `<section class="when"><h2>From ${day(now.end)}</h2><strong>${money(0)}</strong><p>Nothing more is charged. You can export all your data until ${day(addDays(now.end, 90))}.</p></section>`
-    : `<section class="when"><h2>${day(q.on)}</h2><strong>${money(q.next)}</strong><p>Then ${money(q.next)} every ${by === 'year' ? 'year' : 'month'}${cost(pick) > plan(pick).month * (by === 'year' ? 10 : 1) ? `: ${name} and ${US.members - plan(pick).members} extra members` : ''}. Prices include GST.</p></section>`;
+    : `<section class="when"><h2>${day(q.on)}</h2><strong>${money(q.next)}</strong><p>Then ${money(q.next)} every ${by === 'year' ? 'year' : 'month'}${cost(pick) > plan(pick).month * (by === 'year' ? 10 : 1) ? `: ${name} and ${US.members - plan(pick).members} extra members` : ''}. ${off ? `Your ${Math.round(off * 100)}% discount is included. ` : ''}Prices include ${MONEY[cur].tax}.</p></section>`;
   const button = (c) => `<button class="ui-btn ui-btn--lg ${dangerous ? 'ui-btn--danger' : 'ui-btn--primary'} ${c}" data-do="go"><span>${label}</span></button>`;
   el.innerHTML = first + second + (dangerous ? '' : lists(q)) + `<section class="go">
     ${error ? `<div class="ui-alert ui-alert--bad" role="alert">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${error} was declined</p><p>Nothing was charged and you are still on ${nameNow}. Ask your bank, or use another card.</p></div></div>` : ''}
@@ -207,6 +218,7 @@ document.addEventListener('ui:state', () => {
   const s = ui.state, q = new URLSearchParams(location.search);
   now = { id: plan(q.get('from')) ? q.get('from') : 'pro', by: q.get('from') && q.get('by') === 'year' ? 'year' : 'month', ...PERIOD };
   if (plan(q.get('from'))) { now.start = today; now.end = addMonths(today, now.by === 'year' ? 12 : 1); } // comes from a plan page, right after paying
+  usePrices(q.get('from') && q.get('cur'), q.get('from') ? +q.get('off') : 0);
   planned = null; US.members = plan(q.get('from')) && +q.get('members') || 12; now.members = plan(q.get('from')) && +q.get('had') || US.members; $('#list-t').textContent = `Plans for ${US.members} members`;
   pick = plan(q.get('to')) ? q.get('to') : { 'over-limit': 'starter', down: 'starter', cancel: 'cancel', 'no-change': now.id }[s] || 'business';
   by = ['year', 'month'].includes(q.get('want')) ? q.get('want') : now.by; if (s === 'yearly') by = 'year';

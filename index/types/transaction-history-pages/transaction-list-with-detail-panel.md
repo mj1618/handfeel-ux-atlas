@@ -4,11 +4,11 @@
 A list at the left; the chosen payment with receipt, category and note at the right.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Working through many: receipts at the end of the month, card payments of a team
 - Avoid when: People come for a quick look, or mostly on a phone
-- Gains: Attach, Next, Attach, Next: no window opens or closes; Three small piles say what is left to do, with a count; Everything needed to decide is on one screen
+- Gains: Attach, Next, Attach, Next: no window opens or closes; Three small piles say what is left to do, with a count; Everything needed to decide is on one screen; A search opens its first result at once, which saves one press on every look-up
 - Costs: Two thirds of the screen show one payment; No balance and no sums over the list; On a phone it is a list and a page, so the main gain is gone
 - Seen in: Mercury (panel beside the transactions), Mail and help desk programs, for the same kind of work
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/transaction-list-with-detail-panel.html (add `?state=no-receipt`, `?state=to-check`, `?state=reported`, `?state=no-match`, `?state=failed`)
@@ -33,6 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - A finished payment keeps its place with a tick until you leave the pile. Nothing moves under the pointer.
+- A search inside a pile stays in the pile. If the matches lie outside it, the list says so and offers "Show all 12".
 - Next jumps over finished ones, and starts again at the first that was skipped.
 - No receipt: booked card payments without a file. Not sorted: no category. To check: charged twice or unknown name.
 - On opening, the first payment is chosen, so the right side is never empty.
@@ -41,16 +42,20 @@ Rebuild it with the product's own components. Not tested yet.
 - Messages appear above the foot, never on top of the Next button.
 - 120 lines at first, more with a button.
 - What a search means: "418.60" is that exact sum, also as one part of a split or in the original currency. "418" is $418 and any cents. "over 500", "100 to 200", "24 dec", "24/12", "today" and "november" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.
+- A cross in the search box empties it and stays visible as long as there is text.
 - A line under the toolbar says how the search was understood, how many were found and what they add up to, in and out apart: "5 transactions of $18.50 in 2026, Out $92.50". It works 120 ms after the last key.
 - Filter panel: direction, category, paid by, receipt missing. It works at once; its button says "Show 20 transactions". Each filter stays visible as a chip that takes it off.
 - Names: show the name people know and keep the bank text with it. A name given to a payee counts for all its payments, old and new.
 - Waiting payments are not in the balance and not in any sum. They look quieter and say "Waiting". They can change or vanish until they are booked.
 - One short remark per payment, the worst first: Reported, Charged twice?, Unknown name, Money back for 15 Dec, Paid back in full, Receipt missing.
+- Unknown name: "Ask Elodie" sends one question to the card holder and turns into "Asked Elodie", so it cannot go out twice.
 - Charged twice? appears when the same card pays the same sum to the same name within minutes. Two answers: "Both are right", or "Report the second one".
 - Money back is its own line and links to the payment it belongs to, and the other way round. In sums it is taken off the spending.
 - A receipt that came by email with the same sum and day is offered with one button, Attach. Nothing is attached without that press.
 - Split: two parts to start with. Type one sum and the other takes the rest. It cannot be saved until the parts add up to the payment.
+- Under a category filter a split payment counts only with its part in that category and says "Part of $418.60".
 - Every change is made at once and answered with a message that offers Undo.
+- The category can be chosen by typing its name. One Undo goes back to the category it had before, not through each step.
 - Export saves what is on the screen, with the same search and filters, as CSV: one line per part of a split, with bank text and receipt name.
 
 ## States
@@ -91,7 +96,7 @@ The list fills the screen; a payment replaces it, with a back arrow, "2 of 21" a
 
 ## The same job elsewhere
 
-- phone: Turn it round: ask for the photo right after the card was used, so there is no pile at the end of the month.
+- phone: Turn it round: ask for the photo right after the card was used, so there is no pile at the end of the month. See [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
 - tablet: The same two parts, the list 320 px wide; the camera adds the receipt. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - watch: A note after paying: "Corner Press Cafe, $18.50. Receipt?" with Later and No receipt.
 
@@ -99,4 +104,14 @@ The list fills the screen; a payment replaces it, with a back arrow, "2 of 21" a
 
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Table with side preview](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
+- [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+
+## Tested by agents, not by people
+
+- Feel: A workplace. The next payment is always one press away and the list never moves.
+- Reached 8 of 10 goals, 2.6 presses on average, ease 4.9 of 7
+- Easy: Fewest presses for a look-up at 1280; Working through a pile
+- Hard: No overview of the money; On a phone the gain is gone
+- Still open: On a phone, opening a payment inside the pile "Not sorted" was not tried.
+- Verdict: ship

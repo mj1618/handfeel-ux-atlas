@@ -94,9 +94,8 @@ The open list would cover half the screen, so the guide is one line above the ta
 
 ## Tested by agents, not by people
 
-- Feel: Like somebody pointing at the right button. Pleasant at a desk, in the way on a phone.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 6 of 7
-- Easy: Finding the real button on the right page; Shrinking it to a small button that still counts; Closing it and finding it again in the menu
-- Hard: On a phone the open guide covers half the page; A locked row only hints at what comes first
-- Still open: On a phone the open guide covers about half of the screen, on the first visit and after every tick.
-- Verdict: ship-with-caveats
+- Feel: Like somebody pointing at the right button. Helpful on a computer; on a phone the one line stays out of the way.
+- Reached 10 of 10 goals, 3 presses on average, ease 5.9 of 7
+- Easy: Learning where things are in the product; Coming back to the list from any page
+- Hard: One press more per step than a list with its own forms; On a phone anything but the next step needs the list opened first
+- Verdict: ship

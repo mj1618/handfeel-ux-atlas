@@ -11,7 +11,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Catches mistakes before anything is sent; The person decides, and sees exactly what would change; Works after any way of entering an address
 - Costs: One more step for people whose address was right; The service is wrong about new buildings; Two similar addresses are tiring to compare without marks
 - Seen in: Google Address Validation, Adobe Commerce checkout, Smarty
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/suggested-correction.html (add `?state=missing-flat`, `?state=not-found`, `?state=checker-down`, `?state=corrected`, `?state=kept`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/suggested-correction.html (add `?state=form`, `?state=missing-flat`, `?state=not-found`, `?state=checker-down`, `?state=corrected`, `?state=kept`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/suggested-correction.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/suggested-correction-phone.jpg)
 
 ## Anatomy

@@ -70,7 +70,7 @@
   <div role="group" aria-labelledby="g3" id="usedbox"><h3 id="g3">Others in this message</h3><div class="row" id="used"></div></div>
   <p class="name" id="nm" aria-hidden="true"></p>
   <div class="cm__end"><button class="ui-btn ui-btn--ghost ui-btn--block" type="button" id="more">Other colour</button>
-    <form class="own" id="own" hidden novalidate><div class="ui-field"><label class="ui-label" for="code">Colour code</label><div class="ui-control"><span class="own__p" id="ownp"><input type="color" id="native" aria-label="Pick a colour"></span><input class="ui-input" id="code" autocomplete="off" spellcheck="false" maxlength="7" autocapitalize="characters" aria-describedby="code-e"></div></div><button class="ui-btn ui-btn--lg">Use</button><p class="ui-error" id="code-e" hidden>Use 6 letters or numbers, such as #0B7A82.</p></form></div>
+    <form class="own" id="own" hidden novalidate><div class="ui-field"><label class="ui-label" for="code">Colour code</label><div class="ui-control"><span class="own__p" id="ownp"><input type="color" id="native" aria-label="Pick a colour"></span><input class="ui-input" id="code" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="code-e"></div></div><button class="ui-btn ui-btn--lg">Use</button><p class="ui-error" id="code-e" hidden>Use 6 letters or numbers, such as #0B7A82.</p></form></div>
 </div>
 <!-- handfeel:component:end -->
 </main>
@@ -82,7 +82,7 @@
   const nameOf = (c) => (c === DARK ? 'Automatic' : [...BRAND, ...STD].find((x) => x[1] === c)?.[0] ?? paint(c));
   const lum = (c) => { const [r, g, b] = [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16) / 255).map((x) => (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
   const inkOn = (c) => (1.05 / (lum(c) + .05) >= 3 ? LIGHT : DARK);
-  const doc = $('#doc'), menu = $('#menu'); let last = 'C4322B', range = null, own = [];
+  const doc = $('#doc'), menu = $('#menu'); let last = 'C4322B', range = null, own = [], held = null;
   document.execCommand('styleWithCSS', false, true); document.execCommand('defaultParagraphSeparator', false, 'p');
 
   /* The selection survives a trip through the menu */
@@ -94,6 +94,7 @@
   const marks = () => { for (const c of ['bold', 'italic', 'underline', 'insertUnorderedList', 'insertOrderedList']) $(`[data-cmd="${c}"]`).setAttribute('aria-pressed', document.queryCommandState(c)); };
 
   function use(code, close = true) {
+    held = null;
     if (close) menu.hidePopover();
     back(); const some = range && !range.collapsed, words = getSelection().toString().trim();
     document.execCommand('foreColor', false, paint(code)); keep();
@@ -111,7 +112,10 @@
   }
   const tell = (b) => { const n = b?.dataset.name; $('#nm').textContent = n && n !== 'Automatic' ? n : range?.collapsed ? 'Colours what you type next' : ''; };
   const custom = (on) => { $('#own').hidden = !on; $('#more').hidden = on; $('#code-e').hidden = true; };
-  menu.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { custom(false); fill(); } });
+  menu.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { custom(false); fill(); held = range?.cloneRange() ?? null; } });
+  /* Typing a code moves the browser's selection into the field. Escape, or the button again, brings back the one in the text. */
+  const giveBack = () => { if (!menu.matches(':popover-open') || !held) return; const r = held; held = null; menu.addEventListener('toggle', () => { range = r; back(); }, { once: true }); };
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') giveBack(); }); $('#open').addEventListener('pointerdown', giveBack);
   menu.addEventListener('toggle', (e) => { if (e.newState === 'open') (menu.querySelector('[data-code][tabindex="0"]'))?.focus({ focusVisible: false }); });
   menu.addEventListener('mousedown', (e) => { if (!e.target.closest('input, label')) e.preventDefault(); });
   menu.addEventListener('pointerover', (e) => { const b = e.target.closest('[data-code]'); if (b) tell(b); }); menu.addEventListener('focusin', (e) => { if (e.target.dataset.code) tell(e.target); });
@@ -124,7 +128,11 @@
     else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const d = e.key === 'ArrowDown' ? 1 : -1, x = b.id === 'auto' ? r.left + 16 : r.left + r.width / 2, far = all.map((o) => ({ o, q: o.getBoundingClientRect() })).filter(({ q }) => (q.top - r.top) * d > 4); const y = d > 0 ? Math.min(...far.map((f) => f.q.top)) : Math.max(...far.map((f) => f.q.top)); to = far.filter((f) => Math.abs(f.q.top - y) < 4).sort((m, n) => Math.abs(m.q.left + m.q.width / 2 - x) - Math.abs(n.q.left + n.q.width / 2 - x))[0]?.o; }
     if (to) { e.preventDefault(); all.forEach((o) => { o.tabIndex = o === to ? 0 : -1; }); to.focus(); } else if (e.key.startsWith('Arrow')) e.preventDefault();
   });
-  const read = (t) => { t = t.trim().replace(/^#/, ''); if (/^[0-9a-f]{3}$/i.test(t)) t = [...t].map((x) => x + x).join(''); return /^[0-9a-f]{6}$/i.test(t) ? t.toUpperCase() : null; };
+  const read = (t) => {
+    t = t.trim().replace(/^#/, ''); if (/^[0-9a-f]{3}$/i.test(t)) t = [...t].map((x) => x + x).join('');
+    const n = t.match(/^(?:rgb\()?\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})\s*\)?$/i)?.slice(1).map(Number); if (n?.every((x) => x < 256)) t = n.map((x) => x.toString(16).padStart(2, '0')).join('');
+    return /^[0-9a-f]{6}$/i.test(t) ? t.toUpperCase() : null;
+  };
   const seed = (c) => { $('#code').value = paint(c); $('#native').value = paint(c).toLowerCase(); $('#ownp').style.setProperty('--c', paint(c)); };
   $('#more').onclick = () => { custom(true); seed(last); $('#code').focus(); $('#code').select(); };
   $('#native').oninput = (e) => seed(read(e.target.value)); $('#code').oninput = () => { const c = read($('#code').value); if (c) { $('#ownp').style.setProperty('--c', paint(c)); $('#code-e').hidden = true; } };

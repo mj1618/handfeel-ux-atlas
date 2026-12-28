@@ -94,7 +94,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 ## Tested by agents, not by people
 
 - Feel: Quick and reassuring for the last thing done, no help for the one before.
-- Reached 8 of 10 goals, 2.2 presses on average, ease 4.1 of 7
+- Reached 8 of 10 goals, 2.2 presses on average, ease 4.2 of 7
 - Easy: Undo sits still and says what became of it; The row comes back to its old place, tinted; A double press marked one invoice, never two; Enter three times, F6, Enter works without a mouse
-- Hard: Reversing the third of five took a change of tab; On a phone the toast covers the buttons of the last rows
+- Hard: Reversing the third of five took a change of tab; On a phone the toast covers the button of the fourth row; A press on the top row again, within about a second, does nothing: the finished row is still there
 - Verdict: ship

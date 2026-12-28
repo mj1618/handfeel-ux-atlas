@@ -4,7 +4,7 @@
 A small grid of ready colours. Press one and it is chosen.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Labels, tags, calendars, folders, table rows: anything where the colour only tells things apart
 - Avoid when: People need the exact colour of their brand
@@ -84,3 +84,11 @@ Swatches 36 px in targets of at least 44 by 52, still five in a row. A palette o
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
 - [Text colour menu](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/text-colour-menu.md): A toolbar button puts on the last colour. Its arrow opens brand and standard colours.
 - [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn. You see ten colours, press one, and its name confirms it.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.6 of 7
+- Easy: Changing and changing back took one press each; A yellow label stays readable, because the words are a dark mix and not white; Making a label: the next unused colour is already chosen
+- Hard: An exact colour is impossible, and nothing says where to go for one; Arrow keys choose at once and Escape does not take that back
+- Verdict: ship

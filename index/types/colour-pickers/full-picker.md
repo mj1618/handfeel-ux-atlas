@@ -4,12 +4,12 @@
 Type or paste a colour code, or press the square and drag to a colour.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Brand settings, page and email editors, design tools: people who have a code, or want any colour
 - Avoid when: The colour only tells things apart. Swatches are faster and safer
 - Gains: Exact: the code from the brand guide goes in as it is; Any colour can be reached, also by eye; Small when closed: one line in a form
-- Costs: First-time users miss that the square and the slider work together; Easy to choose a colour on which nothing can be read; Two people never pick the same blue by eye
+- Costs: First-time users miss that the square and the slider work together; Easy to choose a colour on which nothing can be read, and it does not say so; Two people never pick the same blue by eye
 - Seen in: React Aria (field, area, slider and swatches on one value), GitHub (hex code with a random button for labels), Google Docs (custom colour by code or eyedropper)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/full-picker.html (add `?state=in-a-form`, `?state=pasted-value`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/full-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/full-picker-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. One box: a square in the colour, the code (#0B7A82), and an eyedropper on the right where the browser has one
 2. Hint below, replaced by the error
-3. The panel, opened by the square, 320 px wide: colour area (strength from left to right, brightness from bottom to top), hue slider, Before and Now side by side, up to six recent colours
+3. The panel, opened by the square and lined up with the left edge of the field, 320 px wide: colour area (strength from left to right, brightness from bottom to top), hue slider, Before and Now side by side, up to six recent colours
 4. In narrow places only the square; the code then stands in the panel
 
 ## Flow
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Paste a code: the square and everything that uses the colour change at once
 2. Or press the square: the panel opens on the current colour. Drag in the area, move the hue. The code follows
 3. Press Before to go back to the colour from when the panel was opened
-4. Escape or a press outside closes the panel and keeps the colour, which joins the recent ones
+4. Escape or a press outside closes the panel and keeps the colour. The new colour and the one from before both join the recent ones
 5. Or press the eyedropper and click any spot on the screen. Escape leaves everything as it was
 
 ## Behaviour
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Hue is kept when somebody drags into black, white or grey, so the way back works
 - Focus on the field selects the whole code, ready for a paste
 - The eyedropper button is not shown where the browser cannot do it
+- Before means the colour from when the panel was opened. Closed and opened again, the older colour is still there under Recent
 
 ## States
 
@@ -58,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The panel is a sheet from the bottom with a higher area (200 px), a thumb of 28 px and a code field of its own, because the sheet may cover the field. What is being coloured stays visible above it.
+The panel is a sheet from the bottom with a higher area (200 px), a thumb of 28 px, a code field of its own, because the sheet may cover the field, and a Done button. Keep what is being coloured in view above it.
 
 ## Accessibility
 
@@ -86,3 +87,12 @@ The panel is a sheet from the bottom with a higher area (200 px), a thumb of 28 
 - [Brand colour with contrast check](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/contrast-checked.md): Says where text in or on your colour is hard to read, and fixes it in one press.
 - [Colours from your logo](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/from-logo.md): Upload your logo and choose from the colours found in it.
 - [Swatch palette](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/preset-swatches.md): A small grid of ready colours. Press one and it is chosen.
+
+## Tested by agents, not by people
+
+- Feel: The fastest way in for a code. By eye it is a bit of a lottery, and Before is a comfort.
+- Reached 6 of 10 goals, 1.2 presses on average, ease 4.8 of 7
+- Easy: Took 1D4ED8, #abc, rgb(1,2,3), 190 52 117, hsl() and a colour name; A wrong code stays in the field, and the last good colour stays in use; Before brings the old colour back in one press
+- Hard: No warning for a colour on which nothing can be read; The open panel covers the hint and the fields below it; Square and slider have to be understood together
+- Still open: The eyedropper opens a tool of the browser and could not be tried in the test browser.
+- Verdict: ship
