@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fare and room rate table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: var(--sp-6); height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+.top__brand { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; }
+.top nav { display: flex; gap: var(--sp-5); flex: 1; }
+.top nav a { color: var(--text-muted); text-decoration: none; min-height: 28px; display: inline-flex; align-items: center; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--text); }
+.top nav a[aria-current] { font-weight: var(--fw-medium); }
+.page { max-width: 1160px; margin: 0 auto; padding: var(--sp-5) var(--sp-8) var(--sp-16); }
+
+.search { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-2); align-items: end; padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line); }
+.search--six { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
+.search .ui-select, .search .ui-select select { width: 100%; }
+.search__sum, .search__go { display: none; }
+
+.lead { margin: var(--sp-6) 0 var(--sp-4); }
+.lead h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); margin: 0; letter-spacing: -.01em; }
+.lead p { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-5); }
+.filters .is-end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-2); }
+.filters [aria-pressed] .ui-icon { display: none; }
+.filters [aria-pressed='true'] .ui-icon { display: block; }
+@media (min-width: 640px) { .slim { display: none; } }
+#more-f { width: 300px; }
+#more-f .ui-choice { width: 100%; }
+#more-f .ui-choice .ui-num { margin-left: auto; color: var(--text-muted); }
+
+.wait { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-4); background: var(--surface-2); border-radius: var(--r-lg); }
+.wait > span:not(.ui-spinner) { flex: 1; }
+.skels { display: grid; gap: var(--sp-3); }
+.skels > div { display: grid; grid-template-columns: 36px 1fr 1fr 90px; gap: var(--sp-5); align-items: center; height: 68px; border-bottom: 1px solid var(--line); }
+.none { padding: var(--sp-10) 0; max-width: 560px; }
+.none h2 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0 0 var(--sp-1); }
+.none p { margin: 0 0 var(--sp-5); color: var(--text-muted); }
+.near { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+.near button { display: grid; gap: 2px; justify-items: start; padding: var(--sp-3); min-height: 64px; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; }
+.near button:hover { background: var(--wash-1); }
+.near small { color: var(--text-muted); font-size: var(--fs-13); }
+:is(.near, .row, .cell, .day, .bar, .dep) button:focus-visible, :is(.row, .cell, .day, .dep):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.way { position: relative; display: block; height: 1px; background: var(--line-field); margin: 5px 0; }
+.way i { position: absolute; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--text-muted); left: 50%; margin-left: -3px; }
+.plus { font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--warn); white-space: nowrap; }
+
+.legs { list-style: none; margin: 0; padding: 0; }
+.legs li { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: var(--sp-6); padding: 3px 0; }
+.legs li > :first-child { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); white-space: nowrap; }
+.legs li small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.legs li::before { content: ''; position: absolute; left: 84px; top: 9px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--text); background: var(--surface); box-sizing: border-box; z-index: 1; }
+.legs li::after { content: ''; position: absolute; left: 88px; top: 12px; bottom: -12px; width: 1px; background: var(--line-field); }
+.legs li:last-child::after { display: none; }
+.legs li.is-fly::before { display: none; }
+.legs li.is-fly { padding: var(--sp-2) 0; }
+.legs li.is-stop::before { border-color: var(--text-muted); }
+
+.fares { display: grid; }
+.fares .ui-choice__text { flex: 1; }
+.fares .ui-num { margin-left: auto; font-weight: var(--fw-strong); text-align: right; }
+.fares .ui-num small { display: block; font-weight: 400; color: var(--text-muted); font-size: var(--fs-13); }
+.sum { display: flex; align-items: center; gap: var(--sp-4); width: 100%; }
+.sum__t { flex: 1; min-width: 0; }
+.sum__t b { display: block; font-size: var(--fs-20); line-height: var(--lh-20); font-variant-numeric: tabular-nums; }
+.sum__t small { color: var(--text-muted); font-size: var(--fs-13); }
+.done { max-width: 560px; padding: var(--sp-10) 0; }
+.done h2 { font-size: var(--fs-24); line-height: var(--lh-24); margin: 0 0 var(--sp-1); outline: none; }
+.done > p { margin: 0 0 var(--sp-6); color: var(--text-muted); }
+.done .ui-totals { margin: var(--sp-6) 0; }
+#flight .ui-dialog__body { display: grid; gap: var(--sp-5); }
+
+@media (max-width: 859px) {
+  .top { padding: 0 var(--sp-4); height: 56px; }
+  .page { padding: var(--sp-3) var(--sp-4) var(--sp-16); }
+  .search { grid-template-columns: minmax(0, 1fr) 44px; gap: var(--sp-3) var(--sp-2); padding-bottom: var(--sp-3); }
+  .search > .ui-field, .search > .swap { display: none; }
+  .search__sum { display: flex; grid-column: 1 / -1; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: var(--sp-2) var(--sp-3); font: inherit; color: var(--text); text-align: left; background: var(--surface); border: 1px solid var(--line-field); border-radius: var(--r-lg); cursor: pointer; }
+  .search__sum .ui-two { flex: 1; }
+  .search__sum b { font-weight: var(--fw-strong); }
+  .search.is-open > .ui-field { display: grid; grid-column: 1 / -1; }
+  .search.is-open > .ui-field:nth-of-type(1) { grid-column: 1; }
+  .search.is-open > .swap { display: inline-flex; }
+  .search.is-open .search__go { display: inline-flex; grid-column: 1 / -1; }
+  .lead { margin: var(--sp-4) 0 var(--sp-3); }
+  .lead h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lead p { margin: 0; }
+  .filters { margin-bottom: var(--sp-4); }
+}
+@media (max-width: 639px) {
+  .wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .top nav a:not([aria-current]) { display: none; }
+  .near { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skels > div { grid-template-columns: 1fr 70px; }
+  .skels > div > :nth-child(1), .skels > div > :nth-child(3) { display: none; }
+  .filters .is-end { margin-left: 0; }
+  .wait { flex-wrap: wrap; }
+}
+
+/* this layout */
+.rates { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.rates col:first-child { width: 31%; }
+.rates th { text-align: left; font-weight: 400; vertical-align: bottom; padding: var(--sp-2) var(--sp-3); background: var(--surface); }
+.rates thead tr:first-child th { position: sticky; top: 0; z-index: 2; padding-top: var(--sp-3); }
+.rates thead tr:first-child b { font-size: var(--fs-16); }
+.rates .cond td { vertical-align: top; padding: 0 var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line-press); font-size: var(--fs-13); color: var(--text-muted); }
+.rates .cond ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.rates .cond li { display: flex; gap: var(--sp-1); align-items: flex-start; }
+.rates .cond li.is-yes { color: var(--text); }
+.rates .cond .ui-icon { margin-top: 1px; flex: none; }
+.rates tbody th { vertical-align: middle; border-bottom: 1px solid var(--line); padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; }
+.rates tbody td { border-bottom: 1px solid var(--line); padding: 6px 4px; }
+.rates tbody th b { font-size: var(--fs-16); line-height: var(--lh-16); font-variant-numeric: tabular-nums; }
+.rates tbody th small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.fare { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: 100%; min-height: 56px; padding: var(--sp-2) var(--sp-3); font: inherit; color: var(--text); text-align: left; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; }
+.fare:hover { background: var(--wash-1); border-color: var(--line-field); }
+.fare:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fare b { font-size: var(--fs-16); line-height: 20px; font-variant-numeric: tabular-nums; }
+.fare small { font-size: var(--fs-13); line-height: 17px; color: var(--text-muted); }
+.fare small.is-few { color: var(--warn); }
+.fare[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); }
+.fare[aria-pressed='true'] :is(b, small, .fare__n) { color: var(--on-primary); }
+.fare__n { display: none; }
+.no { display: block; padding: var(--sp-2) var(--sp-3); color: var(--text-muted); }
+.pick { position: sticky; bottom: 0; z-index: 5; margin: 0 calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4); background: var(--surface-float); border: 1px solid var(--line); border-bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow); }
+.pick .ui-alert { margin-bottom: var(--sp-3); }
+.pick .sum__p { text-align: right; }
+.pick .sum__w { flex: 1; min-width: 0; } .pick .sum__w b, .pick .sum__w small { display: block; } .pick .sum__w small { color: var(--text-muted); font-size: var(--fs-13); }
+.pick .sum__p b { display: block; font-size: var(--fs-20); line-height: var(--lh-20); font-variant-numeric: tabular-nums; } .pick .sum__p small { color: var(--text-muted); font-size: var(--fs-13); }
+.whats { display: none; }
+@media (max-width: 859px) {
+  .rates, .rates tbody, .rates tr, .rates th, .rates td { display: block; }
+  .rates thead, .rates colgroup { display: none; }
+  .rates tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); padding: var(--sp-3) 0 var(--sp-4); border-bottom: 1px solid var(--line); }
+  .rates tbody th { grid-column: 1 / -1; padding: 0; border: 0; }
+  .rates tbody td { padding: 0; border: 0; min-width: 0; }
+  .rates tbody td.is-wide { grid-column: 1 / -1; }
+  .fare { min-height: 72px; padding: var(--sp-2); justify-content: flex-start; }
+  .fare__n { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .no { min-height: 72px; padding: var(--sp-2); background: var(--surface-2); border-radius: var(--r-md); font-size: var(--fs-13); }
+  .whats { display: block; margin-bottom: var(--sp-2); }
+  .whats dl { margin: 0; display: grid; gap: var(--sp-2); padding-bottom: var(--sp-3); } .whats dt { font-weight: var(--fw-medium); } .whats dd { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .pick .sum { flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); }
+  .pick .sum .ui-btn { width: 100%; }
+}
+.rates thead th:first-child { padding-left: 0; }
+#f-bag { display: none; }
+@media (max-width: 859px) { .rates tbody td { display: grid; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="top__brand" href="#x"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span>Northgate Travel</a>
+  <nav aria-label="Main"><a href="#x" aria-current="page">Flights</a><a href="#x">Hotels</a><a href="#x">My trips</a></nav>
+  <span class="ui-avatar ui-avatar--4" role="img" aria-label="Dana Whitlock">DW</span>
+</header>
+<main class="page" id="main" tabindex="-1" style="outline:none">
+  <form class="search" id="search" aria-label="Your search">
+    <button class="search__sum" type="button" aria-expanded="false" aria-controls="search"><i data-ui-icon="search"></i><span class="ui-two"><b id="sum-a"></b><small id="sum-b"></small></span><span class="ui-small">Change</span></button>
+    <div class="ui-field"><label class="ui-label" for="from">From</label><span class="ui-select"><select id="from"><option value="syd" selected>Sydney</option><option value="cbr">Canberra</option><option value="hba">Hobart</option><option value="lst">Launceston</option></select></span></div>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon swap" type="button" aria-label="Swap from and to"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11m-3-3 3 3-3 3M16 13H5m3-3-3 3 3 3"/></svg></button>
+    <div class="ui-field"><label class="ui-label" for="to">To</label><span class="ui-select"><select id="to"><option value="syd">Sydney</option><option value="cbr">Canberra</option><option value="hba" selected>Hobart</option><option value="lst">Launceston</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="date">Leaving</label><div class="ui-control" data-ui-date><input class="ui-input" id="date" data-value="2027-02-18" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    
+    <div class="ui-field"><label class="ui-label" for="pax">Travellers</label><span class="ui-select"><select id="pax"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></span></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg search__go">Show flights</button>
+  </form>
+  <div id="results">
+    <div class="lead"><h1 id="h1" tabindex="-1" style="outline:none">Sydney to Hobart</h1><p id="sub"></p></div>
+    
+    <div class="filters" role="group" aria-label="Filters">
+      <button class="ui-btn" type="button" id="f-direct" aria-pressed="false"><i data-ui-icon="check sm"></i>Direct only</button>
+      <button class="ui-btn" type="button" id="f-bag" aria-pressed="false"><i data-ui-icon="check sm"></i><span><span class="wide">With </span>23 kg bag</span></button>
+      <button class="ui-btn" type="button" data-ui-popover="more-f"><span id="f-more-t"><span class="wide">Times and airlines</span><span class="slim">More</span></span><i data-ui-icon="chevron-down sm"></i></button>
+      <span class="is-end"><label class="ui-small ui-muted" for="sort">Order</label><span class="ui-select"><select id="sort"><option value="dep">Earliest departure</option><option value="basic">Basic price</option><option value="standard">Standard price</option><option value="flex">Flexible price</option></select></span></span>
+    </div>
+    <div class="ui-popover" id="more-f" popover aria-label="Times and airlines">
+      <fieldset class="ui-choices"><legend>Leaves</legend>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="part" value="any" checked><span>Any time</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="part" value="morning"><span>Before noon</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="part" value="afternoon"><span>Noon to 5 pm</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="part" value="evening"><span>After 5 pm</span></label></fieldset>
+      <fieldset class="ui-choices"><legend>Airlines</legend>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" name="air" value="B" checked><span>Banksia Air</span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" name="air" value="C" checked><span>Corella</span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" name="air" value="S" checked><span>Southline</span></label></fieldset>
+    </div>
+    <div class="wait" id="wait" hidden role="status"></div>
+    <div id="empty" hidden></div>
+    <div id="body">
+<div class="ui-accordion whats"><details><summary>What each fare includes</summary><dl id="whats"></dl></details></div>
+      <table class="rates" aria-labelledby="h1"><colgroup><col><col><col><col></colgroup><thead id="head"></thead><tbody id="cells"></tbody></table>
+      <div class="pick" id="pick" role="region" aria-label="Your choice" hidden><div id="note"></div><div class="sum"></div></div>
+    </div>
+  </div>
+  <section id="done" class="done" hidden aria-label="Your flight"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="flight" aria-label="Flight and fares">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"></div>
+  <div class="ui-dialog__foot"><div class="sum"></div></div>
+</dialog>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], byId = (id) => document.getElementById(id);
+const D = ui.date, esc = ui.escape, DAY = '2027-02-18', SHUT = '2027-02-23', LAST = '2027-06-30', TODAY = D.iso(D.today());
+const CITY = { syd: 'Sydney', cbr: 'Canberra', hba: 'Hobart', lst: 'Launceston' };
+const AIR = { B: { name: 'Banksia Air', n: 1, bag: 40, flex: 95, fee: 60 }, C: { name: 'Corella', n: 5, bag: 35, flex: 90, fee: 50 }, S: { name: 'Southline', n: 3, bag: 52, flex: 120, fee: 80 } };
+const FARES = [
+  { id: 'basic', name: 'Basic', what: ['7 kg carry-on', 'No checked bag', 'No changes', 'No refund'], ok: [1, 0, 0, 0] },
+  { id: 'standard', name: 'Standard', what: ['7 kg carry-on', '23 kg checked bag', 'Changes for a fee', 'No refund'], ok: [1, 1, 1, 0] },
+  { id: 'flex', name: 'Flexible', what: ['7 kg carry-on', '23 kg checked bag', 'Free changes', 'Full refund until the day before'], ok: [1, 1, 1, 1] }];
+/* number, airline, leaves, arrives (minutes from midnight), price each, seats left by fare, change of plane */
+const BASE = [
+  ['BX 21', 'B', 370, 485, 139], ['CR 581', 'C', 420, 530, 168, { basic: 0 }], ['SL 1407', 'S', 515, 630, 124, { basic: 3 }],
+  ['BX 421', 'B', 545, 775, 109, 0, { no: 'BX 77', arr: 640, dep: 700 }], ['CR 585', 'C', 585, 695, 189], ['SL 1411', 'S', 680, 795, 112],
+  ['SL 817', 'S', 735, 1030, 89, 0, { no: 'SL 1321', arr: 830, dep: 955 }], ['CR 589', 'C', 750, 860, 158, { flex: 4 }], ['BX 25', 'B', 880, 995, 134],
+  ['CR 593', 'C', 975, 1085, 205, { basic: 2, standard: 2, flex: 2 }], ['SL 1419', 'S', 1050, 1165, 146], ['CR 597', 'C', 1130, 1240, 176, { basic: 0, standard: 4 }],
+  ['BX 455', 'B', 1175, 1895, 119, 0, { no: 'BX 71', arr: 1270, dep: 1820 }], ['BX 29', 'B', 1220, 1335, 118]];
+const S = { from: 'syd', to: 'hba', date: DAY, pax: 2, direct: false, bag: false, part: 'any', air: new Set('BCS'), waiting: new Set(), busy: false };
+const PARTS = { any: ['Any time', 0, 9999], morning: ['Before noon', 0, 719], afternoon: ['Noon to 5 pm', 720, 1019], evening: ['After 5 pm', 1020, 9999] };
+
+const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 13; h = Math.imul(h, 1540483477); return ((h ^ (h >>> 15)) >>> 0) / 4294967296; };
+const cash = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+const clock = (m) => { const h = Math.floor(m / 60) % 24, r = m % 60; return `${h % 12 || 12}:${String(r).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const plus = (m) => (m >= 1440 ? ' <span class="plus">next day</span>' : '');
+const span = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${String(m % 60).padStart(2, '0')}` : ''}`);
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const shortDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const step = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const people = (n = S.pax) => `${n} ${n === 1 ? 'traveller' : 'travellers'}`;
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+
+function dayFactor(iso) {
+  if (iso === DAY) return 1;
+  const d = D.fromIso(iso), ahead = Math.round((d - D.today()) / 864e5);
+  let f = [1.22, 1.08, .9, .88, 1, 1.26, .97][d.getDay()] * (.93 + .16 * hash('day' + iso));
+  if (iso < '2027-02-01') f *= 1.32; if (iso >= '2027-03-25' && iso <= '2027-03-31') f *= 1.45; if (iso >= '2027-05-01') f *= .93;
+  return ahead < 10 ? f * 1.25 : f;
+}
+const cache = new Map();
+function flights(iso, from = S.from, to = S.to) {
+  const key = [iso, from, to].join();
+  if (cache.has(key)) return cache.get(key);
+  const route = from + to, home = route === 'sydhba', w = D.fromIso(iso).getDay(), out = [];
+  if (!(iso < TODAY || iso > LAST || iso === SHUT)) BASE.forEach((b, i) => {
+    if ((w === 6 && (i === 1 || i === 11 || i === 4)) || (w === 0 && i === 0)) return;
+    const [no, air, dep, arr, p, seats, via] = b, off = home ? 0 : Math.round(hash(route + no) * 10 - 5) * 5, a = AIR[air];
+    const base = Math.max(59, Math.round(p * dayFactor(iso) * (home ? 1 : .85 + .3 * hash(route)) * (iso === DAY && home ? 1 : .92 + .16 * hash(iso + no))));
+    const left = { basic: 9, standard: 9, flex: 9 };
+    if (iso === DAY && home) Object.assign(left, seats || {}); else if (hash('left' + iso + no) < .16) left.basic = Math.floor(hash(no + iso) * 5);
+    out.push({ no, air, iso, from, to, dep: dep + off, arr: arr + off, dur: arr - dep, left, price: { basic: base, standard: base + a.bag, flex: base + a.flex },
+      via: via && { no: via.no, arr: via.arr + off, dep: via.dep + off, wait: via.dep - via.arr, night: via.dep >= 1440 } });
+  });
+  cache.set(key, out); return out;
+}
+const low = (f, pax = S.pax) => { const x = FARES.slice(S.bag ? 1 : 0).find((k) => f.left[k.id] >= pax); return x ? { ...x, each: f.price[x.id], total: f.price[x.id] * pax } : null; };
+const passes = (f) => (!S.direct || !f.via) && S.air.has(f.air) && f.dep >= PARTS[S.part][1] && f.dep <= PARTS[S.part][2];
+const shown = (iso = S.date) => flights(iso).filter((f) => passes(f) && low(f) && !S.waiting.has(f.air));
+const lowest = (iso) => shown(iso).reduce((m, f) => Math.min(m, low(f).total), Infinity);
+const score = (f) => low(f).each + (f.dur - 110) * .35 + (f.via ? 50 : 0) + (f.via?.night ? 120 : 0);
+const ORDER = { best: (a, b) => score(a) - score(b), cheapest: (a, b) => low(a).total - low(b).total || a.dur - b.dur, fastest: (a, b) => a.dur - b.dur || low(a).total - low(b).total, dep: (a, b) => a.dep - b.dep, arr: (a, b) => a.arr - b.arr };
+const seatsLeft = (f, id) => (f.left[id] <= 4 && f.left[id] >= S.pax ? `${f.left[id]} left` : '');
+const stops = (f) => (!f.via ? 'Direct' : f.via.night ? 'Overnight in Melbourne' : `1 stop, Melbourne ${span(f.via.wait)}`);
+const stopsIn = (f) => stops(f).replace(/^[DO]/, (c) => c.toLowerCase());
+const mark = (air, size = '') => `<span class="ui-avatar ui-avatar--square ${size && `ui-avatar--${size}`} ui-avatar--${AIR[air].n}" aria-hidden="true">${AIR[air].name[0]}</span>`;
+const times = (f) => `${clock(f.dep)} – ${clock(f.arr)}`;
+const fareLine = (f, id) => ({ basic: '7 kg carry-on only. No changes, no refund', standard: `23 kg bag. Change for $${AIR[f.air].fee}, no refund`, flex: '23 kg bag. Free changes, full refund until the day before' }[id]);
+
+const legs = (f) => `<ol class="legs">
+  <li><span>${clock(f.dep)}</span><span>${CITY[f.from]}</span></li>
+  <li class="is-fly"><span></span><small>${AIR[f.air].name} ${f.no}, ${span((f.via ? f.via.arr : f.arr) - f.dep)}</small></li>
+  ${f.via ? `<li class="is-stop"><span>${clock(f.via.arr)}</span><span>Melbourne<small>${f.via.night ? `A night here: ${span(f.via.wait)}. No hotel is included.` : `${span(f.via.wait)} to change planes`}</small></span></li>
+  <li class="is-stop"><span>${clock(f.via.dep)}</span><span>Melbourne${f.via.night ? `<small>${longDay(step(f.iso, 1))}</small>` : ''}</span></li>
+  <li class="is-fly"><span></span><small>${AIR[f.air].name} ${f.via.no}, ${span(f.arr - f.via.dep)}</small></li>` : ''}
+  <li><span>${clock(f.arr)}</span><span>${CITY[f.to]}${f.arr >= 1440 ? `<small>${longDay(step(f.iso, 1))}</small>` : ''}</span></li></ol>`;
+const fareList = (f, chosen, name) => `<div class="ui-choices ui-choices--list fares" role="radiogroup" aria-label="Fare">${FARES.map((k) => { const ok = f.left[k.id] >= S.pax; return `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${k.id}" ${ok ? '' : 'disabled'} ${chosen === k.id ? 'checked' : ''}><span class="ui-choice__text"><span>${k.name}</span><span class="ui-small ui-muted">${fareLine(f, k.id)}</span></span><span class="ui-num">${ok ? cash(f.price[k.id] * S.pax) : '<span class="ui-muted">Sold out</span>'}${ok && seatsLeft(f, k.id) ? `<small>${seatsLeft(f, k.id)}</small>` : ''}</span></label>`; }).join('')}</div>`;
+
+/* asks the airline once more; the answer can be a new price or no seat */
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function hold(f, id, btn, notice) {
+  if (btn.getAttribute('aria-busy') === 'true') return; btn.setAttribute('aria-busy', 'true'); await wait(700); btn.removeAttribute('aria-busy');
+  if (!f.asked && (f.no === 'SL 1407' || f.forced)) { f.asked = true; const was = f.price[id] * S.pax; for (const k in f.price) f.price[k] += 22; return notice('warn', `The price went up while you were choosing`, `It was ${cash(was)}. It is now ${cash(f.price[id] * S.pax)} for ${people()}.`); }
+  if (f.no === 'CR 593' && !f.gone) { f.gone = true; for (const k in f.left) f.left[k] = 0; return notice('bad', 'This flight has just sold out', 'Somebody took the last seats. Nothing was charged. Choose another flight.'); }
+  finish(f, id);
+}
+const alertHtml = (kind, title, text) => `<div class="ui-alert ui-alert--${kind}" role="alert"><i data-ui-icon="${kind === 'bad' ? 'x-circle' : 'alert'}"></i><div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div></div>`;
+let backTo = null, scrolled = 0;
+function finish(f, id) {
+  scrolled = scrollY; backTo = f; const dlg = byId('flight'); if (dlg?.open) dlg.close();
+  const k = FARES.find((x) => x.id === id);
+  $('#results').hidden = true; $('#search').hidden = true; const done = $('#done'); done.hidden = false;
+  done.innerHTML = `<h2 tabindex="-1">Price held until 3:20 pm</h2><p>Nothing has been charged. Next come the travellers’ names, then payment.</p>
+    <p class="ui-strong" style="color:var(--text);margin-bottom:var(--sp-3)">${longDay(f.iso)}</p>${legs(f)}
+    <dl class="ui-totals"><dt>${k.name}: ${fareLine(f, id)}</dt><dd></dd><dt>${people()}, ${cash(f.price[id])} each</dt><dd></dd><div class="ui-totals__sum"><dt>Total with taxes</dt><dd>${cash(f.price[id] * S.pax)}</dd></div></dl>
+    <button class="ui-btn" id="back"><i data-ui-icon="arrow-left"></i>Choose another flight</button>`;
+  scrollTo(0, 0); $('h2', done).focus({ preventScroll: true });
+  $('#back').onclick = () => { done.hidden = true; $('#results').hidden = false; $('#search').hidden = false; refresh(); scrollTo(0, scrolled); ($(`[data-no="${backTo.no}"]:not([hidden])`) ?? $('#main')).focus({ preventScroll: true }); };
+}
+
+/* one flight with its fares, over the page */
+let open = null;
+function openFlight(f, id = low(f)?.id) { open = { f, id }; drawFlight(); ui.open('flight'); }
+function drawFlight(note = '') {
+  const { f, id } = open, any = FARES.some((k) => f.left[k.id] >= S.pax);
+  $('#flight .ui-dialog__title').textContent = `${clock(f.dep)} to ${clock(f.arr)}${f.arr >= 1440 ? ', next day' : ''}`;
+  $('#flight .ui-dialog__body').innerHTML = `${note}<div><p class="ui-small ui-muted" style="margin:0 0 var(--sp-3)">${longDay(f.iso)}, ${span(f.dur)}</p>${legs(f)}</div>${fareList(f, any ? id : '', 'fare')}`;
+  $('#flight .sum').innerHTML = any ? `<span class="sum__t"><b>${cash(f.price[id] * S.pax)}</b><small>Total for ${people()}</small></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"><span>Continue</span></button>` : '<span class="sum__t"></span><button class="ui-btn" data-ui-close>Back to the flights</button>';
+  $$('#flight input[name=fare]').forEach((r) => { r.onchange = () => { open.id = r.value; $('#flight .sum__t b').textContent = cash(f.price[r.value] * S.pax); }; });
+  const go = $('#go'); if (go) go.onclick = () => hold(f, open.id, go, (...a) => { drawFlight(alertHtml(...a)); refresh(); ($('#go') ?? $('#flight .sum button')).focus(); });
+}
+
+function filterCount() { return (S.part !== 'any') + (S.air.size < 3); }
+function drawFilters() {
+  const n = filterCount(); $('#f-direct').setAttribute('aria-pressed', S.direct); $('#f-bag').setAttribute('aria-pressed', S.bag);
+  $('#f-more-t').innerHTML = `<span class="wide">Times and airlines</span><span class="slim">More</span>${n ? ` (${n})` : ''}`;
+  $$('[name=part]').forEach((r) => { r.checked = r.value === S.part; }); $$('[name=air]').forEach((r) => { r.checked = S.air.has(r.value); });
+}
+function clearFilters() { S.direct = S.bag = false; S.part = 'any'; S.air = new Set('BCS'); refresh(); }
+function near(iso) {
+  const days = []; for (let n = 1; days.length < 4 && n < 9; n++) for (const k of [-n, n]) { const d = step(iso, k); if (days.length < 4 && lowest(d) < Infinity) days.push(d); }
+  return `<div class="near">${days.sort().map((d) => `<button type="button" data-day="${d}"><small>${shortDay(d)}</small><b class="ui-num">${cash(lowest(d))}</b></button>`).join('')}</div>`;
+}
+const skeleton = (n = 6) => `<div class="skels" aria-hidden="true">${`<div><span class="ui-skel ui-skel--circle"></span><span class="ui-skel" style="width:70%"></span><span class="ui-skel" style="width:55%"></span><span class="ui-skel"></span></div>`.repeat(n)}</div>`;
+function setDate(iso) { S.date = iso; const c = $('#date')?.closest('[data-ui-date]'); if (c?.uiSet) c.uiSet(iso); load(); }
+let turn = 0;
+async function load() { const t = ++turn; S.busy = true; refresh(); await wait(450); if (t !== turn) return; S.busy = false; refresh(); const n = shown().length; ui.say(n ? `${plural(n, 'flight')} on ${longDay(S.date)}` : `No flights on ${longDay(S.date)}`); }
+
+function refresh() {
+  drawFilters(); const all = flights(S.date), list = shown(), few = all.filter((f) => passes(f) && !low(f)).length;
+  document.title = `${CITY[S.from]} to ${CITY[S.to]}, flights`;
+  $('#h1').textContent = `${CITY[S.from]} to ${CITY[S.to]}`;
+  $('#sum-a').textContent = `${CITY[S.from]} to ${CITY[S.to]}`; $('#sum-b').textContent = (typeof summary === 'function') ? summary() : `${shortDay(S.date)}, ${people()}`;
+  $('#sub').textContent = (typeof subline === 'function') ? subline(list) : `${longDay(S.date)}, one way. ${S.busy || !all.length ? '' : `${plural(list.length, 'flight')}. `}Prices are totals for ${people()}, taxes included.${few ? ` ${plural(few, 'flight has', 'flights have')} fewer than ${S.pax} seats left.` : ''}`;
+  $('#wait').hidden = !S.waiting.size;
+  const body = $('#body'), empty = $('#empty');
+  if (typeof always === 'undefined') {
+    body.hidden = S.busy || !list.length; empty.hidden = !body.hidden; $('.filters').hidden = !S.busy && !all.length;
+    if (!empty.hidden) empty.innerHTML = S.busy ? skeleton() : !all.length ? noneHtml(S.date) : noFitHtml();
+    if (body.hidden) { if (typeof cleared === 'function') cleared(); return; }
+  }
+  draw(list);
+}
+const noneHtml = (iso) => `<div class="none"><h2>No flights on ${longDay(iso)}</h2><p>${iso === SHUT ? 'The runway in Hobart is closed for the day.' : iso > LAST ? 'Flights after 30 June 2027 are not on sale yet.' : 'Nothing flies on this route that day.'}${iso > LAST ? '' : ` These are the nearest days, with the lowest total for ${people()}.`}</p>${iso > LAST ? '' : near(iso)}</div>`;
+const noFitHtml = () => `<div class="none"><h2>No flight fits your filters</h2><p>There ${flights(S.date).length === 1 ? 'is' : 'are'} ${plural(flights(S.date).length, 'flight')} that day without them.</p><button class="ui-btn" type="button" data-clear>Clear the filters</button></div>`;
+
+document.addEventListener('click', (e) => {
+  const day = e.target.closest('[data-day]'), clear = e.target.closest('[data-clear]');
+  if (day && day.closest('.near')) { setDate(day.dataset.day); $('#h1').focus({ preventScroll: true }); } if (clear) { clearFilters(); $('#f-direct').focus(); }
+  if (e.target.closest('.top a')) e.preventDefault();
+});
+function wire() {
+  const from = $('#from'), to = $('#to'), form = $('#search');
+  const cities = () => { from.value = S.from; to.value = S.to; };
+  from.onchange = () => { if (from.value === S.to) S.to = S.from; S.from = from.value; cities(); load(); };
+  to.onchange = () => { if (to.value === S.from) S.from = S.to; S.to = to.value; cities(); load(); };
+  $('.swap').onclick = () => { [S.from, S.to] = [S.to, S.from]; cities(); load(); };
+  $('#pax').onchange = () => { S.pax = +$('#pax').value; refresh(); ui.say(`Prices are for ${people()}`); };
+  const date = $('#date'); if (date) date.closest('[data-ui-date]').addEventListener('ui:change', (e) => { if (e.detail.value && e.detail.value !== S.date) { S.date = e.detail.value; load(); } });
+  form.onsubmit = (e) => { e.preventDefault(); form.classList.remove('is-open'); $('.search__sum').setAttribute('aria-expanded', 'false'); $('.search__sum').focus(); };
+  $('.search__sum').onclick = () => { const on = form.classList.toggle('is-open'); $('.search__sum').setAttribute('aria-expanded', on); };
+  $('#f-direct').onclick = () => { S.direct = !S.direct; refresh(); say(); }; $('#f-bag').onclick = () => { S.bag = !S.bag; refresh(); say(); };
+  $$('[name=part]').forEach((r) => { r.onchange = () => { S.part = r.value; refresh(); say(); }; });
+  $$('[name=air]').forEach((r) => { r.onchange = () => { r.checked ? S.air.add(r.value) : S.air.delete(r.value); refresh(); say(); }; });
+  function say() { ui.say(plural(shown().length, 'flight')); }
+}
+function start() {
+  if (ui.state === 'none') S.date = SHUT;
+  if (ui.state === 'loading') {
+    S.waiting.add('S'); $('#wait').innerHTML = '<span class="ui-spinner" role="img" aria-label="Loading"></span><span>2 of 3 airlines have answered. Waiting for Southline.</span>';
+    setTimeout(() => { const w = $('#wait'); const late = flights(S.date).filter((f) => f.air === 'S'); w.innerHTML = `<i data-ui-icon="check-circle"></i><span>Southline has answered with ${plural(late.length, 'flight')}, from ${cash(Math.min(...late.map((f) => f.price.basic)) * S.pax)}.</span><button class="ui-btn ui-btn--sm" type="button" id="show-late">Show them</button>`; $('#show-late').onclick = () => { S.waiting.clear(); refresh(); $('#h1').focus({ preventScroll: true }); ui.say(plural(shown().length, 'flight')); }; }, 6000);
+  }
+  const d = $('#date'); if (d) d.dataset.value = S.date;
+  wire(); if (typeof init === 'function') init(); refresh();
+  if (ui.state === 'price-changed') { const f = flights(DAY).find((x) => x.no === 'SL 1411'); f.asked = true; const was = f.price.basic * S.pax; for (const k in f.price) f.price[k] += 22; refresh(); changed(f, alertHtml('warn', 'The price went up while you were choosing', `It was ${cash(was)}. It is now ${cash(f.price.basic * S.pax)} for ${people()}.`)); }
+}
+function changed(f, note) { if (typeof showChanged === 'function') return showChanged(f, note); open = { f, id: 'basic' }; drawFlight(note); ui.open('flight'); }
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
+
+/* this layout */
+/* the same table sells rooms: rooms down, rates across */
+const rooms = ui.state === 'rooms' || ui.state === 'too-small', always = rooms ? true : undefined;
+let sort = 'dep', sel = null, nights = 2;
+const RATES = [
+  { id: 'saver', name: 'Non-refundable', what: ['No breakfast', 'No refund', 'Pay now'], ok: [0, 0, 0], line: 'No breakfast. No refund, pay now' },
+  { id: 'flexible', name: 'Free cancellation', what: ['No breakfast', 'Cancel free until 16 Feb', 'Pay at the hotel'], ok: [0, 1, 1], line: 'No breakfast. Cancel free until 16 February' },
+  { id: 'breakfast', name: 'With breakfast', what: ['Breakfast for everyone', 'Cancel free until 16 Feb', 'Pay at the hotel'], ok: [1, 1, 1], line: 'Breakfast. Cancel free until 16 February' }];
+const ROOMS = [
+  { id: 'queen', name: 'Queen room', about: '1 queen bed, 22 m²', sleeps: 2, night: 189, left: 9 }, { id: 'twin', name: 'Twin room', about: '2 single beds, 22 m²', sleeps: 2, night: 195, left: 1 },
+  { id: 'access', name: 'Accessible queen room', about: '1 queen bed, step-free shower, 28 m²', sleeps: 2, night: 189, left: 2 }, { id: 'king', name: 'King room with harbour view', about: '1 king bed, 26 m²', sleeps: 3, night: 248, left: 5 },
+  { id: 'family', name: 'Family room', about: '1 queen bed, 2 single beds, 36 m²', sleeps: 4, night: 289, left: 3 }, { id: 'suite', name: 'Two-bedroom suite', about: '2 queen beds, kitchen, 58 m²', sleeps: 5, night: 420, left: 2, only: 1 }];
+const COLS = rooms ? RATES : FARES;
+const rate = (r, k) => (r.night + (k === 'saver' ? 0 : 28)) * nights + (k === 'breakfast' ? 26 * nights * S.pax : 0);
+const guests = () => `${S.pax} ${S.pax === 1 ? 'guest' : 'guests'}`;
+const yes = (o) => `<i data-ui-icon="${o ? 'check' : 'x'} sm"></i>`;
+if (rooms) { window.summary = () => `18 to 20 Feb, ${guests()}`; window.subline = () => `Harbour Street Hotel, Hobart. Thursday 18 to Saturday 20 February. Prices are totals for 2 nights and ${guests()}, taxes included.`; }
+function cell(o) { return `<button class="fare" type="button" data-no="${o.row}" data-fare="${o.id}" aria-pressed="${sel?.row === o.row && sel?.id === o.id}" aria-label="${o.label}"><span class="fare__n">${o.name}</span><b>${cash(o.total)}</b>${o.note ? `<small class="${o.few ? 'is-few' : ''}">${o.note}</small>` : ''}</button>`; }
+function draw(list) {
+  byId('head').innerHTML = `<tr><th scope="col">${rooms ? 'Room' : 'Flight'}</th>${COLS.map((k) => `<th scope="col"><b>${k.name}</b></th>`).join('')}</tr><tr class="cond"><td></td>${COLS.map((k) => `<td><ul>${k.what.map((w, i) => `<li class="${k.ok[i] ? 'is-yes' : ''}">${yes(k.ok[i])}<span>${w}</span></li>`).join('')}</ul></td>`).join('')}</tr>`;
+  byId('whats').innerHTML = COLS.map((k) => `<div><dt>${k.name}</dt><dd>${k.what.join(', ')}</dd></div>`).join('');
+  if (rooms) drawRooms(); else {
+    $('#sort').value = sort; const price = (f, k) => (f.left[k] >= S.pax ? f.price[k] * S.pax : Infinity);
+    const min = Object.fromEntries(COLS.map((k) => [k.id, Math.min(...list.map((f) => price(f, k.id)))]));
+    byId('cells').innerHTML = [...list].sort(sort === 'dep' ? ORDER.dep : (a, b) => price(a, sort) - price(b, sort) || a.dep - b.dep).map((f) => `<tr><th scope="row"><b>${times(f)}</b>${plus(f.arr)}<small>${AIR[f.air].name} ${f.no}</small><small>${span(f.dur)}, ${stopsIn(f)}</small></th>${COLS.map((k) => { const p = price(f, k.id), few = seatsLeft(f, k.id), least = p === min[k.id];
+      return `<td>${p < Infinity ? cell({ row: f.no, id: k.id, name: k.name, total: p, few, note: least ? 'Lowest' + (few ? `, ${few}` : '') : few, label: `${k.name}, ${clock(f.dep)}, ${cash(p)}${least ? ', lowest' : ''}${few ? `, ${few}` : ''}` }) : `<span class="no"><span class="fare__n">${k.name}</span>Sold out</span>`}</td>`; }).join('')}</tr>`).join('');
+  }
+  drawPick();
+}
+function drawRooms() {
+  const fits = ROOMS.filter((r) => r.sleeps >= S.pax), small = ROOMS.filter((r) => r.sleeps < S.pax);
+  byId('cells').innerHTML = [...fits, ...small].map((r) => `<tr><th scope="row"><b>${r.name}</b><small>${r.about}</small><small>Sleeps ${r.sleeps}${r.left <= 2 && r.sleeps >= S.pax ? `, <span style="color:var(--warn)">${r.left === 1 ? 'last one' : `${r.left} left`}</span>` : ''}</small></th>${r.sleeps < S.pax ? `<td colspan="3" class="is-wide"><span class="no" style="min-height:0">Too small for ${S.pax}. Two of these cost ${cash(rate(r, 'saver') * 2)} or more.</span></td>` : COLS.map((k) => `<td>${r.only && k.id === 'saver' ? `<span class="no"><span class="fare__n">${k.name}</span>Not offered</span>` : cell({ row: r.id, id: k.id, name: k.name, total: rate(r, k.id), note: `${cash(rate(r, k.id) / nights)} a night`, label: `${r.name}, ${k.name}, ${cash(rate(r, k.id))}` })}</td>`).join('')}</tr>`).join('');
+}
+function drawPick(note = '') {
+  const el = byId('pick'); let what, price, who, id = sel?.id;
+  if (sel && rooms) { const r = ROOMS.find((x) => x.id === sel.row); if (r.sleeps < S.pax) sel = null; else [what, price, who] = [`${r.name}, ${RATES.find((k) => k.id === id).name.toLowerCase()}`, rate(r, id), `2 nights, ${guests()}`]; }
+  else if (sel) { const f = shown().find((x) => x.no === sel.row); if (!f || f.left[id] < S.pax) { if (!note) sel = null; } else [what, price, who] = [`${times(f)}, ${FARES.find((k) => k.id === id).name}`, f.price[id] * S.pax, people()]; }
+  el.hidden = !sel && !note; byId('note').innerHTML = note; if (el.hidden) return;
+  $('.sum', el).innerHTML = price ? `<span class="sum__w"><b>${what}</b><small>${rooms ? RATES.find((k) => k.id === id).line : fareLine(flights(S.date).find((x) => x.no === sel.row), id)}</small></span><span class="sum__p"><b>${cash(price)}</b><small>${who}</small></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="go2" type="button"><span>Continue</span></button>` : '';
+  const go = byId('go2'); if (!go) { sel = null; return; }
+  go.onclick = async () => {
+    if (rooms) return holdRoom(go, what, price);
+    const f = flights(S.date).find((x) => x.no === sel.row); hold(f, sel.id, go, (...a) => { refresh(); const keep = f.left[id] >= S.pax; if (!keep) sel = { row: f.no, id }; drawPick(alertHtml(...a)); byId('go2')?.focus(); });
+  };
+}
+async function holdRoom(go, what, price) {
+  go.setAttribute('aria-busy', 'true'); await wait(700); const y = scrollY; $('#results').hidden = $('#search').hidden = true; const done = $('#done'); done.hidden = false;
+  done.innerHTML = `<h2 tabindex="-1">Room held until 3:20 pm</h2><p>Nothing has been charged. Next come the guests’ names.</p><dl class="ui-totals"><dt>${what}</dt><dd></dd><dt>Thursday 18 to Saturday 20 February</dt><dd>2 nights</dd><div class="ui-totals__sum"><dt>Total with taxes</dt><dd>${cash(price)}</dd></div></dl><button class="ui-btn" id="back"><i data-ui-icon="arrow-left"></i>Choose another room</button>`;
+  scrollTo(0, 0); $('h2', done).focus({ preventScroll: true }); $('#back').onclick = () => { done.hidden = true; $('#results').hidden = $('#search').hidden = false; refresh(); scrollTo(0, y); byId('go2').focus({ preventScroll: true }); };
+}
+function showChanged(f, note) { sel = { row: f.no, id: 'basic' }; refresh(); drawPick(note); }
+function init() {
+  byId('cells').onclick = (e) => { const b = e.target.closest('.fare'); if (!b) return; const same = sel && sel.row === b.dataset.no && sel.id === b.dataset.fare; sel = same ? null : { row: b.dataset.no, id: b.dataset.fare }; refresh(); $(`.fare[data-no="${b.dataset.no}"][data-fare="${b.dataset.fare}"]`)?.focus({ preventScroll: true }); if (sel) ui.say(`Chosen: ${$('.sum__w', byId('pick')).textContent}`); };
+  byId('cells').onkeydown = (e) => { const b = e.target.closest('.fare'), n = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!b || !n) return; e.preventDefault();
+    const td = b.parentElement; let tr = td.parentElement, i = td.cellIndex; for (let k = 0; k < 20; k++) { tr = n[0] < 0 ? tr.previousElementSibling : n[0] ? tr.nextElementSibling : tr; i += n[1]; const x = tr?.cells[i]; if (!x) return; const to = $('.fare', x); if (to) return to.focus(); } };
+  $('#sort').onchange = (e) => { sort = e.target.value; refresh(); };
+  if (ui.state === 'chosen') sel = { row: 'SL 1411', id: 'standard' };
+  if (rooms) {
+    if (ui.state === 'too-small') S.pax = 4;
+    $('.filters').remove(); $$('.top nav a').forEach((a) => (a.textContent === 'Hotels' ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    $('[for=pax]').textContent = 'Guests'; $('#pax').innerHTML = [1, 2, 3, 4, 5].map((n) => `<option${n === S.pax ? ' selected' : ''}>${n}</option>`).join('');
+    $('#from').closest('.ui-field').remove(); $('.swap').remove(); $('#to').closest('.ui-field').innerHTML = '<label class="ui-label" for="where">Hotel</label><input class="ui-input" id="where" value="Harbour Street Hotel, Hobart" readonly>';
+    $('#date').closest('.ui-field').innerHTML = '<label class="ui-label" for="stay">Nights</label><input class="ui-input" id="stay" value="18 to 20 Feb 2027" readonly>'; $('#search').style.gridTemplateColumns = innerWidth < 860 ? '' : '2fr 1fr 1fr'; $('.search__go').textContent = 'Show rooms'; $('.whats summary').textContent = 'What each rate includes';
+    refresh = () => { document.title = 'Rooms'; $('#h1').textContent = 'Choose a room'; $('#sum-a').textContent = 'Harbour Street Hotel'; $('#sum-b').textContent = summary(); $('#sub').textContent = subline(); draw(); };
+  }
+}
+</script>
+</body>
+</html>

@@ -24,7 +24,7 @@
   .pick__row { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: 6px var(--sp-3); border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .pick__row:hover { background: var(--wash-1); }
   .pick__row:has(:checked) { background: var(--wash-accent); } .pick__row > .ui-two { flex: 1; min-width: 0; } .pick__row:focus-visible { outline-offset: -2px; }
   .ui-two small > .ui-icon { display: inline-block; }
-  body { display: grid; justify-items: center; align-content: center; gap: var(--sp-4); min-height: 100dvh; padding: var(--sp-8) var(--sp-4); background: var(--bg); }
+  body { display: grid; justify-items: center; gap: var(--sp-4); align-content: start; min-height: 100dvh; padding: clamp(var(--sp-8), 8dvh, 88px) var(--sp-4) var(--sp-8); background: var(--bg); }
   .box { width: min(640px, 100%); display: grid; gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
   .box__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); } .box__head h1 { margin: 0; font-size: var(--fs-16); }
   .zone { min-height: 156px; align-content: center; width: 100%; font: inherit; } .zone > * { pointer-events: none; } .zone u { text-underline-offset: 3px; } .zone .is-finger { display: none; }
@@ -32,7 +32,7 @@
   .files { margin: 0; padding: 0; list-style: none; } .files > li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 2px var(--sp-3); min-height: 60px; padding: var(--sp-2) 0; border-top: 1px solid var(--line); } .files > li:first-child { border-top: 0; }
   .files .ui-progress { margin: 5px 0 6px; } .files__end { display: flex; align-items: center; gap: var(--sp-1); } .files small { white-space: normal; } .is-bad { color: var(--bad) !important; } .is-bad .ui-icon, .is-good .ui-icon { vertical-align: -3px; margin-right: 4px; } .is-good .ui-icon { color: var(--good); }
   .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); } .foot p { margin: 0; }
-  .desk { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); width: min(640px, 100%); font-size: var(--fs-13); color: var(--text-muted); } .desk [draggable] { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); cursor: grab; }
+  .desk { user-select: none; display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); width: min(640px, 100%); font-size: var(--fs-13); color: var(--text-muted); } .desk [draggable] { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); cursor: grab; }
   @media (hover: none), (max-width: 639px) { .desk { display: none; } .zone { min-height: 96px; } .zone .is-finger { display: inline; } .zone .is-mouse { display: none; } }
   @media (max-width: 639px) { body { padding: 0; align-content: start; background: var(--surface); } .box { padding: var(--sp-5) var(--sp-4) 96px; border: 0; border-radius: 0; } .foot { position: fixed; inset: auto 0 0; padding: var(--sp-3) var(--sp-4); background: var(--surface); } .files > li.is-asking { grid-template-columns: 40px minmax(0, 1fr); } .is-asking .files__end { grid-column: 2; } }
 </style>
@@ -147,6 +147,7 @@ const WHAT = { mov: 'Videos', mp4: 'Videos', xlsx: 'Spreadsheets', csv: 'Spreads
 function add(list) {
   if (!list.length) return; saved = false; let no = 0;
   for (const f of list) {
+    files = files.filter((x) => x.state !== 'refused' || x.name !== f.name); // the same refusal is not listed twice
     if (!TAKES.includes(f.ext)) Object.assign(f, { state: 'refused', why: `${WHAT[f.ext] ?? 'Files of this kind'} cannot be added. Use PDF, JPG or PNG.` });
     else if (!f.bytes) Object.assign(f, { state: 'refused', why: 'This file is empty.' });
     else if (f.bytes > LIMIT) Object.assign(f, { state: 'refused', why: `${size(f.bytes)} is too big. The most is 20 MB.` });
@@ -161,7 +162,7 @@ function add(list) {
 }
 const x = (f, words = 'Remove') => `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="remove" data-f="${f.id}" data-key="x${f.id}" aria-label="${words} ${esc(f.name)}">${ui.icon('x', 'sm')}</button>`;
 const act = (f, what, words) => `<button class="ui-btn ui-btn--sm" type="button" data-do="${what}" data-f="${f.id}" data-key="${what}${f.id}">${words}<span class="ui-sr"> ${esc(f.name)}</span></button>`;
-const partText = (f) => f.state === 'waiting' ? `Waiting, ${size(f.bytes)}` : `${(f.bytes * f.part / MB).toFixed(1)} of ${size(f.bytes)}`;
+const partText = (f) => f.state === 'waiting' ? `Waiting, ${size(f.bytes)}` : `${f.bytes < MB ? Math.round(f.bytes * f.part / KB) : (f.bytes * f.part / MB).toFixed(1)} of ${size(f.bytes)}`;
 function row(f) {
   const under = { done: `<small class="is-good">${ui.icon('check', 'sm')}${size(f.bytes)}</small>`, refused: `<small class="is-bad">${ui.icon('alert', 'sm')}${esc(f.why)}</small>`, failed: `<small class="is-bad">${ui.icon('alert', 'sm')}${esc(f.why)}</small>`, asking: '<small>A file with this name is already here.</small>' }[f.state]
     ?? `<progress class="ui-progress" max="1" value="${f.part}" data-bar="${f.id}" aria-label="Uploading ${esc(f.name)}"></progress><small class="ui-num" data-part="${f.id}">${partText(f)}</small>`;
@@ -169,11 +170,11 @@ function row(f) {
   return `<li id="f${f.id}" class="is-${f.state}">${kind(f)}<span class="ui-two ui-two--wrap">${fname(f.name)}${under}</span><span class="files__end">${end}</span></li>`;
 }
 function draw() {
-  const full = kept().length >= MOST, left = busy().length, bad = files.filter((f) => f.state === 'failed' || f.state === 'asking').length;
+  const full = kept().length >= MOST, left = busy().length, here = files.filter((f) => f.state === 'done').length, bad = files.filter((f) => f.state === 'failed' || f.state === 'asking').length;
   $('#n').textContent = `${kept().length} of ${MOST}`;
   $('#zone').setAttribute('aria-disabled', full); if (!$('#zone').classList.contains('is-over')) zoneWords();
   $('#files').hidden = !files.length; paint($('#files'), files.map(row).join(''), () => $('#zone'));
-  $('#wait').textContent = saved ? `${plural(kept().length, 'file')} saved.` : tried && bad ? 'Fix or remove the marked files first.' : tried && left ? `Saves as soon as ${plural(left, 'upload')} ${left === 1 ? 'is' : 'are'} done.` : left ? `Uploading ${plural(left, 'file')}` : '';
+  $('#wait').textContent = saved ? `${plural(kept().length, 'file')} saved.` : tried && bad ? 'Fix or remove the marked files first.' : tried && left ? `Saves as soon as ${plural(left, 'upload')} ${left === 1 ? 'is' : 'are'} done.` : left ? `Uploading ${plural(left, 'file')}` : here ? `${plural(here, 'file')} uploaded, not saved yet` : '';
   const wait = tried && left && !bad; wait ? $('#save').setAttribute('aria-busy', 'true') : $('#save').removeAttribute('aria-busy');
   if (tried && !left && !bad) { tried = false; saved = true; $('#wait').textContent = `${plural(kept().length, 'file')} saved.`; files = kept(); paint($('#files'), files.map(row).join(''), () => $('#zone')); $('#files').hidden = !files.length; }
 }

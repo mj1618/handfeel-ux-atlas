@@ -27,7 +27,7 @@
   .ui-main { background: var(--surface); } .ui-page { padding-bottom: 120px; }
   .nm { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }
   .ui-pagehead__actions { justify-content: flex-end; } .tray { position: fixed; z-index: 20; right: 20px; bottom: 20px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: 400px; max-height: min(560px, calc(100dvh - 40px)); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); overflow: hidden; }
-  .tray__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px var(--sp-2); padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4); } .tray h2 { margin: 0; font-size: var(--fs-14); font-variant-numeric: tabular-nums; } .tray__btns { display: flex; gap: 2px; } .tray__head > .ui-progress { grid-column: 1 / -1; margin: 6px 0 4px; } .tray__head > p { grid-column: 1 / -1; margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .tray__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px var(--sp-2); padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4); } .tray h2 { margin: 0; font-size: var(--fs-14); font-variant-numeric: tabular-nums; } .tray__btns { display: flex; gap: 2px; } .tray__head > .ui-progress { grid-column: 1 / -1; width: calc(100% - 4px); margin: 6px 0 4px; } .is-small .tray__head { cursor: pointer; } .it__end { display: flex; align-items: center; gap: 2px; margin-right: -6px; } .tray__head > p { grid-column: 1 / -1; margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
   .tray__list { overflow: auto; border-top: 1px solid var(--line); overscroll-behavior: contain; } .tray__foot { margin: 0; padding: var(--sp-2) var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); }
   .tray h3 { margin: 0; padding: var(--sp-3) var(--sp-4) 2px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .tray ul { margin: 0; padding: 0; list-style: none; }
   .it { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 0 var(--sp-3); min-height: 54px; padding: 6px var(--sp-4); } .it .ui-progress { margin: 5px 0 0; } .it__acts { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: 4px 0 6px; } .it small { white-space: normal; }
@@ -74,7 +74,7 @@ const SCENES = {
 const pic = (f, box, label) => { const w = f.w ?? 400, h = f.h ?? 300, b = box ?? [0, 0, w, h], sx = w / 400;
   return `<svg class="pic" viewBox="${b.map((n) => +n.toFixed(2)).join(' ')}" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${f.url ? `<image href="${f.url}" width="${w}" height="${h}"/>` : `<g transform="scale(${sx})">${SCENES[f.scene] ?? SCENES.front}</g>`}</svg>`; };
 const LETTERS = { jpeg: 'JPG', docx: 'DOC', xlsx: 'XLS' };
-const kind = (f) => `<span class="kind" aria-hidden="true">${(f.scene || f.url) ? pic(f) : esc((LETTERS[f.ext] ?? (f.ext || 'File')).toUpperCase().slice(0, 4))}</span>`;
+const kind = (f) => `<span class="kind" aria-hidden="true">${f.folder ? ui.icon('folder') : (f.scene || f.url) ? pic(f) : esc((LETTERS[f.ext] ?? (f.ext || 'File')).toUpperCase().slice(0, 4))}</span>`;
 /* The end of a name says the kind and the version, so the middle gives way, not the end. */
 const fname = (name) => { const cut = Math.max(name.length - 10, Math.ceil(name.length / 2)); return `<span class="fname" title="${esc(name)}"><span>${esc(name.slice(0, cut))}</span><span>${esc(name.slice(cut))}</span></span>`; };
 /** A real file of the visitor. It never leaves the page. */
@@ -141,6 +141,8 @@ const ask = [make('floor-lamp-03.jpg', 2.4 * MB, { scene: 'lamp', was: '14 Nov' 
 let asks = ['default', 'name-taken', 'small'].includes(ui.state) ? [...ask] : [], bad = [];
 const take = () => { const f = extra.length ? extra.shift() : nth(next); next++; return f; };
 const waiting = () => total - done - now.length - asks.length - bad.length - left;
+/* A finished file hands its row to the next one, so the rows never move under the pointer. */
+const nextInPlace = (f) => { const i = now.indexOf(f); if (waiting() >= 0) now[i] = take(); else now.splice(i, 1); };
 const fillNow = () => { while (now.length < 3 && waiting() > 0) now.push(take()); };
 now = [take(), take(), take()]; now.forEach((f, i) => { f.part = [.8, .5, .15][i]; });
 if (ui.state === 'default') asks = [];
@@ -176,7 +178,7 @@ function listHtml() {
   let out = '';
   if (asks.length) { const f = asks[0]; out += `<div class="ask"><h3>${asks.length === 1 ? 'A photo with this name is there already' : `${asks.length} photos have a name that is there already`}</h3><div class="it">${kind(f)}<span class="ui-two">${fname(f.name)}<small>The old one is from ${f.was}</small></span><div class="it__acts">${act(f, 'swap', 'Replace')}${act(f, 'both', 'Keep both')}${act(f, 'skip', 'Skip')}</div></div>${asks.length > 1 ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="all" data-key="all" ${sameForAll ? 'checked' : ''}><span>Do the same for all ${asks.length}</span></label>` : ''}</div>`; }
   if (bad.length) out += `<div class="ask"><h3>Not uploaded</h3><ul>${bad.map((f) => `<li class="it">${kind(f)}<span class="ui-two ui-two--wrap">${fname(f.name)}<small class="is-bad">${esc(f.why)}</small></span>${f.again ? act(f, 'again', 'Try again') : act(f, 'drop', 'Leave out')}</li>`).join('')}</ul></div>`;
-  if (now.length && mode !== 'stopped') out += `<h3>${{ going: 'Uploading now', paused: 'Paused', offline: 'Waiting for the connection' }[mode] ?? ''}</h3><ul>${now.map((f) => `<li class="it">${kind(f)}<span class="ui-two">${fname(f.name)}<progress class="ui-progress" max="1" value="${f.part}" data-bar="${f.id}" aria-label="${esc(f.name)}"></progress></span><small class="ui-muted ui-num">${size(f.bytes)}</small></li>`).join('')}</ul>${waiting() > 0 ? `<p class="more ui-num">and ${plural(waiting(), 'more photo')} waiting</p>` : ''}`;
+  if (now.length && mode !== 'stopped') out += `<h3>${{ going: 'Uploading now', paused: 'Paused', offline: 'Waiting for the connection' }[mode] ?? ''}</h3><ul>${now.map((f) => `<li class="it">${kind(f)}<span class="ui-two">${fname(f.name)}<progress class="ui-progress" max="1" value="${f.part}" data-bar="${f.id}" aria-label="${esc(f.name)}"></progress></span><span class="it__end"><small class="ui-muted ui-num">${size(f.bytes)}</small><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-do="leave" data-f="${f.id}" data-key="leave${f.id}" aria-label="Leave out ${esc(f.name)}">${ui.icon('x', 'sm')}</button></span></li>`).join('')}</ul>${waiting() > 0 ? `<p class="more ui-num">and ${plural(waiting(), 'more photo')} waiting</p>` : ''}`;
   return out;
 }
 function draw() {
@@ -191,20 +193,21 @@ function answer(what) {
   ui.say({ skip: `${plural(some.length, 'photo')} left out.`, both: 'Both are kept.', swap: 'The new one replaces the old one.' }[what]); settle(); if (!$('#tray').contains(document.activeElement)) $('[data-key="size"]').focus();
 }
 $('#tray').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-do]'); if (!b) return; const f = bad.find((x) => x.id === +b.dataset.f), what = b.dataset.do;
+  const b = e.target.closest('[data-do]'); if (!b) { if (small && e.target.closest('.tray__head')) { small = false; draw(); } return; } const f = [...bad, ...now].find((x) => x.id === +b.dataset.f), what = b.dataset.do;
   if (what === 'pause') { mode = 'paused'; draw(); $('[data-key="go"]').focus(); ui.say('Upload paused.'); }
   if (what === 'go') { mode = 'going'; draw(); $('[data-key="pause"]').focus(); ui.say('Upload goes on.'); }
   if (what === 'size') { small = !small; draw(); }
   if (what === 'close') { if (['done', 'stopped'].includes(mode) && !asks.length) { mode = 'none'; draw(); $('#t').focus(); } else { $('#stop-p').textContent = `${plural(total - done - left, 'photo')} ${total - done - left === 1 ? 'is' : 'are'} not uploaded yet. The ${done} that are done stay.`; ui.open('stop', b); } }
   if (['swap', 'both', 'skip'].includes(what)) answer(what);
   if (what === 'again') { bad.splice(bad.indexOf(f), 1); f.part = 0; f.state = 'going'; extra.push(f); next--; settle(); }
+  if (what === 'leave') { left++; nextInPlace(f); settle(); ui.toast(`${f.name} left out`, { action: 'Undo', onAction() { if (mode === 'stopped' || mode === 'none') return; left--; f.part = 0; extra.push(f); next--; settle(); } }); }
   if (what === 'drop') { bad.splice(bad.indexOf(f), 1); left++; settle(); }
 });
 $('#tray').addEventListener('change', (e) => { if (e.target.id === 'all') sameForAll = e.target.checked; });
 $('#stop').addEventListener('close', () => { if ($('#stop').returnValue !== 'stop') return; $('#stop').returnValue = ''; mode = 'stopped'; now = []; asks = []; bad = []; small = true; draw(); $('[data-key="close"]').focus(); ui.say(`Upload stopped at ${done} of ${total}.`); });
 $('#cut').onclick = () => { mode = mode === 'offline' ? 'going' : 'offline'; if (mode === 'offline') small = small && innerWidth < 640; draw(); ui.say(mode === 'offline' ? 'No connection. The upload goes on by itself when it is back.' : 'Connected again. The upload goes on.'); };
 $('#up').onclick = async (e) => {
-  const all = await chooseFiles({ title: 'Upload photos', many: true, by: e.currentTarget, files: [make('product-photos (folder, 40 photos)', 128 * MB), ...THINGS.slice(0, 5).map(([n, scene]) => make(`${slug(n)}-new.jpg`, 3 * MB, { scene })), make('floor-lamp-03.jpg', 2.4 * MB, { scene: 'lamp', was: '14 Nov' })] }); if (!all.length) return;
+  const all = await chooseFiles({ title: 'Upload photos', many: true, by: e.currentTarget, files: [make('product-photos (folder, 40 photos)', 128 * MB, { folder: true }), ...THINGS.slice(0, 5).map(([n, scene]) => make(`${slug(n)}-new.jpg`, 3 * MB, { scene })), make('floor-lamp-03.jpg', 2.4 * MB, { scene: 'lamp', was: '14 Nov' })] }); if (!all.length) return;
   if (['none', 'done', 'stopped'].includes(mode) && !asks.length) { before0 += done; unsaid = 0; total = done = left = 0; next = 0; bad = []; now = []; extra = []; mode = 'going'; small = innerWidth < 640; }
   for (const f of all) { if (f.name.includes('folder')) { total += 40; continue; } total++; if (f.was) asks.push(f); else { extra.push({ ...f, state: 'going' }); } }
   if (mode === 'done') mode = 'going'; settle(); ui.say(`${plural(all.length, 'item')} added to the upload.`);
@@ -215,7 +218,7 @@ let before = performance.now();
 setInterval(() => {
   const at = performance.now(), dt = Math.min(at - before, 400) / 1000; before = at; if (hf.paused || clockHeld || mode !== 'going') return;
   let changed = false;
-  for (const f of [...now]) { f.part += dt / (RATE * 3) * (.8 + (f.id % 5) / 10); if (f.part >= 1) { now.splice(now.indexOf(f), 1); done++; changed = true; } else { const b = $(`[data-bar="${f.id}"]`); if (b) b.value = f.part; } }
+  for (const f of [...now]) { f.part += dt / (RATE * 3) * (.8 + (f.id % 5) / 10); if (f.part >= 1) { done++; nextInPlace(f); changed = true; } else { const b = $(`[data-bar="${f.id}"]`); if (b) b.value = f.part; } }
   if (changed) { if (Math.floor(done / total * 4) > unsaid && total > 20) { unsaid = Math.floor(done / total * 4); ui.say(`${done} of ${total} photos uploaded.`); } settle(); }
 }, 100);
 unsaid = total ? Math.floor(done / total * 4) : 0; drawPage(); draw();

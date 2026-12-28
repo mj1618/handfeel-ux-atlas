@@ -24,14 +24,14 @@
   .pick__row { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: 6px var(--sp-3); border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .pick__row:hover { background: var(--wash-1); }
   .pick__row:has(:checked) { background: var(--wash-accent); } .pick__row > .ui-two { flex: 1; min-width: 0; } .pick__row:focus-visible { outline-offset: -2px; }
   .ui-two small > .ui-icon { display: inline-block; }
-  body { display: grid; place-items: center; min-height: 100dvh; padding: var(--sp-8) var(--sp-4); background: var(--bg); }
+  body { display: grid; justify-items: center; align-content: start; min-height: 100dvh; padding: clamp(var(--sp-8), 8dvh, 88px) var(--sp-4) var(--sp-8); background: var(--bg); }
   .board { width: min(1040px, 100%); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: var(--sp-10) var(--sp-8); padding: var(--sp-8); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
   .board.is-one { width: min(440px, 100%); }
   .cell { display: grid; gap: var(--sp-3); align-content: start; min-width: 0; } .cell__cap { margin: 0; padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); }
   .up { display: grid; gap: var(--sp-2); min-width: 0; margin: 0; padding: 0; border: 0; } .up > .ui-label, .up > legend { padding: 0; margin: 0; } .up .ui-help, .up .ui-error { margin: 0; }
   .up__row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); min-width: 0; }
   .file { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; } .file > .ui-two { flex: 1; min-width: 0; } .file .ui-progress { margin: 5px 0 6px; } .file.is-photo .kind { width: 72px; height: 72px; }
-  .files { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .is-bad { color: var(--bad) !important; }
+  .files { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .is-bad { color: var(--bad) !important; } .is-good .ui-icon { vertical-align: -3px; margin-right: 4px; color: var(--good); }
   .note { border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); } .note:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; } .note textarea { display: block; width: 100%; min-height: 64px; padding: 8px 12px; border: 0; background: none; resize: none; outline: 0; }
   .note__foot { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); padding: 4px; } .note__foot .ui-token { max-width: 100%; min-width: 0; } .note__foot .fname { max-width: 150px; }
   @media (max-width: 639px) { body { padding: var(--sp-4) 0; } .board { padding: var(--sp-5) var(--sp-4); border-inline: 0; border-radius: 0; gap: var(--sp-8); } }
@@ -155,14 +155,14 @@ function check(f, o) {
 const btn = (o, what, words, f, cls = '', icon = '') => `<button class="ui-btn ${cls}" type="button" data-do="${what}" data-o="${o.id}" ${f ? `data-f="${f.id}"` : ''} data-key="${o.id}-${what}${f ? f.id : ''}"${what === 'choose' ? ` id="${o.id}-b" aria-describedby="${o.id}-h ${o.id}-e"` : ''}>${icon ? ui.icon(icon) : ''}${words}</button>`;
 const named = (html, name) => html.replace('</button>', `<span class="ui-sr"> ${esc(name)}</span></button>`);
 function fileRow(o, f) {
-  const under = f.state === 'done' ? `<small>${esc(f.ext.toUpperCase())}, ${size(f.bytes)}</small>`
+  const under = f.state === 'done' ? o.locked ? `<small>${size(f.bytes)}</small>` : `<small class="is-good">${ui.icon('check', 'sm')}Uploaded, ${size(f.bytes)}</small>`
     : f.state === 'failed' ? `<small class="is-bad" data-why>${esc(f.why)}</small>`
     : `<progress class="ui-progress" max="1" value="${f.part}" data-bar="${f.id}" aria-label="Uploading ${esc(f.name)}"></progress><small class="ui-num" data-part="${f.id}">${partText(f)}</small>`;
   return `<div class="file${isPic(o) ? ' is-photo' : ''}">${kind(f)}<span class="ui-two">${fname(f.name)}${under}</span>${o.many ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="remove" data-o="${o.id}" data-f="${f.id}" data-key="${o.id}-remove${f.id}" aria-label="Remove ${esc(f.name)}">${ui.icon('x', 'sm')}</button>` : ''}</div>`;
 }
-const partText = (f) => f.state === 'waiting' ? 'Waiting' : `${(f.bytes * f.part / MB).toFixed(1)} of ${size(f.bytes)}`;
+const partText = (f) => f.state === 'waiting' ? 'Waiting' : `${f.bytes < MB ? Math.round(f.bytes * f.part / KB) : (f.bytes * f.part / MB).toFixed(1)} of ${size(f.bytes)}`;
 function fieldHtml(o) {
-  const f = o.files[0], err = `<p class="ui-error" id="${o.id}-e"${o.error ? '' : ' hidden'}>${ui.icon('alert', 'sm')}<span>${esc(o.error ?? '')}</span></p>`, help = `<p class="ui-help" id="${o.id}-h">${esc(o.hint)}</p>`;
+  const f = o.files[0], err = `<p class="ui-error" id="${o.id}-e"${o.error ? '' : ' hidden'}>${ui.icon('alert', 'sm')}<span>${esc(o.error ?? '').replaceAll('\n', '<br>')}</span></p>`, help = `<p class="ui-help" id="${o.id}-h">${esc(o.hint)}</p>`;
   if (o.small) return `<div class="up"><label class="ui-label" for="${o.id}-t">${o.label}</label><div class="note"><textarea id="${o.id}-t">Please put the new guide in every box.</textarea><div class="note__foot"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="choose" data-o="${o.id}" data-key="${o.id}-choose" aria-label="Attach a file" data-ui-tip="Attach a file">${ui.icon('paperclip')}</button>
     ${o.files.map((x) => `<span class="ui-token">${x.state === 'done' ? '' : `<span class="ui-spinner" role="img" aria-label="Uploading"></span>`}${fname(x.name)}<button type="button" data-do="remove" data-o="${o.id}" data-f="${x.id}" data-key="${o.id}-remove${x.id}" aria-label="Remove ${esc(x.name)}">${ui.icon('x', 'sm')}</button></span>`).join('')}</div></div>${err}</div>`;
   let body;
@@ -184,7 +184,7 @@ async function choose(o, by) {
   const all = await chooseFiles({ title: o.many ? 'Choose files' : `Choose ${isPic(o) ? 'a photo' : 'a file'}`, files: SAMPLES, many: !!o.many, by }); if (!all.length) return;
   o.touched = true; const no = []; let good = 0;
   for (const f of all) { const bad = check(f, o); if (bad) { no.push(bad); continue; } if (!o.many) { o.files.forEach(drop); o.files = []; } o.files.push(f); upload(f); good++; if (!o.many) break; }
-  o.error = no.join(' '); if (no.length) ui.say(o.error); draw(o); // a refused file never throws out a good one
+  o.error = no.join('\n'); if (no.length) ui.say(no.join(' ')); draw(o); // a refused file never throws out a good one
 }
 $('#board').addEventListener('click', (e) => {
   const b = e.target.closest('[data-do]'); if (!b) return; const o = fields.find((x) => x.id === b.dataset.o), f = o.files.find((x) => x.id === +b.dataset.f); o.touched = true;

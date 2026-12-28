@@ -118,7 +118,7 @@
   <section class="facts" id="facts" aria-labelledby="facts-h"><h2 id="facts-h" tabindex="-1">The plain facts</h2>
     <dl class="plain">
       <div><dt>What we do</dt><dd><a class="ui-link" href="#x" data-away="Invoices">Invoices</a>, <a class="ui-link" href="#x" data-away="Payments">card and bank payments</a> and <a class="ui-link" href="#x" data-away="Reminders">reminders for late payers</a>. For businesses with up to 20 people, in Australia and New Zealand.</dd></div>
-      <div id="contact" tabindex="-1"><dt>Contact us</dt><dd><a class="ui-link" href="mailto:help@pennyfield.example">help@pennyfield.example</a></dd><dd><a class="ui-link" href="tel:+61370104182">(03) 7010 4182</a>, Monday to Friday, 9 to 5. Tom and Anna answer.</dd><dd>The office is closed until Monday 4 January. We read urgent emails every morning.</dd></div>
+      <div id="contact" tabindex="-1"><dt>Contact us</dt><dd><a class="ui-link" href="mailto:help@pennyfield.example">help@pennyfield.example</a></dd><dd><a class="ui-link" href="mailto:accounts@pennyfield.example">accounts@pennyfield.example</a> for bills. Grace answers.</dd><dd><a class="ui-link" href="tel:+61370104182">(03) 7010 4182</a>, Monday to Friday, 9 to 5. Tom and Anna answer.</dd><dd>The office is closed until Monday 4 January. We read urgent emails every morning.</dd></div>
       <div><dt>Office</dt><dd>14 Sutton Street, Melbourne</dd></div>
       <div id="job" tabindex="-1"><dt>Open job</dt><dd><a class="ui-link" href="#x" data-away="Customer support specialist">Customer support specialist</a>. Full time, from March. Apply by 31 January.</dd></div>
       <div><dt>Our team</dt><dd><ul><li><b>Helen Marsh</b>, co-founder and CEO</li><li><b>Peter Novak</b>, co-founder and CTO</li><li><b>Claire Dunn</b>, product designer</li><li><b>Omar Haddad</b>, senior engineer</li><li><b>Jack Turner</b>, junior engineer</li><li><b>Tom Reid</b>, head of customer support</li><li><b>Anna Lindqvist</b>, customer support</li><li><b>Grace Okonkwo-Bellingham</b>, finance and operations</li><li><b>Raj Sandhu</b>, sales and partners</li></ul></dd></div>
@@ -135,7 +135,7 @@
   function jump(id, quiet) { const el = document.getElementById(id); if (!el) return; el.scrollIntoView({ block: 'start', behavior: quiet || hf.reducedMotion ? 'auto' : 'smooth' }); const h = el.matches('[tabindex]') ? el : el.querySelector('[tabindex="-1"]'); if (h && !quiet) h.focus({ preventScroll: true }); }
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault();
-    if (a.dataset.away) { const d = a.closest('dialog'); if (d) d.close(); ui.toast('This link opens the page “' + a.dataset.away + '”'); } else jump(a.getAttribute('href').slice(1));
+    if (a.dataset.away) { const d = a.closest('dialog'); if (d) d.close(); ui.toast('This link opens the page “' + a.dataset.away + '”'); } else { const id = a.getAttribute('href').slice(1); if (location.hash !== '#' + id) history.pushState(null, '', '#' + id); jump(id); }
   });
 
   const $ = (id) => document.getElementById(id);
@@ -146,7 +146,7 @@
       'In 2014 I asked Peter Novak, who I had worked with at a bank, to help me make something for her. We wrote it at her kitchen table. It sent the invoice, and a polite reminder three days after it was due. The next $840 came in nine days.',
       'People ask why we do not add payroll, stock and tax returns. Here is my honest answer. Other products do those well, and we would do them badly. We want to do one thing, which is to get you paid on time. So we say no to most requests, and we tell you why.',
       'We have not always got it right. On 12 March 2024 the app was down for six hours, because we had put off a repair. In the year after that, we answered you more slowly than we had promised.',
-      'But we count every June. This year 6,400 businesses send invoices with us, and 71 in every 100 are paid on time. Three years ago it was 58. I would like it to be all of them.',
+      'But we count every June. This year 6,400 businesses send invoices with us. Of every 100 invoices, 71 are paid on time. Three years ago it was 58. I would like it to be all of them.',
       'If you think we can help, <a class="ui-link" href="#contact">write to Tom and Anna</a>. If you would like to work with us, <a class="ui-link" href="#job">we are looking for a third person in support</a>. And if you think I am wrong about payroll, write to me. I answer every email, though not always on the same day.'] },
     2024: { date: 'Melbourne, 14 March 2024', title: 'What went wrong on Tuesday', by: 'A letter from Helen Marsh, co-founder', text: [
       'On Tuesday, Pennyfield was down for six hours, from 9 am to 3 pm. If you tried to send an invoice, you could not. I am sorry.',
@@ -158,8 +158,9 @@
       'You do not have to cancel. From today you can pause your plan for as long as you need. It costs nothing, your invoices stay where they are, and you can still be paid for work you have already done.',
       'When you open again, press one button and carry on. We will be here.'] } };
   const sig = `<svg class="sig" viewBox="0 0 210 74" aria-hidden="true"><path d="M34 14C32 30 26 46 18 60M66 10C62 28 56 46 50 60M14 40C32 32 50 30 72 32M76 48C86 46 92 38 86 35C78 33 72 44 76 52C82 60 92 54 98 46C106 34 112 18 108 12C102 14 98 40 99 52C101 60 110 54 115 48C122 44 128 37 122 35C114 34 110 46 114 53C120 59 128 52 134 42C134 48 132 54 132 58C138 46 146 38 150 42C153 47 146 58 155 57C168 55 182 50 200 47"/></svg>`;
+  let now = '';
   function read(y, move) {
-    const l = letters[y];
+    const l = letters[y]; now = String(y);
     $('date').textContent = l.date; $('letter-h').textContent = l.title; $('by').innerHTML = l.by; $('letter').innerHTML = l.text.map((p) => '<p>' + p + '</p>').join('');
     $('sign').innerHTML = `<svg class="pic" viewBox="0 0 120 150" aria-hidden="true"><use href="#p-helen"/></svg>` + '<div>' + sig + '<span>Helen Marsh</span><span class="ui-muted">Co-founder and CEO</span></div>';
     const latest = String(y) === '2026'; $('old').hidden = latest; $('reply').hidden = !latest; $('facts').hidden = !latest;
@@ -167,8 +168,12 @@
     $('letters').innerHTML = Object.keys(letters).sort().reverse().filter((k) => k !== String(y)).map((k) => '<li><button type="button" data-letter="' + k + '"><span>' + letters[k].title + '</span><span class="ui-num">' + letters[k].date.replace('Melbourne, ', '') + '</span></button></li>').join('');
     if (move) { window.scrollTo(0, 0); $('letter-h').focus({ preventScroll: true }); }
   }
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-letter]'); if (b) read(b.dataset.letter, true); });
-  document.addEventListener('ui:state', () => { read(ui.state === 'earlier-letter' ? 2024 : 2026); if (ui.state === 'signed') requestAnimationFrame(() => $('sign').scrollIntoView({ block: 'center' })); });
+  // Each letter has an address (#letter-2024), so Back returns to the letter before.
+  const shown = () => (/^#letter-(\d{4})$/.exec(location.hash) || [])[1];
+  const pick = () => { const y = letters[shown()] ? shown() : '2026'; if (y !== now) read(y, true); };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-letter]'); if (b) { history.pushState(null, '', '#letter-' + b.dataset.letter); read(b.dataset.letter, true); } });
+  addEventListener('popstate', pick);
+  document.addEventListener('ui:state', () => { read(ui.state === 'earlier-letter' ? 2024 : letters[shown()] ? shown() : 2026); if (ui.state === 'signed') requestAnimationFrame(() => $('sign').scrollIntoView({ block: 'center' })); });
 </script>
 </body>
 </html>

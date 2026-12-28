@@ -24,7 +24,7 @@
   .pick__row { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: 6px var(--sp-3); border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .pick__row:hover { background: var(--wash-1); }
   .pick__row:has(:checked) { background: var(--wash-accent); } .pick__row > .ui-two { flex: 1; min-width: 0; } .pick__row:focus-visible { outline-offset: -2px; }
   .ui-two small > .ui-icon { display: inline-block; }
-  body { display: grid; justify-items: center; align-content: center; min-height: 100dvh; padding: var(--sp-8) var(--sp-4); background: var(--bg); }
+  body { display: grid; justify-items: center; align-content: start; min-height: 100dvh; padding: clamp(var(--sp-8), 8dvh, 88px) var(--sp-4) var(--sp-8); background: var(--bg); }
   .box { width: min(760px, 100%); padding: var(--sp-6) var(--sp-6) var(--sp-2); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
   .box__head { display: grid; gap: 4px; padding-bottom: var(--sp-5); } .box__head h1, .box__head p { margin: 0; } .box__head .ui-progress { margin-top: var(--sp-3); }
   .docs { margin: 0; padding: 0; list-style: none; }
@@ -155,8 +155,9 @@ if (ui.state === 'accepted') { put('reg', 5, 'accepted'); put('bank', 3, 'accept
 if (ui.state === 'wrong-file') doc('reg').error = 'scan-of-everything.tiff cannot be read. Upload a PDF, JPG or PNG.';
 
 const open = (d) => d.state === 'needed' || d.state === 'sent-back';
-const STATE = { needed: 'To upload', going: 'Uploading', checking: 'Being checked', accepted: 'Accepted', 'sent-back': 'Upload again', answered: 'You answered' };
+const STATE = { needed: 'To upload', going: 'Uploading', checking: 'Being checked', accepted: 'Accepted', 'sent-back': 'Not accepted', answered: 'You answered' };
 const btn = (d, what, words, side = '', cls = '') => `<button class="ui-btn ${cls}" type="button" data-do="${what}" data-d="${d.id}" data-side="${side}" data-key="${d.id}-${what}${side}">${words}<span class="ui-sr">, ${esc(d.name)}${side ? `, ${side.toLowerCase()}` : ''}</span></button>`;
+const boxes = (d) => d.sides.length > 1 && (open(d) || d.state === 'checking'); // front and back, until somebody has accepted them
 const isGoing = (f) => f && f.state !== 'done' && f.state !== 'failed';
 const bar = (f) => `<progress class="ui-progress" max="1" value="${f.part}" data-bar="${f.id}" aria-label="Uploading ${esc(f.name)}"></progress>`;
 function fileLine(d, side = '') {
@@ -166,8 +167,8 @@ function fileLine(d, side = '') {
 }
 function acts(d) {
   const f = d.files[''], out = [];
-  if (d.sides.length > 1) return open(d) ? `<div class="sides">${d.sides.map((s) => { const x = d.files[s]; return `<div class="side${x ? '' : ' is-empty'}"><span class="ui-two"><span>${s}</span>${x ? isGoing(x) ? bar(x) : `<small>${fname(x.name)}</small>` : '<small>Missing</small>'}</span>${x ? isGoing(x) ? '' : btn(d, 'upload', 'Replace', s, 'ui-btn--ghost ui-btn--sm') : btn(d, 'upload', 'Upload', s, 'ui-btn--sm')}</div>`; }).join('')}</div>` : '';
-  if (isGoing(f)) return '';
+  if (d.sides.length > 1) return boxes(d) ? `<div class="sides">${d.sides.map((s) => { const x = d.files[s]; return `<div class="side${x ? '' : ' is-empty'}"><span class="ui-two"><span>${s}</span>${x ? isGoing(x) ? bar(x) : `<small>${fname(x.name)}</small>` : '<small>Missing</small>'}</span>${x ? isGoing(x) ? btn(d, 'cancel', 'Cancel', s, 'ui-btn--ghost ui-btn--sm') : btn(d, 'upload', 'Replace', s, 'ui-btn--ghost ui-btn--sm') : btn(d, 'upload', 'Upload', s, 'ui-btn--sm')}</div>`; }).join('')}</div>` : '';
+  if (isGoing(f)) return `<div class="doc__acts">${btn(d, 'cancel', 'Cancel', '', 'ui-btn--sm')}</div>`;
   if (f?.state === 'failed') out.push(btn(d, 'again', 'Try again'), btn(d, 'upload', 'Choose another', '', 'ui-btn--ghost'));
   else if (open(d)) {
     out.push(btn(d, 'upload', d.state === 'sent-back' ? 'Upload new file' : 'Upload'));
@@ -178,12 +179,12 @@ function acts(d) {
   return out.length ? `<div class="doc__acts">${out.join('')}</div>` : '';
 }
 function row(d) {
-  const going = Object.values(d.files).some(isGoing), mark = { accepted: 'check-circle', checking: 'clock', 'sent-back': 'alert', answered: 'chat' }[d.state], quiet = d.state === 'accepted';
+  const going = Object.values(d.files).some(isGoing), mark = going ? '' : { accepted: 'check-circle', checking: 'clock', 'sent-back': 'alert', answered: 'chat' }[d.state], quiet = d.state === 'accepted';
   const some = d.sides.length > 1 && open(d) ? Object.keys(d.files).length : 0;
-  return `<li class="doc is-${d.state}" id="d-${d.id}" data-drop="${d.id}">${mark ? ui.icon(mark) : '<span class="doc__open"></span>'}
+  return `<li class="doc is-${going ? 'needed' : d.state}" id="d-${d.id}" data-drop="${d.id}">${mark ? ui.icon(mark) : '<span class="doc__open"></span>'}
     <div class="doc__main"><h2>${d.name}</h2>${quiet || d.state === 'checking' ? '' : `<p class="ui-small ui-muted">${d.need}</p>`}
     ${d.state === 'answered' ? `<p class="ui-small">“${esc(d.why)}”</p>` : ''}
-    ${d.sides.length > 1 ? open(d) ? '' : d.sides.map((s) => fileLine(d, s)).join('') : fileLine(d)}${d.state === 'sent-back' && !going ? `<p class="ui-small doc__why">${esc(d.why)}</p>` : ''}${acts(d)}
+    ${d.sides.length > 1 ? boxes(d) ? '' : d.sides.map((s) => fileLine(d, s)).join('') : fileLine(d)}${d.state === 'sent-back' && !going ? `<p class="ui-small doc__why">${esc(d.why)}</p>` : ''}${acts(d)}
     ${d.error ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${esc(d.error)}</span></p>` : ''}</div>
     <span class="doc__state">${going ? STATE.going : some ? `${some} of ${d.sides.length} sides` : STATE[d.state]}</span></li>`;
 }
@@ -192,25 +193,29 @@ function draw() {
   $('#t').textContent = ok === 5 ? 'Your documents are accepted' : left ? `${plural(left, 'document')} to upload` : 'Everything is in';
   $('#lead').textContent = ok === 5 ? 'Harrow Furniture can now pay your invoices.' : left ? `Harrow Furniture needs ${left === 1 ? 'it' : 'them'} by Friday 8 January to pay your invoices. PDF, JPG or PNG, up to 10 MB each.` : 'We check documents within 2 working days and email you, whatever the answer.';
   $('#bar').value = 5 - left; $('#bar').hidden = ok === 5;
-  paint($('#docs'), docs.map(row).join(''), () => $('#docs [data-do="upload"]'));
+  /* The button that was pressed gives way to another one: stay in the same row. */
+  const at = document.activeElement, key = at.dataset?.key, li = at.closest?.('.doc')?.id;
+  paint($('#docs'), docs.map(row).join(''), () => $(`[data-key="${key.replace(/-(upload|again|cancel)/, (_, w) => w === 'cancel' ? '-upload' : '-cancel')}"]`) ?? $(`#${li} button`));
 }
 function take(d, side, f) {
   const bad = !TAKES.includes(f.ext) ? `${f.name} cannot be read. Upload a PDF, JPG or PNG.` : f.bytes > LIMIT ? `${f.name} is ${size(f.bytes)}. The most is 10 MB.` : '';
   d.error = bad; if (bad) { ui.say(bad); return draw(); }
-  if (d.files[side]) drop(d.files[side]);
+  const old = d.files[side], going = isGoing(old); if (old) drop(old);
+  f.before = going ? old.before : { file: old, state: d.state }; // Cancel goes back to this
   d.files[side] = f; if (d.state === 'answered' || d.state === 'checking') d.state = 'needed'; upload(f); draw();
 }
 /* A document goes to the office by itself once its last file has arrived. Then the next open one gets the focus. */
 onStep = (f) => { const b = $(`[data-bar="${f.id}"]`); if (b) b.value = f.part; };
 onChange = () => {
   const had = document.activeElement === document.body || $('#docs').contains(document.activeElement);
-  for (const d of docs) if (open(d) && d.sides.every((s) => d.files[s]?.state === 'done') && (d.state === 'needed' || d.files[''].fresh)) { d.state = 'checking'; ui.say(`${d.name} sent. ${plural(docs.filter(open).length, 'document')} left.`); if (had) d.next = true; }
-  draw(); const sent = docs.find((d) => d.next); if (sent) { sent.next = false; const after = docs.slice(docs.indexOf(sent)).concat(docs).find(open); (after ? $(`#d-${after.id} [data-do="upload"]`) : null)?.focus({ preventScroll: true }); }
+  for (const d of docs) if (open(d) && d.sides.every((s) => d.files[s]?.state === 'done') && (d.state === 'needed' || d.files[''].fresh)) { d.state = 'checking'; ui.say(`${d.name} sent. ${docs.some(open) ? `${plural(docs.filter(open).length, 'document')} left.` : 'Everything is in.'}`); if (had) d.next = true; }
+  draw(); const sent = docs.find((d) => d.next); if (sent) { sent.next = false; const after = docs.slice(docs.indexOf(sent)).concat(docs).find(open); (after ? $(`#d-${after.id} [data-do="upload"]:not(.ui-btn--ghost)`) : null)?.focus({ preventScroll: true }); }
 };
 $('#docs').addEventListener('click', async (e) => {
   const b = e.target.closest('[data-do]'); if (!b) return; const d = doc(b.dataset.d), side = b.dataset.side, what = b.dataset.do;
   if (what === 'upload') { const [f] = await chooseFiles({ title: `${d.name}${side ? `, ${side.toLowerCase()}` : ''}`, files: SAMPLES, by: b }); if (f) take(d, side, { ...f, fresh: true }); }
   if (what === 'again') { d.files[side].part = 0; upload(d.files[side]); draw(); }
+  if (what === 'cancel') { const f = d.files[side], { file, state } = f.before; drop(f); if (file) d.files[side] = file; else delete d.files[side]; d.state = state; ui.say('Upload cancelled.'); draw(); }
   if (what === 'reuse') { d.files[''] = { ...doc(d.reuse).files[''], id: ++lastId }; d.state = 'checking'; ui.say(`${d.files[''].name} is used for ${d.name.toLowerCase()} too.`); draw(); $(`#d-${d.id} button`)?.focus(); }
   if (what === 'lack') { $('#lack-t').textContent = `No ${d.name.toLowerCase()}?`; $('#lack').dataset.d = d.id; $('#say').value = ''; ui.open('lack', b); }
 });

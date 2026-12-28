@@ -191,6 +191,7 @@
       <div class="part__body">
       <dl class="ui-dl ui-dl--rows reach">
         <div><dt>Email</dt><dd><a class="ui-link" href="mailto:help@pennyfield.example">help@pennyfield.example</a></dd><button class="ui-btn ui-btn--sm" type="button" data-ui-copy="help@pennyfield.example" aria-label="Copy the email address">Copy</button></div>
+        <div><dt>Bills</dt><dd><a class="ui-link" href="mailto:accounts@pennyfield.example">accounts@pennyfield.example</a></dd><button class="ui-btn ui-btn--sm" type="button" data-ui-copy="accounts@pennyfield.example" aria-label="Copy the email address for bills">Copy</button></div>
         <div><dt>Phone</dt><dd><a class="ui-link" href="tel:+61370104182">(03) 7010 4182</a></dd><button class="ui-btn ui-btn--sm" type="button" data-ui-copy="(03) 7010 4182" aria-label="Copy the phone number">Copy</button></div>
         <div><dt>Office</dt><dd>14 Sutton Street, Melbourne</dd></div>
       </dl>
@@ -235,7 +236,7 @@
   function jump(id, quiet) { const el = document.getElementById(id); if (!el) return; el.scrollIntoView({ block: 'start', behavior: quiet || hf.reducedMotion ? 'auto' : 'smooth' }); const h = el.matches('[tabindex]') ? el : el.querySelector('[tabindex="-1"]'); if (h && !quiet) h.focus({ preventScroll: true }); }
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault();
-    if (a.dataset.away) { const d = a.closest('dialog'); if (d) d.close(); ui.toast('This link opens the page “' + a.dataset.away + '”'); } else jump(a.getAttribute('href').slice(1));
+    if (a.dataset.away) { const d = a.closest('dialog'); if (d) d.close(); ui.toast('This link opens the page “' + a.dataset.away + '”'); } else { const id = a.getAttribute('href').slice(1); if (location.hash !== '#' + id) history.pushState(null, '', '#' + id); jump(id); }
   });
 
   // The year in the list is the entry at the top of the window.

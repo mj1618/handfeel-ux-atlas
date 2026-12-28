@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const kind = pick('type'), t = TYPE[kind], f = SUPPORT[pick('support')], P = size('pages', 1, 60), G = size('langs', 1, 5), xs = $$('[name=extra]:checked').map((x) => EXTRA[x.value]), unit = kind === 'app' ? 'screen' : 'page', lines = [];
     lines.push(['type', t ? t[0] : 'Type', t ? '' : 'Choose one', t ? t[1] : null]);
     lines.push(['pages', P ? many(P, unit) : 'Pages', !P ? 'Needs a number' : t ? '$' + t[2] + ' each' : 'Needs a type', t && P ? t[2] * P : null]);
-    lines.push(['langs', G ? many(G, 'language') : 'Languages', !G ? 'Needs a number' : G === 1 ? '' : P ? '$' + WORDS + ' a ' + unit + ' for each extra one' : 'Needs the pages', G === 1 ? 0 : G && P ? WORDS * P * (G - 1) : null]);
+    lines.push(['langs', G ? many(G, 'language') : 'Languages', !G ? 'Needs a number' : G === 1 ? 'Only the first one' : P ? '$' + WORDS + ' a ' + unit + ' for each extra one' : 'Needs the pages', G === 1 ? 0 : G && P ? WORDS * P * (G - 1) : null]);
     lines.push(['support', f ? f[0] : 'Support', f ? '' : 'Choose one', f ? f[1] : null]);
     xs.forEach((x) => lines.push([x[0], x[0], '', x[1]]));
     const open = lines.some((l) => l[3] === null), sum = lines.reduce((a, l) => a + (l[3] ?? 0), 0), from = t?.[4] ?? '2027-01-11';
@@ -121,15 +121,16 @@ document.addEventListener('DOMContentLoaded', () => {
     by('plan').innerHTML = s; by('plan').setAttribute('aria-label', known ? 'Schedule: design, build and check, from ' + ui.date.text(first, false) + ' to ' + ui.date.text(w.ready, false) : 'Schedule, no dates yet');
   }
   let was = {}, tried = false, said;
+  /* The card keeps its height while a number is typed (a line that has no amount yet shows a dash), so Create stays under the pointer. */
   function paint(quiet) {
     const w = work(), now = {}, cash = (n) => '$' + nice(Math.round(n));
     draw(w);
     by('what').textContent = (w.t ? w.t[0] : 'New project') + (w.P ? ', ' + many(w.P, w.unit) : '');
     const cell = ([k, name, sub, n]) => { now[k] = n; const d = !quiet && n !== null && k in was && was[k] !== null ? Math.round(n - was[k]) : 0; return '<dt class="' + (n === null ? 'is-open' : '') + '">' + name + (sub ? '<small>' + sub + '</small>' : '') + '</dt><dd>' + (d ? '<span class="move">' + (d > 0 ? '+' : '−') + cash(Math.abs(d)) + '</span>' : '') + '<span class="ui-num">' + (n === null ? '–' : n ? cash(n) : 'Included') + '</span></dd>'; };
     const total = w.open ? w.sum : w.sum * 1.1, shown = w.sum ? cash(total) : '–';
-    by('lines').innerHTML = w.lines.map(cell).join('') + (w.open ? '' : '<dt>Tax, 10%</dt><dd><span class="ui-num">' + cash(w.sum * .1) + '</span></dd>') + '<div class="ui-totals__sum"><dt>' + (w.open ? 'So far, before tax' : 'Total with tax') + '</dt><dd class="ui-num">' + shown + '</dd></div>';
+    by('lines').innerHTML = w.lines.map(cell).join('') + '<dt class="' + (w.open ? 'is-open' : '') + '">Tax, 10%</dt><dd><span class="ui-num">' + (w.open ? '–' : cash(w.sum * .1)) + '</span></dd>' + '<div class="ui-totals__sum"><dt>' + (w.open ? 'So far, before tax' : 'Total with tax') + '</dt><dd class="ui-num">' + shown + '</dd></div>';
     const wait = w.from === '2027-02-01' ? 'We start Mon 1 Feb, when the app team is free.' : 'We start Mon 11 Jan.';
-    by('when').innerHTML = w.days ? '<b>Ready ' + dateWords(ui.date.iso(w.ready)) + '</b><span class="ui-small ui-muted">' + wait + '</span>' : '<b class="ui-muted">No ready date yet</b>';
+    by('when').innerHTML = w.days ? '<b>Ready ' + dateWords(ui.date.iso(w.ready)) + '</b><span class="ui-small ui-muted">' + wait + '</span>' : '<b class="ui-muted">No ready date yet</b><span class="ui-small ui-muted">It comes with the type and the size.</span>';
     by('bar-sum').textContent = w.sum ? cash(total) : 'No price yet'; by('bar-when').textContent = !w.sum ? 'choose a type and size' : w.open ? 'so far, before tax' : 'ready ' + ui.date.text(w.ready, false);
     by('more').setAttribute('aria-label', 'Summary, ' + by('bar-sum').textContent + ', ' + by('bar-when').textContent);
     was = now;
