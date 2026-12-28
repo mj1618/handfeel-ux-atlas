@@ -37,7 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Exact pairs are matched before the page opens: same sum, one candidate only. They are listed under Matched as "Matched for you"
 - Each list scrolls alone. Date or sum sorts it; largest sum first
 - Rows never change their order because of a tick. The other list scrolls to the likely entry when it is out of view
-- Help looks for one entry with the missing sum, then two of the same name that add up, then one of the same name within 2 percent
+- Help looks for one entry with the missing sum, then two of the same name that add up, then one of the same name within 2 percent, the nearest day first
 - If several entries have the sum, it says how many and chooses none
 - "Leave the rest open" keeps the document in the list for the next payment
 - The filter looks in names, document numbers, bank text and sums, in both lists. Ticks stay when their rows are filtered out

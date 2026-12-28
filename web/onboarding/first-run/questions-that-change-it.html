@@ -43,7 +43,7 @@
   .rows li > :first-child { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .rows small { display: block; color: var(--text-muted); font-size: inherit; } .rows .end { white-space: nowrap; }
   .is-new { border-radius: var(--r-md); background: var(--wash-accent) !important; box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 45%, var(--surface)); }
-  .mini__main .is-new { box-shadow: 0 0 0 8px var(--wash-accent), 0 0 0 9px color-mix(in oklab, var(--accent) 45%, var(--surface)); border-radius: 1px; }
+  .mini__main .is-new { box-shadow: none; background: none !important; outline: 1px solid color-mix(in oklab, var(--accent) 45%, var(--surface)); outline-offset: 8px; border-radius: 0; position: relative; } .mini__main .is-new::before { content: ""; position: absolute; inset: -8px; background: var(--wash-accent); pointer-events: none; } .mini__main:has(> .is-new) { gap: var(--sp-8); }
   @media (prefers-reduced-motion: no-preference) { .is-fresh .is-new { animation: come var(--dur-3) var(--ease-out); } @keyframes come { from { opacity: 0; translate: 0 6px; } } }
 
   .ready .ui-main { display: flex; flex-direction: column; } .ready__in { padding: var(--sp-6) var(--sp-8) var(--sp-12); display: grid; gap: var(--sp-6); align-content: start; max-width: 960px; width: 100%; }
@@ -60,9 +60,9 @@
     .ask__p .mini__side { order: 2; border: 0; border-top: 1px solid var(--line); padding: 6px 4px; } .ask__p .mini__name { display: none; }
     .ask__p .mini__nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; } .ask__p .mini__nav li { flex-direction: column; justify-content: center; gap: 2px; padding: 4px 2px; font-size: var(--fs-12); line-height: 16px; text-align: center; min-height: 44px; }
     .ask__p .mini__nav li.is-over { display: none; } .ask__p .mini__more { display: flex !important; }
-    .ask__p .mini__main .is-new { box-shadow: none; } .cap { min-height: 40px; }
-    .ask__foot { position: sticky; bottom: 0; margin: auto calc(var(--sp-4) * -1) calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); }
-    .ready__in { padding: var(--sp-5) var(--sp-4) var(--sp-10); }
+    .ask__p .mini__main .is-new { outline: 0; } .ask__p .mini__main .is-new::before { display: none; } .ask__p .mini__main:has(> .is-new) { gap: 0; } .cap { min-height: 40px; }
+    .ask__foot { flex-wrap: wrap; position: sticky; bottom: 0; z-index: 2; margin: auto calc(var(--sp-4) * -1) calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); }
+    .ready__in { padding: var(--sp-5) var(--sp-4) var(--sp-10); } #note { flex-wrap: wrap; } #note .ui-btn { flex: 1 1 100%; }
   }
 </style>
 </head>
@@ -107,7 +107,7 @@
       ['many', 'building', 'More than 10', 'Teams with a lead each']] }];
   const WORK = {
     none: { page: ['briefcase', 'Work'], who: 'Clients', rows: [['9:00', 'Karen Doyle', 'First visit'], ['11:30', 'Harbour Dental', 'Monthly visit'], ['2:00', 'Hugh Pemberton', 'Follow-up']] },
-    clean: { page: ['home', 'Jobs'], who: 'Clients', extra: ['list-check', 'Checklists'], rows: [['9:00', 'Weekly home clean', 'Karen Doyle, 14 Alder Street'], ['11:30', 'Office clean', 'Harbour Dental, 2 Quay Road'], ['2:00', 'End of lease clean', 'Hugh Pemberton, 8/41 Mill Lane']], said: '<b>Jobs</b> with an address and a time, and <b>Checklists</b> for every kind of clean.' },
+    clean: { page: ['briefcase', 'Jobs'], who: 'Clients', extra: ['list-check', 'Checklists'], rows: [['9:00', 'Weekly home clean', 'Karen Doyle, 14 Alder Street'], ['11:30', 'Office clean', 'Harbour Dental, 2 Quay Road'], ['2:00', 'End of lease clean', 'Hugh Pemberton, 8/41 Mill Lane']], said: '<b>Jobs</b> with an address and a time, and <b>Checklists</b> for every kind of clean.' },
     beauty: { page: ['calendar', 'Appointments'], who: 'Clients', extra: ['tag', 'Treatments'], rows: [['9:00', 'Cut and colour', 'Karen Doyle, 90 min'], ['11:30', 'Blow-dry', 'Amara Singh, 45 min'], ['2:00', 'Cut', 'Hugh Pemberton, 30 min']], said: '<b>Appointments</b> with a length instead of an address, and a list of <b>Treatments</b>.' },
     studio: { page: ['folder', 'Projects'], who: 'Clients', extra: ['clock', 'Time sheets'], rows: [['Wed 30', 'First draft of the brochure', 'Harbour Dental'], ['Fri 8', 'Website plan', 'Bellbird Primary School'], ['Mon 11', 'Logo, second round', 'Pemberton Legal']], said: '<b>Projects</b> with due dates instead of times of day, and <b>Time sheets</b>.' },
     class: { page: ['users', 'Classes'], who: 'Students', extra: ['list-check', 'Attendance'], rows: [['9:00', 'Pottery for beginners', '9 of 12 places taken'], ['11:30', 'Glazing', '12 of 12 places taken'], ['6:00', 'Evening class', '4 of 10 places taken']], said: '<b>Classes</b> with places, <b>Students</b> instead of clients, and <b>Attendance</b>.' },
@@ -161,7 +161,7 @@
     $('opts').setAttribute('role', q.kind === 'radio' ? 'radiogroup' : 'group'); $('opts').setAttribute('aria-labelledby', 'title');
     $('opts').innerHTML = q.opts.map(([v, icon, t, s]) => `<label class="ui-choice ui-choice--card"><input class="${q.kind === 'radio' ? 'ui-radio' : 'ui-check'}" type="${q.kind}" name="${q.key}" value="${v}" ${[].concat(a[q.key]).includes(v) ? 'checked' : ''}><span class="ui-choice__text"><b>${t}</b><span class="ui-small ui-muted">${s}</span></span></label>`).join('')
       + (step === 0 ? `<div class="ui-field own" id="own" ${a.work === 'other' ? '' : 'hidden'}><label class="ui-label" for="word">What do you call one piece of work, in the plural?</label><input class="ui-input" id="word" maxlength="20" placeholder="Visits, shoots, repairs" value="${E(a.word)}" autocomplete="off"></div>` : '');
-    $('back').hidden = step === 0; $('next').textContent = step === Q.length - 1 ? 'Open my workspace' : 'Continue';
+    $('back').hidden = step === 0; $('next').textContent = step === Q.length - 1 ? 'Open workspace' : 'Continue';
     preview(false); if (focus) { $('title').focus(); scrollTo(0, 0); }
   }
   $('opts').addEventListener('change', (e) => {

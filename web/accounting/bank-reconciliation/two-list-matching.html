@@ -205,7 +205,7 @@ function help() {
   const b = chosen('bank'), k = chosen('books'), g = gap(); if (!g || (!b.length && !k.length)) return null; const side = b.length ? 'books' : 'bank', need = side === 'books' ? g : -g, from = b.length ? b : k;
   const pool = (side === 'books' ? openBooks() : openBank()).filter((x) => !sel[side].has(x.id) && Math.sign(x.amt) === Math.sign(need)), one = pool.filter((x) => x.amt === need); const near = one.find((x) => like(from[0], x)) || one[0]; if (one.length > 1 && one.filter((x) => like(from[0], x)).length !== 1) return { side, text: `${one.length} entries have this sum. You choose.` }; if (near) return { side, list: [near] };
   const p = pool.filter((x) => like(from[0], x)); for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) { if (p[i].amt + p[j].amt === need) return { side, list: [p[i], p[j]] }; }
-  if (b.length && k.length) return null; const close = p.map((x) => ({ x, d: need - x.amt })).filter(({ d }) => Math.abs(d) <= Math.abs(need) * .02).sort((m, n) => Math.abs(m.d) - Math.abs(n.d))[0]; return close ? { side, list: [close.x], off: close.d } : null;
+  if (b.length && k.length) return null; const close = p.map((x) => ({ x, d: need - x.amt })).filter(({ d }) => Math.abs(d) <= Math.abs(need) * .02).sort((m, n) => nights(m.x.date, from[0].date) - nights(n.x.date, from[0].date))[0]; return close ? { side, list: [close.x], off: close.d } : null;
 }
 function item(x, side) {
   const other = side === 'bank' ? chosen('books') : chosen('bank'), g = side === 'bank' ? -gap() : gap(), on = sel[side].has(x.id), tag = !on && other.length ? (g && x.amt === g ? 'Same sum' : like(other[0], x) ? 'Same name' : '') : '';

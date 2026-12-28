@@ -4,7 +4,7 @@
 Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with several kinds of content and people in different roles
 - Avoid when: One of the blocks is why nearly everybody comes: then make that one the page
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Blocks keep their column. A switched-off block keeps its place in the order for when it comes back.
 - Each block loads and fails alone. A block that loads shows grey lines in the shape of its rows after half a second.
 - If a column is empty the other one takes the whole width.
+- A change that comes with a question to the person prints the question on its row. Opened, it shows the answers so far, "Works for me" and, after that, "Take it back". The Updates page has the same button.
 
 ## States
 
@@ -54,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column: first the wide column, then the narrow one. Dates of tasks move under the name. The Customise panel fills nearly the whole width.
+One column: first the wide column, then the narrow one. Dates of tasks move under the name. The Customise panel fills nearly the whole width. My work in the bar carries the number of tasks that wait.
 
 ## Accessibility
 
@@ -78,3 +79,11 @@ One column: first the wide column, then the narrow one. Dates of tasks move unde
 - [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
 - [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md): Lists your late tasks, today’s tasks and your meetings in the order of the day.
 - [Recent and starred](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/recent-and-starred.md): Shows the last thing you had open, then what you starred, then everything recent.
+
+## Tested by agents, not by people
+
+- Feel: Everything needed was in sight at once on a computer. Nothing leads, so you look over the blocks first.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.2 of 7
+- Easy: The lowest press count for tasks and for reopening, without scrolling at 1280 px; Blocks can be moved with the keyboard alone, and the page follows at once
+- Hard: On a phone the last opened things are at the end of a long page
+- Verdict: ship

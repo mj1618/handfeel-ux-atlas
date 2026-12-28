@@ -4,19 +4,19 @@
 Shows what your colleagues changed since your last visit, by project.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small teams spread over places and hours that must know each other’s decisions
 - Avoid when: People’s own list is already long, or hundreds of small changes happen a day
 - Gains: Awareness without a meeting; Says what it was before, so many posts need no opening; Questions are answered on the spot
-- Costs: Easy to spend the morning in; Own work is at the side, and on a phone far down; Only as good as the sentences your product can write
+- Costs: Easy to spend the morning in; Own work is at the side, and on a phone below the whole feed; Only as good as the sentences your product can write
 - Seen in: Linear
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/team-activity-feed.html (add `?state=caught-up`, `?state=back-after-weeks`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/team-activity-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/team-activity-feed-phone.jpg)
 
 ## Anatomy
 
-1. Title says the period: "Since yesterday, 5:42 pm". Under it "6 changes in 2 projects. 1 asks you something." At the right a switch: All projects, For you.
+1. Title says the period: "Since yesterday, 5:42 pm". Under it "6 changes in 2 projects. 1 asks you something.", and the second sentence goes when it is answered. At the right a switch: All projects, For you.
 2. One group per project, with its name and next date.
 3. A post: face, who and what in one sentence, what it was before or what follows from it in grey, the time, a link to the thing, and Reply.
 4. A question to you is a line of its own in the post, with the answers so far, one quick answer ("Works for me") and Reply.
@@ -40,13 +40,13 @@ Rebuild it with the product's own components. Not tested yet.
 - For you: questions, things you own and things that wait for you.
 - New posts that arrive while the page is open wait behind a button on top. The text never jumps.
 - A reply that was started and cancelled is kept for when the field is opened again.
-- After more than a week away it turns into a summary: at most three decisions per project, and the small changes as a number that opens.
+- After more than a week away it turns into a summary: at most three decisions per project, then every open question to the person in full, and the small changes as a number that opens.
 
 ## States
 
 - Default: 6 changes in 2 projects.
 - Up to date: one sentence, the way back to the last changes, and the side column.
-- Back after 23 days: decisions per project as links with who took them, smaller changes folded in.
+- Back after 23 days: decisions per project as links with who took them, the open question with its quick answer, smaller changes folded in.
 - Writing a reply: the field and Send reply, the only filled button.
 - First day: what will show up here, and which projects the person follows.
 
@@ -56,10 +56,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Cmd or Ctrl Enter in a reply: sends it
 - Escape in a reply: closes the field and keeps the text
 - Arrow keys are left alone, the page scrolls
+- Enter on Show 2 more: the focus goes to the first new post
 
 ## On a phone
 
-One column, the faces stay. The switch stands beside the title. Tasks and recent things come after the end of the feed, so the bar at the bottom with My work matters here.
+One column, the faces stay. The switch stands beside the title. Tasks and recent things come after the end of the feed, so the bar at the bottom matters here: My work carries the number of tasks that wait.
 
 ## Accessibility
 
@@ -86,3 +87,12 @@ One column, the faces stay. The switch stands beside the title. Tasks and recent
 - [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
 - [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
 - [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
+
+## Tested by agents, not by people
+
+- Feel: Like reading the team’s notes from last night, with an end. Good for news, slow for your own list on a phone.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.3 of 7
+- Easy: The question was answered with one press, where it stood; Each post says what it was before, so few have to be opened
+- Hard: On a phone tasks and recent things come after every post
+- Still open: On a phone only the number on My work says that something is late
+- Verdict: ship-with-caveats

@@ -38,10 +38,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Oldest line first. Twelve rows, then 20 more at a time
 - Suggestions are looked for in this order: number of an invoice in the bank text, same sum and name, several documents of that name that add up, same sum in another own account, what was chosen for this payee before
-- The right half has one of five forms: a document, several documents with their sums, a document less a fee, a new entry with an account, or nothing found
+- The right half has one of five forms: a document, several documents with their sums, a document with a fee or exchange difference, a new entry with an account, or nothing found
 - A known fee is shown as its own line: card sales 4,218.40, card fee −63.28, bank 4,155.12
 - When two documents fit equally, none is chosen. Both are offered as a choice, and OK stays off until one is picked
-- Short payment: leave the rest owing, or write it off. Exchange difference: name the sum and book it apart
+- Short payment: leave the rest owing, or write it off. An exchange difference is shown as its own line, and OK accepts both
 - The accepted row keeps its height until the tab is changed, so nothing moves under the pointer
 - The bulk button takes only lines without a question. One Undo brings them all back
 - The difference is the bank balance less the opening balance and all accepted lines
@@ -60,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: through OK and the links of each row
 - Enter on OK: accept, and go to the next OK that is ready
 - Arrow keys: choose between the answers of a row
-- Escape: close the dialog without matching
+- Escape: empty the search, then close the dialog without matching
 
 ## On a phone
 

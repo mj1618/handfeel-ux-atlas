@@ -4,14 +4,14 @@
 One list, best match first, with three small menus to narrow it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most products: a site, an app or a shop where the right result is usually among the first ten
 - Avoid when: People regularly combine several filters, or need to see counts before they choose
 - Gains: Known from every search engine; Nothing beside the results asks for attention; The same page on a phone
-- Costs: Depends fully on good ranking; Each menu takes one value, so 'sent or delivered' is not possible; To compare results people open them and come back
+- Costs: Depends fully on good ranking; Each menu takes one value, so 'sent or delivered' is not possible; While you read a result the list is gone, though Next goes on to the following one
 - Seen in: Google Drive, Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/simple-results-list.html (add `?state=spelling`, `?state=no-match`, `?state=failed`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/simple-results-list.html (add `?state=narrowed`, `?state=spelling`, `?state=no-match`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/simple-results-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/simple-results-list-phone.jpg)
 
 ## Anatomy
@@ -35,7 +35,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Every word must match, in any order, also as the start of a longer word. "Quotes" keep words together and -word leaves results out.
 - Order: the exact words in the title, then words in the title, then in the text; newer first when equal.
 - In a question, small words are left out, and the page says so: "Searched for warranty standing desk."
-- If a word appears nowhere, the nearest known word is used and the page says so. If that finds nothing either, nothing is corrected.
+- If a word appears nowhere, a known word with the same first letter and one wrong letter is used (two in words of eight letters or more), and the page says so. If that finds nothing either, nothing is corrected.
+- A result says why it is there. When only the delivery area matches, the row adds it: "to Southbank".
 - Words, menus, order, page and opened item are all in the address.
 - Changing a menu or the order goes back to page 1. A new search clears the menus.
 - Values without results are left out of the menus, except a value that is chosen.
@@ -48,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Nothing found: says which word appears nowhere, then searches with fewer words, each with its count
 - Nothing with these menus: "No results with these filters", and which one to take off
 - Empty field: what can be searched, and four searches with counts
-- Failed: "The search did not work", the words are kept, Try again
+- Failed: "The search did not finish", the words are kept, Try again
 
 ## Keyboard
 
@@ -85,3 +86,11 @@ The search field gets its own row under the logo. The menus and the sort order b
 - [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md): Filters with counts stay open beside the list; tick several to narrow it.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn. The best matches are mixed, so a menu is the first thing you reach for.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5.2 of 7
+- Easy: The counts in the menus say what each choice will give; Back returns to the same row, marked Opened; The same page on a phone, nothing moved or hidden
+- Hard: One value per menu, so two statuses at once are not possible; No way to ask for an area without knowing its name
+- Verdict: ship

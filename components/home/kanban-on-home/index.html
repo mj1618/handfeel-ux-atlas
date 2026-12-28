@@ -20,6 +20,7 @@
   .kbh-col.any { background: transparent; border: 2px dashed var(--border); border-top: 7px solid var(--text-muted); }
   .kbh-col h2 { margin: 0; padding: 10px 14px 6px; font-size: 21px; line-height: 28px; display: flex; justify-content: space-between; align-items: baseline; } .kbh-col h2 span { font-size: 15px; font-weight: 500; color: var(--text-muted); } .kbh-col h2 span.all { color: var(--good); font-weight: 600; }
   .kbh-list { flex: 1; overflow-y: auto; margin: 0; padding: 0 6px 6px; list-style: none; scrollbar-width: none; } .kbh-list::-webkit-scrollbar { display: none; }
+  .kbh-list.cut { -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), transparent); mask-image: linear-gradient(#000 calc(100% - 44px), transparent); }
   .kbh-list p { margin: 24px 10px; font-size: 16px; color: var(--text-muted); text-align: center; }
   .kbh .kbh-job { width: 100%; min-height: 58px; display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 14px; text-align: left; font-size: 17px; line-height: 21px; font-weight: 500; overflow-wrap: anywhere; }
   .kbh-job i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--text-muted); display: grid; place-items: center; font-style: normal; } .kbh-job svg { opacity: 0; transform: scale(.3); transition: transform var(--dur-3) var(--ease-spring), opacity var(--dur-1); }
@@ -40,39 +41,52 @@
 (() => {
   const $ = (id) => document.getElementById('kbh-' + id), app = document.getElementById('kbh');
   const WHO = ['Anyone', 'Alex', 'Maya', 'Sam'], TINT = ['', 'var(--c1)', 'var(--c2)', 'var(--c4)'];
-  let id = 0; const J = (t, who, done) => ({ id: ++id, t, who, done: !!done });
+  let id = 0; const J = (t, who, done) => ({ id: ++id, t, who, done: !!done, low: !!done });
   const jobs = [J('Take the bins out', 0), J('Buy milk', 0), J('Water the plants', 0), J('Empty the dishwasher', 1, 1), J('Cook dinner', 1), J('Put the washing on', 1), J('Feed the cat', 2), J('Tidy your room', 2, 1), J('Maths homework', 2), J('Walk the dog', 3), J('Set the table', 3), J('Pack your bag for swimming tomorrow', 3)];
   const tick = '<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.5 12.5 13.5 4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   let asking = 0, undo = null, timer;
-  const mine = (w) => jobs.filter((j) => j.who === w).sort((a, b) => a.done - b.done || a.id - b.id);
+  const mine = (w) => jobs.filter((j) => j.who === w).sort((a, b) => a.low - b.low || a.id - b.id);
   function draw() {
-    const key = document.activeElement?.dataset?.id, was = {}; app.querySelectorAll('.kbh-job').forEach((b) => { was[b.dataset.id] = b.getBoundingClientRect(); });
+    const key = document.activeElement?.dataset?.id, pick = document.activeElement?.dataset?.who, was = {}; app.querySelectorAll('.kbh-job').forEach((b) => { was[b.dataset.id] = b.getBoundingClientRect(); });
     $('cols').innerHTML = WHO.map((w, i) => { const l = mine(i), left = l.filter((j) => !j.done).length, a = jobs.find((j) => j.id === asking);
       return `<section class="kbh-col ${i ? '' : 'any'}" style="--kc:${TINT[i]}" aria-label="${w}"><h2>${w}<span class="${i && !left && l.length ? 'all' : ''}">${i ? (left ? `${left} left` : l.length ? 'All done' : '') : ''}</span></h2><ul class="kbh-list">${l.map((j) => `<li><button class="kbh-job" data-id="${j.id}" ${i ? `aria-pressed="${j.done}"` : 'aria-haspopup="true"'}><i>${i ? tick : '+'}</i><span>${j.t}</span></button></li>`).join('') || `<p>${i ? 'Nothing today' : 'Every chore has somebody'}</p>`}</ul>${!i && a ? `<div class="kbh-who" role="dialog" aria-label="Who is doing it?"><b>${a.t}</b><span>Who is doing it?</span>${WHO.slice(1).map((n, k) => `<button style="--kc:${TINT[k + 1]}" data-who="${k + 1}">${n}</button>`).join('')}<button data-who="0">Not now</button></div>` : ''}</section>`; }).join('');
     const n = jobs.filter((j) => !j.done).length; if (!undo) $('say').textContent = n ? `${jobs.length - n} of ${jobs.length} done` : 'Everything is done';
-    if (!hf.reducedMotion) app.querySelectorAll('.kbh-job').forEach((b) => { const o = was[b.dataset.id]; if (!o) return; const q = b.getBoundingClientRect(), x = o.left - q.left, y = o.top - q.top; if (x || y) { b.style.position = 'relative'; b.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], { duration: 360, delay: 160, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' }); } });
+    if (!hf.reducedMotion) app.querySelectorAll('.kbh-job').forEach((b) => { const o = was[b.dataset.id]; if (!o) return; const q = b.getBoundingClientRect(), x = o.left - q.left, y = o.top - q.top; if (x || y) { still = performance.now() + 520; b.style.position = 'relative'; b.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], { duration: 360, delay: 160, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' }); } });
     if (key && !asking) (app.querySelector(`[data-id="${key}"]`) || app.querySelector('.kbh-job'))?.focus({ preventScroll: true });
-    if (asking && !hf.preview) app.querySelector('.kbh-who button').focus({ preventScroll: true });
+    if (asking && pick) app.querySelector(`[data-who="${pick}"]`)?.focus({ preventScroll: true });
+    app.querySelectorAll('.kbh-list').forEach((l) => { fade(l); l.onscroll = () => fade(l); });
   }
+  const fade = (l) => l.classList.toggle('cut', l.scrollHeight - l.clientHeight - l.scrollTop > 8);
   function said(t, u) { undo = u; $('say').textContent = t; $('undo').hidden = !u; if (!hf.preview) hf.announce(t); clearTimeout(timer); timer = setTimeout(quiet, 7000); }
-  function quiet() { clearTimeout(timer); undo = null; $('undo').hidden = true; draw(); }
-  function done(j, on = !j.done) { j.done = on; undo = null; const me = mine(j.who); said(on ? (me.every((x) => x.done) ? `${WHO[j.who]} is finished` : `${j.t}: done`) : `${j.t}: not done yet`, () => { j.done = !on; quiet(); }); draw(); }
-  function give(j, w) { const from = j.who; j.who = w; asking = 0; said(`${WHO[w]} has it`, () => { j.who = from; quiet(); }); draw(); }
+  /* a ticked chore stays where it is until the message goes. Only then does it sink to the end */
+  function quiet() { clearTimeout(timer); undo = null; $('undo').hidden = true; jobs.forEach((j) => { j.low = j.done; }); draw(); }
+  /* who and done change together, and Undo takes both back */
+  function set(j, who, on, text) {
+    const was = [j.who, j.done, j.low]; j.who = who; j.done = on; if (!on) j.low = false; asking = 0;
+    undo = () => { [j.who, j.done, j.low] = was; draw(); said('Undone', null); }; draw(); said(text, undo);
+  }
+  function done(j, on = !j.done, who = j.who) { const all = on && jobs.every((x) => x === j || x.who !== who || x.done); set(j, who, on, !on ? `${j.t}: not done yet` : who !== j.who ? `${j.t}: done by ${WHO[who]}` : all ? `${j.t}: done. ${WHO[who]} is finished` : `${j.t}: done`); }
+  function give(j, w) { set(j, w, j.done, `${j.t}: ${WHO[w]} has it`); }
+  /* a quick second tap on the same place never counts */
+  let still = 0, last = 0, lastAt = 0; const calm = (ms = 450) => { still = performance.now() + ms; };
   $('cols').addEventListener('click', (e) => {
-    const w = e.target.closest('[data-who]'), b = e.target.closest('.kbh-job');
-    if (w) { const j = jobs.find((x) => x.id === asking); if (+w.dataset.who) { give(j, +w.dataset.who); app.querySelector(`[data-id="${j.id}"]`)?.focus({ preventScroll: true }); } else close(); return; }
-    if (!b) return; const j = jobs.find((x) => x.id === +b.dataset.id); if (j.who) done(j); else { asking = j.id; draw(); clearTimeout(close.t); close.t = setTimeout(close, 20000); }
+    const w = e.target.closest('[data-who]'), b = e.target.closest('.kbh-job'), t = performance.now(); if (e.detail && t < still) return;
+    if (w) { const j = jobs.find((x) => x.id === asking); calm(); if (+w.dataset.who) { give(j, +w.dataset.who); app.querySelector(`[data-id="${j.id}"]`)?.focus({ preventScroll: true }); } else close(); return; }
+    if (!b) { if (asking && !e.target.closest('.kbh-who')) close(); return; }
+    const j = jobs.find((x) => x.id === +b.dataset.id); if (e.detail && j.id === last && t < lastAt + 450) return; last = j.id; lastAt = t;
+    if (j.who) done(j); else ask(j);
   });
+  function ask(j) { asking = j.id; calm(700); draw(); if (!hf.preview) app.querySelector('.kbh-who button').focus({ preventScroll: true }); clearTimeout(close.t); close.t = setTimeout(close, 20000); }
   function close() { if (!asking) return; const k = asking; asking = 0; draw(); if (!hf.preview) app.querySelector(`[data-id="${k}"]`)?.focus({ preventScroll: true }); }
-  $('undo').onclick = () => { undo && undo(); if (!hf.preview) app.querySelector('.kbh-job').focus({ preventScroll: true }); };
+  $('undo').onclick = () => { if (undo) undo(); if (!hf.preview) (app.querySelector(`[data-id="${last}"]`) || app.querySelector('.kbh-job')).focus({ preventScroll: true }); };
   /* "Sam walked the dog", "bins are done", "Maya takes the bins" */
   function heard(t) {
-    const s = t.toLowerCase(); $('mic').classList.remove('on'); if (/undo/.test(s) && undo) return undo();
-    const w = WHO.findIndex((n, i) => i && s.includes(n.toLowerCase())), same = (a, b) => a.slice(0, 4) === b.slice(0, 4), words = s.split(/\W+/).filter((x) => x.length > 2 && !['the', 'are', 'has', 'and', 'done', 'out', 'your'].includes(x));
+    const s = t.toLowerCase(); $('mic').classList.remove('on'); if (/undo/.test(s)) return undo ? undo() : said('Nothing to undo', null);
+    const w = WHO.findIndex((n, i) => i && s.includes(n.toLowerCase())), same = (a, b) => a.slice(0, 4) === b.slice(0, 4), skip = ['the', 'are', 'has', 'and', 'done', 'out', 'your', 'will', 'take', 'takes', 'took', 'does', 'doing', 'going'], words = s.split(/\W+/).filter((x) => x.length > 2 && !skip.includes(x));
     const best = jobs.map((j) => [j.t.toLowerCase().split(/\W+/).filter((x) => words.some((y) => x.length > 2 && same(x, y))).length + (w > 0 && j.who === w ? .5 : 0), j]).sort((a, b) => b[0] - a[0])[0];
     if (best[0] < 1) return said(`No chore sounds like “${t.slice(0, 28)}”`, null);
     const j = best[1], claim = /\b(will|takes?|does|doing|going)\b/.test(s);
-    if (!j.who && w > 0) { give(j, w); if (!claim) done(j, true); } else if (!j.who) { asking = j.id; draw(); } else if (claim && w > 0) give(j, w); else done(j, true);
+    if (w > 0) { if (claim) give(j, w); else done(j, true, w); } else if (j.who) done(j, true); else ask(j);
   }
   hf.on('voice', heard);
   $('mic').onclick = () => { const on = $('mic').classList.toggle('on'); if (on) { undo = null; $('undo').hidden = true; $('say').textContent = 'Say “Sam walked the dog”'; clearTimeout(timer); timer = setTimeout(() => { $('mic').classList.remove('on'); quiet(); }, 6000); } else quiet(); };

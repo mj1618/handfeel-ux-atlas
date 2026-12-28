@@ -35,6 +35,7 @@ Rebuild it with the product's own components.
 - The whole text is in the page from the start. If the browser's own Find lands in the hidden part, the text opens
 - Lists and pictures after the cut stay out of sight until it opens
 - Pressing on the text does nothing, so people can select and copy it
+- The second half of a double press on the button is ignored: the button has moved, and the press would select a word instead
 - In a product that has to fetch the rest (not in the demo): keep the first lines, show a spinner in the button, and on failure say The rest did not load, with Try again
 - On paper the whole text is printed
 - For a list of records use load more instead
@@ -86,9 +87,9 @@ The same 4 lines, which hold about half as many words, so more texts get a butto
 
 ## Tested by agents, not by people
 
-- Feel: Natural to read on, because the first lines never move. Closing means finding the button again.
-- Reached 9 of 10 goals, 1.1 presses on average, ease 5.1 of 7
-- Easy: Reading on: the lines already read stay where they are; Short texts look normal, without a button; After closing, the page is back at the beginning of the text
-- Hard: The button is not where it was pressed once the text is open; Two long texts do not fit on a phone together; The cut can fall inside a word
+- Feel: Reading on feels natural, because the lines already read stay put. Closing means looking for the button again.
+- Reached 9 of 10 goals, 1.9 presses on average, ease 5.2 of 7
+- Easy: Judging a text by its real beginning; Short texts look normal, without a button; After closing, the page is back at the beginning of the text
+- Hard: The button is not where it was pressed once the text is open; Nothing says where in the text a fact is; Two opened texts do not fit on a phone together; The cut can fall inside a word
 - Still open: Links after the cut cannot be reached with Tab until the text is opened. This is on purpose: the focus would be invisible
 - Verdict: ship

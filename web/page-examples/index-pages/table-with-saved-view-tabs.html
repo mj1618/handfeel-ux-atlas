@@ -314,9 +314,9 @@ function pager() { const n = order.length, last = Math.ceil(n / SIZE); if (n <= 
 /* ---- changing orders: at once, with a way back. The row stays where it is until the list is asked again. ---- */
 const wait = (fn) => setTimeout(fn, 30);
 function change(ids, patch, text) {
-  const was = ids.map((id) => ({ id, ...structuredClone(byId.get(id)) })); ids.forEach((id) => { const p = typeof patch === 'function' ? patch(byId.get(id)) : patch; Object.assign(byId.get(id), p, p.state ? { moved: true } : {}); held.add(id); });
+  const was = ids.map((id) => ({ id, ...structuredClone(byId.get(id)) })); ids.forEach((id) => { const p = typeof patch === 'function' ? patch(byId.get(id)) : patch; const j = byId.get(id); Object.assign(j, 'who' in p ? { by: j.by || j.who } : { by: p.state === 'packing' ? '' : j.by }, p, p.state ? { moved: true } : {}); held.add(id); });
   App.changed?.(ids, was); draw();
-  const undo = () => { was.forEach((w) => Object.assign(byId.get(w.id), { moved: false }, w)); App.undone?.(ids); draw(); if (openId) orderPage(openId); ui.say('Put back'); setTimeout(() => { if (document.activeElement === document.body) ($(openId ? '#order [data-k="next"]' : `#list [data-k="r${ids[0]}"]`) ?? $(openId ? '#order h1' : '#filterBtn'))?.focus({ preventScroll: true }); }, 60); };
+  const undo = () => { was.forEach((w) => Object.assign(byId.get(w.id), { moved: false, by: '' }, w)); App.undone?.(ids); draw(); if (openId) orderPage(openId); ui.say('Put back'); setTimeout(() => { if (document.activeElement === document.body) ($(openId ? '#order [data-k="next"]' : `#list [data-k="r${ids[0]}"]`) ?? $(openId ? '#order h1' : '#filterBtn'))?.focus({ preventScroll: true }); }, 60); };
   if (!App.answer?.(ids, was, text, undo)) ui.toast(text, { action: 'Undo', onAction: undo });
 }
 const moveTo = (id, s) => { const j = byId.get(id); if (j.state === s) return; change([id], { state: s, end: s === 'gone' ? today : '' }, `${j.customer} ${STATES[s].toast}`); };
@@ -333,7 +333,7 @@ function history_(j) {
   const d = (n) => { const x = ui.date.addDays(TODAY, Math.min(first + n, gone ? daysTo(j.end) : 0)); if (x.getDay() === 0) x.setDate(x.getDate() - 1); return dayText(ui.date.iso(x)); };
   out.push(['is-done', 'Order placed', d(0)]); if (j.price > 1000 && at > 0) out.push([j.state === 'hold' ? 'is-now' : 'is-done', 'Quote sent to the customer', d(2)]);
   if (j.missing) out.push([j.state === 'stock' ? 'is-now' : 'is-done', `Ordered from the supplier: ${j.missing}`, d(4)]);
-  if (at >= 3) out.push([j.state === 'packing' ? 'is-now' : 'is-done', `${j.who || 'Nobody yet'} started packing`, j.moved && j.state === 'packing' ? 'Today' : d(6)]); if (at >= 4) out.push([j.state === 'ready' ? 'is-now' : 'is-done', 'Packed, customer told by email', gone ? d(10) : j.moved ? 'Today' : dayText(DAY(-2))]); if (gone) out.push(['is-done', 'Shipped', dayText(j.end)]);
+  if (at >= 3) out.push([j.state === 'packing' ? 'is-now' : 'is-done', `${j.by || j.who || 'Somebody'} started packing`, j.moved && j.state === 'packing' ? 'Today' : d(6)]); if (at >= 4) out.push([j.state === 'ready' ? 'is-now' : 'is-done', 'Packed, customer told by email', gone ? d(10) : j.moved ? 'Today' : dayText(DAY(-2))]); if (gone) out.push(['is-done', 'Shipped', dayText(j.end)]);
   return `<ol class="ui-timeline">${out.reverse().map(([c, t, w]) => `<li class="${c}"><span>${esc(t)}</span><time>${w}</time></li>`).join('')}</ol>`;
 }
 function bill(j) { if (noPrices) return '<p class="none">Totals are hidden for your role.</p>'; if (j.price === null) return '<p class="none">No total yet. The freight has to be quoted first.</p>'; const freight = Math.min(j.price, Math.max(15, Math.round(j.price * .05 / 5) * 5));

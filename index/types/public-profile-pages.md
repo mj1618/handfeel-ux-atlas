@@ -3,60 +3,60 @@
 
 See who somebody is, decide whether to trust them, and follow or contact them.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: user profile, member page, social profile, creator page, profile page layout, bio page, member profile.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+6 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: user profile, member page, social profile, creator page, profile page layout, bio page, member profile, public profile, freelancer profile, seller profile, resume page, link tree.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If people share several kinds of things (posts, pictures, files, reviews) and visitors come for one kind at a time: **Profile header with tabs** (`profile-header-with-tabs`). Who it is stays on top, each kind gets a full page with its own tools, and everybody has used it before. It is the safe default.
-- If visitors read about a person before they decide: a mentor, a candidate, a consultant, a speaker: **One-page profile with sections** (`one-page-profile-with-sections`). A sample of everything is on one page, in the order you choose. Also best when most profiles are nearly empty, because a missing part leaves no hole.
-- If what somebody does matters more than what they say about themselves: open source, forums, support: **Profile sidebar with activity** (`profile-sidebar-with-activity`). The page is the activity, by month, while name, facts and buttons stay beside it. A quiet year shows at once.
-- If the work can be seen: photographs, illustrations, products, interiors: **Portfolio grid profile** (`portfolio-grid-profile`). Work fills the first screen, and the person takes one line. People can judge it by looking.
-- If somebody is about to lend, rent, hire or hand over money or keys to a stranger: **Trust profile** (`trust-profile`). Reviews, kept agreements, answer time and what was checked come before any words about oneself, and the request sits beside them.
-- If the visitor comes from a social app on a phone, and there is one address for everything: **Link in bio page** (`link-in-bio-page`). Five to ten large links, the most important with a picture. No sign-in, no menu and nothing to learn.
+- If people share several kinds of things (posts, pictures, files, reviews) and visitors come for one kind at a time: **Profile header with tabs** (`profile-header-with-tabs`). Who it is stays on top and each kind gets a full page, one press away. It is the safe default.
+- If visitors read about a person before they decide: a mentor, a candidate, a consultant, a speaker: **One-page profile with sections** (`one-page-profile-with-sections`). A sample of everything is on one page, in the order you choose, and Follow and Message stay in reach all the way down. A missing part leaves no hole.
+- If what somebody does matters more than what they say about themselves: open source, forums, support: **Profile sidebar with activity** (`profile-sidebar-with-activity`). Who they are and whether they are active can be read without a press. A quiet year shows at once.
+- If the work can be seen: photographs, illustrations, products, interiors: **Portfolio grid profile** (`portfolio-grid-profile`). Work fills the first screen, and one press opens a picture large. The person takes one line.
+- If somebody is about to lend, rent, hire or hand over money or keys to a stranger: **Trust profile** (`trust-profile`). What was checked needs no press, and the worst review is one press away. Every other layout makes people read the whole list for it.
+- If the visitor comes from a social app on a phone, and there is one address for everything: **Link in bio page** (`link-in-bio-page`). Five to ten large links, the most important with a picture. Nothing to learn, and people follow and write with an email address, without an account.
 
 ## Compare
 
-| Option | First screen shows | Finding one thing | Judging trust | Nearly empty profile | On a phone | Upkeep |
-|---|---|---|---|---|---|---|
-| Profile header with tabs | Who it is, newest things | Best: tab, then search | Weak: reviews in a tab | Fair: empty tabs disappear | Good: some tabs out of sight | Low: fills itself |
-| One-page profile with sections | Who it is, own words | Good: part, then "Show all" | Good: reviews on the way down | Best: page gets shorter | Fair: long scroll | Medium: choose the order |
-| Profile sidebar with activity | Who it is, how active | Good by date, weak by topic | Fair: shows effort, not quality | Weak: empty year on show | Fair: activity starts low | Low: fills itself |
-| Portfolio grid profile | What the work looks like | Good by eye, weak by name | Weak: behind About | Weak: one lonely picture | Good: two columns | High: good pictures needed |
-| Trust profile | Rating, jobs, answer time | Weak: reviews and services only | Best: figures, checks, reviews | Fair: says "None yet" | Good: figures, then fixed button | Medium: checks need renewing |
-| Link in bio page | Where to go next | Good for a few links | Poor: one line, one link | Good: one link is enough | Best: made for it | Medium: links go stale |
+| Option | First screen shows | Finding one thing | Judging trust | Follow and Message | Nearly empty profile | On a phone | Upkeep |
+|---|---|---|---|---|---|---|---|
+| Profile header with tabs | Who it is, newest things | Best: tab, then search | Fair: read all 19 reviews | Always there; phone: top only | Fair: empty tabs disappear | Good: some tabs out of sight | Low: fills itself |
+| One-page profile with sections | Who it is, own words | Good: part, then "Show all" | Fair: checks shown, two reviews | Best: always in reach | Best: page gets shorter | Fair: long scroll | Medium: choose the order |
+| Profile sidebar with activity | Who it is, how active | Good by date, weak by topic | Fair: shows effort, not quality | On top, scroll away | Weak: empty year on show | Fair: activity starts low | Low: fills itself |
+| Portfolio grid profile | The work, without dates | Good by eye, weak by name | Weak: all behind About | Always there; phone: top only | Weak: one lonely picture | Good: two columns | High: good pictures needed |
+| Trust profile | Rating, jobs, answer time | Weak: reviews and services only | Best: figures, checks, reviews | Quiet; booking stays in reach | Fair: says "None yet" | Good: figures, then fixed button | Medium: checks need renewing |
+| Link in bio page | Where to go next | Good for a few links | Weak: a press for each proof | Follow on top, message last | Good: one link is enough | Best: made for it | Medium: links go stale |
 
 ## Options
 
 ### 1. Profile header with tabs (`profile-header-with-tabs`)
 
-Name and picture on top; projects, services, reviews and more in tabs below. Best for: Communities and social products where people share three or more kinds of things. Avoid when: Most people have shared next to nothing, or visitors have to weigh several parts against each other.
+Name and picture on top; projects, services, reviews and more in tabs below. Best for: Communities and social products where people share three or more kinds of things. Avoid when: Most people have shared next to nothing, or visitors have to weigh several parts against each other. In the test: Familiar at once. Counts in the tabs say where to press. Proof is split over two tabs.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/profile-header-with-tabs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/profile-header-with-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/profile-header-with-tabs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/profile-header-with-tabs.html)
 
 ### 2. One-page profile with sections (`one-page-profile-with-sections`)
 
-Everything on one long page: about, work, services and reviews under each other. Best for: People who are read before a decision: mentors, candidates, consultants, speakers, teachers. Avoid when: One kind of thing runs into hundreds and is what everybody came for, or visitors return daily for what is new.
+Everything on one long page: about, work, services and reviews under each other. Best for: People who are read before a decision: mentors, candidates, consultants, speakers, teachers. Avoid when: One kind of thing runs into hundreds and is what everybody came for, or visitors return daily for what is new. In the test: Reads like a short story about somebody. The list of parts makes it quick on a desktop; a phone has only the scroll.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/one-page-profile-with-sections.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/one-page-profile-with-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/one-page-profile-with-sections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/one-page-profile-with-sections.html)
 
 ### 3. Profile sidebar with activity (`profile-sidebar-with-activity`)
 
-Who they are in a left column, what they did lately beside it, month by month. Best for: Communities where doing counts: open source, forums, freelancers, support, learning together. Avoid when: Most people take part twice a year, or most visitors are on a phone.
+Who they are in a left column, what they did lately beside it, month by month. Best for: Communities where doing counts: open source, forums, freelancers, support, learning together. Avoid when: Most people take part twice a year, or most visitors are on a phone. In the test: The bars and the dates say she is busy before anything is pressed. Proof is there, low in the side column.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/profile-sidebar-with-activity.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/profile-sidebar-with-activity.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/profile-sidebar-with-activity-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/profile-sidebar-with-activity.html)
 
 ### 4. Portfolio grid profile (`portfolio-grid-profile`)
 
-A page full of work pictures, with the person in one slim line on top. Best for: Photographers, illustrators, makers, architects, and anybody whose work can be judged by eye. Avoid when: The work is text, code or service, or visitors need proof of reliability first.
+A page full of work pictures, with the person in one slim line on top. Best for: Photographers, illustrators, makers, architects, and anybody whose work can be judged by eye. Avoid when: The work is text, code or service, or visitors need proof of reliability first. In the test: The work speaks at once and is a pleasure to go through. Everything about trust is one long panel away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/portfolio-grid-profile.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/portfolio-grid-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/portfolio-grid-profile-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/portfolio-grid-profile.html)
 
 ### 5. Trust profile (`trust-profile`)
 
-Rating, finished jobs, answer time and checks first, with a booking box beside them. Best for: Hiring, renting, lessons and selling between people who do not know each other. Avoid when: Nothing is at stake between the two people. On a social site it turns members into scores.
+Rating, finished jobs, answer time and checks first, with a booking box beside them. Best for: Hiring, renting, lessons and selling between people who do not know each other. Avoid when: Nothing is at stake between the two people. On a social site it turns members into scores. In the test: Calm and factual. The doubt is answered before it is asked, and the bad news is as easy to find as the good.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/trust-profile.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/trust-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/trust-profile-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/trust-profile.html)
 
 ### 6. Link in bio page (`link-in-bio-page`)
 
-One narrow column: picture, one line and a short list of large links. Best for: One address to give to a phone audience: in a social profile, on a poster or behind a code to scan. Avoid when: People should stay and look around, or have to judge the person before they press.
+One narrow column: picture, one line and a short list of large links. Best for: One address to give to a phone audience: in a social profile, on a poster or behind a code to scan. Avoid when: People should stay and look around, or have to judge the person before they press. In the test: Nothing to learn: read, press, done. It sends people on and tells little itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/link-in-bio-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/link-in-bio-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/link-in-bio-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/link-in-bio-page.html)
 
 ## Pitfalls
@@ -66,11 +66,40 @@ One narrow column: picture, one line and a short list of large links. Best for: 
 - Block and Report are missing or three levels down. Put them in the menu beside Follow, on every kind of profile.
 - A private page tells how much it hides ("48 posts, private"). Say that it is private and stop there.
 - A profile of somebody new looks like an error. Say when they joined and offer a hello.
+- Follow turns into Following, gets wider and pushes Message aside, so the next press unfollows. Give the button the width of its longer word.
 - Somebody leaves, and links to their work end in "not found". Keep the work, take the contact away, and say so.
 - A badge says "Verified" without what was checked, by whom and when. "Identity checked with a passport, 14 March 2019" can be judged.
 - An average stands without the number of reviews behind it, or a bad review has no answer from the person next to it.
 - Follower counts are the largest thing on the page. They say little about whether somebody can be trusted.
 - Long names get cut in the header. It is the one place where the whole name has to be readable.
+- A page shows three glowing reviews and no way to the others. Link the whole list, and let people sort it by the lowest mark.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A member page with several kinds of things: the safe default: **Profile header with tabs**. The first press was right for all five goals, and any part is one press away. It is weaker for proof: 19 reviews to read through, and the checks in another tab.
+- Best for Deciding whether to hire, rent from or pay a stranger: **Trust profile**. The checks needed no press and the worst review took one. In every other layout the whole list of 19 had to be read, and in the picture grid it took two presses and scrolling.
+- Best for Reading about somebody and then getting in touch, above all on a phone: **One-page profile with sections**. The only layout where Follow and Message stayed in reach at every point of the page at both widths. The price is up to four screens of scrolling on a phone.
+- Best for Seeing whether somebody is active: **Profile sidebar with activity**. Answered without a press at both widths, by the bars and the dated list. The picture grid needed an opened picture for the same answer.
+- Best for Work that is judged by looking: **Portfolio grid profile**. A large picture in one press from the first screen, at both widths. It was the slowest for reviews and checks, so do not use it alone where money changes hands.
+- Best for One address for visitors without an account: **Link in bio page**. People could follow and write with only an email address, and every link said what is behind it. It took four presses where the others took three.
+
+Goals:
+1. Who is this, and has she been busy lately?
+2. Let me see something she made for the internet, nice and big
+3. Has anybody been less than happy with her? Read the worst that was said
+4. Can I be sure she is real and not a scam?
+5. Keep hearing from her, then write her a line
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Profile header with tabs | 5/5 | 1.4 | 5/5 | 6.2 | 5/5 | 1.4 | 5/5 | 5.2 | 0 |
+| One-page profile with sections | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 1 | 5/5 | 5.2 | 0 |
+| Profile sidebar with activity | 5/5 | 1 | 5/5 | 6.2 | 5/5 | 1.4 | 5/5 | 5.4 | 0 |
+| Portfolio grid profile | 5/5 | 1.6 | 5/5 | 5.2 | 5/5 | 1.6 | 5/5 | 5 | 0 |
+| Trust profile | 5/5 | 1 | 5/5 | 5.8 | 5/5 | 1 | 5/5 | 5.6 | 0 |
+| Link in bio page | 5/5 | 1.6 | 5/5 | 5.2 | 5/5 | 1.6 | 5/5 | 5 | 0 |
 
 ## Often used with it
 

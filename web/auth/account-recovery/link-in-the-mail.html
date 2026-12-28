@@ -39,7 +39,7 @@
   .box { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; padding: var(--sp-8); overflow: auto; }
   .has-mail .ui-signin__pic { background: var(--surface-2); } .has-mail .ui-signin__pic > .ui-art { display: none; }
   .mail { width: min(440px, 100%); border-radius: var(--r-lg); background: var(--surface-raised); box-shadow: var(--shadow); overflow: hidden; }
-  .mail__top { display: flex; align-items: center; gap: var(--sp-2); padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .mail__top { display: flex; align-items: center; gap: var(--sp-2); padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .mail__top > .ui-icon { flex: none; } .mail__top > span { min-width: 0; overflow-wrap: anywhere; }
   .mail details { border-bottom: 1px solid var(--line); } .mail details:last-child { border-bottom: 0; }
   .mail summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 12px 16px; cursor: pointer; list-style: none; } .mail summary::-webkit-details-marker { display: none; } .mail summary b { font-weight: var(--fw-strong); } .mail summary span:last-child { grid-column: 1 / -1; } .mail summary:hover { background: var(--wash-1); } .mail summary:focus-visible { outline-offset: -3px; }
   .mail__body { padding: 4px 16px 20px; display: grid; gap: var(--sp-4); overflow-wrap: anywhere; } .mail__body .ui-btn { justify-self: start; }
@@ -67,6 +67,9 @@
     .basket { padding: var(--sp-3) var(--sp-4); gap: 2px; } .basket ul, .basket h2 { display: none; } .basket__sum { padding: 0; border: 0; }
   }
   @media (max-width: 640px) { .ui-toasts { bottom: 84px; } .book { padding-bottom: 0; } .end { position: sticky; bottom: 0; z-index: 2; margin-inline: calc(var(--sp-4) * -1); padding: 10px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); flex-direction: row-reverse; justify-content: space-between; } .first li { grid-template-columns: minmax(0, 1fr); } }
+  .ui-stack > .child + .child { margin-top: 0; }
+  .goes { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: start; } .goes h2 { align-self: center; } .goes p { grid-column: 1 / -1; overflow-wrap: anywhere; } .goes .fine { margin-top: 4px; }
+  @media (max-width: 640px) { #b-pay .end { position: static; margin-inline: 0; padding: 0; border: 0; } #b-pay .end .ui-btn { flex: 1; } }
 </style>
 </head>
 <body>
@@ -76,7 +79,8 @@
     <section id="v-ask" class="ui-stack ui-stack--lg">
       <div><h1 tabindex="-1">Forgot your password?</h1><p class="lead">We email you a link to choose a new one.</p></div>
       <form id="ask" novalidate>
-        <div class="ui-field"><label class="ui-label" for="email">Email</label><input class="ui-input ui-input--xl" id="email" type="email" value="priya@ramancole.example" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="email-e"><p class="ui-error" id="email-e" hidden></p></div>
+        <div class="who" id="same" hidden><i data-ui-icon="user"></i><span id="same-mail"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="not-me">Someone else</button></div>
+        <div class="ui-field" id="email-f"><label class="ui-label" for="email">Email</label><input class="ui-input ui-input--xl" id="email" type="email" value="priya@ramancole.example" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="email-e"><p class="ui-error" id="email-e" hidden></p></div>
         <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="send"><span>Email me a link</span></button>
       </form>
       <p><button class="ui-link linkish alone" type="button" id="to-signin">Back to sign in</button></p>
@@ -138,7 +142,8 @@
         <div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next"><span>Continue to payment</span></button><span class="fine" id="saved" role="status"></span></div>
       </form>
       <section id="b-pay" hidden>
-      <div class="ui-stack ui-stack--lg"><div class="child"><div><h2 tabindex="-1">How you pay</h2></div>
+      <div class="ui-stack ui-stack--lg"><div class="child"><div class="goes"><h2>Deliver to</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="change" aria-label="Change the delivery details">Change</button><p id="goes-to"></p><p class="fine" id="goes-note"></p></div></div>
+        <div class="child"><div><h2 tabindex="-1">How you pay</h2></div>
         <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How you pay"><label class="ui-choice"><input class="ui-radio" type="radio" name="card" checked><span class="ui-choice__text"><span>Card ending 4471</span><span class="ui-small ui-muted">Expires 09/28</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="card"><span class="ui-choice__text"><span>Pay on account</span><span class="ui-small ui-muted">We send an invoice, due in 30 days</span></span></label></div></div></div>
       <div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="pay"><span>Pay $554.75</span></button></div></section>
       <aside class="ui-aside"><div class="basket"><h2>Your order</h2>
@@ -153,7 +158,7 @@
 <div class="ui-menu" id="me" popover><div class="ui-menu__label" id="me-mail">priya@ramancole.example</div><button class="ui-menu__item" id="out"><i data-ui-icon="logout"></i><span>Sign out</span></button></div>
 <div class="ui-popover" id="which" popover aria-label="Signed out on"><b>Signed out on</b><ul class="out"><li><span>Tablet, Collingwood</span><span class="ui-muted">used yesterday</span></li><li><span>Laptop, Geelong</span><span class="ui-muted">used 14 November</span></li></ul></div>
 
-<div class="demo" id="demo" popover="manual" role="group" aria-label="Demo controls, not part of the product"><b>Demo</b><span class="ui-num ui-muted" id="demo-clock"></span><button class="ui-btn ui-btn--sm" type="button" id="d-30">Skip 30 seconds</button><button class="ui-btn ui-btn--sm" type="button" id="d-60">Skip an hour</button><button class="ui-btn ui-btn--sm" type="button" id="d-old" hidden>Open the used link again</button></div>
+<div class="demo" id="demo" popover="manual" role="group" aria-label="Demo controls, not part of the product"><b>Demo</b><span class="ui-num ui-muted" id="demo-clock"></span><button class="ui-btn ui-btn--sm" type="button" id="d-30">Skip 30 seconds</button><button class="ui-btn ui-btn--sm" type="button" id="d-60">Skip an hour</button><button class="ui-btn ui-btn--sm" type="button" id="d-old" hidden>Open the used link again</button><button class="ui-btn ui-btn--sm" type="button" id="d-pw" hidden>Fill in the password</button></div>
 
 <script>
   const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], id = (s) => document.getElementById(s);
@@ -178,7 +183,7 @@
   const floats = [id('demo')];
   const lift = () => { const host = $$('dialog:modal').at(-1) ?? document.body; for (const f of floats) { const was = f.dataset.on !== 'no'; if (f.parentNode !== host) host.append(f); if (was && !f.matches(':popover-open')) f.showPopover(); } };
   document.addEventListener('ui:open', lift); document.addEventListener('close', () => setTimeout(lift), true);
-  const go = (page) => { const q = new URLSearchParams(location.search); q.delete('state'); location.href = page + '.html' + (q.size ? '?' + q : ''); };
+  const go = (page, state) => { const q = new URLSearchParams(location.search); q.delete('state'); if (state) q.set('state', state); location.href = page + '.html' + (q.size ? '?' + q : ''); };
   const head = (at) => { scrollTo(0, 0); (typeof at === 'string' ? $(at) : at)?.focus({ preventScroll: true }); };
 
   /* Errors sit under their field and are read out with it */
@@ -196,14 +201,18 @@
   const step = (name) => { id('b-details').hidden = name !== 'details'; id('b-pay').hidden = name !== 'pay'; id('b-done').hidden = name !== 'done'; id('b-cols').hidden = id('b-head').hidden = name === 'done'; if (name === 'pay') { id('b-title').textContent = 'Payment'; id('b-lead').textContent = 'Nothing is taken until you press Pay.'; } if (name === 'details') { id('b-title').textContent = 'Delivery details'; id('b-lead').textContent = 'Tell us where it goes. Then you pay.'; } };
   const say = (text) => { id('saved').textContent = text; };
   const notice = (kind, text, extra = '') => { const n = id('notice'); n.hidden = !text; n.className = 'ui-alert ui-alert--' + kind; n.innerHTML = text ? ui.icon(kind === 'good' ? 'check-circle' : 'alert') + '<div class="ui-alert__body">' + text + '</div>' + extra : ''; };
-  const pay = () => { step('pay'); notice('good', ''); head('#b-title'); };
+  const pay = () => { const v = (k) => id(k).value.trim(); id('goes-to').textContent = [v('company'), v('street'), (v('suburb') + ' ' + v('postcode')).trim()].filter(Boolean).join(', '); id('goes-note').textContent = v('note'); step('pay'); notice('good', ''); head('#b-title'); };
+  id('change').onclick = () => { step('details'); head('#b-title'); };
   id('pay').onclick = async () => { await busy(id('pay')); step('done'); id('paid').textContent = $('[name=card]').checked ? 'Paid $554.75 with the card ending 4471. The receipt goes to ' + MAIL + '.' : 'We send an invoice for $554.75 to ' + MAIL + ', due 27 January.'; head('#b-done h1'); };
 
   /* ---- the way back in ---- */
   const LIFE = 60 * 60000, box = [];
   let to = MAIL, next = 0, known = OLD, jobs = [];
-  const show = (name) => { for (const v of ['ask', 'sent', 'dead', 'new', 'signin']) id('v-' + v).hidden = v !== name; id('outside').hidden = false; id('inside').hidden = true; };
+  const show = (name) => { for (const v of ['ask', 'sent', 'dead', 'new', 'signin']) id('v-' + v).hidden = v !== name; id('outside').hidden = false; id('inside').hidden = true; id('d-pw').hidden = name !== 'signin'; id('d-30').hidden = id('d-60').hidden = name === 'signin'; };
   const veil = (m) => m[0] + '•••' + m.slice(m.indexOf('@'));
+  /* Sent here from a signed-out page that showed the address half hidden: keep it hidden until the email has been opened. */
+  let secret = false;
+  const keep = (yes) => { secret = yes; id('same').hidden = !yes; id('email-f').hidden = yes; id('same-mail').textContent = veil(MAIL); if (yes) id('email').value = MAIL; };
 
   const draw = () => {
     id('box').hidden = !box.length && id('v-sent').hidden; id('outside').classList.toggle('has-mail', !id('box').hidden);
@@ -218,7 +227,7 @@
   };
   const send = (address) => {
     to = address; next = clock.now() + 30000; const at = clock.now(), mine = address.toLowerCase() === MAIL;
-    id('sent-to').textContent = id('tip-mail').textContent = to; id('sent-until').textContent = clock.text(at + LIFE); id('tips').hidden = true;
+    id('sent-to').textContent = id('tip-mail').textContent = secret ? veil(to) : to; id('sent-until').textContent = clock.text(at + LIFE); id('tips').hidden = true;
     jobs.push(setTimeout(() => {
       box.forEach((m) => { if (m.state === 'live') m.state = 'older'; });
       box.unshift(mine ? { at, until: at + LIFE, state: 'live', subject: 'Choose a new password', html: `<p>Hello Priya,</p><p>Somebody, probably you, asked for a new password at ${clock.text(at)}.</p><button class="ui-btn ui-btn--primary" type="button" data-open>Choose a new password</button><p class="fine">The link works once, until ${clock.text(at + LIFE)}. If it was not you, do nothing: your password stays as it is.</p>` }
@@ -235,11 +244,12 @@
     live = m; show('new'); id('box').hidden = true; id('outside').classList.remove('has-mail'); head('#v-new h1'); id('pw').focus();
   };
   let live = null;
-  const land = (note) => { id('outside').hidden = true; id('inside').hidden = false; fill(); hold(); step('details'); say('As you left it at 2:08 pm'); if (note) notice('good', '<p><b class="ui-strong">Your new password is saved, and you are signed in.</b> To be safe, we signed you out on 2 other devices. <button class="ui-link linkish" type="button" data-ui-popover="which">Which ones?</button></p>', '<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-dismiss aria-label="Close this message">' + ui.icon('x', 'sm') + '</button>'); else notice('good', ''); head('#b-title'); };
+  const land = (note) => { id('d-pw').hidden = true; id('d-30').hidden = id('d-60').hidden = false; id('outside').hidden = true; id('inside').hidden = false; fill(); hold(); step('details'); say('As you left it at ' + (location.hash === '#known' ? '2:14' : '2:08') + '\u00a0pm'); if (note) notice('good', '<p><b class="ui-strong">Your new password is saved, and you are signed in.</b> To be safe, we signed you out on 2 other devices. <button class="ui-link linkish" type="button" data-ui-popover="which">Which ones?</button></p>', '<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-dismiss aria-label="Close this message">' + ui.icon('x', 'sm') + '</button>'); else notice('good', ''); head('#b-title'); };
 
   id('ask').onsubmit = async (e) => { e.preventDefault(); const v = id('email').value.trim(); if (wrong(id('email'), !v ? 'Type your email' : mailLike(v) ? '' : 'That is not a whole address. It looks like name@example.com')) return; await busy(id('send')); sent(v); head('#v-sent h1'); };
-  id('again').onclick = () => { send(to); ui.say('Sent again. The newest link is the one that works.'); };
-  id('other').onclick = () => { show('ask'); draw(); id('email').focus(); id('email').select(); };
+  id('again').onclick = () => { send(to); head('#v-sent h1'); ui.say('Sent again. The newest link is the one that works.'); };
+  id('not-me').onclick = () => { keep(false); id('email').value = ''; id('email').focus(); };
+  id('other').onclick = () => { if (secret) { keep(false); id('email').value = ''; } show('ask'); draw(); id('email').focus(); id('email').select(); };
   id('fresh').onclick = async () => { await busy(id('fresh')); sent(MAIL); head('#v-sent h1'); };
   id('choose').onsubmit = async (e) => {
     e.preventDefault(); const v = id('pw').value, err = judge(v);
@@ -247,10 +257,10 @@
     await busy(id('save'), 700); known = v; if (live) { live.state = 'used'; live.usedAt = clock.now(); } id('d-old').hidden = false; id('pw').value = ''; land(true);
   };
   id('pw').oninput = () => { if (!id('pw-e').hidden && !judge(id('pw').value)) wrong(id('pw'), ''); };
-  id('signin').onsubmit = async (e) => { e.preventDefault(); const m = id('in-mail'), p = id('in-pw'); wrong(p, ''); if (wrong(m, mailLike(m.value.trim()) ? '' : 'Type your whole email address')) return; await busy(id('in-go')); if (wrong(p, m.value.trim().toLowerCase() === MAIL && p.value === known ? '' : 'The email and password do not match')) return; p.value = ''; land(false); };
+  id('signin').onsubmit = async (e) => { e.preventDefault(); const m = id('in-mail'), p = id('in-pw'); wrong(p, ''); if (wrong(m, mailLike(m.value.trim()) ? '' : 'Type your whole email address')) return; if (wrong(p, p.value ? '' : 'Type your password')) return; await busy(id('in-go')); if (wrong(p, m.value.trim().toLowerCase() === MAIL && p.value === known ? '' : 'The email and password do not match')) return; p.value = ''; land(false); };
   /* After a sign-out nothing of the last person stays on the page: the next one may be a stranger. */
-  const signin = (bye) => { show('signin'); if (bye === true) id('email').value = ''; id('in-pw').value = ''; wrong(id('in-mail'), ''); wrong(id('in-pw'), ''); id('in-lead').textContent = bye === true ? 'You are signed out. What you typed is saved, and it opens when you sign in again.' : 'Your order is held for you.'; id('in-mail').value = id('email').value; box.length = 0; draw(); head('#v-signin h1'); };
-  id('to-signin').onclick = id('to-signin2').onclick = signin; id('out').onclick = () => signin(true);
+  const signin = (bye) => { if (secret) keep(false); show('signin'); if (bye === true) id('email').value = ''; id('in-pw').value = ''; wrong(id('in-mail'), ''); wrong(id('in-pw'), ''); id('in-lead').textContent = bye === true ? 'You are signed out. What you typed is saved, and it opens when you sign in again.' : 'Your order is held for you.'; id('in-mail').value = id('email').value; box.length = 0; draw(); head(bye === true ? '#v-signin h1' : id(id('in-mail').value ? 'in-pw' : 'in-mail')); };
+  id('to-signin').onclick = id('to-signin2').onclick = () => { if (secret) go('about-to-sign-out', 'signed-out'); else signin(); }; id('out').onclick = () => signin(true);
   id('email').oninput = () => { if (!id('email-e').hidden && mailLike(id('email').value.trim())) wrong(id('email'), ''); };
   id('to-ask').onclick = () => { show('ask'); if (id('in-mail').value) id('email').value = id('in-mail').value; else id('email').value = ''; draw(); if (id('email').value) head('#v-ask h1'); else head(id('email')); };
   id('b-details').onsubmit = async (e) => { e.preventDefault(); await busy(id('next')); pay(); };
@@ -258,6 +268,7 @@
 
   clock.ticks.push(() => { const l = next - clock.now(), t = l > 0 ? 'Send again in ' + clock.left(l) : 'Send again', b = id('again'); b.disabled = l > 0; if (b.textContent !== t) b.textContent = t; if (l <= 0 && next && id('tips').hidden) id('tips').hidden = false; });
   id('d-30').onclick = () => clock.skip(30000); id('d-60').onclick = () => clock.skip(LIFE + 1000);
+  id('d-pw').onclick = () => { if (!id('in-mail').value) id('in-mail').value = MAIL; id('in-pw').value = known; id('in-go').focus(); };
   id('d-old').onclick = () => { const m = box.find((x) => x.state === 'used') ?? { state: 'used', usedAt: clock.now() }; openLink(m); };
 
   function enter(state) {
@@ -268,7 +279,7 @@
     else if (state === 'new-password') { live = { state: 'live', at: clock.now(), until: clock.now() + LIFE }; show('new'); }
     else if (state === 'sign-in') signin(true);
     else if (state === 'back-in') { id('d-old').hidden = false; land(true); }
-    else { show('ask'); if (location.hash === '#blank') { id('email').value = ''; id('email').focus({ preventScroll: true }); } }
+    else { show('ask'); if (location.hash === '#blank') { id('email').value = ''; id('email').focus({ preventScroll: true }); } if (location.hash === '#known') { clock.base += 15 * 60000; keep(true); } }
   }
 
   document.addEventListener('ui:state', (e) => { lift(); enter(e.detail.state); clock.run(); });

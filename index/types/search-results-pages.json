@@ -16,7 +16,10 @@
   "federated search",
   "universal search",
   "enterprise search",
-  "no results page"
+  "no results page",
+  "search listing page",
+  "AI overview",
+  "two-pane search"
  ],
  "tags": [
   "search",
@@ -51,12 +54,17 @@
   {
    "if": "People must read several results before they know which one is right",
    "use": "results-with-preview-pane",
-   "because": "Reading the next one is one key, with no page to open and come back from. Needs a wide screen."
+   "because": "The list stays in view while you read, and the next result is one key. Needs a wide screen."
   },
   {
-   "if": "People type questions, or results are places people travel to",
+   "if": "People type questions and your documents hold the answers",
    "use": "answer-above-results",
-   "because": "For questions, answer first and show the sources. For places, choose results-on-a-map instead."
+   "because": "The answer and its source are read without opening anything. It does not help with lists of records."
+  },
+  {
+   "if": "Results are places, and near or far decides",
+   "use": "results-on-a-map",
+   "because": "One press on the map picks an area nobody has to name. Results without an address need a list of their own."
   }
  ],
  "compare": {
@@ -72,7 +80,7 @@
    "simple-results-list": [
     "Best match, whatever its kind",
     "Three menus, one value each",
-    "Open and go back five times",
+    "Open one, then Next four times",
     "Mixed, kind named per row",
     "The same list",
     "Small"
@@ -80,7 +88,7 @@
    "results-with-filter-sidebar": [
     "Best match, beside the filters",
     "Many ticks, counts beside them",
-    "Open and go back five times",
+    "Open one, then Next four times",
     "Mixed, or tick one kind",
     "Filters in a sheet",
     "Large"
@@ -88,31 +96,31 @@
    "tabs-by-result-type": [
     "Best kind only",
     "One press picks a kind",
-    "Open and go back five times",
+    "Open one, then Next four times",
     "Apart, one at a time",
     "Tabs scroll sideways",
     "Medium"
    ],
    "grouped-results-by-type": [
     "Top 3 or 4 per kind",
-    "See all of one kind",
-    "Open and go back five times",
+    "See all of one kind, no filters",
+    "Open one, then Next four times",
     "Side by side, on one page",
     "Long page, groups stacked",
     "Medium"
    ],
    "results-with-preview-pane": [
-    "The first result, already open",
+    "A list and one open result",
     "One menu for the kind",
-    "Five presses of Down",
+    "One press each, list stays",
     "Mixed, kind named per row",
-    "Becomes a plain list",
+    "Plain list, full pages",
     "Large"
    ],
    "answer-above-results": [
     "An answer with its sources",
     "Ask a narrower question",
-    "Read the quotes, then open",
+    "Open one, then Next four times",
     "Mixed, kind named per row",
     "Answer fills the first screen",
     "Large, plus checking answers"
@@ -120,8 +128,8 @@
    "results-on-a-map": [
     "Where the results are",
     "Move or zoom the map",
-    "Press pins or list rows",
-    "Only things with an address",
+    "Open one, then Next four times",
+    "No address: kept off the map",
     "Map or list, one button",
     "Large, needs a map service"
    ]
@@ -143,6 +151,8 @@
   "Nothing found, and nothing else said. Name the word that failed and offer searches that do work, with counts.",
   "Correcting the spelling without saying so. Say what was typed and what was searched.",
   "Filters that lead to nothing without warning. Show the count beside each value.",
+  "A filter far down the page shortens the list and leaves people looking at an empty part of it. Take the list back to its top.",
+  "Correcting real words. \"near\" must not turn into \"year\".",
   "Rows of different kinds that look alike. Write the kind in words, not only as an icon.",
   "Searching only one area without saying it. Search everything first, then let people narrow.",
   "Filters and page left out of the address, so a results page cannot be shared or reloaded.",
@@ -313,7 +323,7 @@
     "costs": [
      "Depends fully on good ranking",
      "Each menu takes one value, so 'sent or delivered' is not possible",
-     "To compare results people open them and come back"
+     "While you read a result the list is gone, though Next goes on to the following one"
     ]
    },
    "seenIn": [
@@ -339,7 +349,8 @@
      "Every word must match, in any order, also as the start of a longer word. \"Quotes\" keep words together and -word leaves results out.",
      "Order: the exact words in the title, then words in the title, then in the text; newer first when equal.",
      "In a question, small words are left out, and the page says so: \"Searched for warranty standing desk.\"",
-     "If a word appears nowhere, the nearest known word is used and the page says so. If that finds nothing either, nothing is corrected.",
+     "If a word appears nowhere, a known word with the same first letter and one wrong letter is used (two in words of eight letters or more), and the page says so. If that finds nothing either, nothing is corrected.",
+     "A result says why it is there. When only the delivery area matches, the row adds it: \"to Southbank\".",
      "Words, menus, order, page and opened item are all in the address.",
      "Changing a menu or the order goes back to page 1. A new search clears the menus.",
      "Values without results are left out of the menus, except a value that is chosen."
@@ -351,7 +362,7 @@
      "Nothing found: says which word appears nowhere, then searches with fewer words, each with its count",
      "Nothing with these menus: \"No results with these filters\", and which one to take off",
      "Empty field: what can be searched, and four searches with counts",
-     "Failed: \"The search did not work\", the words are kept, Try again"
+     "Failed: \"The search did not finish\", the words are kept, Try again"
     ],
     "keyboard": [
      "/ : goes to the search field from anywhere on the page",
@@ -395,6 +406,7 @@
     "results-with-filter-sidebar"
    ],
    "states": [
+    "default",
     "narrowed",
     "spelling",
     "no-match",
@@ -425,7 +437,8 @@
     "gains": [
      "Shows what is in the results before anything is chosen",
      "Several values in one group, several groups together",
-     "Every filter in use is a chip that can be taken off"
+     "Every filter in use is a chip that can be taken off",
+     "One tick was enough for most goals in the test"
     ],
     "costs": [
      "About a fifth of the page goes to filters, used or not",
@@ -439,8 +452,8 @@
    "spec": {
     "anatomy": [
      "Header with the search field, as in the simple list. The results line up under the field",
-     "Sidebar at the left, 232 px, with its own scroll: groups Kind, Date, Order status, Customer, Area. Each value is a checkbox, a name and a count at the right",
-     "Long groups show the five largest values and \"Show 12 more\"",
+     "Sidebar at the left, 232 px, stays in view and has its own scroll: groups Kind, Date, Order status, Customer, Area. Each value is a checkbox, a name and a count at the right",
+     "Groups with more than six values show the five largest and \"Show 6 more\"",
      "Above the results: count, sort order, then one chip per filter in use (\"Status To pack\" with a cross) and Clear all",
      "The result rows and the numbered pages of the simple list"
     ],
@@ -453,17 +466,18 @@
     "behaviour": [
      "Within a group: or. Between groups: and.",
      "The counts in a group ignore the choices in that same group, so they say what ticking another value would add.",
+     "After a tick the list starts at its top again, while the sidebar stays where it was.",
      "Values keep their order and place while people tick. A value that would give nothing stays, in grey, with 0.",
      "Dates and statuses are in their natural order; customers and areas by count.",
      "New words clear the filters, the same words keep them. The filters are in the address."
     ],
     "states": [
      "Default: nothing ticked, no chips",
-     "Filtered: three values in three groups, three chips",
+     "Filtered: four values in three groups, four chips and Clear all",
      "Nothing left: \"No results with these filters. The words are fine: standing desk has 178 results without them.\" Then which one filter to take off, with counts",
      "One result: groups with a single value stay, so the page does not jump",
      "Nothing found for the words: no sidebar",
-     "Failed: \"The search did not work\", the words are kept, Try again"
+     "Failed: \"The search did not finish\", the words are kept, Try again"
     ],
     "keyboard": [
      "Tab: through the checkboxes, group by group; Space ticks",
@@ -504,6 +518,7 @@
     "simple-results-list"
    ],
    "states": [
+    "default",
     "filtered",
     "no-match",
     "one-result",
@@ -609,6 +624,7 @@
     "results-with-filter-sidebar"
    ],
    "states": [
+    "default",
     "orders",
     "messages",
     "customers",
@@ -647,7 +663,7 @@
     "costs": [
      "The page is long: two screens at a desk for five kinds, more on a phone",
      "Nobody can say which result is the best of all",
-     "Going deeper always takes one more press"
+     "See all gives a list without filters: three orders to pack have to be spotted among 113"
     ]
    },
    "seenIn": [
@@ -717,6 +733,7 @@
     "launchers/command-palette"
    ],
    "states": [
+    "default",
     "one-group",
     "one-kind-open",
     "no-match",
@@ -754,7 +771,7 @@
     ],
     "costs": [
      "The list is narrow, so fewer facts per row",
-     "On a phone it falls back to a plain list",
+     "On a phone it falls back to a plain list and gains nothing",
      "Each kind needs a preview, and some files have none"
     ]
    },
@@ -780,6 +797,7 @@
      "Matches in the title do not count as matches in the text.",
      "With one match there are no buttons.",
      "The open row is always kept in view.",
+     "Down on the last loaded row loads the next 20 and goes on.",
      "Previewing changes nothing: a message that needs a reply still does."
     ],
     "states": [
@@ -829,6 +847,7 @@
     "simple-results-list"
    ],
    "states": [
+    "default",
     "order",
     "no-preview",
     "no-match",
@@ -866,6 +885,7 @@
     ],
     "costs": [
      "It can be wrong and still sound right",
+     "Questions about records (which orders are not packed yet) get no answer, and there is no filter to fall back on",
      "Pushes the first result down by about 270 px",
      "Costs money for each question, and somebody has to check answers"
     ]
@@ -885,7 +905,7 @@
      "Ask a question: the results appear at once. The box holds its place and says \"Reading the 12 best results\", for about 1.5 seconds here.",
      "The answer fills the box. Nothing below it moves.",
      "Press a number: the source opens with the words marked. Back returns to the answer.",
-     "Press wrong: \"Thank you. Somebody will check this answer.\"",
+     "Press wrong: \"Thank you. Somebody will check this answer.\" The focus goes to Hide answers.",
      "Press Hide answers: the box goes and stays away for later searches, until Show an answer."
     ],
     "behaviour": [
@@ -945,6 +965,7 @@
     "simple-results-list"
    ],
    "states": [
+    "default",
     "not-sure",
     "no-answer",
     "reading",
@@ -981,7 +1002,7 @@
     ],
     "costs": [
      "More than half of the page goes to the map",
-     "Results without an address drop out of sight",
+     "Results without an address need a second list: 56 of 178 here",
      "Needs map tiles, addresses turned into points, and grouping"
     ]
    },
@@ -994,7 +1015,7 @@
      "Left, two fifths of the width at most: \"122 on the map for standing desk\", sort order, compact rows, Show 20 more",
      "Right: the map with place names. Pins closer together than 46 px are one dark pin with a number; a single result has the icon of its kind",
      "On the map: \"Search as I move the map\" with a tick, Whole city, zoom in and out",
-     "At the end of the list: \"56 results have no address, such as products. Show them\""
+     "Right under the count: \"56 results have no address, such as products. Show them\". That list has Back to the map at its top"
     ],
     "flow": [
      "Search: the map shows all results and the list the best 20.",
@@ -1007,7 +1028,7 @@
      "The shown area is in the address, so it can be shared and Back restores it.",
      "A new search starts with the whole city again.",
      "List and pins hold the same results. The list must be usable without the map.",
-     "Place names give way to pins, and are left out where they do not fit.",
+     "Place names give way to pins and to the tick box, and are left out where they do not fit.",
      "Zooming with the wheel works over the map only."
     ],
     "states": [
@@ -1015,7 +1036,7 @@
      "Area moved: 31 in this area, and how many are outside it",
      "Nothing in this area: \"There are 122 results elsewhere on the map.\" and Show the whole city",
      "No addresses: \"None of these has an address\", with Show them for a plain list",
-     "Failed: \"The search did not work\", Try again"
+     "Failed: \"The search did not finish\", Try again"
     ],
     "keyboard": [
      "Arrow keys on the map: move it",
@@ -1056,6 +1077,7 @@
     "simple-results-list"
    ],
    "states": [
+    "default",
     "area-moved",
     "nothing-here",
     "no-place"
@@ -1080,5 +1102,410 @@
  "path": "web/page-examples/search-results-pages",
  "doc": "index/types/search-results-pages.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option",
+  "date": "2026-12-28",
+  "tester": "web test agent, not the builder",
+  "goals": [
+   "Somebody wants to buy a batch more next month. Read their whole note.",
+   "Show me the sales we still have to box up, all of them and nothing else.",
+   "If a motor dies on a table bought last week, how long do we fix it for free?",
+   "Read the last three notes people sent us, start to finish.",
+   "Hard: the van is at the far bottom end of town by the water on Friday. Who do we deal with there?"
+  ],
+  "options": {
+   "simple-results-list": {
+    "feel": "Nothing to learn. The best matches are mixed, so a menu is the first thing you reach for.",
+    "easy": [
+     "The counts in the menus say what each choice will give",
+     "Back returns to the same row, marked Opened",
+     "The same page on a phone, nothing moved or hidden"
+    ],
+    "hard": [
+     "One value per menu, so two statuses at once are not possible",
+     "No way to ask for an area without knowing its name"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 3.6,
+     "wrongTurns": 2,
+     "firstPressRight": 8,
+     "ease": 5.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.6,
+       "wrongTurns": 1,
+       "firstPressRight": 4,
+       "ease": 5.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.6,
+       "wrongTurns": 1,
+       "firstPressRight": 4,
+       "ease": 5.2
+      }
+     }
+    }
+   },
+   "results-with-filter-sidebar": {
+    "feel": "You see what is there before you choose. One tick and the pile is small.",
+    "easy": [
+     "Counts beside every value, updated at once",
+     "Two statuses or two dates at the same time",
+     "Chips take single filters off again"
+    ],
+    "hard": [
+     "On a phone every filter costs two presses more",
+     "Useful groups are below the fold of the sidebar"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 3.4,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.9,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 4.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.4
+      }
+     }
+    }
+   },
+   "tabs-by-result-type": {
+    "feel": "Quick when you know what kind of thing you want, and each kind looks the way it should.",
+    "easy": [
+     "One press picks a kind",
+     "Orders in a table are easy to compare",
+     "The line with strong matches points to other tabs"
+    ],
+    "hard": [
+     "You have to know that the warranty is a document",
+     "On a phone the last two tabs are cut off at first"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2.8,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "grouped-results-by-type": {
+    "feel": "Everything has its corner. Good for a first look, thin when you need all of one kind.",
+    "easy": [
+     "The top few of each kind without any choice",
+     "Fewest presses for the two goals that a top result answers"
+    ],
+    "hard": [
+     "No filter after See all, so \"all of them and nothing else\" stays a guess",
+     "Long on a phone: orders come after about two screens"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.2
+      }
+     }
+    }
+   },
+   "results-with-preview-pane": {
+    "feel": "Reading one after the other is calm: the list stays, the text changes.",
+    "easy": [
+     "Down opens the next result",
+     "The word searched for is marked and counted in the text"
+    ],
+    "hard": [
+     "The narrow list has room for one filter only",
+     "On a phone the special part is gone"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 3.1,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 4.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.2
+      }
+     }
+    }
+   },
+   "answer-above-results": {
+    "feel": "Impressive for one kind of question. For everything else it is a plain list without filters.",
+    "easy": [
+     "The answer names its two documents and quotes them",
+     "It says plainly when it has no answer"
+    ],
+    "hard": [
+     "Three of five goals needed a second search or the right words",
+     "On a phone the first result is a full screen down"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "The demo knows only a few questions; everything else gets \"Nothing here answers this directly.\""
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 4.4,
+     "wrongTurns": 6,
+     "firstPressRight": 4,
+     "ease": 4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 4.4,
+       "wrongTurns": 3,
+       "firstPressRight": 2,
+       "ease": 4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 4.4,
+       "wrongTurns": 3,
+       "firstPressRight": 2,
+       "ease": 4
+      }
+     }
+    }
+   },
+   "results-on-a-map": {
+    "feel": "You point at a place and get its results. For anything without a place it is in the way.",
+    "easy": [
+     "An area can be picked without knowing its name",
+     "List and pins always agree",
+     "Arrow keys, plus and minus work on the map"
+    ],
+    "hard": [
+     "A third of the results are not on the map",
+     "At a desk the list has only two fifths of the width"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "The list of results without an address is shown beside an empty map."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2.6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 4.5,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 4.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 4.6
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "One result page for a product, built once and used everywhere",
+    "option": "simple-results-list",
+    "why": "All goals but the place were done in 2 to 7 presses without a wrong turn, the same at both widths. The least to build."
+   },
+   {
+    "for": "Getting from hundreds of results to exactly the right few",
+    "option": "results-with-filter-sidebar",
+    "why": "One tick left exactly the three orders to pack, and no goal had a wrong turn. On a phone each filter took two presses more."
+   },
+   {
+    "for": "People who know what kind of thing they want",
+    "option": "tabs-by-result-type",
+    "why": "One press to a kind at both widths, and the only layout where orders are a table with their own status filter."
+   },
+   {
+    "for": "People who do not know where the answer is",
+    "option": "grouped-results-by-type",
+    "why": "The note took one press and the warranty none. Weak for complete lists: no filter after See all."
+   },
+   {
+    "for": "Reading several results one after the other",
+    "option": "results-with-preview-pane",
+    "why": "Three notes were read with the list in view all the time, ease 7. No advantage on a phone."
+   },
+   {
+    "for": "Questions that a document answers",
+    "option": "answer-above-results",
+    "why": "The only one that answered a question in own words, with its source. Three of the other goals needed a second search or scored low."
+   },
+   {
+    "for": "Finding who or what is in a part of town",
+    "option": "results-on-a-map",
+    "why": "One press at a desk, without knowing the name of the area. The others needed the right word. Worst for messages and documents."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "results-with-filter-sidebar",
+    "severity": "major",
+    "what": "A tick far down the sidebar shortened the list while the page stayed scrolled down: only the last result was in view.",
+    "fix": "The sidebar stays in view with its own scroll, and the list goes back to its top after a tick."
+   },
+   {
+    "option": "all",
+    "severity": "major",
+    "what": "Real words were \"corrected\": near became year, latest became last, with wrong results.",
+    "fix": "Only a word with the same first letter and one wrong letter (two in long words) is corrected. More small words are left out of questions."
+   },
+   {
+    "option": "all",
+    "severity": "major",
+    "what": "A very long word ran out of the page when nothing was found, at both widths.",
+    "fix": "It wraps."
+   },
+   {
+    "option": "results-on-a-map",
+    "severity": "major",
+    "what": "Results without an address were mentioned only under the last row, and the way back to the map was under that list.",
+    "fix": "The line is right under the count, and Back to the map is at the top."
+   },
+   {
+    "option": "answer-above-results",
+    "severity": "major",
+    "what": "The warranty question was answered only when it held the word warranty.",
+    "fix": "It also answers cover, guarantee, and a motor that breaks or fails."
+   },
+   {
+    "option": "results-with-preview-pane",
+    "severity": "minor",
+    "what": "Down stopped at the 20th result.",
+    "fix": "It loads the next 20 and goes on."
+   },
+   {
+    "option": "all",
+    "severity": "minor",
+    "what": "Orders found by their delivery area did not say why they were there.",
+    "fix": "The row adds the area."
+   },
+   {
+    "option": "all",
+    "severity": "minor",
+    "what": "The opened item and the empty pages did not line up with the search field. On wide screens the header stood apart from the page.",
+    "fix": "Both start under the search field. In the five centred layouts the header has the width of the page."
+   },
+   {
+    "option": "results-on-a-map",
+    "severity": "minor",
+    "what": "The tick box covered a place name, and buildings were drawn over roads.",
+    "fix": "Names keep clear of the box; roads are on top."
+   },
+   {
+    "option": "answer-above-results",
+    "severity": "minor",
+    "what": "After a vote the keyboard focus was lost. On a phone Hide answers stood alone on a line, out of line.",
+    "fix": "The focus goes to Hide answers, and the three buttons share a row."
+   },
+   {
+    "option": "simple-results-list",
+    "severity": "minor",
+    "what": "On a phone Clear hung in the middle of an empty half.",
+    "fix": "It lines up at the left."
+   },
+   {
+    "option": "all",
+    "severity": "minor",
+    "what": "The comparison said that checking five results means going back five times. Every opened result has Next.",
+    "fix": "The table and the trade-offs say what the pages do."
+   }
+  ]
+ }
 }

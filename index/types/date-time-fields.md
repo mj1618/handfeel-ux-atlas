@@ -4,17 +4,17 @@
 Let someone enter a date, a time or a length, and see what was understood.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: date picker, datepicker, calendar input, time picker, timepicker, datetime input, date of birth field, due date, deadline, duration field, time zone picker, segmented date field, inline calendar.
+9 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: date picker, datepicker, calendar input, time picker, timepicker, datetime input, date of birth field, due date, deadline, duration field, time zone picker, segmented date field, inline calendar, relative date, offset date, days before, dependent date, linked dates.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If it is an ordinary date in a form, within a year of today: **Date input with calendar** (`type-or-pick`). Fast to type, and the calendar is there for those who need to see the week.
-- If you need a start and an end time: **Time picker with durations** (`times-that-make-sense`). People check the length, so the list shows it beside every end time.
+- If you need a start and an end time: **Time picker with durations** (`times-that-make-sense`). People check the length, so the list shows it beside every end time. If only the length matters, use the duration field.
 - If people know the date by heart, such as a birthday: **Day, month and year fields** (`three-parts`). Nobody pages a calendar back to 1988.
 - If it is a due date or reminder on something in a list: **Quick date menu** (`quick-days`). Most answers are one of six days: two presses.
 - If only some days are possible: **Inline calendar with availability** (`days-explained`). Each day says full, closed or free before anybody asks.
-- If you need how long, not when: **Duration field** (`how-long`). It takes 1h 30, 90m and 1.5, and says back one form.
+- If the date is really a distance from another one, such as 14 days before the event: **Relative date** (`relative-date`). When the first date moves, the others move too, after showing you which.
 
 ## Compare
 
@@ -27,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Segmented date and time input | Exact date and time | Type or step each part | Any moment | 1 or 2 keys to correct | Fair: small parts |
 | Inline calendar with availability | One possible day | Press a day in the month | One to three months | 1 press, then Book | Good: answer at the bottom |
 | Duration field | A length | Type it any way | Minutes to a day | 2 to 5 keys | Good: buttons need no keyboard |
+| Relative date | A distance from another date | Number, unit, before or after | Up to a year either side | 4 presses once, then it follows | Good: sheet with plus and minus |
 | Time with time zone | One time, two places | Type on either clock | One moment or weekly | 1 to 4 keys | Good: two rows |
 
 ## Options
@@ -66,7 +67,12 @@ An always open month where each day shows seats left, Full or Closed. Best for: 
 Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min. Best for: Logging and planning work: tasks, timesheets, treatments. Avoid when: The exact start and end matter: ask for those and show the length. In the test: Write it your way, and it answers in one clear form.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/how-long.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/how-long.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/how-long-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/how-long.html)
 
-### 8. Time with time zone (`time-and-place`)
+### 8. Relative date (`relative-date`)
+
+Set 3 days before Launch, and the date moves when Launch moves. Best for: Dates that hang on another one: a reminder before a renewal, payment after an invoice, tasks around a launch. Avoid when: The day was promised to somebody, or it hangs on nothing else. Whole plans of linked tasks need a schedule. In the test: The rule stands under the date in plain words, and nothing moves before you have seen the list.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/relative-date.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/relative-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/relative-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/relative-date.html)
+
+### 9. Time with time zone (`time-and-place`)
 
 One row per person with their city and local time; change one and the other follows. Best for: Calls, interviews and handovers between people in different zones. Avoid when: Everybody is in one town: the place is then noise. In the test: Type on either clock and the other follows; bad hours say so in one word.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/time-and-place.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/time-and-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/time-and-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/time-and-place.html)
@@ -85,10 +91,12 @@ One row per person with their city and local time; change one and the other foll
 - Putting a calendar under the pointer the moment a menu item is pressed: a double press then picks whatever day appears there.
 - Jumping to the next box while people type a date of birth: whoever wants to correct the last one is already somewhere else.
 - Putting the cursor into the old text after an error: the next try is added to the wrong one. Select it all.
+- Moving linked dates without a word. Somebody may have promised one of them: list old and new days before saving.
+- An Undo that puts the whole form back: it also wipes what was changed since. Put back only what that change touched.
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Writing one value counts as one press; so does each key such as Tab or Enter. On goals 0, 1 and 2 the value differs with the kind of field: a day, a time, a birthday or a length. Second round, by a tester who had not seen the first., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Writing one value counts as one press; so does each key such as Tab or Enter. On goals 0, 1 and 2 the value differs with the kind of field: a day, a time, a birthday or a length. Second round, by a tester who had not seen the first. Relative date was added after that and tested by a third tester with the same goals, next to the two nearest options; its awkward case on goal 2 is a day that hangs on another one, which moves., 2026-12-28. Tests were done by agents, not by people.
 
 - Best for An ordinary date in a business form: **Date input with calendar**. 3 presses for a known date, 2 to shift it by a day, and the only one that asked when 6/7 could be two days. Ease 6 or 7 on every goal
 - Best for A start and an end time: **Time picker with durations**. One step later took 2 presses with the new length in view, and 10 pm to 1.30 was read as the next day
@@ -98,11 +106,12 @@ agent-driven browser session, same goals on every option. Writing one value coun
 - Best for Logging time spent: **Duration field**. 2h15 took 3 presses, a quarter more or less 1, and 30h was put right with one press on the offered 30 min
 - Best for Correcting an exact date and time at a desk: **Segmented date and time input**. A whole date and time went in with 2 presses and a minute was shifted with 2. Avoid it where the answer may be left empty: that took 14
 - Best for Two people in different time zones: **Time with time zone**. The other person's 10 am was typed directly in 3 presses, and the row said at once that it is 2 am here
+- Best for Dates that hang on another date, such as a reminder before a renewal: **Relative date**. One date and the three that follow it moved with 4 presses, after a list of old and new days. In the date input with calendar the three followers alone took 9 presses
 
 Goals:
 1. I know exactly what it should be. Put it in, and be sure it was taken the way I meant.
 2. I was slightly out. Shift it by the smallest step.
-3. The awkward one: it can be read two ways, runs past midnight, lies long ago, is somewhere else, or nothing is free for weeks.
+3. The awkward one: it can be read two ways, runs past midnight, lies long ago, is somewhere else, hangs on a day that moved, or nothing is free for weeks.
 4. I gave something that cannot be. Find out why and put it right.
 5. I do not need it any more. Take it away again.
 
@@ -115,6 +124,7 @@ Goals:
 | Segmented date and time input | 5/5 | 5.6 | 5/5 | 5.2 | 5/5 | 6.2 | 5/5 | 4.6 | 0 |
 | Inline calendar with availability | 5/5 | 2.4 | 5/5 | 6.8 | 5/5 | 2.2 | 5/5 | 6.8 | 0 |
 | Duration field | 5/5 | 2.6 | 5/5 | 6.8 | 5/5 | 2.4 | 5/5 | 6.8 | 0 |
+| Relative date | 5/5 | 3.8 | 5/5 | 6.2 | 5/5 | 3.8 | 5/5 | 6.2 | 0 |
 | Time with time zone | 4/5 | 3.6 | 5/5 | 5.4 | 4/5 | 3.4 | 5/5 | 5.2 | 2 |
 
 ## On other devices

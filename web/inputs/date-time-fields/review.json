@@ -1,11 +1,11 @@
 {
-  "method": "agent-driven browser session, same goals on every option. Writing one value counts as one press; so does each key such as Tab or Enter. On goals 0, 1 and 2 the value differs with the kind of field: a day, a time, a birthday or a length. Second round, by a tester who had not seen the first.",
+  "method": "agent-driven browser session, same goals on every option. Writing one value counts as one press; so does each key such as Tab or Enter. On goals 0, 1 and 2 the value differs with the kind of field: a day, a time, a birthday or a length. Second round, by a tester who had not seen the first. Relative date was added after that and tested by a third tester with the same goals, next to the two nearest options; its awkward case on goal 2 is a day that hangs on another one, which moves.",
   "date": "2026-12-28",
-  "tester": "Claude, second web type tester (did not build it, did not do the first round)",
+  "tester": "Claude, second web type tester (did not build it, did not do the first round); relative date: Claude, third web type tester (did not build it)",
   "goals": [
     "I know exactly what it should be. Put it in, and be sure it was taken the way I meant.",
     "I was slightly out. Shift it by the smallest step.",
-    "The awkward one: it can be read two ways, runs past midnight, lies long ago, is somewhere else, or nothing is free for weeks.",
+    "The awkward one: it can be read two ways, runs past midnight, lies long ago, is somewhere else, hangs on a day that moved, or nothing is free for weeks.",
     "I gave something that cannot be. Find out why and put it right.",
     "I do not need it any more. Take it away again."
   ],
@@ -111,7 +111,8 @@
       ],
       "hard": [
         "The month moves one at a time, so a date far off is better typed",
-        "While the calendar is open it covers the line that reads the date back, and repeats it at its foot"
+        "While the calendar is open it covers the line that reads the date back, and repeats it at its foot",
+        "Dates know nothing of each other: three that hang on a fourth took 9 presses to retype, with the days worked out first"
       ],
       "verdict": "ship",
       "openIssues": []
@@ -865,6 +866,113 @@
       ],
       "verdict": "ship",
       "openIssues": []
+    },
+    "relative-date": {
+      "results": [
+        {
+          "goal": 0,
+          "width": 1280,
+          "reached": true,
+          "presses": 4,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6
+        },
+        {
+          "goal": 1,
+          "width": 1280,
+          "reached": true,
+          "presses": 3,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6
+        },
+        {
+          "goal": 2,
+          "width": 1280,
+          "reached": true,
+          "presses": 4,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 7
+        },
+        {
+          "goal": 3,
+          "width": 1280,
+          "reached": true,
+          "presses": 5,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6
+        },
+        {
+          "goal": 4,
+          "width": 1280,
+          "reached": true,
+          "presses": 3,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6
+        },
+        {
+          "goal": 0,
+          "width": 390,
+          "reached": true,
+          "presses": 4,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6
+        },
+        {
+          "goal": 1,
+          "width": 390,
+          "reached": true,
+          "presses": 3,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6
+        },
+        {
+          "goal": 2,
+          "width": 390,
+          "reached": true,
+          "presses": 4,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 7
+        },
+        {
+          "goal": 3,
+          "width": 390,
+          "reached": true,
+          "presses": 5,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6
+        },
+        {
+          "goal": 4,
+          "width": 390,
+          "reached": true,
+          "presses": 3,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6
+        }
+      ],
+      "feel": "The rule stands under the date in plain words, and nothing moves before you have seen the list.",
+      "easy": [
+        "Moving the first date and three others took 4 presses, with old and new days in one list",
+        "A rule can be typed: 2 weeks before launch",
+        "Unticking one row leaves that date alone, and a Sunday offers the Friday in the row"
+      ],
+      "hard": [
+        "A small shift takes 3 presses through the panel; typing a day instead ends the link",
+        "Changing weeks to days keeps the number, so 4 weeks becomes 4 days",
+        "Pick a day and Count from another date have to be understood first"
+      ],
+      "verdict": "ship",
+      "openIssues": []
     }
   },
   "best": [
@@ -907,6 +1015,11 @@
       "for": "Two people in different time zones",
       "option": "time-and-place",
       "why": "The other person's 10 am was typed directly in 3 presses, and the row said at once that it is 2 am here"
+    },
+    {
+      "for": "Dates that hang on another date, such as a reminder before a renewal",
+      "option": "relative-date",
+      "why": "One date and the three that follow it moved with 4 presses, after a list of old and new days. In the date input with calendar the three followers alone took 9 presses"
     }
   ],
   "fixed": [
@@ -1059,6 +1172,60 @@
       "severity": "minor",
       "what": "A month with no day chosen was headed 24 days in July, and the sentence went on below",
       "fix": "The heading is complete: 22 days in July with room for 8"
+    },
+    {
+      "option": "relative-date",
+      "severity": "major",
+      "what": "Undo in the message after a move also wiped a date changed since then, without a word",
+      "fix": "Undo puts back only the dates that change touched, and a later value stays"
+    },
+    {
+      "option": "relative-date",
+      "severity": "major",
+      "what": "999 days was cut to 365 on the way to the button, and a day a year back was saved",
+      "fix": "Too large a number is refused with the limit; weeks stop at 52"
+    },
+    {
+      "option": "relative-date",
+      "severity": "major",
+      "what": "The number was not selected when the panel opened, so writing 999 gave 9993",
+      "fix": "The number is selected on opening and on each press"
+    },
+    {
+      "option": "relative-date",
+      "severity": "major",
+      "what": "31 june only said it does not read as a date",
+      "fix": "It says June has 30 days"
+    },
+    {
+      "option": "relative-date",
+      "severity": "minor",
+      "what": "On a phone the panel put the cursor in the number, which brings the keyboard up over the sheet",
+      "fix": "The focus goes to the switch at the top"
+    },
+    {
+      "option": "relative-date",
+      "severity": "minor",
+      "what": "On a phone the fields stood unevenly and jumped when the line under one changed",
+      "fix": "Every line has the same height"
+    },
+    {
+      "option": "relative-date",
+      "severity": "minor",
+      "what": "Two messages with Undo could stand on top of each other, the older one out of date",
+      "fix": "A new message replaces the old one"
+    },
+    {
+      "option": "relative-date",
+      "severity": "major",
+      "what": "Pressing the box again right after Enter dropped the selection, so the next date was added to the old one",
+      "fix": "The first press keeps the text selected; the second places the cursor"
+    },
+    {
+      "option": "type-or-pick",
+      "severity": "major",
+      "what": "Pressing the box again right after Enter or Escape dropped the selection: Friday 14 May25 may. After 6/7 it gave 6/731 june",
+      "fix": "The first press keeps the text selected, also while it asks which day; the second places the cursor"
     }
   ]
 }

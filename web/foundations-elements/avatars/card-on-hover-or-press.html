@@ -20,6 +20,7 @@
   .talk { display: grid; gap: var(--sp-6); }
   .name { margin-block: -2px; padding: 2px 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; border-radius: 3px; } .name.is-said { color: var(--accent); font-weight: var(--fw-medium); }
   .name:hover, .name[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 3px; }
+  .ui-comment > .ui-avatar { cursor: pointer; }
   .ui-comment__head .name { font-weight: var(--fw-strong); }
   .card { width: 336px; } .card:popover-open { display: grid; gap: var(--sp-4); } .card:focus { outline: 0; }
   .card__top { display: flex; align-items: center; gap: var(--sp-3); } .card__top > div { min-width: 0; flex: 1; } .card h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; text-wrap: balance; overflow-wrap: anywhere; } .card p { margin: 0; }
@@ -130,18 +131,21 @@
   }
   function close(back) { clearTimeout(timer); if (!who) return; by.setAttribute('aria-expanded', false); const b = by; who = by = asked = null; pinned = writing = false; ui.hide(card); if (back) b.focus(); }
 
+  // The face beside a comment belongs to the name of its author: resting on it or pressing it is the same.
+  const nameAt = (t) => t.closest('.name') ?? t.closest('.ui-comment > .ui-avatar')?.parentElement.querySelector('.name');
   // Resting on a name opens it after 0.45 s. With a card already open, the next name answers faster.
   document.addEventListener('pointerover', (e) => {
-    if (e.pointerType !== 'mouse') return; const b = e.target.closest('.name');
+    if (e.pointerType !== 'mouse') return; const b = nameAt(e.target);
     if (b && b !== by && !pinned) { clearTimeout(timer); timer = setTimeout(() => open(b, false), who ? 150 : 450); }
     else if (e.target.closest('#card') || b === by && b) clearTimeout(timer);
     else if (!b) { clearTimeout(timer); if (who && !pinned) timer = setTimeout(() => close(), 300); }
   });
-  $('talk').addEventListener('click', (e) => { const b = e.target.closest('.name'); if (b && !(e.detail > 1 && b === by)) b === by && pinned ? close(true) : open(b, true); }); // the second half of a double press does not close it
+  $('talk').addEventListener('mousedown', (e) => { if (e.target.closest('.ui-avatar')) e.preventDefault(); }); // the face cannot hold the focus, so it must not take it away
+  $('talk').addEventListener('click', (e) => { const b = nameAt(e.target); if (b && !(e.detail > 1 && b === by)) b === by && pinned ? close(true) : open(b, true); }); // the second half of a double press does not close it
   // Anything you do inside the card keeps it open until you close it.
   card.addEventListener('pointerdown', () => { pinned = true; });
   document.addEventListener('pointerdown', (e) => {
-    if (!who || e.target.closest('#card, .ui-toasts') || e.target.closest('.name') === by) return; close();
+    if (!who || e.target.closest('#card, .ui-toasts') || nameAt(e.target) === by) return; close();
     if (finger()) { const stop = (c) => { c.stopPropagation(); c.preventDefault(); }; addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => removeEventListener('click', stop, true), 400); }
   }, true);
   card.addEventListener('focusout', (e) => { if (pinned && !writing && e.relatedTarget && !card.contains(e.relatedTarget) && e.relatedTarget !== by) close(); });

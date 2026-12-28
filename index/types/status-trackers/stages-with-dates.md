@@ -4,12 +4,12 @@
 Named stages in a line: done ones have a date, the next has an expected one.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Orders, repairs, applications, refunds and transfers that always pass the same three to six stages.
 - Avoid when: Stages differ each time, or people wait for a decision by a person: then show the updates or the approval chain.
 - Gains: Understood in a second by almost everybody; Works across, down and as one line; Cheap: one date for each stage
-- Costs: Hides what happens inside a long stage; Goes wrong when stages are skipped or repeated; Says little about a delay by itself
+- Costs: Hides what happens inside a long stage; Goes wrong when stages are skipped or repeated; Says little about a delay, and offers no choice except to write to somebody
 - Seen in: Shopify order status pages, Atlassian Design System, Carbon Design System
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/stages-with-dates.html (add `?state=delivered`, `?state=cancelled`, `?state=no-news`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/stages-with-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/stages-with-dates-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Tracker: three to six stages. Each has a 24 px mark, a name of one to three words, and a date
 4. Marks: done is filled with a check, now is a ring with a dot and bold name, not yet is an empty ring
 5. Line between marks: filled after a done stage, half filled after the current one, plain after the rest
-6. Latest update in one bold line with its time, and a button that shows all updates
+6. Latest update in one bold line with its time, a button that shows all updates, and Contact us
 7. Compact form: the stage name, "Step 3 of 5", five segments and the expected date
 
 ## Flow
@@ -31,6 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Look at the tracker to see where it is now and what comes next
 4. Press Show all 5 updates to open the full list under the tracker. Press again to hide it
 5. Press Check for updates: the button shows a spinner, then either a new line on top of the updates or a message that there is nothing new
+6. Something is wrong with the plan: press Contact us. The message starts with the order number filled in
 
 ## Behaviour
 
@@ -50,14 +51,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Under way: as above
 - Delivered: heading with day, time and who signed. The update button is gone
 - Cancelled: a notice with the refund, its amount and when the bank shows it
-- No news: amber stage with "Last seen", a notice with a promise of when you write, and a contact button
+- No news: amber stage with "Last seen", a notice with a promise of when you write, and Contact us inside the notice instead of beside the updates
 - Skipped, returned: see the rules above
 - Loading: heading and marks as grey shapes. Never show all stages as not done while loading
 - Could not load: say so, keep the last known status with its time, and offer Try again
 
 ## Keyboard
 
-- Tab: Check for updates, then Show all updates
+- Tab: Check for updates, then Show all updates, then Contact us
 - Enter or Space: press the button
 - The stages take no focus, because they do nothing
 
@@ -95,3 +96,11 @@ The stages run down the page, name above date, with the line at the left. This h
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
 - [Record page with stage path](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+
+## Tested by agents, not by people
+
+- Feel: You know where it is before you have finished reading. There is little else to do.
+- Reached 10 of 10 goals, 0.4 presses on average, ease 6.4 of 7
+- Easy: Date, stage and last update are all on the first screen, also on a phone; Check for updates says so when there is nothing new
+- Hard: When the plan does not suit you, all you can do is write to somebody
+- Verdict: ship

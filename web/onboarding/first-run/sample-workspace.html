@@ -25,7 +25,7 @@
   .dot { width: 18px; height: 18px; margin-top: 1px; border: 1.5px solid var(--line-field); border-radius: 50%; display: grid; place-items: center; } .dot .ui-icon { width: 12px; height: 12px; stroke-width: 2.6; } .is-ok .dot { background: var(--strong); border-color: var(--strong); color: var(--on-strong); }
   .bring { list-style: none; margin: var(--sp-3) 0 0; padding: 0; } .stay { margin: var(--sp-4) 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
   @media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 860px) { .pg { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .has-sample .ui-topbar { top: 0; position: static; } }
+  @media (max-width: 860px) { .pg { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .sample { position: static; } .ui-topbar { position: sticky; top: 0; z-index: 4; } }
   @media (max-width: 640px) { .sample { flex-wrap: wrap; row-gap: 8px; padding: 10px var(--sp-4); } .sample p { flex: 1 1 100%; } .sample .ui-btn { flex: 1; }
     .jobs li { grid-template-columns: 60px minmax(0, 1fr); } .jobs .a { grid-column: 2; justify-content: space-between; } }
 </style>
@@ -71,7 +71,7 @@
   function today() {
     const paid = inv.filter((x) => x.st === 'paid').reduce((s, x) => s + x.sum, 0);
     return `<h1 id="ph" tabindex="-1">Monday 28 December</h1>
-    <dl class="ui-stats"><div class="ui-stat"><dt>Jobs left today</dt><dd>${jobs.filter((j) => j.state === 'todo').length} <span class="ui-delta">of ${jobs.length}</span></dd></div><div class="ui-stat"><dt>Invoices to send</dt><dd>${inv.filter((x) => x.st === 'draft').length}</dd></div><div class="ui-stat"><dt>Paid this week</dt><dd>${M(paid)}</dd></div></dl>
+    <dl class="ui-stats"><div class="ui-stat"><dt>Jobs left today</dt><dd>${jobs.filter((j) => j.state === 'todo').length}</dd></div><div class="ui-stat"><dt>Invoices to send</dt><dd>${inv.filter((x) => x.st === 'draft').length}</dd></div><div class="ui-stat"><dt>Paid this week</dt><dd>${M(paid)}</dd></div></dl>
     <div class="two"><section aria-label="Jobs today"><ul class="jobs">${jobs.map((j) => `<li><span class="t ui-num">${j.t}</span><span class="ui-two"><span>${j.what}</span><small>${j.who}, ${j.at}</small></span><span class="a"><span class="ui-avatar ui-avatar--sm ui-avatar--${j.c}" title="${j.ini}">${j.ini}</span>${j.state === 'done' ? '<span class="ui-status ui-status--done">Done</span>' : `<button class="ui-btn ui-btn--sm" data-done="${j.i}" aria-label="Finish ${j.what}, ${j.who}">Finish job</button>`}</span></li>`).join('')}</ul></section>
     <aside class="try" aria-labelledby="try-t"><h2 id="try-t">Try these</h2><p>Three things people do every day.</p><ol>${tick(did.job, 'Finish a job', 'Its invoice is written for you')}${tick(did.sent, 'Send an invoice', 'Under Invoices, no email goes out')}${tick(did.paid, 'See it get paid', 'We play the client, a moment later')}</ol></aside></div>`;
   }

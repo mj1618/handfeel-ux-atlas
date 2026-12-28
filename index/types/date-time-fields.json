@@ -4,7 +4,7 @@
  "section": "inputs",
  "usefulness": 91,
  "job": "Let someone enter a date, a time or a length, and see what was understood.",
- "summary": "Date input with calendar, time picker, birthday fields, quick dates, duration, availability and time zones.",
+ "summary": "Date input with calendar, time picker, birthday fields, quick and relative dates, duration, availability and zones.",
  "aka": [
   "date picker",
   "datepicker",
@@ -18,7 +18,12 @@
   "duration field",
   "time zone picker",
   "segmented date field",
-  "inline calendar"
+  "inline calendar",
+  "relative date",
+  "offset date",
+  "days before",
+  "dependent date",
+  "linked dates"
  ],
  "tags": [
   "date",
@@ -37,7 +42,7 @@
   {
    "if": "You need a start and an end time",
    "use": "times-that-make-sense",
-   "because": "People check the length, so the list shows it beside every end time."
+   "because": "People check the length, so the list shows it beside every end time. If only the length matters, use the duration field."
   },
   {
    "if": "People know the date by heart, such as a birthday",
@@ -55,9 +60,9 @@
    "because": "Each day says full, closed or free before anybody asks."
   },
   {
-   "if": "You need how long, not when",
-   "use": "how-long",
-   "because": "It takes 1h 30, 90m and 1.5, and says back one form."
+   "if": "The date is really a distance from another one, such as 14 days before the event",
+   "use": "relative-date",
+   "because": "When the first date moves, the others move too, after showing you which."
   }
  ],
  "compare": {
@@ -124,6 +129,13 @@
     "One moment or weekly",
     "1 to 4 keys",
     "Good: two rows"
+   ],
+   "relative-date": [
+    "A distance from another date",
+    "Number, unit, before or after",
+    "Up to a year either side",
+    "4 presses once, then it follows",
+    "Good: sheet with plus and minus"
    ]
   }
  },
@@ -137,7 +149,8 @@
   "An approximate date, where the day may stay empty",
   "Date only or time only in a segmented input",
   "Calendar icon left, right or none",
-  "A clear button when no date is a valid answer"
+  "A clear button when no date is a valid answer",
+  "Months or working days as further units in a relative date"
  ],
  "pitfalls": [
   "Opening the calendar as soon as the field gets focus: it covers the form and fights everybody who came to type.",
@@ -151,7 +164,9 @@
   "Disabled days that swallow the keyboard focus, so arrow keys fall into a hole.",
   "Putting a calendar under the pointer the moment a menu item is pressed: a double press then picks whatever day appears there.",
   "Jumping to the next box while people type a date of birth: whoever wants to correct the last one is already somewhere else.",
-  "Putting the cursor into the old text after an error: the next try is added to the wrong one. Select it all."
+  "Putting the cursor into the old text after an error: the next try is added to the wrong one. Select it all.",
+  "Moving linked dates without a word. Somebody may have promised one of them: list old and new days before saving.",
+  "An Undo that puts the whole form back: it also wipes what was changed since. Put back only what that change touched."
  ],
  "usedIn": [
   "event-editors",
@@ -290,6 +305,38 @@
    "howUsed": "The end time is filled in from the start and a usual length, as calendar applications do.",
    "accessed": "2026-12-28",
    "verified": true
+  },
+  {
+   "title": "Dynamic Due Dates",
+   "url": "https://www.process.st/help/docs/dynamic-due-dates/",
+   "publisher": "Process Street",
+   "howUsed": "A due date set before or after a date field; a weekend can move to the next business day; changing the date by hand breaks the link.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Relative dates for tasks in project workflow templates",
+   "url": "https://usemotion.com/blog/relative-dates-for-tasks-in-project-workflow-templates",
+   "publisher": "Motion",
+   "howUsed": "A date set as a number of days or weeks, before or after the start or end of a stage.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Smart Rescheduling",
+   "url": "https://activecollab.com/help/books/projects/smart-rescheduling",
+   "publisher": "ActiveCollab",
+   "howUsed": "A preview of how related dates will move, shown before the change is saved.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Rolling rules for weekends and holidays",
+   "url": "https://lawtoolbox.freshdesk.com/support/solutions/articles/16000132316-faq-rolling-rules-for-weekends-and-holidays",
+   "publisher": "LawToolBox",
+   "howUsed": "Deadlines counted backwards roll to the Friday before a weekend, those counted forwards to the Monday after.",
+   "accessed": "2026-12-28",
+   "verified": true
   }
  ],
  "variants": [
@@ -397,7 +444,8 @@
     "quick-days",
     "three-parts",
     "days-explained",
-    "date-ranges/presets-then-calendar"
+    "date-ranges/presets-then-calendar",
+    "relative-date"
    ],
    "states": [
     "forms",
@@ -752,7 +800,8 @@
    ],
    "alternatives": [
     "type-or-pick",
-    "task-lists/by-when"
+    "task-lists/by-when",
+    "relative-date"
    ],
    "states": [
     "open",
@@ -1139,6 +1188,146 @@
    "previewPhone": "web/inputs/date-time-fields/previews/how-long-phone.jpg"
   },
   {
+   "id": "relative-date",
+   "name": "Relative date",
+   "usefulness": 51,
+   "idea": "Set 3 days before Launch, and the date moves when Launch moves.",
+   "bestFor": "Dates that hang on another one: a reminder before a renewal, payment after an invoice, tasks around a launch.",
+   "avoidWhen": "The day was promised to somebody, or it hangs on nothing else. Whole plans of linked tasks need a schedule.",
+   "tradeoffs": {
+    "gains": [
+     "Change one date and the rest are right again",
+     "Says why a date is what it is: 3 days before Launch",
+     "You see every old and new day before anything is saved"
+    ],
+    "costs": [
+     "Changing the first date takes one more press, to agree to the list",
+     "The link has to be learned; most people expect a date to stay put",
+     "One level only: no date may count from one that itself counts",
+     "Moving a rule in weeks by one day means writing it in days"
+    ]
+   },
+   "seenIn": [
+    "Process Street",
+    "Motion",
+    "ActiveCollab",
+    "LawToolBox"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "An ordinary date box: label, text box with the full day, calendar button inside its right edge.",
+     "One line below. A date that follows another: link icon and the rule, \"3 days before Launch\", underlined, as a button. A date of its own: how far away it is. The date others count from: \"3 dates count from this\".",
+     "The panel, under that line: a two-way switch, Pick a day or Count from another date.",
+     "Count from another date, in reading order: a number with minus and plus, days or weeks, before or after, and a list of the other dates on this record, each with its day.",
+     "Under it the result in larger type, \"Tuesday 15 June\", with \"In 5 weeks\" below, then a tick box: \"If it falls on a weekend, use the Friday before\".",
+     "Foot of the panel: Stop following on the left, only when a rule exists; on the right the one filled button, \"Use Tue 15 Jun\".",
+     "The list before saving, a dialog: title \"3 dates move with Launch\", one sentence with the old and new first date, a row per date (tick box, name, rule, old day, arrow, new day in bold), a line about finished dates, then Cancel and \"Move Launch and 3 dates\"."
+    ],
+    "flow": [
+     "Press the calendar button. A date of its own opens on the month; press Count from another date. It starts at 1 week before the first date that can be used.",
+     "Change number, unit, side or date. The resulting day changes with every press. \"Use Tue 15 Jun\" sets it, closes the panel, and the rule stands under the box.",
+     "Or type the rule into the box: \"3 days before launch\" and Enter. While typing, the line shows the day it gives.",
+     "Change the first date by typing or picking. If other dates follow it, nothing is saved yet: the list opens.",
+     "Untick a date that must not move. Its row then says \"Stays Tue 15 Jun\" and \"Will no longer follow Launch\", and the button counts one fewer.",
+     "Press \"Move Launch and 3 dates\". All change together, and a message offers Undo for all of them at once; a date changed again since then keeps its later value. Cancel puts the first date back.",
+     "Type or pick a day for a date that follows: it is set, and the line says \"No longer follows Launch. Undo\"."
+    ],
+    "behaviour": [
+     "The rule is stored, not only the day: number, unit, side, which date, and the weekend choice. The day is worked out again whenever the first date changes.",
+     "Whole numbers, up to 365 days or 52 weeks. More is refused with the limit, never cut down to fit. Changing days to weeks keeps the number, not the day. 0 reads \"Same day as Launch\". Weeks are 7 days. Both count calendar days, not working days.",
+     "Weekend: off at first, because some dates may fall on one. When on, \"before\" goes back to the Friday and \"after\" goes on to the Monday, so a date never gets closer to the other than asked. The line then says \"moved off a Saturday\".",
+     "In the list, a new day on a weekend is flagged \"That is a Sunday\" with a button \"Use Fri 18 Jun\". Pressing it turns the weekend choice on for that rule, and the button offers the way back.",
+     "In the list, a new day that is already over is flagged \"Fri 7 May has already passed\". It can still be saved.",
+     "Finished dates never move. They are named under the list: \"Venue booking is done and stays on Fri 23 Apr.\"",
+     "One level only. A date with a rule stands in the list of dates but cannot be chosen: \"Final check (counts from Launch)\". A date that others count from cannot get a rule: \"3 dates count from Launch, so Launch needs a day of its own.\" Both together make a circle impossible.",
+     "No list when nothing follows the date, or when the first date was empty: the waiting dates fill in at once, with a message and Undo.",
+     "Stop following keeps the day it has now and drops the rule.",
+     "The dialog ignores presses for its first 0.4 seconds, so a held Enter or a double press cannot answer it. A press outside does not close it."
+    ],
+    "states": [
+     "Follows: link icon and rule under the box.",
+     "Choosing: the day it gives, live. A weekend or a day that has passed is said there in words, with a warning mark.",
+     "Picked by hand: \"No longer follows Launch. Undo\", until the next change of that date.",
+     "First date changed: the list, before saving.",
+     "First date empty: the followers are empty too, and say \"3 days before Launch, no date yet\". The first one says \"3 dates wait for this day\".",
+     "First date taken away: the same list, titled \"3 dates count from Launch\", each going to \"No date yet\", with \"Clear Launch and 3 dates\".",
+     "Done: greyed, with \"Done, so it no longer moves\".",
+     "Error, on Enter or on leaving the box, with the text selected so the next try replaces it: \"June has 30 days.\", \"At most 52 weeks, about a year.\", \"There is no date called lunch here.\", \"Invitations counts from Launch itself. Count from Launch instead.\""
+    ],
+    "keyboard": [
+     "Enter in the box: take what was typed; Escape: put the old day back",
+     "Down arrow in the box: open the panel",
+     "In the panel: the number has the focus and is selected when a rule exists, otherwise the day has it; up and down change the number, Enter uses it",
+     "Tab: number, unit, side, date, weekend, then the buttons; Escape closes and changes nothing",
+     "In the month: arrows by day and week, Home and End for Monday and Sunday, Page Up and Down by month",
+     "In the list the Move button has the focus: Enter moves, Escape cancels, Shift+Tab goes back to the ticks"
+    ],
+    "phone": "One column. The rule under the box is a 44 px target. The panel is a sheet at the bottom with the name of the date as its title; the number does not get the focus there, so the keyboard stays down, and minus and plus do the work. The list is a sheet too, with old and new day under each name and the two buttons side by side at the bottom.",
+    "a11y": [
+     "The box is described by the line below it, so the rule is read out with the day.",
+     "The rule button is named in full: \"3 days before Launch. Change what Final check counts from\".",
+     "The resulting day in the panel is a polite live region. The two pairs are groups of pressed buttons named Unit and Before or after.",
+     "The list is a modal dialog; each tick box is named with the date and its rule, and the days are read as \"from\" and \"to\".",
+     "Focus returns to the control that opened the panel, or to the first date after the list."
+    ],
+    "copy": [
+     "Always name the date it hangs on: \"3 days before Launch\", never \"T-3\" or \"relative\".",
+     "The button names the result: \"Use Tue 15 Jun\", \"Move Launch and 3 dates\", \"Move only Launch\".",
+     "Say what will move before it moves, with old and new day side by side.",
+     "When a link ends, say so where it was, with Undo."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "date-time-fields-on-phone",
+     "how": "A row \"3 days before Launch\" under the date chip; it opens a sheet with number, unit, side and date."
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same fields. The list of what moves can stand beside the form instead of over it."
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"Remind me three days before the launch.\" It answers with the day. When the launch moves it reads how many dates move and asks."
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "--due \"launch - 3d\". A change prints the old and new days and waits for yes."
+    }
+   ],
+   "alternatives": [
+    "type-or-pick",
+    "quick-days",
+    "date-ranges/moving-window",
+    "task-lists/what-waits-for-what"
+   ],
+   "states": [
+    "open",
+    "weekend",
+    "picked-by-hand",
+    "first-date-moves",
+    "already-passed",
+    "no-date-yet"
+   ],
+   "height": 680,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "path": "web/inputs/date-time-fields/relative-date.html",
+   "preview": "web/inputs/date-time-fields/previews/relative-date.jpg",
+   "previewSize": [
+    800,
+    601
+   ],
+   "previewPhone": "web/inputs/date-time-fields/previews/relative-date-phone.jpg"
+  },
+  {
    "id": "time-and-place",
    "name": "Time with time zone",
    "usefulness": 50,
@@ -1392,13 +1581,13 @@
   }
  ],
  "review": {
-  "method": "agent-driven browser session, same goals on every option. Writing one value counts as one press; so does each key such as Tab or Enter. On goals 0, 1 and 2 the value differs with the kind of field: a day, a time, a birthday or a length. Second round, by a tester who had not seen the first.",
+  "method": "agent-driven browser session, same goals on every option. Writing one value counts as one press; so does each key such as Tab or Enter. On goals 0, 1 and 2 the value differs with the kind of field: a day, a time, a birthday or a length. Second round, by a tester who had not seen the first. Relative date was added after that and tested by a third tester with the same goals, next to the two nearest options; its awkward case on goal 2 is a day that hangs on another one, which moves.",
   "date": "2026-12-28",
-  "tester": "Claude, second web type tester (did not build it, did not do the first round)",
+  "tester": "Claude, second web type tester (did not build it, did not do the first round); relative date: Claude, third web type tester (did not build it)",
   "goals": [
    "I know exactly what it should be. Put it in, and be sure it was taken the way I meant.",
    "I was slightly out. Shift it by the smallest step.",
-   "The awkward one: it can be read two ways, runs past midnight, lies long ago, is somewhere else, or nothing is free for weeks.",
+   "The awkward one: it can be read two ways, runs past midnight, lies long ago, is somewhere else, hangs on a day that moved, or nothing is free for weeks.",
    "I gave something that cannot be. Find out why and put it right.",
    "I do not need it any more. Take it away again."
   ],
@@ -1412,7 +1601,8 @@
     ],
     "hard": [
      "The month moves one at a time, so a date far off is better typed",
-     "While the calendar is open it covers the line that reads the date back, and repeats it at its foot"
+     "While the calendar is open it covers the line that reads the date back, and repeats it at its foot",
+     "Dates know nothing of each other: three that hang on a fourth took 9 presses to retype, with the days worked out first"
     ],
     "verdict": "ship",
     "openIssues": [],
@@ -1730,6 +1920,47 @@
       }
      }
     }
+   },
+   "relative-date": {
+    "feel": "The rule stands under the date in plain words, and nothing moves before you have seen the list.",
+    "easy": [
+     "Moving the first date and three others took 4 presses, with old and new days in one list",
+     "A rule can be typed: 2 weeks before launch",
+     "Unticking one row leaves that date alone, and a Sunday offers the Friday in the row"
+    ],
+    "hard": [
+     "A small shift takes 3 presses through the panel; typing a day instead ends the link",
+     "Changing weeks to days keeps the number, so 4 weeks becomes 4 days",
+     "Pick a day and Count from another date have to be understood first"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 3.8,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      }
+     }
+    }
    }
   },
   "best": [
@@ -1772,6 +2003,11 @@
     "for": "Two people in different time zones",
     "option": "time-and-place",
     "why": "The other person's 10 am was typed directly in 3 presses, and the row said at once that it is 2 am here"
+   },
+   {
+    "for": "Dates that hang on another date, such as a reminder before a renewal",
+    "option": "relative-date",
+    "why": "One date and the three that follow it moved with 4 presses, after a list of old and new days. In the date input with calendar the three followers alone took 9 presses"
    }
   ],
   "fixed": [
@@ -1924,6 +2160,60 @@
     "severity": "minor",
     "what": "A month with no day chosen was headed 24 days in July, and the sentence went on below",
     "fix": "The heading is complete: 22 days in July with room for 8"
+   },
+   {
+    "option": "relative-date",
+    "severity": "major",
+    "what": "Undo in the message after a move also wiped a date changed since then, without a word",
+    "fix": "Undo puts back only the dates that change touched, and a later value stays"
+   },
+   {
+    "option": "relative-date",
+    "severity": "major",
+    "what": "999 days was cut to 365 on the way to the button, and a day a year back was saved",
+    "fix": "Too large a number is refused with the limit; weeks stop at 52"
+   },
+   {
+    "option": "relative-date",
+    "severity": "major",
+    "what": "The number was not selected when the panel opened, so writing 999 gave 9993",
+    "fix": "The number is selected on opening and on each press"
+   },
+   {
+    "option": "relative-date",
+    "severity": "major",
+    "what": "31 june only said it does not read as a date",
+    "fix": "It says June has 30 days"
+   },
+   {
+    "option": "relative-date",
+    "severity": "minor",
+    "what": "On a phone the panel put the cursor in the number, which brings the keyboard up over the sheet",
+    "fix": "The focus goes to the switch at the top"
+   },
+   {
+    "option": "relative-date",
+    "severity": "minor",
+    "what": "On a phone the fields stood unevenly and jumped when the line under one changed",
+    "fix": "Every line has the same height"
+   },
+   {
+    "option": "relative-date",
+    "severity": "minor",
+    "what": "Two messages with Undo could stand on top of each other, the older one out of date",
+    "fix": "A new message replaces the old one"
+   },
+   {
+    "option": "relative-date",
+    "severity": "major",
+    "what": "Pressing the box again right after Enter dropped the selection, so the next date was added to the old one",
+    "fix": "The first press keeps the text selected; the second places the cursor"
+   },
+   {
+    "option": "type-or-pick",
+    "severity": "major",
+    "what": "Pressing the box again right after Enter or Escape dropped the selection: Friday 14 May25 may. After 6/7 it gave 6/731 june",
+    "fix": "The first press keeps the text selected, also while it asks which day; the second places the cursor"
    }
   ]
  }

@@ -4,21 +4,21 @@
 Filters with counts stay open beside the list; tick several to narrow it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Large collections with clear facts, such as shops, orders, documents, jobs and libraries
 - Avoid when: Searches return fewer than about 30 results, or the facts are missing for many of them
-- Gains: Shows what is in the results before anything is chosen; Several values in one group, several groups together; Every filter in use is a chip that can be taken off
+- Gains: Shows what is in the results before anything is chosen; Several values in one group, several groups together; Every filter in use is a chip that can be taken off; One tick was enough for most goals in the test
 - Costs: About a fifth of the page goes to filters, used or not; Needs clean, complete data in every field; Counting every value on every change is work for the server
 - Seen in: GitHub search
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/results-with-filter-sidebar.html (add `?state=no-match`, `?state=one-result`, `?state=failed`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/results-with-filter-sidebar.html (add `?state=filtered`, `?state=no-match`, `?state=one-result`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-with-filter-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-with-filter-sidebar-phone.jpg)
 
 ## Anatomy
 
 1. Header with the search field, as in the simple list. The results line up under the field
-2. Sidebar at the left, 232 px, with its own scroll: groups Kind, Date, Order status, Customer, Area. Each value is a checkbox, a name and a count at the right
-3. Long groups show the five largest values and "Show 12 more"
+2. Sidebar at the left, 232 px, stays in view and has its own scroll: groups Kind, Date, Order status, Customer, Area. Each value is a checkbox, a name and a count at the right
+3. Groups with more than six values show the five largest and "Show 6 more"
 4. Above the results: count, sort order, then one chip per filter in use ("Status To pack" with a cross) and Clear all
 5. The result rows and the numbered pages of the simple list
 
@@ -33,6 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Within a group: or. Between groups: and.
 - The counts in a group ignore the choices in that same group, so they say what ticking another value would add.
+- After a tick the list starts at its top again, while the sidebar stays where it was.
 - Values keep their order and place while people tick. A value that would give nothing stays, in grey, with 0.
 - Dates and statuses are in their natural order; customers and areas by count.
 - New words clear the filters, the same words keep them. The filters are in the address.
@@ -40,11 +41,11 @@ Rebuild it with the product's own components. Not tested yet.
 ## States
 
 - Default: nothing ticked, no chips
-- Filtered: three values in three groups, three chips
+- Filtered: four values in three groups, four chips and Clear all
 - Nothing left: "No results with these filters. The words are fine: standing desk has 178 results without them." Then which one filter to take off, with counts
 - One result: groups with a single value stay, so the page does not jump
 - Nothing found for the words: no sidebar
-- Failed: "The search did not work", the words are kept, Try again
+- Failed: "The search did not finish", the words are kept, Try again
 
 ## Keyboard
 
@@ -78,3 +79,11 @@ The sidebar goes. A Filters button with the number in use, and the sort order, s
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Simple results list](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
+
+## Tested by agents, not by people
+
+- Feel: You see what is there before you choose. One tick and the pile is small.
+- Reached 10 of 10 goals, 3.4 presses on average, ease 5.9 of 7
+- Easy: Counts beside every value, updated at once; Two statuses or two dates at the same time; Chips take single filters off again
+- Hard: On a phone every filter costs two presses more; Useful groups are below the fold of the sidebar
+- Verdict: ship

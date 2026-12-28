@@ -35,10 +35,12 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Any number can be open. The heading that was pressed never moves; only what is below it does
+- A double press on a heading leaves it open. Without this rule the second press closes it again, and it looks as if nothing happened
 - Open all becomes Close all only when every item is open. It does not animate
 - Leave out Open all with three items or fewer
 - Every item has an address of its own (#returns). A link from the page, an email or a chat opens it. The tint goes at the next press on a heading
 - Links inside an answer to another question open that one and move the focus to its heading
+- Copy link copies the whole address of the answer. If the browser does not allow it, the message shows the address and stays until it is closed
 - The browser's own search looks inside closed panels and opens the one it lands in. Use hidden=until-found with beforematch, or the native details element
 - On paper everything is open, without arrows and buttons
 - In a product, remember what was open while the visit lasts, so Back returns to the same page. The demo starts afresh
@@ -100,8 +102,8 @@ The same stack over the full width. Rows are at least 52 px high with 16 px text
 
 ## Tested by agents, not by people
 
-- Feel: Predictable: the headings say it all, one press opens, the same spot closes, and nothing above it moves.
-- Reached 10 of 10 goals, 1 presses on average, ease 6.7 of 7
-- Easy: Finding the topic from the headings alone; Closing: the heading stays under the pointer; Comparing two answers; Everything with Tab, Enter and Space
-- Hard: A double press opens and closes again, so it looks as if nothing happened; With all six open the page is long, and Close all is back at the top
+- Feel: No surprises: headings tell you where to press, the text opens right below, and the heading stays under the pointer.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6.7 of 7
+- Easy: Picking the right heading at once; Two answers open together, on a phone too; Closing on the same spot; A link in one answer opens the other one and tints it
+- Hard: With all six open the page is long, and Close all is back at the top; Going back after a link inside an answer leaves the page, because the demo does not change the address
 - Verdict: ship

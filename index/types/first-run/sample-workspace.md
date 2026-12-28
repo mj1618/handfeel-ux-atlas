@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Dates are moved so that today is always a normal day with work left
 - “Put it back” restores the sample at once, with undo
 - Services come along without prices, messages with their wording. Clients, jobs and invoices never do
-- The strip cannot be closed. It is the only thing that tells the two apart, along with the name in the menu
+- The strip cannot be closed. On a wide screen it stays in view. It is the only thing that tells the two apart, along with the name in the menu
 - After the start the sample stays in the menu. Nobody has to delete it
 - No reminders or emails are ever sent about the sample
 
@@ -56,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The strip takes two lines, with its buttons side by side, and scrolls away with the page only when the menu bar shows the name of the sample. “Try these” comes below the jobs. The form is a sheet from the bottom.
+The strip takes two lines, with its buttons side by side, and scrolls away with the page. The bar with the name “Sample company” stays. “Try these” comes below the jobs. The form is a sheet from the bottom.
 
 ## Accessibility
 

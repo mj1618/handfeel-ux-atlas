@@ -54,7 +54,11 @@
   .left { display: flex; align-items: baseline; gap: 10px; padding: var(--sp-3) 0; } .left b { font-size: 40px; line-height: 44px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; min-width: 86px; color: var(--text); } .left span { color: var(--text-muted); }
   #still .ui-dialog__body { display: grid; gap: var(--sp-2); }
   @media (max-width: 640px) { #still .ui-dialog__head { padding-top: var(--sp-5); } }
-  .none { padding: var(--sp-6) 0; border-top: 1px solid var(--line); }</style>
+  .none { padding: var(--sp-6) 0; border-top: 1px solid var(--line); }
+  .ui-stack > .child + .child { margin-top: 0; }
+  .goes { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: start; } .goes h2 { align-self: center; } .goes p { grid-column: 1 / -1; overflow-wrap: anywhere; } .goes .fine { margin-top: 4px; }
+  @media (max-width: 640px) { #b-pay .end { position: static; margin-inline: 0; padding: 0; border: 0; } #b-pay .end .ui-btn { flex: 1; } }
+</style>
 </head>
 <body>
 <div id="inside" hidden>
@@ -76,7 +80,8 @@
         <div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next"><span>Continue to payment</span></button><span class="fine" id="saved" role="status"></span></div>
       </form>
       <section id="b-pay" hidden>
-      <div class="ui-stack ui-stack--lg"><div class="child"><div><h2 tabindex="-1">How you pay</h2></div>
+      <div class="ui-stack ui-stack--lg"><div class="child"><div class="goes"><h2>Deliver to</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="change" aria-label="Change the delivery details">Change</button><p id="goes-to"></p><p class="fine" id="goes-note"></p></div></div>
+        <div class="child"><div><h2 tabindex="-1">How you pay</h2></div>
         <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How you pay"><label class="ui-choice"><input class="ui-radio" type="radio" name="card" checked><span class="ui-choice__text"><span>Card ending 4471</span><span class="ui-small ui-muted">Expires 09/28</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="card"><span class="ui-choice__text"><span>Pay on account</span><span class="ui-small ui-muted">We send an invoice, due in 30 days</span></span></label></div></div></div>
       <div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="pay"><span>Pay $554.75</span></button></div></section>
       <aside class="ui-aside"><div class="basket"><h2>Your order</h2>
@@ -138,7 +143,7 @@
   const floats = [id('demo')];
   const lift = () => { const host = $$('dialog:modal').at(-1) ?? document.body; for (const f of floats) { const was = f.dataset.on !== 'no'; if (f.parentNode !== host) host.append(f); if (was && !f.matches(':popover-open')) f.showPopover(); } };
   document.addEventListener('ui:open', lift); document.addEventListener('close', () => setTimeout(lift), true);
-  const go = (page, blank) => { const q = new URLSearchParams(location.search); q.delete('state'); location.href = page + '.html' + (q.size ? '?' + q : '') + (blank ? '#blank' : ''); };
+  const go = (page, hash) => { const q = new URLSearchParams(location.search); q.delete('state'); location.href = page + '.html' + (q.size ? '?' + q : '') + hash; };
   const head = (at) => { scrollTo(0, 0); (typeof at === 'string' ? $(at) : at)?.focus({ preventScroll: true }); };
 
   /* Errors sit under their field and are read out with it */
@@ -156,7 +161,8 @@
   const step = (name) => { id('b-details').hidden = name !== 'details'; id('b-pay').hidden = name !== 'pay'; id('b-done').hidden = name !== 'done'; id('b-cols').hidden = id('b-head').hidden = name === 'done'; if (name === 'pay') { id('b-title').textContent = 'Payment'; id('b-lead').textContent = 'Nothing is taken until you press Pay.'; } if (name === 'details') { id('b-title').textContent = 'Delivery details'; id('b-lead').textContent = 'Tell us where it goes. Then you pay.'; } };
   const say = (text) => { id('saved').textContent = text; };
   const notice = (kind, text, extra = '') => { const n = id('notice'); n.hidden = !text; n.className = 'ui-alert ui-alert--' + kind; n.innerHTML = text ? ui.icon(kind === 'good' ? 'check-circle' : 'alert') + '<div class="ui-alert__body">' + text + '</div>' + extra : ''; };
-  const pay = () => { step('pay'); notice('good', ''); head('#b-title'); };
+  const pay = () => { const v = (k) => id(k).value.trim(); id('goes-to').textContent = [v('company'), v('street'), (v('suburb') + ' ' + v('postcode')).trim()].filter(Boolean).join(', '); id('goes-note').textContent = v('note'); step('pay'); notice('good', ''); head('#b-title'); };
+  id('change').onclick = () => { step('details'); head('#b-title'); };
   id('pay').onclick = async () => { await busy(id('pay')); step('done'); id('paid').textContent = $('[name=card]').checked ? 'Paid $554.75 with the card ending 4471. The receipt goes to ' + MAIL + '.' : 'We send an invoice for $554.75 to ' + MAIL + ', due 27 January.'; head('#b-done h1'); };
 
   typed.note = 'The lift is out until Friday. Please ring when you arrive and we will come down to the';
@@ -197,7 +203,7 @@
   id('still').addEventListener('cancel', (e) => { e.preventDefault(); stay(); });
   id('leave').onclick = id('out').onclick = () => signedOut('asked');
   id('else').onclick = () => { pick('other'); id('in-pw').value = ''; wrong0(); id('out-title').textContent = 'Sign in'; id('out-text').textContent = ''; id('in-mail').focus(); };
-  id('forgot').onclick = () => go('link-in-the-mail', who === 'other');
+  id('forgot').onclick = () => go('link-in-the-mail', who === 'other' ? '#blank' : '#known');
   id('other-out').onclick = () => { signedOut('other'); id('else').click(); };
   id('signin').onsubmit = async (e) => {
     e.preventDefault(); const p = id('in-pw'), m = id('in-mail'), v = m.value.trim().toLowerCase(); wrong0();

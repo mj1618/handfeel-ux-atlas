@@ -86,11 +86,15 @@ function source() {
   const inlineLink = (el) => el.matches('a[href]') && getComputedStyle(el).display === 'inline' && el.parentElement && textOf(el.parentElement).length > textOf(el).length + 8;
 
   function targets() {
-    return interactive().filter((el) => !disabled(el)).map((el) => {
+    // What lies behind an open dialog cannot be pressed, and a divider to drag has its own rules.
+    return interactive().filter((el) => !disabled(el) && !behindModal(el) && !el.matches('[role=separator]')).map((el) => {
       const hidden = srOnly(el);
       // A hidden native input is used through its visible label.
       const label = hidden && [...(el.labels ?? [])].find((l) => visible(l) && !srOnly(l));
       const s = hidden && !label ? { w: 0, h: 0 } : hitSize(label || el);
+      // The line around a field belongs to it: an input that fills its frame is as high as the frame.
+      const frame = el.matches('input, select') && el.parentElement?.getBoundingClientRect();
+      if (frame && !s.covered && frame.height - s.h > 0 && frame.height - s.h <= 2.5) s.h = Math.round(frame.height);
       // A focusable reading or scrolling region is not something you aim at.
       const passive = !el.matches('button, a[href], input, select, textarea, summary, [role]') || el.matches('[role=region], [role=group], [role=img], [role=application], [role=document], [role=log], [role=list], [role=listbox], [role=grid], [role=tabpanel]');
       return { el: describe(el), w: s.w, h: s.h, min: Math.min(s.w, s.h), covered: !!s.covered, exempt: inlineLink(el) || passive || (hidden && !label) };

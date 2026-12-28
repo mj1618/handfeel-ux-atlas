@@ -4,14 +4,14 @@
 List at the left, pins at the right; move the map and the list follows.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Deliveries, homes, shops, venues and field visits, where near or far decides
 - Avoid when: Place is only one fact among many, or half of the results have no address
 - Gains: Shows at once what is close together; Moving the map is the filter; Pin and row show each other
-- Costs: More than half of the page goes to the map; Results without an address drop out of sight; Needs map tiles, addresses turned into points, and grouping
+- Costs: More than half of the page goes to the map; Results without an address need a second list: 56 of 178 here; Needs map tiles, addresses turned into points, and grouping
 - Seen in: ResortPass
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/results-on-a-map.html (add `?state=nothing-here`, `?state=no-place`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/results-on-a-map.html (add `?state=area-moved`, `?state=nothing-here`, `?state=no-place`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-on-a-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-on-a-map-phone.jpg)
 
 ## Anatomy
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Left, two fifths of the width at most: "122 on the map for standing desk", sort order, compact rows, Show 20 more
 3. Right: the map with place names. Pins closer together than 46 px are one dark pin with a number; a single result has the icon of its kind
 4. On the map: "Search as I move the map" with a tick, Whole city, zoom in and out
-5. At the end of the list: "56 results have no address, such as products. Show them"
+5. Right under the count: "56 results have no address, such as products. Show them". That list has Back to the map at its top
 
 ## Flow
 
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The shown area is in the address, so it can be shared and Back restores it.
 - A new search starts with the whole city again.
 - List and pins hold the same results. The list must be usable without the map.
-- Place names give way to pins, and are left out where they do not fit.
+- Place names give way to pins and to the tick box, and are left out where they do not fit.
 - Zooming with the wheel works over the map only.
 
 ## States
@@ -44,7 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Area moved: 31 in this area, and how many are outside it
 - Nothing in this area: "There are 122 results elsewhere on the map." and Show the whole city
 - No addresses: "None of these has an address", with Show them for a plain list
-- Failed: "The search did not work", Try again
+- Failed: "The search did not finish", Try again
 
 ## Keyboard
 
@@ -78,3 +78,12 @@ One at a time: the list first, with a floating Map button; the map fills the scr
 
 - [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
 - [Simple results list](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
+
+## Tested by agents, not by people
+
+- Feel: You point at a place and get its results. For anything without a place it is in the way.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 4.5 of 7
+- Easy: An area can be picked without knowing its name; List and pins always agree; Arrow keys, plus and minus work on the map
+- Hard: A third of the results are not on the map; At a desk the list has only two fifths of the width
+- Still open: The list of results without an address is shown beside an empty map.
+- Verdict: ship-with-caveats

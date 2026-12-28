@@ -25,6 +25,7 @@
   .rule { margin: 0; max-width: 34em; font-size: var(--fs-24); line-height: 46px; letter-spacing: -.012em; text-wrap: pretty; }
   .word { display: inline; margin: 0; padding: 3px 3px 2px; border: 0; border-bottom: 2px solid currentColor; border-radius: 4px 4px 0 0; background: none; color: var(--accent); font: inherit; font-weight: var(--fw-medium); letter-spacing: inherit; line-height: 32px; text-align: left; cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   .word:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); } .word.is-blank { color: var(--text-muted); font-weight: var(--fw-regular); border-bottom-style: dashed; } .word.is-missing { color: var(--bad); }
+  .hold { white-space: nowrap; } .hold > .word { white-space: normal; max-width: calc(100% - 8px); }
   .plus { display: inline-flex; vertical-align: 2px; margin-left: 2px; } .plus .ui-btn { border-style: dashed; border-color: var(--line-field); }
   .proof { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--text-muted); } .proof b { color: var(--text); font-weight: var(--fw-strong); }
   .edit { width: 300px; gap: 12px; } .edit:popover-open { display: grid; } .edit .ui-segment { justify-self: start; } .edit .ui-choices { gap: 0; } .edit .ui-choice { padding: 6px 0; } .edit__foot { display: flex; justify-content: space-between; gap: 8px; }
@@ -137,7 +138,10 @@
   const word = (key, text, blankOne, label) => `<button type="button" class="word${blankOne ? ' is-blank' : ''}${blankOne && missing ? ' is-missing' : ''}" id="w-${key}" data-word="${key}" data-ui-popover="edit" aria-label="${label}: ${esc(text)}">${esc(text)}</button>`;
   function draw(focus) {
     const ifs = R.ifs.map((c, i) => { const [lead, [, text]] = PHRASES[c.f].text(c); return `${i ? ' and ' : ' and '}${esc(lead)}${word(`if${i}`, text, blank(c), PHRASES[c.f].ask)}`; }).join('');
-    id('rule').innerHTML = `When ${word('event', EVENTS[R.event] ?? 'something happens', !R.event, 'When')}${ifs}, ${word('act', ACTS[R.act] ?? 'do something', !R.act, 'Then')}${R.tell === 'nobody' ? '' : ` and tell ${word('tell', TELL[R.tell], false, 'Tell')}`}. <span class="plus"><button class="ui-btn ui-btn--sm" id="and" data-ui-menu="m-and">${icon('plus', 'sm')}Add</button></span>`;
+    // a comma or full stop never starts a line: it stays with the word before it
+    const stop = (html, mark) => { const k = html.lastIndexOf('<button'); return `${html.slice(0, k)}<span class="hold">${html.slice(k)}${mark}</span>`; };
+    const lead = `When ${word('event', EVENTS[R.event] ?? 'something happens', !R.event, 'When')}${ifs}`, end = `${word('act', ACTS[R.act] ?? 'do something', !R.act, 'Then')}${R.tell === 'nobody' ? '' : ` and tell ${word('tell', TELL[R.tell], false, 'Tell')}`}`;
+    id('rule').innerHTML = `${stop(lead, ',')} ${stop(end, '.')} <span class="plus"><button class="ui-btn ui-btn--sm" id="and" data-ui-menu="m-and">${icon('plus', 'sm')}Add</button></span>`;
     $$('#rule [data-ui-popover], #rule [data-ui-menu]').forEach((b) => { b.setAttribute('aria-haspopup', b.dataset.uiMenu ? 'menu' : 'dialog'); b.setAttribute('aria-expanded', false); });
     const use = usable(R.ifs), hits = RECENT.filter((o) => use.every((c) => test(o, c))), done = R.event && R.act;
     id('proof').innerHTML = !done ? 'Press the underlined words to fill in the sentence.' : on ? `<span>On since today. It has <b>stopped nothing</b> so far.</span>` : R.event !== 'new' ? 'It starts with the next order. Earlier orders stay as they are.' : hits.length ? `<span>In the last 30 days this would have been <b>${plural(hits.length, 'order')}</b>, about ${Math.max(1, Math.round(hits.length / 4.3))} a week.</span><button class="ui-btn ui-btn--link" id="see">See them</button>` : '<span>In the last 30 days this would have been <b>no orders</b>.</span>';

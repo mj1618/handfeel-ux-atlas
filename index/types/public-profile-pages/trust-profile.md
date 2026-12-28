@@ -4,12 +4,12 @@
 Rating, finished jobs, answer time and checks first, with a booking box beside them.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Hiring, renting, lessons and selling between people who do not know each other.
 - Avoid when: Nothing is at stake between the two people. On a social site it turns members into scores.
 - Gains: Answers "can I rely on them?" on the first screen; Every figure has its number and date, so it can be judged; A bad review with a good answer builds more trust than none; Proof and request stand side by side
-- Costs: Hard on newcomers, who start with "None yet"; Checks and reviews have to be collected, renewed and guarded against fakes; People avoid honest low marks when both sides rate each other; Little of the person comes through
+- Costs: Hard on newcomers, who start with "None yet"; Checks and reviews have to be collected, renewed and guarded against fakes; The work comes last, two to three screens down; Little of the person comes through
 - Seen in: Airbnb
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/trust-profile.html (add `?state=new`, `?state=bad-review`, `?state=own`, `?state=private`, `?state=left`, `?state=company`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/trust-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/trust-profile-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. "What Fairfield has checked": each check with how and when
 4. "What clients say": average, five bars with counts, order (Newest, Lowest first), then the reviews with who, what and when
 5. "In Nerys’s own words": line, text, facts, people in common
-6. "Recent work": three pictures and "See all 41 projects"
+6. "Recent work": three pictures (four on a phone) with date and client under them, and "See all 41 projects"
 7. Side column that stays, 320 px: which service, between which dates, "Ask to book", and how the payment is protected
 
 ## Flow
@@ -92,3 +92,12 @@ The four figures become two by two. The request box becomes a bar at the bottom,
 - [Reviews-first seller page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/reviews-first-seller-page.md) in Seller pages in a marketplace: Score, star bars and newest reviews come first; products stand beside them.
 - [One-page profile with sections](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/one-page-profile-with-sections.md): Everything on one long page: about, work, services and reviews under each other.
 - [Property and rental listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md): Judge a home, room, vehicle or thing to hire from its page, then ask for it, book it or go and see it.
+
+## Tested by agents, not by people
+
+- Feel: Calm and factual. The doubt is answered before it is asked, and the bad news is as easy to find as the good.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.7 of 7
+- Easy: Four checks with how and when are on the first screen, at both widths; The worst review took one press; A bar with 0 cannot be pressed, and one with 1 shows that review
+- Hard: Her work is at the very end; Little on the first screen says what she has done lately
+- Still open: A second Ask to book for the same service replaces the first without saying so
+- Verdict: ship

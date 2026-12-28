@@ -190,10 +190,15 @@ document.addEventListener('DOMContentLoaded', () => {
     pop.addEventListener('keydown', (e) => { if (e.key !== 'Tab') return; const all = $$('button:not([tabindex="-1"])', pop), i = all.indexOf(document.activeElement); if ((e.shiftKey && i === 0) || (!e.shiftKey && i === all.length - 1)) { e.preventDefault(); (e.shiftKey ? input : all[0]).focus(); } });
 
     input.addEventListener('input', () => { live(); if (isOpen()) note.textContent = $('p', back)?.textContent || hint; }); // the calendar covers the line, so it says it too
-    input.addEventListener('focus', () => { if (date || input.hasAttribute('aria-invalid')) input.select(); }); // the next try replaces a finished date, and a refused one
+    /* The next try replaces a finished date, and a refused or unclear one. That stays so for the first press on a box that already has the focus; the second press places the cursor. */
+    let fresh = false, pressed = 0, kept = false; const whole = () => { input.select(); fresh = true; };
+    input.addEventListener('focus', () => { if (date || asking || input.hasAttribute('aria-invalid')) { input.select(); fresh = performance.now() - pressed > 300; } });
+    input.addEventListener('mousedown', (e) => { kept = fresh && document.activeElement === input; if (kept) e.preventDefault(); fresh = false; pressed = performance.now(); });
+    input.addEventListener('mouseup', (e) => { if (kept) e.preventDefault(); kept = false; }); // letting go would drop the selection too
+    input.addEventListener('input', () => { fresh = false; });
     input.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown') { e.preventDefault(); if (!isOpen()) btn.click(); else cal.focus(); }
-      if (e.key === 'Enter') { e.preventDefault(); if (settle()) { shut(); input.select(); } else if (asking) $('.which button', root).focus(); else { if (isOpen() && !readDate(input.value, { last }).month) shut(); input.select(); } } // out of the way: the reason stands under the box
+      if (e.key === 'Enter') { e.preventDefault(); if (settle()) { shut(); whole(); } else if (asking) $('.which button', root).focus(); else { if (isOpen() && !readDate(input.value, { last }).month) shut(); whole(); } } // out of the way: the reason stands under the box
     });
     input.addEventListener('blur', (e) => { const t = e.relatedTarget; if (!t || !ours(t) || t === x) settle(); });
     back.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) e.preventDefault(); }); // leaving the box must not redraw the choice under the press

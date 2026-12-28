@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-05-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relative date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { display: grid; justify-content: center; align-content: start; grid-template-columns: minmax(0, var(--w, 440px)); padding: 32px 24px; }
+  .card { margin: 0; padding: 24px; display: grid; gap: 16px; align-content: start; }
+  .back { margin: 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .back b { color: var(--text); font-weight: var(--fw-strong); }
+  .back.is-bad { color: var(--bad); }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
+
+  .wrap { --w: 752px; min-height: 640px; }
+  .dates { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; padding: 24px 28px 28px; }
+  /* The line under a box: what the date hangs on. For a date that follows another it is a button. */
+  .line { display: flex; gap: 6px; align-items: flex-start; min-height: 24px; padding: 2px 0; } .line > .ui-icon { margin-top: 2px; }
+  button.line { width: fit-content; max-width: 100%; margin: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 20px; text-align: left; cursor: pointer; }
+  button.line > span { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; } button.line:hover > span { text-decoration-color: currentColor; }
+  button.line > .ui-icon { color: var(--accent); }
+  .line .ui-btn--link { height: 20px; min-height: 0; padding-block: 0; font-size: var(--fs-13); line-height: 20px; vertical-align: top; position: relative; } .line .ui-btn--link::after { content: ""; position: absolute; inset: -4px -6px; }
+
+  .pop { width: 332px; padding: 12px; } .pop > header { display: none; }
+  .pop .ui-segment { display: flex; } .pop .ui-segment > button { flex: 1 1 auto; padding: 0 8px; }
+  .rule { display: grid; gap: 8px; margin-top: 12px; } .rule > div:not(.out) { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px; align-items: center; }
+  .rule .ui-stepper { width: 100%; } .rule .ui-stepper .ui-input { min-width: 0; flex: 1; }
+  .rule .ui-segment { height: 100%; } .rule .ui-segment > button { height: auto; }
+  .out { margin-top: 4px; padding: 12px 0; border-block: 1px solid var(--line); display: grid; gap: 10px; }
+  .out > p { margin: 0; } .out .day { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .out .ui-choice { font-size: var(--fs-13); }
+  .out .back { display: flex; align-items: center; gap: 6px; } .out .back:not(.is-bad) .ui-icon { color: var(--warn); }
+  .rule .ui-stepper:has(input[aria-invalid="true"]):has(input) { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 12px; } .foot > .ui-btn--primary { margin-left: auto; }
+  .month { margin-top: 12px; } .month .ui-cal { margin-inline: auto; } .month .foot { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); flex-wrap: nowrap; }
+  .month .ui-cal__day[aria-disabled] { color: color-mix(in oklab, var(--text-muted) 78%, var(--surface)); cursor: not-allowed; } .month .ui-cal__day[aria-disabled]:hover { background: none; }
+  .no { margin: 16px 0 4px; }
+
+  .moves { list-style: none; margin: 0; padding: 0; border-block: 1px solid var(--line); } .moves > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 10px 0; } .moves > li + li { border-top: 1px solid var(--line); }
+  .moves .ui-choice { min-width: 0; } .fromto { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; } .fromto > span:first-child { color: var(--text-muted); } .fromto > .ui-icon { color: var(--text-muted); } .fromto > b { font-weight: var(--fw-strong); min-width: 88px; }
+  .moves .flag { grid-column: 1 / -1; margin: 0; padding-left: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-13); line-height: 20px; } .flag > span { display: flex; gap: 6px; align-items: center; } .flag .ui-icon { color: var(--warn); }
+
+  @media (max-width: 760px) { .wrap { --w: 440px; } .dates { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .dates { padding: 16px 16px 8px; gap: 4px; } .line, button.line { min-height: 44px; padding: 6px 0 8px; } .line .ui-btn--link::after { inset: -12px -10px; }
+    .pop[popover] { inset: auto 0 0 !important; width: 100vw; max-width: none; max-height: 92dvh; overflow-y: auto; padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; animation: ui-sheet var(--dur-3) var(--ease-out); }
+    .pop::backdrop { background: color-mix(in srgb, var(--text) 40%, transparent); }
+    .pop > header { display: flex; align-items: center; padding: 0 0 4px; } .pop > header > b { flex: 1; font-weight: var(--fw-strong); }
+    .pop .ui-segment > button { min-height: 40px; } .rule > div:not(.out) { grid-template-columns: 148px minmax(0, 1fr); }
+    .moves > li { grid-template-columns: minmax(0, 1fr); } .fromto { padding-left: 30px; } .moves .flag { padding-left: 28px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="ui-card card dates" id="dates"></div></main>
+<div class="ui-popover pop" id="pop" popover="auto" role="dialog"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="moves" data-ui-strict>
+  <button class="ui-sheet__grip" type="button" aria-label="Cancel"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="m-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Cancel"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p id="m-lead"></p><ul class="moves" id="m-list"></ul><p class="ui-small" id="m-rest"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="m-go" data-ui-close="move" autofocus></button></div>
+</dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { icon, say } = ui, D = ui.date, today = D.today(), YEAR = today.getFullYear();
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const make = (y, m, d) => new Date(y, m, d, 12), iso = D.iso, from = D.fromIso;
+  const gap = (a, b) => Math.round((b - a) / 864e5);
+  const year = (d) => (d.getFullYear() === YEAR ? '' : ` ${d.getFullYear()}`);
+  const long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}${year(d)}`;
+  const short = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year(d)}`;
+  /* How far away: exact for three weeks, then in weeks, then in months */
+  function away(d) {
+    const n = gap(today, d), a = Math.abs(n);
+    if (a < 2) return ['today', n > 0 ? 'tomorrow' : 'yesterday'][a];
+    const w = Math.round(a / 7), m = Math.round(a / 30.4);
+    const t = a < 21 ? `${a} days` : a < 60 ? `${a % 7 ? 'about ' : ''}${w} weeks` : a < 700 ? `about ${m} months` : `about ${Math.round(a / 365.25)} years`;
+    return n > 0 ? `in ${t}` : `${t} ago`;
+  }
+
+  /* A month. Days that cannot be chosen stay reachable, so the keyboard never falls into a hole and each can say why. */
+  function calendar(el, { value = null, at = value ?? today, first = today, last, why = () => '', cell, onPick, onMove, onMonth }) {
+    let view = make(at.getFullYear(), at.getMonth(), 1);
+    const monthOf = (d) => d.getFullYear() * 12 + d.getMonth();
+    const no = (d) => (d < first && iso(d) !== iso(first) ? 'past' : last && d > last && iso(d) !== iso(last) ? 'later' : why(d));
+    function draw(focus) {
+      const was = document.activeElement, held = el.contains(was) && was.dataset.go; focus ||= el.contains(was) && !held; // drawing again never drops the focus
+      const lead = (view.getDay() + 6) % 7, count = make(view.getFullYear(), view.getMonth() + 1, 0).getDate(), name = `${D.MONTHS[view.getMonth()]} ${view.getFullYear()}`; let rows = '';
+      for (let i = -lead; i < count; i += 7) rows += `<tr>${Array.from({ length: 7 }, (_, k) => {
+        if (i + k < 0 || i + k >= count) return '<td></td>';
+        const d = D.addDays(view, i + k), v = iso(d), on = value && v === iso(value), reason = no(d), c = cell?.(d, reason) ?? {};
+        return `<td role="gridcell" aria-selected="${!!on}"><button type="button" class="ui-cal__day${on ? ' is-picked' : ''} ${c.cls ?? ''}" data-day="${v}" tabindex="${v === iso(at) ? 0 : -1}" aria-label="${long(d)}${c.label ? `, ${c.label}` : ''}"${v === iso(today) ? ' aria-current="date"' : ''}${reason ? ' aria-disabled="true"' : ''}>${c.html ?? d.getDate()}</button></td>`;
+      }).join('')}</tr>`;
+      const go = (n, label, i, off) => `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-go="${n}" aria-label="${label}"${off ? ' aria-disabled="true"' : ''}>${icon(i)}</button>`;
+      el.innerHTML = `<div class="ui-cal__month"><div class="ui-cal__head">${go(-1, 'Month before', 'chevron-left', monthOf(view) <= monthOf(first))}<span class="ui-cal__title" aria-live="polite">${name}</span>${go(1, 'Next month', 'chevron-right', last && monthOf(view) >= monthOf(last))}</div><table role="grid" aria-label="${name}"><thead><tr>${[1, 2, 3, 4, 5, 6, 0].map((k) => `<th scope="col" aria-label="${D.DAYS[k]}">${D.DAYS[k].slice(0, 2)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+      if (!$('[data-day][tabindex="0"]', el)) ($('[data-day]:not([aria-disabled])', el) ?? $('[data-day]', el)).tabIndex = 0;
+      if (focus) $(`[data-day="${iso(at)}"]`, el)?.focus(); else if (held) $(`[data-go="${held}"]`, el).focus();
+    }
+    const page = (n) => { view = D.addMonths(view, n); onMonth?.(view); };
+    const move = (d, focus) => { at = d; const n = monthOf(d) - monthOf(view); if (n) page(n); draw(focus); };
+    el.addEventListener('click', (e) => {
+      const g = e.target.closest('[data-go]'), b = e.target.closest('[data-day]');
+      if (g) { if (g.getAttribute('aria-disabled')) return; const n = g.dataset.go; page(+n); draw(); }
+      else if (b) { const d = from(b.dataset.day), r = no(d); at = d; if (r) { draw(true); onMove?.(d, r, true); } else { value = d; draw(true); onPick(d); } }
+    });
+    el.addEventListener('keydown', (e) => {
+      if (!e.target.matches('[data-day]') || e.altKey || e.metaKey || e.ctrlKey) return; at = from(e.target.dataset.day);
+      const w = (at.getDay() + 6) % 7, m = e.shiftKey ? 12 : 1;
+      const d = { ArrowLeft: () => D.addDays(at, -1), ArrowRight: () => D.addDays(at, 1), ArrowUp: () => D.addDays(at, -7), ArrowDown: () => D.addDays(at, 7), PageUp: () => D.addMonths(at, -m), PageDown: () => D.addMonths(at, m), Home: () => D.addDays(at, -w), End: () => D.addDays(at, 6 - w) }[e.key]?.();
+      if (!d) return; e.preventDefault();
+      if (monthOf(d) < monthOf(first) || (last && monthOf(d) > monthOf(last))) return;
+      move(d, true); onMove?.(d, no(d), false);
+    });
+    draw();
+    return { no, move, draw, focus: () => $('[data-day][tabindex="0"]', el).focus({ focusVisible: true }), set(d) { value = d; if (d) at = d; move(at); }, unset() { value = null; draw(); }, get view() { return view; } };
+  }
+
+  /* The dates of one record. A date either has a day of its own, or a rule: so many days before or after another one. One level only. */
+  const esc = ui.escape, cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const F = {
+    launch: { name: 'Launch', date: make(YEAR, 5, 18) },
+    invite: { name: 'Invitations', rule: { n: 4, unit: 'weeks', dir: 'before', from: 'launch', shift: false } },
+    check: { name: 'Final check', rule: { n: 3, unit: 'days', dir: 'before', from: 'launch', shift: false } },
+    follow: { name: 'Follow-up call', rule: { n: 1, unit: 'weeks', dir: 'after', from: 'launch', shift: false } },
+    press: { name: 'Press release', date: make(YEAR, 5, 3) },
+    venue: { name: 'Venue booking', date: make(YEAR, 3, 23), done: true },
+  };
+  const ids = Object.keys(F), followers = (id) => ids.filter((k) => F[k].rule?.from === id && !F[k].done);
+  const weekend = (d) => d.getDay() % 6 === 0, count = (n) => `${n} ${n === 1 ? 'date' : 'dates'}`;
+  /* The day a rule gives. On a weekend, and only when asked to: the Friday before for "before", the Monday after for "after". */
+  const offWeekend = (d, dir) => { while (weekend(d)) d = D.addDays(d, dir === 'before' ? -1 : 1); return d; };
+  function reckon(r, anchor = F[r.from].date) {
+    if (!anchor) return { date: null };
+    const raw = D.addDays(anchor, r.n * (r.unit === 'weeks' ? 7 : 1) * (r.dir === 'before' ? -1 : 1));
+    return { raw, date: r.shift ? offWeekend(raw, r.dir) : raw };
+  }
+  const most = (unit) => (unit === 'weeks' ? 52 : 365), tooFar = (unit) => `At most ${most(unit)} ${unit}, about a year`;
+  const inWords = (r) => (r.n ? `${r.n} ${r.n === 1 ? r.unit.slice(0, -1) : r.unit} ${r.dir} ${F[r.from].name}` : `Same day as ${F[r.from].name}`);
+  const instead = (d, dir) => short(offWeekend(d, dir)), dayName = (d) => D.DAYS[d.getDay()];
+  const work = () => ids.forEach((k) => { if (F[k].rule && !F[k].done) F[k].date = reckon(F[k].rule).date; });
+  const keep = () => Object.fromEntries(ids.map((k) => [k, { ...F[k], rule: F[k].rule && { ...F[k].rule } }]));
+  /* Undo puts back what this change touched. A date that was changed again since then keeps its later value. */
+  const restore = (was, now, k) => { const same = (a, b) => JSON.stringify(a) === JSON.stringify(b); ids.forEach((x) => { if (!same(was[x], now[x]) && same(F[x], now[x])) F[x] = was[x]; }); work(); draw(); input(k).focus({ preventScroll: true }); };
+
+  /* Reads a day, or a rule such as "3 days before launch" */
+  function read(text, id) {
+    const s = text.trim(); let m;
+    if ((m = /^(\d{1,9}) ?(d|days?|w|weeks?) (before|after)(?: (.+))?$/i.exec(s))) {
+      const to = m[4]?.toLowerCase(), from = to && ids.find((k) => F[k].name.toLowerCase().startsWith(to));
+      if (!from) return { bad: to ? `There is no date called ${esc(m[4])} here.` : `${cap(m[3].toLowerCase())} which date? Add a name, such as Launch.` };
+      const no = cannot(id, from), unit = m[2][0].toLowerCase() === 'w' ? 'weeks' : 'days'; if (+m[1] > most(unit)) return { bad: `${tooFar(unit)}.` };
+      return no ? { bad: no } : { rule: { n: +m[1], unit, dir: m[3].toLowerCase(), from, shift: false } };
+    }
+    const w = /^([a-z]{3,}),? (?=\d)/i.exec(s), wd = w ? D.DAYS.findIndex((x) => x.toLowerCase().startsWith(w[1].toLowerCase())) : -1;
+    const d = D.parse(wd >= 0 ? s.slice(w[0].length) : s);
+    if (!d) { const p = /^(\d{1,2})(?:st|nd|rd|th)? ([a-z]{3,})/i.exec(wd >= 0 ? s.slice(w[0].length) : s), mo = p ? D.MONTHS.findIndex((x) => x.toLowerCase().startsWith(p[2].toLowerCase())) : -1, last = mo < 0 ? 0 : make(YEAR, mo + 1, 0).getDate();
+      if (last && +p[1] > last) return { bad: `${D.MONTHS[mo]} has ${last} days.` }; }
+    if (!d) return { bad: 'That does not read as a date. Try 4 june, or 3 days before launch.' };
+    if (wd >= 0 && d.getDay() !== wd) return { bad: `${d.getDate()} ${D.MONTHS[d.getMonth()]} is a ${dayName(d)}.` };
+    return gap(today, d) < 0 ? { bad: `${long(d)} has passed.` } : { d };
+  }
+  /* Why one date may not count from another. This is also what makes a circle impossible. */
+  function cannot(id, from) {
+    const n = followers(id).length;
+    if (n) return `${count(n)} ${n === 1 ? 'counts' : 'count'} from ${F[id].name}, so ${F[id].name} needs a day of its own.`;
+    if (id === from) return `${F[id].name} cannot count from itself.`;
+    return F[from].rule ? `${F[from].name} counts from ${F[F[from].rule.from].name} itself. Count from ${F[F[from].rule.from].name} instead.` : '';
+  }
+
+  /* ---- the fields ---- */
+  const box = $('#dates');
+  box.innerHTML = ids.map((k) => `<div class="ui-field" data-f="${k}"><label class="ui-label" for="${k}-in">${F[k].name}</label>
+    <div class="ui-control"><input class="ui-input" id="${k}-in" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="${k}-line"${F[k].done ? ' disabled' : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-open aria-label="Change ${F[k].name}" aria-haspopup="dialog" aria-expanded="false"${F[k].done ? ' disabled' : ''}>${icon('calendar')}</button></div>
+    <div id="${k}-line"></div></div>`).join('');
+  const root = (k) => $(`[data-f="${k}"]`), input = (k) => $(`#${k}-in`);
+  const dirty = new Set();
+  function line(k, html, bad) { $(`#${k}-line`).innerHTML = `<p class="back line${bad ? ' is-bad' : ''}">${bad ? icon('alert', 'sm') : ''}<span>${html}</span></p>`; input(k).toggleAttribute('aria-invalid', false); if (bad) input(k).setAttribute('aria-invalid', true); }
+  function drawOne(k) {
+    const f = F[k], n = followers(k).length; dirty.delete(k); input(k).value = f.date ? long(f.date) : '';
+    if (f.done) { line(k, 'Done, so it no longer moves'); $(`#${k}-line p`).insertAdjacentHTML('afterbegin', icon('check', 'sm')); return; }
+    if (f.rule) {
+      line(k, ''); const { raw, date } = reckon(f.rule), extra = !date ? ', no date yet' : raw - date ? `, moved off a ${dayName(raw)}` : gap(today, date) < 0 ? ', has passed' : '';
+      $(`#${k}-line`).innerHTML = `<button type="button" class="line" data-rule aria-label="${inWords(f.rule)}${extra}. Change what ${f.name} counts from">${icon('link', 'sm')}<span>${inWords(f.rule)}${extra}</span></button>`; return;
+    }
+    if (f.left) { line(k, `No longer follows ${F[f.left.from].name}. <button type="button" class="ui-btn ui-btn--link" data-again>Undo</button>`); return; }
+    line(k, n ? (f.date ? `${count(n)} ${n === 1 ? 'counts' : 'count'} from this` : `${count(n)} ${n === 1 ? 'waits' : 'wait'} for this day`) : f.date ? cap(away(f.date)) : 'Type 4 june, or 3 days before launch');
+  }
+  const draw = () => ids.forEach(drawOne);
+
+  const told = (text, act) => { $$('.ui-toast').forEach((t) => t.remove()); ui.toast(text, act); }; // one Undo at a time, for the last change
+  /* ---- a change: at once, unless other dates would move. Then they are listed first. ---- */
+  function set(k, next, back = input(k)) {
+    const f = F[k], was = keep(), n = followers(k).length, d = next.rule ? reckon(next.rule).date : next.d ?? null;
+    if (!next.rule && iso(d) === iso(f.date) && !(f.rule && next.untie)) { drawOne(k); return; }
+    if (n && f.date) { review(k, d, back); return; }
+    const old = f.rule; f.rule = next.rule ?? null; f.date = d; f.left = old && !next.rule ? { ...old } : null;
+    work(); draw();
+    if (n) { const now = keep(); told(`${count(n)} filled in from ${f.name}`, { action: 'Undo', onAction: () => restore(was, now, k) }); }
+    say(f.rule ? `${f.name}: ${inWords(f.rule)}, ${d ? long(d) : 'no date yet'}` : f.left ? `${f.name}: ${d ? long(d) : 'no date'}. No longer follows ${F[old.from].name}` : `${f.name}: ${d ? long(d) : 'no date'}`);
+  }
+
+  const dlg = $('#moves'); let plan = null, asked = 0;
+  dlg.addEventListener('click', (e) => { if (performance.now() - asked < 400) { e.preventDefault(); e.stopPropagation(); } }, true); // a held Enter or a double press must not answer a question nobody has read
+  function review(k, d, back) {
+    plan = { k, d, back, rows: followers(k).map((id) => ({ id, on: true, shift: F[id].rule.shift })) };
+    const name = F[k].name, n = d ? gap(F[k].date, d) : 0;
+    $('#m-title').textContent = d ? `${count(plan.rows.length)} ${plan.rows.length === 1 ? 'moves' : 'move'} with ${name}` : `${count(plan.rows.length)} ${plan.rows.length === 1 ? 'counts' : 'count'} from ${name}`;
+    $('#m-lead').innerHTML = d ? `${name} goes from ${short(F[k].date)} to <b>${short(d)}</b>, ${Math.abs(n)} ${Math.abs(n) === 1 ? 'day' : 'days'} ${n > 0 ? 'later' : 'earlier'}. Untick a date to leave it where it is.` : `Without a day for ${name} they have no day either. Untick a date to keep it.`;
+    const still = ids.filter((x) => F[x].done && F[x].date);
+    $('#m-rest').textContent = still.map((x) => `${F[x].name} is done and stays on ${short(F[x].date)}.`).join(' ');
+    rows(); asked = performance.now(); ui.open(dlg);
+  }
+  function rows() {
+    const { k, d } = plan, on = plan.rows.filter((r) => r.on).length;
+    $('#m-list').innerHTML = plan.rows.map((r, i) => {
+      const f = F[r.id], c = reckon({ ...f.rule, shift: r.shift }, d), gone = c.date && gap(today, c.date) < 0;
+      const flag = !r.on ? '' : gone ? `<p class="flag"><span>${icon('alert', 'sm')}${short(c.date)} has already passed</span></p>`
+        : c.date && weekend(c.date) ? `<p class="flag"><span>${icon('alert', 'sm')}That is a ${dayName(c.date)}</span><button type="button" class="ui-btn ui-btn--sm" data-shift="${i}">Use ${instead(c.raw, f.rule.dir)}</button></p>`
+        : r.shift && c.raw && c.raw - c.date ? `<p class="flag ui-muted"><span>Moved off a ${dayName(c.raw)}</span><button type="button" class="ui-btn ui-btn--sm" data-shift="${i}">Use ${short(c.raw)}</button></p>` : '';
+      return `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-on="${i}"${r.on ? ' checked' : ''}><span class="ui-choice__text"><span>${f.name}</span><span class="ui-small ui-muted">${r.on ? inWords(f.rule) : `Will no longer follow ${F[k].name}`}</span></span></label>
+        <span class="fromto">${r.on ? `<span><span class="ui-sr">from </span>${f.date ? short(f.date) : 'No date'}</span>${icon('arrow-right', 'sm')}<b><span class="ui-sr">to </span>${c.date ? short(c.date) : 'No date yet'}</b>` : `<span>Stays</span><b>${short(f.date)}</b>`}</span>${flag}</li>`;
+    }).join('');
+    $('#m-go').textContent = `${d ? 'Move' : 'Clear'} ${on ? `${F[k].name} and ${count(on)}` : `only ${F[k].name}`}`;
+  }
+  $('#m-list').addEventListener('change', (e) => { const i = e.target.dataset.on; plan.rows[i].on = e.target.checked; rows(); $(`[data-on="${i}"]`).focus(); });
+  $('#m-list').addEventListener('click', (e) => { const b = e.target.closest('[data-shift]'); if (!b) return; const r = plan.rows[b.dataset.shift]; r.shift = !r.shift; rows(); ($(`[data-shift="${b.dataset.shift}"]`) ?? $('#m-go')).focus(); });
+  dlg.addEventListener('close', () => {
+    const { k, d, back } = plan;
+    if (dlg.returnValue === 'move') {
+      const was = keep(), on = plan.rows.filter((r) => r.on).length;
+      plan.rows.forEach((r) => { const f = F[r.id]; if (r.on) f.rule.shift = r.shift; else { f.left = f.rule; f.rule = null; } });
+      F[k].date = d; work(); draw(); const now = keep();
+      told(`${F[k].name}${on ? ` and ${count(on)}` : ''} ${d ? 'moved' : 'cleared'}`, { action: 'Undo', onAction: () => restore(was, now, k) });
+    } else draw(); // nothing was saved: the box shows the old day again
+    back.focus({ preventScroll: true }); if (back.matches('input')) back.select(); // the next try replaces the day
+  });
+
+  /* ---- typing in a box ---- */
+  function settle(k) {
+    if (!dirty.has(k)) return true; const text = input(k).value;
+    if (!text.trim()) { set(k, { d: null, untie: true }); return true; }
+    const r = read(text, k); if (r.bad) { line(k, r.bad, true); return false; }
+    set(k, r.rule ? r : { d: r.d, untie: true }); return true;
+  }
+  box.addEventListener('input', (e) => {
+    const k = e.target.closest('[data-f]').dataset.f, r = e.target.value.trim() ? read(e.target.value, k) : null; dirty.add(k);
+    const d = r?.rule ? reckon(r.rule).date : r?.d;
+    line(k, r?.rule ? `<b>${d ? long(d) : 'No date yet'}</b>, ${inWords(r.rule)}` : d ? `<b>${long(d)}</b>, ${away(d)}` : / has \d+ days/.test(r?.bad) ? r.bad : r ? 'Keep writing: 4 june, or 3 days before launch' : 'Empty: no date');
+  });
+  /* The next try replaces the whole text. That stays so for the first press on a box that already has the focus; the second press places the cursor. */
+  let fresh = null, pressed = 0, kept = false; const whole = (i) => { i.select(); fresh = i; };
+  box.addEventListener('focusin', (e) => { if (e.target.matches('.ui-input')) { e.target.select(); fresh = performance.now() - pressed > 300 ? e.target : null; } });
+  box.addEventListener('mousedown', (e) => { kept = fresh === e.target && document.activeElement === fresh; if (kept) e.preventDefault(); fresh = null; pressed = performance.now(); });
+  box.addEventListener('mouseup', (e) => { if (kept) e.preventDefault(); kept = false; }); // letting go would drop the selection too
+  box.addEventListener('input', () => { fresh = null; });
+  box.addEventListener('focusout', (e) => { const k = e.target.closest('[data-f]')?.dataset.f; if (k && !root(k).contains(e.relatedTarget)) settle(k); });
+  box.addEventListener('keydown', (e) => {
+    if (!e.target.matches('.ui-input')) return; const k = e.target.closest('[data-f]').dataset.f;
+    if (e.key === 'Enter') { e.preventDefault(); settle(k); if (!dlg.open) whole(input(k)); }
+    if (e.key === 'Escape' && dirty.has(k)) { drawOne(k); whole(input(k)); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (settle(k) && !dlg.open) open(k, input(k)); }
+  });
+
+  /* ---- the panel: pick a day, or count from another date ---- */
+  const phone = () => matchMedia('(max-width: 640px)').matches;
+  const pop = $('#pop'); let at = null, by = null, r = null, was = null;
+  document.addEventListener('pointerdown', () => { was = pop.matches(':popover-open') ? at : null; }, true);
+  box.addEventListener('click', (e) => {
+    const k = e.target.closest('[data-f]')?.dataset.f, b = e.target.closest('[data-open], [data-rule]'); if (!k) return;
+    if (e.target.closest('[data-again]')) { const left = F[k].left; F[k].left = null; set(k, { rule: left }); $('[data-rule]', root(k)).focus(); return; }
+    if (!b || (was === k && e.detail)) { was = null; return; }
+    if (settle(k) && !dlg.open) open(k, b);
+  });
+  function open(k, from, focus = true) {
+    at = k; by = from; const first = ids.find((x) => !cannot(k, x));
+    r = F[k].rule ? { ...F[k].rule } : F[k].left ? { ...F[k].left } : { n: 1, unit: 'weeks', dir: 'before', from: first, shift: false };
+    pop.setAttribute('aria-label', F[k].name); $('[data-open]', root(k)).setAttribute('aria-expanded', true);
+    pop.innerHTML = `<header><b>${F[k].name}</b><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-shut aria-label="Close">${icon('x')}</button></header>
+      <span class="ui-segment" role="group" aria-label="How to set ${F[k].name}"><button type="button" data-way="day">Pick a day</button><button type="button" data-way="rule">Count from another date</button></span><div id="way"></div>`;
+    way(F[k].rule ? 'rule' : 'day'); ui.show(pop, root(k), { align: 'start' });
+    if (focus) (F[k].rule ? (phone() ? $('[data-way="rule"]', pop) : $('#n')) : // on a phone the number would bring the keyboard up over the sheet
+       $('[data-day][tabindex="0"]', pop)).focus({ focusVisible: false });
+  }
+  function way(which) {
+    $$('[data-way]', pop).forEach((b) => b.setAttribute('aria-pressed', b.dataset.way === which));
+    const el = $('#way'), f = F[at];
+    if (which === 'day') {
+      el.innerHTML = `<div class="month"><div class="ui-cal"></div><div class="foot"><p class="back" role="status"></p>${f.date || f.rule ? '<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-none>No date</button>' : ''}</div></div>`;
+      const note = $('.back', el); note.textContent = f.rule ? `A day picked here stops following ${F[f.rule.from].name}` : f.date ? `${short(f.date)}, ${away(f.date)}` : 'No date yet';
+      calendar($('.ui-cal', el), { value: f.date, at: f.date && f.date >= today ? f.date : today, onPick: (d) => done({ d, untie: true }), onMove: (d, no) => { note.textContent = no ? `${short(d)} has passed.` : `${short(d)}, ${away(d)}`; } });
+    } else {
+      const no = cannot(at, r.from);
+      if (no) { el.innerHTML = `<p class="back no">${no}</p>`; return; }
+      const two = (name, a, b, on) => `<span class="ui-segment" role="group" aria-label="${name}">${[a, b].map((x) => `<button type="button" data-set="${x}" aria-pressed="${x === on}">${x}</button>`).join('')}</span>`;
+      el.innerHTML = `<div class="rule"><div><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${icon('minus', 'sm')}</button><input class="ui-input" id="n" type="number" inputmode="numeric" min="0" max="${most(r.unit)}" value="${r.n}" aria-label="How many" aria-describedby="gives"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${icon('plus', 'sm')}</button></div>${two('Unit', 'days', 'weeks', r.unit)}</div>
+        <div>${two('Before or after', 'before', 'after', r.dir)}<span class="ui-select"><select id="from" aria-label="Which date">${ids.filter((x) => x !== at).map((x) => `<option value="${x}"${x === r.from ? ' selected' : ''}${F[x].rule ? ' disabled' : ''}>${F[x].name}${F[x].rule ? ` (counts from ${F[F[x].rule.from].name})` : F[x].date ? `, ${short(F[x].date)}` : ', no date yet'}</option>`).join('')}</select></span></div>
+        <div class="out"><p role="status" id="gives"></p><label class="ui-choice"><input class="ui-check" type="checkbox" id="shift"${r.shift ? ' checked' : ''}><span id="shift-t"></span></label></div></div>
+        <div class="foot">${f.rule ? '<button type="button" class="ui-btn ui-btn--ghost" data-stop>Stop following</button>' : ''}<button type="button" class="ui-btn ui-btn--primary" data-use></button></div>`;
+      gives();
+    }
+    if (pop.matches(':popover-open')) ui.place(pop, root(at), { align: 'start' });
+  }
+  /* The day it comes to, while choosing. A number that is too large is never cut down to fit: it is refused, with the limit. */
+  const fits = () => Number.isInteger(r.n) && r.n <= most(r.unit);
+  function gives() {
+    const ok = fits(), c = ok ? reckon(r) : null, d = c?.date, target = r.dir === 'before' ? 'Friday' : 'Monday', name = F[r.from].name;
+    const more = !c ? '' : !d ? `It gets a day when ${name} does` : c.raw - d ? `${short(c.raw)} is a ${dayName(c.raw)}` : gap(today, d) < 0 ? 'This has already passed' : weekend(d) ? `This is a ${dayName(d)}` : cap(away(d));
+    $('#gives').innerHTML = `<span class="day">${!c ? (r.n === null ? 'How many?' : 'Too far away') : d ? long(d) : 'No date yet'}</span><span class="back${ok || r.n === null ? '' : ' is-bad'}">${!ok && r.n !== null ? `${icon('alert', 'sm')} ` : ''}${d && (c.raw - d || gap(today, d) < 0 || weekend(d)) ? `${icon('alert', 'sm')} ` : ''}${more || (r.n === null ? `Write a whole number, 0 to ${most(r.unit)}` : tooFar(r.unit))}</span>`;
+    $('#n').max = most(r.unit); if (ok) $('#n').removeAttribute('aria-invalid'); else $('#n').setAttribute('aria-invalid', true);
+    $('#shift-t').textContent = `If it falls on a weekend, use the ${target} ${r.dir === 'before' ? 'before' : 'after'}`;
+    $('[data-use]', pop).textContent = d ? `Use ${short(d)}` : `Count from ${name}`;
+  }
+  function done(next) { const k = at, back = by, rest = phone() ? $('[data-open]', root(k)) : input(k); pop.hidePopover(); set(k, next); if (!dlg.open) (back.isConnected ? back : $('[data-rule]', root(k)) ?? rest).focus({ preventScroll: true }); else plan.back = back.isConnected ? back : rest; }
+  const use = () => { if (fits()) done({ rule: r }); else { $('#n').focus(); $('#n').select(); } };
+  pop.addEventListener('focusin', (e) => { if (e.target.id === 'n') e.target.select(); }); // the next number replaces this one
+  pop.addEventListener('mousedown', (e) => { if (e.target.id === 'n' && document.activeElement === e.target) { e.preventDefault(); e.target.select(); } });
+  pop.addEventListener('mouseup', (e) => { if (e.target.id === 'n') e.preventDefault(); });
+  pop.addEventListener('input', (e) => { if (e.target.id === 'n') { const v = e.target.value; r.n = v !== '' && +v >= 0 && Number.isInteger(+v) ? +v : null; gives(); } });
+  pop.addEventListener('change', (e) => { if (e.target.id === 'from') r.from = e.target.value; else if (e.target.id === 'shift') r.shift = e.target.checked; else return; gives(); });
+  pop.addEventListener('click', (e) => {
+    const s = e.target.closest('[data-set]'), w = e.target.closest('[data-way]');
+    if (w) way(w.dataset.way);
+    else if (s) { if (/s$/.test(s.dataset.set)) r.unit = s.dataset.set; else r.dir = s.dataset.set; $$('[data-set]', s.parentElement).forEach((b) => b.setAttribute('aria-pressed', b === s)); gives(); }
+    else if (e.target.closest('[data-use]')) use();
+    else if (e.target.closest('[data-stop]')) done({ d: F[at].date, untie: true });
+    else if (e.target.closest('[data-none]')) done({ d: null, untie: true });
+    else if (e.target.closest('[data-shut]')) { pop.hidePopover(); by.focus(); }
+  });
+  pop.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'n') { e.preventDefault(); use(); } if (e.key === 'Escape') { e.preventDefault(); pop.hidePopover(); by.focus(); } });
+  pop.addEventListener('toggle', (e) => { if (e.newState === 'closed') $$('[data-open]').forEach((b) => b.setAttribute('aria-expanded', false)); });
+
+  const S = new URLSearchParams(location.search).get('state') ?? 'open';
+  if (S === 'no-date-yet') F.launch.date = null;
+  work(); draw();
+  if (S === 'open') open('check', $('[data-rule]', root('check')), false);
+  if (S === 'weekend') { F.check.rule.n = 5; work(); draw(); open('check', $('[data-rule]', root('check')), false); }
+  if (S === 'picked-by-hand') set('check', { d: make(YEAR, 5, 9), untie: true });
+  if (S === 'first-date-moves') { input('launch').value = long(make(YEAR, 5, 23)); review('launch', make(YEAR, 5, 23), input('launch')); }
+  if (S === 'already-passed') { input('launch').value = long(make(YEAR, 5, 4)); review('launch', make(YEAR, 5, 4), input('launch')); }
+});
+</script>
+</body>
+</html>

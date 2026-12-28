@@ -4,7 +4,7 @@
 The new date is on top, with the reason, and you choose to wait, move or cancel.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Deliveries, repairs, trips and appointments that people have planned their day around.
 - Avoid when: The slip is a few hours that nobody planned around, or you cannot carry out any of the choices.
@@ -30,7 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Choose another day: five free days with time windows open under it, the first one chosen
 4. The button follows the choice: Keep Thursday, Deliver on Mon 4 January, Collect it from tomorrow, Cancel and refund $7,164.00
 5. Press it: the panel turns neutral and says what was chosen and what happens next. The question goes away
-6. Change my answer brings the question back with the last choice selected
+6. Change my answer brings the question back with the last choice selected, and says that your last answer stays if you do nothing
 
 ## Behaviour
 
@@ -62,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Same order. The button fills the width and sits right after the choices. Free days are two in a row. The tracker runs down the page.
+Same order. The button fills the width and sits right after the choices. Free days are two in a row. The tracker runs down the page. With the free days open, the button is below the first screen.
 
 ## Accessibility
 
@@ -92,3 +92,11 @@ Same order. The button fills the width and sits right after the choices. Free da
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
+
+## Tested by agents, not by people
+
+- Feel: Bad news, but you are never stuck: new date, reason and choices in one screen.
+- Reached 10 of 10 goals, 0.4 presses on average, ease 6.2 of 7
+- Easy: The only option where you can move the day yourself; Change my answer brings back the last choice; Two fast presses on the button count once
+- Hard: How far it is comes last on the page; On a phone you scroll to confirm another day
+- Verdict: ship

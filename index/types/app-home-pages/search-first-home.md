@@ -4,12 +4,12 @@
 Puts one large search field in the middle, with recent items under it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Thousands of records and people who arrive with a name, a number or a word
 - Avoid when: Newcomers do not know what exists, or work is handed out by others
 - Gains: Works the same with ten things or a million; No press at all before typing; Nothing to arrange and little to go wrong
-- Costs: Shows nothing new unless somebody asks; Lives or dies with the quality and speed of the search; Feels bare to people who like to browse
+- Costs: Shows nothing new unless somebody asks, and a late task takes three presses; Lives or dies with the quality and speed of the search; Feels bare to people who like to browse
 - Seen in: Glean
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/search-first-home.html (add `?state=typing`, `?state=no-match`, `?state=first-day`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/search-first-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/search-first-home-phone.jpg)
@@ -52,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- / or Cmd or Ctrl K: into the field
+- / or Cmd or Ctrl K: into the field. In the empty field / does nothing, so it is never typed by mistake
 - Up and Down: through the results while the cursor stays in the field
 - Enter: opens the marked one
 - Escape: empties the field and brings back the page
@@ -60,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The title stands at the left and the field takes the full width. The keyboard does not open by itself, because it would hide the last opened things. The shortcuts are three small tiles in one row, the kinds a strip that slides sideways.
+The title stands at the left and the field takes the full width. The keyboard does not open by itself, because it would hide the last opened things. The shortcuts are three small tiles in one row, the kinds a strip that slides sideways. My work in the bar carries the number of tasks that wait.
 
 ## Accessibility
 
@@ -87,3 +87,11 @@ The title stands at the left and the field takes the full width. The keyboard do
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Grouped global search](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
 - [AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
+
+## Tested by agents, not by people
+
+- Feel: Type and pick, nothing else. Calm, but it does not tell you what is new.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 5.4 of 7
+- Easy: The fewest presses to a record that is nowhere on the page: one at 1280 px; A misspelt name gets the right spelling as a button
+- Hard: A late task took three presses; Nothing on the page says that a colleague is waiting for an answer
+- Verdict: ship

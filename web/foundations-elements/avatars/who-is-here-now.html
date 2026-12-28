@@ -36,13 +36,13 @@
   .at::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--c); pointer-events: none; } .at.is-quiet::after { border: 2px dashed var(--line-field); } .at.is-new-value { background: color-mix(in oklab, var(--c) 18%, var(--surface)); }
   .tag { position: absolute; z-index: 2; right: 0; top: -9px; padding: 1px 6px; border-radius: 4px; background: var(--ink); color: var(--surface); font-size: var(--fs-12); line-height: 16px; pointer-events: none; white-space: nowrap; } .r:nth-child(2) .tag { top: auto; bottom: -9px; }
   .foot { min-height: 20px; margin: 0; }
-  .list { width: 320px; max-height: min(480px, calc(100dvh - 80px)); overflow-y: auto; padding: var(--sp-2); } .list h2 { margin: 0; padding: 8px 8px 4px; font-size: var(--fs-14); } .list button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; text-align: left; cursor: pointer; } .list button:hover { background: var(--wash-1); } .list .ui-avatar { flex: none; } .list .ui-two { flex: 1; } .list b { font-weight: var(--fw-medium); color: var(--accent); }
+  .list { width: 320px; max-height: min(480px, calc(100dvh - 80px)); overflow-y: auto; padding: var(--sp-2); } .list__top { display: flex; align-items: center; justify-content: space-between; } .list__close { display: none; } .list h2 { margin: 0; padding: 8px 8px 4px; font-size: var(--fs-14); } #rows button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; text-align: left; cursor: pointer; } #rows button:hover { background: var(--wash-1); } .list .ui-avatar { flex: none; } .list .ui-two { flex: 1; } .list .ui-two > :first-child { white-space: normal; } .list b { font-weight: var(--fw-medium); color: var(--accent); }
   .on-phone { display: none; }
   @media (max-width: 640px) {
     .on-phone { display: inline; }
     .demo { padding: var(--sp-3) 0; gap: var(--sp-3); } .top, .foot, .ui-alert { margin-inline: var(--sp-4); } .wrap { height: calc(100dvh - 128px); border-radius: 0; border-inline: 0; } .on-wide { display: none; }
     .r { grid-template-columns: 34px 30px minmax(0, 1fr) 100px; min-height: 48px; } .in { min-height: 47px; font-size: 16px; } .in.is-num { padding-right: 12px; }
-    .list[popover] { inset: auto 0 0 !important; width: 100vw; max-width: none; padding: var(--sp-4) var(--sp-2) calc(var(--sp-4) + env(safe-area-inset-bottom)); border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; } .list::backdrop { background: color-mix(in srgb, var(--text) 40%, transparent); }
+    .list[popover] { inset: auto 0 0 !important; width: 100vw; max-width: none; padding: var(--sp-4) var(--sp-2) calc(var(--sp-4) + env(safe-area-inset-bottom)); border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; } .list__close { display: inline-flex; } .list h2 { font-size: var(--fs-16); } .list::backdrop { background: color-mix(in srgb, var(--text) 40%, transparent); }
   }
 </style>
 </head>
@@ -56,7 +56,7 @@
   </div>
   <p class="foot ui-small ui-muted" id="last">Saved 2:41 pm</p>
 </main>
-<div class="ui-popover list" id="list" popover role="dialog" aria-label="Who is here"></div>
+<div class="ui-popover list" id="list" popover role="dialog" aria-label="Who is here"><div class="list__top"><h2 id="others"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon list__close" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div id="rows"></div></div>
 <script>
   // One company of 32 people. You are Josie.
   const PEOPLE = Object.fromEntries([
@@ -115,14 +115,35 @@
   const who = (id) => here.find((x) => x.id === id), small = matchMedia('(max-width: 640px)');
   const doing = (x) => (x.idle ? `idle for ${x.idle} min, last on line ${x.no}` : `${x.typing ? 'changing' : 'on'} line ${x.no}`);
 
+  // Buttons are kept and only changed where something is new: a row that is built again every few seconds would lose presses, tooltips and the focus.
+  function keep(box, ids, make, change) {
+    const old = new Map([...box.querySelectorAll(':scope > [data-id]')].map((el) => [el.dataset.id, el]));
+    old.forEach((el, id) => { if (!ids.includes(id)) { el.remove(); old.delete(id); } });
+    ids.forEach((id, i) => { let el = old.get(id); if (!el) { const t = document.createElement('template'); t.innerHTML = make(id); el = t.content.firstElementChild; } if (box.children[i] !== el) box.insertBefore(el, box.children[i] ?? null); change(el, id); });
+  }
+  const mouse = matchMedia('(hover: hover)');
   function drawHere() {
-    const at = document.activeElement, had = $('here').contains(at) ? (at.id === 'group' ? '#group' : `[data-id="${at.dataset.id}"]`) : ''; // only a focus that was in this row is put back
-    if (!live) $('here').innerHTML = '<p class="ui-small ui-muted">Nobody to show</p>';
-    else if (!here.length) $('here').innerHTML = '<p class="ui-small ui-muted">Only you here</p>';
-    else if (small.matches) $('here').innerHTML = `<button class="group" type="button" id="group" aria-haspopup="dialog" aria-label="${here.length} others here. Show who">${`<span class="ui-avatars">${here.slice(0, 3).map((x) => face(PEOPLE[x.id], 'ui-avatar--sm')).join('')}</span>`}${here.length} here</button>`;
-    else { const show = here.length > 5 ? here.slice(0, 4) : here; if (follow && !show.some((x) => x.id === follow)) show[3] = who(follow); $('here').innerHTML = show.map((x) => `<button class="p p${hue(PEOPLE[x.id])} ${x.idle ? 'is-idle' : ''} ${x.fresh ? 'is-new' : ''}" type="button" data-id="${x.id}" aria-pressed="${follow === x.id}" aria-label="${ui.escape(PEOPLE[x.id].name)}, ${doing(x)}. Follow" ${follow === x.id ? '' : `data-ui-tip="${first(PEOPLE[x.id])}, ${doing(x)}"`}>${face(PEOPLE[x.id])}</button>`).join('') + (here.length > 5 ? `<button class="group" type="button" id="group" aria-haspopup="dialog" aria-label="${here.length - 4} more here. Show who">+${here.length - 4}</button>` : ''); }
-    here.forEach((x) => { x.fresh = false; }); if (had) $('here').querySelector(had)?.focus({ focusVisible: false });
-    if ($('list').matches(':popover-open')) { const id = $('list').contains(at) && at.dataset.id, top = $('list').scrollTop; drawList(); $('list').scrollTop = top; if (id) ($('list').querySelector(`[data-id="${id}"]`) ?? $('list').querySelector('button'))?.focus({ focusVisible: false, preventScroll: true }); } // an open list keeps up with who is where
+    const box = $('here'), at = document.activeElement, inside = box.contains(at) && at.dataset.id;
+    if (!live || !here.length) box.innerHTML = `<p class="ui-small ui-muted">${live ? 'Only you here' : 'Nobody to show'}</p>`;
+    else {
+      box.querySelector('p')?.remove(); const over5 = here.length > 5, phone = small.matches;
+      let ids = phone ? [] : (over5 ? here.slice(0, 4) : here).map((x) => x.id); if (!phone && follow && !ids.includes(follow)) ids[3] = follow;
+      // While the pointer is on the row nobody comes in or drops out, so a face never slides away from under it.
+      if (!phone && mouse.matches && box.matches(':hover') && box.querySelector('.p')) ids = [...box.querySelectorAll('.p')].map((b) => b.dataset.id);
+      keep(box, ids, (id) => `<button class="p p${hue(PEOPLE[id])}" type="button" data-id="${id}">${face(PEOPLE[id])}</button>`, (b, id) => {
+        const x = who(id), name = PEOPLE[id].name, now = x ? doing(x) : 'has left';
+        b.classList.toggle('is-idle', !x || !!x.idle); b.classList.toggle('is-new', !!x?.fresh); b.setAttribute('aria-pressed', follow === id); b.setAttribute('aria-label', `${name}, ${now}${x ? '. Follow' : ''}`);
+        if (follow === id) delete b.dataset.uiTip; else b.dataset.uiTip = `${name}, ${now}`;
+      });
+      let g = $('group'); if (!phone && !over5) g?.remove();
+      else {
+        if (!g) { box.insertAdjacentHTML('beforeend', '<button class="group" type="button" id="group" aria-haspopup="dialog"></button>'); g = $('group'); }
+        g.setAttribute('aria-label', phone ? `${here.length} others here. Show who` : `${here.length - 4} more here. Show who`);
+        const html = phone ? `<span class="ui-avatars">${here.slice(0, 3).map((x) => face(PEOPLE[x.id], 'ui-avatar--sm')).join('')}</span>${here.length} here` : `+${here.length - 4}`; if (g.now !== html) g.innerHTML = g.now = html;
+      }
+    }
+    here.forEach((x) => { x.fresh = false; }); if (inside && !at.isConnected) box.querySelector('button')?.focus({ focusVisible: false });
+    if ($('list').matches(':popover-open')) drawList(); // an open list keeps up with who is where
   }
   function drawPlaces() {
     sheet.querySelectorAll('.with').forEach((w) => { w.innerHTML = ''; }); sheet.querySelectorAll('.tag').forEach((t) => t.remove());
@@ -141,13 +162,20 @@
   }
   const draw = () => { drawHere(); drawPlaces(); };
   function start(id) {
-    if (follow === id) return end(); if (!follow) back = sheet.scrollTop; follow = id; const n = hue(PEOPLE[id]);
+    if (!who(id)) return; if (follow === id) return end(); if (!follow) back = sheet.scrollTop; follow = id; const n = hue(PEOPLE[id]);
     for (let i = 1; i < 7; i++) $('wrap').classList.toggle(`p${i}`, i === n); $('wrap').classList.add('is-following'); $('lead').className = `lead p${n}`; $('lead').hidden = false; draw(); ui.say(`Following ${first(PEOPLE[id])}, ${doing(who(id))}`);
   }
   function end(home) { if (!follow) return; const n = first(PEOPLE[follow]), id = follow; follow = null; $('wrap').className = 'wrap'; const had = $('lead').contains(document.activeElement); $('lead').hidden = true; draw(); if (home) sheet.scrollTo({ top: back, behavior: 'smooth' }); if (had) ($('here').querySelector(`[data-id="${id}"]`) ?? $('group'))?.focus(); ui.say(`Stopped following ${n}`); }
 
-  $('here').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) start(b.dataset.id); if (e.target.closest('#group')) { drawList(); ui.show($('list'), $('group'), { align: 'end' }); $('list').querySelector('button').focus({ focusVisible: false }); } });
-  const drawList = () => { $('list').innerHTML = `<h2>${here.length} others here</h2>${here.map((x) => `<button type="button" data-id="${x.id}">${face(PEOPLE[x.id])}<span class="ui-two"><span>${ui.escape(PEOPLE[x.id].name)}</span><small>${doing(x).replace(/^./, (l) => l.toUpperCase())}</small></span><b>${follow === x.id ? 'Stop' : 'Follow'}</b></button>`).join('')}`; };
+  $('here').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) start(b.dataset.id); if (e.target.closest('#group')) { drawList(); ui.show($('list'), $('group'), { align: 'end' }); $('rows').querySelector('button').focus({ focusVisible: false }); } });
+  $('here').addEventListener('pointerleave', () => drawHere()); // whoever came or went meanwhile
+  function drawList() {
+    const at = document.activeElement, inside = $('rows').contains(at); $('others').textContent = `${here.length} ${here.length === 1 ? 'other' : 'others'} here`;
+    keep($('rows'), here.map((x) => x.id), (id) => `<button type="button" data-id="${id}">${face(PEOPLE[id])}<span class="ui-two"><span>${ui.escape(PEOPLE[id].name)}</span><small></small></span><b></b></button>`, (b, id) => {
+      b.querySelector('small').textContent = doing(who(id)).replace(/^./, (l) => l.toUpperCase()); b.querySelector('b').textContent = follow === id ? 'Stop' : 'Follow';
+    });
+    if (inside && !at.isConnected) $('rows').querySelector('button')?.focus({ focusVisible: false, preventScroll: true });
+  }
   $('list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) { ui.close('list'); start(b.dataset.id); setTimeout(() => { if (document.activeElement === document.body) (follow ? $('stop') : $('group'))?.focus({ focusVisible: false }); }, 60); } });
   $('stop').onclick = () => end(); $('mine').onclick = () => end(true);
   // Any move of your own ends it: scrolling, pressing a cell, typing.

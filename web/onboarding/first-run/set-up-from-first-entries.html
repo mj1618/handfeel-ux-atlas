@@ -17,7 +17,7 @@
   .lead { margin: var(--sp-1) 0 var(--sp-5); color: var(--text-muted); max-width: 60ch; text-wrap: pretty; }
   .cols { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: var(--sp-10); align-items: start; }
   .pad { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line-field); border-radius: var(--r-lg); overflow: hidden; }
-  .pad li { padding: var(--sp-3) var(--sp-4); } .pad li + li { border-top: 1px solid var(--line); } .pad li:focus-within { background: var(--wash-1); box-shadow: inset 2px 0 0 var(--accent); }
+  .pad li { padding: var(--sp-3) var(--sp-4); } .pad li + li { border-top: 1px solid var(--line); } .pad li:has(textarea:focus) { background: var(--wash-1); outline: 2px solid var(--accent); outline-offset: -2px; } .pad li:first-child { border-radius: var(--r-lg) var(--r-lg) 0 0; } .pad li:last-child { border-radius: 0 0 var(--r-lg) var(--r-lg); } .pad li:only-child { border-radius: var(--r-lg); }
   .pad textarea { display: block; width: 100%; min-height: 28px; padding: 2px 0; border: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 24px; resize: none; overflow: hidden; } .pad textarea:focus { outline: 0; } .pad textarea::placeholder { color: var(--text-muted); opacity: 1; }
   .got { display: flex; flex-wrap: wrap; gap: 2px var(--sp-4); margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .got > span { display: inline-flex; align-items: center; gap: 5px; min-width: 0; } .got .ui-icon { flex: none; width: 14px; height: 14px; } .got:empty { display: none; }
   .askit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); font-size: var(--fs-13); line-height: var(--lh-13); } .askit p { margin: 0; flex: 0 1 auto; } .askit:empty { display: none; }
@@ -30,7 +30,7 @@
   .day ul { list-style: none; margin: 0; padding: 0; } .day li { display: grid; grid-template-columns: 136px minmax(0, 1fr) auto auto; gap: var(--sp-4); align-items: center; min-height: 52px; padding: 6px 0; border-top: 1px solid var(--line); } .day .t { color: var(--text-muted); white-space: nowrap; }
   .week__h { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .week__h h1 { flex: 1; }
   @media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .made { position: static; } }
-  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .top { margin-bottom: var(--sp-5); } .foot .ui-btn { flex: 1 1 100%; } .foot p { flex-basis: 100%; } .askit p { flex: 1 1 100%; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); }  .pad li { padding-block: 4px 12px; } .pad textarea { min-height: 44px; padding: 10px 0; } .got { margin-top: -4px; } .askit .ui-btn { min-height: 44px; } .top { margin-bottom: var(--sp-5); } .foot .ui-btn { flex: 1 1 100%; } .foot p { flex-basis: 100%; } .askit p { flex: 1 1 100%; }
     .day li { grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px var(--sp-3); } .day .t { grid-column: 1 / -1; font-size: var(--fs-13); } }
 </style>
 </head>
@@ -43,7 +43,7 @@
     <div class="cols"><div><ul class="pad" id="pad" aria-label="Jobs"></ul><div class="foot"><p id="note"></p><button class="ui-btn ui-btn--primary" id="go">Open my schedule</button></div></div>
       <aside class="made" aria-labelledby="mh"><h2 id="mh">Set up so far</h2><div id="made"></div></aside></div>
   </div>
-  <div class="week" id="week" hidden><div class="week__h"><h1 id="wh" tabindex="-1">Schedule</h1><button class="ui-btn" id="back">Add more jobs</button></div><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="wt"></p><p>Nothing was sent to your clients or your team.</p></div></div><div id="days"></div></div>
+  <div class="week" id="week" hidden><div class="week__h"><h1 id="wh" tabindex="-1">Schedule</h1><button class="ui-btn" id="back">Add more jobs</button></div><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="wt"></p><p id="wp"></p></div></div><div id="days"></div></div>
 </main>
 <script>
   const $ = (s) => document.getElementById(s), E = ui.escape, I = ui.icon, M = (n) => '$' + n.toLocaleString('en-AU'), DT = ui.date;
@@ -71,10 +71,10 @@
     let bits = t.split(',').map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
     bits = bits.filter((b) => { if (/^\d+(\.\d+)?$/.test(b) && j.price == null) { j.price = +b; return false; } return true; });
     if (bits.length === 1) {
-      let b = bits[0]; const has = (list, re) => list.find((x) => re(low(x)).test(b)), esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      let b = bits[0]; const has = (list, re, on = b) => list.find((x) => re(low(x)).test(on)), esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const c = has(known.clients, (x) => new RegExp('^' + esc(x) + '\\b', 'i')), p = has(known.people, (x) => new RegExp('\\b' + esc(x) + '$', 'i')); let rest = b;
       if (c) rest = rest.slice(c.length).trim(); if (p && rest !== p) rest = rest.slice(0, -p.length).trim();
-      const s = has(known.services, (x) => new RegExp('\\b' + esc(x) + '$', 'i'));
+      const s = has(known.services, (x) => new RegExp('\\b' + esc(x) + '$', 'i'), rest);
       if (c || (s && low(rest) !== low(s))) bits = c ? [c, rest, p ?? ''] : [rest.slice(0, -s.length).trim(), s, p ?? '']; else if (b.split(' ').length > 2) { j.split = b.split(' '); bits = []; }
     }
     [j.client, j.service, j.person] = bits; for (const k of ['client', 'service', 'person']) j[k] = j[k] ? j[k].trim() : '';
@@ -83,10 +83,10 @@
   }
   const far = (a, b) => { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let k = 1; k <= b.length; k++) { const q = d[k]; d[k] = Math.min(d[k] + 1, d[k - 1] + 1, p + (a[i - 1] === b[k - 1] ? 0 : 1)); p = q; } } return d[b.length]; };
   const near = (x, list) => list.find((y) => low(y) !== low(x) && x.length > 3 && far(low(x), low(y)) <= (x.length > 7 ? 2 : 1) && !different.has(low(x) + '|' + low(y)));
-  let jobs = [], K, seen = new Set();
+  let jobs = [], open = 0, K, seen = new Set();
   const rows = () => [...$('pad').children], box = (li) => li.querySelector('textarea');
   function run() {
-    K = { clients: [], services: [], people: [], info: {}, count: {} }; jobs = [];
+    K = { clients: [], services: [], people: [], info: {}, count: {} }; jobs = []; open = 0;
     for (const li of rows()) {
       const v = box(li).value.trim(), got = li.querySelector('.got'), ask = li.querySelector('.askit'); let a = '';
       if (!v) { got.innerHTML = ''; if (ask.innerHTML) ask.innerHTML = ''; continue; }
@@ -98,12 +98,12 @@
         K.count[list + low(j[f])] = (K.count[list + low(j[f])] ?? 0) + 1;
       }
       const s = j.service && (K.info[low(j.service)] ??= {}); let again = '';
-      if (s) { for (const k of ['price', 'len']) if (j[k] != null) s[k] ??= j[k]; else if (s[k] != null) { j[k] = s[k]; again = ', as before'; } }
+      if (s) { const other = j.len != null && s.len != null && j.len !== s.len; for (const k of ['price', 'len']) if (j[k] != null) s[k] ??= j[k]; else if (s[k] != null && !(k === 'price' && other)) { j[k] = s[k]; again = ', as before'; } }
       const g = [[ 'calendar', [j.repeat ? 'Every week from' : '', j.date && DAY(j.date), j.at != null && clock(j.at)].filter(Boolean).join(' ').replace(/(\w{3}) (\d+:)/, '$1, $2')], ['user', j.client], ['tag', j.service], ['clock', [j.len && long(j.len), j.price != null && M(j.price)].filter(Boolean).join(', ') + again], ['briefcase', j.person]].filter((x) => x[1]);
       const miss = !j.split && [!j.date && 'no day', !j.client && 'no client', j.client && !j.service && 'no service'].filter(Boolean);
       const html = g.map(([i, x]) => `<span>${I(i, 'sm')}${E(x)}</span>`).join('') + (miss?.length ? `<span>${cap(miss.join(', '))} yet</span>` : ''); if (got.innerHTML !== html) got.innerHTML = html;
       if (ask.dataset.h !== a) { ask.innerHTML = a; ask.dataset.h = a; }
-      if (j.client && !j.wait) jobs.push(j);
+      if (a || !j.client) open++; else jobs.push(j);
     }
     side();
   }
@@ -116,7 +116,7 @@
       + sec('Team', K.people.map((x) => li('p' + low(x), x, n(k('people', x), 'job'))), 'Just you, until a line ends with a name')
       + (hrs ? `<section><h3>Working hours</h3><p style="color:var(--text)">${clock(hrs[0])} to ${clock(hrs[1])}</p><p class="ui-small">Your earliest start to your latest finish</p></section>` : '');
     seen = now; $('go').disabled = !jobs.length;
-    $('note').textContent = jobs.length ? 'Wrong word? Fix it in the line. Stop whenever you like.' : 'One line is enough to start.';
+    $('note').textContent = open ? `${n(open, 'line')} ${open === 1 ? 'is' : 'are'} not in the schedule yet: ${open === 1 ? 'it needs' : 'they need'} an answer or a client.` : jobs.length ? 'Wrong word? Fix it in the line. Stop whenever you like.' : 'One line is enough to start.';
   }
   const grow = (t) => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
   function line(v = '', after) {
@@ -140,8 +140,9 @@
     if (d.same) { const i = low(v).indexOf(low(d.was)); write(t, v.slice(0, i) + (d.same) + v.slice(i + d.was.length)); }
     if (d.new) { different.add(d.new); run(); t.focus(); } });
   $('go').onclick = () => {
-    if (!jobs.length) return; const by = new Map(); [...jobs].sort((a, b) => (a.date ?? 9e15) - (b.date ?? 9e15) || (a.at ?? 0) - (b.at ?? 0)).forEach((j) => { const k = j.date ? DT.text(j.date) : 'No day yet'; by.set(k, [...(by.get(k) ?? []), j]); });
+    if (!jobs.length) return; const by = new Map(); [...jobs].sort((a, b) => (a.date ?? 9e15) - (b.date ?? 9e15) || (a.at ?? 0) - (b.at ?? 0)).forEach((j) => { const k = j.date ? j.date.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '') : 'No day yet'; by.set(k, [...(by.get(k) ?? []), j]); });
     $('wt').textContent = `${n(jobs.length, 'job')}, ${n(K.clients.length, 'client')}, ${n(K.services.length, 'service')}${K.people.length ? ` and ${n(K.people.length, 'person', 'people')}` : ''} set up`;
+    $('wp').textContent = 'Nothing was sent to your clients or your team.' + (open ? ` ${n(open, 'line')} still ${open === 1 ? 'needs' : 'need'} an answer: press “Add more jobs”.` : '');
     $('days').innerHTML = [...by].map(([d, l]) => `<section class="day"><h2>${d}</h2><ul>${l.map((j) => `<li><span class="t ui-num">${j.at != null ? clock(j.at) + (j.len ? ' to ' + clock(j.at + j.len) : '') : 'Any time'}</span><span class="ui-two"><span>${E(j.service || 'Job')}</span><small>${E(j.client)}${j.repeat ? ', every week' : ''}</small></span><span>${j.person ? E(j.person) : ''}</span><span class="ui-num">${j.price != null ? M(j.price) : ''}</span></li>`).join('')}</ul></section>`).join('');
     $('type').hidden = true; $('week').hidden = false; $('wh').focus(); scrollTo(0, 0);
   };

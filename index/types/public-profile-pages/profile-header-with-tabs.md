@@ -4,12 +4,12 @@
 Name and picture on top; projects, services, reviews and more in tabs below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Communities and social products where people share three or more kinds of things.
 - Avoid when: Most people have shared next to nothing, or visitors have to weigh several parts against each other.
 - Gains: Everybody knows how it works; Each kind has room for hundreds of things, with its own search and order; The counts say what this person is about before a press; A tab has its own address to share
-- Costs: Whatever is not in the first tab is seen by few; About and reviews are one or two presses away from the decision; On a phone the last tabs are out of sight
+- Costs: Whatever is not in the first tab is seen by few; Reviews and checks are in two different tabs, away from the decision; On a phone the last tabs are out of sight, and Follow and Message scroll away with the header
 - Seen in: Mastodon
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/profile-header-with-tabs.html (add `?state=own`, `?state=new`, `?state=private`, `?state=left`, `?state=company`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/profile-header-with-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/profile-header-with-tabs-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Row of tabs: Latest, Projects 41, Gallery 24, Services 6, Reviews 19, About. The number stands after the name
 4. Latest: the things they did, newest first. Beside it the next event and how fast they answer
 5. Projects: search, order (Newest, A to Z) and rows with a small picture, title, type and client, date and how long it took
-6. Gallery: a grid of pictures. Services: rows with price, time, "Available" or "Full until 1 March", and Ask. Reviews: rows with stars. About: words at the left, facts and checks at the right
+6. Gallery: a grid of pictures. Services: rows with price, time, "Available" or "Full until 1 March", and Ask. Reviews: rows with stars, the average beside them (above them on a phone). About: words at the left, facts and checks at the right
 
 ## Flow
 
@@ -29,14 +29,14 @@ Rebuild it with the product's own components. Not tested yet.
 2. Follow or write from the header, or press a tab.
 3. In Projects, type a title, a client or a type. The list narrows with each letter.
 4. Press a row or a picture: it opens large over the page, with previous and next through the list you came from.
-5. Scroll down: the tabs stay at the top with the small picture, the name and Follow beside them.
+5. Scroll down: the tabs stay at the top with the small picture, the name, Follow and Message beside them. On a phone only the tabs stay.
 
 ## Behaviour
 
 - The first tab is Latest. If there is nothing in it, the first tab that has something
 - An empty tab is not shown to visitors at all. With only About left, there is no row of tabs
-- The open tab is in the address. Changing tabs does not add steps to Back
-- Follow works at once, no question. The button turns into a plain "Following" with a tick, and the follower count goes up by one. Pressing it again unfollows, with Undo in the message at the bottom
+- The open tab is in the address, and that address opens the profile with this tab chosen. Changing tabs does not add steps to Back
+- Follow works at once, no question. The button turns into a plain "Following" with a tick and keeps its width, so Message does not move. The follower count goes up by one. Pressing it again unfollows, with Undo in the message at the bottom
 - Block and Report live in the "more" menu next to the main buttons, on every layout and always in the same order: copy link, block, report
 - Changing tabs from far down puts the new content right under the tabs, and the header stays out of sight
 - Latest shows 8, then "Show older" adds 8 more. Projects shows 12, then 12 more, with "12 of 41"
@@ -94,3 +94,12 @@ Picture of 72 px beside the name, then line, counts, people in common and two eq
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 - [Page header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
 - [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
+
+## Tested by agents, not by people
+
+- Feel: Familiar at once. Counts in the tabs say where to press. Proof is split over two tabs.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.7 of 7
+- Easy: The first press was right for every goal; The tabs stay at the top, so changing from pictures to reviews never needs a scroll; On a desktop Follow and Message stay in the row of tabs
+- Hard: The two less happy reviews have to be found by eye among 19; On a phone two of the six tabs cannot be read without moving the row
+- Still open: On a phone Follow and Message are out of reach once the header has scrolled away; The reviews have no order and no filter
+- Verdict: ship

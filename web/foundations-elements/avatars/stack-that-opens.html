@@ -28,6 +28,7 @@
   .who__list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 8px; } .who__list ul { margin: 0; padding: 0; list-style: none; }
   .who__list h3 { position: sticky; top: -4px; z-index: 1; display: flex; justify-content: space-between; margin: 0; padding: 10px 16px 4px; background: var(--surface-float); color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-medium); }
   .one { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 4px 8px 4px 16px; } .one > .ui-avatar { flex: none; } .one > .ui-two { flex: 1; } .one > .ui-btn { margin-right: 4px; }
+  .one .ui-two > :first-child { white-space: normal; overflow-wrap: anywhere; }
   .who__none { padding: var(--sp-3) var(--sp-4); } .who__none p { margin: 0 0 var(--sp-3); overflow-wrap: anywhere; }
   .phone-only { display: none; }
   @media (max-width: 640px) {
@@ -109,11 +110,13 @@
   // Who leads it, then you, then the order of the call: the same faces every time.
   const order = (c) => [...c.who].sort((a, b) => (b === c.who[0]) - (a === c.who[0]) || (b === YOU) - (a === YOU));
 
+  // With a mouse, resting on one face says who it is. The list says the same to everybody else.
+  const tipped = (p) => face(p).replace('<span ', `<span data-ui-tip="${ui.escape(`${latin(p)}, ${p.role}${p.away ? ', away' : ''}`)}" `);
   function stack(c) {
     const ids = order(c), n = ids.length, room = matchMedia('(max-width: 640px)').matches ? 6 : 5;
     if (n < 3) return `<span class="ui-avatars">${ids.map((id) => face(PEOPLE[id])).join('')}</span><span class="ui-truncate">${ids.map((id) => ui.escape(n === 1 ? PEOPLE[id].name : latin(PEOPLE[id]))).join(' and ')}</span>`;
     const show = n > room + 1 ? room : n; // never “+1”: that place can hold the face itself
-    return `<span class="ui-avatars">${ids.slice(0, show).map((id) => face(PEOPLE[id])).join('')}${n > show ? `<span class="ui-avatar more">+${n - show}</span>` : ''}</span>`;
+    return `<span class="ui-avatars">${ids.slice(0, show).map((id) => tipped(PEOPLE[id])).join('')}${n > show ? `<span class="ui-avatar more">+${n - show}</span>` : ''}</span>`;
   }
   const label = (c) => { const ids = order(c); return `${many(ids.length)} for ${c.what}: ${ids.slice(0, 3).map((id) => latin(PEOPLE[id])).join(', ')}${ids.length > 3 ? ` and ${ids.length - 3} more` : ''}`; };
   const whoCell = (c) => (c.who.length ? `<button class="stack" type="button" data-call="${c.id}" aria-haspopup="dialog" aria-expanded="false" aria-label="${ui.escape(label(c))}">${stack(c)}</button>` : may ? `<button class="ui-btn ui-btn--sm" type="button" data-call="${c.id}" aria-haspopup="dialog" aria-expanded="false" aria-label="Add people to ${c.what}">${ui.icon('user-plus', 'sm')}Add people</button>` : '<p class="ui-muted">Nobody yet</p>');

@@ -32,10 +32,11 @@ Rebuild it with the product's own components.
 
 - Closed at the start, unless something inside needs attention. The demo opens the first one to show both forms
 - Each one is independent and stays as people left it
-- The words do not change when it opens; only the arrow turns
-- If it holds a field that has been filled in, the closed link says so: Purchase order number: PO4471. Nothing typed is lost by closing
+- The words do not change when it opens; only the arrow turns. The one exception is a field inside that has been filled in
+- If it holds a field that has been filled in, the closed link says so: Purchase order number: PO-4471. Nothing typed is lost by closing
 - Optional fields that are closed are still sent with the form
 - If a field inside is wrong when the form is sent, the part opens, the error shows and the cursor goes to the field
+- An entry is also checked when people leave the field, but not while they press a button or link in the form: the new error line would push it away from the pointer and the press would be lost
 - A long value in the closed link wraps under itself. It is not cut
 - The browser's own search finds the text inside and opens it
 - Never place one inside another
@@ -87,8 +88,8 @@ Unchanged, at the same spot. The link is 44 px high, so leave no other link righ
 
 ## Tested by agents, not by people
 
-- Feel: Quiet and quick: the help opens right where the question comes up, and closes at the same spot.
-- Reached 10 of 10 goals, 0.8 presses on average, ease 6.2 of 7
-- Easy: The sum opens between its line and the total; A purchase order number: one press and the cursor is in the field; A closed link shows the number that was typed
-- Hard: It gives no overview of a page: each link speaks for one thing; A long number makes the closed link three lines high
+- Feel: Like a footnote at the right place: one press, a short answer, and the rest of the page hardly moves.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.4 of 7
+- Easy: The sum opens between its line and the total; One press puts the cursor in the optional field; The closed link shows the number that was typed
+- Hard: It gives no overview of a page: each link speaks for one thing; A double press opens and closes it again: this is how the native element works
 - Verdict: ship

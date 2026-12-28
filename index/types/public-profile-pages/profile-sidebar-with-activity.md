@@ -4,12 +4,12 @@
 Who they are in a left column, what they did lately beside it, month by month.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Communities where doing counts: open source, forums, freelancers, support, learning together.
 - Avoid when: Most people take part twice a year, or most visitors are on a phone.
 - Gains: Who and what in one view, no press; Shows whether somebody is still active, and how regularly; Three things of their own choice balance the pure order of time; Facts have a fixed place that is learnt after two profiles
-- Costs: A quiet year is on show, which can feel like a judgement; Activity is noise when nobody can filter it; On a phone facts and activity compete for the first screen; Can push people to do things for the sake of the strip
+- Costs: A quiet year is on show, which can feel like a judgement; Follow and Message scroll away with the left column; On a phone the checks, the facts and the way to the reviews are folded under one button; Can push people to do things for the sake of the strip
 - Seen in: GitHub
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/profile-sidebar-with-activity.html (add `?state=quiet`, `?state=own`, `?state=new`, `?state=private`, `?state=left`, `?state=company`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/profile-sidebar-with-activity.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/profile-sidebar-with-activity-phone.jpg)
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - The bars count the same entries as the list below, so the numbers always agree
 - A month with nothing keeps its thin bar and can be pressed: "Nothing in July"
-- Follow works at once, no question. The button turns into a plain "Following" with a tick, and the follower count goes up by one. Pressing it again unfollows, with Undo in the message at the bottom
+- Follow works at once, no question. The button turns into a plain "Following" with a tick and keeps its width, so Message does not move. The follower count goes up by one. Pressing it again unfollows, with Undo in the message at the bottom
 - Block and Report live in the "more" menu next to the main buttons, on every layout and always in the same order: copy link, block, report
 - The list starts with 8 entries, "Show older" adds 8. A chosen month shows all of its entries
 - The person picks up to three things. Without a choice, that block is not there
@@ -91,3 +91,12 @@ Picture of 72 px beside the name, then line, buttons, counts and people in commo
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Single-column feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/single-column-feed.md) in Feed pages: One post under another, newest first, with a clear end after the new ones.
+
+## Tested by agents, not by people
+
+- Feel: The bars and the dates say she is busy before anything is pressed. Proof is there, low in the side column.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 5.8 of 7
+- Easy: Who she is and how active is one look, at both widths; Pressing a month shows only that month, and an empty month says so; Three chosen pictures at the top open large in one press on a desktop
+- Hard: On a phone the checks and the way to the reviews are folded away; The buttons leave the screen with the left column
+- Still open: Follow and Message are out of reach further down, at both widths
+- Verdict: ship

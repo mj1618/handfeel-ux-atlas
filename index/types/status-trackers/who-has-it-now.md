@@ -4,19 +4,19 @@
 The steps are people: who said yes, whose turn it is and how long they have had it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Purchase orders, expenses, leave, contracts and content that need a yes from several people in turn.
 - Avoid when: One person decides, or a machine does the steps: then a status label or stages with dates are enough.
 - Gains: Says whom to ask, by name; Reminding takes one press; Shows why each person is in the chain
-- Costs: Waiting times are visible, which some teams dislike; Needs stand-ins and limits kept up to date; Long chains look like bureaucracy, because they are
+- Costs: Waiting times are visible, which some teams dislike; Needs stand-ins, limits and usual answer times kept up to date; Long chains look like bureaucracy, because they are
 - Seen in: Dynamics 365, Beanworks
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/who-has-it-now.html (add `?state=away`, `?state=refused`, `?state=approved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/who-has-it-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/who-has-it-now-phone.jpg)
 
 ## Anatomy
 
-1. Header: large face of the person who has it, "Waiting for Nina Castellano", then role, since when, and how fast they usually answer
+1. Header: large face of the person who has it, "Waiting for Nina Castellano", then role, since when, how fast they usually answer, and the day it will likely be finished
 2. Two buttons: Remind Nina, and Ask somebody else
 3. Chain down the page, first step at the top. Each step: face, name, role and why they are asked, and at the right what they did and when
 4. Small mark on the face: check for yes, cross for no, arrow for passed on. The current person has a ring, later ones an outlined face
@@ -35,6 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Steps run one after another. When any one of several people is enough, they share a step: "Ravi Menon or Lucy Tran"
 - Waiting time counts working days and starts when the request reached the person
+- The likely day adds up the usual times of everybody who is still to come, and says whether that is before the deadline. Without usual times, leave the line out
 - One reminder a day. A second press is not possible until tomorrow
 - Remind is hidden while the person is away. Their stand-in becomes the main button
 - A no stops the chain and gives the request back to the one who asked
@@ -45,7 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## States
 
 - Waiting
-- Away: "Nina Castellano is away until Monday 4 January", with Ask Lucy Tran as the main button
+- Away: "Nina Castellano is away until Monday 4 January", with Ask Lucy Tran as the main button, and the likely day with her compared with waiting
 - Refused: red cross, the reason, Change and send again, Withdraw
 - Approved: a check in the header, who sent the order and when, Open the order
 - Withdrawn: "Nobody has to do anything", with Undo
@@ -75,7 +76,7 @@ The header comes first with both buttons under it at full width. In the chain, w
 - The heading names a person: "Waiting for Nina Castellano", never "Pending approval (2 of 4)"
 - Say why somebody is asked: "Director, for anything over $5,000"
 - Neutral about time: "For 2 working days", not "Overdue"
-- "Has it now", "Next", "Last step"
+- "Likely ordered by Wednesday 30 December, in time for this price." Always "likely". Also: "Has it now", "Next", "Last step"
 
 ## The same job elsewhere
 
@@ -90,3 +91,11 @@ The header comes first with both buttons under it at full width. In the chain, w
 - [Status badge with reason](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/state-with-reason.md) in Status badges: Shows why and since when under the badge. Press it for details and the next step.
 - [Application with approval](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+
+## Tested by agents, not by people
+
+- Feel: You know exactly whom to talk to, and one press does it.
+- Reached 10 of 10 goals, 0.7 presses on average, ease 6.6 of 7
+- Easy: Remind, stand-in and send again are one or two presses; After a no the reason and the way on are on one screen
+- Hard: There is no single line with the last thing that happened; In the dialog the focus starts on Close, not on the first choice
+- Verdict: ship

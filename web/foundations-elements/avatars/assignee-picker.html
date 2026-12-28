@@ -26,13 +26,14 @@
   .pick { width: 336px; overflow: hidden; } .pick:popover-open { display: flex; flex-direction: column; height: min(416px, var(--room, 416px)); }
   .pick__head { padding: var(--sp-2); border-bottom: 1px solid var(--line); } .pick__title { display: none; margin: 0; font-size: var(--fs-16); }
   .pick .ui-listbox { flex: 1; min-height: 0; background: var(--surface-float); } .pick .ui-option { min-height: 44px; }
+  :is(.own, .pick .ui-option, .task .ui-person) .ui-two > :first-child { white-space: normal; overflow-wrap: anywhere; }
   .pick__none { padding: var(--sp-4); } .pick__none p { margin: 0 0 var(--sp-3); overflow-wrap: anywhere; }
   @media (max-width: 640px) {
     .demo { padding: var(--sp-5) var(--sp-4); } .foot { display: none; }
     .task { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: var(--sp-3); } .task p { font-weight: var(--fw-medium); } .own { border-color: var(--line-press); }
     .pick[popover] { inset: auto 0 0 !important; width: 100vw; max-width: none; height: 82dvh !important; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; }
     .pick::backdrop { background: color-mix(in srgb, var(--text) 40%, transparent); }
-    .pick__head { padding: var(--sp-3) var(--sp-4); } .pick__title { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); } .pick .ui-option { min-height: 52px; padding-inline: 12px; }
+    .pick__head { padding: var(--sp-3) var(--sp-4); } .pick__title { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); } .pick .ui-option { min-height: 52px; padding-inline: 12px; } .pick .ui-listbox__label { padding-inline: 12px; }
   }
 </style>
 </head>
@@ -110,11 +111,12 @@
   const jobs = ['stock', 'rates', 'login', 'home', 'chairs'].map((id) => JOBS.find((j) => j.id === id));
   const load = (id) => JOBS.filter((j) => j.who === id).length;
   const note = (p) => (p.left ? `<small class="is-gone">${p.left}</small>` : p.away ? `<small>${p.away}</small>` : '');
+  const soft = (s) => s.replace(/^./, (l) => l.toLowerCase()); // “Away, back Monday” inside a sentence: the day keeps its capital
   const you = (p) => (p.id === YOU ? ' <span class="ui-muted">(you)</span>' : '');
 
   function cell(j) {
     const p = PEOPLE[j.who], inner = `${face(p)}<span class="ui-two"><span${p ? '' : ' class="ui-muted"'}>${p ? ui.escape(p.name) + you(p) : 'Nobody yet'}</span>${p ? note(p) : ''}</span>`;
-    return may ? `<button class="own" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="${j.job}: ${p ? `${ui.escape(p.name)}${p.left ? `, ${p.left.toLowerCase()}` : p.away ? `, ${p.away.toLowerCase()}` : ''}` : 'nobody yet'}. Change">${inner}${ui.icon('chevron-down', 'sm')}</button>` : `<span class="ui-person">${inner}</span>`;
+    return may ? `<button class="own" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="${j.job}: ${p ? `${ui.escape(p.name)}${p.left ? `, ${soft(p.left)}` : p.away ? `, ${soft(p.away)}` : ''}` : 'nobody yet'}. Change">${inner}${ui.icon('chevron-down', 'sm')}</button>` : `<span class="ui-person">${inner}</span>`;
   }
   $('rows').innerHTML = jobs.map((j) => `<li class="task" data-id="${j.id}"><p>${j.job}</p><div>${cell(j)}</div></li>`).join('');
   $('locked').hidden = may;
@@ -130,7 +132,7 @@
     if (q) html = ALL.filter((p) => ui.matches(`${p.name} ${p.role} ${p.team}`, q)).sort((a, b) => ui.matches(b.name, q) - ui.matches(a.name, q) || byName(a, b)).map((p) => option(p, { q, now: p === now })).join('');
     else {
       const team = rest.filter((p) => p.team === job.team && p.id !== YOU).sort((a, b) => !!a.away - !!b.away || byName(a, b)), others = rest.filter((p) => p.team !== job.team && p.id !== YOU).sort(byName);
-      html = (now ? `<div class="ui-listbox__label">Has it now</div>${option(now, { now: true })}` : '') + (now?.id !== YOU ? option(PEOPLE[YOU]) : '') + (now ? option(null) : '')
+      html = (now ? `<div class="ui-listbox__label">Has it now</div>${option(now, { now: true })}` : '') + `<div class="ui-listbox__label">Quick choices</div>` + (now?.id !== YOU ? option(PEOPLE[YOU]) : '') + (now ? option(null) : '')
         + (team.length ? `<div class="ui-listbox__label">${job.team}</div>${team.map((p) => option(p)).join('')}` : '') + `<div class="ui-listbox__label">Everyone else</div>${others.map((p) => option(p)).join('')}`;
     }
     $('people').innerHTML = html; $('people').hidden = !html; $('none').hidden = !!html; $('noneText').innerHTML = `No person or role matches “${ui.escape(q)}”.`;
@@ -153,9 +155,9 @@
   function give(j, who, quiet) {
     const was = j.who; if (who === was) return;
     const put = (id) => { j.who = id; const r = rowOf(j); r.children[1].innerHTML = cell(j); r.querySelector('.own').focus({ focusVisible: false }); };
-    put(who); const name = who ? PEOPLE[who].name : 'Nobody';
+    put(who);
     if (fails) return setTimeout(() => { put(was); ui.toast(`Not saved. ${was ? PEOPLE[was].name : 'Nobody'} still has “${j.job}”.`, { kind: 'bad', ms: 0, action: 'Try again', onAction: () => give(j, who) }); }, 900);
-    if (!quiet) ui.toast(`${name} has “${j.job}”`, { action: 'Undo', onAction: () => { put(was); ui.say(`${was ? PEOPLE[was].name : 'Nobody'} has it again`); } });
+    if (!quiet) ui.toast(who ? `“${j.job}” assigned to ${PEOPLE[who].name}` : `“${j.job}” assigned to nobody`, { action: 'Undo', onAction: () => { put(was); ui.say(`${was ? PEOPLE[was].name : 'Nobody'} has it again`); } });
   }
   $('rows').addEventListener('click', (e) => { const b = e.target.closest('.own'); if (b && !(again && e.detail === 1)) openFor(jobs.find((j) => j.id === b.closest('.task').dataset.id)); again = false; });
   // A and I act on the row used last: the one the pointer moved onto, or the one that got the focus after that.

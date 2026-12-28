@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - About 8 to 15 set-ups. With more, use a gallery page with filters
 - The search looks in trades, other words for them and the names of the services
 - A template never puts an example price in front of a client: a service shows up for clients once its price is confirmed
-- Typing a new price counts as confirming it
+- Typing a new price counts as confirming it, and Enter moves on to the next price
 - “Yours” holds set-ups saved from other accounts of the same owner. Their prices are real and need no confirming
 - “Change set-up” takes away what was not confirmed and keeps what was
 - Several fit: take one now, and add services from another set-up later
@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: one stop per card
 - Enter: opens the set-up
 - Escape: back to all, focus on the card it came from
-- Enter in a price: confirms it
+- Enter in a price: confirms it and goes to the next
 
 ## On a phone
 

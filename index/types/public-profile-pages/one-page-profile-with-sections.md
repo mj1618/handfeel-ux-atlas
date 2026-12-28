@@ -4,12 +4,12 @@
 Everything on one long page: about, work, services and reviews under each other.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who are read before a decision: mentors, candidates, consultants, speakers, teachers.
 - Avoid when: One kind of thing runs into hundreds and is what everybody came for, or visitors return daily for what is new.
-- Gains: Nothing hides behind a tab, so visitors see parts they did not look for; You choose the order, so the strongest part comes first; An empty part leaves no hole; The browser can search it and print it
-- Costs: Long: the demo fills about four screens on a phone, and only with samples; Only a sample of each part, so finding one thing takes a second page; Somebody has to decide the order and what the best few are
+- Gains: Nothing hides behind a tab, so visitors see parts they did not look for; Follow and Message are in reach from top to bottom, also on a phone; You choose the order, so the strongest part comes first; An empty part leaves no hole
+- Costs: Long: the demo fills about four screens on a phone, and only with samples; Only a sample of each part, so finding one thing takes a second page; On a phone there is no list of parts, so everything is reached by scrolling; Somebody has to decide the order and what the best few are
 - Seen in: LinkedIn
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/one-page-profile-with-sections.html (add `?state=own`, `?state=new`, `?state=private`, `?state=left`, `?state=company`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/one-page-profile-with-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/one-page-profile-with-sections-phone.jpg)
@@ -33,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - A part without content is not there, and is not in the list either. With two parts or fewer there is no list
 - The part at the top of the window is marked, the last one when the end is reached
-- Follow works at once, no question. The button turns into a plain "Following" with a tick, and the follower count goes up by one. Pressing it again unfollows, with Undo in the message at the bottom
+- Follow works at once, no question. The button turns into a plain "Following" with a tick and keeps its width, so Message does not move. The follower count goes up by one. Pressing it again unfollows, with Undo in the message at the bottom
 - Block and Report live in the "more" menu next to the main buttons, on every layout and always in the same order: copy link, block, report
 - Reviews are picked by having words, newest first, never by having five stars. The average and the number stand above them
 - The full list has its own address, so it can be shared and Back works
@@ -89,3 +89,12 @@ One column without the list of parts. Pictures go two by two. When the header ha
 - [Single-page record with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
 - [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
 - [Company summary with sections](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-summary-with-sections.md) in About pages: Two sentences say what you do; short blocks cover team, history, figures and jobs.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a short story about somebody. The list of parts makes it quick on a desktop; a phone has only the scroll.
+- Reached 10 of 10 goals, 1.3 presses on average, ease 5.7 of 7
+- Easy: Follow and Message were in reach at every point of the page, at both widths; The list of parts jumps to the checks in one press; Back from the full list lands on the same spot
+- Hard: Two reviews are shown, both with five stars, so a doubt needs another page; On a phone everything after the first part is a scroll of up to four screens
+- Still open: No list of parts on a phone
+- Verdict: ship

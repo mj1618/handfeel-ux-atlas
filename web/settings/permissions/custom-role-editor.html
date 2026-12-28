@@ -33,7 +33,7 @@ html { scroll-padding: 76px 0 110px; } body { background: var(--surface); }
 </head>
 <body>
 <main class="ui-page">
-  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#roles">Roles</a></li><li aria-current="page" id="crumb">New role</li></ol></nav><div class="ui-pagehead__title"><h1 id="h1">New role</h1></div></header>
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#roles">Roles</a></li><li aria-current="page" id="crumb">New role</li></ol></nav><div class="ui-pagehead__title"><h1 id="h1" style="outline:0">New role</h1></div></header>
   <div class="top">
     <div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" autocomplete="off" aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
     <div class="ui-field"><label class="ui-label" for="ds">Description <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="ds" autocomplete="off"></div>
@@ -159,7 +159,7 @@ $('nm').onblur = () => { if ($('nm').value.trim()) { const f = document.activeEl
 $('nm').oninput = () => wrong('');
 $('save').onclick = () => {
   if (check()) return;
-  if (!editing) { if (!RIGHTS.some((r) => d[r.id])) return ui.toast('Tick at least one permission first', { kind: 'warn' }); $('save').textContent = 'Role created'; $('save').disabled = true; ui.toast(`${$('nm').value.trim()} created. Give it to people on the Roles page`, { kind: 'good' }); return; }
+  if (!editing) { if (!RIGHTS.some((r) => d[r.id])) return ui.toast('Tick at least one permission first', { kind: 'warn' }); $('save').textContent = 'Role created'; $('save').disabled = true; $('h1').tabIndex = -1; $('h1').focus({ preventScroll: true }); ui.toast(`${$('nm').value.trim()} created. Give it to people on the Roles page`, { kind: 'good' }); return; }
   const c = changes(), gone = c.filter((r) => !d[r.id] || d[r.id] === 'own' && baseSet()[r.id] === 'all'), who = inRole(editing);
   const uses = (p) => gone.map((r) => [r, USED[r.id]?.[p.name] ?? 0]).filter(([, n]) => n);
   $('rev-t').textContent = `Change ${role(editing).name} for ${many(who.length, 'person', 'people')}?`;

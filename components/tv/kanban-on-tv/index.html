@@ -22,15 +22,16 @@
   .kbv-card { padding: 16px 18px; margin-bottom: 12px; border-radius: 14px; background: var(--surface); }
   .kbv-card strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 24px; line-height: 30px; font-weight: 600; overflow-wrap: anywhere; }
   .kbv-card small { display: block; font-size: 24px; line-height: 32px; color: var(--text-muted); } .kbv-card small.bad { color: var(--bad); font-weight: 600; }
+  .kbv .kbv-undo { min-height: 40px; font-size: 26px; color: var(--text-muted); }
   .kbv-more { padding: 2px 18px; font-size: 24px; color: var(--text-muted); }
   /* the walk: one column is wide, the others step back */
   .kbv.walk .kbv-col { flex-grow: .62; } .kbv.walk .kbv-col.now { flex-grow: 3.2; } .kbv.walk .kbv-col.now h2 { border-color: var(--accent); }
   .kbv.walk .kbv-col:not(.now) h2 { color: var(--text-muted); font-size: 24px; } 
-  .kbv-dots { display: grid; gap: 10px; align-content: start; } .kbv-dots i { height: 34px; border-radius: 8px; background: var(--surface); } .kbv-dots i.y { background: color-mix(in srgb, var(--good) 45%, var(--surface)); } .kbv-dots i.bad { background: color-mix(in srgb, var(--bad) 60%, var(--surface)); }
+  .kbv-dots { display: grid; gap: 10px; align-content: start; } .kbv-dots i { height: 34px; border-radius: 8px; background: var(--surface); } .kbv-dots i.y { background: transparent; box-shadow: inset 0 0 0 3px var(--border); } .kbv-dots i.moved { background: color-mix(in srgb, var(--good) 45%, var(--surface)); box-shadow: none; } .kbv-dots i.bad { background: color-mix(in srgb, var(--bad) 60%, var(--surface)); }
   .kbv .kbv-item { display: block; width: 100%; text-align: left; padding: 14px 24px; margin-bottom: 12px; border-radius: 16px; background: var(--surface); outline: 0; }
   .kbv-item strong { font-size: 28px; line-height: 36px; font-weight: 600; } .kbv-item small { display: block; font-size: 24px; line-height: 32px; color: var(--text-muted); } .kbv-item small.bad { color: var(--bad); font-weight: 600; }
-  .kbv-item.y { opacity: .75; }
-  .kbv-item.at { padding: 24px 28px 24px; box-shadow: 0 0 0 5px var(--accent); opacity: 1; } .kbv-item.at strong { font-size: 38px; line-height: 46px; } .kbv-item.at small { font-size: 28px; line-height: 38px; }
+  .kbv-item.y { background: transparent; box-shadow: inset 0 0 0 3px var(--border); } .kbv-item.y strong { color: var(--text-muted); }
+  .kbv-item.at { padding: 24px 28px 24px; box-shadow: 0 0 0 5px var(--accent); } .kbv-item.at strong { font-size: 38px; line-height: 46px; } .kbv-item.at small { font-size: 28px; line-height: 38px; }
   .kbv-acts { display: flex; gap: 14px; margin-top: 18px; }
   .kbv .kbv-acts button { height: 62px; padding: 0 26px; border-radius: 31px; background: var(--surface-2); font-size: 26px; font-weight: 600; white-space: nowrap; outline: 0; } .kbv .kbv-acts button.at { background: var(--accent); color: var(--on-accent); }
   .kbv-end { flex: 1; display: grid; align-content: center; justify-items: start; gap: 14px; } .kbv-end h2 { margin: 0 0 8px; font-size: 54px; line-height: 62px; } .kbv-end p { margin: 0; font-size: 30px; line-height: 40px; max-width: 1000px; } .kbv-end p b { color: var(--text-muted); font-weight: 500; } .kbv-end div { display: flex; gap: 16px; margin-top: 24px; }
@@ -53,7 +54,7 @@
   const days = (n) => n === 1 ? '1 day' : `${n} days`;
   const meta = (k, c) => c === 3 ? k.who : k.why ? `${k.who}. Stuck, ${k.why}` : `${k.who || 'Nobody yet'}${c ? `, ${days(k.days)}` : ''}`;
   /* view: wall (left alone on the wall), walk (stand-up), end. The walk goes right to left, nearest to done first. */
-  let back = null, backT, view = 'wall', col = 2, row = 0, acts = -1, log = [];
+  let back = null, backT, note = '', noteT, open = false, still = 0, view = 'wall', col = 2, row = 0, acts = -1, log = [];
   const ACTS = (c) => [`Move to ${COLS[c + 1]}`, 'Stuck', 'Talk after'];
   const walk = () => [2, 1, 0].flatMap((c) => board[c].map((k) => [c, k]));
   const say = (t) => { if (!hf.preview) hf.announce(t); };
@@ -62,66 +63,76 @@
     const cols = app.querySelector('.kbv-cols');
     if (view === 'end') return end();
     const all = walk(), at = view === 'walk' && all.findIndex(([, k]) => k === board[col][row]);
-    const head = view === 'wall' ? `<h1>Website relaunch</h1><button class="kbv-start">Start stand-up</button>` : `<h1>Stand-up</h1><span>${back ? `${esc(back.text)}. Press Back to undo` : `Card ${at + 1} of ${all.length}`}</span>`;
+    const head = view === 'wall' ? `<h1>Website relaunch</h1><button class="kbv-start">${open ? 'Carry on stand-up' : 'Start stand-up'}</button>` : `<h1>Stand-up</h1><span>${note ? esc(note) : back ? `${esc(back.text)}. Press Back to undo` : `Card ${at + 1} of ${all.length}`}</span>`;
     const colsHtml = COLS.map((name, c) => {
       const n = board[c].length, over = c === 1 && n > LIMIT, h = `<h2>${name}<b class="${over ? 'over' : ''}">${n}</b></h2>`;
       if (view === 'wall') { const show = board[c].slice(0, 5); return [c, h + show.map((k) => `<div class="kbv-card"><strong>${esc(k.t)}</strong><small class="${k.why ? 'bad' : ''}">${k.why ? `${k.who}, stuck ${days(k.days)}` : meta(k, c)}</small></div>`).join('') + (n > show.length ? `<div class="kbv-more">${n - show.length} more</div>` : '')]; }
-      if (c !== col) return [c, h + `<div class="kbv-dots" aria-hidden="true">${board[c].slice(0, 9).map((k) => `<i class="${k.why ? 'bad' : k.seen ? 'y' : ''}"></i>`).join('')}</div>`];
+      if (c !== col) return [c, h + `<div class="kbv-dots" aria-hidden="true">${board[c].slice(0, 9).map((k) => `<i class="${k.why ? 'bad' : k.moved ? 'moved' : k.seen ? 'y' : ''}"></i>`).join('')}</div>`];
       const from = Math.max(0, Math.min(row - 1, n - 4)); /* the card being talked about stays near the top */
       return [c, h + board[c].slice(from, from + 5).map((k, j) => { const i = from + j, here = i === row; return `<div class="kbv-item ${here ? 'at' : ''} ${k.seen && !here ? 'y' : ''}" data-row="${i}" ${here ? 'aria-current="true"' : ''}><strong>${esc(k.t)}</strong><small class="${k.why ? 'bad' : ''}">${meta(k, c)}${here && c && !k.why ? ` in ${COLS[c]}` : ''}${k.after ? '. Talk after' : ''}</small>${here && acts >= 0 ? `<div class="kbv-acts">${ACTS(c).map((a, x) => `<button data-act="${x}" class="${x === acts ? 'at' : ''}">${x === 1 && k.why ? 'Not stuck' : a}</button>`).join('')}</div>` : ''}</div>`; }).join('') + (from + 5 < n ? `<div class="kbv-more">${n - from - 5} more</div>` : '') || h];
     });
     if (!cols) app.innerHTML = `<header class="kbv-head"></header><div class="kbv-cols">${COLS.map((n) => `<section class="kbv-col" aria-label="${n}"></section>`).join('')}</div>`;
     app.querySelector('.kbv-head').innerHTML = head;
     app.querySelectorAll('.kbv-col').forEach((s, c) => { s.className = 'kbv-col' + (view === 'walk' && c === col ? ' now' : ''); s.innerHTML = colsHtml[c][1]; });
-    /* never cut a card in half: take the last ones away and say how many there are */
-    app.querySelectorAll('.kbv-col').forEach((s, c) => { const n = board[c].length; let last; const items = () => s.querySelectorAll('.kbv-card, .kbv-item:not(.at)'), low = app.querySelector('.kbv-cols').getBoundingClientRect().bottom;
-      while (s.lastElementChild.getBoundingClientRect().bottom > low && (last = [...items()].at(-1))) { last.remove(); let m = s.querySelector('.kbv-more'); if (!m) { m = document.createElement('div'); m.className = 'kbv-more'; s.append(m); } const first = view === 'walk' && c === col ? Math.max(0, Math.min(row - 1, n - 4)) : 0; m.textContent = `${n - first - s.querySelectorAll('.kbv-card, .kbv-item').length} more`; } });
+    /* never cut a card in half: on the walk, the ones below go first and are counted, then the ones already talked about above */
+    app.querySelectorAll('.kbv-col').forEach((s, c) => {
+      const low = app.querySelector('.kbv-cols').getBoundingClientRect().bottom, over = () => s.lastElementChild.getBoundingClientRect().bottom > low, all = () => [...s.querySelectorAll('.kbv-card, .kbv-item')];
+      const count = () => { const last = all().at(-1), below = board[c].length - (view === 'walk' && c === col ? +last.dataset.row + 1 : all().length); let m = s.querySelector('.kbv-more'); if (!below) return m?.remove(); if (!m) { m = document.createElement('div'); m.className = 'kbv-more'; s.append(m); } m.textContent = `${below} more`; };
+      while (over() && all().length > 1) { const l = all(); (l.at(-1).classList.contains('at') ? l[0] : l.at(-1)).remove(); count(); }
+    });
     if (view === 'wall' && !hf.preview) app.querySelector('.kbv-start').focus({ preventScroll: true });
   }
   function end() {
-    const g = (x) => log.filter((l) => l[0] === x).map((l) => l[1]), list = (a) => a.length ? a.map(esc).join(', ') : 'none', stuck = [...board[1], ...board[2], ...board[0]].filter((k) => k.why).map((k) => k.t), after = [...board[0], ...board[1], ...board[2]].filter((k) => k.after).map((k) => `${k.t} (${k.who || 'nobody yet'})`);
-    app.innerHTML = `<div class="kbv-end"><h2>That was every card</h2><p><b>Moved:</b> ${list(g('moved'))}</p><p><b>Stuck:</b> ${list(stuck)}</p><p><b>Talk after:</b> ${list(after)}</p><div><button data-end="wall">Back to the board</button><button data-end="walk">Walk again</button></div></div>`;
-    if (!hf.preview) app.querySelector('button').focus(); say('That was every card');
+    const g = (x) => log.filter((l) => l[0] === x).map((l) => l[1]), list = (a) => a.length ? a.map(esc).join(', ') : 'none', stuck = [...board[1], ...board[2], ...board[0]].filter((k) => k.why).map((k) => `${k.t} (${k.who || 'nobody yet'})`), after = board.flat().filter((k) => k.after).map((k) => `${k.t} (${k.who || 'nobody yet'})`);
+    app.innerHTML = `<div class="kbv-end"><h2>That was every card</h2><p><b>Moved:</b> ${list(g('moved'))}</p><p><b>Stuck:</b> ${list(stuck)}</p><p><b>Talk after:</b> ${list(after)}</p><div><button data-end="wall">Back to the board</button><button data-end="walk">Walk again</button></div><p class="kbv-undo">${back ? `${esc(back.text)}. Press Back to undo` : ''}</p></div>`;
+    open = false; still = performance.now() + 500; if (!hf.preview) app.querySelector('button').focus(); say(`${back ? `${back.text}. ` : ''}That was every card`);
   }
   const now = () => board[col][row];
+  const hint = (t) => { note = t; draw(); say(t); clearTimeout(noteT); noteT = setTimeout(() => { note = ''; if (view === 'walk') draw(); }, 4000); };
+  /* every answer can be taken back for 8 seconds, always the latest one */
+  function undoable(text, go) { clearTimeout(backT); clearTimeout(noteT); note = ''; back = { text, go }; backT = setTimeout(() => { back = null; if (view === 'walk') draw(); else if (view === 'end') app.querySelector('.kbv-undo').textContent = ''; }, 8000); }
+  function undo() { const b = back; back = null; clearTimeout(backT); b.go(); acts = -1; open = true; view = 'walk'; if (!app.querySelector('.kbv-cols')) app.innerHTML = ''; draw(); say('Undone'); tell(); }
+  const wall = () => { view = 'wall'; back = null; note = ''; acts = -1; clearTimeout(backT); clearTimeout(noteT); if (!app.querySelector('.kbv-cols')) app.innerHTML = ''; draw(); say('Whole board'); };
   function tell() { const k = now(); say(`${k.t}. ${meta(k, col)}`); }
-  function start() { back = null; view = 'walk'; log = []; board.flat().forEach((k) => { k.seen = 0; }); acts = -1; col = [2, 1, 0].find((c) => board[c].length) ?? 0; row = 0; if (!walk().length) { view = 'end'; } draw(); if (view === 'walk') tell(); }
+  function start() { back = null; note = ''; view = 'walk'; if (open && now()) { draw(); return tell(); } open = true; log = []; board.flat().forEach((k) => { k.seen = k.moved = 0; }); acts = -1; col = [2, 1, 0].find((c) => board[c].length) ?? 0; row = 0; if (!walk().length) { view = 'end'; } draw(); if (view === 'walk') tell(); }
   function step(d) {
-    if (now()) now().seen = 1; acts = -1;
+    if (now()) now().seen = 1; acts = -1; note = '';
     if (d > 0) { if (row + 1 < board[col].length) row++; else { let c = col - 1; while (c >= 0 && !board[c].length) c--; if (c < 0) { view = 'end'; return draw(); } col = c; row = 0; } }
     else if (row > 0) row--; else { let c = col + 1; while (c < 3 && !board[c].length) c++; if (c > 2) return draw(); col = c; row = board[c].length - 1; }
     draw(); tell();
   }
-  function side(d) { let c = col + d; while (c >= 0 && c < 3 && !board[c].length) c += d; if (c < 0 || c > 2) return; now().seen = 1; col = c; row = 0; draw(); say(COLS[c]); tell(); }
+  function side(d) { let c = col + d; while (c >= 0 && c < 3 && !board[c].length) c += d; if (c > 2) return hint('Done cards are not talked about'); if (c < 0) return; now().seen = 1; note = ''; col = c; row = 0; draw(); say(COLS[c]); tell(); }
   function act(x) {
     const k = now(); acts = -1;
-    if (x === 0) { const from = col, was = { ...k }, r0 = row; clearTimeout(backT); backT = setTimeout(() => { back = null; if (view === 'walk') draw(); }, 8000);
-      back = { text: `Moved to ${COLS[col + 1]}`, go: () => { const to = board[from + 1].indexOf(k); board[from + 1].splice(to, 1); Object.assign(k, was); board[from].splice(r0, 0, k); log.pop(); col = from; row = r0; view = 'walk'; } };
-      board[col].splice(row, 1); board[col + 1].unshift(k); k.why = ''; k.days = 0; k.seen = 1; log.push(['moved', `${k.t} to ${COLS[col + 1]}`]); say(`Moved to ${COLS[col + 1]}`);
+    if (x === 0) { const from = col, was = { ...k }, r0 = row;
+      undoable(`Moved to ${COLS[col + 1]}`, () => { const to = board[from + 1].indexOf(k); board[from + 1].splice(to, 1); Object.assign(k, was); board[from].splice(r0, 0, k); log.pop(); col = from; row = r0; });
+      board[col].splice(row, 1); board[col + 1].unshift(k); k.why = ''; k.days = 0; k.seen = k.moved = 1; log.push(['moved', `${k.t} to ${COLS[col + 1]}`]); say(`Moved to ${COLS[col + 1]}`);
       if (row >= board[col].length) { let c = col; row = 0; if (!board[c].length || walk().every(([q, z]) => q !== c || z.seen)) c--; else row = board[c].length - 1; if (row === 0) { while (c >= 0 && !board[c].length) c--; if (c < 0) { view = 'end'; return draw(); } col = c; } } }
-    if (x === 1) { k.why = k.why ? '' : 'needs help'; say(k.why ? 'Marked as stuck' : 'Not stuck any more'); }
-    if (x === 2) { k.after = !k.after; say(k.after ? 'On the list to talk about after' : 'Taken off the list'); }
+    if (x) {
+      const was = { why: k.why, after: k.after }, c = col, r = row; if (x === 1) k.why = k.why ? '' : 'needs help'; else k.after = !k.after;
+      undoable(x === 1 ? (k.why ? 'Marked as stuck' : 'Not stuck any more') : k.after ? 'On the list to talk about after' : 'Taken off the list', () => { Object.assign(k, was); col = c; row = r; }); say(back.text);
+    }
     draw();
   }
   addEventListener('keydown', (e) => {
     const k = e.key; if (!/^(Arrow|Enter|Escape| )/.test(k)) return;
-    if (view === 'wall') { if (k === 'Enter' || k === ' ') { e.preventDefault(); start(); } else if (k.startsWith('Arrow')) { e.preventDefault(); app.querySelector('.kbv-start').focus(); } return; }
-    if (view === 'end') { const b = [...app.querySelectorAll('.kbv-end button')], i = b.indexOf(document.activeElement); if (k === 'Escape') { view = 'wall'; app.innerHTML = ''; draw(); } else if (k.startsWith('Arrow')) { e.preventDefault(); b[Math.max(0, Math.min(1, i + (/Right|Down/.test(k) ? 1 : -1)))].focus(); } else if (i < 0) b[0].focus(); return; }
+    if (view === 'wall') { if (k === 'Enter' || k === ' ') { e.preventDefault(); if (!e.repeat) start(); } else if (k.startsWith('Arrow')) { e.preventDefault(); app.querySelector('.kbv-start').focus(); } return; }
+    if (k === 'Escape' && e.repeat) return e.preventDefault();
+    if (view === 'end') { const b = [...app.querySelectorAll('.kbv-end button')], i = b.indexOf(document.activeElement); if (k === 'Escape') { if (back) undo(); else wall(); } else if (/Left|Right/.test(k)) { e.preventDefault(); b[k === 'ArrowRight' ? 1 : 0].focus(); } else if (k.startsWith('Arrow')) e.preventDefault(); else if (e.repeat || performance.now() < still) e.preventDefault(); /* the OK that moved the last card must not press a button here */ else if (i < 0) { e.preventDefault(); b[0].focus(); } return; }
     e.preventDefault();
-    if (acts >= 0) { if (k === 'ArrowRight') acts = Math.min(2, acts + 1); else if (k === 'ArrowLeft') acts = Math.max(0, acts - 1); else if (k === 'Escape') acts = -1; else if (k === 'Enter' || k === ' ') { if (!e.repeat) act(acts); return; } else { step(k === 'ArrowDown' ? 1 : -1); return; } draw(); if (acts >= 0) say(acts === 1 && now().why ? 'Not stuck' : ACTS(col)[acts]); return; }
+    if (acts >= 0) { if (k === 'ArrowRight') acts = Math.min(2, acts + 1); else if (k === 'ArrowLeft') acts = Math.max(0, acts - 1); else if (k === 'Escape') acts = -1; else if (k === 'Enter' || k === ' ') { if (!e.repeat && performance.now() > still) act(acts); return; } else { step(k === 'ArrowDown' ? 1 : -1); return; } draw(); if (acts >= 0) say(acts === 1 && now().why ? 'Not stuck' : ACTS(col)[acts]); return; }
     if (k === 'ArrowDown') step(1); else if (k === 'ArrowUp') step(-1); else if (k === 'ArrowLeft') side(-1); else if (k === 'ArrowRight') side(1);
-    else if (k === 'Escape' && back) { back.go(); back = null; draw(); say('Undone'); tell(); }
-    else if (k === 'Escape') { view = 'wall'; draw(); say('Whole board'); } else if (!e.repeat) { acts = 0; draw(); say(ACTS(col)[0]); }
+    else if (k === 'Escape') { if (back) undo(); else wall(); } else if (!e.repeat) { acts = 0; note = ''; still = performance.now() + 350; /* a double press only opens */ draw(); say(ACTS(col)[0]); }
   });
   app.addEventListener('click', (e) => {
     const b = e.target.closest('button'), it = e.target.closest('.kbv-item');
     if (b?.classList.contains('kbv-start')) start();
-    else if (b?.dataset.end) { app.innerHTML = ''; if (b.dataset.end === 'walk') start(); else { view = 'wall'; draw(); } }
+    else if (b?.dataset.end) { app.innerHTML = ''; if (b.dataset.end === 'walk') start(); else wall(); }
     else if (b?.dataset.act) act(+b.dataset.act);
     else if (it) { const r = +it.dataset.row; if (r === row) acts = acts < 0 ? 0 : -1; else { now().seen = 1; row = r; acts = -1; } draw(); }
     else { const c = [...app.querySelectorAll('.kbv-col')].indexOf(e.target.closest('.kbv-col')); if (view === 'walk' && c >= 0 && c < 3 && c !== col && board[c].length) { col = c; row = 0; acts = -1; draw(); } }
   });
-  hf.on('voice', (t) => { t = t.toLowerCase(); if (view !== 'walk') { if (/start|stand/.test(t)) start(); return; } if (/next/.test(t)) step(1); else if (/back|previous/.test(t)) step(-1); else if (/stuck/.test(t)) act(1); else if (/after|later/.test(t)) act(2); else if (/move|done/.test(t)) act(0); });
+  hf.on('voice', (t) => { t = t.toLowerCase(); if (view !== 'walk') { if (/start|stand/.test(t)) start(); return; } if (/undo/.test(t)) { if (back) undo(); else hint('Nothing to undo'); } else if (/next/.test(t)) step(1); else if (/back|previous/.test(t)) step(-1); else if (/stuck/.test(t)) act(1); else if (/after|later/.test(t)) act(2); else if (/move|done/.test(t)) act(0); else hint('Say “next”, “move it”, “stuck” or “talk after”'); });
   draw();
 
   if (hf.preview) {

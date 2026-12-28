@@ -4,14 +4,14 @@
 Ask a question: a short written answer with its sources stands above the list.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Help centres, handbooks and policies, where people ask full questions and the text holds the answer
 - Avoid when: A wrong answer does harm and nobody checks it, or people mostly look for one known record
 - Gains: Many questions end here, with nothing opened; Shows when two documents disagree; The normal results are there from the first moment
-- Costs: It can be wrong and still sound right; Pushes the first result down by about 270 px; Costs money for each question, and somebody has to check answers
+- Costs: It can be wrong and still sound right; Questions about records (which orders are not packed yet) get no answer, and there is no filter to fall back on; Pushes the first result down by about 270 px; Costs money for each question, and somebody has to check answers
 - Seen in: Google Search
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/answer-above-results.html (add `?state=no-answer`, `?state=reading`, `?state=not-a-question`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/answer-above-results.html (add `?state=not-sure`, `?state=no-answer`, `?state=reading`, `?state=not-a-question`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/answer-above-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/answer-above-results-phone.jpg)
 
 ## Anatomy
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Ask a question: the results appear at once. The box holds its place and says "Reading the 12 best results", for about 1.5 seconds here.
 2. The answer fills the box. Nothing below it moves.
 3. Press a number: the source opens with the words marked. Back returns to the answer.
-4. Press wrong: "Thank you. Somebody will check this answer."
+4. Press wrong: "Thank you. Somebody will check this answer." The focus goes to Hide answers.
 5. Press Hide answers: the box goes and stays away for later searches, until Show an answer.
 
 ## Behaviour
@@ -82,3 +82,12 @@ The sources go under the answer. The box fills the first screen, so its text is 
 - [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 - [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
 - [Simple results list](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
+
+## Tested by agents, not by people
+
+- Feel: Impressive for one kind of question. For everything else it is a plain list without filters.
+- Reached 10 of 10 goals, 4.4 presses on average, ease 4 of 7
+- Easy: The answer names its two documents and quotes them; It says plainly when it has no answer
+- Hard: Three of five goals needed a second search or the right words; On a phone the first result is a full screen down
+- Still open: The demo knows only a few questions; everything else gets "Nothing here answers this directly."
+- Verdict: ship-with-caveats

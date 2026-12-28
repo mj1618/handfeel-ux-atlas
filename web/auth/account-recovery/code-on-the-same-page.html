@@ -61,7 +61,7 @@
   .codes { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; } .codes .ui-input--code { width: 200px; } .codes .ui-btn { font-variant-numeric: tabular-nums; }
   .right { display: flex; align-items: center; gap: 8px; min-height: 24px; } .right .ui-icon { color: var(--good); }
   .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-  @media (max-width: 640px) { .codes { gap: 4px; } .codes .ui-input--code { width: 170px; } .part .end { margin-inline: calc(var(--sp-4) * -1); } .acts > .ui-btn { flex: 1 1 auto; } .narrow { max-width: none; } }</style>
+  @media (max-width: 640px) { #v-pay .end { position: static; margin-inline: 0; padding: 0; border: 0; } #v-pay .end .ui-btn { flex: 1; } .codes { gap: 4px; } .codes .ui-input--code { width: 170px; } .part .end { margin-inline: calc(var(--sp-4) * -1); } .acts > .ui-btn { flex: 1 1 auto; } .narrow { max-width: none; } }</style>
 </head>
 <body>
 <div id="inside">
@@ -153,15 +153,16 @@
   const mailOut = () => { const p = id('ping'); p.dataset.on = 'no'; if (p.matches(':popover-open')) p.hidePopover(); };
 
   const CODES = ['418206', '730952', '265817', '904361'];
-  const code = { n: 0, live: null, until: 0, tries: 5, again: 0, to: '' };
-  const newCode = (to) => { code.live = CODES[code.n++ % CODES.length]; code.until = clock.now() + 10 * 60000; code.tries = 5; code.again = clock.now() + 30000; code.to = to; const v = code.live, known = to.toLowerCase() === MAIL; setTimeout(() => { if (code.live === v) mailIn(known ? '<p>Northside Office Supplies</p><p class="code">' + v.slice(0, 3) + ' ' + v.slice(3) + '</p><p class="fine">is your code. It works until ' + clock.text(code.until) + '.</p>' : '<p>Northside Office Supplies</p><p>There is no account for <b>' + ui.escape(to) + '</b>. Try the address your order confirmations go to.</p>'); }, 1100); };
+  const code = { n: 0, live: null, until: 0, tries: 5, again: 0, to: '', last: '' };
+  const newCode = (to) => { code.live = CODES[code.n++ % CODES.length]; code.until = clock.now() + 10 * 60000; code.tries = 5; code.last = ''; code.again = clock.now() + 30000; code.to = to; const v = code.live, known = to.toLowerCase() === MAIL; setTimeout(() => { if (code.live === v) mailIn(known ? '<p>Northside Office Supplies</p><p class="code">' + v.slice(0, 3) + ' ' + v.slice(3) + '</p><p class="fine">is your code. It works until ' + clock.text(code.until) + '.</p>' : '<p>Northside Office Supplies</p><p>There is no account for <b>' + ui.escape(to) + '</b>. Try the address your order confirmations go to.</p>'); }, 1100); };
   /* '' when right, otherwise what to say */
   const testCode = (v) => {
     if (code.tries < 1) return 'That was five tries, so this code is switched off. Send a new one.';
     if (clock.now() > code.until) return 'This code worked until ' + clock.text(code.until) + '. Send a new one.';
     if (v === code.live && code.to.toLowerCase() === MAIL) return '';
     if (CODES.slice(0, Math.max(0, code.n - 1)).includes(v)) return 'That code is from an older email. Use the newest one.';
-    code.tries--; return code.tries ? 'That is not the code we sent. ' + (code.tries === 1 ? 'One try' : code.tries + ' tries') + ' left.' : 'That was five tries, so this code is switched off. Send a new one.';
+    if (v !== code.last) code.tries--; code.last = v; // the same wrong code pressed again costs nothing
+    return code.tries ? 'That is not the code we sent. ' + (code.tries === 1 ? 'One try' : code.tries + ' tries') + ' left.' : 'That was five tries, so this code is switched off. Send a new one.';
   };
   const againText = (b, what) => { const l = code.again - clock.now(), t = l > 0 ? what + ' in ' + clock.left(l) : what; b.disabled = l > 0; if (b.textContent !== t) b.textContent = t; };
 

@@ -4,12 +4,12 @@
 Many orders in one list, a small progress bar in each row, late ones first.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Staff who watch dozens of orders, repairs, applications or shipments and must find the ones in trouble.
 - Avoid when: A customer looks at one order of their own: give them the tracker itself.
 - Gains: Trouble is found without opening anything; Counts at the top are also the filters; The full tracker opens in place
-- Costs: Every item must have the same number of stages; A small bar needs its stage name beside it; Only as good as the expected dates behind it
+- Costs: Every item must have the same number of stages; A small bar needs its stage name beside it; Only as good as the expected dates behind it; On a phone the last update needs one press for each order
 - Seen in: AfterShip
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/progress-in-a-list.html (add `?state=late`, `?state=open`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/progress-in-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/progress-in-a-list-phone.jpg)
@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. Progress: five segments, filled up to the current stage, and the name of the stage under them
 5. Arrives: the date and time window, or "2 days late" in red with the old date under it
 6. Arrow at the end of the row that opens it
-7. Open row: the full milestone tracker, then Ask the courier (only when late or quiet), Write to the customer, Open order
+7. Open row: the full milestone tracker with the last update and its time at the current stage, then Ask the courier (only when late or quiet), Write to the customer, Open order
 
 ## Flow
 
@@ -62,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Each row becomes a card: name with the arrow, the bar at full width, then the stage at the left and the arrival at the right. The last update shows only when there has been no news. The figures scroll sideways.
+Each row becomes a card: name with the arrow, the bar at full width, then the stage at the left and the arrival at the right. The last update shows in the row only when there has been no news. For the others, open the row. The figures scroll sideways.
 
 ## Accessibility
 
@@ -91,3 +91,11 @@ Each row becomes a card: name with the arrow, the bar at full width, then the st
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+
+## Tested by agents, not by people
+
+- Feel: You see which orders are in trouble at once. For one order of your own it is too much.
+- Reached 10 of 10 goals, 0.9 presses on average, ease 6.2 of 7
+- Easy: Late orders are on top and in the first figure beside All; The full tracker opens in the row, and the focus stays there
+- Hard: On a phone the last update is one press away; A word that is not in the chosen figure finds nothing until you press Look in all deliveries
+- Verdict: ship

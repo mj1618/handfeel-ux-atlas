@@ -57,7 +57,11 @@
   #notice.ui-alert--warn { position: sticky; top: calc(var(--demo-h) + 8px); z-index: 3; align-items: center; box-shadow: 0 -12px 0 1px var(--surface); } #notice .ui-btn { flex: none; }
   #in .ui-dialog__body { display: grid; gap: var(--sp-4); } #in .codes { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; } #in .codes .ui-btn { font-variant-numeric: tabular-nums; } #in .ui-input--code { width: 178px; } #in .codes { gap: 4px; }
   #saved.is-off { color: var(--warn); }
-  @media (max-width: 640px) { #notice.ui-alert--warn { flex-wrap: wrap; } #notice .ui-btn:not(.ui-btn--icon) { margin-left: 30px; } }</style>
+  @media (max-width: 640px) { #notice.ui-alert--warn { flex-wrap: wrap; } #notice .ui-btn:not(.ui-btn--icon) { margin-left: 30px; } }
+  .ui-stack > .child + .child { margin-top: 0; }
+  .goes { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: start; } .goes h2 { align-self: center; } .goes p { grid-column: 1 / -1; overflow-wrap: anywhere; } .goes .fine { margin-top: 4px; }
+  @media (max-width: 640px) { #b-pay .end { position: static; margin-inline: 0; padding: 0; border: 0; } #b-pay .end .ui-btn { flex: 1; } }
+</style>
 </head>
 <body>
 <div id="inside" hidden>
@@ -79,7 +83,8 @@
         <div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next"><span>Continue to payment</span></button><span class="fine" id="saved" role="status"></span></div>
       </form>
       <section id="b-pay" hidden>
-      <div class="ui-stack ui-stack--lg"><div class="child"><div><h2 tabindex="-1">How you pay</h2></div>
+      <div class="ui-stack ui-stack--lg"><div class="child"><div class="goes"><h2>Deliver to</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="change" aria-label="Change the delivery details">Change</button><p id="goes-to"></p><p class="fine" id="goes-note"></p></div></div>
+        <div class="child"><div><h2 tabindex="-1">How you pay</h2></div>
         <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How you pay"><label class="ui-choice"><input class="ui-radio" type="radio" name="card" checked><span class="ui-choice__text"><span>Card ending 4471</span><span class="ui-small ui-muted">Expires 09/28</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="card"><span class="ui-choice__text"><span>Pay on account</span><span class="ui-small ui-muted">We send an invoice, due in 30 days</span></span></label></div></div></div>
       <div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="pay"><span>Pay $554.75</span></button></div></section>
       <aside class="ui-aside"><div class="basket"><h2>Your order</h2>
@@ -150,27 +155,28 @@
   const step = (name) => { id('b-details').hidden = name !== 'details'; id('b-pay').hidden = name !== 'pay'; id('b-done').hidden = name !== 'done'; id('b-cols').hidden = id('b-head').hidden = name === 'done'; if (name === 'pay') { id('b-title').textContent = 'Payment'; id('b-lead').textContent = 'Nothing is taken until you press Pay.'; } if (name === 'details') { id('b-title').textContent = 'Delivery details'; id('b-lead').textContent = 'Tell us where it goes. Then you pay.'; } };
   const say = (text) => { id('saved').textContent = text; };
   const notice = (kind, text, extra = '') => { const n = id('notice'); n.hidden = !text; n.className = 'ui-alert ui-alert--' + kind; n.innerHTML = text ? ui.icon(kind === 'good' ? 'check-circle' : 'alert') + '<div class="ui-alert__body">' + text + '</div>' + extra : ''; };
-  const pay = () => { step('pay'); notice('good', ''); head('#b-title'); };
-  id('pay').onclick = async () => { await busy(id('pay')); step('done'); id('paid').textContent = $('[name=card]').checked ? 'Paid $554.75 with the card ending 4471. The receipt goes to ' + MAIL + '.' : 'We send an invoice for $554.75 to ' + MAIL + ', due 27 January.'; head('#b-done h1'); };
+  const pay = () => { const v = (k) => id(k).value.trim(); id('goes-to').textContent = [v('company'), v('street'), (v('suburb') + ' ' + v('postcode')).trim()].filter(Boolean).join(', '); id('goes-note').textContent = v('note'); step('pay'); notice('good', ''); head('#b-title'); };
+  id('change').onclick = () => { step('details'); head('#b-title'); };
+  id('pay').onclick = async () => { await busy(id('pay')); if (!live) return ask('order'); step('done'); id('paid').textContent = $('[name=card]').checked ? 'Paid $554.75 with the card ending 4471. The receipt goes to ' + MAIL + '.' : 'We send an invoice for $554.75 to ' + MAIL + ', due 27 January.'; head('#b-done h1'); };
 
   floats.push(id('ping'));
   const mailIn = (html) => { const p = id('ping'); p.dataset.on = 'yes'; p.innerHTML = ui.icon('mail') + '<div><p class="fine">Your email, now</p>' + html + '</div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" aria-label="Close the message">' + ui.icon('x', 'sm') + '</button>'; $('button', p).onclick = mailOut; lift(); if (!p.matches(':popover-open')) p.showPopover(); };
   const mailOut = () => { const p = id('ping'); p.dataset.on = 'no'; if (p.matches(':popover-open')) p.hidePopover(); };
 
   const CODES = ['418206', '730952', '265817', '904361'];
-  const code = { n: 0, live: null, until: 0, tries: 5, again: 0, to: '' };
-  const newCode = (to) => { code.live = CODES[code.n++ % CODES.length]; code.until = clock.now() + 10 * 60000; code.tries = 5; code.again = clock.now() + 30000; code.to = to; const v = code.live, known = to.toLowerCase() === MAIL; setTimeout(() => { if (code.live === v) mailIn(known ? '<p>Northside Office Supplies</p><p class="code">' + v.slice(0, 3) + ' ' + v.slice(3) + '</p><p class="fine">is your code. It works until ' + clock.text(code.until) + '.</p>' : '<p>Northside Office Supplies</p><p>There is no account for <b>' + ui.escape(to) + '</b>. Try the address your order confirmations go to.</p>'); }, 1100); };
+  const code = { n: 0, live: null, until: 0, tries: 5, again: 0, to: '', last: '' };
+  const newCode = (to) => { code.live = CODES[code.n++ % CODES.length]; code.until = clock.now() + 10 * 60000; code.tries = 5; code.last = ''; code.again = clock.now() + 30000; code.to = to; const v = code.live, known = to.toLowerCase() === MAIL; setTimeout(() => { if (code.live === v) mailIn(known ? '<p>Northside Office Supplies</p><p class="code">' + v.slice(0, 3) + ' ' + v.slice(3) + '</p><p class="fine">is your code. It works until ' + clock.text(code.until) + '.</p>' : '<p>Northside Office Supplies</p><p>There is no account for <b>' + ui.escape(to) + '</b>. Try the address your order confirmations go to.</p>'); }, 1100); };
   /* '' when right, otherwise what to say */
   const testCode = (v) => {
     if (code.tries < 1) return 'That was five tries, so this code is switched off. Send a new one.';
     if (clock.now() > code.until) return 'This code worked until ' + clock.text(code.until) + '. Send a new one.';
     if (v === code.live && code.to.toLowerCase() === MAIL) return '';
     if (CODES.slice(0, Math.max(0, code.n - 1)).includes(v)) return 'That code is from an older email. Use the newest one.';
-    code.tries--; return code.tries ? 'That is not the code we sent. ' + (code.tries === 1 ? 'One try' : code.tries + ' tries') + ' left.' : 'That was five tries, so this code is switched off. Send a new one.';
+    if (v !== code.last) code.tries--; code.last = v; // the same wrong code pressed again costs nothing
+    return code.tries ? 'That is not the code we sent. ' + (code.tries === 1 ? 'One try' : code.tries + ' tries') + ' left.' : 'That was five tries, so this code is switched off. Send a new one.';
   };
   const againText = (b, what) => { const l = code.again - clock.now(), t = l > 0 ? what + ' in ' + clock.left(l) : what; b.disabled = l > 0; if (b.textContent !== t) b.textContent = t; };
 
-  typed.note = 'The lift is out until Friday. Please ring when you arrive and we will come down to the';
   /* ---- the session can end at any moment; the page finds out when it next talks to the server ---- */
   let live = true, endedAt = '', spot = null, sel = [0, 0], saving, wants = null, dirty = false;
   const PRIOR = 14 * 3600000 + 2 * 60000;
@@ -179,23 +185,25 @@
   const found = () => { // told once, in a bar: never a dialog on top of somebody who is typing
     id('saved').classList.add('is-off'); say('Not saved');
     if (!id('notice').hidden && id('notice').classList.contains('ui-alert--warn')) return;
-    notice('warn', '<p><b class="ui-strong">You were signed out at ' + endedAt + '.</b> Keep typing. It is saved when you sign in again.</p>', '<button class="ui-btn ui-btn--sm" type="button" id="bar-in">Sign in</button>');
-    id('bar-in').onclick = () => ask('save'); ui.say('You were signed out at ' + endedAt + '. Keep typing. It is saved when you sign in again.');
+    const next = id('b-pay').hidden ? 'Keep typing. It is saved when you sign in again.' : 'Sign in again to pay.';
+    notice('warn', '<p><b class="ui-strong">You were signed out at ' + endedAt + '.</b> ' + next + '</p>', '<button class="ui-btn ui-btn--sm" type="button" id="bar-in">Sign in</button>');
+    id('bar-in').onclick = () => ask(id('b-pay').hidden ? 'save' : 'order'); ui.say('You were signed out at ' + endedAt + '. ' + next);
   };
   const save = () => { if (!live) return found(); dirty = false; online(); say('Saved ' + clock.text()); };
   FIELDS.forEach((f) => f.addEventListener('input', () => { typed[f.id] = f.value; dirty = true; if (live) say('Saving'); clearTimeout(saving); saving = setTimeout(save, 700); }));
 
   const mode = (m) => { id('by-pw').hidden = m !== 'pw'; id('by-code').hidden = m !== 'code'; };
   const ask = (what) => {
+    const t = $('.ui-toasts'); if (t) t.textContent = ''; // an old "Signed in" would be a lie now
     wants = what; id('in-pw').value = ''; for (const f of ['in-pw', 'code']) { id(f).removeAttribute('aria-invalid'); id(f + '-e').hidden = true; } mode('pw');
-    id('in-t').textContent = what === 'pay' ? 'Sign in again to go on' : 'Sign in again to save this';
-    id('in-go').firstElementChild.textContent = what === 'pay' ? 'Sign in and continue' : 'Sign in and save';
-    id('in-why').textContent = 'You were signed out at ' + endedAt + ', because sessions end after 12 hours. What you typed is still here.';
-    ui.open('in', what === 'pay' ? id('next') : spot ?? id('bar-in')); id('in-pw').focus();
+    id('in-t').textContent = { pay: 'Sign in again to go on', order: 'Sign in again to pay' }[what] ?? 'Sign in again to save this';
+    id('in-go').firstElementChild.textContent = { pay: 'Sign in and continue', order: 'Sign in' }[what] ?? 'Sign in and save';
+    id('in-why').textContent = 'You were signed out at ' + endedAt + ', because sessions end after 12 hours. ' + (what === 'order' ? 'Nothing has been paid yet.' : 'What you typed is still here.');
+    ui.open('in', what === 'pay' ? id('next') : what === 'order' ? id('pay') : spot ?? id('bar-in')); id('in-pw').focus();
   };
   const passed = () => {
-    live = true; mailOut(); code.live = null; ui.close('in'); notice('good', ''); save(); ui.toast('Signed in. Your order is saved.');
-    if (wants === 'pay') pay(); else (spot ?? id('note')).focus({ preventScroll: true });
+    live = true; mailOut(); code.live = null; ui.close('in'); notice('good', ''); save(); ui.toast(wants === 'order' ? 'Signed in. Press Pay to finish.' : 'Signed in. Your order is saved.');
+    if (wants === 'pay') pay(); else if (!id('b-pay').hidden) id('pay').focus(); // money never moves by itself else (spot ?? id('note')).focus({ preventScroll: true });
   };
   const end = () => { live = false; endedAt = clock.text(); };
 
@@ -215,10 +223,11 @@
   id('b-details').onsubmit = async (e) => { e.preventDefault(); clearTimeout(saving); await busy(id('next'), 400); if (!live) return ask('pay'); save(); pay(); };
   id('out').onclick = () => go('link-in-the-mail', 'sign-in');
   clock.ticks.push(() => { if (!id('by-code').hidden) againText(id('again'), 'Send again'); });
-  id('d-end').onclick = () => { if (id('in').open || !live) return; end(); ui.say('The session has ended. The page has not noticed yet.'); if (spot) spot.focus(); };
+  id('d-end').onclick = () => { if (id('in').open || !live) return; end(); ui.say('The session has ended. The page has not noticed yet.'); if (!id('b-details').hidden) (spot ?? id('note')).focus(); };
   id('d-pw').onclick = () => { if (!id('in').open) return; mode('pw'); id('in-pw').value = OLD; id('in-go').focus(); };
 
   function enter(state) {
+    if (state === 'still-typing') typed.note = 'The lift is out until Friday. Please ring when you arrive and we will come down to the';
     id('inside').hidden = false; fill(); hold(); step('details'); say('Saved ' + clock.text(PRIOR)); spot = id('note');
     if (state === 'signed-in') return;
     if (state === 'saved') { pay(); ui.toast('Signed in. Your order is saved.'); return; }

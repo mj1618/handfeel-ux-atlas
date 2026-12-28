@@ -3,7 +3,7 @@
 
 Three small boxes for day, month and year, with no calendar.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Dates of birth, issue and expiry dates, anything read off a document.

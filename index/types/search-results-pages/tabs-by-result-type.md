@@ -4,14 +4,14 @@
 One tab per kind of result, each with its own layout and its own count.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Admin tools and team apps where people search for an order, a customer or a message and know which
 - Avoid when: People do not know what kind of thing holds the answer, or one kind has nearly all results
 - Gains: Every kind gets its best form: table, pictures, contacts, messages; Filters and sort orders that fit only one kind have a place; Counts in the tabs show where the results are
 - Costs: A better result in another tab is easily missed; The tab that opens first is a guess; One layout per kind to design and keep up
 - Seen in: Slack, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/tabs-by-result-type.html (add `?state=messages`, `?state=customers`, `?state=empty-kind`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/tabs-by-result-type.html (add `?state=orders`, `?state=messages`, `?state=customers`, `?state=empty-kind`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/tabs-by-result-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/tabs-by-result-type-phone.jpg)
 
 ## Anatomy
@@ -74,3 +74,11 @@ The tabs scroll sideways and the open one is moved into view. Products are in tw
 
 - [Grouped results by type](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/grouped-results-by-type.md): The best three or four of every kind on one page, each group with See all.
 - [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md): Filters with counts stay open beside the list; tick several to narrow it.
+
+## Tested by agents, not by people
+
+- Feel: Quick when you know what kind of thing you want, and each kind looks the way it should.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 6 of 7
+- Easy: One press picks a kind; Orders in a table are easy to compare; The line with strong matches points to other tabs
+- Hard: You have to know that the warranty is a document; On a phone the last two tabs are cut off at first
+- Verdict: ship

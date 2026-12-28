@@ -4,14 +4,14 @@
 The list stays at the left; the chosen result is open beside it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Messages, documents, tickets and candidates, where the title does not tell enough
 - Avoid when: Most use is on phones, or a result is a whole screen of its own
 - Gains: No going in and out: Down shows the next result; The words are found inside the text, with next and previous; The list never loses its place
-- Costs: The list is narrow, so fewer facts per row; On a phone it falls back to a plain list; Each kind needs a preview, and some files have none
+- Costs: The list is narrow, so fewer facts per row; On a phone it falls back to a plain list and gains nothing; Each kind needs a preview, and some files have none
 - Seen in: iManage Insight+, Canon document management
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/results-with-preview-pane.html (add `?state=no-preview`, `?state=no-match`, `?state=failed`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/results-with-preview-pane.html (add `?state=order`, `?state=no-preview`, `?state=no-match`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-with-preview-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-with-preview-pane-phone.jpg)
 
 ## Anatomy
@@ -34,6 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Matches in the title do not count as matches in the text.
 - With one match there are no buttons.
 - The open row is always kept in view.
+- Down on the last loaded row loads the next 20 and goes on.
 - Previewing changes nothing: a message that needs a reply still does.
 
 ## States
@@ -77,3 +78,11 @@ Only the list. A row opens the full page with Back to results, "2 of 178", and p
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 - [Simple results list](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
+
+## Tested by agents, not by people
+
+- Feel: Reading one after the other is calm: the list stays, the text changes.
+- Reached 10 of 10 goals, 3.1 presses on average, ease 5 of 7
+- Easy: Down opens the next result; The word searched for is marked and counted in the text
+- Hard: The narrow list has room for one filter only; On a phone the special part is gone
+- Verdict: ship

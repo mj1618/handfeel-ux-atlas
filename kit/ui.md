@@ -150,10 +150,11 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 - Sizes: `--sm`, none, `--lg`, `--xl` (phone and sign-in), `--icon` (square), `--block` (full width).
 - `aria-busy="true"` swaps the words for a spinner and keeps the width and the name. A busy button takes no second press. With `ui-btn--spin` the spinner stands beside the words.
 - `ui-btn--done` is pale green, for "it worked". `ui-btn--toggle` shows `aria-pressed="true"` in the accent. A busy or done button may also have `aria-disabled="true"` and keeps its colour.
+- Text to press: `ui-btn--link` when it stands alone (44px to a finger), `ui-link` in a sentence, as `<a>` or `<button>`. Beside a field use `ui-btn--lg`: a field is `--h-lg` high.
 - An icon button needs `aria-label` or `data-ui-tip` (which names it too).
 - `data-ui-press` turns `aria-pressed` on and off. `ui-segment` does it for you, one at a time, and sends `ui:change` from the pressed button, with `detail.value`: its `value`, else its `data-value`, else its words.
 - `data-ui-copy="INV-2046"` or `data-ui-copy="#id"` copies, then says "Copied". `data-ui-toggle="id"` shows and hides an element.
-- `data-ui-key="mod+k"` on a button presses it with that key; on an input it focuses it. Plain letters are ignored while someone types. The tooltip shows the key.
+- `data-ui-key="mod+k"` on a button presses it with that key; on an input it focuses it. Plain letters are ignored while someone types. The tooltip shows the key. The kit does the press, so do not listen for the same key yourself. A button hidden on this screen is not pressed; an item in a closed menu is.
 
 ## Fields
 

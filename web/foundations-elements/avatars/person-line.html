@@ -97,18 +97,20 @@
       <ul class="kinds">${KINDS.map(([id, cap, on]) => `<li><p class="cap" ${id ? '' : 'id="cap"'}>${id || !taker ? cap : 'Just assigned'}</p><div ${id ? '' : 'id="nobody"'}>${id ? line(PEOPLE[id], on) : nobody()}</div></li>`).join('')}</ul>
       <div class="more"><p class="cap">Sizes</p><div class="sizes">${['xs', 'sm', 'md', 'lg', 'xl'].map((s) => face(PEOPLE.saoirse, `ui-avatar--${s}`)).join('')}</div><p class="cap">In a sentence</p><p>Approved by ${inline(PEOPLE.saoirse)} at 2:32 pm</p></div>`;
   }
-  const CONTACT = { maya: '0491 570 006', linnea: '0491 570 737', wil: '0491 570 157', timber: '5550 0142', milo: '0491 570 158', kwame: '0491 570 159', otis: '0491 570 110' };
+  const CONTACT = { maya: '0491 570 006', linnea: '0491 570 737', wil: '0491 570 110', timber: '5550 0142', milo: '0491 571 266', kwame: '0491 570 159', otis: '0491 571 491', saoirse: '0491 570 156', bea: '0491 571 804', dmitri: '0491 572 549', ngaire: '0491 572 665', omar: '0491 572 983' };
   function person(p) {
     const mail = `${latin(p).split(' ')[0].toLowerCase()}@${p.kind ? 'harbourtimber' : 'company'}.example`, phone = CONTACT[p.id] ?? '0491 570 313';
     $('page').innerHTML = `<div class="page"><button class="ui-btn ui-btn--ghost back" type="button" id="back">${ui.icon('arrow-left', 'sm')}Back</button>
-      <div class="big">${face(p, 'ui-avatar--xl')}<div><h2 tabindex="-1" id="top">${ui.escape(p.name)}</h2><p class="ui-muted">${p.role}${p.kind ? '' : `, ${p.team.toLowerCase()}`}</p></div></div>
-      ${p.left ? `<div class="ui-alert ui-alert--warn">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">${p.left}</p><p>Ask ${inline(PEOPLE.linnea)} about open work.</p></div></div>` : p.kind === 'agent' ? `<p>Nobody reads messages here. Ask ${inline(PEOPLE.colette)} about it.</p>` : `<dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd class="ui-num"><a class="ui-link reach" href="tel:${phone.replaceAll(' ', '')}">${phone}</a></dd></div><div><dt>Email</dt><dd><a class="ui-link reach" href="mailto:${mail}">${mail}</a></dd></div>${p.away ? `<div><dt>Now</dt><dd>${p.away}</dd></div>` : ''}</dl>`}</div>`;
+      <div class="big">${face(p, 'ui-avatar--xl')}<div><h2 tabindex="-1" id="top">${ui.escape(p.name)}</h2><p class="ui-muted">${p.role}</p></div></div>
+      ${p.left ? `<div class="ui-alert ui-alert--warn">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">${p.left}</p><p>Ask ${inline(PEOPLE.linnea)} about open work.</p></div></div>` : p.kind === 'agent' ? `<p>Nobody reads messages here. Ask ${inline(PEOPLE.colette)} about it.</p>` : `<dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd class="ui-num"><a class="ui-link reach" href="tel:${phone.replaceAll(' ', '')}">${phone}</a></dd></div><div><dt>Email</dt><dd><a class="ui-link reach" href="mailto:${mail}">${mail}</a></dd></div>${p.kind ? '' : `<div><dt>Team</dt><dd>${p.team}</dd></div>`}${p.away ? `<div><dt>Now</dt><dd>${p.away}</dd></div>` : ''}</dl>`}</div>`;
   }
-  let from;
+  // The page of a person is a real page: the Back of the browser works as well as the button.
+  const go = (id) => { if (id) { person(PEOPLE[id]); $('top').focus({ focusVisible: false }); scrollTo(0, 0); } else { list(); (document.querySelector(`[data-go="${from}"]`) ?? $('top')).focus(); } };
+  let from; addEventListener('popstate', (e) => { from = e.state?.from ?? from; go(e.state?.who); });
   document.addEventListener('click', (e) => {
-    const go = e.target.closest('[data-go]'), to = e.target.closest('[data-to]');
-    if (go) { e.preventDefault(); if (!go.closest('.page')) from = go.dataset.go; person(PEOPLE[go.dataset.go]); $('top').focus({ focusVisible: false }); scrollTo(0, 0); }
-    if (e.target.closest('#back')) { list(); (document.querySelector(`[data-go="${from}"]`) ?? $('top')).focus(); }
+    const link = e.target.closest('[data-go]'), to = e.target.closest('[data-to]');
+    if (link) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const who = link.dataset.go; if (!link.closest('.page')) from = who; history.pushState({ who, from }, '', `#${who}`); go(who); }
+    if (e.target.closest('#back')) history.state?.who ? history.back() : go();
     if (to) { const set = (id, sel) => { taker = id; $('nobody').innerHTML = nobody(); $('cap').textContent = id ? 'Just assigned' : 'Nobody'; $('nobody').querySelector(sel).focus(); }; set(to.dataset.to, '.who'); ui.toast(`Assigned to ${PEOPLE[taker].name}`, { action: 'Undo', onAction: () => { if ($('nobody')) set(null, 'button'); else taker = null; } }); }
   });
   list();

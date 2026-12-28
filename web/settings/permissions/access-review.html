@@ -106,7 +106,7 @@ const CALM = PEOPLE.filter((p) => p !== me && !LOOK.some((l) => l.p === p));
 const LAST = ['Today', 'Today', 'Yesterday', '24 Dec', 'Today', '23 Dec'];
 let said = {}, calm = false, open = false, over = false, which = null;
 const left = () => LOOK.filter((l) => !said[l.p.id]).length + (calm ? 0 : CALM.length);
-function answer(l, text, short, kind) { said[l.p.id] = { text, short, kind }; draw(); const next = LOOK.find((x) => !said[x.p.id]); (next ? document.querySelector(`[data-keep="${next.p.id}"]`) : $('calm') ?? $('fin'))?.focus({ preventScroll: true }); ui.say(`${l.p.name}: ${text}. ${many(left(), 'person', 'people')} left`); }
+function answer(l, text, short, kind) { said[l.p.id] = { text, short, kind }; draw(); const i = LOOK.indexOf(l), next = [...LOOK.slice(i + 1), ...LOOK.slice(0, i)].find((x) => !said[x.p.id]); (next ? document.querySelector(`[data-keep="${next.p.id}"]`) : $('calm') ?? $('fin'))?.focus({ preventScroll: true }); ui.say(`${l.p.name}: ${text}. ${many(left(), 'person', 'people')} left`); }
 function rowOf(l) {
   const s = said[l.p.id], n = esc(l.p.name);
   if (s) return `<div class="p done">${avatar(l.p.name)}<h3>${n}<span>${s.text}</span></h3><div class="acts"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-back="${l.p.id}" aria-label="Undo the answer for ${n}">Undo</button></div></div>`;
@@ -138,7 +138,7 @@ document.addEventListener('click', (e) => {
   if (s.fix) { const l = of(s.fix); answer(l, l.fix[1], l.fix[2], 'change'); }
   if (s.out) answer(of(s.out), 'Access will be removed', 'Access removed', 'change');
   if (s.back) { delete said[s.back]; draw(); document.querySelector(`[data-keep="${s.back}"]`).focus({ preventScroll: true }); }
-  if (s.more) { which = of(s.more); $('more').innerHTML = `<div class="ui-menu__label">Change role to</div>${ROLES.filter((r) => r.id !== 'owner' && r.id !== which.p.role).map((r) => `<button class="ui-menu__item" data-to="${r.id}"><span>${r.name}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-to="out"><span>Remove access</span></button>`; ui.show($('more'), b, { align: 'end' }); }
+  if (s.more) { which = of(s.more); $('more').innerHTML = `<div class="ui-menu__label">Change role to</div>${ROLES.filter((r) => r.id !== 'owner' && r.id !== which.p.role).map((r) => `<button class="ui-menu__item" data-to="${r.id}"><span>${r.name}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-to="out"><span>Remove access</span></button>`; ui.show($('more'), b, { align: 'end' }); ($('more').querySelector('[aria-checked="true"]') ?? $('more').querySelector('button:not(:disabled)')).focus({ focusVisible: false }); }
   if (s.to) { ui.hide($('more')); if (s.to === 'out') answer(which, 'Access will be removed', 'Access removed', 'change'); else answer(which, `Role changes to ${role(s.to).name}`, `${role(which.p.role).name} to ${role(s.to).name}`, 'change'); }
   if (b.id === 'calm') { calm = true; draw(); (left() ? $('uncalm') : $('fin')).focus({ preventScroll: true }); ui.say(`${CALM.length} kept`); }
   if (b.id === 'uncalm') { calm = false; draw(); $('calm').focus({ preventScroll: true }); }

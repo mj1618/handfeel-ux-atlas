@@ -121,6 +121,7 @@
   "Headings that say nothing, such as More information. The heading has to let people decide not to open it.",
   "Closing the other items by itself. The page jumps, a double press hits the wrong row, and people lose the answer they were comparing with.",
   "A form error inside a closed part. Open the part and put the focus on the field.",
+  "An error line that appears while somebody presses the button below it. The button moves away and the press is lost.",
   "Closed text that the browser's own search cannot find, and that is missing on paper.",
   "Show more that reveals half a line. Do not cut unless at least three lines are saved.",
   "A link in the heading. A press then either opens or leaves, and nobody knows which.",
@@ -286,10 +287,12 @@
     ],
     "behaviour": [
      "Any number can be open. The heading that was pressed never moves; only what is below it does",
+     "A double press on a heading leaves it open. Without this rule the second press closes it again, and it looks as if nothing happened",
      "Open all becomes Close all only when every item is open. It does not animate",
      "Leave out Open all with three items or fewer",
      "Every item has an address of its own (#returns). A link from the page, an email or a chat opens it. The tint goes at the next press on a heading",
      "Links inside an answer to another question open that one and move the focus to its heading",
+     "Copy link copies the whole address of the answer. If the browser does not allow it, the message shows the address and stays until it is closed",
      "The browser's own search looks inside closed panels and opens the one it lands in. Use hidden=until-found with beforematch, or the native details element",
      "On paper everything is open, without arrows and buttons",
      "In a product, remember what was open while the visit lasts, so Back returns to the same page. The demo starts afresh",
@@ -423,10 +426,11 @@
     "behaviour": [
      "Closed at the start, unless something inside needs attention. The demo opens the first one to show both forms",
      "Each one is independent and stays as people left it",
-     "The words do not change when it opens; only the arrow turns",
-     "If it holds a field that has been filled in, the closed link says so: Purchase order number: PO4471. Nothing typed is lost by closing",
+     "The words do not change when it opens; only the arrow turns. The one exception is a field inside that has been filled in",
+     "If it holds a field that has been filled in, the closed link says so: Purchase order number: PO-4471. Nothing typed is lost by closing",
      "Optional fields that are closed are still sent with the form",
      "If a field inside is wrong when the form is sent, the part opens, the error shows and the cursor goes to the field",
+     "An entry is also checked when people leave the field, but not while they press a button or link in the form: the new error line would push it away from the pointer and the press would be lost",
      "A long value in the closed link wraps under itself. It is not cut",
      "The browser's own search finds the text inside and opens it",
      "Never place one inside another"
@@ -551,6 +555,7 @@
      "The whole text is in the page from the start. If the browser's own Find lands in the hidden part, the text opens",
      "Lists and pictures after the cut stay out of sight until it opens",
      "Pressing on the text does nothing, so people can select and copy it",
+     "The second half of a double press on the button is ignored: the button has moved, and the press would select a word instead",
      "In a product that has to fetch the rest (not in the demo): keep the first lines, show a spinner in the button, and on failure say The rest did not load, with Try again",
      "On paper the whole text is printed",
      "For a list of records use load more instead"
@@ -672,13 +677,13 @@
     "behaviour": [
      "One row is open at a time, because each has its own Save. The other closes in the same 180 ms as the new one opens",
      "The row goes on showing the saved value while it is open, never the half-typed one",
-     "For half a second after opening, Save or Cancel, a second press on the same spot is ignored: another row may have slid under it. A press anywhere else works at once",
+     "For half a second after opening, Save or Cancel, a second press on the same spot is ignored and selects nothing: another row may have slid under it. A press anywhere else works at once",
      "Leaving a changed row, by opening another, by Escape or by pressing its heading, keeps what was typed. The row says Not saved, and opening it brings the change back",
      "Leaving a row without a change closes it without a word",
      "Saved stays until that row is opened again",
      "If a row above closes, the page scrolls along, so the pressed row stays under the pointer. Near the top of the page there is nothing to scroll, and the row slides up",
      "The value is written as people would say it: Thu 7 Jan, 8 am to 12 pm. If it depends on two fields, join them with a comma",
-     "Long values wrap. They are never cut, because checking them is the point",
+     "Long values wrap. They are never cut, because checking them is the point. A short number with a dash, such as PO-4471, stays on one line",
      "A missing answer that is needed is in words (Not set. The driver needs somebody to call) with the mark Needed. A missing one that is optional says None",
      "If the save fails, the row stays open with a message above the buttons, and nothing typed is lost",
      "The browser’s own search finds the labels and choices inside closed rows, and opens the row it lands in",
@@ -787,33 +792,33 @@
  "review": {
   "method": "agent-driven browser session, same goals on every option",
   "date": "2026-12-28",
-  "tester": "fresh test agent, not the builder",
+  "tester": "second fresh test agent, neither the builder nor the first tester",
   "goals": [
-   "Know what is covered here before reading any of it",
-   "Read one thing that is tucked away",
-   "Put it away again and carry on from there",
-   "Have two tucked-away things in sight together",
-   "Hard: only one word of it is remembered, and that word is out of sight. Get to it with the browser’s own search"
+   "Tell what there is to know here without pressing anything",
+   "Get at one thing that is tucked away",
+   "Keep two tucked-away things in view together",
+   "Put them away and carry on from the same place",
+   "Hard: no mouse. Start at the top of the page and get into the last part that can be unfolded"
   ],
   "options": {
    "questions-that-open": {
-    "feel": "Predictable: the headings say it all, one press opens, the same spot closes, and nothing above it moves.",
+    "feel": "No surprises: headings tell you where to press, the text opens right below, and the heading stays under the pointer.",
     "easy": [
-     "Finding the topic from the headings alone",
-     "Closing: the heading stays under the pointer",
-     "Comparing two answers",
-     "Everything with Tab, Enter and Space"
+     "Picking the right heading at once",
+     "Two answers open together, on a phone too",
+     "Closing on the same spot",
+     "A link in one answer opens the other one and tints it"
     ],
     "hard": [
-     "A double press opens and closes again, so it looks as if nothing happened",
-     "With all six open the page is long, and Close all is back at the top"
+     "With all six open the page is long, and Close all is back at the top",
+     "Going back after a link inside an answer leaves the page, because the demo does not change the address"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
      "reached": 10,
-     "presses": 1,
+     "presses": 2.6,
      "wrongTurns": 0,
      "firstPressRight": 10,
      "ease": 6.7,
@@ -821,7 +826,7 @@
       "390": {
        "goals": 5,
        "reached": 5,
-       "presses": 1,
+       "presses": 2.6,
        "wrongTurns": 0,
        "firstPressRight": 5,
        "ease": 6.6
@@ -829,7 +834,7 @@
       "1280": {
        "goals": 5,
        "reached": 5,
-       "presses": 1,
+       "presses": 2.6,
        "wrongTurns": 0,
        "firstPressRight": 5,
        "ease": 6.8
@@ -838,55 +843,56 @@
     }
    },
    "details-link": {
-    "feel": "Quiet and quick: the help opens right where the question comes up, and closes at the same spot.",
+    "feel": "Like a footnote at the right place: one press, a short answer, and the rest of the page hardly moves.",
     "easy": [
      "The sum opens between its line and the total",
-     "A purchase order number: one press and the cursor is in the field",
-     "A closed link shows the number that was typed"
+     "One press puts the cursor in the optional field",
+     "The closed link shows the number that was typed"
     ],
     "hard": [
      "It gives no overview of a page: each link speaks for one thing",
-     "A long number makes the closed link three lines high"
+     "A double press opens and closes it again: this is how the native element works"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
      "reached": 10,
-     "presses": 0.8,
+     "presses": 2,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 6.2,
+     "ease": 6.4,
      "byWidth": {
       "390": {
        "goals": 5,
        "reached": 5,
-       "presses": 0.8,
+       "presses": 2,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 6.2
+       "ease": 6.4
       },
       "1280": {
        "goals": 5,
        "reached": 5,
-       "presses": 0.8,
+       "presses": 2,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 6.2
+       "ease": 6.4
       }
      }
     }
    },
    "show-the-rest": {
-    "feel": "Natural to read on, because the first lines never move. Closing means finding the button again.",
+    "feel": "Reading on feels natural, because the lines already read stay put. Closing means looking for the button again.",
     "easy": [
-     "Reading on: the lines already read stay where they are",
+     "Judging a text by its real beginning",
      "Short texts look normal, without a button",
      "After closing, the page is back at the beginning of the text"
     ],
     "hard": [
      "The button is not where it was pressed once the text is open",
-     "Two long texts do not fit on a phone together",
+     "Nothing says where in the text a fact is",
+     "Two opened texts do not fit on a phone together",
      "The cut can fall inside a word"
     ],
     "verdict": "ship",
@@ -896,41 +902,41 @@
     "tested": {
      "goals": 10,
      "reached": 9,
-     "presses": 1.1,
-     "wrongTurns": 2,
-     "firstPressRight": 8,
-     "ease": 5.1,
+     "presses": 1.9,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.2,
      "byWidth": {
       "390": {
        "goals": 5,
        "reached": 4,
-       "presses": 1,
-       "wrongTurns": 1,
-       "firstPressRight": 4,
-       "ease": 4.6
+       "presses": 2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 4.8
       },
       "1280": {
        "goals": 5,
        "reached": 5,
-       "presses": 1.2,
-       "wrongTurns": 1,
-       "firstPressRight": 4,
+       "presses": 1.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
        "ease": 5.6
       }
      }
     }
    },
    "heading-with-an-answer": {
-    "feel": "Checking takes no press at all. Changing is safe, but the rows move when another one closes.",
+    "feel": "Checking takes no press at all, and changing one thing is safe. The rows still shift when another one closes.",
     "easy": [
      "All six values are checked without opening anything",
-     "Enter saves, Escape leaves and marks the row Not saved",
+     "Enter saves, and the new value stands in the row at once",
      "Undo puts the old value back",
-     "A half-typed change is still there on return"
+     "A change that was left half done is marked Not saved and is still there"
     ],
     "hard": [
-     "Seeing the fields of two rows together is not possible",
-     "Near the top of the page the pressed row still slides away from the pointer"
+     "The fields of two rows cannot be seen together",
+     "Near the top of the page the pressed row slides away from the pointer"
     ],
     "verdict": "ship-with-caveats",
     "openIssues": [
@@ -939,26 +945,26 @@
     "tested": {
      "goals": 10,
      "reached": 8,
-     "presses": 1,
+     "presses": 3,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 5.2,
+     "ease": 5,
      "byWidth": {
       "390": {
        "goals": 5,
        "reached": 4,
-       "presses": 1,
+       "presses": 3,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 5.2
+       "ease": 5
       },
       "1280": {
        "goals": 5,
        "reached": 4,
-       "presses": 1,
+       "presses": 3,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 5.2
+       "ease": 5
       }
      }
     }
@@ -968,22 +974,22 @@
    {
     "for": "Many topics, each person needs one or two",
     "option": "questions-that-open",
-    "why": "All five goals reached at both widths without a wrong turn, and the only option made for comparing several parts: two answers in two presses, also on a phone."
+    "why": "All five goals reached at both widths without a wrong turn. Two answers were in view together on a phone after one more press, and the pressed heading never moved."
    },
    {
     "for": "One explanation or optional field at one spot",
     "option": "details-link",
-    "why": "One press opens it and the same spot closes it. It says least about the page as a whole (ease 5), so do not use it for a list of topics."
+    "why": "One press at the spot, ease 7 at both widths, and an optional field opens with the cursor in it. It gives no overview (ease 5), so do not use it for a list of topics."
    },
    {
     "for": "One long text among others, such as a review",
     "option": "show-the-rest",
-    "why": "The only one where the beginning can be read without a press. Closing took a wrong turn at both widths, because the button moves to the end."
+    "why": "The only one where the beginning can be read without a press. Closing had ease 5, because the button moves to the end, and two opened texts did not fit on a phone."
    },
    {
     "for": "Checking and changing answers already given",
     "option": "heading-with-an-answer",
-    "why": "Every value was read with no press at all (ease 7). It failed at showing two open parts together, so do not use it for text to compare."
+    "why": "Every value was read with no press at all (ease 7). It could not keep two parts open, so do not use it for text to compare."
    }
   ],
   "fixed": [
@@ -1040,6 +1046,42 @@
     "severity": "minor",
     "what": "“5-year” broke over two lines, and the link to the care text could hide its heading above the screen.",
     "fix": "A hyphen that does not break, and room above the target."
+   },
+   {
+    "option": "details-link",
+    "severity": "major",
+    "what": "With a wrong purchase order number, the press on Place order was lost: the error line appeared first and pushed the button away. The usual form PO-4471 counted as wrong.",
+    "fix": "The check waits while a button is being pressed, and sending checks as well. Dashes are allowed."
+   },
+   {
+    "option": "questions-that-open",
+    "severity": "minor",
+    "what": "A double press on a heading opened and closed it, so nothing seemed to happen.",
+    "fix": "A double press leaves it open."
+   },
+   {
+    "option": "questions-that-open",
+    "severity": "minor",
+    "what": "When copying was not allowed, the message gave only #arrive, and without a clipboard there was no message at all.",
+    "fix": "The message always comes, holds the whole address and stays until it is closed."
+   },
+   {
+    "option": "heading-with-an-answer",
+    "severity": "minor",
+    "what": "The second half of a double press selected words in the row that had slid under the pointer and took the focus away. With no other row open, it closed the row again.",
+    "fix": "That press now does nothing at all."
+   },
+   {
+    "option": "heading-with-an-answer",
+    "severity": "minor",
+    "what": "On a phone the two assembly choices ran into each other, and an order number could break at its dash.",
+    "fix": "More space around choices with a second line. Short numbers with a dash stay on one line."
+   },
+   {
+    "option": "show-the-rest",
+    "severity": "minor",
+    "what": "A double press selected a word in the text and took the focus from the button. After a tap on a phone, Show more was still grey.",
+    "fix": "The second half of a double press is ignored. No hover colour on touch screens."
    }
   ]
  }

@@ -4,12 +4,12 @@
 One narrow column: picture, one line and a short list of large links.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One address to give to a phone audience: in a social profile, on a poster or behind a code to scan.
 - Avoid when: People should stay and look around, or have to judge the person before they press.
-- Gains: Understood in a second, works with one thumb; Ready in minutes, and good with a single link; The owner sees which links are pressed and moves them; No account needed to read or to write
-- Costs: Nothing to stay for: it is a signpost; Every visit costs one more press before the content; Goes stale unless somebody looks after it; Empty sides on a wide screen
+- Gains: Understood in a second, works with one thumb; Ready in minutes, and good with a single link; The owner sees which links are pressed and moves them; No account needed to read, to follow or to write
+- Costs: Nothing to stay for: it is a signpost; Every kind of content costs one more press; Follow takes an email address, so it is one step longer than on the other layouts; Empty sides on a wide screen
 - Seen in: Linktree
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/link-in-bio-page.html (add `?state=own`, `?state=new`, `?state=left`, `?state=company`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/link-in-bio-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/link-in-bio-page-phone.jpg)
@@ -28,7 +28,8 @@ Rebuild it with the product's own components. Not tested yet.
 1. Read the name, scan the titles, press one.
 2. What belongs to this site opens as a plain page with the way back to the links. Other addresses open as they are.
 3. Back returns to the same spot, with the focus on the link that was pressed.
-4. "Write to me" opens the message box at once. It asks for an email address, because the visitor has no account.
+4. "Write to me" opens the message box at once. It asks for an email address, because the visitor has no account. An address given once is filled in the next time, and the cursor is then in the message.
+5. Follow asks for the same email address in a small box, then turns into "Following" with a tick.
 
 ## Behaviour
 
@@ -37,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A link can start and end at a set time. Before that only the owner sees it, with a dashed line and "Shows from Fri 1 January, 8 am"
 - The owner moves a link up or down, hides it or shows it from its own menu, on the page itself, and sees "128 presses in 7 days" on each. Visitors never see the number
 - The large look belongs to the link, so it moves only when it is still the first one
-- Follow asks a visitor to sign in, because this page is read without an account
+- Follow means an email when there is a new project or event, because this page is read without an account. The visitor confirms it with a link in the first email. Pressed again it stops, with Undo
 - The page has to open fast on a weak signal: no film, one picture
 
 ## States
@@ -47,6 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Left the site: grey initials, and a notice "Nerys left Fairfield in June 2026" that says what stays and why. No follow, no message, no services, no reviews. The projects stay readable. Two links stay, pictures and projects
 - An organisation with a 65-letter name: square mark, the name wraps and is never cut, address, opening hours and phone come first in the facts, and "You both know" becomes "Tobias Renn follows the studio"
 - Behind the sign-in: "Book me" opens the services without prices, with Sign in
+- Follow without a proper email: the box stays open, "Add an email, such as kit@mail.example", and the error goes with the next letter
 - Message without an email: "Add an email, so that an answer can reach you"
 - Blocked by you (menu, Block): the page keeps the name and one block says what the block does, with Unblock. Unblocking does not bring the follow back, and says so
 
@@ -58,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-This is a phone page. The column fills the width with 16 px at the sides, and four links fit on the first screen under the large one. On a desktop the same column stands in the middle.
+This is a phone page. The column fills the width with 16 px at the sides. The first screen of 844 px shows the large link and three more, with the edge of a fourth. Boxes open from below. On a desktop the same column stands in the middle.
 
 ## Accessibility
 
@@ -66,6 +68,7 @@ This is a phone page. The column fills the width with 16 px at the sides, and fo
 - Each link is named by its title and its second line
 - "Now number 1 of 9" is announced after moving a link
 - A hidden or scheduled link says so in words, not only by its dashed line
+- The email box takes the focus when it opens, and the focus returns to the Follow button
 
 ## Wording
 
@@ -87,3 +90,12 @@ This is a phone page. The column fills the width with 16 px at the sides, and fo
 - [Portfolio grid profile](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/portfolio-grid-profile.md): A page full of work pictures, with the person in one slim line on top.
 - [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
 - [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn: read, press, done. It sends people on and tells little itself.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 5.1 of 7
+- Easy: Every link says what is behind it, so no press was wrong; Back lands on the link that was pressed; The email address given to follow is already there when writing
+- Hard: Each proof is a page of its own; Following and writing took one press more than on the other layouts
+- Still open: Prices are only shown after signing in, and the demo stops at that point
+- Verdict: ship

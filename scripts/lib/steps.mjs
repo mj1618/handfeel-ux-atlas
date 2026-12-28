@@ -45,8 +45,12 @@ export function runnable(js) {
   return parses(wrap(src)) ? wrap(src) : src;
 }
 
+/** "mod+k", as data-ui-key writes it: Command on a Mac, Control elsewhere. */
+const real = (key) => String(key).replace(/^mod(?=\+)|(?<=\+)mod(?=\+)/gi, process.platform === 'darwin' ? 'Meta' : 'Control');
+
 /** "Control+Shift+z" to its keys. The plus key itself is "+" or "Control++". */
 export function chord(key) {
+  key = real(key);
   const parts = [];
   let part = '';
   for (const ch of String(key)) { if (ch === '+' && part) { parts.push(part); part = ''; } else part += ch; }
@@ -141,7 +145,7 @@ export function createHands({ page, cdp, viewport, wheelScale = 1, touch: wantTo
   /* ---- keys ---- */
   async function press(key) {
     const parts = chord(key);
-    if (!parts.some((k) => held.includes(k))) return page.keyboard.press(key);
+    if (!parts.some((k) => held.includes(k))) return page.keyboard.press(real(key));
     await withKeys(parts.filter((k) => !held.includes(k)), async () => {});
   }
   /** Holds keys while fn runs and always lets go of them. */

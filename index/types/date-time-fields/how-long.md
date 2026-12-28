@@ -3,7 +3,7 @@
 
 Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Logging and planning work: tasks, timesheets, treatments.

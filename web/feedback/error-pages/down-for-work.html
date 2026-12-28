@@ -122,7 +122,7 @@
   pageFor = (path) => {
     if (path === '' && document.body.classList.contains('open')) { history.replaceState(null, '', '#/invoices'); path = 'invoices'; } // no way back to a closed door
     const kept = s.kept[/^invoices\/draft-(\d+)$/.exec(path)?.[1]];
-    if (kept) return { nav: 'invoices', up: ['#/invoices', 'Invoices'], title: 'Draft invoice', badge: '<span class="ui-badge">Draft</span>', lead: customer(kept.who), html: `<dl class="ui-dl ui-dl--rows"><div><dt>Amount</dt><dd class="ui-num">${ui.money(kept.sum)}</dd></div><div><dt>What for</dt><dd>${ui.escape(kept.text) || 'Not filled in'}</dd></div></dl>` };
+    if (kept) return { nav: 'invoices', up: ['#/invoices', 'Invoices'], title: 'Draft invoice', lead: customer(kept.who), html: `<dl class="ui-dl ui-dl--rows"><div><dt>Amount</dt><dd class="ui-num">${ui.money(kept.sum)}</dd></div><div><dt>What for</dt><dd>${ui.escape(kept.text) || 'Not filled in'}</dd></div></dl>` };
     const p = listPage(path);
     if (p && path === 'invoices' && s.kept.length) { p.top = `<div class="ui-alert ui-alert--good" role="status">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${many(s.kept.length)} from this device ${s.kept.length === 1 ? 'is' : 'are'} saved</p></div></div>`; p.html = `<ul class="flat">${s.kept.map((k, i) => row(`#/invoices/draft-${i}`, customer(k.who), ui.escape(k.text) || 'Not sent yet', `<span class="ui-badge">Draft</span>${sum(k.sum)}`)).join('')}${INVOICES.map(invoiceRow).join('')}</ul>`; }
     return p;

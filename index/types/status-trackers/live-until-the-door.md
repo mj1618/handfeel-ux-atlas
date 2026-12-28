@@ -4,7 +4,7 @@
 Minutes left in large type, a moving van on a map, and how old its position is.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The last hour before somebody arrives: food, parcels, technicians, home visits, rides.
 - Avoid when: Arrival is hours or days away, or positions come less than once every few minutes.
@@ -86,3 +86,11 @@ One column: time left, stops, map at 300 px high across the full width, driver, 
 
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md): Named stages in a line: done ones have a date, the next has an expected one.
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
+
+## Tested by agents, not by people
+
+- Feel: The minutes are all you need, and the map makes you believe them.
+- Reached 10 of 10 goals, 0.6 presses on average, ease 6.2 of 7
+- Easy: Works without looking at the map; The range got narrower as the van came closer, then the page changed to the photo by itself
+- Hard: No way to say that this hour does not suit; Says nothing about the days before
+- Verdict: ship

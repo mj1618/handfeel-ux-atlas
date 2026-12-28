@@ -98,14 +98,15 @@ const OPT = {
     const mine = answers(q).filter((k) => k !== ASK[i]?.[0]);
     if (i < 0) return result();
     const k = ASK[i][0], base = { ...q, [k]: '' }, other = S.q.other && k === 'what';
-    const list = k === 'what' ? (other ? T.filter((t) => t.n && !WHAT.some((w) => w[0] === t.id)).map((t) => [t.id, t.name, t.jobs.slice(0, 3).map((j, n) => n ? j.toLowerCase() : j).join(', ')]) : WHAT) : k === 'job' ? [...TR[q.what].jobs.map((j) => [j, j, '']), ['any', 'I am not sure', 'We show people who do most of it']] : k === 'when' ? WHEN : WISH;
+    const list = k === 'what' ? (other ? T.filter((t) => t.n && !WHAT.some((w) => w[0] === t.id)).map((t) => [t.id, t.name, t.jobs.slice(0, 3).map((j, n) => n ? j.toLowerCase() : j).join(', ')]).concat(T.filter((t) => !t.n).map((t) => ['', t.name, 'Nobody yet, see who comes closest', t.id])) : WHAT) : k === 'job' ? [...TR[q.what].jobs.map((j) => [j, j, '']), ['any', 'I am not sure', 'We show people who do most of it']] : k === 'when' ? WHEN : WISH;
     return `${hello()}<div class="quiz"><section class="q" aria-labelledby="qh"><div class="q__top"><p class="q__n">Question ${i + 1} of 4${i ? '' : ', about half a minute'}</p><progress class="ui-progress" max="4" value="${i}" aria-label="Questions answered"></progress></div><h2 id="qh" tabindex="-1" data-focus>${ASK[i][1]}</h2>
-      <ul class="ans">${list.map(([v, t, s]) => `<li><button data-ans="${esc(v)}" data-k="${k}"${String(q[k]) === v && v ? ' aria-current="true"' : ''}><b>${t}</b>${s ? `<span>${s}</span>` : ''}</button></li>`).join('')}</ul>
+      <ul class="ans">${list.map(([v, t, s, to]) => `<li><button ${to ? `data-to="#/trade/${to}"` : `data-ans="${esc(v)}" data-k="${k}"`}${String(q[k]) === v && v ? ' aria-current="true"' : ''}><b>${t}</b>${s ? `<span>${s}</span>` : ''}</button></li>`).join('')}</ul>
       ${i || other ? `<div><button class="ui-btn ui-btn--ghost back" style="margin:0 0 0 -10px" data-back>${ui.icon('arrow-left', 'sm')}Back</button></div>` : ''}</section>
       <aside class="soft${mine.length ? '' : ' soft--none'}" aria-label="Your answers"><div class="left"><b>${n0(pool(base).length)}</b><span class="ui-muted">${mine.length ? 'fit so far' : 'businesses'}, within ${RANGE} km of ${HERE}</span></div>${mine.length ? mineList(mine) : '<p class="note">Four answers, then three names with the reasons why. No account, no phone number, and nobody is told that you asked.</p>'}</aside></div>
       ${i || other ? '' : `<section class="self"><h2 class="h">Rather look yourself?</h2><ul>${T.filter((t) => t.n).sort((a, b) => b.n - a.n).map((t) => `<li><a class="ui-link" href="#/trade/${t.id}">${t.name}</a> <span class="ui-muted">${t.n}</span></li>`).join('')}</ul></section>`}`;
   },
 };
+let answered = 0;
 const mineList = (ks) => `<dl class="mine">${ks.map((k) => `<div><dt>${{ what: 'Trade', job: 'Job', when: 'When', wish: 'Matters most' }[k]}</dt><dd>${words[k](S.q)}</dd><dd class="ch"><a class="ui-btn ui-btn--ghost ui-btn--sm" href="${link('', { ...S.q, ask: k })}" aria-label="Change ${words[k](S.q)}">Change</a></dd></div>`).join('')}</dl>`;
 function result() {
   const q = S.q, ks = answers(q), all = pool(q), three = top3(q).slice(0, 3), t = TR[q.what];
@@ -122,7 +123,7 @@ function result() {
     <li class="but">${ui.icon('info')}<span>${but(b)}</span></li></ul><a class="ui-btn ui-btn--block${i ? '' : ' ui-btn--primary'}" href="tel:${b.phone.replace(/ /g, '')}">${ui.icon('phone')}Call ${b.phone}</a></li>`).join('')}</ol>
   <div class="end">${all.length > 3 ? `<a class="ui-btn" href="${link('trade/' + t.id, { job: q.job === 'any' ? '' : q.job, sort: q.wish })}">All ${q.job === 'any' ? t.n : OPEN.filter((b) => b.trade === t.id && b.jobs.includes(q.job)).length} ${crowd(t)}${job}</a>` : ''}<span class="note">Put in order by “${words.wish(q).toLowerCase()}”. Businesses we have not checked since 2025 are left out of the three.</span></div>`;
 }
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-ans]'), to = e.target.closest('[data-to]:not([role])'); if (to) go(to.dataset.to); if (!b) return; const { ans, k } = b.dataset;
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-ans]'), to = e.target.closest('[data-to]:not([role])'); if (to) go(to.dataset.to); if (!b || Date.now() - answered < 400) return; /* the second press of a double press must not answer the next question */ const { ans, k } = b.dataset; answered = Date.now();
   if (ans) history.replaceState({ step, y: scrollY }, '', link('', { ...S.q, ask: k, [k]: ans })); /* so that Back shows the old answer */
   if (k === 'what' && !ans) return go(link('', { ...S.q, ask: '', what: '', job: '', other: 1 }));
   go(link('', { ...S.q, ask: '', other: '', [k]: ans, ...(k === 'what' && ans !== S.q.what ? { job: '' } : {}) })); });
@@ -241,9 +242,9 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const SORTS = { near: ['Nearest', (a, b) => far(a) - far(b)], soon: ['Soonest free', (a, b) => a.free - b.free || far(a) - far(b)], best: ['Best reviewed', (a, b) => score(b) - score(a)], cheap: ['Lowest call-out', (a, b) => a.call - b.call || far(a) - far(b)] };
 /* a few five-star reviews do not beat hundreds of very good ones */
 const score = (b) => (b.stars * b.reviews + 4.2 * 25) / (b.reviews + 25);
-const sortBox = (now) => `<label class="sort">Sort by <span class="ui-select"><select data-q="sort">${Object.entries(SORTS).map(([k, [t]]) => `<option value="${k}"${k === now ? ' selected' : ''}>${t}</option>`).join('')}</select></span></label>`;
+const sortBox = (now) => `<label class="sort">Sort by <span class="ui-select"><select data-q="sort" data-f="q-sort">${Object.entries(SORTS).map(([k, [t]]) => `<option value="${k}"${k === now ? ' selected' : ''}>${t}</option>`).join('')}</select></span></label>`;
 const moreBtn = (shown, all, step = 20) => all > shown ? `<div class="more"><button class="ui-btn" data-more="${shown + step}">Show ${Math.min(step, all - shown)} more</button><span class="note">${n0(shown)} of ${n0(all)} shown</span></div>` : all > step ? `<p class="note">That is all ${n0(all)}.</p>` : '';
-const hello = () => '<header class="hello"><h1 tabindex="-1">Find a tradesperson in Alder Valley</h1><p>1,800 local businesses, each checked once a year. Pick one, see the facts, then call them.</p></header>';
+const hello = () => '<header class="hello"><h1 tabindex="-1">Find a tradesperson in Alder Valley</h1><p>1,800 local businesses. Pick one, see the facts, then call them.</p></header>';
 
 /* ---- Address: #/what/which?key=value ---- */
 const read = () => { const [p, q] = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('?'); return { path: p.split('/').filter(Boolean), q: Object.fromEntries(new URLSearchParams(q || '')) }; };
@@ -271,7 +272,7 @@ const backLink = (text = 'Back') => `<button class="ui-btn ui-btn--ghost back" d
 /* ---- Pages every option shares ---- */
 function onePage() {
   const b = byId.get(+S.path[1]); if (!b) return `${backLink()}<div class="ui-empty"><h1 tabindex="-1" class="ui-title">This page is gone</h1><p>The business asked us to remove it.</p></div>`;
-  const t = TR[b.trade], like = OPEN.filter((o) => o.trade === b.trade && o !== b && o.jobs.some((j) => b.jobs.includes(j))).sort(SORTS.near[1]).slice(0, 3);
+  const t = TR[b.trade], like = OPEN.filter((o) => o.trade === b.trade && o !== b && o.jobs.some((j) => b.jobs.includes(j))).sort((a, b) => (a.free > 30) - (b.free > 30) || far(a) - far(b)).slice(0, 3);
   const say = [['Came when they said they would and left the place clean.', 'Marcus H.', '14 Dec'], ['Told me the price first, and that was the price I paid.', 'Priya S.', '2 Dec'], ['Explained what was wrong and what could wait until next year.', 'Elena W.', '19 Nov'], ['Good work. I had to ring twice to get a date.', 'Tom B.', '6 Nov'], ['Third time we have called them, and they remembered the house.', 'Aisha K.', '28 Oct']];
   const r = b.reviews ? [0, 1].slice(0, Math.min(2, b.reviews)).map((i) => say[(b.id + i * 2) % 5]) : [];
   return `${backLink()}
@@ -305,12 +306,15 @@ function tradePage() {
   <div class="ui-stack ui-stack--sm"><div class="listhead"><p class="note">${SORTS[r.sort][0]}${r.sort === 'near' ? ' to ' + HERE : ''} first.${r.paid ? ' One paid place on top, marked.' : ''}</p>${sortBox(r.sort)}</div>${r.html}</div></div>`;
 }
 const hits = (q) => BIZ.filter((b) => ui.matches(b.name + ' ' + (b.aka || '') + ' ' + TR[b.trade].name + ' ' + b.town + ' ' + b.jobs.join(' '), q)).sort((a, b) => ui.matches(b.name, q) - ui.matches(a.name, q) || !!a.closed - !!b.closed || far(a) - far(b));
-const tradeHits = (q) => T.filter((t) => ui.matches(t.name + ' ' + t.one + ' ' + t.jobs.join(' '), q));
+/* what people call it when they do not know the trade */
+const ALSO = { plumbers: 'tap dripping sink toilet shower pipe basin water stain mark damp ceiling', electricians: 'power point socket switch wiring cable fuse blackout', heating: 'aircon air con radiator boiler cold hot', solar: 'panel', builders: 'extra room kitchen damp crack wall', painters: 'wall ceiling mould', carpenters: 'wardrobe floorboard deck wood', roofers: 'water stain mark damp ceiling tile rain hole', tilers: 'grout shower kitchen floor', handyman: 'flat pack hang tv door curtain odd job', gardeners: 'mowing grass weeds yard', fencing: 'post', trees: 'branch stump arborist', paving: 'concrete path', cleaners: 'oven house', locksmiths: 'key lockout door', pests: 'mice rats wasps cockroach', removals: 'moving house van furniture', sweeps: 'flue fireplace wood heater' };
+const tradeHits = (q) => { const text = (t) => [t.name, t.one, ...t.jobs, ALSO[t.id]].join(' '), all = T.filter((t) => ui.matches(text(t), q)); if (all.length) return all;
+  const w = q.split(/\s+/).filter((x) => x.length > 2 && !/^(the|and|for|with|need|fix|new|not|our|has|won|get|out|does)$/i.test(x)); return w.length > 1 ? T.map((t) => [t, w.filter((x) => ui.matches(text(t), x)).length]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).map(([t]) => t).slice(0, 4) : []; };
 function findPage() {
   const q = (S.q.q || '').trim(), list = q ? hits(q) : [], tr = q ? tradeHits(q) : [], n = +S.q.n || 20;
-  return `${backLink()}<header class="hello"><h1 tabindex="-1">${list.length ? many(list.length, 'business', 'businesses') + ' for “' + esc(q) + '”' : 'Nothing found for “' + esc(q) + '”'}</h1><p>${list.length ? 'Matching names first, then trades and jobs, nearest to ' + HERE + ' first.' : 'Try the trade, such as plumber, or only the first letters of the name.'}</p></header>
-  ${tr.length ? `<nav class="ui-row ui-row--wrap" aria-label="Trades that match">${tr.map((t) => `<a class="ui-btn" href="#/trade/${t.id}">All ${t.name.toLowerCase()} <span class="ui-count">${t.n}</span></a>`).join('')}</nav>` : ''}
-  ${list.length ? `<ul class="bizs">${list.slice(0, n).map((b) => row(b, { trade: true })).join('')}</ul>${moreBtn(Math.min(n, list.length), list.length)}` : `<div class="ui-row"><a class="ui-btn" href="#/">Start again</a></div>`}`;
+  return `${backLink()}<header class="hello"><h1 tabindex="-1">${list.length ? many(list.length, 'business', 'businesses') + ' for “' + esc(q) + '”' : (tr.length ? 'Nobody is called “' : 'Nothing found for “') + esc(q) + '”'}</h1><p>${!list.length && tr.length ? (tr.length === 1 ? 'This trade does' : 'These trades do') + ' that kind of work.' : list.length ? 'Matching names first, then trades and jobs, nearest to ' + HERE + ' first.' : 'Try the trade, such as plumber, or only the first letters of the name.'}</p></header>
+  ${tr.length ? `<nav class="ui-row ui-row--wrap" aria-label="Trades that match">${tr.map((t) => `<a class="ui-btn" href="#/trade/${t.id}">${t.n ? 'All ' + t.name.toLowerCase() : t.name} <span class="ui-count">${t.n}</span></a>`).join('')}</nav>` : ''}
+  ${list.length ? `<ul class="bizs">${list.slice(0, n).map((b) => row(b, { trade: true })).join('')}</ul>${moreBtn(Math.min(n, list.length), list.length)}` : tr.length ? '' : `<div class="ui-row"><a class="ui-btn" href="#/">Start again</a></div>`}`;
 }
 
 /* ---- Header, search and start ---- */
@@ -324,7 +328,7 @@ document.getElementById('towns').addEventListener('click', (e) => { const b = e.
   if (inp) { const shut = () => { ui.hide(box); inp.setAttribute('aria-expanded', false); };
     const nav = ui.listbox(inp, list, { first: false, pick: (o) => { const to = o.dataset.to; shut(); inp.blur(); go(to); } });
     const fill = () => { const q = inp.value.trim(); if (!q) return shut(); const tr = tradeHits(q).slice(0, 4), bs = hits(q), nm = bs.filter((b) => ui.matches(b.name + ' ' + (b.aka || ''), q)).slice(0, 6);
-      list.innerHTML = (tr.length ? '<div class="ui-listbox__label">Trades</div>' + tr.map((t) => `<div class="ui-option" role="option" data-to="#/trade/${t.id}"><span class="ui-option__text">${ui.mark(t.name, q)}</span><span class="ui-option__end">${t.n}</span></div>`).join('') : '') + (nm.length ? '<div class="ui-listbox__label">Businesses</div>' + nm.map((b) => `<div class="ui-option" role="option" data-to="#/b/${b.id}"><span class="ui-option__text ui-truncate">${ui.mark(b.name, q)}</span><span class="ui-option__end">${b.closed ? 'Closed' : cap(TR[b.trade].one) + ', ' + b.town}</span></div>`).join('') : '') + (bs.length > nm.length ? `<div class="ui-option" role="option" data-to="${link('find', { q })}">${ui.icon('search', 'sm')}<span class="ui-option__text">All ${n0(bs.length)} for “${esc(q)}”</span></div>` : bs.length ? '' : '<p class="ui-listbox__none">Nothing by that name. Try the trade.</p>');
+      list.innerHTML = (tr.length ? '<div class="ui-listbox__label">Trades</div>' + tr.map((t) => `<div class="ui-option" role="option" data-to="#/trade/${t.id}"><span class="ui-option__text">${ui.mark(t.name, q)}</span><span class="ui-option__end">${t.n}</span></div>`).join('') : '') + (nm.length ? '<div class="ui-listbox__label">Businesses</div>' + nm.map((b) => `<div class="ui-option" role="option" data-to="#/b/${b.id}"><span class="ui-option__text ui-truncate">${ui.mark(b.name, q)}</span><span class="ui-option__end">${b.closed ? 'Closed' : cap(TR[b.trade].one) + ', ' + b.town}</span></div>`).join('') : '') + (bs.length > nm.length ? `<div class="ui-option" role="option" data-to="${link('find', { q })}">${ui.icon('search', 'sm')}<span class="ui-option__text">All ${n0(bs.length)} for “${esc(q)}”</span></div>` : bs.length || tr.length ? '' : '<p class="ui-listbox__none">Nothing by that name. Try the trade.</p>');
       ui.show(box, inp.closest('.ui-control'), { width: true, manual: true }); ui.place(box, inp.closest('.ui-control'), { width: true }); inp.setAttribute('aria-expanded', true); nav.refresh(); };
     inp.addEventListener('input', fill); inp.addEventListener('focus', () => inp.value.trim() && S.path[0] !== 'find' && fill()); inp.addEventListener('blur', shut);
     inp.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (inp.getAttribute('aria-expanded') === 'true') { e.preventDefault(); shut(); } } });

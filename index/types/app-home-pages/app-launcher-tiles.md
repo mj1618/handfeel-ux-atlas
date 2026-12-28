@@ -4,12 +4,12 @@
 Shows a large tile for every app, with a count of what waits inside.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Suites of separate apps, and people who come rarely or use one or two of them
 - Avoid when: The product has one main job, or people move between areas all day
 - Gains: Plain to somebody who comes twice a year; No side menu, so each app gets the whole width; Shows what a person may use, and how to get the rest
-- Costs: One more press on every visit; Says that something waits, but little about what; Large tiles hold little: past about 20 it needs search
+- Costs: One more press on most visits: the tile, then the thing; Says that something waits, but little about what; Large tiles hold little: past about 20 it needs search
 - Seen in: Okta, SAP Fiori
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/app-launcher-tiles.html (add `?state=no-access`, `?state=counts-missing`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/app-launcher-tiles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/app-launcher-tiles-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. A top bar with the app switcher, the name of the company, search, My work, Updates and the person. No sidebar.
 2. Title "Good morning, Tamsin" with the line about the day.
-3. Tiles in groups with names from the person’s world: Work, Customers and money. Four across.
+3. Tiles in groups with names from the person’s world: Work, Customers and money. Four across, two below 720 px, so no tile stands alone in a row.
 4. A tile: icon, name, one line on what is inside, and at the bottom what waits: "4 pages to check". If nothing waits, that line is empty. Never a zero.
 5. Not open to you: rows with a lock, what the app is for, and Ask for access.
 6. Opened last: three links at the end.
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Pressing anywhere on a tile opens the app.
 2. Pressing the line about what waits goes past the app to the thing itself, if it is one thing, or to the list of what waits.
-3. Inside an app, the switcher at the top left shows all apps small, so nobody has to come back here to change.
+3. Inside an app, the switcher at the top left shows Home, My work, Updates and all apps small, so nobody has to come back here to change.
 4. Ask for access turns into "Asked just now. Ruben Achterberg decides." with Take back.
 
 ## Behaviour
@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Two columns. The line on what is inside is left out, the icon, the name and what waits stay. There is no bar at the bottom, the switcher at the top left takes its place.
+Two columns. The line on what is inside is left out, the icon, the name and what waits stay. There is no bar at the bottom: the switcher at the top left takes its place and holds Home, My work, Updates and every app. The last opened things come after all tiles.
 
 ## Accessibility
 
@@ -81,3 +81,11 @@ Two columns. The line on what is inside is left out, the icon, the name and what
 - [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
 - [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
 - [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open or do anything quickly, without going through menus.
+
+## Tested by agents, not by people
+
+- Feel: Easy to grasp on a first visit. The counts are the useful part, the tiles themselves are one stop more.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 5 of 7
+- Easy: The red count on Purchases led straight to the late quote; Areas that are closed say so and offer to ask for access
+- Hard: Changes by others took three presses on a phone, the most of all options; The last opened things are below all tiles on a phone
+- Verdict: ship

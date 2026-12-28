@@ -4,12 +4,12 @@
 Lists your late tasks, today’s tasks and your meetings in the order of the day.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who are given tasks with dates by a team or a process
 - Avoid when: Due dates are missing or never true, or people decide themselves what to do
 - Gains: Answers "what now?" without visiting other pages; Shows the gaps between meetings, so people see what fits; Most tasks are done or moved on the page itself
-- Costs: Useless when dates are not kept; Can greet people with a wall of red; Needs tasks from every module in one shape
+- Costs: Useless when dates are not kept; Can greet people with a wall of red; Needs tasks from every module in one shape; What you had open sits at the side, and on a phone below the day
 - Seen in: HubSpot, Adobe Workfront, Notion
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/my-work-today.html (add `?state=overdue`, `?state=quiet-day`, `?state=calendar-down`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/my-work-today.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/my-work-today-phone.jpg)
@@ -43,6 +43,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Nothing that costs money or tells other people something is done by ticking a box.
 - Meetings that are over turn grey and stay until midnight. All-day entries go on top of Today.
 - Somebody with two roles gets one list, and the row names the role where the project would stand.
+- A change that comes with a question to the person prints the question on its row. Opened, it shows the answers so far, "Works for me" and, after that, "Take it back". The Updates page has the same button.
+- A half-typed new task stays in the field when another task is ticked or moved.
 
 ## States
 
@@ -61,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column. The time column is 68 px, dates lose the weekday, and the project stays on one line. The move menu comes up from the bottom as a sheet. Opened last and Changed by others follow under the day.
+One column. The time column is 68 px, dates lose the weekday, and the project stays on one line. The move menu comes up from the bottom as a sheet. Opened last and Changed by others follow under the day. A moved task puts "Moved to Tue 29 Dec" and Undo on a line of their own. My work in the bar carries the number of tasks that wait.
 
 ## Accessibility
 
@@ -87,3 +89,11 @@ One column. The time column is 68 px, dates lose the weekday, and the project st
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
 - [Widget home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/widget-home.md): Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a day plan: late on top, then hours. You start at the first row and work down.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6 of 7
+- Easy: Late work is the first row, and a task is ticked in place; The field for a new task takes one after another without the mouse
+- Hard: On a phone, what you had open and what others changed are below the whole day; Nine late tasks fill the first screen, and only the button that moves them all helps
+- Verdict: ship

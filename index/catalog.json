@@ -12407,7 +12407,7 @@
    "name": "Board on a TV",
    "origin": "sourced",
    "summary": "The team board on the office wall, and a stand-up that walks it card by card with one remote.",
-   "description": "Left alone, the TV shows the board: stuck work in red, and how many cards are not shown. Start stand-up walks the cards from the column nearest to done back to the start, one large card at a time with who has it and for how long. OK offers three things to do: move it on, mark it stuck, or talk about it after. The last screen lists what moved, what is stuck and who stays behind.",
+   "description": "Left alone, the TV shows the board: stuck work in red, and how many cards are not shown. Start stand-up walks the cards from the column nearest to done back to the start, one large card at a time with who has it and for how long. OK offers three things to do: move it on, mark it stuck, or talk about it after. Back takes the last answer back for 8 seconds, and a stand-up that was left can be carried on at the same card. The last screen lists what moved, what is stuck and who stays behind.",
    "level": "pattern",
    "tier": "specialist",
    "usefulness": 34,
@@ -12483,7 +12483,7 @@
     "Nobody holds the remote: show the board only",
     "Private work on a screen that visitors can see"
    ],
-   "a11y": "Arrow keys, Enter and Escape do everything, one strong focus at a time, text is 24 px or larger. Each card, action and result is announced. Voice understands next, back, stuck, after and move. Known gaps: the walk uses its own focus and not the browser's, so a screen reader follows it by announcements only, and cards that do not fit on the wall are only counted.",
+   "a11y": "Arrow keys, Enter and Escape do everything, one strong focus at a time, text is 24 px or larger. Each card, action and result is announced. Voice understands next, back, stuck, after, move and undo, and says what it knows when it did not understand. A double or held press of OK counts once. Known gaps: the walk uses its own focus and not the browser's, so a screen reader follows it by announcements only, and cards that do not fit on the wall are only counted.",
    "controls": [
     {
      "input": "OK on Start stand-up",
@@ -12503,11 +12503,11 @@
     },
     {
      "input": "Back",
-     "does": "Undoes a move within 8 seconds, otherwise returns to the board"
+     "does": "Undoes the last answer for 8 seconds, also on the summary. Otherwise returns to the board, and Carry on stand-up goes on at the same card"
     },
     {
      "input": "Voice",
-     "does": "Next, back, stuck, talk after, move it"
+     "does": "Next, back, stuck, talk after, move it, undo"
     },
     {
      "input": "Down after the last card",
@@ -12532,8 +12532,50 @@
    "demo": "components/tv/kanban-on-tv/index.html",
    "preview": "components/tv/kanban-on-tv/preview.jpg",
    "meta": "components/tv/kanban-on-tv/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/tv/kanban-on-tv/review.json",
+   "review": {
+    "score": 3.5,
+    "verdict": "ship-with-caveats",
+    "feel": "Down, down, OK: the talk keeps its pace and one card is always in charge. By voice it is jumpy: ordinary meeting talk moved cards.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 3,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "Start stand-up is already chosen, so the first OK begins with the oldest card in Review",
+     "Down alone walks every card and carries on into the next column",
+     "A fast double OK only opens the choices, and Back takes an answer back, also on the summary",
+     "The summary lists moved, stuck and talk after with a name behind each card"
+    ],
+    "hard": [
+     "Voice matches single words: “we should move on” moved the logo to Done, and “don't move it” then moved the next card too",
+     "The summary says “That was every card” even after two cards were jumped over with Left",
+     "“Moved to Done” does not name the card while the next card is already large, and a second move in a row looks the same and is not announced",
+     "Task 3 takes about ten presses, because Stuck and Talk after need OK, Right and OK each time"
+    ],
+    "openIssues": [
+     "Major: voice acts on ordinary talk in a meeting. “We should move on”, “don't move it” and “is it stuck” each changed a card. Use a push-to-talk button and whole commands, or leave voice out",
+     "The summary claims every card was covered when cards were skipped by changing column",
+     "Voice does nothing on the summary, although Undo is offered there. Back works",
+     "The line after an answer does not name the card, and a repeated answer is not announced",
+     "Not testable here: reading distance, glare, and the feel of a real remote"
+    ],
+    "measured": {
+     "minTargetPx": 68,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 7.53
+    },
+    "tester": "project manager leading the morning stand-up from the back of the room",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 10,
+    "fixed": 10
+   }
   },
   {
    "id": "stat-tiles-on-terminal",
@@ -14553,7 +14595,7 @@
    "name": "Board on a shared wall screen",
    "origin": "sourced",
    "summary": "A board nobody signs in to: tap an order, tap your name, and it moves with your name on it.",
-   "description": "A touch screen by the packing bench shows orders as New, Packing and Ready in figures that can be read from a few steps away. A shared screen does not know who is standing there, so taking an order asks who, and the answer is also the move. After that the only question is yes or no: is it packed, has the courier taken it. The question closes by itself when somebody walks away.",
+   "description": "A touch screen by the packing bench shows orders as New, Packing and Ready in figures that can be read from a few steps away. A shared screen does not know who is standing there, so taking an order asks who, and the answer is also the move. After that the only question is yes or no: is it packed, has the courier taken it. Every column runs by time, so a late order stays on top. The question closes by itself when somebody walks away, and a quick second tap is ignored.",
    "level": "pattern",
    "tier": "specialist",
    "usefulness": 30,
@@ -14628,7 +14670,7 @@
     },
     {
      "input": "Tap an order in Packing",
-     "does": "Asks if it is packed. It can also change hands or go back"
+     "does": "Asks if it is packed. Somebody else can take it over, or it can go back"
     },
     {
      "input": "Tap an order in Ready",
@@ -14644,7 +14686,7 @@
     },
     {
      "input": "Wait 25 seconds in a question",
-     "does": "It closes and nothing changes"
+     "does": "It closes and nothing changes. A scrolled column also returns to the top"
     },
     {
      "input": "Send off every order in Ready",
@@ -14671,8 +14713,49 @@
    "demo": "components/kiosk/kanban-on-kiosk/index.html",
    "preview": "components/kiosk/kanban-on-kiosk/preview.jpg",
    "meta": "components/kiosk/kanban-on-kiosk/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/kiosk/kanban-on-kiosk/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship",
+    "feel": "Two taps and my name is on the order: the question names the order and the answers are too big to miss. Nothing asks me to sign in.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "Each question names the order, lists what is in it and offers one large answer",
+     "Undo lies where the hand already is and works for a move, a handover and an order sent off",
+     "A double tap opens the question and never presses a name",
+     "A question left open closed by itself with nothing changed, and the late order stays first"
+    ],
+    "hard": [
+     "Someone else, Back to New and Not now are three equal buttons in a row, so a handover needs reading first",
+     "The button for more orders cuts through the order above it, which leaves half a number showing",
+     "Cards show only the number of items. What is in an order takes a tap to see",
+     "After sending off an order the keyboard focus jumps to the first column"
+    ],
+    "openIssues": [
+     "Anybody can tap any name, by design. Do not use it where the name has to be proven",
+     "The controls list says “3 more”, the first screen says “4 more”",
+     "After sending off an order the focus goes to the first column, not to the next order in Ready",
+     "Not testable here: gloves, wet or dusty glass, and reach at the real mounting height"
+    ],
+    "measured": {
+     "minTargetPx": 62,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "packer on the morning shift, one hand on a box",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 7,
+    "fixed": 7
+   }
   },
   {
    "id": "process-tree-signal-menu",
@@ -15937,7 +16020,7 @@
    "name": "Chore board on a kitchen display",
    "origin": "sourced",
    "summary": "Today's chores in a column per person, ticked in passing by a tap or by saying who did what.",
-   "description": "The family display gives everybody a column, and one more for chores that nobody has yet. A tap ticks a chore, and it sinks below the ones that are left. A chore from Anyone asks who is doing it and moves to that person. From across the room, a sentence such as Sam walked the dog does the same.",
+   "description": "The family display gives everybody a column, and one more for chores that nobody has yet. A tap ticks a chore where it is, and it sinks below the ones that are left once the Undo has gone. A chore from Anyone asks who is doing it and moves to that person. From across the room, a sentence such as Sam walked the dog does the same.",
    "level": "pattern",
    "tier": "specialist",
    "usefulness": 28,
@@ -16004,7 +16087,7 @@
     "Points, rewards or private tasks",
     "More than about six chores for each person at once"
    ],
-   "a11y": "Chores are toggle buttons with their state, colour is never the only sign because every column has a name, and targets are 50 px or more. The dial and arrow keys reach everything. Voice covers done, claim and undo, and says when it did not understand. Results are announced. With reduced motion chores change place without moving. Known gaps: voice matches single words, so two chores with the same word can be confused, and there is no reading aloud of the list.",
+   "a11y": "Chores are toggle buttons with their state, colour is never the only sign because every column has a name, and targets are 48 px or more. The dial and arrow keys reach everything. Voice covers done, claim and undo, and says when it did not understand. Results are announced. A quick second tap on the same place is ignored. With reduced motion chores change place without moving. Known gaps: voice matches single words, so two chores with the same word can be confused, and there is no reading aloud of the list.",
    "controls": [
     {
      "input": "Tap a chore",
@@ -16016,7 +16099,7 @@
     },
     {
      "input": "Voice",
-     "does": "Sam walked the dog. Maya will water the plants. Undo"
+     "does": "Sam walked the dog. Maya will water the plants. Undo. A chore somebody else did moves to who did it"
     },
     {
      "input": "Dial, arrow keys, Enter",
@@ -16024,7 +16107,7 @@
     },
     {
      "input": "Undo",
-     "does": "For 7 seconds"
+     "does": "For 7 seconds. Takes back both who and done"
     },
     {
      "input": "Tick everything for one person",
@@ -16055,8 +16138,48 @@
    "demo": "components/home/kanban-on-home/index.html",
    "preview": "components/home/kanban-on-home/preview.jpg",
    "meta": "components/home/kanban-on-home/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/home/kanban-on-home/review.json",
+   "review": {
+    "score": 3.5,
+    "verdict": "ship-with-caveats",
+    "feel": "One tap in passing and the chore stays put with its tick, so I trust it. Talking near it is risky: asking what is for dinner ticked it off.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 3,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "One tap ticks a chore, and it stays in place while Undo is there",
+     "The names open in the same column, large and with each person's colour",
+     "“Sam fed the cat” moves the chore to Sam and says so",
+     "Dial, arrow keys and Enter reach and tick everything"
+    ],
+    "hard": [
+     "Voice ticks on a single shared word: “What is for dinner” marked Cook dinner as done",
+     "“Sam did not walk the dog” marked it as done, and “Bob washed the car” ticked the washing",
+     "With six chores in a column the last one is faded and half cut off",
+     "The line that says what changed is small and grey, far from the chore that was tapped"
+    ],
+    "openIssues": [
+     "Major: voice ticks chores for questions, for “not”, and for people and things that are not on the board. Undo is there for 7 seconds, but nobody may be looking. Ask back unless person, action and chore all match",
+     "The sixth chore in a column is only partly visible",
+     "Not testable here: speech recognition in a noisy kitchen, wet fingers, and reading across a room"
+    ],
+    "measured": {
+     "minTargetPx": 48,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "parent passing the kitchen display while cooking",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 8,
+    "fixed": 8
+   }
   },
   {
    "id": "stacked-lists-on-panel",
@@ -16964,7 +17087,7 @@
    "name": "Inbox on a machine panel",
    "origin": "sourced",
    "summary": "Messages for this machine, each open until the operator answers with one of three large keys.",
-   "description": "The office writes to the machine, and whoever runs it answers. Open messages wait in a queue on the left, the urgent one first and then the oldest, and one stands open in large type. There is no free text: the operator picks Can do, Cannot with a reason, or Wait, checks the words on the send key, and sends. A message of two pages cannot be answered before the last page. New messages join the queue and never replace the one on screen. Everything is logged with its time.",
+   "description": "The office writes to the machine, and whoever runs it answers. Open messages wait in a queue on the left, the urgent one first and then the oldest, and one stands open in large type. There is no free text: the operator picks Can do, Cannot with a reason, or Wait, checks the words on the send key, and sends. The panel then opens the urgent message, or the oldest, and names the answer that has just gone out. A message of two pages cannot be answered before the last page, and new messages never replace the one on screen.",
    "level": "pattern",
    "tier": "specialist",
    "usefulness": 27,
@@ -17025,7 +17148,7 @@
     "Conversation is needed: use a call or a radio",
     "Office mail: do not send it to a machine"
    ],
-   "a11y": "Keys are 84 to 96 px high with a symbol and a word. Urgent and waiting are written out, not only coloured. All of it works with an encoder, with arrow keys and Enter, and with number keys. New messages, sent answers and loss of the link are announced. Known gap: a new message makes no sound in the demo, and a noisy hall needs a light on the machine.",
+   "a11y": "Keys are 84 to 96 px high with a symbol and a word. Urgent and waiting are written out, not only coloured. All of it works with an encoder, with arrow keys and Enter, and with number keys. New messages, page turns, sent answers and loss of the link are announced. When keys change place, a second press within 0.4 seconds is ignored, so a double press does not choose an answer nobody read. Known gaps: a sent answer cannot be taken back on the panel, and a new message makes no sound in the demo, while a noisy hall needs a light on the machine.",
    "simulates": "The encoder is a wheel event, and its press is Enter. The link and the clock are pretended.",
    "portingNotes": "Qt or a web view on the panel, with the queue kept on the device in a store that survives a power cut. Give each message an id and send answers until they are confirmed, since the same answer may arrive twice. Keep it apart from the machine controls and the alarm system. For vehicles, lock everything but the current message while moving.",
    "tasks": [
@@ -17049,11 +17172,11 @@
     },
     {
      "input": "Send",
-     "does": "Sends the answer that is written on the key"
+     "does": "Sends the answer that is written on the key, then opens the urgent or oldest message"
     },
     {
      "input": "Read on, Back",
-     "does": "Pages of a long message. The answers open on the last page"
+     "does": "Pages of a long message. On the last page the answers open and the encoder stands on the first"
     },
     {
      "input": "Clear, Escape",
@@ -17073,8 +17196,48 @@
    "demo": "components/panel/mail-inbox-on-panel/index.html",
    "preview": "components/panel/mail-inbox-on-panel/preview.jpg",
    "meta": "components/panel/mail-inbox-on-panel/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/panel/mail-inbox-on-panel/review.json",
+   "review": {
+    "score": 3.5,
+    "verdict": "ship-with-caveats",
+    "feel": "Two large presses and Marcus had his answer. With the encoder the same answer took a detour and four turns past Clear to reach Send.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 3,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "The send key repeats the answer, for example Send “Cannot, no material”, so I could check it before it left.",
+     "With the link down the answer is marked Waits for the link, and it went out by itself when the link was back.",
+     "A double press on Cannot did not pick a reason, and a double press on Send did not answer the next message.",
+     "Wait keeps the message in the queue, marked You said wait."
+    ],
+    "hard": [
+     "On a fresh panel the encoder press does nothing on the open urgent message, and the first turn opens the next one. I had to turn away and back before I could answer.",
+     "With the encoder, Send comes after every answer and after Clear: four turns from Can do. One turn too few and the press wipes the choice.",
+     "An answer that is chosen but not sent is gone without a word when another message is opened."
+    ],
+    "openIssues": [
+     "Encoder press is dead until something has focus: on a fresh panel, and also when an answer is chosen with keys 1 to 3 first. Put the focus on the open message at the start.",
+     "Pressing the encoder again on a chosen answer does nothing. Moving the focus to Send after a choice would save the turns past Clear.",
+     "A sent answer cannot be corrected on the panel.",
+     "Gloves, glare, noise and the feel of a real encoder cannot be judged in a browser."
+    ],
+    "measured": {
+     "minTargetPx": 48,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.76
+    },
+    "tester": "machine operator with a minute between two jobs, by touch and then with the encoder keys only",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 7
+   }
   },
   {
    "id": "sign-in-on-home",
@@ -19050,7 +19213,7 @@
    "name": "Inbox in a terminal",
    "origin": "sourced",
    "summary": "Limit the list with a few letters, tag what is left, and archive all of it with one key.",
-   "description": "A full-screen mail reader for the keyboard. The index has one line per message. L narrows it while you type, with words or from:, is:new and has:file. T tags one message, capital T tags all that match, and the next command then acts on every tagged message: 47 old receipts are gone in three steps. U brings them back. Enter splits the screen into index and message, and R opens the editor in the same window. The bottom line always lists the keys that work now.",
+   "description": "A full-screen mail reader for the keyboard. The index has one line per message. L narrows it while you type, by sender and subject, or with unread, has:file and from:. T tags one message, capital T tags all that match, and archive or snooze in the list then acts on every tagged message in view: 46 old receipts are gone in three steps. U brings them back, one step at a time. Enter splits the screen into index and message, and R opens the editor above the message you answer. The bottom line lists the keys that work now.",
    "level": "pattern",
    "tier": "specialist",
    "usefulness": 24,
@@ -19120,7 +19283,7 @@
     "Mail is mostly pictures and layout",
     "Only a script needs the mail: offer a command that prints it"
    ],
-   "a11y": "The list is a list box with a spoken position, and new, tagged and read are letters, not only colours. Results, counts and errors are announced. Clicking a row and the keys in the bottom line works too. Known gaps: a real terminal gives a screen reader only characters, so offer a plain output mode there. Single keys act at once, which can surprise people who dictate.",
+   "a11y": "The list is a list box with a spoken position, and new, tagged and read are letters, not only colours. Results, counts and errors are announced. Clicking a row and the keys in the bottom line works too. In a reply Tab does not move the focus, and Escape leaves it, as the key line says. Known gaps: a real terminal gives a screen reader only characters, so offer a plain output mode there. Single keys act at once, which can surprise people who dictate.",
    "portingNotes": "Go: Bubble Tea with the list, viewport and textarea bubbles. Rust: ratatui. Python: Textual. Draw only the visible rows. Hand long replies to $EDITOR on request. Keep the tags by message id, so that they survive a change of the limit. Fetch in the background and never block the keys.",
    "tasks": [
     "Archive every receipt in one go, then bring them back",
@@ -19139,7 +19302,7 @@
     },
     {
      "input": "l or /",
-     "does": "Limits the list while you type. Escape clears it"
+     "does": "Limits the list by sender and subject while you type. Also unread, has:file, from:priya. Escape clears it"
     },
     {
      "input": "t, T",
@@ -19147,7 +19310,7 @@
     },
     {
      "input": "e, s",
-     "does": "Archives or snoozes the tagged messages, or this one"
+     "does": "Archives or snoozes the tagged messages in view, or this one. In an open message always this one"
     },
     {
      "input": "r, then Ctrl+Enter",
@@ -19155,11 +19318,11 @@
     },
     {
      "input": "u",
-     "does": "Undoes the last action"
+     "does": "Undoes the last action, then the one before"
     },
     {
      "input": "Space",
-     "does": "Page down, then the next message"
+     "does": "Page down in a message, then the next one. In the list, a screen down"
     },
     {
      "input": "$",
@@ -19183,8 +19346,49 @@
    "demo": "components/terminal/mail-inbox-on-terminal/index.html",
    "preview": "components/terminal/mail-inbox-on-terminal/preview.jpg",
    "meta": "components/terminal/mail-inbox-on-terminal/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/terminal/mail-inbox-on-terminal/review.json",
+   "review": {
+    "score": 4.2,
+    "verdict": "ship",
+    "feel": "Each key says how many messages it will touch, so archiving 46 receipts felt safe, and u brought them all back at once.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 5,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 4
+    },
+    "easy": [
+     "The list shrinks while a limit is typed, and the key line then offers T tag all 46, so the next key never had to be remembered.",
+     "Undo works in steps and names what came back. After a sent reply it reopens the text instead of losing it.",
+     "Tagged messages outside the limit are counted in the top line and stay untouched by e and s.",
+     "The message being answered stays readable below the reply, and Escape keeps a draft marked D in the list."
+    ],
+    "hard": [
+     "After a bulk undo, Escape only removes the tags. The limit stays until a second Escape, and I replied to the second receipt instead of the second message because of it.",
+     "A misspelt filter such as \"from:priya unred\" only says that nothing matches. It does not say which word failed.",
+     "T without a limit tags all 240 messages, and e archives them without a question. Undo is the only guard."
+    ],
+    "openIssues": [
+     "Clearing a kept limit that matched nothing puts the selection on the first row, not on the message that was selected before.",
+     "Unknown keys such as d or x do nothing and say nothing, and the key line of an open message does not list ? for help.",
+     "Older messages show the date as \"Mon Dec 08 2025\" when opened, but as \"Mon 08 Dec\" in the list.",
+     "Archived and snoozed messages cannot be looked at again, only brought back with undo.",
+     "Tested in a browser. Keys that a real terminal may not pass on, such as Ctrl+Enter, were not tested there."
+    ],
+    "measured": {
+     "minTargetPx": 20,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.76
+    },
+    "tester": "office manager at a remote shell, sorting the morning mail with the keyboard only",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 16,
+    "fixed": 15
+   }
   },
   {
    "id": "date-time-fields-on-panel",
@@ -26133,7 +26337,7 @@
    "name": "Board in a headset",
    "origin": "sourced",
    "summary": "The columns stand around you: look at a card, pinch to take it, look at a column and let go.",
-   "description": "Four panels curve around the person at one distance, so the whole board is a turn of the eyes away. The card you look at grows and shows its full name. A pinch takes it, it follows your look, and the column you look at opens a place for it. By voice, naming the card and the column does the same without hands.",
+   "description": "Four panels curve around the person at one distance, so the whole board is a turn of the eyes away. The card you look at grows and shows its full name. A pinch takes it, it follows your look, just below the point you look at, and the column you look at opens a place for it. A full column shows four cards and a button for the rest. By voice, naming the card and the column does the same without hands.",
    "level": "pattern",
    "tier": "specialist",
    "usefulness": 12,
@@ -26208,7 +26412,7 @@
     "A shared room where talking is not possible and hands are not free",
     "As the only way to use the board"
    ],
-   "a11y": "Arrow keys move between cards and columns, Enter takes and leaves, Escape puts back, and voice moves a card by name. Taking, columns and results are announced. Targets are over 60 px. With reduced motion the panels stay still and the card does not lag. Known gaps: no spoken list of voice commands, and card order cannot be changed.",
+   "a11y": "Arrow keys move between cards and columns, Enter takes and leaves, Escape puts back, and voice moves a card by name. Taking, columns, results and voice answers are announced, with the name of the card. Targets are over 60 px. With reduced motion the panels stay still and the card does not lag. Known gaps: no spoken list of voice commands, and card order cannot be changed.",
    "controls": [
     {
      "input": "Look (hover)",
@@ -26216,7 +26420,7 @@
     },
     {
      "input": "Pinch (press)",
-     "does": "Takes the card. Pinch again over a column to leave it, or hold, move and let go"
+     "does": "Takes the card, quick or slow. Pinch again over a column to leave it, or keep holding, move and let go"
     },
     {
      "input": "Voice",
@@ -26233,6 +26437,10 @@
     {
      "input": "Take the only card from Review",
      "does": "Shows the empty column"
+    },
+    {
+     "input": "2 more, under a column with more than five cards",
+     "does": "Turns to the next four, and at the end back to the top. Arrow keys turn the page too"
     }
    ],
    "simulates": "Looking is the pointer, a pinch is a press. The room is drawn, and turning the head is a slight turn of the panels.",
@@ -26256,8 +26464,49 @@
    "demo": "components/spatial/kanban-on-spatial/index.html",
    "preview": "components/spatial/kanban-on-spatial/preview.jpg",
    "meta": "components/spatial/kanban-on-spatial/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/spatial/kanban-on-spatial/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship",
+    "feel": "The card hangs just under my look and a place opens where it will land, so letting go feels safe. Reading the side panels takes more effort.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 4
+    },
+    "easy": [
+     "Two pinches or one held pinch both work, and a slow pinch keeps the card in the hand",
+     "The column outlines itself and opens a place marked Let go here",
+     "The message names the card and says when a column is over its limit",
+     "Letting go between columns puts the card back without a fuss"
+    ],
+    "hard": [
+     "The bar at the bottom changes width with its text, so the microphone slides away from under the look after a pinch",
+     "After Undo the microphone takes the place of the Undo button, so a second pinch would open it",
+     "“Do not move the logo to Done” moved it: voice does not hear the not",
+     "The card in the hand covers part of the column it was taken from"
+    ],
+    "openIssues": [
+     "Voice ignores “not”, so a sentence against a move still makes it. Undo is offered for 7 seconds",
+     "Controls in the bar move when its text changes, which is hard on a look-and-pinch target",
+     "Seven texts lie over the room picture and were not judged by the contrast check. They read well in the default theme",
+     "Not testable here: eye tracking accuracy, tired eyes or arms, and text size at real distance"
+    ],
+    "measured": {
+     "minTargetPx": 60,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.73
+    },
+    "tester": "designer in a headset, moving cards between meetings",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 7,
+    "fixed": 7
+   }
   },
   {
    "id": "mail-inbox-on-spatial",

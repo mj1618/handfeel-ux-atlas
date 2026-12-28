@@ -27,7 +27,7 @@
   .part__h { display: flex; align-items: center; min-height: 32px; gap: var(--sp-3); } .part__h h3 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); }
   .part.is-out { padding-block: var(--sp-2); } .part.is-out h3 { font-weight: var(--fw-regular); color: var(--text-muted); }
   .ln { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: var(--sp-4); align-items: center; padding: 4px 0; }
-  .ln__f { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; flex-wrap: wrap; } .ln__f > .ui-input { flex: 1 1 160px; } .ln__f > .ui-control { flex: 0 1 112px; } .ln__f > .ui-select { flex: 0 1 auto; min-width: 0; } .ln__f select { max-width: 100%; }
+  .ln__f { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; flex-wrap: wrap; } .ln__f > label { flex: 0 0 168px; } .ln__f > .ui-input { flex: 1 1 160px; } .ln__f > .ui-control { flex: 0 1 112px; } .ln__f > .ui-select { flex: 0 1 auto; min-width: 0; } .ln__f select { max-width: 100%; }
   .src { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); min-width: 0; overflow-wrap: anywhere; } .src.is-guess { color: var(--text); } .src .ui-badge { vertical-align: 0; }
   .draft__foot { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line-press); background: var(--surface); border-radius: 0 0 var(--r-lg) var(--r-lg); } .draft__foot p { flex: 1 1 180px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
   @media (prefers-reduced-motion: no-preference) { .part.is-in { animation: in var(--dur-3) var(--ease-out); } @keyframes in { from { opacity: 0; translate: 0 6px; } } }
@@ -36,7 +36,7 @@
   @media (max-width: 640px) {
     .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-8); } .top { margin-bottom: var(--sp-5); } .is-empty .cols { margin-top: var(--sp-6); }
     .part, .draft__head, .draft__foot { padding-inline: var(--sp-4); } .ln { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 8px 0; } .ln + .ln { border-top: 1px solid var(--line); }
-    .draft__foot .ui-btn { flex: 1 1 100%; } .draft__foot p { flex-basis: 100%; }
+    .part__h .ui-btn { min-height: 44px; } .ln__f > label { flex: 1 1 100%; } .draft__foot .ui-btn { flex: 1 1 100%; } .draft__foot p { flex-basis: 100%; }
   }
 </style>
 </head>
@@ -72,7 +72,7 @@
     const due = m(/within (\d+) days|(\d+) days|on the day|straight away|monthly|every month/i), days = m(/(mon|tues|wednes|thurs|fri|satur|sun)day to (mon|tues|wednes|thurs|fri|satur|sun)day/i), late = m(/at night|evenings?|after school/i);
     const dv = !due ? '14 days' : /day$|straight/.test(due[0]) && !/\d/.test(due[0]) ? 'on the day' : /month/.test(due[0]) ? 'once a month' : (due[1] ?? due[2]) + ' days';
     P.push({ id: 'services', name: 'Services', lines: S.map((s) => ({ ...s, type: 'service' })) });
-    P.push({ id: 'booking', name: 'Bookings', lines: [{ k: 'b', type: 'select', label: 'New work starts with', value: q && !/^\s*$/.test(q[0]) ? 'a quote for big jobs, a booking for the rest' : on ? 'a booking on your page' : 'a call or message', opts: ['a call or message', 'a booking on your page', 'a quote every time', 'a quote for big jobs, a booking for the rest'], from: q?.[0].trim() ?? on?.[0] }] });
+    P.push({ id: 'booking', name: 'Bookings', lines: [{ k: 'b', type: 'select', label: 'New work starts with', value: q && !/^\s*$/.test(q[0]) ? 'a quote for big jobs' : on ? 'a booking on your page' : 'a call or message', opts: ['a call or message', 'a booking on your page', 'a quote every time', 'a quote for big jobs'], from: q?.[0].trim() ?? on?.[0] }] });
     P.push({ id: 'team', name: 'Team', lines: [{ k: 't', type: 'number', label: 'People who do the work', value: one ? 1 : many ? num(many[1]) : 1, from: one?.[0] ?? many?.[0] }] });
     P.push({ id: 'hours', name: 'Working hours', lines: [{ k: 'd', type: 'select', label: 'Days', value: days ? days[0][0].toUpperCase() + days[0].slice(1) : 'Monday to Friday', opts: ['Monday to Friday', 'Monday to Saturday', 'Tuesday to Saturday', 'Every day'], from: days?.[0] }, { k: 'h', type: 'select', label: 'Times', value: late ? (/school/i.test(late[0]) ? '3:00 pm to 7:00 pm' : '8:00 am to 10:00 pm') : '8:00 am to 5:00 pm', opts: ['8:00 am to 5:00 pm', '9:00 am to 6:00 pm', '8:00 am to 10:00 pm', '3:00 pm to 7:00 pm'], from: late?.[0] }] });
     P.push({ id: 'invoices', name: 'Invoices', lines: [{ k: 'i', type: 'select', label: 'Clients pay', value: dv, opts: ['on the day', '7 days', '14 days', '30 days', 'once a month'], from: due?.[0] }] });

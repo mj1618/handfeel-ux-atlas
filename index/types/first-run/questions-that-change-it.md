@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. The first answer is chosen already when the business name gives it away. The line under the question says so
 2. Choose an answer: the menu and the page on the right change at once, and the changed parts are marked
 3. Continue: next question. The preview keeps everything so far
-4. “Open my workspace” after the last question opens the real thing, which looks like the preview
+4. “Open workspace” after the last question opens the real thing, which looks like the preview
 5. A note on top says it was set up from the answers, with “Change answers”
 
 ## Behaviour

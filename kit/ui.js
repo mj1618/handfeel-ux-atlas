@@ -432,7 +432,7 @@
   on('click', '[data-ui-toggle]', (e, b) => { const el = byId(b.dataset.uiToggle), open = el.hidden; el.hidden = !open; b.setAttribute('aria-expanded', open); });
   on('click', '[data-ui-press]', (e, b) => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
   on('click', '[data-ui-rail]', (e, b) => b.setAttribute('aria-pressed', $('.ui-app').classList.toggle('ui-app--rail')));
-  on('click', '[data-ui-dismiss]', (e, b) => { const el = b.closest('.ui-toast, .ui-alert, .ui-banner, .ui-chip, .ui-token'); if (el?.uiOff) el.uiOff(); else el?.remove(); });
+  on('click', '[data-ui-dismiss]', (e, b) => { const el = b.closest('.ui-toast, .ui-alert, .ui-banner, .ui-chip, .ui-token'); if (el?.uiOff) return el.uiOff(); if (!el) return; const near = el.contains(document.activeElement) && $$(FOCUSABLE).filter((x) => canFocus(x) && !el.contains(x)), next = near && (near.find((x) => el.compareDocumentPosition(x) & 4) ?? near.at(-1)); el.remove(); if (next) setTimeout(() => { if (lost() && canFocus(next)) next.focus({ preventScroll: true }); }, 80); });
   on('click', '[data-ui-reveal]', (e, b) => { const i = byId(b.dataset.uiReveal), is = i.type === 'password'; i.type = is ? 'text' : 'password'; b.setAttribute('aria-pressed', is); $('use', b)?.setAttribute('href', is ? '#i-eye-off' : '#i-eye'); });
   on('click', '[data-ui-copy]', async (e, b) => {
     const v = b.dataset.uiCopy, from = v.startsWith('#') ? $(v) : null, text = from ? from.value ?? from.textContent : v;
@@ -446,6 +446,7 @@
     const typing = e.target.matches?.('input:not([type=checkbox], [type=radio], [type=range]), textarea, select, [contenteditable]');
     for (const el of $$('[data-ui-key]')) {
       const k = el.dataset.uiKey; if ((typing && !/mod|alt/.test(k)) || !isKey(e, k) || el.disabled || (behindModal(el))) continue;
+      if (!el.getClientRects().length && !el.closest('[popover], dialog, details')) continue; // hidden here, for instance on a phone; an item of a closed menu still counts
       e.preventDefault(); if (el.matches('input, textarea, select')) { el.focus(); el.select?.(); } else el.click(); return;
     }
   });
@@ -454,7 +455,7 @@
   /* ---- tooltip: data-ui-tip="Text" ---- */
   let tip, tipTimer;
   const showTip = (t) => {
-    if (!t.isConnected || t.getAttribute('aria-expanded') === 'true') return;
+    if (!t.isConnected || (t.getAttribute('aria-expanded') === 'true' && (t.matches('[aria-haspopup], [data-ui-menu], [data-ui-popover]') || $('.ui-menu:popover-open, .ui-popover:popover-open')))) return;
     tip ??= Object.assign(document.createElement('div'), { className: 'ui-tooltip', role: 'tooltip' }); tip.setAttribute('popover', 'manual');
     const host = t.closest('dialog, [popover]') ?? document.body; if (tip.parentNode !== host) host.append(tip);
     const key = t.dataset.uiKey ?? t.dataset.uiTipKey; tip.innerHTML = escape(t.dataset.uiTip) + (key ? `<kbd>${escape(keyText(key))}</kbd>` : '');

@@ -39,9 +39,10 @@ A new idea of this library, not seen in a product yet. Other ways ask for lists 
 - A name almost like an earlier one asks “Is this the same as …?” It is never joined silently
 - An answer is written into the line, so the line is always the truth and undo works
 - Everything at the right comes from the lines. Change or delete a line and it follows
-- The first price for a service is its price. A different one on a later line counts for that job only
+- The first price for a service is its price. A different one on a later line counts for that job only. A line with another length takes no price over
 - Working hours run from the earliest start to the latest finish
 - One line is enough to start. Several lines can be pasted at once
+- A line with an open question stays out of the schedule. The text beside the button and the schedule page both say so
 - Nothing is sent to clients or colleagues
 
 ## States

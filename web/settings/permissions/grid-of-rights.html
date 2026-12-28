@@ -143,7 +143,7 @@ function draw() {
 const refocus = () => $('wrap').querySelector(`[data-c="${at}"]`)?.focus({ preventScroll: true });
 $('wrap').addEventListener('click', (e) => {
   const c = e.target.closest('button.c'); if (!c) return; at = c.dataset.c; const [ro, id] = at.split('|'), v = d[ro][id];
-  if (SCOPED.includes(id)) { $('lv').querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', x.dataset.v === v)); ui.show($('lv'), c, { align: 'center' }); return; }
+  if (SCOPED.includes(id)) { $('lv').querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', x.dataset.v === v)); ui.show($('lv'), c, { align: 'center' }); ($('lv').querySelector('[aria-checked="true"]') ?? $('lv').querySelector('button:not(:disabled)')).focus({ focusVisible: false }); return; }
   put(ro, id, v ? '' : 'all'); draw(); refocus();
 });
 $('lv').addEventListener('click', (e) => { const i = e.target.closest('[data-v]'); if (!i) return; const [ro, id] = at.split('|'); if (d[ro][id] !== i.dataset.v) put(ro, id, i.dataset.v); ui.hide($('lv')); draw(); refocus(); });

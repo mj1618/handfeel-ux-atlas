@@ -4,7 +4,7 @@
 One order in several parcels: each has its own date, progress and contents.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Orders that leave from different places or on different days: furniture, groceries, wholesale, spare parts.
 - Avoid when: Everything comes in one delivery, even in several boxes: then one tracker with "9 boxes" is clearer.
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Heading with the count: "1 of 3 parcels has arrived". Under it what comes next and when
 2. One card for each parcel: its date as the title, "Parcel 2 of 3", contents with quantities, five segments, one line on where it is, Show steps
-3. Open card: the full milestone tracker, tracking number with Copy, and for delivered parcels Something missing?
+3. Open card: the full milestone tracker, tracking number with Copy, Contact us while it is still coming, and Something missing? once it is delivered
 4. At the right: everything in the order by item, with how many are here and when the rest comes
 
 ## Flow
@@ -28,6 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Press Show steps to open the tracker and the tracking number of that parcel
 4. Looking for one item: find it at the right, read its day
 5. After a delivery press Something missing?, set how many of each are missing, and send. The card then says what was reported and when you answer
+6. A parcel is late or its day does not suit: press Contact us in its open card. The parcel number is filled in
 
 ## Behaviour
 
@@ -71,7 +72,7 @@ Cards take the full width and the tracker in an open card runs down. The item li
 
 - Count parcels in the heading: "1 of 3 parcels has arrived"
 - Contents in the words of the shop: "12 café chairs", not a stock code
-- Item list: "12 delivered", "12 tomorrow", "All on Monday 4 January"
+- Item list: "12 delivered", "12 tomorrow", "All on Monday 4 January", and "All delivered" once every part is here
 - Not sent: "Not packed yet. The tables reach our warehouse on Wednesday"
 
 ## The same job elsewhere
@@ -88,3 +89,11 @@ Cards take the full width and the tracker in an open card runs down. The item li
 - [Combined status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/worst-one-speaks.md) in Status badges: One badge for a whole group: the worst status inside it, and how many have it.
 - [Two-part status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/several-parts-of-one-state.md) in Status badges: Two statuses in one badge: payment on the left, delivery on the right.
 - [Shared event across timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/one-thing-many-histories.md) in Activity and timelines: One email or call shows on several records, with links to each of them.
+
+## Tested by agents, not by people
+
+- Feel: More to read than one tracker, but you can find every chair.
+- Reached 10 of 10 goals, 0.6 presses on average, ease 5.8 of 7
+- Easy: The item list says what is here and what comes when; Reporting something missing asks only about that parcel
+- Hard: The way to contact somebody is inside Show steps; The item list is below all the cards on a phone
+- Verdict: ship

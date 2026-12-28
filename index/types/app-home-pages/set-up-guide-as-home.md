@@ -4,12 +4,12 @@
 Shows the set-up steps that are left until the account is ready to use.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The first week of a new account, for the person who sets it up
 - Avoid when: People are invited into an account that already runs
 - Gains: A first day with a direction and an end; Each step can be finished without leaving the page; Work that has already started stays in view beside it
-- Costs: You need a second home page for afterwards; Pushes daily work to the side while it is there; Steps that belong to other people can stay open for weeks
+- Costs: You need a second home page for afterwards; Pushes daily work to the side, and on a phone below five steps; Steps that belong to other people can stay open for weeks
 - Seen in: Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/set-up-guide-as-home.html (add `?state=new`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/set-up-guide-as-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/set-up-guide-as-home-phone.jpg)
@@ -37,7 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A step counts as done when the thing exists, also when it was done on another page. Nobody has to tick anything.
 - A step given to a colleague is not counted as done.
 - Finished steps keep their place and can be opened and done again.
-- Text in a field stays when the step is closed by a mistake in it. Whoever leaves the page finds the same step open.
+- Text in a field stays when the step has a mistake in it, when another step is opened and when a task beside it is ticked. Whoever leaves the page finds the same step open.
 - The notice at the end is shown once, until it is closed.
 - Invited people never see the guide.
 
@@ -54,10 +54,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: the step names, and the fields of the open step
 - Enter or Space on a step: opens or closes it
 - Escape in the menu of colleagues: closes it
+- After a step is given to a colleague the focus goes to the name of that step
 
 ## On a phone
 
-The steps run from edge to edge, the time a step takes is left out, and its button takes the full width. Tasks and recent things come under the guide. The entry to bring the guide back is in Menu.
+The steps run from edge to edge, the time a step takes is left out, and its button takes the full width. Tasks and recent things come under the guide. The entry to bring the guide back is in Menu. My work in the bar carries the number of tasks that wait.
 
 ## Accessibility
 
@@ -83,3 +84,12 @@ The steps run from edge to edge, the time a step takes is left out, and its butt
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md): Get a new account from empty to something that fits, in a minute or two.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+
+## Tested by agents, not by people
+
+- Feel: Clear about the next step, and it can be finished on the page. Daily work is a guest at the side.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 4.9 of 7
+- Easy: The open step says why, what to type and how long it takes; A wrong address is named, and the text stays
+- Hard: On a phone late work, tasks and recent things are all below the steps; What others changed is not on the page until set-up is finished
+- Still open: On a phone only the number on My work says that something is late
+- Verdict: ship-with-caveats

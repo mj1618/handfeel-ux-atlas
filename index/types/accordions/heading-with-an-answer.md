@@ -33,13 +33,13 @@ Rebuild it with the product's own components.
 
 - One row is open at a time, because each has its own Save. The other closes in the same 180 ms as the new one opens
 - The row goes on showing the saved value while it is open, never the half-typed one
-- For half a second after opening, Save or Cancel, a second press on the same spot is ignored: another row may have slid under it. A press anywhere else works at once
+- For half a second after opening, Save or Cancel, a second press on the same spot is ignored and selects nothing: another row may have slid under it. A press anywhere else works at once
 - Leaving a changed row, by opening another, by Escape or by pressing its heading, keeps what was typed. The row says Not saved, and opening it brings the change back
 - Leaving a row without a change closes it without a word
 - Saved stays until that row is opened again
 - If a row above closes, the page scrolls along, so the pressed row stays under the pointer. Near the top of the page there is nothing to scroll, and the row slides up
 - The value is written as people would say it: Thu 7 Jan, 8 am to 12 pm. If it depends on two fields, join them with a comma
-- Long values wrap. They are never cut, because checking them is the point
+- Long values wrap. They are never cut, because checking them is the point. A short number with a dash, such as PO-4471, stays on one line
 - A missing answer that is needed is in words (Not set. The driver needs somebody to call) with the mark Needed. A missing one that is optional says None
 - If the save fails, the row stays open with a message above the buttons, and nothing typed is lost
 - The browser’s own search finds the labels and choices inside closed rows, and opens the row it lands in
@@ -103,9 +103,9 @@ Name on top, value below it in the quieter colour, mark and arrow at the right. 
 
 ## Tested by agents, not by people
 
-- Feel: Checking takes no press at all. Changing is safe, but the rows move when another one closes.
-- Reached 8 of 10 goals, 1 presses on average, ease 5.2 of 7
-- Easy: All six values are checked without opening anything; Enter saves, Escape leaves and marks the row Not saved; Undo puts the old value back; A half-typed change is still there on return
-- Hard: Seeing the fields of two rows together is not possible; Near the top of the page the pressed row still slides away from the pointer
+- Feel: Checking takes no press at all, and changing one thing is safe. The rows still shift when another one closes.
+- Reached 8 of 10 goals, 3 presses on average, ease 5 of 7
+- Easy: All six values are checked without opening anything; Enter saves, and the new value stands in the row at once; Undo puts the old value back; A change that was left half done is marked Not saved and is still there
+- Hard: The fields of two rows cannot be seen together; Near the top of the page the pressed row slides away from the pointer
 - Still open: Near the top of the page there is nothing to scroll, so a row still slides up when an open row above it closes
 - Verdict: ship-with-caveats

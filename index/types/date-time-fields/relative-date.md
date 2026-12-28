@@ -4,12 +4,12 @@
 Set 3 days before Launch, and the date moves when Launch moves.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Dates that hang on another one: a reminder before a renewal, payment after an invoice, tasks around a launch.
 - Avoid when: The day was promised to somebody, or it hangs on nothing else. Whole plans of linked tasks need a schedule.
 - Gains: Change one date and the rest are right again; Says why a date is what it is: 3 days before Launch; You see every old and new day before anything is saved
-- Costs: Changing the first date takes one more press, to agree to the list; The link has to be learned; most people expect a date to stay put; One level only: no date may count from one that itself counts
+- Costs: Changing the first date takes one more press, to agree to the list; The link has to be learned; most people expect a date to stay put; One level only: no date may count from one that itself counts; Moving a rule in weeks by one day means writing it in days
 - Seen in: Process Street, Motion, ActiveCollab, LawToolBox
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/relative-date.html (add `?state=weekend`, `?state=picked-by-hand`, `?state=first-date-moves`, `?state=already-passed`, `?state=no-date-yet`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/relative-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/relative-date-phone.jpg)
@@ -31,13 +31,13 @@ Rebuild it with the product's own components. Not tested yet.
 3. Or type the rule into the box: "3 days before launch" and Enter. While typing, the line shows the day it gives.
 4. Change the first date by typing or picking. If other dates follow it, nothing is saved yet: the list opens.
 5. Untick a date that must not move. Its row then says "Stays Tue 15 Jun" and "Will no longer follow Launch", and the button counts one fewer.
-6. Press "Move Launch and 3 dates". All change together, and a message offers Undo for all of them at once. Cancel puts the first date back.
+6. Press "Move Launch and 3 dates". All change together, and a message offers Undo for all of them at once; a date changed again since then keeps its later value. Cancel puts the first date back.
 7. Type or pick a day for a date that follows: it is set, and the line says "No longer follows Launch. Undo".
 
 ## Behaviour
 
 - The rule is stored, not only the day: number, unit, side, which date, and the weekend choice. The day is worked out again whenever the first date changes.
-- Whole numbers from 0 to 365. 0 reads "Same day as Launch". Weeks are 7 days. Both count calendar days, not working days.
+- Whole numbers, up to 365 days or 52 weeks. More is refused with the limit, never cut down to fit. Changing days to weeks keeps the number, not the day. 0 reads "Same day as Launch". Weeks are 7 days. Both count calendar days, not working days.
 - Weekend: off at first, because some dates may fall on one. When on, "before" goes back to the Friday and "after" goes on to the Monday, so a date never gets closer to the other than asked. The line then says "moved off a Saturday".
 - In the list, a new day on a weekend is flagged "That is a Sunday" with a button "Use Fri 18 Jun". Pressing it turns the weekend choice on for that rule, and the button offers the way back.
 - In the list, a new day that is already over is flagged "Fri 7 May has already passed". It can still be saved.
@@ -56,20 +56,20 @@ Rebuild it with the product's own components. Not tested yet.
 - First date empty: the followers are empty too, and say "3 days before Launch, no date yet". The first one says "3 dates wait for this day".
 - First date taken away: the same list, titled "3 dates count from Launch", each going to "No date yet", with "Clear Launch and 3 dates".
 - Done: greyed, with "Done, so it no longer moves".
-- Error, on Enter or on leaving the box: "There is no date called lunch here.", "Invitations counts from Launch itself. Count from Launch instead."
+- Error, on Enter or on leaving the box, with the text selected so the next try replaces it: "June has 30 days.", "At most 52 weeks, about a year.", "There is no date called lunch here.", "Invitations counts from Launch itself. Count from Launch instead."
 
 ## Keyboard
 
 - Enter in the box: take what was typed; Escape: put the old day back
 - Down arrow in the box: open the panel
-- In the panel: the number has the focus when a rule exists, otherwise the day; up and down change the number, Enter uses it
+- In the panel: the number has the focus and is selected when a rule exists, otherwise the day has it; up and down change the number, Enter uses it
 - Tab: number, unit, side, date, weekend, then the buttons; Escape closes and changes nothing
 - In the month: arrows by day and week, Home and End for Monday and Sunday, Page Up and Down by month
 - In the list the Move button has the focus: Enter moves, Escape cancels, Shift+Tab goes back to the ticks
 
 ## On a phone
 
-One column. The rule under the box is a 44 px target. The panel is a sheet at the bottom with the name of the date as its title; minus and plus mean the keyboard need not come up. The list is a sheet too, with old and new day under each name and the two buttons side by side at the bottom.
+One column. The rule under the box is a 44 px target. The panel is a sheet at the bottom with the name of the date as its title; the number does not get the focus there, so the keyboard stays down, and minus and plus do the work. The list is a sheet too, with old and new day under each name and the two buttons side by side at the bottom.
 
 ## Accessibility
 
@@ -99,3 +99,11 @@ One column. The rule under the box is a 44 px target. The panel is a sheet at th
 - [Quick date menu](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/quick-days.md): A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
 - [Relative date range](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
 - [Task dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
+
+## Tested by agents, not by people
+
+- Feel: The rule stands under the date in plain words, and nothing moves before you have seen the list.
+- Reached 10 of 10 goals, 3.8 presses on average, ease 6.2 of 7
+- Easy: Moving the first date and three others took 4 presses, with old and new days in one list; A rule can be typed: 2 weeks before launch; Unticking one row leaves that date alone, and a Sunday offers the Friday in the row
+- Hard: A small shift takes 3 presses through the panel; typing a day instead ends the link; Changing weeks to days keeps the number, so 4 weeks becomes 4 days; Pick a day and Count from another date have to be understood first
+- Verdict: ship

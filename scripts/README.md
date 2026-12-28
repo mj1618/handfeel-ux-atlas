@@ -72,7 +72,7 @@ Add `"nth": 2` to take the third match. It counts partial matches too, unless `"
 | `touch` | `fingers` (1-5) or `points: [[x, y], ...]`; `spacing` (56), `stagger` (25), `hold`, `by`, `spread`, `rotate`, `duration` (500), `lift`, `cancel` | Several real fingers, needs `--touch`. See below |
 | `pinch` | `scale`, `rotate` (degrees), `duration` | Two fingers with `--touch`, otherwise ctrl+wheel |
 | `wheel` | `dy`, `dx`, `repeat`, `gap` | Negative `dy` is up, the way a crown increases a value |
-| `key` | `key`, `repeat`, `gap`, `hold` (ms) | `"Control+z"`, `"Shift+Tab"`. `hold` auto-repeats like a real key, chords too |
+| `key` | `key`, `repeat`, `gap`, `hold` (ms) | `"Control+z"`, `"Shift+Tab"`, `"mod+k"` (Command on a Mac, else Control). `hold` auto-repeats like a real key, chords too |
 | `keydown`, `keyup` | `key`, `hold` (keydown) | The key stays down during the steps in between. `keyup` without `key` lets go of everything |
 | `type` | `text`, `gap` | Into the target, or whatever has focus |
 | `hover` | | Gaze, for spatial demos |
