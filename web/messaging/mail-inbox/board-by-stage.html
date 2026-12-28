@@ -329,7 +329,7 @@
   }
   function openReader(id) { get(id).unread = false; fillReader(id); const r = $('#reader'); if (!r.open) ui.open(r); $('.subject', r).focus({ preventScroll: true }); }
   const rowOf = (id) => $(`[data-f="row-${id}"]`);
-  $('#reader').addEventListener('close', () => { const id = $('#reader').dataset.id; setTimeout(() => { if (!$('dialog:modal') && (document.activeElement === document.body || !document.activeElement.isConnected)) (rowOf(id) ?? hooks.fallbackFocus?.())?.focus({ preventScroll: false }); }); });
+  $('#reader').addEventListener('close', () => { const id = $('#reader').dataset.id; setTimeout(() => { if (!$('dialog:modal') && (document.activeElement === document.body || !document.activeElement.isConnected || $('#reader').contains(document.activeElement))) (rowOf(id) ?? hooks.fallbackFocus?.())?.focus({ preventScroll: false }); }); });
 
   /* ======== Inbox as a board: everything above is the same in all layouts ======== */
   /* The stage says whose move it is. Sending an answer moves the card, so the board stays true without tidying. */
@@ -362,10 +362,10 @@
   H.allnotes = () => { DO.archive(notes().filter((i) => !i.look).map((i) => i.id)); render(); };
   const fillNotes = () => { const l = notes(), rest = l.filter((i) => !i.look).length; paint($('#noticelist'), l.length ? `<p>Automatic mail does not go on the board, because there is nobody to answer.</p>${rest ? `<div><button type="button" class="ui-btn ui-btn--sm" data-act="allnotes" data-f="an">${icon('archive', 'sm')}Archive ${rest} with nothing to do</button></div>` : ''}<ul class="notes">${l.map((i) => `<li class="ui-list__row" style="padding-inline:0">${face(i, 'sm')}<span class="ui-two"><span>${esc(i.sub)}</span><small ${i.look ? 'style="color:var(--warn)"' : ''}>${esc(i.look ?? i.name)}</small></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-act="archive" data-id="${i.id}" aria-label="Archive ${esc(short(i.sub))}">${icon('archive', 'sm')}</button></li>`).join('')}</ul>` : empty('inbox')); };
   hooks.sent = (i) => { i.stage = 'waiting'; i.back = false; }; hooks.sentText = (i) => `Reply sent to ${i.name}. The card is now in Waiting for them`;
-  hooks.composer = { also: false }; hooks.afterSend = () => ui.close('reader'); hooks.gone = () => ui.close('reader'); hooks.unread = () => ui.close('reader');
+  hooks.composer = { also: false }; hooks.afterSend = () => ui.close('reader'); let beside = null; hooks.gone = (ids) => { const c = $(`[data-card="${ids[0]}"]`), l = c ? $$('.card', c.parentElement).map((x) => x.dataset.card) : [], n = l.indexOf(ids[0]); beside = l[n + 1] ?? l[n - 1]; ui.close('reader'); setTimeout(() => { if (document.activeElement === document.body) hooks.fallbackFocus()?.focus(); }, 20); }; hooks.unread = () => ui.close('reader');
   hooks.undone = (ids) => { col = get(ids[0]).stage ?? col; setTimeout(() => rowOf(ids[0])?.focus({ focusVisible: false })); };
   hooks.readerLead = (i) => (i.kind === 'people' ? `<button type="button" class="ui-btn ui-btn--sm" data-ui-menu="m-stage" data-stage="${i.id}">${stageName(i.stage)}${icon('chevron-down', 'sm')}</button>` : '');
-  hooks.fallbackFocus = () => $('.go');
+  hooks.fallbackFocus = () => rowOf(beside) ?? $('.go');
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-stage]'); if (!b) return; target = b.dataset.stage; $('#m-stage').innerHTML = `${STAGES.map(([s, t]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${get(target).stage === s}" data-to="${s}">${icon('check')}<span>${t}</span></button>`).join('')}<div class="ui-menu__sep" role="separator"></div><button class="ui-menu__item" data-out="1">${icon('archive')}<span>Archive</span></button>`; }, true);
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-to], [data-out]'); if (!b) return; const id = target; setTimeout(() => { if (b.dataset.out) return H.archive(id); move(id, b.dataset.to, { focus: !$('#reader').open }); if ($('#reader').open) fillReader(id); }); });
   $('#coltabs').addEventListener('ui:change', (e) => { col = e.detail.value; render(); $(`[data-f="ct-${col}"]`).focus({ preventScroll: true }); });

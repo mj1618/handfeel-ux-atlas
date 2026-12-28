@@ -72,7 +72,9 @@
   function wire(r) {
     const el = (p) => document.getElementById(`${p}-${r.id}`); Object.assign(r, { el: el('r'), line: el('t'), more: el('x'), menu: el('m'), cal: el('c') }); r.input = r.el.querySelector('input');
     /* On: ask first, the switch stays off until there is an answer. Off: at once. */
-    r.input.addEventListener('click', (e) => { if (!r.until) { e.preventDefault(); choose(r, r.input); } else stop(r); });
+    r.input.addEventListener('click', (e) => { if (r.until) return stop(r); e.preventDefault(); if (e.timeStamp - r.shut < 800) { r.shut = 0; r.input.focus({ focusVisible: false }); } else choose(r, r.input); });
+    /* A second press closes the open menu. The other half of a double press does not */
+    r.el.querySelector('label').addEventListener('pointerdown', (e) => { r.shut = [r.menu, r.cal].some((m) => m.matches(':popover-open')) && e.timeStamp - r.shown > 400 ? e.timeStamp : 0; });
     r.menu.addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (!b) return; const n = b.dataset.n; if (n === 'date') setTimeout(() => pickDay(r)); else if (n === 'open') start(r, r.last, 'open'); else { const [name, t] = r.list[n]; start(r, name, t); } });
     r.more.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.do === 'change') choose(r, b); if (b.dataset.do === 'undo') { start(r, r.old.choice, r.old.until); r.input.focus({ focusVisible: false }); } });
     draw(r);
@@ -80,7 +82,7 @@
   function choose(r, by) {
     const count = (t) => { if (!r.counts) return ''; const n = hit(t).length; return `<span class="until__end${n ? ' is-some' : ''}">${n ? `${n} booking${n === 1 ? '' : 's'}` : 'No bookings'}</span>`; };
     const item = (n, name, sub, end, on) => `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${on}" data-n="${n}">${r.until ? ui.icon('check', 'sm') : ''}<span class="ui-two"><span>${name}</span>${sub ? `<small>${sub}</small>` : ''}</span>${end}</button>`;
-    r.list = r.choices().filter(([, t]) => t > now()); r.by = by;
+    r.list = r.choices().filter(([, t]) => t > now()); r.by = by; r.shown = performance.now();
     r.menu.innerHTML = `<div class="ui-menu__label">${r.ask}</div>${r.list.map(([name, t], n) => item(n, name, fromIso(iso(new Date(t))) - today() > 9e7 ? `${text(new Date(t), false)}, ${clock(t)}` : clock(t), count(t), r.choice === name && !!r.until)).join('')}${r.date ? item('date', 'Pick a date', r.choice === 'day' && r.until ? when(r.until) : '', '', r.choice === 'day' && !!r.until) : ''}${r.last ? `<div class="ui-menu__sep" role="separator"></div>${item('open', r.last, '', count(), r.until === 'open')}` : ''}`;
     ui.show(r.menu, by, { align: 'end' }); (r.menu.querySelector('[aria-checked="true"]') ?? r.menu.querySelector('.ui-menu__item')).focus({ focusVisible: false });
   }

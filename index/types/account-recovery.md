@@ -6,8 +6,8 @@ Get back in after forgetting your password or being signed out.
 5 options: Password reset by email link, Session expired dialog, Password reset by code, Session timeout warning, Screen lock with PIN. Most useful first. Address: `account-recovery`. Usefulness: 80 of 100. Section: Sign-in and accounts. Also called: forgot password, reset password, password recovery, reset link, reset code, session timeout, session expired, idle timeout, auto sign-out, re-authentication, sign in again, lock screen, PIN lock, switch user.
 Try them side by side: https://mj1618.github.io/handfeel/?type=account-recovery
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 

@@ -115,6 +115,10 @@ projects, files-content, people-hr, ai, marketing, page-examples.
 **Links are a feature.** Every option links to its equivalents on phone, tablet, watch, TV, car, voice and so on where they exist or
 make sense, to its real alternatives, and to the screens it belongs in. Links go both ways. If the equivalent is missing and matters, build it.
 
+### 3.1 Every type gets its device versions
+
+When a page or component is built for the web, its equivalents for all other devices where the job makes sense are built too: `components/<device>/<type>-on-<device>/`, with `equivalentOf` set to the type id. Instructions: [prompts/web-devices.md](../prompts/web-devices.md). The type page and its agent page list them under "On other devices". A device is left out only when nobody would do the job there.
+
 ## 4. Demos
 
 1. One file per option, 360 to 1600 px, designed at both ends. Uses `ui-` classes and tokens so the whole index looks like one beautiful product.

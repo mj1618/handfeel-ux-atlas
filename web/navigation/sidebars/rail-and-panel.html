@@ -321,9 +321,8 @@ side.addEventListener('pointerleave', () => { if (shut && !$('#panel').contains(
 side.addEventListener('focusout', () => setTimeout(() => { if (shut && !narrow.matches && !side.contains(document.activeElement) && !side.matches(':hover')) peek(false); }));
 $('#list').addEventListener('click', (e) => { if (shut && !narrow.matches && e.target.closest('a')) { peek(false); $(`#rail [aria-current]`)?.focus({ focusVisible: false }); } });
 function setShut(to) { shut = to; if (!fixed) remember.set('panel-shut', shut); app.classList.remove('is-peek'); layout(); drawPanel(areaOf(at)); hf.announce(shut ? 'Panel closed' : 'Panel open'); if (shut) $('#rail [aria-current]').focus({ focusVisible: false }); }
-$('#shut').addEventListener('click', () => setShut(!shut));
+$('#shut').addEventListener('click', () => { if (!narrow.matches) setShut(!shut); }) /* the kit presses it for Command B */;
 document.addEventListener('keydown', (e) => {
-  if (ui.isKey(e, 'mod+b') && !narrow.matches) { e.preventDefault(); return setShut(!shut); }
   if (e.key === 'Escape' && app.classList.contains('is-peek')) { const back = $('#panel').contains(document.activeElement) && area; peek(false); if (back) $(`[data-area="${back.id}"]`).focus(); }
 });
 side.addEventListener('keydown', (e) => {

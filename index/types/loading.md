@@ -6,8 +6,8 @@ Know that it is coming, keep your place while it does, and know what to do when 
 4 options: The shape of the page, Keep the old, mark it, Piece by piece, Slow, and honest about it. Most useful first. Address: `loading`. Usefulness: 86 of 100. Section: Messages and states. Also called: skeleton, skeleton screen, spinner, placeholder, shimmer, busy indicator, loader, stale while revalidate, progressive loading, pending state, slow search.
 Try them side by side: https://mj1618.github.io/handfeel/?type=loading
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -413,7 +413,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- dashboards (not in the index yet)
+- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md)
 - data-tables (not in the index yet)
 - record-pages (not in the index yet)
 - booking-screen (not in the index yet)

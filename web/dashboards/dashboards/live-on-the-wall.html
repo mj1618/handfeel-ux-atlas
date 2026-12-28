@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-16">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboards: live on the wall</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* One unit, --u, is a hundredth of a 16:9 picture. Everything is sized in it, so the page looks the same on any screen. */
+  html, body { height: 100%; } body { margin: 0; background: var(--bg); overflow: hidden; }
+  .wall { --u: min(1vw, 1.7778vh); box-sizing: border-box; height: 100vh; height: 100dvh; padding: calc(var(--u) * 2.6) calc(var(--u) * 3.2); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: calc(var(--u) * 2); font-size: calc(var(--u) * 1.9); line-height: 1.25; font-variant-numeric: tabular-nums; color: var(--text); transition: translate 1s; }
+  .wall :is(h1, h2, p, ul, dl, dd) { margin: 0; padding: 0; } .wall ul { list-style: none; }
+  .top { display: flex; align-items: baseline; gap: calc(var(--u) * 2.4); } .top h1 { font-size: calc(var(--u) * 2.2); line-height: 1.2; font-weight: var(--fw-medium); } .top p { flex: 1; color: var(--text-muted); } .top time { font-size: calc(var(--u) * 4.2); line-height: 1; font-weight: var(--fw-strong); letter-spacing: -.02em; }
+  .warn { color: var(--bad) !important; font-weight: var(--fw-medium); }
+  .mid { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--u) * 26); gap: calc(var(--u) * 4); border-block: 1px solid var(--line-press); padding: calc(var(--u) * 2.2) 0; }
+  .next { display: flex; flex-direction: column; min-width: 0; } .next .in { font-size: calc(var(--u) * 2.4); color: var(--accent); font-weight: var(--fw-medium); } .next h2 { font-size: calc(var(--u) * 5); line-height: 1.12; font-weight: var(--fw-strong); letter-spacing: -.026em; margin-top: calc(var(--u) * .3); text-wrap: balance; } .next .where { color: var(--text-muted); font-size: calc(var(--u) * 2.2); margin-top: calc(var(--u) * .5); }
+  .here { display: flex; align-items: flex-end; gap: calc(var(--u) * 2.6); margin-top: auto; } .here .n { font-size: calc(var(--u) * 13); line-height: .84; font-weight: var(--fw-strong); letter-spacing: -.045em; } .here p { font-size: calc(var(--u) * 2.2); }
+  .spots { display: grid; grid-template-columns: repeat(9, calc(var(--u) * 2.1)); gap: calc(var(--u) * .7); margin-bottom: calc(var(--u) * 1); } .spots i { height: calc(var(--u) * 2.1); box-sizing: border-box; border-radius: 50%; border: max(1.5px, calc(var(--u) * .2)) solid var(--text-muted); } .spots .is-here { background: var(--accent); border-color: var(--accent); } .spots .is-free { border: 1px solid var(--line-press); }
+  .side { display: flex; flex-direction: column; justify-content: space-between; } .side div { flex: 1; display: flex; flex-direction: column; justify-content: center; } .side div + div { border-top: 1px solid var(--line); } .side dt { color: var(--text-muted); font-size: calc(var(--u) * 2); } .side dd { width: fit-content; font-size: calc(var(--u) * 5.4); line-height: 1; font-weight: var(--fw-strong); letter-spacing: -.03em; } .side small { font-size: calc(var(--u) * 2); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+  .rest { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: calc(var(--u) * 2); } .rest li { display: grid; align-content: start; gap: calc(var(--u) * .2); min-width: 0; } .rest li.is-now b { color: var(--accent); }
+  .rest b { font-weight: var(--fw-medium); font-size: calc(var(--u) * 2.1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rest span { color: var(--text-muted); white-space: nowrap; }
+  .mark { border-radius: .12em; animation: mark 2s ease-out; } @keyframes mark { from { background: var(--wash-accent); box-shadow: 0 0 0 .1em var(--wash-accent); } 60% { background: var(--wash-accent); box-shadow: 0 0 0 .1em var(--wash-accent); } }
+  .is-stale :is(.mid, .rest) *:not(.warn) { color: var(--text-muted); } .is-stale .spots .is-here { background: var(--text-muted); border-color: var(--text-muted); }
+  .calm .next h2 { font-size: calc(var(--u) * 7); }
+  .tools { position: fixed; inset: auto 0 16px; margin: auto; width: fit-content; max-width: calc(100% - 32px); box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); opacity: 0; transition: opacity .2s; } .tools.is-on, .tools:focus-within { opacity: 1; } .tools .ui-select { width: auto; } .no-pointer { cursor: none; }
+  /* A screen that hangs upright: larger type, and the evening in two columns */
+  @media (orientation: portrait) and (min-width: 701px) { .wall { --u: 1.35vw; grid-template-rows: auto auto 1fr; } .here { margin-top: calc(var(--u) * 9); } .side div + div, .side div { padding: calc(var(--u) * 1.6) 0; } .rest { grid-auto-flow: row; grid-template-columns: 1fr 1fr; align-content: start; gap: calc(var(--u) * 3) calc(var(--u) * 2); } }
+  @media (max-width: 700px) {
+    body { overflow: auto; } .wall { --u: 8px; height: auto; min-height: 100dvh; padding: 20px 16px 88px; font-size: 16px; gap: 20px; grid-template-rows: auto auto auto; align-content: start; }
+    .top { flex-wrap: wrap; gap: 4px 12px; } .top h1 { flex: 1; font-size: 17px; } .top p { order: 3; flex: 1 0 100%; font-size: 14px; } .top time { font-size: 22px; }
+    .mid { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 20px 0; } .next .in, .next .where, .here p { font-size: 17px; } .next h2, .calm .next h2 { font-size: 34px; } .here { margin-top: 28px; gap: 20px; } .here .n { font-size: 88px; } .spots { grid-template-columns: repeat(9, 17px); gap: 5px; } .spots i { height: 17px; }
+    .side { flex-direction: row; gap: 12px; } .side div { justify-content: flex-start; } .side div + div { border: 0; } .side dt { font-size: 14px; order: 2; } .side dd { width: fit-content; font-size: 32px; } .side small { font-size: 14px; }
+    .rest { grid-auto-flow: row; gap: 16px; } .rest b { font-size: 17px; } .tools { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mark { animation: none; outline: 2px solid var(--accent); outline-offset: .06em; } .wall, .tools { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wall" id="wall">
+  <header class="top"><h1 id="place">Tamarisk Yoga</h1><p id="fresh"></p><time id="clock"></time></header>
+  <div class="mid">
+    <section class="next" aria-labelledby="name"><p class="in" id="in"></p><h2 id="name"></h2><p class="where" id="where"></p>
+      <div class="here" id="here"><span class="n" id="n"></span><div><div class="spots" id="spots" aria-hidden="true"></div><p id="of"></p></div></div></section>
+    <dl class="side"><div><dt>In the building</dt><dd id="s-in"></dd></div><div><dt>Booked tonight</dt><dd id="s-booked"></dd></div><div><dt>Places left tonight</dt><dd id="s-left"></dd></div></dl>
+  </div>
+  <ul class="rest" id="rest" aria-label="Tonight’s classes"></ul>
+</main>
+<div class="tools" id="tools" role="group" aria-label="This screen"><span class="ui-select"><select id="studio" aria-label="Studio"><option value="">All studios</option><option value="0">Hillside</option><option value="1">Wharf Street</option><option value="2">Old Bakery</option></select></span><button class="ui-btn" id="again" hidden><i data-ui-icon="refresh"></i>Try again</button><button class="ui-btn" id="big"><i data-ui-icon="maximize"></i><span>Full screen</span></button></div>
+
+<script>
+  /* ---- Tamarisk Yoga: three studios, 40 classes a week. The same made-up figures in every option of this type. ---- */
+  const D = (() => {
+    const { fromIso, addDays, iso } = ui.date, TODAY = fromIso('2027-03-16');
+    const STUDIOS = ['Hillside', 'Wharf Street', 'Old Bakery'], CAP = [18, 16, 12];
+    const TEACHERS = ['Rosamund Achterberg', 'Dimity Falk', 'Theo Marchetti', 'Ngaire Pohatu', 'Ines Caldeira', 'Wilhelmina Oyelaran-Castellanos', 'Callum Adeyemi', 'Saskia Lindqvist'];
+    // day (0 is Monday), start in minutes, name, studio, teacher, usual bookings, income per booking, running since
+    const WEEK = [
+      [0, 375, 'Early flow', 1, 2, 13, 20], [0, 420, 'Vinyasa', 0, 4, 15, 20], [0, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 9, 16], [0, 735, 'Lunch break flow', 1, 3, 11, 18], [0, 1050, 'After-work vinyasa', 0, 4, 16, 20], [0, 1080, 'Evening wind-down', 1, 5, 15, 18, '2027-03-01'], [0, 1110, 'Beginners', 2, 6, 10, 17], [0, 1170, 'Yin by candlelight', 0, 2, 13, 22],
+      [1, 375, 'Early flow', 1, 2, 13, 20], [1, 420, 'Vinyasa', 0, 4, 16, 20], [1, 570, 'Slow stretch', 2, 1, 8, 18], [1, 735, 'Lunch break flow', 1, 3, 11, 18], [1, 1065, 'After-work vinyasa', 0, 4, 16, 20], [1, 1080, 'Evening wind-down', 1, 5, 15, 18, '2027-03-01'], [1, 1155, 'Beginners', 2, 6, 10, 17], [1, 1170, 'Yin by candlelight', 0, 2, 12, 22],
+      [2, 375, 'Early flow', 1, 2, 12, 20], [2, 420, 'Vinyasa', 0, 7, 14, 20], [2, 570, 'Slow stretch', 2, 1, 8, 18], [2, 735, 'Lunch break flow', 1, 3, 12, 18], [2, 1065, 'After-work vinyasa', 0, 7, 17, 20], [2, 1110, 'Strong flow', 1, 3, 13, 20], [2, 1155, 'Beginners', 2, 6, 9, 17],
+      [3, 375, 'Early flow', 1, 2, 12, 20], [3, 420, 'Vinyasa', 0, 4, 15, 20], [3, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 10, 16], [3, 735, 'Lunch break flow', 1, 3, 10, 18], [3, 1065, 'After-work vinyasa', 0, 4, 15, 20], [3, 1110, 'Yoga for pregnancy', 2, 0, 7, 19], [3, 1170, 'Yin by candlelight', 0, 2, 11, 22],
+      [4, 420, 'Vinyasa', 0, 7, 13, 20], [4, 570, 'Slow stretch', 2, 1, 8, 18], [4, 735, 'Lunch break flow', 1, 3, 13, 18], [4, 1050, 'Friday reset', 0, 0, 10, 20],
+      [5, 480, 'Vinyasa', 0, 4, 17, 20], [5, 540, 'Beginners', 2, 6, 11, 17], [5, 570, 'Strong flow', 1, 0, 14, 20], [5, 660, 'Parents and babies', 2, 0, 9, 19],
+      [6, 540, 'Slow Sunday', 0, 0, 16, 20], [6, 1020, 'Yin by candlelight', 0, 2, 14, 22]];
+    const dice = (seed) => { let t = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b); t = Math.imul(t ^ (t >>> 13), 0xc2b2ae35); return ((t ^ (t >>> 16)) >>> 0) / 4294967296; };
+    const all = [], from = fromIso('2026-09-01');
+    for (let d = from, n = 0; d < TODAY; d = addDays(d, 1), n++) {
+      const day = iso(d); if (day >= '2026-12-24' && day <= '2027-01-03') continue; // closed over New Year
+      const season = 0.88 + 0.12 * (n / 196) + (day >= '2027-01-04' && day <= '2027-01-31' ? 0.05 : 0);
+      WEEK.forEach(([w, at, name, studio, teacher, usual, price, since], i) => {
+        if (w !== (d.getDay() + 6) % 7 || (since && day < since)) return;
+        const cap = CAP[studio], slump = name === 'Yin by candlelight' && day >= '2027-02-15' ? -2 : 0;
+        const booked = Math.max(2, Math.min(cap, Math.round(usual * season + slump + (dice(n * 97 + i * 13) - 0.5) * 5)));
+        let missed = 0; for (let k = 0; k < booked; k++) missed += dice(n * 7919 + i * 101 + k * 31) < (at === 375 ? 0.15 : 0.045);
+        all.push({ date: d, day, w, at, name, studio, teacher, cap, booked, missed, came: booked - missed, income: booked * price, isNew: !!since });
+      });
+    }
+    // Today, 9:10 on a Tuesday morning. teacher null: nobody to teach it.
+    const today = [[375, 'Early flow', 1, 2, 14, 0, 12], [420, 'Vinyasa', 0, 7, 18, 0, 17], [570, 'Slow stretch', 2, 1, 9, 0, 2], [735, 'Lunch break flow', 1, 3, 11, 0], [1065, 'After-work vinyasa', 0, null, 16, 0], [1080, 'Evening wind-down', 1, 5, 16, 3], [1155, 'Beginners', 2, null, 10, 0], [1170, 'Yin by candlelight', 0, 2, 12, 0]]
+      .map(([at, name, studio, teacher, booked, waiting, came]) => ({ date: TODAY, day: '2027-03-16', w: 1, at, name, studio, teacher, cap: CAP[studio], booked, waiting, came }));
+    const failed = [['Marisol Trengove', 89], ['Bartholomew Achebe-Whitlock', 89], ['Juno Castellane', 89], ['Pim Rasmussen', 49]];
+    const time = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+    const sum = (rows, key) => rows.reduce((t, r) => t + r[key], 0), full = (rows) => rows.filter((r) => r.booked >= r.cap).length;
+    const between = (a, b) => { const x = iso(a), y = iso(b); return all.filter((r) => r.day >= x && r.day <= y); };
+    const whole = (n) => n.toLocaleString('en-AU'), dollars = (n) => `$${whole(Math.round(n))}`;
+    const short = (d, wd = true) => `${wd ? `${ui.date.DAYS[d.getDay()].slice(0, 3)} ` : ''}${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+    return { TODAY, STUDIOS, CAP, TEACHERS, WEEK, all, today, failed, time, sum, full, between, whole, dollars, short, addDays, iso, fromIso, first: (t) => TEACHERS[t].split(' ')[0] };
+  })();
+  const $ = (id) => document.getElementById(id), esc = ui.escape, wall = $('wall'), calm = ui.state === 'calm';
+  // The demo's evening: a made-up feed stands in for the door tablets, and the clock runs in real time.
+  const SHORT = { 1065: [12, 45], 1080: [3, 55], 1155: [0, 50], 1170: [0, 60] };
+  const list = D.today.filter((c) => c.at > 1000).map((c) => ({ ...c, teacher: c.teacher ?? (c.at === 1065 ? 0 : ui.state === 'no-teacher' ? null : 3), here: calm ? 0 : SHORT[c.at][0], long: SHORT[c.at][1] }));
+  let now = calm ? 13 * 3600 + 42 * 60 : 17 * 3600 + 44 * 60 + 10, last = now - 4, offline = false, pick = '', quiet = false;
+  if (ui.state === 'stale') { last = 17 * 3600 + 38 * 60 + 5; offline = true; list[0].here = 7; list[1].here = 1; }
+  const T = (m) => D.time(m), mins = () => now / 60;
+  const mine = () => list.filter((c) => pick === '' || c.studio === +pick);
+  const upcoming = () => mine().find((c) => c.at * 60 > now);
+  const wait = (m) => { const h = Math.floor(m / 60), r = m % 60; return h ? `${h} ${h === 1 ? 'hour' : 'hours'}${r ? ` ${r} min` : ''}` : `${r} min`; };
+  // Change a text only when it is different, and mark the figure that moved for 2 seconds.
+  function put(id, text, mark) { const el = $(id); if (el.textContent === String(text)) return; const first = el.textContent === ''; el.textContent = text; if (mark && !first && !quiet) { el.classList.remove('mark'); void el.offsetWidth; el.classList.add('mark'); setTimeout(() => el.classList.remove('mark'), 2000); } }
+
+  function draw() {
+    const l = mine(), next = upcoming(), running = l.filter((c) => c.at <= mins() && c.at + c.long > mins());
+    put('place', pick === '' ? 'Tamarisk Yoga' : `Tamarisk Yoga, ${D.STUDIOS[pick]}`); put('clock', T(Math.floor(mins())));
+    const age = now - last, stale = age > 30; wall.classList.toggle('is-stale', stale); wall.classList.toggle('calm', calm); $('again').hidden = !stale; $('fresh').classList.toggle('warn', stale);
+    put('fresh', stale ? `No update since ${T(Math.floor(last / 60))}. Trying again.` : age < 10 ? 'Up to date' : `Updated ${Math.floor(age / 10) * 10} seconds ago`);
+    const c = next ?? running.at(-1);
+    if (!c) { put('in', ''); put('name', 'No more classes tonight'); put('where', ''); $('here').hidden = true; } else {
+      const left = Math.ceil((c.at * 60 - now) / 60);
+      put('in', !next ? 'On now' : left <= 1 ? 'Starts in less than a minute' : `Starts in ${wait(left)}`); put('name', c.name); put('where', `${T(c.at)}, ${D.STUDIOS[c.studio]}, ${c.teacher === null ? 'no teacher yet' : `with ${D.first(c.teacher)}`}`);
+      const far = left > 60; $('here').hidden = false; put('n', far ? c.booked : c.here, true); put('of', far ? `booked. ${c.cap - c.booked || 'No'} ${c.cap - c.booked === 1 ? 'place' : 'places'} left` : `of ${c.booked} are here${c.booked === c.cap ? `. Full${c.waiting ? `, ${c.waiting} waiting` : ''}` : `. ${c.cap - c.booked} ${c.cap - c.booked === 1 ? 'place' : 'places'} left`}`);
+      const dots = Array.from({ length: c.cap }, (_, i) => `<i class="${i < c.here ? 'is-here' : i < c.booked ? '' : 'is-free'}"></i>`).join(''); if ($('spots').innerHTML !== dots) $('spots').innerHTML = dots;
+    }
+    const later = l.filter((x) => x.at * 60 > now);
+    put('s-in', D.sum(l.filter((x) => x.at + x.long > mins()), 'here'), true); put('s-booked', D.sum(l, 'booked'), true); put('s-left', later.reduce((t, x) => t + x.cap - x.booked, 0), true);
+    const html = l.map((x) => { const on = running.includes(x); return `<li class="${on ? 'is-now' : x.teacher === null ? 'is-bad' : ''}"><span>${T(x.at)}, ${D.STUDIOS[x.studio]}</span><b>${esc(x.name)}</b>${x.teacher === null ? '<span class="warn">No teacher yet</span>' : `<span>${on ? `On now, ${x.here} came` : x.at + x.long <= mins() ? 'Finished' : x.booked === x.cap ? `Full${x.waiting ? `, ${x.waiting} waiting` : ''}` : `${x.booked} of ${x.cap} booked`}</span>`}</li>`; }).join('');
+    if ($('rest').dataset.now !== html) { $('rest').dataset.now = html; $('rest').innerHTML = html; }
+  }
+
+  /* what the feed brings: somebody arrives, or somebody books */
+  function event() {
+    last = now; const soon = list.filter((c) => c.at - mins() < 25 && c.at + 5 > mins() && c.here < c.booked - (c.at === 1065 ? 1 : 0)), room = list.filter((c) => c.at > mins() + 20 && c.booked < c.cap);
+    if (!calm && soon.length && Math.random() < 0.8) soon[0].here++; else if (room.length) room[Math.floor(Math.random() * room.length)].booked++;
+  }
+  let due = 5;
+  function tick() { now++; if (!offline && --due <= 0) { event(); due = calm ? 14 + Math.floor(Math.random() * 10) : 3 + Math.floor(Math.random() * 4); } if (now % 60 === 0) wall.style.translate = `${(now / 60 % 3) - 1}px ${(now / 60 % 2)}px`; draw(); }
+  draw(); if (!hf.preview) setInterval(() => { if (!document.hidden) tick(); }, 1000);
+  if (ui.state === 'stale') ui.say(`No update since ${T(Math.floor(last / 60))}`);
+
+  /* the controls come when somebody is at the screen, and go again */
+  let hide; const wake = () => { $('tools').classList.add('is-on'); document.body.classList.remove('no-pointer'); clearTimeout(hide); hide = setTimeout(() => { $('tools').classList.remove('is-on'); document.body.classList.add('no-pointer'); }, 4000); };
+  ['pointermove', 'pointerdown', 'keydown'].forEach((e) => addEventListener(e, wake));
+  $('studio').onchange = () => { pick = $('studio').value; quiet = true; draw(); quiet = false; };
+  $('again').onclick = () => { offline = false; last = now; list[0].here = 14; list[1].here = 4; due = 4; draw(); ui.say('Up to date'); $('big').focus({ focusVisible: false }); };
+  $('big').onclick = async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); } catch { ui.toast('This browser does not allow full screen here', { kind: 'info' }); } };
+  document.addEventListener('fullscreenchange', () => { $('big').querySelector('span').textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; });
+</script>
+</body>
+</html>

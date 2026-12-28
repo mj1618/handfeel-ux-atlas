@@ -6,8 +6,8 @@ Let someone find a record or compare figures from a wide table on a phone.
 5 options: Two-line mobile rows, Horizontal scroll with fixed column, Table as stacked cards, Priority columns with expandable rows, Column picker table. Most useful first. Address: `small-screen-tables`. Usefulness: 81 of 100. Section: Tables. Also called: responsive table, mobile table, stacked table, card table, table to cards, horizontal scroll table, collapsing table, frozen column, sticky first column, column toggle, narrow table, table reflow.
 Try them side by side: https://mj1618.github.io/handfeel/?type=small-screen-tables
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -113,7 +113,7 @@ This is the phone form. Rows are at least 64 px high and the whole row is the ta
 
 **The same job elsewhere**
 
-- tablet: The list keeps its two lines at the left and the record opens beside it instead of over it. See list-and-detail (not in the index yet)
+- tablet: The list keeps its two lines at the left and the record opens beside it instead of over it. See List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
 - desktop: The two lines unfold into columns again, and a press on the row still opens the record. See data-tables/read-and-open (not in the index yet)
 - phone: When rows need one quick action each, a swipe can do it without opening them. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
 - watch: Name and one figure on a row, the next five by date only. No search, no totals.

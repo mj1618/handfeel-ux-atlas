@@ -6,8 +6,8 @@ See what is new, read it, and answer or put away each message without losing you
 7 options: Three-pane inbox, Full-width list, Conversation inbox, Split inbox, One at a time, AI summary first, Board by stage. Most useful first. Address: `mail-inbox`. Usefulness: 78 of 100. Section: Messaging. Also called: email inbox, mail client, message centre, messages page, inbox layout, unified inbox, shared inbox, customer messages, triage inbox, inbox zero, priority inbox, reading pane.
 Try them side by side: https://mj1618.github.io/handfeel/?type=mail-inbox
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -252,7 +252,7 @@ The people list is the first screen, a conversation the second, with Back, Later
 
 **Accessibility**
 
-- The stream is a log, so new messages are read out.
+- Read out a message that arrives, but not the whole conversation when the person changes.
 - Each bubble says who wrote it and when, also in words.
 - The number of new messages is part of the row's name.
 
@@ -638,7 +638,7 @@ Not separate options. Vary these yourself.
 - Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
 - toasts (not in the index yet)
 - Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md)
-- Sidebars (`sidebars`): Move between the places of a bigger product without having to remember where things are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
+- Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
 
 ## Sources
 

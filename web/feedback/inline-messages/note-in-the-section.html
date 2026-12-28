@@ -3,148 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inline messages: note in the section</title>
+<title>Inline messages: alert box</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  main { max-width: 1064px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
-  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 24px; align-items: start; }
-  .side { display: grid; gap: 24px; }
-  .ui-card__head { padding-right: 16px; }
-  .ui-card__head small { font-size: var(--fs-13); color: var(--text-muted); }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px; }
+  /* The kinds, side by side */
+  .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .kind { display: grid; gap: 8px; margin: 0; }
+  .kind figcaption { font-size: var(--fs-13); color: var(--text-muted); }
+  .alert--line { align-items: center; padding-block: 10px; }
+  .alert--line > .ui-btn { margin-block: -4px; }
+  .alert__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 8px; }
+  .gone { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; color: var(--text-muted); }
+
+  /* In a section: between the heading and the content */
+  .part { max-width: 680px; margin: 0 auto; } .part--narrow { max-width: 320px; }
+  .part .ui-card__head { padding-right: 16px; } .part .ui-card__head small { font-size: var(--fs-13); color: var(--text-muted); }
   .ui-card__title:focus { outline: 0; } .ui-card__title:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
-  .state { color: var(--text-muted); font-size: var(--fs-13); }
+  .slot { padding: 12px 12px 8px; } .slot:empty { display: none; }
+  .state { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .facts { list-style: none; margin: 6px 0 0; padding: 0; }
+  .facts li { display: flex; align-items: center; gap: 4px 12px; min-height: 40px; padding: 4px 0; border-top: 1px solid color-mix(in oklab, var(--_c) 22%, var(--surface)); }
+  .facts li > span { flex: 1; min-width: 0; } .facts li > .ui-icon { color: var(--good); }
+  .facts .is-done { color: var(--text-muted); }
+  .facts + div { border-top: 1px solid color-mix(in oklab, var(--_c) 22%, var(--surface)); padding-top: 4px; }
+  .facts + div > .ui-btn { padding: 0; margin-bottom: -6px; }
 
-  /* The note sits between the heading of the section and its content */
-  .slot { padding: 12px 12px 8px; }
-  .slot:empty { display: none; }
-  .note__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 8px; }
-  .note .ui-alert__body > p:not(.ui-alert__title) { color: var(--text); }
-  .note__list { list-style: none; margin: 6px 0 0; padding: 0; }
-  .note__list li { display: flex; align-items: center; gap: 4px 12px; min-height: 40px; padding: 4px 0; border-top: 1px solid color-mix(in oklab, var(--_c) 22%, var(--surface)); }
-  .note__list li > span { flex: 1; min-width: 0; }
-  .note__list .is-done { color: var(--text-muted); }
-  .note--later { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 4px; font-size: var(--fs-13); color: var(--text-muted); }
-  .note--later .ui-icon { color: var(--warn); } .note--later p { margin: 0; flex: 1; }
-
-  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .kinds { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
   @media (max-width: 640px) {
-    main { padding: 16px 0 32px; gap: 16px; } .ui-pagehead { padding: 0 16px; } .cols, .side { gap: 16px; }
-    .ui-card { border-inline: 0; border-radius: 0; }
-    .note__list li { padding: 8px 0; }
-    .ui-list__row .ui-two > span { white-space: normal; }
+    main { padding: 20px 16px 32px; } .part:not(.part--narrow) { margin-inline: -16px; }
+    .part:not(.part--narrow) > .ui-card { border-inline: 0; border-radius: 0; }
+    .facts li { padding: 8px 0; } .ui-list__row .ui-two > small { white-space: normal; }
   }
 </style>
 </head>
 <body>
-<main>
-  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Drills and saws</h1></div></header>
-  <div class="cols">
-    <section class="ui-card" aria-labelledby="h-tools">
-      <div class="ui-card__head"><h2 class="ui-card__title" id="h-tools" tabindex="-1">Tools</h2><small id="shown"></small></div>
-      <div class="slot" id="slot-tools"></div>
-      <ul class="ui-list" id="tools"></ul>
-    </section>
-    <div class="side">
-      <section class="ui-card" aria-labelledby="h-res">
-        <div class="ui-card__head"><h2 class="ui-card__title" id="h-res" tabindex="-1">Reserved next</h2></div>
-        <div class="slot" id="slot-res"></div>
-        <ul class="ui-list" id="res"></ul>
-      </section>
-      <section class="ui-card" aria-labelledby="h-back">
-        <div class="ui-card__head"><h2 class="ui-card__title" id="h-back">Due back today</h2></div>
-        <ul class="ui-list">
-          <li class="ui-list__row"><div class="ui-two"><span>Band saw 1</span><small>Priyanka Raghunathan</small></div></li>
-          <li class="ui-list__row"><div class="ui-two"><span>Demolition hammer 1</span><small>Bartholomew Okonkwo-Lindqvist</small></div></li>
-        </ul>
-      </section>
-    </div>
-  </div>
-</main>
+<main id="main"></main>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const $ = (s) => document.querySelector(s);
-  const TOOLS = [
-    ['Circular saw 3', 'Shelf B1', 'Reserved from Thursday', 'saw'], ['Cordless drill 9', 'Shelf B3', 'On the shelf', 'test'], ['Cordless right-angle drill 12 with two batteries and charger', 'Shelf B3', 'On the shelf', ''],
-    ['Hammer drill 2', 'Shelf B5', 'Out until 4 January', ''], ['Hammer drill 4', 'Shelf B5', 'On the shelf', 'test'], ['Jigsaw 7', 'Shelf C1', 'On the shelf', 'saw blade'],
-    ['Mitre saw 2', 'Shelf C4', 'On the shelf', 'saw'], ['Tile saw 1', 'Shelf C6', 'On the shelf', 'saw'],
-  ];
-  let only = '';
-  function list() {
-    const rows = TOOLS.filter((t) => !only || t[3].split(' ').includes(only));
-    $('#tools').innerHTML = rows.map((t) => `<li class="ui-list__row"><div class="ui-two"><span>${t[0]}</span><small>${t[1]}</small></div><span class="ui-list__end state">${t[2]}</span></li>`).join('');
-    $('#shown').textContent = only ? `${rows.length} of ${TOOLS.length}` : `${TOOLS.length} tools`;
-  }
-  let promised = [['Circular saw 3', 'Margit Halloran', 'Thu 31 Dec'], ['Circular saw 3', 'Dov Marchetti', 'Thu 31 Dec'], ['Mitre saw 2', 'Ailsa Brennan', 'Sat 2 Jan']];
-  const reserved = () => { $('#res').innerHTML = promised.map((r) => `<li class="ui-list__row"><div class="ui-two"><span>${r[0]}</span><small>${r[1]}</small></div><span class="ui-list__end state ui-num">${r[2]}</span></li>`).join(''); };
+  const $ = (s, r = document) => r.querySelector(s);
+  const ICON = { info: 'info', good: 'check-circle', warn: 'alert', bad: 'x-circle' }, KIND = { info: 'Information', good: 'Success', warn: 'Warning', bad: 'Error' };
+  const wait = (b, fn) => { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); fn(); }, 650); };
 
-  /* The note. Title, one line, then what to do. Only one per section. */
-  const ICON = { info: 'info', good: 'check-circle', warn: 'alert', bad: 'x-circle' };
-  function note(where, n, first) {
-    const slot = $('#slot-' + where), had = slot.contains(document.activeElement); slot.replaceChildren();
-    if (!n) { if (had) $(where === 'tools' ? '#h-tools' : '#h-res').focus(); return; }
-    const el = document.createElement('div'); el.className = `note ui-alert ui-alert--${n.tone}`; el.setAttribute('role', 'group'); el.setAttribute('aria-label', n.title);
-    el.innerHTML = `${ui.icon(ICON[n.tone])}<div class="ui-alert__body"><p class="ui-alert__title">${n.title}</p>${n.text ? `<p>${n.text}</p>` : ''}${n.html ?? ''}${n.actions ? `<div class="note__actions">${n.actions.map((a, i) => `<button class="ui-btn ui-btn--sm${i ? ' ui-btn--link' : ''}" data-i="${i}"${a.menu ? ` data-ui-menu="${a.menu}"` : ''}>${a.label}${a.menu ? ui.icon('chevron-down', 'sm') : ''}</button>`).join('')}</div>` : ''}</div>${n.close ? `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-close aria-label="Dismiss: ${n.title}">${ui.icon('x', 'sm')}</button>` : ''}`;
+  /* One alert in one place. A change after a press is read out and keeps the focus. */
+  function put(slot, n, first) {
+    const had = slot.contains(document.activeElement), cap = slot.parentElement.querySelector('figcaption'); slot.replaceChildren();
+    if (!n) return had;
+    if (cap) cap.textContent = n.kind ?? KIND[n.tone];
+    const el = document.createElement('div'); el.className = `ui-alert ui-alert--${n.tone}${n.line ? ' alert--line' : ''}`; el.setAttribute('role', 'group'); el.setAttribute('aria-label', n.title);
+    const acts = (n.actions ?? []).map((a, i) => `<button class="ui-btn ui-btn--sm${i || n.line ? ' ui-btn--link' : ''}" data-i="${i}">${a.label}</button>`).join('');
+    el.innerHTML = `${ui.icon(ICON[n.tone])}<div class="ui-alert__body"><p${n.line ? '' : ' class="ui-alert__title"'}>${n.title}</p>${n.text ? `<p>${n.text}</p>` : ''}${n.html ?? ''}${acts && !n.line ? `<div class="alert__actions">${acts}</div>` : ''}</div>${n.line ? acts : ''}${n.close ? `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-close aria-label="Dismiss: ${n.title}">${ui.icon('x', 'sm')}</button>` : ''}`;
     slot.append(el);
     const born = performance.now();
-    el.querySelectorAll('[data-i]').forEach((b) => { const a = n.actions[b.dataset.i]; if (a.run) b.onclick = () => { if (first || performance.now() - born > 500) a.run(b); }; });
-    const x = el.querySelector('[data-close]'); if (x) x.onclick = () => { note(where, null); hf.announce('Dismissed'); };
+    /* The second press of a double-click must not land on a button that has only just appeared. */
+    el.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => { if (first || performance.now() - born > 500) n.actions[b.dataset.i].run(b, slot); }; });
+    const x = $('[data-close]', el); if (x) x.onclick = () => dismiss(slot, n);
     n.ready?.(el);
-    if (!first) { hf.announce(`${n.title}. ${n.text ?? ''}`); if (had) (el.querySelector('button') ?? $('#h-' + (where === 'tools' ? 'tools' : 'res'))).focus({ preventScroll: true }); }
+    if (!first) { hf.announce([n.title, n.text].filter(Boolean).join('. ')); if (had) $('button', el)?.focus({ preventScroll: true }); }
   }
-  const wait = (b, fn) => { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); fn(); }, 650); };
-  const toggle = (key, show, all) => ({ label: show, run: (b) => { only = only ? '' : key; list(); b.textContent = only ? all : show; hf.announce($('#shown').textContent); } });
+  function dismiss(slot, n) {
+    put(slot, null); hf.announce('Dismissed');
+    if (!slot.closest('.kind')) { $('#h').focus(); return; }
+    slot.innerHTML = '<p class="gone">Dismissed. <button class="ui-btn ui-btn--link ui-btn--sm">Show it again</button></p>';
+    const b = $('button', slot); b.focus({ preventScroll: true }); b.onclick = () => put(slot, n);
+  }
+
+  /* The orders behind the alert, for the version in a section */
+  const ORDERS = [[1041, 'Emma Harper', 'Shipped'], [1042, 'Daniel Lopez', 'Ready'], [1043, 'Priya Raman', 'Ready'], [1044, 'Bartholomew Okonkwo-Lindqvist', 'Ready'], [1045, 'Grace Kim', 'Ready'], [1047, 'Sofia Marchetti', 'Ready']];
+  let only = false, booked = false, extra = { 1042: 'On hold' };
+  const late = (o) => o[0] === 1043 || o[0] === 1047;
+  function list() {
+    const ul = $('#orders'); if (!ul) return;
+    const rows = ORDERS.filter((o) => !only || late(o));
+    ul.innerHTML = rows.map((o) => `<li class="ui-list__row"><div class="ui-two"><span>Order ${o[0]}</span><small>${o[1]}</small></div><span class="ui-list__end state">${extra[o[0]] ?? (booked && late(o) ? 'Courier on 29 December' : o[2])}</span></li>`).join('');
+    $('#shown').textContent = only ? `${rows.length} of ${ORDERS.length}` : `${ORDERS.length} orders`;
+  }
 
   const N = {
-    warning: () => ({ tone: 'warn', title: '2 drills need a safety test before Friday 15 January', text: 'Cordless drill 9 and Hammer drill 4. After that day they cannot be lent.', actions: [
-      { label: 'Book the test', run: (b) => wait(b, () => { only = ''; list(); note('tools', N.booked()); }) }, toggle('test', 'Show them', 'Show all tools'),
-      { label: 'Remind me on 4 January', run: () => { only = ''; list(); later(); } }] }),
-    booked: () => ({ tone: 'good', title: 'The test is booked for Tuesday 12 January', text: 'Both drills, 9 am at the library. You can lend them until then.', close: true, actions: [{ label: 'Cancel the booking', run: () => note('tools', N.warning()) }] }),
-    error: () => ({ tone: 'bad', title: 'This list stopped at 9:40 am', text: 'We lost the connection, so newer loans are missing. Check the shelf before you promise a tool.', actions: [{ label: 'Try again', run: (b) => wait(b, () => note('tools', N.error2())) }] }),
-    error2: () => ({ tone: 'bad', title: 'This list stopped at 9:40 am', text: 'Still no connection at 10:42 am. Newer loans are missing, so check the shelf before you promise a tool.', actions: [{ label: 'Try again', run: (b) => wait(b, () => { TOOLS[6][2] = 'Out until 4 January'; note('tools', null); list(); $('#shown').textContent = 'Up to date, 10:43 am'; hf.announce('The list is up to date again'); }) }] }),
-    info: () => ({ tone: 'info', title: 'Members bring their own saw blades', text: 'New since 1 December. Mention it when you lend a saw.', close: true, actions: [toggle('saw', 'Show the saws', 'Show all tools')] }),
-    success: () => ({ tone: 'good', title: 'All 4 saws passed their safety test', text: 'Tested on Friday 18 December. The next test is in June.', close: true, actions: [toggle('saw', 'Show the saws', 'Show all tools')] }),
-    narrow: () => ({ tone: 'warn', title: 'Circular saw 3 is promised twice', text: 'Margit Halloran and Dov Marchetti both have it for Thursday 31 December.', actions: [{ label: 'Choose who gets it', menu: 'm-who' }] }),
+    info: () => ({ tone: 'info', title: 'No deliveries on Friday 1 January', text: 'Orders shipped on Thursday arrive on Monday 4 January.', close: true }),
+    good: () => ({ tone: 'good', title: 'Order 1045 was refunded', text: '$46.00 goes back to Grace Kim’s card within 5 days.', close: true }),
+    warn: (section) => ({ tone: 'warn', title: '2 orders must ship by Friday 8 January', text: 'Orders 1043 and 1047. After that day they arrive late.', actions: [
+      { label: 'Book courier', run: (b, slot) => wait(b, () => { only = false; booked = true; list(); put(slot, N.booked(section)); }) },
+      ...(section ? [{ label: only ? 'Show all orders' : 'Show them', run: (b) => { only = !only; list(); b.textContent = only ? 'Show all orders' : 'Show them'; hf.announce($('#shown').textContent); } }] : []),
+      { label: 'Remind me on 4 January', run: (b, slot) => { only = false; list(); put(slot, N.later(section)); } }] }),
+    booked: (section) => ({ tone: 'good', title: 'Courier booked for Tuesday 29 December', text: 'Orders 1043 and 1047 leave at 9 am.', close: true, actions: [{ label: 'Undo', run: (b, slot) => { booked = false; list(); put(slot, N.warn(section)); } }] }),
+    later: (section) => ({ tone: 'warn', kind: 'Put off', line: true, title: 'Ship 2 orders by 8 January. Reminder on 4 January.', actions: [{ label: 'Open', run: (b, slot) => put(slot, N.warn(section)) }] }),
+    bad: (again) => ({ tone: 'bad', title: 'We could not load new orders', text: again ? 'Still no connection at 10:43 am. Orders after 9:40 am are missing.' : 'The connection was lost. Orders after 9:40 am are missing.', actions: [{ label: 'Try again', run: (b, slot) => wait(b, () => put(slot, again ? N.loaded() : N.bad(true))) }] }),
+    loaded: () => ({ tone: 'good', title: 'Your orders are up to date', text: 'Loaded at 10:44 am. 2 new orders.', close: true }),
+    line: () => ({ tone: 'info', kind: 'One line', line: true, title: 'Prices include tax.' }),
   };
-  function later() {
-    const slot = $('#slot-tools'); slot.innerHTML = `<div class="note--later">${ui.icon('alert', 'sm')}<p>Safety test for 2 drills, due by 15 January</p><button class="ui-btn ui-btn--link ui-btn--sm">Open</button></div>`;
-    slot.querySelector('button').onclick = () => { note('tools', N.warning()); $('#slot-tools button').focus(); }; slot.querySelector('button').focus({ preventScroll: true });
-    hf.announce('Put away. The full note is back on 4 January.');
-  }
-  /* Several facts at once become one note with a list, the worst first */
+
+  /* Several facts at once become one alert with a list: errors first, then the nearest date, then news */
+  const hold = (ok) => { extra[1042] = ok ? undefined : 'On hold'; };
   const FACTS = [
-    { text: 'Loans after 9:40 am are missing from this list', act: 'Try again', done: 'Up to date at 10:43 am' },
-    { text: '2 drills need a safety test before 15 January', act: 'Book the test', done: 'Test booked for 12 January' },
-    { text: 'Jigsaw 7 has no blade', act: 'Blade replaced', done: 'Jigsaw 7 has a blade again' },
-    { text: 'Circular saw 3 is promised twice on Thursday', act: 'Give it to Margit', done: 'Margit gets it, Dov is next' },
-    { text: 'Shelf B3 moves to the back room on Monday', act: 'Got it', done: 'Noted' },
+    { tone: 'bad', text: 'Orders after 9:40 am are missing', act: 'Try again', done: 'Up to date at 10:43 am' },
+    { tone: 'bad', text: 'Order 1042 has no postcode', act: 'Use postcode 2010', done: 'Postcode 2010 added to order 1042', set: hold },
+    { tone: 'warn', text: '2 orders must ship by 8 January', act: 'Book courier', done: 'Courier booked for 29 December', set: (ok) => { booked = ok; } },
+    { tone: 'warn', text: 'Order 1044 is not packed yet', act: 'Mark as packed', done: 'Order 1044 is packed', set: (ok) => { extra[1044] = ok ? undefined : 'Not packed'; } },
+    { tone: 'info', text: 'No deliveries on Friday 1 January', act: 'Got it', done: 'No deliveries on Friday 1 January' },
   ];
-  function several(first, all) {
-    const left = FACTS.filter((f) => !f.ok).length;
-    note('tools', { tone: FACTS[0].ok ? 'warn' : 'bad', title: left ? `${left} ${left === 1 ? 'thing' : 'things'} to sort out with these tools` : 'All sorted out', close: !left, ...(left ? {} : { tone: 'good' }),
-      html: `<ul class="note__list">${FACTS.slice(0, all ? 5 : 3).map((f, i) => `<li class="${f.ok ? 'is-done' : ''}"><span>${f.ok ? f.done : f.text}</span>${f.ok ? ui.icon('check', 'sm') : `<button class="ui-btn ui-btn--sm" data-f="${i}">${f.act}</button>`}</li>`).join('')}</ul>${all ? '' : '<div><button class="ui-btn ui-btn--link ui-btn--sm" data-all>Show 2 more</button></div>'}`,
+  function several(slot, first, all) {
+    const open = FACTS.filter((f) => !f.ok), n = open.length, tone = !n ? 'good' : ['bad', 'warn', 'info'].find((t) => open.some((f) => f.tone === t));
+    list();
+    put(slot, { tone, title: n ? `${n} ${n === 1 ? 'thing needs' : 'things need'} attention` : 'All 5 are sorted out', close: !n,
+      html: `<ul class="facts">${FACTS.slice(0, all ? 5 : 3).map((f, i) => `<li class="${f.ok ? 'is-done' : ''}">${f.ok ? ui.icon('check', 'sm') : ''}<span>${f.ok ? f.done : f.text}</span>${f.ok ? (f.set ? `<button class="ui-btn ui-btn--link ui-btn--sm" data-u="${i}" aria-label="Undo: ${f.done}">Undo</button>` : '') : `<button class="ui-btn ui-btn--sm" data-f="${i}">${f.act}</button>`}</li>`).join('')}</ul>${all ? '' : '<div><button class="ui-btn ui-btn--link ui-btn--sm" data-all>Show 2 more</button></div>'}`,
       ready: (el) => {
-        el.querySelectorAll('[data-f]').forEach((b) => { b.onclick = () => wait(b, () => { FACTS[b.dataset.f].ok = true; several(false, all); ($('#slot-tools [data-f]') ?? $('#h-tools')).focus({ preventScroll: true }); }); });
-        const more = el.querySelector('[data-all]'); if (more) more.onclick = () => { several(false, true); $('#slot-tools [data-f="3"]')?.focus({ preventScroll: true }); };
+        const born = performance.now(), early = () => !first && performance.now() - born < 500;
+        const flip = (b, i, ok) => { if (early()) return; wait(b, () => { FACTS[i].ok = ok; FACTS[i].set?.(ok); several(slot, false, all); ($(ok ? '[data-f], [data-all]' : `[data-f="${i}"]`, slot) ?? $('#h')).focus({ preventScroll: true }); }); };
+        el.querySelectorAll('[data-f]').forEach((b) => { b.onclick = () => flip(b, +b.dataset.f, true); });
+        el.querySelectorAll('[data-u]').forEach((b) => { b.onclick = () => flip(b, +b.dataset.u, false); });
+        const more = $('[data-all]', el); if (more) more.onclick = () => { several(slot, false, true); $('[data-f="3"]', slot)?.focus({ preventScroll: true }); };
       } }, first);
   }
-  document.addEventListener('click', (e) => {
-    const who = e.target.closest('[data-who]')?.dataset.who; if (!who) return;
-    const before = promised, other = who === 'Margit' ? 'Dov' : 'Margit', full = { Margit: 'Margit Halloran', Dov: 'Dov Marchetti' };
-    promised = [['Circular saw 3', full[who], 'Thu 31 Dec'], ['Mitre saw 2', 'Ailsa Brennan', 'Sat 2 Jan'], ['Circular saw 3', full[other], 'Fri 8 Jan']]; reserved();
-    note('res', { tone: 'good', title: `${who} gets it on Thursday`, text: `${other} is next, from Friday 8 January. We have not told ${other} yet.`, close: true, actions: [{ label: 'Undo', run: () => { promised = before; reserved(); note('res', N.narrow()); } }] });
-    setTimeout(() => $('#slot-res button')?.focus({ preventScroll: true }), 0);
-  });
 
-  list();
-  if (ui.state === 'narrow') note('res', N.narrow(), true); else promised[1] = ['Tile saw 1', 'Dov Marchetti', 'Fri 1 Jan'];
-  reserved();
-  if (ui.state === 'several') several(true); else if (ui.state !== 'narrow') note('tools', (N[ui.state] ?? N.warning)(), true);
+  if (['section', 'several', 'narrow'].includes(ui.state)) {
+    $('#main').innerHTML = `<div class="part${ui.state === 'narrow' ? ' part--narrow' : ''}"><section class="ui-card" aria-labelledby="h"><div class="ui-card__head"><h2 class="ui-card__title" id="h" tabindex="-1">Orders</h2><small id="shown"></small></div><div class="slot" id="slot"></div><ul class="ui-list" id="orders"></ul></section></div>`;
+    if (ui.state === 'several') { FACTS.forEach((f) => f.set?.(false)); several($('#slot'), true); }
+    else { list(); put($('#slot'), N.warn(true), true); }
+  } else {
+    const six = [N.info(), N.good(), N.warn(), N.bad(), N.line(), N.later()];
+    $('#main').innerHTML = `<div class="kinds">${six.map(() => '<figure class="kind"><figcaption></figcaption><div></div></figure>').join('')}</div>`;
+    document.querySelectorAll('.kind > div').forEach((d, i) => put(d, six[i], true));
+  }
 });
 </script>
-<div class="ui-menu" id="m-who" popover aria-label="Who gets Circular saw 3"><button class="ui-menu__item" data-who="Margit"><span class="ui-two"><span>Margit Halloran</span><small>Asked on 14 December</small></span></button><button class="ui-menu__item" data-who="Dov"><span class="ui-two"><span>Dov Marchetti</span><small>Asked on 19 December</small></span></button></div>
 </body>
 </html>

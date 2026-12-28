@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-16">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboards: press a bar to narrow everything</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .brand { padding: 4px 6px 16px; } .me { padding: 10px 6px 2px; margin-top: 8px; }
+  @media (max-width: 860px) { .ui-main { padding-bottom: 64px; } }
+  .ui-page { max-width: 1160px; padding-top: var(--sp-6); gap: 0; }
+  .ui-pagehead .ui-select { width: 156px; }
+  .sum { position: sticky; top: 0; z-index: 4; margin: var(--sp-5) 0 0; padding: 14px 0; background: var(--surface); border-bottom: 1px solid var(--line-press); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; box-sizing: border-box; min-height: 77px; }
+  .sum__n { display: flex; align-items: baseline; gap: 12px; flex: 1 1 340px; } .sum b { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; } .sum p { margin: 0; color: var(--text-muted); text-wrap: pretty; } .sum p strong { color: var(--text); font-weight: var(--fw-medium); }
+  .picks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .picks:empty { display: none; }
+  .hint { color: var(--text-muted); font-size: var(--fs-13); }
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; padding: var(--sp-6) 0 var(--sp-8); align-items: start; }
+  .chart h2 { margin: 0 0 6px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .chart div { display: grid; }
+  .row { display: grid; grid-template-columns: minmax(0, 132px) minmax(0, 1fr) 76px; gap: 12px; align-items: center; width: calc(100% + 16px); height: 32px; margin: 0 -8px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .row:hover { background: var(--wash); } .row:active { background: var(--wash-press, var(--wash)); }
+  .row .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .row .n.is-few { color: var(--text-muted); font-size: var(--fs-13); }
+  .track { position: relative; height: 16px; } .track i { position: absolute; inset: 0 auto 0 0; border-radius: 0 3px 3px 0; min-width: 2px; }
+  .track .all { background: color-mix(in oklab, var(--text-muted) 28%, var(--surface)); } .track .now { background: var(--c1); } .track .tick { width: 0; min-width: 0; inset: -4px auto -4px 0; border-left: 2px solid var(--text-muted); border-radius: 0; }
+  .track :is(.now, .tick) { transition: width .2s ease-out, left .2s ease-out; }
+  .has-pick .row[aria-pressed="false"] .now { background: color-mix(in oklab, var(--c1) 38%, var(--surface)); }
+  .row[aria-pressed="true"] { background: var(--wash-accent); font-weight: var(--fw-medium); }
+  .row[aria-disabled="true"] { color: var(--text-muted); cursor: default; } .row[aria-disabled="true"]:hover { background: none; }
+  .chart .row.is-few .now { background: transparent; border: 1px dashed var(--text-muted); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--text-muted); font-size: var(--fs-13); } .key span { display: inline-flex; align-items: center; gap: 8px; } .key i { width: 10px; height: 10px; border-radius: 2px; background: var(--c1); } .key .t { width: 0; height: 14px; border-radius: 0; background: none; border-left: 2px solid var(--text-muted); } .key .a { background: color-mix(in oklab, var(--text-muted) 28%, var(--surface)); }
+  .under { border-top: 1px solid var(--line-press); padding-top: var(--sp-6); } .under table { width: 100%; border-collapse: collapse; } .under :is(th, td) { height: 44px; padding: 0 16px 0 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); } .under thead th { height: 36px; color: var(--text-muted); font-size: var(--fs-13); } .under .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 0; padding-left: 16px; } .under tbody th { font-weight: var(--fw-medium); } .under small { display: none; }
+  .under .ui-btn { margin-top: 12px; }
+  .nothing { padding: var(--sp-10) 0; }
+  @media (max-width: 860px) { .sum { top: 56px; } .charts { gap: 28px 32px; } }
+  @media (max-width: 640px) {
+    .ui-pagehead__title { flex-basis: 100%; } .ui-pagehead__actions { flex: 1 1 100%; flex-wrap: wrap; } .ui-pagehead .ui-segment { flex: 1 1 100%; } .ui-pagehead .ui-segment > button { flex: 1; } .ui-pagehead .ui-select { flex: 1; } .sum { margin-top: var(--sp-3); padding: 10px 0; } .sum b { font-size: 26px; line-height: 32px; } .sum__n { flex-basis: 100%; } .sum p { font-size: var(--fs-13); line-height: 18px; }
+    .picks { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding: 2px; margin: -2px; } .picks > * { flex: none; }
+    .charts { grid-template-columns: minmax(0, 1fr); } .row { height: 44px; grid-template-columns: 124px minmax(0, 1fr) 64px; } .chart { min-width: 0; }
+    .under :is(td, th):nth-child(2), .under :is(td, th):nth-child(3) { display: none; } .under small { display: block; color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); } .under tbody :is(th, td) { height: 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="ui-app">
+  <aside class="ui-sidebar">
+    <div class="ui-person brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">T</span><span class="ui-two"><b>Tamarisk Yoga</b><small>3 studios</small></span></div>
+    <nav aria-label="Main"><ul class="ui-nav">
+      <li><a class="ui-nav__item" href="#home" aria-current="page"><i data-ui-icon="home"></i><span>Home</span></a></li>
+      <li><a class="ui-nav__item" href="#timetable" data-away="Timetable"><i data-ui-icon="calendar"></i><span>Timetable</span></a></li>
+      <li><a class="ui-nav__item" href="#bookings" data-away="Bookings"><i data-ui-icon="calendar-check"></i><span>Bookings</span></a></li>
+      <li><a class="ui-nav__item" href="#people" data-away="People"><i data-ui-icon="users"></i><span>People</span></a></li>
+      <li><a class="ui-nav__item" href="#teachers" data-away="Teachers"><i data-ui-icon="user"></i><span>Teachers</span></a></li>
+      <li><a class="ui-nav__item" href="#payments" data-away="Payments"><i data-ui-icon="card"></i><span>Payments</span></a></li>
+      <li><a class="ui-nav__item" href="#reports" data-away="Reports"><i data-ui-icon="chart"></i><span>Reports</span></a></li>
+    </ul></nav>
+    <div class="ui-sidebar__end"><a class="ui-nav__item" href="#settings" data-away="Settings"><i data-ui-icon="gear"></i><span>Settings</span></a><div class="ui-person me"><span class="ui-avatar ui-avatar--sm ui-avatar--5">OF</span><span class="ui-two"><span>Odile Farrant</span></span></div></div>
+  </aside>
+  <main class="ui-main">
+    <div class="ui-topbar"><span class="ui-truncate" style="padding-left:8px">Tamarisk Yoga</span><span class="ui-avatar ui-avatar--sm ui-avatar--5" style="margin-right:8px">OF</span></div>
+    <div class="ui-page">
+      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Where it happens</h1></div>
+        <div class="ui-pagehead__actions"><div class="ui-segment" role="group" aria-label="What to look at" id="measure"><button data-m="missed">Did not come</button><button data-m="booked">Bookings</button><button data-m="income">Income</button></div>
+          <span class="ui-select ui-select--sm"><select id="weeks" aria-label="Period"><option value="4">Last 4 weeks</option><option value="12" selected>Last 12 weeks</option></select></span></div></header>
+      <div class="sum"><div class="sum__n"><b id="big"></b><p id="about"></p></div><div class="picks" id="picks"></div></div>
+      <div id="body">
+        <div class="charts" id="charts"></div>
+        <section class="under" aria-labelledby="under-h"><div class="ui-heading"><h2 id="under-h"></h2></div><table><thead><tr><th scope="col">Class</th><th scope="col">Studio</th><th scope="col">Teacher</th><th scope="col" class="n">Classes</th><th scope="col" class="n" id="col"></th></tr></thead><tbody id="rows"></tbody></table><button class="ui-btn" id="more"></button></section>
+      </div>
+      <div class="ui-empty nothing" id="nothing" hidden><i data-ui-icon="filter"></i><h3>No classes match all of this</h3><p id="why"></p><div class="ui-empty__actions" id="ways"></div></div>
+    </div>
+  </main>
+</div>
+<nav class="ui-tabbar" aria-label="Main">
+  <a href="#home" aria-current="page"><i data-ui-icon="home"></i>Home</a><a href="#timetable" data-away="Timetable"><i data-ui-icon="calendar"></i>Timetable</a><a href="#people" data-away="People"><i data-ui-icon="users"></i>People</a><a href="#more" data-away="More"><i data-ui-icon="menu"></i>More</a>
+</nav>
+<script>
+  /* ---- Tamarisk Yoga: three studios, 40 classes a week. The same made-up figures in every option of this type. ---- */
+  const D = (() => {
+    const { fromIso, addDays, iso } = ui.date, TODAY = fromIso('2027-03-16');
+    const STUDIOS = ['Hillside', 'Wharf Street', 'Old Bakery'], CAP = [18, 16, 12];
+    const TEACHERS = ['Rosamund Achterberg', 'Dimity Falk', 'Theo Marchetti', 'Ngaire Pohatu', 'Ines Caldeira', 'Wilhelmina Oyelaran-Castellanos', 'Callum Adeyemi', 'Saskia Lindqvist'];
+    // day (0 is Monday), start in minutes, name, studio, teacher, usual bookings, income per booking, running since
+    const WEEK = [
+      [0, 375, 'Early flow', 1, 2, 13, 20], [0, 420, 'Vinyasa', 0, 4, 15, 20], [0, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 9, 16], [0, 735, 'Lunch break flow', 1, 3, 11, 18], [0, 1050, 'After-work vinyasa', 0, 4, 16, 20], [0, 1080, 'Evening wind-down', 1, 5, 15, 18, '2027-03-01'], [0, 1110, 'Beginners', 2, 6, 10, 17], [0, 1170, 'Yin by candlelight', 0, 2, 13, 22],
+      [1, 375, 'Early flow', 1, 2, 13, 20], [1, 420, 'Vinyasa', 0, 4, 16, 20], [1, 570, 'Slow stretch', 2, 1, 8, 18], [1, 735, 'Lunch break flow', 1, 3, 11, 18], [1, 1065, 'After-work vinyasa', 0, 4, 16, 20], [1, 1080, 'Evening wind-down', 1, 5, 15, 18, '2027-03-01'], [1, 1155, 'Beginners', 2, 6, 10, 17], [1, 1170, 'Yin by candlelight', 0, 2, 12, 22],
+      [2, 375, 'Early flow', 1, 2, 12, 20], [2, 420, 'Vinyasa', 0, 7, 14, 20], [2, 570, 'Slow stretch', 2, 1, 8, 18], [2, 735, 'Lunch break flow', 1, 3, 12, 18], [2, 1065, 'After-work vinyasa', 0, 7, 17, 20], [2, 1110, 'Strong flow', 1, 3, 13, 20], [2, 1155, 'Beginners', 2, 6, 9, 17],
+      [3, 375, 'Early flow', 1, 2, 12, 20], [3, 420, 'Vinyasa', 0, 4, 15, 20], [3, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 10, 16], [3, 735, 'Lunch break flow', 1, 3, 10, 18], [3, 1065, 'After-work vinyasa', 0, 4, 15, 20], [3, 1110, 'Yoga for pregnancy', 2, 0, 7, 19], [3, 1170, 'Yin by candlelight', 0, 2, 11, 22],
+      [4, 420, 'Vinyasa', 0, 7, 13, 20], [4, 570, 'Slow stretch', 2, 1, 8, 18], [4, 735, 'Lunch break flow', 1, 3, 13, 18], [4, 1050, 'Friday reset', 0, 0, 10, 20],
+      [5, 480, 'Vinyasa', 0, 4, 17, 20], [5, 540, 'Beginners', 2, 6, 11, 17], [5, 570, 'Strong flow', 1, 0, 14, 20], [5, 660, 'Parents and babies', 2, 0, 9, 19],
+      [6, 540, 'Slow Sunday', 0, 0, 16, 20], [6, 1020, 'Yin by candlelight', 0, 2, 14, 22]];
+    const dice = (seed) => { let t = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b); t = Math.imul(t ^ (t >>> 13), 0xc2b2ae35); return ((t ^ (t >>> 16)) >>> 0) / 4294967296; };
+    const all = [], from = fromIso('2026-09-01');
+    for (let d = from, n = 0; d < TODAY; d = addDays(d, 1), n++) {
+      const day = iso(d); if (day >= '2026-12-24' && day <= '2027-01-03') continue; // closed over New Year
+      const season = 0.88 + 0.12 * (n / 196) + (day >= '2027-01-04' && day <= '2027-01-31' ? 0.05 : 0);
+      WEEK.forEach(([w, at, name, studio, teacher, usual, price, since], i) => {
+        if (w !== (d.getDay() + 6) % 7 || (since && day < since)) return;
+        const cap = CAP[studio], slump = name === 'Yin by candlelight' && day >= '2027-02-15' ? -2 : 0;
+        const booked = Math.max(2, Math.min(cap, Math.round(usual * season + slump + (dice(n * 97 + i * 13) - 0.5) * 5)));
+        let missed = 0; for (let k = 0; k < booked; k++) missed += dice(n * 7919 + i * 101 + k * 31) < (at === 375 ? 0.15 : 0.045);
+        all.push({ date: d, day, w, at, name, studio, teacher, cap, booked, missed, came: booked - missed, income: booked * price, isNew: !!since });
+      });
+    }
+    // Today, 9:10 on a Tuesday morning. teacher null: nobody to teach it.
+    const today = [[375, 'Early flow', 1, 2, 14, 0, 12], [420, 'Vinyasa', 0, 7, 18, 0, 17], [570, 'Slow stretch', 2, 1, 9, 0, 2], [735, 'Lunch break flow', 1, 3, 11, 0], [1065, 'After-work vinyasa', 0, null, 16, 0], [1080, 'Evening wind-down', 1, 5, 16, 3], [1155, 'Beginners', 2, null, 10, 0], [1170, 'Yin by candlelight', 0, 2, 12, 0]]
+      .map(([at, name, studio, teacher, booked, waiting, came]) => ({ date: TODAY, day: '2027-03-16', w: 1, at, name, studio, teacher, cap: CAP[studio], booked, waiting, came }));
+    const failed = [['Marisol Trengove', 89], ['Bartholomew Achebe-Whitlock', 89], ['Juno Castellane', 89], ['Pim Rasmussen', 49]];
+    const time = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+    const sum = (rows, key) => rows.reduce((t, r) => t + r[key], 0), full = (rows) => rows.filter((r) => r.booked >= r.cap).length;
+    const between = (a, b) => { const x = iso(a), y = iso(b); return all.filter((r) => r.day >= x && r.day <= y); };
+    const whole = (n) => n.toLocaleString('en-AU'), dollars = (n) => `$${whole(Math.round(n))}`;
+    const short = (d, wd = true) => `${wd ? `${ui.date.DAYS[d.getDay()].slice(0, 3)} ` : ''}${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+    return { TODAY, STUDIOS, CAP, TEACHERS, WEEK, all, today, failed, time, sum, full, between, whole, dollars, short, addDays, iso, fromIso, first: (t) => TEACHERS[t].split(' ')[0] };
+  })();
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(`${a.dataset.away} opens here. It is not part of this demo.`, { kind: 'info', ms: 3500 }); } });
+  const $ = (id) => document.getElementById(id), esc = ui.escape, Y = D.addDays(D.TODAY, -1), FEW = 8, DAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const BY = {
+    studio: { title: 'By studio', names: D.STUDIOS, of: (r) => r.studio },
+    part: { title: 'By time of day', names: ['Before 8 am', '8 to 11 am', '11 am to 2 pm', 'After 2 pm'], of: (r) => (r.at < 480 ? 0 : r.at < 660 ? 1 : r.at < 840 ? 2 : 3) },
+    day: { title: 'By day', names: DAY, of: (r) => r.w },
+    teacher: { title: 'By teacher', names: D.TEACHERS, of: (r) => r.teacher },
+  };
+  const pc = (n) => `${(n * 100).toFixed(1)}%`;
+  const M = {
+    missed: { rate: true, col: 'Did not come', val: (r) => D.sum(r, 'missed') / (D.sum(r, 'booked') || 1), show: pc, about: (r) => `of bookings, ${D.whole(D.sum(r, 'missed'))} of ${D.whole(D.sum(r, 'booked'))}, did not come` },
+    booked: { col: 'Bookings', val: (r) => D.sum(r, 'booked'), show: D.whole, about: (r) => `bookings in ${D.whole(r.length)} ${r.length === 1 ? 'class' : 'classes'}` },
+    income: { col: 'Income', val: (r) => D.sum(r, 'income'), show: D.dollars, about: (r) => `from ${D.whole(r.length)} ${r.length === 1 ? 'class' : 'classes'}` },
+  };
+  const S = { m: 'missed', weeks: 12, on: { studio: [], part: [], day: [], teacher: [] }, open: false };
+  const load = (text) => { const q = new URLSearchParams(text); if (M[q.get('show')]) S.m = q.get('show'); if (q.get('weeks') === '4') S.weeks = 4; for (const k in BY) S.on[k] = (q.get(k) ?? '').split('.').filter(Boolean).map(Number).filter((i) => BY[k].names[i]); };
+  load({ narrowed: 'part=0&studio=1', 'too-few': 'teacher=5', 'nothing-matches': 'studio=2&day=6' }[ui.state] ?? location.search);
+  const keep = () => { const q = new URLSearchParams(location.search); q.delete('state'); q.set('show', S.m); q.set('weeks', S.weeks); for (const k in BY) S.on[k].length ? q.set(k, S.on[k].join('.')) : q.delete(k); try { history.replaceState(null, '', `?${q}`); } catch { /* opened as a file */ } };
+
+  const everything = () => D.between(D.addDays(Y, 1 - 7 * S.weeks), Y);
+  const match = (rows, but) => rows.filter((r) => Object.keys(BY).every((k) => k === but || !S.on[k].length || S.on[k].includes(BY[k].of(r))));
+  // The rows are made once and then only changed, so that a bar moves and the pressed one keeps the focus.
+  $('charts').innerHTML = Object.entries(BY).map(([k, b]) => `<section class="chart" data-k="${k}" aria-labelledby="c-${k}"><h2 id="c-${k}">${b.title}</h2><div role="group" aria-labelledby="c-${k}">${b.names.map((n, i) => `<button class="row" aria-pressed="false" data-i="${i}"><span class="ui-truncate" title="${esc(n)}">${esc(n)}</span><span class="track"><i class="all"></i><i class="now"></i><i class="tick"></i></span><span class="n"></span></button>`).join('')}</div></section>`).join('') + '<p class="key" id="key" style="margin:0"></p>';
+
+  function draw() {
+    const rows = everything(), hit = match(rows), m = M[S.m], picked = Object.keys(BY).flatMap((k) => S.on[k].map((i) => [k, i])), any = picked.length > 0;
+    document.querySelectorAll('[data-m]').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.m === S.m); }); $('weeks').value = S.weeks;
+    const few = hit.length > 0 && hit.length < FEW;
+    $('big').textContent = hit.length ? m.show(m.val(hit)) : '0';
+    $('about').innerHTML = !hit.length ? 'classes' : `${m.about(hit)}.${any ? ` ${m.rate ? `<strong>Everything together: ${m.show(m.val(rows))}.</strong>` : `<strong>${Math.round(m.val(hit) / m.val(rows) * 100)}% of the total.</strong>`}` : ''}${few ? ` Only ${hit.length} ${hit.length === 1 ? 'class' : 'classes'}: too few to judge.` : ''}`;
+    $('picks').innerHTML = any ? picked.map(([k, i]) => `<button class="ui-chip" data-k="${k}" data-i="${i}" aria-label="Take away ${esc(BY[k].names[i])}">${esc(BY[k].names[i])}${ui.icon('x', 'sm')}</button>`).join('') + '<button class="ui-btn ui-btn--ghost ui-btn--sm" id="clear">Show everything</button>' : '<span class="hint">Press any bar to see only that.</span>';
+    $('body').hidden = !hit.length; $('nothing').hidden = hit.length > 0; if (!hit.length) return none(picked, rows);
+
+    for (const [k, b] of Object.entries(BY)) {
+      const box = document.querySelector(`.chart[data-k="${k}"]`), here = match(rows, k); box.classList.toggle('has-pick', S.on[k].length > 0);
+      const g = b.names.map((_, i) => ({ all: rows.filter((r) => b.of(r) === i), now: here.filter((r) => b.of(r) === i) })), sure = (l) => l.length >= FEW;
+      const max = Math.max(...g.flatMap((x) => (m.rate ? [sure(x.now) ? m.val(x.now) : 0, sure(x.all) ? m.val(x.all) : 0] : [m.val(x.all)])), 0.001);
+      g.forEach((x, i) => {
+        const el = box.querySelector(`[data-i="${i}"]`), on = S.on[k].includes(i), empty = !x.now.length, vague = !!m.rate && !empty && !sure(x.now), v = m.val(x.now), w = (n) => `${Math.min(100, n / max * 100)}%`;
+        el.setAttribute('aria-pressed', on); if (empty && !on) el.setAttribute('aria-disabled', true); else el.removeAttribute('aria-disabled'); el.classList.toggle('is-few', vague);
+        const [all, now, tick] = el.querySelectorAll('i'), n = el.querySelector('.n');
+        all.hidden = m.rate || !any; all.style.width = w(m.val(x.all)); now.hidden = empty; now.style.width = vague ? '24px' : w(v); tick.hidden = !m.rate || !any || empty || vague || !sure(x.all) || Math.abs(m.val(x.all) - v) < 1e-9; tick.style.left = w(m.val(x.all));
+        n.textContent = empty ? 'None' : vague ? 'Too few' : m.show(v); n.classList.toggle('is-few', empty || vague);
+      });
+    }
+    $('key').innerHTML = !any ? '' : m.rate ? '<span><i></i>With what you pressed</span><span><i class="t"></i>Without</span>' : '<span><i></i>With what you pressed</span><span><i class="a"></i>Without</span>'; $('key').hidden = !any;
+
+    // One line for each class in the timetable: the same name, day and time.
+    const slots = new Map(); hit.forEach((r) => { const k = `${r.w}-${r.at}-${r.name}`; if (!slots.has(k)) slots.set(k, []); slots.get(k).push(r); });
+    const sorted = [...slots.values()].sort((a, b) => m.val(b) - m.val(a)), n = S.open ? sorted.length : 6;
+    $('under-h').textContent = m.rate ? 'Most often missed' : S.m === 'booked' ? 'Most booked' : 'Most income'; $('col').textContent = m.col;
+    $('rows').innerHTML = sorted.slice(0, n).map((l) => { const r = l[0], when = `${DAY[r.w].slice(0, 3)} ${D.time(r.at)}`, who = [...new Set(l.map((x) => x.teacher))].map((t) => D.TEACHERS[t]).join(', '); return `<tr><th scope="row">${esc(r.name)}, ${when}<small>${D.STUDIOS[r.studio]}, ${esc(who)}</small></th><td>${D.STUDIOS[r.studio]}</td><td>${esc(who)}</td><td class="n">${l.length}</td><td class="n">${m.show(m.val(l))}</td></tr>`; }).join('');
+    $('more').hidden = sorted.length <= 6; $('more').textContent = S.open ? 'Show 6' : `Show all ${sorted.length}`;
+  }
+  function none(picked, rows) {
+    $('why').textContent = `Nothing in the last ${S.weeks} weeks was ${picked.map(([k, i]) => (k === 'studio' ? `at ${BY[k].names[i]}` : k === 'day' ? `on a ${BY[k].names[i]}` : k === 'part' ? BY[k].names[i].toLowerCase().replace(/^(\d)/, 'from $1') : `with ${BY[k].names[i]}`)).join(' and ')}.`;
+    $('ways').innerHTML = [...new Set(picked.map(([k]) => k))].map((k) => `<button class="ui-btn" data-drop="${k}">Take away ${esc(S.on[k].map((i) => BY[k].names[i]).join(', '))}</button>`).join('');
+  }
+  let told; const changed = () => { keep(); draw(); clearTimeout(told); told = setTimeout(() => ui.say(`${$('big').textContent} ${$('about').textContent}`), 300); };
+  const home = () => document.querySelector('.row')?.focus({ focusVisible: false, preventScroll: true });
+  $('charts').onclick = (e) => { const b = e.target.closest('.row'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const k = b.closest('.chart').dataset.k, i = +b.dataset.i, l = S.on[k]; S.on[k] = l.includes(i) ? l.filter((x) => x !== i) : [...l, i].sort((x, y) => x - y); S.open = false; changed(); };
+  $('charts').onkeydown = (e) => { const b = e.target.closest('.row'); if (!b || !['ArrowDown', 'ArrowUp'].includes(e.key)) return; e.preventDefault(); const l = [...document.querySelectorAll('.row')]; l[l.indexOf(b) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); };
+  $('picks').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'clear') { for (const k in BY) S.on[k] = []; changed(); return home(); } const at = [...$('picks').children].indexOf(b); S.on[b.dataset.k] = S.on[b.dataset.k].filter((x) => x !== +b.dataset.i); changed(); const l = $('picks').querySelectorAll('.ui-chip'); l.length ? l[Math.min(at, l.length - 1)].focus({ focusVisible: false }) : home(); };
+  $('ways').onclick = (e) => { const b = e.target.closest('[data-drop]'); if (b) { S.on[b.dataset.drop] = []; changed(); home(); } };
+  $('measure').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b && b.dataset.m !== S.m) { S.m = b.dataset.m; S.open = false; changed(); } });
+  $('weeks').onchange = () => { S.weeks = +$('weeks').value; S.open = false; changed(); };
+  $('more').onclick = () => { S.open = !S.open; draw(); if (!S.open) $('under-h').scrollIntoView({ block: 'nearest' }); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('clear')) { for (const k in BY) S.on[k] = []; changed(); if (document.activeElement === document.body) home(); } });
+  draw();
+</script>
+</body>
+</html>

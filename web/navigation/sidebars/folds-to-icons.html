@@ -284,9 +284,8 @@ document.addEventListener('app:mark', () => {
   $$('[data-dot]').forEach((d) => { const g = GROUPS.find((x) => x.id === d.dataset.dot), n = g ? g.places.reduce((s, p) => s + countOf(p), 0) : countOf(d.dataset.dot); d.hidden = !n || !isFolded(); d.innerHTML = g && n ? `<span class="ui-sr">${n} to do inside</span>` : ''; });
   $$('[data-fly]').forEach((b) => { if (GROUPS.find((g) => g.id === b.dataset.fly).places.includes(at)) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
 });
-function toggle(to = !folded) { folded = to; if (!fixed) remember.set('fold', folded); shut(); draw(); hf.announce(folded ? 'Menu folded to icons' : 'Menu unfolded'); }
+function toggle(to = !folded) { if (narrow.matches) return; folded = to; if (!fixed) remember.set('fold', folded); shut(); draw(); hf.announce(folded ? 'Menu folded to icons' : 'Menu unfolded'); }
 fold.addEventListener('click', () => toggle());
-document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+b') && !narrow.matches) { e.preventDefault(); toggle(); } });
 
 /* Names on hover and focus: at once, because people sweep along the icons to read them */
 function name(el) {

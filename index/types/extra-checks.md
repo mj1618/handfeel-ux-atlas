@@ -6,8 +6,8 @@ Prove it is really you, with something besides a password.
 5 options: One-time code input, Two-factor setup, Alternative verification methods, Step-up authentication, Push approval with number matching. Most useful first. Address: `extra-checks`. Usefulness: 78 of 100. Section: Sign-in and accounts. Also called: 2FA, MFA, two-factor authentication, two-step verification, OTP, one-time password, verification code, authenticator app, TOTP, step-up authentication, sudo mode, recovery codes, backup codes, number matching, set up authenticator app, try another way, confirm it is you.
 Try them side by side: https://mj1618.github.io/handfeel/?type=extra-checks
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 

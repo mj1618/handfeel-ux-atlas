@@ -6,8 +6,8 @@ Get someone through a long form in parts, without losing answers or giving up.
 5 options: Stepper wizard, Review and submit step, One question per page, Accordion form, Task list form. Most useful first. Address: `multi-step-forms`. Usefulness: 82 of 100. Section: Forms. Also called: wizard, stepper, step form, multi-step form, form wizard, progress steps, one question per page, task list, accordion checkout, accordion wizard, review step, step-by-step form, check your answers, application form.
 Try them side by side: https://mj1618.github.io/handfeel/?type=multi-step-forms
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -518,7 +518,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - saving-changes (not in the index yet)
 - form-layouts (not in the index yet)
 - setup-checklists (not in the index yet)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Settings: set for all, changed here</title>
+<title>Inherited settings with overrides</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -36,34 +36,32 @@
 </head>
 <body>
 <header class="ui-navbar">
-  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--square ui-avatar--mark ui-avatar--sm" aria-hidden="true">H</span>Hornbeam</a>
-  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#timetable">Timetable</a><a class="ui-tab" href="#pupils">Pupils</a><a class="ui-tab" href="#teachers">Teachers</a><a class="ui-tab" href="#invoices">Invoices</a><a class="ui-tab" href="#settings" aria-current="page">Settings</a></nav>
-  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--2" role="img" aria-label="Ines Faulkner">IF</span></div>
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--square ui-avatar--mark ui-avatar--sm" aria-hidden="true">N</span>Northfield</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#orders">Orders</a><a class="ui-tab" href="#products">Products</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#reports">Reports</a><a class="ui-tab" href="#settings" aria-current="page">Settings</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--2" role="img" aria-label="Emma Clarke">EC</span></div>
 </header>
-<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Main menu"><svg class="ui-icon" aria-hidden="true"><use href="#i-menu"/></svg></button><span class="ui-truncate">Hornbeam</span></div>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Main menu"><svg class="ui-icon" aria-hidden="true"><use href="#i-menu"/></svg></button><span class="ui-truncate">Northfield</span></div>
 <main class="page">
-  <h1>Lessons and rooms</h1>
-  <div class="ui-tabs" role="tablist" aria-label="Where these settings count" id="tabs"></div>
+  <h1>Store settings</h1>
+  <div class="ui-tabs" role="tablist" aria-label="Store" id="tabs"></div>
   <div id="panel" role="tabpanel" tabindex="-1" style="outline:0"></div>
 </main>
 <dialog class="ui-dialog ui-dialog--sheet" id="sure"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="ui-dialog__body"><p id="sure-why"></p><ul class="chg" id="sure-list"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="sure-go" autofocus></button></div></dialog>
 <script>
 (() => {
-/* The school's settings. Every option of this type shows the same ones. */
-const HOURS = ['7:00 am', '8:00 am', '9:00 am', '2:00 pm', '3:00 pm', '6:00 pm', '7:00 pm', '8:00 pm', '9:00 pm'];
+/* The settings of an online shop. Every option of this type shows the same ones. */
 const TOPICS = [
-  { id: 'lessons', part: 'Teaching', name: 'Lessons', icon: 'clock', lead: 'Used for every new booking. Lessons already booked stay as they are.' },
-  { id: 'cancelling', part: 'Teaching', name: 'Cancelling', icon: 'calendar', lead: 'What happens when a lesson does not go ahead.' },
-  { id: 'terms', part: 'Teaching', name: 'Terms and holidays', icon: 'calendar-check', lead: 'When the school is open. Weekly lessons are only booked inside a term.' },
-  { id: 'rooms', part: 'Teaching', name: 'Rooms', icon: 'map-pin', lead: 'Rules for the front room, the drum cellar and the annexe.' },
-  { id: 'families', part: 'Families', name: 'Pupils and families', icon: 'users', lead: 'Joining the school, and what you need to know about each pupil.' },
-  { id: 'payments', part: 'Families', name: 'Payments', icon: 'receipt', lead: 'Used from the next invoice on. Invoices already sent do not change.' },
-  { id: 'reminders', part: 'Families', name: 'Reminders', icon: 'bell', lead: 'Messages that go out without anybody pressing send.' },
-  { id: 'school', part: 'The school', name: 'School details', icon: 'building', lead: 'Shown to families on invoices, reminders and the booking page.' },
-  { id: 'teachers', part: 'The school', name: 'Teachers', icon: 'user', lead: 'What the 6 teachers can see and do.' },
-  { id: 'privacy', part: 'The school', name: 'Privacy and records', icon: 'shield', lead: 'How long you keep things, and how to take them with you.' },
+  { id: 'general', part: 'Store', name: 'General', icon: 'store', lead: 'Your store’s details and formats.' },
+  { id: 'taxes', part: 'Store', name: 'Taxes', icon: 'percent', lead: 'Applies to new orders. Existing orders do not change.' },
+  { id: 'inventory', part: 'Store', name: 'Inventory', icon: 'box', lead: 'How stock is counted and shown.' },
+  { id: 'checkout', part: 'Selling', name: 'Checkout', icon: 'cart', lead: 'What customers fill in when they buy.' },
+  { id: 'payments', part: 'Selling', name: 'Payments', icon: 'card', lead: 'How customers can pay you.' },
+  { id: 'shipping', part: 'Selling', name: 'Shipping', icon: 'truck', lead: 'Applies to new orders. Existing orders do not change.' },
+  { id: 'returns', part: 'Selling', name: 'Returns', icon: 'undo', lead: 'Shown to customers before they buy.' },
+  { id: 'notifications', part: 'Selling', name: 'Notifications', icon: 'bell', lead: 'Emails that are sent automatically.' },
+  { id: 'team', part: 'Account', name: 'Team and security', icon: 'users', lead: 'Applies to all 8 people on your team.' },
+  { id: 'privacy', part: 'Account', name: 'Data and privacy', icon: 'shield', lead: 'What you store about customers, and for how long.' },
 ];
-const OWNER = 'Only the owner, Tobias Wren, can change this.';
 const P = (topic, group, intro, list) => list.map((s) => ({ topic, group, intro, ...s }));
 const pick = (id, name, value, options, more) => ({ id, name, kind: 'pick', value, options: options.map((o) => [].concat(o)), ...more });
 const num = (id, name, value, unit, min, max, more) => ({ id, name, kind: 'num', value, unit, min, max, ...more });
@@ -71,127 +69,117 @@ const yes = (id, name, value, more) => ({ id, name, kind: 'switch', value, ...mo
 const text = (id, name, value, more) => ({ id, name, kind: 'text', value, ...more });
 const dates = (id, name, value, more) => ({ id, name, kind: 'range', value, ...more });
 const SETTINGS = [
-  ...P('lessons', 'Length and times', 'What a new booking starts with.', [
-    pick('lesson-length', 'Lesson length', '30', [['20', '20 minutes'], ['30', '30 minutes'], ['45', '45 minutes'], ['60', '1 hour']], { half: 1, words: 'duration how long minutes half hour', by: 'Tobias Wren', on: '12 Dec' }),
-    num('gap', 'Gap between lessons', '5', 'minutes', 0, 30, { half: 1, words: 'break buffer changeover pause' }),
-    pick('open-from', 'First lesson', '8:00 am', HOURS.slice(0, 4), { half: 1, words: 'opening hours open start morning earliest' }),
-    pick('open-to', 'Last lesson ends', '8:00 pm', HOURS.slice(5), { half: 1, words: 'closing hours close evening latest finish' }),
+  ...P('general', 'Store details', 'Shown to customers on receipts and in emails.', [
+    text('store-name', 'Store name', 'Northfield Supply Co.', { must: 1, words: 'company business title brand' }),
+    text('email', 'Contact email', 'support@northfield.example', { half: 1, must: 1, email: 1, words: 'address reply sender support' }),
+    text('phone', 'Phone', '02 5550 0142', { half: 1, words: 'number telephone call contact' }),
+    text('address', 'Address', 'Level 2, 118 Harbour Street, Sydney NSW 2000', { words: 'location street where' }),
   ]),
-  ...P('lessons', 'Trial lessons', 'A first lesson before a family signs up.', [
-    yes('trial', 'Offer a trial lesson', true, { help: 'Shows “Book a trial” on your public page.', words: 'try free taster first' }),
-    pick('trial-price', 'Price of a trial', 'half', [['free', 'Free'], ['half', 'Half price'], ['full', 'Full price']], { needs: 'trial', half: 1, words: 'cost taster discount' }),
+  ...P('general', 'Formats', 'Used in the admin and in reports.', [
+    pick('timezone', 'Time zone', 'syd', [['syd', 'Sydney (GMT+11)'], ['bne', 'Brisbane (GMT+10)'], ['adl', 'Adelaide (GMT+10:30)'], ['per', 'Perth (GMT+8)']], { half: 1, words: 'clock hours region', by: 'David Chen', on: '12 Dec' }),
+    pick('weight', 'Weight unit', 'kg', [['kg', 'Kilograms'], ['lb', 'Pounds']], { half: 1, words: 'measure metric imperial units' }),
+    text('order-prefix', 'Order number starts with', 'NF-', { half: 1, words: 'prefix format id', help: 'For example NF-1042.' }),
+    pick('currency', 'Currency', 'aud', [['aud', 'Australian dollar (AUD)'], ['nzd', 'New Zealand dollar (NZD)']], { half: 1, lock: 'fixed', words: 'money dollars' }),
   ]),
-  ...P('lessons', 'Groups and online', 'Other ways to teach.', [
-    num('group-max', 'Most pupils in a group', '4', 'pupils', 2, 12, { half: 1, words: 'class size limit number of people shared' }),
-    yes('online', 'Online lessons', true, { help: 'Families get a video link with their reminder.', words: 'video call remote zoom distance' }),
-    yes('recording', 'Record online lessons', false, { lock: 'plan', help: 'Families can watch a lesson again for 30 days.', words: 'video replay watch again' }),
+  ...P('taxes', 'Sales tax', 'Calculated at checkout.', [
+    num('tax-rate', 'Tax rate', '10', '%', 0, 40, { half: 1, words: 'gst vat percentage' }),
+    text('tax-number', 'Tax number', '51 824 753 556', { half: 1, words: 'abn vat gst registration invoice' }),
+    yes('tax-included', 'Prices include tax', true, { help: 'Customers see $110, not $100 plus tax.', words: 'gst vat gross net' }),
+    yes('tax-shipping', 'Charge tax on shipping', true, { words: 'gst vat delivery postage' }),
   ]),
-  ...P('cancelling', 'When a family cancels', 'Families see these rules before they book.', [
-    pick('notice', 'Free to cancel until', '24', [['12', '12 hours before'], ['24', 'The day before'], ['48', '2 days before'], ['168', 'A week before']], { half: 1, words: 'late cancellation notice deadline short how much warning', by: 'Tobias Wren', on: '3 Nov' }),
-    pick('late-charge', 'Cancelling late', 'full', [['full', 'Costs the full price'], ['half', 'Costs half'], ['none', 'Costs nothing']], { half: 1, words: 'cancellation fee charge no-show missed less than a day' }),
-    yes('makeup', 'Make-up lessons', true, { help: 'A lesson cancelled in time can be taken on another day.', words: 'catch up replacement reschedule missed' }),
-    num('makeup-days', 'Use a make-up within', '60', 'days', 7, 365, { needs: 'makeup', half: 1, words: 'expire replacement credit' }),
+  ...P('inventory', 'Stock', 'Applies to all products.', [
+    yes('oversell', 'Keep selling when out of stock', false, { help: 'Customers see “Ships later”.', words: 'backorder preorder zero sold out' }),
+    yes('show-stock', 'Show stock on product pages', true, { help: 'For example “6 left”.', words: 'quantity count availability' }),
+    num('low-stock', 'Low stock alert', '10', 'items left', 0, 999, { half: 1, words: 'reorder running out warning level' }),
+    num('cart-hold', 'Reserve items in the cart', '15', 'minutes', 0, 120, { half: 1, words: 'hold keep basket' }),
   ]),
-  ...P('cancelling', 'When a teacher cancels', 'Illness, mostly.', [
-    pick('teacher-ill', 'If a teacher is ill', 'ask', [['ask', 'Ask the family what they prefer'], ['other', 'Offer another teacher'], ['credit', 'Give the lesson back as credit']], { words: 'sick absent substitute cover refund' }),
+  ...P('checkout', 'Checkout form', 'Fewer fields mean fewer abandoned carts.', [
+    pick('accounts', 'Customer accounts', 'optional', [['optional', 'Optional'], ['required', 'Required'], ['off', 'Guest checkout only']], { half: 1, words: 'sign in login register guest' }),
+    pick('phone-field', 'Phone number field', 'optional', [['required', 'Required'], ['optional', 'Optional'], ['off', 'Hidden']], { half: 1, words: 'mobile contact required' }),
+    pick('company-field', 'Company field', 'off', [['required', 'Required'], ['optional', 'Optional'], ['off', 'Hidden']], { half: 1, words: 'business name b2b required' }),
+    yes('address-check', 'Suggest addresses while typing', false, { lock: 'plan', words: 'autocomplete lookup validate' }),
   ]),
-  ...P('terms', 'Terms in 2027', 'First and last day of lessons.', [
-    dates('term1', 'Term 1', '2027-01-27/2027-04-01', { half: 1, words: 'semester start end dates' }),
-    dates('term2', 'Term 2', '2027-04-19/2027-06-25', { half: 1, words: 'semester start end dates' }),
-    dates('term3', 'Term 3', '2027-07-12/2027-09-17', { half: 1, words: 'semester start end dates' }),
-    dates('term4', 'Term 4', '2027-10-04/2027-12-17', { half: 1, words: 'semester start end dates' }),
+  ...P('checkout', 'Abandoned carts', 'Sent once per cart.', [
+    yes('cart-email', 'Email customers who did not finish', true, { words: 'abandoned cart recovery reminder basket' }),
+    pick('cart-after', 'Send the email after', '10', [['1', '1 hour'], ['10', '10 hours'], ['24', '24 hours']], { needs: 'cart-email', half: 1, words: 'abandoned cart recovery reminder delay' }),
   ]),
-  ...P('terms', 'Days off', 'Single days inside a term.', [
-    yes('public-holidays', 'Close on public holidays', true, { help: 'Weekly lessons skip the day and are not charged.', words: 'bank holiday easter shut' }),
-    pick('holiday-lessons', 'Lessons between terms', 'ask', [['no', 'Not offered'], ['ask', 'If the teacher agrees'], ['yes', 'Booked as usual']], { half: 1, words: 'vacation break summer school holidays' }),
+  ...P('payments', 'Payment methods', 'Shown at checkout.', [
+    yes('card', 'Credit and debit cards', true, { help: 'Payouts arrive in 2 business days.', words: 'pay online' }),
+    yes('wallet', 'Digital wallets', true, { help: 'Pay with a phone or a watch.', words: 'pay mobile tap' }),
+    yes('bank', 'Bank transfer', false, { help: 'You mark the order as paid yourself.', words: 'direct deposit eft wire' }),
   ]),
-  ...P('rooms', 'Booking a room', 'For practice and extra lessons.', [
-    pick('room-book', 'Who can book a free room', 'teachers', [['office', 'Only the office'], ['teachers', 'The office and teachers'], ['all', 'Families as well']], { half: 1, words: 'practice space reserve permission' }),
-    num('room-gap', 'Time to reset a room', '10', 'minutes', 0, 60, { half: 1, words: 'cleaning buffer between turnaround' }),
-    yes('room-clash', 'Warn about double bookings', true, { help: 'Two lessons in one room at one time.', words: 'conflict overlap clash twice' }),
-    yes('room-names', 'Show room names to families', false, { help: 'In reminders and on the booking page.', words: 'where location address' }),
+  ...P('payments', 'Charges and invoices', 'Invoices are for company customers.', [
+    pick('capture', 'Charge the card', 'checkout', [['checkout', 'At checkout'], ['shipped', 'When the order ships']], { half: 1, words: 'capture authorise when payment' }),
+    text('statement', 'Name on card statements', 'NORTHFIELD SUPPLY', { half: 1, words: 'descriptor bank' }),
+    pick('terms', 'Invoice payment terms', '14', [['0', 'Due on receipt'], ['7', '7 days'], ['14', '14 days'], ['30', '30 days']], { half: 1, words: 'due date overdue net time to pay' }),
+    num('late-fee', 'Late payment fee', '0', '$', 0, 500, { half: 1, words: 'overdue penalty interest charge invoice' }),
   ]),
-  ...P('families', 'Joining', 'How a new family reaches you.', [
-    yes('signup', 'Families can sign up online', true, { help: 'You still say yes to each one.', words: 'register enrol new pupil application form' }),
-    yes('waiting', 'Waiting list', true, { help: 'When no teacher has a free time.', words: 'queue full waitlist' }),
-    num('min-age', 'Youngest pupil', '5', 'years old', 3, 18, { half: 1, words: 'minimum age children kids' }),
+  ...P('shipping', 'Rates', 'Inside Australia.', [
+    num('flat-rate', 'Standard shipping', '9', '$', 0, 200, { half: 1, words: 'delivery postage cost price freight' }),
+    num('free-over', 'Free shipping over', '150', '$', 0, 9999, { half: 1, words: 'delivery postage threshold minimum' }),
+    yes('express', 'Express shipping', true, { help: 'Next business day in capital cities.', words: 'fast delivery overnight' }),
+    num('express-rate', 'Express price', '19', '$', 0, 200, { needs: 'express', half: 1, words: 'fast delivery cost' }),
   ]),
-  ...P('families', 'About each pupil', 'Asked once, when they join.', [
-    yes('emergency', 'Ask for an emergency contact', true, { words: 'phone number parent safety' }),
-    pick('photos', 'Photos of pupils', 'each', [['no', 'Never taken'], ['each', 'Ask each family'], ['event', 'Ask before each concert']], { half: 1, words: 'pictures images consent permission video' }),
+  ...P('shipping', 'Delivery', 'Used for the delivery date customers see.', [
+    num('handling', 'Processing time', '2', 'business days', 0, 30, { half: 1, words: 'packing handling dispatch prepare' }),
+    pick('cutoff', 'Same-day cut-off', '2', [['12', '12:00 pm'], ['2', '2:00 pm'], ['4', '4:00 pm']], { half: 1, words: 'deadline order by time' }),
+    dates('pause', 'Pause shipping', '2026-12-24/2027-01-03', { half: 1, words: 'holiday closed vacation christmas break' }),
+    yes('pickup', 'In-store pickup', true, { help: 'Ready in 2 hours.', words: 'click collect local' }),
   ]),
-  ...P('payments', 'Invoices', 'When families pay, and how long they have.', [
-    pick('pay-by', 'How families pay', 'term', [['term', 'By the term'], ['month', 'Every month'], ['lesson', 'After each lesson']], { half: 1, words: 'billing frequency subscription schedule' }),
-    num('invoice-ahead', 'Send the invoice', '14', 'days before term', 0, 60, { half: 1, words: 'bill when early' }),
-    num('pay-days', 'Time to pay', '14', 'days', 1, 90, { half: 1, words: 'due date overdue terms deadline owing', by: 'Ines Faulkner', on: '18 Oct' }),
-    num('late-fee', 'Late fee', '0', '$', 0, 100, { half: 1, words: 'overdue penalty charge interest' }),
-    text('invoice-name', 'Name on invoices', 'Hornbeam Music School and Community Orchestra Association Inc.', { words: 'legal company tax registered' }),
+  ...P('returns', 'Return policy', 'Applies to orders placed from now on.', [
+    num('return-days', 'Return window', '30', 'days', 0, 365, { half: 1, words: 'refund period how long exchange policy', by: 'David Chen', on: '3 Nov' }),
+    pick('return-postage', 'Return shipping paid by', 'customer', [['customer', 'The customer'], ['store', 'The store']], { half: 1, words: 'postage label cost free' }),
+    pick('refund-to', 'Refund to', 'original', [['original', 'Original payment method'], ['credit', 'Store credit'], ['choice', 'The customer chooses']], { half: 1, words: 'money back card voucher' }),
+    num('restock-fee', 'Restocking fee', '0', '%', 0, 50, { half: 1, words: 'refund deduct charge' }),
+    yes('auto-approve', 'Approve returns automatically', false, { help: 'Inside the return window, without a check by your team.', words: 'refund accept request' }),
   ]),
-  ...P('payments', 'Money off', 'Taken off automatically.', [
-    num('sibling', 'Brothers and sisters', '10', '%', 0, 100, { half: 1, help: 'From the second child on.', words: 'family discount sibling second child' }),
+  ...P('notifications', 'To customers', '', [
+    yes('order-confirm', 'Order confirmation', true, { words: 'email receipt message' }),
+    yes('ship-notice', 'Shipping updates', true, { help: 'When the order ships and when it is delivered.', words: 'email tracking dispatch message' }),
+    yes('review-ask', 'Ask for a review', false, { help: '7 days after delivery.', words: 'email rating feedback stars' }),
   ]),
-  ...P('payments', 'Ways to pay', 'Offered on every invoice.', [
-    yes('card', 'Pay by card', true, { help: 'Money arrives in 2 working days.', words: 'credit debit visa online' }),
-    pick('card-fee', 'The card fee of 1.7%', 'school', [['school', 'The school pays it'], ['family', 'The family pays it']], { needs: 'card', half: 1, words: 'surcharge cost transaction' }),
-    yes('transfer', 'Pay by bank transfer', true, { help: 'To the account ending 3308.', words: 'direct deposit eft' }),
+  ...P('notifications', 'To your team', '', [
+    pick('new-order', 'New order alerts', 'every', [['every', 'Every order'], ['daily', 'Daily summary'], ['off', 'Off']], { half: 1, words: 'email notify message sale' }),
+    text('alert-email', 'Send alerts to', 'orders@northfield.example', { half: 1, email: 1, words: 'email recipient notify' }),
   ]),
-  ...P('reminders', 'Before a lesson', 'Goes to the family, and to pupils over 16.', [
-    pick('remind-when', 'Lesson reminder', 'evening', [['evening', 'The evening before'], ['2h', '2 hours before'], ['both', 'Both times'], ['never', 'Never']], { half: 1, words: 'notification alert when lesson message forget' }),
-    pick('remind-how', 'Send reminders by', 'email', [['email', 'Email'], ['text', 'Text message'], ['both', 'Email and text']], { half: 1, words: 'sms phone notification channel' }),
+  ...P('team', 'What staff can do', 'Managers can do all of this.', [
+    num('refund-limit', 'Staff can refund up to', '100', '$', 0, 5000, { half: 1, words: 'maximum limit approval permission' }),
+    yes('edit-prices', 'Staff can change prices', false, { words: 'permission edit discount product' }),
+    yes('see-costs', 'Staff can see cost prices', false, { words: 'permission margin profit' }),
   ]),
-  ...P('reminders', 'Afterwards', '', [
-    yes('notes-home', 'Send practice notes home', true, { help: 'An hour after the lesson, if the teacher wrote any.', words: 'homework feedback summary' }),
-    pick('owing', 'Invoice not paid', 'twice', [['once', 'Remind once, a day after'], ['twice', 'Remind twice, a week apart'], ['no', 'Do not remind']], { half: 1, words: 'overdue late payment chase owing debt' }),
+  ...P('team', 'Security', '', [
+    num('timeout', 'Sign out when idle for', '30', 'minutes', 5, 480, { half: 1, words: 'session timeout log out inactive' }),
+    yes('two-step', 'Two-step sign-in for everyone', true, { lock: 'owner', words: '2fa mfa password verification login code' }),
   ]),
-  ...P('reminders', 'Quiet hours', 'Messages wait until the morning.', [
-    pick('quiet-from', 'Quiet hours begin', '8:00 pm', HOURS.slice(5), { half: 1, words: 'night do not disturb silent evening' }),
-    pick('quiet-to', 'Quiet hours end', '7:00 am', HOURS.slice(0, 3), { half: 1, words: 'morning do not disturb silent' }),
+  ...P('privacy', 'Customer data', '', [
+    num('keep-years', 'Delete inactive customers after', '7', 'years', 1, 25, { half: 1, words: 'retention keep old data gdpr privacy' }),
+    yes('cookies', 'Ask for cookie consent', true, { words: 'banner gdpr tracking privacy' }),
+    { id: 'export', name: 'Export all data', kind: 'act', value: 'Export', label: 'Export data', help: 'Orders, products and customers as CSV files.', words: 'download backup csv copy' },
   ]),
-  ...P('school', 'Name and contact', 'How families reach you.', [
-    text('school-name', 'School name', 'Hornbeam Music School', { must: 1, words: 'title business brand' }),
-    text('email', 'Email for families', 'office@hornbeam.example', { half: 1, must: 1, email: 1, words: 'contact address reply sender' }),
-    text('phone', 'Phone', '03 5550 0142', { half: 1, words: 'contact number telephone' }),
-    text('address', 'Address', '18 Tannery Lane, upstairs, Millbrook', { words: 'location street where map' }),
-  ]),
-  ...P('school', 'Region', 'How dates and money are written.', [
-    pick('week-start', 'The week starts on', 'mon', [['mon', 'Monday'], ['sun', 'Sunday']], { half: 1, words: 'first day calendar' }),
-    pick('currency', 'Currency', 'aud', [['aud', 'Australian dollar'], ['nzd', 'New Zealand dollar']], { half: 1, lock: 'fixed', words: 'money dollars aud' }),
-  ]),
-  ...P('teachers', 'In the timetable', '', [
-    yes('move-own', 'Move their own lessons', true, { help: 'The family is told, and can say no.', words: 'reschedule change permission' }),
-    yes('see-others', 'See each other’s pupils', false, { help: 'Names and times only, never phone numbers.', words: 'access permission share visibility' }),
-    yes('take-payments', 'Take payments', false, { help: 'Cash and card at the end of a lesson.', words: 'permission money' }),
-  ]),
-  ...P('teachers', 'Pay and safety', '', [
-    pick('pay-seen', 'Pay rates are seen by', 'self', [['self', 'The owner, and each teacher their own'], ['office', 'The office as well']], { lock: 'owner', words: 'wages salary hourly confidential' }),
-    yes('two-step', 'Two-step sign-in', true, { lock: 'owner', help: 'A code from their phone, on every new device.', words: '2fa mfa security password verification login' }),
-  ]),
-  ...P('privacy', 'Records', '', [
-    num('keep-years', 'Keep past pupils for', '7', 'years', 1, 25, { half: 1, help: 'Tax rules ask for 5.', words: 'retention delete old data gdpr' }),
-    { id: 'export', name: 'A copy of everything', kind: 'act', value: 'Download', label: 'Make a copy', help: 'Pupils, lessons and invoices as spreadsheets.', words: 'download backup export csv data leave' },
-  ]),
-  ...P('privacy', 'Close the school account', 'Ends all bookings and signs everybody out.', [
-    { id: 'close', name: 'Close the account', kind: 'act', danger: 1, value: 'Close', label: 'Close the account', lock: 'owner', words: 'delete remove cancel subscription leave' },
+  ...P('privacy', 'Close store', 'Your store goes offline and all staff are signed out.', [
+    { id: 'close', name: 'Close this store', kind: 'act', danger: 1, value: 'Close', label: 'Close store', lock: 'owner', words: 'delete remove cancel account subscription' },
   ]),
 ];
 const byKey = Object.fromEntries(SETTINGS.map((s) => [s.id, s]));
 const START = Object.fromEntries(SETTINGS.map((s) => [s.id, s.value]));
-const LOCKS = { owner: OWNER, plan: 'Part of the Conservatoire plan.', fixed: 'Fixed since the first invoice went out.' };
+const LOCKS = { owner: 'Only the owner, David Chen, can change this.', plan: 'Included in the Pro plan.', fixed: 'Cannot be changed after the first sale.' };
 const esc = ui.escape;
 
 /** What a value is called on the screen. */
 function say(s, v) {
   if (s.kind === 'switch') return v ? 'On' : 'Off';
   if (s.kind === 'pick') return (s.options.find((o) => o[0] === v) ?? []).at(-1) ?? v;
-  if (s.kind === 'num') return s.unit === '$' ? (+v ? `$${v}` : 'Nothing') : s.unit === '%' ? `${v}% off` : `${v} ${+v === 1 ? s.unit.replace(/s\b/, '') : s.unit}`;
+  if (s.kind === 'num') return s.unit === '$' ? (+v ? `$${v}` : 'None') : s.unit === '%' ? `${v}%` : `${v} ${+v === 1 ? s.unit.replace(/s\b/, '') : s.unit}`;
   if (s.kind === 'range') { const [a, b] = v.split('/').map(ui.date.fromIso); return `${ui.date.text(a, false)} to ${ui.date.text(b)}`; }
   return v || 'Not set';
 }
+/** A value inside a sentence: small first letter, except for names. */
+const low = (t) => (/^(\d|Sydney|Brisbane|Adelaide|Perth|Australian|New Z|Northfield|Level|[A-Z]{2})/.test(t) ? t : t[0].toLowerCase() + t.slice(1));
 /** Why a value cannot be saved, or nothing. */
 function wrong(s, v) {
-  if (s.kind === 'num') { if (!/^\d+$/.test(v)) return 'Write a whole number.'; if (+v < s.min || +v > s.max) return `Choose from ${s.min} to ${s.max}.`; }
-  if (s.must && !v) return 'This cannot be empty.';
-  if (s.email && !/^\S+@\S+\.\S+$/.test(v)) return 'Add the part after the @, such as school.example.';
+  if (s.kind === 'num') { if (!/^\d+$/.test(v)) return 'Enter a whole number.'; if (+v < s.min || +v > s.max) return `Enter a number from ${s.min} to ${s.max}.`; }
+  if (s.must && !v) return `${s.name} is required.`;
+  if (s.email && !/^\S+@\S+\.\S+$/.test(v)) return 'Enter a full address, such as name@company.com.';
   if (s.kind === 'range' && !v) return 'Choose the first and the last day.';
 }
 /** The control alone. The caller writes the label. */
@@ -207,14 +195,13 @@ const read = (el) => { const s = byKey[el.dataset.set]; return s.kind === 'switc
 const sections = (topic) => { const out = []; for (const s of SETTINGS) if (s.topic === topic) { if (out.at(-1)?.group !== s.group) out.push({ group: s.group, intro: s.intro, list: [] }); out.at(-1).list.push(s); } return out; };
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const SHOWN = [['Lessons', ['lesson-length', 'gap', 'open-from', 'open-to', 'group-max', 'online']], ['Booking', ['room-book', 'room-gap', 'notice', 'late-charge']]], IDS = SHOWN.flatMap((g) => g[1]);
-const ROOMS = [{ id: 'a', name: 'Room A', what: 'Front room, 1 piano' }, { id: 'b', name: 'Room B', what: 'Drum cellar' }, { id: 'c', name: 'Room C', what: 'Annexe, 40 Tannery Lane' }];
-const low = (t) => (/^\d/.test(t) ? t : t[0].toLowerCase() + t.slice(1));
+const SHOWN = [['Returns', ['return-days', 'refund-to', 'return-postage', 'restock-fee']], ['Inventory', ['low-stock', 'show-stock', 'oversell', 'pickup']], ['Staff', ['refund-limit', 'edit-prices']]], IDS = SHOWN.flatMap((g) => g[1]);
+const ROOMS = [{ id: 'syd', name: 'Sydney' }, { id: 'mel', name: 'Melbourne' }, { id: 'bne', name: 'Brisbane' }];
 const list = (n) => (n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n.at(-1)}` : n[0]);
 
-/* The school's values, what a room keeps of its own, and what the school keeps the same everywhere */
-let school = Object.fromEntries(IDS.map((k) => [k, START[k]])), own = { a: {}, b: { 'lesson-length': '45', gap: '10' }, c: {} }, same = new Set(['notice', 'late-charge']);
-let at = 'b', open = null, only = false, said = null, before = null, quietUntil = 0;
+/* The values for all stores, what one store has of its own, and what is locked for all */
+let school = Object.fromEntries(IDS.map((k) => [k, START[k]])), own = { syd: {}, mel: { 'return-days': '60', 'low-stock': '25' }, bne: {} }, same = new Set(['refund-limit', 'edit-prices']);
+let at = 'mel', open = null, only = false, said = null, before = null, quietUntil = 0;
 const room = () => ROOMS.find((r) => r.id === at), mineOf = (r, k) => k in own[r.id], value = (k, r) => (r && mineOf(r, k) ? own[r.id][k] : school[k]);
 const keep = () => ({ school: { ...school }, own: structuredClone(own), same: new Set(same) });
 
@@ -222,34 +209,34 @@ const keep = () => ({ school: { ...school }, own: structuredClone(own), same: ne
 function from(s) {
   if (said?.id === s.id) return `<span class="ok">${ui.icon('check', 'sm')}</span>${said.text}${before ? ' <button class="ui-btn ui-btn--link" type="button" data-undo>Undo</button>' : ''}`;
   const r = room(), k = s.id;
-  if (!r) { const has = ROOMS.filter((x) => mineOf(x, k)); return same.has(k) ? `${ui.icon('lock', 'sm')}Same in every room` : has.length ? `${has.map((x) => `<b>${x.name}</b> has ${low(say(s, own[x.id][k]))}`).join(', ')}` : 'Used in every room'; }
-  if (same.has(k)) return `${ui.icon('lock', 'sm')}Same in every room`;
-  return mineOf(r, k) ? (own[r.id][k] === school[k] ? '<b>Changed here</b>, but the same as the school now' : `<b>Changed here.</b> The school uses ${esc(low(say(s, school[k])))}.`) : 'From the school';
+  if (!r) { const has = ROOMS.filter((x) => mineOf(x, k)); return same.has(k) ? `${ui.icon('lock', 'sm')}Locked for all stores` : has.length ? `${has.map((x) => `<b>${x.name}</b> uses ${low(say(s, own[x.id][k]))}`).join(', ')}` : 'Used by all stores'; }
+  if (same.has(k)) return `${ui.icon('lock', 'sm')}Locked for all stores`;
+  return mineOf(r, k) ? (own[r.id][k] === school[k] ? `<b>Changed for ${r.name}</b>, same value as all stores` : `<b>Changed for ${r.name}.</b> All stores: ${esc(low(say(s, school[k])))}`) : 'Same as all stores';
 }
 function row(s) {
   const r = room(), k = s.id, is = open === k, mine = r && mineOf(r, k), locked = r && same.has(k);
-  const act = locked ? '' : !r || mine ? 'Change' : 'Change here';
+  const act = locked ? '' : 'Change';
   return `<div class="r${mine ? ' is-own' : ''}${is ? ' is-open' : ''}" data-r="${k}"><div class="r__main"><div class="r__n" id="n-${k}" tabindex="-1">${esc(s.name)}</div><div class="r__v">${esc(say(s, value(k, r)))}</div><div class="r__f">${from(s)}</div><div class="r__a">${act ? `<button class="ui-btn ui-btn--link" type="button" data-open aria-label="${act}: ${esc(s.name)}">${act}</button>` : ''}</div></div>${is ? editor(s) : ''}</div>`;
 }
 function editor(s) {
   const r = room(), k = s.id, v = value(k, r), mine = r && mineOf(r, k), ctl = `<div class="ctl">${s.kind === 'switch' ? `<label class="ui-choice" style="width:fit-content;gap:12px">${control(s, v)}<span data-onoff>${v ? 'On' : 'Off'}</span></label>` : control(s, v).replace('data-set', `aria-labelledby="n-${k}" data-set`)}</div>`;
-  if (r) return `<form class="e" novalidate>${ctl}<p>Counts in ${r.name} only. The school uses ${esc(low(say(s, school[k])))}.</p><div class="foot"><button class="ui-btn ui-btn--primary" type="submit">Save for ${r.name}</button>${mine ? `<button class="ui-btn" type="button" data-back>Use the school’s: ${esc(low(say(s, school[k])))}</button>` : ''}<button class="ui-btn ui-btn--ghost" type="button" data-cancel>Cancel</button></div></form>`;
-  return `<form class="e" novalidate>${ctl}<label class="ui-choice"><input class="ui-check" type="checkbox" data-same${same.has(k) ? ' checked' : ''}><span class="ui-choice__text"><span>Same in every room</span><span class="ui-small ui-muted">Rooms cannot have their own.</span></span></label><p class="reach" data-reach></p><div class="foot"><button class="ui-btn ui-btn--primary" type="submit">Save</button><button class="ui-btn ui-btn--ghost" type="button" data-cancel>Cancel</button></div></form>`;
+  if (r) return `<form class="e" novalidate>${ctl}<p>Applies to ${r.name} only. All other stores keep ${esc(low(say(s, school[k])))}.</p><div class="foot"><button class="ui-btn ui-btn--primary" type="submit">Save for ${r.name}</button>${mine ? `<button class="ui-btn" type="button" data-back>Reset to ${esc(low(say(s, school[k])))}</button>` : ''}<button class="ui-btn ui-btn--ghost" type="button" data-cancel>Cancel</button></div></form>`;
+  return `<form class="e" novalidate>${ctl}<label class="ui-choice"><input class="ui-check" type="checkbox" data-same${same.has(k) ? ' checked' : ''}><span class="ui-choice__text"><span>Lock for all stores</span><span class="ui-small ui-muted">Stores cannot change it.</span></span></label><p class="reach" data-reach></p><div class="foot"><button class="ui-btn ui-btn--primary" type="submit">Save</button><button class="ui-btn ui-btn--ghost" type="button" data-cancel>Cancel</button></div></form>`;
 }
 function reach() { // who a change for the whole school will touch
   const p = $('[data-reach]'); if (!p) return; const s = byKey[open], has = ROOMS.filter((x) => mineOf(x, s.id)), rest = ROOMS.filter((x) => !mineOf(x, s.id));
-  p.innerHTML = $('[data-same]').checked ? (has.length ? `Changes all three rooms. ${list(has.map((x) => `<b>${x.name}</b> loses ${low(say(s, own[x.id][s.id]))}`))}.` : 'Counts in all three rooms.') : !rest.length ? 'Changes nothing today: every room has its own.' : has.length ? `Changes ${list(rest.map((x) => x.name))}. ${list(has.map((x) => `<b>${x.name}</b> keeps ${low(say(s, own[x.id][s.id]))}`))}.` : 'Changes all three rooms.';
+  p.innerHTML = $('[data-same]').checked ? (has.length ? `Applies to all 3 stores. ${list(has.map((x) => `<b>${x.name}</b> loses its own value, ${low(say(s, own[x.id][s.id]))}`))}.` : 'Applies to all 3 stores.') : !rest.length ? 'Changes nothing now: every store has its own value.' : has.length ? `Applies to ${list(rest.map((x) => x.name))}. ${list(has.map((x) => `<b>${x.name}</b> keeps ${low(say(s, own[x.id][s.id]))}`))}.` : 'Applies to all 3 stores.';
 }
 
 /* ---- the page ---- */
 function tabs() {
-  if (!$('#tabs').children.length) $('#tabs').innerHTML = [{ id: 'all', name: 'Whole school' }, ...ROOMS].map((r) => `<button class="ui-tab" type="button" role="tab" id="t-${r.id}" data-value="${r.id}" aria-selected="${r.id === at}">${r.name}<small></small></button>`).join('');
+  if (!$('#tabs').children.length) $('#tabs').innerHTML = [{ id: 'all', name: 'All stores' }, ...ROOMS].map((r) => `<button class="ui-tab" type="button" role="tab" id="t-${r.id}" data-value="${r.id}" aria-selected="${r.id === at}">${r.name}<small></small></button>`).join('');
   ROOMS.forEach((r) => { const n = Object.keys(own[r.id]).length, el = $(`#t-${r.id} small`); el.innerHTML = n ? `${n}<span> changed</span>` : ''; });
 }
 function draw() {
   tabs(); const r = room(), n = r && Object.keys(own[r.id]).length; $('#panel').setAttribute('aria-labelledby', `t-${at}`); if (!n) only = false;
   const seen = (k) => !only || mineOf(r, k) || open === k || said?.id === k;
-  $('#panel').innerHTML = `<div class="top"><p>${r ? `${r.what}. ${n ? 'Follows the school, except where it says changed here.' : 'Follows the school in everything.'}` : 'Every room follows these, unless it has its own.'}</p>${n ? `<label><input class="ui-check" type="checkbox" id="only"${only ? ' checked' : ''}>Only what is changed here</label>` : ''}</div>${SHOWN.map(([g, ids]) => { const l = ids.filter(seen); return l.length ? `<h2 class="part">${g}</h2>${l.map((k) => row(byKey[k])).join('')}` : ''; }).join('')}`;
+  $('#panel').innerHTML = `<div class="top"><p>${r ? (n ? `${r.name} uses the settings of all stores, except ${n === 1 ? 'one' : n}.` : `${r.name} uses the settings of all stores.`) : 'Used by every store, unless a store has its own value.'}</p>${n ? `<label><input class="ui-check" type="checkbox" id="only"${only ? ' checked' : ''}>Show only changed</label>` : ''}</div>${SHOWN.map(([g, ids]) => { const l = ids.filter(seen); return l.length ? `<h2 class="part">${g}</h2>${l.map((k) => row(byKey[k])).join('')}` : ''; }).join('')}`;
   reach();
 }
 const focusRow = (k) => ($(`[data-r="${k}"] [data-open]`) ?? $(`#n-${k}`))?.focus({ preventScroll: true });
@@ -258,10 +245,10 @@ function put(change, id, text) { before = { ...keep(), id }; change(); said = { 
 
 $('#panel').addEventListener('click', (e) => {
   const on = (q) => e.target.closest(q), k = on('[data-r]')?.dataset.r, s = byKey[k];
-  if (on('[data-open]')) { if (performance.now() < quietUntil) return; if (open && dirty()) { $('.e .foot').insertAdjacentHTML('beforeend', $('.e [role=alert]') ? '' : '<p class="ui-error" role="alert" style="flex-basis:100%">Save or cancel this one first.</p>'); $('.e [type=submit]').focus(); return; } open = k; said = before = null; draw(); $(`#s-${k}`).focus({ preventScroll: true }); $(`[data-r="${k}"]`).scrollIntoView({ block: 'nearest' }); }
+  if (on('[data-open]')) { if (performance.now() < quietUntil) return; if (open && dirty()) { $('.e .foot').insertAdjacentHTML('beforeend', $('.e [role=alert]') ? '' : '<p class="ui-error" role="alert" style="flex-basis:100%">Save or cancel this change first.</p>'); $('.e [type=submit]').focus(); return; } open = k; said = before = null; draw(); $(`#s-${k}`).focus({ preventScroll: true }); $(`[data-r="${k}"]`).scrollIntoView({ block: 'nearest' }); }
   if (on('[data-cancel]')) cancel();
-  if (on('[data-back]')) put(() => { delete own[at][k]; }, k, 'From the school again.');
-  if (on('[data-undo]')) { const b = before; ({ school, own, same } = b); before = null; said = { id: b.id, text: 'Put back.' }; draw(); focusRow(b.id); ui.say('Put back.'); }
+  if (on('[data-back]')) put(() => { delete own[at][k]; }, k, 'Reset. Same as all stores.');
+  if (on('[data-undo]')) { const b = before; ({ school, own, same } = b); before = null; said = { id: b.id, text: 'Undone.' }; draw(); focusRow(b.id); ui.say('Undone.'); }
 });
 function cancel() { const k = open; open = null; quietUntil = performance.now() + 400; draw(); focusRow(k); }
 const dirty = () => { const s = byKey[open], el = $(`#s-${open}`); return read(el) !== value(open, room()) || (!room() && $('[data-same]').checked !== same.has(open)); };
@@ -271,18 +258,18 @@ $('#panel').addEventListener('keydown', (e) => { if (e.key === 'Escape' && open)
 $('#panel').addEventListener('submit', (e) => {
   e.preventDefault(); const s = byKey[open], k = s.id, el = $(`#s-${k}`), v = read(el), r = room(), why = s.kind !== 'switch' && s.kind !== 'pick' && wrong(s, v);
   if (why) { el.setAttribute('aria-invalid', true); $('.ctl').insertAdjacentHTML('beforeend', `<p class="ui-error" id="why" style="margin-top:6px">${ui.icon('alert', 'sm')}<span>${why}</span></p>`); el.setAttribute('aria-describedby', 'why'); el.focus(); return; }
-  if (r) { if (v === value(k, r)) return cancel(); if (!mineOf(r, k) || v !== own[at][k]) return v === school[k] ? put(() => { delete own[at][k]; }, k, 'From the school again.') : put(() => { own[at][k] = v; }, k, `Saved for ${r.name}. The school uses ${esc(low(say(s, school[k])))}.`); }
+  if (r) { if (v === value(k, r)) return cancel(); if (!mineOf(r, k) || v !== own[at][k]) return v === school[k] ? put(() => { delete own[at][k]; }, k, 'Reset. Same as all stores.') : put(() => { own[at][k] = v; }, k, `Saved for ${r.name}.`); }
   const lock = $('[data-same]').checked, lose = lock ? ROOMS.filter((x) => mineOf(x, k)) : [], stay = ROOMS.filter((x) => mineOf(x, k));
   if (v === school[k] && lock === same.has(k)) return cancel();
-  const go = () => put(() => { school[k] = v; if (lock) { same.add(k); lose.forEach((x) => delete own[x.id][k]); } else same.delete(k); }, k, lock ? 'Saved. Same in every room.' : stay.length ? `Saved. ${list(stay.map((x) => x.name))} ${stay.length > 1 ? 'keep their' : 'keeps its'} own.` : 'Saved for all three rooms.');
+  const go = () => put(() => { school[k] = v; if (lock) { same.add(k); lose.forEach((x) => delete own[x.id][k]); } else same.delete(k); }, k, lock ? 'Saved and locked for all stores.' : stay.length ? `Saved. ${list(stay.map((x) => x.name))} ${stay.length > 1 ? 'keep their own values' : 'keeps its own value'}.` : 'Saved for all stores.');
   if (!lose.length) return go();
-  $('#sure-title').textContent = `Use ${low(say(s, v))} in every room?`; $('#sure-why').textContent = `${s.name} will be the same everywhere. ${lose.length === 1 ? 'One room has its own now:' : 'These rooms have their own now:'}`;
-  $('#sure-list').innerHTML = lose.map((x) => `<li>${x.name}<span><s>${esc(say(s, own[x.id][k]))}</s><b>${esc(say(s, v))}</b></span></li>`).join(''); $('#sure-go').textContent = `Use ${low(say(s, v))} everywhere`; $('#sure-go').onclick = () => { ui.close('sure'); go(); }; ui.open('sure', $('.e [type=submit]'));
+  $('#sure-title').textContent = `Use ${low(say(s, v))} in all stores?`; $('#sure-why').textContent = `${lose.length === 1 ? 'This store has its own value' : 'These stores have their own values'} for ${low(s.name)}, which will be replaced.`;
+  $('#sure-list').innerHTML = lose.map((x) => `<li>${x.name}<span><s>${esc(say(s, own[x.id][k]))}</s><b>${esc(say(s, v))}</b></span></li>`).join(''); $('#sure-go').textContent = 'Use in all stores'; $('#sure-go').onclick = () => { ui.close('sure'); go(); }; ui.open('sure', $('.e [type=submit]'));
 });
 
 const st = ui.state, h = location.hash.slice(1); if (h === 'all' || ROOMS.some((r) => r.id === h)) at = h;
-if (st === 'nothing-changed') at = 'c'; if (st === 'whole-school' || st === 'make-it-the-same') at = 'all'; if (st === 'only-changed') only = true; if (['editing', 'make-it-the-same'].includes(st)) open = 'lesson-length';
-if (st === 'editing') at = 'a'; draw();
+if (st === 'nothing-changed') at = 'bne'; if (st === 'all-stores' || st === 'make-it-the-same') at = 'all'; if (st === 'only-changed') only = true; if (['editing', 'make-it-the-same'].includes(st)) open = 'return-days';
+if (st === 'editing') at = 'syd'; draw();
 if (st === 'make-it-the-same') { $('[data-same]').checked = true; reach(); setTimeout(() => $('.e').requestSubmit(), 60); }
 })();
 </script>

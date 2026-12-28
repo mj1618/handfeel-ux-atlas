@@ -6,8 +6,8 @@ Do the next thing, know which of several actions is the main one, and see that t
 6 options: Ranked actions, Reports its own progress, Usual action with an arrow for others, Says why it is not ready, Stays on until pressed again, Press again to confirm. Most useful first. Address: `buttons`. Usefulness: 100 of 100. Section: Elements. Also called: action button, call to action, CTA, submit button, primary button, icon button, split button, loading button, disabled button, follow button, toggle button, inline confirm.
 Try them side by side: https://mj1618.github.io/handfeel/?type=buttons
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -353,14 +353,14 @@ Text, then the button at full width, then the list under it with 44 px lines. Wh
 
 **The same job elsewhere**
 
-- phone: On long phone forms the button stays active, and the press jumps to the first missing field. See List of problems that jumps (`form-validation/list-that-jumps`): Nothing is said until you send; then one list names every problem and each line takes you to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html)
+- phone: On long phone forms the button stays active, and the press jumps to the first missing field. See Error summary with links (`form-validation/list-that-jumps`): After Save, a list at the top names every problem and links to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/list-that-jumps.jpg)
 - kiosk: The button is always full colour. A press before time makes the missing part of the screen light up and a sentence appear above it.
 - voice: Asks for the first missing thing instead of refusing: "Which shelf, top or bottom?".
 
 **Also consider**
 
-- List of problems that jumps (`form-validation/list-that-jumps`): Nothing is said until you send; then one list names every problem and each line takes you to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html)
-- Beside each field, on leaving (`form-validation/beside-each-field`): Each field is checked when you leave it, and the message goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html)
+- Error summary with links (`form-validation/list-that-jumps`): After Save, a list at the top names every problem and links to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/list-that-jumps.jpg)
+- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg)
 - usage-limits/locked-but-visible (not in the index yet)
 
 ### 5. Stays on until pressed again (`buttons/stays-on`)
@@ -432,7 +432,7 @@ Same row and same button, 36 px high with a 44 px touch area. No "Stop", because
 
 **Also consider**
 
-- Switch that saves itself (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
+- Instant toggle switch (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
 - Multi-select toggle group (`segmented-controls/many-on-at-once`): Each button turns on or off by itself, so several can be on together. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/many-on-at-once.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg)
 - notification-preferences/three-levels (not in the index yet)
 
@@ -554,7 +554,7 @@ Not separate options. Vary these yourself.
 - Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md)
 - Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
 - toasts (not in the index yet)
-- Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md)
 
 ## Sources

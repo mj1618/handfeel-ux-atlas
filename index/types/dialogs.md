@@ -6,8 +6,8 @@ Let someone finish one short job without leaving the page.
 6 options: Small form dialog, Alert dialog, Picker dialog, Scrollable dialog with sticky footer, Wizard dialog with live preview, Floating window (non-modal). Most useful first. Address: `dialogs`. Usefulness: 93 of 100. Section: Menus and overlays. Also called: modal, modal dialog, popup, lightbox, overlay, window, alert dialog, full screen dialog, wizard, picker, floating window, non-modal dialog.
 Try them side by side: https://mj1618.github.io/handfeel/?type=dialogs
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -114,7 +114,7 @@ A sheet from the bottom edge, full width, with two equal 40 px buttons. It moves
 
 **Also consider**
 
-- drawers/over-the-page (not in the index yet)
+- Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/over-the-page.jpg)
 - Scrollable dialog with sticky footer (`dialogs/long-with-fixed-ends`): Long text scrolls in the middle while the title and buttons stay in place. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel/web/overlays/dialogs/long-with-fixed-ends.html), [picture](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/long-with-fixed-ends.jpg)
 
 ### 2. Alert dialog (`dialogs/one-thing-to-know`)
@@ -365,8 +365,8 @@ Fills the screen. Text is 16 px. The footer has the "more below" line above one 
 **Also consider**
 
 - Small form dialog (`dialogs/one-short-job`): A small window with a few fields and one button that saves. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel/web/overlays/dialogs/one-short-job.html), [picture](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/one-short-job.jpg)
-- drawers/over-the-page (not in the index yet)
-- List of problems that jumps (`form-validation/list-that-jumps`): Nothing is said until you send; then one list names every problem and each line takes you to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html)
+- Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/over-the-page.jpg)
+- Error summary with links (`form-validation/list-that-jumps`): After Save, a list at the top names every problem and links to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/list-that-jumps.jpg)
 
 ### 5. Wizard dialog with live preview (`dialogs/preview-then-act`)
 
@@ -535,7 +535,7 @@ Nothing floats. It is a panel at the bottom edge that takes less than half the s
 
 **Also consider**
 
-- drawers/beside-the-page (not in the index yet)
+- Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/beside-the-page.jpg)
 - Small form dialog (`dialogs/one-short-job`): A small window with a few fields and one button that saves. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel/web/overlays/dialogs/one-short-job.html), [picture](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/one-short-job.jpg)
 
 ## Pitfalls
@@ -564,8 +564,8 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
-- drawers (not in the index yet)
-- Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
+- Drawers and sheets (`drawers`): View or edit one record without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - toasts (not in the index yet)
 - Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md)
 

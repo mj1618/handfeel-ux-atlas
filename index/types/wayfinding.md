@@ -6,8 +6,8 @@ Know where this page sits, step up a level or across to the next record, and jum
 6 options: Breadcrumbs with a collapsed middle, Table of contents beside the text, Back link with previous and next, Sticky section bar, Breadcrumbs with sibling menus, Guide split into pages. Most useful first. Address: `wayfinding`. Usefulness: 79 of 100. Section: Navigation. Also called: breadcrumbs, breadcrumb trail, back link, back button, table of contents, TOC, on this page, in-page navigation, anchor navigation, scrollspy, section nav, jump links, skip link, previous and next.
 Try them side by side: https://mj1618.github.io/handfeel/?type=wayfinding
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -120,7 +120,7 @@ Under 560 px of room the line becomes a back link with a chevron and the name of
 
 - Breadcrumbs with sibling menus (`wayfinding/breadcrumb-menus`): Each level of the trail opens a list of its siblings. Pick another hut and you land on the same page over there. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/breadcrumb-menus.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/breadcrumb-menus.jpg)
 - Back link with previous and next (`wayfinding/back-link-stepper`): Goes back to the list you made, filters and place included, and steps through that list without returning to it. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/back-link-stepper.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/back-link-stepper.jpg)
-- Sidebars (`sidebars`): Move between the places of a bigger product without having to remember where things are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
+- Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
 - trees-reordering (not in the index yet)
 
 ### 2. Table of contents beside the text (`wayfinding/sticky-contents`)
@@ -295,7 +295,7 @@ The back link stays on top, 44 px high, and may be cut at its end. Previous, "3 
 
 **Also consider**
 
-- list-and-detail (not in the index yet)
+- List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
 - record-pages (not in the index yet)
 - triage-queues (not in the index yet)
 - Breadcrumbs with a collapsed middle (`wayfinding/collapsed-breadcrumbs`): The path from the top to this page in one line. Whatever does not fit folds into a menu in the middle, never at the end. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/collapsed-breadcrumbs.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/collapsed-breadcrumbs.jpg)
@@ -595,7 +595,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
-- Sidebars (`sidebars`): Move between the places of a bigger product without having to remember where things are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
+- Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
 - Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
 - App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
 - Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md)

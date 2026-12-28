@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docked bottom panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The page behind */
+html:has(dialog:modal) { overflow: hidden; }
+.orders tbody tr[data-id] { cursor: pointer; }
+.orders .open { display: block; max-width: 100%; min-height: 24px; margin: -2px 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; font-weight: var(--fw-medium); cursor: pointer; border-radius: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.orders .open:focus-visible { outline-offset: 0; }
+.orders .ui-two { min-width: 0; }
+@container ui-table (max-width: 640px) { .orders tr[data-id] { min-height: 64px; } }
+html, body { height: 100%; } body { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.over { flex: 1; min-height: 0; overflow: auto; }
+.over .ui-page { max-width: none; padding-block: var(--sp-5) var(--sp-6); gap: var(--sp-4); }
+.over h1 { font-size: var(--fs-20); line-height: var(--lh-20); }
+.wide td, .wide th { white-space: nowrap; }
+.wide td.clip { max-width: 165px; overflow: hidden; text-overflow: ellipsis; }
+@container ui-table (max-width: 1190px) { .wide .c-less { display: none; } }
+.orders tr[aria-current] { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); }
+.dock { flex: none; height: var(--h, 340px); display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-top: 1px solid var(--line-press); position: relative; }
+.dock[hidden] { display: none; }
+.dock.is-low { height: 49px; } .dock.is-low :is(.dock__body, .grab, [role=tablist], .step) { display: none; }
+.grab { position: absolute; z-index: 2; top: -13px; left: 0; right: 0; height: 24px; cursor: row-resize; touch-action: none; }
+.grab::after { content: ""; position: absolute; left: calc(50% - 20px); top: 10px; width: 40px; height: 4px; border-radius: 2px; background: var(--line-field); }
+.grab::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px; } .grab:is(:hover, .is-on)::before { background: var(--line-field); }
+.grab:focus-visible { outline: 0; } .grab:focus-visible::before { background: var(--accent); } .grab:focus-visible::after { background: var(--accent); }
+.dock__bar { display: flex; align-items: center; gap: var(--sp-1); height: 48px; flex: none; padding: 0 var(--sp-3) 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+.dock__bar h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); outline: 0; } .dock__name { display: flex; align-items: baseline; gap: var(--sp-3); min-width: 0; flex: 1; } .dock__name > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; } .dock__name span { flex: none; }
+.dock .ui-tabs { align-self: stretch; border: 0; margin: 0 var(--sp-4); flex: none; } .dock .ui-tab { height: 100%; }
+.dock__body { flex: 1; min-height: 0; overflow: auto; }
+.dock__body > div { padding: 0 var(--sp-6) var(--sp-5); }
+.dock .ui-table { min-width: 0; }
+.dock thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.facts3 { display: grid; grid-template-columns: 220px minmax(260px, 1fr) minmax(260px, 1fr); gap: var(--sp-8); padding-top: var(--sp-4) !important; }
+.facts3 h3 { margin: 0 0 var(--sp-3); }
+.plain { display: grid; grid-template-columns: 72px 1fr; gap: 6px var(--sp-3); margin: 0; } .plain dt, .plain dd { margin: 0; } .plain dt { color: var(--text-muted); }
+.pick { display: grid; place-content: center; justify-items: center; gap: 4px; height: 100%; } .pick p { margin: 0; }
+.low[aria-expanded="true"]:not(:hover) { background: none; }
+.only-cards { display: none; } @container ui-table (max-width: 640px) { .only-cards { display: inline; } }
+.grand { display: flex; justify-content: flex-end; gap: var(--sp-4); margin: var(--sp-3) 0 0; padding-right: 12px; }
+.back { display: none; } .dock .ui-stepper { margin-block: 2px; } .short { white-space: nowrap; }
+@media (min-width: 861px) { .ui-toasts { bottom: calc(var(--dock, 0px) + 16px); } }
+@media (max-width: 860px) {
+  .wide td, .wide th { white-space: normal; } .wide td.clip { max-width: none; }
+  .dock, .dock.is-low { position: fixed; inset: 0; height: auto; z-index: 8; border: 0; } .grab, .low, .shut { display: none; } .back { display: inline-flex; }
+  .dock__bar { display: grid; grid-template-columns: auto 1fr auto auto; height: auto; padding: var(--sp-2); gap: 0; } .dock__bar .step { grid-row: 1; } .dock__bar .prev { grid-column: 3; } .dock__bar .next { grid-column: 4; }
+  .dock__name { grid-column: 1 / -1; grid-row: 2; display: block; padding: var(--sp-1) var(--sp-2); } .dock__name > * { white-space: normal; display: block; } .dock .ui-tabs { grid-column: 1 / -1; grid-row: 3; margin: 0; padding: 0 var(--sp-2); height: 44px; }
+  .dock__bar h2 { font-size: var(--fs-20); line-height: var(--lh-20); }
+  .dock__body > div { padding: 0 0 var(--sp-6); } .facts3 { grid-template-columns: 1fr; padding: var(--sp-4) var(--sp-4) var(--sp-8) !important; gap: var(--sp-6); }
+}
+</style>
+</head>
+<body>
+<main class="over" id="over"><div class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Orders</h1></div></header>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow orders wide"><thead><tr><th>Order</th><th>Customer</th><th>Placed</th><th>Status</th><th>Delivery</th><th>Address</th><th class="c-less">Email</th><th>Phone</th><th class="is-num">Items</th><th class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></main>
+<aside class="dock" id="dock" aria-labelledby="dk-name">
+  <div class="grab" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Height of the panel" aria-valuemin="180"></div>
+  <div class="dock__bar">
+    <button class="ui-btn ui-btn--ghost back" type="button" data-do="close"><i data-ui-icon="chevron-left"></i>Orders</button>
+    <div class="dock__name"><h2 id="dk-name" tabindex="-1">No order chosen</h2><span class="ui-small ui-muted" id="dk-sub"></span></div>
+    <div class="ui-tabs" role="tablist" aria-label="Show"><button class="ui-tab" role="tab" aria-controls="t-order">Items</button><button class="ui-tab" role="tab" aria-controls="t-event">Customer</button></div>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon step prev" type="button" data-do="prev" data-ui-tip="Previous order" data-ui-tip-key="k"><i data-ui-icon="arrow-up"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon step next" type="button" data-do="next" data-ui-tip="Next order" data-ui-tip-key="j"><i data-ui-icon="arrow-down"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon low" type="button" data-do="low" aria-expanded="true" aria-label="Fold the panel to its title"><i data-ui-icon="chevron-down"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon shut" type="button" data-do="close" aria-label="Close the panel"><i data-ui-icon="x"></i></button>
+  </div>
+  <div class="dock__body" id="dk-body"><div id="t-order"></div><div id="t-event" class="facts3"></div></div>
+</aside>
+<script>
+/* ---- the same orders in every option of this type ---- */
+const { icon, escape: esc, money, date: D } = ui;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const PRODUCTS = {
+  tee: { name: 'Cotton T-shirt, white, M', sku: 'TS-WHT-M', price: 29, stock: 142, shelf: 'A3', from: 'Northline Textiles' },
+  hoodie: { name: 'Zip hoodie, grey, L', sku: 'HD-GRY-L', price: 79, stock: 18, shelf: 'A5', from: 'Northline Textiles' },
+  mug: { name: 'Coffee mug, 350 ml', sku: 'MG-350', price: 16, stock: 64, shelf: 'B1', from: 'Harbour Ceramics' },
+  bottle: { name: 'Water bottle, 750 ml', sku: 'WB-750', price: 34, stock: 1, shelf: 'B2', from: 'Summit Supply' },
+  notebook: { name: 'Notebook, A5, lined', sku: 'NB-A5', price: 12.5, stock: 310, shelf: 'C1', from: 'Paperworks' },
+  pens: { name: 'Gel pens, pack of 10', sku: 'PN-10', price: 9.9, stock: 88, shelf: 'C2', from: 'Paperworks' },
+  bag: { name: 'Laptop backpack, black', sku: 'BP-BLK', price: 119, stock: 22, shelf: 'D1', from: 'Summit Supply' },
+  lamp: { name: 'Desk lamp, white', sku: 'DL-WHT', price: 64, stock: 9, shelf: 'D4', from: 'Summit Supply' },
+  chair: { name: 'Office chair, adjustable', sku: 'CH-ADJ', price: 289, stock: 6, shelf: 'E1', from: 'Summit Supply' },
+};
+const SHIP = { Standard: 8, Express: 15, 'Pick up in store': 0 }, STATUSES = ['To pack', 'Packed', 'Sent', 'On hold'];
+const order = (id, name, day, time, status, ship, items, address, phone, note = '', needs = '', drop = '') =>
+  ({ id, name, email: `${name.split(' ').slice(0, 2).join('.').toLowerCase()}@example.com`, day, time, status, ship, items: items.split(' ').map((x) => { const [k, n] = x.split(':'); return { k, n: +n }; }), address, phone, note, needs, drop });
+const ORDERS = [
+  order('4192', 'Emma Wilson', '2026-12-28', '2:14 pm', 'To pack', 'Express', 'tee:2 mug:1 notebook:3', '14 Station Street, Richmond 3121', '0491 570 006', 'Please leave it with the neighbour at number 16.'),
+  order('4191', 'James Chen', '2026-12-28', '1:52 pm', 'To pack', 'Standard', 'bag:1', '8 Park Avenue, Carlton 3053', '0491 570 156'),
+  order('4190', 'Priya Sharma', '2026-12-28', '11:30 am', 'On hold', 'Standard', 'bottle:4 tee:1', '52 High Street', '0491 570 157', '', 'Address incomplete'),
+  order('4189', 'Christopher Montgomery-Featherstone', '2026-12-28', '10:05 am', 'To pack', 'Standard', 'chair:2 lamp:2 notebook:10 pens:4 mug:6 bag:1', 'Unit 12, Level 4, 210 Victoria Parade, East Melbourne 3002', '0491 570 158', 'Deliver to the loading dock on Albert Street before noon. Ask for Sam at the desk.'),
+  order('4188', 'Olivia Brown', '2026-12-28', '9:20 am', 'To pack', 'Pick up in store', 'hoodie:1', '3 Mill Lane, Fitzroy 3065', '0491 570 159'),
+  order('4187', 'Daniel Okafor', '2026-12-27', '6:41 pm', 'Packed', 'Express', 'lamp:1 notebook:2', '27 Lake Road, Brunswick 3056', '0491 570 110', 'Ring the bell twice.', '', '9:40 am'),
+  order('4186', 'Sofia Rossi', '2026-12-27', '4:18 pm', 'Packed', 'Standard', 'mug:4', '91 Church Street, Richmond 3121', '0491 570 313', '', '', '10:15 am'),
+  order('4185', 'Liam Murphy', '2026-12-27', '12:02 pm', 'Packed', 'Standard', 'tee:3 hoodie:1', '6 King Street, Carlton 3053', '0491 570 737', 'Call from the gate, the bell is broken.', '', '11:05 am'),
+  order('4184', 'Grace Kim', '2026-12-27', '8:37 am', 'Packed', 'Express', 'bag:1 bottle:1', '118 Bridge Road, Abbotsford 3067', '0491 571 266', '', '', '11:50 am'),
+  order('4183', 'Ahmed Hassan', '2026-12-26', '5:26 pm', 'Packed', 'Standard', 'chair:1', '40 Queen Street, Kew 3101', '0491 571 491', 'Two flights of stairs, no lift.', '', '1:20 pm'),
+  order('4182', 'Riverside Community College Purchasing Department', '2026-12-26', '3:15 pm', 'Packed', 'Standard', 'notebook:40 pens:12', 'Building C, Room 2.14, 300 College Drive, Hawthorn 3122', '0491 571 804', '', '', '2:30 pm'),
+  order('4181', 'Mia Nguyen', '2026-12-26', '10:48 am', 'Sent', 'Standard', 'mug:2 pens:1', '19 Garden Street, Kew 3101', '0491 572 549'),
+  order('4180', 'Noah Taylor', '2026-12-26', '9:09 am', 'Sent', 'Express', 'tee:1', '75 George Street, Fitzroy 3065', '0491 572 665'),
+];
+const byId = (id) => ORDERS.find((o) => o.id === id);
+const dayName = (iso) => { const d = D.fromIso(iso), n = Math.round((D.today() - d) / 864e5), short = `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]} ${d.getDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]}`; return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : short; };
+const count = (o) => o.items.reduce((s, i) => s + i.n, 0), items = (n) => `${n} ${n === 1 ? 'item' : 'items'}`;
+const subtotal = (list) => list.reduce((s, i) => s + i.n * PRODUCTS[i.k].price, 0), total = (o) => subtotal(o.items) + SHIP[o.ship];
+const statusMark = (s) => `<span class="ui-status${{ Packed: ' ui-status--part', Sent: ' ui-status--done', 'On hold': ' ui-status--stopped ui-status--warn' }[s] ?? ''}">${s}</span>`;
+const options = (list, v) => list.map((x) => `<option${x === v ? ' selected' : ''}>${x}</option>`).join('');
+function orderRows(list, popup) {
+  let out = '', day = '';
+  for (const o of list) {
+    if (o.day !== day) { day = o.day; const n = list.filter((x) => x.day === day).length; out += `<tr class="ui-table__group"><td colspan="5"><b>${dayName(day)}</b>${n} ${n === 1 ? 'order' : 'orders'}</td></tr>`; }
+    out += `<tr data-id="${o.id}"><td data-m="title"><span class="ui-two"><button type="button" class="open"${popup ? ` aria-haspopup="${popup}"` : ''}>${esc(o.name)}</button><small>#${o.id}, ${o.time}</small></span></td>
+      <td data-m="status">${statusMark(o.status)}</td><td class="c-ship">${o.ship}</td><td class="is-num c-items">${count(o)}</td><td class="is-num" data-m="end">${money(total(o))}</td></tr>`;
+  }
+  return out;
+}
+const rowButton = (id) => $(`tr[data-id="${id}"] .open`);
+const TABLE = '<div class="ui-tablewrap"><table class="ui-table ui-table--reflow orders"><thead><tr><th>Customer</th><th>Status</th><th class="c-ship">Delivery</th><th class="is-num c-items">Items</th><th class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div>';
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const stepper = (id, label, n, extra = '') => `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="${label}, one fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="${id}" type="number" min="0" max="999" value="${n}" aria-label="${label}, quantity" ${extra}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="${label}, one more"><i data-ui-icon="plus sm"></i></button></div>`;
+
+/* ---- the panel below the page ---- */
+const rows = $('#rows'), dock = $('#dock'), over = $('#over'), grab = $('.grab'), narrow = matchMedia('(max-width: 860px)');
+const tabs = $$('[role="tab"]', dock), ready = new Set(['4192:mug', '4189:notebook', '4189:pens']);
+let now = null, height = 0, low = false;
+const head = (o) => `${o.name}, ${dayName(o.day).toLowerCase()} ${o.time}`;
+function drawRows() {
+  const at = document.activeElement?.closest?.('tr[data-id]')?.dataset.id;
+  rows.innerHTML = ORDERS.map((o) => `<tr data-id="${o.id}"><td><button type="button" class="open">#${o.id}</button></td><td class="clip" data-m="title">${esc(o.name)}</td><td data-m="meta">${dayName(o.day)}, ${o.time}</td><td data-m="status">${statusMark(o.status)}</td><td>${o.ship}</td><td class="clip">${esc(o.address)}</td><td class="clip c-less">${esc(o.email)}</td><td class="ui-num">${o.phone}</td><td class="is-num">${count(o)}</td><td class="is-num" data-m="end">${money(total(o))}</td></tr>`).join('');
+  mark(); if (at) rowButton(at)?.focus({ preventScroll: true });
+}
+function mark() { $$('tr[data-id]', rows).forEach((tr) => { const on = tr.dataset.id === now; on ? tr.setAttribute('aria-current', 'true') : tr.removeAttribute('aria-current'); $('.open', tr).setAttribute('aria-expanded', on && !low); }); }
+
+function drawOrder(o) {
+  $('#t-order').innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--compact ui-table--reflow"><thead><tr><th class="is-check"><span class="ui-sr">Packed</span></th><th>Product</th><th>SKU</th><th>Shelf</th><th>Supplier</th><th>In stock</th><th>Quantity</th><th class="is-num">Price</th><th class="is-num">Total</th></tr></thead><tbody>
+    ${o.items.map((i) => { const p = PRODUCTS[i.k]; return `<tr><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" data-pack="${i.k}" ${ready.has(`${o.id}:${i.k}`) ? 'checked' : ''} aria-label="${esc(p.name)} is packed"></td><td data-m="title">${esc(p.name)}</td><td class="ui-muted">${p.sku}</td><td data-m="meta"><span class="only-cards">Shelf </span>${p.shelf}</td><td>${p.from}</td><td data-short="${i.k}">${stock(i)}</td><td data-m="status">${stepper(`q-${i.k}`, esc(p.name), i.n, `data-q="${i.k}"`)}</td><td class="is-num">${money(p.price)}</td><td class="is-num" data-m="end" data-line="${i.k}">${money(i.n * p.price)}</td></tr>`; }).join('')}</tbody></table></div><p class="grand"><span class="ui-muted" id="ship-line">${shipLine(o)}</span><b class="ui-num" id="grand">${money(total(o))}</b></p>`;
+}
+const shipLine = (o) => (SHIP[o.ship] ? `With ${money(SHIP[o.ship])} ${o.ship.toLowerCase()} delivery` : 'Pick up in store');
+const stock = (i) => (PRODUCTS[i.k].stock < i.n ? `<span class="ui-badge ui-badge--warn">Only ${PRODUCTS[i.k].stock} left</span>` : `<span class="ui-num">${PRODUCTS[i.k].stock}</span>`);
+function drawEvent(o) {
+  $('#t-event').innerHTML = `<div class="ui-field"><label class="ui-label" for="st">Status</label><span class="ui-select"><select id="st">${options(STATUSES, o.status)}</select></span></div>
+    <dl class="plain"><dt>Name</dt><dd>${esc(o.name)}</dd><dt>Email</dt><dd>${esc(o.email)}</dd><dt>Phone</dt><dd>${o.phone}</dd><dt>Address</dt><dd>${esc(o.address)}</dd></dl>
+    <div class="ui-field"><label class="ui-label" for="note">Note</label><textarea class="ui-textarea" id="note" rows="4">${esc(o.note)}</textarea></div>`;
+}
+
+function show(id, { focus, say = true } = {}) {
+  flush(); const first = dock.hidden || !now; now = id; const e = byId(id), i = ORDERS.indexOf(e);
+  dock.hidden = false; $('#dk-name').textContent = `Order #${e.id}`; $('#dk-sub').textContent = head(e); $('.pick', dock)?.remove(); $$('#t-order, #t-event').forEach((p, n) => { p.hidden = tabs[n].getAttribute('aria-selected') !== 'true'; });
+  $('.dock .ui-tabs').hidden = false; $$('.step').forEach((b) => { b.hidden = false; }); drawOrder(e); drawEvent(e); $('#dk-body').scrollTop = 0;
+  $('[data-do="prev"]').setAttribute('aria-disabled', i === 0); $('[data-do="next"]').setAttribute('aria-disabled', i === ORDERS.length - 1);
+  if (narrow.matches) { fold(false); over.inert = true; if (focus !== false) $('#dk-name').focus({ preventScroll: true }); } else if (focus) $('#dk-name').focus();
+  mark(); size(); reveal(id); history.replaceState(null, '', `#${id}`);
+  if (say) ui.say(`Order #${e.id}, ${e.name}, ${i + 1} of ${ORDERS.length}`);
+}
+/* The page got shorter: keep the chosen row in what is left of it. */
+const reveal = (id) => { const r = rowButton(id)?.closest('tr').getBoundingClientRect(), v = over.getBoundingClientRect(); if (!r) return; if (r.top < v.top + 8) over.scrollTop += r.top - v.top - 8; else if (r.bottom > v.bottom - 12) over.scrollTop += r.bottom - v.bottom + 12; };
+function close() { flush(); const back = now; now = null; dock.hidden = true; over.inert = false; size(); mark(); history.replaceState(null, '', location.pathname + location.search); (rowButton(back) ?? $('.open', rows)).focus(); }
+function fold(on) { low = on; dock.classList.toggle('is-low', on); const b = $('.low'); b.setAttribute('aria-expanded', !on); b.setAttribute('aria-label', on ? 'Open the panel again' : 'Fold the panel to its title'); b.innerHTML = icon(on ? 'chevron-up' : 'chevron-down'); size(); mark(); }
+function step(d) { const t = ORDERS[ORDERS.indexOf(byId(now)) + d]; if (t) show(t.id, { focus: false }); }
+const limit = () => Math.max(180, innerHeight - 220);
+function size() { const h = Math.max(180, Math.min(limit(), height || Math.round(innerHeight * .44))); dock.style.setProperty('--h', `${h}px`); grab.setAttribute('aria-valuenow', h); grab.setAttribute('aria-valuemax', limit()); document.body.style.setProperty('--dock', `${dock.hidden ? 0 : low ? 49 : h}px`); return h; }
+grab.onpointerdown = (e) => { grab.setPointerCapture(e.pointerId); grab.classList.add('is-on'); const y = e.clientY, h = dock.offsetHeight; grab.onpointermove = (m) => { const want = h + y - m.clientY; if (want < 110) { if (!low) fold(true); } else { if (low) fold(false); height = want; size(); } }; };
+grab.onpointerup = grab.onpointercancel = () => { grab.onpointermove = null; grab.classList.remove('is-on'); height = low ? 0 : size(); if (low) $('.low').focus({ preventScroll: true }); if (now) reveal(now); };
+grab.ondblclick = () => { height = 0; size(); };
+grab.onkeydown = (e) => { const d = { ArrowUp: 24, ArrowDown: -24 }[e.key]; if (e.key === 'Home') height = 180; else if (e.key === 'End') height = limit(); else if (d) height = size() + d; else return; e.preventDefault(); height = size(); };
+addEventListener('resize', () => { over.inert = narrow.matches && !!now; if (narrow.matches && !now) dock.hidden = true; size(); });
+
+let waiting = null, last = null;
+function change(f, value) {
+  const e = byId(now); if (waiting && waiting.f !== f) flush();
+  waiting ??= { e, f, before: e[f] }; e[f] = value; clearTimeout(waiting.t);
+  if (f === 'items') { for (const i of value) { $(`[data-line="${i.k}"]`).textContent = money(i.n * PRODUCTS[i.k].price); $(`[data-short="${i.k}"]`).innerHTML = stock(i); } $('#grand').textContent = money(total(e)); }
+  if (f === 'status') flush(); else waiting.t = setTimeout(flush, f === 'note' ? 1200 : 700);
+}
+function flush() {
+  if (!waiting) return; let { e, f, before, t } = waiting; clearTimeout(t); waiting = null; if (same(e[f], before)) return;
+  drawRows(); if (now === e.id) $('#dk-sub').textContent = head(e);
+  if (last?.isConnected && last.lk.e === e && last.lk.f === f) { before = last.lk.before; last.remove(); if (same(e[f], before)) return; }
+  last = ui.toast(f === 'note' ? `Note saved on #${e.id}` : f === 'status' ? `#${e.id}: status is now ${e[f]}` : `#${e.id}: quantity saved`, { action: 'Undo', onAction() { e[f] = before; drawRows(); if (now === e.id) show(now, { focus: false, say: false }); ui.say('Undone'); rowButton(e.id)?.focus({ preventScroll: true }); } });
+  last.lk = { e, f, before };
+}
+$('#t-event').addEventListener('input', (e) => { if (e.target.id === 'st') change('status', e.target.value); if (e.target.id === 'note') change('note', e.target.value); });
+$('#t-order').addEventListener('input', (e) => { const k = e.target.dataset.q; if (k && e.target.value !== '') change('items', byId(now).items.map((i) => (i.k === k ? { k, n: Math.max(0, +e.target.value) } : i))); });
+$('#t-order').addEventListener('change', (e) => { const k = e.target.dataset.pack; if (!k) return; const id = `${now}:${k}`; e.target.checked ? ready.add(id) : ready.delete(id); });
+dock.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; ({ prev: () => step(-1), next: () => step(1), close, low: () => { fold(!low); if (!low && now) reveal(now); } })[b.dataset.do](); });
+rows.addEventListener('click', (e) => { const tr = e.target.closest('tr[data-id]'); if (!tr) return; const id = tr.dataset.id; if (low) { fold(false); if (id === now) return reveal(id); } else if (id === now) return $('#dk-name').focus(); show(id); if (!narrow.matches) rowButton(id).focus({ preventScroll: true }); });
+document.addEventListener('keydown', (e) => {
+  const inRow = e.target.closest?.('tr[data-id]'), inDock = e.target.closest?.('#dock');
+  if (e.key === 'Escape' && !$('[popover]:popover-open:not(.ui-toasts)')) { if (inDock && !narrow.matches && now) { e.preventDefault(); flush(); rowButton(now).focus(); } else if (!dock.hidden) { e.preventDefault(); close(); } return; }
+  if (e.target.matches('input:not([type=checkbox]), textarea, select, [role=separator]') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const d = e.key === 'j' || (inRow && e.key === 'ArrowDown') ? 1 : e.key === 'k' || (inRow && e.key === 'ArrowUp') ? -1 : 0; if (!d) return; e.preventDefault();
+  if (now) { step(d); if (inRow) rowButton(now).focus({ preventScroll: true }); } else if (inRow) { const t = ORDERS[ORDERS.indexOf(byId(inRow.dataset.id)) + d]; if (t) rowButton(t.id).focus(); }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  drawRows(); const linked = byId(location.hash.slice(1));
+  if (ui.state === 'nothing-chosen') {
+    if (narrow.matches) { dock.hidden = true; over.inert = false; return; }
+    $$('#t-order, #t-event').forEach((p) => { p.hidden = true; }); $('.dock .ui-tabs').hidden = true; $$('.step').forEach((b) => { b.hidden = true; });
+    $('#dk-body').insertAdjacentHTML('beforeend', '<div class="pick"><p class="ui-strong">Choose an order above</p><p class="ui-muted">Its items show here.</p></div>'); size(); return;
+  }
+  if (ui.state === 'customer') setTimeout(() => tabs[1].click());
+  show(ui.state === 'long-order' ? '4189' : ui.state === 'on-hold' ? '4190' : linked ? linked.id : '4192', { focus: false, say: false });
+  if (ui.state === 'folded') { if (narrow.matches) close(); else fold(true); }
+  if (!narrow.matches) rowButton(now)?.focus({ preventScroll: true, focusVisible: false });
+});
+</script>
+</body>
+</html>

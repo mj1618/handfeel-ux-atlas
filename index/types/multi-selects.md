@@ -6,8 +6,8 @@ Pick several from a list, or label something, without losing track of what is ch
 6 options: Checkbox dropdown with a count, Chips in the field (token input), Search and add to a list, Tag picker with near-match check, Email recipients, typed or pasted, Dual list box (transfer list). Most useful first. Address: `multi-selects`. Usefulness: 80 of 100. Section: Inputs. Also called: multi select, multiselect dropdown, checkbox dropdown, tag input, token field, chips input, label picker, recipients field, transfer list, dual list box.
 Try them side by side: https://mj1618.github.io/handfeel/?type=multi-selects
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -121,7 +121,7 @@ The panel is a sheet from the bottom, 88% high, with a title, rows of 56 px and 
 **Also consider**
 
 - Chips in the field (token input) (`multi-selects/chips-in-the-field`): Every pick becomes a removable chip next to the cursor, so typing, reviewing and removing happen in one place. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/chips-in-the-field.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/chips-in-the-field.jpg)
-- Ticks with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
+- Checkbox group with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
 - table-filters/row-of-dropdowns (not in the index yet)
 - table-filters/panel-at-the-side (not in the index yet)
 

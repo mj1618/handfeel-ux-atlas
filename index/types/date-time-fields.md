@@ -6,8 +6,8 @@ Let someone enter a date, a time or a length, and see what was understood.
 8 options: Date input with calendar, Time picker with durations, Day, month and year fields, Quick date menu, Segmented date and time input, Inline calendar with availability, Duration field, Time with time zone. Most useful first. Address: `date-time-fields`. Usefulness: 91 of 100. Section: Inputs. Also called: date picker, datepicker, calendar input, time picker, timepicker, datetime input, date of birth field, due date, deadline, duration field, time zone picker, segmented date field, inline calendar.
 Try them side by side: https://mj1618.github.io/handfeel/?type=date-time-fields
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -287,7 +287,7 @@ The same three boxes in one row. Day and year bring up number keys; the month ke
 
 - Segmented date and time input (`date-time-fields/fixed-parts`): One box split into day, month, year, hour and minute; type or step each part. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/fixed-parts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/fixed-parts.jpg)
 - Date input with calendar (`date-time-fields/type-or-pick`): A text field you can type a date into, with a button that opens a calendar. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/type-or-pick.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/type-or-pick.jpg)
-- Beside each field, on leaving (`form-validation/beside-each-field`): Each field is checked when you leave it, and the message goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html)
+- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg)
 
 ### 4. Quick date menu (`date-time-fields/quick-days`)
 
@@ -741,7 +741,7 @@ Not separate options. Vary these yourself.
 
 - date-ranges (not in the index yet)
 - form-layouts (not in the index yet)
-- Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
 - Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md)
 

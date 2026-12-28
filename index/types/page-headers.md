@@ -6,8 +6,8 @@ Know which page this is, what it has to say, and what can be done here, without 
 6 options: Title and one action, Title with its sections, Title with key figures, A title that answers, Shrinks and stays, The title is the menu. Most useful first. Address: `page-headers`. Usefulness: 88 of 100. Section: Page headers. Also called: page title, page heading, title bar, page title bar, toolbar header, section header, sticky page header, view switcher in the title, KPI header.
 Try them side by side: https://mj1618.github.io/handfeel/?type=page-headers
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -266,7 +266,7 @@ Two by two instead of a row that scrolls, because a hidden figure answers nothin
 
 - phone: Two by two under the large title, or only the one figure that needs something. See stat-tiles/press-to-filter (not in the index yet)
 - watch: One figure per screen, the most urgent first. Its label opens the matching list.
-- wall screen: The same four figures fill the screen, without buttons. See dashboards/live-on-the-wall (not in the index yet)
+- wall screen: The same four figures fill the screen, without buttons. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
 - voice: Asked for the plants, it says only what is above zero: fourteen to reorder and five unwell.
 
 **Also consider**
@@ -439,7 +439,7 @@ The app bar scrolls away and the slim line takes its place, still 56 px: name, 3
 
 - Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-and-action.jpg)
 - saving-changes/bar-when-changed (not in the index yet)
-- Keeps the important ones (`navbars/keeps-the-important`): As room runs out, the least used links slip under More one by one, in an order you set. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/keeps-the-important.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/keeps-the-important.jpg)
+- Priority-plus navbar (`navbars/keeps-the-important`): Links that do not fit move into a More menu, least used first. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/keeps-the-important.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/keeps-the-important.jpg)
 
 ### 6. The title is the menu (`page-headers/title-is-a-menu`)
 
@@ -555,7 +555,7 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - data-tables (not in the index yet)
-- dashboards (not in the index yet)
+- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md)
 - Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
 - order-handling (not in the index yet)
 - people-directories (not in the index yet)

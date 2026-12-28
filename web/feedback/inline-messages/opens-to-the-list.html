@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inline messages: opens to the details</title>
+<title>Inline messages: expandable alert with a failure list</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  main { max-width: 864px; margin: 0 auto; padding: 32px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  main { max-width: 824px; margin: 0 auto; padding: 32px; }
+  .start { display: grid; justify-items: center; }
   .rep { --_c: var(--warn); border-color: var(--line-press); }
   .rep.is-clear { --_c: var(--good); }
   /* The whole line opens and closes */
@@ -26,71 +27,59 @@
   .case > .ui-btn, .case > .case__end { justify-self: end; }
   .case p { margin: 0; text-wrap: pretty; } .case.is-done p { color: var(--text-muted); } .case > p > .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 6px; color: var(--good); }
   .case__form { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-end; gap: 8px; padding: 8px 0; }
-  .case__form .ui-field { width: 260px; } .case__form .ui-btn { height: var(--h-lg); margin-top: 26px; }
+  .case__form .ui-field { width: 280px; } .case__form .ui-btn { height: var(--h-lg); margin-top: 26px; }
   .group { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 0; padding: 6px 16px; border-bottom: 1px solid var(--line); background: var(--bg); font-size: var(--fs-14); font-weight: var(--fw-strong); }
   .group > span { flex: 1; } .group small { font-size: inherit; font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 6px; }
   .more { padding: 4px 14px; border-bottom: 1px solid var(--line); }
   .rep__body > .ui-list:is(:last-child, :nth-last-child(2)) > :last-child, .more:nth-last-child(2) { border-bottom: 0; }
   .rep .ui-card__foot { justify-content: space-between; }
   .sending { padding: 16px; display: grid; gap: 10px; } .sending p { margin: 0; }
-  .ui-card__head small { font-size: var(--fs-13); color: var(--text-muted); padding-right: 8px; }
-  .state { color: var(--text-muted); font-size: var(--fs-13); }
 
   @media (max-width: 640px) {
-    main { padding: 16px 0 32px; } .ui-pagehead { padding: 0 16px; }
-    .ui-card { border-inline: 0; border-radius: 0; } .rep__line { border-radius: 0; align-items: flex-start; } .ui-card__foot { border-radius: 0; }
+    main { padding: 0 0 32px; } .start { padding: 24px 16px; justify-items: stretch; }
+    .ui-card { border-inline: 0; border-top: 0; border-radius: 0; } .rep__line { border-radius: 0; align-items: flex-start; } .ui-card__foot { border-radius: 0; }
     .case { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 16px; } .case > .ui-two { grid-column: 1 / -1; } .case .ui-two > * { white-space: normal; } .case > p { font-size: var(--fs-13); } .case.is-bare > .ui-two { grid-column: 1; } .case.is-bare > p { display: none; }
     .case__form { justify-content: stretch; } .case__form .ui-field { width: 100%; } .case__form .ui-btn { flex: 1; margin-top: 0; }
-    .group { flex-wrap: wrap; } .ui-list__row .ui-two > * { white-space: normal; }
+    .group { flex-wrap: wrap; }
   }
 </style>
 </head>
 <body>
 <main>
-  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Drills and saws</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="send"></button></div></header>
   <div id="report"></div>
-  <section class="ui-card" aria-labelledby="h-due">
-    <div class="ui-card__head"><h2 class="ui-card__title" id="h-due">Due back this week</h2><small>60 tools</small></div>
-    <ul class="ui-list" id="due"></ul>
-  </section>
 </main>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const $ = (s) => document.querySelector(s);
-  const ALL = 60, SENT = '10:42 am', NOW = '10:44 am';
-  $('#due').innerHTML = [['Reciprocating saw 5', 'Dov Marchetti', 'Wed 30 Dec'], ['Demolition hammer 1', 'Bartholomew Okonkwo-Lindqvist', 'Wed 30 Dec'], ['Track saw 2', 'Ailsa Brennan', 'Thu 31 Dec'], ['Band saw 1', 'Priyanka Raghunathan', 'Sat 2 Jan']]
-    .map((r) => `<li class="ui-list__row"><div class="ui-two"><span>${r[0]}</span><small>${r[1]}</small></div><span class="ui-list__end state ui-num">${r[2]}</span></li>`).join('');
-
-  /* why: number (missing), digit (too short), quiet (asked not to get texts), refused */
+  const ALL = 60, SENT = '10:42 am', NOW = '10:44 am';
+  /* why: none (no address), typo, full (mailbox), quiet (asked not to get emails), twice (full a second time) */
   const FEW = [
-    { who: 'Bartholomew Okonkwo-Lindqvist', what: 'Demolition hammer 1, due Wed 30 Dec', why: 'quiet' },
-    { who: 'Dov Marchetti', what: 'Reciprocating saw 5, due Wed 30 Dec', why: 'refused', num: '0491 570 110' },
-    { who: 'Priyanka Raghunathan', what: 'Band saw 1, due Sat 2 Jan', why: 'digit', num: '0491 570 15' },
-    { who: 'Osric Fennimore', what: 'Hammer drill 2, due Mon 4 Jan', why: 'number' },
+    { who: 'Daniel Lopez', what: 'Order 1042', why: 'none' },
+    { who: 'Priya Raman', what: 'Order 1043', why: 'typo', mail: 'priya.raman@example' },
+    { who: 'Bartholomew Okonkwo-Lindqvist', what: 'Order 1044', why: 'full' },
+    { who: 'Sofia Marchetti', what: 'Order 1047', why: 'quiet' },
   ];
-  const first = 'Agnes Barnaby Celeste Desmond Edith Fergus Greta Hamish Ingrid Jasper Katya Linus Moira Nikhil Orla Percival Quentin Rosalind Soraya Tobias Ursula Vikram Winifred'.split(' '), last = 'Abernethy Bose Calloway Dimitriou Eastwood Farouk Grieve Hallam Ivanova Joubert Kapoor Lomax Mbeki Novak Osei Pruitt Quigley Rautio Santos Teague Underhill Vance Wycliffe'.split(' ');
-  const kit = ['Hammer drill', 'Jigsaw', 'Circular saw', 'Cordless drill', 'Rotary hammer'];
-  const MANY = first.map((f, i) => ({ who: `${f} ${last[(i * 7) % 23]}`, what: `${kit[i % 5]} ${10 + i}, due ${['Wed 30 Dec', 'Thu 31 Dec', 'Sat 2 Jan', 'Mon 4 Jan'][i % 4]}`, why: i < 14 ? 'number' : i < 20 ? 'digit' : 'quiet', num: i >= 14 && i < 20 ? `0491 570 ${10 + i}` : undefined }));
-  const day = (c) => ['Wed 30', 'Thu 31', 'Sat 2', 'Mon 4'].findIndex((d) => c.what.includes(d));
+  const first = 'Alice Ben Chloe David Ella Frank Grace Henry Isla Jack Karen Leo Mia Noah Olivia Paul Quinn Rosa Sam Tessa Uma Victor Wendy'.split(' '), last = 'Adams Baker Carter Diaz Evans Foster Green Hughes Irwin Jones Khan Lewis Moore Nguyen Owens Patel Quigley Roberts Singh Turner Usher Vella Walker'.split(' ');
+  const MANY = first.map((f, i) => { const l = last[(i * 7) % 23]; return { who: `${f} ${l}`, what: `Order ${1051 + i}`, why: i < 14 ? 'none' : i < 20 ? 'typo' : 'quiet', mail: i >= 14 && i < 20 ? `${f.toLowerCase()}.${l.toLowerCase()}@example` : undefined }; });
   const WHY = {
-    number: { head: 'No mobile number', line: 'without a mobile number', say: () => 'No mobile number', fix: 'Add number', all: 'Email all' },
-    digit: { head: 'A digit is missing', line: 'with a digit missing', say: (c) => `A digit is missing: <span class="ui-num">${c.num}</span>`, fix: 'Fix number' },
-    quiet: { head: 'Asked not to get texts', line: 'asked not to get texts', say: () => 'Asked not to get texts', fix: 'Send email', all: 'Email all' },
-    refused: { head: 'Not accepted by the phone company', line: 'not accepted by the phone company', say: () => 'The phone company did not accept it', fix: 'Try again' },
-    dead: { head: 'Not accepted a second time', line: 'not accepted twice', say: () => 'Not accepted a second time', fix: 'Send email' },
+    none: { head: 'No email address', line: 'without an email address', say: () => 'No email address', fix: 'Add email', all: 'Text all' },
+    typo: { head: 'The address is not complete', line: 'with an incomplete address', say: (c) => `Not complete: ${c.mail}`, fix: 'Fix email' },
+    full: { head: 'The mailbox is full', line: 'with a full mailbox', say: () => 'The mailbox is full', fix: 'Try again' },
+    quiet: { head: 'Asked not to get emails', line: 'asked not to get emails', say: () => 'Asked not to get emails', fix: 'Send text', all: 'Text all' },
+    twice: { head: 'Still full', line: 'with a mailbox that is still full', say: () => 'Still full at 10:44 am', fix: 'Send text' },
   };
   let cases = [], shown = {}, isOpen = false, away = false;
   const left = () => cases.filter((c) => !c.ok).length;
 
-  const title = () => { const n = left(); return !n ? `All ${ALL} borrowers have a reminder` : `${n} of ${ALL} reminders ${n === 1 ? 'was' : 'were'} not sent`; };
+  const title = () => { const n = left(); return !n ? `All ${ALL} customers have been told` : `${n} of ${ALL} emails ${n === 1 ? 'was' : 'were'} not sent`; };
   const under = () => {
     const n = left(), sent = ALL - cases.length, fixed = cases.length - n;
     if (away) return 'Left as they are';
     const why = cases.length > 5 && n ? Object.entries(WHY).map(([k, w]) => [w.line, cases.filter((c) => !c.ok && c.why === k).length]).filter((x) => x[1]).map(([h, k]) => `${k} ${h}`).join(', ') : '';
     return why || `${sent} went out at ${SENT}${fixed ? `, ${fixed} more since` : ''}`;
   };
-  const row = (c, bare) => `<li class="case${c.ok ? ' is-done' : bare && !c.num ? ' is-bare' : ''}" data-c="${cases.indexOf(c)}"><div class="ui-two"><span>${c.who}</span><small>${c.what}</small></div>
-    <p id="w-${cases.indexOf(c)}">${c.ok ? ui.icon('check', 'sm') + c.ok : !bare ? WHY[c.why].say(c) : c.num ? `<span class="ui-num">${c.num}</span>` : ''}</p>${c.ok ? '<span class="case__end"></span>' : `<button class="ui-btn ui-btn--sm" data-fix aria-label="${WHY[c.why].fix}, ${c.who}" aria-describedby="w-${cases.indexOf(c)}">${WHY[c.why].fix}</button>`}</li>`;
+  const row = (c, bare) => `<li class="case${c.ok ? ' is-done' : bare && !c.mail ? ' is-bare' : ''}" data-c="${cases.indexOf(c)}"><div class="ui-two"><span>${c.who}</span><small>${c.what}</small></div>
+    <p id="w-${cases.indexOf(c)}">${c.ok ? ui.icon('check', 'sm') + c.ok : !bare ? WHY[c.why].say(c) : c.mail ? c.mail : ''}</p>${c.ok ? '<span class="case__end"></span>' : `<button class="ui-btn ui-btn--sm" data-fix aria-label="${WHY[c.why].fix}, ${c.who}" aria-describedby="w-${cases.indexOf(c)}">${WHY[c.why].fix}</button>`}</li>`;
   function body() {
     if (cases.length <= 5) return `<ul class="ui-list">${cases.map((c) => row(c)).join('')}</ul>`;
     return Object.entries(WHY).map(([k, w]) => {
@@ -101,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function draw(say) {
     const n = left();
-    $('#report').innerHTML = `<section class="ui-card rep${n ? '' : ' is-clear'}" aria-label="Result of the reminders">
+    $('#report').innerHTML = `<section class="ui-card rep${n ? '' : ' is-clear'}" aria-label="Result of sending">
       <button class="rep__line" aria-expanded="${isOpen}" aria-controls="rep-body">${ui.icon(n ? 'alert' : 'check-circle')}<span><b>${title()}</b><small>${under()}</small></span><span class="rep__show">${isOpen ? 'Hide' : 'Show'}${ui.icon('chevron-down', 'sm')}</span></button>
       <div class="rep__body" id="rep-body"${isOpen ? '' : ' hidden'}>${body()}${n ? `<div class="ui-card__foot"><button class="ui-btn ui-btn--link ui-btn--sm" data-ui-copy="#plain">${ui.icon('copy', 'sm')}Copy list</button>${!away ? `<button class="ui-btn ui-btn--link ui-btn--sm" data-leave>Leave ${n === 1 ? 'this one' : `these ${n}`} unsent</button>` : ''}</div>` : ''}</div>
       <pre id="plain" hidden>${cases.filter((c) => !c.ok).map((c) => `${c.who}\t${c.what}\t${WHY[c.why].head}`).join('\n')}</pre></section>`;
@@ -116,15 +105,15 @@ document.addEventListener('DOMContentLoaded', () => {
   function edit(li, c, i) {
     li.querySelector('[data-fix]').style.visibility = 'hidden';
     const f = document.createElement('form'); f.className = 'case__form'; f.noValidate = true;
-    f.innerHTML = `<div class="ui-field"><label class="ui-label" for="tel">Mobile number</label><input class="ui-input" id="tel" type="tel" inputmode="tel" autocomplete="off" placeholder="0491 570 156" value="${c.num ?? ''}"><p class="ui-error" id="tel-e" hidden></p></div><button type="button" class="ui-btn">Cancel</button><button class="ui-btn ui-btn--primary">Save and send</button>`;
-    li.append(f); const inp = f.querySelector('input'); inp.focus(); inp.setSelectionRange(99, 99);
+    f.innerHTML = `<div class="ui-field"><label class="ui-label" for="mail">Email address</label><input class="ui-input" id="mail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" value="${c.mail ?? ''}"><p class="ui-error" id="mail-e" hidden></p></div><button type="button" class="ui-btn">Cancel</button><button class="ui-btn ui-btn--primary">Save and send</button>`;
+    li.append(f); const inp = f.querySelector('input'); inp.focus(); { const v = inp.value; inp.value = ''; inp.value = v; }
     const quit = () => { f.remove(); const b = li.querySelector('[data-fix]'); b.style.visibility = ''; b.focus(); };
     f.querySelector('[type=button]').onclick = quit; f.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); quit(); } };
     f.onsubmit = (e) => {
-      e.preventDefault(); const d = inp.value.replace(/\D/g, ''), err = f.querySelector('#tel-e');
-      const bad = !d ? 'Type a mobile number.' : !d.startsWith('04') ? 'Mobile numbers here start with 04.' : d.length !== 10 ? `A mobile number has 10 digits. This one has ${d.length}.` : '';
-      if (bad) { err.hidden = false; err.innerHTML = `${ui.icon('x-circle', 'sm')}${bad}`; inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', 'tel-e'); inp.focus(); hf.announce(bad); return; }
-      wait(f.querySelector('.ui-btn--primary'), () => { done(c, `Saved, and sent to ${d.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')} at ${NOW}`); onward(i); });
+      e.preventDefault(); const d = inp.value.trim(), err = f.querySelector('#mail-e');
+      const bad = !d ? 'Type an email address.' : !/^[^\s@]+@[^\s@]+$/.test(d) ? 'An email address has one @ and no spaces.' : !/\.[^\s@.]{2,}$/.test(d) ? 'The ending is missing, such as .com.' : '';
+      if (bad) { err.hidden = false; err.innerHTML = `${ui.icon('x-circle', 'sm')}${bad}`; inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', 'mail-e'); inp.focus(); hf.announce(bad); return; }
+      wait(f.querySelector('.ui-btn--primary'), () => { done(c, `Saved, and sent at ${NOW}`); onward(i); });
     };
   }
   $('#report').addEventListener('click', (e) => {
@@ -132,32 +121,32 @@ document.addEventListener('DOMContentLoaded', () => {
     if (line) { isOpen = !isOpen; if (isOpen) away = false; draw(); $('.rep__line').focus({ preventScroll: true }); }
     else if (e.target.closest('[data-leave]')) { isOpen = false; away = true; draw(`${title()}. Left as they are.`); $('.rep__line').focus({ preventScroll: true }); }
     else if (more) { shown[more.dataset.more] = true; const at = more.closest('.more').previousElementSibling.children.length, k = more.dataset.more; draw(); const ul = [...document.querySelectorAll('.rep .ui-list')].find((u) => u.children.length > at && cases[u.children[0].dataset.c].why === k); ul?.children[at].querySelector('button')?.focus({ preventScroll: true }); }
-    else if (all) wait(all, () => { cases.filter((c) => !c.ok && c.why === all.dataset.all).forEach((c) => { c.ok = `Emailed at ${NOW}`; }); draw(`Emailed. ${title()}`); drawn = performance.now(); onward(-1); });
+    else if (all) wait(all, () => { cases.filter((c) => !c.ok && c.why === all.dataset.all).forEach((c) => { c.ok = `Text sent at ${NOW}`; }); draw(`Texts sent. ${title()}`); drawn = performance.now(); onward(-1); });
     else if (fix) {
       if (performance.now() - drawn < 500) return; /* the second press of a double-click */
       const li = fix.closest('[data-c]'), i = +li.dataset.c, c = cases[i];
-      if (c.why === 'number' || c.why === 'digit') edit(li, c, i);
-      else if (c.why === 'refused') wait(fix, () => { c.why = 'dead'; draw(`${c.who}: not accepted a second time. You can send an email.`); drawn = performance.now(); onward(i - 1); });
-      else wait(fix, () => { done(c, `Emailed at ${NOW}`); onward(i); });
+      if (c.why === 'none' || c.why === 'typo') edit(li, c, i);
+      else if (c.why === 'full') wait(fix, () => { c.why = 'twice'; draw(`${c.who}: the mailbox is still full. You can send a text.`); drawn = performance.now(); onward(i - 1); });
+      else wait(fix, () => { done(c, `Text sent at ${NOW}`); onward(i); });
     }
   });
 
-  const button = (text, off) => { const b = $('#send'); b.innerHTML = `${ui.icon(off ? 'check' : 'chat')}${text}`; b.toggleAttribute('aria-disabled', off); if (off) b.setAttribute('aria-disabled', 'true'); };
-  /* Up to five failures arrive open. More arrive folded, with the causes counted in the line. */
-  function result(list, open) { cases = [...list].sort((a, b) => day(a) - day(b)); shown = {}; away = false; isOpen = open ?? list.length <= 5; button(`Reminded at ${SENT}`, true); draw(); }
-  $('#send').onclick = () => {
-    if ($('#send').getAttribute('aria-disabled')) return;
-    button('Sending', true); let n = 0;
-    $('#report').innerHTML = `<section class="ui-card sending" aria-label="Sending reminders"><p><b class="ui-num" id="n">0 of ${ALL}</b> reminders sent</p><progress class="ui-progress" max="${ALL}" value="0" aria-label="Reminders sent"></progress></section>`;
-    hf.announce(`Sending ${ALL} reminders`);
-    const go = setInterval(() => { n = Math.min(ALL, n + 4); if (n >= ALL) { clearInterval(go); result(FEW); hf.announce(`${ALL - 4} reminders sent. ${title()}.`); return; } $('#n').textContent = `${n} of ${ALL}`; $('.ui-progress').value = n; }, 90);
-  };
-
+  /* Up to five failures arrive open. More arrive closed, with the causes counted in the line. */
+  function result(list, open) { cases = [...list]; shown = {}; away = false; isOpen = open ?? list.length <= 5; draw(); }
+  function start() {
+    $('#report').innerHTML = `<div class="start"><button class="ui-btn ui-btn--primary ui-btn--lg">Send ${ALL} emails</button></div>`;
+    $('#report button').onclick = () => {
+      let n = 0;
+      $('#report').innerHTML = `<section class="ui-card sending" aria-label="Sending emails"><p><b class="ui-num" id="n">0 of ${ALL}</b> emails sent</p><progress class="ui-progress" max="${ALL}" value="0" aria-label="Emails sent"></progress></section>`;
+      hf.announce(`Sending ${ALL} emails`);
+      const go = setInterval(() => { n = Math.min(ALL, n + 4); if (n >= ALL) { clearInterval(go); result(FEW); $('.rep__line').focus({ preventScroll: true }); hf.announce(`${ALL - 4} emails sent. ${title()}.`); return; } $('#n').textContent = `${n} of ${ALL}`; $('.ui-progress').value = n; }, 90);
+    };
+  }
   switch (ui.state) {
-    case 'before': button(`Remind ${ALL} borrowers`, false); break;
+    case 'before': start(); break;
     case 'closed': result(FEW, false); break;
     case 'long': result(MANY, true); break;
-    case 'solved': FEW.forEach((c, i) => { c.ok = i === 2 ? `Saved, and sent to 0491 570 156 at ${NOW}` : i === 3 ? `Saved, and sent to 0491 570 157 at ${NOW}` : `Emailed at ${NOW}`; }); result(FEW, true); break;
+    case 'solved': FEW.forEach((c, i) => { c.ok = i < 2 ? `Saved, and sent at ${NOW}` : `Text sent at ${NOW}`; }); result(FEW, true); break;
     default: result(FEW);
   }
 });

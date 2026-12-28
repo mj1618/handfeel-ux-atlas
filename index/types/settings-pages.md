@@ -6,8 +6,8 @@ Find a setting, understand what it does and who it touches, change it, and know 
 5 options: Menu beside the page, Rows that show their value, Find the setting, In a window over the work, Set for all, changed here. Most useful first. Address: `settings-pages`. Usefulness: 91 of 100. Section: Settings. Also called: preferences, account settings, configuration page, options page, admin settings, control panel, workspace settings.
 Try them side by side: https://mj1618.github.io/handfeel/?type=settings-pages
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 

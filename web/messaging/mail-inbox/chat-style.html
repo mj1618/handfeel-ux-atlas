@@ -93,7 +93,7 @@
 <div class="ui-topbar" id="top"></div>
 <main class="chat" id="chat" data-show="list">
   <section class="who-list" aria-label="People"><div class="who-head"><div id="find"></div><div class="ui-segment" role="group" aria-label="Show"><button type="button" aria-pressed="true" value="people">People</button><button type="button" aria-pressed="false" value="turn">Your turn <b id="n-turn"></b></button><button type="button" aria-pressed="false" value="notices">Notices</button></div></div><div class="rows" id="rows"></div></section>
-  <section class="talk" aria-label="Conversation"><div class="talk__head" id="head"></div><div class="stream" id="stream" role="log" tabindex="0" aria-label="Messages"></div><div class="foot" id="foot"></div></section>
+  <section class="talk" aria-label="Conversation"><div class="talk__head" id="head"></div><div class="stream" id="stream" role="region" tabindex="0" aria-label="Messages"></div><div class="foot" id="foot"></div></section>
   <aside class="side" id="side" aria-label="About this person"></aside>
 </main>
 </div>
@@ -337,7 +337,7 @@
   }
   function openReader(id) { get(id).unread = false; fillReader(id); const r = $('#reader'); if (!r.open) ui.open(r); $('.subject', r).focus({ preventScroll: true }); }
   const rowOf = (id) => $(`[data-f="row-${id}"]`);
-  $('#reader').addEventListener('close', () => { const id = $('#reader').dataset.id; setTimeout(() => { if (!$('dialog:modal') && (document.activeElement === document.body || !document.activeElement.isConnected)) (rowOf(id) ?? hooks.fallbackFocus?.())?.focus({ preventScroll: false }); }); });
+  $('#reader').addEventListener('close', () => { const id = $('#reader').dataset.id; setTimeout(() => { if (!$('dialog:modal') && (document.activeElement === document.body || !document.activeElement.isConnected || $('#reader').contains(document.activeElement))) (rowOf(id) ?? hooks.fallbackFocus?.())?.focus({ preventScroll: false }); }); });
 
   /* ======== Conversation inbox: everything above is the same in all layouts ======== */
   /* A row is a person, not a message: everything from one address is one running conversation. */

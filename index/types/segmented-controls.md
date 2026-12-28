@@ -6,8 +6,8 @@ Switch between a few close choices, or turn several on and off.
 5 options: Single-select segmented control, Multi-select toggle group, Segmented control that becomes a dropdown, Preset values with custom option, Cycle button (click for the next value). Most useful first. Address: `segmented-controls`. Usefulness: 80 of 100. Section: Elements. Also called: segmented control, toggle group, toggle button group, button group, content switcher, view switcher, pill switch, cycle button, day week month switch, preset buttons.
 Try them side by side: https://mj1618.github.io/handfeel/?type=segmented-controls
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -196,7 +196,7 @@ Four toggles with words become two columns, 44 px high. Seven weekday letters fi
 **Also consider**
 
 - Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
-- Ticks with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
+- Checkbox group with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
 - Multi-selects, tags and recipients (`multi-selects`): Pick several from a list, or label something, without losing track of what is chosen. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md)
 
 ### 3. Segmented control that becomes a dropdown (`segmented-controls/folds-to-a-menu`)
@@ -444,7 +444,7 @@ The same button, 44 px high. There is no hover, so the dots are the only hint th
 
 - Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
 - Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
-- Switch that saves itself (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
+- Instant toggle switch (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
 
 ## Pitfalls
 
@@ -471,7 +471,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- dashboards (not in the index yet)
+- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md)
 - trend-charts (not in the index yet)
 - calendars (not in the index yet)
 - analytics-screen (not in the index yet)

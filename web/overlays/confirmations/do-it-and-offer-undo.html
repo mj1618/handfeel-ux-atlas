@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Do it, offer undo</title>
+<title>Undo instead of confirm</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -41,7 +41,7 @@
   .ui-table.shows tr.is-back { background: var(--wash-accent); } .shows tr { transition: background-color var(--dur-3); }
   .shows .ui-error { margin-top: 2px; }
   .bin .ui-list__row { align-items: flex-start; padding-block: 12px; } .bin .ui-list__end { min-height: 36px; }
-  @container ui-table (max-width: 640px) { .ui-table--reflow.shows tr.is-gone { display: block; padding: 0; min-height: 0; } .ui-table--reflow.shows tr.is-gone > td { display: block; height: auto; } .gone { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } }
+  @container ui-table (max-width: 640px) { .ui-table--reflow.shows tr.is-gone { display: block; padding: 0; min-height: 0; } .ui-table--reflow.shows tr.is-gone > td { display: block; height: auto; } .gone { padding-left: 34px; } }
 </style>
 </head>
 <body>
@@ -156,6 +156,7 @@
       paintBack(it.s); ui.say(`${it.s.name} is back in Shows.`);
     }
   });
+  document.addEventListener('mousedown', (e) => { if (last && performance.now() - last.at < GUARD) e.preventDefault(); }); // the second half of a double-click selects no words
   document.addEventListener('keydown', (e) => { if (last && ui.isKey(e, 'mod+z') && !e.target.matches('input:not([type=checkbox]), textarea')) { e.preventDefault(); undo(last.ids.filter((id) => rowOf(id).matches('.is-gone')), true); } });
 
   /* ---- States ---- */

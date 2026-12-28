@@ -6,8 +6,8 @@ Learn what happened, or what to watch for, right where it matters, and put it ri
 4 options: At the control, Note in the section, On the thing itself, Opens to the details. Most useful first. Address: `inline-messages`. Usefulness: 89 of 100. Section: Messages and states. Also called: alert, callout, inline alert, notice, helper message, warning box, section message, message bar, status message, infobox, inline notification, problem list.
 Try them side by side: https://mj1618.github.io/handfeel/?type=inline-messages
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -39,7 +39,7 @@ The answer to a press appears right under the button that was pressed, with the 
 - Gains: Seen without searching, because the eye is already there; Several answers can stand at once without anyone mixing them up; Reason and fix in one line, so a failure costs one more press
 - Costs: What is below moves down by one line; Needs room under every button; Not seen again after the page is left, so big results also need a record somewhere
 - Seen in: GitHub Primer (InlineMessage below a field, next to a button or in a table)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/inline-messages/at-the-control.html (add `?state=hint`, `?state=success`, `?state=failed`, `?state=limit`)
+- Live demo: https://mj1618.github.io/handfeel/web/feedback/inline-messages/at-the-control.html (add `?state=before`, `?state=failed`, `?state=done`)
 - Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/at-the-control.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/at-the-control-phone.jpg)
 
 **Anatomy**
@@ -112,7 +112,7 @@ The answer takes the full width of the row, icon first and text left-aligned. A 
 **Also consider**
 
 - toasts/done-with-undo (not in the index yet)
-- Beside each field, on leaving (`form-validation/beside-each-field`): Each field is checked when you leave it, and the message goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html)
+- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg)
 - Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
 - Note in the section (`inline-messages/note-in-the-section`): A box between the heading of a section and its content, with a title, one line and one or two actions. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/note-in-the-section.jpg)
 
@@ -126,7 +126,7 @@ A box between the heading of a section and its content, with a title, one line a
 - Gains: Read before the content it is about; Room for a reason and two choices; Reaches people who did not cause it and arrive later
 - Costs: Pushes the content down for as long as it is true; Becomes wallpaper when it stays for weeks; Names items without pointing at them, unless it can filter the list
 - Seen in: Atlassian Design System (section message), Carbon (inline notification and callout), GitHub Primer (banner inside a page)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/inline-messages/note-in-the-section.html (add `?state=error`, `?state=info`, `?state=success`, `?state=several`, `?state=narrow`)
+- Live demo: https://mj1618.github.io/handfeel/web/feedback/inline-messages/note-in-the-section.html (add `?state=section`, `?state=several`, `?state=narrow`)
 - Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/note-in-the-section.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/note-in-the-section-phone.jpg)
 
 **Anatomy**
@@ -287,7 +287,7 @@ The summary stays at the top of the screen with the text, the place and one 'Nex
 
 - Note in the section (`inline-messages/note-in-the-section`): A box between the heading of a section and its content, with a title, one line and one or two actions. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/note-in-the-section.jpg)
 - Opens to the details (`inline-messages/opens-to-the-list`): One line says how many of how many failed, and opening it lists each case with its reason and its own fix. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/opens-to-the-list.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/opens-to-the-list.jpg)
-- List of problems that jumps (`form-validation/list-that-jumps`): Nothing is said until you send; then one list names every problem and each line takes you to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html)
+- Error summary with links (`form-validation/list-that-jumps`): After Save, a list at the top names every problem and links to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/list-that-jumps.jpg)
 - triage-queues/one-at-a-time (not in the index yet)
 - table-filters/row-of-dropdowns (not in the index yet)
 
@@ -421,7 +421,7 @@ Not separate options. Vary these yourself.
 
 - toasts (not in the index yet)
 - banners (not in the index yet)
-- Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
 - long-jobs (not in the index yet)
 - Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md)

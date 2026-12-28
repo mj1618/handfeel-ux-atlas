@@ -122,7 +122,9 @@
         var still = outerScrollers();
         native.apply(this, arguments);
         still();
-        requestAnimationFrame(function () { still(); requestAnimationFrame(still); });
+        /* A frame out of sight is paused, and only goes on when somebody scrolls to it: by then it is too late to put anything back. */
+        var until = performance.now() + 200, soon = function () { if (performance.now() < until) still(); };
+        requestAnimationFrame(function () { soon(); requestAnimationFrame(soon); });
       };
     });
   }

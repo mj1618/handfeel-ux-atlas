@@ -6,8 +6,8 @@ Let people skim what there is and open only what they need.
 4 options: Accordion, Show details link, Show more text, Accordion with value summary. Most useful first. Address: `accordions`. Usefulness: 78 of 100. Section: Records and details. Also called: accordion, disclosure, collapse, collapsible, expander, expansion panel, FAQ, expandable section, show more, read more, see more, details summary, show details, toggle section.
 Try them side by side: https://mj1618.github.io/handfeel/?type=accordions
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -112,7 +112,7 @@ The same stack over the full width. Rows are at least 52 px high with 16 px text
 **The same job elsewhere**
 
 - phone: The same stack, full width, with rows of 52 px.
-- tablet: The same. In a two-pane layout the headings become the list and the answer fills the second pane. See list-and-detail (not in the index yet)
+- tablet: The same. In a two-pane layout the headings become the list and the answer fills the second pane. See List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
 - desktop: For more than about ten topics, a list of contents beside open text works better. See Breadcrumbs and page contents (`wayfinding`): Know where this page sits, step up a level or across to the next record, and jump to a part of a long page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
 - watch: No opening in place: a list of headings, and each opens its own short screen.
 - tv: Headings at the left; moving the focus onto one shows its text at the right, without pressing.
@@ -195,7 +195,7 @@ Unchanged, at the same spot. The link is 44 px high, so leave no other link righ
 
 **The same job elsewhere**
 
-- phone: The same link. For more than a screenful, open a sheet from the bottom instead. See drawers (not in the index yet)
+- phone: The same link. For more than a screenful, open a sheet from the bottom instead. See Drawers and sheets (`drawers`): View or edit one record without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md)
 - desktop: For a definition of one line, a popover beside an information icon keeps the page still. See popovers-tooltips (not in the index yet)
 - watch: Leave it out, or put it on the next screen down.
 - kiosk: Show the help beside the field at once. People there do not explore.
@@ -261,7 +261,7 @@ The first lines are there to read; Show more opens the rest below them.
 
 **On a phone**
 
-The same 4 lines, which hold about half as many words, so more texts get a button. The button is at least 40 px high.
+The same 4 lines, which hold about half as many words, so more texts get a button. The button is 44 px high.
 
 **Accessibility**
 
@@ -279,7 +279,7 @@ The same 4 lines, which hold about half as many words, so more texts get a butto
 **The same job elsewhere**
 
 - phone: The same, with the words Show more under the text.
-- tablet: The same. A longer text can open in a pane beside the list. See list-and-detail (not in the index yet)
+- tablet: The same. A longer text can open in a pane beside the list. See List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
 - watch: No button: the text goes on and turning the crown reads further.
 - tv: Two lines, and pressing opens the whole text over the picture.
 - voice: Read the first two sentences, then ask “Shall I go on?”.
@@ -373,7 +373,7 @@ Name on top, value below it in the quieter colour, mark and arrow at the right. 
 **The same job elsewhere**
 
 - phone: The same rows, or rows that open a page of their own when a part has many fields. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
-- tablet: Rows at the left with their values, and the fields of the chosen one at the right. See list-and-detail (not in the index yet)
+- tablet: Rows at the left with their values, and the fields of the chosen one at the right. See List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
 - watch: A list with name and value; pressing one opens its own screen, and a number is set with the crown. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/preview.jpg)
 - tv: A row shows its value, and left and right change it on the spot.
 - car: Values can be read while driving, changing them waits until the car stands.

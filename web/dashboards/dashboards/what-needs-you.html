@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-16">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboards: what needs you first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .brand { padding: 4px 6px 16px; } .me { padding: 10px 6px 2px; margin-top: 8px; }
+  @media (max-width: 860px) { .ui-main { padding-bottom: 64px; } }
+  .ui-page { max-width: 1160px; gap: var(--sp-8); }
+  .needs { margin: 0; padding: 0; list-style: none; }
+  .need { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; column-gap: var(--sp-5); padding: 18px 16px 18px 20px; border-top: 1px solid var(--line); }
+  .need:first-child { border-top: 0; }
+  .need:focus { outline: 0; }
+  .need__when { font-size: var(--fs-13); color: var(--text-muted); line-height: 24px; }
+  .need__when b { display: block; color: var(--text); font-weight: var(--fw-medium); line-height: 18px; font-variant-numeric: tabular-nums; }
+  .need__what { min-width: 0; display: grid; gap: 2px; justify-items: start; }
+  .need h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .need p { margin: 0; text-wrap: pretty; max-width: 74ch; }
+  .need__proof { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: var(--fs-13); color: var(--text-muted); }
+  .need__proof b { color: var(--text); font-weight: var(--fw-medium); }
+  .need__do { display: flex; align-items: center; align-self: center; gap: var(--sp-2); }
+  .need .ui-btn--link { height: 28px; margin: 4px 0 0 -3px; }
+  .need .ui-btn--link .ui-icon { margin-left: 2px; }
+  .need__rows { width: 100%; margin: 8px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); font-size: var(--fs-13); }
+  .need__rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .need.is-open .need__do { align-self: start; margin-top: 10px; }
+  #m { min-width: 320px; } #m .ui-avatar { flex: none; }
+  .need--quiet h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .need--quiet p { color: var(--text-muted); font-size: var(--fs-13); }
+  .need--quiet { padding-block: 14px; }
+  .need--now { grid-template-columns: minmax(0, 1fr) auto; background: color-mix(in oklab, var(--bad) 6%, var(--surface)); border: 1px solid color-mix(in oklab, var(--bad) 32%, var(--surface)); border-radius: var(--r-lg); padding: 20px; }
+  .need--now h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; }
+  .need--now .need__do { align-self: end; }
+  .need--now .need__proof { margin-top: 12px; }
+  .needs__more { width: 100%; border-width: 1px 0 0; border-color: var(--line); border-radius: 0 0 calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px); height: 44px; }
+  .unchecked { display: flex; align-items: center; gap: 10px; padding: 12px 16px 12px 20px; border-top: 1px solid var(--line); background: var(--bg); border-radius: 0 0 var(--r-lg) var(--r-lg); }
+  .unchecked p { margin: 0; flex: 1; }
+  .unchecked > .ui-icon { color: var(--warn); }
+  .below { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-10); align-items: start; }
+  /* Half a page is wide enough for these four columns, so it stays a table until the screen is a phone. */
+  @media (min-width: 641px) { .below .ui-tablewrap { container-name: none; } }
+  .day tr.is-past td { color: var(--text-muted); }
+  .day :is(th, td):first-child { width: 84px; padding-left: 0; } .day :is(th, td):last-child { padding-right: 0; }
+  .day .is-none { color: var(--bad); font-weight: var(--fw-medium); }
+  .week { margin: 0; }
+  .week > div { padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 0 12px; }
+  .week > div:last-of-type { border: 0; }
+  .week dd { margin: 0; text-align: right; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .week dd:last-child { grid-column: 1 / -1; text-align: left; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 960px) { .below { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+  @media (max-width: 640px) {
+    .need, .need--now { grid-template-columns: minmax(0, 1fr); padding: 16px; row-gap: 2px; }
+    .need__when { line-height: 20px; } .need__when b { display: inline; line-height: 20px; }
+    .need__do { align-self: stretch; margin-top: 12px; } .need__do > .is-main { flex: 1; } .need__do:empty { display: none; }
+    .need__do .ui-status { margin: -4px 0 0; }
+    .need .ui-btn--link { height: 36px; }
+    .day.day tbody tr { grid-template-columns: 60px minmax(0, 1fr) auto; padding: 10px 0; row-gap: 0; column-gap: 8px; }
+    .day.day tbody [data-m="meta"] { grid-column: 1; grid-row: 1; align-self: start; line-height: 18px; } .day.day tbody [data-m="title"] { grid-column: 2; } .day.day tbody [data-m="status"] { grid-column: 2 / -1; grid-row: 2; margin: 0; } .day.day tbody [data-m="end"] { align-self: start; line-height: 18px; }
+    .unchecked { padding: 12px 16px; flex-wrap: wrap; } .unchecked p { flex: 1 0 70%; }
+  }
+</style>
+</head>
+<body>
+<div class="ui-app">
+  <aside class="ui-sidebar">
+    <div class="ui-person brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">T</span><span class="ui-two"><b>Tamarisk Yoga</b><small>3 studios</small></span></div>
+    <nav aria-label="Main"><ul class="ui-nav">
+      <li><a class="ui-nav__item" href="#home" aria-current="page"><i data-ui-icon="home"></i><span>Home</span></a></li>
+      <li><a class="ui-nav__item" href="#timetable" data-away="Timetable"><i data-ui-icon="calendar"></i><span>Timetable</span></a></li>
+      <li><a class="ui-nav__item" href="#bookings" data-away="Bookings"><i data-ui-icon="calendar-check"></i><span>Bookings</span></a></li>
+      <li><a class="ui-nav__item" href="#people" data-away="People"><i data-ui-icon="users"></i><span>People</span></a></li>
+      <li><a class="ui-nav__item" href="#teachers" data-away="Teachers"><i data-ui-icon="user"></i><span>Teachers</span></a></li>
+      <li><a class="ui-nav__item" href="#payments" data-away="Payments"><i data-ui-icon="card"></i><span>Payments</span></a></li>
+      <li><a class="ui-nav__item" href="#reports" data-away="Reports"><i data-ui-icon="chart"></i><span>Reports</span></a></li>
+    </ul></nav>
+    <div class="ui-sidebar__end"><a class="ui-nav__item" href="#settings" data-away="Settings"><i data-ui-icon="gear"></i><span>Settings</span></a><div class="ui-person me"><span class="ui-avatar ui-avatar--sm ui-avatar--5">OF</span><span class="ui-two"><span>Odile Farrant</span></span></div></div>
+  </aside>
+  <main class="ui-main">
+    <div class="ui-topbar"><span class="ui-truncate" style="padding-left:8px">Tamarisk Yoga</span><span class="ui-avatar ui-avatar--sm ui-avatar--5" style="margin-right:8px">OF</span></div>
+    <div class="ui-page">
+      <header class="ui-pagehead">
+        <h1 id="count" aria-live="polite"></h1>
+        <p class="ui-pagehead__lead" id="lead" style="margin-top:-4px;max-width:none"></p>
+      </header>
+      <div id="now" hidden></div>
+      <section class="ui-card" id="card" aria-label="Needs you" style="border-color:var(--line-press)"><ol class="needs" id="needs"></ol><button class="ui-btn needs__more" id="more" hidden></button>
+        <div class="unchecked" id="unchecked" hidden><i data-ui-icon="alert"></i><p><b style="font-weight:600">We could not check payments.</b> The last check, at 6:00 am, found nothing wrong.</p><button class="ui-btn ui-btn--sm" id="again"><span>Check again</span></button></div></section>
+      <div class="below">
+        <section aria-labelledby="today-h"><div class="ui-heading"><h2 id="today-h">Today</h2><span class="ui-small ui-muted" style="font-weight:400;letter-spacing:0">8 classes, 2 finished</span></div>
+          <div class="ui-tablewrap"><table class="ui-table ui-table--reflow day"><thead><tr><th>Starts</th><th>Class</th><th>Teacher</th><th class="is-num">Booked</th></tr></thead><tbody id="today"></tbody></table></div></section>
+        <section aria-labelledby="week-h"><div class="ui-heading"><h2 id="week-h">Last 7 days</h2></div><dl class="week" id="week"></dl><a class="ui-link ui-small" href="#reports" data-away="Reports">All figures</a></section>
+      </div>
+    </div>
+  </main>
+</div>
+<nav class="ui-tabbar" aria-label="Main">
+  <a href="#home" aria-current="page"><i data-ui-icon="home"></i>Home</a><a href="#timetable" data-away="Timetable"><i data-ui-icon="calendar"></i>Timetable</a><a href="#people" data-away="People"><i data-ui-icon="users"></i>People</a><a href="#more" data-away="More"><i data-ui-icon="menu"></i>More</a>
+</nav>
+
+<div class="ui-menu ui-menu--sheet" id="m" popover aria-label="Other choices"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="cancel"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cancel-t"></h2></div><div class="ui-dialog__body"><p id="cancel-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep the class</button><button class="ui-btn ui-btn--danger" id="cancel-go"></button></div></dialog>
+
+<script>
+  /* ---- Tamarisk Yoga: three studios, 40 classes a week. The same made-up figures in every option of this type. ---- */
+  const D = (() => {
+    const { fromIso, addDays, iso } = ui.date, TODAY = fromIso('2027-03-16');
+    const STUDIOS = ['Hillside', 'Wharf Street', 'Old Bakery'], CAP = [18, 16, 12];
+    const TEACHERS = ['Rosamund Achterberg', 'Dimity Falk', 'Theo Marchetti', 'Ngaire Pohatu', 'Ines Caldeira', 'Wilhelmina Oyelaran-Castellanos', 'Callum Adeyemi', 'Saskia Lindqvist'];
+    // day (0 is Monday), start in minutes, name, studio, teacher, usual bookings, income per booking, running since
+    const WEEK = [
+      [0, 375, 'Early flow', 1, 2, 13, 20], [0, 420, 'Vinyasa', 0, 4, 15, 20], [0, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 9, 16], [0, 735, 'Lunch break flow', 1, 3, 11, 18], [0, 1050, 'After-work vinyasa', 0, 4, 16, 20], [0, 1080, 'Evening wind-down', 1, 5, 15, 18, '2027-03-01'], [0, 1110, 'Beginners', 2, 6, 10, 17], [0, 1170, 'Yin by candlelight', 0, 2, 13, 22],
+      [1, 375, 'Early flow', 1, 2, 13, 20], [1, 420, 'Vinyasa', 0, 4, 16, 20], [1, 570, 'Slow stretch', 2, 1, 8, 18], [1, 735, 'Lunch break flow', 1, 3, 11, 18], [1, 1065, 'After-work vinyasa', 0, 4, 16, 20], [1, 1080, 'Evening wind-down', 1, 5, 15, 18, '2027-03-01'], [1, 1155, 'Beginners', 2, 6, 10, 17], [1, 1170, 'Yin by candlelight', 0, 2, 12, 22],
+      [2, 375, 'Early flow', 1, 2, 12, 20], [2, 420, 'Vinyasa', 0, 7, 14, 20], [2, 570, 'Slow stretch', 2, 1, 8, 18], [2, 735, 'Lunch break flow', 1, 3, 12, 18], [2, 1065, 'After-work vinyasa', 0, 7, 17, 20], [2, 1110, 'Strong flow', 1, 3, 13, 20], [2, 1155, 'Beginners', 2, 6, 9, 17],
+      [3, 375, 'Early flow', 1, 2, 12, 20], [3, 420, 'Vinyasa', 0, 4, 15, 20], [3, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 10, 16], [3, 735, 'Lunch break flow', 1, 3, 10, 18], [3, 1065, 'After-work vinyasa', 0, 4, 15, 20], [3, 1110, 'Yoga for pregnancy', 2, 0, 7, 19], [3, 1170, 'Yin by candlelight', 0, 2, 11, 22],
+      [4, 420, 'Vinyasa', 0, 7, 13, 20], [4, 570, 'Slow stretch', 2, 1, 8, 18], [4, 735, 'Lunch break flow', 1, 3, 13, 18], [4, 1050, 'Friday reset', 0, 0, 10, 20],
+      [5, 480, 'Vinyasa', 0, 4, 17, 20], [5, 540, 'Beginners', 2, 6, 11, 17], [5, 570, 'Strong flow', 1, 0, 14, 20], [5, 660, 'Parents and babies', 2, 0, 9, 19],
+      [6, 540, 'Slow Sunday', 0, 0, 16, 20], [6, 1020, 'Yin by candlelight', 0, 2, 14, 22]];
+    const dice = (seed) => { let t = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b); t = Math.imul(t ^ (t >>> 13), 0xc2b2ae35); return ((t ^ (t >>> 16)) >>> 0) / 4294967296; };
+    const all = [], from = fromIso('2026-09-01');
+    for (let d = from, n = 0; d < TODAY; d = addDays(d, 1), n++) {
+      const day = iso(d); if (day >= '2026-12-24' && day <= '2027-01-03') continue; // closed over New Year
+      const season = 0.88 + 0.12 * (n / 196) + (day >= '2027-01-04' && day <= '2027-01-31' ? 0.05 : 0);
+      WEEK.forEach(([w, at, name, studio, teacher, usual, price, since], i) => {
+        if (w !== (d.getDay() + 6) % 7 || (since && day < since)) return;
+        const cap = CAP[studio], slump = name === 'Yin by candlelight' && day >= '2027-02-15' ? -2 : 0;
+        const booked = Math.max(2, Math.min(cap, Math.round(usual * season + slump + (dice(n * 97 + i * 13) - 0.5) * 5)));
+        let missed = 0; for (let k = 0; k < booked; k++) missed += dice(n * 7919 + i * 101 + k * 31) < (at === 375 ? 0.15 : 0.045);
+        all.push({ date: d, day, w, at, name, studio, teacher, cap, booked, missed, came: booked - missed, income: booked * price, isNew: !!since });
+      });
+    }
+    // Today, 9:10 on a Tuesday morning. teacher null: nobody to teach it.
+    const today = [[375, 'Early flow', 1, 2, 14, 0, 12], [420, 'Vinyasa', 0, 7, 18, 0, 17], [570, 'Slow stretch', 2, 1, 9, 0, 2], [735, 'Lunch break flow', 1, 3, 11, 0], [1065, 'After-work vinyasa', 0, null, 16, 0], [1080, 'Evening wind-down', 1, 5, 16, 3], [1155, 'Beginners', 2, null, 10, 0], [1170, 'Yin by candlelight', 0, 2, 12, 0]]
+      .map(([at, name, studio, teacher, booked, waiting, came]) => ({ date: TODAY, day: '2027-03-16', w: 1, at, name, studio, teacher, cap: CAP[studio], booked, waiting, came }));
+    const failed = [['Marisol Trengove', 89], ['Bartholomew Achebe-Whitlock', 89], ['Juno Castellane', 89], ['Pim Rasmussen', 49]];
+    const time = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+    const sum = (rows, key) => rows.reduce((t, r) => t + r[key], 0), full = (rows) => rows.filter((r) => r.booked >= r.cap).length;
+    const between = (a, b) => { const x = iso(a), y = iso(b); return all.filter((r) => r.day >= x && r.day <= y); };
+    const whole = (n) => n.toLocaleString('en-AU'), dollars = (n) => `$${whole(Math.round(n))}`;
+    const short = (d, wd = true) => `${wd ? `${ui.date.DAYS[d.getDay()].slice(0, 3)} ` : ''}${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+    return { TODAY, STUDIOS, CAP, TEACHERS, WEEK, all, today, failed, time, sum, full, between, whole, dollars, short, addDays, iso, fromIso, first: (t) => TEACHERS[t].split(' ')[0] };
+  })();
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(`${a.dataset.away} opens here. It is not part of this demo.`, { kind: 'info', ms: 3500 }); } });
+  const $ = (id) => document.getElementById(id), esc = ui.escape, NOW = '9:10 am';
+  const state = ui.state === 'default' ? 'some' : ui.state;
+  const today = D.today.map((c) => ({ ...c })), [slow, work, beginners] = [today[2], today[4], today[6]];
+  const face = (t) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${t % 6 + 1}">${D.TEACHERS[t].split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>`;
+
+  /* ---- what needs somebody. by: when it is too late. status: open, asked, off, done ---- */
+  const cover = (id, c, why, people) => ({ id, kind: 'cover', c, why, people, at: 0, status: 'open', by: ['Tonight', D.time(c.at)], late: ['11:00 am', '1:00 pm'] });
+  const theo = D.WEEK.filter((w) => w[4] === 2), DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const covers = [0, 7, 0, null, 7, 0, 7, null];
+  let items = [
+    cover('work', work, 'Ines called in sick at 7:48 am.', [[0, 'Free tonight, has taught this class 6 times', 'yes'], [3, 'Free from 2 pm, lives near Hillside', 'yes'], [7, 'Free tonight, taught at 7 am today', 'yes']]),
+    cover('beginners', beginners, 'Callum hurt his knee yesterday.', [[1, 'Free tonight, taught week 1 and 2', 'no'], [3, 'Free from 2 pm, teaches beginners on request', 'yes'], [0, 'Free tonight, but has not taught beginners', 'yes']]),
+    { id: 'pay', by: ['By Friday', '19 March'], late: ['tomorrow, 8:00 am', 'Thursday, 8:00 am'], status: 'open', title: 'Get paid for 4 memberships', why: `${D.dollars(D.failed.reduce((t, f) => t + f[1], 0))} in total. Their cards have run out, and from Friday they cannot book.`,
+      show: ['Show who', 'Hide'], rows: D.failed.map(([n, a]) => [n, D.dollars(a)]), go: 'Send 4 payment links', done: ['Sent 4 payment links', `By email at ${NOW}. Nobody has paid yet.`, 'Waiting'] },
+    { id: 'leave', by: ['By Monday', '22 March'], late: ['tomorrow, 8:00 am', 'Thursday, 8:00 am'], status: 'open', title: 'Answer Theo’s leave request', why: `Off from 29 March to 4 April. ${theo.length} classes need a teacher, and somebody is free for 6 of them.`,
+      show: [`Show the ${theo.length} classes`, 'Hide'], rows: theo.map((w, i) => [`${DAYS[w[0]]} ${D.time(w[1])}, ${w[2]}`, covers[i] === null ? 'Nobody free' : `${D.first(covers[i])} is free`]),
+      go: 'Approve', no: 'Say no', done: ['Theo’s leave is approved', 'He has been told. The 2 classes without a teacher come back here on 22 March.', 'Settled'], refused: ['You said no to Theo’s leave', 'He has been told. Write to him if you want to say why.', 'Settled'], undo: true },
+  ];
+  const plain = (id, by, title, why, go, done) => ({ id, by, title, why, go, status: 'open', done: [done, `At ${NOW}.`, 'Settled'], undo: true, late: ['tomorrow, 8:00 am', 'Thursday, 8:00 am'] });
+  if (state === 'many') items.push(
+    plain('refund', ['By Friday', '19 March'], 'Decide on a refund for Juno Castellane', 'She paid $68 for 4 classes and could come to none of them.', 'Refund $68', 'Juno gets $68 back'),
+    plain('price', ['By Friday', '19 March'], 'Confirm the price of the spring pass', '$165 for 10 classes, $10 more than last spring.', 'Confirm $165', 'The spring pass costs $165'),
+    plain('april', ['By Sunday', '21 March'], 'Publish the April timetable', '164 classes, all with a teacher. People can book from the moment you do.', 'Publish April', 'April is open for booking'),
+    plain('double', ['By Monday', '22 March'], 'Undo 2 double bookings', 'Two people hold two places each on Saturday at 8:00 am.', 'Free 2 places', '2 places are free again'),
+    plain('contract', ['By Monday', '22 March'], 'Sign Saskia’s contract', '3 classes a week from 1 April. She signed on Friday.', 'Read and sign', 'Saskia’s contract is signed'),
+    plain('fire', ['By Wednesday', '24 March'], 'Book the fire check at Old Bakery', 'It runs out on 31 March. Last year’s firm has Thursday or Friday free.', 'Book Thursday', 'The fire check is on Thursday'),
+    plain('review', ['No date', ''], 'Answer a review with 2 stars', '“Lovely teacher, cold room.” About Slow stretch on Friday.', 'Write an answer', 'Your answer is a draft'),
+    plain('mats', ['No date', ''], 'Order 12 mats for Hillside', 'Theo marked 12 as worn. The last order was $41 each.', 'Order for $492', '12 mats are ordered'),
+    plain('meet', ['No date', ''], 'Choose a day for the teacher meeting', '6 of 8 can come on Tuesday 30 March.', 'Choose 30 March', 'The meeting is on 30 March'));
+  // What runs out first comes first; what has no date comes last.
+  const due = (i) => (i.by[0] === 'Tonight' ? 0 : +(/\d+/.exec(i.by[1]) ?? [99])[0]); items.sort((a, b) => due(a) - due(b));
+  const pay = items.find((i) => i.id === 'pay');
+  if (state === 'none') { work.teacher = 0; beginners.teacher = 6; items = []; }
+  if (state === 'check-failed') items = items.filter((i) => i.id !== 'pay');
+  if (state === 'urgent') slow.teacher = null;
+  let urgent = state === 'urgent' ? 'open' : null, all = false;
+  const open = {}; // which rows are unfolded
+
+  const words = (i) => {
+    if (i.kind !== 'cover') return { title: i.title, why: i.why, go: i.go };
+    const [t, fit] = i.people[i.at];
+    return { title: `Find a teacher for ${i.c.name}`, why: `${i.said ? `${i.said} ` : `${i.why} `}${i.c.booked} people are booked at ${D.STUDIOS[i.c.studio]}.`, go: `Ask ${D.first(t)}`, proof: `${face(t)}<span><b>${esc(D.TEACHERS[t])}</b> is ${esc(fit.replace(/^./, (x) => x.toLowerCase()).replace(/, (?!but)/, ' and '))}</span>` };
+  };
+  function row(i, first) {
+    if (i.status !== 'open') {
+      const [title, why, mark] = i.shown;
+      return `<li class="need need--quiet" data-id="${i.id}" tabindex="-1"><div class="need__when">${i.by[0]} <b>${i.by[1]}</b></div><div class="need__what"><h2>${esc(title)}</h2><p>${esc(why)}</p>${i.back ? `<button class="ui-btn ui-btn--link ui-btn--sm" data-do="back">${i.back}</button>` : ''}</div><div class="need__do"><span class="ui-status ${mark === 'Settled' ? 'ui-status--done ui-status--good' : mark === 'Cancelled' ? 'ui-status--stopped' : 'ui-status--part'}">${mark}</span></div></li>`;
+    }
+    const w = words(i), rows = i.rows ? `<button class="ui-btn ui-btn--link ui-btn--sm" data-do="fold" aria-expanded="${!!open[i.id]}">${i.show[+!!open[i.id]]}${ui.icon(open[i.id] ? 'chevron-up' : 'chevron-down', 'sm')}</button>${open[i.id] ? `<ul class="need__rows">${i.rows.map(([a, b]) => `<li><span>${esc(a)}</span><span class="ui-num">${esc(b)}</span></li>`).join('')}</ul>` : ''}` : '';
+    return `<li class="need${open[i.id] ? ' is-open' : ''}" data-id="${i.id}" tabindex="-1"><div class="need__when">${i.by[0]} <b>${i.by[1]}</b></div><div class="need__what"><h2>${esc(w.title)}</h2><p>${esc(w.why)}</p>${w.proof ? `<div class="need__proof">${w.proof}</div>` : ''}${rows}</div>
+      <div class="need__do"><button class="ui-btn is-main ${first ? 'ui-btn--primary' : ''}" data-do="go">${esc(w.go)}</button>${i.no ? `<button class="ui-btn is-main" data-do="no">${i.no}</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="menu" data-id="${i.id}" aria-haspopup="menu" aria-label="Other choices: ${esc(w.title)}">${ui.icon('more')}</button></div></li>`;
+  }
+
+  function draw(focus) {
+    const el = document.activeElement?.closest('.need'), was = el && [el.dataset.id, document.activeElement.dataset.do]; // redrawing must not lose the place
+    const n = items.filter((i) => i.status === 'open').length + (urgent === 'open'), wait = items.filter((i) => i.status === 'asked').length + (urgent === 'asked');
+    const count = n ? `${n} ${n === 1 ? 'thing needs' : 'things need'} you${urgent === 'open' ? ', 1 right now' : ''}` : 'Nothing needs you';
+    if ($('count').textContent !== count) $('count').textContent = count;
+    const teachers = today.every((c) => c.teacher !== null);
+    $('lead').textContent = `Tuesday 16 March, ${NOW}. ${n > 1 ? 'The one that runs out first is on top.' : n ? 'The rest is with other people or settled.' : `${teachers ? 'Every class today has a teacher. ' : ''}${wait ? `${wait} ${wait === 1 ? 'thing is' : 'things are'} waiting for somebody else.` : state === 'none' ? 'All payments came in.' : ''}`}`;
+    const top = items.find((i) => i.status === 'open'), many = items.length > 6 && !all;
+    $('needs').innerHTML = (many ? items.slice(0, 5) : items).map((i) => row(i, i === top && urgent !== 'open')).join('');
+    $('more').hidden = !many; $('more').textContent = `Show ${items.length - 5} more`;
+    $('card').hidden = !items.length && state !== 'check-failed';
+    $('today').innerHTML = today.map((c) => {
+      const past = c.at < 550, asked = items.find((i) => i.c === c && i.status === 'asked'), spare = c.cap - c.booked;
+      const who = c.off ? '<span class="ui-muted">Cancelled</span>' : c.teacher !== null ? esc(D.TEACHERS[c.teacher]) : asked || (c === slow && urgent === 'asked') ? `<span class="ui-muted">Asked ${D.first(asked ? asked.people[asked.at][0] : 0)}</span>` : '<span class="is-none">No teacher</span>';
+      return `<tr class="${past ? 'is-past' : ''}"><td class="ui-num" data-m="meta">${D.time(c.at)}</td><td data-m="title"><span class="ui-two"><span>${esc(c.name)}</span><small>${D.STUDIOS[c.studio]}</small></span></td><td data-m="status">${who}</td><td class="is-num" data-m="end">${past ? `${c.came} of ${c.booked} came` : c.waiting ? `Full, ${c.waiting} waiting` : spare ? `${c.booked} of ${c.cap}` : 'Full'}</td></tr>`;
+    }).join('');
+    drawNow();
+    const to = focus ? document.querySelector(`.needs [data-id="${focus}"], #now [data-id="${focus}"]`) : was && (document.querySelector(`[data-id="${was[0]}"] [data-do="${was[1]}"]`) ?? document.querySelector(`[data-id="${was[0]}"]`));
+    to?.focus({ preventScroll: true, focusVisible: false });
+  }
+  function drawNow() {
+    $('now').hidden = !urgent; if (!urgent) return;
+    $('now').innerHTML = urgent === 'open' ? `<section class="need need--now" data-id="now" tabindex="-1" aria-label="Right now"><div class="need__what"><h2>Slow stretch starts in 20 minutes without a teacher</h2><p>Dimity wrote at 9:04 am that her train is cancelled. 9 people are booked at Old Bakery and 2 are already there.</p><div class="need__proof">${face(0)}<span><b>Rosamund Achterberg</b> lives 10 minutes away and has taught this class 11 times. <span class="ui-num">0491 570 156</span></span></div></div><div class="need__do"><button class="ui-btn" id="stop">Cancel the class</button><button class="ui-btn ui-btn--primary is-main" id="call">${ui.icon('phone')}Call Rosamund</button></div></section>`
+      : urgent === 'asked' ? `<section class="need need--now" data-id="now" tabindex="-1" aria-label="Right now"><div class="need__what"><h2>Can Rosamund be there at 9:30 am?</h2><p>Your phone is calling 0491 570 156. Tell us what she says, and we change the timetable.</p></div><div class="need__do"><button class="ui-btn is-main" id="cannot">She cannot</button><button class="ui-btn is-main" id="comes">She is coming</button></div></section>`
+      : `<section class="ui-alert ${urgent === 'done' ? 'ui-alert--good' : ''}" data-id="now" tabindex="-1">${ui.icon(urgent === 'done' ? 'check-circle' : 'info')}<div class="ui-alert__body"><p class="ui-alert__title">${urgent === 'done' ? 'Rosamund teaches Slow stretch at 9:30 am' : 'Slow stretch is cancelled'}</p><p>${urgent === 'done' ? 'Her name is on the timetable. The 9 people booked have not been written to, because nothing changes for them.' : 'We wrote to all 9 people at 9:10 am and gave back their class. 2 of them are at Old Bakery now.'}</p></div></section>`;
+  }
+
+  /* ---- answers ---- */
+  const set = (i, status, shown, back) => { Object.assign(i, { status, shown, back }); };
+  function ask(i, p) {
+    i.at = p; const [t, , answer] = i.people[p], name = D.first(t);
+    set(i, 'asked', [`Asked ${name} to teach ${i.c.name}`, `Message sent at ${NOW}, no answer yet. If there is none by 11:00 am, this comes back to you.`, 'Waiting'], 'Take it back');
+    draw(i.id); ui.say(`Asked ${name}. No answer yet.`);
+    clearTimeout(i.timer); i.timer = setTimeout(() => {
+      if (answer === 'yes') { i.c.teacher = t; set(i, 'done', [`${name} teaches ${i.c.name}`, 'Said yes at 9:12 am. The timetable shows the new name.', 'Settled'], ''); }
+      else { i.status = 'open'; i.said = `${name} cannot, she answered at 9:12 am.`; i.at = p + 1; }
+      const had = document.activeElement?.closest?.(`[data-id="${i.id}"]`); draw(had ? i.id : ''); ui.say(answer === 'yes' ? `${name} said yes.` : `${name} cannot. This needs you again.`);
+    }, 6000);
+  }
+  function cancelClass(c, after) {
+    $('cancel-t').textContent = `Cancel ${c.name} at ${D.time(c.at)}?`; $('cancel-p').textContent = `We write to the ${c.booked} people who booked and give back their class. You cannot bring it back.`;
+    $('cancel-go').textContent = `Cancel and tell ${c.booked} people`; $('cancel-go').onclick = () => { c.off = true; ui.close('cancel'); after(); }; ui.open('cancel');
+  }
+  const later = (i, when) => { set(i, 'off', [words(i).title, `Put off until ${when}.`, 'Later'], 'Bring it back'); draw(i.id); };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'); if (!b) return;
+    const i = items.find((x) => x.id === b.closest('.need').dataset.id), what = b.dataset.do;
+    if (what === 'fold') { open[i.id] = !open[i.id]; draw(); document.querySelector(`[data-id="${i.id}"] [data-do="fold"]`).focus({ focusVisible: false }); }
+    if (what === 'go' && i.kind) ask(i, i.at);
+    if (what === 'go' && !i.kind) { set(i, i.done[2] === 'Waiting' ? 'asked' : 'done', i.done, i.undo ? 'Undo' : ''); draw(i.id); ui.say(i.done[0]); }
+    if (what === 'no') { set(i, 'done', i.refused, 'Undo'); draw(i.id); ui.say(i.refused[0]); }
+    if (what === 'back') { clearTimeout(i.timer); i.status = 'open'; draw(i.id); ui.say('It needs you again'); }
+    if (what === 'menu') {
+      const others = i.kind ? i.people.map((p, k) => [p, k]).filter(([, k]) => k !== i.at && !(i.said && k < i.at)) : [];
+      $('m').innerHTML = `${others.length ? '<div class="ui-menu__label">Ask somebody else</div>' : ''}${others.map(([[t, fit], k]) => `<button class="ui-menu__item" data-ask="${k}">${face(t)}<span class="ui-two"><span>${esc(D.TEACHERS[t])}</span><small>${esc(fit)}</small></span></button>`).join('')}${others.length ? '<div class="ui-menu__sep"></div>' : ''}
+        <div class="ui-menu__label">Put it off until</div>${i.late.map((l) => `<button class="ui-menu__item" data-late="${l}">${ui.icon('clock')}<span>${l.replace(/^./, (x) => x.toUpperCase())}</span></button>`).join('')}${i.kind ? `<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-stop>${ui.icon('x-circle')}<span>Cancel the class</span></button>` : ''}`;
+      const m = $('m'); if (m.matches(':popover-open')) return; m.dataset.for = i.id; ui.show(m, b, { align: 'end' }); m.querySelector('.ui-menu__item').focus({ focusVisible: false });
+    }
+  });
+  $('m').addEventListener('click', (e) => {
+    const x = e.target.closest('.ui-menu__item'), i = items.find((k) => k.id === $('m').dataset.for); if (!x) return;
+    if (x.dataset.ask) ask(i, +x.dataset.ask);
+    if (x.dataset.late) later(i, x.dataset.late);
+    if ('stop' in x.dataset) cancelClass(i.c, () => { set(i, 'done', [`${i.c.name} is cancelled`, `We wrote to all ${i.c.booked} people at ${NOW} and gave back their class.`, 'Cancelled'], ''); draw(i.id); ui.say(`${i.c.name} is cancelled`); });
+  });
+  $('now').addEventListener('click', (e) => {
+    const id = e.target.closest('button')?.id; if (!id) return;
+    if (id === 'stop') return cancelClass(slow, () => { urgent = 'off'; draw('now'); });
+    if (id === 'call') urgent = 'asked';
+    if (id === 'cannot') { urgent = 'open'; ui.toast('Next nearest: Saskia, 35 minutes away. That is too late for 9:30 am.', { kind: 'warn' }); }
+    if (id === 'comes') { urgent = 'done'; slow.teacher = 0; }
+    draw('now');
+  });
+  $('more').onclick = () => { all = true; draw(items[5].id); };
+  $('again').onclick = () => {
+    $('again').setAttribute('aria-busy', true);
+    setTimeout(() => { $('unchecked').hidden = true; items.splice(2, 0, pay); draw('pay'); ui.say('Payments checked. 4 memberships could not be paid.'); }, 1200);
+  };
+  $('unchecked').hidden = state !== 'check-failed';
+
+  const Y = D.addDays(D.TODAY, -1), a = D.between(D.addDays(Y, -6), Y), b = D.between(D.addDays(Y, -13), D.addDays(Y, -7));
+  const than = (x, y, f = D.whole) => (x === y ? 'Same as the 7 days before' : `${f(Math.abs(x - y))} ${x > y ? 'more' : 'less'} than the 7 days before`);
+  $('week').innerHTML = [['Bookings', D.whole(D.sum(a, 'booked')), than(D.sum(a, 'booked'), D.sum(b, 'booked')).replace('less', 'fewer')], ['Income', D.dollars(D.sum(a, 'income')), than(D.sum(a, 'income'), D.sum(b, 'income'), D.dollars)], ['Full classes', `${D.full(a)} of ${a.length}`, than(D.full(a), D.full(b)).replace('less', 'fewer')], ['Did not come', D.whole(D.sum(a, 'missed')), than(D.sum(a, 'missed'), D.sum(b, 'missed'))]]
+    .map(([n, v, w]) => `<div><dt>${n}</dt><dd>${v}</dd><dd>${w}</dd></div>`).join('');
+  draw();
+</script>
+</body>
+</html>

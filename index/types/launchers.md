@@ -6,8 +6,8 @@ Let someone open or do anything quickly, without going through menus.
 7 options: Command palette, Global search in the top bar, Command palette with action panel, Slash menu, Quick actions sheet, AI command bar, Multi-step command. Most useful first. Address: `launchers`. Usefulness: 84 of 100. Section: Navigation. Also called: command palette, command menu, command bar, cmd+k, ctrl+k, quick switcher, quick open, omnibox, global search, spotlight, slash commands, quick actions, action menu, ask bar.
 Try them side by side: https://mj1618.github.io/handfeel/?type=launchers
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -202,7 +202,7 @@ The field stays in the top bar beside the menu button. Tapping it opens the sear
 - Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/command-palette.jpg)
 - search-boxes/everything-by-kind (not in the index yet)
 - search-boxes/results-page (not in the index yet)
-- Search in the middle (`navbars/search-in-the-middle`): A wide search field is the main way around, and the few links step back to the edge. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/search-in-the-middle.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/search-in-the-middle.jpg)
+- Search-centred navbar (`navbars/search-in-the-middle`): A wide search field fills the middle, with only a few links beside it. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/search-in-the-middle.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/search-in-the-middle.jpg)
 
 ### 3. Command palette with action panel (`launchers/action-panel`)
 
@@ -451,7 +451,7 @@ This is the phone form. On a wide screen use the command palette or the action p
 **Also consider**
 
 - menus/sheet-from-below (not in the index yet)
-- drawers/half-open-sheet (not in the index yet)
+- Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/half-open-sheet.jpg)
 - phone-navigation/bottom-bar (not in the index yet)
 
 ### 6. AI command bar (`launchers/ask-bar`)
@@ -657,8 +657,8 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Sidebars (`sidebars`): Move between the places of a bigger product without having to remember where things are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
-- Navbars (`navbars`): See where you are, get to the main places, and find search and your account. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md)
+- Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
+- Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md)
 - search-boxes (not in the index yet)
 - menus (not in the index yet)
 - toasts (not in the index yet)

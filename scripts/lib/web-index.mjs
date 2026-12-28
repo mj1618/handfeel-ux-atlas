@@ -1,6 +1,8 @@
 // The web/ part of build-index.mjs: index/webkit.json, a page and a JSON file per type, and the parts of llms.txt and INDEX.md about types.
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { webkit, listTypes, createRefs } from './web.mjs';
-import { usefulness, byUsefulness, USEFUL_BANDS } from './components.mjs';
+import { ROOT, usefulness, byUsefulness, USEFUL_BANDS } from './components.mjs';
 
 export const SITE = 'https://mj1618.github.io/handfeel/';
 // Files may be half written, so nothing is taken for granted.
@@ -46,13 +48,26 @@ const docUrl = (id) => `${SITE}index/types/${id}.md`;
 const url = (p) => `${SITE}${p}`;
 const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
+/** Width and height of a JPEG, or null. The site lays a card out before its picture has loaded. */
+function jpegSize(file) {
+  try {
+    const b = readFileSync(path.join(ROOT, file));
+    for (let i = 2; i < b.length - 9;) {
+      if (b[i] !== 0xff) return null;
+      if (b[i + 1] >= 0xc0 && b[i + 1] <= 0xc3) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  } catch { /* missing or cut short */ }
+  return null;
+}
+
 /** Everything about one type as data. The site fetches it when somebody opens the type. */
 const entry = (t) => {
   const { $schema, ...m } = t.meta;
   const r = t.review;
   return {
     ...m, usefulness: usefulness(m), path: t.dir, doc: `index/types/${t.id}.md`,
-    variants: t.variants.map((v) => ({ ...v.meta, usefulness: usefulness(v.meta), path: v.file, preview: v.hasPreview ? v.preview : null, previewPhone: v.hasPhone ? v.phone : null })),
+    variants: t.variants.map((v) => ({ ...v.meta, usefulness: usefulness(v.meta), path: v.file, preview: v.hasPreview ? v.preview : null, previewSize: v.hasPreview ? jpegSize(v.preview) : null, previewPhone: v.hasPhone ? v.phone : null })),
     // Single results stay in review.json; here they are summed up.
     review: r ? { ...r, options: Object.fromEntries(Object.entries(obj(r.options)).map(([id, o]) => { const { results, ...rest } = obj(o); return [id, { ...rest, tested: tested(o) }]; })) } : null,
   };
@@ -62,7 +77,7 @@ export const typeJson = (t) => `${JSON.stringify(entry(t), null, 1)}\n`;
 /** Enough to list, search, link and draw every type. The long parts are only in index/types/<type>.json. */
 const brief = (t) => {
   const { decide, compare, smallVariations, pitfalls, sources, created, review, variants, ...rest } = entry(t);
-  return { ...rest, tested: !!review, variants: variants.map(({ spec, tradeoffs, avoidWhen, states, height, ...v }) => v) };
+  return { ...rest, tested: !!review, variants: variants.map(({ spec, tradeoffs, avoidWhen, states, ...v }) => v) };
 };
 
 export function kitJson({ types }) {

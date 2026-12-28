@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Settings: in a window over the work</title>
+<title>Settings dialog</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -11,14 +11,8 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { background: var(--surface); }
-  .work { padding: 20px 24px 32px; } .work > .ui-pagehead { margin-bottom: var(--sp-4); }
-  .week { --hour: 56px; display: grid; grid-template-columns: 48px repeat(var(--days), minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
-  .week > header { padding: 6px 8px 8px; border-bottom: 1px solid var(--line-press); font-weight: var(--fw-medium); } .week > header span { color: var(--text-muted); font-weight: 400; }
-  .hours { position: relative; height: calc(var(--n) * var(--hour)); } .hours span { position: absolute; right: 8px; translate: 0 -50%; color: var(--text-muted); font-size: var(--fs-12); font-variant-numeric: tabular-nums; white-space: nowrap; } .hours span:first-child { translate: 0 2px; }
-  .day { position: relative; border-left: 1px solid var(--line); background: repeating-linear-gradient(var(--line) 0 1px, transparent 1px var(--hour)); }
-  .lesson { --_c: var(--text-muted); position: absolute; overflow: hidden; margin: 1px 2px; padding: 3px 4px 3px 8px; border: 0; border-radius: var(--r-sm); background: linear-gradient(var(--_c), var(--_c)) 0 0/3px 100% no-repeat, color-mix(in oklab, var(--_c) 13%, var(--surface)); color: var(--text); font-size: var(--fs-12); line-height: 15px; text-align: left; }
-  .lesson b { display: block; font-weight: var(--fw-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .lesson span { display: block; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .days { display: none; }
+  .work { max-width: 1240px; margin-inline: auto; padding: 24px 24px 40px; } .work > .ui-pagehead { margin-bottom: var(--sp-4); } .work.is-large { zoom: 1.12; }
+  .find { width: 260px; } .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; color: var(--text-muted); }
 
   .win { width: min(728px, calc(100vw - 32px)); height: min(520px, calc(100dvh - 32px)); overflow: hidden; } .win[open] { display: grid; grid-template-columns: 196px minmax(0, 1fr); }
   .win::backdrop { background: color-mix(in srgb, var(--text) 16%, transparent); }
@@ -37,7 +31,7 @@
   .key .ui-kbd { min-width: 28px; height: 28px; padding: 0 8px; font-size: var(--fs-13); } .key .none { color: var(--text-muted); } .key .rec { color: var(--accent); font-weight: var(--fw-medium); } .key .ui-alert { flex-basis: 100%; padding: 10px 12px; } .key .ui-alert .ui-btn { margin-top: 6px; margin-right: 6px; }
   .back { padding-top: 16px; border-top: 1px solid var(--line); }
   @media (max-width: 860px) {
-    .work { padding: 16px 0 32px; } .work > .ui-pagehead { padding-inline: 16px; } .work h1 { font-size: 20px; white-space: nowrap; } .days { display: flex; margin: 0 16px 12px; } .days > button { flex: 1; padding: 0; } .week { grid-template-columns: 56px minmax(0, 1fr); } .week > header, .day:not(.is-day) { display: none; } .hours { grid-column: 1; }
+    .work { padding: 16px 0 32px; } .work > .ui-pagehead, .foot { padding-inline: 16px; } .find { width: 100%; }
   }
   @media (max-width: 640px) {
     .win { width: 100vw; height: 100dvh; max-height: none; margin: 0; border-radius: 0; } .win[open] { grid-template-columns: minmax(0, 1fr); }
@@ -50,108 +44,97 @@
 </head>
 <body>
 <header class="ui-navbar">
-  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--square ui-avatar--mark ui-avatar--sm" aria-hidden="true">H</span>Hornbeam</a>
-  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#timetable" aria-current="page">Timetable</a><a class="ui-tab" href="#pupils">Pupils</a><a class="ui-tab" href="#teachers">Teachers</a><a class="ui-tab" href="#invoices">Invoices</a></nav>
-  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon me" style="border-radius:50%" type="button" data-ui-menu="me" data-ui-align="end" aria-label="Ines Faulkner, your menu"><span class="ui-avatar ui-avatar--2" aria-hidden="true">IF</span></button></div>
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--square ui-avatar--mark ui-avatar--sm" aria-hidden="true">N</span>Northfield</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#orders" aria-current="page">Orders</a><a class="ui-tab" href="#products">Products</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#reports">Reports</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon me" style="border-radius:50%" type="button" data-ui-menu="me" data-ui-align="end" aria-label="Emma Clarke, account menu"><span class="ui-avatar ui-avatar--2" aria-hidden="true">EC</span></button></div>
 </header>
-<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Main menu"><svg class="ui-icon" aria-hidden="true"><use href="#i-menu"/></svg></button><span class="ui-truncate">Hornbeam</span><button class="ui-btn ui-btn--ghost ui-btn--icon me" type="button" data-ui-menu="me" data-ui-align="end" aria-label="Ines Faulkner, your menu"><span class="ui-avatar ui-avatar--sm ui-avatar--2" aria-hidden="true">IF</span></button></div>
-<div class="ui-menu ui-menu--sheet" id="me" popover><div class="ui-menu__label">Ines Faulkner, office</div><button class="ui-menu__item" type="button" id="open-mine"><svg class="ui-icon" aria-hidden="true"><use href="#i-settings"/></svg><span>Your settings</span><kbd id="mine-key"></kbd></button><button class="ui-menu__item" type="button" data-far="The school’s settings"><svg class="ui-icon" aria-hidden="true"><use href="#i-building"/></svg><span>School settings</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" data-far="The sign-in page"><svg class="ui-icon" aria-hidden="true"><use href="#i-logout"/></svg><span>Sign out</span></button></div>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Main menu"><svg class="ui-icon" aria-hidden="true"><use href="#i-menu"/></svg></button><span class="ui-truncate">Northfield</span><button class="ui-btn ui-btn--ghost ui-btn--icon me" type="button" data-ui-menu="me" data-ui-align="end" aria-label="Emma Clarke, account menu"><span class="ui-avatar ui-avatar--sm ui-avatar--2" aria-hidden="true">EC</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="me" popover><div class="ui-menu__label">Emma Clarke</div><button class="ui-menu__item" type="button" id="open-mine"><svg class="ui-icon" aria-hidden="true"><use href="#i-settings"/></svg><span>My settings</span><kbd id="mine-key"></kbd></button><button class="ui-menu__item" type="button" data-far="The store settings"><svg class="ui-icon" aria-hidden="true"><use href="#i-store"/></svg><span>Store settings</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" data-far="The sign-in page"><svg class="ui-icon" aria-hidden="true"><use href="#i-logout"/></svg><span>Sign out</span></button></div>
 
-<main class="work">
-  <div class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="when"></h1></div><div class="ui-pagehead__actions"><button class="ui-btn" type="button" id="today">Term start</button><div class="ui-btn-group"><button class="ui-btn ui-btn--icon" type="button" id="prev" aria-label="Previous week"><svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button class="ui-btn ui-btn--icon" type="button" id="next" aria-label="Next week"><svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div></div></div>
-  <div class="ui-segment days" id="days" role="group" aria-label="Day"></div>
-  <div class="week" id="week" role="region" aria-label="Lessons this week"></div>
+<main class="work" id="work">
+  <div class="ui-pagehead"><div class="ui-pagehead__title"><h1>Orders</h1></div><div class="ui-pagehead__actions"><div class="ui-control find"><svg class="ui-icon" aria-hidden="true"><use href="#i-search"/></svg><input class="ui-input" type="search" id="find" placeholder="Search orders" aria-label="Search orders"></div></div></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="table"></table></div>
+  <div class="foot"><span id="count" role="status"></span><div class="ui-btn-group"><button class="ui-btn ui-btn--icon" type="button" id="prev" aria-label="Previous page"><svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button class="ui-btn ui-btn--icon" type="button" id="next" aria-label="Next page"><svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div></div>
 </main>
 
-<dialog class="ui-dialog win" id="win" aria-label="Your settings" data-at="menu">
-  <div class="side"><h2>Your settings<button class="ui-btn ui-btn--ghost ui-btn--icon win-x2" type="button" data-shut aria-label="Close settings"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button></h2><ul class="ui-nav" id="parts"></ul><div class="side__end"><p>Only for you. Saved as you change them.</p></div></div>
-  <div class="pane"><div class="pane__head"><button class="ui-btn ui-btn--ghost ui-btn--icon up" type="button" id="up" aria-label="All your settings"><svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><h3 id="part" tabindex="-1"></h3><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close settings"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="pane__body" id="body"></div></div>
+<dialog class="ui-dialog win" id="win" aria-label="My settings" data-at="menu">
+  <div class="side"><h2>My settings<button class="ui-btn ui-btn--ghost ui-btn--icon win-x2" type="button" data-shut aria-label="Close settings"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button></h2><ul class="ui-nav" id="parts"></ul><div class="side__end"><p>Only for you. Changes save automatically.</p></div></div>
+  <div class="pane"><div class="pane__head"><button class="ui-btn ui-btn--ghost ui-btn--icon up" type="button" id="up" aria-label="All my settings"><svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><h3 id="part" tabindex="-1"></h3><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close settings"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="pane__body" id="body"></div></div>
 </dialog>
 <script>
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
 const host = hf.theme, phone = matchMedia('(max-width: 640px)');
 
-/* ---- what is behind the window: a week of lessons ---- */
-const TEACHERS = ['Marguerite', 'Dev', 'Hana', 'Piotr', 'Sunniva', 'Callum'], ROOMS = ['Front room', 'Drum cellar', 'Annexe'];
-// day (0 = Monday), start, minutes, teacher, room, pupil
-const LESSONS = [[0, 14.5, 30, 0, 0, 'Wilhelmina Ash'], [0, 15, 45, 1, 1, 'Theo Marchetti'], [0, 15.5, 30, 0, 0, 'Bo Lindgren'], [0, 16, 60, 3, 2, 'Cello group'], [0, 16.5, 30, 0, 0, 'Priya Vance'], [0, 17, 45, 1, 1, 'Oskar Dunne'], [0, 18, 30, 0, 0, 'Jemima Holt'],
-  [1, 9.5, 30, 4, 0, 'Gwendolyn Pike'], [1, 15, 30, 2, 0, 'Anselm Rook'], [1, 15.5, 30, 2, 0, 'Lucia Barros'], [1, 15.5, 60, 1, 1, 'Drum circle'], [1, 16.5, 45, 5, 2, 'Felix Okonjo'], [1, 17.5, 30, 2, 0, 'Maeve Tully'], [1, 18.5, 60, 4, 0, 'Evening choir'],
-  [2, 10, 60, 4, 0, 'Morning singers'], [2, 14.5, 30, 0, 0, 'Cosima Brandt'], [2, 15, 45, 1, 1, 'Rufus Adair'], [2, 15.5, 45, 3, 2, 'Nell Whitcombe'], [2, 16.5, 30, 0, 0, 'Ada Petrossian'], [2, 17, 60, 5, 2, 'Guitar for beginners'], [2, 18, 45, 1, 1, 'Isolde Crane'],
-  [3, 15, 30, 2, 0, 'Barnaby Lowe'], [3, 15.5, 45, 5, 2, 'Saffron Mbeki'], [3, 16, 30, 2, 0, 'Edith Novak'], [3, 16.5, 45, 1, 1, 'Caspian Ward'], [3, 17.5, 30, 2, 0, 'Lars Pemberton'], [3, 18, 45, 5, 2, 'Orla Finch'],
-  [4, 9, 60, 4, 0, 'Toddlers and parents'], [4, 14.5, 45, 3, 2, 'Mabel Thorne'], [4, 15.5, 30, 0, 0, 'Quentin Asher'], [4, 16, 45, 1, 1, 'Inigo Vale'], [4, 16.5, 60, 0, 0, 'Piano duets'], [4, 17.5, 30, 3, 2, 'Beatrix Cole'],
-  [5, 9, 45, 1, 1, 'Freya Lund'], [5, 9.5, 60, 2, 0, 'Junior strings'], [5, 10.5, 45, 5, 2, 'Hugo Sandoval'], [5, 11, 30, 0, 0, 'Clementine Yu'], [5, 14, 60, 4, 0, 'Concert practice']];
+/* ---- what is behind the dialog: the orders ---- */
+const NAMES = ['Olivia Bennett', 'James Walker', 'Priya Sharma', 'Daniel Nguyen', 'Sophie Martin', 'Michael O’Connor', 'Grace Kim', 'Thomas Fischer', 'Alexandra Papadopoulos', 'Liam Murphy', 'Hannah Lewis', 'Omar Haddad', 'Chloe Anderson', 'Samuel Wright', 'Mia Rossi', 'Ethan Clark', 'Isabella Garcia', 'Lucas Brown', 'Emily Taylor', 'Noah Williams'];
+const TOTALS = [128.5, 64, 342.9, 89.95, 1240, 47.5, 215.4, 76.8, 530, 99, 158.25, 24.9, 610.75, 45, 187.6], STATUS = [['Paid', 'good'], ['Paid', 'good'], ['Unpaid', 'warn'], ['Shipped', 'info'], ['Paid', 'good'], ['Shipped', 'info'], ['Refunded', '']];
+const ORDERS = Array.from({ length: 48 }, (_, i) => ({ no: `NF-${1048 - i}`, who: NAMES[(i * 7) % 20], total: TOTALS[(i * 4) % 15], status: STATUS[(i * 3) % 7], items: 1 + ((i * 5) % 6), date: D.addDays(D.fromIso('2026-12-28'), -Math.floor(i / 5)), ship: i % 4 === 1 ? 'Express' : i % 9 === 5 ? 'Pickup' : 'Standard' }));
 
-/* ---- the settings, and the usual value of each ---- */
-const USUAL = { theme: 'auto', colour: 'teacher', first: 'mon', saturday: true, hours: 'after', room: 'roomy', clock: '12', cancelled: true, message: false, volume: 60, kSettings: ',', kToday: 't', kNext: 'n', kPrev: 'p' };
+/* ---- the settings, and the default of each ---- */
+const USUAL = { theme: 'auto', size: 'normal', rows: 'normal', items: true, shipping: true, dates: 'text', per: '10', order: true, message: false, volume: 60, kSettings: ',', kFind: '/', kNext: 'n', kPrev: 'p' };
 const mine = { ...USUAL };
-const PARTS = [{ id: 'look', name: 'Look', icon: 'sun' }, { id: 'timetable', name: 'Timetable', icon: 'calendar' }, { id: 'sounds', name: 'Sounds', icon: 'bell' }, { id: 'keys', name: 'Keys', icon: 'command' }];
-const KEYS = [['kToday', 'Go to the start of term'], ['kNext', 'Next week'], ['kPrev', 'Previous week'], ['kSettings', 'Open your settings']];
-const IN = { look: ['theme', 'colour'], timetable: ['first', 'saturday', 'hours', 'room', 'clock'], sounds: ['cancelled', 'message', 'volume'], keys: KEYS.map((k) => k[0]) };
+const PARTS = [{ id: 'look', name: 'Appearance', icon: 'sun' }, { id: 'tables', name: 'Tables', icon: 'table' }, { id: 'sounds', name: 'Sounds', icon: 'bell' }, { id: 'keys', name: 'Shortcuts', icon: 'command' }];
+const KEYS = [['kFind', 'Search orders'], ['kNext', 'Next page'], ['kPrev', 'Previous page'], ['kSettings', 'Open my settings']];
+const IN = { look: ['theme', 'size'], tables: ['rows', 'per', 'dates', 'items', 'shipping'], sounds: ['order', 'message', 'volume'], keys: KEYS.map((k) => k[0]) };
 
-let shift = 0, day = 0;
-const hour = (h) => { const m = h % 1 ? ':30' : ''; return mine.clock === '24' ? `${String(Math.floor(h)).padStart(2, '0')}${m || ':00'}` : `${Math.floor(h) % 12 || 12}${m} ${h < 12 ? 'am' : 'pm'}`; };
-function week() {
-  const start = D.addDays(D.fromIso('2027-02-01'), shift * 7), [a, b] = mine.hours === 'after' ? [14, 20] : [8, 20], days = [...(mine.first === 'sun' ? [-1] : []), 0, 1, 2, 3, 4, ...(mine.saturday ? [5] : [])];
-  if (!days.includes(day)) day = 0;
-  const last = D.addDays(start, days.at(-1)), first = D.addDays(start, days[0]); $('#when').textContent = `${first.getMonth() === last.getMonth() ? first.getDate() : D.text(first, false)} to ${D.text(last)}`; $('#week').style.cssText = `--days:${days.length};--n:${b - a};--hour:${mine.room === 'roomy' ? 72 : 48}px`;
-  const cols = days.map((d) => {
-    const list = LESSONS.filter((l, i) => l[0] === d && (i + shift * 3) % 7 !== 6 && l[1] >= a), ends = [];
-    const put = list.map((l) => { let k = ends.findIndex((e) => e <= l[1]); if (k < 0) k = ends.length; ends[k] = l[1] + l[2] / 60; return [l, k]; });
-    return `<div class="day${d === day ? ' is-day' : ''}">${put.map(([l, k]) => { const hit = put.filter(([o]) => o[1] < l[1] + l[2] / 60 && o[1] + o[2] / 60 > l[1]), n = Math.max(...hit.map((h) => h[1])) + 1, tall = (l[2] / 60) * (mine.room === 'roomy' ? 72 : 48), c = mine.colour === 'teacher' ? `var(--c${l[3] + 1})` : mine.colour === 'room' ? `var(--c${[1, 2, 6][l[4]]})` : 'var(--text-muted)';
-      return `<div class="lesson" style="--_c:${c};top:calc(${l[1] - a} * var(--hour));height:calc(${l[2] / 60} * var(--hour) - 2px);left:${(k / n) * 100}%;width:calc(${100 / n}% - 4px)"><b>${esc(l[5])}</b>${tall > 34 ? `<span>${hour(l[1])}, ${TEACHERS[l[3]]}</span>` : ''}${tall > 52 ? `<span>${ROOMS[l[4]]}</span>` : ''}</div>`; }).join('')}</div>`; });
-  const name = (d, long) => D.DAYS[(d + 8) % 7].slice(0, long ? 9 : 3);
-  $('#week').innerHTML = `<header aria-hidden="true"></header>${days.map((d) => `<header>${name(d)} <span>${D.addDays(start, d).getDate()}</span></header>`).join('')}<div class="hours" aria-hidden="true">${Array.from({ length: b - a }, (_, i) => `<span style="top:calc(${i} * var(--hour))">${hour(a + i)}</span>`).join('')}</div>${cols.join('')}`;
-  $('#days').innerHTML = days.map((d) => `<button type="button" aria-pressed="${d === day}" value="${d}">${name(d)}</button>`).join('');
+let page = 0;
+const day = (d) => (mine.dates === 'text' ? D.text(d) : `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`);
+const money = (n) => `$${n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+function table() {
+  const q = $('#find').value.trim().toLowerCase(), all = ORDERS.filter((o) => `${o.no} ${o.who} ${o.status[0]}`.toLowerCase().includes(q)), per = +mine.per, last = Math.max(0, Math.ceil(all.length / per) - 1); page = Math.min(page, last);
+  const list = all.slice(page * per, page * per + per);
+  $('#work').classList.toggle('is-large', mine.size === 'large'); $('#table').className = `ui-table ui-table--reflow${{ small: ' ui-table--compact', roomy: ' ui-table--roomy' }[mine.rows] ?? ''}`;
+  $('#table').innerHTML = `<thead><tr><th>Order</th><th>Customer</th><th>Date</th>${mine.items ? '<th class="is-num">Items</th>' : ''}${mine.shipping ? '<th>Shipping</th>' : ''}<th>Status</th><th class="is-num">Total</th></tr></thead><tbody>${list.map((o) => `<tr><td>${o.no}</td><td data-m="title"><b style="font-weight:var(--fw-medium)">${esc(o.who)}</b></td><td data-m="meta">${day(o.date)}</td>${mine.items ? `<td class="is-num">${o.items}</td>` : ''}${mine.shipping ? `<td>${o.ship}</td>` : ''}<td data-m="status"><span class="ui-badge${o.status[1] ? ` ui-badge--${o.status[1]}` : ''}">${o.status[0]}</span></td><td class="is-num" data-m="end">${money(o.total)}</td></tr>`).join('') || '<tr><td colspan="7" data-m="title">No orders match your search.</td></tr>'}</tbody>`;
+  $('#count').textContent = all.length ? `${page * per + 1} to ${page * per + list.length} of ${all.length}` : ''; $('#prev').disabled = !page; $('#next').disabled = page >= last;
 }
-$('#days').addEventListener('ui:change', (e) => { day = +e.detail.value; week(); $('#days [aria-pressed="true"]').focus({ focusVisible: false }); });
-$('#today').onclick = () => { shift = 0; week(); ui.say($('#when').textContent); }; $('#next').onclick = () => { shift++; week(); ui.say($('#when').textContent); }; $('#prev').onclick = () => { shift--; week(); ui.say($('#when').textContent); };
+$('#find').oninput = () => { page = 0; table(); }; $('#next').onclick = () => { page++; table(); }; $('#prev').onclick = () => { page--; table(); };
 
 /* ---- the window ---- */
 let part = 'look', rec = null, clash = null, undo = null, note = '', pushed = false;
 const seg = (id, label, opts, help = '') => `<div class="set"><div class="t" id="l-${id}">${label}${help && `<div class="ui-help">${help}</div>`}</div><div class="ui-segment" role="group" aria-labelledby="l-${id}" data-seg="${id}">${opts.map((o) => `<button type="button" value="${o[0]}" aria-pressed="${mine[id] === o[0]}">${o[1]}</button>`).join('')}</div></div>`;
 const sw = (id, label, help = '') => `<label class="set" style="cursor:pointer;flex-wrap:nowrap"><span class="t">${label}${help && `<span class="ui-help" style="display:block">${help}</span>`}</span><input class="ui-switch" type="checkbox" role="switch" data-sw="${id}"${mine[id] ? ' checked' : ''}></label>`;
-const cap = (k) => (k ? `<kbd class="ui-kbd">${esc(ui.keyText(k))}</kbd>` : '<span class="none">No key</span>');
+const cap = (k) => (k ? `<kbd class="ui-kbd">${esc(ui.keyText(k))}</kbd>` : '<span class="none">None</span>');
 const BODY = {
-  look: () => `<fieldset class="themes"><legend>Colours</legend>${[['auto', 'As the computer', '<span class="mini mini--s"><span class="mini mini--l"><i></i><i></i></span><span class="mini mini--d"><i></i><i></i></span></span>'], ['light', 'Light', '<span class="mini mini--l"><i></i><i></i></span>'], ['dark', 'Dark', '<span class="mini mini--d"><i></i><i></i></span>']].map((t) => `<label class="theme">${t[2]}<span><input class="ui-radio" type="radio" name="theme" value="${t[0]}"${mine.theme === t[0] ? ' checked' : ''}>${t[1]}</span></label>`).join('')}</fieldset>${seg('colour', 'Colour lessons by', [['teacher', 'Teacher'], ['room', 'Room'], ['none', 'Nothing']])}`,
-  timetable: () => seg('hours', 'Hours shown', [['after', 'After school'], ['all', 'Whole day']], mine.hours === 'after' ? `From ${hour(14)}. ${LESSONS.filter((l) => l[1] < 14 && (mine.saturday || l[0] < 5)).length} earlier lessons are not shown.` : `From ${hour(8)}`) + seg('room', 'Height of an hour', [['roomy', 'Roomy'], ['small', 'Compact']]) + sw('saturday', 'Show Saturday') + seg('first', 'The week starts on', [['sun', 'Sunday'], ['mon', 'Monday']]) + seg('clock', 'Clock', [['12', '3 pm'], ['24', '15:00']]),
-  sounds: () => sw('cancelled', 'When a family cancels') + sw('message', 'When a message arrives') + `<div class="set"><label class="t" for="vol">Loudness</label><input class="ui-range" type="range" id="vol" min="0" max="100" step="10" value="${mine.volume}"><button class="ui-btn ui-btn--sm" type="button" id="hear"${mine.volume ? '' : ' disabled'}>${ui.icon('play')}Hear it</button></div>`,
-  keys: () => KEYS.map(([id, name]) => `<div class="set key" data-key="${id}"><span class="t">${name}</span>${rec === id ? '<span class="rec" role="status">Press the new key</span><button class="ui-btn ui-btn--sm" type="button" data-stop>Cancel</button>' : `${cap(mine[id])}<button class="ui-btn ui-btn--sm" type="button" data-rec="${id}" aria-label="Change the key for: ${name}">Change</button>`}${clash?.id === id ? `<div class="ui-alert ui-alert--warn" role="alert">${ui.icon('alert')}<div class="ui-alert__body"><p>${esc(ui.keyText(clash.key))} already does “${KEYS.find((k) => k[0] === clash.other)[1]}”.</p><div><button class="ui-btn ui-btn--sm" type="button" data-take>Use it here instead</button><button class="ui-btn ui-btn--sm" type="button" data-rec="${id}">Try another key</button></div></div></div>` : ''}</div>`).join(''),
+  look: () => `<fieldset class="themes"><legend>Theme</legend>${[['auto', 'Same as device', '<span class="mini mini--s"><span class="mini mini--l"><i></i><i></i></span><span class="mini mini--d"><i></i><i></i></span></span>'], ['light', 'Light', '<span class="mini mini--l"><i></i><i></i></span>'], ['dark', 'Dark', '<span class="mini mini--d"><i></i><i></i></span>']].map((t) => `<label class="theme">${t[2]}<span><input class="ui-radio" type="radio" name="theme" value="${t[0]}"${mine.theme === t[0] ? ' checked' : ''}>${t[1]}</span></label>`).join('')}</fieldset>${seg('size', 'Text size', [['normal', 'Normal'], ['large', 'Large']])}`,
+  tables: () => seg('rows', 'Row height', [['small', 'Compact'], ['normal', 'Normal'], ['roomy', 'Tall']]) + seg('per', 'Rows per page', [['10', '10'], ['20', '20']]) + seg('dates', 'Date format', [['text', '28 Dec 2026'], ['num', '28/12/2026']]) + sw('items', 'Show number of items') + sw('shipping', 'Show shipping method'),
+  sounds: () => sw('order', 'New order') + sw('message', 'New customer message') + `<div class="set"><label class="t" for="vol">Volume</label><input class="ui-range" type="range" id="vol" min="0" max="100" step="10" value="${mine.volume}"><button class="ui-btn ui-btn--sm" type="button" id="hear"${mine.volume ? '' : ' disabled'}>${ui.icon('play')}Play</button></div>`,
+  keys: () => KEYS.map(([id, name]) => `<div class="set key" data-key="${id}"><span class="t">${name}</span>${rec === id ? '<span class="rec" role="status">Press a key</span><button class="ui-btn ui-btn--sm" type="button" data-stop>Cancel</button>' : `${cap(mine[id])}<button class="ui-btn ui-btn--sm" type="button" data-rec="${id}" aria-label="Change shortcut: ${name}">Change</button>`}${clash?.id === id ? `<div class="ui-alert ui-alert--warn" role="alert">${ui.icon('alert')}<div class="ui-alert__body"><p>${esc(ui.keyText(clash.key))} is already used for “${KEYS.find((k) => k[0] === clash.other)[1]}”.</p><div><button class="ui-btn ui-btn--sm" type="button" data-take>Use it here</button><button class="ui-btn ui-btn--sm" type="button" data-rec="${id}">Choose another</button></div></div></div>` : ''}</div>`).join(''),
 };
 const changed = () => IN[part].filter((k) => mine[k] !== USUAL[k]);
 function draw(focus) {
   const p = PARTS.find((x) => x.id === part), at = document.activeElement, keep = at?.closest?.('#body') && (at.dataset.sw ? `[data-sw="${at.dataset.sw}"]` : at.closest('[data-seg]') ? `[data-seg="${at.closest('[data-seg]').dataset.seg}"] [aria-pressed="true"]` : at.name === 'theme' ? '[name=theme]:checked' : null);
-  $('#part').textContent = p.name; $('#body').innerHTML = BODY[part]() + `<div class="back"${changed().length || note ? '' : ' hidden'}>${note ? `<span class="ui-muted">${note} </span><button class="ui-btn ui-btn--link" type="button" id="unback">Undo</button>` : '<button class="ui-btn ui-btn--sm" type="button" id="usual">Put these back to the usual</button>'}</div>`;
+  $('#part').textContent = p.name; $('#body').innerHTML = BODY[part]() + `<div class="back"${changed().length || note ? '' : ' hidden'}>${note ? `<span class="ui-muted">${note} </span><button class="ui-btn ui-btn--link" type="button" id="unback">Undo</button>` : '<button class="ui-btn ui-btn--sm" type="button" id="usual">Reset to defaults</button>'}</div>`;
   $$('#parts button').forEach((b) => (b.value === part ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
   const f = focus ? $(focus) : keep && $(keep); f?.focus({ preventScroll: true });
 }
 function use() { // the page behind follows at once
   const dark = matchMedia('(prefers-color-scheme: dark)').matches;
   if (mine.theme !== use.was) { if (use.was) hf.setTheme(mine.theme === 'auto' ? (dark ? 'plain-dark' : host) : mine.theme === 'dark' ? 'plain-dark' : 'plain'); use.was = mine.theme; }
-  $('#mine-key').textContent = mine.kSettings ? ui.keyText(mine.kSettings) : ''; week();
+  $('#mine-key').textContent = mine.kSettings ? ui.keyText(mine.kSettings) : ''; table();
 }
 const set = (k, v, say) => { mine[k] = v; note = ''; use(); draw(); if (say) ui.say(say); };
 $('#parts').innerHTML = PARTS.map((p) => `<li><button class="ui-nav__item" type="button" value="${p.id}">${ui.icon(p.icon)}<span>${p.name}</span><span class="chev">${ui.icon('chevron-right', 'sm')}</span></button></li>`).join('');
-$('#parts').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; part = b.value; rec = clash = null; note = ''; draw(); $('#win').dataset.at = 'pane'; $('#body').scrollTop = 0; history.replaceState(history.state, '', `#your-settings/${part}`); if (phone.matches) $('#part').focus({ focusVisible: false }); };
-$('#up').onclick = () => { $('#win').dataset.at = 'menu'; history.replaceState(history.state, '', '#your-settings'); $(`#parts [value=${part}]`).focus({ focusVisible: false }); };
+$('#parts').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; part = b.value; rec = clash = null; note = ''; draw(); $('#win').dataset.at = 'pane'; $('#body').scrollTop = 0; history.replaceState(history.state, '', `#my-settings/${part}`); if (phone.matches) $('#part').focus({ focusVisible: false }); };
+$('#up').onclick = () => { $('#win').dataset.at = 'menu'; history.replaceState(history.state, '', '#my-settings'); $(`#parts [value=${part}]`).focus({ focusVisible: false }); };
 $('#body').addEventListener('ui:change', (e) => { const s = e.target.closest('[data-seg]'); if (s) set(s.dataset.seg, e.detail.value, `${s.previousElementSibling.firstChild.textContent}: ${e.target.textContent}`); });
 $('#body').addEventListener('change', (e) => { if (e.target.dataset.sw) set(e.target.dataset.sw, e.target.checked); else if (e.target.name === 'theme') set('theme', e.target.value); else if (e.target.id === 'vol') { mine.volume = +e.target.value; $('#hear').disabled = !mine.volume; chime(); $('.back').hidden = !changed().length; } });
 $('#body').addEventListener('click', (e) => {
   const on = (q) => e.target.closest(q);
   if (on('#hear')) chime();
-  if (on('#usual')) { undo = { ...mine }; IN[part].forEach((k) => { mine[k] = USUAL[k]; }); note = 'Back to the usual.'; use(); draw('#unback'); ui.say(note); }
-  else if (on('#unback')) { Object.assign(mine, undo); note = ''; use(); draw('#usual'); ui.say('Your own settings are back.'); }
+  if (on('#usual')) { undo = { ...mine }; IN[part].forEach((k) => { mine[k] = USUAL[k]; }); note = 'Reset to defaults.'; use(); draw('#unback'); ui.say(note); }
+  else if (on('#unback')) { Object.assign(mine, undo); note = ''; use(); draw('#usual'); ui.say('Your settings are back.'); }
   else if (on('[data-rec]')) { rec = on('[data-rec]').dataset.rec; clash = null; draw('[data-stop]'); }
   else if (on('[data-stop]')) { const id = rec; rec = null; draw(`[data-rec="${id}"]`); }
-  else if (on('[data-take]')) { const c = clash; clash = null; mine[c.other] = ''; mine[c.id] = c.key; use(); draw(`[data-rec="${c.id}"]`); ui.say(`${ui.keyText(c.key)} set. The other one has no key now.`); }
+  else if (on('[data-take]')) { const c = clash; clash = null; mine[c.other] = ''; mine[c.id] = c.key; use(); draw(`[data-rec="${c.id}"]`); ui.say(`${ui.keyText(c.key)} set. The other shortcut has no key now.`); }
 });
 function chime() { try { const c = chime.c ??= new AudioContext(), t = c.currentTime; [660, 880].forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t + i * .13); g.gain.linearRampToValueAtTime(mine.volume / 500, t + i * .13 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i * .13 + .4); o.connect(g).connect(c.destination); o.start(t + i * .13); o.stop(t + i * .13 + .45); }); } catch { /* no sound here */ } }
 
 /* ---- open and close: the window has its own address, so Back closes it ---- */
-function openWin(p, quiet) { if ($('#win').open) return; part = p ?? part; note = ''; rec = clash = null; $('#win').dataset.at = p && !phone.matches || quiet ? 'pane' : 'menu'; draw(); if (!quiet) { history.pushState({ win: 1 }, '', `#your-settings${phone.matches ? '' : `/${part}`}`); pushed = true; } ui.open('win', $$('.me').find((b) => b.offsetParent)); document.activeElement.blur(); (!phone.matches ? $(`#parts [value=${part}]`) : quiet && p ? $('#part') : $('.side button[value]')).focus({ focusVisible: false }); }
+function openWin(p, quiet) { if ($('#win').open) return; part = p ?? part; note = ''; rec = clash = null; $('#win').dataset.at = p && !phone.matches || quiet ? 'pane' : 'menu'; draw(); if (!quiet) { history.pushState({ win: 1 }, '', `#my-settings${phone.matches ? '' : `/${part}`}`); pushed = true; } ui.open('win', $$('.me').find((b) => b.offsetParent)); document.activeElement.blur(); (!phone.matches ? $(`#parts [value=${part}]`) : quiet && p ? $('#part') : $('.side button[value]')).focus({ focusVisible: false }); }
 const shut = () => $('#win').close();
-$('#win').addEventListener('close', () => { rec = clash = null; if (pushed) { pushed = false; history.back(); } else if (location.hash.startsWith('#your-settings')) history.replaceState(null, '', location.pathname + location.search); });
-addEventListener('popstate', () => { if ($('#win').open && !location.hash.startsWith('#your-settings')) { pushed = false; shut(); } });
+$('#win').addEventListener('close', () => { rec = clash = null; if (pushed) { pushed = false; history.back(); } else if (location.hash.startsWith('#my-settings')) history.replaceState(null, '', location.pathname + location.search); });
+addEventListener('popstate', () => { if ($('#win').open && !location.hash.startsWith('#my-settings')) { pushed = false; shut(); } });
 $$('[data-shut]').forEach((b) => { b.onclick = shut; });
 $('#open-mine').onclick = () => setTimeout(() => openWin(part));
 $$('[data-far]').forEach((b) => { b.onclick = () => ui.toast(`${b.dataset.far} would open here.`, { kind: 'info', ms: 3000 }); });
@@ -162,20 +145,20 @@ document.addEventListener('keydown', (e) => {
   if (rec) {
     if (e.key === 'Tab' || /^(Shift|Control|Alt|Meta)$/.test(e.key)) return; if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-stop]')) return;
     e.preventDefault(); e.stopPropagation(); const id = rec; rec = null; if (e.key === 'Escape') return draw(`[data-rec="${id}"]`);
-    if (e.metaKey || e.ctrlKey || e.altKey || e.key.length > 1) { rec = id; ui.toast('Choose one letter, number or sign.', { kind: 'warn', ms: 3500 }); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey || e.key.length > 1) { rec = id; ui.toast('Press a single letter, number or symbol.', { kind: 'warn', ms: 3500 }); return; }
     const key = e.key.toLowerCase(), other = KEYS.find((k) => k[0] !== id && mine[k[0]] === key)?.[0];
     if (other) { clash = { id, key, other }; draw('[data-take]'); return; } mine[id] = key; note = ''; use(); draw(`[data-rec="${id}"]`); ui.say(`${ui.keyText(key)} set`); return;
   }
   if ($('#win').open || $('.ui-menu:popover-open') || e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input, textarea, select')) return;
   const k = KEYS.find((x) => mine[x[0]] === e.key.toLowerCase()); if (!k) return; e.preventDefault();
-  ({ kToday: () => $('#today').click(), kNext: () => $('#next').click(), kPrev: () => $('#prev').click(), kSettings: () => openWin(part) })[k[0]]();
+  ({ kFind: () => $('#find').focus(), kNext: () => $('#next').click(), kPrev: () => $('#prev').click(), kSettings: () => openWin(part) })[k[0]]();
 }, true);
 
 const st = ui.state;
-if (st === 'changed') Object.assign(mine, { colour: 'room', room: 'small', hours: 'all' });
+if (st === 'changed') Object.assign(mine, { rows: 'small', per: '20', shipping: false });
 use();
-if (st !== 'closed') openWin(st === 'section' || st === 'changed' ? 'timetable' : st === 'key-taken' ? 'keys' : 'look', st !== 'default' && st !== 'open' || !phone.matches);
-if (st === 'key-taken') { clash = { id: 'kNext', key: 't', other: 'kToday' }; draw(); }
+if (st !== 'closed') openWin(st === 'section' || st === 'changed' ? 'tables' : st === 'key-taken' ? 'keys' : 'look', st !== 'default' && st !== 'open' || !phone.matches);
+if (st === 'key-taken') { clash = { id: 'kNext', key: 'p', other: 'kPrev' }; draw(); }
 })();
 </script>
 </body>

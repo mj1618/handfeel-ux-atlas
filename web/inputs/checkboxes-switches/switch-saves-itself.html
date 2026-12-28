@@ -28,7 +28,8 @@
   .set__said .ui-spinner { width: 14px; height: 14px; }
   .set__fixed { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); grid-column: 2 / span 2; }
   .set__more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--sp-3); margin-top: 14px; }
-  .set__more .ui-error { flex: 1 1 260px; align-items: flex-start; }
+  .set__more .ui-error, .set__again { flex: 1 1 260px; align-items: flex-start; }
+  .set__again { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
   .set__note { margin: 10px 0 0; font-size: var(--fs-13); display: flex; gap: 6px; line-height: 18px; }
   .set__note .ui-icon { color: var(--warn); margin-top: 1px; }
   label.set__main + .set__note { margin-top: 14px; }
@@ -83,7 +84,7 @@
   }
   async function save(r) {
     r.busy = true; const asked = r.want, retry = $('[data-again]', r.extra);
-    if (retry) retry.setAttribute('aria-busy', true); else r.extra.innerHTML = '';
+    if (retry) { retry.setAttribute('aria-busy', true); const p = $('.ui-error', r.extra); p.style.minHeight = `${p.offsetHeight}px`; p.className = 'set__again'; p.textContent = 'Trying again'; } else r.extra.innerHTML = '';
     say(r, ''); const slow = setTimeout(() => say(r, 'busy'), 300);
     await wait(700); clearTimeout(slow); r.busy = false;
     if (r.fails > 0) { r.fails--; if (r.want === asked) return failed(r); }

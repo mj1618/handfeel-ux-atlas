@@ -39,7 +39,7 @@
   .n__go b { font-weight: var(--fw-medium); } .n__text { flex: 1; min-width: 0; } .n__go > time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .n__sub { color: var(--text-muted); font-size: var(--fs-13); }
   @media (max-width: 640px) {
     .q__head { display: grid; gap: 0; }
-    .q__do.is-asked { display: grid; grid-template-columns: 1fr 1fr; } .q__do.is-asked > .is-wide, .q__do.is-asked > [data-ask] { grid-column: 1 / -1; } .q__do.is-asked { grid-column: 1 / -1; }
+    .q__do.is-asked { display: grid; grid-template-columns: 1fr 1fr; } .q__do.is-asked > .is-wide, .q__do.is-asked:has(.is-wide) > [data-no], .q__do.is-asked > [data-ask] { grid-column: 1 / -1; } .q__do.is-asked { grid-column: 1 / -1; }
     .q__do .ui-btn, .q__said { --_h: var(--h-lg); min-height: var(--h-lg); }
     .q__form { grid-column: 1 / -1; }
   }
@@ -200,7 +200,7 @@
   function decide() {
     const a = ASKS.find((x) => `thing/${x.thing}` === route); if (!a?.look) return; const box = document.createElement('div'); box.className = 'ui-row ui-row--wrap'; const done = a.said;
     box.innerHTML = done ? `<span class="q__said">${esc(done.words)}</span><button class="ui-btn ui-btn--ghost" data-q="undo">Undo</button>` : '<button class="ui-btn ui-btn--primary" data-q="yes">Approve $4,860.00</button><button class="ui-btn" data-q="no">Decline</button>';
-    $('.rec .ui-dl').after(box); box.onclick = (e) => { const v = e.target.closest('[data-q]')?.dataset.q; if (!v) return; a.said = v === 'undo' ? null : { yes: v === 'yes', told: true, words: v === 'yes' ? 'You approved $4,860.00' : 'You declined $4,860.00' }; box.remove(); decide(); bell(); ui.say(a.said?.words ?? 'Waiting for your answer again'); $('.rec h1').focus({ preventScroll: true }); };
+    $('.rec .ui-dl').after(box); box.onclick = (e) => { const v = e.target.closest('[data-q]')?.dataset.q; if (!v) return; a.said = v === 'undo' ? null : { yes: v === 'yes', told: true, words: v === 'yes' ? 'You approved $4,860.00' : 'You declined $4,860.00' }; a.old = !!a.said; box.remove(); decide(); bell(); ui.say(a.said?.words ?? 'Waiting for your answer again'); $('.rec h1').focus({ preventScroll: true }); };
   }
 
   /* ---------- Start ---------- */

@@ -386,6 +386,7 @@
      Used by comboboxes, launchers, mention and slash menus. Returns { set, refresh, active }. */
   function listbox(input, list, { pick, first = true, follow = false } = {}) {
     let cur = null;
+    if (list !== input && !list.hasAttribute('tabindex')) list.tabIndex = -1; // a list that scrolls is otherwise a Tab stop of its own
     const all = () => $$('[role="option"]', list).filter((o) => !o.hidden && !o.closest('[hidden]') && o.getAttribute('aria-disabled') !== 'true');
     const set = (o, reveal = true) => {
       if (cur) { cur.classList.remove('is-active'); if (follow) cur.setAttribute('aria-selected', false); }

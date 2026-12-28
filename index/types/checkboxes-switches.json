@@ -12,7 +12,16 @@
   "checkbox group",
   "on off switch",
   "select all",
-  "tri-state checkbox"
+  "tri-state checkbox",
+  "indeterminate checkbox",
+  "parent checkbox",
+  "autosave toggle",
+  "conditional fields",
+  "progressive disclosure",
+  "temporary toggle",
+  "snooze",
+  "none of the above",
+  "exclusive checkbox"
  ],
  "tags": [
   "settings",
@@ -59,6 +68,7 @@
    "Way back after a mistake",
    "What an untouched one means",
    "Room it takes",
+   "All or none at once",
    "What you have to build"
   ],
   "rows": {
@@ -68,6 +78,7 @@
     "Press it again",
     "Off, or the default",
     "One row each",
+    "No, one press each",
     "Saving, slow and failed for every row"
    ],
    "ticks-with-select-all": [
@@ -76,6 +87,7 @@
     "Second press on the parent, or do not save",
     "Not chosen",
     "One line each, groups side by side",
+    "All in one press; none cannot be sent",
     "Three-state parents and their memory"
    ],
    "switch-opens-its-settings": [
@@ -84,6 +96,7 @@
     "Turn it off, the details are kept",
     "Off, nothing to answer",
     "One row, then a panel",
+    "No, one press each",
     "Good defaults, and saving per field"
    ],
    "on-for-a-while": [
@@ -92,6 +105,7 @@
     "Switch off, then Undo if that was wrong",
     "Off, as normal",
     "One row and a menu",
+    "No; off is one press each, on is two",
     "A timer on the server that ends it"
    ],
    "none-of-these": [
@@ -100,6 +114,7 @@
     "Put them back",
     "Not answered, and it says so",
     "One line each, plus one",
+    "None in one press; all one by one",
     "A stored difference between none and empty"
    ]
   }
@@ -204,7 +219,7 @@
  "variants": [
   {
    "id": "switch-saves-itself",
-   "name": "Switch that saves itself",
+   "name": "Instant toggle switch",
    "usefulness": 92,
    "idea": "Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved.",
    "bestFor": "Independent settings that can be reversed: notifications, features, devices",
@@ -237,7 +252,7 @@
      "If the answer takes longer than 0.3 s, a spinner and Saving appear beside the switch",
      "On success a tick and Saved appear for 2 s, then the place is empty again",
      "On failure the switch slides back to what is true, and a line opens under the row: The heating controller did not answer, so this is still off. Try again",
-     "Try again moves the switch and shows its own progress. The error line stays until the answer is in, so the row does not jump twice"
+     "Try again moves the switch and shows its own progress. The error becomes Trying again in the same space until the answer is in: a switch that is on must never stand above a line that says it is off"
     ],
     "behaviour": [
      "One request at a time per switch. Presses during a save are allowed; when the answer comes, the last position is sent if it differs from what was saved",
@@ -322,11 +337,15 @@
    ],
    "path": "web/inputs/checkboxes-switches/switch-saves-itself.html",
    "preview": "web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg",
+   "previewSize": [
+    904,
+    709
+   ],
    "previewPhone": "web/inputs/checkboxes-switches/previews/switch-saves-itself-phone.jpg"
   },
   {
    "id": "ticks-with-select-all",
-   "name": "Ticks with select all",
+   "name": "Checkbox group with select all",
    "usefulness": 88,
    "idea": "A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next.",
    "bestFor": "Grouped lists of about 6 to 40 where people take most or all, sent with one button",
@@ -340,7 +359,7 @@
     "costs": [
      "Three states are harder to explain than two",
      "Unsaved picks are lost if the page is left",
-     "Long groups push the button off the screen"
+     "It cannot say none on purpose: an empty form is refused"
     ]
    },
    "seenIn": [
@@ -366,7 +385,7 @@
      "A parent shows a tick when every option that can be chosen is chosen, a dash when some are, and nothing when none are",
      "Options that cannot be chosen are never counted and never ticked by a parent",
      "Only the last parent pressed remembers, and only until something else is pressed. After that a full parent goes to none",
-     "Shift and a click gives everything between the last option pressed and this one the same state",
+     "Shift and a click, on the box or its label, gives everything between the last option pressed and this one the same state. Labels cannot be selected as text, or the browser drops that click",
      "Options stay in the order of the place or the paper, not chosen first, so nothing moves while ticking",
      "Beyond about 40, or if people know the name, put a search above or use a multi-select"
     ],
@@ -385,7 +404,7 @@
      "Shift+click: a run of options",
      "Enter: send the form"
     ],
-    "phone": "Groups stack with full-width rows of at least 44 px. The foot sticks to the bottom of the screen, so the count and the button are always in view.",
+    "phone": "Groups stack with full-width rows of at least 44 px. The foot sticks to the bottom of the screen, so the count and the button are always in view. After saving, the page stays where it was.",
     "a11y": [
      "Native checkboxes. A parent uses the indeterminate state and is described by its count",
      "Each group is a fieldset with a legend; its parent is named All of Upstairs",
@@ -442,11 +461,15 @@
    ],
    "path": "web/inputs/checkboxes-switches/ticks-with-select-all.html",
    "preview": "web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg",
+   "previewSize": [
+    904,
+    529
+   ],
    "previewPhone": "web/inputs/checkboxes-switches/previews/ticks-with-select-all-phone.jpg"
   },
   {
    "id": "switch-opens-its-settings",
-   "name": "Switch that opens its settings",
+   "name": "Switch that reveals its settings",
    "usefulness": 66,
    "idea": "Turning it on works at once with sensible answers and unfolds them to adjust. Turning it off keeps them for next time.",
    "bestFor": "Features with two to four settings of their own, such as online booking or deposits",
@@ -487,6 +510,7 @@
      "Four fields at most. With more, keep the two that matter and link to a page",
      "If a save fails, do as a switch that saves itself does: go back to what is true and say why",
      "No switches inside the panel that open further panels",
+     "The example line keeps its height when its text gets shorter, so the rows below stay put while a field is edited",
      "Turning it off changes nothing that has already happened: bookings that were made stay"
     ],
     "states": [
@@ -550,11 +574,15 @@
    ],
    "path": "web/inputs/checkboxes-switches/switch-opens-its-settings.html",
    "preview": "web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg",
+   "previewSize": [
+    664,
+    503
+   ],
    "previewPhone": "web/inputs/checkboxes-switches/previews/switch-opens-its-settings-phone.jpg"
   },
   {
    "id": "on-for-a-while",
-   "name": "On for a while",
+   "name": "Timed switch with an end date",
    "usefulness": 48,
    "idea": "Switching on asks until when, so it goes back by itself and nobody has to remember it.",
    "bestFor": "Away notes, maintenance, closures, muted alerts and temporary access",
@@ -590,7 +618,7 @@
      "At the end it switches itself off, and the line says when: Stopped working by itself today, 2:00 pm"
     ],
     "behaviour": [
-     "Escape or a press outside leaves it off",
+     "Escape, a press outside or a second press on the switch closes the menu and leaves it off",
      "Choices that have already passed are left out: no Tonight at 11:30 pm",
      "Offer ends that people say out loud (tonight, next Monday), or lengths for short things (1 hour, 2 hours). Two or three, not eight",
      "An end left open is last and apart. It comes with a reminder: We ask every Monday",
@@ -604,7 +632,7 @@
      "Choosing: the menu is open and the switch is still off",
      "On until a time: the end, the time left, Change",
      "On with no end: Closed until you open it, and No end date",
-     "Off early: what is true now, and Undo until something else is changed",
+     "Off early: what is true now, and Undo until this switch is used again",
      "Ended by itself: when it happened"
     ],
     "keyboard": [
@@ -668,11 +696,15 @@
    ],
    "path": "web/inputs/checkboxes-switches/on-for-a-while.html",
    "preview": "web/inputs/checkboxes-switches/previews/on-for-a-while.jpg",
+   "previewSize": [
+    504,
+    367
+   ],
    "previewPhone": "web/inputs/checkboxes-switches/previews/on-for-a-while-phone.jpg"
   },
   {
    "id": "none-of-these",
-   "name": "None of these",
+   "name": "Checkboxes with None of these",
    "usefulness": 40,
    "idea": "A last option set apart says no on purpose, so an empty answer is never mistaken for one.",
    "bestFor": "Health, safety, legal and insurance questions where a no has to be on record",
@@ -704,9 +736,9 @@
     "flow": [
      "At first nothing is ticked, and the foot says Not answered yet",
      "Tick some: 2 ticked. We ask about each one next.",
-     "Tick None of these: the others are unticked, and the foot says Candles and Alcohol were unticked. Put them back",
-     "Tick something while None is ticked: None is unticked, and the foot says so",
-     "Continue with nothing ticked: the message appears above the first option, and focus goes to that option",
+     "Tick None of these: the others are unticked, and the foot says Candles and Alcohol unticked. Put them back. Three or more become a number: 5 unticked",
+     "Tick something while None is ticked: None is unticked, and the foot says 1 ticked, None of these unticked",
+     "Continue with nothing ticked: the message takes the place of the hint above the options, and focus goes to the first one",
      "Continue with an answer: the summary shows None of these as the answer, with Change, next to questions that say Not answered yet"
     ],
     "behaviour": [
@@ -714,7 +746,7 @@
      "Never ticked beforehand, not even from last time",
      "None stands last and apart, so the list is passed on the way to it",
      "Put them back works until the next tick",
-     "The error goes away with the first tick, not with the next Continue",
+     "The error goes away with the first tick, not with the next Continue. Hint and error share one space, so no box moves under the next press",
      "Store three things: which were ticked, that none was ticked, or that it was never answered. Keep who answered, and when",
      "Change opens the question with the answer as it was"
     ],
@@ -731,9 +763,9 @@
      "Space: tick or untick",
      "Enter: continue"
     ],
-    "phone": "One column, with whole rows as targets of at least 44 px. The line about the answer goes above a full-width Continue and has room for two lines, so the button does not move.",
+    "phone": "One column, with whole rows as targets of at least 44 px. The line about the answer goes above a full-width Continue and always has the height of its link, so the button does not move.",
     "a11y": [
-     "Fieldset and legend hold the question; the hint and the error describe the group",
+     "Fieldset and legend hold the question; the hint, or the error in its place, describes the group",
      "None is a checkbox like the others, not a radio button",
      "What was unticked is announced, because it happened away from the focus",
      "The word or is read out, so the change of rule can be heard"
@@ -787,6 +819,10 @@
    ],
    "path": "web/inputs/checkboxes-switches/none-of-these.html",
    "preview": "web/inputs/checkboxes-switches/previews/none-of-these.jpg",
+   "previewSize": [
+    584,
+    666
+   ],
    "previewPhone": "web/inputs/checkboxes-switches/previews/none-of-these-phone.jpg"
   }
  ],

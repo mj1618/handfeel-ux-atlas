@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Settings: find the setting</title>
+<title>Searchable settings</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -46,14 +46,14 @@
 </head>
 <body>
 <header class="ui-navbar">
-  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--square ui-avatar--mark ui-avatar--sm" aria-hidden="true">H</span>Hornbeam</a>
-  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#timetable">Timetable</a><a class="ui-tab" href="#pupils">Pupils</a><a class="ui-tab" href="#teachers">Teachers</a><a class="ui-tab" href="#invoices">Invoices</a><a class="ui-tab" href="#settings" aria-current="page">Settings</a></nav>
-  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--2" role="img" aria-label="Ines Faulkner">IF</span></div>
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--square ui-avatar--mark ui-avatar--sm" aria-hidden="true">N</span>Northfield</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#orders">Orders</a><a class="ui-tab" href="#products">Products</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#reports">Reports</a><a class="ui-tab" href="#settings" aria-current="page">Settings</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--2" role="img" aria-label="Emma Clarke">EC</span></div>
 </header>
-<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Main menu"><svg class="ui-icon" aria-hidden="true"><use href="#i-menu"/></svg></button><span class="ui-truncate">Hornbeam</span></div>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Main menu"><svg class="ui-icon" aria-hidden="true"><use href="#i-menu"/></svg></button><span class="ui-truncate">Northfield</span></div>
 <main class="page">
   <div class="find" id="find" role="search"><h1>Settings</h1>
-    <div class="ui-control ui-control--xl"><svg class="ui-icon" aria-hidden="true"><use href="#i-search"/></svg><input class="ui-input" id="q" type="text" inputmode="search" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="What do you want to change?" aria-label="Find a setting" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="clear" aria-label="Clear" hidden><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-x"/></svg></button><kbd class="ui-kbd" id="slash">/</kbd></div>
+    <div class="ui-control ui-control--xl"><svg class="ui-icon" aria-hidden="true"><use href="#i-search"/></svg><input class="ui-input" id="q" type="text" inputmode="search" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="Search settings" aria-label="Find a setting" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="clear" aria-label="Clear" hidden><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-x"/></svg></button><kbd class="ui-kbd" id="slash">/</kbd></div>
   </div>
   <div class="map" id="map"></div>
   <div class="found" id="found" hidden><div class="ui-listbox" id="list" role="listbox" aria-label="Settings found"></div><div class="none" id="none" hidden></div></div>
@@ -61,21 +61,19 @@
 </main>
 <script>
 (() => {
-/* The school's settings. Every option of this type shows the same ones. */
-const HOURS = ['7:00 am', '8:00 am', '9:00 am', '2:00 pm', '3:00 pm', '6:00 pm', '7:00 pm', '8:00 pm', '9:00 pm'];
+/* The settings of an online shop. Every option of this type shows the same ones. */
 const TOPICS = [
-  { id: 'lessons', part: 'Teaching', name: 'Lessons', icon: 'clock', lead: 'Used for every new booking. Lessons already booked stay as they are.' },
-  { id: 'cancelling', part: 'Teaching', name: 'Cancelling', icon: 'calendar', lead: 'What happens when a lesson does not go ahead.' },
-  { id: 'terms', part: 'Teaching', name: 'Terms and holidays', icon: 'calendar-check', lead: 'When the school is open. Weekly lessons are only booked inside a term.' },
-  { id: 'rooms', part: 'Teaching', name: 'Rooms', icon: 'map-pin', lead: 'Rules for the front room, the drum cellar and the annexe.' },
-  { id: 'families', part: 'Families', name: 'Pupils and families', icon: 'users', lead: 'Joining the school, and what you need to know about each pupil.' },
-  { id: 'payments', part: 'Families', name: 'Payments', icon: 'receipt', lead: 'Used from the next invoice on. Invoices already sent do not change.' },
-  { id: 'reminders', part: 'Families', name: 'Reminders', icon: 'bell', lead: 'Messages that go out without anybody pressing send.' },
-  { id: 'school', part: 'The school', name: 'School details', icon: 'building', lead: 'Shown to families on invoices, reminders and the booking page.' },
-  { id: 'teachers', part: 'The school', name: 'Teachers', icon: 'user', lead: 'What the 6 teachers can see and do.' },
-  { id: 'privacy', part: 'The school', name: 'Privacy and records', icon: 'shield', lead: 'How long you keep things, and how to take them with you.' },
+  { id: 'general', part: 'Store', name: 'General', icon: 'store', lead: 'Your store’s details and formats.' },
+  { id: 'taxes', part: 'Store', name: 'Taxes', icon: 'percent', lead: 'Applies to new orders. Existing orders do not change.' },
+  { id: 'inventory', part: 'Store', name: 'Inventory', icon: 'box', lead: 'How stock is counted and shown.' },
+  { id: 'checkout', part: 'Selling', name: 'Checkout', icon: 'cart', lead: 'What customers fill in when they buy.' },
+  { id: 'payments', part: 'Selling', name: 'Payments', icon: 'card', lead: 'How customers can pay you.' },
+  { id: 'shipping', part: 'Selling', name: 'Shipping', icon: 'truck', lead: 'Applies to new orders. Existing orders do not change.' },
+  { id: 'returns', part: 'Selling', name: 'Returns', icon: 'undo', lead: 'Shown to customers before they buy.' },
+  { id: 'notifications', part: 'Selling', name: 'Notifications', icon: 'bell', lead: 'Emails that are sent automatically.' },
+  { id: 'team', part: 'Account', name: 'Team and security', icon: 'users', lead: 'Applies to all 8 people on your team.' },
+  { id: 'privacy', part: 'Account', name: 'Data and privacy', icon: 'shield', lead: 'What you store about customers, and for how long.' },
 ];
-const OWNER = 'Only the owner, Tobias Wren, can change this.';
 const P = (topic, group, intro, list) => list.map((s) => ({ topic, group, intro, ...s }));
 const pick = (id, name, value, options, more) => ({ id, name, kind: 'pick', value, options: options.map((o) => [].concat(o)), ...more });
 const num = (id, name, value, unit, min, max, more) => ({ id, name, kind: 'num', value, unit, min, max, ...more });
@@ -83,127 +81,117 @@ const yes = (id, name, value, more) => ({ id, name, kind: 'switch', value, ...mo
 const text = (id, name, value, more) => ({ id, name, kind: 'text', value, ...more });
 const dates = (id, name, value, more) => ({ id, name, kind: 'range', value, ...more });
 const SETTINGS = [
-  ...P('lessons', 'Length and times', 'What a new booking starts with.', [
-    pick('lesson-length', 'Lesson length', '30', [['20', '20 minutes'], ['30', '30 minutes'], ['45', '45 minutes'], ['60', '1 hour']], { half: 1, words: 'duration how long minutes half hour', by: 'Tobias Wren', on: '12 Dec' }),
-    num('gap', 'Gap between lessons', '5', 'minutes', 0, 30, { half: 1, words: 'break buffer changeover pause' }),
-    pick('open-from', 'First lesson', '8:00 am', HOURS.slice(0, 4), { half: 1, words: 'opening hours open start morning earliest' }),
-    pick('open-to', 'Last lesson ends', '8:00 pm', HOURS.slice(5), { half: 1, words: 'closing hours close evening latest finish' }),
+  ...P('general', 'Store details', 'Shown to customers on receipts and in emails.', [
+    text('store-name', 'Store name', 'Northfield Supply Co.', { must: 1, words: 'company business title brand' }),
+    text('email', 'Contact email', 'support@northfield.example', { half: 1, must: 1, email: 1, words: 'address reply sender support' }),
+    text('phone', 'Phone', '02 5550 0142', { half: 1, words: 'number telephone call contact' }),
+    text('address', 'Address', 'Level 2, 118 Harbour Street, Sydney NSW 2000', { words: 'location street where' }),
   ]),
-  ...P('lessons', 'Trial lessons', 'A first lesson before a family signs up.', [
-    yes('trial', 'Offer a trial lesson', true, { help: 'Shows “Book a trial” on your public page.', words: 'try free taster first' }),
-    pick('trial-price', 'Price of a trial', 'half', [['free', 'Free'], ['half', 'Half price'], ['full', 'Full price']], { needs: 'trial', half: 1, words: 'cost taster discount' }),
+  ...P('general', 'Formats', 'Used in the admin and in reports.', [
+    pick('timezone', 'Time zone', 'syd', [['syd', 'Sydney (GMT+11)'], ['bne', 'Brisbane (GMT+10)'], ['adl', 'Adelaide (GMT+10:30)'], ['per', 'Perth (GMT+8)']], { half: 1, words: 'clock hours region', by: 'David Chen', on: '12 Dec' }),
+    pick('weight', 'Weight unit', 'kg', [['kg', 'Kilograms'], ['lb', 'Pounds']], { half: 1, words: 'measure metric imperial units' }),
+    text('order-prefix', 'Order number starts with', 'NF-', { half: 1, words: 'prefix format id', help: 'For example NF-1042.' }),
+    pick('currency', 'Currency', 'aud', [['aud', 'Australian dollar (AUD)'], ['nzd', 'New Zealand dollar (NZD)']], { half: 1, lock: 'fixed', words: 'money dollars' }),
   ]),
-  ...P('lessons', 'Groups and online', 'Other ways to teach.', [
-    num('group-max', 'Most pupils in a group', '4', 'pupils', 2, 12, { half: 1, words: 'class size limit number of people shared' }),
-    yes('online', 'Online lessons', true, { help: 'Families get a video link with their reminder.', words: 'video call remote zoom distance' }),
-    yes('recording', 'Record online lessons', false, { lock: 'plan', help: 'Families can watch a lesson again for 30 days.', words: 'video replay watch again' }),
+  ...P('taxes', 'Sales tax', 'Calculated at checkout.', [
+    num('tax-rate', 'Tax rate', '10', '%', 0, 40, { half: 1, words: 'gst vat percentage' }),
+    text('tax-number', 'Tax number', '51 824 753 556', { half: 1, words: 'abn vat gst registration invoice' }),
+    yes('tax-included', 'Prices include tax', true, { help: 'Customers see $110, not $100 plus tax.', words: 'gst vat gross net' }),
+    yes('tax-shipping', 'Charge tax on shipping', true, { words: 'gst vat delivery postage' }),
   ]),
-  ...P('cancelling', 'When a family cancels', 'Families see these rules before they book.', [
-    pick('notice', 'Free to cancel until', '24', [['12', '12 hours before'], ['24', 'The day before'], ['48', '2 days before'], ['168', 'A week before']], { half: 1, words: 'late cancellation notice deadline short how much warning', by: 'Tobias Wren', on: '3 Nov' }),
-    pick('late-charge', 'Cancelling late', 'full', [['full', 'Costs the full price'], ['half', 'Costs half'], ['none', 'Costs nothing']], { half: 1, words: 'cancellation fee charge no-show missed less than a day' }),
-    yes('makeup', 'Make-up lessons', true, { help: 'A lesson cancelled in time can be taken on another day.', words: 'catch up replacement reschedule missed' }),
-    num('makeup-days', 'Use a make-up within', '60', 'days', 7, 365, { needs: 'makeup', half: 1, words: 'expire replacement credit' }),
+  ...P('inventory', 'Stock', 'Applies to all products.', [
+    yes('oversell', 'Keep selling when out of stock', false, { help: 'Customers see “Ships later”.', words: 'backorder preorder zero sold out' }),
+    yes('show-stock', 'Show stock on product pages', true, { help: 'For example “6 left”.', words: 'quantity count availability' }),
+    num('low-stock', 'Low stock alert', '10', 'items left', 0, 999, { half: 1, words: 'reorder running out warning level' }),
+    num('cart-hold', 'Reserve items in the cart', '15', 'minutes', 0, 120, { half: 1, words: 'hold keep basket' }),
   ]),
-  ...P('cancelling', 'When a teacher cancels', 'Illness, mostly.', [
-    pick('teacher-ill', 'If a teacher is ill', 'ask', [['ask', 'Ask the family what they prefer'], ['other', 'Offer another teacher'], ['credit', 'Give the lesson back as credit']], { words: 'sick absent substitute cover refund' }),
+  ...P('checkout', 'Checkout form', 'Fewer fields mean fewer abandoned carts.', [
+    pick('accounts', 'Customer accounts', 'optional', [['optional', 'Optional'], ['required', 'Required'], ['off', 'Guest checkout only']], { half: 1, words: 'sign in login register guest' }),
+    pick('phone-field', 'Phone number field', 'optional', [['required', 'Required'], ['optional', 'Optional'], ['off', 'Hidden']], { half: 1, words: 'mobile contact required' }),
+    pick('company-field', 'Company field', 'off', [['required', 'Required'], ['optional', 'Optional'], ['off', 'Hidden']], { half: 1, words: 'business name b2b required' }),
+    yes('address-check', 'Suggest addresses while typing', false, { lock: 'plan', words: 'autocomplete lookup validate' }),
   ]),
-  ...P('terms', 'Terms in 2027', 'First and last day of lessons.', [
-    dates('term1', 'Term 1', '2027-01-27/2027-04-01', { half: 1, words: 'semester start end dates' }),
-    dates('term2', 'Term 2', '2027-04-19/2027-06-25', { half: 1, words: 'semester start end dates' }),
-    dates('term3', 'Term 3', '2027-07-12/2027-09-17', { half: 1, words: 'semester start end dates' }),
-    dates('term4', 'Term 4', '2027-10-04/2027-12-17', { half: 1, words: 'semester start end dates' }),
+  ...P('checkout', 'Abandoned carts', 'Sent once per cart.', [
+    yes('cart-email', 'Email customers who did not finish', true, { words: 'abandoned cart recovery reminder basket' }),
+    pick('cart-after', 'Send the email after', '10', [['1', '1 hour'], ['10', '10 hours'], ['24', '24 hours']], { needs: 'cart-email', half: 1, words: 'abandoned cart recovery reminder delay' }),
   ]),
-  ...P('terms', 'Days off', 'Single days inside a term.', [
-    yes('public-holidays', 'Close on public holidays', true, { help: 'Weekly lessons skip the day and are not charged.', words: 'bank holiday easter shut' }),
-    pick('holiday-lessons', 'Lessons between terms', 'ask', [['no', 'Not offered'], ['ask', 'If the teacher agrees'], ['yes', 'Booked as usual']], { half: 1, words: 'vacation break summer school holidays' }),
+  ...P('payments', 'Payment methods', 'Shown at checkout.', [
+    yes('card', 'Credit and debit cards', true, { help: 'Payouts arrive in 2 business days.', words: 'pay online' }),
+    yes('wallet', 'Digital wallets', true, { help: 'Pay with a phone or a watch.', words: 'pay mobile tap' }),
+    yes('bank', 'Bank transfer', false, { help: 'You mark the order as paid yourself.', words: 'direct deposit eft wire' }),
   ]),
-  ...P('rooms', 'Booking a room', 'For practice and extra lessons.', [
-    pick('room-book', 'Who can book a free room', 'teachers', [['office', 'Only the office'], ['teachers', 'The office and teachers'], ['all', 'Families as well']], { half: 1, words: 'practice space reserve permission' }),
-    num('room-gap', 'Time to reset a room', '10', 'minutes', 0, 60, { half: 1, words: 'cleaning buffer between turnaround' }),
-    yes('room-clash', 'Warn about double bookings', true, { help: 'Two lessons in one room at one time.', words: 'conflict overlap clash twice' }),
-    yes('room-names', 'Show room names to families', false, { help: 'In reminders and on the booking page.', words: 'where location address' }),
+  ...P('payments', 'Charges and invoices', 'Invoices are for company customers.', [
+    pick('capture', 'Charge the card', 'checkout', [['checkout', 'At checkout'], ['shipped', 'When the order ships']], { half: 1, words: 'capture authorise when payment' }),
+    text('statement', 'Name on card statements', 'NORTHFIELD SUPPLY', { half: 1, words: 'descriptor bank' }),
+    pick('terms', 'Invoice payment terms', '14', [['0', 'Due on receipt'], ['7', '7 days'], ['14', '14 days'], ['30', '30 days']], { half: 1, words: 'due date overdue net time to pay' }),
+    num('late-fee', 'Late payment fee', '0', '$', 0, 500, { half: 1, words: 'overdue penalty interest charge invoice' }),
   ]),
-  ...P('families', 'Joining', 'How a new family reaches you.', [
-    yes('signup', 'Families can sign up online', true, { help: 'You still say yes to each one.', words: 'register enrol new pupil application form' }),
-    yes('waiting', 'Waiting list', true, { help: 'When no teacher has a free time.', words: 'queue full waitlist' }),
-    num('min-age', 'Youngest pupil', '5', 'years old', 3, 18, { half: 1, words: 'minimum age children kids' }),
+  ...P('shipping', 'Rates', 'Inside Australia.', [
+    num('flat-rate', 'Standard shipping', '9', '$', 0, 200, { half: 1, words: 'delivery postage cost price freight' }),
+    num('free-over', 'Free shipping over', '150', '$', 0, 9999, { half: 1, words: 'delivery postage threshold minimum' }),
+    yes('express', 'Express shipping', true, { help: 'Next business day in capital cities.', words: 'fast delivery overnight' }),
+    num('express-rate', 'Express price', '19', '$', 0, 200, { needs: 'express', half: 1, words: 'fast delivery cost' }),
   ]),
-  ...P('families', 'About each pupil', 'Asked once, when they join.', [
-    yes('emergency', 'Ask for an emergency contact', true, { words: 'phone number parent safety' }),
-    pick('photos', 'Photos of pupils', 'each', [['no', 'Never taken'], ['each', 'Ask each family'], ['event', 'Ask before each concert']], { half: 1, words: 'pictures images consent permission video' }),
+  ...P('shipping', 'Delivery', 'Used for the delivery date customers see.', [
+    num('handling', 'Processing time', '2', 'business days', 0, 30, { half: 1, words: 'packing handling dispatch prepare' }),
+    pick('cutoff', 'Same-day cut-off', '2', [['12', '12:00 pm'], ['2', '2:00 pm'], ['4', '4:00 pm']], { half: 1, words: 'deadline order by time' }),
+    dates('pause', 'Pause shipping', '2026-12-24/2027-01-03', { half: 1, words: 'holiday closed vacation christmas break' }),
+    yes('pickup', 'In-store pickup', true, { help: 'Ready in 2 hours.', words: 'click collect local' }),
   ]),
-  ...P('payments', 'Invoices', 'When families pay, and how long they have.', [
-    pick('pay-by', 'How families pay', 'term', [['term', 'By the term'], ['month', 'Every month'], ['lesson', 'After each lesson']], { half: 1, words: 'billing frequency subscription schedule' }),
-    num('invoice-ahead', 'Send the invoice', '14', 'days before term', 0, 60, { half: 1, words: 'bill when early' }),
-    num('pay-days', 'Time to pay', '14', 'days', 1, 90, { half: 1, words: 'due date overdue terms deadline owing', by: 'Ines Faulkner', on: '18 Oct' }),
-    num('late-fee', 'Late fee', '0', '$', 0, 100, { half: 1, words: 'overdue penalty charge interest' }),
-    text('invoice-name', 'Name on invoices', 'Hornbeam Music School and Community Orchestra Association Inc.', { words: 'legal company tax registered' }),
+  ...P('returns', 'Return policy', 'Applies to orders placed from now on.', [
+    num('return-days', 'Return window', '30', 'days', 0, 365, { half: 1, words: 'refund period how long exchange policy', by: 'David Chen', on: '3 Nov' }),
+    pick('return-postage', 'Return shipping paid by', 'customer', [['customer', 'The customer'], ['store', 'The store']], { half: 1, words: 'postage label cost free' }),
+    pick('refund-to', 'Refund to', 'original', [['original', 'Original payment method'], ['credit', 'Store credit'], ['choice', 'The customer chooses']], { half: 1, words: 'money back card voucher' }),
+    num('restock-fee', 'Restocking fee', '0', '%', 0, 50, { half: 1, words: 'refund deduct charge' }),
+    yes('auto-approve', 'Approve returns automatically', false, { help: 'Inside the return window, without a check by your team.', words: 'refund accept request' }),
   ]),
-  ...P('payments', 'Money off', 'Taken off automatically.', [
-    num('sibling', 'Brothers and sisters', '10', '%', 0, 100, { half: 1, help: 'From the second child on.', words: 'family discount sibling second child' }),
+  ...P('notifications', 'To customers', '', [
+    yes('order-confirm', 'Order confirmation', true, { words: 'email receipt message' }),
+    yes('ship-notice', 'Shipping updates', true, { help: 'When the order ships and when it is delivered.', words: 'email tracking dispatch message' }),
+    yes('review-ask', 'Ask for a review', false, { help: '7 days after delivery.', words: 'email rating feedback stars' }),
   ]),
-  ...P('payments', 'Ways to pay', 'Offered on every invoice.', [
-    yes('card', 'Pay by card', true, { help: 'Money arrives in 2 working days.', words: 'credit debit visa online' }),
-    pick('card-fee', 'The card fee of 1.7%', 'school', [['school', 'The school pays it'], ['family', 'The family pays it']], { needs: 'card', half: 1, words: 'surcharge cost transaction' }),
-    yes('transfer', 'Pay by bank transfer', true, { help: 'To the account ending 3308.', words: 'direct deposit eft' }),
+  ...P('notifications', 'To your team', '', [
+    pick('new-order', 'New order alerts', 'every', [['every', 'Every order'], ['daily', 'Daily summary'], ['off', 'Off']], { half: 1, words: 'email notify message sale' }),
+    text('alert-email', 'Send alerts to', 'orders@northfield.example', { half: 1, email: 1, words: 'email recipient notify' }),
   ]),
-  ...P('reminders', 'Before a lesson', 'Goes to the family, and to pupils over 16.', [
-    pick('remind-when', 'Lesson reminder', 'evening', [['evening', 'The evening before'], ['2h', '2 hours before'], ['both', 'Both times'], ['never', 'Never']], { half: 1, words: 'notification alert when lesson message forget' }),
-    pick('remind-how', 'Send reminders by', 'email', [['email', 'Email'], ['text', 'Text message'], ['both', 'Email and text']], { half: 1, words: 'sms phone notification channel' }),
+  ...P('team', 'What staff can do', 'Managers can do all of this.', [
+    num('refund-limit', 'Staff can refund up to', '100', '$', 0, 5000, { half: 1, words: 'maximum limit approval permission' }),
+    yes('edit-prices', 'Staff can change prices', false, { words: 'permission edit discount product' }),
+    yes('see-costs', 'Staff can see cost prices', false, { words: 'permission margin profit' }),
   ]),
-  ...P('reminders', 'Afterwards', '', [
-    yes('notes-home', 'Send practice notes home', true, { help: 'An hour after the lesson, if the teacher wrote any.', words: 'homework feedback summary' }),
-    pick('owing', 'Invoice not paid', 'twice', [['once', 'Remind once, a day after'], ['twice', 'Remind twice, a week apart'], ['no', 'Do not remind']], { half: 1, words: 'overdue late payment chase owing debt' }),
+  ...P('team', 'Security', '', [
+    num('timeout', 'Sign out when idle for', '30', 'minutes', 5, 480, { half: 1, words: 'session timeout log out inactive' }),
+    yes('two-step', 'Two-step sign-in for everyone', true, { lock: 'owner', words: '2fa mfa password verification login code' }),
   ]),
-  ...P('reminders', 'Quiet hours', 'Messages wait until the morning.', [
-    pick('quiet-from', 'Quiet hours begin', '8:00 pm', HOURS.slice(5), { half: 1, words: 'night do not disturb silent evening' }),
-    pick('quiet-to', 'Quiet hours end', '7:00 am', HOURS.slice(0, 3), { half: 1, words: 'morning do not disturb silent' }),
+  ...P('privacy', 'Customer data', '', [
+    num('keep-years', 'Delete inactive customers after', '7', 'years', 1, 25, { half: 1, words: 'retention keep old data gdpr privacy' }),
+    yes('cookies', 'Ask for cookie consent', true, { words: 'banner gdpr tracking privacy' }),
+    { id: 'export', name: 'Export all data', kind: 'act', value: 'Export', label: 'Export data', help: 'Orders, products and customers as CSV files.', words: 'download backup csv copy' },
   ]),
-  ...P('school', 'Name and contact', 'How families reach you.', [
-    text('school-name', 'School name', 'Hornbeam Music School', { must: 1, words: 'title business brand' }),
-    text('email', 'Email for families', 'office@hornbeam.example', { half: 1, must: 1, email: 1, words: 'contact address reply sender' }),
-    text('phone', 'Phone', '03 5550 0142', { half: 1, words: 'contact number telephone' }),
-    text('address', 'Address', '18 Tannery Lane, upstairs, Millbrook', { words: 'location street where map' }),
-  ]),
-  ...P('school', 'Region', 'How dates and money are written.', [
-    pick('week-start', 'The week starts on', 'mon', [['mon', 'Monday'], ['sun', 'Sunday']], { half: 1, words: 'first day calendar' }),
-    pick('currency', 'Currency', 'aud', [['aud', 'Australian dollar'], ['nzd', 'New Zealand dollar']], { half: 1, lock: 'fixed', words: 'money dollars aud' }),
-  ]),
-  ...P('teachers', 'In the timetable', '', [
-    yes('move-own', 'Move their own lessons', true, { help: 'The family is told, and can say no.', words: 'reschedule change permission' }),
-    yes('see-others', 'See each other’s pupils', false, { help: 'Names and times only, never phone numbers.', words: 'access permission share visibility' }),
-    yes('take-payments', 'Take payments', false, { help: 'Cash and card at the end of a lesson.', words: 'permission money' }),
-  ]),
-  ...P('teachers', 'Pay and safety', '', [
-    pick('pay-seen', 'Pay rates are seen by', 'self', [['self', 'The owner, and each teacher their own'], ['office', 'The office as well']], { lock: 'owner', words: 'wages salary hourly confidential' }),
-    yes('two-step', 'Two-step sign-in', true, { lock: 'owner', help: 'A code from their phone, on every new device.', words: '2fa mfa security password verification login' }),
-  ]),
-  ...P('privacy', 'Records', '', [
-    num('keep-years', 'Keep past pupils for', '7', 'years', 1, 25, { half: 1, help: 'Tax rules ask for 5.', words: 'retention delete old data gdpr' }),
-    { id: 'export', name: 'A copy of everything', kind: 'act', value: 'Download', label: 'Make a copy', help: 'Pupils, lessons and invoices as spreadsheets.', words: 'download backup export csv data leave' },
-  ]),
-  ...P('privacy', 'Close the school account', 'Ends all bookings and signs everybody out.', [
-    { id: 'close', name: 'Close the account', kind: 'act', danger: 1, value: 'Close', label: 'Close the account', lock: 'owner', words: 'delete remove cancel subscription leave' },
+  ...P('privacy', 'Close store', 'Your store goes offline and all staff are signed out.', [
+    { id: 'close', name: 'Close this store', kind: 'act', danger: 1, value: 'Close', label: 'Close store', lock: 'owner', words: 'delete remove cancel account subscription' },
   ]),
 ];
 const byKey = Object.fromEntries(SETTINGS.map((s) => [s.id, s]));
 const START = Object.fromEntries(SETTINGS.map((s) => [s.id, s.value]));
-const LOCKS = { owner: OWNER, plan: 'Part of the Conservatoire plan.', fixed: 'Fixed since the first invoice went out.' };
+const LOCKS = { owner: 'Only the owner, David Chen, can change this.', plan: 'Included in the Pro plan.', fixed: 'Cannot be changed after the first sale.' };
 const esc = ui.escape;
 
 /** What a value is called on the screen. */
 function say(s, v) {
   if (s.kind === 'switch') return v ? 'On' : 'Off';
   if (s.kind === 'pick') return (s.options.find((o) => o[0] === v) ?? []).at(-1) ?? v;
-  if (s.kind === 'num') return s.unit === '$' ? (+v ? `$${v}` : 'Nothing') : s.unit === '%' ? `${v}% off` : `${v} ${+v === 1 ? s.unit.replace(/s\b/, '') : s.unit}`;
+  if (s.kind === 'num') return s.unit === '$' ? (+v ? `$${v}` : 'None') : s.unit === '%' ? `${v}%` : `${v} ${+v === 1 ? s.unit.replace(/s\b/, '') : s.unit}`;
   if (s.kind === 'range') { const [a, b] = v.split('/').map(ui.date.fromIso); return `${ui.date.text(a, false)} to ${ui.date.text(b)}`; }
   return v || 'Not set';
 }
+/** A value inside a sentence: small first letter, except for names. */
+const low = (t) => (/^(\d|Sydney|Brisbane|Adelaide|Perth|Australian|New Z|Northfield|Level|[A-Z]{2})/.test(t) ? t : t[0].toLowerCase() + t.slice(1));
 /** Why a value cannot be saved, or nothing. */
 function wrong(s, v) {
-  if (s.kind === 'num') { if (!/^\d+$/.test(v)) return 'Write a whole number.'; if (+v < s.min || +v > s.max) return `Choose from ${s.min} to ${s.max}.`; }
-  if (s.must && !v) return 'This cannot be empty.';
-  if (s.email && !/^\S+@\S+\.\S+$/.test(v)) return 'Add the part after the @, such as school.example.';
+  if (s.kind === 'num') { if (!/^\d+$/.test(v)) return 'Enter a whole number.'; if (+v < s.min || +v > s.max) return `Enter a number from ${s.min} to ${s.max}.`; }
+  if (s.must && !v) return `${s.name} is required.`;
+  if (s.email && !/^\S+@\S+\.\S+$/.test(v)) return 'Enter a full address, such as name@company.com.';
   if (s.kind === 'range' && !v) return 'Choose the first and the last day.';
 }
 /** The control alone. The caller writes the label. */
@@ -221,14 +209,14 @@ const sections = (topic) => { const out = []; for (const s of SETTINGS) if (s.to
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const now = { ...START }, q = $('#q'); let was = {}, here = null, timer, failNext = false;
 const T = (id) => TOPICS.find((t) => t.id === id);
-const lower = (t) => (/^\d/.test(t) ? t : t[0].toLowerCase() + t.slice(1));
+const lower = low;
 
 /* What people look for here although it is not a setting */
 const ELSEWHERE = [
-  { name: 'Refund one lesson', where: 'Open the family’s invoice, then Refund', go: 'Invoices', words: 'refund money back credit' },
-  { name: 'Add a pupil', where: 'On the Pupils page', go: 'Pupils', words: 'add new pupil student child' },
-  { name: 'Change your own password', where: 'In your own account, not the school’s', go: 'Your account', words: 'password login sign in security my' },
-  { name: 'Cancel one lesson', where: 'Press the lesson in the timetable', go: 'Timetable', words: 'cancel lesson delete' },
+  { name: 'Refund an order', where: 'Open the order, then choose Refund', go: 'Orders', words: 'refund return money back' },
+  { name: 'Add a product', where: 'On the Products page', go: 'Products', words: 'add new product item create' },
+  { name: 'Change your password', where: 'In your own profile', go: 'Your profile', words: 'password login sign in security my' },
+  { name: 'Create a discount code', where: 'On the Products page, under Discounts', go: 'Discounts', words: 'discount coupon promo sale' },
 ];
 
 /* ---- the search ---- */
@@ -257,9 +245,9 @@ function results() {
   const { words, list, other } = search(q.value), show = all ? list : list.slice(0, 8), n = list.length, out = [];
   if (n) out.push(`<div class="ui-listbox__label">${n === 1 ? '1 setting' : `${n} settings`}</div>`, ...show.map((s) => `<div class="ui-option" role="option" id="o-${s.id}" data-go="${s.topic}/${s.id}"><span class="ui-two"><span>${mark(s.name, words)}</span><small>${mark(T(s.topic).name, words)}, ${mark(lower(s.group), words)}</small></span><span class="ui-option__end"><span>${s.kind === 'act' ? '' : mark(say(s, now[s.id]), words)}</span>${s.lock ? `${ui.icon('lock', 'sm')}<span class="ui-sr">, locked</span>` : ''}</span></div>`));
   if (n > show.length) out.push(`<div class="ui-option" role="option" id="o-more" data-more><span class="ui-option__text ui-muted">Show ${n - show.length} more</span></div>`);
-  if (other.length) out.push('<div class="ui-listbox__label">Not a setting, but maybe what you want</div>', ...other.map((e, i) => `<div class="ui-option" role="option" id="o-x${i}" data-else="${e.go}"><span class="ui-two"><span>${mark(e.name, words)}</span><small>${e.where}</small></span><span class="ui-option__end">${ui.icon('arrow-right', 'sm')}</span></div>`));
+  if (other.length) out.push('<div class="ui-listbox__label">Not in settings</div>', ...other.map((e, i) => `<div class="ui-option" role="option" id="o-x${i}" data-else="${e.go}"><span class="ui-two"><span>${mark(e.name, words)}</span><small>${e.where}</small></span><span class="ui-option__end">${ui.icon('arrow-right', 'sm')}</span></div>`));
   $('#list').innerHTML = out.join(''); $('#list').hidden = !out.length; $('#none').hidden = !!out.length;
-  if (!out.length) $('#none').innerHTML = `<h2>Nothing found for “${esc(q.value.trim())}”</h2><p>All ${SETTINGS.length} settings were searched, by name, meaning and current value. Try one plain word, or look by topic.</p><div class="ui-row ui-row--wrap">${TOPICS.map((t) => `<a class="ui-btn ui-btn--sm" href="#${t.id}">${t.name}</a>`).join('')}</div>`;
+  if (!out.length) $('#none').innerHTML = `<h2>No settings match “${esc(q.value.trim())}”</h2><p>Try another word, or open a topic.</p><div class="ui-row ui-row--wrap">${TOPICS.map((t) => `<a class="ui-btn ui-btn--sm" href="#${t.id}">${t.name}</a>`).join('')}</div>`;
   nav.refresh(); clearTimeout(timer); timer = setTimeout(() => ui.say(out.length ? `${n} ${n === 1 ? 'setting' : 'settings'} found` : 'Nothing found'), 500);
 }
 const nav = ui.listbox(q, $('#list'), { pick: (o) => { if ('more' in o.dataset) { all = true; const n = $$('[data-go]').length; results(); nav.set(nav.all()[n]); } else if (o.dataset.else) ui.toast(`${o.dataset.else} would open here.`, { kind: 'info', ms: 3000 }); else location.hash = o.dataset.go; } });
@@ -302,24 +290,24 @@ document.addEventListener('click', (e) => { const a = e.target.closest('a[href^=
 function tell(id, html) { const el = $(`[data-saved="${id}"]`); if (el) el.innerHTML = html; }
 function save(s, v, undo) {
   const el = $(`#s-${s.id}`), row = el.closest('.line'), why = s.kind !== 'switch' && wrong(s, v); $('.ui-error', row)?.remove(); el.removeAttribute('aria-invalid');
-  if (why) { el.setAttribute('aria-invalid', true); row.insertAdjacentHTML('beforeend', `<p class="ui-error" id="why-${s.id}">${ui.icon('alert', 'sm')}<span>${why} Still ${esc(lower(say(s, now[s.id])))}.</span></p>`); el.setAttribute('aria-describedby', `why-${s.id}`); ui.say(why); return; }
+  if (why) { el.setAttribute('aria-invalid', true); row.insertAdjacentHTML('beforeend', `<p class="ui-error" id="why-${s.id}">${ui.icon('alert', 'sm')}<span>${why} Still set to ${esc(lower(say(s, now[s.id])))}.</span></p>`); el.setAttribute('aria-describedby', `why-${s.id}`); ui.say(why); return; }
   if (v === now[s.id]) return;
-  if (failNext) { failNext = false; const back = now[s.id]; if (s.kind === 'switch') el.checked = back; else if (s.kind !== 'range') el.value = back; row.insertAdjacentHTML('beforeend', `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Not saved: no connection. Still ${esc(lower(say(s, back)))}.</span></p>`); ui.say('Not saved: no connection.'); return; }
+  if (failNext) { failNext = false; const back = now[s.id]; if (s.kind === 'switch') el.checked = back; else if (s.kind !== 'range') el.value = back; row.insertAdjacentHTML('beforeend', `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Not saved: no connection. Still set to ${esc(lower(say(s, back)))}.</span></p>`); ui.say('Not saved: no connection.'); return; }
   $$('[data-saved]').forEach((x) => { x.innerHTML = ''; }); was = { id: s.id, v: now[s.id] }; now[s.id] = v;
-  tell(s.id, undo ? 'Put back' : `${ui.icon('check', 'sm')}Saved<button class="ui-btn ui-btn--link" type="button" data-undo aria-label="Undo: ${esc(s.name)}" style="margin-left:4px">Undo</button>`); ui.say(`${undo ? 'Put back' : 'Saved'}. ${s.name}: ${say(s, v)}`);
+  tell(s.id, undo ? 'Undone' : `${ui.icon('check', 'sm')}Saved<button class="ui-btn ui-btn--link" type="button" data-undo aria-label="Undo: ${esc(s.name)}" style="margin-left:4px">Undo</button>`); ui.say(`${undo ? 'Undone' : 'Saved'}. ${s.name}: ${say(s, v)}`);
   SETTINGS.filter((x) => x.needs === s.id).forEach((x) => { const r = $(`[data-line="${x.id}"]`); if (r) r.hidden = !v; });
 }
 $('#topic').addEventListener('change', (e) => e.target.dataset.set && !e.target.closest('[data-range]') && save(byKey[e.target.dataset.set], read(e.target)));
 $('#topic').addEventListener('ui:change', (e) => e.target.dataset.range && e.detail.value && save(byKey[e.target.dataset.range], e.detail.value));
 $('#topic').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.ui-input') && !e.target.closest('[data-range]')) save(byKey[e.target.dataset.set], read(e.target)); });
 $('#topic').addEventListener('click', (e) => {
-  if (e.target.closest('[data-undo]')) { const s = byKey[was.id], el = $(`#s-${s.id}`), v = was.v; if (s.kind === 'switch') el.checked = v; else if (s.kind === 'range') { const n = $(`[data-line="${s.id}"]`); save(s, v, true); n.outerHTML = line(s); tell(s.id, 'Put back'); $(`#s-${s.id}`).focus({ preventScroll: true }); return; } else el.value = v; save(s, v, true); el.focus({ preventScroll: true }); }
-  const act = e.target.closest('[data-act]'); if (act) { const box = act.parentElement; box.innerHTML = '<span class="ui-muted" tabindex="-1" style="outline:0">Started. The link comes by email.</span>'; box.firstChild.focus(); ui.say('Started. The link comes by email.'); }
+  if (e.target.closest('[data-undo]')) { const s = byKey[was.id], el = $(`#s-${s.id}`), v = was.v; if (s.kind === 'switch') el.checked = v; else if (s.kind === 'range') { const n = $(`[data-line="${s.id}"]`); save(s, v, true); n.outerHTML = line(s); tell(s.id, 'Undone'); $(`#s-${s.id}`).focus({ preventScroll: true }); return; } else el.value = v; save(s, v, true); el.focus({ preventScroll: true }); }
+  const act = e.target.closest('[data-act]'); if (act) { const box = act.parentElement; box.innerHTML = '<span class="ui-muted" tabindex="-1" style="outline:0">Export started. We will email the files.</span>'; box.firstChild.focus(); ui.say('Export started. We will email the files.'); }
 });
 
-const st = ui.state, typed = { typing: 'late', none: 'kiln', elsewhere: 'refund' }[st];
+const st = ui.state, typed = { default: location.hash.length > 1 ? '' : 'refund', typing: 'refund', none: 'fax' }[st];
 if (typed) { q.value = typed; view('found'); q.focus(); }
-else if (st === 'found' || st === 'saved' || st === 'save-failed') { q.value = 'late'; topic('cancelling', st === 'found' ? 'notice' : 'late-charge'); if (st !== 'found') setTimeout(() => { failNext = st === 'save-failed'; const el = $('#s-late-charge'); el.value = 'half'; save(byKey['late-charge'], 'half'); }, 80); }
+else if (st === 'found' || st === 'saved' || st === 'save-failed') { q.value = 'refund'; topic('returns', 'refund-to'); if (st !== 'found') setTimeout(() => { failNext = st === 'save-failed'; const el = $('#s-refund-to'); el.value = 'credit'; save(byKey['refund-to'], 'credit'); }, 80); }
 else if (location.hash.length > 1) route(); else { view('map'); if (matchMedia('(min-width: 861px)').matches) q.focus({ focusVisible: false }); }
 })();
 </script>

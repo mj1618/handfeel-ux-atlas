@@ -13,7 +13,11 @@
   .ask { max-width: 600px; margin-inline: auto; width: 100%; }
   .ask__q { margin: 0; padding: 0; border: 0; min-width: 0; }
   .ask__q legend { padding: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
-  .ask__hint { margin: 2px 0 var(--sp-4); color: var(--text-muted); }
+  /* The hint and the error share one place, so the boxes never move under a press */
+  .ask__say { display: grid; margin: 2px 0 var(--sp-4); }
+  .ask__say > * { grid-area: 1 / 1; margin: 0; }
+  .ask__hint { color: var(--text-muted); }
+  .ask__say:has(> .ui-error:not([hidden])) > .ask__hint { visibility: hidden; }
   .ask__list { border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: clip; }
   .ask__list > .ui-choice { padding: 11px 12px; }
   .ask__list > .ui-choice + .ui-choice { border-top: 1px solid var(--line); }
@@ -21,11 +25,10 @@
   .ask__list > .ui-choice:has(:checked) { background: var(--wash-accent); }
   .ask__list :focus-visible { outline-offset: 2px; }
   .ask__or { margin: var(--sp-3) 0; }
-  .ask .ui-error { margin-bottom: var(--sp-3); }
   .ask__foot > p { flex: 1; margin: 0; min-width: 0; }
   .ask__foot { min-height: 60px; gap: var(--sp-3); }
   .ask__sum { padding-block: 4px; }
-  @media (max-width: 640px) { .ask__foot { flex-wrap: wrap; } .ask__foot > p { flex-basis: 100%; min-height: 58px; } .ask__foot > .ui-btn { flex: 1; } }
+  @media (max-width: 640px) { .ask__foot { flex-wrap: wrap; } .ask__foot > p { flex-basis: 100%; min-height: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-2); } .ask__foot > .ui-btn { flex: 1; } }
 </style>
 </head>
 <body>
@@ -38,8 +41,8 @@
     <div class="ui-card__body">
       <fieldset class="ask__q" aria-describedby="hint">
         <legend>Will any of these be at your event?</legend>
-        <p class="ask__hint" id="hint">Tick all that apply. The fire officer needs an answer, even if it is no.</p>
-        <p class="ui-error" id="error" hidden><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-alert"></use></svg><span>Tick what applies, or tick None of these.</span></p>
+        <div class="ask__say"><p class="ask__hint" id="hint">Tick all that apply. The fire officer needs an answer, even if it is no.</p>
+        <p class="ui-error" id="error" hidden><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-alert"></use></svg><span>Tick what applies, or tick None of these.</span></p></div>
         <div class="ask__list" id="some"></div>
         <div class="ui-divider--label ask__or">or</div>
         <div class="ask__list" id="none"><label class="ui-choice"><input class="ui-check" type="checkbox" value="none"><span class="ui-choice__text"><span>None of these</span></span></label></div>
@@ -69,11 +72,11 @@
     function draw(speak) {
       const n = picks().length;
       if (n || none.checked) wrong(false);
-      $('#line').innerHTML = none.checked ? gone.length ? `${names(gone)} ${gone.length === 1 ? 'was' : 'were'} unticked. <button type="button" class="ui-btn ui-btn--link ui-btn--sm" id="back">Put ${gone.length === 1 ? 'it' : 'them'} back</button>` : 'Your answer is no to all five.'
-        : n ? `${swapped ? 'None of these was unticked. ' : ''}${n} ticked. We ask about ${n === 1 ? 'it' : 'each one'} next.` : '<span class="ui-muted">Not answered yet</span>';
+      $('#line').innerHTML = none.checked ? gone.length ? `${gone.length > 2 ? gone.length : names(gone)} unticked. <button type="button" class="ui-btn ui-btn--link ui-btn--sm" id="back">Put ${gone.length === 1 ? 'it' : 'them'} back</button>` : 'Your answer is no to all five.'
+        : n ? swapped ? `${n} ticked, None of these unticked.` : `${n} ticked. We ask about ${n === 1 ? 'it' : 'each one'} next.` : '<span class="ui-muted">Not answered yet</span>';
       if (speak && (none.checked && gone.length || swapped)) hf.announce(none.checked ? `${names(gone)} unticked.` : 'None of these was unticked.');
     }
-    function wrong(on) { $('#error').hidden = !on; [...some, none].forEach((i) => { if (on) i.setAttribute('aria-invalid', true); else i.removeAttribute('aria-invalid'); }); }
+    function wrong(on) { $('#error').hidden = !on; $('.ask__q').setAttribute('aria-describedby', on ? 'error' : 'hint'); [...some, none].forEach((i) => { if (on) i.setAttribute('aria-invalid', true); else i.removeAttribute('aria-invalid'); }); }
 
     none.addEventListener('change', () => { swapped = false; gone = none.checked ? picks() : []; if (none.checked) some.forEach((i) => { i.checked = false; }); draw(true); });
     some.forEach((i) => i.addEventListener('change', () => { swapped = i.checked && none.checked; if (i.checked) none.checked = false; gone = []; draw(true); }));

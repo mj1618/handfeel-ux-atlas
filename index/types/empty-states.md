@@ -6,8 +6,8 @@ Tell people why nothing is here, and what to do next.
 6 options: First-use empty state, No results state, Empty state with starting options, All caught up state, Sample data state, Waiting for data state. Most useful first. Address: `empty-states`. Usefulness: 93 of 100. Section: Messages and states. Also called: blank slate, zero state, no data, no results, no results found, first use, first run, nothing here yet, zero data, inbox zero, all caught up, demo data, sample data, awaiting data, empty table, empty list.
 Try them side by side: https://mj1618.github.io/handfeel/?type=empty-states
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -430,7 +430,7 @@ The edge stays. The bar with the "Sample" label stays at the top while scrolling
 
 - First-use empty state (`empty-states/first-use-one-step`): Says nothing is here yet and gives one button to add the first item. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/first-use-one-step.jpg)
 - Waiting for data state (`empty-states/waiting-for-data`): Shows that it is connected, when to expect data, and how to test it. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/waiting-for-data.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/waiting-for-data.jpg)
-- dashboards/figures-then-detail (not in the index yet)
+- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/figures-then-detail.jpg)
 
 ### 6. Waiting for data state (`empty-states/waiting-for-data`)
 
@@ -539,7 +539,7 @@ Not separate options. Vary these yourself.
 
 - data-tables (not in the index yet)
 - Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md)
-- dashboards (not in the index yet)
+- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md)
 - search-boxes (not in the index yet)
 - support-inboxes (not in the index yet)
 - Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md)

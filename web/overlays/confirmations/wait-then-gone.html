@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wait, then gone</title>
+<title>Scheduled deletion with grace period</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -108,12 +108,12 @@
   function paint() {
     waiting.sort((a, b) => a.day - b.day);
     $('#rows').innerHTML = SHOWS.filter((s) => !gone.some((g) => g.s === s)).map((s) => {
-      const w = waiting.find((x) => x.s === s);
+      const w = waiting.find((x) => x.s === s && !x.kept);
       return `<tr data-id="${s.id}" ${w ? 'class="is-going"' : ''}>${w ? cells(s, { air: `<span class="ui-badge${left(w.day) < 3 ? ' ui-badge--warn' : ''}">Goes ${left(w.day) < 2 ? inDays(w.day) : `on ${short(w.day)}`}</span>`, act: `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-keep="${s.id}" data-ui-tip="Keep the show" aria-label="Keep ${esc(s.name)}">${ui.icon('undo')}</button>` }) : cells(s)}</tr>`;
     }).join('');
-    $('#going').innerHTML = gone.map((g) => `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(g.s.name)} was erased on ${short(g.day)}, as planned</p><p>Its ${count(g.s.recs, 'recording')} cannot be brought back.</p></div><button type="button" class="ui-btn" data-ui-dismiss>Close</button></div>`).join('')
-      + waiting.map((w) => { const soon = left(w.day) < 3, s = w.s; return `<div class="ui-alert ui-alert--${soon ? 'warn' : 'info'}" data-w="${s.id}">${ui.icon(soon ? 'alert' : 'clock')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(s.name)} will be erased ${soon ? inDays(w.day) : `on ${long(w.day)}`}</p><p>${soon ? `On ${long(w.day)} at 9:00 am. ` : `That is ${inDays(w.day)}. `}It is off the air${s.recs ? `, and its ${count(s.recs, 'recording')} ${s.recs === 1 ? 'is' : 'are'} safe until then` : ''}.</p></div>
-        <div class="going__do">${s.recs ? (w.sent ? `<span class="going__sent">${ui.icon('check', 'sm')}Copy emailed</span>` : `<button type="button" class="ui-btn" data-copy="${s.id}"><span>Email me a copy</span></button>`) : ''}<button type="button" class="ui-btn ui-btn--primary" data-keep="${s.id}">Keep the show</button></div></div>`; }).join('');
+    $('#going').innerHTML = gone.map((g) => `<div class="ui-alert ui-alert--info" data-w="${g.s.id}">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(g.s.name)} was erased on ${short(g.day)}, as planned</p><p>Its ${count(g.s.recs, 'recording')} cannot be brought back.</p></div><button type="button" class="ui-btn" data-ui-dismiss>Close</button></div>`).join('')
+      + waiting.map((w) => { if (w.kept) return kept(w.s); const soon = left(w.day) < 3, s = w.s; return `<div class="ui-alert ui-alert--${soon ? 'warn' : 'info'}" data-w="${s.id}">${ui.icon(soon ? 'alert' : 'clock')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(s.name)} will be erased ${soon ? inDays(w.day) : `on ${long(w.day)}`}</p><p>${soon ? `On ${long(w.day)} at 9:00 am. ` : `That is ${inDays(w.day)}. `}It is off the air${s.recs ? `, and its ${count(s.recs, 'recording')} ${s.recs === 1 ? 'is' : 'are'} safe until then` : ''}.</p></div>
+        <div class="going__do">${s.recs ? (w.sent ? `<span class="going__sent">${ui.icon('check', 'sm')}Copy on its way</span>` : `<button type="button" class="ui-btn" data-copy="${s.id}"><span>Email me a copy</span></button>`) : ''}<button type="button" class="ui-btn ui-btn--primary" data-keep="${s.id}">Keep the show</button></div></div>`; }).join('');
   }
   function ask(id, by) {
     const s = now = show(id);
@@ -134,21 +134,26 @@
     if (working || !settled()) return;
     const day = dayOf(); $('#failure')?.remove(); setWorking(true); $('#days').disabled = true; await wait(900); setWorking(false); $('#days').disabled = false;
     if (failNext) { failNext = false; $('.ui-dialog__body', box).insertAdjacentHTML('beforeend', failure('Nothing has changed', 'We could not reach the server. The show is still on the air.')); $('#go').focus({ focusVisible: false }); $('#failure').scrollIntoView({ block: 'nearest' }); return; }
-    waiting.push({ s: now, day }); ui.close(box); paint(); acted = performance.now();
+    waiting = waiting.filter((w) => !w.kept); gone = []; waiting.push({ s: now, day }); ui.close(box); paint(); acted = performance.now();
     $(`[data-w="${now.id}"] [data-keep]`).focus({ focusVisible: false }); $('#going').scrollIntoView({ block: 'nearest' }); ui.say(`${now.name} will be erased on ${long(day)}. Anyone on the team can keep it until then.`);
   }
   function keep(id) {
     if (performance.now() - acted < 400) return;
-    waiting = waiting.filter((w) => w.s.id !== id); const s = show(id); paint();
-    $('#going').insertAdjacentHTML('afterbegin', kept(s)); $('#going [data-ui-dismiss]').focus({ focusVisible: false }); ui.say(`${s.name} stays.`); acted = performance.now();
+    const s = show(id); waiting.find((w) => w.s === s && !w.kept).kept = true; paint(); // the news stands where the notice stood, so nothing below it moves
+    $(`[data-w="${id}"] [data-ui-dismiss]`).focus({ focusVisible: false }); ui.say(`${s.name} stays.`); acted = performance.now();
   }
-  /* The second half of a double-click must not close the news it just brought. */
-  document.addEventListener('click', (e) => { if (e.target.closest('[data-ui-dismiss]') && performance.now() - acted < 400) e.stopPropagation(); }, true);
-  const kept = (s) => `<div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(s.name)} stays</p><p>${s.next ? `It is back on the air: ${s.air}. ` : ''}The team has been told.</p></div><button type="button" class="ui-btn" data-ui-dismiss>Close</button></div>`;
+  /* The second half of a double-click must not close the news it just brought, open the bin that came back in the row, or select a word. */
+  document.addEventListener('click', (e) => {
+    if (performance.now() - acted < 400) { if (e.target.closest('[data-ui-dismiss], [data-delete]')) e.stopPropagation(); return; }
+    const box = e.target.closest('[data-ui-dismiss]')?.closest('[data-w]'); if (!box) return;
+    waiting = waiting.filter((w) => !(w.kept && w.s.id === box.dataset.w)); gone = gone.filter((g) => g.s.id !== box.dataset.w); $('h1').focus({ focusVisible: false }); acted = performance.now();
+  }, true);
+  document.addEventListener('mousedown', (e) => { if (performance.now() - acted < 400) e.preventDefault(); });
+  const kept = (s) => `<div class="ui-alert ui-alert--good" data-w="${s.id}">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(s.name)} stays</p><p>${s.next ? `It is back on the air: ${s.air}. ` : ''}The team has been told.</p></div><button type="button" class="ui-btn" data-ui-dismiss>Close</button></div>`;
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.delete) ask(b.dataset.delete, b); else if (b.id === 'go') go(); else if (b.dataset.keep) keep(b.dataset.keep);
-    else if (b.dataset.copy) { b.setAttribute('aria-busy', 'true'); await wait(800); const w = waiting.find((x) => x.s.id === b.dataset.copy); if (w) { w.sent = true; if (b.isConnected) { b.outerHTML = `<span class="going__sent">${ui.icon('check', 'sm')}Copy emailed</span>`; } ui.say('A link to the recordings is on its way to your email.'); } }
+    else if (b.dataset.copy) { b.setAttribute('aria-busy', 'true'); await wait(800); const w = waiting.find((x) => x.s.id === b.dataset.copy); if (w) { w.sent = true; if (b.isConnected) { const had = document.activeElement === b; b.outerHTML = `<span class="going__sent">${ui.icon('check', 'sm')}Copy on its way</span>`; if (had) $(`[data-w="${w.s.id}"] [data-keep]`).focus({ focusVisible: false }); } ui.say('A link to the recordings is on its way to your email.'); } }
   });
 
   /* ---- States ---- */
@@ -156,8 +161,8 @@
   if (['default', 'scheduled', 'last-day', 'several'].includes(state)) waiting = [{ s: kettle, day: end }];
   if (state === 'several') waiting.push({ s: show('archive'), day: D.fromIso('2027-01-04') });
   if (state === 'final') gone = [{ s: kettle, day: end }];
+  if (state === 'cancelled') waiting = [{ s: kettle, day: end, kept: true }];
   paint();
-  if (state === 'cancelled') $('#going').innerHTML = kept(kettle);
   if (['asking', 'failed'].includes(state)) { ask('kettle', $('[data-delete="kettle"]')); if (state === 'failed') { openedAt = -1e4; go(); } }
 </script>
 </body>

@@ -3,135 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inline messages: at the control</title>
+<title>Inline messages: message at the button</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  main { max-width: 704px; margin: 0 auto; padding: 32px; display: grid; gap: 16px; }
-  .who { display: flex; align-items: center; gap: 12px; }
-  .who .ui-two { flex: 1; }
-  .who h1 { white-space: normal; }
-  .who__count { color: var(--text-muted); white-space: nowrap; }
-  .who__count b { color: var(--text); font-weight: var(--fw-strong); }
+  main { max-width: 680px; margin: 0 auto; padding: 32px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row > .ui-btn { min-width: 112px; }
+  .row b { font-weight: var(--fw-medium); }
 
-  .tool { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
-  .tool:last-child { border-bottom: 0; }
-  .tool > .ui-btn { min-width: 68px; }
-  .tool b { font-weight: var(--fw-medium); }
-
-  /* The answer: directly under the button, its end lined up with the end of the button */
-  .answer { grid-column: 1 / -1; display: flex; align-items: flex-start; justify-content: flex-end; gap: 6px; padding-top: 8px; font-size: var(--fs-13); line-height: 20px; }
-  .answer:empty { display: none; }
-  .answer > .ui-icon { width: 16px; height: 16px; margin: 2px 0; stroke-width: 1.75; color: var(--text-muted); }
-  .answer p { margin: 0; text-wrap: pretty; }
-  .answer b { font-weight: var(--fw-strong); }
-  .answer .ui-btn { margin: -4px 0 -4px 6px; }
-  .answer .ui-btn--link { height: 28px; padding: 0; margin-right: -1px; }
-  .answer--good > .ui-icon { color: var(--good); }
-  .answer--bad > .ui-icon, .answer--bad b { color: var(--bad); }
-  .answer--hint { color: var(--text-muted); }
-
-  .send { display: grid; justify-items: end; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--bg); border-radius: 0 0 calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px); }
+  /* The message: directly under the button, its end lined up with the end of the button */
+  .msg { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding-top: 8px; line-height: 20px; }
+  .msg:empty { display: none; }
+  .msg p { position: relative; margin: 0; padding-left: 22px; text-wrap: pretty; }
+  .msg p > .ui-icon { position: absolute; left: 0; top: 2px; width: 16px; height: 16px; stroke-width: 1.75; color: var(--text-muted); }
+  .msg b { font-weight: var(--fw-strong); }
+  .msg .ui-btn--link { height: 28px; padding: 0; margin-block: -4px; }
+  .msg--good p > .ui-icon { color: var(--good); }
+  .msg--bad p > .ui-icon, .msg--bad b { color: var(--bad); }
+  .msg--hint { color: var(--text-muted); }
 
   @media (max-width: 640px) {
-    main { padding: 16px 0 32px; }
-    .who { padding: 0 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 4px 12px; } .who__count { grid-column: 2; }
-    .who .ui-two > small { white-space: normal; }
-    .ui-card { border-inline: 0; border-radius: 0; }
-    .send { border-radius: 0; justify-items: stretch; }
-    .tool .ui-two > small { white-space: normal; }
-    .answer { justify-content: flex-start; flex-wrap: wrap; gap: 0 8px; }
-    .answer p { flex: 1; }
-    .answer > .ui-btn { margin: 0; }
-    .answer > .ui-btn:not(.ui-btn--link) { margin: 4px 0 4px auto; }
-    .answer > .ui-btn--link { margin: -8px 0; height: 36px; min-width: 44px; justify-content: flex-end; }
+    main { padding: 0 0 32px; }
+    .ui-card { border-inline: 0; border-top: 0; border-radius: 0; }
+    .row .ui-two > small { white-space: normal; }
+    .msg { justify-content: space-between; } .msg p { flex: 1; }
+    .msg > .ui-btn--link { margin-block: -8px; height: 36px; min-width: 44px; justify-content: flex-end; }
   }
 </style>
 </head>
 <body>
 <main>
-  <header class="who">
-    <span class="ui-avatar ui-avatar--lg ui-avatar--1" aria-hidden="true">OF</span>
-    <div class="ui-two"><h1 class="ui-title">Lending to Osric Fennimore</h1><small>Due back on Monday 4 January</small></div>
-    <p class="who__count ui-num" id="count" style="margin:0"></p>
-  </header>
-  <section class="ui-card" aria-label="Drills and saws on the shelf">
-    <ul class="ui-list" id="tools"></ul>
-    <div class="send"><button class="ui-btn" id="send" aria-describedby="a-send"><i data-ui-icon="chat"></i>Text Osric his list</button><div class="answer" id="a-send"></div></div>
-  </section>
+  <section class="ui-card" aria-label="Orders to ship"><ul class="ui-list" id="rows"></ul></section>
 </main>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const $ = (s) => document.querySelector(s);
-  const DUE = 'Monday 4 January', PHONE = '0491 570 006', NOW = '10:42 am';
-  /* stop: what the library knows is in the way. It is told only when somebody presses Lend. */
-  const TOOLS = [
-    { id: 'circ3', name: 'Circular saw 3', at: 'Shelf B1', stop: { why: 'Margit Halloran has it reserved from Thursday.', fix: 'Lend until Wednesday', until: 'Wednesday 30 December' } },
-    { id: 'cord9', name: 'Cordless drill 9', at: 'Shelf B3', hint: 'Safety test due by 15 January. You can still lend it.' },
-    { id: 'cord12', name: 'Cordless right-angle drill 12 with two batteries and charger', at: 'Shelf B3' },
-    { id: 'hamm2', name: 'Hammer drill 2', at: 'Shelf B5' },
-    { id: 'jig7', name: 'Jigsaw 7', at: 'Shelf C1', stop: { why: 'Its blade is missing.', fix: 'I put a blade in' } },
-    { id: 'mitre2', name: 'Mitre saw 2', at: 'Shelf C4' },
-    { id: 'tile1', name: 'Tile saw 1', at: 'Shelf C6', stop: { why: 'We could not reach the library records. Nothing was saved.', fix: 'Try again' } },
+  const DAY = 'Tuesday 29 December';
+  /* stop: what is in the way. The person learns it only when they press. */
+  const ORDERS = [
+    { id: 1045, who: 'Grace Kim' },
+    { id: 1042, who: 'Daniel Lopez', stop: { why: 'The address has no postcode.', fix: 'Use postcode 2010' } },
+    { id: 1043, who: 'Priya Raman', hint: 'Ship by 8 January, or it arrives late.' },
+    { id: 1044, who: 'Bartholomew Okonkwo-Lindqvist', stop: { why: 'The courier is full on Tuesday.', fix: 'Book Wednesday', day: 'Wednesday 30 December' } },
+    { id: 1046, who: 'Tom Whitfield', stop: { why: 'We could not reach the courier.', fix: 'Try again' } },
   ];
-  let out = 2, limit = 4, sent = null;
+  $('#rows').innerHTML = ORDERS.map((o) => `<li class="row" data-id="${o.id}"><div class="ui-two ui-two--wrap"><b id="n-${o.id}">Order ${o.id}</b><small>${o.who}</small></div>
+    <button class="ui-btn" data-book id="b-${o.id}" aria-describedby="n-${o.id} m-${o.id}">Book courier</button><div class="msg" id="m-${o.id}"></div></li>`).join('');
 
-  $('#tools').innerHTML = TOOLS.map((t) => `<li class="tool" data-id="${t.id}"><div class="ui-two ui-two--wrap"><b id="n-${t.id}">${t.name}</b><small>${t.at}</small></div>
-    <button class="ui-btn" data-lend id="b-${t.id}" aria-describedby="n-${t.id} a-${t.id}">Lend</button><div class="answer" id="a-${t.id}"></div></li>`).join('');
-
-  /* One answer per control. It stays until that control is used again. */
-  const ICON = { good: 'check-circle', bad: 'x-circle', hint: 'info', done: 'undo' };
-  function answer(id, kind, lead, text, action, quiet) {
-    const el = $('#a-' + id);
-    el.className = 'answer' + (kind ? ' answer--' + kind : '');
-    if (!kind) { el.replaceChildren(); return; }
-    el.innerHTML = `${ui.icon(ICON[kind])}<p>${lead ? `<b>${lead}</b> ` : ''}${text}</p>${action ? `<button class="ui-btn ui-btn--sm${action.link ? ' ui-btn--link' : ''}" data-act>${action.label}</button>` : ''}`;
+  /* One message per button. It stays until that button is used again. */
+  const ICON = { good: 'check-circle', bad: 'x-circle', hint: 'info', back: 'undo' };
+  function say(o, kind, lead, text, action, quiet) {
+    const el = $('#m-' + o.id); el.className = 'msg msg--' + kind;
+    el.innerHTML = `<p>${ui.icon(ICON[kind])}${lead ? `<b>${lead}</b> ` : ''}${text}</p>${action ? `<button class="ui-btn ui-btn--sm${action.link ? ' ui-btn--link' : ''}" aria-label="${action.label}, order ${o.id}">${action.label}</button>` : ''}`;
     /* The second press of a double-click must not land on a button that has only just appeared. */
-    if (action) { const b = el.querySelector('[data-act]'), born = performance.now(); b.onclick = () => { if (performance.now() - born > 500 || quiet) action.run(b); }; }
-    if (!quiet) hf.announce(`${lead ? lead + ' ' : ''}${text}`);
+    if (action) { const b = el.querySelector('button'), born = performance.now(); b.onclick = () => { if (quiet || performance.now() - born > 500) action.run(b); }; }
+    if (!quiet) hf.announce(`Order ${o.id}. ${lead ? lead + ' ' : ''}${text}`);
   }
   const wait = (b, fn) => { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); fn(); }, 550); };
-  const count = () => { $('#count').innerHTML = `<b>${out}</b> of ${limit} tools out`; };
-  const hintSend = () => {
-    if (sent === null) answer('send', 'hint', '', `Goes to ${PHONE}`, null, true);
-    else if (sent !== out) answer('send', 'hint', '', `His list changed after ${NOW}. Text it again.`, null, true);
-  };
 
-  function lent(t, until, quiet) {
-    const b = $('#b-' + t.id);
-    out++; count(); b.textContent = 'Lent'; b.setAttribute('aria-disabled', 'true');
-    answer(t.id, 'good', '', `Lent to Osric until ${until}.`, { label: 'Undo', link: true, run: () => {
-      out--; count(); b.textContent = 'Lend'; b.removeAttribute('aria-disabled'); b.focus();
-      answer(t.id, 'done', '', `Taken back. It is on ${t.at.replace("Shelf", "shelf")} again.`); hintSend();
+  function booked(o, day, quiet) {
+    const b = $('#b-' + o.id); b.textContent = 'Booked'; b.setAttribute('aria-disabled', 'true');
+    say(o, 'good', '', `Courier booked for ${day}.`, { label: 'Undo', link: true, run: () => {
+      b.textContent = 'Book courier'; b.removeAttribute('aria-disabled'); b.focus(); say(o, 'back', '', 'Booking cancelled.');
     } }, quiet);
-    hintSend();
   }
-  function lend(t, quiet) {
-    if (out >= limit) return answer(t.id, 'bad', 'Not lent.', `Osric has ${out} tools, the most he can take.`, { label: 'Allow one more', run: (b) => wait(b, () => { limit = out + 1; t.stop && !t.solved ? lend(t) : lent(t, DUE); $('#b-' + t.id).focus(); }) }, quiet);
-    if (t.stop && !t.solved) return answer(t.id, 'bad', 'Not lent.', t.stop.why, { label: t.stop.fix, run: (b) => wait(b, () => { t.solved = !t.stop.until; out >= limit ? lend(t) : lent(t, t.stop.until ?? DUE); $('#b-' + t.id).focus(); }) }, quiet);
-    lent(t, DUE, quiet);
+  function book(o, quiet) {
+    if (!o.stop || o.solved) return booked(o, DAY, quiet);
+    say(o, 'bad', 'Not booked.', o.stop.why, { label: o.stop.fix, run: (b) => wait(b, () => { o.solved = !o.stop.day; booked(o, o.stop.day ?? DAY); $('#b-' + o.id).focus(); }) }, quiet);
   }
-  $('#tools').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-lend]'); if (!b || b.getAttribute('aria-disabled') || b.getAttribute('aria-busy')) return;
-    const t = TOOLS.find((x) => x.id === b.closest('li').dataset.id); wait(b, () => lend(t));
+  $('#rows').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-book]'); if (!b || b.getAttribute('aria-disabled') || b.getAttribute('aria-busy')) return;
+    const o = ORDERS.find((x) => x.id === +b.closest('li').dataset.id); wait(b, () => book(o));
   });
   /* A quick second press while the button is busy would select text */
-  $('#tools').addEventListener('mousedown', (e) => { if (e.detail > 1) e.preventDefault(); });
-  $('#send').onclick = () => {
-    if (out === 2 && sent === null) return answer('send', 'bad', 'Not sent.', 'His list is empty. Lend a tool first.');
-    wait($('#send'), () => { sent = out; answer('send', 'good', '', `Sent to ${PHONE} at ${NOW}.`); });
-  };
+  $('#rows').addEventListener('mousedown', (e) => { if (e.detail > 1) e.preventDefault(); });
 
-  /* Demo states */
-  const of = (id) => TOOLS.find((t) => t.id === id);
-  count(); hintSend();
-  answer('cord9', 'hint', '', of('cord9').hint, null, true);
-  ({
-    answered: ['hamm2', 'circ3'], hint: [], success: ['hamm2'], failed: ['circ3', 'jig7', 'tile1'], limit: ['hamm2', 'mitre2', 'cord9'],
-  }[ui.state] ?? ['hamm2', 'circ3']).forEach((id) => lend(of(id), true));
+  ORDERS.forEach((o) => { if (o.hint) say(o, 'hint', '', o.hint, null, true); });
+  ({ results: [1045, 1042], before: [], failed: [1042, 1044, 1046], done: [1045, 1043] }[ui.state] ?? [1045, 1042]).forEach((id) => book(ORDERS.find((o) => o.id === id), true));
 });
 </script>
 </body>

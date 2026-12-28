@@ -6,8 +6,8 @@ Change many records at once, without changing the wrong ones.
 5 options: Bulk action bar, Bulk edit form, Bulk action with exceptions, Batch run (choose the job first), Batch similar items (grouped approval). Most useful first. Address: `bulk-actions`. Usefulness: 79 of 100. Section: Tables. Also called: batch actions, group approve, partial selection, multi-select bar, mass update, mass edit, selection toolbar, select all, bulk edit, batch processing, bulk approve.
 Try them side by side: https://mj1618.github.io/handfeel/?type=bulk-actions
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 

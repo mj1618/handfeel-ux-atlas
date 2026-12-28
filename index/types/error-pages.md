@@ -6,8 +6,8 @@ Understand why this page did not come, and get on with what I was doing.
 5 options: 404 page with suggestions and search, 500 page with retry and saved work, No-access page with request form, Error inside one section, Maintenance page with live status. Most useful first. Address: `error-pages`. Usefulness: 80 of 100. Section: Messages and states. Also called: 404 page, 500 page, 403 page, 503 page, permission denied, access denied, request access, forbidden, maintenance page, server error page, error boundary, something went wrong, page not found, offline page.
 Try them side by side: https://mj1618.github.io/handfeel/?type=error-pages
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -509,7 +509,7 @@ Not separate options. Vary these yourself.
 
 - App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
 - record-pages (not in the index yet)
-- dashboards (not in the index yet)
+- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md)
 - help-centres (not in the index yet)
 
 ## Goes with

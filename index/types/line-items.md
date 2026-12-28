@@ -6,8 +6,8 @@ Let someone add several lines to a quote, invoice or order, with correct totals.
 6 options: Line item grid, Expandable line items, Repeating field group, Product picker, Line items with sections and subtotals, Bulk add line items. Most useful first. Address: `line-items`. Usefulness: 78 of 100. Section: Forms. Also called: line item editor, editable line items, expandable rows, quick add products, paste from spreadsheet, barcode entry, quote sections, invoice lines, repeater, repeating field group, field array, add another, order lines, quote builder, product picker, bulk add, quick order.
 Try them side by side: https://mj1618.github.io/handfeel/?type=line-items
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -584,7 +584,7 @@ Not separate options. Vary these yourself.
 
 - Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
 - Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md)
-- Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - editable-grids (not in the index yet)
 - trees-reordering (not in the index yet)
 - toasts (not in the index yet)

@@ -193,3 +193,7 @@ Say what was observed. Never claim a human tested it, never invent a measurement
   }
 }
 ```
+
+## Device versions of web types
+
+A component with `equivalentOf: "<web type id>"` is that type's version for its device (see `docs/webkit-spec.md`, section 3.1). Its id is `<type>-on-<device>`. All other rules hold.

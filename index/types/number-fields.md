@@ -6,8 +6,8 @@ Let someone enter a number, an amount of money or a range.
 8 options: Number input, Currency input, Number stepper, Slider with number input, Preset amounts, Amount or percent field, Range slider with histogram, Calculator field. Most useful first. Address: `number-fields`. Usefulness: 88 of 100. Section: Inputs. Also called: stepper, currency input, money input, quantity picker, range slider, spinner, spinbutton, percentage field, price filter, numeric input, preset amounts, calculator field.
 Try them side by side: https://mj1618.github.io/handfeel/?type=number-fields
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -725,7 +725,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md)
-- Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - Date and time fields (`date-time-fields`): Let someone enter a date, a time or a length, and see what was understood. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md)
 - Repeating rows and line items (`line-items`): Let someone add several lines to a quote, invoice or order, with correct totals. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md)
 - table-filters (not in the index yet)

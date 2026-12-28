@@ -6,8 +6,8 @@ Find one record or person in a long list by typing a little, and pick it.
 5 options: Filter as you type, Add it if it is missing, Pick by who is free, Look it up in a table, Paste, scan or type a code. Most useful first. Address: `comboboxes`. Usefulness: 90 of 100. Section: Inputs. Also called: combobox, autocomplete, typeahead, lookup, people picker, assignee picker, record picker, searchable select, creatable select, barcode field.
 Try them side by side: https://mj1618.github.io/handfeel/?type=comboboxes
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -517,7 +517,7 @@ Not separate options. Vary these yourself.
 
 - Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
 - Multi-selects, tags and recipients (`multi-selects`): Pick several from a list, or label something, without losing track of what is chosen. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md)
-- Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md)
 - address-fields (not in the index yet)
 - search-boxes (not in the index yet)

@@ -322,7 +322,7 @@
   }
   function openReader(id) { get(id).unread = false; fillReader(id); const r = $('#reader'); if (!r.open) ui.open(r); $('.subject', r).focus({ preventScroll: true }); }
   const rowOf = (id) => $(`[data-f="row-${id}"]`);
-  $('#reader').addEventListener('close', () => { const id = $('#reader').dataset.id; setTimeout(() => { if (!$('dialog:modal') && (document.activeElement === document.body || !document.activeElement.isConnected)) (rowOf(id) ?? hooks.fallbackFocus?.())?.focus({ preventScroll: false }); }); });
+  $('#reader').addEventListener('close', () => { const id = $('#reader').dataset.id; setTimeout(() => { if (!$('dialog:modal') && (document.activeElement === document.body || !document.activeElement.isConnected || $('#reader').contains(document.activeElement))) (rowOf(id) ?? hooks.fallbackFocus?.())?.focus({ preventScroll: false }); }); });
 
   /* ======== Summary first inbox: everything above is the same in all layouts ======== */
   /* The page answers "what do I have to do?" and "what happened?". Every sentence names the message it came from. */
@@ -368,7 +368,7 @@
   H.all = (ids, b, e) => { e.preventDefault(); DO.archive(ids.split(' ')); render(); };
   H.showall = () => { mode = 'all'; render(); $('#sum').scrollTop = 0; $('[data-f="sg-all"]')?.focus({ preventScroll: true }); };
   hooks.afterSend = (id) => { const go = nextTo(id); (SAME[id] ?? []).forEach((x) => { get(x).folder = 'archive'; }); openId = null; if (!$('#reader').open) go(); };
-  hooks.gone = () => ui.close('reader'); hooks.unread = () => ui.close('reader'); hooks.sentText = (i) => `Reply sent to ${i.name}`;
+  hooks.gone = () => ui.close('reader'); hooks.fallbackFocus = () => $('.todo h3[data-f]') ?? $('.src'); hooks.unread = () => ui.close('reader'); hooks.sentText = (i) => `Reply sent to ${i.name}`;
   hooks.undone = (ids) => { (SAME[ids[0]] ?? []).forEach((x) => { get(x).folder = 'inbox'; }); if (get(ids[0]).draft && get(ids[0]).need && mode === 'sum') openId = ids[0]; setTimeout(() => ($(`[data-f="say-${ids[0]}"]`) ?? $(`[data-f="h-${ids[0]}"]`) ?? rowOf(ids[0]))?.focus()); };
   document.addEventListener('ui:change', (e) => { if (e.target.closest('.ui-segment')) { mode = e.detail.value; render(); $('#sum').scrollTop = 0; $(`[data-f="sg-${mode}"]`)?.focus({ preventScroll: true }); } });
   document.addEventListener('toggle', (e) => { const p = e.target.dataset?.pile; if (p) unfolded[e.target.open ? 'add' : 'delete'](p); }, true);

@@ -6,8 +6,8 @@ Type a short or long piece of text and know at once whether it is what was wante
 6 options: Hint first, error after, Grows, counts, never cuts off, Reads as text, edits in place, Tidies what you type, Checks as you type, Starts from a template. Most useful first. Address: `text-fields`. Usefulness: 99 of 100. Section: Inputs. Also called: input, text box, textarea, text input, form field, label and hint, character counter, inline edit, input mask, phone number field.
 Try them side by side: https://mj1618.github.io/handfeel/?type=text-fields
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -117,7 +117,7 @@ Same order, full width, 16 px text so the page does not zoom, boxes 44 px high. 
 - Checks as you type (`text-fields/checks-while-you-type`): The field asks the server whenever you pause and answers under the box: free, or taken with free names to press. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/checks-while-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/checks-while-you-type.jpg)
 - Tidies what you type (`text-fields/tidies-what-you-type`): Type or paste it in any form; on leaving, the field reads it, writes it neatly, says what it understood and offers your own text back. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/tidies-what-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/tidies-what-you-type.jpg)
 - Reads as text, edits in place (`text-fields/edits-in-place`): The value is plain text until you press it; then the same words become a box in the same spot, and leaving saves. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/edits-in-place.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/edits-in-place.jpg)
-- Beside each field, on leaving (`form-validation/beside-each-field`): Each field is checked when you leave it, and the message goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html)
+- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg)
 
 ### 2. Grows, counts, never cuts off (`text-fields/grows-and-counts`)
 
@@ -453,7 +453,7 @@ The fixed part of the address moves above the box inside the same frame, so the 
 **Also consider**
 
 - Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/hint-then-error.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/hint-then-error.jpg)
-- Beside each field, on leaving (`form-validation/beside-each-field`): Each field is checked when you leave it, and the message goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html)
+- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg)
 - Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
 
 ### 6. Starts from a template (`text-fields/filled-from-a-template`)
@@ -573,7 +573,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
 - Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
 - Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md)

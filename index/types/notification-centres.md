@@ -6,8 +6,8 @@ Show people what is new, and take them to it.
 5 options: Notification bell dropdown, Notification inbox page, Grouped notifications, Actionable notifications, While you were away summary. Most useful first. Address: `notification-centres`. Usefulness: 78 of 100. Section: Messages and states. Also called: notification bell, notification dropdown, notification panel, notification inbox, activity centre, activity feed, alerts inbox, updates panel, grouped notifications, actionable notifications, what you missed, two-pane inbox, catch-up summary, mute a thread, approve from notification.
 Try them side by side: https://mj1618.github.io/handfeel/?type=notification-centres
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -121,7 +121,7 @@ The panel fills the screen, with a cross at the top right. The rows are the same
 - Notification inbox page (`notification-centres/inbox-to-work-through`): A list with the open item beside it. Mark each one Done or Later. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/inbox-to-work-through.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/inbox-to-work-through.jpg)
 - Grouped notifications (`notification-centres/grouped-by-thing`): All updates about one task are one row with a count. Unfold it, or mute it. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/grouped-by-thing.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/grouped-by-thing.jpg)
 - Under headings (`stacked-lists/under-headings`): Rows gather under days or letters. The heading stays while its rows pass, and an index at the side jumps to it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/under-headings.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/under-headings.jpg)
-- drawers/beside-the-page (not in the index yet)
+- Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/beside-the-page.jpg)
 
 ### 2. Notification inbox page (`notification-centres/inbox-to-work-through`)
 
@@ -164,7 +164,7 @@ A list with the open item beside it. Mark each one Done or Later.
 - Muting: you only hear if somebody mentions you
 - Undo puts it back in its old place in the list, opens it again and restores unread
 - “Needs me” shows only questions, mentions and things assigned to you
-- Clear several at once: what you have read, or what is older than a week. Both show the number first, and can be undone
+- Clear several at once: what you have read, or what is older than a week. Both show the number first, touch only what the filter shows, and can be undone
 - Newest first. 50 rows at a time, with “50 of 312”
 - Done is kept for 90 days and can be moved back
 
@@ -216,7 +216,7 @@ The list is one screen, the item the next, with a back arrow and “2 of 7” on
 - triage-queues/one-at-a-time (not in the index yet)
 - triage-queues/later-with-a-date (not in the index yet)
 - support-inboxes/queue-talk-person (not in the index yet)
-- list-and-detail/two-panes (not in the index yet)
+- Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
 
 ### 3. Grouped notifications (`notification-centres/grouped-by-thing`)
 
@@ -252,7 +252,7 @@ All updates about one task are one row with a count. Unfold it, or mute it.
 - The folded line shows, in this order: a new comment that mentions you, else the latest comment or step. Reviews, files and reactions are only counted
 - Sorted by the latest update. A new one lifts its group to the top, but only when the list is opened or refreshed, not while somebody reads
 - The count on a row is its new updates. The bell counts groups with news, not updates: 4, not 27
-- Unfolding marks the group as read; “New” stays on the single updates until it is folded again
+- Unfolding marks the group as read; “New” stays on the single updates until it is folded again. Under the filter Unread, a row you opened stays until you change the filter
 - Five comments at first, then “Show 3 older”. Several groups can be unfolded at once
 - A group of one looks the same, so the list stays even
 - Mute offers the natural end first (until reviews close, until the task is done), then a day, then for good. Muting stops counting and lifting; updates are still kept
@@ -345,6 +345,7 @@ Approve, decline or reply with buttons in the row.
 - Buttons only up to a limit that you set by risk (here $1,000). Above it, the row leads to the proof
 - Answered by somebody else: the row says who, what and when, and has no buttons. If it happens while you press, your answer is not sent, and the row says so
 - Too late: the row says when it closed and what was decided
+- After “Ask something” the request no longer counts as waiting for you. It comes back as new when the other person replies
 - Not sent: the buttons come back with “Not sent, there is no connection. Press it again”. Never show an answer as given before it is
 
 **States**
@@ -479,8 +480,8 @@ One column in the same order: tasks with their button at the right, sentences, t
 **Also consider**
 
 - Notification bell dropdown (`notification-centres/list-from-the-bell`): A list opens under the bell, new ones first. Press one to go there. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/list-from-the-bell.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/list-from-the-bell.jpg)
-- dashboards/the-day-in-sentences (not in the index yet)
-- dashboards/what-needs-you (not in the index yet)
+- Written daily summary (`dashboards/the-day-in-sentences`): A few sentences say how the day went. Press a phrase to see the numbers. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/the-day-in-sentences.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/the-day-in-sentences.jpg)
+- Task-first dashboard (`dashboards/what-needs-you`): A short list of things to do, each with its button. Figures come after. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/what-needs-you.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/what-needs-you.jpg)
 - change-history (not in the index yet)
 
 ## Pitfalls
@@ -523,7 +524,7 @@ Not separate options. Vary these yourself.
 - notification-preferences (not in the index yet)
 - toasts (not in the index yet)
 - banners (not in the index yet)
-- Navbars (`navbars`): See where you are, get to the main places, and find search and your account. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md)
+- Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md)
 - triage-queues (not in the index yet)
 - approvals (not in the index yet)
 - popovers-tooltips (not in the index yet)

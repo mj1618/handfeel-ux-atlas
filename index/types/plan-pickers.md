@@ -6,8 +6,8 @@ Let someone compare plans, see the full price and choose or change one.
 6 options: Pricing cards, Plan change with proration, Feature comparison table, Pricing calculator, Base plan plus add-ons, Trial timeline. Most useful first. Address: `plan-pickers`. Usefulness: 79 of 100. Section: Plans and billing. Also called: pricing table, pricing page, plan comparison, upgrade, subscription tiers, paywall, change plan, pricing calculator, choose a plan.
 Try them side by side: https://mj1618.github.io/handfeel/?type=plan-pickers
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 

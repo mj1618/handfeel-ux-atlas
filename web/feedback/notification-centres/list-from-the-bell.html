@@ -35,6 +35,7 @@
   .bells { display: flex; gap: var(--sp-8); } .bells > span { display: grid; justify-items: center; gap: var(--sp-1); font-size: var(--fs-13); color: var(--text-muted); } .bells .bell { display: grid; place-items: center; width: 40px; height: 32px; color: var(--text); }
   .panel { width: 420px; max-width: calc(100vw - 16px); overflow: hidden; }
   .panel[popover]:popover-open { display: flex; flex-direction: column; height: min(612px, calc(100dvh - 72px)); }
+  .panel.is-short[popover]:popover-open { height: auto; }
   .panel__head { display: flex; align-items: center; gap: var(--sp-1); min-height: 52px; padding: 0 var(--sp-2) 0 var(--sp-4); border-bottom: 1px solid var(--line); }
   .panel__head h2 { flex: 1; margin: 0; font-size: var(--fs-16); font-weight: var(--fw-strong); }
   .panel__list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
@@ -62,7 +63,7 @@
   @media (max-width: 960px) { .board { grid-template-columns: minmax(0, 452px); } }
   @media (max-width: 640px) {
     .board { padding: 0; gap: var(--sp-6); } .app { border-width: 0 0 1px; border-radius: 0; min-height: 420px; } .app__bar { height: 56px; } .app__view { padding: var(--sp-4); } .forms { padding: 0 var(--sp-4) var(--sp-8); }
-    .panel[popover]:popover-open { inset: 0 !important; width: 100vw; max-width: none; height: 100dvh; border-radius: 0; }
+    .panel[popover]:popover-open, .panel.is-short[popover]:popover-open { inset: 0 !important; width: 100vw; max-width: none; height: 100dvh; border-radius: 0; }
     .panel__head { min-height: 56px; } .panel__foot { min-height: 56px; } .panel__foot .ui-link { padding: 12px 0; }
     .n > .ui-btn { margin-top: 8px; }
   }
@@ -170,7 +171,7 @@
       const shown = EV.filter((e) => (!pageOnlyNew || e.unread) && (pageKind === 'all' || (pageKind === 'mention' ? e.text.includes('mentioned') : KIND[THINGS[e.thing].kind][0] === pageKind)));
       const cut = shown.slice(0, pageMax); let day = '';
       return `<div class="all"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Notifications</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" data-all ${unread() ? '' : 'disabled'}>Mark all as read</button></div></header>
-      <div class="ui-toolbar"><span class="ui-segment" role="group" aria-label="Which" id="which"><button data-value="all" aria-pressed="${!pageOnlyNew}">All</button><button data-value="new" aria-pressed="${pageOnlyNew}">Unread <span class="ui-num">${unread()}</span></button></span><span class="ui-select"><select id="kind" aria-label="Kind">${[['all', 'Any kind'], ['mention', 'Mentions'], ['Task', 'Tasks'], ['Meeting', 'Meetings'], ['Document', 'Documents']].map(([v, t]) => `<option value="${v}" ${v === pageKind ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
+      <div class="ui-toolbar"><span class="ui-segment" role="group" aria-label="Which" id="which"><button value="all" aria-pressed="${!pageOnlyNew}">All</button><button value="new" aria-pressed="${pageOnlyNew}">Unread <span class="ui-num">${unread()}</span></button></span><span class="ui-select"><select id="kind" aria-label="Kind">${[['all', 'Any kind'], ['mention', 'Mentions'], ['Task', 'Tasks'], ['Meeting', 'Meetings'], ['Document', 'Documents']].map(([v, t]) => `<option value="${v}" ${v === pageKind ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
       <div class="page">${cut.map((e) => { const d = dayText(e.at), head = d !== day; day = d; return `${head ? `${e === cut[0] ? '' : '</ul>'}<h2 class="grp">${d}</h2><ul class="rows">` : ''}${row(e, true)}`; }).join('')}${cut.length ? '</ul>' : `<div class="ui-empty"><h3>${pageOnlyNew ? 'Nothing unread' : 'No notifications here'}</h3><p>${pageOnlyNew ? 'Everything is under All.' : 'Comments, mentions and changes turn up here and stay for 90 days.'}</p></div>`}</div>
       ${shown.length > cut.length ? `<div class="ui-row"><button class="ui-btn" id="older">Show 50 older</button><span class="ui-muted ui-num">${cut.length} of ${shown.length}</span></div>` : ''}</div>`;
     },
@@ -198,6 +199,7 @@
     const n = fresh(), all = $('[data-all]', panel); all.disabled = !unread() || loading || failed; all.hidden = !EV.length;
     bells.forEach((b) => { $('.ui-count', b).textContent = failed || loading || !n ? '' : n > 99 ? '99+' : n; b.setAttribute('aria-label', n && !failed && !loading ? `Notifications, ${n} new` : 'Notifications'); });
     $('#seeAll').textContent = EV.length > 12 ? `See all ${EV.length}` : 'See all'; $('.panel__foot').hidden = failed;
+    panel.classList.toggle('is-short', !EV.length);
     const list = $('#list'); list.setAttribute('aria-busy', loading);
     if (loading) { list.innerHTML = `<span class="ui-sr">Loading</span>${'<div class="sk"><span class="ui-skel ui-skel--circle"></span><div><span class="ui-skel" style="width:86%"></span><span class="ui-skel" style="width:48%"></span></div></div>'.repeat(5)}`; return; }
     if (failed) { list.innerHTML = `<div class="ui-empty">${ui.icon('offline')}<h3>Your notifications did not load</h3><p>There may be new ones. Nothing is lost.</p><div class="ui-empty__actions"><button class="ui-btn" id="again">Try again</button></div></div>`; return; }
@@ -222,7 +224,7 @@
     if (t.closest('#late')) { EV.unshift(waiting); waiting = null; drawPanel(); $('.n__go', panel).focus(); return; }
     if (t.closest('#again')) { failed = false; loading = true; drawPanel(); setTimeout(() => { loading = false; load('new'); drawPanel(); }, 900); return; }
     if (t.closest('#older')) { const n = pageMax; pageMax += 50; show(); $$('.page .n__go')[n]?.focus(); return; }
-    if (t.closest('[data-unmute]')) { muted.delete(t.closest('[data-unmute]').dataset.unmute); draw(); }
+    if (t.closest('[data-unmute]')) { muted.delete(t.closest('[data-unmute]').dataset.unmute); draw(); ($('[data-unmute]') ?? $('#view h1')).focus(); ui.say('Unmuted'); }
   });
   let menuFor = null;
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-ui-menu="rowMenu"]'); if (!b) return; menuFor = EV.find((x) => x.id === +b.closest('.n').dataset.id); const [read, mute] = $$('#rowMenu span'); read.textContent = menuFor.unread ? 'Mark as read' : 'Mark as unread'; mute.textContent = muted.has(menuFor.thing) ? 'Hear about this again' : `Mute this ${KIND[THINGS[menuFor.thing].kind][0].toLowerCase()}`; }, true);
@@ -232,7 +234,7 @@
     document.body.append($('#rowMenu')); draw(); $(`${inPanel ? '#panel' : '#view'} .n[data-id="${ev.id}"] > .ui-btn`)?.focus();
   });
   document.addEventListener('change', (e) => { if (e.target.id === 'kind') { pageKind = e.target.value; pageMax = 50; show(); $('#kind').focus(); } });
-  document.addEventListener('ui:change', (e) => { if (e.target.id === 'which') { pageOnlyNew = e.detail.value === 'new'; pageMax = 50; show(); $('#which [aria-pressed="true"]').focus(); } });
+  document.addEventListener('ui:change', (e) => { if (e.target.closest('#which')) { pageOnlyNew = e.detail.value === 'new'; pageMax = 50; show(); $('#which [aria-pressed="true"]').focus(); } });
   document.addEventListener('keydown', (e) => {
     const here = e.target.closest?.('.n__go') ?? (panel.contains(e.target) || e.target.closest?.('.n') ? e.target : null); if (!here || e.target.closest('.ui-menu')) return;
     const all = $$('.n__go', panel.contains(here) ? panel : $('#view')), i = all.indexOf(here), step = { ArrowDown: 1, ArrowUp: -1 }[e.key];

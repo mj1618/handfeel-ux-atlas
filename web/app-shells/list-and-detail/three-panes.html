@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folder, list, item: enquiries at a lettings desk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; }
+  body { background: var(--surface); }
+  .desk { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  .desk > .ui-navbar { flex: none; } @media (min-width: 720px) { .desk > .ui-navbar { display: flex; } }
+  .navlink { white-space: nowrap; }
+  /* News appears away from the reply box */
+  .ui-toasts { inset: auto auto 24px 24px; } @media (max-width: 719px) { .ui-toasts { inset: auto 16px 124px; } }
+
+  /* a row of the list */
+  .find { display: grid; gap: 8px; padding: 12px 12px 8px 16px; border-bottom: 1px solid var(--line); }
+  .ui-control input::-webkit-search-cancel-button { display: none; } .ui-control:has(input:not(:placeholder-shown)) > .ui-kbd { display: none; }
+  @media (max-width: 719px) { .ui-control > .ui-kbd { display: none; } }
+  .find__line { display: flex; align-items: center; gap: 2px; min-width: 0; margin-left: -8px; }
+  .find__line .ui-btn { padding-inline: 8px; }
+  .find__n { margin-left: auto; padding-right: 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .rows { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: 34px; }
+  .rows__group { position: sticky; top: 0; z-index: 1; margin: 0; padding: 6px 16px; background: var(--bg); border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .erow { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; padding: 10px 16px 11px 28px; border-bottom: 1px solid var(--line); cursor: pointer; user-select: none; outline: 0; }
+  .erow:hover { background: var(--wash-1); }
+  .erow[aria-selected="true"] { background: var(--wash-accent); box-shadow: inset 3px 0 var(--accent); }
+  .erow:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .erow > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .erow__time { color: var(--text-muted); font-size: var(--fs-13); text-align: right; font-variant-numeric: tabular-nums; }
+  .erow__what { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .erow__stage { justify-self: end; color: var(--text-muted); font-size: var(--fs-13); padding-left: 2px; }
+  .erow__about { grid-column: 1 / -1; }
+  .erow__draft { color: var(--bad); }
+  .erow.is-new .erow__name, .erow.is-new .erow__about { font-weight: var(--fw-strong); }
+  .erow.is-new::before { content: ""; position: absolute; left: 12px; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .erow.is-gone > :not(.erow__time, .erow__stage) { color: var(--text-muted); text-decoration: line-through; }
+
+  /* one enquiry */
+  .en { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--surface); container: en / inline-size; }
+  .en__head { flex: none; display: flex; align-items: flex-start; gap: 12px; padding: 16px 16px 12px 24px; }
+  .en__title { flex: 1; min-width: 0; }
+  .en__title h1, .en__title h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+  .en__title :is(h1, h2):focus { outline: 0; }
+  .en__title p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .en__acts { display: flex; align-items: center; gap: 4px; }
+  .en__note { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; padding: 4px 12px 4px 24px; background: var(--bg); border-block: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .en__scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .en__facts { display: grid; grid-template-columns: 1.15fr 1.25fr 1fr .85fr; margin: 0 24px; border-block: 1px solid var(--line); }
+  .en__facts > div { display: grid; align-content: start; gap: 1px; min-width: 0; padding: 10px 14px 11px; border-left: 1px solid var(--line); }
+  .en__facts > div:first-child { padding-left: 0; border: 0; }
+  .en__facts dt { color: var(--text-muted); font-size: var(--fs-13); }
+  .en__facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .en__facts dd:first-of-type { font-weight: var(--fw-medium); }
+  .en__facts dd + dd { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .en__facts .is-good { color: var(--good); } .en__facts .is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .en__thread { display: grid; gap: 24px; padding: 20px 24px 28px; }
+  .en__about { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .msg { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; }
+  .msg > .ui-avatar { grid-row: span 2; }
+  .msg__by { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+  .msg__by b { font-weight: var(--fw-strong); } .msg__by span, .msg__by time { color: var(--text-muted); font-size: var(--fs-13); }
+  .msg__text { max-width: 64ch; margin-top: 2px; } .msg__text p { margin: 0 0 8px; text-wrap: pretty; white-space: pre-line; } .msg__text p:last-child { margin: 0; }
+  .files { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .files li { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 8px; border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--fs-13); } .files .ui-icon { color: var(--text-muted); }
+  .en__wait { display: grid; gap: 10px; max-width: 520px; padding: 4px 0 0 44px; }
+  .en__stop { display: grid; justify-items: start; gap: 4px; padding: 32px 24px; max-width: 60ch; } .en__stop h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .en__stop p { margin: 0; color: var(--text-muted); } .en__stop .ui-row { margin-top: 16px; flex-wrap: wrap; }
+
+  .reply { flex: none; margin: 0 24px 16px; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); }
+  .reply:focus-within:has(textarea:focus) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .reply textarea { display: block; width: 100%; min-height: 44px; max-height: 180px; padding: 11px 13px 4px; border: 0; outline: 0; background: none; resize: none; field-sizing: content; line-height: 20px; }
+  .reply textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .reply__foot { display: flex; align-items: center; gap: 4px; padding: 6px 8px 8px; }
+  .reply__say { margin-left: auto; padding-right: 6px; color: var(--text-muted); font-size: var(--fs-13); }
+  .sent { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 52px; margin: 0 24px 16px; padding: 8px 8px 8px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); outline: 0; }
+  .sent > .ui-icon { color: var(--good); } .sent > p { flex: 1; min-width: 180px; margin: 0; }
+  @container en (max-width: 680px) {
+    .en__head { padding-left: 16px; padding-right: 12px; } .en__facts { margin-inline: 16px; grid-template-columns: 1fr 1fr; }
+    .en__facts > div:nth-child(odd) { padding-left: 0; border-left: 0; } .en__facts > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .en__thread, .en__stop { padding-inline: 16px; } .sent > p { flex-basis: 100%; min-height: 24px; } .sent > .ui-icon { position: absolute; } .sent > p { padding-left: 28px; } .sent > p + .ui-btn { margin-left: auto; } .reply, .sent { margin-inline: 12px; margin-bottom: 12px; } .en__note { padding-left: 16px; }
+  }
+  @media (max-width: 640px) { .reply textarea { font-size: 16px; } }
+
+  .three { flex: 1; min-height: 0; display: grid; grid-template-columns: 216px clamp(300px, 27vw, 360px) minmax(0, 1fr); }
+  .three > * { min-width: 0; min-height: 0; }
+  .folders { overflow-y: auto; padding: 12px 8px 24px; background: var(--bg); border-right: 1px solid var(--line); }
+  .folders__top { display: flex; align-items: center; justify-content: space-between; min-height: 32px; padding-left: 8px; } .folders__top h1 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); line-height: 20px; }
+  .folder { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; } .folder .ui-count { color: var(--text-muted); }
+  .folder.is-new .ui-count { color: var(--text); font-weight: var(--fw-strong); }
+  .folder.is-over { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--wash-accent); } .folder.is-no { color: var(--text-muted); cursor: not-allowed; }
+  .folder small { display: none; color: var(--bad); font-size: var(--fs-13); } .folder.is-no small { display: inline; } .folder.is-no .ui-count { display: none; }
+  .folder > .ui-status { flex: none !important; gap: 0; width: 20px; justify-content: center; }
+  .place { display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--surface); }
+  .place__top { display: flex; align-items: center; gap: 4px; min-height: 48px; padding: 8px 8px 0 16px; } .place__top h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; } .place__top .ui-btn--name { margin-left: -10px; font-size: var(--fs-16); font-weight: var(--fw-strong); padding-inline: 10px; }
+  #unfold[hidden] { display: none !important; }
+  /* In a stage folder the stage goes without saying */
+  [data-at="new"] [data-stage="new"] .erow__stage, [data-at="waiting"] [data-stage="waiting"] .erow__stage, [data-at="booked"] [data-stage="booked"] .erow__stage, [data-at="closed"] [data-stage="closed"] .erow__stage { visibility: hidden; }
+  .place .find { padding-top: 6px; }
+  .none { display: grid; align-content: center; justify-items: center; gap: 4px; height: 100%; padding: 24px; text-align: center; } .none h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .none p { margin: 0; color: var(--text-muted); }
+
+  /* Panes drop away from the left, one at a time */
+  .shows-3, .shows-2, .shows-1, .shows-0 { display: none !important; }
+  [data-panes="3"] .shows-3, [data-panes="2"] .shows-2, [data-panes="1"] .shows-1 { display: flex !important; }
+  [data-panes="2"] .three { grid-template-columns: clamp(300px, 32vw, 400px) minmax(0, 1fr); } [data-panes="2"] .folders { display: none; }
+  [data-panes="1"] .three { grid-template-columns: minmax(0, 1fr); } [data-panes="1"] :is(.folders, .place) { display: none; }
+  [data-panes="1"] .en > * { width: 100%; max-width: 860px; margin-inline: auto; } [data-panes="1"] .en > :is(.reply, .sent) { max-width: 812px; }
+  [data-panes="1"] .en__head { flex-wrap: wrap; row-gap: 4px; padding-top: 10px; } [data-panes="1"] .en__lead { flex-basis: 100%; }
+  .en__lead { gap: 0; margin: 0 4px 0 -10px; }
+
+  .carry { position: fixed; z-index: 40; left: 0; top: 0; max-width: 260px; padding: 6px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-weight: var(--fw-medium); pointer-events: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .is-carrying, .is-carrying * { cursor: grabbing !important; } .erow.is-lifted { opacity: .45; }
+
+  @media (max-width: 719px) {
+    .desk > .ui-navbar { display: none; }
+    .shows-0 { display: flex !important; }
+    .desk .three { grid-template-columns: minmax(0, 1fr); overflow: hidden; }
+    .desk .three > * { grid-area: 1 / 1; display: flex; border: 0; flex-direction: column; background: var(--surface); transition: translate var(--dur-3) var(--ease-out); }
+    .desk .three > .thing { display: block; }
+    [data-where="folders"] :is(.place, .thing), [data-where="list"] .thing { translate: 100% 0; visibility: hidden; transition: translate var(--dur-3) var(--ease-out), visibility 0s var(--dur-3); }
+    [data-where="list"] .folders, [data-where="item"] :is(.folders, .place) { translate: -24% 0; visibility: hidden; transition: translate var(--dur-3) var(--ease-out), visibility 0s var(--dur-3); }
+    .folders__top h1 { font-size: 22px; line-height: 28px; } .folders .ui-nav__item { min-height: 48px; }
+    .place__top { padding: 6px 8px 0; } .place__top h2 { padding-left: 4px; } .find { padding-inline: 16px; }
+    .en__head { flex-wrap: wrap; padding: 6px 8px 10px 16px; gap: 6px 4px; } .en__lead { order: -2; flex: 1; } .en__acts { order: -1; } .en__title { flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="desk" data-panes="3" data-where="list">
+  <header class="ui-navbar">
+    <a class="ui-navbar__brand" href="#" data-home><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">Sw</span>Swallowtail Lettings</a>
+    <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab navlink" href="#" aria-current="page" data-home>Enquiries</a><a class="ui-tab navlink" href="#bookings" data-elsewhere>Bookings</a><a class="ui-tab navlink" href="#cottages" data-elsewhere>Cottages</a><a class="ui-tab navlink" href="#guests" data-elsewhere>Guests</a></nav>
+    <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Maren Holt">MH</span></div>
+  </header>
+  <main class="three">
+    <nav class="folders" id="folders" aria-label="Folders"><div class="folders__top"><h1>Enquiries</h1><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm shows-3" data-panes-to="2" data-ui-tip="Hide folders" data-ui-tip-key="["><i data-ui-icon="chevrons-left"></i></button></div><div id="nav"></div></nav>
+    <section class="place" aria-label="List">
+      <div class="place__top"><button class="ui-btn ui-btn--ghost shows-0" data-where-to="folders"><i data-ui-icon="chevron-left"></i>Folders</button>
+        <h2 class="shows-3" data-name></h2><h2 class="shows-0" data-name></h2><h2 class="shows-2"><button class="ui-btn ui-btn--ghost ui-btn--name" data-ui-menu="m-folders"><span data-name></span><i data-ui-icon="chevron-down sm"></i></button></h2>
+        <button class="ui-btn ui-btn--ghost ui-btn--icon shows-2" id="unfold" data-panes-to="3" data-ui-tip="Show folders" data-ui-tip-key="["><i data-ui-icon="sidebar"></i></button></div>
+      <div class="find" id="find"></div>
+      <div class="rows" id="list" aria-label="Enquiries"></div>
+    </section>
+    <section class="thing" id="item" aria-label="Open enquiry"></section>
+  </main>
+</div>
+<script>
+/* ---- the lettings desk: 12 cottages, 80 enquiries, the same in every option ---- */
+const COTTAGES = [
+  { id: 'tide', name: 'Tidewrack', area: 'Harbour', sleeps: 6, beds: 3, dogs: 2, rate: 186, note: 'One bedroom and a shower room on the ground floor' },
+  { id: 'lant', name: 'Lantern Row', area: 'Harbour', sleeps: 4, beds: 2, dogs: 0, rate: 142, note: 'Steep stairs, no garden' },
+  { id: 'loft', name: 'The Old Netloft', area: 'Harbour', sleeps: 2, beds: 1, dogs: 1, rate: 118, note: 'Outside steps to the front door' },
+  { id: 'salt', name: 'Saltpan House', area: 'Harbour', sleeps: 10, beds: 5, dogs: 2, rate: 342, note: 'Table for twelve, five bathrooms' },
+  { id: 'curl', name: 'Curlew Barn', area: 'Moor', sleeps: 8, beds: 4, dogs: 2, rate: 264, note: 'Fenced garden, half a mile of track' },
+  { id: 'peat', name: 'Peat Cutter’s', area: 'Moor', sleeps: 4, beds: 2, dogs: 1, rate: 128, note: 'Wood burner, no mobile signal' },
+  { id: 'ship', name: 'Highmoor Shippon', area: 'Moor', sleeps: 6, beds: 3, dogs: 3, rate: 174, note: 'Boot room with a dog shower' },
+  { id: 'both', name: 'Thornwell Bothy', area: 'Moor', sleeps: 2, beds: 1, dogs: 1, rate: 96, note: 'Ladder to the bed platform' },
+  { id: 'orch', name: 'Orchard End', area: 'Valley', sleeps: 5, beds: 3, dogs: 1, rate: 158, note: 'Shared orchard with the owners' },
+  { id: 'mill', name: 'Millrace Cottage', area: 'Valley', sleeps: 4, beds: 2, dogs: 0, rate: 146, note: 'Open water by the garden' },
+  { id: 'hopk', name: 'The Hopkiln', area: 'Valley', sleeps: 8, beds: 4, dogs: 1, rate: 258, note: 'Two round bedrooms, hot tub' },
+  { id: 'quin', name: 'Quince House', area: 'Valley', sleeps: 12, beds: 6, dogs: 2, rate: 396, note: 'Long dining room, two kitchens' },
+];
+const STAGES = {
+  new: { name: 'New', mark: 'ui-status--info' }, waiting: { name: 'Waiting for guest', short: 'Waiting', mark: 'ui-status--part' },
+  booked: { name: 'Booked', mark: 'ui-status--done' }, closed: { name: 'Not going ahead', short: 'Not going', mark: 'ui-status--stopped' },
+};
+const E = (() => {
+  const GUESTS = 'Priya Raman|Annelise Vandenbroucke-Fitzgerald and Tomasz Wierzbicki|Gareth Penhallow|Gareth Penhallow|Ines Carvalho|Rowan Achterberg|Sunita Bhandari|Callum Strachan|Mei-Ling Hsu|Dorothea Quill|Femi Adebayo|Hugh Ravensworth|Katarzyna Lis|Beatrix Osei|Joel Marchetti|Nadia Haddad|Theo Brannigan|Wren Halloran|Marguerite Duval|Sanjay Kulkarni|Ailsa Drummond|Pavel Dvorak|Imani Clarke|Lowri Prosser|Bram Verhoeven|Constance Okoro|Rafael Quintana|Hetty Lark|Ngozi Umeh|Stellan Berg|Poppy Thackeray|Yusuf Demir|Clara Winterbourne|Dev Anand|Morwenna Tregear|Oskar Lind|Lucia Ferrante|Jonah Askew|Tamsin Oduya|Ravi Menon|Elowen Carne|Matthias Kohl|Bronagh Kelly|Kwame Boateng|Sylvie Lambert|Alistair Muir|Hana Sato|Greta Falk|Cormac Doyle|Leila Farahani|Winifred Stopes|Arjun Pillai|Freya Nordahl|Desmond Achebe|Rosalind Peake|Tariq Mahmood|Isolde Finch|Nikolai Petrov|Bethan Rees|Amara Nwosu|Edmund Lacey|Pilar Domingo|Saoirse Walsh|Viktor Hallen|Jocelyn Tran|Barnaby Crewe|Zadie Whitlock|Emeka Eze|Harriet Swann|Luca Bellini|Mirren Galbraith|Joss Pemberton|Aroha Tane|Fergus Baird|Noor Rahimi|Cecily Marsh|Anton Weiss|Dilys Bevan|Marcus Thorne|Odette Rousseau'.split('|');
+  // one letter each: new, waiting, booked, closed
+  const STAGE = 'nnnwnnwnnbwnwnbnwbnwbwnxbwbbwxbwbbxwbwbbxbwwbbxbwbbxbwbxwbbxwbbbxbwbbxwbbxwbnwbx';
+  const TIMES = [[0, 1452, 1431, 1406, 1328, 1251, 1202, 1117, 1025, 918], [1, 1790, 1640, 1385, 1270, 1012, 930], [2, 1530, 1105], [4, 1660, 1410, 1275, 1130], [5, 1710, 1585, 1490, 1300, 1190, 1020], [6, 1822, 1675, 1500, 1345, 1160], [7, 1740, 1615, 1430, 1265, 1050], [8, 1655, 1520, 1210], [9, 1575, 1335], [10, 1800, 1640, 1480, 1290, 1140, 995], [11, 1690, 1530, 1395, 1185, 1075], [12, 1765, 1600, 1420, 1255, 1090], [13, 1720, 1510, 1325, 1170], [14, 1845, 1630, 1450, 1240, 1055], [15, 1560, 1360], [16, 1610, 1195], [17, 1735, 1570, 1380, 1225, 1040], [18, 1660, 1490, 1310, 1120]];
+  const ASK = [ // [who it fits, about, question, our answer]
+    ['kids', 'Cot and stair gate', 'We will have an eleven-month-old with us. Is there a travel cot, and can the stairs be closed off?', 'There is a travel cot in the airing cupboard and a gate for the top and the bottom of the stairs. Please bring your own cot bedding.'],
+    ['dogs', 'Dog friendly?', 'We never leave home without the dog. She is an old spaniel who mostly sleeps. Is there somewhere outside for the last walk of the day?', 'She is very welcome. There is a lit path to the green, two minutes from the door, and we leave towels in the porch.'],
+    ['two', 'Arriving late', 'We both work that day and would not be with you before ten at night. Is that a problem?', 'Not at all. The key is in a safe by the door and we leave the hall light on. I will send the code the day before.'],
+    ['two', 'Is there parking?', 'We would come with two cars. Is there room for both, or should one of us share a lift?', 'There is room for one car by the door and free parking on the lane for the second, about fifty metres away.'],
+    ['any', 'Working from the cottage', 'I need to take two video calls while we are there. How good is the internet, honestly?', 'Honestly: fine for video calls, slow for big uploads. The table in the front room has the best signal.'],
+    ['any', 'A day earlier?', 'Could we arrive one day earlier and pay for the extra night? Our train tickets are much cheaper that way.', 'The night before is free, so yes. I have added it as a separate line so that you can see both prices.'],
+    ['kids', 'Rainy days with children', 'Our two are six and nine and climb the walls when it rains. Is there anything to do inside or close by?', 'There is a cupboard full of games, and the swimming pool in town opens at seven. I will send you our list for wet days.'],
+    ['two', 'A surprise birthday', 'It is my husband’s sixtieth and he knows nothing about it. Could you leave a cake in the fridge if I have one delivered?', 'With pleasure. Have it sent to our office by noon and we will carry it over. We will only ever write to you, never to the house.'],
+    ['four', 'Single beds', 'Two of us are sisters and would like separate beds. Can the double be split?', 'The bed in the back room is two singles joined together. Tell us a week ahead and we will make them up apart.'],
+    ['any', 'What does the price include?', 'The website shows a price for the week. Are heating, logs and towels part of it, or do they come on top?', 'Heating, bed linen and towels are included, and so is the first basket of logs. After that a basket is £7.'],
+    ['dogs', 'Walks from the door', 'We would like to walk without getting in the car. Are there paths from the door that are fine with a dog off the lead?', 'Two of them. The longer one crosses a field with sheep from March to May, so there she needs a lead.'],
+    ['any', 'Charging an electric car', 'Is there a charging point, or a socket we may use overnight?', 'There is an outside socket you may use overnight for £4. The nearest fast charger is by the station, six minutes away.'],
+    ['any', 'Changing the dates later', 'My daughter’s exam dates come out in February. If we have to move by a week, what would that cost?', 'Nothing, as long as you tell us six weeks before and the other week is free. You would only pay the difference in price.'],
+    ['two', 'Low ceilings?', 'My partner is 1.98 m tall. Will he be bumping into beams all week?', 'Downstairs he can stand anywhere. In the front bedroom there is one beam at 1.90 m, which we have padded for this very reason.'],
+    ['kids', 'High chair and bath', 'Is there a high chair, and a bath rather than a shower for the little one?', 'Both. The high chair folds behind the kitchen door and the bath is on the first floor.'],
+    ['any', 'Quiet place wanted', 'We are looking for a week with no noise at all. How close are the neighbours?', 'You will hear a tractor before eight now and then, and nothing else. The next house is across the field.'],
+    ['any', 'We stayed in 2024', 'We were with you two years ago and loved it. Do people who come back get anything off?', 'Welcome back. Yes: five per cent for guests who return, and I have already taken it off.'],
+    ['any', 'Food for the first evening', 'Can we order groceries to the cottage before we arrive, so that we do not have to shop on the first evening?', 'Yes. Have them delivered between three and five and we will put the cold things away for you.'],
+    ['any', 'A cot is not needed, a desk is', 'I am finishing a book and need a proper table by a window. Is there one?', 'There is an oak table under the south window, and we can bring over a reading lamp and an office chair.'],
+  ];
+  const THANKS = ['That is perfect, we will take it. The deposit is on its way.', 'Wonderful. Please book us in, I have paid the deposit this morning.', 'Yes please. We are already looking forward to it.', 'Great, let us do it. Do you need anything else from me?', 'Thank you for the quick answer. Paid just now.'];
+  const NOTHANKS = ['Thank you, but we have found something closer to my mother.', 'Sorry, the dates have fallen through at work. Another year.', 'It is a little more than we wanted to spend. Thank you all the same.', 'We are going with friends to another place. Best wishes.'];
+  const WHO = ['Maren Holt', 'Idris Pell', 'Tove Aske'], VIA = ['on the website', 'by email', 'by phone', 'on the website', 'through a partner site'];
+  let seed = 41; const rnd = (n) => { seed = (seed * 16807) % 2147483647; return seed % n; };
+  const day0 = Date.UTC(2026, 11, 28), DAY = 864e5, iso = (t) => new Date(t).toISOString().slice(0, 10);
+  const when = TIMES.flatMap(([d, ...t]) => t.map((m) => ({ d, m: Math.floor(m / 100) * 60 + (m % 100) % 60 })).sort((a, b) => b.m - a.m));
+  const taken = {}, list = [];
+  GUESTS.forEach((guest, i) => {
+    const stage = { n: 'new', w: 'waiting', b: 'booked', x: 'closed' }[STAGE[i]] ?? 'booked';
+    let c = COTTAGES[rnd(12)], nights = [3, 4, 7, 7, 7, 10, 14, 5][rnd(8)], from = day0 + (20 + rnd(270)) * DAY;
+    const free = () => !(taken[c.id] ?? []).some(([a, b]) => from < b && from + nights * DAY > a);
+    if (stage === 'booked') { while (!free()) from += 5 * DAY; (taken[c.id] ??= []).push([from, from + nights * DAY]); }
+    let adults = Math.max(1, Math.min(c.sleeps, 1 + rnd(4))); if (c.sleeps > 6) adults += 2 + rnd(3);
+    const children = c.sleeps - adults > 1 ? [0, 0, 1, 2][rnd(4)] : 0, dogs = c.dogs ? [0, 1, 0, 1, 2][rnd(5)] % (c.dogs + 1) : 0;
+    const fits = ASK.filter(([w]) => w === 'any' || (w === 'two' && adults > 1) || (w === 'four' && adults > 2 && c.beds > 2) || (w === 'kids' && children) || (w === 'dogs' && dogs === 1)), [, about, ask, answer] = fits[(i * 7 + rnd(3)) % fits.length];
+    const w = when[i] ?? { d: 18, m: 600 - i }, sent = [w.d, w.m], first = guest.split(' ')[0], owner = stage === 'new' ? '' : WHO[rnd(3)];
+    const msgs = [{ by: guest, at: sent, text: ['Hello,', ask, `Thank you, ${first}`] }];
+    if (stage !== 'new') msgs.push({ by: owner, us: true, at: [w.d, Math.min(w.m + 35 + rnd(60), 1130)], text: [`Dear ${first},`, answer, `The price for your dates is in the quote below. We can hold them for a week.`, `Kind regards, ${owner.split(' ')[0]}`] });
+    if (stage === 'booked' || stage === 'closed') msgs.push({ by: guest, at: w.d ? [w.d - 1, 560 + rnd(300)] : [0, Math.min(w.m + 110, 905)], text: [(stage === 'booked' ? THANKS : NOTHANKS)[i % (stage === 'booked' ? 5 : 4)]] });
+    list.push({ id: `SW-${4192 - i}`, guest, first, cottage: c, from: iso(from), nights, adults, children, dogs, stage, owner, via: VIA[rnd(5)], at: sent, about, msgs, unread: stage === 'new', email: `${first.toLowerCase().replace(/[^a-z]/g, '')}@post.example`, phone: `07700 900${String(100 + i * 7).slice(-3)}` });
+  });
+  const put = (i, o) => Object.assign(list[i], o, { cottage: COTTAGES.find((c) => c.id === o.cottage) ?? list[i].cottage });
+  put(0, { cottage: 'tide', from: '2027-06-12', nights: 7, adults: 4, children: 2, dogs: 1, via: 'on the website', about: 'Ground-floor bedroom for my mother', msgs: [{ by: 'Priya Raman', at: list[0].at, text: ['Hello,', 'We would love to spend the second week of June at Tidewrack: my husband and I, our two boys, my parents and one well-behaved terrier.', 'My mother cannot manage stairs since her operation. Is there a bedroom downstairs, and is the shower next to it a walk-in one? She uses a folding wheelchair for longer distances.', 'If that works we would book straight away.', 'Best wishes, Priya'] }] });
+  put(1, { cottage: 'quin', from: '2027-09-03', nights: 4, adults: 11, children: 1, dogs: 0, first: 'Annelise', via: 'by email', slow: true, email: 'annelise.tomasz@post.example', about: 'Small wedding, twelve people, four nights', files: ['Seating plan.pdf', 'Caterer’s kitchen list.pdf', 'Marquee size.jpg'], msgs: [{ by: 'Annelise Vandenbroucke-Fitzgerald', at: list[1].at, text: ['Dear Swallowtail team,', 'Tomasz and I are getting married on Saturday 4 September with twelve of us staying and forty guests for the afternoon. Quince House looks exactly right.', 'Three questions. May we put up a marquee of six by nine metres on the lawn? Can the caterer use the second kitchen from noon? And is there a time in the evening when the music has to stop?', 'The seating plan, the caterer’s list and the size of the marquee are attached.', 'Warm regards, Annelise'] }] });
+  put(2, { cottage: 'curl', from: '2027-07-10', nights: 7, adults: 5, children: 2, dogs: 2, via: 'on the website', about: 'Is the garden fenced?', gone: { by: 'Idris Pell', at: '2:31 pm', into: 'SW-4189' } });
+  put(3, { cottage: 'curl', from: '2027-07-10', nights: 7, adults: 5, children: 2, dogs: 2, via: 'by phone', owner: 'Idris Pell', about: 'Is the garden fenced?', msgs: [{ by: 'Gareth Penhallow', at: list[3].at, text: ['Hello,', 'Two lurchers, both keen on rabbits. Is the garden at Curlew Barn fenced all the way round, and how high?', 'Gareth'] }, { by: 'Idris Pell', us: true, at: [0, 885], text: ['Dear Gareth,', 'It is fenced all round at 1.4 metres, with a gate that closes by itself. Neither of our own dogs has managed it.', 'We can hold the week for you until Thursday.', 'Kind regards, Idris'] }] });
+  put(4, { cottage: 'mill', from: '2027-08-21', nights: 5, adults: 2, children: 2, dogs: 0, about: 'Is the stream safe for small children?', msgs: [{ by: 'Ines Carvalho', at: list[4].at, text: ['Hi there,', 'The pictures of Millrace show a stream right by the garden. Our girls are three and five. Is there a fence between the lawn and the water?', 'We could also move to another cottage in the valley if you think that is wiser.', 'Ines'] }] });
+  put(5, { cottage: 'peat', from: '2027-02-13', nights: 7, adults: 2, children: 0, dogs: 1, fails: true });
+  list.splice(80); list.forEach((e) => { e.quote = e.nights * e.cottage.rate + e.dogs * 25; });
+  return list;
+})();
+
+/* ---- small helpers ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape, ico = ui.icon, get = (id) => E.find((e) => e.id === id);
+const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), WD = 'Sun Mon Tue Wed Thu Fri Sat'.split(' ');
+const DAYMS = 864e5, utc = (iso) => Date.parse(iso), dm = (t) => `${new Date(t).getUTCDate()} ${MON[new Date(t).getUTCMonth()]}`;
+const span = (a, b) => (new Date(a).getUTCMonth() === new Date(b).getUTCMonth() ? `${new Date(a).getUTCDate()}–${dm(b)}` : `${dm(a)} – ${dm(b)}`);
+const from = (e) => utc(e.from), to = (e) => utc(e.from) + e.nights * DAYMS, stay = (e) => span(from(e), to(e));
+const gbp = (n) => `£${n.toLocaleString('en-GB')}`, many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const hm = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const TODAY = Date.UTC(2026, 11, 28), opened = Date.now(), nowMin = () => 910 + Math.floor((Date.now() - opened) / 6e4);
+const short = ([d, m]) => (d === 0 ? hm(m) : d === 1 ? 'Yesterday' : dm(TODAY - d * DAYMS));
+const long = ([d, m]) => `${d === 0 ? 'today' : d === 1 ? 'yesterday' : `${WD[new Date(TODAY - d * DAYMS).getUTCDay()]} ${dm(TODAY - d * DAYMS)}`} at ${hm(m)}`;
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const party = (e, sep = ', ') => [many(e.adults, 'adult'), e.children && many(e.children, 'child', 'children')].filter(Boolean).join(sep);
+const initials = (n) => n.split(' ').map((w) => w[0]).filter((c) => /\p{Lu}/u.test(c)).slice(0, 2).join('');
+const face = (n, cls = '') => `<span class="ui-avatar ${cls} ui-avatar--${(n.length * 7 + n.charCodeAt(0)) % 6 + 1}" aria-hidden="true">${initials(n)}</span>`;
+const stageMark = (e, brief) => `<span class="ui-status ${STAGES[e.stage].mark}">${(brief && STAGES[e.stage].short) || STAGES[e.stage].name}</span>`;
+/** What else is on these nights: a booking makes them taken, another question is worth knowing. */
+const others = (e) => E.filter((o) => o !== e && !o.gone && o.cottage === e.cottage && from(o) < to(e) && to(o) > from(e));
+function nights(e) {
+  if (e.stage === 'booked') return { kind: 'own', text: 'Booked for this guest' };
+  const hit = others(e).find((o) => o.stage === 'booked'), asked = others(e).filter((o) => o.stage === 'new' || o.stage === 'waiting').filter((o) => o.guest !== e.guest).length;
+  return hit ? { kind: 'taken', text: `Taken ${stay(hit)}` } : { kind: 'free', text: asked ? `Free, ${asked} more asked` : 'Free' };
+}
+const drafts = new Map(), seen = new Set(), ME = 'Maren Holt';
+const wideEnough = (px) => matchMedia(`(min-width: ${px}px)`).matches;
+const typing = (t) => t.matches?.('textarea, select, [contenteditable], input:not([type=checkbox], [type=radio])');
+const state = ui.state === 'default' ? '' : ui.state;
+/** The address names the open enquiry, so it can be sent to a colleague and survives a reload. */
+const address = (id, push) => { const url = location.pathname + location.search + (id ? `#${id}` : ''); try { history[push ? 'pushState' : 'replaceState']({ id }, '', url); } catch { /* opened from disk */ } };
+const named = () => (get(location.hash.slice(1)) ? location.hash.slice(1) : '');
+
+/* ---- a row of the list ---- */
+const rowHTML = (e, q = '') => `<div role="option" class="erow${e.unread && !e.gone?.known ? ' is-new' : ''}${e.gone?.known ? ' is-gone' : ''}" id="r-${e.id}" data-id="${e.id}" data-stage="${e.stage}" aria-selected="false" tabindex="-1">
+  <span class="erow__name">${ui.mark(e.guest, q)}</span><span class="erow__time">${short(e.at)}</span>
+  <span class="erow__what">${ui.mark(e.cottage.name, q)}, ${stay(e)}</span><span class="erow__stage">${e.gone?.known ? 'Merged' : stageMark(e, true)}</span>
+  <span class="erow__about">${drafts.get(e.id)?.trim() ? `<span class="erow__draft">Draft:</span> ${esc(drafts.get(e.id))}` : ui.mark(e.about, q)}</span>${e.unread && !e.gone?.known ? '<span class="ui-sr">Not read yet</span>' : ''}</div>`;
+const GROUPS = { newest: (e) => (e.at[0] === 0 ? 'Today' : e.at[0] === 1 ? 'Yesterday' : e.at[0] < 8 ? 'Last week' : 'Earlier in December'), arrival: (e) => `${MON[new Date(from(e)).getUTCMonth()]} 2027`, quote: () => '' };
+const SORTS = { newest: (a, b) => b.id.localeCompare(a.id), arrival: (a, b) => from(a) - from(b), quote: (a, b) => b.quote - a.quote };
+const has = (e, q) => ui.matches([e.guest, e.id, e.cottage.name, e.cottage.area, e.about, stay(e), ...e.msgs.flatMap((m) => m.text)].join(' '), q);
+
+/** A list with one tab stop. Arrows move and the detail follows once they rest; focus stays in the list. */
+function List(el, { onOpen, empty }) {
+  let items = [], q = '', sort = 'newest', at = '', timer;
+  const row = (id) => document.getElementById(`r-${id}`);
+  function render() {
+    const top = el.scrollTop, had = el.contains(document.activeElement); let g = null, n = 0;
+    const parts = []; for (const e of items) { const name = GROUPS[sort](e); if (name !== g) { if (g !== null) parts.push('</div>'); g = name; n += 1; parts.push(`<div role="group"${name ? ` aria-labelledby="g${n}"` : ' aria-label="All"'}>${name ? `<p class="rows__group" id="g${n}">${name}</p>` : ''}`); } parts.push(rowHTML(e, q)); }
+    el.innerHTML = items.length ? `${parts.join('')}</div>` : ''; if (!items.length) empty?.(el, q);
+    el.toggleAttribute('data-empty', !items.length); if (items.length) el.setAttribute('role', 'listbox'); else el.removeAttribute('role');
+    mark(); el.scrollTop = top; if (had) (row(at) ?? $('.erow', el))?.focus({ preventScroll: true });
+  }
+  function mark() { $$('.erow', el).forEach((r) => { const is = r.dataset.id === at; r.setAttribute('aria-selected', is); r.tabIndex = is ? 0 : -1; }); if (!row(at) || !el.contains(row(at))) { const f = $('.erow', el); if (f) f.tabIndex = 0; } }
+  function select(id, { focus, open, wait = 0 } = {}) {
+    at = id; mark(); const r = row(id); if (r) { r.scrollIntoView({ block: 'nearest' }); if (focus) r.focus({ preventScroll: true }); }
+    clearTimeout(timer); if (open) { if (wait) timer = setTimeout(() => onOpen(id, 'keys'), wait); else onOpen(id, open); }
+  }
+  const step = (n, o) => { const i = items.findIndex((e) => e.id === at), to = i < 0 ? 0 : Math.max(0, Math.min(items.length - 1, i + n)); if (items[to] && to !== i) select(items[to].id, { open: 'keys', wait: 90, focus: true, ...o }); return items[to]; };
+  el.addEventListener('click', (ev) => { const r = ev.target.closest('.erow'); if (r) select(r.dataset.id, { open: 'press', focus: true }); });
+  el.addEventListener('keydown', (ev) => {
+    const page = Math.max(1, Math.floor(el.clientHeight / 84) - 1), n = { ArrowDown: 1, ArrowUp: -1, PageDown: page, PageUp: -page, Home: -999, End: 999 }[ev.key];
+    if (n) { ev.preventDefault(); if (!at) select(items[0].id, { open: 'keys', focus: true }); else step(n); }
+    else if (ev.key === 'Enter' || ev.key === ' ') { const r = ev.target.closest('.erow'); if (r) { ev.preventDefault(); select(r.dataset.id, { open: 'press' }); } }
+  });
+  return { el, step, select, render, row, get at() { return at; }, set at(v) { at = v; mark(); }, get items() { return items; }, set(next, o = {}) { items = next; q = o.q ?? q; sort = o.sort ?? sort; render(); },
+    update(e) { const r = row(e.id); if (!r || !el.contains(r)) return; const had = document.activeElement === r; r.outerHTML = rowHTML(e, q); mark(); if (had) row(e.id).focus({ preventScroll: true }); } };
+}
+
+/* ---- one enquiry: the same in every option ---- */
+const READY = {
+  'Price and dates': (e) => (nights(e).kind === 'taken' ? `I am sorry, ${e.cottage.name} is already booked for part of those dates.` : `${e.cottage.name} is free from ${WD[new Date(from(e)).getUTCDay()]} ${dm(from(e))} to ${WD[new Date(to(e)).getUTCDay()]} ${dm(to(e))}. The price for ${e.nights} nights${e.dogs ? ` with ${many(e.dogs, 'dog')}` : ''} is ${gbp(e.quote)}, with heating, linen and towels included.`),
+  'Ask for other dates': () => 'Would a week earlier or later suit you as well?', 'How to pay the deposit': (e) => `To book, please pay a deposit of ${gbp(Math.round(e.quote / 4))} with the link below. The rest is due six weeks before you arrive.`,
+};
+const factsHTML = (e) => { const n = nights(e); return `<dl class="en__facts">
+  <div><dt>Cottage</dt><dd>${e.cottage.name}</dd><dd>Sleeps ${e.cottage.sleeps}. ${e.cottage.note}</dd></div>
+  <div><dt>Dates</dt><dd>${stay(e)} 2027</dd><dd>${many(e.nights, 'night')}. <span class="${n.kind === 'taken' ? 'is-bad' : n.kind === 'free' ? 'is-good' : ''}">${n.text}</span></dd></div>
+  <div><dt>Party</dt><dd>${party(e)}</dd><dd>${e.dogs ? `${many(e.dogs, 'dog')}, ${e.cottage.dogs} allowed` : 'No dogs'}</dd></div>
+  <div><dt>Quote</dt><dd>${gbp(e.quote)}</dd><dd>${e.nights} × ${gbp(e.cottage.rate)}${e.dogs ? ` + ${many(e.dogs, 'dog')}` : ''}</dd></div></dl>`; };
+const filesHTML = (list) => `<ul class="files" aria-label="Attached">${list.map((f) => `<li>${ico(f.endsWith('jpg') ? 'image' : 'file', 'sm')}${f}</li>`).join('')}</ul>`;
+const msgHTML = (m, files) => `<article class="msg${m.note ? ' msg--note' : ''}">${m.us ? `<span class="ui-avatar ui-avatar--mark" aria-hidden="true">${initials(m.by)}</span>` : face(m.by)}<div class="msg__by"><b>${esc(m.by)}</b>${m.us ? `<span>${m.note ? 'Call note, only we see it' : 'Swallowtail'}</span>` : ''}<time>${cap(long(m.at))}</time></div><div class="msg__text">${m.text.map((p) => `<p>${esc(p)}</p>`).join('')}${files ? filesHTML(files) : ''}</div></article>`;
+const threadHTML = (e) => `<h3 class="en__about">${esc(e.about)}</h3>${e.msgs.map((m, i) => msgHTML(m, i === 0 && e.files)).join('')}`;
+const waitHTML = `<div class="en__thread" role="status"><span class="ui-sr">Loading the messages</span><div class="en__wait"><span class="ui-skel" style="width:40%"></span><span class="ui-skel"></span><span class="ui-skel" style="width:92%"></span><span class="ui-skel" style="width:64%"></span></div></div>`;
+
+/** Draws an enquiry into host. Options: h (heading level), lead and acts (markup in the header), note, onChange, onNext, onMissing. */
+function Enquiry(host, o = {}) {
+  let e = null, sent = null, timer, scrolls = new Map();
+  const changed = (what) => o.onChange?.(e, what), H = o.h ?? 'h1';
+  const keep = () => { const s = $('.en__scroll', host); if (e && s) scrolls.set(e.id, s.scrollTop); };
+  const head = () => `<header class="en__head">${o.lead?.(e) ?? ''}<div class="en__title"><${H} tabindex="-1">${esc(e.guest)}</${H}><p>${e.id}, asked ${long(e.at)} ${e.via}</p></div>
+    <div class="en__acts"><button class="ui-btn" data-ui-menu="m-stage" data-ui-align="end" aria-label="Stage: ${STAGES[e.stage].name}">${stageMark(e)}${ico('chevron-down', 'sm')}</button>${o.acts?.(e) ?? ''}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="m-more" data-ui-align="end" aria-label="More for this enquiry">${ico('more')}</button></div></header>`;
+  const foot = () => (sent?.id === e.id
+    ? `<div class="sent" tabindex="-1" role="group" aria-label="Reply sent">${ico('check-circle')}<p>Sent at ${hm(sent.at)}. ${e.stage === 'waiting' ? `Now waiting for ${esc(e.first)}.` : ''}</p>${sent.undo ? '<button class="ui-btn ui-btn--sm" data-do="undo">Undo</button>' : '<button class="ui-btn ui-btn--sm" data-do="again">Write again</button>'}${o.onNext ? '<button class="ui-btn ui-btn--sm" data-do="next">Next new enquiry</button>' : ''}</div>`
+    : `<form class="reply"><textarea rows="1" aria-label="Reply to ${esc(e.first)}" placeholder="Reply to ${esc(e.first)}">${esc(drafts.get(e.id) ?? '')}</textarea><div class="reply__foot"><button class="ui-btn ui-btn--primary ui-btn--sm">Send</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-menu="m-ready">Insert${ico('chevron-down', 'sm')}</button><span class="reply__say">${drafts.get(e.id) ? 'Draft kept' : ''}</span></div></form>`);
+  function draw() {
+    if (!e) { host.innerHTML = o.none?.() ?? ''; return; }
+    const note = o.note?.(e) ?? '';
+    if (e.gone?.known) { host.innerHTML = `<section class="en" aria-label="Enquiry from ${esc(e.guest)}"><header class="en__head">${o.lead?.(e) ?? ''}<div class="en__title"><${H} tabindex="-1">${esc(e.guest)}</${H}><p>${e.id}</p></div></header><div class="en__stop"><h2>This enquiry was merged into ${e.gone.into}</h2><p>${e.gone.by} did it at ${e.gone.at}, while your list was open. ${esc(e.first)} had asked twice, on the website and by phone. Nothing is lost.</p><div class="ui-row"><button class="ui-btn ui-btn--primary" data-do="into">Open ${e.gone.into}</button><button class="ui-btn" data-do="drop">Take it off my list</button></div></div></section>`; return; }
+    const ok = seen.has(e.id), broke = e.broke;
+    host.innerHTML = `<section class="en" aria-label="Enquiry from ${esc(e.guest)}">${head()}${note}<div class="en__scroll" tabindex="-1">${factsHTML(e)}${broke ? `<div class="en__stop"><h2>The messages did not load</h2><p>The dates and the quote above are right. The connection dropped before the messages arrived.</p><div class="ui-row"><button class="ui-btn" data-do="retry">${ico('refresh')}Try again</button></div></div>` : ok ? `<div class="en__thread">${threadHTML(e)}</div>` : waitHTML}</div>${broke || o.reply === false ? '' : foot()}</section>`;
+    $('.en__scroll', host).scrollTop = scrolls.get(e.id) ?? 0;
+  }
+  function load() {
+    clearTimeout(timer); if (!e || seen.has(e.id) || e.gone?.known || e.broke) return;
+    const mine = e, done = (fn) => { fn(); if (e === mine) { const t = $('textarea', host), p = t && document.activeElement === t ? t.selectionStart : -1, had = host.contains(document.activeElement); keep(); draw(); if (had && p < 0 && !host.contains(document.activeElement)) $(`${H}[tabindex]`, host)?.focus({ preventScroll: true }); if (p >= 0) { const n = $('textarea', host); n?.focus(); n?.setSelectionRange(p, p); } } };
+    if (e.gone) timer = setTimeout(() => done(() => { mine.gone.known = true; o.onChange?.(mine, 'gone'); }), 220);
+    else if (e.fails && !e.tried) timer = setTimeout(() => done(() => { mine.broke = true; }), 700);
+    else if (e.slow || e.tried) timer = setTimeout(() => done(() => seen.add(mine.id)), e.slow ? 1800 : 500);
+    else seen.add(e.id);
+  }
+  let readTimer; // skimming past with the arrows does not count as reading
+  function show(id, { focus } = {}) {
+    keep(); const had = host.contains(document.activeElement), next = get(id) ?? null; if (next !== e && sent) sent = null; e = next; clearTimeout(readTimer); load(); draw();
+    if (e?.unread) readTimer = setTimeout(() => { e.unread = false; changed('read'); }, 1000);
+    if (focus || (had && !host.contains(document.activeElement))) $(`${H}[tabindex]`, host)?.focus({ preventScroll: true });
+  }
+  function send() {
+    const box = $('textarea', host), text = box.value.trim(); if (!text) { box.focus(); $('.reply__say', host).textContent = 'Write something first'; return; }
+    const mine = e, btn = $('.reply .ui-btn--primary', host); btn.setAttribute('aria-busy', true); box.readOnly = true;
+    setTimeout(() => {
+      sent = { id: mine.id, at: nowMin(), text, was: mine.stage, undo: true }; mine.msgs.push({ by: ME, us: true, at: [0, nowMin()], text: text.split(/\n{2,}/) }); drafts.delete(mine.id);
+      if (mine.stage === 'new') { mine.stage = 'waiting'; mine.owner = ME; } mine.unread = false; o.onChange?.(mine, 'sent');
+      if (e !== mine) return; draw(); const s = $('.en__scroll', host); s.scrollTop = s.scrollHeight; $('.sent', host).focus({ preventScroll: true }); ui.say(`Sent to ${mine.first}.`);
+      const once = sent; setTimeout(() => { if (sent === once && e === mine) { once.undo = false; const b = $('[data-do="undo"]', host), had = document.activeElement === b; if (b) { b.dataset.do = 'again'; b.textContent = 'Write again'; if (had) b.focus(); } } }, 10000);
+    }, 450);
+  }
+  host.addEventListener('submit', (ev) => { ev.preventDefault(); send(); });
+  host.addEventListener('input', (ev) => { if (!ev.target.matches('.reply textarea')) return; const v = ev.target.value; if (v.trim()) drafts.set(e.id, v); else drafts.delete(e.id); $('.reply__say', host).textContent = v.trim() ? 'Draft kept' : ''; changed('draft'); });
+  host.addEventListener('keydown', (ev) => { if (!ev.target.matches('.reply textarea')) return; if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) { ev.preventDefault(); send(); } else if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); if (o.onLeave) o.onLeave(e); else ev.target.blur(); } });
+  host.addEventListener('click', (ev) => {
+    const what = ev.target.closest('[data-do]')?.dataset.do; if (!what) return;
+    if (what === 'undo') { e.msgs.pop(); e.stage = sent.was; if (sent.was === 'new') e.owner = ''; drafts.set(e.id, sent.text); sent = null; changed('undo'); draw(); $('textarea', host).focus(); ui.say('Not sent. Your text is back.'); }
+    else if (what === 'again') { sent = null; draw(); $('textarea', host).focus(); }
+    else if (what === 'retry') { e.broke = false; e.tried = true; load(); draw(); $(`${H}[tabindex]`, host)?.focus({ preventScroll: true }); }
+    else if (what === 'next') o.onNext(); else if (what === 'into') o.onMissing?.('into', e); else if (what === 'drop') o.onMissing?.('drop', e);
+  });
+  return { show, draw: () => { keep(); draw(); }, get e() { return e; }, reply() { $('textarea', host)?.focus(); },
+    stage(s) { e.stage = s; e.owner ||= ME; keep(); draw(); changed('stage'); }, unread() { clearTimeout(readTimer); e.unread = true; changed('read'); },
+    insert(name) { this.write(READY[name](e)); },
+    write(text) { if (sent) { sent = null; draw(); } const t = $('.reply textarea', host); if (!t) return; t.value = `${t.value.trim()}${t.value.trim() ? '\n\n' : ''}${text}`; t.dispatchEvent(new Event('input', { bubbles: true })); t.focus(); t.setSelectionRange(t.value.length, t.value.length); } };
+}
+
+/* ---- the menus that belong to an enquiry, one set per page ---- */
+function menus(cur, { onNext, more = '', quiet } = {}) {
+  document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu" id="m-stage" popover aria-label="Stage">${Object.entries(STAGES).map(([k, s]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-stage="${k}">${ico('check', 'sm')}<span class="ui-two ui-two--wrap"><span>${s.name}</span></span></button>`).join('')}</div>
+  <div class="ui-menu" id="m-more" popover aria-label="More for this enquiry">${more}<button class="ui-menu__item" data-more="unread">${ico('mail')}<span>Mark as not read</span><kbd>U</kbd></button>${onNext ? `<button class="ui-menu__item" data-more="next">${ico('arrow-down')}<span>Next new enquiry</span><kbd>N</kbd></button>` : ''}<button class="ui-menu__item" data-more="link">${ico('link')}<span>Copy link</span></button></div>
+  <div class="ui-menu" id="m-ready" popover aria-label="Insert a ready text">${Object.keys(READY).map((n) => `<button class="ui-menu__item" data-ready="${n}"><span>${n}</span></button>`).join('')}</div>`);
+  $('#m-stage').addEventListener('toggle', (ev) => { if (ev.newState !== 'open') return; });
+  $('#m-stage').addEventListener('beforetoggle', (ev) => { if (ev.newState !== 'open' || !cur().e) return; const e = cur().e, n = nights(e); $$('button[data-stage]').forEach((b) => { b.setAttribute('aria-checked', b.dataset.stage === e.stage); const no = b.dataset.stage === 'booked' && n.kind === 'taken'; b.disabled = no; $('.ui-two', b).innerHTML = `<span>${STAGES[b.dataset.stage].name}</span>${no ? `<small>${n.text}</small>` : ''}`; }); });
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-stage], [data-more], [data-ready]'); if (!b) return; const c = cur();
+    if (b.dataset.stage) { if (b.dataset.stage !== c.e.stage) { const was = c.e.stage, e = c.e; c.stage(b.dataset.stage); if (!quiet) ui.say(`${e.first} is now: ${STAGES[e.stage].name}`); if (!quiet && (e.stage === 'closed' || was === 'booked')) ui.toast(`${e.first}: ${STAGES[e.stage].name}`, { action: 'Undo', onAction: () => { if (c.e === e) c.stage(was); else { e.stage = was; } } }); } setTimeout(() => $('[data-ui-menu="m-stage"]')?.focus(), 0); }
+    else if (b.dataset.ready) setTimeout(() => c.write(READY[b.dataset.ready](c.e)), 0);
+    else if (b.dataset.more === 'unread') c.unread(); else if (b.dataset.more === 'next') onNext();
+    else if (b.dataset.more === 'link') { navigator.clipboard?.writeText(`${location.origin}${location.pathname}#${c.e.id}`).catch(() => {}); ui.toast(`Link to ${c.e.id} copied`); }
+  });
+}
+/* ---- the other places of the product: this page is about enquiries only ---- */
+document.addEventListener('click', (ev) => { const a = ev.target.closest('[data-elsewhere]'); if (a) { ev.preventDefault(); ui.toast(`${a.textContent.trim()} is not part of this example`, { kind: 'info' }); } });
+
+/* ---- search, stage and order above a list ---- */
+const SORTNAMES = { newest: 'Newest first', arrival: 'Arriving soonest', quote: 'Largest quote' };
+/** Fills host. pool() gives what may be listed; apply(items, {q, sort}) shows it. The set is worked out when a filter changes, so an answered enquiry does not jump away under your hand. */
+function Finder(host, { pool = () => E, apply, stages = true, key = '/' }) {
+  const f = { q: '', stage: '', sort: 'newest' };
+  host.innerHTML = `<div class="ui-control ui-control--sm">${ico('search')}<input class="ui-input" type="search" aria-label="Find an enquiry" placeholder="Name, cottage or words" data-ui-key="${key}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear the search">${ico('x', 'sm')}</button><kbd class="ui-kbd">/</kbd></div>
+    <div class="find__line">${stages ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="m-filter"><span data-ui-label>Any stage</span>${ico('chevron-down', 'sm')}</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="m-sort"><span data-ui-label>${SORTNAMES.newest}</span>${ico('chevron-down', 'sm')}</button><span class="find__n ui-num" role="status"></span></div>`;
+  const item = (attr, k, name, on) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${on}" ${attr}="${k}">${ico('check', 'sm')}<span>${name}</span></button>`;
+  document.body.insertAdjacentHTML('beforeend', `${stages ? `<div class="ui-menu" id="m-filter" popover aria-label="Stage">${item('data-filter', '', 'Any stage', true)}${Object.entries(STAGES).map(([k, s]) => item('data-filter', k, s.name, false)).join('')}</div>` : ''}<div class="ui-menu" id="m-sort" popover aria-label="Order">${Object.entries(SORTNAMES).map(([k, n]) => item('data-sort', k, n, k === 'newest')).join('')}</div>`);
+  const input = $('input', host);
+  function run() {
+    const all = pool(), items = all.filter((e) => (!f.stage || e.stage === f.stage) && has(e, f.q)).sort(SORTS[f.sort]);
+    $('.find__n', host).textContent = items.length === all.length ? `${all.length}` : `${items.length} of ${all.length}`; f.shown = items; apply(items, f);
+  }
+  input.addEventListener('input', () => { f.q = input.value.trim(); run(); });
+  document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-filter], [data-sort]'); if (!b) return; if ('filter' in b.dataset) f.stage = b.dataset.filter; else f.sort = b.dataset.sort; run(); });
+  return Object.assign(f, { run, input, clear() { input.value = ''; f.q = ''; if (stages) { f.stage = ''; $$('[data-filter]').forEach((b) => b.setAttribute('aria-checked', !b.dataset.filter)); $('[data-ui-menu="m-filter"] [data-ui-label]', host).textContent = 'Any stage'; } input.dispatchEvent(new Event('input', { bubbles: true })); } });
+}
+const nothing = (el, q, why = '') => { el.innerHTML = `<div class="ui-empty"><h3>${q ? `Nothing matches “${esc(q)}”` : 'Nothing here'}</h3><p>${why || (q ? 'Names, cottages, dates and the text of the messages were searched.' : 'No enquiry is at this stage.')}</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Show all enquiries</button></div></div>`; };
+const nextNew = (list, id) => { const i = list.findIndex((e) => e.id === id); return [...list.slice(i + 1), ...list.slice(0, Math.max(0, i))].find((e) => e.unread && !e.gone?.known); };
+
+/* ---- folders: a stage is a place you can move things to, the rest are ways to look ---- */
+const desk = $('.desk'), phone = () => !wideEnough(720), most = () => (wideEnough(1060) ? 3 : 2);
+const FOLDERS = [
+  { id: 'new', name: 'New', stage: 1 }, { id: 'waiting', name: 'Waiting for guest', stage: 1 }, { id: 'booked', name: 'Booked', stage: 1 }, { id: 'closed', name: 'Not going ahead', stage: 1 }, { id: 'all', name: 'Everything', icon: 'inbox', in: () => true },
+  { head: 'By place' }, ...['Harbour', 'Moor', 'Valley'].map((a) => ({ id: a.toLowerCase(), name: a, icon: 'map-pin', in: (e) => e.cottage.area === a })),
+  { head: 'By person' }, { id: 'nobody', name: 'Nobody yet', icon: 'user', in: (e) => !e.owner }, ...['Maren Holt', 'Idris Pell', 'Tove Aske'].map((n) => ({ id: n.split(' ')[0].toLowerCase(), name: n === ME ? 'Me' : n, icon: 'user', in: (e) => e.owner === n })),
+];
+const folder = (id) => FOLDERS.find((f) => f.id === id), inside = (f, e) => !e.gone?.known && (f.stage ? e.stage === f.id : f.in(e));
+let at = 'new', panes = 3, leaving = '';
+const been = {}; // folder -> what was open and how far it was scrolled
+const entry = (f, menu) => (f.head ? `<${menu ? 'div class="ui-menu__label"' : 'h2 class="ui-nav__label"'}>${f.head}</${menu ? 'div' : 'h2'}>` : menu
+  ? `<button class="ui-menu__item" role="menuitemradio" aria-checked="${f.id === at}" data-folder="${f.id}">${ico('check', 'sm')}<span>${f.name}</span><kbd class="ui-num">${E.filter((e) => inside(f, e)).length}</kbd></button>`
+  : `<button class="ui-nav__item folder${f.id === 'new' ? ' is-new' : ''}" data-folder="${f.id}"${f.id === at ? ' aria-current="true"' : ''} tabindex="${f.id === at ? 0 : -1}">${f.stage ? `<span class="ui-status ${STAGES[f.id].mark}" aria-hidden="true"></span>` : ico(f.icon)}<span class="ui-truncate" style="flex:1">${f.name}</span><small></small><span class="ui-count">${E.filter((e) => inside(f, e)).length}</span></button>`);
+document.body.insertAdjacentHTML('beforeend', '<div class="ui-menu" id="m-folders" popover aria-label="Folders"></div>');
+function counts() { $('.place').dataset.at = at; const had = $('#nav').contains(document.activeElement); $('#nav').innerHTML = FOLDERS.map((f) => entry(f)).join(''); if (had) $('#nav [aria-current]')?.focus(); $('#m-folders').innerHTML = FOLDERS.map((f) => entry(f, true)).join(''); $$('[data-name]').forEach((x) => { x.textContent = folder(at).name; }); }
+
+const list = List($('#list'), { onOpen, empty(el, q) {
+  if (q) return nothing(el, q, `Searched in ${folder(at).name}.`); el.innerHTML = `<div class="ui-empty"><h3>${at === 'new' ? 'Nothing new' : 'Nothing here'}</h3><p>${at === 'new' ? 'Every enquiry has had its first answer.' : `No enquiry is in ${folder(at).name}.`}</p></div>`;
+} });
+const find = Finder($('#find'), { stages: false, pool: () => E.filter((e) => inside(folder(at), e) || e.id === leaving), apply: (items, f) => list.set(items, f) });
+const where = (w) => { desk.dataset.where = w; };
+const goto = (id) => address(id ? `${at}/${id}` : at);
+/** Something you have just answered stays until you go on, then it is in its new folder. */
+function onOpen(id, by) { if (leaving && leaving !== id) { leaving = ''; find.run(); } goto(id); been[at] = { ...been[at], id }; if (phone() && by === 'press') { where('item'); item.show(id, { focus: true }); } else item.show(id); }
+function enter(id, { focus } = {}) {
+  been[at] = { ...been[at], top: $('#list').scrollTop }; leaving = ''; at = id; find.input.value = ''; find.q = ''; counts(); find.run();
+  const was = been[id]?.id, open = was && list.items.some((e) => e.id === was) ? was : ''; list.at = open; $('#list').scrollTop = been[id]?.top ?? 0; item.show(open); goto(open); if (phone()) { where('list'); requestAnimationFrame(() => $('[data-where-to]').focus({ preventScroll: true })); } else if (focus) focusList(); ui.say(`${folder(id).name}, ${many(list.items.length, 'enquiry', 'enquiries')}`);
+}
+const focusList = () => (list.row(list.at) ?? $('.erow', list.el))?.focus();
+const item = Enquiry($('#item'), {
+  lead: () => `<div class="en__lead shows-1"><button class="ui-btn ui-btn--ghost" data-panes-to="back">${ico('chevron-left')}${folder(at).name}</button></div><div class="en__lead shows-0"><button class="ui-btn ui-btn--ghost" data-where-to="list">${ico('chevron-left')}${STAGES[at]?.short ?? folder(at).name}</button></div>`,
+  acts: () => { const step = (n) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="${n}" ${n < 0 ? `aria-label="Previous enquiry">${ico('chevron-up')}` : `aria-label="Next enquiry">${ico('chevron-down')}`}</button>`; return `<span class="shows-0">${step(-1)}${step(1)}</span><span class="shows-1">${step(-1)}${step(1)}</span><span class="shows-3">${alone}</span><span class="shows-2">${alone}</span>`; },
+  none: () => (list.items.length ? `<div class="none"><h2>${many(list.items.length, 'enquiry', 'enquiries')} in ${folder(at).name}</h2><p>Choose one to read it here.</p></div>` : ''),
+  onChange(e, what) { if (what === 'stage') return; if (what === 'sent' && !inside(folder(at), e)) leaving = e.id; if (what === 'undo') leaving = ''; list.update(e); counts(); },
+  onNext: () => nextOne(),
+  onLeave: () => (phone() || panes === 1 ? document.activeElement.blur() : focusList()),
+  onMissing(what, e) { counts(); if (what === 'into') { const o = get(e.gone.into); enter(o.stage); list.select(o.id, { open: 'keys', focus: !phone() }); if (phone()) where('item'); } else { const next = after(e); find.run(); show(next); } },
+});
+const alone = `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-panes-to="1" data-ui-tip="Read alone" data-ui-tip-key="f">${ico('maximize')}</button>`;
+const after = (e) => { const i = list.items.indexOf(e); return list.items[i + 1] ?? list.items[i - 1]; };
+const show = (e, focus = !phone()) => { if (e) list.select(e.id, { open: 'keys', focus }); else { list.at = ''; item.show(''); goto(''); if (phone()) where('list'); } };
+/** Moving is putting it in another folder: it leaves this one and the next one opens. */
+function move(e, to) {
+  const was = e.stage, next = after(e), open = item.e === e, f = folder(at); if (was === to) return; e.stage = to; const mine = e.owner; e.owner ||= ME; e.unread = false;
+  const goes = !inside(f, e); counts(); find.run(); if (goes && open) show(next, !phone() && panes > 1); else if (open) item.draw(); else list.update(e);
+  ui.toast(`${e.first} moved to ${STAGES[to].name}`, { action: 'Undo', onAction() { e.stage = was; e.owner = mine; counts(); find.run(); if (inside(f, e) && folder(at) === f) { show(e); if (phone() || panes === 1) $('h1[tabindex]', $('#item'))?.focus({ preventScroll: true }); } } });
+}
+menus(() => ({ get e() { return item.e; }, stage: (s) => move(item.e, s), unread: item.unread, write: (t) => item.write(t) }), { quiet: true, onNext: () => nextOne() });
+const nextOne = () => { const e = nextNew(list.items, item.e?.id) ?? nextNew(E); if (!e) return ui.toast('Every enquiry has been read'); if (!list.items.includes(e)) enter('new'); list.select(e.id, { open: 'keys', focus: !phone() && panes > 1 }); };
+
+/* ---- how many panes: what you ask for, as far as the window allows ---- */
+let asked = 3, before = 3;
+function fit() { panes = phone() ? 0 : Math.min(asked, most()); desk.dataset.panes = panes; $('#unfold').hidden = most() < 3; }
+function setPanes(n) { if (n === 'back') n = before; if (n === 1) { if (!item.e) return; before = Math.max(2, asked); } asked = n; fit(); if (n === 1) $('h1[tabindex]', $('#item')).focus({ preventScroll: true }); else if (document.activeElement === document.body || !document.activeElement.offsetParent) focusList(); list.row(list.at)?.scrollIntoView({ block: 'nearest' }); }
+addEventListener('resize', fit);
+
+document.addEventListener('click', (ev) => {
+  const t = ev.target.closest('[data-folder], [data-panes-to], [data-where-to], [data-step], [data-clear], [data-home]'); if (!t) return;
+  if (t.dataset.folder) enter(t.dataset.folder, { focus: !!t.closest('.ui-menu') });
+  else if (t.dataset.panesTo) setPanes(+t.dataset.panesTo || 'back');
+  else if (t.dataset.whereTo) { const w = t.dataset.whereTo; if (w === 'list' && leaving) { leaving = ''; find.run(); } where(w); (w === 'folders' ? $('#nav [aria-current]') : list.row(list.at) ?? $('[data-where-to="folders"]'))?.focus({ preventScroll: true }); }
+  else if (t.dataset.step) { if (leaving) { const n = after(get(leaving)); leaving = ''; find.run(); return show(n, false); } list.step(+t.dataset.step, { focus: false, wait: 0 }); $$(`[data-step="${t.dataset.step}"]`).find((b) => b.offsetParent)?.focus(); }
+  else if (t.matches('[data-clear]')) { find.clear(); find.input.focus(); } else if (t.matches('[data-home]')) ev.preventDefault();
+});
+document.addEventListener('keydown', (ev) => {
+  if (ev.target === find.input) { if ((ev.key === 'ArrowDown' || ev.key === 'Enter') && list.items.length) { ev.preventDefault(); list.select(list.items[0].id, { open: 'keys', focus: true }); } else if (ev.key === 'Escape') find.clear(); return; }
+  if (typing(ev.target) || ev.metaKey || ev.ctrlKey || ev.altKey || ev.target.closest('[popover]')) return;
+  const k = ev.key.toLowerCase(), f = ev.target.closest('.folder');
+  if (f && /^Arrow(Up|Down)$/.test(ev.key)) { ev.preventDefault(); const all = $$('.folder'), n = all[all.indexOf(f) + (ev.key === 'ArrowDown' ? 1 : -1)]; if (n) { n.focus(); if (!phone()) enter(n.dataset.folder); } }
+  else if (ev.key === 'ArrowRight') { if (f) { ev.preventDefault(); focusList(); } else if (ev.target.closest('#list') && item.e) { ev.preventDefault(); $('.en__scroll', $('#item'))?.focus(); } }
+  else if (ev.key === 'ArrowLeft' && panes) { if (ev.target.closest('#list') && panes === 3) { ev.preventDefault(); $('#nav [aria-current]').focus(); } else if (ev.target.closest('#item') && panes > 1) { ev.preventDefault(); focusList(); } }
+  else if (ev.key === 'Escape' && panes === 1) setPanes('back');
+  else if (k === 'j' || k === 'k') { if (list.items.length) list.at ? list.step(k === 'j' ? 1 : -1, { focus: panes > 1 }) : list.select(list.items[0].id, { open: 'keys', focus: panes > 1 }); }
+  else if (k === '[' && panes) setPanes(asked === 3 ? 2 : 3); else if (k === 'f' && panes) setPanes(panes === 1 ? 'back' : 1);
+  else if (k === 'm' && item.e) { ev.preventDefault(); $$('[data-ui-menu="m-stage"]').find((b) => b.offsetParent)?.click(); }
+  else if (k === 'r' && item.e) { ev.preventDefault(); item.reply(); } else if (k === 'u' && item.e) item.unread(); else if (k === 'n') nextOne();
+});
+
+/* ---- carry a row to a folder with the mouse ---- */
+$('#list').addEventListener('pointerdown', (ev) => {
+  const r = ev.target.closest('.erow'); if (!r || ev.button || ev.pointerType !== 'mouse' || panes < 3) return; const e = get(r.dataset.id); let tag, over;
+  const move_ = (m) => {
+    if (!tag) { if (Math.hypot(m.clientX - ev.clientX, m.clientY - ev.clientY) < 6) return; tag = document.createElement('div'); tag.className = 'carry'; tag.textContent = e.guest; document.body.append(tag); document.body.classList.add('is-carrying'); r.classList.add('is-lifted'); }
+    tag.style.translate = `${m.clientX + 12}px ${m.clientY + 8}px`; const f = document.elementFromPoint(m.clientX, m.clientY)?.closest('.folder');
+    if (f !== over) { over?.classList.remove('is-over', 'is-no'); over = f; if (f) { const why = no(e, f.dataset.folder); f.classList.add(why ? 'is-no' : 'is-over'); $('small', f).textContent = why ?? ''; } }
+  };
+  const end = (m) => {
+    removeEventListener('pointermove', move_); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); removeEventListener('keydown', esc_, true); if (!tag) return;
+    tag.remove(); document.body.classList.remove('is-carrying'); r.classList.remove('is-lifted'); over?.classList.remove('is-over', 'is-no'); const swallow = (c) => c.stopPropagation(); addEventListener('click', swallow, { capture: true, once: true }); setTimeout(() => removeEventListener('click', swallow, true), 0);
+    if (m.type === 'pointerup' && over && !no(e, over.dataset.folder)) move(e, over.dataset.folder);
+  };
+  const esc_ = (k) => { if (k.key === 'Escape') { k.stopPropagation(); end({ type: 'cancel' }); } };
+  addEventListener('pointermove', move_); addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('keydown', esc_, true);
+});
+const no = (e, f) => (!folder(f).stage ? 'Not a stage' : f === e.stage ? 'Already here' : f === 'booked' && nights(e).kind === 'taken' ? 'Dates taken' : undefined);
+
+/* ---- how it opens ---- */
+const [hf_, hid] = location.hash.slice(1).split('/'); if (folder(hf_)?.id) at = hf_;
+if (state === 'empty-folder') { E.forEach((e) => { if (e.stage === 'new') { e.stage = 'waiting'; e.unread = false; e.owner ||= ME; } }); }
+asked = { 'two-panes': 2, 'one-pane': 1 }[state] ?? 3; if (asked === 1) before = 3;
+counts(); find.run(); fit();
+const first = state === 'none-chosen' || state === 'empty-folder' ? '' : get(hid) ? hid : !phone() || state ? { 'one-pane': 'SW-4191', 'two-panes': 'SW-4188' }[state] ?? 'SW-4192' : '';
+item.show(first); if (first) { list.select(first); if (get(hid) || state) where('item'); been[at] = { id: first }; }
+</script>
+</body>
+</html>

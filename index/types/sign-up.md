@@ -6,8 +6,8 @@ Let someone create an account and start using the product quickly.
 5 options: Single-page sign-up, Invitation sign-up, Try first, sign up later, Sign-up with team discovery, Application with approval. Most useful first. Address: `sign-up`. Usefulness: 90 of 100. Section: Sign-in and accounts. Also called: registration, register, create account, join, accept an invitation, waitlist, waiting list, guest to account, join a workspace, account application, short sign-up form, registration form, email and password sign-up, join by invite link, team invite page, guest mode, delayed sign-up, lazy registration, save to continue, join an existing workspace, domain matching, find your workspace, apply for an account, verification and review.
 Try them side by side: https://mj1618.github.io/handfeel/?type=sign-up
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -509,7 +509,7 @@ Not separate options. Vary these yourself.
 - first-run (not in the index yet)
 - team-members (not in the index yet)
 - Multi-step forms (`multi-step-forms`): Get someone through a long form in parts, without losing answers or giving up. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md)
-- Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 
 ## Sources
 

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottom sheet with snap points</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { display: flex; flex-direction: column; min-height: 0; overflow: hidden; overscroll-behavior: none; }
+.stage { position: relative; flex: 1; min-height: 0; overflow: hidden; --water: color-mix(in oklab, var(--c1) 26%, var(--surface)); --park: color-mix(in oklab, var(--good) 15%, var(--surface-2)); }
+.map { position: absolute; inset: 0; background: var(--surface-2); cursor: grab; touch-action: none; overflow: hidden; } .map.is-on { cursor: grabbing; }
+.map:focus-visible { outline-offset: -3px; }
+.map svg.world { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: visible; pointer-events: none; }
+.world .street { stroke: color-mix(in oklab, var(--surface) 82%, var(--surface-2)); stroke-width: 9; fill: none; } .world .road { stroke: var(--surface); stroke-width: 20; fill: none; stroke-linecap: round; } .world .edge { stroke: var(--line-press); stroke-width: 24; fill: none; stroke-linecap: round; }
+.world .water { fill: var(--water); } .world .river { fill: none; stroke: var(--water); stroke-width: 44; } .world .park { fill: var(--park); }
+.world .way { fill: none; stroke: var(--accent); stroke-width: 11; stroke-linejoin: round; stroke-linecap: round; }
+.pin, .place { position: absolute; left: 0; top: 0; }
+.pin { width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; color: inherit; }
+.pin b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-float); border: 2px solid var(--text); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; transition: scale var(--dur-2) var(--ease-out); }
+.pin span { position: absolute; bottom: 100%; left: 50%; translate: -50% 0; width: max-content; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; padding: 4px 10px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; display: none; }
+.pin[aria-pressed="true"] { z-index: 3; } .pin[aria-pressed="true"] b { background: var(--primary); border-color: var(--primary); color: var(--on-primary); scale: 1.2; } .pin:is(:hover, :focus-visible) { z-index: 4; } .pin:focus-visible span { display: block; } @media (hover: hover) { .pin:hover span { display: block; } }
+.pin.is-done b { border-color: var(--line-field); color: var(--text-muted); } .pin.is-done[aria-pressed="true"] b { color: var(--on-primary); }
+.pin:focus-visible { outline: 0; } .pin:focus-visible b { outline: 2px solid var(--accent); outline-offset: 2px; }
+.place { translate: -50% -50%; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--text); white-space: nowrap; pointer-events: none; } .place--home { display: flex; align-items: center; gap: 6px; padding-right: 8px; border-radius: var(--r-sm); background: var(--surface-float); font-weight: var(--fw-strong); translate: -13px -50%; } .place--home i, .place--home svg { background: var(--strong); color: var(--on-strong); border-radius: var(--r-sm); padding: 4px; width: 26px; height: 26px; }
+.tools { position: absolute; right: 16px; top: 16px; z-index: 2; display: grid; gap: var(--sp-2); justify-items: end; } .tools .ui-btn { box-shadow: var(--shadow); border-color: transparent; }
+.zooms { display: grid; border-radius: var(--r-md); box-shadow: var(--shadow); } .zooms .ui-btn { box-shadow: none; } .zooms .ui-btn:first-child { border-radius: var(--r-md) var(--r-md) 0 0; border-bottom-color: var(--line); } .zooms .ui-btn:last-child { border-radius: 0 0 var(--r-md) var(--r-md); }
+.dim { position: absolute; inset: 0; z-index: 4; background: rgb(10 15 17 / .44); opacity: 0; pointer-events: none; transition: opacity var(--dur-2); }
+
+.sheet { position: absolute; z-index: 5; left: 16px; bottom: 16px; width: 400px; height: var(--h, 50%); display: flex; flex-direction: column; background: var(--surface-float); border-radius: calc(var(--r-lg) + 6px); box-shadow: var(--shadow); overflow: hidden; transition: height var(--dur-3) var(--ease-out); }
+.sheet.is-on { transition: none; }
+.sheet__top { flex: none; touch-action: none; cursor: grab; padding-bottom: var(--sp-3); position: relative; } .sheet.is-on .sheet__top { cursor: grabbing; }
+.grip { display: grid; place-items: center; width: 100%; height: 24px; padding: 0; border: 0; background: none; cursor: inherit; } .grip::before { content: ""; width: 36px; height: 4px; border-radius: 2px; background: var(--line-field); } .grip:focus-visible { outline: 0; } .grip:focus-visible::before { background: var(--accent); outline: 2px solid var(--accent); outline-offset: 3px; }
+.grip::after { content: ""; position: absolute; inset: 0 0 auto; height: 30px; }
+.head { display: flex; align-items: flex-start; gap: var(--sp-2); padding: 0 var(--sp-3) 0 var(--sp-5); position: relative; } .head .ui-two { flex: 1; } .head h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); outline: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .head .ui-btn { margin-top: 4px; } .head.has-back { padding-left: var(--sp-2); }
+.sheet__body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; border-top: 1px solid var(--line); }
+.stop { display: grid; gap: var(--sp-5); padding: var(--sp-4) var(--sp-5) var(--sp-8); align-content: start; } .stop h3 { margin: 0 0 var(--sp-2); }
+.acts { display: flex; gap: var(--sp-2); } .acts > * { flex: 1; }
+.plain { display: grid; grid-template-columns: 1fr auto; gap: 6px var(--sp-4); margin: 0; } .plain dt, .plain dd { margin: 0; } .plain dd { text-align: right; }
+.num { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--text); font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .is-done .num { border-color: var(--line-field); color: var(--text-muted); }
+.sheet .ui-list__row { padding-inline: var(--sp-5); min-height: 60px; }
+@media (min-width: 861px) { .ui-toasts { bottom: 16px; } }
+@media (max-width: 860px) {
+  .sheet { left: 0; right: 0; bottom: 0; width: auto; max-width: 560px; margin-inline: auto; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; }
+  .is-full .dim { opacity: 1; pointer-events: auto; } .is-full .tools { visibility: hidden; }
+  .ui-toasts { inset: auto 16px calc(var(--sheet, 0px) + 12px); } body:has(.is-full) .ui-toasts { inset: 72px 16px auto; }
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <h1 class="ui-sr">Deliveries today</h1>
+  <section class="sheet" id="sheet" aria-labelledby="s-name">
+    <div class="sheet__top" id="top"><button class="grip" id="grip" type="button"></button><div class="head" id="head"></div></div>
+    <div class="sheet__body" id="body"></div>
+  </section>
+  <div class="map" id="map" tabindex="0" role="group" aria-label="Map of today’s deliveries. Arrow keys move it, plus and minus zoom.">
+    <svg class="world" width="1200" height="1200" viewBox="0 0 1200 1200" aria-hidden="true"><g transform="rotate(-10 600 600)" id="land"></g></svg>
+    <div id="marks"></div>
+  </div>
+  <div class="tools"><button class="ui-btn" type="button" id="fit" hidden><i data-ui-icon="maximize"></i>All stops</button><span class="zooms"><button class="ui-btn ui-btn--icon zoom" type="button" data-z="1.35" aria-label="Zoom in"><i data-ui-icon="plus"></i></button><button class="ui-btn ui-btn--icon zoom" type="button" data-z=".74" aria-label="Zoom out"><i data-ui-icon="minus"></i></button></span></div>
+  <div class="dim" id="dim"></div>
+</main>
+<script>
+/* ---- the same orders in every option of this type ---- */
+const { icon, escape: esc, money, date: D } = ui;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const PRODUCTS = {
+  tee: { name: 'Cotton T-shirt, white, M', sku: 'TS-WHT-M', price: 29, stock: 142, shelf: 'A3', from: 'Northline Textiles' },
+  hoodie: { name: 'Zip hoodie, grey, L', sku: 'HD-GRY-L', price: 79, stock: 18, shelf: 'A5', from: 'Northline Textiles' },
+  mug: { name: 'Coffee mug, 350 ml', sku: 'MG-350', price: 16, stock: 64, shelf: 'B1', from: 'Harbour Ceramics' },
+  bottle: { name: 'Water bottle, 750 ml', sku: 'WB-750', price: 34, stock: 1, shelf: 'B2', from: 'Summit Supply' },
+  notebook: { name: 'Notebook, A5, lined', sku: 'NB-A5', price: 12.5, stock: 310, shelf: 'C1', from: 'Paperworks' },
+  pens: { name: 'Gel pens, pack of 10', sku: 'PN-10', price: 9.9, stock: 88, shelf: 'C2', from: 'Paperworks' },
+  bag: { name: 'Laptop backpack, black', sku: 'BP-BLK', price: 119, stock: 22, shelf: 'D1', from: 'Summit Supply' },
+  lamp: { name: 'Desk lamp, white', sku: 'DL-WHT', price: 64, stock: 9, shelf: 'D4', from: 'Summit Supply' },
+  chair: { name: 'Office chair, adjustable', sku: 'CH-ADJ', price: 289, stock: 6, shelf: 'E1', from: 'Summit Supply' },
+};
+const SHIP = { Standard: 8, Express: 15, 'Pick up in store': 0 }, STATUSES = ['To pack', 'Packed', 'Sent', 'On hold'];
+const order = (id, name, day, time, status, ship, items, address, phone, note = '', needs = '', drop = '') =>
+  ({ id, name, email: `${name.split(' ').slice(0, 2).join('.').toLowerCase()}@example.com`, day, time, status, ship, items: items.split(' ').map((x) => { const [k, n] = x.split(':'); return { k, n: +n }; }), address, phone, note, needs, drop });
+const ORDERS = [
+  order('4192', 'Emma Wilson', '2026-12-28', '2:14 pm', 'To pack', 'Express', 'tee:2 mug:1 notebook:3', '14 Station Street, Richmond 3121', '0491 570 006', 'Please leave it with the neighbour at number 16.'),
+  order('4191', 'James Chen', '2026-12-28', '1:52 pm', 'To pack', 'Standard', 'bag:1', '8 Park Avenue, Carlton 3053', '0491 570 156'),
+  order('4190', 'Priya Sharma', '2026-12-28', '11:30 am', 'On hold', 'Standard', 'bottle:4 tee:1', '52 High Street', '0491 570 157', '', 'Address incomplete'),
+  order('4189', 'Christopher Montgomery-Featherstone', '2026-12-28', '10:05 am', 'To pack', 'Standard', 'chair:2 lamp:2 notebook:10 pens:4 mug:6 bag:1', 'Unit 12, Level 4, 210 Victoria Parade, East Melbourne 3002', '0491 570 158', 'Deliver to the loading dock on Albert Street before noon. Ask for Sam at the desk.'),
+  order('4188', 'Olivia Brown', '2026-12-28', '9:20 am', 'To pack', 'Pick up in store', 'hoodie:1', '3 Mill Lane, Fitzroy 3065', '0491 570 159'),
+  order('4187', 'Daniel Okafor', '2026-12-27', '6:41 pm', 'Packed', 'Express', 'lamp:1 notebook:2', '27 Lake Road, Brunswick 3056', '0491 570 110', 'Ring the bell twice.', '', '9:40 am'),
+  order('4186', 'Sofia Rossi', '2026-12-27', '4:18 pm', 'Packed', 'Standard', 'mug:4', '91 Church Street, Richmond 3121', '0491 570 313', '', '', '10:15 am'),
+  order('4185', 'Liam Murphy', '2026-12-27', '12:02 pm', 'Packed', 'Standard', 'tee:3 hoodie:1', '6 King Street, Carlton 3053', '0491 570 737', 'Call from the gate, the bell is broken.', '', '11:05 am'),
+  order('4184', 'Grace Kim', '2026-12-27', '8:37 am', 'Packed', 'Express', 'bag:1 bottle:1', '118 Bridge Road, Abbotsford 3067', '0491 571 266', '', '', '11:50 am'),
+  order('4183', 'Ahmed Hassan', '2026-12-26', '5:26 pm', 'Packed', 'Standard', 'chair:1', '40 Queen Street, Kew 3101', '0491 571 491', 'Two flights of stairs, no lift.', '', '1:20 pm'),
+  order('4182', 'Riverside Community College Purchasing Department', '2026-12-26', '3:15 pm', 'Packed', 'Standard', 'notebook:40 pens:12', 'Building C, Room 2.14, 300 College Drive, Hawthorn 3122', '0491 571 804', '', '', '2:30 pm'),
+  order('4181', 'Mia Nguyen', '2026-12-26', '10:48 am', 'Sent', 'Standard', 'mug:2 pens:1', '19 Garden Street, Kew 3101', '0491 572 549'),
+  order('4180', 'Noah Taylor', '2026-12-26', '9:09 am', 'Sent', 'Express', 'tee:1', '75 George Street, Fitzroy 3065', '0491 572 665'),
+];
+const byId = (id) => ORDERS.find((o) => o.id === id);
+const dayName = (iso) => { const d = D.fromIso(iso), n = Math.round((D.today() - d) / 864e5), short = `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]} ${d.getDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]}`; return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : short; };
+const count = (o) => o.items.reduce((s, i) => s + i.n, 0), items = (n) => `${n} ${n === 1 ? 'item' : 'items'}`;
+const subtotal = (list) => list.reduce((s, i) => s + i.n * PRODUCTS[i.k].price, 0), total = (o) => subtotal(o.items) + SHIP[o.ship];
+const statusMark = (s) => `<span class="ui-status${{ Packed: ' ui-status--part', Sent: ' ui-status--done', 'On hold': ' ui-status--stopped ui-status--warn' }[s] ?? ''}">${s}</span>`;
+const options = (list, v) => list.map((x) => `<option${x === v ? ' selected' : ''}>${x}</option>`).join('');
+function orderRows(list, popup) {
+  let out = '', day = '';
+  for (const o of list) {
+    if (o.day !== day) { day = o.day; const n = list.filter((x) => x.day === day).length; out += `<tr class="ui-table__group"><td colspan="5"><b>${dayName(day)}</b>${n} ${n === 1 ? 'order' : 'orders'}</td></tr>`; }
+    out += `<tr data-id="${o.id}"><td data-m="title"><span class="ui-two"><button type="button" class="open"${popup ? ` aria-haspopup="${popup}"` : ''}>${esc(o.name)}</button><small>#${o.id}, ${o.time}</small></span></td>
+      <td data-m="status">${statusMark(o.status)}</td><td class="c-ship">${o.ship}</td><td class="is-num c-items">${count(o)}</td><td class="is-num" data-m="end">${money(total(o))}</td></tr>`;
+  }
+  return out;
+}
+const rowButton = (id) => $(`tr[data-id="${id}"] .open`);
+const TABLE = '<div class="ui-tablewrap"><table class="ui-table ui-table--reflow orders"><thead><tr><th>Customer</th><th>Status</th><th class="c-ship">Delivery</th><th class="is-num c-items">Items</th><th class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div>';
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const stepper = (id, label, n, extra = '') => `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="${label}, one fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="${id}" type="number" min="0" max="999" value="${n}" aria-label="${label}, quantity" ${extra}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="${label}, one more"><i data-ui-icon="plus sm"></i></button></div>`;
+
+/* ---- the map ---- */
+const stage = $('#stage'), map = $('#map'), sheet = $('#sheet'), body = $('#body'), head = $('#head'), grip = $('#grip');
+const phone = matchMedia('(max-width: 860px)');
+const STOPS = ORDERS.filter((o) => o.drop);
+const AT = { '4187': [180, 770], '4186': [450, 440], '4185': [720, 220], '4184': [990, 440], '4183': [360, 660], '4182': [810, 880] }, HOME = [630, 550];
+const WAY = { '4187': 'H360V770H180', '4186': 'H450V440', '4185': 'V220H720', '4184': 'H990V440', '4183': 'H360V660', '4182': 'V880H810' };
+const turn = ([u, v]) => { const a = -10 * Math.PI / 180, x = u - 600, y = v - 600; return [600 + x * Math.cos(a) - y * Math.sin(a), 600 + x * Math.sin(a) + y * Math.cos(a)]; };
+const grid = Array.from({ length: 34 }, (_, i) => `M${-810 + i * 90} -900V2100`).join('') + Array.from({ length: 28 }, (_, i) => `M-900 ${-880 + i * 110}H2300`).join('');
+const roads = 'M250 550H2300M630 -900V2100M180 770V2100M-60 220H2300M990 -900V2100M360 550V2100M180 770H2300';
+$('#land').innerHTML = `<path class="street" d="${grid}"/><rect class="park" x="455" y="665" width="170" height="100" rx="14"/><rect class="park" x="725" y="335" width="80" height="210" rx="14"/><rect class="park" x="1085" y="665" width="260" height="210" rx="20"/><rect class="park" x="275" y="5" width="260" height="100" rx="18"/>
+  <path class="water" d="M-1400 -1200H40C130 0 20 260 90 470C130 590 250 570 285 640C320 720 170 690 140 780C100 920 190 1100 150 1300C130 1500 160 1900 150 2400H-1400Z"/><path class="river" d="M1120 -900C1080 0 900 300 868 640C846 900 1000 1000 1040 2200"/>
+  <path class="edge" d="${roads}"/><path class="road" d="${roads}"/><path class="way" id="way"/>`;
+const PLACES = [['Beach Road', [120, 960]], ['Church Street', [1120, 580]], ['Bridge Road', [630, 60]], ['River', [905, 1000]], ['Bay', [-20, 640]]];
+$('#marks').innerHTML = `${PLACES.map(([t], i) => `<span class="place" data-place="${i}">${t}</span>`).join('')}<span class="place place--home">${icon('store')}Shop</span>`
+  + STOPS.map((e, i) => `<button type="button" class="pin" data-id="${e.id}" aria-pressed="false"><b>${i + 1}</b><span>${esc(e.name)}</span></button>`).join('');
+const view = { x: 0, y: 0, s: .5 }; let moved = false, chosen = null;
+const doneAt = {}; if (ui.state === 'all-delivered') STOPS.forEach((e) => { doneAt[e.id] = true; });
+function paint() {
+  $('.world').style.transform = `translate(${view.x}px,${view.y}px) scale(${view.s})`;
+  const put = (el, p) => { const [x, y] = turn(p); el.style.transform = `translate(${x * view.s + view.x}px,${y * view.s + view.y}px)`; };
+  $$('.pin').forEach((p) => put(p, AT[p.dataset.id])); $$('[data-place]').forEach((p) => put(p, PLACES[p.dataset.place][1])); put($('.place--home'), HOME);
+}
+/* The free part of the map: above the sheet on a phone, to the right of it on a wide screen. */
+const free = () => { const W = stage.clientWidth, H = stage.clientHeight; return phone.matches ? { x: 0, y: 0, w: W, h: H - Math.min(target, H * .62) } : { x: 416, y: 0, w: W - 416, h: H }; };
+let glide;
+function go(x, y, s, now) {
+  cancelAnimationFrame(glide); const a = { ...view }, t0 = performance.now(); if (now || hf.reducedMotion) { Object.assign(view, { x, y, s }); return paint(); }
+  const f = (t) => { const k = Math.min(1, (t - t0) / 320), e = 1 - (1 - k) ** 3; view.x = a.x + (x - a.x) * e; view.y = a.y + (y - a.y) * e; view.s = a.s + (s - a.s) * e; paint(); if (k < 1) glide = requestAnimationFrame(f); }; glide = requestAnimationFrame(f);
+}
+function frame(now) {
+  const r = free(); if (chosen && phone.matches) r.w -= 56; let pts = chosen ? [AT[chosen], HOME] : [...Object.values(AT), HOME]; pts = pts.map(turn);
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), px = chosen ? 72 : 44, py = chosen ? 48 : 36;
+  const s = Math.min(1.1, Math.max(.3, Math.min((r.w - px * 2) / Math.max(1, b - a), (r.h - py * 2) / Math.max(1, d - c))));
+  moved = false; $('#fit').hidden = !chosen; go(r.x + r.w / 2 - (a + b) / 2 * s, r.y + r.h / 2 - (c + d) / 2 * s, s, now);
+}
+function byHand() { moved = true; $('#fit').hidden = false; }
+function zoom(k) { const r = free(), cx = r.x + r.w / 2, cy = r.y + r.h / 2, s = Math.min(2, Math.max(.3, view.s * k)), q = s / view.s; go(cx - (cx - view.x) * q, cy - (cy - view.y) * q, s); byHand(); }
+const keep = () => { view.x = Math.min(stage.clientWidth * .8, Math.max(-1100 * view.s, view.x)); view.y = Math.min(stage.clientHeight * .8, Math.max(-1100 * view.s, view.y)); };
+let hold = null, slid = false;
+map.addEventListener('pointerdown', (e) => { if (e.button) return; cancelAnimationFrame(glide); hold = { x: e.clientX - view.x, y: e.clientY - view.y, x0: e.clientX, y0: e.clientY, id: e.pointerId }; slid = false; });
+map.addEventListener('pointermove', (e) => { if (!hold || hold.id !== e.pointerId) return; if (!slid && Math.hypot(e.clientX - hold.x0, e.clientY - hold.y0) < 6) return; if (!slid) { slid = true; map.setPointerCapture(e.pointerId); map.classList.add('is-on'); byHand(); } view.x = e.clientX - hold.x; view.y = e.clientY - hold.y; keep(); paint(); });
+for (const t of ['pointerup', 'pointercancel']) map.addEventListener(t, () => { hold = null; map.classList.remove('is-on'); });
+map.addEventListener('click', (e) => { if (slid) { slid = false; return; } const p = e.target.closest('.pin'); if (p) choose(p.dataset.id, 'pin'); });
+map.addEventListener('wheel', (e) => { e.preventDefault(); const r = map.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top, s = Math.min(2, Math.max(.3, view.s * Math.exp(-e.deltaY * .0016))), q = s / view.s; cancelAnimationFrame(glide); view.x = cx - (cx - view.x) * q; view.y = cy - (cy - view.y) * q; view.s = s; paint(); byHand(); }, { passive: false });
+map.addEventListener('keydown', (e) => { if (e.target !== map) return; const d = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key]; if (d) { e.preventDefault(); view.x += d[0]; view.y += d[1]; keep(); paint(); byHand(); } if (e.key === '+' || e.key === '=') zoom(1.35); if (e.key === '-') zoom(.74); });
+map.addEventListener('focusin', (e) => { const p = e.target.closest('.pin'); if (!p || !p.matches(':focus-visible')) return; const r = p.getBoundingClientRect(), m = stage.getBoundingClientRect(), f = free(); const x = r.left + 22 - m.left, y = r.top + 22 - m.top; if (x < f.x + 24 || x > f.x + f.w - 24 || y < 24 || y > f.h - 24) go(view.x + f.x + f.w / 2 - x, view.y + f.h / 2 - y, view.s); });
+$$('.zoom').forEach((b) => { b.onclick = () => zoom(+b.dataset.z); });
+$('#fit').onclick = () => { if (chosen) list(); else frame(); map.focus({ focusVisible: false }); };
+
+/* ---- the sheet: three heights ---- */
+let at = 'half', target = 0;
+const heights = () => { const H = stage.clientHeight, peek = $('#top').offsetHeight, full = phone.matches ? H - 40 : H - 32; return H < 520 ? { peek, full } : { peek, half: Math.round(Math.max(H * (phone.matches ? .52 : .6), 300)), full }; };
+const NAME = { peek: 'only the title', half: 'half open', full: 'full height' };
+function rest(to, { now, say } = {}) {
+  const hs = heights(); if (!hs[to]) to = 'full'; const was = at; at = to; target = hs[to];
+  sheet.classList.toggle('is-on', !!now); sheet.style.setProperty('--h', `${target}px`); document.body.style.setProperty('--sheet', `${target}px`); if (now) requestAnimationFrame(() => sheet.classList.remove('is-on'));
+  body.inert = to === 'peek'; stage.classList.toggle('is-full', to === 'full'); map.inert = to === 'full' && phone.matches;
+  const names = Object.keys(hs), next = names[(names.indexOf(to) + 1) % names.length];
+  grip.setAttribute('aria-label', `List is ${NAME[to]}. Press for ${NAME[next]}`);
+  const b = $('[data-do="height"]', head); if (b) { b.innerHTML = icon(to === 'full' ? 'chevron-down' : 'chevron-up'); b.setAttribute('aria-label', to === 'full' ? 'Lower, to see the map' : 'Raise, to see more'); }
+  if (to === 'peek') body.scrollTop = 0;
+  if (!moved && !(to === 'full' && phone.matches)) frame(now);
+  if (say && was !== to) ui.say(`List is ${NAME[to]}`);
+}
+const nextUp = (d) => { const n = Object.keys(heights()); return n[Math.max(0, Math.min(n.length - 1, n.indexOf(at) + d))]; };
+grip.onclick = () => { if (dragged) return; const n = Object.keys(heights()); rest(n[(n.indexOf(at) + 1) % n.length], { say: true }); };
+grip.onkeydown = (e) => { const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); rest(nextUp(d), { say: true }); } };
+$('#dim').onclick = () => rest('half', { say: true });
+
+/* One drag for the title and the list. A drag up on the list raises the sheet first and then goes on into the list. */
+let pull = null, dragged = false;
+function start(y, inBody) { const hs = heights(); pull = { y, h: sheet.offsetHeight, hs, inBody, trail: [[performance.now(), y]] }; dragged = false; }
+function drag(y) {
+  const dy = pull.y - y; if (!dragged && Math.abs(dy) < 6) return false; if (!dragged) { dragged = true; sheet.classList.add('is-on'); }
+  const { peek, full } = pull.hs; let h = pull.h + dy; if (pull.inBody) body.scrollTop = Math.max(0, h - full);
+  if (h < peek) h = peek - (peek - h) * .25; sheet.style.setProperty('--h', `${Math.min(full, h)}px`);
+  pull.trail.push([performance.now(), y]); return true;
+}
+function drop() {
+  if (!pull) return; const p = pull; pull = null; if (!dragged) return; sheet.classList.remove('is-on');
+  const last = p.trail.at(-1), from = p.trail.find((q) => last[0] - q[0] <= 90) ?? last, v = performance.now() - last[0] > 90 ? 0 : (from[1] - last[1]) / Math.max(1, last[0] - from[0]); // px per ms, up is positive
+  const h = Math.min(p.hs.full, sheet.offsetHeight), names = Object.keys(p.hs); let to = names.reduce((a, b) => (Math.abs(p.hs[b] - h) < Math.abs(p.hs[a] - h) ? b : a));
+  if (Math.abs(v) > .45) to = v > 0 ? names.find((n) => p.hs[n] > h - 4) ?? 'full' : [...names].reverse().find((n) => p.hs[n] < h + 4) ?? 'peek';
+  rest(to, { say: true }); setTimeout(() => { dragged = false; });
+}
+const topEl = $('#top');
+topEl.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('.head .ui-btn')) return; start(e.clientY, false); const id = e.pointerId;
+  const mv = (m) => { if (m.pointerId !== id || !pull) return; if (drag(m.clientY) && !topEl.hasPointerCapture(id)) topEl.setPointerCapture(id); };
+  const up = () => { topEl.removeEventListener('pointermove', mv); topEl.removeEventListener('pointerup', up); topEl.removeEventListener('pointercancel', up); drop(); };
+  topEl.addEventListener('pointermove', mv); topEl.addEventListener('pointerup', up); topEl.addEventListener('pointercancel', up); });
+topEl.addEventListener('click', (e) => { if (dragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+body.addEventListener('touchstart', (e) => { if (e.touches.length === 1 && !e.target.closest('input')) start(e.touches[0].clientY, true); }, { passive: true });
+body.addEventListener('touchmove', (e) => { if (!pull) return; const y = e.touches[0].clientY; if (!dragged && at === 'full' && !(body.scrollTop <= 0 && y > pull.y)) { pull = null; return; } if (e.cancelable) e.preventDefault(); drag(y); }, { passive: false });
+for (const t of ['touchend', 'touchcancel']) body.addEventListener(t, drop);
+body.addEventListener('click', (e) => { if (dragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+/* ---- what is in it ---- */
+const togo = () => STOPS.filter((e) => !doneAt[e.id]);
+function marks() {
+  $$('.pin').forEach((p) => { const e = byId(p.dataset.id), i = STOPS.indexOf(e), d = doneAt[e.id]; p.classList.toggle('is-done', !!d); $('b', p).innerHTML = d ? icon('check', 'sm') : i + 1; p.setAttribute('aria-pressed', chosen === e.id); p.setAttribute('aria-label', `Stop ${i + 1}, ${e.name}, ${d ? 'delivered' : `at ${e.drop}`}`); });
+  $('#way').setAttribute('d', chosen ? `M${HOME.join(' ')}${WAY[chosen]}` : ''); $('#way').style.display = chosen ? '' : 'none';
+}
+const heightButton = '<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="height"></button>';
+function list({ focus, now } = {}) {
+  const back = chosen; chosen = null; const left = togo(), next = left[0];
+  head.className = 'head'; head.innerHTML = `<span class="ui-two"><h2 id="s-name" tabindex="-1">${left.length ? `${left.length} ${left.length === 1 ? 'delivery' : 'deliveries'} to go today` : 'All 6 delivered'}</h2><small>${next ? `Next: ${esc(next.name)}, ${next.drop}` : 'Nothing left for today'}</small></span>${heightButton}`;
+  body.innerHTML = `<ul class="ui-list">${STOPS.map((e, i) => `<li><button type="button" class="ui-list__row${doneAt[e.id] ? ' is-done' : ''}" data-id="${e.id}"><span class="num">${doneAt[e.id] ? icon('check', 'sm') : i + 1}</span><span class="ui-two"><span>${esc(e.name)}</span><small>${esc(e.address)}</small></span><span class="ui-list__end ui-num">${doneAt[e.id] ? 'Delivered' : e.drop}</span></button></li>`).join('')}</ul>`;
+  marks(); rest(at, { now }); if (!now) frame(); if (focus) (at === 'peek' ? $('#s-name') : back ? $(`.ui-list__row[data-id="${back}"]`) : $('#s-name')).focus({ preventScroll: at === 'peek' });
+}
+function choose(id, by, now) {
+  chosen = id; const o = byId(id), d = doneAt[id];
+  head.className = 'head has-back'; head.innerHTML = `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="back" aria-label="Back to all deliveries"><i data-ui-icon="chevron-left"></i></button><span class="ui-two"><h2 id="s-name" tabindex="-1">${esc(o.name)}</h2><small>${d ? 'Delivered' : `${o.drop}, stop ${STOPS.indexOf(o) + 1} of ${STOPS.length}`}</small></span>${heightButton}`;
+  body.innerHTML = `<div class="stop"><div class="acts">${d ? '<button class="ui-btn ui-btn--lg" type="button" data-do="undo">Mark as not delivered</button>' : '<button class="ui-btn ui-btn--lg ui-btn--primary" type="button" data-do="done">Mark delivered</button>'}<a class="ui-btn ui-btn--lg" href="tel:${o.phone.replace(/\D/g, '')}"><i data-ui-icon="phone"></i>Call</a></div>
+    <section><h3 class="ui-heading">Address</h3><p style="margin:0">${esc(o.address)}</p>${o.note ? `<p class="ui-muted" style="margin:4px 0 0">${esc(o.note)}</p>` : ''}</section>
+    <section><h3 class="ui-heading">Items</h3><dl class="plain">${o.items.map((i) => `<dt>${esc(PRODUCTS[i.k].name)}</dt><dd class="ui-num">${i.n}</dd>`).join('')}</dl></section>
+    <section><h3 class="ui-heading">Order</h3><dl class="plain"><dt>Number</dt><dd class="ui-num">#${o.id}</dd><dt>Phone</dt><dd class="ui-num">${o.phone}</dd><dt>Total</dt><dd class="ui-num">${money(total(o))}</dd></dl></section></div>`;
+  body.scrollTop = 0; marks(); moved = false; rest(at === 'full' && phone.matches ? 'half' : at, { now }); if (!now) frame();
+  if (by === 'row' || by === 'keep') $('#s-name').focus({ preventScroll: true }); if (by === 'pin') ui.say(`${o.name}, ${d ? 'delivered' : o.drop}`);
+}
+sheet.addEventListener('click', (ev) => {
+  const row = ev.target.closest('.ui-list__row'), what = ev.target.closest('[data-do]')?.dataset.do;
+  if (row) return choose(row.dataset.id, 'row');
+  if (what === 'back') { list({ focus: true }); }
+  if (what === 'height') rest(at === 'full' ? 'half' : nextUp(1), { say: true });
+  if (what === 'done') { const e = byId(chosen); doneAt[e.id] = true; list({ focus: true }); ui.toast(`Order #${e.id} delivered`, { action: 'Undo', onAction() { delete doneAt[e.id]; if (!chosen) list(); else choose(chosen); } }); }
+  if (what === 'undo') { delete doneAt[chosen]; choose(chosen, 'keep'); }
+});
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || $('[popover]:popover-open:not(.ui-toasts)')) return; if (chosen) { list({ focus: true }); } else if (at !== 'peek') { const inside = body.contains(document.activeElement); rest(nextUp(-1), { say: true }); if (inside && at === 'peek') grip.focus(); } });
+new ResizeObserver(() => { rest(at, { now: true }); }).observe(stage);
+
+document.addEventListener('DOMContentLoaded', () => {
+  at = { peek: 'peek', full: 'full' }[ui.state] ?? 'half';
+  if (ui.state === 'one-stop') choose('4183', '', true); else list({ now: true });
+  rest(at, { now: true }); frame(true);
+});
+</script>
+</body>
+</html>

@@ -142,7 +142,7 @@
     make('photos', [...files(5, 'dan', '2026-12-24T15:1'), c('dan', '2026-12-24T15:16', 'These are the chairs. Tables come next week.'), c('emma', '2026-12-24T12:30', 'White background for all of them, please.')], { lastRead: '2026-12-25T23:00' }),
     make('move', many(11, ['alex', 'dan', 'priya'], 23, ['Eleven addresses have no postcode. Should I ask the customers, or leave them empty?', 'The order history from 2019 is complete now.', 'A test with 500 customers took four minutes.']), { lastRead: '2026-12-24T09:00' }),
     make('call', [step('bright', '2026-12-22T17:35', 'moved it to Tuesday 5 January, 10 am'), step('bright', '2026-12-15T09:00', 'accepted Tuesday 29 December')], { lastRead: '2026-12-23T09:00' })];
-  let opened = new Set(), names = false, onlyUnread = false, muted = [], menuGroup = null;
+  let opened = new Set(), kept = new Set(), names = false, onlyUnread = false, muted = [], menuGroup = null;
 
   const isNew = (g, e) => e.at > g.lastRead, news = (g) => g.events.filter((e) => isNew(g, e)).length, alive = () => [...GROUPS.filter((g) => !muted.some((m) => m.thing === g.thing)), ...muted.filter((m) => m.through).map((m) => m.through)];
   const plural = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
@@ -164,9 +164,9 @@
       <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="gMenu" data-ui-align="end" aria-label="Mute and more: ${esc(t.title)}">${ui.icon('more')}</button></div>${on ? inside(g) : ''}</li>`;
   }
   function list() {
-    const all = alive().sort((a, b) => newestFirst(a.events[0], b.events[0])), shown = all.filter((g) => !onlyUnread || news(g) || opened.has(g.thing)), total = all.reduce((s, g) => s + g.events.length, 0), fresh = all.filter(news).length;
+    const all = alive().sort((a, b) => newestFirst(a.events[0], b.events[0])), shown = all.filter((g) => !onlyUnread || news(g) || kept.has(g.thing)), total = all.reduce((s, g) => s + g.events.length, 0), fresh = all.filter(news).length;
     return `<div class="all"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Notifications</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="readAll" ${fresh ? '' : 'disabled'}>Mark all as read</button></div>${all.length ? `<p class="ui-pagehead__lead">${plural(total, 'update')} about ${plural(all.length, 'thing')}</p>` : ''}</header>
-      ${all.length ? `<span class="ui-segment" style="justify-self:start" role="group" aria-label="Which" id="which"><button data-value="all" aria-pressed="${!onlyUnread}">All</button><button data-value="new" aria-pressed="${onlyUnread}">Unread <span class="ui-num">${fresh}</span></button></span>` : ''}
+      ${all.length ? `<span class="ui-segment" style="justify-self:start" role="group" aria-label="Which" id="which"><button value="all" aria-pressed="${!onlyUnread}">All</button><button value="new" aria-pressed="${onlyUnread}">Unread <span class="ui-num">${fresh}</span></button></span>` : ''}
       ${shown.length ? `<ul class="gs">${shown.map(group).join('')}</ul>` : `<div class="ui-empty">${ui.icon('bell')}<h3>${all.length ? 'Nothing unread' : 'No notifications yet'}</h3><p>${all.length ? 'Everything is under All.' : 'Every task, document or meeting gets one line here, however busy it is.'}</p></div>`}
       ${muted.length ? `<section class="mutes"><div class="ui-heading"><h2>Muted</h2></div>${muted.map((m) => `<div class="m"><span class="ui-two ui-two--wrap"><span>${esc(THINGS[m.thing].title)}</span><small>${esc(m.until)}. ${plural(GROUPS.find((g) => g.thing === m.thing).events.length, 'update')} so far. You still hear if somebody mentions you.</small></span><button class="ui-btn ui-btn--sm" data-unmute="${m.thing}">Unmute</button></div>`).join('')}</section>` : ''}</div>`;
   }
@@ -175,14 +175,14 @@
 
   document.addEventListener('click', (e) => {
     const t = e.target, row = t.closest('.g__open');
-    if (row) { const id = row.closest('.g').dataset.thing, g = byId(id); if (opened.has(id)) { opened.delete(id); g.shownSince = null; } else { opened.add(id); g.shownSince = g.lastRead; g.lastRead = g.events[0].at; } draw(); focusGroup(id); return; }
+    if (row) { const id = row.closest('.g').dataset.thing, g = byId(id); if (opened.has(id)) { opened.delete(id); g.shownSince = null; } else { opened.add(id); kept.add(id); g.shownSince = g.lastRead; g.lastRead = g.events[0].at; } draw(); focusGroup(id); return; }
     if (t.closest('[data-names]')) { names = !names; draw(); $('[data-names]').focus(); return; }
     if (t.closest('[data-more]')) { const id = t.closest('[data-more]').dataset.more; byId(id).max = 99; draw(); focusGroup(id); return; }
     if (t.closest('.g__in a')) return;
     if (t.closest('#readAll')) { const old = GROUPS.map((g) => g.lastRead); GROUPS.forEach((g) => { g.lastRead = g.events[0].at; }); draw(); $('#view h1').focus(); ui.toast('All marked as read', { action: 'Undo', onAction: () => { GROUPS.forEach((g, i) => { g.lastRead = old[i]; }); draw(); } }); return; }
     if (t.closest('[data-unmute]')) { const id = t.closest('[data-unmute]').dataset.unmute; muted = muted.filter((m) => m.thing !== id); draw(); focusGroup(id); ui.toast(`You hear about it again: ${THINGS[id].title}`); }
   });
-  document.addEventListener('ui:change', (e) => { if (e.target.id === 'which') { onlyUnread = e.detail.value === 'new'; opened.clear(); draw(); $('#which [aria-pressed="true"]').focus(); } });
+  document.addEventListener('ui:change', (e) => { if (e.target.closest('#which')) { onlyUnread = e.detail.value === 'new'; opened.clear(); kept.clear(); draw(); $('#which [aria-pressed="true"]').focus(); } });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ui-menu="gMenu"]'); if (!b) return; menuGroup = b.closest('.g').dataset.thing;
     if (muted.some((m) => m.thing === menuGroup)) { $('#gMenu').innerHTML = '<div class="ui-menu__label">Muted, except when you are mentioned</div><button class="ui-menu__item" role="menuitem" data-loud><span>Unmute</span></button>'; return; }

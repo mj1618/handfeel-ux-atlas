@@ -11,7 +11,7 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   .doors { max-width: 920px; margin-inline: auto; width: 100%; }
-  .doors label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+  .doors label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; user-select: none; } /* or Shift and a click selects text and ticks nothing */
   .doors label > .ui-check { margin-top: 2px; }
   .doors label:has(:disabled) { cursor: not-allowed; color: var(--text-muted); }
   .doors__all { display: flex; align-items: center; gap: var(--sp-4); padding: 12px var(--sp-4); border-bottom: 1px solid var(--line); }
@@ -111,7 +111,7 @@
       if (!doors.some((d) => d.checked)) { wrong = true; draw(); hf.announce('Tick at least one door first.'); return; }
       btn.setAttribute('aria-busy', true); const now = doors.map((d) => +d.checked).join('');
       await new Promise((r) => setTimeout(r, 700)); btn.removeAttribute('aria-busy');
-      saved = now; own = back = cleared = null; draw(); hf.announce($('#foot').textContent); if (document.activeElement === document.body) { $('#foot').tabIndex = -1; $('#foot').focus({ focusVisible: false }); }
+      saved = now; own = back = cleared = null; draw(); hf.announce($('#foot').textContent); if (document.activeElement === document.body) { $('#foot').tabIndex = -1; $('#foot').focus({ focusVisible: false, preventScroll: true }); }
     });
 
     const top = parents[0];

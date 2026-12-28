@@ -6,8 +6,8 @@ Show who somebody is, and let people get to them.
 6 options: Avatar with name and detail, Assignee picker, Avatar stack with list, Profile hover card, Avatar filter, Live presence avatars. Most useful first. Address: `avatars`. Usefulness: 82 of 100. Section: Elements. Also called: avatar, facepile, avatar group, user chip, persona, initials, profile picture, assignee picker, hover card, presence.
 Try them side by side: https://mj1618.github.io/handfeel/?type=avatars
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -277,7 +277,7 @@ The stack goes under the title at the left and holds six faces. The panel is a s
 
 **The same job elsewhere**
 
-- phone: The list is a sheet that starts at part of the height and can be pulled up. See drawers/half-open-sheet (not in the index yet)
+- phone: The list is a sheet that starts at part of the height and can be pulled up. See Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/half-open-sheet.jpg)
 - watch: "14 people" as words; the list on the next screen, who leads it first.
 - tv: Names in a line of text, "Kwame, Josie and 12 more": overlapping faces are too small from a distance.
 - desktop: Where the group is talking right now, faces can stand on a shared floor. See Proximity Audio Floor (`proximity-audio-floor`): Walk a small avatar around a shared floor; people's video and voice fade in as you approach and out as you leave. [Demo](https://mj1618.github.io/handfeel/components/desktop/proximity-audio-floor/), [notes](https://mj1618.github.io/handfeel/components/desktop/proximity-audio-floor/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/proximity-audio-floor/preview.jpg)
@@ -363,7 +363,7 @@ A press opens the card as a sheet at the bottom with a cross and the two buttons
 
 **The same job elsewhere**
 
-- phone: Pressing the name opens a sheet with the same facts and buttons. See drawers/half-open-sheet (not in the index yet)
+- phone: Pressing the name opens a sheet with the same facts and buttons. See Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/half-open-sheet.jpg)
 - car: Press the name: call, or read out where they are. No card to read while driving.
 - desktop: The same behaviour for links to orders, files and pages. See popovers-tooltips/preview-the-link (not in the index yet)
 - voice: "Who is Ambrose Quill?" Role, local time, then "Shall I send a message?".
@@ -372,7 +372,7 @@ A press opens the card as a sheet at the bottom with a cross and the two buttons
 
 - Avatar with name and detail (`avatars/person-line`): A picture or initials, the name beside it, and one detail under it. [Page](https://mj1618.github.io/handfeel/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/person-line.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/person-line.jpg)
 - popovers-tooltips/preview-the-link (not in the index yet)
-- drawers/over-the-page (not in the index yet)
+- Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/over-the-page.jpg)
 - customer-profiles/panel-beside-the-work (not in the index yet)
 
 ### 5. Avatar filter (`avatars/faces-that-filter`)
@@ -446,7 +446,7 @@ The faces are one strip from edge to edge that slides sideways, cut in the middl
 **The same job elsewhere**
 
 - phone: With other filters beside it, people become the first group in the filter sheet. See table-filters/sheet-with-a-count (not in the index yet)
-- wall: On a shared screen the row takes turns: ten seconds per person during the daily round. See dashboards/live-on-the-wall (not in the index yet)
+- wall: On a shared screen the row takes turns: ten seconds per person during the daily round. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
 - desktop: The board this row usually sits on. See WIP-Limit Kanban with Split Columns (`wip-limit-kanban`): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel/components/desktop/wip-limit-kanban/), [notes](https://mj1618.github.io/handfeel/components/desktop/wip-limit-kanban/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/wip-limit-kanban/preview.jpg)
 
 **Also consider**

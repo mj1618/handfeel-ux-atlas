@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-16">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboards: tabs by area</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .brand { padding: 4px 6px 16px; } .me { padding: 10px 6px 2px; margin-top: 8px; }
+  @media (max-width: 860px) { .ui-main { padding-bottom: 64px; } }
+  .ui-page { max-width: 1160px; padding-top: var(--sp-6); gap: 0; }
+  .ui-tabs { margin-top: var(--sp-4); } .panel { padding-top: var(--sp-6); outline: 0; }
+  .figs { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 var(--sp-6); } .figs > div { padding-right: 24px; } .figs > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .figs dt { color: var(--text-muted); font-size: var(--fs-13); } .figs dd { margin: 0; } .figs b { display: block; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; } .figs b small { line-height: 1; font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); } .figs span { color: var(--text-muted); font-size: var(--fs-13); }
+  .two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: start; } .two h2 { margin: 0 0 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .tbl { width: 100%; border-collapse: collapse; } .tbl :is(th, td) { height: 44px; padding: 0 12px 0 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); } .tbl thead th { height: 32px; color: var(--text-muted); font-size: var(--fs-13); } .tbl :is(th, td):last-child { padding-right: 0; } .tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .tbl tbody th { font-weight: var(--fw-medium); } .tbl small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .due { margin: 0 0 var(--sp-6); } .rowbtn { min-width: 92px; }
+  .ui-tab__n { margin-left: 4px; }
+  .fail { padding: var(--sp-10) 0; } .none { color: var(--bad); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+  @media (max-width: 640px) { .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ui-pagehead__title { flex-basis: 100%; } .ui-pagehead .ui-segment { width: 100%; } .ui-pagehead .ui-segment > button { flex: 1; } .ui-pagehead__actions { flex: 1; } .figs > div { padding-right: 8px; } .figs > div + div { padding-left: 12px; } .figs b { font-size: 22px; line-height: 30px; } .figs dt, .figs span { line-height: 18px; display: block; } .tbl :is(th, td) { height: 48px; } }
+</style>
+</head>
+<body>
+<div class="ui-app">
+  <aside class="ui-sidebar">
+    <div class="ui-person brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">T</span><span class="ui-two"><b>Tamarisk Yoga</b><small>3 studios</small></span></div>
+    <nav aria-label="Main"><ul class="ui-nav">
+      <li><a class="ui-nav__item" href="#home" aria-current="page"><i data-ui-icon="home"></i><span>Home</span></a></li>
+      <li><a class="ui-nav__item" href="#timetable" data-away="Timetable"><i data-ui-icon="calendar"></i><span>Timetable</span></a></li>
+      <li><a class="ui-nav__item" href="#bookings" data-away="Bookings"><i data-ui-icon="calendar-check"></i><span>Bookings</span></a></li>
+      <li><a class="ui-nav__item" href="#people" data-away="People"><i data-ui-icon="users"></i><span>People</span></a></li>
+      <li><a class="ui-nav__item" href="#teachers" data-away="Teachers"><i data-ui-icon="user"></i><span>Teachers</span></a></li>
+      <li><a class="ui-nav__item" href="#payments" data-away="Payments"><i data-ui-icon="card"></i><span>Payments</span></a></li>
+      <li><a class="ui-nav__item" href="#reports" data-away="Reports"><i data-ui-icon="chart"></i><span>Reports</span></a></li>
+    </ul></nav>
+    <div class="ui-sidebar__end"><a class="ui-nav__item" href="#settings" data-away="Settings"><i data-ui-icon="gear"></i><span>Settings</span></a><div class="ui-person me"><span class="ui-avatar ui-avatar--sm ui-avatar--5">OF</span><span class="ui-two"><span>Odile Farrant</span></span></div></div>
+  </aside>
+  <main class="ui-main">
+    <div class="ui-topbar"><span class="ui-truncate" style="padding-left:8px">Tamarisk Yoga</span><span class="ui-avatar ui-avatar--sm ui-avatar--5" style="margin-right:8px">OF</span></div>
+    <div class="ui-page">
+      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Dashboard</h1></div><div class="ui-pagehead__actions"><div class="ui-segment" role="group" aria-label="Period for all tabs" id="period"><button data-p="7">Last 7 days</button><button data-p="28">Last 4 weeks</button></div></div></header>
+      <div class="ui-tabs" role="tablist" aria-label="Area" id="tabs"><button class="ui-tab" role="tab" aria-controls="classes" data-value="classes">Classes</button><button class="ui-tab" role="tab" aria-controls="money" data-value="money">Money <span class="ui-tab__n" id="m-n"></span></button><button class="ui-tab" role="tab" aria-controls="teachers" data-value="teachers">Teachers <span class="ui-tab__n" id="t-n"></span></button><button class="ui-tab" role="tab" aria-controls="studios" data-value="studios">Studios</button></div>
+      <div class="panel" id="classes"></div><div class="panel" id="money" hidden></div><div class="panel" id="teachers" hidden></div><div class="panel" id="studios" hidden></div>
+    </div>
+  </main>
+</div>
+<nav class="ui-tabbar" aria-label="Main">
+  <a href="#home" aria-current="page"><i data-ui-icon="home"></i>Home</a><a href="#timetable" data-away="Timetable"><i data-ui-icon="calendar"></i>Timetable</a><a href="#people" data-away="People"><i data-ui-icon="users"></i>People</a><a href="#more" data-away="More"><i data-ui-icon="menu"></i>More</a>
+</nav>
+<script>
+  /* ---- Tamarisk Yoga: three studios, 40 classes a week. The same made-up figures in every option of this type. ---- */
+  const D = (() => {
+    const { fromIso, addDays, iso } = ui.date, TODAY = fromIso('2027-03-16');
+    const STUDIOS = ['Hillside', 'Wharf Street', 'Old Bakery'], CAP = [18, 16, 12];
+    const TEACHERS = ['Rosamund Achterberg', 'Dimity Falk', 'Theo Marchetti', 'Ngaire Pohatu', 'Ines Caldeira', 'Wilhelmina Oyelaran-Castellanos', 'Callum Adeyemi', 'Saskia Lindqvist'];
+    // day (0 is Monday), start in minutes, name, studio, teacher, usual bookings, income per booking, running since
+    const WEEK = [
+      [0, 375, 'Early flow', 1, 2, 13, 20], [0, 420, 'Vinyasa', 0, 4, 15, 20], [0, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 9, 16], [0, 735, 'Lunch break flow', 1, 3, 11, 18], [0, 1050, 'After-work vinyasa', 0, 4, 16, 20], [0, 1080, 'Evening wind-down', 1, 5, 15, 18, '2027-03-01'], [0, 1110, 'Beginners', 2, 6, 10, 17], [0, 1170, 'Yin by candlelight', 0, 2, 13, 22],
+      [1, 375, 'Early flow', 1, 2, 13, 20], [1, 420, 'Vinyasa', 0, 4, 16, 20], [1, 570, 'Slow stretch', 2, 1, 8, 18], [1, 735, 'Lunch break flow', 1, 3, 11, 18], [1, 1065, 'After-work vinyasa', 0, 4, 16, 20], [1, 1080, 'Evening wind-down', 1, 5, 15, 18, '2027-03-01'], [1, 1155, 'Beginners', 2, 6, 10, 17], [1, 1170, 'Yin by candlelight', 0, 2, 12, 22],
+      [2, 375, 'Early flow', 1, 2, 12, 20], [2, 420, 'Vinyasa', 0, 7, 14, 20], [2, 570, 'Slow stretch', 2, 1, 8, 18], [2, 735, 'Lunch break flow', 1, 3, 12, 18], [2, 1065, 'After-work vinyasa', 0, 7, 17, 20], [2, 1110, 'Strong flow', 1, 3, 13, 20], [2, 1155, 'Beginners', 2, 6, 9, 17],
+      [3, 375, 'Early flow', 1, 2, 12, 20], [3, 420, 'Vinyasa', 0, 4, 15, 20], [3, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 10, 16], [3, 735, 'Lunch break flow', 1, 3, 10, 18], [3, 1065, 'After-work vinyasa', 0, 4, 15, 20], [3, 1110, 'Yoga for pregnancy', 2, 0, 7, 19], [3, 1170, 'Yin by candlelight', 0, 2, 11, 22],
+      [4, 420, 'Vinyasa', 0, 7, 13, 20], [4, 570, 'Slow stretch', 2, 1, 8, 18], [4, 735, 'Lunch break flow', 1, 3, 13, 18], [4, 1050, 'Friday reset', 0, 0, 10, 20],
+      [5, 480, 'Vinyasa', 0, 4, 17, 20], [5, 540, 'Beginners', 2, 6, 11, 17], [5, 570, 'Strong flow', 1, 0, 14, 20], [5, 660, 'Parents and babies', 2, 0, 9, 19],
+      [6, 540, 'Slow Sunday', 0, 0, 16, 20], [6, 1020, 'Yin by candlelight', 0, 2, 14, 22]];
+    const dice = (seed) => { let t = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b); t = Math.imul(t ^ (t >>> 13), 0xc2b2ae35); return ((t ^ (t >>> 16)) >>> 0) / 4294967296; };
+    const all = [], from = fromIso('2026-09-01');
+    for (let d = from, n = 0; d < TODAY; d = addDays(d, 1), n++) {
+      const day = iso(d); if (day >= '2026-12-24' && day <= '2027-01-03') continue; // closed over New Year
+      const season = 0.88 + 0.12 * (n / 196) + (day >= '2027-01-04' && day <= '2027-01-31' ? 0.05 : 0);
+      WEEK.forEach(([w, at, name, studio, teacher, usual, price, since], i) => {
+        if (w !== (d.getDay() + 6) % 7 || (since && day < since)) return;
+        const cap = CAP[studio], slump = name === 'Yin by candlelight' && day >= '2027-02-15' ? -2 : 0;
+        const booked = Math.max(2, Math.min(cap, Math.round(usual * season + slump + (dice(n * 97 + i * 13) - 0.5) * 5)));
+        let missed = 0; for (let k = 0; k < booked; k++) missed += dice(n * 7919 + i * 101 + k * 31) < (at === 375 ? 0.15 : 0.045);
+        all.push({ date: d, day, w, at, name, studio, teacher, cap, booked, missed, came: booked - missed, income: booked * price, isNew: !!since });
+      });
+    }
+    // Today, 9:10 on a Tuesday morning. teacher null: nobody to teach it.
+    const today = [[375, 'Early flow', 1, 2, 14, 0, 12], [420, 'Vinyasa', 0, 7, 18, 0, 17], [570, 'Slow stretch', 2, 1, 9, 0, 2], [735, 'Lunch break flow', 1, 3, 11, 0], [1065, 'After-work vinyasa', 0, null, 16, 0], [1080, 'Evening wind-down', 1, 5, 16, 3], [1155, 'Beginners', 2, null, 10, 0], [1170, 'Yin by candlelight', 0, 2, 12, 0]]
+      .map(([at, name, studio, teacher, booked, waiting, came]) => ({ date: TODAY, day: '2027-03-16', w: 1, at, name, studio, teacher, cap: CAP[studio], booked, waiting, came }));
+    const failed = [['Marisol Trengove', 89], ['Bartholomew Achebe-Whitlock', 89], ['Juno Castellane', 89], ['Pim Rasmussen', 49]];
+    const time = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+    const sum = (rows, key) => rows.reduce((t, r) => t + r[key], 0), full = (rows) => rows.filter((r) => r.booked >= r.cap).length;
+    const between = (a, b) => { const x = iso(a), y = iso(b); return all.filter((r) => r.day >= x && r.day <= y); };
+    const whole = (n) => n.toLocaleString('en-AU'), dollars = (n) => `$${whole(Math.round(n))}`;
+    const short = (d, wd = true) => `${wd ? `${ui.date.DAYS[d.getDay()].slice(0, 3)} ` : ''}${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+    return { TODAY, STUDIOS, CAP, TEACHERS, WEEK, all, today, failed, time, sum, full, between, whole, dollars, short, addDays, iso, fromIso, first: (t) => TEACHERS[t].split(' ')[0] };
+  })();
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(`${a.dataset.away} opens here. It is not part of this demo.`, { kind: 'info', ms: 3500 }); } });
+  const $ = (id) => document.getElementById(id), esc = ui.escape, Y = D.addDays(D.TODAY, -1), q = new URLSearchParams(location.search), AREAS = ['classes', 'money', 'teachers', 'studios'];
+  let days = q.get('period') === '28' ? 28 : 7, tab = AREAS.includes(q.get('tab')) ? q.get('tab') : 'classes', broken = ui.state === 'part-failed';
+  if (ui.state === 'other-tab' || ui.state === 'part-failed') tab = 'money';
+  let owed = D.failed.map(([name, sum]) => ({ name, sum, sent: false }));
+  const open = D.today.filter((c) => c.teacher === null);
+  const before = () => (days === 7 ? 'the 7 days before' : 'the 4 weeks before'), span = () => [D.between(D.addDays(Y, 1 - days), Y), D.between(D.addDays(Y, 1 - 2 * days), D.addDays(Y, -days))];
+  const than = (a, b, show = D.whole, less = 'fewer') => (Math.round(a) === Math.round(b) ? 'The same as before' : `${show(Math.abs(a - b))} ${a > b ? 'more' : less} than ${before()}`);
+  const figs = (l) => `<dl class="figs">${l.map(([t, v, s]) => `<div><dt>${t}</dt><dd><b>${v}</b><span>${s}</span></dd></div>`).join('')}</dl>`;
+  const table = (head, rows) => `<table class="tbl"><thead><tr>${head.map((h, i) => `<th scope="col" class="${i ? 'n' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td class="n">${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table>`;
+  function chart(el, key, name, money) {
+    const n = days === 7 ? 7 : 4, sum = (a, b) => D.sum(D.between(a, b), key), at = Array.from({ length: n }, (_, i) => (days === 7 ? [D.addDays(Y, i - 6), D.addDays(Y, i - 6)] : [D.addDays(Y, -27 + 7 * i), D.addDays(Y, -21 + 7 * i)]));
+    ui.chart(el, { type: 'bar', title: name, height: 220, format: money ? 'money' : 'number', labels: at.map(([a]) => (days === 7 ? `${ui.date.DAYS[a.getDay()].slice(0, 3)} ${a.getDate()}` : `From ${D.short(a, false)}`)), series: [{ name, values: at.map(([a, b]) => sum(a, b)) }, { name: days === 7 ? 'The week before' : 'The 4 weeks before', values: at.map(([a, b]) => sum(D.addDays(a, -days), D.addDays(b, -days))), colour: 0 }] });
+  }
+  const group = (rows, of) => { const m = new Map(); rows.forEach((r) => { const k = of(r); if (!m.has(k)) m.set(k, []); m.get(k).push(r); }); return [...m.values()]; }, pc = (l) => D.sum(l, 'booked') / D.sum(l, 'cap');
+  const DRAW = {
+    classes() {
+      const [a, b] = span(), l = group(a, (r) => `${r.name}|${r.studio}`).sort((x, y) => pc(x) - pc(y)).slice(0, 5);
+      $('classes').innerHTML = `${figs([['Bookings', D.whole(D.sum(a, 'booked')), than(D.sum(a, 'booked'), D.sum(b, 'booked'))], ['Full classes', `${D.full(a)} <small>of ${a.length}</small>`, than(D.full(a), D.full(b))], ['Did not come', D.sum(a, 'missed'), than(D.sum(a, 'missed'), D.sum(b, 'missed'))]])}<div class="two"><section><h2>Bookings</h2><figure class="ui-chart"></figure></section><section><h2>Most free places</h2>${table(['Class', 'Booked'], l.map((g) => [`${esc(g[0].name)}<small>${D.STUDIOS[g[0].studio]}</small>`, `${Math.round(pc(g) * 100)}%`]))}</section></div>`;
+      chart($('classes').querySelector('figure'), 'booked', 'Bookings');
+    },
+    money() {
+      if (broken) { $('money').innerHTML = '<div class="ui-empty fail"><i data-ui-icon="alert"></i><h3>We could not load Money</h3><p>The payment service does not answer. The other tabs are up to date.</p><div class="ui-empty__actions"><button class="ui-btn" id="again"><i data-ui-icon="refresh"></i>Try again</button></div></div>'; return; }
+      const [a, b] = span(), per = (l) => D.sum(l, 'income') / D.sum(l, 'booked');
+      $('money').innerHTML = `${figs([['Income', D.dollars(D.sum(a, 'income')), than(D.sum(a, 'income'), D.sum(b, 'income'), D.dollars, 'less')], ['Per booking', `$${per(a).toFixed(2)}`, `$${per(b).toFixed(2)} in ${before()}`], ['To collect', D.dollars(D.sum(owed, 'sum')), 'Cards that did not work, today']])}<div class="two"><section><h2>Income</h2><figure class="ui-chart"></figure></section><section><h2>To collect</h2>${table(['Member', 'Owes', '<span class="ui-sr">Action</span>'], owed.map((o, i) => [esc(o.name), D.dollars(o.sum), o.sent ? 'Link sent' : `<button class="ui-btn ui-btn--sm rowbtn" data-send="${i}" aria-label="Send ${esc(o.name)} a payment link">Send link</button>`]))}</section></div>`;
+      chart($('money').querySelector('figure'), 'income', 'Income', true);
+    },
+    teachers() {
+      const [a] = span(), l = group(a, (r) => r.teacher).sort((x, y) => y.length - x.length);
+      $('teachers').innerHTML = `<div class="ui-alert ui-alert--warn due"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p><strong>Two classes have no teacher tonight.</strong> ${open.map((c) => `${esc(c.name)} at ${D.time(c.at)}`).join(', ')}.</p></div><a class="ui-btn ui-btn--sm" href="#timetable" data-away="Timetable">Find teachers</a></div>${table(['Teacher', 'Classes', 'People per class', 'Full'], l.map((g) => [esc(D.TEACHERS[g[0].teacher]), g.length, (D.sum(g, 'came') / g.length).toFixed(1), D.full(g)]))}`;
+    },
+    studios() {
+      const [a, b] = span(), l = D.STUDIOS.map((n, i) => [n, a.filter((r) => r.studio === i), b.filter((r) => r.studio === i)]);
+      $('studios').innerHTML = `${figs(l.map(([n, x, y]) => [n, `${Math.round(pc(x) * 100)}% <small>booked</small>`, `${Math.round(pc(y) * 100)}% in ${before()}`]))}${table(['Studio', 'Classes', 'Bookings', 'Income', 'Did not come'], l.map(([n, x]) => [n, x.length, D.whole(D.sum(x, 'booked')), D.dollars(D.sum(x, 'income')), D.sum(x, 'missed')]))}`;
+    },
+  };
+  function marks() {
+    const left = owed.filter((o) => !o.sent).length, m = $('m-n'), t = $('t-n'); m.hidden = !broken && !left;
+    m.innerHTML = broken ? '!<span class="ui-sr"> could not be loaded</span>' : `${left}<span class="long"> to collect</span>`; t.innerHTML = `${open.length}<span class="long"> without</span>`;
+  }
+  function draw() { document.querySelectorAll('[data-p]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.p === days)); DRAW[tab](); marks(); }
+  const keep = () => { const n = new URLSearchParams(location.search); n.delete('state'); n.set('tab', tab); n.set('period', days); try { history.replaceState(null, '', `?${n}`); } catch { /* opened as a file */ } };
+  document.querySelectorAll('.ui-tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.value === tab)); AREAS.forEach((a) => { $(a).hidden = a !== tab; });
+  $('tabs').addEventListener('ui:change', (e) => { if (e.detail.value === tab) return; tab = e.detail.value; draw(); keep(); });
+  $('period').onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) { days = +b.dataset.p; draw(); keep(); } };
+  $('money').onclick = (e) => {
+    const b = e.target.closest('[data-send]');
+    if (b) { const i = +b.dataset.send, o = owed[i]; o.sent = true; draw(); const set = () => { o.sent = false; draw(); if (tab === 'money') $('money').querySelector(`[data-send="${i}"]`)?.focus({ focusVisible: false }); }; ui.toast(`Payment link sent to ${o.name}`, { action: 'Undo', onAction: set }); ($('money').querySelector('[data-send]') ?? document.querySelector('.ui-tab[aria-selected="true"]')).focus({ focusVisible: false }); }
+    if (e.target.closest('#again')) { const a = $('again'); a.setAttribute('aria-disabled', true); a.lastChild.textContent = 'Trying again'; setTimeout(() => { broken = false; draw(); ui.say('Money is loaded'); document.querySelector('.ui-tab[aria-selected="true"]').focus({ focusVisible: false }); }, 1200); }
+  };
+  draw();
+</script>
+</body>
+</html>

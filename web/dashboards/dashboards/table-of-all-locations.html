@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-16">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboards: table of all locations</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .brand { padding: 4px 6px 16px; } .me { padding: 10px 6px 2px; margin-top: 8px; }
+  @media (max-width: 860px) { .ui-main { padding-bottom: 64px; } }
+  .ui-page { max-width: 1160px; padding-top: var(--sp-6); gap: 0; }
+  .ui-pagehead__title { display: grid; gap: 0; } .ui-pagehead__lead { flex-basis: auto; font-size: var(--fs-13); }
+  .tbl { width: 100%; border-collapse: collapse; margin-top: var(--sp-5); } .tbl :is(th, td) { height: 48px; padding: 0 16px 0 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); } .tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .tbl :is(th, td):last-child { padding: 0 0 0 24px; }
+  .tbl thead th { height: 36px; border-bottom-color: var(--line-press); } .sort { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; margin: 0 -6px; padding: 0 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); cursor: pointer; } .sort:hover { color: var(--text); background: var(--wash); } [aria-sort] .sort { color: var(--text); font-weight: var(--fw-medium); } .sort svg { width: 14px; height: 14px; }
+  .tbl tbody tr:not(.all) { cursor: pointer; } .tbl tbody tr:not(.all):hover { background: var(--wash); } .tbl .all > * { font-weight: var(--fw-strong); border-bottom-color: var(--line-press); }
+  .name { min-height: 28px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } tr:hover .name { text-decoration: underline; text-underline-offset: 3px; }
+  .was { display: inline-block; min-width: 52px; margin-left: 8px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); } .meter { display: inline-block; width: 72px; height: 6px; margin-right: 12px; border-radius: 3px; background: var(--surface-2); vertical-align: 2px; } .meter i { display: block; height: 100%; border-radius: 3px; background: color-mix(in oklab, var(--text-muted) 70%, var(--surface)); }
+  .why { color: var(--text); } .why.is-bad { color: var(--bad); font-weight: var(--fw-medium); } .quiet { color: var(--text-muted); }
+  .cards, .sortby { display: none; }
+  .back { margin-left: -8px; } .site { display: grid; gap: var(--sp-5); } .site__top { display: flex; align-items: center; justify-content: space-between; } .site h1 { margin: 0; outline: 0; } .step { display: flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .figs { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; } .figs > div + div { padding-left: 24px; border-left: 1px solid var(--line); } .figs dt { color: var(--text-muted); font-size: var(--fs-13); } .figs dd { margin: 0; } .figs b { display: block; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; } .figs span { color: var(--text-muted); font-size: var(--fs-13); }
+  .site h2 { margin: 0 0 8px; font-size: var(--fs-16); line-height: 24px; }
+  @media (max-width: 1040px) { .meter { display: none; } }
+  @media (max-width: 760px) {
+    .tbl { display: none; } .sortby { display: block; flex: 1 1 100%; } .ui-pagehead__title { flex-basis: 100%; }
+    .cards { display: block; margin: var(--sp-4) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .cards button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; min-height: 64px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; align-content: center; } .cards b { font-weight: var(--fw-medium); } .cards .n { text-align: right; font-variant-numeric: tabular-nums; } .cards small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .cards .is-bad { color: var(--bad); }
+    .figs { grid-template-columns: 1fr 1fr; gap: 16px 0; } .figs > div:nth-child(3) { padding-left: 0; border: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="ui-app">
+  <aside class="ui-sidebar">
+    <div class="ui-person brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">T</span><span class="ui-two"><b>Tamarisk Yoga</b><small>3 studios</small></span></div>
+    <nav aria-label="Main"><ul class="ui-nav">
+      <li><a class="ui-nav__item" href="#home" aria-current="page"><i data-ui-icon="home"></i><span>Home</span></a></li>
+      <li><a class="ui-nav__item" href="#timetable" data-away="Timetable"><i data-ui-icon="calendar"></i><span>Timetable</span></a></li>
+      <li><a class="ui-nav__item" href="#bookings" data-away="Bookings"><i data-ui-icon="calendar-check"></i><span>Bookings</span></a></li>
+      <li><a class="ui-nav__item" href="#people" data-away="People"><i data-ui-icon="users"></i><span>People</span></a></li>
+      <li><a class="ui-nav__item" href="#teachers" data-away="Teachers"><i data-ui-icon="user"></i><span>Teachers</span></a></li>
+      <li><a class="ui-nav__item" href="#payments" data-away="Payments"><i data-ui-icon="card"></i><span>Payments</span></a></li>
+      <li><a class="ui-nav__item" href="#reports" data-away="Reports"><i data-ui-icon="chart"></i><span>Reports</span></a></li>
+    </ul></nav>
+    <div class="ui-sidebar__end"><a class="ui-nav__item" href="#settings" data-away="Settings"><i data-ui-icon="gear"></i><span>Settings</span></a><div class="ui-person me"><span class="ui-avatar ui-avatar--sm ui-avatar--5">OF</span><span class="ui-two"><span>Odile Farrant</span></span></div></div>
+  </aside>
+  <main class="ui-main">
+    <div class="ui-topbar"><span class="ui-truncate" style="padding-left:8px">Tamarisk Yoga</span><span class="ui-avatar ui-avatar--sm ui-avatar--5" style="margin-right:8px">OF</span></div>
+    <div class="ui-page">
+      <div id="list">
+        <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1" style="outline:0">All studios</h1><p class="ui-pagehead__lead" id="lead"></p></div>
+          <div class="ui-pagehead__actions sortby"><label class="ui-sr" for="by">Sort by</label><span class="ui-select"><select id="by"></select></span></div></header>
+        <table class="tbl"><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table><ul class="cards" id="cards"></ul>
+      </div>
+      <div class="site" id="site" hidden></div>
+    </div>
+  </main>
+</div>
+<nav class="ui-tabbar" aria-label="Main">
+  <a href="#home" aria-current="page"><i data-ui-icon="home"></i>Home</a><a href="#timetable" data-away="Timetable"><i data-ui-icon="calendar"></i>Timetable</a><a href="#people" data-away="People"><i data-ui-icon="users"></i>People</a><a href="#more" data-away="More"><i data-ui-icon="menu"></i>More</a>
+</nav>
+<script>
+  /* ---- Tamarisk Yoga: three studios, 40 classes a week. The same made-up figures in every option of this type. ---- */
+  const D = (() => {
+    const { fromIso, addDays, iso } = ui.date, TODAY = fromIso('2027-03-16');
+    const STUDIOS = ['Hillside', 'Wharf Street', 'Old Bakery'], CAP = [18, 16, 12];
+    const TEACHERS = ['Rosamund Achterberg', 'Dimity Falk', 'Theo Marchetti', 'Ngaire Pohatu', 'Ines Caldeira', 'Wilhelmina Oyelaran-Castellanos', 'Callum Adeyemi', 'Saskia Lindqvist'];
+    // day (0 is Monday), start in minutes, name, studio, teacher, usual bookings, income per booking, running since
+    const WEEK = [
+      [0, 375, 'Early flow', 1, 2, 13, 20], [0, 420, 'Vinyasa', 0, 4, 15, 20], [0, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 9, 16], [0, 735, 'Lunch break flow', 1, 3, 11, 18], [0, 1050, 'After-work vinyasa', 0, 4, 16, 20], [0, 1080, 'Evening wind-down', 1, 5, 15, 18, '2027-03-01'], [0, 1110, 'Beginners', 2, 6, 10, 17], [0, 1170, 'Yin by candlelight', 0, 2, 13, 22],
+      [1, 375, 'Early flow', 1, 2, 13, 20], [1, 420, 'Vinyasa', 0, 4, 16, 20], [1, 570, 'Slow stretch', 2, 1, 8, 18], [1, 735, 'Lunch break flow', 1, 3, 11, 18], [1, 1065, 'After-work vinyasa', 0, 4, 16, 20], [1, 1080, 'Evening wind-down', 1, 5, 15, 18, '2027-03-01'], [1, 1155, 'Beginners', 2, 6, 10, 17], [1, 1170, 'Yin by candlelight', 0, 2, 12, 22],
+      [2, 375, 'Early flow', 1, 2, 12, 20], [2, 420, 'Vinyasa', 0, 7, 14, 20], [2, 570, 'Slow stretch', 2, 1, 8, 18], [2, 735, 'Lunch break flow', 1, 3, 12, 18], [2, 1065, 'After-work vinyasa', 0, 7, 17, 20], [2, 1110, 'Strong flow', 1, 3, 13, 20], [2, 1155, 'Beginners', 2, 6, 9, 17],
+      [3, 375, 'Early flow', 1, 2, 12, 20], [3, 420, 'Vinyasa', 0, 4, 15, 20], [3, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 10, 16], [3, 735, 'Lunch break flow', 1, 3, 10, 18], [3, 1065, 'After-work vinyasa', 0, 4, 15, 20], [3, 1110, 'Yoga for pregnancy', 2, 0, 7, 19], [3, 1170, 'Yin by candlelight', 0, 2, 11, 22],
+      [4, 420, 'Vinyasa', 0, 7, 13, 20], [4, 570, 'Slow stretch', 2, 1, 8, 18], [4, 735, 'Lunch break flow', 1, 3, 13, 18], [4, 1050, 'Friday reset', 0, 0, 10, 20],
+      [5, 480, 'Vinyasa', 0, 4, 17, 20], [5, 540, 'Beginners', 2, 6, 11, 17], [5, 570, 'Strong flow', 1, 0, 14, 20], [5, 660, 'Parents and babies', 2, 0, 9, 19],
+      [6, 540, 'Slow Sunday', 0, 0, 16, 20], [6, 1020, 'Yin by candlelight', 0, 2, 14, 22]];
+    const dice = (seed) => { let t = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b); t = Math.imul(t ^ (t >>> 13), 0xc2b2ae35); return ((t ^ (t >>> 16)) >>> 0) / 4294967296; };
+    const all = [], from = fromIso('2026-09-01');
+    for (let d = from, n = 0; d < TODAY; d = addDays(d, 1), n++) {
+      const day = iso(d); if (day >= '2026-12-24' && day <= '2027-01-03') continue; // closed over New Year
+      const season = 0.88 + 0.12 * (n / 196) + (day >= '2027-01-04' && day <= '2027-01-31' ? 0.05 : 0);
+      WEEK.forEach(([w, at, name, studio, teacher, usual, price, since], i) => {
+        if (w !== (d.getDay() + 6) % 7 || (since && day < since)) return;
+        const cap = CAP[studio], slump = name === 'Yin by candlelight' && day >= '2027-02-15' ? -2 : 0;
+        const booked = Math.max(2, Math.min(cap, Math.round(usual * season + slump + (dice(n * 97 + i * 13) - 0.5) * 5)));
+        let missed = 0; for (let k = 0; k < booked; k++) missed += dice(n * 7919 + i * 101 + k * 31) < (at === 375 ? 0.15 : 0.045);
+        all.push({ date: d, day, w, at, name, studio, teacher, cap, booked, missed, came: booked - missed, income: booked * price, isNew: !!since });
+      });
+    }
+    // Today, 9:10 on a Tuesday morning. teacher null: nobody to teach it.
+    const today = [[375, 'Early flow', 1, 2, 14, 0, 12], [420, 'Vinyasa', 0, 7, 18, 0, 17], [570, 'Slow stretch', 2, 1, 9, 0, 2], [735, 'Lunch break flow', 1, 3, 11, 0], [1065, 'After-work vinyasa', 0, null, 16, 0], [1080, 'Evening wind-down', 1, 5, 16, 3], [1155, 'Beginners', 2, null, 10, 0], [1170, 'Yin by candlelight', 0, 2, 12, 0]]
+      .map(([at, name, studio, teacher, booked, waiting, came]) => ({ date: TODAY, day: '2027-03-16', w: 1, at, name, studio, teacher, cap: CAP[studio], booked, waiting, came }));
+    const failed = [['Marisol Trengove', 89], ['Bartholomew Achebe-Whitlock', 89], ['Juno Castellane', 89], ['Pim Rasmussen', 49]];
+    const time = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+    const sum = (rows, key) => rows.reduce((t, r) => t + r[key], 0), full = (rows) => rows.filter((r) => r.booked >= r.cap).length;
+    const between = (a, b) => { const x = iso(a), y = iso(b); return all.filter((r) => r.day >= x && r.day <= y); };
+    const whole = (n) => n.toLocaleString('en-AU'), dollars = (n) => `$${whole(Math.round(n))}`;
+    const short = (d, wd = true) => `${wd ? `${ui.date.DAYS[d.getDay()].slice(0, 3)} ` : ''}${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+    return { TODAY, STUDIOS, CAP, TEACHERS, WEEK, all, today, failed, time, sum, full, between, whole, dollars, short, addDays, iso, fromIso, first: (t) => TEACHERS[t].split(' ')[0] };
+  })();
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(`${a.dataset.away} opens here. It is not part of this demo.`, { kind: 'info', ms: 3500 }); } });
+  const $ = (id) => document.getElementById(id), esc = ui.escape, Y = D.addDays(D.TODAY, -1), silent = ui.state === 'one-silent';
+  document.querySelectorAll('small, span').forEach((e) => { if (e.childNodes.length === 1 && e.textContent.trim() === '3 studios') e.textContent = '12 studios'; });
+  /* The three studios of the other demos, and nine more: this page is for a group. name, places a week, how full, how full before, dollars per booking, missed */
+  const day14 = Array.from({ length: 14 }, (_, i) => D.addDays(Y, i - 13)), SHAPE = [.17, .17, .16, .15, .1, .15, .1], WOB = [0, 1, -1, 1, 0, -1, 1, 0, -1, 1, 0, 1, -1, 0];
+  const own = D.STUDIOS.map((name, i) => { const r = D.between(day14[0], Y).filter((x) => x.studio === i), a = r.filter((x) => x.date > D.addDays(Y, -7)), b = r.filter((x) => x.date <= D.addDays(Y, -7)); return { name, cap: D.sum(a, 'cap'), cap0: D.sum(b, 'cap'), booked: D.sum(a, 'booked'), before: D.sum(b, 'booked'), income: D.sum(a, 'income'), income0: D.sum(b, 'income'), missed: D.sum(a, 'missed'), days: day14.map((d) => D.sum(r.filter((x) => +x.date === +d), 'booked')) }; });
+  const more = [['Harbour Steps', 240, .84, .81, 21, 9], ['Kingfisher Lane', 180, .41, .58, 19, 14], ['Lantern Yard', 210, .77, .79, 20, 8], ['Market Hall', 260, .88, .86, 22, 11], ['North Quay', 160, .69, .66, 18, 7], ['Orchard Row', 150, .73, .74, 19, 5], ['Railway Arches and Garden Pavilion', 280, .8, .8, 21, 12], ['Saltworks', 170, .62, .67, 18, 24], ['Tannery Court', 200, .79, .72, 20, 6]]
+    .map(([name, cap, now, was, price, missed], n) => { const mk = (share, off) => SHAPE.map((s, i) => Math.max(0, Math.round(cap * share * s) + WOB[(i + n + off) % 14])), a = mk(now, 7), b = mk(was, 0), sum = (l) => l.reduce((x, y) => x + y, 0); /* the week runs Tuesday to Monday */ const turn = (l) => [...l.slice(1), l[0]]; return { name, cap, cap0: cap, booked: sum(a), before: sum(b), income: sum(a) * price, income0: sum(b) * price, missed, days: [...turn(b), ...turn(a)] }; });
+  const NOTE = { 'Hillside': ['No teacher tonight, 5:45 pm', 2], 'Old Bakery': ['No teacher tonight, 7:15 pm', 2], 'Kingfisher Lane': ['30% fewer bookings than the week before', 1], 'Saltworks': ['24 people did not come, usually 9', 1] };
+  const L = [...own, ...more].map((s) => ({ ...s, note: NOTE[s.name]?.[0] ?? '', level: NOTE[s.name]?.[1] ?? 0, pc: s.booked / s.cap, pc0: s.before / s.cap0 }));
+  if (silent) Object.assign(L.find((s) => s.name === 'North Quay'), { quiet: true, note: 'Nothing received since Sunday 14 March', level: 3 });
+  const kf = L.find((s) => s.name === 'Kingfisher Lane'); kf.note = `${Math.round((1 - kf.booked / kf.before) * 100)}% fewer bookings than the week before`;
+  const COL = [['name', 'Studio', 1], ['pc', 'Places booked', 1], ['booked', 'Bookings', -1], ['income', 'Income', -1], ['missed', 'Did not come', -1], ['level', 'Needs a look', -1]];
+  let sort = { k: 'level', d: -1 }, last = null, order = [];
+  if (ui.state === 'sorted-worst') sort = { k: 'pc', d: 1 };
+  const change = (a, b) => { const p = Math.round((a / b - 1) * 100); return p ? `${p > 0 ? '+' : '−'}${Math.abs(p)}%` : 'Same'; }, pct = (n) => `${Math.round(n * 100)}%`, dash = '<span class="quiet" aria-label="No figures">–</span>';
+  function sorted() { return [...L].sort((a, b) => { if (sort.k !== 'level' && a.quiet !== b.quiet) return a.quiet ? 1 : -1; const v = sort.k === 'name' ? a.name.localeCompare(b.name) : a[sort.k] - b[sort.k]; return v * sort.d || a.name.localeCompare(b.name); }); }
+  function draw() {
+    order = sorted(); const ok = L.filter((s) => !s.quiet), t = (k) => D.sum(ok, k), hot = L.filter((s) => s.level).length;
+    $('lead').textContent = `Last 7 days, 9 to 15 March, compared with the week before. ${hot} of ${L.length} need a look.`;
+    $('head').innerHTML = COL.map(([k, n, d], i) => { const on = sort.k === k; return `<th scope="col" class="${i && i < 5 ? 'n' : ''}" ${on ? `aria-sort="${sort.d > 0 ? 'ascending' : 'descending'}"` : ''}><button class="sort" data-k="${k}">${n}${on ? ui.icon(sort.d > 0 ? 'arrow-up' : 'arrow-down', 'sm') : ''}</button></th>`; }).join('');
+    $('rows').innerHTML = `<tr class="all"><th scope="row">${ok.length === L.length ? `All ${L.length}` : `${ok.length} of ${L.length}`}</th><td class="n">${pct(t('booked') / t('cap'))}</td><td class="n">${D.whole(t('booked'))}<span class="was">${change(t('booked'), t('before'))}</span></td><td class="n">${D.dollars(t('income'))}<span class="was">${change(t('income'), t('income0'))}</span></td><td class="n">${t('missed')}</td><td></td></tr>${order.map((s) => `<tr data-s="${esc(s.name)}"><th scope="row"><button class="name">${esc(s.name)}</button></th>${s.quiet ? `<td class="n">${dash}</td><td class="n">${dash}</td><td class="n">${dash}</td><td class="n">${dash}</td>` : `<td class="n"><span class="meter" aria-hidden="true"><i style="width:${pct(s.pc)}"></i></span>${pct(s.pc)}</td><td class="n">${s.booked}<span class="was">${change(s.booked, s.before)}</span></td><td class="n">${D.dollars(s.income)}<span class="was">${change(s.income, s.income0)}</span></td><td class="n">${s.missed}</td>`}<td><span class="why ${s.level > 1 ? 'is-bad' : ''}">${esc(s.note)}</span></td></tr>`).join('')}`;
+    const show = { name: (s) => pct(s.pc), pc: (s) => pct(s.pc), booked: (s) => s.booked, income: (s) => D.dollars(s.income), missed: (s) => s.missed, level: (s) => pct(s.pc) }[sort.k], word = { booked: 'bookings', income: 'income', missed: 'did not come' }[sort.k] ?? 'booked';
+    $('by').innerHTML = [['level', -1, 'Needs a look first'], ['pc', 1, 'Emptiest first'], ['booked', -1, 'Most bookings first'], ['income', -1, 'Most income first'], ['missed', -1, 'Most who did not come first'], ['name', 1, 'By name']].map(([k, d, n]) => `<option value="${k}|${d}" ${k === sort.k ? 'selected' : ''}>${n}</option>`).join('');
+    $('cards').innerHTML = order.map((s) => `<li><button data-s="${esc(s.name)}"><b>${esc(s.name)}</b><span class="n">${s.quiet ? '–' : show(s)}</span><small class="${s.level > 1 ? 'is-bad' : ''}">${esc(s.note || 'Nothing unusual')}</small><small class="n">${s.quiet ? 'no figures' : word}</small></button></li>`).join('');
+  }
+  function enter(name, focus) {
+    const s = L.find((x) => x.name === name), i = order.indexOf(s); last = name; $('list').hidden = true; $('site').hidden = false;
+    const f = (t, v, w) => `<div><dt>${t}</dt><dd><b>${v}</b><span>${w}</span></dd></div>`;
+    $('site').innerHTML = `<div class="site__top"><button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('arrow-left')}All studios</button><div class="step"><span>${i + 1} of ${order.length}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-go="${i - 1}" aria-label="Studio before" ${i ? '' : 'disabled'}>${ui.icon('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-go="${i + 1}" aria-label="Next studio" ${i < order.length - 1 ? '' : 'disabled'}>${ui.icon('chevron-down')}</button></div></div>
+      <h1 id="site-h" tabindex="-1">${esc(s.name)}</h1>
+      ${s.note ? `<div class="ui-alert ${s.level > 1 ? 'ui-alert--bad' : 'ui-alert--warn'}">${ui.icon('alert')}<div class="ui-alert__body"><p>${esc(s.note)}</p></div>${/teacher/.test(s.note) ? '<a class="ui-btn ui-btn--sm" href="#t" data-away="Timetable">Open timetable</a>' : ''}</div>` : ''}
+      ${s.quiet ? '' : `<dl class="figs">${f('Places booked', pct(s.pc), `${pct(s.pc0)} the week before`)}${f('Bookings', s.booked, `${s.before} the week before`)}${f('Income', D.dollars(s.income), `${D.dollars(s.income0)} the week before`)}${f('Did not come', s.missed, `of ${s.booked} booked`)}</dl><section><h2>Bookings by day</h2><figure class="ui-chart"></figure></section>`}`;
+    if (!s.quiet) ui.chart($('site').querySelector('figure'), { type: 'bar', title: 'Bookings by day', height: 240, labels: day14.slice(7).map((d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()}`), series: [{ name: 'Last 7 days', values: s.days.slice(7) }, { name: 'The week before', values: s.days.slice(0, 7), colour: 0 }] });
+    if (focus) { scrollTo(0, 0); $('site-h').focus({ preventScroll: true }); }
+  }
+  let y = 0; const into = (n) => { y = scrollY; history.pushState({ s: n }, ''); enter(n, true); };
+  const out = () => { $('site').hidden = true; $('list').hidden = false; scrollTo(0, y); [...document.querySelectorAll(`[data-s="${CSS.escape(last)}"]`)].map((e) => (e.tagName === 'TR' ? e.querySelector('.name') : e)).find((e) => e.offsetParent)?.focus({ preventScroll: true }); };
+  $('rows').onclick = $('cards').onclick = (e) => { const r = e.target.closest('[data-s]'); if (r && !getSelection().toString()) into(r.dataset.s); };
+  $('site').onclick = (e) => { if (e.target.closest('#back')) return history.state?.s ? history.back() : out(); const b = e.target.closest('[data-go]'); if (b) { const down = +b.dataset.go > order.findIndex((s) => s.name === last); enter(order[+b.dataset.go].name); try { history.replaceState({ s: last }, ''); } catch { /* opened as a file */ } const bs = $('site').querySelectorAll('[data-go]'), to = bs[down ? 1 : 0]; (to.disabled ? bs[down ? 0 : 1] : to).focus({ focusVisible: false }); ui.say(last); } };
+  addEventListener('popstate', (e) => (e.state?.s ? enter(e.state.s, true) : out()));
+  $('head').onclick = (e) => { const b = e.target.closest('.sort'); if (!b) return; const k = b.dataset.k; sort = sort.k === k ? { k, d: -sort.d } : { k, d: COL.find((c) => c[0] === k)[2] }; draw(); $('head').querySelector(`[data-k="${k}"]`).focus({ focusVisible: false }); ui.say(`Sorted by ${COL.find((c) => c[0] === k)[1].toLowerCase()}, ${sort.d > 0 ? 'lowest' : 'highest'} first`); };
+  $('by').onchange = () => { const [k, d] = $('by').value.split('|'); sort = { k, d: +d }; draw(); };
+  draw(); if (ui.state === 'site-open') enter('Kingfisher Lane');
+</script>
+</body>
+</html>

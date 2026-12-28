@@ -6,8 +6,8 @@ Scan a run of people, records or posts, recognise the right one, and open it or 
 4 options: Two-line rows, Under headings, A stream with an end, Swipe for the usual. Most useful first. Address: `stacked-lists`. Usefulness: 91 of 100. Section: Lists. Also called: list view, list group, stacked list, feed, news feed, activity stream, resource list, list item, contact list, agenda list, swipe actions.
 Try them side by side: https://mj1618.github.io/handfeel/?type=stacked-lists
 
-Optional: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.
+Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
@@ -113,7 +113,7 @@ The card runs from edge to edge and loses its corners. Search goes above the cou
 **The same job elsewhere**
 
 - phone: The same row is what a table turns into on a phone. See Two-line mobile rows (`small-screen-tables/two-line-rows`): Each row becomes a two-line list item. Press it to see every field. [Page](https://mj1618.github.io/handfeel/index/types/small-screen-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/two-line-rows.html), [picture](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/previews/two-line-rows.jpg)
-- tablet: The list stays on the left and the record opens beside it. See list-and-detail/two-panes (not in the index yet)
+- tablet: The list stays on the left and the record opens beside it. See Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
 - watch: Name and one fact, one row per flick of the crown, the action at the end of the list. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/preview.jpg)
 - car: Fewer rows and shorter text while the car moves. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel/components/car/driving-state-list/preview.jpg)
 - tv: One column, 80 px rows, the row in focus is lifted and shows the support line; Left goes back to the menu.
@@ -124,7 +124,7 @@ The card runs from edge to edge and loses its corners. Search goes above the cou
 - data-tables/read-and-open (not in the index yet)
 - Under headings (`stacked-lists/under-headings`): Rows gather under days or letters. The heading stays while its rows pass, and an index at the side jumps to it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/under-headings.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/under-headings.jpg)
 - card-grids/even-grid (not in the index yet)
-- list-and-detail/two-panes (not in the index yet)
+- Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
 
 ### 2. Under headings (`stacked-lists/under-headings`)
 
@@ -203,7 +203,7 @@ The card runs to the left edge, headings stay pinned. By name, the strip keeps a
 **The same job elsewhere**
 
 - phone: The same list: pinned headings, a letter strip at the thumb's edge, a Today button for days.
-- tablet: Grouped list at the left, the record at the right. See list-and-detail/two-panes (not in the index yet)
+- tablet: Grouped list at the left, the record at the right. See Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
 - watch: One day at a time, forward and back with buttons. See Past and Future Button Timeline (`past-future-button-timeline`): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel/components/watch/past-future-button-timeline/), [notes](https://mj1618.github.io/handfeel/components/watch/past-future-button-timeline/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/past-future-button-timeline/preview.jpg)
 - tv: Letters or days in a column at the left; Right moves into the rows of the one in focus.
 - car: No strip to aim at: say the name, or turn the knob letter by letter. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel/components/car/driving-state-list/preview.jpg)
@@ -429,7 +429,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- list-and-detail (not in the index yet)
+- List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
 - shop-orders-screen (not in the index yet)
 - crm-screen (not in the index yet)
 - booking-screen (not in the index yet)

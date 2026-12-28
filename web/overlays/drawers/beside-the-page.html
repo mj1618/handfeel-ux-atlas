@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Push side panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The page behind */
+html:has(dialog:modal) { overflow: hidden; }
+.orders tbody tr[data-id] { cursor: pointer; }
+.orders .open { display: block; max-width: 100%; min-height: 24px; margin: -2px 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; font-weight: var(--fw-medium); cursor: pointer; border-radius: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.orders .open:focus-visible { outline-offset: 0; }
+.orders .ui-two { min-width: 0; }
+@container ui-table (max-width: 640px) { .orders tr[data-id] { min-height: 64px; } }
+html, body { height: 100%; } body { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.split { flex: 1; min-height: 0; display: flex; position: relative; }
+.list { flex: 1; min-width: 0; overflow: auto; }
+.list .ui-page { padding-bottom: var(--sp-8); }
+.panel { --w: 420px; flex: none; width: var(--w); min-height: 0; display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--line); position: relative; }
+.panel[hidden] { display: none; }
+.panel__bar { display: flex; align-items: center; gap: 2px; height: 48px; flex: none; padding: 0 var(--sp-3) 0 var(--sp-4); border-bottom: 1px solid var(--line); }
+.panel__bar .n { flex: 1; margin-left: var(--sp-2); }
+.panel__body { flex: 1; overflow: auto; padding: var(--sp-5) var(--sp-6) var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.panel h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); outline: 0; overflow-wrap: anywhere; }
+.panel h3 { margin: 0 0 var(--sp-2); }
+.grab { position: absolute; z-index: 2; left: -5px; top: 0; bottom: 0; width: 24px; margin-left: -8px; cursor: col-resize; touch-action: none; }
+.grab::after { content: ""; position: absolute; inset: 0 auto 0 12px; width: 2px; background: transparent; transition: background-color var(--dur-1); }
+.grab:is(:hover, .is-on)::after { background: var(--line-field); } .grab:focus-visible { outline: 0; } .grab:focus-visible::after { background: var(--accent); }
+.edit { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+.plain { display: grid; grid-template-columns: 1fr auto; gap: 8px var(--sp-4); margin: 0; } .plain dt, .plain dd { margin: 0; } .plain dd { text-align: right; } .plain dt small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+.facts { display: grid; grid-template-columns: 96px 1fr; gap: 8px var(--sp-3); margin: 0; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; }
+.saved { min-height: 20px; color: var(--text-muted); font-size: var(--fs-13); }
+.back { display: none; }
+.orders tr[aria-current] { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); }
+.orders tr.is-pinned:not([aria-current]) { box-shadow: inset 2px 0 var(--line-field); }
+@container ui-table (max-width: 740px) { .orders .c-ship { display: none; } }
+.list .ui-control { width: 260px; max-width: 100%; }
+input[type=search]::-webkit-search-cancel-button { display: none; }
+@media (min-width: 861px) { .ui-toasts { right: auto; left: var(--sp-6); justify-items: start; } } /* over the list, never over the panel */
+@media (max-width: 1099px) { .panel--pin, .pin { display: none; } }
+@media (max-width: 860px) {
+  .panel { position: absolute; inset: 0; width: 100%; border: 0; z-index: 6; } .grab, .panel .shut { display: none; } .back { display: inline-flex; } .panel__bar { height: 56px; padding: 0 var(--sp-2); } .panel__body { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .panel__bar .n { text-align: right; margin-right: 4px; }
+  .list .ui-pagehead { grid-template-columns: 1fr; } .list .ui-pagehead__actions { grid-column: 1; grid-row: auto; justify-self: stretch; width: 100%; } .list .ui-control { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="split" id="split">
+  <main class="list" id="list"><div class="ui-page">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Orders</h1></div><div class="ui-pagehead__actions"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" aria-label="Find an order" placeholder="Name or order number"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div></header>
+    <div id="table"></div><div class="ui-empty" id="none" hidden><h3>No order matches</h3><p id="none-p"></p><button class="ui-btn" id="all">Show all orders</button></div>
+  </div></main>
+  <aside class="panel" id="panel" hidden></aside>
+  <aside class="panel panel--pin" id="pinned" hidden></aside>
+</div>
+<script>
+/* ---- the same orders in every option of this type ---- */
+const { icon, escape: esc, money, date: D } = ui;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const PRODUCTS = {
+  tee: { name: 'Cotton T-shirt, white, M', sku: 'TS-WHT-M', price: 29, stock: 142, shelf: 'A3', from: 'Northline Textiles' },
+  hoodie: { name: 'Zip hoodie, grey, L', sku: 'HD-GRY-L', price: 79, stock: 18, shelf: 'A5', from: 'Northline Textiles' },
+  mug: { name: 'Coffee mug, 350 ml', sku: 'MG-350', price: 16, stock: 64, shelf: 'B1', from: 'Harbour Ceramics' },
+  bottle: { name: 'Water bottle, 750 ml', sku: 'WB-750', price: 34, stock: 1, shelf: 'B2', from: 'Summit Supply' },
+  notebook: { name: 'Notebook, A5, lined', sku: 'NB-A5', price: 12.5, stock: 310, shelf: 'C1', from: 'Paperworks' },
+  pens: { name: 'Gel pens, pack of 10', sku: 'PN-10', price: 9.9, stock: 88, shelf: 'C2', from: 'Paperworks' },
+  bag: { name: 'Laptop backpack, black', sku: 'BP-BLK', price: 119, stock: 22, shelf: 'D1', from: 'Summit Supply' },
+  lamp: { name: 'Desk lamp, white', sku: 'DL-WHT', price: 64, stock: 9, shelf: 'D4', from: 'Summit Supply' },
+  chair: { name: 'Office chair, adjustable', sku: 'CH-ADJ', price: 289, stock: 6, shelf: 'E1', from: 'Summit Supply' },
+};
+const SHIP = { Standard: 8, Express: 15, 'Pick up in store': 0 }, STATUSES = ['To pack', 'Packed', 'Sent', 'On hold'];
+const order = (id, name, day, time, status, ship, items, address, phone, note = '', needs = '', drop = '') =>
+  ({ id, name, email: `${name.split(' ').slice(0, 2).join('.').toLowerCase()}@example.com`, day, time, status, ship, items: items.split(' ').map((x) => { const [k, n] = x.split(':'); return { k, n: +n }; }), address, phone, note, needs, drop });
+const ORDERS = [
+  order('4192', 'Emma Wilson', '2026-12-28', '2:14 pm', 'To pack', 'Express', 'tee:2 mug:1 notebook:3', '14 Station Street, Richmond 3121', '0491 570 006', 'Please leave it with the neighbour at number 16.'),
+  order('4191', 'James Chen', '2026-12-28', '1:52 pm', 'To pack', 'Standard', 'bag:1', '8 Park Avenue, Carlton 3053', '0491 570 156'),
+  order('4190', 'Priya Sharma', '2026-12-28', '11:30 am', 'On hold', 'Standard', 'bottle:4 tee:1', '52 High Street', '0491 570 157', '', 'Address incomplete'),
+  order('4189', 'Christopher Montgomery-Featherstone', '2026-12-28', '10:05 am', 'To pack', 'Standard', 'chair:2 lamp:2 notebook:10 pens:4 mug:6 bag:1', 'Unit 12, Level 4, 210 Victoria Parade, East Melbourne 3002', '0491 570 158', 'Deliver to the loading dock on Albert Street before noon. Ask for Sam at the desk.'),
+  order('4188', 'Olivia Brown', '2026-12-28', '9:20 am', 'To pack', 'Pick up in store', 'hoodie:1', '3 Mill Lane, Fitzroy 3065', '0491 570 159'),
+  order('4187', 'Daniel Okafor', '2026-12-27', '6:41 pm', 'Packed', 'Express', 'lamp:1 notebook:2', '27 Lake Road, Brunswick 3056', '0491 570 110', 'Ring the bell twice.', '', '9:40 am'),
+  order('4186', 'Sofia Rossi', '2026-12-27', '4:18 pm', 'Packed', 'Standard', 'mug:4', '91 Church Street, Richmond 3121', '0491 570 313', '', '', '10:15 am'),
+  order('4185', 'Liam Murphy', '2026-12-27', '12:02 pm', 'Packed', 'Standard', 'tee:3 hoodie:1', '6 King Street, Carlton 3053', '0491 570 737', 'Call from the gate, the bell is broken.', '', '11:05 am'),
+  order('4184', 'Grace Kim', '2026-12-27', '8:37 am', 'Packed', 'Express', 'bag:1 bottle:1', '118 Bridge Road, Abbotsford 3067', '0491 571 266', '', '', '11:50 am'),
+  order('4183', 'Ahmed Hassan', '2026-12-26', '5:26 pm', 'Packed', 'Standard', 'chair:1', '40 Queen Street, Kew 3101', '0491 571 491', 'Two flights of stairs, no lift.', '', '1:20 pm'),
+  order('4182', 'Riverside Community College Purchasing Department', '2026-12-26', '3:15 pm', 'Packed', 'Standard', 'notebook:40 pens:12', 'Building C, Room 2.14, 300 College Drive, Hawthorn 3122', '0491 571 804', '', '', '2:30 pm'),
+  order('4181', 'Mia Nguyen', '2026-12-26', '10:48 am', 'Sent', 'Standard', 'mug:2 pens:1', '19 Garden Street, Kew 3101', '0491 572 549'),
+  order('4180', 'Noah Taylor', '2026-12-26', '9:09 am', 'Sent', 'Express', 'tee:1', '75 George Street, Fitzroy 3065', '0491 572 665'),
+];
+const byId = (id) => ORDERS.find((o) => o.id === id);
+const dayName = (iso) => { const d = D.fromIso(iso), n = Math.round((D.today() - d) / 864e5), short = `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]} ${d.getDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]}`; return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : short; };
+const count = (o) => o.items.reduce((s, i) => s + i.n, 0), items = (n) => `${n} ${n === 1 ? 'item' : 'items'}`;
+const subtotal = (list) => list.reduce((s, i) => s + i.n * PRODUCTS[i.k].price, 0), total = (o) => subtotal(o.items) + SHIP[o.ship];
+const statusMark = (s) => `<span class="ui-status${{ Packed: ' ui-status--part', Sent: ' ui-status--done', 'On hold': ' ui-status--stopped ui-status--warn' }[s] ?? ''}">${s}</span>`;
+const options = (list, v) => list.map((x) => `<option${x === v ? ' selected' : ''}>${x}</option>`).join('');
+function orderRows(list, popup) {
+  let out = '', day = '';
+  for (const o of list) {
+    if (o.day !== day) { day = o.day; const n = list.filter((x) => x.day === day).length; out += `<tr class="ui-table__group"><td colspan="5"><b>${dayName(day)}</b>${n} ${n === 1 ? 'order' : 'orders'}</td></tr>`; }
+    out += `<tr data-id="${o.id}"><td data-m="title"><span class="ui-two"><button type="button" class="open"${popup ? ` aria-haspopup="${popup}"` : ''}>${esc(o.name)}</button><small>#${o.id}, ${o.time}</small></span></td>
+      <td data-m="status">${statusMark(o.status)}</td><td class="c-ship">${o.ship}</td><td class="is-num c-items">${count(o)}</td><td class="is-num" data-m="end">${money(total(o))}</td></tr>`;
+  }
+  return out;
+}
+const rowButton = (id) => $(`tr[data-id="${id}"] .open`);
+const TABLE = '<div class="ui-tablewrap"><table class="ui-table ui-table--reflow orders"><thead><tr><th>Customer</th><th>Status</th><th class="c-ship">Delivery</th><th class="is-num c-items">Items</th><th class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div>';
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const stepper = (id, label, n, extra = '') => `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="${label}, one fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="${id}" type="number" min="0" max="999" value="${n}" aria-label="${label}, quantity" ${extra}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="${label}, one more"><i data-ui-icon="plus sm"></i></button></div>`;
+
+/* ---- the panel beside the page ---- */
+$('#table').innerHTML = TABLE; const rows = $('#rows'), panel = $('#panel'), pinned = $('#pinned'), list = $('#list'), find = $('#find');
+const remember = { get: () => { try { return +localStorage.getItem('larkspur-panel') || 420; } catch { return 420; } }, set: (v) => { try { localStorage.setItem('larkspur-panel', v); } catch { /* private window */ } } };
+let now = null, pin = null, width = remember.get();
+const narrow = matchMedia('(max-width: 860px)'), roomy = matchMedia('(min-width: 1100px)');
+const shown = () => ORDERS.filter((e) => ui.matches(`${e.name} #${e.id}`, find.value));
+
+function drawRows() {
+  const at = document.activeElement?.closest?.('tr[data-id]')?.dataset.id, l = shown();
+  rows.innerHTML = orderRows(l); $('.ui-tablewrap').hidden = !l.length; $('#none').hidden = !!l.length; $('#none-p').textContent = `Nothing for “${find.value}”.`;
+  mark(); if (at) rowButton(at)?.focus({ preventScroll: true });
+}
+function mark() {
+  $$('tr[data-id]', rows).forEach((tr) => { const on = tr.dataset.id === now; on ? tr.setAttribute('aria-current', 'true') : tr.removeAttribute('aria-current'); tr.classList.toggle('is-pinned', tr.dataset.id === pin); $('.open', tr).setAttribute('aria-expanded', on || tr.dataset.id === pin); });
+}
+const bar = (fixed) => `<div class="panel__bar">${fixed ? '<span class="n ui-small ui-muted" style="margin-left:0">Pinned</span>' : `<button class="ui-btn ui-btn--ghost back" type="button" data-do="close"><i data-ui-icon="chevron-left"></i>Orders</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="prev" data-ui-tip="Previous order" data-ui-tip-key="k"><i data-ui-icon="chevron-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="next" data-ui-tip="Next order" data-ui-tip-key="j"><i data-ui-icon="chevron-down"></i></button><span class="n ui-small ui-muted ui-num"></span>`}
+  <button class="ui-btn ui-btn--ghost ui-btn--icon pin" type="button" data-do="pin" aria-pressed="${fixed}" data-ui-tip="${fixed ? 'Unpin' : 'Pin: keep this order open'}"><i data-ui-icon="pin"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon shut" type="button" data-do="close" aria-label="Close ${fixed ? 'pinned panel' : 'panel'}"><i data-ui-icon="x"></i></button></div>`;
+const GRAB = `<div class="grab" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the panel" aria-valuemin="340" aria-valuemax="640" aria-valuenow="${width}"></div>`;
+panel.innerHTML = GRAB + bar(false) + '<div class="panel__body"></div>'; pinned.innerHTML = bar(true) + '<div class="panel__body"></div>';
+
+function content(o, p) {
+  const id = (n) => `${p}-${n}`;
+  return `<div><h2 tabindex="-1">Order #${o.id}</h2><p class="ui-small ui-muted" style="margin:0">${dayName(o.day)}, ${o.time}</p></div>
+  ${o.status === 'On hold' ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${esc(o.needs || 'On hold')}</p></div></div>` : ''}
+  <div class="edit"><div class="ui-field"><label class="ui-label" for="${id('s')}">Status</label><span class="ui-select"><select id="${id('s')}" data-f="status">${options(STATUSES, o.status)}</select></span></div>
+    <div class="ui-field"><label class="ui-label" for="${id('d')}">Delivery</label><span class="ui-select"><select id="${id('d')}" data-f="ship">${options(Object.keys(SHIP), o.ship)}</select></span></div></div>
+  <section><h3 class="ui-heading">Customer</h3><dl class="facts"><dt>Name</dt><dd>${esc(o.name)}</dd><dt>Email</dt><dd>${esc(o.email)}</dd><dt>Phone</dt><dd>${o.phone}</dd><dt>Address</dt><dd>${esc(o.address)}</dd></dl></section>
+  <section><h3 class="ui-heading">Items</h3><dl class="plain" data-sum>${sum(o)}</dl></section>
+  <div class="ui-field"><label class="ui-label" for="${id('n')}">Note</label><textarea class="ui-textarea" id="${id('n')}" data-f="note" rows="3">${esc(o.note)}</textarea></div>`;
+}
+const sum = (o) => `${o.items.map((i) => `<dt>${i.n} × ${esc(PRODUCTS[i.k].name)}</dt><dd class="ui-num">${money(i.n * PRODUCTS[i.k].price)}</dd>`).join('')}<dt class="ui-muted">Delivery</dt><dd class="ui-num ui-muted">${SHIP[o.ship] ? money(SHIP[o.ship]) : 'Free'}</dd><dt class="ui-strong">Total</dt><dd class="ui-num ui-strong">${money(total(o))}</dd>`;
+
+function show(id, { focus, say = true } = {}) {
+  flush(); now = id; const e = byId(id), l = shown(), i = l.findIndex((x) => x.id === id);
+  panel.hidden = false; panel.setAttribute('aria-label', `Order #${e.id}`);
+  const b = $('.panel__body', panel); b.innerHTML = content(e, 'p'); b.scrollTop = 0;
+  $('.n', panel).textContent = i < 0 ? 'Not in this list' : `${i + 1} of ${l.length}`;
+  $('[data-do="prev"]', panel).setAttribute('aria-disabled', i === 0); $('[data-do="next"]', panel).setAttribute('aria-disabled', i === l.length - 1);
+  mark(); fit(); rowButton(id)?.closest('tr').scrollIntoView({ block: 'nearest' }); history.replaceState(null, '', `#${id}`);
+  if (narrow.matches) { list.inert = true; if (focus !== false) $('h2', panel).focus({ preventScroll: true }); } else if (focus) $('h2', panel).focus();
+  if (say) ui.say(`Order #${e.id}, ${e.name}${i < 0 ? '' : `, ${i + 1} of ${l.length}`}`);
+}
+function hide() {
+  flush(); const back = now; now = null; panel.hidden = true; list.inert = false; mark(); history.replaceState(null, '', location.pathname + location.search);
+  (rowButton(back) ?? find).focus();
+}
+function step(d) { const l = shown(), i = l.findIndex((x) => x.id === now), t = i < 0 ? l[0] : l[i + d]; if (t) show(t.id, { focus: false }); }
+function doPin() { flush(); pin = now; now = null; pinned.hidden = false; pinned.setAttribute('aria-label', `Order #${pin}, pinned`); $('.panel__body', pinned).innerHTML = content(byId(pin), 'q'); panel.hidden = true; mark(); fit(); $('[data-do="pin"]', pinned).focus(); ui.say(`Order #${pin} stays open. Choose another order to see both.`); }
+function unpin(open) { flush(); const id = pin; pin = null; pinned.hidden = true; if (open && !now) { show(id); $('[data-do="pin"]', panel).focus(); } else { mark(); (rowButton(id) ?? find).focus(); } fit(); }
+
+/* Width: dragged, or with the arrow keys. The list never gets less than 360. */
+function fit() { const both = pin && now, max = Math.max(340, Math.min(640, (innerWidth - 360) / (both ? 2 : 1))), w = Math.min(width, max); $$('.panel').forEach((p) => p.style.setProperty('--w', `${w}px`)); const g = $('.grab', panel); g.setAttribute('aria-valuenow', Math.round(w)); g.setAttribute('aria-valuemax', Math.round(max)); }
+const grab = $('.grab', panel);
+grab.onpointerdown = (e) => { grab.setPointerCapture(e.pointerId); grab.classList.add('is-on'); const x = e.clientX, w = panel.offsetWidth; grab.onpointermove = (m) => { width = Math.max(340, Math.min(640, w + x - m.clientX)); fit(); }; };
+grab.onpointerup = grab.onpointercancel = () => { grab.onpointermove = null; grab.classList.remove('is-on'); remember.set(Math.round(width)); };
+grab.ondblclick = () => { width = 420; fit(); remember.set(width); };
+grab.onkeydown = (e) => { const d = { ArrowLeft: 20, ArrowRight: -20 }[e.key]; if (e.key === 'Home') width = 340; else if (e.key === 'End') width = 640; else if (d) width = Math.max(340, Math.min(640, width + d)); else return; e.preventDefault(); fit(); remember.set(width); };
+addEventListener('resize', () => { if (!roomy.matches && pin) { const id = pin; pin = null; pinned.hidden = true; if (!now) show(id, { focus: false, say: false }); } list.inert = narrow.matches && !!now; fit(); });
+
+/* Every field saves by itself: no Save button to forget when the panel changes. */
+let waiting = null, last = null;
+const NAMES = { status: 'Status', ship: 'Delivery', note: 'Note' };
+function change(el) {
+  const p = el.closest('.panel'), o = byId(p === pinned ? pin : now), f = el.dataset.f; if (!o) return;
+  if (waiting && (waiting.e !== o || waiting.f !== f)) flush();
+  waiting ??= { e: o, f, before: o[f] }; o[f] = el.value;
+  if (f === 'ship') $('[data-sum]', p).innerHTML = sum(o);
+  clearTimeout(waiting.t); if (f === 'note') waiting.t = setTimeout(flush, 1200); else flush();
+}
+function flush() {
+  if (!waiting) return; let { e, f, before, t } = waiting; clearTimeout(t); waiting = null; if (e[f] === before) return;
+  drawRows();
+  // A second change to the same field within the toast's life joins the first, so Undo goes all the way back.
+  const joins = last?.isConnected && last.lk.e === e && last.lk.f === f; if (joins) { before = last.lk.before; last.remove(); if (e[f] === before) return; }
+  last = ui.toast(f === 'note' ? `Note saved on #${e.id}` : `#${e.id}: ${NAMES[f].toLowerCase()} is now ${e[f]}`, { action: 'Undo', onAction() { e[f] = before; drawRows(); for (const [p, id, k] of [[panel, now, 'p'], [pinned, pin, 'q']]) if (id === e.id) $('.panel__body', p).innerHTML = content(e, k); ui.say(`${NAMES[f]} back to ${before || 'empty'}`); rowButton(e.id)?.focus({ preventScroll: true }); } });
+  last.lk = { e, f, before };
+}
+$('#split').addEventListener('input', (e) => { if (e.target.matches('[data-f]')) change(e.target); });
+$('#split').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'), tr = e.target.closest('tr[data-id]');
+  if (tr) { const id = tr.dataset.id; if (id === pin && !now) return $('h2', pinned).focus(); if (id === now) return $('h2', panel).focus(); show(id); if (!narrow.matches) rowButton(id).focus({ preventScroll: true }); return; }
+  if (!b || b.getAttribute('aria-disabled') === 'true') return;
+  const inPin = b.closest('#pinned');
+  ({ prev: () => step(-1), next: () => step(1), close: () => (inPin ? unpin(false) : hide()), pin: () => (inPin ? unpin(true) : pin ? (now === pin ? null : swap()) : doPin()) })[b.dataset.do]();
+});
+function swap() { const id = now; pin = null; now = id; doPin(); }
+document.addEventListener('keydown', (e) => {
+  const typing = e.target.matches('input, textarea, [role=separator]'), inRow = e.target.closest?.('tr[data-id]');
+  if (e.key === 'Escape' && !$('[popover]:popover-open:not(.ui-toasts)')) {
+    if (e.target.closest?.('#panel') && !narrow.matches) { e.preventDefault(); flush(); (rowButton(now) ?? find).focus(); } else if (now) { e.preventDefault(); hide(); }
+    return;
+  }
+  if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+  const d = e.key === 'j' || (inRow && e.key === 'ArrowDown') ? 1 : e.key === 'k' || (inRow && e.key === 'ArrowUp') ? -1 : 0; if (!d) return;
+  e.preventDefault();
+  if (now) { const was = now; step(d); if (inRow && now !== was) rowButton(now).focus({ preventScroll: true }); }
+  else if (inRow) { const l = shown(), t = l[l.findIndex((x) => x.id === inRow.dataset.id) + d]; if (t) rowButton(t.id).focus(); }
+  else if (shown()[0]) show(shown()[0].id);
+});
+find.oninput = () => { drawRows(); if (now) { const l = shown(), i = l.findIndex((x) => x.id === now); $('.n', panel).textContent = i < 0 ? 'Not in this list' : `${i + 1} of ${l.length}`; $('[data-do="prev"]', panel).setAttribute('aria-disabled', i <= 0); $('[data-do="next"]', panel).setAttribute('aria-disabled', i === l.length - 1 || !l.length); } };
+$('#all').onclick = () => { find.value = ''; find.dispatchEvent(new Event('input', { bubbles: true })); find.focus(); };
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (ui.state === 'not-in-list') find.value = 'chen';
+  drawRows();
+  if (ui.state === 'closed') return;
+  const linked = byId(location.hash.slice(1));
+  show(ui.state === 'on-hold' ? '4190' : linked ? linked.id : ui.state === 'pinned' ? '4191' : '4192', { focus: false, say: false });
+  if (ui.state === 'pinned' && roomy.matches) { doPin(); show('4188', { say: false }); }
+  if (ui.state === 'not-in-list') { show('4192', { focus: false, say: false }); }
+  if (!narrow.matches) rowButton(now)?.focus({ preventScroll: true, focusVisible: false });
+});
+</script>
+</body>
+</html>

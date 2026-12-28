@@ -171,7 +171,7 @@ function show(slow = 500) {
 let told; const say = () => { clearTimeout(told); told = setTimeout(() => ui.say(shown.length === 1 ? '1 result' : `${shown.length} results`), 500); };
 hits.addEventListener('ui:active', (e) => { const t = shown[e.detail.option?.dataset.i]; $('#verb').textContent = !t ? 'Nothing to open' : t.kind === 'do' ? 'Do this' : `Open ${KIND[t.kind].toLowerCase()}`; });
 function pick(t) {
-  if (!t) return; palette.close();
+  if (!t) return; clearTimeout(told); clearTimeout(timer); palette.close();
   if (t.kind !== 'do') { if (!t.older) recent.unshift(...recent.splice(0).filter((r) => r !== t)), recent.unshift(t); go(t); return; }
   t.run(); if (t.key && !t.told) { t.told = true; ui.toast(`Next time, just press ${t.key.toUpperCase()}`, { kind: 'info' }); }
 }

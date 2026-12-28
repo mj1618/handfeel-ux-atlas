@@ -68,7 +68,7 @@
   <section class="side" aria-labelledby="h">
     <div class="side__head">
       <div class="side__title"><h1 id="h" tabindex="-1">Inbox</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="many" data-ui-align="end" aria-label="Clear several at once"><i data-ui-icon="more"></i></button></div>
-      <div class="side__which"><span class="ui-segment" role="group" aria-label="Which" id="which"><button data-value="inbox" aria-pressed="true">Inbox <span class="ui-num" data-n="inbox"></span></button><button data-value="later" aria-pressed="false">Later <span class="ui-num" data-n="later"></span></button><button data-value="done" aria-pressed="false">Done</button></span>
+      <div class="side__which"><span class="ui-segment" role="group" aria-label="Which" id="which"><button value="inbox" aria-pressed="true">Inbox <span class="ui-num" data-n="inbox"></span></button><button value="later" aria-pressed="false">Later <span class="ui-num" data-n="later"></span></button><button value="done" aria-pressed="false">Done</button></span>
         <button class="ui-btn ui-btn--ghost" id="mine" data-ui-press aria-pressed="false">Needs me</button></div>
     </div>
     <div class="side__list" id="list"></div>
@@ -169,9 +169,13 @@
   const shown = () => ITEMS.filter((e) => e.place === where && (!mineOnly || e.needs)), get = (id) => ITEMS.find((e) => e.id === id);
 
   function drawList() {
+    const had = document.activeElement.closest?.('.n')?.dataset.id;
+    paintList(); if (had) $(`.n[data-id="${had}"]`)?.focus({ preventScroll: true });
+  }
+  function paintList() {
     const list = shown(), n = (p) => ITEMS.filter((e) => e.place === p).length;
     $('[data-n="inbox"]').textContent = loading ? '' : n('inbox'); $('[data-n="later"]').textContent = n('later') || ''; 
-    $$('#which button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === where));
+    $$('#which button').forEach((b) => b.setAttribute('aria-pressed', b.value === where));
     if (loading) { $('#list').innerHTML = `<span class="ui-sr">Loading</span>${'<div class="sk"><span class="ui-skel ui-skel--circle"></span><div><span class="ui-skel" style="width:80%"></span><span class="ui-skel" style="width:52%"></span></div></div>'.repeat(7)}`; return; }
     const cut = list.slice(0, max), back = ITEMS.filter((e) => e.place === 'later');
     const none = { inbox: mineOnly ? ['Nothing needs you', 'The rest is only for you to know. Turn off “Needs me” to see it.'] : ['Inbox is empty', back.length ? `${back.length} ${back.length === 1 ? 'comes' : 'come'} back later. The next one: ${back[0].back.toLowerCase().replace('mon', 'Mon').replace('jan', 'Jan')}.` : 'New things turn up here by themselves.'], later: ['Nothing put off', 'Press Later on something, and it comes back here at the time you choose.'], done: ['Nothing done yet', 'What you finish stays here for 90 days.'] }[where];
@@ -203,7 +207,7 @@
     Object.assign(e, { place, back, unread: false });
     undo = () => { Object.assign(e, from); where = from.place; choose(e.id, { focusList: wide.matches, focusItem: !wide.matches }); undo = null; ui.say('Back where it was'); };
     choose(next?.id ?? null, { focusList: inList && !!next, focusItem: !inList && !!next }); if (!next) $('#h').focus();
-    const my = undo; ui.toast(`${THINGS[e.thing].title.length > 40 ? `${THINGS[e.thing].title.slice(0, 36)}...` : THINGS[e.thing].title}: ${words}`, { action: 'Undo', onAction: () => my() });
+    const my = undo; $$('.ui-toast [data-ui-dismiss]').forEach((x) => x.click()); ui.toast(`${THINGS[e.thing].title.length > 40 ? `${THINGS[e.thing].title.slice(0, 36)}...` : THINGS[e.thing].title}: ${words}`, { action: 'Undo', onAction: () => my() });
   }
   function act(what) {
     const e = get(open); if (what === 'back') { const id = open; open = null; drawList(); drawItem(); $(`.n[data-id="${id}"]`)?.focus(); return; } if (!e) return;
@@ -221,11 +225,11 @@
     if (t.closest('#older')) { const n0 = max; max += 50; drawList(); $$('.n')[n0]?.focus(); return; }
     if (t.closest('#mine')) { mineOnly = t.closest('#mine').getAttribute('aria-pressed') === 'true'; if (!shown().includes(get(open))) open = wide.matches ? shown()[0]?.id ?? null : null; drawList(); drawItem(); return; }
     const m = t.closest('[data-many]');
-    if (m) { const some = bulk(m.dataset.many); some.forEach((e) => { e.place = 'done'; }); open = wide.matches ? shown()[0]?.id ?? null : null; drawList(); drawItem(); ui.toast(`${some.length} done`, { action: 'Undo', onAction: () => { some.forEach((e) => { e.place = 'inbox'; }); where = 'inbox'; open = wide.matches ? shown()[0]?.id ?? null : null; drawList(); drawItem(); } }); }
+    if (m) { const some = bulk(m.dataset.many); some.forEach((e) => { e.place = 'done'; }); open = wide.matches ? shown()[0]?.id ?? null : null; drawList(); drawItem(); ui.toast(`${some.length} done`, { action: 'Undo', onAction: () => { some.forEach((e) => { e.place = 'inbox'; }); where = 'inbox'; open = wide.matches ? shown()[0]?.id ?? null : null; drawList(); drawItem(); $('.n')?.focus(); } }); }
   });
-  const bulk = (k) => ITEMS.filter((e) => e.place === 'inbox' && (k === 'read' ? !e.unread : daysAgo(e.at) > 7));
+  const bulk = (k) => ITEMS.filter((e) => e.place === 'inbox' && (!mineOnly || e.needs) && (k === 'read' ? !e.unread : daysAgo(e.at) > 7));
   document.addEventListener('click', (ev) => { if (!ev.target.closest('[data-ui-menu="many"]')) return; for (const b of $$('[data-many]')) { const n = bulk(b.dataset.many).length; b.disabled = !n; $('span', b).textContent = (b.dataset.many === 'read' ? 'Mark what you have read as done' : 'Mark older than a week as done') + (n ? ` (${n})` : ''); } }, true);
-  document.addEventListener('ui:change', (ev) => { if (ev.target.id !== 'which') return; where = ev.detail.value; max = 50; open = wide.matches ? shown()[0]?.id ?? null : null; drawList(); drawItem(); });
+  document.addEventListener('ui:change', (ev) => { if (!ev.target.closest('#which')) return; where = ev.detail.value; max = 50; open = wide.matches ? shown()[0]?.id ?? null : null; drawList(); drawItem(); });
   document.addEventListener('replied', (ev) => { if (ev.detail.then === 'done') act('done'); });
   document.addEventListener('keydown', (ev) => {
     if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.target.closest('input, textarea, select, [popover], dialog')) { if (ev.key === 'Escape' && ev.target.matches('textarea')) { ev.target.blur(); $('#itemTitle')?.focus(); } return; }

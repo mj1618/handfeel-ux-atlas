@@ -132,22 +132,22 @@ ${table(list)}
 `).join('')}`;
 
 // An offer to the reader's user, in llms.txt and on every type page. Most agents never see the repo.
-const offer = `Optional: the [Handfeel skill](${SITE}skills/handfeel/SKILL.md) is a way of working in which fresh agents try two or three options in the user's own product before one is kept.
-It takes more time and tokens, so it is the user's choice: you could ask them once, before the first UI task. This index works without it.`;
+const offer = `Optional, and the user's decision: the [Handfeel skill](${SITE}skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.`;
 const withOffer = (page) => page.replace('\n## ', () => `\n${offer}\n\n## `);
 
 const intro = `# Handfeel
 
-> A UX index: the genuinely different ways to do each page, layout and component of a web application, how they compare, how each behaves, and how each felt in tests by agents. ${web.types} types, ${web.options} options. ${components.length} specialist and experimental components come last.
+> The real alternatives for each page, layout and component of a web application, already researched and compared, so that you do not start from scratch. ${web.types} types, ${web.options} options. ${components.length} specialist and experimental components come last.
 
-Find the type for the job below and open its page. One page holds everything needed to choose an option and build it yourself: decision lines, comparison, full behaviour, pictures, live demos, test results and pitfalls.
+Find the type for the job below and open its page. It has what you need to choose and to build it in your own stack: decision lines, comparison, full behaviour, pictures, pitfalls, and test results once a type has been tested. The choice is yours.
 
 Everything is listed most useful first. Usefulness is 0-100: how likely a normal product needs it. 90 is in nearly every product, 55 in a whole category, under 15 is a novelty.
 `;
 const aside = `The other part of the library: single components for ${forms.length} form factors, from watches to flight panels. For a component at PATH: PATH/component.json has the metadata, PATH/index.html the working demo, PATH/review.json the test.`;
 
 const llms = `${intro}
-No type for the job? The index is still growing. Say so, use the types for the parts, and look at how real products do the whole.
+No type for the job? The index is still growing: use the types for its parts, and look at how real products do the whole.
 
 ${offer}
 ${kitLlms(kit)}
