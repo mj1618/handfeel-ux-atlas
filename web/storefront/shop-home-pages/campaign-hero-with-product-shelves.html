@@ -88,7 +88,7 @@ main:focus, h1:focus { outline: none; }
 .is-inner .only-home { display: none !important; }
 
 .shelf__end > .ui-link, .often .ui-link, .wears .ui-link, .way .ui-link { display: inline-flex; align-items: center; min-height: 24px; }
-#sizes { min-width: 256px; } #sizes .ui-menu__item { white-space: nowrap; }
+#sizes { min-width: 256px; } #sizes .ui-menu__item { white-space: nowrap; gap: 16px; } #sizes .ui-small { margin-left: auto; }
 /* ---- Pictures: flat drawings, coloured from the theme. --ink and --paper stay dark and light in every theme. ---- */
 :root { --ink: var(--text); --paper: var(--surface); --tile: color-mix(in oklab, color-mix(in oklab, var(--c4) 60%, var(--c2)) 9%, var(--surface-2)); --shade: color-mix(in oklab, var(--ink) 14%, var(--tile)); }
 :root[data-dark] { --ink: var(--bg); --paper: color-mix(in oklab, var(--text) 88%, var(--bg)); }
@@ -437,11 +437,12 @@ function dialog(id, title, body) { return '<dialog class="ui-dialog" id="' + id 
 
 /* ---- Basket ---- */
 var basket = [];
+function told(text) { $$('.ui-toast').forEach(function (t) { if (/See basket/.test(t.textContent)) t.remove(); }); ui.toast(text, { action: 'See basket', onAction: function () { ui.open('basket'); } }); }
 function add(id, size, n) {
   var g = BY[id], key = id + '|' + (size || ''), l = basket.find(function (x) { return x.key === key; });
   if (l) l.n += n || 1; else basket.push({ key: key, g: g, size: size, n: n || 1 });
   drawBasket();
-  ui.toast(g.name + ', ' + (g.colours.length ? g.colour + (size ? ', ' + size.split(',')[0] : '') + ' ' : '') + 'added, ' + gbp(g.price), { action: 'See basket', onAction: function () { ui.open('basket'); } });
+  told(g.name + ', ' + (g.colours.length ? g.colour + (size ? ', ' + size.split(',')[0] : '') + ' ' : '') + 'added, ' + gbp(g.price));
 }
 function drawBasket() {
   var n = basket.reduce(function (a, l) { return a + l.n; }, 0), sum = basket.reduce(function (a, l) { return a + l.n * l.g.price; }, 0), left = 60 - sum;
@@ -450,6 +451,7 @@ function drawBasket() {
     : '<ul class="lines">' + basket.map(function (l, i) { return '<li><span class="lines__pic">' + pic(l.g) + '</span><span class="ui-two ui-two--wrap"><span>' + ui.escape(l.g.name) + '</span><small>' + (l.g.colours.length ? cap(l.g.colour) : gbp(l.g.price) + ' each') + (l.size ? ', ' + l.size.split(',')[0] : '') + '</small></span><span class="ui-num">' + gbp(l.g.price * l.n) + '</span><span class="lines__n"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-less="' + i + '" aria-label="One fewer ' + ui.escape(l.g.name) + '">' + ui.icon(l.n > 1 ? 'minus' : 'trash', 'sm') + '</button><span class="ui-num">' + l.n + '</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-more="' + i + '" aria-label="One more ' + ui.escape(l.g.name) + '">' + ui.icon('plus', 'sm') + '</button></span></li>'; }).join('') + '</ul>';
   $('#bfoot').hidden = !n;
   $('#bfoot').innerHTML = '<div class="sum"><dl class="ui-totals"><dt>Goods</dt><dd>' + gbp(sum) + '</dd><dt>Delivery</dt><dd>' + (left > 0 ? '£4.50' : 'Free') + '</dd></dl><p class="ui-small ui-muted">' + (left > 0 ? gbp(left) + ' more and delivery is free.' : 'You are over £60, so delivery is free.') + '</p><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-checkout>Go to checkout</button></div>';
+  ui.emit(document, 'shop:basket');
 }
 
 /* ---- Account: signed out until somebody signs in. The orders are the same in every option ---- */
@@ -571,6 +573,7 @@ document.addEventListener('click', function (e) {
 }, true);
 document.addEventListener('click', function (e) {
   var b = e.target.closest('button, a'); if (!b) return; var d = b.dataset, g;
+  if (b.matches('.bar__brand')) { kept = 0; if (!was) scrollTo(0, 0); ui.emit(document, 'shop:start'); }
   if (d.add) add(d.add);
   else if (d.pick) { g = BY[d.pick]; add(d.pick, g.sizes[+d.n]); }
   else if (d.again) { g = BY[d.again]; add(d.again, g.sizes ? g.sizes[+d.n] : ''); }

@@ -172,7 +172,8 @@
   };
   const art = (name) => `<svg class="ui-art" aria-hidden="true"><use href="#art-${name}"/></svg>`;
   const words = (s) => s.toLowerCase().split(/\s+/).filter(Boolean);
-  const matches = (text, query) => { const t = text.toLowerCase(); return words(query).every((w) => t.includes(w)); };
+  const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); // "munoz" finds Muñoz
+  const matches = (text, query) => { const t = plain(text.toLowerCase()); return words(plain(query)).every((w) => t.includes(w)); };
   /** The text as safe HTML, with the parts that match in <mark>. */
   const mark = (text, query) => {
     const list = words(query).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
@@ -189,18 +190,52 @@
   };
   const KEYS_LONG = { up: 'arrowup', down: 'arrowdown', left: 'arrowleft', right: 'arrowright' };
 
+  /* ---- focus after a redraw: the button that opened something is often drawn again while it is open ---- */
+  const canFocus = (el) => !!el?.isConnected && el.getClientRects().length > 0 && !el.disabled && !el.closest('[inert]') && !behindModal(el);
+  const lost = () => !document.activeElement || document.activeElement === document.body;
+  /** What an element was and where it stood, so that its new copy, or else its neighbour, can be found later. */
+  function remember(el) {
+    if (!el?.tagName || el === document.body || el === html) return null;
+    const data = [...el.attributes].filter((a) => a.name.startsWith('data-')), sort = el.tagName.toLowerCase() + data.map((a) => `[${a.name}]`).join('');
+    const same = (x) => data.every((a) => x.getAttribute(a.name) === a.value) && x.textContent === text && x.getAttribute('aria-label') === label;
+    const text = el.textContent, label = el.getAttribute('aria-label'), path = [];
+    for (let p = el.parentElement; p && p !== html; p = p.parentElement) path.push([p, $$(sort, p).indexOf(el)]);
+    return { el, id: el.id, sort, same, path };
+  }
+  function findAgain(r) {
+    if (!r) return null; if (canFocus(r.el)) return r.el;
+    const named = r.id && byId(r.id); if (canFocus(named)) return named;
+    const twins = $$(r.sort).filter((x) => canFocus(x) && r.same(x)); if (twins.length === 1) return twins[0];
+    const [box, at] = r.path.find(([p]) => p.isConnected) ?? []; if (!box || box === document.body) return twins[0] ?? null;
+    const kin = $$(r.sort, box).filter(canFocus); return kin[Math.min(at, kin.length - 1)] ?? $$(FOCUSABLE, box).find(canFocus) ?? null;
+  }
+  /** Puts lost focus back. It waits a moment, so a page that places the focus itself always wins. */
+  const refocus = (r) => { if (r) setTimeout(() => { if (lost()) findAgain(r)?.focus({ preventScroll: true }); }, 80); };
+
   /* ---- overlays: put a floating element beside its button, above it when there is no room below ---- */
   const shown = new Map(); // open floating element -> { by, o }
-  function place(el, by, o = {}) {
-    const b = o.at ? { left: o.at.x, right: o.at.x, top: o.at.y, bottom: o.at.y, width: 0 } : by.getBoundingClientRect();
+  const sizeOf = (el) => `${el.offsetWidth} ${el.offsetHeight}`;
+  function place(el, by, o = {}, keep = false) {
+    const b = o.at ? { left: o.at.x, right: o.at.x, top: o.at.y, bottom: o.at.y, width: 0 } : (o.from ?? by).getBoundingClientRect();
     if (o.width) el.style.minWidth = `${b.width}px`;
-    const w = el.offsetWidth, h = el.offsetHeight, gap = 4;
+    const gap = 4, s = shown.get(el), under = innerHeight - b.bottom - gap - 8, over = b.top - gap - 8, was = el.scrollTop;
+    if (el.uiMax) { el.style.maxHeight = ''; el.uiMax = false; }
+    // When it fits on neither side, a list that scrolls gets shorter instead of covering its own button.
+    if (!o.at && !o.side && el.offsetHeight > Math.max(under, over) && Math.max(under, over) > 120 && !el.style.maxHeight && /auto|scroll/.test(getComputedStyle(el).overflowY)) { el.style.maxHeight = `${Math.floor(Math.max(under, over))}px`; el.uiMax = true; }
+    if (el.scrollTop !== was) el.scrollTop = was;
+    const w = el.offsetWidth, h = el.offsetHeight;
     let x = o.align === 'end' ? b.right - w : b.left, y = b.bottom + gap;
     if (o.side) { x = b.right - 2; y = b.top - 4; if (x + w > innerWidth - 8) x = b.left - w + 2; }
-    else if (y + h > innerHeight - 8 && b.top > innerHeight - b.bottom) y = b.top - gap - h;
+    else if ((h > under && b.top > innerHeight - b.bottom) || (keep && s?.up && h <= over)) { y = b.top - gap - h; if (s) s.up = true; }
+    else if (s) s.up = false;
     el.style.left = `${clamp(x, 8, Math.max(8, innerWidth - w - 8))}px`;
     el.style.top = `${clamp(y, 8, Math.max(8, innerHeight - h - 8))}px`;
+    if (s) { s.size = sizeOf(el); s.spot = el.style.left + el.style.top; }
   }
+  // Its content changed while it was open: put it beside its button again, unless the page has placed it itself.
+  const grown = new ResizeObserver((list) => requestAnimationFrame(() => list.forEach(({ target: el }) => {
+    const s = shown.get(el); if (s && isOpen(el) && !s.o.at && s.by.isConnected !== false && s.size !== sizeOf(el) && s.spot === el.style.left + el.style.top) place(el, s.by, s.o, true);
+  })));
   const isOpen = (el) => !!el && (el.matches('dialog') ? el.open : el.matches('[popover]:popover-open'));
   function show(el, by, o = {}) {
     if (isOpen(el)) return;
@@ -208,14 +243,18 @@
     const cage = (n) => n?.closest('[popover], dialog') ?? null;
     if (cage(el.parentElement) !== cage(by)) (cage(by) ?? document.body).append(el);
     if (!el.hasAttribute('popover')) el.setAttribute('popover', o.manual ? 'manual' : 'auto');
+    enhance(el); // icons and pickers written a moment ago change its size
     shown.set(el, { by, o });
-    el.showPopover(); place(el, by, o);
+    // With its button as the source, Tab goes from the button into the panel and back out after it.
+    if (el.popover === 'auto' && by instanceof HTMLElement && by !== document.body && !by.contains(el)) el.showPopover({ source: by }); else el.showPopover();
+    place(el, by, o); grown.observe(el);
   }
   const hide = (el) => isOpen(el) && (el.matches('dialog') ? el.close() : el.hidePopover());
   document.addEventListener('toggle', (e) => {
     const s = shown.get(e.target); if (!s) return;
     const open = e.newState === 'open';
-    if (s.by?.matches?.('[data-ui-menu], [data-ui-popover], [role=combobox]')) s.by.setAttribute('aria-expanded', open);
+    if (!open) grown.unobserve(e.target);
+    if (s.by?.matches?.('[data-ui-menu], [data-ui-popover], [role=combobox], [aria-haspopup]')) s.by.setAttribute('aria-expanded', open);
     // Safari does not focus a button that is clicked, so the browser cannot give the focus back: do it here.
     if (!open && s.by?.matches?.('[data-ui-menu], [data-ui-popover]') && (document.activeElement === document.body || e.target.contains(document.activeElement))) s.by.focus({ preventScroll: true });
     if (!open && !isOpen(e.target)) { shown.delete(e.target); $$('[aria-expanded="true"]', e.target).forEach((x) => x.dataset.uiMenu && x.setAttribute('aria-expanded', false)); }
@@ -223,18 +262,24 @@
   const replace = () => shown.forEach((s, el) => isOpen(el) && !s.o.at && place(el, s.by, s.o));
   addEventListener('resize', replace); addEventListener('scroll', (e) => { if (![...shown.keys()].some((el) => el.contains(e.target))) replace(); }, true);
   // A press outside closes an open menu before the click arrives: remember it, so the same button does not open it again.
-  let pressed = [], mouseDown = false;
+  let pressed = new Map(), mouseDown = false; // open element -> its button
   for (const t of ['pointerdown', 'pointerup', 'pointercancel']) document.addEventListener(t, (e) => { mouseDown = t === 'pointerdown' && e.pointerType === 'mouse'; }, true);
-  document.addEventListener('pointerdown', () => { pressed = [...shown.keys()].filter(isOpen); }, true);
-  const toggleBy = (el, by, e, open) => { if (isOpen(el) || (e.detail && pressed.includes(el))) hide(el); else open(); pressed = []; };
+  document.addEventListener('pointerdown', () => { pressed = new Map([...shown].filter(([el]) => isOpen(el)).map(([el, s]) => [el, s.by])); }, true);
+  const toggleBy = (el, by, e, open) => {
+    const up = isOpen(el), was = up ? shown.get(el)?.by : e.detail ? pressed.get(el) : null;
+    // Several buttons may share one menu or panel: a press on another one moves it there.
+    const other = was && was !== by && was.isConnected && [was.dataset?.uiMenu, was.dataset?.uiPopover].includes(el.id);
+    if ((up || (e.detail && pressed.has(el))) && !other) hide(el); else { if (up) hide(el); if (other) was.setAttribute('aria-expanded', false); open(); }
+    pressed = new Map();
+  };
 
   function focusFirst(el) {
-    const f = $('[autofocus]', el) ?? $$(FOCUSABLE, el).find((x) => x.offsetParent);
+    const f = el.hasAttribute('autofocus') ? null : $('[autofocus]', el) ?? $$(FOCUSABLE, el).find((x) => x.offsetParent);
     if (f) f.focus({ focusVisible: false }); else { el.tabIndex = -1; el.focus({ focusVisible: false }); }
   }
   on('click', '[data-ui-popover]', (e, by) => {
     const el = byId(by.dataset.uiPopover); if (!el) return;
-    toggleBy(el, by, e, () => { show(el, by, { align: by.dataset.uiAlign }); focusFirst(el); });
+    toggleBy(el, by, e, () => { show(el, by, { align: by.dataset.uiAlign, from: byId(by.dataset.uiAnchor) }); focusFirst(el); });
   });
 
   /* ---- menus ---- */
@@ -243,19 +288,24 @@
     const m = byId(by.dataset.uiMenu || by.dataset.uiContext); if (!m) return;
     const sub = by.matches('.ui-menu__item');
     if (sub) closeSubs(by.closest('.ui-menu'), m);
-    show(m, by, { align: by.dataset.uiAlign, side: sub, at });
-    const search = $('.ui-menu__search input', m);
+    show(m, by, { align: by.dataset.uiAlign, side: sub, at, from: byId(by.dataset.uiAnchor) });
+    const search = $('.ui-menu__search input', m); m.uiHover = false;
     if (search) { search.value = ''; filterMenu(m, ''); search.focus(); return; }
-    const list = items(m); (last ? list.at(-1) : $('[aria-checked="true"][role="menuitemradio"]', m) ?? list[0])?.focus({ focusVisible: false });
+    const list = items(m); (last ? list.at(-1) : list.find((x) => x.matches('[aria-checked="true"][role="menuitemradio"]')) ?? list[0])?.focus({ focusVisible: false });
   }
   const closeSubs = (menu, except) => $$('.ui-menu[popover]:popover-open', menu).forEach((s) => s !== except && !s.contains(except) && s.hidePopover());
-  const closeMenus = (el) => { let top = null; for (let m = el.closest('.ui-menu[popover]'); m; m = m.parentElement.closest('.ui-menu[popover]')) top = m; if (top) hide(top); };
+  const closeMenus = (el) => { let top = null; for (let m = el.closest('.ui-menu[popover]'); m; m = m.parentElement?.closest('.ui-menu[popover]')) top = m; if (top) hide(top); };
   function filterMenu(m, query) {
-    let n = 0; $$('.ui-menu__item', m).forEach((x) => { x.hidden = !matches(x.textContent, query); n += !x.hidden; });
+    if (!m) return;
+    let n = 0; $$('.ui-menu__item', m).forEach((x) => { x.hidden = !matches(`${x.textContent} ${x.dataset.words ?? ''}`, query); n += !x.hidden; });
     $$('.ui-menu__label, .ui-menu__sep', m).forEach((x) => { x.hidden = !!query; });
     const none = $('.ui-menu__none', m); if (none) none.hidden = n > 0;
   }
-  on('click', '[data-ui-menu]', (e, by) => { const m = byId(by.dataset.uiMenu); if (m) toggleBy(m, by, e, () => openMenu(by)); });
+  on('click', '[data-ui-menu]', (e, by) => {
+    const m = byId(by.dataset.uiMenu); if (!m) return;
+    if (m.uiHover && e.detail && (isOpen(m) || pressed.has(m))) { m.uiHover = false; pressed = new Map(); if (!isOpen(m)) openMenu(by); return; } // the pointer has just opened it: this press must not close it
+    toggleBy(m, by, e, () => openMenu(by));
+  });
   on('contextmenu', '[data-ui-context]', (e, by) => { 
     e.preventDefault(); const r = by.getBoundingClientRect(), at = e.clientX || e.clientY ? { x: e.clientX, y: e.clientY } : { x: r.left + 16, y: r.top + 16 };
     const go = () => { hide(byId(by.dataset.uiContext)); openMenu(by, { at }); };
@@ -276,7 +326,7 @@
   let hover;
   on('pointerover', '.ui-menu[popover] .ui-menu__item', (e, it) => {
     if (e.pointerType !== 'mouse') return;
-    clearTimeout(hover); hover = setTimeout(() => { if (!it.isConnected) return; if (it.dataset.uiMenu) { if (!isOpen(byId(it.dataset.uiMenu))) openMenu(it); } else closeSubs(it.closest('.ui-menu')); }, 140);
+    clearTimeout(hover); hover = setTimeout(() => { if (!it.isConnected) return; if (it.dataset.uiMenu) { const m = byId(it.dataset.uiMenu); if (m && !isOpen(m)) { openMenu(it); m.uiHover = true; } } else closeSubs(it.closest('.ui-menu')); }, 140);
   });
   document.addEventListener('keydown', (e) => {
     const by = e.target.closest?.('[data-ui-menu]:not(.ui-menu__item)');
@@ -287,7 +337,7 @@
     if (to !== undefined) { e.preventDefault(); list[(to + list.length) % list.length]?.focus(); }
     else if (typing) { if (e.key === 'Enter') { e.preventDefault(); list[0]?.click(); } }
     else if (e.key === 'ArrowRight' && e.target.dataset.uiMenu) { e.preventDefault(); openMenu(e.target); }
-    else if (e.key === 'ArrowLeft' && m.parentElement.closest('.ui-menu')) { e.preventDefault(); const back = shown.get(m)?.by; hide(m); back?.focus(); }
+    else if (e.key === 'ArrowLeft' && m.parentElement?.closest('.ui-menu')) { e.preventDefault(); const back = shown.get(m)?.by; hide(m); back?.focus(); }
     else if (e.key === 'Tab') closeMenus(m);
     else if (e.key.length === 1 && /\S/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
       const search = $('.ui-menu__search input', m); if (search) return search.focus();
@@ -301,54 +351,88 @@
     if (!el.matches('dialog')) { show(el, by ?? document.body); return focusFirst(el); }
     const t = $('.ui-dialog__title', el); if (t && !el.getAttribute('aria-label')) el.setAttribute('aria-labelledby', idOf(t, 'title'));
     let back = by; for (let m = by?.closest('[popover]'); m; m = back?.closest?.('[popover]')) back = shown.get(m)?.by; el.uiBack = back; // from a menu item, focus goes back to the menu's button
-    el.style.translate = ''; el.returnValue = ''; el.showModal(); emit(el, 'ui:open');
+    el.uiWas = remember(back ?? document.activeElement); el.uiSince = performance.now();
+    el.style.translate = ''; el.returnValue = ''; el.showModal();
+    const f = document.activeElement; if (f?.matches('.ui-sheet__grip') && !f.hasAttribute('autofocus')) $$(FOCUSABLE, el).find((x) => x !== f && x.offsetParent && !x.matches('.ui-sheet__grip'))?.focus({ focusVisible: f.matches(':focus-visible') }); // the handle is not what the sheet is about
+    emit(el, 'ui:open');
   }
   const close = (el, value) => { el = typeof el === 'string' ? byId(el) : el; if (el?.matches('dialog')) el.open && el.close(value ?? ''); else hide(el); };
   on('click', '[data-ui-dialog]', (e, by) => open(by.dataset.uiDialog, by));
   on('click', '[data-ui-close]', (e, by) => { const el = by.closest('dialog, [popover]'); if (el) close(el, by.value || by.dataset.uiClose); });
+  /** A press outside or on the handle. A page with typed work can stop it: e.preventDefault() on ui:dismiss. */
+  const dismiss = (d, by) => emit(d, 'ui:dismiss', { by }) && (close(d), true);
   let downOutside = null;
   const outside = (d, e) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
   document.addEventListener('pointerdown', (e) => { downOutside = e.target.matches?.('dialog.ui-dialog:not([data-ui-strict])') && outside(e.target, e) ? e.target : null; });
-  document.addEventListener('click', (e) => { if (downOutside && e.target === downOutside && outside(downOutside, e)) downOutside.close(''); });
-  document.addEventListener('close', (e) => { if (e.target.uiBack?.isConnected && (document.activeElement === document.body || e.target.contains(document.activeElement))) e.target.uiBack.focus({ preventScroll: true }); const t = e.target.matches?.('dialog') && $('.ui-toasts', e.target); if (t) { document.body.append(t); if (t.children.length) t.showPopover?.(); } }, true);
+  document.addEventListener('click', (e) => {
+    if (!downOutside || e.target !== downOutside || !outside(downOutside, e)) return;
+    if (e.detail > 1 && performance.now() - (downOutside.uiSince ?? 0) < 600) return; // the second half of a double-click on the button that opened it
+    dismiss(downOutside, 'outside');
+  });
+  // A press beside a strict dialog must not take the focus out of the field in it.
+  document.addEventListener('mousedown', (e) => { if (e.target.matches?.('dialog.ui-dialog[data-ui-strict]') && outside(e.target, e)) e.preventDefault(); });
+  document.addEventListener('close', (e) => { if (e.target.uiBack?.isConnected && (document.activeElement === document.body || e.target.contains(document.activeElement))) e.target.uiBack.focus({ preventScroll: true });
+    if (e.target.uiWas) { refocus(e.target.uiWas); e.target.uiWas = null; }
+    const t = e.target.matches?.('dialog') && $('.ui-toasts', e.target); if (t) { document.body.append(t); if (t.children.length) { t.showPopover?.(); lift(t); } } }, true);
   // Pull a sheet down by its handle. A short pull springs back, a tap on the handle closes it.
   on('pointerdown', '.ui-sheet__grip', (e, grip) => {
-    const d = grip.closest('dialog'), y0 = e.clientY, t0 = e.timeStamp; let dy = 0;
+    const d = grip.closest('dialog, [popover]'), y0 = e.clientY, t0 = e.timeStamp; let dy = 0; if (!d) return; // a sheet that is part of the page moves itself
     grip.setPointerCapture(e.pointerId); d.style.transition = 'none';
     const move = (m) => { dy = Math.max(0, m.clientY - y0); d.style.translate = `0 ${dy}px`; };
     const end = (m) => {
       grip.removeEventListener('pointermove', move); d.style.transition = '';
       const flick = dy > 30 && dy / (m.timeStamp - t0) > 0.5;
-      if (m.type === 'pointerup' && (dy > d.offsetHeight / 3 || flick)) { d.style.translate = '0 100%'; setTimeout(() => { d.close(''); d.style.translate = ''; }, 160); } else d.style.translate = '';
+      if (m.type === 'pointerup' && (dy > d.offsetHeight / 3 || flick) && emit(d, 'ui:dismiss', { by: 'handle' })) { d.style.translate = '0 100%'; setTimeout(() => { close(d); d.style.translate = ''; }, 160); } else d.style.translate = '';
       if (dy > 4) grip.addEventListener('click', (c) => { c.stopPropagation(); }, { once: true, capture: true });
     };
     grip.addEventListener('pointermove', move); grip.addEventListener('pointerup', end, { once: true }); grip.addEventListener('pointercancel', end, { once: true });
   });
-  on('click', '.ui-sheet__grip', (e, g) => close(g.closest('dialog')));
+  on('click', '.ui-sheet__grip', (e, g) => { const d = g.closest('dialog, [popover]'); if (d) dismiss(d, 'handle'); });
 
   /* ---- tabs, segments, small switches ---- */
-  function pickTab(tab) {
-    const list = tab.closest('[role="tablist"]');
+  /** One tab chosen, its panel shown. Several tabs may share one panel. */
+  function paintTabs(list, tab) {
+    const mine = byId(tab?.getAttribute('aria-controls'));
     $$('[role="tab"]', list).forEach((t) => {
-      const is = t === tab; t.setAttribute('aria-selected', is); t.tabIndex = is ? 0 : -1;
-      const p = byId(t.getAttribute('aria-controls')); if (p) p.hidden = !is;
+      const is = t === tab, p = byId(t.getAttribute('aria-controls')); t.setAttribute('aria-selected', is); t.tabIndex = is ? 0 : -1;
+      if (p && p !== mine) p.hidden = true;
     });
+    if (mine) { mine.hidden = false; mine.setAttribute('role', 'tabpanel'); mine.setAttribute('aria-labelledby', idOf(tab, 'tab')); }
+  }
+  /** A row that scrolls sideways fades at the side where there is more, and shows the chosen one. */
+  function edges(l) {
+    const paint = () => {
+      const max = l.scrollWidth - l.clientWidth, x = Math.abs(l.scrollLeft), more = max < 8 || getComputedStyle(l).overflowX === 'visible' ? '' : [x > 2 && 'start', x < max - 2 && 'end'].filter(Boolean).join(' ');
+      if (more !== (l.dataset.uiMore ?? '')) { if (more) l.dataset.uiMore = more; else l.removeAttribute('data-ui-more'); }
+    };
+    l.uiEdges = (tab) => { const t = tab ?? $('[aria-selected="true"], [aria-current]:not([aria-current="false"])', l); if (t && l.scrollWidth - l.clientWidth >= 4) { const a = t.getBoundingClientRect(), b = l.getBoundingClientRect(); if (a.left < b.left + 40) l.scrollLeft += a.left - b.left - 40; else if (a.right > b.right - 40) l.scrollLeft += Math.min(a.right - b.right + 40, a.left - b.left - 40); } paint(); };
+    let first = true; l.addEventListener('scroll', paint, { passive: true });
+    new ResizeObserver(() => { if (first && l.clientWidth) { first = false; l.uiEdges(); } else paint(); }).observe(l);
+    new MutationObserver(paint).observe(l, { childList: true });
+  }
+  function pickTab(tab) {
+    const list = tab.closest('[role="tablist"]'); if (!list) return; // drawn again by the page's own click handler
+    paintTabs(list, tab); if (list.uiEdges) list.uiEdges(tab);
     emit(tab, 'ui:change', { value: tab.dataset.value ?? tab.id });
   }
   on('click', '[role="tab"]', (e, t) => t.disabled || pickTab(t));
   on('keydown', '[role="tab"]', (e, t) => {
-    const l = $$('[role="tab"]:not(:disabled)', t.closest('[role="tablist"]')), i = l.indexOf(t);
-    const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: l.length - 1 }[e.key];
+    const list = t.closest('[role="tablist"]'), l = $$('[role="tab"]:not(:disabled)', list).filter((x) => x === t || x.getClientRects().length), i = l.indexOf(t);
+    // Up and Down belong to a column of tabs. Beside each other they are left to the page, to scroll with.
+    const [a, b] = l.map((x) => x.getBoundingClientRect()), down = (list?.getAttribute('aria-orientation') ?? (a && b && b.top >= a.bottom - 1 ? 'vertical' : '')) === 'vertical';
+    const to = { ArrowRight: i + 1, ArrowDown: down ? i + 1 : undefined, ArrowLeft: i - 1, ArrowUp: down ? i - 1 : undefined, Home: 0, End: l.length - 1 }[e.key];
     if (to === undefined) return; e.preventDefault(); const n = l[(to + l.length) % l.length]; n.focus(); pickTab(n);
   });
   on('click', '.ui-segment > button[aria-pressed]', (e, b) => {
     if (b.getAttribute('aria-pressed') === 'true') return;
-    $$('button', b.parentElement).forEach((x) => x.setAttribute('aria-pressed', x === b)); emit(b, 'ui:change', { value: b.value || b.textContent.trim() });
+    $$('button', b.parentElement).forEach((x) => x.setAttribute('aria-pressed', x === b)); emit(b, 'ui:change', { value: b.value || b.dataset.value || b.textContent.trim() });
   });
+  // A busy button takes no second press, from the mouse or from the keyboard, and does not let it fall on what is behind it.
+  document.addEventListener('click', (e) => { if (e.target.closest?.('.ui-btn[aria-busy="true"]')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   on('click', '[data-ui-toggle]', (e, b) => { const el = byId(b.dataset.uiToggle), open = el.hidden; el.hidden = !open; b.setAttribute('aria-expanded', open); });
   on('click', '[data-ui-press]', (e, b) => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
   on('click', '[data-ui-rail]', (e, b) => b.setAttribute('aria-pressed', $('.ui-app').classList.toggle('ui-app--rail')));
-  on('click', '[data-ui-dismiss]', (e, b) => b.closest('.ui-toast, .ui-alert, .ui-banner, .ui-chip, .ui-token')?.remove());
+  on('click', '[data-ui-dismiss]', (e, b) => { const el = b.closest('.ui-toast, .ui-alert, .ui-banner, .ui-chip, .ui-token'); if (el?.uiOff) el.uiOff(); else el?.remove(); });
   on('click', '[data-ui-reveal]', (e, b) => { const i = byId(b.dataset.uiReveal), is = i.type === 'password'; i.type = is ? 'text' : 'password'; b.setAttribute('aria-pressed', is); $('use', b)?.setAttribute('href', is ? '#i-eye-off' : '#i-eye'); });
   on('click', '[data-ui-copy]', async (e, b) => {
     const v = b.dataset.uiCopy, from = v.startsWith('#') ? $(v) : null, text = from ? from.value ?? from.textContent : v;
@@ -469,8 +553,9 @@
   /** Today, or <html data-today="2026-12-28"> so that a demo always shows the same day. */
   const today = () => fromIso(html.dataset.today) ?? (() => { const n = new Date(); return day(n.getFullYear(), n.getMonth(), n.getDate()); })();
   const dateText = (d, year = true) => (d ? `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}` : '');
-  /** '28 Dec', '28/12/26', '2026-12-28', 'today', 'tomorrow', 'fri', '+7', 'in 3 weeks'. Day first. null when it makes no sense. */
-  function parseDate(text) {
+  /** '28 Dec', '28/12/26', '2026-12-28', 'today', 'tomorrow', 'fri', '+7', 'in 3 weeks'. Day first. null when it makes no sense.
+      from: '2026-12-28', the first day allowed. A date without a year is then the first one from that day on. */
+  function parseDate(text, from) {
     const s = text.trim().toLowerCase().replace(/(\d)(st|nd|rd|th)\b/, '$1').replace(/,/g, ' '), now = today(); let m;
     if (!s) return null; if (fromIso(s)) return fromIso(s);
     if (s in { today: 1, tomorrow: 1, yesterday: 1 }) return addDays(now, { today: 0, tomorrow: 1, yesterday: -1 }[s]);
@@ -480,8 +565,10 @@
     if ((m = /^(\d{1,2})[\s/.-]+(\d{1,2})(?:[\s/.-]+(\d{2}|\d{4}))?$/.exec(s))) [d, mo, y] = [+m[1], m[2] - 1, m[3]];
     else if ((m = /^(\d{1,2})\s*([a-z]{3,})\s*(\d{2}|\d{4})?$/.exec(s))) [d, mo, y] = [+m[1], MONTHS.findIndex((x) => x.toLowerCase().startsWith(m[2])), m[3]];
     else return null;
-    y = y ? +y + (y.length === 2 ? 2000 : 0) : now.getFullYear(); const out = day(y, mo, d);
-    return mo >= 0 && out.getMonth() === mo && out.getDate() === d ? out : null;
+    const real = (year) => { const out = day(year, mo, d); return mo >= 0 && out.getMonth() === mo && out.getDate() === d ? out : null; };
+    if (y) return real(+y + (y.length === 2 ? 2000 : 0));
+    const soon = real(now.getFullYear()), next = real(now.getFullYear() + 1);
+    return typeof from === 'string' && fromIso(from) && next && (!soon || iso(soon) < from) ? next : soon;
   }
 
   /* Calendar: <div class="ui-cal" data-ui-calendar data-value="2026-12-28" data-min data-max data-months="2" data-mode="range"> */
@@ -490,6 +577,7 @@
     const read = () => (el.dataset.value ?? '').split('/').filter(Boolean).map(fromIso);
     let [from, to] = read(), at = from ?? today(), view = day(at.getFullYear(), at.getMonth(), 1), half = null;
     const blocked = (d) => iso(d) < (el.dataset.min ?? '') || iso(d) > (el.dataset.max || '9999') || (el.dataset.disabled ?? '').split(' ').includes(iso(d));
+    if (!from) { const d = iso(at), near = el.dataset.min && d < el.dataset.min ? el.dataset.min : el.dataset.max && d > el.dataset.max ? el.dataset.max : null; if (fromIso(near)) { at = fromIso(near); view = day(at.getFullYear(), at.getMonth(), 1); } }
     const draw = (focus) => {
       const a = from && iso(from), b = range ? to && iso(to) : a, now = iso(today());
       el.innerHTML = Array.from({ length: months }, (_, n) => {
@@ -499,8 +587,12 @@
           return `<td role="gridcell" aria-selected="${!!(inside || picked)}" class="${inside ? 'is-in' : ''}${v === a ? ' is-from' : ''}${v === b ? ' is-to' : ''}"><button type="button" class="ui-cal__day${picked ? ' is-picked' : ''}" data-day="${v}" tabindex="${v === iso(at) ? 0 : -1}" aria-label="${DAYS[d.getDay()]} ${dateText(d)}"${v === now ? ' aria-current="date"' : ''}${blocked(d) ? ' disabled' : ''}>${d.getDate()}</button></td>`; }).join('')}</tr>`;
         return `<div class="ui-cal__month"><div class="ui-cal__head">${n === 0 ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-go="-1" aria-label="Month before">${icon('chevron-left')}</button>` : '<span></span>'}<span class="ui-cal__title" aria-live="polite">${name}</span>${n === months - 1 ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-go="1" aria-label="Next month">${icon('chevron-right')}</button>` : '<span></span>'}</div><table role="grid" aria-label="${name}"><thead><tr>${[1, 2, 3, 4, 5, 6, 0].map((k) => `<th scope="col" aria-label="${DAYS[k]}">${DAYS[k].slice(0, 2)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
       }).join('');
-      if (!$('.ui-cal__day[tabindex="0"]', el)) $('.ui-cal__day:not(:disabled)', el)?.setAttribute('tabindex', 0);
-      if (focus) $(`[data-day="${iso(at)}"]`, el)?.focus();
+      let stop = $('.ui-cal__day[tabindex="0"]', el);
+      if (!stop || stop.disabled) { // the way in must be a day that can be chosen
+        stop?.setAttribute('tabindex', -1); const free = $$('.ui-cal__day:not(:disabled)', el);
+        stop = (stop && (free.find((b) => b.dataset.day > iso(at)) ?? free.at(-1))) ?? free[0]; stop?.setAttribute('tabindex', 0);
+      }
+      if (focus) stop?.focus();
     };
     const go = (d) => { at = d; const n = (d.getFullYear() - view.getFullYear()) * 12 + d.getMonth() - view.getMonth(); if (n < 0) view = addMonths(view, n); if (n >= months) view = addMonths(view, n - months + 1); };
     const pick = (d) => {
@@ -511,9 +603,11 @@
     el.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'), b = e.target.closest('[data-day]'); if (g) { const back = g.dataset.go; view = addMonths(view, +back); draw(); $(`[data-go="${back}"]`, el).focus(); } else if (b) { e.stopPropagation(); pick(fromIso(b.dataset.day)); } });
     el.addEventListener('pointerover', (e) => { const b = e.target.closest('[data-day]:not(:disabled)'); if (!half || !b) return; const d = fromIso(b.dataset.day); [from, to] = d < half ? [d, half] : [half, d]; if (iso(d) !== iso(at)) { at = d; draw(true); } });
     el.addEventListener('keydown', (e) => {
-      if (!e.target.matches('[data-day]')) return; const m = e.shiftKey ? 12 : 1, wd = (at.getDay() + 6) % 7;
-      const d = { ArrowLeft: () => addDays(at, -1), ArrowRight: () => addDays(at, 1), ArrowUp: () => addDays(at, -7), ArrowDown: () => addDays(at, 7), PageUp: () => addMonths(at, -m), PageDown: () => addMonths(at, m), Home: () => addDays(at, -wd), End: () => addDays(at, 6 - wd) }[e.key]?.();
-      if (!d) return; e.preventDefault(); go(d); if (half) [from, to] = d < half ? [d, half] : [half, d]; draw(true);
+      if (!e.target.matches('[data-day]')) return; at = fromIso(e.target.dataset.day); const m = e.shiftKey ? 12 : 1, wd = (at.getDay() + 6) % 7;
+      let d = { ArrowLeft: () => addDays(at, -1), ArrowRight: () => addDays(at, 1), ArrowUp: () => addDays(at, -7), ArrowDown: () => addDays(at, 7), PageUp: () => addMonths(at, -m), PageDown: () => addMonths(at, m), Home: () => addDays(at, -wd), End: () => addDays(at, 6 - wd) }[e.key]?.();
+      if (!d) return; e.preventDefault(); const to = d, way = d < at ? -1 : 1; // over the days that cannot be chosen, or back to the last one that can
+      for (let n = 0; blocked(d) && n < 62; n++) d = addDays(d, way); if (blocked(d)) for (d = to; blocked(d) && iso(d) !== iso(at);) d = addDays(d, -way);
+      go(d); if (half) [from, to] = d < half ? [d, half] : [half, d]; draw(true);
     });
     el.uiSet = (v) => { el.dataset.value = v ?? ''; [from, to] = read(); half = null; go(from ?? today()); draw(); };
     draw();
@@ -527,7 +621,7 @@
     let error;
     const complain = (bad) => {
       if (bad) input.setAttribute('aria-invalid', true); else input.removeAttribute('aria-invalid');
-      if (bad && !error && field) { error = document.createElement('p'); error.className = 'ui-error'; error.innerHTML = `${icon('alert', 'sm')}<span>Write it like ${dateText(today())}</span>`; field.append(error); input.setAttribute('aria-describedby', idOf(error, 'err')); }
+      if (bad && !error && field) { error = document.createElement('p'); error.className = 'ui-error'; error.innerHTML = `${icon('alert', 'sm')}<span>Write it like ${dateText(today())}</span>`; field.append(error); input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), idOf(error, 'err')].filter(Boolean).join(' ')); }
       if (error) error.hidden = !bad;
     };
     const set = (v, quiet) => { el.uiValue = v; input.value = text(v); complain(false); if (!quiet) emit(el, 'ui:change', { value: v }); };
@@ -538,7 +632,7 @@
     }));
     pop.addEventListener('toggle', (e) => e.newState === 'closed' && btn.setAttribute('aria-expanded', false));
     input.addEventListener('change', () => {
-      const parts = range ? input.value.split(/\s+(?:to|–|-)\s+|\s*–\s*/) : [input.value], d = parts.map(parseDate);
+      const parts = range ? input.value.split(/\s+(?:to|–|-)\s+|\s*–\s*/) : [input.value], d = parts.map((p) => parseDate(p, input.dataset.min));
       if (!input.value.trim()) return set(''); if (d.some((x) => !x)) return complain(true);
       if (range && parts.length === 2 && !/\d{4}/.test(parts[0])) d[0] = day(d[1].getFullYear(), d[0].getMonth(), d[0].getDate());
       set(d.sort((a, b) => a - b).map(iso).join('/'));
@@ -561,9 +655,15 @@
   const stepEnds = (s) => { const i = $('input', s); $$('[data-ui-step]', s).forEach((b) => { const lim = +b.dataset.uiStep > 0 ? i.max : i.min; b.setAttribute('aria-disabled', lim !== '' && (+b.dataset.uiStep > 0 ? +i.value >= +lim : +i.value <= +lim)); }); };
   on('input', '.ui-stepper input', (e, i) => stepEnds(i.closest('.ui-stepper')));
   const part = (r) => `${((r.value - (r.min || 0)) / ((r.max || 100) - (r.min || 0))) * 100}%`;
-  function paintRange(r) {
+  /** Setting input.value in a script sends no event: draw the fill of a slider and the clear button again all the same. */
+  function watchValue(i, paint) {
+    const own = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    Object.defineProperty(i, 'value', { configurable: true, enumerable: true, get() { return own.get.call(this); }, set(v) { own.set.call(this, v); paint(this, true); } });
+  }
+  on('reset', 'form', (e, f) => setTimeout(() => { $$('.ui-range', f).forEach((r) => paintRange(r, true)); $$('.ui-control > input', f).forEach(paintClear); }));
+  function paintRange(r, quiet) {
     const two = r.closest('[data-ui-range2]'), out = r.id && $(`output[for~="${r.id}"]`);
-    if (two) { const [a, b] = $$('input', two); if (+a.value > +b.value) { if (r === a) a.value = b.value; else b.value = a.value; } two.style.setProperty('--a', part(a)); two.style.setProperty('--b', part(b)); a.style.zIndex = +a.value > (+a.max + +a.min) / 2 ? 1 : 0; }
+    if (two) { const [a, b] = $$('input', two); if (!quiet && +a.value > +b.value) { if (r === a) a.value = b.value; else b.value = a.value; } two.style.setProperty('--a', part(a)); two.style.setProperty('--b', part(b)); a.style.zIndex = +a.value > (+a.max + +a.min) / 2 ? 1 : 0; }
     else r.style.setProperty('--v', part(r));
     if (out) out.textContent = (out.dataset.text ?? '{}').replace('{}', Number(r.value).toLocaleString('en-AU'));
   }
@@ -650,18 +750,62 @@
     draw(); el.uiWatch?.disconnect(); let was = el.clientWidth; el.uiWatch = new ResizeObserver(() => { if (el.clientWidth !== was) { was = el.clientWidth; draw(); } }); el.uiWatch.observe(el);
   }
 
-  /* ---- toast ---- */
-  function toast(text, { kind = 'good', action, onAction, ms = 6000 } = {}) {
-    const host = $$('dialog:modal').at(-1) ?? document.body; let w = $('.ui-toasts');
-    if (!w) { w = document.createElement('div'); w.className = 'ui-toasts'; w.setAttribute('role', 'status'); w.setAttribute('popover', 'manual'); }
-    if (w.parentNode !== host) host.append(w); if (!isOpen(w)) w.showPopover();
-    const t = document.createElement('div'); t.className = `ui-toast ui-toast--${kind}`;
-    t.innerHTML = `${icon({ bad: 'x-circle', warn: 'alert', info: 'info' }[kind] ?? 'check-circle')}<p>${escape(text)}</p>${action ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm">${escape(action)}</button>` : ''}<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-dismiss aria-label="Dismiss">${icon('x', 'sm')}</button>`;
-    if (action) $('.ui-btn', t).onclick = () => { t.remove(); onAction?.(); };
-    w.append(t); while (w.children.length > 3) w.firstChild.remove();
-    let timer; const run = () => { if (ms) timer = setTimeout(() => t.remove(), ms); }; run();
-    t.onpointerenter = t.onfocusin = () => clearTimeout(timer); t.onpointerleave = run; return t;
+  /* ---- toast ----
+     Only the newest Undo stays: an older one would bring back a state that is gone. replace: false keeps them side by side,
+     replace: true clears every earlier toast, replace: 'name' only the last one with that name. */
+  let queue = [], live, liveTimer;
+  function speak(text, host) { // the message on its own, in a place a screen reader can hear while a dialog is open
+    if (!live) { live = document.createElement('div'); live.className = 'ui-sr'; live.style.cssText = 'position:fixed;left:0;top:0'; live.setAttribute('role', 'status'); live.dataset.uiLive = ''; }
+    if (live.parentNode !== host) host.append(live);
+    queue.push(text); live.textContent = ''; clearTimeout(liveTimer); liveTimer = setTimeout(() => { live.textContent = queue.join(' '); queue = []; }, 80);
   }
+  /** Keeps toasts off what is fixed to the bottom of the window: a save bar, a tab bar, the foot of a sheet, a reply box. */
+  const WRITE = 'textarea, [contenteditable=""], [contenteditable="true"]';
+  function lift(w) {
+    w.style.removeProperty('--toast-lift'); if (!isOpen(w) || !w.children.length || /top/.test(w.dataset.uiAt)) return;
+    const r = w.getBoundingClientRect(), H = innerHeight, low = (n) => n.bottom >= H - 40, found = new Set($$('.ui-savebar, .ui-tabbar, .ui-dialog__foot, [data-ui-foot]'));
+    for (const x of [r.left + 8, (r.left + r.right) / 2, r.right - 8]) for (const y of [r.top + 8, r.bottom - 8, H - 4]) for (const hit of document.elementsFromPoint(x, y)) {
+      if (w.contains(hit)) continue;
+      for (let p = hit; p && p !== document.body && p !== html && p.offsetHeight < H * 0.4; p = p.parentElement) {
+        if (found.has(p) || !low(p.getBoundingClientRect())) continue; const css = getComputedStyle(p);
+        if (/fixed|sticky/.test(css.position) ? css.bottom !== 'auto' : (p.matches(WRITE) || p.querySelector(WRITE)) && !scrolls(p)) found.add(p);
+      }
+    }
+    let up = 0;
+    for (const p of found) {
+      if (w.contains(p) || !p.getClientRects().length || behindModal(p)) continue;
+      const b = p.getBoundingClientRect();
+      if (b.bottom > r.top && b.top < H && b.left < r.right && b.right > r.left && (b.top < r.bottom || low(b))) up = Math.max(up, H - b.top);
+    }
+    if (up > 0 && up < H * 0.5) w.style.setProperty('--toast-lift', `${Math.round(up)}px`);
+  }
+  const scrolls = (el) => { for (let p = el.parentElement; p; p = p.parentElement) if (p.scrollHeight > p.clientHeight + 1 && (p === html || /auto|scroll/.test(getComputedStyle(p).overflowY))) return true; return false; };
+  addEventListener('resize', () => { const w = $('.ui-toasts'); if (w?.children.length) lift(w); });
+
+  function toast(text, { kind = 'good', action, onAction, ms = 6000, replace, at, width } = {}) {
+    const host = $$('dialog:modal').at(-1) ?? document.body; let w = $('.ui-toasts');
+    if (!w) { w = document.createElement('div'); w.className = 'ui-toasts'; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Messages'); w.setAttribute('popover', 'manual'); }
+    if (w.parentNode !== host) host.append(w);
+    let back = remember(document.activeElement); // for when Undo or the cross goes away with the focus on it
+    [...w.children].filter((x) => replace === true || (replace && x.uiName === replace) || (action && x.uiUndo && replace !== false)).forEach((x) => (x.uiOff ? x.uiOff() : x.remove()));
+    if (!isOpen(w)) w.showPopover();
+    const spot = at ?? html.dataset.uiToasts ?? ''; if (spot) w.dataset.uiAt = spot; else w.removeAttribute('data-ui-at');
+    const t = document.createElement('div'); t.className = `ui-toast ui-toast--${kind}`; t.uiUndo = !!action; t.uiName = replace;
+    if (width) t.style.setProperty('--toast-width', typeof width === 'number' ? `${width}px` : width);
+    t.innerHTML = `${icon({ bad: 'x-circle', warn: 'alert', info: 'info' }[kind] ?? 'check-circle')}<p>${escape(text)}</p>${action ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm">${escape(action)}</button>` : ''}<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-dismiss aria-label="Dismiss">${icon('x', 'sm')}</button>`;
+    let timer, over = false, inside = false, gone = false;
+    const run = () => { clearTimeout(timer); if (ms && !gone && !over && !inside) timer = setTimeout(off, ms); };
+    const off = () => { const had = (inside || over) && (t.contains(document.activeElement) || lost()); gone = true; clearTimeout(timer); t.remove(); if (had) refocus(back); if (isOpen(w) && !w.children.length) w.hidePopover(); };
+    t.uiOff = off;
+    if (action) $('.ui-btn', t).onclick = () => { off(); onAction?.(); };
+    w.append(t); while (w.children.length > 3) w.firstChild.remove();
+    t.onpointerenter = () => { over = true; clearTimeout(timer); }; t.onpointerleave = () => { over = false; run(); };
+    t.addEventListener('focusin', (e) => { inside = true; clearTimeout(timer); if (!back && e.relatedTarget && !w.contains(e.relatedTarget)) back = remember(e.relatedTarget); });
+    t.addEventListener('focusout', (e) => { if (!t.contains(e.relatedTarget)) { inside = false; run(); } });
+    lift(w); requestAnimationFrame(() => t.isConnected && lift(w)); speak(action ? `${text}${/[.!?…]$/.test(text) ? '' : '.'} Button: ${action}` : String(text), host);
+    run(); return t;
+  }
+  toast.clear = () => $$('.ui-toast').forEach((t) => (t.uiOff ? t.uiOff() : t.remove()));
 
   /* ---- start: every element that needs setting up, now and when it is added later ---- */
   const done = new WeakMap(); // element -> the parts it already has
@@ -674,14 +818,15 @@
     '[data-ui-tip].ui-btn--icon:not([aria-label])': (b) => b.setAttribute('aria-label', b.dataset.uiTip),
     '[data-ui-key]': (b) => b.setAttribute('aria-keyshortcuts', b.dataset.uiKey.replace('mod', mac ? 'Meta' : 'Control')),
     '[data-ui-kbd]': (k) => { k.textContent = keyText(k.dataset.uiKbd); },
-    '.ui-sheet__grip': (g) => g.setAttribute('aria-label', 'Close'),
-    '[role="tablist"]': (l) => { const t = $$('[role="tab"]', l), sel = t.find((x) => x.getAttribute('aria-selected') === 'true') ?? t[0]; t.forEach((x) => { x.setAttribute('aria-selected', x === sel); x.tabIndex = x === sel ? 0 : -1; const p = byId(x.getAttribute('aria-controls')); if (p) { p.hidden = x !== sel; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', idOf(x, 'tab')); } }); },
+    '.ui-sheet__grip': (g) => { if (!g.getAttribute('aria-label')) g.setAttribute('aria-label', 'Close'); },
+    '[role="tablist"]': (l) => { const t = $$('[role="tab"]', l), sel = t.find((x) => x.getAttribute('aria-selected') === 'true') ?? t[0]; t.forEach((x) => { const p = byId(x.getAttribute('aria-controls')); if (p) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', idOf(x, 'tab')); } }); paintTabs(l, sel); },
+    '.ui-tabs, .ui-figs': edges,
     '[role="tree"]': (t) => $$('[role="treeitem"]', t).forEach((n, i) => { n.tabIndex = i ? -1 : 0; if (!n.hasAttribute('aria-label')) n.setAttribute('aria-label', $('.ui-tree__row', n).textContent.trim()); }),
     '[data-ui-time]': timeField, '[data-ui-combo]:not([data-ui-time])': combo, '[data-ui-calendar]': calendar, '[data-ui-date]': dateField,
-    '.ui-stepper': stepEnds, '.ui-range': paintRange, '.ui-control > input': paintClear, 'table[data-ui-select]': syncSelect,
+    '.ui-stepper': stepEnds, '.ui-range': (r) => { paintRange(r); watchValue(r, paintRange); }, '.ui-control > input': (i) => { paintClear(i); if (i.closest('.ui-control').querySelector('[data-ui-clear]')) watchValue(i, paintClear); }, 'table[data-ui-select]': syncSelect,
     '[data-ui-chart]': (el) => chart(el, JSON.parse(el.dataset.uiChart)),
     '[data-ui-some]': (c) => { c.indeterminate = true; },
-    '[data-ui-icon]': (el) => { const [n, size] = el.dataset.uiIcon.split(' '); el.outerHTML = icon(n, size); },
+    '[data-ui-icon]': (el) => { const [n, size] = el.dataset.uiIcon.split(' '), names = [...el.classList], box = document.createElement('template'); box.innerHTML = icon(n, size); box.content.firstChild.classList.add(...names); el.replaceWith(box.content); },
     '[data-ui-art]': (el) => { el.outerHTML = art(el.dataset.uiArt); },
     'use[href^="#i-"]': (u) => { if (!ICONS[u.getAttribute('href').slice(3)]) console.error(`ui.js: no icon "${u.getAttribute('href')}"`); },
   };

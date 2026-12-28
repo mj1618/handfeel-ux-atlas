@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Hard for newcomers, even with the words below; Takes much room, most of all on a phone; Easy to build something nobody can check
 - Seen in: Front, HubSpot
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/nested-groups.html (add `?state=three-levels`, `?state=one-group`, `?state=empty-group`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/nested-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/nested-groups-phone.jpg)
 
 ## Anatomy
 

@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Needs stored history and known outcomes; The past may not be like the future; A second step after building the rule
 - Seen in: Stripe Radar, QuickBooks Online
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/test-on-past.html (add `?state=changed`, `?state=running`, `?state=no-history`, `?state=watching`, `?state=on`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/test-on-past.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/test-on-past-phone.jpg)
 
 ## Anatomy
 
@@ -26,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The test runs by itself when the rule is opened
 2. Read the three figures, and open the good orders that would have waited
-3. Open Missed: each order says why the rule let it through, such as "Total is only $345.20"
+3. Open Missed: each order says why the rule let it through, such as "Total is only $276.05, and has 3 earlier orders"
 4. Press another amount, or Change rule. Each figure now also says "First version: 6"
 5. Turn it on, or let it only watch first
 

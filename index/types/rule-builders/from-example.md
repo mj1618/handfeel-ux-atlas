@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Too many ticks catch only that one record; Facts the record does not have cannot be used; Needs sensible steps for amounts and text
 - Seen in: Gmail, QuickBooks Online
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/from-example.html (add `?state=nothing-ticked`, `?state=only-this-one`, `?state=on`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/from-example.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/from-example-phone.jpg)
 
 ## Anatomy
 

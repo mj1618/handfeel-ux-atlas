@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules: sentence rule builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the page and the order list: the same in every option of this type */
+  .ui-main { min-height: 100dvh; }
+  .lead { margin: 0; color: var(--text-muted); max-width: 72ch; }
+  .says { margin: 0; max-width: 72ch; line-height: 22px; text-wrap: pretty; } .says b { font-weight: var(--fw-strong); }
+  .num { font-variant-numeric: tabular-nums; }
+  .orders { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .orders > li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+  .orders .ui-two { flex: 1; min-width: 0; } .orders .end { flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+  .big { margin: 0; display: grid; gap: 2px; } .big b { font-size: var(--fs-32); line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big span { color: var(--text-muted); }
+
+  /* this option */
+  .ui-page { gap: 28px; }
+  .rule { margin: 0; max-width: 34em; font-size: var(--fs-24); line-height: 46px; letter-spacing: -.012em; text-wrap: pretty; }
+  .word { display: inline; margin: 0; padding: 3px 3px 2px; border: 0; border-bottom: 2px solid currentColor; border-radius: 4px 4px 0 0; background: none; color: var(--accent); font: inherit; font-weight: var(--fw-medium); letter-spacing: inherit; line-height: 32px; text-align: left; cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .word:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); } .word.is-blank { color: var(--text-muted); font-weight: var(--fw-regular); border-bottom-style: dashed; } .word.is-missing { color: var(--bad); }
+  .plus { display: inline-flex; vertical-align: 2px; margin-left: 2px; } .plus .ui-btn { border-style: dashed; border-color: var(--line-field); }
+  .proof { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--text-muted); } .proof b { color: var(--text); font-weight: var(--fw-strong); }
+  .edit { width: 300px; gap: 12px; } .edit:popover-open { display: grid; } .edit .ui-segment { justify-self: start; } .edit .ui-choices { gap: 0; } .edit .ui-choice { padding: 6px 0; } .edit__foot { display: flex; justify-content: space-between; gap: 8px; }
+  .ready { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); max-width: 760px; } .ready li { border-bottom: 1px solid var(--line); } .ready button { display: flex; gap: 12px; align-items: center; width: 100%; min-height: 48px; padding: 10px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .ready button:hover { background: var(--wash-1); } .ready button > span { flex: 1; } .ready .ui-icon { color: var(--text-muted); flex: none; }
+  .ready-head { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .rule { font-size: var(--fs-20); line-height: 44px; } .plus { display: flex; margin: 12px 0 0; } .plus .ui-btn { min-height: 44px; } .proof .ui-btn { margin-top: 4px; }
+    .ui-popover.edit { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100vw; max-width: none; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); } .ui-popover.edit::backdrop { background: color-mix(in srgb, var(--bg) 20%, transparent); backdrop-filter: brightness(.6); } .edit .ui-segment { justify-self: stretch; } .edit .ui-segment > button { flex: 1; } .edit .ui-choice { min-height: 44px; align-items: center; } }
+</style>
+</head>
+<body>
+<main class="ui-main">
+  <div class="ui-page" style="max-width:960px">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Order rule</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="save">Turn on rule</button></div></header>
+    <div class="rule" id="rule" role="group" aria-label="Rule, as a sentence"></div>
+    <p class="proof" id="proof"></p>
+    <section id="ready" hidden class="ui-stack ui-stack--sm"><h2 class="ready-head">Or start from a ready sentence</h2><ul class="ready" id="ready-list"></ul></section>
+  </div>
+</main>
+<div class="ui-popover edit" id="edit" popover></div>
+<div class="ui-menu ui-menu--sheet" id="m-and" popover aria-label="Add to the sentence"></div>
+<dialog class="ui-dialog" id="who"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Orders this would have stopped</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="orders" id="list"></ul></div></dialog>
+<script>
+(() => {
+  /* ================================================================ the orders: made up from one seed, so every option has the same 1,900 */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, escape: esc } = ui, D = ui.date;
+  let seed = 41826;
+  const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
+  const weighted = (pairs) => { let r = rnd() * pairs.reduce((s, p) => s + p[1], 0); for (const [v, w] of pairs) if ((r -= w) < 0) return v; return pairs[0][0]; };
+  const FIRST = 'Amelia Oliver Mia Noah Isla Leo Grace Jack Ruby Ethan Chloe Lucas Zara Daniel Priya Omar Hana Marcus Elena Samuel Yasmin Peter Nadia Thomas Lucia Ahmed Sofia Ben Mei Patrick'.split(' ');
+  const LAST = 'Walker Nguyen Thompson Singh Martin Chen Robinson Kelly Harris Patel Wright Lopez Green Baker Hall Rossi Murphy Khan Young Allen King Lee Scott Adams Reid Silva Brown Ali Morgan Costa'.split(' ');
+  const ORDERS = Array.from({ length: 1900 }, (_, i) => {
+    const first = pick(FIRST), last = pick(LAST), before = rnd() < .42 ? 0 : Math.ceil(Math.exp(rnd() * 2.7) * .9);
+    const total = Math.round((18 + Math.exp(4.1 + (rnd() + rnd() + rnd() - 1.5) * 2.35)) * 20) / 20;
+    const ship = weighted([['Standard', 62], ['Express', 22], ['Pick up in store', 16]]), here = ship === 'Pick up in store';
+    const addr = !here && rnd() < .16 ? 'Different from delivery' : 'Same as delivery', odd = rnd() < .02;
+    const risk = (before ? .001 : total > 300 ? .13 : .003) * (addr === 'Same as delivery' ? 1 : 3) * (ship === 'Express' ? 1.8 : 1) + (odd && total > 150 ? .3 : 0);
+    return { no: 8204 - i, first, name: `${first} ${last}`, email: `${first}.${last}@${odd ? 'tempmail' : pick(['mailbox', 'post', 'inbox'])}.example`.toLowerCase(), total, before, ship, addr,
+      items: Math.max(1, Math.round(total / (30 + rnd() * 90))), pay: weighted([['Card', 62], ['Digital wallet', 20], ['Pay later', 13], ['Bank transfer', 5]]), country: here ? 'Australia' : weighted([['Australia', 84], ['New Zealand', 9], ['Singapore', 3], ['United Kingdom', 2], ['United States', 2]]),
+      code: rnd() < .18 ? (before ? 'SUMMER15' : 'WELCOME10') : '', day: Math.floor(i / 1900 * 90), bad: !here && rnd() < risk };
+  });
+  const RECENT = ORDERS.filter((o) => o.day < 30);
+
+  /* ================================================================ fields, conditions, counting */
+  const usd = (n) => `$${Number(n).toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0 })}`, whole = (n) => Number(n).toLocaleString('en-AU');
+  const FIELDS = {
+    total: { name: 'Order total', group: 'Order', kind: 'number', money: true, say: 'the total', start: 500 },
+    items: { name: 'Number of items', group: 'Order', kind: 'number', say: 'the number of items', start: 10 },
+    pay: { name: 'Payment', group: 'Order', kind: 'list', say: 'payment', values: ['Card', 'Digital wallet', 'Pay later', 'Bank transfer'] },
+    code: { name: 'Discount code', group: 'Order', kind: 'text', say: 'the discount code' },
+    before: { name: 'Earlier orders', group: 'Customer', kind: 'number', say: 'the number of earlier orders', start: 0 },
+    email: { name: 'Email', group: 'Customer', kind: 'text', say: 'the email' },
+    ship: { name: 'Delivery method', group: 'Delivery', kind: 'list', say: 'delivery', values: ['Standard', 'Express', 'Pick up in store'] },
+    country: { name: 'Delivery country', group: 'Delivery', kind: 'list', say: 'the delivery country', values: ['Australia', 'New Zealand', 'Singapore', 'United Kingdom', 'United States'] },
+    addr: { name: 'Billing address', group: 'Delivery', kind: 'list', say: 'the billing address', values: ['Same as delivery', 'Different from delivery'] },
+  };
+  const OPS = { number: { more: 'is more than', less: 'is less than', is: 'is', between: 'is between' }, list: { is: 'is', not: 'is not' }, text: { has: 'contains', hasnt: 'does not contain', none: 'is empty' } };
+  /* A condition is { f: field, op, v }. v is a number, [from, to], a list of values, or text. */
+  const C = (f, op, v) => ({ f, op, v });
+  const gone = (c) => !!c.was && !c.f;
+  const blank = (c) => !c.f || (c.op !== 'none' && (c.v == null || c.v.length === 0 || (c.op === 'between' && (c.v[0] == null || c.v[1] == null))));
+  function test(o, c) {
+    const x = o[c.f];
+    switch (c.op) {
+      case 'more': return x > c.v; case 'less': return x < c.v; case 'between': return x >= Math.min(...c.v) && x <= Math.max(...c.v);
+      case 'is': return Array.isArray(c.v) ? c.v.includes(x) : x === c.v; case 'not': return !c.v.includes(x);
+      case 'has': return x.toLowerCase().includes(c.v.toLowerCase()); case 'hasnt': return !x.toLowerCase().includes(c.v.toLowerCase()); case 'none': return !x;
+    }
+  }
+  const usable = (list) => list.filter((c) => !gone(c) && !blank(c));
+  const either = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} or ${list.at(-1)}`);
+  /** A condition as part of a sentence, without markup. */
+  function say(c) {
+    const f = FIELDS[c.f]; if (!f) return gone(c) ? `${c.was} (removed)` : '...'; if (blank(c)) return `${f.say} ...`;
+    const n = (v) => (f.money ? usd(v) : whole(v));
+    if (c.f === 'before' && ((c.op === 'is' && c.v === 0) || (c.op === 'less' && c.v === 1))) return 'it is the customer’s first order';
+    if (c.f === 'before' && c.op === 'more' && c.v === 0) return 'the customer has ordered before';
+    const v = c.op === 'between' ? `${n(c.v[0])} and ${n(c.v[1])}` : Array.isArray(c.v) ? either(c.v.map((x) => (c.f === 'country' ? x : x.toLowerCase()))) : c.op === 'none' ? '' : f.kind === 'text' ? `“${c.v}”` : n(c.v);
+    return `${f.say} ${OPS[f.kind][c.op]} ${v}`.trim();
+  }
+  const when = (o) => { const d = D.addDays(D.today(), -o.day); return o.day ? D.text(d).replace(/ \d{4}$/, '') : 'Today'; };
+  const nth = (o) => (o.before ? `${o.before} earlier` : 'First order');
+  const orderRow = (o, end = '') => `<li><span class="ui-two"><span>${esc(o.name)}</span><small>#${o.no}, ${when(o)}. ${nth(o)}, ${o.ship.toLowerCase()}</small></span><span class="end">${ui.money(o.total)}${end}</span></li>`;
+  const plural = (n, one, many = `${one}s`) => `${whole(n)} ${n === 1 ? one : many}`;
+
+  /* ================================================================ this option */
+  const id = (x) => document.getElementById(x);
+  const EVENTS = { new: 'a new order comes in', paid: 'an order is paid', cancel: 'an order is cancelled' };
+  const ACTS = { hold: 'hold it for a check', confirm: 'ask the customer to confirm it', tag: 'add the tag “Check”', cancel: 'cancel and refund it' };
+  const TELL = { nobody: 'nobody', team: 'the orders team', manager: 'the shop manager' };
+  /* Each phrase has fixed words and one or two blanks. b: what the blank asks for. */
+  const PHRASES = {
+    total: { name: 'The total', ask: 'Order total', text: (c) => ['the total is ', ['v', c.v == null ? 'some amount' : `${OPS.number[c.op].replace('is ', '')} ${usd(c.v)}`]], make: () => C('total', 'more', null) },
+    before: { name: 'Earlier orders', ask: 'Which customers?', text: (c) => ['it is ', ['v', { 0: 'the customer’s first order', 1: 'not the customer’s first order', 3: 'from a customer with more than 3 orders' }[c.pick]]], picks: { 0: 'The customer’s first order', 1: 'Not the customer’s first order', 3: 'From a customer with more than 3 orders' }, make: () => pickBefore(0) },
+    ship: { name: 'Delivery', ask: 'Delivery method', text: (c) => ['delivery ', ['v', c.v.length ? `${OPS.list[c.op]} ${say(c).split(/ is (?:not )?/)[1]}` : 'is some method']], make: () => C('ship', 'is', []) },
+    country: { name: 'Country', ask: 'Delivery country', text: (c) => ['it goes ', ['v', c.v.length ? `${c.op === 'not' ? 'anywhere but' : 'to'} ${either(c.v)}` : 'to some country']], make: () => C('country', 'is', []) },
+    addr: { name: 'Billing address', ask: 'Billing address', text: (c) => ['the billing address is ', ['v', c.v[0].toLowerCase()]], make: () => C('addr', 'is', ['Different from delivery']) },
+    pay: { name: 'Payment', ask: 'Payment', text: (c) => ['payment ', ['v', c.v.length ? `${OPS.list[c.op]} ${either(c.v).toLowerCase()}` : 'is some way']], make: () => C('pay', 'is', []) },
+  };
+  function pickBefore(p) { return { ...(p === 0 ? C('before', 'is', 0) : C('before', 'more', p === 1 ? 0 : 3)), pick: p }; }
+  const FULL = () => ({ event: 'new', ifs: [C('total', 'more', 500), pickBefore(0)], act: 'hold', tell: 'team', ask: false });
+  const READY = [
+    ['When a new order comes in and the total is more than $500 and it is the customer’s first order, hold it for a check and tell the orders team.', FULL],
+    ['When a new order comes in and the billing address is different from delivery, ask the customer to confirm it.', () => ({ event: 'new', ifs: [PHRASES.addr.make()], act: 'confirm', tell: 'nobody' })],
+    ['When an order is cancelled and the total is more than $200, tell the shop manager.', () => ({ event: 'cancel', ifs: [C('total', 'more', 200)], act: 'tag', tell: 'manager' })],
+  ];
+  let R = ui.state === 'empty' ? { event: '', ifs: [], act: '', tell: 'nobody' } : FULL(), on = ui.state === 'on', missing = false;
+
+  const word = (key, text, blankOne, label) => `<button type="button" class="word${blankOne ? ' is-blank' : ''}${blankOne && missing ? ' is-missing' : ''}" id="w-${key}" data-word="${key}" data-ui-popover="edit" aria-label="${label}: ${esc(text)}">${esc(text)}</button>`;
+  function draw(focus) {
+    const ifs = R.ifs.map((c, i) => { const [lead, [, text]] = PHRASES[c.f].text(c); return `${i ? ' and ' : ' and '}${esc(lead)}${word(`if${i}`, text, blank(c), PHRASES[c.f].ask)}`; }).join('');
+    id('rule').innerHTML = `When ${word('event', EVENTS[R.event] ?? 'something happens', !R.event, 'When')}${ifs}, ${word('act', ACTS[R.act] ?? 'do something', !R.act, 'Then')}${R.tell === 'nobody' ? '' : ` and tell ${word('tell', TELL[R.tell], false, 'Tell')}`}. <span class="plus"><button class="ui-btn ui-btn--sm" id="and" data-ui-menu="m-and">${icon('plus', 'sm')}Add</button></span>`;
+    $$('#rule [data-ui-popover], #rule [data-ui-menu]').forEach((b) => { b.setAttribute('aria-haspopup', b.dataset.uiMenu ? 'menu' : 'dialog'); b.setAttribute('aria-expanded', false); });
+    const use = usable(R.ifs), hits = RECENT.filter((o) => use.every((c) => test(o, c))), done = R.event && R.act;
+    id('proof').innerHTML = !done ? 'Press the underlined words to fill in the sentence.' : on ? `<span>On since today. It has <b>stopped nothing</b> so far.</span>` : R.event !== 'new' ? 'It starts with the next order. Earlier orders stay as they are.' : hits.length ? `<span>In the last 30 days this would have been <b>${plural(hits.length, 'order')}</b>, about ${Math.max(1, Math.round(hits.length / 4.3))} a week.</span><button class="ui-btn ui-btn--link" id="see">See them</button>` : '<span>In the last 30 days this would have been <b>no orders</b>.</span>';
+    id('list').innerHTML = hits.slice(0, 40).map((o) => orderRow(o)).join('');
+    id('ready').hidden = !!done || R.ifs.length > 0 || !!R.event;
+    id('on').textContent = on ? 'On' : 'Off'; id('save').textContent = on ? 'Turn off rule' : 'Turn on rule'; id('save').classList.toggle('ui-btn--primary', !on);
+    if (focus) id(focus)?.focus({ focusVisible: false });
+  }
+  /* ---- one small editor for each kind of blank ---- */
+  let at;
+  const radios = (list, cur) => `<div class="ui-choices" role="radiogroup" aria-label="Choose">${Object.entries(list).map(([k, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="pick" value="${k}"${String(cur) === k ? ' checked' : ''}><span>${esc(t.replace(/^./, (m) => m.toUpperCase()))}</span></label>`).join('')}</div>`;
+  const isNot = (c, a, b) => `<span class="ui-segment" role="group" aria-label="Comparison" id="cmp"><button type="button" value="${a[0]}" aria-pressed="${c.op === a[0]}">${a[1]}</button><button type="button" value="${b[0]}" aria-pressed="${c.op === b[0]}">${b[1]}</button></span>`;
+  function fill(key) {
+    at = key; const c = key.startsWith('if') ? R.ifs[+key.slice(2)] : null, foot = (del) => `<div class="edit__foot">${del ? '<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="del">Remove from sentence</button>' : '<span></span>'}<button type="button" class="ui-btn ui-btn--sm" id="ok">Done</button></div>`;
+    id('edit').setAttribute('aria-label', c ? PHRASES[c.f].ask : { event: 'When', act: 'Then', tell: 'Tell' }[key]);
+    id('edit').innerHTML = key === 'event' ? radios(EVENTS, R.event) : key === 'act' ? radios(ACTS, R.act) : key === 'tell' ? radios(TELL, R.tell)
+      : c.f === 'total' ? `${isNot(c, ['more', 'More than'], ['less', 'Less than'])}<div class="ui-field"><label class="ui-label" for="amt">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" autofocus value="${c.v == null ? '' : whole(c.v)}"></div></div>${foot(true)}`
+        : c.f === 'before' ? radios(PHRASES.before.picks, c.pick) + foot(true) : c.f === 'addr' ? radios(Object.fromEntries(FIELDS.addr.values.map((v) => [v, v])), c.v[0]) + foot(true)
+          : `${isNot(c, ['is', c.f === 'country' ? 'To' : 'Is'], ['not', c.f === 'country' ? 'Anywhere but' : 'Is not'])}<div class="ui-choices">${FIELDS[c.f].values.map((v) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${esc(v)}"${c.v.includes(v) ? ' checked' : ''}><span>${esc(v)}</span></label>`).join('')}</div>${foot(true)}`;
+  }
+  const shut = () => id('edit').hidePopover();
+  id('rule').addEventListener('click', (e) => { const w = e.target.closest('[data-word]'); if (w) fill(w.dataset.word); if (e.target.closest('#and')) menu(); });
+  id('edit').addEventListener('focusin', (e) => { if (e.target.id === 'amt') e.target.select(); });
+  // The word under the open editor must stay the same element, or the editor would lose its place: change its text, and draw all when it closes.
+  let stale = false;
+  const live = () => {
+    stale = true; const w = id(`w-${at}`), c = at.startsWith('if') ? R.ifs[+at.slice(2)] : null; const t = c ? PHRASES[c.f].text(c)[1][1] : at === 'event' ? EVENTS[R.event] : at === 'act' ? ACTS[R.act] : TELL[R.tell];
+    if (w) { w.textContent = t; w.classList.toggle('is-blank', !!c && blank(c)); }
+  };
+  id('edit').addEventListener('change', (e) => {
+    const i = e.target; if (i.type === 'radio') { if (at === 'event') R.event = i.value; else if (at === 'act') R.act = i.value; else if (at === 'tell') R.tell = i.value; else { const k = +at.slice(2); R.ifs[k] = R.ifs[k].f === 'before' ? pickBefore(+i.value) : C('addr', 'is', [i.value]); } live(); if (picked) shut(); }
+    else if (i.type === 'checkbox') { R.ifs[+at.slice(2)].v = $$('#edit input:checked').map((x) => x.value); live(); }
+  });
+  // a press on a choice closes the editor; arrow keys only move through the choices
+  let picked = false; id('edit').addEventListener('pointerdown', () => { picked = true; }); id('edit').addEventListener('keydown', (e) => { picked = false; if (e.key === 'Enter') { e.preventDefault(); if (e.target.id === 'del') e.target.click(); else if (!e.target.closest('.ui-segment')) shut(); else e.target.click(); } });
+  id('edit').addEventListener('input', (e) => { if (e.target.id !== 'amt') return; const n = parseFloat(e.target.value.replace(/[^\d.]/g, '')); R.ifs[+at.slice(2)].v = Number.isNaN(n) ? null : n; live(); });
+  id('edit').addEventListener('ui:change', (e) => { R.ifs[+at.slice(2)].op = e.target.value; live(); });
+  id('edit').addEventListener('click', (e) => {
+    if (e.target.closest('#ok')) shut();
+    if (e.target.closest('#del')) { const i = +at.slice(2), [was] = R.ifs.splice(i, 1); stale = false; shut(); draw('and'); ui.toast('Removed from the sentence', { kind: 'info', action: 'Undo', onAction() { R.ifs.splice(i, 0, was); draw(`w-if${i}`); } }); }
+  });
+  id('edit').addEventListener('toggle', (e) => { if (e.newState === 'closed' && stale) { stale = false; const k = document.activeElement?.closest?.('#edit, [data-word]') || document.activeElement === document.body ? `w-${at}` : null; setTimeout(() => draw(id(k ?? '') || at !== 'tell' ? k : 'and')); } });
+  function menu() {
+    const left = Object.entries(PHRASES).filter(([k]) => !R.ifs.some((c) => c.f === k));
+    id('m-and').innerHTML = `<div class="ui-menu__label">And only if</div>${left.map(([k, p]) => `<button class="ui-menu__item" role="menuitem" data-add="${k}"><span>${p.name}</span></button>`).join('')}${R.tell === 'nobody' ? '<div class="ui-menu__sep"></div><button class="ui-menu__item" role="menuitem" data-add="tell"><span>Tell somebody</span></button>' : ''}`;
+  }
+  id('m-and').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-add]'); if (!b) return; const k = b.dataset.add;
+    if (k === 'tell') R.tell = 'team'; else R.ifs.push(PHRASES[k].make());
+    setTimeout(() => { draw(); id(k === 'tell' ? 'w-tell' : `w-if${R.ifs.length - 1}`).click(); });
+  });
+  document.addEventListener('click', (e) => { if (e.target.closest('#see')) ui.open('who', e.target.closest('#see')); const r = e.target.closest('[data-ready]'); if (r) { R = READY[+r.dataset.ready][1](); draw('w-event'); } });
+  id('ready-list').innerHTML = READY.map(([t], i) => `<li><button type="button" data-ready="${i}"><span>${esc(t)}</span>${icon('chevron-right', 'sm')}</button></li>`).join('');
+  id('save').onclick = () => {
+    const first = !R.event ? 'w-event' : R.ifs.findIndex(blank) >= 0 ? `w-if${R.ifs.findIndex(blank)}` : !R.act ? 'w-act' : null;
+    if (!on && first) { missing = true; draw(first); ui.toast('Fill in the red words first', { kind: 'warn' }); return; }
+    on = !on; missing = false; draw('save'); ui.toast(on ? 'Rule is on for new orders' : 'Rule is off', { kind: on ? 'good' : 'info' });
+  };
+  draw();
+})();
+</script>
+</body>
+</html>

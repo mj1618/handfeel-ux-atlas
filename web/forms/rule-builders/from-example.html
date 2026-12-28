@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules: create rule from example</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the page and the order list: the same in every option of this type */
+  .ui-main { min-height: 100dvh; }
+  .lead { margin: 0; color: var(--text-muted); max-width: 72ch; }
+  .says { margin: 0; max-width: 72ch; line-height: 22px; text-wrap: pretty; } .says b { font-weight: var(--fw-strong); }
+  .num { font-variant-numeric: tabular-nums; }
+  .orders { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .orders > li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+  .orders .ui-two { flex: 1; min-width: 0; } .orders .end { flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+  .big { margin: 0; display: grid; gap: 2px; } .big b { font-size: var(--fs-32); line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big span { color: var(--text-muted); }
+
+  /* this option */
+  .build { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+  .crumb { flex: 1 0 100%; margin-bottom: -8px; } .crumb a { display: inline-block; padding-block: 2px; }
+  .facts { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); }
+  .fact { display: grid; grid-template-columns: 24px 132px minmax(0, 1fr) 214px 86px; gap: 4px 12px; align-items: center; min-height: 52px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .fact > label { color: var(--text-muted); cursor: pointer; } .fact__v { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .fact__c { text-align: right; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .fact__r { min-width: 0; } .fact__r[hidden] { display: block; visibility: hidden; } .fact__r > span:not(.ui-select) { padding-left: 11px; }
+  .facts-head { display: grid; grid-template-columns: 24px 132px minmax(0, 1fr) 214px 86px; gap: 12px; padding-bottom: 8px; color: var(--text-muted); font-size: var(--fs-13); } .facts-head > :last-child { text-align: right; } .facts-head > :nth-child(2) { grid-column: 1 / 3; } .facts-head > :first-child { display: none; } .facts-head > :nth-child(4) { padding-left: 11px; }
+  .then { display: grid; gap: 14px; margin-top: 20px; } .then > div { display: flex; gap: 12px; align-items: center; } .then .ui-select { flex: 0 1 320px; }
+  .seen { display: grid; gap: 14px; padding-left: 32px; border-left: 1px solid var(--line); min-width: 0; } .hint .ui-btn { margin-top: 8px; } .hint p { margin: 0; }
+  .orders .is-example .ui-two small { color: var(--accent); }
+  @media (max-width: 1080px) { .build { grid-template-columns: minmax(0, 1fr); gap: 28px; } .seen { padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--line-press); } }
+  @media (max-width: 640px) {
+    .facts-head { display: none; } .fact { grid-template-columns: 24px minmax(0, 1fr) auto; padding: 12px 0; column-gap: 12px; position: relative; } .fact > input { grid-row: 1 / 3; align-self: start; margin-top: 2px; } .fact > label { grid-column: 2; font-size: var(--fs-13); } .fact > label::after { content: ""; position: absolute; inset: 0 0 auto; height: 60px; }
+    .fact__v { grid-column: 2; grid-row: 2; } .fact__c { grid-column: 3; grid-row: 1 / 3; } .fact__r { grid-column: 2 / 4; margin-top: 6px; } .fact__r > span:not(.ui-select) { padding-left: 0; } .fact__r[hidden] { display: none; } .then .ui-select { flex: 1; } .then .ui-choice { padding: 8px 0; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-main">
+  <div class="ui-page ui-page--wide">
+    <header class="ui-pagehead"><nav aria-label="Breadcrumb" class="crumb"><ol class="ui-crumbs"><li><a href="#order" id="crumb">Order</a></li><li aria-current="page">New rule</li></ol></nav>
+      <div class="ui-pagehead__title"><h1>Orders like this one</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><button class="ui-btn" data-ui-menu="others" data-ui-align="end">Use another order<i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--primary" id="save">Turn on rule</button></div>
+      <p class="ui-pagehead__lead" id="lead"></p></header>
+    <div class="ui-menu ui-menu--sheet" id="others" popover aria-label="Orders to start from"></div>
+    <div class="build">
+      <section aria-label="Facts of the order">
+        <div class="facts-head" aria-hidden="true"><span></span><span>This order</span><span></span><span>The rule catches</span><span>How common</span></div>
+        <ul class="facts" id="facts"></ul>
+        <div class="then"><div><span class="ui-muted">Then</span><span class="ui-select"><select id="act" aria-label="What happens"><option value="hold it for a check">Hold the order for a check</option><option value="ask the customer to confirm it">Ask the customer to confirm</option><option value="add the tag “Check”">Add the tag “Check”</option></select></span></div>
+          <label class="ui-choice" id="also" hidden><input class="ui-check" type="checkbox" id="now"><span id="also-t"></span></label></div>
+      </section>
+      <section class="seen" aria-label="Similar orders">
+        <p class="big"><b id="n"></b><span id="of"></span></p>
+        <p class="says" id="reads"></p>
+        <div id="hint"></div>
+        <ul class="orders" id="list"></ul>
+        <button class="ui-btn ui-btn--sm" id="all" style="justify-self:start"></button>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+(() => {
+  /* ================================================================ the orders: made up from one seed, so every option has the same 1,900 */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, escape: esc } = ui, D = ui.date;
+  let seed = 41826;
+  const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
+  const weighted = (pairs) => { let r = rnd() * pairs.reduce((s, p) => s + p[1], 0); for (const [v, w] of pairs) if ((r -= w) < 0) return v; return pairs[0][0]; };
+  const FIRST = 'Amelia Oliver Mia Noah Isla Leo Grace Jack Ruby Ethan Chloe Lucas Zara Daniel Priya Omar Hana Marcus Elena Samuel Yasmin Peter Nadia Thomas Lucia Ahmed Sofia Ben Mei Patrick'.split(' ');
+  const LAST = 'Walker Nguyen Thompson Singh Martin Chen Robinson Kelly Harris Patel Wright Lopez Green Baker Hall Rossi Murphy Khan Young Allen King Lee Scott Adams Reid Silva Brown Ali Morgan Costa'.split(' ');
+  const ORDERS = Array.from({ length: 1900 }, (_, i) => {
+    const first = pick(FIRST), last = pick(LAST), before = rnd() < .42 ? 0 : Math.ceil(Math.exp(rnd() * 2.7) * .9);
+    const total = Math.round((18 + Math.exp(4.1 + (rnd() + rnd() + rnd() - 1.5) * 2.35)) * 20) / 20;
+    const ship = weighted([['Standard', 62], ['Express', 22], ['Pick up in store', 16]]), here = ship === 'Pick up in store';
+    const addr = !here && rnd() < .16 ? 'Different from delivery' : 'Same as delivery', odd = rnd() < .02;
+    const risk = (before ? .001 : total > 300 ? .13 : .003) * (addr === 'Same as delivery' ? 1 : 3) * (ship === 'Express' ? 1.8 : 1) + (odd && total > 150 ? .3 : 0);
+    return { no: 8204 - i, first, name: `${first} ${last}`, email: `${first}.${last}@${odd ? 'tempmail' : pick(['mailbox', 'post', 'inbox'])}.example`.toLowerCase(), total, before, ship, addr,
+      items: Math.max(1, Math.round(total / (30 + rnd() * 90))), pay: weighted([['Card', 62], ['Digital wallet', 20], ['Pay later', 13], ['Bank transfer', 5]]), country: here ? 'Australia' : weighted([['Australia', 84], ['New Zealand', 9], ['Singapore', 3], ['United Kingdom', 2], ['United States', 2]]),
+      code: rnd() < .18 ? (before ? 'SUMMER15' : 'WELCOME10') : '', day: Math.floor(i / 1900 * 90), bad: !here && rnd() < risk };
+  });
+  const RECENT = ORDERS.filter((o) => o.day < 30);
+
+  /* ================================================================ fields, conditions, counting */
+  const usd = (n) => `$${Number(n).toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0 })}`, whole = (n) => Number(n).toLocaleString('en-AU');
+  const FIELDS = {
+    total: { name: 'Order total', group: 'Order', kind: 'number', money: true, say: 'the total', start: 500 },
+    items: { name: 'Number of items', group: 'Order', kind: 'number', say: 'the number of items', start: 10 },
+    pay: { name: 'Payment', group: 'Order', kind: 'list', say: 'payment', values: ['Card', 'Digital wallet', 'Pay later', 'Bank transfer'] },
+    code: { name: 'Discount code', group: 'Order', kind: 'text', say: 'the discount code' },
+    before: { name: 'Earlier orders', group: 'Customer', kind: 'number', say: 'the number of earlier orders', start: 0 },
+    email: { name: 'Email', group: 'Customer', kind: 'text', say: 'the email' },
+    ship: { name: 'Delivery method', group: 'Delivery', kind: 'list', say: 'delivery', values: ['Standard', 'Express', 'Pick up in store'] },
+    country: { name: 'Delivery country', group: 'Delivery', kind: 'list', say: 'the delivery country', values: ['Australia', 'New Zealand', 'Singapore', 'United Kingdom', 'United States'] },
+    addr: { name: 'Billing address', group: 'Delivery', kind: 'list', say: 'the billing address', values: ['Same as delivery', 'Different from delivery'] },
+  };
+  const OPS = { number: { more: 'is more than', less: 'is less than', is: 'is', between: 'is between' }, list: { is: 'is', not: 'is not' }, text: { has: 'contains', hasnt: 'does not contain', none: 'is empty' } };
+  /* A condition is { f: field, op, v }. v is a number, [from, to], a list of values, or text. */
+  const C = (f, op, v) => ({ f, op, v });
+  const gone = (c) => !!c.was && !c.f;
+  const blank = (c) => !c.f || (c.op !== 'none' && (c.v == null || c.v.length === 0 || (c.op === 'between' && (c.v[0] == null || c.v[1] == null))));
+  function test(o, c) {
+    const x = o[c.f];
+    switch (c.op) {
+      case 'more': return x > c.v; case 'less': return x < c.v; case 'between': return x >= Math.min(...c.v) && x <= Math.max(...c.v);
+      case 'is': return Array.isArray(c.v) ? c.v.includes(x) : x === c.v; case 'not': return !c.v.includes(x);
+      case 'has': return x.toLowerCase().includes(c.v.toLowerCase()); case 'hasnt': return !x.toLowerCase().includes(c.v.toLowerCase()); case 'none': return !x;
+    }
+  }
+  const usable = (list) => list.filter((c) => !gone(c) && !blank(c));
+  const either = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} or ${list.at(-1)}`);
+  /** A condition as part of a sentence, without markup. */
+  function say(c) {
+    const f = FIELDS[c.f]; if (!f) return gone(c) ? `${c.was} (removed)` : '...'; if (blank(c)) return `${f.say} ...`;
+    const n = (v) => (f.money ? usd(v) : whole(v));
+    if (c.f === 'before' && ((c.op === 'is' && c.v === 0) || (c.op === 'less' && c.v === 1))) return 'it is the customer’s first order';
+    if (c.f === 'before' && c.op === 'more' && c.v === 0) return 'the customer has ordered before';
+    const v = c.op === 'between' ? `${n(c.v[0])} and ${n(c.v[1])}` : Array.isArray(c.v) ? either(c.v.map((x) => (c.f === 'country' ? x : x.toLowerCase()))) : c.op === 'none' ? '' : f.kind === 'text' ? `“${c.v}”` : n(c.v);
+    return `${f.say} ${OPS[f.kind][c.op]} ${v}`.trim();
+  }
+  const when = (o) => { const d = D.addDays(D.today(), -o.day); return o.day ? D.text(d).replace(/ \d{4}$/, '') : 'Today'; };
+  const nth = (o) => (o.before ? `${o.before} earlier` : 'First order');
+  const orderRow = (o, end = '') => `<li><span class="ui-two"><span>${esc(o.name)}</span><small>#${o.no}, ${when(o)}. ${nth(o)}, ${o.ship.toLowerCase()}</small></span><span class="end">${ui.money(o.total)}${end}</span></li>`;
+  const plural = (n, one, many = `${one}s`) => `${whole(n)} ${n === 1 ? one : many}`;
+
+  /* ================================================================ this option */
+  const id = (x) => document.getElementById(x);
+  const EXAMPLES = [[8097, 'charged back', 'the bank took the money back'], [7755, 'sent back', 'the parcel came back unopened'], [7828, 'charged back', 'the bank took the money back']];
+  const below = (n, steps) => steps.filter((s) => s < n).slice(-3).reverse();
+  /** What each fact can turn into, nearest first; the second one is the suggestion where there is a choice. */
+  const ways = (o, f) => ({
+    total: () => below(o.total, [50, 100, 200, 300, 500, 750, 900, 1200, 1500]).map((n) => [C('total', 'more', n), `More than ${usd(n)}`]),
+    items: () => below(o.items, [1, 2, 5, 10, 20, 30]).map((n) => [C('items', 'more', n), `More than ${n} items`]),
+    before: () => (o.before ? [[C('before', 'more', 0), 'Has ordered before']] : [[C('before', 'is', 0), 'First orders']]),
+    email: () => [[C('email', 'has', o.email.slice(o.email.indexOf('@'))), `Any address ${o.email.slice(o.email.indexOf('@'))}`]],
+  }[f] ?? (() => [[C(f, 'is', [o[f]]), o[f]]]))();
+  const SHOW = { total: (o) => ui.money(o.total), before: nth, items: (o) => plural(o.items, 'item') };
+  const ORDER = ['total', 'before', 'items', 'ship', 'addr', 'pay', 'country', 'email'];
+  let ex, on, more = false;
+  function use(no) {
+    const o = RECENT.find((x) => x.no === no); ex = { o, facts: ORDER.map((f) => { const w = ways(o, f); return { f, w, at: Math.min(1, w.length - 1), on: f === 'total' || (f === 'before' && !o.before) || (f === 'addr' && o.addr[0] === 'D') }; }) };
+    if (ui.state === 'nothing-ticked') ex.facts.forEach((x) => { x.on = false; });
+    if (ui.state === 'only-this-one') ex.facts.forEach((x) => { x.on = true; x.at = 0; });
+    if (ui.state === 'only-this-one') ex.facts.find((x) => x.f === 'email').on = false;
+    on = ui.state === 'on'; more = false; draw();
+  }
+  const rule = (skip) => ex.facts.filter((x) => x.on && x !== skip).map((x) => x.w[x.at][0]);
+  const like = (r) => RECENT.filter((o) => r.every((c) => test(o, c)));
+  const share = (c) => { const p = RECENT.filter((o) => test(o, c)).length / RECENT.length * 100; return p < 1 ? 'Under 1%' : `${Math.round(p)}%`; };
+  function draw() {
+    const { o, facts } = ex, [, end, why] = EXAMPLES.find((x) => x[0] === o.no);
+    id('crumb').textContent = `Order #${o.no}`; id('lead').textContent = `#${o.no} from ${o.name} was ${end}: ${why}. Tick what made it worth a check.`;
+    id('facts').innerHTML = facts.map((x, i) => { const n = FIELDS[x.f].name, w = x.w; return `<li class="fact" data-i="${i}"><input class="ui-check" type="checkbox" id="f${i}"${x.on ? ' checked' : ''}><label for="f${i}">${n}</label><span class="fact__v">${esc(SHOW[x.f]?.(o) ?? o[x.f])}</span><span class="fact__r"${x.on ? '' : ' hidden'}>${w.length > 1 ? `<span class="ui-select ui-select--sm"><select aria-label="${n}: how close" id="s${i}">${w.map(([, t], k) => `<option value="${k}"${k === x.at ? ' selected' : ''}>${t}</option>`).join('')}</select></span>` : `<span>${esc(w[0][1])}</span>`}</span><span class="fact__c"></span></li>`; }).join('');
+    count();
+  }
+  let speak;
+  function count() {
+    const r = rule(), hits = r.length ? like(r) : [], n = hits.length, others = n - 1;
+    ex.facts.forEach((x, i) => { $(`[data-i="${i}"] .fact__r`).hidden = !x.on; $(`[data-i="${i}"] .fact__c`).innerHTML = `${share(x.w[x.on ? x.at : 0][0])}<span class="ui-sr"> of orders</span>`; });
+    id('n').textContent = !r.length ? 'No rule yet' : others ? `${plural(others, 'other order')}` : 'Only this order'; id('of').textContent = !r.length ? 'Tick at least one fact on the left' : others ? `${others === 1 ? 'is' : 'are'} like it, of ${whole(RECENT.length)} in the last 30 days` : `of ${whole(RECENT.length)} in the last 30 days is like this`;
+    id('reads').hidden = !r.length; id('reads').innerHTML = `When ${esc(r.map(say).join(' and '))}, <b>${esc(id('act').value)}</b>.`;
+    let h = '';
+    if (r.length && !others) { const best = ex.facts.filter((x) => x.on).map((x) => [x, like(rule(x)).length]).sort((a, b) => b[1] - a[1])[0]; h = `<p>The rule is so exact that it may never apply again.${best[1] > 1 ? ` Without ${FIELDS[best[0].f].name.toLowerCase()} it finds ${best[1] - 1} more.` : ''}</p>${best[1] > 1 ? `<button class="ui-btn ui-btn--sm" data-off="${ex.facts.indexOf(best[0])}">Untick ${FIELDS[best[0].f].name.toLowerCase()}</button>` : ''}`; }
+    else if (n > RECENT.length * .2) h = `<p>That is ${Math.round(n / RECENT.length * 100)} in every 100 orders. Tick another fact to narrow it down.</p>`;
+    id('hint').innerHTML = h && `<div class="ui-alert">${icon('info')}<div class="ui-alert__body hint">${h}</div></div>`;
+    const list = [...hits].sort((a, b) => (b === ex.o) - (a === ex.o)), some = more ? list.slice(0, 40) : list.slice(0, 5);
+    id('list').innerHTML = some.map((o) => (o === ex.o ? orderRow(o).replace('<li>', '<li class="is-example">').replace(/<small>.*?<\/small>/, '<small>The order you started from</small>') : orderRow(o))).join(''); id('list').hidden = !n;
+    id('all').hidden = n <= 5; id('all').textContent = more ? 'Show fewer' : n > 40 ? 'Show 40' : `Show all ${n}`;
+    const wait = hits.filter((o) => o.day < 5 && o !== ex.o).length; id('also').hidden = !wait; id('also-t').textContent = `Do it now for ${wait === 1 ? 'the 1 similar order' : `the ${wait} similar orders`} not packed yet`;
+    id('on').textContent = on ? 'On' : 'Off'; id('save').textContent = on ? 'Turn off rule' : 'Turn on rule'; id('save').classList.toggle('ui-btn--primary', !on);
+    clearTimeout(speak); speak = setTimeout(() => ui.say(r.length ? `${others} other orders are like it` : 'No rule yet'), 700);
+  }
+  id('facts').addEventListener('change', (e) => { const x = ex.facts[+e.target.closest('[data-i]').dataset.i]; if (e.target.type === 'checkbox') x.on = e.target.checked; else x.at = +e.target.value; more = false; count(); });
+  id('hint').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (!b) return; const i = +b.dataset.off; ex.facts[i].on = false; id(`f${i}`).checked = false; count(); id(`f${i}`).focus(); });
+  id('act').onchange = count; id('all').onclick = () => { more = !more; count(); };
+  id('others').innerHTML = `<div class="ui-menu__label">Orders that went wrong lately</div>${EXAMPLES.map(([no, end]) => { const o = RECENT.find((x) => x.no === no); return `<button class="ui-menu__item" data-no="${no}"><span class="ui-two"><span>${esc(o.name)}, ${ui.money(o.total)}</span><small>#${no}, ${end}</small></span></button>`; }).join('')}`;
+  id('others').addEventListener('click', (e) => { const b = e.target.closest('[data-no]'); if (b) use(+b.dataset.no); });
+  id('crumb').onclick = (e) => { e.preventDefault(); ui.toast('This would go back to the order', { kind: 'info' }); };
+  id('save').onclick = () => {
+    if (!on && !rule().length) { ui.toast('Tick at least one fact first', { kind: 'warn' }); id('f0').focus(); return; }
+    on = !on; const now = !id('also').hidden && id('now').checked; count(); ui.toast(on ? (now ? 'Rule is on, also for orders not packed yet' : 'Rule is on for new orders') : 'Rule is off', { kind: on ? 'good' : 'info' });
+  };
+  use(8097);
+})();
+</script>
+</body>
+</html>

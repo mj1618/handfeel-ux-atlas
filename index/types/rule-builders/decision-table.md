@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Order has to be understood; More than about six columns do not fit; Every column can only be joined by and
 - Seen in: Axelor Studio, Laserfiche, Brex, as an ordered list
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/decision-table.html (add `?state=never-used`, `?state=trying`, `?state=one-rule`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/decision-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/decision-table-phone.jpg)
 
 ## Anatomy
 

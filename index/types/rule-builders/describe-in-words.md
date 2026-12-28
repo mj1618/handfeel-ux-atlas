@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Needs a model, and can be wrong with confidence; What is possible stays unclear; Checking takes as long as filling in two rows
 - Seen in: Jira, Shopify, monday.com
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/describe-in-words.html (add `?state=empty`, `?state=writing`, `?state=not-understood`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/describe-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/describe-in-words-phone.jpg)
 
 ## Anatomy
 

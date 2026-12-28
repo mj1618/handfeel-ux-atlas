@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Looks like a form, so people must translate their wish into fields; The count needs a fast query; One level of logic only
 - Seen in: HubSpot, Klaviyo, Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/condition-rows.html (add `?state=one-row`, `?state=none-match`, `?state=all-match`, `?state=removed-field`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/condition-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/condition-rows-phone.jpg)
 
 ## Anatomy
 

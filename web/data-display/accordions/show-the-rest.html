@@ -26,7 +26,7 @@ body { background: var(--surface); }
   .who { display: flex; flex-wrap: wrap; gap: 0 var(--sp-2); margin-bottom: 4px; } .who b { font-weight: var(--fw-strong); } .who span { color: var(--text-muted); }
   .review .text { font-size: var(--fs-14); line-height: 22px; }
   @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: var(--sp-6) var(--sp-4); gap: var(--sp-10); } }
-  .btn[aria-expanded="true"]:not(:hover) { background: none; } @media (hover: none) { .btn, .btn[aria-expanded="true"] { background: none; } }
+  .btn[aria-expanded="true"]:not(:hover) { background: none; } @media (hover: none) { .btn.btn.btn.btn:hover { background: none; } }
   @media (max-width: 640px) { .btn { height: 44px; margin-top: 0; font-size: var(--fs-14); } }
   @media print { .is-cut { display: block; } .btn { display: none; } }
 </style>
@@ -56,6 +56,9 @@ body { background: var(--surface); }
 <script>
 const LINES = 4, SPARE = 2;           /* show 4 lines; never cut when only 1 or 2 would be hidden */
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let moved = 0;
+/* The button moves when it is pressed: the second half of a double press must not select words or take the focus away */
+document.addEventListener('mousedown', (e) => { if (e.detail > 1 && Date.now() - moved < 500) e.preventDefault(); });
 const texts = [...document.querySelectorAll('[data-more]')];
 const lineHeight = (el) => parseFloat(getComputedStyle(el).lineHeight);
 
@@ -65,7 +68,7 @@ texts.forEach((el) => {
   b.type = 'button'; b.className = 'ui-btn ui-btn--ghost ui-btn--sm btn'; b.hidden = true;
   b.setAttribute('aria-controls', el.id);
   el.after(b);
-  b.addEventListener('click', () => toggle(el, !el.opened, true));
+  b.addEventListener('click', () => { toggle(el, !el.opened, true); moved = Date.now(); });
   /* The browser's Find reaching a cut-off line opens the text */
   el.addEventListener('scroll', () => { if (el.scrollTop && el.classList.contains('is-cut')) { el.scrollTop = 0; toggle(el, true); } });
 });

@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Every phrase has to be written, and again in each language; Hard to scan with many conditions; Slower for people who make many rules
 - Seen in: monday.com
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/sentence.html (add `?state=empty`, `?state=on`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/sentence-phone.jpg)
 
 ## Anatomy
 

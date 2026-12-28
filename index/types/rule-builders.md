@@ -33,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Condition rows with live count (`condition-rows`)
 
 Field, comparison and value in rows, with the number and names that match beside them. Best for: Segments, order rules, inbox rules and any other list of records that exists already. Avoid when: And and or must be mixed, or there is nothing to count because the rule is about future events only.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/condition-rows.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/condition-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/condition-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/condition-rows.html)
 
 ### 2. Sentence rule builder (`sentence`)
 
 The rule is one readable sentence; press an underlined word to change it. Best for: People who set up a rule now and then: reminders, alerts, simple order and booking rules. Avoid when: Rules need or, more than about four conditions, or fields that customers define themselves.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/sentence.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/sentence.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/sentence.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/sentence-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/sentence.html)
 
 ### 3. Create rule from example (`from-example`)
 
 Start from one record and tick which of its facts make the rule. Best for: Bank rules, mail filters, ticket routing and order checks: whenever one case shows what is wanted. Avoid when: There is no typical record yet, or the rule is about something no single record shows.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/from-example.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/from-example.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/from-example.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/from-example.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/from-example-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/from-example.html)
 
 ### 4. Nested AND/OR groups (`nested-groups`)
 
 Conditions sit in boxes; each box says all or any, and boxes can hold boxes. Best for: Trained people with real either-or logic: segments, fraud rules, permissions, report filters. Avoid when: Three simple conditions do. Then the boxes only frighten people.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/nested-groups.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/nested-groups.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/nested-groups.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/nested-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/nested-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/nested-groups.html)
 
 ### 5. Rule test on past records (`test-on-past`)
 
 Before it goes live, see which past records the rule would have caught, held or missed. Best for: Rules that touch money or customers and where the outcome is known later: fraud, approvals, routing. Avoid when: There is no history, or nobody knows afterwards whether a case was good or bad. Then a count is enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/test-on-past.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/test-on-past.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/test-on-past.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/test-on-past.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/test-on-past-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/test-on-past.html)
 
 ### 6. AI rule builder (`describe-in-words`)
 
 Type the rule in your own words and check how each phrase was understood. Best for: Products with many fields, where people know what they want and not what it is called. A start for any other builder. Avoid when: Rules are few and simple, or nobody will check the reading.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/describe-in-words.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/describe-in-words.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/describe-in-words.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/describe-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/describe-in-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/describe-in-words.html)
 
 ### 7. Decision table (`decision-table`)
 
 Every rule is a table row; the first row that fits decides what happens. Best for: Many rules over the same few fields: approval limits, shipping prices, commission, routing, tax. Avoid when: There are only one or two rules, or each rule looks at different fields.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/decision-table.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/decision-table.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/decision-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/decision-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/decision-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/decision-table.html)
 
 ## Pitfalls
 
@@ -80,6 +80,6 @@ Every rule is a table row; the first row that fits decides what happens. Best fo
 
 ## Often used with it
 
-[Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
+[Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=rule-builders. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.json

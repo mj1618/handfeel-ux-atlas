@@ -58,7 +58,7 @@ For somebody building a whole page. Most useful first. Each id has a page: https
 - Booking pages and time slots (slot-pickers): date-time-fields, multi-step-forms, calendars, contact-pages, my-bookings-pages
 - Sharing and access (share-dialogs): dialogs, avatars, multi-selects, error-pages, team-members, article-pages
 - Documentation pages (docs-pages): sidebars, tabs, launchers, wayfinding, accordions, footers, changelog-pages, video-pages
-- Integrations, API keys and webhooks (integrations): empty-states, checkboxes-switches, description-lists, card-grids, notification-preferences, imports-exports, docs-pages, directory-pages, bank-reconciliation, changelog-pages, status-pages
+- Integrations, API keys and webhooks (integrations): empty-states, checkboxes-switches, description-lists, card-grids, notification-preferences, imports-exports, docs-pages, rule-builders, directory-pages, bank-reconciliation, changelog-pages, status-pages
 - Order history pages (order-history-pages): data-tables, empty-states, search-boxes, table-filters, pagination, drawers, status-trackers, baskets, customer-account-pages, order-confirmation-pages, chat-widgets, seller-shop-pages
 - Shop home pages (shop-home-pages): navbars, search-boxes, banners, footers, product-listings, product-pages, baskets, policy-pages, order-history-pages
 - Project home pages (project-home-pages): form-layouts, status-labels, empty-states, tabs, page-headers, stat-tiles, task-lists, kanban, first-run, share-dialogs, template-gallery-pages
@@ -69,6 +69,7 @@ For somebody building a whole page. Most useful first. Each id has a page: https
 - Directory pages (directory-pages): empty-states, search-boxes, table-filters, pagination, search-results-pages, card-grids, integrations, public-profile-pages, local-business-pages, map-search-pages, seller-shop-pages
 - Analytics report pages (analytics-report-pages): data-tables, empty-states, table-filters, loading, dashboards, stat-tiles, date-ranges, trend-charts, bar-share-charts, report-library-pages
 - Report library pages (report-library-pages): data-tables, empty-states, search-boxes, dashboards, imports-exports, share-dialogs, analytics-report-pages
+- Bank reconciliation (bank-reconciliation): bulk-actions, invoice-editors, editable-grids, imports-exports, rule-builders, transaction-history-pages, bank-overview-pages
 - Team wiki pages (team-wiki-pages): launchers, text-editors, share-dialogs, docs-pages, ai-answers
 - Feed pages (social-feeds): empty-states, stacked-lists, phone-navigation, loading, notification-centres, public-profile-pages
 - Saved items and wish list pages (saved-items-pages): empty-states, toasts, card-grids, notification-preferences, product-listings, product-pages, baskets, customer-account-pages, share-dialogs, comparisons, order-history-pages, shop-home-pages, listing-detail-pages

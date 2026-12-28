@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules: rule test on past records</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the page and the order list: the same in every option of this type */
+  .ui-main { min-height: 100dvh; }
+  .lead { margin: 0; color: var(--text-muted); max-width: 72ch; }
+  .says { margin: 0; max-width: 72ch; line-height: 22px; text-wrap: pretty; } .says b { font-weight: var(--fw-strong); }
+  .num { font-variant-numeric: tabular-nums; }
+  .orders { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .orders > li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+  .orders .ui-two { flex: 1; min-width: 0; } .orders .end { flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+  .big { margin: 0; display: grid; gap: 2px; } .big b { font-size: var(--fs-32); line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big span { color: var(--text-muted); }
+  /* one condition: field, comparison, value */
+  .cond { display: grid; grid-template-columns: 44px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.15fr) 76px 36px; gap: 8px; align-items: center; padding: 6px 0; min-width: 0; }
+  .cond__lead { color: var(--text-muted); } .cond__left { color: var(--text-muted); font-size: var(--fs-13); text-align: right; font-variant-numeric: tabular-nums; }
+  .cond__v { display: flex; align-items: center; gap: 8px; min-width: 0; } .cond__v > * { flex: 1; min-width: 0; } .cond__v > span:not(.ui-control) { flex: none; color: var(--text-muted); }
+  .cond__v .ui-control { gap: 4px; }
+  .pickv { display: flex; align-items: center; gap: 8px; width: 100%; height: var(--h-lg); padding: 0 8px 0 10px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .pickv:hover { border-color: var(--text-muted); } .pickv > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pickv > .ui-icon { flex: none; color: var(--text-muted); } .pickv.is-none > span { color: var(--text-muted); }
+  .cond__more { grid-column: 2 / 5; margin: 0; } .cond__more .ui-btn { margin-left: 4px; }
+  #vals { width: 248px; } #vals .ui-choice { padding: 8px 14px; margin: 0; } #vals .ui-choice:hover { background: var(--wash-1); } #vals .ui-choice > span:last-child { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } #vals > div { padding: 6px 0; }
+  @media (max-width: 640px) {
+    .pickv { font-size: 16px; min-height: 44px; } #vals .ui-choice { min-height: 44px; align-items: center; }
+    .cond { grid-template-columns: 34px minmax(0, 1.8fr) minmax(0, 1fr) 44px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .cond__f { grid-column: 2 / 4; } .cond__o { grid-column: 2; grid-row: 2; } .cond__v { grid-column: 3 / 5; grid-row: 2; } .cond__x { grid-column: 4; grid-row: 1; }
+    .cond__left { grid-column: 2 / 5; grid-row: 3; text-align: left; } .cond__more { grid-column: 2 / 5; }
+    .cond:is(.is-wide, :has(.pickv)) .cond__o { grid-column: 2 / 5; } .cond:is(.is-wide, :has(.pickv)) .cond__v { grid-column: 2 / 5; grid-row: 3; } .cond:is(.is-wide, :has(.pickv)) .cond__left { grid-row: 4; }
+  }
+
+  /* this option */
+  .rule { display: grid; gap: 12px; } .rule .ui-spread { align-items: start; gap: 12px 24px; } .rule .says { font-size: var(--fs-16); line-height: 24px; flex: 1 1 320px; }
+  #editor { border-block: 1px solid var(--line); padding: 6px 0; max-width: 860px; }
+  #editor .cond { grid-template-columns: 44px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.15fr) 36px; } #editor .cond__left { display: none; } #editor .foot { padding: 2px 0 4px 44px; }
+  .tried { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 20px 40px; align-items: start; } .tried > header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; padding-top: 16px; border-top: 2px solid var(--text); } .tried h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .tried header p { margin: 0; color: var(--text-muted); }
+  .res { min-width: 0; display: grid; gap: 0; } .ui-fig { flex-basis: 150px; } .ui-fig > span { white-space: normal; } .ui-fig small { font-size: var(--fs-13); color: var(--text-muted); min-height: 18px; font-variant-numeric: tabular-nums; }
+  .res .orders { border-top: 0; } .res .note { margin: 0; padding: 14px 0 6px; color: var(--text-muted); max-width: 64ch; } .res .ui-btn { justify-self: start; margin-top: 12px; }
+  .orders .end small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .orders .why { flex: 1; min-width: 0; color: var(--text-muted); }
+  .what h3 { margin: 0 0 4px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .what > p { margin: 0 0 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .steps { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .steps th { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); text-align: right; padding: 6px 0; vertical-align: bottom; } .steps th:first-child { text-align: left; } .steps td { padding: 0; text-align: right; border-top: 1px solid var(--line); } .steps td:first-child { text-align: left; }
+  .steps label { display: flex; gap: 10px; align-items: center; min-height: 40px; cursor: pointer; } .steps tr:has(:checked) td { font-weight: var(--fw-strong); }
+  @media (max-width: 960px) { .tried { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { #editor .cond { grid-template-columns: 34px minmax(0, 1.8fr) minmax(0, 1fr) 44px; } #editor .foot { padding-left: 34px; } .orders > li { flex-wrap: wrap; } .orders .why { flex: 1 0 100%; order: 3; margin-top: -8px; } .ui-fig { flex: 1 0 104px; padding-inline: 10px; } .steps label { min-height: 44px; } .ui-pagehead__actions .ui-btn-group { flex: 1; } .ui-pagehead__actions .ui-btn-group > :first-child { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-main">
+  <div class="ui-page ui-page--wide">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Check large first orders</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><span class="ui-btn-group"><button class="ui-btn ui-btn--primary" id="save">Turn on rule</button><button class="ui-btn ui-btn--primary ui-btn--icon" id="other" data-ui-menu="ways" data-ui-align="end" aria-label="Other ways to start"><i data-ui-icon="chevron-down sm"></i></button></span></div></header>
+    <div class="ui-menu" id="ways" popover><button class="ui-menu__item" id="watch"><span class="ui-two"><span>Only watch for 2 weeks</span><small>Marks orders, holds none</small></span></button></div>
+    <section class="rule" aria-label="Rule"><div class="ui-spread"><p class="says" id="reads"></p><span class="ui-row"><button class="ui-btn ui-btn--ghost" id="undo" hidden>Go back to the first version</button><button class="ui-btn" id="edit" aria-expanded="false" aria-controls="editor">Change rule</button></span></div>
+      <div id="editor" hidden><div id="rows"></div><div class="foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" id="add"><i data-ui-icon="plus sm"></i>Add condition</button></div></div></section>
+    <section class="tried" aria-label="Test on past orders" id="tried">
+      <header><h2 id="head"></h2><p id="sum"></p></header>
+      <div class="res" id="res"><div class="ui-figs" role="tablist" aria-label="What the rule would have done"><button class="ui-fig" role="tab" data-value="caught"><b id="k-caught"></b><span>Bad orders caught</span><small id="w-caught"></small></button><button class="ui-fig" role="tab" data-value="needless"><b id="k-needless"></b><span>Good orders held</span><small id="w-needless"></small></button><button class="ui-fig" role="tab" data-value="missed"><b id="k-missed"></b><span>Bad orders missed</span><small id="w-missed"></small></button></div>
+        <div id="panel" role="tabpanel" aria-label="Orders"><p class="note" id="note"></p><ul class="orders" id="list"></ul><button class="ui-btn ui-btn--sm" id="all"></button></div></div>
+      <aside class="what" id="what"><h3>Try another amount</h3><p>Same rule, only the order total changes.</p><table class="steps"><thead><tr><th>More than</th><th>Bad<br>caught</th><th>Good<br>held</th></tr></thead><tbody id="steps"></tbody></table></aside>
+    </section>
+    <section id="wait" hidden><div class="ui-stack ui-stack--sm" style="max-width:520px;padding:24px 0"><p style="margin:0" id="wait-t">Trying the rule on past orders</p><progress class="ui-progress" id="bar" max="1900" value="0" aria-label="Orders tried"></progress></div></section>
+    <section id="none" hidden><div class="ui-empty"><i data-ui-icon="history"></i><h3>There is nothing to try it on yet</h3><p>The shop has 0 finished orders. Let the rule watch new orders for 2 weeks: it marks what it would hold, and holds nothing.</p><div class="ui-empty__actions"><button class="ui-btn" id="watch2">Only watch for 2 weeks</button></div></div></section>
+  </div>
+</main>
+<script>
+(() => {
+  /* ================================================================ the orders: made up from one seed, so every option has the same 1,900 */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, escape: esc } = ui, D = ui.date;
+  let seed = 41826;
+  const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
+  const weighted = (pairs) => { let r = rnd() * pairs.reduce((s, p) => s + p[1], 0); for (const [v, w] of pairs) if ((r -= w) < 0) return v; return pairs[0][0]; };
+  const FIRST = 'Amelia Oliver Mia Noah Isla Leo Grace Jack Ruby Ethan Chloe Lucas Zara Daniel Priya Omar Hana Marcus Elena Samuel Yasmin Peter Nadia Thomas Lucia Ahmed Sofia Ben Mei Patrick'.split(' ');
+  const LAST = 'Walker Nguyen Thompson Singh Martin Chen Robinson Kelly Harris Patel Wright Lopez Green Baker Hall Rossi Murphy Khan Young Allen King Lee Scott Adams Reid Silva Brown Ali Morgan Costa'.split(' ');
+  const ORDERS = Array.from({ length: 1900 }, (_, i) => {
+    const first = pick(FIRST), last = pick(LAST), before = rnd() < .42 ? 0 : Math.ceil(Math.exp(rnd() * 2.7) * .9);
+    const total = Math.round((18 + Math.exp(4.1 + (rnd() + rnd() + rnd() - 1.5) * 2.35)) * 20) / 20;
+    const ship = weighted([['Standard', 62], ['Express', 22], ['Pick up in store', 16]]), here = ship === 'Pick up in store';
+    const addr = !here && rnd() < .16 ? 'Different from delivery' : 'Same as delivery', odd = rnd() < .02;
+    const risk = (before ? .001 : total > 300 ? .13 : .003) * (addr === 'Same as delivery' ? 1 : 3) * (ship === 'Express' ? 1.8 : 1) + (odd && total > 150 ? .3 : 0);
+    return { no: 8204 - i, first, name: `${first} ${last}`, email: `${first}.${last}@${odd ? 'tempmail' : pick(['mailbox', 'post', 'inbox'])}.example`.toLowerCase(), total, before, ship, addr,
+      items: Math.max(1, Math.round(total / (30 + rnd() * 90))), pay: weighted([['Card', 62], ['Digital wallet', 20], ['Pay later', 13], ['Bank transfer', 5]]), country: here ? 'Australia' : weighted([['Australia', 84], ['New Zealand', 9], ['Singapore', 3], ['United Kingdom', 2], ['United States', 2]]),
+      code: rnd() < .18 ? (before ? 'SUMMER15' : 'WELCOME10') : '', day: Math.floor(i / 1900 * 90), bad: !here && rnd() < risk };
+  });
+  const RECENT = ORDERS.filter((o) => o.day < 30);
+
+  /* ================================================================ fields, conditions, counting */
+  const usd = (n) => `$${Number(n).toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0 })}`, whole = (n) => Number(n).toLocaleString('en-AU');
+  const FIELDS = {
+    total: { name: 'Order total', group: 'Order', kind: 'number', money: true, say: 'the total', start: 500 },
+    items: { name: 'Number of items', group: 'Order', kind: 'number', say: 'the number of items', start: 10 },
+    pay: { name: 'Payment', group: 'Order', kind: 'list', say: 'payment', values: ['Card', 'Digital wallet', 'Pay later', 'Bank transfer'] },
+    code: { name: 'Discount code', group: 'Order', kind: 'text', say: 'the discount code' },
+    before: { name: 'Earlier orders', group: 'Customer', kind: 'number', say: 'the number of earlier orders', start: 0 },
+    email: { name: 'Email', group: 'Customer', kind: 'text', say: 'the email' },
+    ship: { name: 'Delivery method', group: 'Delivery', kind: 'list', say: 'delivery', values: ['Standard', 'Express', 'Pick up in store'] },
+    country: { name: 'Delivery country', group: 'Delivery', kind: 'list', say: 'the delivery country', values: ['Australia', 'New Zealand', 'Singapore', 'United Kingdom', 'United States'] },
+    addr: { name: 'Billing address', group: 'Delivery', kind: 'list', say: 'the billing address', values: ['Same as delivery', 'Different from delivery'] },
+  };
+  const OPS = { number: { more: 'is more than', less: 'is less than', is: 'is', between: 'is between' }, list: { is: 'is', not: 'is not' }, text: { has: 'contains', hasnt: 'does not contain', none: 'is empty' } };
+  /* A condition is { f: field, op, v }. v is a number, [from, to], a list of values, or text. */
+  const C = (f, op, v) => ({ f, op, v });
+  const gone = (c) => !!c.was && !c.f;
+  const blank = (c) => !c.f || (c.op !== 'none' && (c.v == null || c.v.length === 0 || (c.op === 'between' && (c.v[0] == null || c.v[1] == null))));
+  function test(o, c) {
+    const x = o[c.f];
+    switch (c.op) {
+      case 'more': return x > c.v; case 'less': return x < c.v; case 'between': return x >= Math.min(...c.v) && x <= Math.max(...c.v);
+      case 'is': return Array.isArray(c.v) ? c.v.includes(x) : x === c.v; case 'not': return !c.v.includes(x);
+      case 'has': return x.toLowerCase().includes(c.v.toLowerCase()); case 'hasnt': return !x.toLowerCase().includes(c.v.toLowerCase()); case 'none': return !x;
+    }
+  }
+  const usable = (list) => list.filter((c) => !gone(c) && !blank(c));
+  const either = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} or ${list.at(-1)}`);
+  /** A condition as part of a sentence, without markup. */
+  function say(c) {
+    const f = FIELDS[c.f]; if (!f) return gone(c) ? `${c.was} (removed)` : '...'; if (blank(c)) return `${f.say} ...`;
+    const n = (v) => (f.money ? usd(v) : whole(v));
+    if (c.f === 'before' && ((c.op === 'is' && c.v === 0) || (c.op === 'less' && c.v === 1))) return 'it is the customer’s first order';
+    if (c.f === 'before' && c.op === 'more' && c.v === 0) return 'the customer has ordered before';
+    const v = c.op === 'between' ? `${n(c.v[0])} and ${n(c.v[1])}` : Array.isArray(c.v) ? either(c.v.map((x) => (c.f === 'country' ? x : x.toLowerCase()))) : c.op === 'none' ? '' : f.kind === 'text' ? `“${c.v}”` : n(c.v);
+    return `${f.say} ${OPS[f.kind][c.op]} ${v}`.trim();
+  }
+  const when = (o) => { const d = D.addDays(D.today(), -o.day); return o.day ? D.text(d).replace(/ \d{4}$/, '') : 'Today'; };
+  const nth = (o) => (o.before ? `${o.before} earlier` : 'First order');
+  const orderRow = (o, end = '') => `<li><span class="ui-two"><span>${esc(o.name)}</span><small>#${o.no}, ${when(o)}. ${nth(o)}, ${o.ship.toLowerCase()}</small></span><span class="end">${ui.money(o.total)}${end}</span></li>`;
+  const plural = (n, one, many = `${one}s`) => `${whole(n)} ${n === 1 ? one : many}`;
+
+  /* ================================================================ one condition as three controls */
+  const start = (f) => { const k = FIELDS[f]; return k.kind === 'number' ? C(f, f === 'before' ? 'is' : 'more', k.start) : k.kind === 'list' ? C(f, 'is', []) : C(f, 'has', ''); };
+  const fieldOptions = (f) => ['Order', 'Customer', 'Delivery'].map((g) => `<optgroup label="${g}">${Object.entries(FIELDS).filter(([, x]) => x.group === g).map(([k, x]) => `<option value="${k}"${k === f ? ' selected' : ''}>${x.name}</option>`).join('')}</optgroup>`).join('');
+  const listText = (c) => (c.v.length ? either(c.v) : 'Choose');
+  function parts(c, key) {
+    const f = FIELDS[c.f], at = (p) => `id="${key}-${p}" data-part="${p}"`;
+    const box = (p, v, name) => `<span class="ui-control">${f.money ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input ui-input--num" ${at(p)} inputmode="decimal" autocomplete="off" aria-label="${name}" value="${v == null ? '' : whole(v)}"></span>`;
+    const field = `<span class="ui-select cond__f"><select ${at('f')} aria-label="Field">${f ? '' : `<option selected value="">${esc(c.was ?? 'Choose a field')}</option>`}${fieldOptions(c.f)}</select></span>`;
+    if (!f) return `${field}<span class="cond__o"></span><span class="cond__v"></span>`;
+    const op = `<span class="ui-select cond__o"><select ${at('op')} aria-label="Comparison">${Object.entries(OPS[f.kind]).map(([k, t]) => `<option value="${k}"${k === c.op ? ' selected' : ''}>${t}</option>`).join('')}</select></span>`;
+    const value = c.op === 'none' ? '' : c.op === 'between' ? `${box('v0', c.v[0], 'From')}<span>and</span>${box('v1', c.v[1], 'To')}` : f.kind === 'number' ? box('v', c.v, `${f.name}, value`)
+      : f.kind === 'list' ? `<button type="button" class="pickv${c.v.length ? '' : ' is-none'}" ${at('list')} data-ui-popover="vals" aria-label="${f.name}: ${esc(listText(c))}"><span>${esc(listText(c))}</span>${icon('chevron-down', 'sm')}</button>`
+        : `<input class="ui-input" ${at('v')} autocomplete="off" aria-label="${f.name}, text" placeholder="${c.f === 'code' ? 'Such as SUMMER15' : 'Such as @company.com'}" value="${esc(c.v)}">`;
+    return `${field}${op}<span class="cond__v">${value}</span>`;
+  }
+  /** Listens on root. get(key) gives the condition; changed(key, whole) is called after each change; whole: other controls are needed now. */
+  function listen(root, get, changed) {
+    const vals = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'ui-popover ui-popover--flush', id: 'vals' })); vals.setAttribute('popover', 'auto'); vals.setAttribute('role', 'dialog'); vals.setAttribute('aria-label', 'Choose values');
+    let open;
+    const at = (e) => { const el = e.target.closest('[data-part]'); if (!el) return {}; const key = el.closest('[data-cond]').dataset.cond; return { el, key, c: get(key), p: el.dataset.part }; };
+    const number = (t) => { const n = parseFloat(t.replace(/[^\d.]/g, '')); return Number.isNaN(n) ? null : n; };
+    root.addEventListener('change', (e) => {
+      const { el, key, c, p } = at(e); if (!c) return;
+      if (p === 'f') { delete c.was; Object.assign(c, start(el.value)); changed(key, true); }
+      else if (p === 'op') { const was = c.op; c.op = el.value; if (c.op === 'between') c.v = [c.v, null]; else if (was === 'between') c.v = c.v[0]; else if (was === 'none') c.v = ''; changed(key, true); }
+      else if (FIELDS[c.f].kind === 'number') { const n = number(el.value); el.value = n == null ? '' : whole(n); }
+    });
+    root.addEventListener('input', (e) => {
+      const { el, key, c, p } = at(e); if (!c || !p.startsWith('v')) return;
+      const v = FIELDS[c.f].kind === 'number' ? number(el.value) : el.value.trim();
+      if (p === 'v') c.v = v; else c.v[+p[1]] = v; changed(key, false);
+    });
+    root.addEventListener('click', (e) => {
+      const { el, key, c, p } = at(e); if (p !== 'list') return; open = { el, key, c };
+      vals.innerHTML = `<div>${FIELDS[c.f].values.map((v) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${esc(v)}"${c.v.includes(v) ? ' checked' : ''}><span>${esc(v)}</span><span>${whole(RECENT.filter((o) => o[c.f] === v).length)}</span></label>`).join('')}</div>`;
+    });
+    vals.addEventListener('change', () => {
+      const { el, key, c } = open; c.v = $$('input:checked', vals).map((x) => x.value); const b = document.getElementById(el.id) ?? el;
+      $('span', b).textContent = listText(c); b.classList.toggle('is-none', !c.v.length); b.setAttribute('aria-label', `${FIELDS[c.f].name}: ${listText(c)}`); changed(key, false);
+    });
+  }
+
+  /* ================================================================ this option */
+  const id = (x) => document.getElementById(x), copy = (r) => structuredClone(r);
+  const FIRST_TRY = [C('total', 'more', 500), C('before', 'is', 0)];
+  let rule = copy(FIRST_TRY), mode = ui.state === 'on' ? 'on' : ui.state === 'watching' ? 'watch' : 'off', tab = 'caught', more = false;
+  if (ui.state === 'changed') rule[0].v = 200;
+  const holds = (o, r) => { const u = usable(r); return u.length > 0 && u.every((c) => test(o, c)); };
+  const run = (r) => { const out = { caught: [], needless: [], missed: [] }; for (const o of ORDERS) { const h = holds(o, r); if (h) out[o.bad ? 'caught' : 'needless'].push(o); else if (o.bad) out.missed.push(o); } return out; };
+  const base = run(FIRST_TRY), sum = (l) => l.reduce((s, o) => s + o.total, 0);
+  function why(o) {
+    return usable(rule).filter((c) => !test(o, c)).map((c) => (c.f === 'total' ? `total is ${c.op === 'less' ? '' : 'only '}${ui.money(o.total)}` : c.f === 'before' ? (o.before ? `has ${plural(o.before, 'earlier order')}` : 'is a first order') : `${FIELDS[c.f].name.toLowerCase()} is ${String(o[c.f] || 'empty').toLowerCase()}`)).join(', and ').replace(/^./, (m) => m.toUpperCase());
+  }
+  let speak, now;
+  function draw() {
+    now = run(rule); const same = JSON.stringify(rule) === JSON.stringify(FIRST_TRY), held = now.caught.length + now.needless.length, bad = now.caught.length + now.missed.length;
+    id('reads').innerHTML = `When ${esc(usable(rule).map(say).join(' and ') || 'any order comes in')}, <b>hold it for a check</b>.`; id('undo').hidden = same;
+    id('head').textContent = `Tried on ${whole(ORDERS.length)} orders from the last 90 days`;
+    id('sum').textContent = `It would have held ${held}, about ${Math.max(held ? 1 : 0, Math.round(held / 12.9))} a week.`;
+    for (const k of ['caught', 'needless', 'missed']) { const n = now[k].length, was = base[k].length; id(`k-${k}`).textContent = k === 'caught' ? `${n} of ${bad}` : n; id(`w-${k}`).textContent = same || n === was ? (same ? { caught: ui.money(sum(now.caught)).replace(/\.\d\d$/, ''), needless: `${Math.round(now.needless.length / Math.max(1, held) * 100)}% of those held`, missed: ui.money(sum(now.missed)).replace(/\.\d\d$/, '') }[k] : 'Same as before') : `First version: ${was}`; }
+    const total = rule.find((c) => c.f === 'total' && c.op === 'more'); id('what').hidden = !total;
+    if (total) { const list = [...new Set([200, 300, 400, 500, 750, total.v ?? 500])].sort((a, b) => a - b); id('steps').innerHTML = list.map((v) => { const r = copy(rule); r.find((c) => c.f === 'total' && c.op === 'more').v = v; const t = run(r); return `<tr><td><label><input class="ui-radio" type="radio" name="amount" value="${v}"${v === total.v ? ' checked' : ''}>${usd(v)}</label></td><td>${t.caught.length}</td><td>${t.needless.length}</td></tr>`; }).join(''); }
+    list(); state();
+  }
+  function list() {
+    const l = now[tab], some = l.slice(0, more ? 40 : 5);
+    id('note').textContent = !l.length ? { caught: 'This rule would not have caught any bad order.', needless: 'No good order would have been held.', missed: 'It would have caught every bad order.' }[tab] : { caught: 'These were charged back or refused later. The rule would have stopped them before they were packed.', needless: 'These were fine. Each would have waited for somebody to look at it.', missed: 'These went wrong and the rule lets them through. The reason is beside each.' }[tab];
+    id('list').hidden = !l.length; id('list').innerHTML = some.map((o) => (tab === 'missed' ? orderRow(o).replace('<span class="end">', `<span class="why">${esc(why(o))}</span><span class="end">`) : orderRow(o))).join('');
+    id('all').hidden = l.length <= 5; id('all').textContent = more ? 'Show fewer' : l.length > 40 ? 'Show 40' : `Show all ${l.length}`;
+  }
+  function state() { id('on').textContent = { on: 'On', watch: 'Watching until 11 Jan', off: 'Off' }[mode]; id('save').textContent = mode === 'on' ? 'Turn off rule' : 'Turn on rule'; id('save').classList.toggle('ui-btn--primary', mode !== 'on'); id('other').hidden = mode !== 'off'; id('other').parentElement.classList.toggle('ui-btn-group', mode === 'off'); }
+  const again = () => { more = false; draw(); clearTimeout(speak); speak = setTimeout(() => ui.say(`${now.caught.length} bad orders caught, ${now.needless.length} good orders held, ${now.missed.length} missed`), 700); };
+  function rows(focus) {
+    id('rows').innerHTML = rule.map((c, i) => `<div class="cond${c.op === 'between' ? ' is-wide' : ''}" data-cond="${i}"><span class="cond__lead">${i ? 'and' : 'If'}</span>${parts(c, `c${i}`)}<button class="ui-btn ui-btn--ghost ui-btn--icon cond__x" data-del="${i}" aria-label="Remove condition ${i + 1}">${icon('x', 'sm')}</button></div>`).join('');
+    if (focus) id(focus)?.focus({ focusVisible: false });
+  }
+  listen(id('rows'), (k) => rule[k], (k, redraw) => { if (redraw) rows(document.activeElement.id); again(); });
+  id('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (!b) return; rule.splice(+b.dataset.del, 1); rows('add'); again(); });
+  id('add').onclick = () => { rule.push({ f: '', op: '', v: null }); rows(`c${rule.length - 1}-f`); };
+  id('edit').onclick = () => { const open = id('editor').hidden; id('editor').hidden = !open; id('edit').setAttribute('aria-expanded', open); id('edit').textContent = open ? 'Close' : 'Change rule'; if (open) rows('c0-f'); else { rule = rule.filter((c) => c.f); rows(); } };
+  id('undo').onclick = () => { rule = copy(FIRST_TRY); rows(); again(); id('edit').focus(); };
+  id('steps').addEventListener('change', (e) => { rule.find((c) => c.f === 'total' && c.op === 'more').v = +e.target.value; rows(); again(); $('#steps input:checked').focus({ focusVisible: false }); });
+  $('.ui-figs').addEventListener('ui:change', (e) => { tab = e.detail.value; more = false; if (now) list(); });
+  id('all').onclick = () => { more = !more; list(); };
+  const set = (m, t) => { mode = m; state(); ui.toast(t, { kind: m === 'off' ? 'info' : 'good' }); };
+  id('save').onclick = () => (mode === 'on' ? set('off', 'Rule is off') : set('on', 'Rule is on for new orders'));
+  id('watch').onclick = id('watch2').onclick = () => set('watch', 'Watching new orders. Nothing is held');
+  const only = (x) => { for (const k of ['tried', 'wait', 'none']) id(k).hidden = k !== x; };
+  draw(); if (ui.state === 'changed') { $('[data-value="needless"]').click(); }
+  if (ui.state === 'running') { only('wait'); id('bar').value = 1140; id('wait-t').textContent = 'Trying the rule on past orders: 1,140 of 1,900'; }
+  if (ui.state === 'no-history') { only('none'); id('other').hidden = true; }
+})();
+</script>
+</body>
+</html>

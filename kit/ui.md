@@ -85,7 +85,8 @@ From the kit:
 | `--sp-1 2 3 4 5 6 8 10 12 16` | space: the number times 4px |
 | `--h-sm md lg xl` | control heights 28, 32, 36, 44; with a finger 36, 40, 44, 48 |
 | `--r-sm`, `--r-md`, `--r-lg` | corners: badge, control, card |
-| `--shadow` | what floats |
+| `--shadow`, `--scrim` | what floats; the shade over the page behind a dialog |
+| `--toast-bottom`, `--toast-width` | where toasts stand (24px) and how wide they are (360px), see [Messages](#messages) |
 | `--dur-1 2 3`, `--ease-out`, `--ease-spring` | 100, 180, 320 ms. Reduced motion is handled |
 | `--font-ui`, `--font-mono`, `--font-display` | |
 
@@ -126,11 +127,14 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 <button class="ui-btn ui-btn--primary">Send invoice</button>
 <button class="ui-btn"><i data-ui-icon="download"></i>Export</button>
 <button class="ui-btn ui-btn--icon" data-ui-tip="Edit" data-ui-tip-key="e"><i data-ui-icon="edit"></i></button>
-<button class="ui-btn ui-btn--primary" aria-busy="true"><span>Sending</span></button>
+<button class="ui-btn ui-btn--primary" aria-busy="true">Send</button>
+<button class="ui-btn ui-btn--primary ui-btn--spin" aria-busy="true">Sending</button>
+<button class="ui-btn ui-btn--done" aria-disabled="true"><i data-ui-icon="check"></i>Sent</button>
+<button class="ui-btn ui-btn--toggle" data-ui-press aria-pressed="true"><i data-ui-icon="star"></i>Following</button>
 
-<span class="ui-btn-group">
+<span class="ui-btn-group" id="split">
   <button class="ui-btn ui-btn--primary">Approve</button>
-  <button class="ui-btn ui-btn--primary ui-btn--icon" data-ui-menu="ways" data-ui-align="end" aria-label="Other ways to approve"><i data-ui-icon="chevron-down sm"></i></button>
+  <button class="ui-btn ui-btn--primary ui-btn--icon" data-ui-menu="ways" data-ui-align="end" data-ui-anchor="split" aria-label="Other ways to approve"><i data-ui-icon="chevron-down sm"></i></button>
 </span>
 <div class="ui-menu" id="ways" popover><button class="ui-menu__item"><span>Approve only</span></button></div>
 
@@ -139,14 +143,15 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
   <button class="ui-btn ui-btn--icon" data-ui-press aria-pressed="false" aria-label="Italic"><i data-ui-icon="italic"></i></button>
 </span>
 
-<span class="ui-segment" role="group" aria-label="View"><button aria-pressed="true">List</button><button aria-pressed="false">Board</button></span>
+<span class="ui-segment" role="group" aria-label="View"><button aria-pressed="true" data-value="list">List</button><button aria-pressed="false" data-value="board">Board</button></span>
 ```
 
 - Kinds: none, `--primary`, `--soft` (filled grey), `--ghost` (no line), `--danger`, `--danger-quiet` (red words, for delete in a page), `--link`.
 - Sizes: `--sm`, none, `--lg`, `--xl` (phone and sign-in), `--icon` (square), `--block` (full width).
-- `aria-busy="true"` swaps the words for a spinner and keeps the width; wrap the words in a `<span>`. Also stop a second press yourself.
+- `aria-busy="true"` swaps the words for a spinner and keeps the width and the name. A busy button takes no second press. With `ui-btn--spin` the spinner stands beside the words.
+- `ui-btn--done` is pale green, for "it worked". `ui-btn--toggle` shows `aria-pressed="true"` in the accent. A busy or done button may also have `aria-disabled="true"` and keeps its colour.
 - An icon button needs `aria-label` or `data-ui-tip` (which names it too).
-- `data-ui-press` turns `aria-pressed` on and off. `ui-segment` does it for you, one at a time, and sends `ui:change` with `detail.value`.
+- `data-ui-press` turns `aria-pressed` on and off. `ui-segment` does it for you, one at a time, and sends `ui:change` from the pressed button, with `detail.value`: its `value`, else its `data-value`, else its words.
 - `data-ui-copy="INV-2046"` or `data-ui-copy="#id"` copies, then says "Copied". `data-ui-toggle="id"` shows and hides an element.
 - `data-ui-key="mod+k"` on a button presses it with that key; on an input it focuses it. Plain letters are ignored while someone types. The tooltip shows the key.
 
@@ -232,9 +237,11 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 
 - Up to about 7 choices that matter: show them (radio, segment). 5 to 15 plain ones: `ui-select`. More, or people know the name: combobox. A date near today: `data-ui-date`; a date in the past (a birthday): three fields or typing.
 - **Every picker sends `ui:change`** from its outer element. Combobox: `detail.value`, `detail.chosen` (`[{ value, label, created }]`). Date box and calendar: `detail.value` as `2026-12-28` or `a/b`; the calendar also `from`, `to`, `done`.
+- `ui-check--lg`, `ui-radio--lg` and `ui-switch--lg` for a row or a card that is all about one choice. A read-only input looks read-only in a `ui-control` too.
+- The clear button and the fill of a slider follow `input.value = '...'` in your script.
 - Read `el.uiValue`; set quietly with `el.uiSet(value)`. An option's value is `data-value`, or its label; `data-label` overrides the label. After you change the options yourself call `el.uiRefresh()`.
 - Options from a slow search: `data-ui-remote`. You get `ui:query` with `detail.text`, put options in the listbox, call `el.uiRefresh()`.
-- `data-min`, `data-max`, `data-disabled="2026-12-25 2027-01-01"` limit a calendar; on a date box they go on the `<input>`.
+- `data-min`, `data-max`, `data-disabled="2026-12-25 2027-01-01"` limit a calendar; on a date box they go on the `<input>`. With `data-min`, a date typed without a year is the first one from that day on.
 - `data-text="{}%"` on an `<output for>` writes the slider's value. `ui-drop` sends `ui:files` with `detail.files`; `ui-drop--sm` is one row, `is-over` is the look while files hover.
 - `ui-token` outside a combobox: see [Labels](#labels-and-people). `ui-token--bad` for an address that is wrong.
 
@@ -325,7 +332,7 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
     <ul role="group"><li role="treeitem"><div class="ui-tree__row"><i data-ui-icon="file"></i><span>Quote.pdf</span><span class="ui-small ui-muted">62 KB</span></div></li></ul></li></ul>
 ```
 
-- Tabs show their panel (`aria-controls`) and send `ui:change` with `detail.value` (`data-value` or the id). The first is chosen unless one has `aria-selected="true"`. Arrow keys work. Links to other pages are `<a>` with `aria-current`, no `role`.
+- Tabs show their panel (`aria-controls`) and send `ui:change` with `detail.value` (`data-value` or the id). The first is chosen unless one has `aria-selected="true"`. Several tabs may name the same panel: it stays, and you fill it on `ui:change`. Left and right move between tabs, up and down only when they stand in a column. Too many for the width: the row scrolls, fades at that side and shows the chosen one. Links to other pages are `<a>` with `aria-current`, no `role`.
 - `ui-figs`: **figures that are also the filter.** Use them instead of tabs when the number is the reason to press. They work as tabs do.
 - `ui-steps`: `is-done`, `aria-current="step"`, `is-bad`; `--down` for a vertical list. On a phone only the current step keeps its words.
 - The tree has arrow keys, opens and closes, and sends `ui:change` with the node's `data-value`.
@@ -415,7 +422,7 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 ```
 
 - Rows: `--compact` 36px, none 44px, `--roomy` 56px. Rows with a second line grow to 52px. `ui-table--card` inside a `ui-card`.
-- **On a phone** (`ui-table--reflow`, in a `ui-tablewrap`, when the wrap is under 640px) each row becomes a card. Say where each cell goes: `data-m="check|title|meta|end|meta-end|status|status-end"`. A cell without `data-m` is not shown. For a table that must stay a table use `ui-tablewrap--scroll` with `is-pin` on the first column.
+- **On a phone** (`ui-table--reflow`, in a `ui-tablewrap`, when the wrap is under 640px) each row becomes a card. Say where each cell goes: `data-m="check|title|meta|end|meta-end|status|status-end"`. A cell without `data-m` is not shown. 640px is the width of the wrap, not of the window: in a narrow column a table reflows on a desktop too. For a table that must stay a table use `ui-tablewrap--scroll` with `is-pin` on the first column.
 - **Group by day** with `ui-table__group` rows. Sorting hides the groups; the third press brings them back.
 - `data-ui-select="bulkbar-id"` runs the check boxes, Shift-click and the bar, and sends `ui:select` with `detail.rows`. `data-ui-cover` on the bar hides the table head under it. `data-ui-sort` sorts on what a cell shows, or on its `data-value`.
 - `ui-table__expand` is a row that opens under another: `<tr class="ui-table__expand" id="x1" hidden><td colspan="4">`, opened by a button with `data-ui-toggle="x1"`.
@@ -488,9 +495,12 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 <div class="ui-popover" id="share" popover><div class="ui-field"><label class="ui-label" for="s1">Share by email</label><input class="ui-input" id="s1"></div><button class="ui-btn" data-ui-close>Send invitation</button></div>
 ```
 
-- A menu holds actions, a popover holds anything else. They find their place, close on Escape and outside, and give the focus back. `data-ui-align="end"` lines up the right edges; `ui-popover--flush` has no padding.
+- A menu holds actions, a popover holds anything else. They find their place, close on Escape and outside, and give the focus back. `data-ui-align="end"` lines up the right edges; `data-ui-anchor="id"` lines up with something larger than the button, such as its `ui-btn-group`; `ui-popover--flush` has no padding.
+- Several buttons may share one menu or popover: it moves to the button that is pressed. When the content changes while it is open, it finds its place again.
+- The focus goes to the first control of a popover, or to what has `autofocus`. If that control pays or sends something, put `autofocus` on the popover itself.
+- `ui-menu__end` is for a time, a price or a count at the end of an item. `data-words="invoice bill"` on an item adds words that its search finds.
 - Arrow keys, Home, End, first letter, submenus (right and left) all work. Listen with a plain `click` on the item.
-- `ui-menu--sheet` comes up from the bottom on a phone. Use it for menus with 4 or more actions.
+- `ui-menu--sheet` and `ui-popover--sheet` come up from the bottom on a phone. Use the first for menus with 4 or more actions, the second for a calendar or a small form.
 - What right-click offers must also be reachable from a visible button.
 
 ## Dialogs, drawers, sheets
@@ -507,7 +517,8 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 
 - Sizes: `--sm` 400, none 480, `--lg` 720, `--xl` 1040. `--drawer` from the right, with `--left` from the left. `--sheet` is a dialog on a desktop and a bottom sheet on a phone, pulled down by its `ui-sheet__grip`. `--full` fills a phone.
 - `data-ui-close="delete"` closes with that answer: `dialog.addEventListener('close', () => dialog.returnValue === 'delete')`. Escape, the cross and a press outside give `''`.
-- `data-ui-strict`: a press outside does not close it. Use it when typed work would be lost.
+- `data-ui-strict`: a press outside does not close it. Use it when typed work would be lost. To ask first instead: `ui:dismiss` is sent before a press outside or on the handle closes it, and `e.preventDefault()` keeps it open. Escape sends the browser's own `cancel`.
+- After closing, the focus goes back to the button that opened it, or to its new copy if you drew it again (same id, or same `data-` attributes and words), or to its neighbour. If you move the focus yourself, yours counts.
 - In script: `ui.open('del')`, `ui.close('del')`. `ui:open` is sent when it opens: fill it then. In the foot `is-start` pushes a button to the left.
 - `autofocus` goes on the safe button of a dangerous question, and on the first field of a form.
 
@@ -542,7 +553,11 @@ input.oninput = () => { list.innerHTML = rows(input.value); nav.refresh(); };
 
 - Next to a field: `ui-error`. About a part of the page: `ui-alert` (`--info --good --warn --bad`; `ui-alert--banner` runs edge to edge). About the whole app: `ui-banner` (`--bad`). Something just happened: toast.
 - `data-ui-dismiss` closes the alert, banner, toast, chip or token it is in.
-- A toast stays 6 seconds, waits while pointed at, and is read out. Never the only place for an error that needs work. Kinds `good`, `bad`, `warn`, `info`; `ms: 0` keeps it until it is closed.
+- A toast stays 6 seconds, waits while the pointer or the focus is on it, and is read out. Never the only place for an error that needs work. Kinds `good`, `bad`, `warn`, `info`; `ms: 10000` for an Undo that matters; `ms: 0` keeps it until it is closed.
+- **Only the newest Undo stays.** A toast with an `action` takes away the earlier ones with an action, because they would bring back a state that is gone. `replace: false` keeps them side by side (each undoes its own thing), `replace: true` clears all earlier toasts, `replace: 'saved'` only the earlier one with that name. `ui.toast.clear()` clears all.
+- **Toasts keep off what stands at the bottom**: `ui-savebar`, `ui-tabbar`, the foot of a sheet or drawer, anything fixed or sticky there, a reply box in a page that does not scroll. Your own bar in the flow: give it `data-ui-foot`. They can still cover the last rows of a list: leave room under it.
+- Elsewhere: `at: 'top'`, `'left'`, `'center'` or two of them (`'top center'`) for one toast, `<html data-ui-toasts="left">` for all, `--toast-bottom: 84px` for the distance, `width: 280` or `--toast-width` for the width.
+- Where toasts live is itself an open popover. To ask "is something open?" test `.ui-menu:popover-open, .ui-popover:popover-open`, not every `:popover-open`.
 
 ## Empty, loading, progress
 
@@ -586,7 +601,7 @@ Each entry in `states` after the first opens with `?state=`, and must look diffe
 <div data-ui-when="empty" hidden>the empty state</div>
 ```
 
-`ui.state` is the name (`default` without one). `ui.setState('empty')` switches, and `ui:state` is sent on `document`. Put `hidden` on what is not in the default, so nothing flashes.
+`ui.state` is the name (`default` without one). `ui.setState('empty')` switches, and `ui:state` is sent on `document`. It is also sent once at the start, before pickers and menus are set up: apply your state there or from `ui.state`, not both. Calls such as `el.uiSet()` go in `queueMicrotask(() => ...)`. Put `hidden` on what is not in the default, so nothing flashes.
 
 ## Script: window.ui
 
@@ -597,17 +612,17 @@ Each entry in `states` after the first opens with `?state=`, and must look diffe
 | `matches(text, query)`, `mark(text, query)` | every word of the query is in the text; the text with `<mark>` around hits, already escaped |
 | `keyText('mod+k')`, `isKey(event, 'mod+k')` | write a key, test for a key |
 | `open(id, by)`, `close(id, value)` | dialog |
-| `show(el, by, { align, side, width, at: { x, y }, manual })`, `hide(el)`, `place(el, by, o)` | float any element beside another, or at a point (a text cursor) |
+| `show(el, by, { align, side, width, at: { x, y }, from, manual })`, `hide(el)`, `place(el, by, o)` | float any element beside another, or at a point (a text cursor); `from` is another element to line up with |
 | `listbox(input, list, options)` | see [Command panel](#command-panel) |
-| `toast(text, { kind, action, onAction, ms })` | |
+| `toast(text, { kind, action, onAction, ms, replace, at, width })`, `toast.clear()` | gives you the element; `.remove()` takes it away |
 | `chart(figure, spec)` | |
 | `money(1234.5)`, `money(n, '')` | `$1,234.50`, with a real minus sign |
-| `date.today() .parse(text) .text(d) .iso(d) .fromIso(s) .addDays(d, n) .addMonths(d, n) .MONTHS .DAYS` | days, without the time zone traps |
+| `date.today() .parse(text, from) .text(d) .iso(d) .fromIso(s) .addDays(d, n) .addMonths(d, n) .MONTHS .DAYS` | days, without the time zone traps |
 | `say(text)` | read out by a screen reader |
 | `emit(el, type, detail)`, `enhance(el)` | your own event; set up markup outside the page body's reach (rarely needed) |
 | `state`, `setState(name)` | demo states |
 
-Events, all bubbling, all with `detail`: `ui:change` `ui:select` `ui:query` `ui:files` `ui:active` `ui:open` `ui:state`.
+Events, all bubbling, all with `detail`: `ui:change` `ui:select` `ui:query` `ui:files` `ui:active` `ui:open` `ui:dismiss` `ui:state`.
 An element with an id is not a safe global when the name is taken (`name`, `status`, `top`): use `document.getElementById`.
 
 In a frame on another page `focus()` and `scrollIntoView()` scroll only the demo, never the page around it: `demo.js` does that. `hf.on('theme', fn)` tells you when the theme changes (a canvas needs it), `hf.paused` and `hf.on('pause')` when to stop moving, `hf.announce()` is `ui.say()`.
@@ -619,7 +634,7 @@ The same file has to be right at 360 to 1600px. With a finger or under 640px the
 - Under 860px: no sidebar, one column. Under 640px: tables turn into cards, menus and dialogs into sheets, if you asked for it.
 - Own small buttons: `min-height: 44px` under 640px.
 - Nothing may need hover. Nothing may scroll sideways except a strip that shows it does (tabs, a pinned table).
-- The main action near the thumb: a sticky bar at the bottom, or a sheet foot.
+- The main action near the thumb: a sticky bar at the bottom, or a sheet foot. With `ui-savebar` a focused field scrolls clear of it; for your own bar set `scroll-padding-bottom` on `html`.
 
 ## Before you finish
 

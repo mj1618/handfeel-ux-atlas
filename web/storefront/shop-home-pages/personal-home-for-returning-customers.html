@@ -15,7 +15,7 @@
 .first { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 24px; align-items: stretch; }
 .low { border: 1px solid var(--line); border-radius: var(--r-lg); } .low li { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto auto; align-items: center; gap: 16px; padding: 16px; border-bottom: 1px solid var(--line); } .low .lines__pic { width: 88px; height: 88px; } .low b { display: block; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .low__all { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; }
 .way { position: relative; display: grid; grid-template-rows: 1fr auto; border-radius: var(--r-lg); background: var(--tile); overflow: hidden; } .way .art { height: 190px; } .way div { padding: 0 16px 16px; } .way .ui-muted { color: var(--text); } .way h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
-.again { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; } .again li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto auto auto; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .again .lines__pic { width: 56px; height: 56px; } .noend { width: 28px; } .again a { min-height: 24px; padding: 2px 0; color: inherit; text-decoration: none; } .again a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.again { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; } .again li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto auto auto; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .again .lines__pic { width: 56px; height: 56px; } .noend { width: 28px; } .low li > .ui-btn { min-width: 82px; } .again a { min-height: 24px; padding: 2px 0; color: inherit; text-decoration: none; } .again a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .uses { display: flex; flex-wrap: wrap; gap: 4px 12px; } .fits .shelf__head p { display: flex; gap: 8px; }
 .dogform { display: grid; grid-template-columns: 1fr 1fr 160px auto; gap: 16px; align-items: start; max-width: 860px; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); } .dogform .ui-btn { margin-top: 26px; }
 .signin { display: grid; grid-template-columns: minmax(0, 1fr) 260px; align-items: center; gap: 24px; padding: 0 0 0 32px; border-radius: var(--r-lg); background: var(--tile); overflow: hidden; } .signin h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; } .signin > div { display: grid; gap: 12px; justify-items: start; padding-block: 28px; }
@@ -23,7 +23,7 @@
 @media (max-width: 720px) {
   .hello h1 { font-size: 24px; line-height: 32px; } .low li { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px; } .low .lines__pic { width: 64px; height: 64px; grid-row: span 2; } .low li > .ui-num { grid-area: 2 / 2; } .low li > .ui-btn { grid-area: 2 / 3; } .low li > div { grid-column: 2 / -1; } .low__all { padding: 12px; } .low__all .ui-btn { flex: 1; } .low__all p { display: none; }
   .again li { gap: 8px 10px; grid-template-columns: 48px minmax(0, 1fr) auto auto auto; } .again .lines__pic { width: 48px; height: 48px; } .dogform { grid-template-columns: minmax(0, 1fr); padding: 16px; } .dogform .ui-btn { width: 100%; } .signin { grid-template-columns: minmax(0, 1fr); padding: 0 16px; } .signin .art { display: none; } .signin h1 { font-size: 24px; line-height: 32px; } .signin .ui-btn { width: 100%; }
-  .again .ui-two { white-space: normal; } .again .ui-two > * { white-space: normal; }
+  .noend { width: var(--h-sm); } .again .ui-two { white-space: normal; } .again .ui-two > * { white-space: normal; }
 }
 
 /* ==== Shared by all options of this type ==== */
@@ -91,7 +91,7 @@ main:focus, h1:focus { outline: none; }
 .is-inner .only-home { display: none !important; }
 
 .shelf__end > .ui-link, .often .ui-link, .wears .ui-link, .way .ui-link { display: inline-flex; align-items: center; min-height: 24px; }
-#sizes { min-width: 256px; } #sizes .ui-menu__item { white-space: nowrap; }
+#sizes { min-width: 256px; } #sizes .ui-menu__item { white-space: nowrap; gap: 16px; } #sizes .ui-small { margin-left: auto; }
 /* ---- Pictures: flat drawings, coloured from the theme. --ink and --paper stay dark and light in every theme. ---- */
 :root { --ink: var(--text); --paper: var(--surface); --tile: color-mix(in oklab, color-mix(in oklab, var(--c4) 60%, var(--c2)) 9%, var(--surface-2)); --shade: color-mix(in oklab, var(--ink) 14%, var(--tile)); }
 :root[data-dark] { --ink: var(--bg); --paper: color-mix(in oklab, var(--text) 88%, var(--bg)); }
@@ -411,11 +411,12 @@ function dialog(id, title, body) { return '<dialog class="ui-dialog" id="' + id 
 
 /* ---- Basket ---- */
 var basket = [];
+function told(text) { $$('.ui-toast').forEach(function (t) { if (/See basket/.test(t.textContent)) t.remove(); }); ui.toast(text, { action: 'See basket', onAction: function () { ui.open('basket'); } }); }
 function add(id, size, n) {
   var g = BY[id], key = id + '|' + (size || ''), l = basket.find(function (x) { return x.key === key; });
   if (l) l.n += n || 1; else basket.push({ key: key, g: g, size: size, n: n || 1 });
   drawBasket();
-  ui.toast(g.name + ', ' + (g.colours.length ? g.colour + (size ? ', ' + size.split(',')[0] : '') + ' ' : '') + 'added, ' + gbp(g.price), { action: 'See basket', onAction: function () { ui.open('basket'); } });
+  told(g.name + ', ' + (g.colours.length ? g.colour + (size ? ', ' + size.split(',')[0] : '') + ' ' : '') + 'added, ' + gbp(g.price));
 }
 function drawBasket() {
   var n = basket.reduce(function (a, l) { return a + l.n; }, 0), sum = basket.reduce(function (a, l) { return a + l.n * l.g.price; }, 0), left = 60 - sum;
@@ -424,6 +425,7 @@ function drawBasket() {
     : '<ul class="lines">' + basket.map(function (l, i) { return '<li><span class="lines__pic">' + pic(l.g) + '</span><span class="ui-two ui-two--wrap"><span>' + ui.escape(l.g.name) + '</span><small>' + (l.g.colours.length ? cap(l.g.colour) : gbp(l.g.price) + ' each') + (l.size ? ', ' + l.size.split(',')[0] : '') + '</small></span><span class="ui-num">' + gbp(l.g.price * l.n) + '</span><span class="lines__n"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-less="' + i + '" aria-label="One fewer ' + ui.escape(l.g.name) + '">' + ui.icon(l.n > 1 ? 'minus' : 'trash', 'sm') + '</button><span class="ui-num">' + l.n + '</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-more="' + i + '" aria-label="One more ' + ui.escape(l.g.name) + '">' + ui.icon('plus', 'sm') + '</button></span></li>'; }).join('') + '</ul>';
   $('#bfoot').hidden = !n;
   $('#bfoot').innerHTML = '<div class="sum"><dl class="ui-totals"><dt>Goods</dt><dd>' + gbp(sum) + '</dd><dt>Delivery</dt><dd>' + (left > 0 ? '£4.50' : 'Free') + '</dd></dl><p class="ui-small ui-muted">' + (left > 0 ? gbp(left) + ' more and delivery is free.' : 'You are over £60, so delivery is free.') + '</p><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-checkout>Go to checkout</button></div>';
+  ui.emit(document, 'shop:basket');
 }
 
 /* ---- Account: signed out until somebody signs in. The orders are the same in every option ---- */
@@ -545,6 +547,7 @@ document.addEventListener('click', function (e) {
 }, true);
 document.addEventListener('click', function (e) {
   var b = e.target.closest('button, a'); if (!b) return; var d = b.dataset, g;
+  if (b.matches('.bar__brand')) { kept = 0; if (!was) scrollTo(0, 0); ui.emit(document, 'shop:start'); }
   if (d.add) add(d.add);
   else if (d.pick) { g = BY[d.pick]; add(d.pick, g.sizes[+d.n]); }
   else if (d.again) { g = BY[d.again]; add(d.again, g.sizes ? g.sizes[+d.n] : ''); }
@@ -597,6 +600,13 @@ tone(); hf.on('theme', tone);
       + general(orders ? 'New and in the sale' : 'Best sellers this week')
       + '<p class="uses ui-muted ui-small">' + (bought && (use.orders || use.dog) ? 'This page uses ' + [use.orders ? 'your ' + ORDERS.length + ' orders' : '', use.dog ? 'Biscuit’s size' : ''].filter(Boolean).join(' and ') + '. ' : bought ? 'This page uses nothing about you. ' : 'This page uses only what you tell it. ') + '<button class="ui-link linkish" type="button" data-ui-dialog="uses">Change what it uses</button></p>';
   }
+  /* What is already in the basket is not added twice: the row says so, and the filled button takes only the rest */
+  function missing() { return LOW.filter(function (x) { return hidden.indexOf(x[0]) < 0 && !basket.some(function (l) { return l.key === x[0] + '|'; }); }); }
+  function markLow() {
+    var t = missing(), all = $('[data-both]');
+    $$('.low [data-add]').forEach(function (b) { var g = BY[b.dataset.add], left = t.some(function (x) { return x[0] === g.id; }); b.innerHTML = ui.icon(left ? 'plus' : 'check', 'sm') + (left ? 'Add' : 'Added'); b.setAttribute('aria-label', left ? 'Add ' + g.name + ' to the basket' : g.name + ' is in the basket. Add one more'); });
+    if (all) all.textContent = !t.length ? 'See basket' : t.length === 1 ? 'Add ' + BY[t[0][0]].name.split(',')[0].toLowerCase() + ', ' + gbp(BY[t[0][0]].price) : 'Add both, ' + gbp(t.reduce(function (a, x) { return a + BY[x[0]].price; }, 0));
+  }
   function dogForm() {
     return '<section class="part" aria-labelledby="dog-t"><h2 id="dog-t">Tell us about your dog, and we show what fits</h2><form class="dogform" id="dogform" novalidate><div class="ui-field"><label class="ui-label" for="dn">Name</label><input class="ui-input" id="dn" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="ds">Shape</label><span class="ui-select"><select id="ds"><option value="lean">Lean, like a whippet</option><option value="long">Long, like a dachshund</option><option value="sturdy">Sturdy, like a terrier</option></select></span></div><div class="ui-field"><label class="ui-label" for="db">Back length</label><div class="ui-control"><input class="ui-input" id="db" inputmode="numeric" aria-describedby="db-e"><span class="ui-control__affix">cm</span></div><p class="ui-error" id="db-e" hidden><i data-ui-icon="alert sm"></i><span>A number from 30 to 62</span></p></div><button class="ui-btn ui-btn--primary">Show what fits</button></form><p class="ui-small ui-muted"><button class="ui-link linkish" type="button" data-ui-dialog="sizes-help">How to measure</button></p></section>';
   }
@@ -607,10 +617,11 @@ tone(); hf.on('theme', tone);
   function stranger() {
     return '<section class="signin"><div><h1>Bought from us before?</h1><p>Sign in and your usual items are one press away, in the right size.</p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-signin>Sign in as nell@fairbairn.example</button><p class="ui-small ui-muted">You do not need an account to buy.</p></div>' + ART.draw('bag', 'navy') + '</section>' + general('Best sellers this week');
   }
-  function draw() { $('#parts').innerHTML = me ? known() : stranger(); if ($('#inner')) wireShelves(); }
+  function draw() { $('#parts').innerHTML = me ? known() : stranger(); markLow(); if ($('#inner')) wireShelves(); }
+  document.addEventListener('shop:basket', markLow);
   document.addEventListener('shop:sign', function () { draw(); scrollTo(0, 0); });
   document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-both]')) { LOW.forEach(function (x) { basket.push({ key: x[0] + '|', g: BY[x[0]], n: 1 }); }); var m = {}; basket = basket.filter(function (l) { if (m[l.key]) { m[l.key].n += l.n; return false; } return (m[l.key] = l); }); drawBasket(); ui.toast('Dried sprats and paw balm added, £21.50', { action: 'See basket', onAction: function () { ui.open('basket'); } }); }
+    if (e.target.closest('[data-both]')) { var t = missing(); if (!t.length) ui.open('basket'); else if (t.length === 1) add(t[0][0]); else { t.forEach(function (x) { basket.push({ key: x[0] + '|', g: BY[x[0]], n: 1 }); }); drawBasket(); told('Dried sprats and paw balm added, £21.50'); } }
     var h = e.target.closest('[data-hide]'); if (h) { var id = h.dataset.hide; hidden.push(id); draw(); ui.toast(BY[id].name + ' is off this page', { kind: 'info', action: 'Undo', onAction: function () { hidden = hidden.filter(function (x) { return x !== id; }); draw(); var b = $('[data-hide="' + id + '"]') || $('[data-both]'); if (b) b.focus({ preventScroll: true }); } }); var n = $('.again [data-hide]') || $('.again a'); if (n) n.focus({ preventScroll: true }); }
   });
   document.addEventListener('change', function (e) { if (e.target.id === 'use-orders') { use.orders = e.target.checked; draw(); } if (e.target.id === 'use-dog') { use.dog = e.target.checked; draw(); } });

@@ -22,6 +22,7 @@
 body:not(.is-inner):not(.past) :is(#barfind, .bar__search) { visibility: hidden; }
 @media (max-width: 1100px) { .two { grid-template-columns: minmax(0, 1fr); gap: 40px; } .aisles { columns: 2; column-gap: 24px; } .aisles li { break-inside: avoid; } .aisles li:first-child a { border-top: 0; } }
 @media (max-width: 720px) { .ask { padding: 24px 0; } .ask h1 { font-size: 24px; line-height: 32px; } .fit { grid-template-columns: minmax(0, 1fr); gap: 16px; } .fit__pic { height: 190px; } .fit__form > .ui-btn { width: 100%; justify-self: stretch; } .dim text { font-size: 14px; } .aisles li a { min-height: 48px; } .often { gap: 0 16px; } .often > .ui-muted { flex-basis: 100%; text-align: center; } .often a { min-height: 40px; display: inline-flex; align-items: center; } .big .find__list { max-height: 300px; } }
+#found-t { scroll-margin-top: 88px; }
 
 /* ==== Shared by all options of this type ==== */
 /* ---- The shop's frame ---- */
@@ -88,7 +89,7 @@ main:focus, h1:focus { outline: none; }
 .is-inner .only-home { display: none !important; }
 
 .shelf__end > .ui-link, .often .ui-link, .wears .ui-link, .way .ui-link { display: inline-flex; align-items: center; min-height: 24px; }
-#sizes { min-width: 256px; } #sizes .ui-menu__item { white-space: nowrap; }
+#sizes { min-width: 256px; } #sizes .ui-menu__item { white-space: nowrap; gap: 16px; } #sizes .ui-small { margin-left: auto; }
 /* ---- Pictures: flat drawings, coloured from the theme. --ink and --paper stay dark and light in every theme. ---- */
 :root { --ink: var(--text); --paper: var(--surface); --tile: color-mix(in oklab, color-mix(in oklab, var(--c4) 60%, var(--c2)) 9%, var(--surface-2)); --shade: color-mix(in oklab, var(--ink) 14%, var(--tile)); }
 :root[data-dark] { --ink: var(--bg); --paper: color-mix(in oklab, var(--text) 88%, var(--bg)); }
@@ -420,11 +421,12 @@ function dialog(id, title, body) { return '<dialog class="ui-dialog" id="' + id 
 
 /* ---- Basket ---- */
 var basket = [];
+function told(text) { $$('.ui-toast').forEach(function (t) { if (/See basket/.test(t.textContent)) t.remove(); }); ui.toast(text, { action: 'See basket', onAction: function () { ui.open('basket'); } }); }
 function add(id, size, n) {
   var g = BY[id], key = id + '|' + (size || ''), l = basket.find(function (x) { return x.key === key; });
   if (l) l.n += n || 1; else basket.push({ key: key, g: g, size: size, n: n || 1 });
   drawBasket();
-  ui.toast(g.name + ', ' + (g.colours.length ? g.colour + (size ? ', ' + size.split(',')[0] : '') + ' ' : '') + 'added, ' + gbp(g.price), { action: 'See basket', onAction: function () { ui.open('basket'); } });
+  told(g.name + ', ' + (g.colours.length ? g.colour + (size ? ', ' + size.split(',')[0] : '') + ' ' : '') + 'added, ' + gbp(g.price));
 }
 function drawBasket() {
   var n = basket.reduce(function (a, l) { return a + l.n; }, 0), sum = basket.reduce(function (a, l) { return a + l.n * l.g.price; }, 0), left = 60 - sum;
@@ -433,6 +435,7 @@ function drawBasket() {
     : '<ul class="lines">' + basket.map(function (l, i) { return '<li><span class="lines__pic">' + pic(l.g) + '</span><span class="ui-two ui-two--wrap"><span>' + ui.escape(l.g.name) + '</span><small>' + (l.g.colours.length ? cap(l.g.colour) : gbp(l.g.price) + ' each') + (l.size ? ', ' + l.size.split(',')[0] : '') + '</small></span><span class="ui-num">' + gbp(l.g.price * l.n) + '</span><span class="lines__n"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-less="' + i + '" aria-label="One fewer ' + ui.escape(l.g.name) + '">' + ui.icon(l.n > 1 ? 'minus' : 'trash', 'sm') + '</button><span class="ui-num">' + l.n + '</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-more="' + i + '" aria-label="One more ' + ui.escape(l.g.name) + '">' + ui.icon('plus', 'sm') + '</button></span></li>'; }).join('') + '</ul>';
   $('#bfoot').hidden = !n;
   $('#bfoot').innerHTML = '<div class="sum"><dl class="ui-totals"><dt>Goods</dt><dd>' + gbp(sum) + '</dd><dt>Delivery</dt><dd>' + (left > 0 ? '£4.50' : 'Free') + '</dd></dl><p class="ui-small ui-muted">' + (left > 0 ? gbp(left) + ' more and delivery is free.' : 'You are over £60, so delivery is free.') + '</p><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-checkout>Go to checkout</button></div>';
+  ui.emit(document, 'shop:basket');
 }
 
 /* ---- Account: signed out until somebody signs in. The orders are the same in every option ---- */
@@ -554,6 +557,7 @@ document.addEventListener('click', function (e) {
 }, true);
 document.addEventListener('click', function (e) {
   var b = e.target.closest('button, a'); if (!b) return; var d = b.dataset, g;
+  if (b.matches('.bar__brand')) { kept = 0; if (!was) scrollTo(0, 0); ui.emit(document, 'shop:start'); }
   if (d.add) add(d.add);
   else if (d.pick) { g = BY[d.pick]; add(d.pick, g.sizes[+d.n]); }
   else if (d.again) { g = BY[d.again]; add(d.again, g.sizes ? g.sizes[+d.n] : ''); }
@@ -591,18 +595,18 @@ tone(); hf.on('theme', tone);
   $('#rest').innerHTML = shelf('Winter sale', ['See all ' + SALE.length, '#/sale'], ids(['fell-brick', 'hollow-plum', 'scree-mustard', 'rope12-plum', 'bolster-navy', 'pouch-brick', 'hound-sea', 'blanket-plum']), { note: 'Ends ' + SALE_END + ' at midnight' }) + facts();
   var shape = '', typed = false;
   function num() { var t = $('#back').value.trim(); return t ? parseFloat(t.replace(',', '.')) : NaN; }
-  function size() { var n = num(); return isNaN(n) ? -1 : n < 28 || n > 64 ? 9 : n < 38.5 ? 0 : n < 50.5 ? 1 : 2; }
+  function size() { var n = num(); return isNaN(n) ? -1 : n < 30 || n > 62 ? 9 : n < 38.5 ? 0 : n < 50.5 ? 1 : 2; }
   function fits() { var s = size(), u = $('#use').value; if (s === 9) return []; return byRank(inCat('coats').filter(function (g) { return !g.gone && (!shape || has(g, shape)) && (!u || has(g, u)) && (s < 0 || g.out.indexOf(s) < 0); })); }
   function draw() {
     var n = fits().length, cm = num(), b = shape || 'lean', line = { lean: [60, 158, 76], long: [48, 172, 98], sturdy: [58, 160, 74] }[b];
     $('#fitpic').innerHTML = '<svg class="art" viewBox="0 0 240 226" style="--p:var(--moss)" role="img" aria-label="' + (cm ? 'Back length ' + cm + ' centimetres' : 'Where to measure the back') + '">' + ART.dogs[b]('') + '<g class="dim"><path d="M' + line[0] + ' ' + line[2] + 'H' + line[1] + 'M' + line[0] + ' ' + (line[2] - 5) + 'v18M' + line[1] + ' ' + (line[2] - 5) + 'v14"/><text x="' + (line[0] + line[1]) / 2 + '" y="' + (line[2] - 8) + '">' + (cm ? cm + ' cm' + (size() < 9 ? ', size ' + 'SML'[size()] : '') : 'Back length') + '</text></g></svg>';
-    $('#fitgo').textContent = n ? 'Show ' + plural(n, 'coat') : 'No coat in this size';
+    $('#fitgo').textContent = n ? 'Show ' + plural(n, 'coat') : size() === 9 ? 'No size fits. See what we can do' : 'No coat for this weather';
     if (!$('#found').hidden) results2();
   }
   function results2() {
     var l = fits(), s = size();
     $('#found').innerHTML = '<header><h2 class="ui-title" id="found-t" tabindex="-1">' + (l.length ? plural(l.length, 'coat fits', 'coats fit') + (s >= 0 && s < 9 ? ' in size ' + 'SML'[s] : '') : 'No coat fits this back length') + '</h2>' + (l.length ? '<p class="ui-muted">' + [$('#breed').value, num() ? num() + ' cm' : '', $('#use').value ? $('#use').selectedOptions[0].text : ''].filter(Boolean).join(', ') + '</p>' : '') + '<button class="ui-btn ui-btn--ghost" type="button" id="unfit">Clear</button></header>'
-      + (l.length ? '<ul class="grid">' + l.slice(0, fitShown).map(function (g) { return card(g); }).join('') + '</ul>' + (l.length > fitShown ? '<div class="more"><button class="ui-btn" type="button" id="fitmore">Show ' + (l.length - fitShown) + ' more</button></div>' : '') : '<p>' + (s === 9 ? 'Our coats are for backs from 28 to 64 cm. For other sizes the workshop makes one to measure, from £140. <button class="ui-link linkish" type="button" data-ui-dialog="contact">Call or write to us</button>' : 'Try another weather.') + '</p>');
+      + (l.length ? '<ul class="grid">' + l.slice(0, fitShown).map(function (g) { return card(g); }).join('') + '</ul>' + (l.length > fitShown ? '<div class="more"><button class="ui-btn" type="button" id="fitmore">Show ' + (l.length - fitShown) + ' more</button></div>' : '') : '<p>' + (s === 9 ? 'Our coats are for backs from 30 to 62 cm. For other sizes the workshop makes one to measure, from £140. <button class="ui-link linkish" type="button" data-ui-dialog="contact">Call or write to us</button>' : 'Try another weather.') + '</p>');
     if (s >= 0 && s < 9) $$('#found [data-size]').forEach(function (b) { b.outerHTML = '<button class="ui-btn ui-btn--sm" type="button" data-again="' + b.dataset.size + '" data-n="' + s + '" aria-label="Add ' + BY[b.dataset.size].name + ', ' + BY[b.dataset.size].colour + ', size ' + 'SML'[s] + '">' + ui.icon('plus', 'sm') + 'Add ' + 'SML'[s] + '</button>'; });
   }
   var fitShown = 8;
@@ -610,11 +614,10 @@ tone(); hf.on('theme', tone);
   $('#back').addEventListener('input', function () { typed = !!this.value.trim(); draw(); }); $('#use').addEventListener('change', draw);
   $('#fitform').addEventListener('submit', function (e) { e.preventDefault(); fitShown = 8; $('#found').hidden = false; results2(); var t = $('#found-t'); t.scrollIntoView({ block: 'start', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); t.focus({ preventScroll: true }); });
   $('#found').addEventListener('click', function (e) { if (e.target.closest('#fitmore')) { fitShown = 99; results2(); $$('#found .card__name')[8].focus({ preventScroll: true }); } if (e.target.closest('#unfit')) { $('#found').hidden = true; $('#fitform').reset(); $('#breedbox').uiSet(''); shape = ''; typed = false; draw(); $('#breed').focus(); } });
-  $('#found').style.scrollMarginTop = '80px';
   draw(); frame();
   var s = wireSearch($('#q'), $('#qlist'), { float: true });
   new IntersectionObserver(function (e) { document.body.classList.toggle('past', !e[0].isIntersecting); }, { rootMargin: '-64px 0px 0px' }).observe($('.big'));
-  document.addEventListener('shop:route', function (e) { var h = decodeURIComponent(location.hash); $('#barq').value = h.indexOf('#/s/') ? '' : h.slice(4); });
+  document.addEventListener('shop:route', function (e) { var h = decodeURIComponent(location.hash); $('#barq').value = h.indexOf('#/s/') ? '' : h.slice(4); if (!e.detail.home) $('#q').value = ''; });
   addEventListener('load', function () {
     var q = { suggesting: 'wax', nothing: 'raincaot' }[ui.state]; if (q) { $('#q').value = q; $('#q').focus(); s.open(); }
     if (ui.state === 'fits') { $('#breedbox').uiSet(BREEDS[15]); shape = 'lean'; $('#back').value = 48; $('#use').value = 'rain'; $('#found').hidden = false; draw(); }
