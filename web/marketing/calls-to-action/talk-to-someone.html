@@ -29,6 +29,7 @@
   @media (max-width: 640px) { .fine .ui-link, .lnk { padding: 12px 0; margin-block: -10px; } .fine .ui-link:focus-visible, .lnk:focus-visible { outline-offset: -8px; } .there .ui-btn--primary { width: 100%; } }
   .talk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-8) 64px; align-items: start; padding-block: 48px 64px; }
   .talk .lead { margin-top: var(--sp-3); font-size: var(--fs-16); line-height: 24px; } .talk .ui-person { margin-block: var(--sp-6) var(--sp-5); }
+  .write { margin-top: var(--sp-5); }
   .pane { min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); } .pane > div, .pane form { display: grid; gap: var(--sp-5); }
   .day h4 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .times { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--sp-2); } .times .ui-btn { font-variant-numeric: tabular-nums; }
   .picked { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px var(--sp-4); }
@@ -43,7 +44,7 @@
 <main class="wrap talk">
   <div><h2 class="big" id="h">Not sure it fits? Ask Odile</h2><p class="lead">Fifteen minutes on the phone. Tell her how you invoice today and she says honestly whether Ledgerwren is better.</p>
     <span class="ui-person"><span class="ui-avatar ui-avatar--lg ui-avatar--3">OB</span><span class="ui-two ui-two--wrap"><span>Odile Brannock</span><small>Kept the books of small firms for 11 years</small></span></span>
-    <ul class="ticks"><li><i data-ui-icon="check sm"></i><span>She calls you, at the minute you choose</span></li><li><i data-ui-icon="check sm"></i><span>Free, and no sales calls afterwards</span></li><li><i data-ui-icon="check sm"></i><span>Move or cancel it with one press</span></li></ul></div>
+    <ul class="ticks"><li><i data-ui-icon="check sm"></i><span>She calls you, at the minute you choose</span></li><li><i data-ui-icon="check sm"></i><span>Free, and no sales calls afterwards</span></li><li><i data-ui-icon="check sm"></i><span>Move or cancel it with one press</span></li></ul><p class="fine write">Rather write? <a class="ui-link" href="mailto:odile@ledgerwren.example">odile@ledgerwren.example</a></p></div>
   <section class="pane" id="pane" aria-label="Choose a time"></section>
 </main>
 <script>
@@ -69,6 +70,8 @@
   }
   /* A mistake is marked on leaving the field, and taken away as soon as it is mended. */
   function watchMail(input) {
+    /* A press on a button does not take the focus out of the field first: the mark would move the button away from under the finger. */
+    if (input.form) input.form.addEventListener('mousedown', e => { if (e.target.closest('button') && !e.target.closest('.ui-control')) e.preventDefault(); });
     input.addEventListener('blur', () => { if (input.value.trim()) fault(input, mailProblem(input.value)); });
     input.addEventListener('input', () => { if (input.hasAttribute('aria-invalid') && !mailProblem(input.value)) fault(input, ''); });
   }
@@ -80,7 +83,7 @@
   }
   const days = [['2026-12-29', [620, 700, 840]], ['2026-12-30', [540, 800, 1000]], ['2026-12-31', [560, 640]], ['2027-01-04', [540, 680, 880, 960]]];
   const taken = new Set(), pane = $('pane');
-  let more = false, slot = null, person = { name: '', phone: '', about: '' };
+  let more = false, slot = null, held = null, /* held: the call that is booked. It stands until another time is booked. */ person = { name: '', phone: '', about: '' };
   const clock = m => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
   const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   function dayText(iso, short) { const d = ui.date.fromIso(iso), n = DAY[d.getDay()], m = d.getMonth() ? 'December' : 'January'; return short ? `${n.slice(0, 3)} ${d.getDate()} ${m.slice(0, 3)}` : `${n} ${d.getDate()} ${m}`; }
@@ -89,21 +92,24 @@
   const timeButton = s => `<button class="ui-btn ui-btn--lg" type="button" data-iso="${s.iso}" data-m="${s.m}" aria-label="${dayText(s.iso)}, ${clock(s.m)}">${clock(s.m)}</button>`;
   function draw(html, focus) { pane.innerHTML = `<div>${html}</div>`; if (focus) { const el = pane.querySelector(focus); if (el) el.focus({ preventScroll: true }); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'nearest' }); } }
 
+  /* A press on a button does not take the focus out of the field first: the mark would move the button away from under the finger. */
+  pane.addEventListener('mousedown', e => { if (e.target.closest('form button')) e.preventDefault(); });
   function times(focus) {
     const list = days.slice(0, more ? 4 : 2);
-    draw(`<h3 class="mid" tabindex="-1">${slot ? 'Choose another time' : 'Next free times'}</h3>${list.map(([iso, ms]) => `<div class="day" role="group" aria-label="${near(iso)}"><h4>${near(iso)}</h4><div class="times">${ms.filter(m => !taken.has(iso + m)).map(m => timeButton({ iso, m })).join('')}</div></div>`).join('')}
-      <div class="foot2"><span class="fine">Melbourne time, 15 minutes each</span>${more ? '' : '<button class="ui-btn" type="button" id="more">Later days</button>'}</div>`, focus);
-    pane.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { slot = { iso: b.dataset.iso, m: +b.dataset.m }; details('#name'); });
+    draw(`<h3 class="mid" tabindex="-1">${slot ? 'Choose another time' : 'Next free times'}</h3>${held ? `<p class="fine">Your call on ${dayText(held.iso)} at ${clock(held.m)} stands until you book another time.</p>` : ''}${list.map(([iso, ms]) => `<div class="day" role="group" aria-label="${near(iso)}"><h4>${near(iso)}</h4><div class="times">${ms.filter(m => !taken.has(iso + m)).map(m => timeButton({ iso, m })).join('')}</div></div>`).join('')}
+      <div class="foot2"><span class="fine">Melbourne time, 15 minutes each</span><span class="acts">${more ? '' : '<button class="ui-btn" type="button" id="more">Later days</button>'}${held ? `<button class="ui-btn" type="button" id="stay">Keep ${dayText(held.iso, true)}, ${clock(held.m)}</button>` : ''}</span></div>`, focus);
+    if ($('stay')) $('stay').onclick = () => { slot = held; booked('h3'); };
+    pane.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { slot = { iso: b.dataset.iso, m: +b.dataset.m }; if (held && held.iso === slot.iso && held.m === slot.m) booked('h3'); else details(held ? '#book' : '#name'); });
     if (!more) $('more').onclick = () => { more = true; times(`[data-iso="${days[2][0]}"]`); };
   }
   const field = (id, label, extra, hint) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" ${extra}><p class="ui-error" id="${id}-e" hidden>${ui.icon('alert', 'sm')}<span></span></p>${hint ? `<p class="ui-help" id="${id}-h">${hint}</p>` : ''}</div>`;
-  const phoneProblem = v => { const n = v.replace(/\D/g, ''); return !n ? 'Enter the number Odile should call' : n.length < 8 ? 'This number is too short. Include the area code' : /[a-z]/i.test(v) ? 'Use digits only' : ''; };
+  const phoneProblem = v => { const n = v.replace(/\D/g, ''); return !n ? 'Enter the number Odile should call' : n.length < 8 ? 'This number is too short. Check that no digit is missing' : /[a-z]/i.test(v) ? 'Use digits only' : ''; };
   function keep() { ['name', 'phone', 'about'].forEach(k => { if ($(k)) person[k] = $(k).value; }); }
   function details(focus, gone) {
     draw(`<div class="picked"><h3 class="mid" id="when">${dayText(slot.iso)}, ${clock(slot.m)}</h3><button class="ui-btn ui-btn--sm" type="button" id="change">Change time</button></div>
       <div class="ui-alert ui-alert--warn" id="gone" role="alert" ${gone ? '' : 'hidden'}>${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${gone ? `${clock(gone.m)} was taken a moment ago` : ''}</p><p>We picked the next free time for you. Check that it suits.</p></div></div>
       <form novalidate>${field('name', 'Your name', 'autocomplete="name" maxlength="80"')}${field('phone', 'Phone', 'type="tel" autocomplete="tel" maxlength="24"', 'Odile calls this number. You get a text to confirm.')}${field('about', 'What is it about? <span class="ui-label__hint">Optional</span>', 'maxlength="200" placeholder="Such as: we have two companies"')}
-      <button class="ui-btn ui-btn--primary ui-btn--lg" id="book">Book ${dayText(slot.iso, true)}, ${clock(slot.m)}</button></form>`);
+      <button class="ui-btn ui-btn--primary ui-btn--lg" id="book">${held ? 'Move to' : 'Book'} ${dayText(slot.iso, true)}, ${clock(slot.m)}</button></form>`);
     ['name', 'phone', 'about'].forEach(k => $(k).value = person[k]);
     $('phone').addEventListener('blur', () => { if ($('phone').value.trim()) fault($('phone'), phoneProblem($('phone').value)); });
     $('phone').addEventListener('input', () => { if ($('phone').hasAttribute('aria-invalid') && !phoneProblem($('phone').value)) fault($('phone'), ''); });
@@ -119,11 +125,12 @@
     pane.scrollIntoView({ block: 'nearest' });
   }
   function booked(focus) {
+    held = slot;
     draw(`<div class="done">${ui.icon('check-circle').replace('ui-icon', 'ui-icon ok')}<div><h3 class="mid" tabindex="-1">Odile calls you on ${dayText(slot.iso)} at ${clock(slot.m)}</h3><p>On <b>${ui.escape(person.phone)}</b>, for 15 minutes. She calls from 03 5550 0142. A text to confirm is on its way.</p></div></div>
       <div class="acts"><button class="ui-btn" type="button" id="cal">${ui.icon('calendar')}Add to calendar</button><button class="ui-btn" type="button" id="move">Change time</button><button class="ui-btn ui-btn--ghost" type="button" id="drop">Cancel the call</button></div>`, focus);
     $('cal').onclick = () => { const at = plus => new Date(Date.UTC(...slot.iso.split('-').map((n, i) => i === 1 ? n - 1 : +n), 0, slot.m - 660 + plus)).toISOString().replace(/[-:]|\.\d+/g, ''); calendarFile('call-with-odile.ics', 'Odile from Ledgerwren calls', at(0), at(15), 'She calls from 03 5550 0142.'); ui.toast('Open the file to add the call to your calendar'); };
     $('move').onclick = () => times('h3');
-    $('drop').onclick = () => { const was = slot; slot = null; times('h3'); ui.toast('The call is cancelled', { replace: true, action: 'Undo', onAction() { slot = was; booked('h3'); } }); };
+    $('drop').onclick = () => { const was = slot; slot = held = null; times('h3'); ui.toast('The call is cancelled', { replace: true, action: 'Undo', onAction() { slot = was; booked('h3'); } }); };
   }
   function none() {
     draw(`<div><h3 class="mid" tabindex="-1">No free time before Friday 8 January</h3><p class="ui-muted">Leave your number and Odile calls when a time opens up, on a weekday between 9 am and 5 pm.</p></div>
@@ -132,7 +139,7 @@
       draw(`<div class="done">${ui.icon('check-circle').replace('ui-icon', 'ui-icon ok')}<div><h3 class="mid" tabindex="-1">Odile will call you</h3><p>On <b>${ui.escape(v)}</b>, by Friday 8 January at the latest. She sends a text an hour before.</p></div></div>`, 'h3'); };
   }
   document.addEventListener('ui:state', () => {
-    const s = ui.state; taken.clear(); more = false; slot = null; person = { name: '', phone: '', about: '' };
+    const s = ui.state; taken.clear(); more = false; slot = held = null; person = { name: '', phone: '', about: '' };
     const filled = () => { person = { name: 'Imogen Kessler', phone: '0491 570 156', about: 'We have two companies' }; };
     if (s === 'chosen') { slot = { iso: '2026-12-29', m: 700 }; details(); }
     else if (s === 'just-taken') { filled(); taken.add('2026-12-29620'); slot = free()[0]; details('', { m: 620 }); }

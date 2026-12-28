@@ -75,6 +75,7 @@ The same list, edge to edge with 16 px margins. Examples may take two lines. “
 - [Toggle switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
 - [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - Alternative to [Unsubscribe page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/from-the-message.md): A link in the email opens a page to stop that kind, or get it less often.
+- Alternative to [Consent settings page](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
 - Alternative to [Notification volume review](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/volume-review.md): See which kinds sent the most last week, how many you opened, and turn those down.
 
 ## Tested by agents, not by people

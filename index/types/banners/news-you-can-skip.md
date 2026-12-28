@@ -74,8 +74,11 @@ Left aligned. The bold words and the link fit on one line, and the longer senten
 
 ## Also consider
 
+- [What’s new panel](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/what-is-new.md) in Product tours, hints and what’s new: A count in the top bar opens a short dated list of changes, each with Try it.
+- [Contextual hint](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/one-hint-when-needed.md) in Product tours, hints and what’s new: After you do something the slow way three times, one tip shows the faster way.
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
+- Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/announcement-dialog.md) in Product tours, hints and what’s new: One big piece of news in the middle of the screen, with a picture and one button.
 - Alternative to [Slide-in newsletter sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/slide-in-sign-up.md) in Calls to action, newsletter and contact: A small card slides into the corner once you have read most of the page. Reading goes on.
 
 ## Tested by agents, not by people

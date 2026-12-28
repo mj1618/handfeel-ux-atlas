@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. One row: years as a segmented control, search, Open all months, Export year.
 2. "Spent in 2026" with the sum in 32 px. At the right: Orders, Same time in 2025, Refunded.
 3. One line per month, newest first, 48 px: arrow, name, a bar as long as its share of the largest month, number of orders, sum.
-4. An open month shows its orders by day: date, picture, goods with number and buyer under them, status, sum.
+4. An open month shows its orders by day: date, picture, goods with number and buyer under them, status with "due 29 Dec" while it is open, sum.
 5. A refund is a line of its own on the day it was paid: "Refund: office chair, from order 47463 of 2 December", minus $289.00.
 
 ## Flow
@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 3. Press an order, anywhere on its row, for the whole of it.
 4. Any order opens in a drawer from the right, 480 px: "Order 48102", the status as its title, the steps while it is under way, the goods with prices, totals with "Paid in the end" after a refund, then placed by, reference, address and card. In a finished order each product has its own Buy again with the quantity of last time. Foot: Invoice at the left, Return items and Buy all again at the right. Closing it leaves the list where it was.
 5. Type "toner": only months with toner stay, the headline becomes "Spent in 2026 on goods with toner", and every sum counts only the toner.
-6. Press 2025 to see the same search a year earlier.
+6. While a search is on, each year shows how many orders fit: "2026 (1), 2025 (0), 2024 (1)". Press a year to see the same search there.
 
 ## Behaviour
 
@@ -91,8 +91,8 @@ Years across the full width. Month, number and sum on one line, the bar under th
 
 ## Tested by agents, not by people
 
-- Feel: Reads like a bank statement with pictures. Good while the thing is recent, a guess when it is older.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 5.2 of 7
-- Easy: A refund stands on its own day, so the money adds up; Typing a product turns every sum into the cost of that product; The present month is open, which covered the goals about December
-- Hard: Without a search you must know the month; The search covers one year at a time; The day of arrival is not on the page
+- Feel: Reads like a bank statement with pictures. The money question is answered before you ask.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.3 of 7
+- Easy: The only one that answers the money question without a press; A refund stands on its own day, so months add up; Typing a product turns every sum into the cost of that product
+- Hard: The search covers one year at a time; Without a search you must know the month; Buying again and returns need the order opened
 - Verdict: ship

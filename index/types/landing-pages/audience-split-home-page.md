@@ -91,8 +91,8 @@ The choices are three rows with title, one sentence and the link; the two facts 
 
 ## Tested by agents, not by people
 
-- Feel: The fastest way to an answer for somebody who is not the buyer, one step slower for the buyer.
-- Reached 10 of 10 goals, 1.7 presses on average, ease 5.2 of 7
-- Easy: The employee saw what they can do and that it is free after one press; Wrong group is repaired with one press in the header; Each group gets its own action, down to a sample file for payroll
-- Hard: The price for more than 25 people is two presses away, inside a question; Managers need four presses to finish, one more than on the other trial pages; Before the choice there is nothing to look at
+- Feel: Best for the employee and for payroll: one press, and the page was about them.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 6.2 of 7
+- Easy: The employee page starts with a mobile number and says that it is free; Payroll got columns, a sample file and who has access after one press; Asking for a stand-in is explained in a question that is open from the start
+- Hard: The buyer needs one more press for everything than on the other trial pages; The price for more than 25 people is inside a question
 - Verdict: ship

@@ -57,11 +57,12 @@
   @media (max-width: 1000px) { .page { gap: var(--sp-5) var(--sp-8); grid-template-columns: minmax(0, 1fr) 300px; } .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 860px) {
     .bar nav { display: none; } .page { grid-template-columns: minmax(0, 1fr); padding-top: var(--sp-5); } .side { position: static; }
-    .has-paybar { padding-bottom: 96px; }
+    .has-paybar { padding-bottom: 96px; } .has-paybar .side > .ui-btn--lg { display: none; } /* the bar has this button */
     .has-paybar + .paybar { position: fixed; z-index: 5; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
     .paybar p { min-width: 0; font-variant-numeric: tabular-nums; } .paybar b { display: block; font-size: var(--fs-16); line-height: 22px; } .paybar .ui-btn { min-width: 132px; flex: none; }
     /* a toast sits above the bar with the total, never on it */
     body:has(.has-paybar) .ui-toasts { bottom: 84px; }
+    html:has(.has-paybar) { --bar-bottom: 68px; scroll-padding-bottom: 80px; }
   }
   @media (max-width: 640px) {
     .wrap { width: calc(100% - 32px); } h1 { font-size: 22px; line-height: 28px; } .bar > div { gap: var(--sp-2); min-height: 56px; }
@@ -69,7 +70,7 @@
     /* the buttons of a line may use the room under its price */
     .line { --col: 2; } .line__main { display: contents; } .line__main > * { grid-column: var(--col); min-width: 0; } .line__main > .line__acts { grid-column: var(--col) / -1; } .line > .pic { grid-row: 1 / span 5; } .line > .line__end { grid-column: -2 / -1; grid-row: 1 / span 2; }
     .line .ui-stepper > .ui-input.ui-input { width: 40px; } .line__acts { gap: 4px var(--sp-4); }
-    .shop { padding-top: var(--sp-5); gap: var(--sp-4); } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-3); }
+    .shop { padding-top: var(--sp-5); gap: var(--sp-4); } .prod__in { min-height: 44px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-3); }
   }
   /* drawings: flat, coloured from the theme */
   symbol .k { fill: color-mix(in oklab, var(--text) 78%, var(--surface-2)); } symbol .m { fill: color-mix(in oklab, var(--text) 38%, var(--surface-2)); } symbol .l { fill: var(--surface); } symbol .q { fill: color-mix(in oklab, var(--text) 16%, var(--surface-2)); }
@@ -80,6 +81,7 @@
   .later { margin-top: var(--sp-10); } .later .line { grid-template-columns: 64px minmax(0, 1fr) auto; padding: var(--sp-4) 0; } .later h2 { margin-bottom: var(--sp-3); }
   .codebox { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-2); } .codebox > :is(.ui-label, .ui-error) { grid-column: 1 / -1; margin: 0; }
   .split { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); }
+  .codebox .ui-error, #lines { overflow-wrap: anywhere; } .codebox .ui-error span { min-width: 0; }
   .merged { margin-bottom: var(--sp-5); }
   .find { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); } .find .ui-control { max-width: 320px; flex: 1; }
   /* from 20 products on: one low row each */
@@ -142,17 +144,19 @@ const freeLine = (g) => g >= FREE ? `<p class="fine good withicon">${icon('check
 /* ---- Drawing again keeps the focus on the same control ---- */
 let draw = () => {}, moved = -1e4, badge = count;
 function redraw() { const k = document.activeElement?.dataset?.k; draw(); const n = $('#n'); if (n) { n.textContent = badge(); n.parentElement.setAttribute('aria-label', `Cart, ${many(badge(), 'item')}`); } if (k) { const next = $$(`[data-k="${k}"]`).find((e) => e.offsetParent !== null || e.getClientRects().length); if (next && next !== document.activeElement) next.focus({ preventScroll: true }); } }
+/* Pressing Checkout right after a number that had to be cut: say so and stay, so nobody pays for less than they typed without knowing */
+let cutAt = -1e4, cutTo; const wasCut = () => { if (performance.now() - cutAt > 1000) return false; cutAt = -1e4; ui.toast(`Only ${cutTo.stock} left: ${cutTo.name}. Check the new total, then check out.`, { kind: 'warn', replace: true }); return true; };
 function setQty(l, q) {
   const p = P[l.id]; l.msg = '';
-  if (q <= 0) return ACT.remove(l.id);
-  if (q > p.stock) { q = p.stock; l.msg = `We have ${p.stock}. Your quantity is now ${p.stock}.`; }
+  if (q <= 0) { const here = document.activeElement?.dataset?.k?.endsWith(`:${l.id}`); ACT.remove(l.id); if (here) $$('[data-k]').find((e) => e.dataset.k === `rm:${l.id}` && e.getClientRects().length)?.focus({ preventScroll: true }); return; }
+  if (q > p.stock) { q = p.stock; l.msg = `We have ${p.stock}. Your quantity is now ${p.stock}.`; cutAt = performance.now(); cutTo = p; }
   l.q = q; redraw(); ui.say(`${l.msg || `${p.name}, ${q}.`} Items ${money(goods())}`);
 }
 const ACT = {
   inc: (id) => setQty(at(id), at(id).q + 1), dec: (id) => setQty(at(id), at(id).q - 1),
   remove(id) { at(id).out = true; at(id).msg = ''; moved = performance.now(); redraw(); ui.say(`${P[id].name} removed`); },
   undo(id) { at(id).out = false; moved = performance.now(); redraw(); ui.say(`${P[id].name} is back in your cart`); },
-  checkout(_, b) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast(`Checkout opens here: ${many(count(), 'item')}, ${money(goods() + ship(goods()))}`, { kind: 'good' }); }, 600); },
+  checkout(_, b) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (wasCut()) return; ui.toast(`Checkout opens here: ${many(count(), 'item')}, ${money(goods() + ship(goods()))}`, { kind: 'good' }); }, 600); },
   opencart: () => scrollTo({ top: 0, behavior: 'smooth' }) };
 document.addEventListener('click', (e) => {
   const away = e.target.closest('[data-away]'); if (away) { e.preventDefault(); ui.toast(`This would open ${away.dataset.away}. Your cart is kept.`); return; }
@@ -161,9 +165,10 @@ document.addEventListener('click', (e) => {
   if (e.detail > 1 && act !== 'inc' && act !== 'dec' && performance.now() - moved < 400) return;
   ACT[act]?.(id, b, e);
 });
-/* A typed number counts when the field is left. If that is because another button is being pressed, wait until the press is over. */
+/* A typed number counts when the field is left. If that is because another button is being pressed, wait until the press is over.
+   On a touch screen the field is left between the finger going up and the click, so wait then as well. */
 let down = false; addEventListener('pointerdown', () => { down = true; }, true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => setTimeout(() => { down = false; }), true);
-const settled = (fn) => down ? addEventListener('pointerup', () => setTimeout(fn, 40), { once: true }) : fn();
+const settled = (fn) => down ? addEventListener('pointerup', () => setTimeout(fn, 40), { once: true }) : setTimeout(fn, 40);
 document.addEventListener('change', (e) => { const id = e.target.dataset?.q; if (!id) return; const v = e.target.value.trim(); settled(() => { const l = at(id); if (!l || l.out) return; /^\d+$/.test(v) ? setQty(l, +v) : redraw(); }); });
 document.addEventListener('keydown', (e) => { const id = e.target.dataset?.q; if (!id) return; if (e.key === 'Enter') { e.preventDefault(); e.target.dispatchEvent(new Event('change', { bubbles: true })); } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); const q = +e.target.value + (e.key === 'ArrowUp' ? 1 : -1); if (q >= 1) setQty(at(id), q); } });
 
@@ -182,7 +187,7 @@ function start(state) {
   if (state === 'signed-in') { cart.unshift(put('pens', 1, { from: 'phone' }), put('mat', 1, { from: 'phone' })); merged = true; }
   if (state === 'many') cart = [...cart, ...longCart()];
   if (state === 'empty') cart = [];
-  redraw();
+  redraw(); if (state.startsWith?.('code') && innerWidth <= 860) $('.side').scrollIntoView();
 }
 const saveLink = (l) => `<button class="link link--quiet" type="button" data-act="later:${l.id}" data-k="later:${l.id}">Save for later<span class="ui-sr">, ${esc(P[l.id].name)}</span></button>`;
 const from = (l) => l.from ? '<span class="fine">Added on your phone</span>' : '';
@@ -191,11 +196,11 @@ const saved = () => later.length ? `<section class="later"><h2>Saved for later</
 function summary() {
   const { g, cut, s, total } = sums();
   return `<h2>Summary</h2>${freeLine(g - cut)}
-  <dl class="ui-totals"><dt>Items</dt><dd>${money(g)}</dd>${code ? `<dt>${code}, 10% off <button class="link" type="button" data-act="nocode" data-k="code">Remove<span class="ui-sr"> the code</span></button></dt><dd>${money(-cut)}</dd>` : ''}<dt>Delivery to ${postcode} ${asking ? '' : '<button class="link" type="button" data-act="ask" data-k="ask">Change<span class="ui-sr"> the postcode</span></button>'}<small>Arrives ${area().day}</small></dt><dd>${s ? money(s) : 'Free'}</dd></dl>
+  <dl class="ui-totals"><dt>Items</dt><dd>${money(g)}</dd>${code ? `<dt>${code}, 10% off <button class="link" type="button" data-act="nocode" data-k="code">Remove<span class="ui-sr"> the code</span></button></dt><dd>${money(-cut)}</dd>` : ''}<dt>Delivery to ${postcode} ${asking ? '' : '<button class="link" type="button" data-act="ask" data-k="ask">Change<span class="ui-sr"> the postcode</span></button>'}<small>Arrives ${area().day}</small></dt><dd>${s || !g ? money(s) : 'Free'}</dd></dl>
   ${asking ? `<form class="codebox" id="postform" novalidate><label class="ui-label" for="post">Your postcode</label><input class="ui-input" id="post" inputmode="numeric" autocomplete="postal-code" maxlength="4" value="${esc(postcode)}" ${postError ? 'aria-invalid="true" aria-describedby="post-e"' : ''}><button class="ui-btn">Update</button>${postError ? `<p class="ui-error" id="post-e">${icon('alert', 'sm')}<span>${postError}</span></p>` : ''}</form>` : ''}
-  ${code ? '' : codeOpen ? `<form class="codebox" id="codeform" novalidate><label class="ui-label" for="code">Discount code</label><input class="ui-input" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(codeText)}" ${codeError ? 'aria-invalid="true" aria-describedby="code-e"' : ''}><button class="ui-btn">Apply</button>${codeError ? `<p class="ui-error" id="code-e">${icon('alert', 'sm')}<span>${esc(codeError)}</span></p>` : ''}</form>` : '<div><button class="link" type="button" data-act="opencode" data-k="code">Add a discount code</button></div>'}
+  ${code ? '' : codeOpen ? `<form class="codebox" id="codeform" novalidate><label class="ui-label" for="code">Discount code</label><input class="ui-input" id="code" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(codeText)}" ${codeError ? 'aria-invalid="true" aria-describedby="code-e"' : ''}><button class="ui-btn">Apply</button>${codeError ? `<p class="ui-error" id="code-e">${icon('alert', 'sm')}<span>${esc(codeError)}</span></p>` : ''}</form>` : '<div><button class="link" type="button" data-act="opencode" data-k="code">Add a discount code</button></div>'}
   <dl class="ui-totals"><div class="ui-totals__sum"><dt>Total<small>Includes GST of ${gst(total)}</small></dt><dd>${money(total)}</dd></div></dl>
-  <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="checkout"><span>Checkout</span></button><p class="fine">Pay by card, or on account with 30 days. Returns are free for 30 days.</p>`;
+  <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="checkout" data-k="checkout" ${sums().g ? '' : 'disabled'}><span>Checkout</span></button><p class="fine">Pay by card, or on account with 30 days. Returns are free for 30 days.</p>`;
 }
 const rows = () => { const long = cart.length > 19, hit = cart.filter((l) => !query || ui.matches(`${P[l.id].name} ${P[l.id].note}`, query)); return hit.map((l) => long ? low(l) : line(l, { acts: saveLink, note: from })).join('') || `<li class="ui-muted" style="padding:16px 0">Nothing in your cart matches “${esc(query)}”.</li>`; };
 draw = () => {
@@ -206,7 +211,7 @@ draw = () => {
   ${long ? `<div class="find"><div class="ui-control">${icon('search')}<input class="ui-input" type="search" id="find" data-k="find" aria-label="Find in your cart" placeholder="Find in your cart" value="${esc(query)}"></div></div>` : ''}
   ${some ? `<ul id="lines" class="${long ? 'is-long' : ''}">${rows()}</ul>` : `<div class="ui-empty">${ui.art('box')}<h1>Your cart is empty</h1><p>Sign in to see what you added on another device.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" data-away="the shop">Go to the shop</button><button class="ui-btn" type="button" data-act="signin">Sign in</button></div></div>`}
   ${saved()}</div>${some ? `<aside class="side" aria-label="Summary">${summary()}</aside>` : ''}`;
-  $('#paybar').innerHTML = some ? `<p><span class="fine">Total</span><b>${money(total)}</b></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-act="checkout"><span>Checkout</span></button>` : ''; $('#paybar').hidden = !some;
+  $('#paybar').innerHTML = some ? `<p><span class="fine">Total${sums().s ? ' with delivery' : sums().g ? ' with free delivery' : ''}</span><b>${money(total)}</b></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-act="checkout" data-k="checkout" ${sums().g ? '' : 'disabled'}><span>Checkout</span></button>` : ''; $('#paybar').hidden = !some;
 };
 Object.assign(ACT, {
   later(id) { const l = at(id); cart = cart.filter((x) => x !== l); later.unshift({ ...l, out: false, msg: '' }); moved = performance.now(); redraw(); ui.toast(`${P[id].name} is saved for later`, { action: 'Undo', onAction: () => ACT.back(id) }); },
@@ -216,7 +221,7 @@ Object.assign(ACT, {
   ask() { asking = true; redraw(); $('#post').select(); },
   unmerge() { cart = cart.filter((l) => !l.from); merged = false; moved = performance.now(); redraw(); ui.toast('2 things taken out again', { action: 'Undo', onAction: () => start('signed-in') }); },
   signin() { start('signed-in'); $('#main').focus(); } });
-ACT.checkout = (_, b) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast(`Checkout opens here: ${many(count(), 'item')}, ${money(sums().total)}`, { kind: 'good' }); }, 600); };
+ACT.checkout = (_, b) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (wasCut()) return; ui.toast(`Checkout opens here: ${many(count(), 'item')}, ${money(sums().total)}`, { kind: 'good' }); }, 600); };
 $('#main').addEventListener('submit', (e) => {
   e.preventDefault();
   if (e.target.id === 'codeform') { codeText = $('#code').value.trim().toUpperCase(); if (CODES[codeText]) { code = codeText; codeError = codeText = ''; redraw(); $('[data-k="code"]').focus(); ui.say(`${code} applied. Total ${money(sums().total)}`); return; } codeError = !codeText ? 'Type the code first' : OLD[codeText] || `We do not know ${codeText}. Check it against your email.`; redraw(); $('#code').select(); ui.say(codeError); }

@@ -102,8 +102,8 @@ Names on top, the week below with days as rows and morning, midday, evening as c
 
 ## Tested by agents, not by people
 
-- Feel: Four names in, a full week out: the page proved itself before it asked for anything.
-- Reached 10 of 10 goals, 1 presses on average, ease 5.1 of 7
-- Easy: The result came while typing, with a sentence that says what is still missing; Pasting a list or typing commas fills one field for each name; The email question came with something worth keeping
-- Hard: On a phone the week is below the inputs; the line at the bottom leads there; Price for more than 25 people is in small print at the end; Little reason to trust: one quote, no figures
+- Feel: I typed names and had a week. After that I believed the rest.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.5 of 7
+- Easy: The week was planned while typing, with a sentence on what is still missing; A pasted list of ten names filled ten fields, with Undo; With many names the week stays in view beside the list
+- Hard: Everything the tool does not show is only one or two sentences below it; On a phone the week is below the names; the line at the bottom leads there
 - Verdict: ship

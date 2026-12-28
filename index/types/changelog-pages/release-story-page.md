@@ -8,22 +8,23 @@ Rebuild it with the product's own components.
 
 - Best for: One or two large releases a year that change how people work
 - Avoid when: The release is mostly fixes, or nobody has time to make the pictures
-- Gains: People understand why, not only what; Trying a thing on the page beats reading about it; One link for mail, sales and support; Small changes are still listed in full at the end
-- Costs: Days of work for each release; Reads like advertising if the reasons are thin; Tasks and deadlines come late on a long page, so they need a button at the top; No help with an older change, or with fixes that came after it
+- Gains: People understand why, not only what; Trying a thing on the page beats reading about it; One link for mail, sales and support; Small changes are still listed in full at the end; Fixes to this release are one press from the title
+- Costs: Days of work for each release; Reads like advertising if the reasons are thin; Tasks and deadlines come late on a long page, so they need a button at the top; No help with an older change, or with what happened between two big releases
 - Seen in: Shopify Editions, Notion
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/release-story-page.html (add `?state=what-to-do`, `?state=everything-else`, `?state=earlier-release`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/release-story-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/release-story-page-phone.jpg)
 
 ## Anatomy
 
-1. Version and date, the name of the release in very large type, one sentence with the three main gains
+1. Version and date with a link "8 changes since then", the name of the release in very large type, one sentence with the three main gains
 2. Two buttons: update, and "What you have to do"
 3. A large picture of the product as it is now
 4. Row of links to the parts, which stays at the top while you scroll
 5. Three to five parts. Text at the left: heading, what was wrong before, what is different, "Where to find it". At the right: the thing itself, to try
 6. What you have to do: day and days left at the left, task, what stops and the first steps at the right
 7. Everything else: all smaller changes by part of the product, in two columns
-8. The big release before this one
+8. Since then: the later fixes of this release, a list for each version with its date
+9. The big release before this one
 
 ## Flow
 
@@ -32,6 +33,7 @@ Rebuild it with the product's own components.
 3. See where to find it in the product
 4. Read what you have to do before you update
 5. Look through the small changes for the ones you waited for
+6. Came for a fix? "8 changes since then" beside the date goes straight to the list at the end
 
 ## Behaviour
 
@@ -40,14 +42,16 @@ Rebuild it with the product's own components.
 - Every trial works in one or two presses, needs no sign-in and can be done again
 - Before and now show the same moment with the same data, so only the change differs
 - A change that has its own part is not repeated under Everything else
-- The page keeps its address for good. Later fixes are not added to it
+- The page keeps its address for good. The story does not change. Later fixes such as 9.0.2 are added under Since then, and nothing newer than that
 - Update says when it will happen and that there is something to do before then, and can be undone
+- A double press on a trial counts once, so it never signs and clears in one go
 
 ## States
 
 - Normal: the newest big release
 - What you have to do: left out when there is nothing
 - Everything else: opens at the list of small changes
+- Since then: left out, with its links, until there is a first fix
 - Earlier release: same layout, without the update button and the tasks
 - Trial used: the picture shows the result and offers to start again
 
@@ -86,12 +90,14 @@ Text first, picture under it. The part links scroll sideways and follow what you
 - [Changelog stream by date](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/dated-changelog-stream.md): Releases run down one page by date: one story with a picture, then short lines.
 - [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
 - [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
+- [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
+- Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/announcement-dialog.md) in Product tours, hints and what’s new: One big piece of news in the middle of the screen, with a picture and one button.
 
 ## Tested by agents, not by people
 
-- Feel: Pleasant to scroll and to try. You know why the release exists, and little about anything else.
-- Reached 2 of 10 goals, 0.6 presses on average, ease 3.2 of 7
-- Easy: Understanding what is different, by trying it; Finding the tasks from the button at the top
-- Hard: Anything before or after this one release
-- Still open: Needs a changelog beside it: on its own it answered one of five questions.
+- Feel: Pleasant to scroll and to try. You learn why the release exists, and little about other versions.
+- Reached 8 of 12 goals, 0.8 presses on average, ease 4.8 of 7
+- Easy: Understanding a change by trying it; Tasks and later fixes are each one press from the title
+- Hard: Coming from 8.6: the two-step sign-in from 8.9 is not on the page; Everything before this release
+- Still open: Knows one release only, so it needs a changelog beside it.
 - Verdict: ship-with-caveats

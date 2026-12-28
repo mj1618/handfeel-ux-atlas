@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - Effects under a tenth of the largest stay grey, larger falls are red
 - Bars in all columns have the same scale
 - A new period keeps the opened boxes, sorts them again and names the new largest cause in the sentence
+- The opened boxes are kept in the address: a copied link opens the same path, and Back closes the last split
 
 ## States
 
@@ -91,9 +92,9 @@ Columns become nested boxes: what a box is made of opens right under it, a step 
 
 ## Tested by agents, not by people
 
-- Feel: It tells you the reason before you ask, in dollars. After that it takes some learning.
-- Reached 10 of 10 goals, 1.2 presses on average, ease 5.2 of 7
-- Easy: The first sentence answered the question: conversion on Phone made it $45,801 lower; More visits and fewer orders are apart, so the good news does not hide the bad
-- Hard: At 1280 px the chart with the day it began is below the boxes; Newsletter needs Split, Source and "Show these 4"; With Today chosen the sentence says Phone made it $838 higher, although phones are still broken; On the phone eight sources make a very long column
+- Feel: It names the reason and its price before you ask. After that every step makes the page longer.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.5 of 7
+- Easy: The first sentence answers two goals: $16,906 lower, and phones alone made it $45,801 lower; Split by source ranks by dollars lost, so Direct comes before Social ads, which fell further
+- Hard: The chart with the day it began is below the boxes, at 942 px on a phone; The newsletter needs Split, Source and "Show these 4"; Splitting Sales another way closes the open branch. Back brings it home
 - Still open: Right after a fault it compares two broken periods and finds nothing wrong
 - Verdict: ship-with-caveats

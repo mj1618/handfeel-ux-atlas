@@ -34,13 +34,13 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Order: what needs the customer first (payment, missed delivery), then by date placed, newest first.
+- Order: what needs the customer first (payment, missed delivery), then what is late, then by date placed, newest first.
 - Actions by status. Preparing: Track, Cancel order. On its way: Track. Late: Ask us to find it, Track. Delivered up to 30 days ago: Buy all again, Return items. Older or cancelled: Buy all again.
 - Search looks through items, numbers, references, people, months and status while typing. It ignores the time select, which is disabled meanwhile, and says "12 orders in all years".
 - Ten cards at a time. If three or fewer would be left over, they are shown as well.
-- An order with several products says Buy all again, one with a single product says Buy again. It puts in everything still sold, in the same quantities, and names what was left out: "2 items added to your basket. Desk lamp: no longer sold." Undo takes out only what that press put in.
+- An order with several products says Buy all again, one with a single product says Buy again. It puts in everything still sold, in the same quantities, and names what was left out: "2 items added to your basket. Desk lamp: no longer sold." Undo takes out only what that press put in. A double press counts once.
 - One product alone: open the order and press Buy again on its line. In the basket every line has a bin, with Undo.
-- Return items shows for 30 days after delivery. It lists the goods with a tick box and a quantity, food is shown but cannot be ticked, the sum you get back follows every tick. Sending it says "Return requested" in the order, with Print return label under it. The rest of the order can still go back within the 30 days, what is already on its way back says "Already sent back".
+- Return items shows for 30 days after delivery. It lists the goods with a tick box and a quantity, food is shown but cannot be ticked, the sum you get back follows every tick. A reason has to be chosen, and none is set beforehand, because people leave a preset one as it is. Sending it says "Return requested" in the order, with Print return label under it. The rest of the order can still go back within the 30 days, what is already on its way back says "Already sent back".
 - Cancel asks once and names the amount and when the money is back. Undo stays for 6 seconds.
 - A cancelled order says "Not charged" where the total was.
 - Under the page: "An order is missing? Add an order placed without signing in". It asks for the five-digit number and the postcode, and puts the order in its place by date.
@@ -48,7 +48,7 @@ Rebuild it with the product's own components.
 ## States
 
 - Default: three under way, nine finished
-- Late: amber title with the new day, the old day and the reason under it, and Ask us to find it
+- Late: on top of the list, amber title with the new day, the old day and the reason under it, and Ask us to find it
 - Part returned: "1 item returned, $289.00 refunded on 15 December" on the card
 - No orders: a picture, one sentence, "See all products". No search
 - Could not load: a red note that the orders are safe, with Try again. Never the empty state
@@ -96,8 +96,8 @@ Cards in one column. The total stands beside the date, number and buyer below. T
 
 ## Tested by agents, not by people
 
-- Feel: Every goal goes the way you expect. Pictures find the order for you, but a lot of scrolling lies between them.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 5.5 of 7
-- Easy: The status is a sentence with a day in it; Return items is on the card itself, so a return skips the order page; A search brings the matching product to the front of each card
-- Hard: Two to three orders fit on a screen; Buying a single product again means opening the order first; Renee's order stands third although it was the one to worry about
+- Feel: Nothing to learn: picture, day, button. Slow only when you have to compare orders or count money.
+- Reached 8 of 10 goals, 2.2 presses on average, ease 4.9 of 7
+- Easy: The status is a sentence with a day in it; Return items on the card saves opening the order; A late order or a failed payment goes to the top
+- Hard: Two to three orders fit on a screen; The next parcel is not always the first card; No totals
 - Verdict: ship

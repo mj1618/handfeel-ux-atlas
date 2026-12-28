@@ -27,8 +27,10 @@
   .tch-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 8px 20px 18px; }
   .tch .tch-tabs button { height: 68px; padding: 0 18px; border-radius: 18px; background: var(--surface); display: flex; align-items: center; justify-content: space-between; font-weight: 600; box-shadow: inset 0 0 0 1px var(--border); }
   .tch-tabs b { font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; } .tch .tch-tabs [aria-checked=true] { background: var(--text); color: var(--bg); }
-  .tch-answer { position: absolute; left: 0; right: 0; bottom: 0; min-height: 94px; padding: 7px 28px; line-height: 24px; background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; transition: transform var(--dur-3) var(--ease-out), visibility var(--dur-3); } .tch-answer.off { transform: translateY(102%); visibility: hidden; }
-  .tch-answer b { font-size: 24px; line-height: 28px; } .tch-answer span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tch-answer { position: absolute; left: 0; right: 0; bottom: 0; min-height: 94px; padding: 7px 28px; line-height: 24px; background: var(--surface); box-shadow: var(--shadow); display: flex; align-items: center; gap: 16px; transition: transform var(--dur-3) var(--ease-out), visibility var(--dur-3); } .tch-answer.off { transform: translateY(102%); visibility: hidden; }
+  .tch-said { flex: 1; min-width: 0; display: flex; flex-direction: column; } .tch-two { display: flex; gap: 12px; } .tch-two[hidden] { display: none; }
+  .tch .tch-two button { height: 60px; min-width: 118px; padding: 0 16px; border-radius: 30px; background: var(--text); color: var(--bg); font-weight: 650; white-space: nowrap; }
+  .tch-said b { font-size: 24px; line-height: 28px; } .tch-said span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .tch * { transition: none !important; } }
 </style>
 </head>
@@ -38,7 +40,7 @@
   <div class="tch-top"><div class="tch-num" id="tch-num"></div><div class="tch-say"><b id="tch-word"></b><span id="tch-when"></span></div><button type="button" class="tch-back" id="tch-back" hidden>Back to now</button><button type="button" class="tch-mic" id="tch-mic" aria-label="Ask about the last 24 hours"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></div>
   <div class="tch-plot" id="tch-plot" role="slider" tabindex="0"><svg id="tch-svg" aria-hidden="true"></svg></div>
   <div class="tch-tabs" id="tch-tabs" role="radiogroup" aria-label="What to show"></div>
-  <div class="tch-answer off" id="tch-answer" role="status"></div>
+  <div class="tch-answer off" id="tch-answer"><div class="tch-said" id="tch-said" role="status"></div><div class="tch-two" id="tch-two" role="group" aria-label="Which one" hidden></div></div>
 </main>
 <!-- handfeel:component:end -->
 <script>
@@ -56,7 +58,8 @@
     { name: 'Air', unit: ' ppm', dec: 0, lo: 400, hi: 1000, min: 200, max: 1750, low: 'Fresh', high: 'Open a window', past: 'Too stale', act: 'Window open', on: [[97, 103]], band: 'Fresh, below 1000 ppm', peak: ['freshest', 'most stale'],
       d: make([[0, 620], [4, 880], [6, 1240], [8, 1060], [11, 1290], [15.8, 1510], [17.2, 560], [20, 700], [24, 790]], 18, 3, [70, 82]) }
   ];
-  let v = 0, at = N - 1, W = 800, H = 200, timer, idle;
+  let v = 0, at = N - 1, W = 800, H = 200, timer, idle, last = null, pend = null, since = 0, held = null;
+  const ACT = [['Heating', 'on', 'off'], ['Fan', 'on', 'off'], ['Window', 'open', 'closed']];
   const s = () => V[v], X = (i) => 28 + i / (N - 1) * (W - 56), Y = (y) => 6 + (s().max - y) / (s().max - s().min) * (H - 62);
   const clock = (i) => { const m = (T0 + i * 10) % 1440; return `${Math.floor((m + 660) / 60) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
   const when = (i) => { const m = (T0 + i * 10) % 1440, y = T0 + i * 10 < 1440; return i === N - 1 ? 'Living room, now' : `${y ? 'Yesterday' : m < 360 ? 'Last night' : 'Today'}, ${clock(i)}`; };
@@ -65,11 +68,11 @@
   const judge = (x, y, past) => y === null ? ['', 'No reading'] : round(x, y) < x.lo ? ['tch-low', x.low] : round(x, y) > x.hi ? ['tch-high', past && x.past || x.high] : ['', v === 2 && x === V[2] ? 'Fresh' : x === V[1] ? 'Healthy' : 'Comfortable'];
   const isOn = (i) => s().on.some(([a, b]) => i >= a && i <= b);
   const cause = () => at === N - 1 ? '' : v === 2 ? (isOn(at) ? '. Window open' : '') : `. ${s().act} ${isOn(at) ? 'on' : 'off'}`;
-  const told = () => `${when(at)}: ${s().d[at] === null ? '' : `${val(s(), s().d[at])}${s().unit}. `}${judge(s(), s().d[at], at < N - 1)[1]}${cause()}`;
+  const told = (act) => `${when(at)}: ${act ? `${ACT[v][0]} ${ACT[v][isOn(at) ? 1 : 2]}. ` : ''}${s().d[at] === null ? '' : `${val(s(), s().d[at])}${s().unit}. `}${judge(s(), s().d[at], at < N - 1)[1]}${act ? '' : cause()}`;
   function draw() {
     const x = s(), y = x.d[at], [c, w] = judge(x, y, at < N - 1); W = $('plot').clientWidth; H = $('plot').clientHeight;
     $('num').innerHTML = val(x, y) + (y === null ? '' : x.unit === '°' ? '°' : `<small>${x.unit.trim()}</small>`);
-    $('word').textContent = w; $('word').className = c; $('when').innerHTML = `<i>${when(at)}${cause() ? '.' : ''}</i> <i>${cause().slice(2)}</i>`; $('back').hidden = at === N - 1;
+    $('word').textContent = w; $('word').className = c; $('when').innerHTML = `<i>${when(at)}${cause() ? '.' : ''}</i> <i>${cause().slice(2)}</i>`; if (at === N - 1 && document.activeElement === $('back')) $('plot').focus({ preventScroll: true }); $('back').hidden = at === N - 1;
     let d = '', up = true; x.d.forEach((q, i) => { if (q === null) { up = true; return; } d += `${up ? 'M' : 'L'}${X(i).toFixed(1)} ${Y(q).toFixed(1)}`; up = false; });
     const a = Y(x.hi), b = v === 2 ? H - 56 : Y(x.lo), foot = H - 40, gap = x.d.map((q, i) => q === null ? i : -1).filter((i) => i >= 0);
     let t = ''; for (let i = 0; i < N; i++) { const m = (T0 + i * 10) % 1440; if (m % 240 === 0) t += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle">${m === 0 ? 'midnight' : m === 720 ? 'noon' : `${Math.floor((m + 660) / 60) % 12 + 1} ${m < 720 ? 'am' : 'pm'}`}</text>`; }
@@ -87,36 +90,141 @@
   function to(i, say) { i = Math.max(0, Math.min(N - 1, i)); if (i === at) return; at = i; draw(); if (say) hf.announce(told()); }
   /* The dial moves half an hour per click and stops on full and half hours. */
   const half = (d) => { const snap = (i) => (i * 10 + T0) % 30 === 0; let i = at + d; while (i > 0 && i < N - 1 && !snap(i)) i += d; return i; };
-  const hush = () => { clearTimeout(timer); const on = !$('answer').classList.contains('off'); $('answer').classList.add('off'); return on; };
-  function answer(q, a) { clearTimeout(timer); $('answer').innerHTML = '<span></span><b></b>'; $('answer').firstChild.textContent = q; $('answer').lastChild.textContent = a; $('answer').classList.remove('off'); timer = setTimeout(hush, 8000); }
+  /* While an answer covers the tabs they cannot be reached. Focus that was under it, or in it, goes to the chart. */
+  const toPlot = (box) => { if ($(box).contains(document.activeElement)) $('plot').focus({ preventScroll: true }); };
+  const hush = () => { clearTimeout(timer); const on = !$('answer').classList.contains('off'); toPlot('answer'); pend = null; $('answer').classList.add('off'); $('tabs').inert = false; return on; };
+  /* An answer that has just come up is not closed by a press that was already on its way. */
+  const fresh = () => performance.now() - since < 500;
+  function answer(q, a, p) {
+    clearTimeout(timer); toPlot('tabs'); toPlot('answer'); pend = p || null; since = performance.now(); $('tabs').inert = true;
+    $('said').innerHTML = '<span></span><b></b>'; $('said').firstChild.textContent = q; $('said').lastChild.textContent = a;
+    $('two').hidden = !p; $('two').innerHTML = p ? p.two.map((i) => `<button type="button">${which(i)}</button>`).join('') : '';
+    $('answer').classList.remove('off'); timer = setTimeout(hush, p ? 20000 : 8000);
+  }
   const setView = (i) => { v = i; draw(); };
-  const home = () => { const had = document.activeElement === $('back'); to(N - 1, true); if (had) $('plot').focus({ preventScroll: true }); };
-  $('back').onclick = () => { hush(); home(); };
+  const home = () => to(N - 1, true);
+  $('back').onclick = () => { if (fresh()) return; hush(); home(); };
   $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setView([...$('tabs').children].indexOf(b)); hf.announce(`${s().name}. ${told()}`); } });
-  $('mic').onclick = () => { if (!hush()) answer('Listening', 'Ask how cold it got last night, or when the heating was on.'); };
-  $('answer').onclick = hush;
+  $('mic').onclick = () => { if (fresh()) return; if (pend) askTwo(pend); else if (!hush()) answer('Listening', 'Ask how cold it got last night, or when the heating was on.'); };
+  $('answer').onclick = (e) => { if (fresh()) return; const b = e.target.closest('button'), p = pend; if (b) reply(p.q, p.c, p.two[[...$('two').children].indexOf(b)]); else hush(); };
+  /* Asking. A phrase is read as a whole: the time and the day are taken out, and what is left has to be one of the questions below.
+     Anything else gets the help sentence, and the screen stays as it is. */
+  const HELP = 'I can tell you about the last 24 hours: the coldest, the warmest, or a time.', FAR = 'I only keep the last 24 hours here, from yesterday 2:40 pm. Your phone has the rest.', LATER = 'That is still to come. I have the last 24 hours, up to now.';
+  const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, 'forty five': 45, 'forty-five': 45 };
+  const ADJ = { cold: [0, 0], cool: [0, 0], chilly: [0, 0], warm: [0, 1], hot: [0, 1], damp: [1, 1], humid: [1, 1], dry: [1, 0], stale: [2, 1], stuffy: [2, 1], bad: [2, 1], poor: [2, 1], fresh: [2, 0], good: [2, 0], high: [null, 1], low: [null, 0] };
+  const TOP = { coldest: [0, 0], coolest: [0, 0], warmest: [0, 1], hottest: [0, 1], dampest: [1, 1], 'most humid': [1, 1], 'most damp': [1, 1], driest: [1, 0], stalest: [2, 1], 'most stale': [2, 1], stuffiest: [2, 1], worst: [2, 1], freshest: [2, 0], best: [2, 0], highest: [null, 1], lowest: [null, 0] };
+  const NOUN = '(?:the )?(?:living room |room )?(?:temperature|temp|humidity|air quality|air|co2)', TH = `(?:${NOUN}|the living room|the room|it)`, BE = '(?:was|is|did|has|does)', GOT = '(?:was|is|got|get|go|went|drop|fall|rise|felt|feel|be|been|become)', LONG = 'when|what time|how long|since when';
+  const re = (t) => new RegExp(`^(?:${t})$`), any = (o) => Object.keys(o).join('|');
+  const ASK = {
+    act: re(`(?:(?<k>${LONG}|was|is|did|has|if|whether) (?:${BE} )?(?:the )?(?<x>heating|heater|fan|window) (?:(?:was|is|has|been) )*(?:on|off|open|closed|shut|running|run|start|come on|came on|go on|went on|go off|went off)|(?:show (?:me )?)?(?:the )?(?<y>heating|heater|fan|window))`),
+    how: re(`how (?<a>${any(ADJ)}) (?:${BE} (?<t>${TH})|(?<u>${TH})(?: ${BE})?)(?: ${GOT})*`),
+    when: re(`(?<k>${LONG}|was|is|did|has|if|whether|why) (?:${BE} )?(?<t>${TH})(?: ${GOT})*(?: (?:ever|too|so|really|very))*(?: (?<a>${any(ADJ)}))`),
+    top: re(`(?:(?:when|what time|what|which|show me|show|go to)(?: ${BE})? (?:(?<t>${TH}) (?:(?:was|is|get) )?)?)?(?:at )?(?:(?:the|its) )?(?<a>${any(TOP)})(?: (?<u>${NOUN})| moment| time| point| hour| value| reading| it got| it was| it has been)*`),
+    value: re(`(?:(?:what|how|what about|how about|show me|show|check|read)(?: (?:was|is))? (?<t>${TH})(?: (?:was|is|like|level|reading|doing))*|(?<u>${NOUN})(?: level| reading)?|(?:was|is) (?<w>${TH}) (?:ok|okay|fine|comfortable|healthy|all right|alright))`),
+    go: re('(?:what|how)(?: (?:was|is))?(?: it)?(?: like)?|what about|how about|show me|show|go to|go back to|back to|')
+  };
+  const plain = (raw) => {
+    let w = ` ${raw.toLowerCase()} `.replace(/[’`]/g, "'").replace(/([ap])\.\s?m\b\.?/g, '$1m').replace(/(\d)\.(\d\d)\b/g, '$1:$2').replace(/\b(what|how|when|why|it)'s\b/g, '$1 is').replace(/[?!.,;"“”]/g, ' ');
+    w = w.replace(new RegExp(`\\b(${Object.keys(NUM).reverse().join('|')})\\b`, 'g'), (m) => NUM[m]).replace(/\s+/g, ' ');
+    w = w.replace(/\bco 2\b/g, 'co2').replace(/\bhalf past (\d+)\b/g, '$1:30').replace(/\b(?:a )?quarter past (\d+)\b/g, '$1:15').replace(/\b(?:a )?quarter to (\d+)\b/g, (m, h) => `${(+h + 11) % 12 || 12}:45`).replace(/\b(\d+) ?o'? ?clock\b/g, '$1:00');
+    w = w.replace(/\b(?:in here|in (?:the|this) (?:living )?room|inside)\b/g, ' ').replace(/\bat what time\b/g, 'what time').replace(/\s+/g, ' ').trim();
+    let p; do { p = w; w = w.replace(/^(?:hey|hi|ok|okay|so|and|please|can you|could you|would you|tell me|do you know|let me know|i want to know) (?=.)/, '').replace(/ (?:please|thanks|thank you)$/, ''); } while (p !== w);
+    return w;
+  };
+  /* Takes the day, the part of the day and the hour out of a phrase. */
+  const split = (w) => {
+    const o = { far: false }, take = (r, f) => { w = w.replace(r, (...m) => { f(m); return ' '; }); };
+    take(/\b(?:in |over |for |during )?the (?:last|past) (?:24 hours|day)\b/, () => {});
+    take(/\b(?:(?:the )?day before yesterday|(?:last|this|past) (?:week|weekend|month|year)|(?:on |last )*(?:mon|tues|wednes|thurs|fri|satur|sun)day|\d+ (?:days|weeks|months) ago)\b/, () => { o.far = true; });
+    take(/\b(?:(half an|an?|\d+)(?: (and a half))? hours?|(\d+) minutes?) ago\b/, (m) => { const h = m[3] ? m[3] / 60 : (m[1] === 'half an' ? .5 : +m[1] || 1) + (m[2] ? .5 : 0); if (h > 24) o.far = true; else o.i = N - 1 - Math.round(h * 6); });
+    take(/\b(?:right now|now|at the moment|currently)\b/, () => { o.i = N - 1; });
+    take(/\b(?:(?:last|at|in the|during the|over the) night|yesterday night|overnight)\b/, () => { o.part = 'night'; });
+    take(/\btonight\b/, () => { o.part = 'evening'; o.day = 't'; });
+    take(/\b(yesterday |last |this |in the |during the )(?:in the )?(morning|afternoon|evening)\b/, (m) => { o.part = m[2]; if (/yes|last/.test(m[1])) o.day = 'y'; if (/this/.test(m[1])) o.day = 't'; });
+    take(/\b(yesterday|today)\b/, (m) => { o.day = m[1][0]; });
+    take(/\b(?:at )?(noon|midday|midnight)\b/, (m) => { o.t = { m: [m[1] === 'midnight' ? 0 : 720] }; });
+    take(/\b((?:at|around|about|by) )?(?:about )?(\d{1,2})(?:[: ]([0-5]\d))?(?: ?(am|pm))?(?![\w:])/, (m) => {
+      const h = +m[2], mm = +(m[3] || 0), ap = m[4]; if (o.t || o.i !== undefined || h > 23 || !m[1] && !m[3] && !ap || h > 12 && ap === 'am' || !h && ap === 'pm') { o.bad = true; return; }
+      const am = h % 12 * 60 + mm; o.t = { ap, m: ap && h <= 12 ? [am + (ap === 'pm' ? 720 : 0)] : h > 12 || m[2][0] === '0' ? [h * 60 + mm] : [am, am + 720] };
+    });
+    o.rest = w.replace(/\s+/g, ' ').trim(); return o;
+  };
+  const inPart = { morning: (m) => m < 720, afternoon: (m) => m >= 720 && m < 1080, evening: (m) => m >= 1020, night: (m, ap) => m >= 1080 || m < (ap ? 480 : 360) };
+  const slot = (m) => Math.round((m - T0 + 1440) % 1440 / 10);
+  /* The place on the line: { i }, two places to choose from, or a sentence that says why there is none. */
+  function place(o) {
+    if (o.i !== undefined || !o.t) return { i: o.i };
+    let c = o.t.m.filter((m) => !o.part || inPart[o.part](m, o.t.ap)); if (!c.length) return { say: HELP };
+    c = c.filter((m) => o.day === 'y' ? m >= T0 : o.day === 't' ? m <= T0 : true); if (!c.length) return { say: o.day === 'y' ? FAR : LATER };
+    /* 5:30 can be two moments. Whoever is reading an earlier time means the same half of the day. Otherwise ask. */
+    if (c.length > 1) { if (at === N - 1) return { two: c.map(slot) }; const am = (T0 + at * 10) % 1440 < 720; c = c.filter((m) => m < 720 === am); }
+    return { i: o.day === 't' && c[0] === T0 ? N - 1 : slot(c[0]) };
+  }
+  function span(o) {
+    if (o.day === 'y' && o.part === 'morning') return { say: FAR }; if (o.day === 't' && o.part === 'evening') return { say: LATER };
+    return { r: o.part === 'night' ? [44, 98] : o.part === 'morning' ? [86, 128] : o.part === 'afternoon' ? o.day === 'y' ? [0, 20] : [128, N - 1] : o.part === 'evening' ? [20, 55] : o.day === 'y' ? [0, 55] : o.day === 't' ? [56, N - 1] : null };
+  }
+  /* Which question is it? { view, kind, side, now }, or nothing. */
+  function understand(w, timed) {
+    const now = !new RegExp(`^(?:${LONG})\\b`).test(w) && /\bis\b/.test(w), kind = Object.keys(ASK).find((k) => ASK[k].test(w)); if (!kind) return null;
+    const g = w.match(ASK[kind]).groups || {}, said = [g.t, g.u, g.w].filter(Boolean).join(' '), noun = /temp/.test(said) ? 0 : /humidity/.test(said) ? 1 : /air|co2/.test(said) ? 2 : null;
+    if (kind === 'act') return { kind, view: { h: 0, f: 1, w: 2 }[(g.x || g.y)[0]], now };
+    if (kind === 'go') return timed ? { kind: 'value', view: v, now } : null;
+    if (kind === 'value') return { kind, view: noun === null ? v : noun, now };
+    const [k, side] = (kind === 'top' ? TOP : ADJ)[g.a], vague = /^(bad|poor|good|worst|best)$/.test(g.a);
+    if (vague && noun !== 2 && !(noun === null && v === 2) || k !== null && noun !== null && noun !== k && !/\bair$/.test(said)) return null;
+    const why = g.k === 'why'; return { kind: kind === 'when' && !why ? 'when' : 'top', view: k !== null ? k : noun !== null ? noun : v, side, why, now: now && kind !== 'top' };
+  }
+  const go = (nv, i) => { last = [v, at]; v = nv; at = i; draw(); };
+  const list = (runs) => runs.map(([a, b], k) => `${k ? 'and ' : ''}${a < 56 && !k ? 'yesterday ' : ''}from ${clock(a)} to ${b === N - 1 ? 'now' : clock(b)}`).join(', ');
+  const meets = (r) => ([a, b]) => !r || a <= r[1] && b >= r[0];
+  const best = (x, side, [a, b]) => x.d.map((y, i) => [y, i]).filter(([y, i]) => y !== null && i >= a && i <= b).reduce((p, q) => (side ? q[0] > p[0] : q[0] < p[0]) ? q : p)[1];
+  /* Every stretch outside the band. Missing readings do not end one. */
+  const outside = (x, side) => { const r = []; let run = null; x.d.forEach((y, i) => { if (y === null) return; if (side ? round(x, y) > x.hi : round(x, y) < x.lo) { if (run) run[1] = i; else r.push(run = [i, i]); } else run = null; }); return r; };
+  const top = (x, side, i) => `${i === N - 1 ? 'Now is' : `${when(i)} was`} the ${x.peak[side]}: ${val(x, x.d[i])}${x.unit}.`;
+  function reply(q, c, i, r) {
+    const x = V[c.view], all = r || [0, N - 1]; if (i === undefined && c.now && !r) i = N - 1;
+    if (i !== undefined) { go(c.view, i); return answer(q, `${told(c.kind === 'act' || c.why)}.`); }
+    if (c.kind === 'act') {
+      const runs = x.on.filter(meets(r)), word = v => v === 2 ? 'open' : 'on';
+      if (!runs.length) { go(c.view, at); return answer(q, `${ACT[c.view][0]} was ${ACT[c.view][2]} all that time. It was ${word(c.view)} ${list(x.on)}.`); }
+      go(c.view, runs[runs.length - 1][0]); return answer(q, `${ACT[c.view][0]} was ${word(c.view)} ${list(runs)}.`);
+    }
+    if (c.kind === 'value') {
+      if (!r) { go(c.view, at); return answer(q, `${told()}.`); }
+      const a = best(x, 0, r), b = best(x, 1, r); go(c.view, c.view ? b : a); return answer(q, `${x.name} from ${val(x, x.d[a])}${x.unit} at ${clock(a)} to ${val(x, x.d[b])}${x.unit} at ${clock(b)}.`);
+    }
+    const i2 = best(x, c.side, all), runs = c.kind === 'when' ? outside(x, c.side).filter(meets(r)) : []; go(c.view, i2);
+    if (runs.length) return answer(q, `${c.side ? x.past || x.high : x.low} ${list(runs)}. ${c.side && c.view === 2 ? 'Worst' : `The ${x.peak[c.side]}`} at ${clock(i2)}: ${val(x, x.d[i2])}${x.unit}.`);
+    answer(q, `${c.kind === 'when' && !(c.view === 2 && !c.side) ? `Not ${(c.side ? x.high : x.low).toLowerCase()}${r ? ' then' : ''}. ` : ''}${top(x, c.side, i2)}${c.why ? ` ${ACT[c.view][0]} ${ACT[c.view][isOn(i2) ? 1 : 2]}.` : ''}`);
+  }
+  const which = (i) => ({ 0: 'midnight', 720: 'noon' })[(T0 + i * 10) % 1440] || clock(i);
+  const askTwo = (p) => { answer(p.q, `Do you mean ${which(p.two[0])} or ${which(p.two[1])}?`, p); };
   hf.on('voice', (raw) => {
-    const w = raw.toLowerCase(), q = `“${raw}”`;
-    const nv = /humid|damp|dry|fan/.test(w) ? 1 : /\bair\b|stale|window|fresh|ppm|co2/.test(w) ? 2 : /temp|cold|warm|hot|heating|degree/.test(w) ? 0 : v; v = nv; const x = s();
-    const night = /night/.test(w), pool = x.d.map((y, i) => [y, i]).filter(([y, i]) => y !== null && (!night || i >= 44 && i <= 98)), time = w.match(/\b(\d{1,2})(?::(\d\d))?\s*(am|pm|o.clock)?\b/), low = /cold|lowest|driest|fresh/.test(w), high = /warm|hot|highest|damp|stale/.test(w);
-    if (/last week|last month|year|\bweek\b/.test(w)) { draw(); return answer(q, 'I only keep the last 24 hours here. Your phone has the rest.'); }
-    if (/when|long/.test(w) && /heating|fan|window/.test(w)) { const [a, b] = x.on[x.on.length - 1]; at = a; draw(); return answer(q, `${x.act.replace(' open', '')} ${v === 2 ? 'was open' : 'was on'} from ${clock(a)} to ${clock(b)}${x.on.length > 1 ? `, and yesterday from ${clock(x.on[0][0])} to ${clock(x.on[0][1])}` : ''}.`); }
-    if (time && +time[1] < 24) { const day = +time[1] > 12, h = day ? +time[1] : +time[1] % 12, mm = +(time[2] || 0), pm = day ? 0 : time[3] === 'pm' || !/am/.test(time[3] || '') && !night && h < 6 && !/morning/.test(w) ? 720 : 0; at = Math.round((((h * 60 + mm + pm - T0) % 1440) + 1440) % 1440 / 10); draw(); return answer(q, `${told()}.`); }
-    if (low || high) { const [y, i] = pool.reduce((a, b) => (low ? b[0] < a[0] : b[0] > a[0]) ? b : a); at = i; draw(); return answer(q, `${when(i)} was the ${x.peak[low ? 0 : 1]}: ${val(x, y)}${x.unit}.`); }
-    if (/now|okay|\bok\b|temp|humid|\bair\b/.test(w)) { at = N - 1; draw(); return answer(q, `${told()}.`); }
-    draw(); answer(q, 'I can tell you about the last 24 hours: the coldest, the warmest, or a time.');
+    const w = plain(raw), q = `“${raw}”`, open = pend; held = null;
+    if (/^(?:ok|okay|thanks|thank you|close|cancel|never mind|stop|got it)$/.test(w)) return hush();
+    if (/^(?:undo|undo that|go back|back|previous)$/.test(w)) { if (!last) return answer(q, 'Nothing to go back to yet.'); go(...last); return answer(q, `Back to ${V[v].name.toLowerCase()}. ${told()}.`); }
+    if (open) { const m = w.match(/^(?:the )?(?:(?:at )?(\d{1,2}(?::\d\d)?) ?)?(?:in the )?(am|pm|morning|afternoon|evening|night|noon|midnight|midday)(?: one)?$/), i = m && open.two.find((k) => { const c = (T0 + k * 10) % 1440; return (/am|morning|midnight/.test(m[2]) ? c < 720 : m[2] === 'night' ? inPart.night(c) : c >= 720) && (!m[1] || [open.at, `${open.at}:00`].includes(m[1])); }); if (i !== undefined && i !== null) return reply(open.q, open.c, i); }
+    const o = split(w), c = !o.bad && understand(o.rest, o.t || o.i !== undefined);
+    if (!c) return open ? askTwo(open) : answer(q, HELP);
+    if (o.far) return answer(q, FAR);
+    const p = place(o); if (p.say) return answer(q, p.say);
+    if (p.two) return askTwo({ q, c, two: p.two, at: clock(p.two[0]).split(' ')[0].replace(':00', '') });
+    if (p.i !== undefined) return reply(q, c, p.i);
+    const s2 = span(o); if (s2.say) return answer(q, s2.say); reply(q, c, undefined, s2.r);
   });
   let sum = 0, rest;
-  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); clearTimeout(rest); rest = setTimeout(() => { sum = 0; }, 400); sum += e.deltaY; while (Math.abs(sum) >= 40) { const d = Math.sign(sum); sum -= d * 40; hush(); to(half(-d), true); } }, { passive: false });
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); if (fresh()) return; clearTimeout(rest); rest = setTimeout(() => { sum = 0; }, 400); sum += e.deltaY; while (Math.abs(sum) >= 40) { const d = Math.sign(sum); sum -= d * 40; hush(); to(half(-d), true); } }, { passive: false });
   addEventListener('keydown', (e) => {
+    if (fresh() && /^(Escape|Arrow|Home|End)/.test(e.key)) { e.preventDefault(); return; }
     if (e.key === 'Escape') { if (!hush()) home(); return; }
     const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
     if ($('tabs').contains(document.activeElement) && d) { e.preventDefault(); const i = Math.max(0, Math.min(2, v + d)); setView(i); $('tabs').children[i].focus(); return; }
     const i = d ? half(d) : e.key === 'Home' ? 0 : e.key === 'End' ? N - 1 : null; if (i === null) return;
     e.preventDefault(); hush(); to(i, document.activeElement !== $('plot'));
   });
-  let held = null; const pick = (e) => to(Math.round((e.clientX - $('plot').getBoundingClientRect().left - 28) / (W - 56) * (N - 1)));
-  $('plot').addEventListener('pointerdown', (e) => { if (e.button) return; hush(); held = at; $('plot').setPointerCapture(e.pointerId); pick(e); });
+  const pick = (e) => to(Math.round((e.clientX - $('plot').getBoundingClientRect().left - 28) / (W - 56) * (N - 1)));
+  $('plot').addEventListener('pointerdown', (e) => { if (e.button || fresh()) return; hush(); held = at; $('plot').setPointerCapture(e.pointerId); pick(e); });
   $('plot').addEventListener('pointermove', (e) => { if (held !== null) pick(e); });
   $('plot').addEventListener('pointerup', () => { if (held !== null) hf.announce(told()); held = null; });
   $('plot').addEventListener('pointercancel', () => { if (held !== null) to(held); held = null; });

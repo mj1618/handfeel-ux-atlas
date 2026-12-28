@@ -31,6 +31,8 @@
   .cw .cw-ev.is-next:focus-visible { outline-color: var(--on-accent); outline-offset: -5px; }
   .is-job { --k: var(--c1); } .is-meet { --k: var(--c3); } .is-away { --k: var(--c6); }
   .cw-all { margin: 0 12px 6px; padding-left: 9px; border-left: 4px solid var(--k); border-radius: 2px; font-size: 13.5px; line-height: 17px; }
+  .cw .cw-whole { min-height: 44px; padding: 10px 10px 10px 8px; } .cw-whole::before { display: none; } .cw-whole span + span { margin-top: 4px; } .cw .cw-whole span { padding-left: 6px; border-left: 4px solid var(--k); border-radius: 2px; color: inherit; line-height: 17px; overflow-wrap: anywhere; } .cw .cw-whole.is-past { color: var(--text-muted); }
+  .cw-body h2:not(:first-child) { margin-top: 14px; }
   .cw-more { padding: 8px 10px 0; text-align: center; font-size: 13.5px; color: var(--text-muted); }
   .cw .cw-btn { display: block; color: var(--text); width: 100%; min-height: 44px; margin-top: 6px; border-radius: 22px; background: var(--surface-2); text-align: center; font-weight: 600; } .cw .cw-btn.go { background: var(--accent); color: var(--on-accent); } .cw .cw-btn.go:focus-visible { outline-color: var(--on-accent); outline-offset: -5px; }
   .cw-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 10px 22px; } .cw-body::-webkit-scrollbar { display: none; }
@@ -95,7 +97,9 @@
     for (let d = FIRST; d <= last; d++) {
       const list = timed(d), all = allDay(d); if (!list.length && !all.length && d) continue;
       html += `<div data-d="${d}">${d === FIRST ? '' : `<h3 class="cw-sep">${near(d) || wd(d)} <span>${near(d) ? short(d) : short(d).slice(4)}</span></h3>`}`;
-      html += all.map((x) => `<p class="cw-all is-${x.kind}">${esc(x.t)}</p>`).join('');
+      /* a day without any times is one stop of the crown, so that opening it from the month puts the ring there */
+      html += list.length || !d ? all.map((x) => `<p class="cw-all is-${x.kind}">${esc(x.t)}</p>`).join('')
+        : `<button class="cw-ev cw-whole ${d < 0 ? 'is-past' : ''}" data-day="${d}" aria-label="${wd(d)} ${short(d).slice(4)}, all day: ${all.map((x) => esc(x.t)).join('; ')}">${all.map((x) => `<span class="is-${x.kind}">${esc(x.t)}</span>`).join('')}</button>`;
       let free = 0;
       list.forEach((x) => {
         if (free && x.s - free >= 30) html += `<p class="cw-gap">Free ${clock(Math.max(free, d ? 0 : NOW))} to ${clock(x.s)}</p>`;
@@ -108,25 +112,30 @@
     }
     $('list').innerHTML = html + (last < 40 ? `<div class="cw-more" id="more"><span id="moretext">Later than ${short(last).slice(4)} is on your phone.</span><button class="cw-btn" id="get">Get later events</button></div>` : '<p class="cw-more">That is everything planned.</p>');
   }
-  const items = () => [...$('list').querySelectorAll('button')];
+  const items = () => [...$('list').querySelectorAll('button')].filter((b) => b.style.visibility !== 'hidden');
   const paintDay = () => { const top = $('list').scrollTop + 40; let d = FIRST; for (const g of $('list').querySelectorAll('[data-d]')) if (g.offsetTop <= top) d = +g.dataset.d; $('dayname').textContent = near(d) || short(d); $('day').setAttribute('aria-label', `${near(d) || short(d)}. Choose another day`); };
   const nearTop = (el, smooth) => $('list').scrollTo({ top: el.offsetTop - 26, behavior: smooth && !still() ? 'smooth' : 'instant' });
-  function focusItem(i, smooth = true) { const all = items(); sel = Math.max(0, Math.min(all.length - 1, i)); const el = all[sel]; nearTop(el, smooth); if (!hf.preview) el.focus({ preventScroll: true }); }
+  let swiped = false; /* a finger has scrolled the list away from the ring */
+  function focusItem(i, smooth = true) { swiped = false; const all = items(); sel = Math.max(0, Math.min(all.length - 1, i)); const el = all[sel]; nearTop(el, smooth); if (!hf.preview) el.focus({ preventScroll: true }); }
+  let risen = -999; /* what opens under a finger or key ignores presses for half a second: a press meant for Stop must not close what replaced it unread */
+  $('cw').addEventListener('click', (e) => { if (performance.now() - risen < 500) { e.stopPropagation(); e.preventDefault(); } }, true);
   function toDay(d) {
     const g = [...$('list').querySelectorAll('[data-d]')].find((x) => +x.dataset.d >= d); const el = (d === 0 && $('list').querySelector('.is-next')) || g?.querySelector('button') || $('get');
     show('list'); el ? focusItem(items().indexOf(el), false) : 0; if (g && d) $('list').scrollTop = g.offsetTop; paintDay();
   }
-  function show(v) { clearTimeout(timer); view = v; for (const k of ['list', 'one', 'month']) $('v-' + k).hidden = k !== v; }
+  function show(v) { clearTimeout(timer); if (v !== view) risen = performance.now(); view = v; for (const k of ['list', 'one', 'month']) $('v-' + k).hidden = k !== v; }
   const top = (label) => `<header class="cw-top"><button class="cw-day" data-do="back"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M9 2 3 8l6 6"/></svg>${label}</button><time>10:40</time></header>`;
-  let risen = -999; /* a press meant for Stop must not close what replaced it unread */
   function one(html, focus = '.cw-btn') { show('one'); risen = performance.now(); $('v-one').innerHTML = html; if (!hf.preview) ($('v-one').querySelector(focus) || $('v-one').querySelector('button')).focus({ preventScroll: true }); }
   function detail(x, focus) {
     cur = x; const past = x.d * 1440 + x.e <= NOW, who = x.who && x.who !== 'Everyone';
     one(`${top(near(x.d) || short(x.d))}<div class="cw-body"><h2>${esc(x.t)}</h2><p>${clock(x.s)} to ${clock(x.e)}</p><p class="q">${[x.where && esc(x.where), x.who && `With ${esc(x.who === 'Everyone' ? 'everyone' : x.who)}`].filter(Boolean).join('<br>') || span(x.e - x.s)}</p>${past ? '' : (x.tel ? '<button class="cw-btn go" data-do="call">Call</button>' : /\d/.test(x.where) ? '<button class="cw-btn go" data-do="go">Directions</button>' : '') + `<button class="cw-btn" data-do="late">${who ? 'I’m running late' : 'Remind me later'}</button>`}</div>`, focus);
   }
+  const range = (x) => x.d === x.to ? 'All day' : `All day, ${short(x.d)} to ${short(x.to)}`;
+  function openDay(d) { cur = { day: d }; one(`${top(near(d) || short(d))}<div class="cw-body">${allDay(d).map((x) => `<h2>${esc(x.t)}</h2><p class="q">${range(x)}</p>`).join('')}</div>`); }
   const who = () => cur.who.split(',')[0];
   const DO = {
-    back: () => { if (view === 'one' && $('v-one').dataset.step === 'sub') { $('v-one').dataset.step = ''; return detail(cur); } show('list'); const el = $('list').querySelector(`[data-id="${cur?.id}"]`); if (el) focusItem(items().indexOf(el), false); },
+    back: () => { if ($('v-one').querySelector('[data-do=stop]')) return DO.stop(); /* leaving in the last four seconds must not leave a doubt */
+      if (view === 'one' && $('v-one').dataset.step === 'sub') { $('v-one').dataset.step = ''; return detail(cur); } show('list'); const el = $('list').querySelector(cur?.id ? `[data-id="${cur.id}"]` : `[data-day="${cur?.day}"]`); if (el) focusItem(items().indexOf(el), false); },
     go: () => done('Directions started', `To ${esc(cur.where)}`), call: () => done('Calling', esc(cur.t.replace(/^Call with /, ''))),
     late: () => { $('v-one').dataset.step = 'sub'; const w = cur.who && cur.who !== 'Everyone'; one(`${top(w ? 'How late?' : 'Remind me')}<div class="cw-body" style="padding-top:0">${[5, 10, 20].map((n) => `<button class="cw-btn" data-do="${w ? 'send' : 'rem'}" data-n="${n}">${w ? `${n} minutes` : `${n} min before`}</button>`).join('')}</div>`); },
     rem: (n) => done('Reminder set', `${clock(cur.s - n)}, ${n} min before`),
@@ -151,23 +160,31 @@
   /* A finger is wider than a day here: sliding over the month follows the finger, and the bar below says which day it is. */
   const at = (e) => { const c = document.elementsFromPoint(e.clientX, e.clientY).find((x) => x.dataset?.d && x.parentElement === $('cal')); if (c && +c.dataset.d !== pick) { pick = +c.dataset.d; month(); } };
   $('cal').addEventListener('pointerdown', (e) => { $('cal').setPointerCapture(e.pointerId); at(e); }); $('cal').addEventListener('pointermove', (e) => { if (e.buttons) at(e); });
+  $('list').addEventListener('touchmove', () => { swiped = true; }, { passive: true });
   $('list').addEventListener('scroll', paintDay, { passive: true });
   $('list').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return; sel = items().indexOf(b);
-    if (b.dataset.id) return detail(E.find((x) => x.id === +b.dataset.id));
+    if (b.dataset.id) return detail(E.find((x) => x.id === +b.dataset.id)); if (b.dataset.day) return openDay(+b.dataset.day);
+    const i = sel, stay = () => view === 'list' && sel === i; /* whoever has gone elsewhere meanwhile is left there */
     $('moretext').textContent = 'Asking your phone…'; b.style.visibility = 'hidden'; $('list').scrollTop = 1e5;
-    setTimeout(() => { if (!tries++) { $('moretext').textContent = 'Your phone is out of reach.'; b.textContent = 'Try again'; b.style.visibility = ''; b.focus({ preventScroll: true }); $('list').scrollTop = 1e5; return hf.announce('Your phone is out of reach'); } last = 41; const i = sel; draw(); focusItem(i); }, 900);
+    setTimeout(() => { if (!tries++) { $('moretext').textContent = 'Your phone is out of reach.'; b.textContent = 'Try again'; b.style.visibility = ''; if (stay()) { b.focus({ preventScroll: true }); $('list').scrollTop = 1e5; risen = performance.now(); } return hf.announce('Your phone is out of reach'); } last = 41; const on = view === 'list' && !stay() && items().includes(document.activeElement); draw(); if (stay()) { focusItem(i); risen = performance.now(); } else if (on) items()[sel].focus({ preventScroll: true }); else if (view === 'month') month(); }, 900);
   });
-  $('v-one').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b && !(e.detail && performance.now() - risen < 400)) DO[b.dataset.do](+b.dataset.n); });
+  $('v-one').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) DO[b.dataset.do](+b.dataset.n); });
   function turn(n) {
-    if (view === 'list') { const el = document.activeElement; const i = items().indexOf(el); focusItem((i < 0 ? sel : i) + n); }
+    if (view === 'list') {
+      const all = items(), i = all.indexOf(document.activeElement), k = i < 0 ? sel : i, from = $('list').scrollTop, seen = all[k] && all[k].offsetTop + 30 > from && all[k].offsetTop < from + $('list').clientHeight - 30;
+      if (!swiped || seen) return focusItem(k + n);
+      /* scrolled away by finger: go on from what is on the screen, not from the ring that has left it */
+      const first = all.findIndex((b) => b.offsetTop >= from); focusItem(first < 0 ? all.length - 1 : n > 0 ? first : first - 1);
+    }
     else if (view === 'month') step(n); else { const b = $('v-one').querySelector('.cw-body'); if (b) b.scrollTop += n * 44; }
   }
   addEventListener('wheel', (e) => { e.preventDefault(); accum += e.deltaY; while (Math.abs(accum) >= 40) { const n = Math.sign(accum); accum -= n * 40; turn(n); } }, { passive: false });
   addEventListener('keydown', (e) => {
+    if (e.repeat && (e.key === 'Enter' || e.key === ' ')) return e.preventDefault(); /* a key that is still down has answered one question already */
     if (e.key === 'Escape') return view === 'month' ? toDay(0) : view === 'one' ? DO.back() : toDay(0);
     const n = { ArrowDown: 1, ArrowUp: -1 }[e.key], side = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (view === 'month') { const v = n ? n * 7 : side; if (v) { e.preventDefault(); return step(v); } if (e.key === 'Enter' && document.activeElement === $('cal')) return $('open').click(); return; }
+    if (view === 'month') { const v = n ? n * 7 : side; if (v) { e.preventDefault(); return step(v); } if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === $('cal')) { e.preventDefault(); $('open').onclick(); } return; } /* prevented, or the same key would also press what gets the focus */
     if (!n) return; e.preventDefault();
     if (view === 'one') { const all = [...$('v-one').querySelectorAll('button')], i = all.indexOf(document.activeElement); return all[Math.max(0, Math.min(all.length - 1, i + n))].focus(); }
     turn(n);

@@ -57,11 +57,12 @@
   @media (max-width: 1000px) { .page { gap: var(--sp-5) var(--sp-8); grid-template-columns: minmax(0, 1fr) 300px; } .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 860px) {
     .bar nav { display: none; } .page { grid-template-columns: minmax(0, 1fr); padding-top: var(--sp-5); } .side { position: static; }
-    .has-paybar { padding-bottom: 96px; }
+    .has-paybar { padding-bottom: 96px; } .has-paybar .side > .ui-btn--lg { display: none; } /* the bar has this button */
     .has-paybar + .paybar { position: fixed; z-index: 5; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
     .paybar p { min-width: 0; font-variant-numeric: tabular-nums; } .paybar b { display: block; font-size: var(--fs-16); line-height: 22px; } .paybar .ui-btn { min-width: 132px; flex: none; }
     /* a toast sits above the bar with the total, never on it */
     body:has(.has-paybar) .ui-toasts { bottom: 84px; }
+    html:has(.has-paybar) { --bar-bottom: 68px; scroll-padding-bottom: 80px; }
   }
   @media (max-width: 640px) {
     .wrap { width: calc(100% - 32px); } h1 { font-size: 22px; line-height: 28px; } .bar > div { gap: var(--sp-2); min-height: 56px; }
@@ -69,7 +70,7 @@
     /* the buttons of a line may use the room under its price */
     .line { --col: 2; } .line__main { display: contents; } .line__main > * { grid-column: var(--col); min-width: 0; } .line__main > .line__acts { grid-column: var(--col) / -1; } .line > .pic { grid-row: 1 / span 5; } .line > .line__end { grid-column: -2 / -1; grid-row: 1 / span 2; }
     .line .ui-stepper > .ui-input.ui-input { width: 40px; } .line__acts { gap: 4px var(--sp-4); }
-    .shop { padding-top: var(--sp-5); gap: var(--sp-4); } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-3); }
+    .shop { padding-top: var(--sp-5); gap: var(--sp-4); } .prod__in { min-height: 44px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-3); }
   }
   /* drawings: flat, coloured from the theme */
   symbol .k { fill: color-mix(in oklab, var(--text) 78%, var(--surface-2)); } symbol .m { fill: color-mix(in oklab, var(--text) 38%, var(--surface-2)); } symbol .l { fill: var(--surface); } symbol .q { fill: color-mix(in oklab, var(--text) 16%, var(--surface-2)); }
@@ -142,17 +143,19 @@ const freeLine = (g) => g >= FREE ? `<p class="fine good withicon">${icon('check
 /* ---- Drawing again keeps the focus on the same control ---- */
 let draw = () => {}, moved = -1e4, badge = count;
 function redraw() { const k = document.activeElement?.dataset?.k; draw(); const n = $('#n'); if (n) { n.textContent = badge(); n.parentElement.setAttribute('aria-label', `Cart, ${many(badge(), 'item')}`); } if (k) { const next = $$(`[data-k="${k}"]`).find((e) => e.offsetParent !== null || e.getClientRects().length); if (next && next !== document.activeElement) next.focus({ preventScroll: true }); } }
+/* Pressing Checkout right after a number that had to be cut: say so and stay, so nobody pays for less than they typed without knowing */
+let cutAt = -1e4, cutTo; const wasCut = () => { if (performance.now() - cutAt > 1000) return false; cutAt = -1e4; ui.toast(`Only ${cutTo.stock} left: ${cutTo.name}. Check the new total, then check out.`, { kind: 'warn', replace: true }); return true; };
 function setQty(l, q) {
   const p = P[l.id]; l.msg = '';
-  if (q <= 0) return ACT.remove(l.id);
-  if (q > p.stock) { q = p.stock; l.msg = `We have ${p.stock}. Your quantity is now ${p.stock}.`; }
+  if (q <= 0) { const here = document.activeElement?.dataset?.k?.endsWith(`:${l.id}`); ACT.remove(l.id); if (here) $$('[data-k]').find((e) => e.dataset.k === `rm:${l.id}` && e.getClientRects().length)?.focus({ preventScroll: true }); return; }
+  if (q > p.stock) { q = p.stock; l.msg = `We have ${p.stock}. Your quantity is now ${p.stock}.`; cutAt = performance.now(); cutTo = p; }
   l.q = q; redraw(); ui.say(`${l.msg || `${p.name}, ${q}.`} Items ${money(goods())}`);
 }
 const ACT = {
   inc: (id) => setQty(at(id), at(id).q + 1), dec: (id) => setQty(at(id), at(id).q - 1),
   remove(id) { at(id).out = true; at(id).msg = ''; moved = performance.now(); redraw(); ui.say(`${P[id].name} removed`); },
   undo(id) { at(id).out = false; moved = performance.now(); redraw(); ui.say(`${P[id].name} is back in your cart`); },
-  checkout(_, b) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast(`Checkout opens here: ${many(count(), 'item')}, ${money(goods() + ship(goods()))}`, { kind: 'good' }); }, 600); },
+  checkout(_, b) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (wasCut()) return; ui.toast(`Checkout opens here: ${many(count(), 'item')}, ${money(goods() + ship(goods()))}`, { kind: 'good' }); }, 600); },
   opencart: () => scrollTo({ top: 0, behavior: 'smooth' }) };
 document.addEventListener('click', (e) => {
   const away = e.target.closest('[data-away]'); if (away) { e.preventDefault(); ui.toast(`This would open ${away.dataset.away}. Your cart is kept.`); return; }
@@ -161,9 +164,10 @@ document.addEventListener('click', (e) => {
   if (e.detail > 1 && act !== 'inc' && act !== 'dec' && performance.now() - moved < 400) return;
   ACT[act]?.(id, b, e);
 });
-/* A typed number counts when the field is left. If that is because another button is being pressed, wait until the press is over. */
+/* A typed number counts when the field is left. If that is because another button is being pressed, wait until the press is over.
+   On a touch screen the field is left between the finger going up and the click, so wait then as well. */
 let down = false; addEventListener('pointerdown', () => { down = true; }, true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => setTimeout(() => { down = false; }), true);
-const settled = (fn) => down ? addEventListener('pointerup', () => setTimeout(fn, 40), { once: true }) : fn();
+const settled = (fn) => down ? addEventListener('pointerup', () => setTimeout(fn, 40), { once: true }) : setTimeout(fn, 40);
 document.addEventListener('change', (e) => { const id = e.target.dataset?.q; if (!id) return; const v = e.target.value.trim(); settled(() => { const l = at(id); if (!l || l.out) return; /^\d+$/.test(v) ? setQty(l, +v) : redraw(); }); });
 document.addEventListener('keydown', (e) => { const id = e.target.dataset?.q; if (!id) return; if (e.key === 'Enter') { e.preventDefault(); e.target.dispatchEvent(new Event('change', { bubbles: true })); } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); const q = +e.target.value + (e.key === 'ArrowUp' ? 1 : -1); if (q >= 1) setQty(at(id), q); } });
 
@@ -197,15 +201,15 @@ function verdict() {
   if (!need || !live().length) return ''; const bad = tooLate(), n = live().length;
   if (!bad.length) { const x = extra(); return `<section class="verdict"><div><h2><span class="good">${icon('check-circle')}</span>Everything arrives by ${day(need)}</h2><p class="ui-muted">${x ? `That costs ${money(x)} more than usual delivery.` : 'No extra cost.'}</p></div>${live().some((l) => l.way) ? '<button class="ui-btn" type="button" data-act="usual" data-k="all">Back to usual</button>' : ''}</section>`; }
   const fix = bad.map((l) => [l, best(l)]), can = fix.filter((f) => f[1]), cost = can.reduce((m, [l, o]) => m + o.cost - now(l).cost, 0), low = (t) => /^[A-Z][A-Z\d]/.test(t) ? t : t[0].toLowerCase() + t.slice(1), quick = can.filter((f) => f[1].key.endsWith('fast')), what = [...can.filter((f) => f[1].id).map(([l, o]) => `${P[o.id].note.split(', ').pop()} ${low(P[l.id].name)}`), ...(quick.length ? [`faster delivery for ${quick.length > 1 ? `${quick.length} products` : `the ${low(P[quick[0][0].id].name.split(',')[0])}`}`] : [])].join(', ');
-  return `<section class="verdict"><div><h2><span class="warn">${icon('clock')}</span>${bad.length} of ${n} would come after ${day(need)}</h2><p class="ui-muted">${can.length ? `${can.length < bad.length ? `${can.length} can still make it` : 'You can still get all of it'}: ${what}.` : bad.length === 1 ? `${P[bad[0].id].name} can come on ${day(soonest(bad[0]).day)} at the earliest.` : 'Nothing faster is possible. The earliest day for each is below.'}</p></div>${can.length ? `<button class="ui-btn" type="button" data-act="allby" data-k="all">${can.length < bad.length ? `Speed up ${can.length}` : 'Get it all by then'}, ${cost ? `+${money(cost)}` : 'no extra cost'}</button>` : live().some((l) => l.way) ? '<button class="ui-btn" type="button" data-act="usual" data-k="all">Back to usual</button>' : ''}</section>`;
+  return `<section class="verdict"><div><h2><span class="warn">${icon('clock')}</span>${bad.length} of ${many(n, 'product')} would come after ${day(need)}</h2><p class="ui-muted">${can.length ? `${can.length < bad.length ? `${can.length} can still make it` : 'You can still get all of it'}: ${what}.` : bad.length === 1 ? `${P[bad[0].id].name} can come on ${day(soonest(bad[0]).day)} at the earliest.` : 'Nothing faster is possible. The earliest day for each is below.'}</p></div>${can.length ? `<button class="ui-btn" type="button" data-act="allby" data-k="all">${can.length < bad.length ? `Speed up ${can.length}` : 'Get it all by then'}, ${cost ? `+${money(cost)}` : 'no extra cost'}</button>` : live().some((l) => l.way) ? '<button class="ui-btn" type="button" data-act="usual" data-k="all">Back to usual</button>' : ''}</section>`;
 }
 function draw_() {
   const quick = QUICK.some((q) => q[0] === need) && !picking, days = {}; live().forEach((l) => { const d = now(l).day; days[d] = (days[d] || 0) + l.q; });
   const a = cart.filter((l) => late.has(l.id)), b = cart.filter((l) => !late.has(l.id)), g = goods(), n = tooLate().length, x = extra();
   const pay = (cls = '') => `<button class="ui-btn ui-btn--primary ui-btn--lg ${cls}" type="button" data-act="checkout" data-k="pay" ${live().length ? '' : 'disabled'}><span>Checkout</span></button>`;
   $('#main').innerHTML = `<header class="top"><h1>Your cart</h1><span class="ui-muted">${many(count(), 'item')}</span></header><div>
-  <div class="when"><h2 id="when-h">When do you need it?</h2><div class="when__row"><span class="ui-segment" role="group" aria-labelledby="when-h">${QUICK.map(([v, t]) => `<button type="button" data-need="${v}" aria-pressed="${v === 'other' ? !quick : quick && v === need}">${t}</button>`).join('')}</span>${quick ? '' : `<div class="ui-control" data-ui-date id="other"><input class="ui-input" aria-label="Date you need it by" data-k="date" data-value="${need}" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div>`}</div></div>
-  ${verdict()}${a.length ? `<section class="set"><h2>Choose for ${a.length === 1 ? 'this one' : `these ${a.length}`}</h2><ul>${a.map(lineOf).join('')}</ul></section>` : ''}${b.length ? `<section class="set">${need ? `<h2>${a.length ? 'In time anyway' : 'In time'}</h2>` : ''}<ul>${b.map(lineOf).join('')}</ul></section>` : ''}</div>
+  <div class="when"><h2 id="when-h">When do you need it?</h2><div class="when__row"><span class="ui-segment" role="group" aria-labelledby="when-h">${QUICK.map(([v, t]) => `<button type="button" data-need="${v}" aria-pressed="${v === 'other' ? !quick : quick && v === need}">${t}</button>`).join('')}</span>${quick ? '' : `<div class="ui-control" data-ui-date id="other"><input class="ui-input" aria-label="Date you need it by" data-k="date" data-value="${need}" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div>`}</div>${quick ? '' : '<p class="fine">Type a day such as 8 jan or fri, or open the calendar.</p>'}</div>
+  ${verdict()}${a.length ? `<section class="set"><h2>${n ? 'Choose for' : 'Your choice for'} ${a.length === 1 ? 'this one' : `these ${a.length}`}</h2><ul>${a.map(lineOf).join('')}</ul></section>` : ''}${b.length ? `<section class="set">${need ? `<h2>${a.length ? 'In time anyway' : 'In time'}</h2>` : ''}<ul>${b.map(lineOf).join('')}</ul></section>` : ''}</div>
   <aside class="side" aria-label="Summary"><h2>What arrives when</h2><ul class="parcels">${Object.keys(days).sort().map((d) => `<li class="${need && d > need ? 'is-late' : ''}"><span>${day(d)}${need && d > need ? ', late' : ''}</span><span class="ui-num">${many(days[d], 'item')}</span></li>`).join('')}</ul>
   <dl class="ui-totals"><dt>Items</dt><dd>${money(g)}</dd><dt>Usual delivery</dt><dd>${ship(g) ? money(ship(g)) : g ? 'Free' : money(0)}</dd>${x ? `<dt>Faster delivery</dt><dd>${money(x)}</dd>` : ''}<div class="ui-totals__sum"><dt>Total<small>Includes GST of ${gst(total())}</small></dt><dd>${money(total())}</dd></div></dl>${pay('ui-btn--block')}${n ? `<p class="fine">${many(n, 'product')} will still come after ${day(need)}. That is fine if you do not mind.</p>` : ''}</aside>`;
   $('#paybar').innerHTML = `<p><span class="fine">${n ? `${n} too late` : need ? 'All in time' : 'Total'}</span><b>${money(total())}</b></p>${pay()}`;
@@ -218,7 +222,7 @@ $('#main').addEventListener('ui:change', (e) => { if (!e.target.closest('#other'
 Object.assign(ACT, {
   allby() { tooLate().forEach((l) => { const b = best(l); if (b) l.way = b.key; }); moved = performance.now(); redraw(); ui.say(`${tooLate().length ? '' : `Everything arrives by ${day(need)}. `}Total ${money(total())}`); },
   usual() { cart.forEach((l) => { l.way = ''; }); moved = performance.now(); regroup(); redraw(); },
-  checkout(_, b) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast(`Checkout opens here: ${many(count(), 'item')}, ${money(total())}`, { kind: 'good' }); }, 600); } });
+  checkout(_, b) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (wasCut()) return; ui.toast(`Checkout opens here: ${many(count(), 'item')}, ${money(total())}`, { kind: 'good' }); }, 600); } });
 function start(state) {
   cart = [put('stand'), put('mouse'), put('books', 2), put('lamp')]; need = '2027-01-04'; picking = false;
   if (state === 'no-date') need = ''; if (state === 'too-soon') need = '2026-12-31';

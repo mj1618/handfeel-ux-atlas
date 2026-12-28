@@ -92,9 +92,9 @@ The year line goes away, because the list has the same order. Day and days left 
 
 ## Tested by agents, not by people
 
-- Feel: Calm. You see at once what is yours to do, and ticking it off feels finished.
-- Reached 4 of 10 goals, 0 presses on average, ease 3.3 of 7
-- Easy: What, when and how without a press; Seeing which of your own things are affected
-- Hard: Learning about anything that does not need you
+- Feel: Calm. You see at once what is yours to do, by name, and ticking it off feels finished.
+- Reached 4 of 12 goals, 0.2 presses on average, ease 2.8 of 7
+- Easy: What, when and how without a press; It already knows that you have version 8.6
+- Hard: Anything that does not need you is not here; The step before an update stands last, under a September date
 - Still open: Only as good as what the product knows about each account.
 - Verdict: ship

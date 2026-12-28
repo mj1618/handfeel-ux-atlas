@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record page in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rtm { width: 100%; height: 100%; min-height: 600px; padding: 12px 18px; overflow: hidden; background: var(--bg); color: var(--text); font: 15px/24px var(--font-mono); display: grid; grid-template-rows: minmax(0, 1fr) 24px 24px; }
+  .rtm button { all: unset; box-sizing: border-box; cursor: pointer; } .rtm button:focus-visible { outline: 2px solid var(--accent); }
+  .rtm-body { overflow: hidden; outline: 0; } .rtm-l { min-height: 24px; white-space: pre; overflow: hidden; text-overflow: ellipsis; } .rtm-l.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .rtm-t { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3ch; } .rtm-t b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rtm .dim { color: var(--text-muted); } .rtm .acc { color: var(--accent); } .rtm .good { color: var(--good); } .rtm .warn { color: var(--warn); } .rtm .bad { color: var(--bad); }
+  .rtm-f { display: grid; grid-template-columns: 2ch 14ch minmax(0, 1fr); height: 24px; white-space: pre; cursor: default; } .rtm-f > span { overflow: hidden; text-overflow: ellipsis; } .rtm-f.is-cur { background: var(--text); color: var(--bg); } .rtm-f.is-cur * { color: inherit; }
+  .rtm-f.is-edit { background: var(--surface-2); color: var(--text); box-shadow: inset 3px 0 var(--accent); }
+  .rtm input { all: unset; font: inherit; width: 100%; caret-color: var(--accent); } .rtm-f input { width: 26ch; border-bottom: 1px solid var(--accent); height: 22px; }
+  .rtm-rule { display: grid; grid-template-columns: auto 1fr; gap: 1ch; align-items: center; } .rtm-rule::after { content: ""; border-top: 1px solid var(--border); }
+  .rtm-keys { display: flex; gap: 2.5ch; white-space: pre; overflow: hidden; color: var(--text-muted); } .rtm-keys b { color: var(--text); }
+  .rtm-sh { display: grid; grid-template-columns: 2ch 1fr; }
+</style>
+<main class="rtm" id="rtm"><div class="rtm-body" id="body" tabindex="0" role="group" aria-label="Record"></div><div class="rtm-l" id="msg"></div><div class="rtm-keys" id="keys"></div></main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById(i), esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const PEOPLE = ['Dev Raman', 'Mirela Kos', 'Ottilie Brandt'], DAYS = ['Fri 20 March', 'Mon 23 March', 'Tue 24 March', 'Wed 25 March', 'Fri 27 March'], STATE = ['waiting for approval', 'approved', 'being repaired', 'ready to collect', 'closed'];
+  /* A field: name, value, remark, what it accepts, and the record it leads to. */
+  const f = (k, v, o = {}) => ({ k, v, ...o });
+  const R = {
+    'job 2207': { t: 'Office laptop, 14-inch', next: ['Get a yes for $486.00', 'Tomas is asking his manager today.'], tone: 'warn', fields: [f('state', 'waiting for approval', { set: STATE }), f('customer', 'Hartwell Property Group', { to: 'customer 318' }), f('due back', 'Fri 20 March', { set: DAYS, was: 'was Fri 27 March, moved by Dev' }), f('assigned', 'Mirela Kos', { set: PEOPLE }), f('shelf', 'Bay 3, shelf B', { free: true }), f('price', '$486.00', { was: 'not agreed yet' }), f('to pay', '$401.00', { was: '$85.00 is paid' }), f('part', 'Memory module, to order', { to: 'part 5521' }), f('serial', 'HB14-03318', { free: true })],
+      log: [['yesterday  2:05 pm', 'Dev Raman called Tomas, no answer, left a voicemail'], ['yesterday  8:50 am', 'Dev Raman moved due back from Fri 27 to Fri 20 March'], ['Tue 10     4:31 pm', 'Tomas Arvedson: I will ask our manager on Thursday. We do need it back on the 20th.'], ['Tue 10    10:12 am', 'Ottilie Brandt sent the price, $486.00'], ['Mon 9      3:40 pm', 'Mirela Kos added 2 photos'], ['Fri 6      9:15 am', 'came in: shuts down after half an hour']] },
+    'customer 318': { t: 'Hartwell Property Group', fields: [f('contact', 'Tomas Arvedson', { free: true }), f('phone', '555 0142', { free: true }), f('email', 'tomas@hartwell.example', { free: true }), f('owes', '$401.00', { was: 'if they approve job 2207' }), f('open job', '2207 Office laptop, 14-inch', { to: 'job 2207' })], log: [['Fri 6      9:15 am', 'brought in job 2207'], ['Mon 2      1:20 pm', 'paid $310.00 for job 2150']] },
+    'part 5521': { t: 'Memory module, 16 GB', fields: [f('in stock', '0'), f('price', '$189.00'), f('supplier', 'Northgate Parts, 6 days'), f('for job', '2207 Office laptop, 14-inch', { to: 'job 2207' })], next: ['Order it', 'Would be here on Wed 18 March.'], act: 'order', log: [] },
+    'job 2211': { t: 'Reception printer', tone: 'acc', fields: [f('state', 'new', { set: STATE }), f('customer', 'Pinewood Dental'), f('due back', '', { set: DAYS }), f('assigned', '', { set: PEOPLE }), f('shelf', '', { free: true })], next: ['Give it to somebody', 'It came in 20 minutes ago.'], log: [] },
+    'job 2198': { t: 'Conference room display with wall mount, two speakers and a very long cable to the projector', tone: 'good', fields: [f('state', 'ready to collect', { set: STATE }), f('customer', 'Westmoreland and Featherstonehaugh Surveyors and Valuers, North Office'), f('due back', 'Tue 10 March', { set: DAYS }), f('to pay', '$1,248.50')], log: Array.from({ length: 40 }, (_, i) => [`${40 - i} days ago`.padEnd(18), `note ${40 - i}: cable measured again`]) }
+  };
+  let name = 'job 2207', cur = 0, off = 0, edit = null, mode = 'view', trail = [], undo = [], more = false, hist = [], hi = 0, flaky = true, pending = true, shown = [], confirm = false;
+  const rec = () => R[name], msg = (t, c = 'dim', say = true) => { $('msg').className = 'rtm-l ' + c; $('msg').textContent = t; if (say && t && !hf.preview) hf.announce(t); };
+  const pad = (t, n) => esc(t).padEnd(n + esc(t).length - t.length);
+  function keys(l) { $('keys').innerHTML = l.map(([k, t]) => `<button type="button" tabindex="-1" data-k="${k}"><b>${k}</b> ${t}</button>`).join(''); }
+  function html(plain) {
+    const r = rec(), rows = r.fields, st = rows[0].k === 'state' ? rows[0].v : '';
+    const L = [`<div class="rtm-l rtm-t"><b>${esc(r.t)}</b><span class="dim">${name}</span></div>`];
+    if (r.next) L.push(`<div class="rtm-l"><span class="${r.tone || 'warn'}">next</span>  <b>${r.next[0]}</b>${r.act && !plain ? '  <span class="dim">press o</span>' : ''}</div>`, `<div class="rtm-l dim">      ${r.next[1]}</div>`); L.push('<div class="rtm-l"> </div>');
+    rows.forEach((x, i) => { const on = !plain && i === cur, val = x.v ? esc(x.v) : '<span class="dim">empty</span>', extra = `${x.was ? `  <span class="dim">${esc(x.was)}</span>` : ''}${x.to ? `  <span class="acc">→ ${x.to}</span>` : ''}`;
+      L.push(edit && on ? `<div class="rtm-f is-edit" data-i="${i}"><span> </span><span>${x.k}</span><span style="display:flex;gap:2ch"><input id="ed" aria-label="${x.k}" autocomplete="off" spellcheck="false" value="${esc(edit.v)}"><span class="dim" id="hint"></span></span></div>` : `<div class="rtm-f ${on ? 'is-cur' : ''}" data-i="${i}"><span>${on ? '>' : ' '}</span><span class="dim">${x.k}</span><span class="${x.k === 'state' ? r.tone || '' : ''}">${val}${extra}</span></div>`); });
+    L.push('<div class="rtm-l"> </div>', `<div class="rtm-l rtm-rule dim">activity</div>`);
+    const l = more && !plain ? r.log : r.log.slice(0, 3); if (!l.length) L.push('<div class="rtm-l dim">nothing yet, n adds a note</div>');
+    l.forEach(([a, b]) => L.push(`<div class="rtm-l ${more ? 'wrap' : ''}"><span class="dim">${pad(a, 18)}</span>  ${esc(b)}</div>`));
+    if (r.log.length > l.length) L.push(`<div class="rtm-l dim">${r.log.length - l.length} older${plain ? '' : ', m shows them'}</div>`); return L;
+  }
+  function draw() {
+    if (mode !== 'view') return; const L = html(), fit = Math.floor($('body').clientHeight / 24); off = Math.max(0, Math.min(off, L.length - fit)); $('body').innerHTML = L.slice(off).join('');
+    $('body').setAttribute('aria-label', `${name}, ${rec().t}`); const x = rec().fields[cur];
+    keys(edit ? [['Enter', 'save'], ['Tab', 'next choice'], ['Esc', 'cancel']] : [['j k', 'move'], ...(x.set || x.free ? [['e', 'edit']] : []), ...(x.to ? [['Enter', 'open']] : []), ['y', 'copy'], ...(rec().act ? [['o', 'order']] : []), ['n', 'note'], ['m', more ? 'less' : 'more'], ...(undo.length ? [['u', 'undo']] : []), ...(trail.length ? [['b', 'back']] : []), ['r', 'refresh'], ['q', 'quit']]);
+    if (edit) { const i = $('ed'); hint(); if (!hf.preview) { i.focus(); i.setSelectionRange(edit.sel ? 0 : i.value.length, i.value.length); edit.sel = false; } } else if (!hf.preview) $('body').focus({ preventScroll: true });
+  }
+  const speak = () => { const x = rec().fields[cur]; if (!hf.preview) hf.announce(`${x.k}: ${x.v || 'empty'}${x.was ? ', ' + x.was : ''}${x.to ? ', leads to ' + x.to : ''}`); };
+  function move(d) { const n = Math.max(0, Math.min(rec().fields.length - 1, cur + d)); if (more && n === cur && d) off += d; cur = n; if (n < rec().fields.length - 1) off = 0; msg('', 'dim', false); draw(); speak(); }
+  function open(to, back) { if (!back) trail.push([name, cur]); name = to; cur = 0; off = 0; more = false; msg(''); draw(); if (!hf.preview) hf.announce(`${name}, ${rec().t}`); }
+  function back() { if (!trail.length) return msg('This is the first record. q quits.'); const [n, c] = trail.pop(); open(n, true); cur = c; draw(); }
+  const hits = () => (rec().fields[cur].set || []).filter((s) => s.toLowerCase().includes(edit.v.toLowerCase()));
+  function hint() { const x = rec().fields[cur], h = $('hint'); if (!x.set || !h) return; const l = edit.sel || edit.v === x.v ? x.set : hits(); h.textContent = l.length ? l.slice(0, 3).join(' | ') + (l.length > 3 ? ' ...' : '') : 'no such choice'; h.className = l.length ? 'dim' : 'bad'; }
+  function begin() { const x = rec().fields[cur]; if (!x.set && !x.free) return msg(x.to ? `${x.k} cannot be changed here. Enter opens ${x.to}.` : `${x.k} is worked out, it cannot be changed.`, 'warn'); edit = { v: x.v, sel: true, n: x.set ? x.set.indexOf(x.v) : 0 }; msg(x.set ? 'Type a few letters, or Tab for the next choice.' : ''); draw(); }
+  function keep() {
+    const x = rec().fields[cur]; let v = edit.v.trim(); if (x.set) { const h = x.set.find((s) => s.toLowerCase() === v.toLowerCase()) ? [x.set.find((s) => s.toLowerCase() === v.toLowerCase())] : v ? hits() : []; if (h.length !== 1) return msg(h.length ? `${h.length} choices fit "${v}". Type more, or press Tab.` : `"${v}" is not a choice. Nothing was saved.`, 'bad'); v = h[0]; }
+    edit = null; if (v === x.v) { msg('Nothing changed.'); return draw(); } const old = x.v; put(() => { x.v = v; x.was = `was ${old || 'empty'}`; rec().log.unshift(['just now          ', `you changed ${x.k} from ${old || 'empty'} to ${v}`]); }, `${x.k} is now ${v}. Saved. u takes it back.`);
+  }
+  /* Every change keeps a copy of the record it touched. */
+  function put(run, text) { const n = name, copy = JSON.stringify(R[n]); run(); undo.push([n, copy]); msg(text, 'good'); draw(); }
+  function takeBack() { const u = undo.pop(); if (!u) return msg('Nothing to take back.'); R[u[0]] = JSON.parse(u[1]); if (name !== u[0]) open(u[0]); cur = Math.min(cur, rec().fields.length - 1); msg(`Taken back in ${u[0]}.`, 'good'); draw(); }
+  function order() { if (!rec().act) return; put(() => { const r = rec(); delete r.act; r.next = ['On its way', 'Here on Wed 18 March.']; r.tone = 'good'; r.log.unshift(['just now          ', 'you ordered 1 for job 2207, $189.00']); }, 'Ordered 1 from Northgate Parts, $189.00. u takes it back for 10 minutes.'); }
+  function copy() { const x = rec().fields[cur]; if (!x.v) return msg(`${x.k} is empty.`); try { navigator.clipboard?.writeText(x.v).catch(() => {}); } catch {} msg(`Copied ${x.v}`, 'good'); }
+  function refresh() { if (pending && name === 'job 2207') { pending = false; const s = rec().fields.find((x) => x.k === 'shelf'); s.was = `was ${s.v}, moved by Mirela just now`; s.v = 'Bay 1, bench'; draw(); return msg('1 change: shelf is now Bay 1, bench.', 'good'); } msg('Up to date.'); }
+  function ask() { mode = 'note'; $('msg').className = 'rtm-l rtm-sh'; $('msg').innerHTML = `<span class="acc">+</span><input id="line" aria-label="Note" placeholder="Your note, Enter saves it" maxlength="200">`; keys([['Enter', 'save'], ['Esc', 'cancel']]); $('line').focus(); }
+
+  /* Quitting leaves the record in the scrollback as plain text, so it can still be read and copied. */
+  function quit() { shown.push(`<div class="rtm-l"><span class="acc">$</span> desk ${name}</div>`, ...html(true)); edit = null; shell(); }
+  function shell() { mode = 'shell'; const fit = Math.floor($('body').clientHeight / 24) - 1; $('body').innerHTML = shown.slice(-fit).join('') + `<div class="rtm-sh"><span class="acc">$</span><input id="line" aria-label="Command" autocomplete="off" spellcheck="false" autocapitalize="off"></div>`; msg('desk job 2207   desk job 2198   desk job 2211   add --json for data', 'dim', false); keys([['Enter', 'run'], ['Up', 'last command']]); if (!hf.preview) $('line').focus(); }
+  function run(c) {
+    shown.push(`<div class="rtm-l"><span class="acc">$</span> ${esc(c)}</div>`); if (!c) return shell(); hist.push(c); hi = hist.length;
+    const out = (t, k = '') => { shown.push(...t.split('\n').map((l) => `<div class="rtm-l ${k}">${esc(l)}</div>`)); shell(); if (!hf.preview) hf.announce(t.slice(0, 200)); }; if (c === 'clear') { shown = []; return shell(); }
+    const m = /^(?:desk )?(job|customer|part) (\d+)( --json)?$/.exec(c); if (!m) return out(/^(desk )?(job|customer|part)$/.test(c) ? `which one? try: desk ${/job|customer|part/.exec(c)[0]} 2207` : `unknown command: ${c}\ntry: desk job 2207`, 'bad');
+    const n = `${m[1]} ${m[2]}`; if (n === 'job 2203') { if (flaky) { flaky = false; return out('could not reach the server, nothing was changed\nrun it again (Up, Enter)', 'bad'); } return out('job 2203  Label printer  being repaired, due Mon 16 March'); }
+    if (!R[n]) return out(`there is no ${n}\nlast jobs: 2211, 2207, 2203, 2198`, 'bad'); if (m[3]) return out(JSON.stringify(Object.fromEntries([['id', n], ['title', R[n].t], ...R[n].fields.map((x) => [x.k.replace(' ', '_'), x.v || null])]), null, 2));
+    mode = 'view'; trail = []; open(n, true);
+  }
+  const KEY = { j: () => move(1), k: () => move(-1), ArrowDown: () => move(1), ArrowUp: () => move(-1), g: () => move(-99), G: () => move(99), Home: () => move(-99), End: () => move(99), e: begin, y: copy, u: takeBack, b: back, Backspace: back, Escape: () => (trail.length ? back() : msg('q quits.')), h: back, ArrowLeft: back, l: () => go(), ArrowRight: () => go(), r: refresh, n: ask, o: order, m: () => { more = !more; off = 0; draw(); msg(more ? 'All activity. PageDown reads on.' : ''); }, PageDown: () => { off += 10; draw(); }, PageUp: () => { off -= 10; draw(); }, q: quit, Enter: () => (rec().fields[cur].to ? go() : begin()) };
+  const go = () => { const x = rec().fields[cur]; x.to ? open(x.to) : msg(`${x.k} does not lead anywhere.`); };
+  function tab(d) { const x = rec().fields[cur]; if (!x.set) return; const l = edit.v && !x.set.includes(edit.v) && hits().length ? hits() : x.set; edit.n = (l.indexOf(edit.v) + d + l.length) % l.length; edit.v = l[edit.n]; $('ed').value = edit.v; hf.announce(edit.v); $('hint').textContent = `${x.set.indexOf(edit.v) + 1} of ${x.set.length}`; }
+  function key(k, e) {
+    if (mode === 'shell') { const i = $('line'); if (k === 'Enter') { e?.preventDefault(); run(i.value.trim().replace(/\s+/g, ' ')); } else if (k === 'ArrowUp' || k === 'Up' || k === 'ArrowDown') { e?.preventDefault(); hi = Math.max(0, Math.min(hist.length, hi + (k === 'ArrowDown' ? 1 : -1))); i.value = hist[hi] ?? (hist.length ? '' : `desk ${name}`); } return; }
+    if (mode === 'note') { if (k === 'Enter') { const t = $('line').value.trim(); mode = 'view'; t ? put(() => rec().log.unshift(['just now          ', `you: ${t}`]), 'Note saved. u takes it back.') : (msg('No note was written.'), draw()); } else if (k === 'Escape' || k === 'Esc') { mode = 'view'; msg('No note was saved.'); draw(); } else return; e?.preventDefault(); return; }
+    if (edit) { if (k === 'Enter') keep(); else if (k === 'Escape' || k === 'Esc') { edit = null; msg('Nothing was saved.'); draw(); } else if (k === 'Tab') tab(e?.shiftKey ? -1 : 1); else if (k === 'ArrowDown' && rec().fields[cur].set) tab(1); else if (k === 'ArrowUp' && rec().fields[cur].set) tab(-1); else return; e?.preventDefault(); return; }
+    if (KEY[k]) { e?.preventDefault(); if (e?.repeat && !/^(j|k|Arrow|Page)/.test(k)) return; KEY[k](); }
+  }
+  addEventListener('keydown', (e) => { if (e.ctrlKey && e.key === 'c' && mode === 'view' && !edit) { e.preventDefault(); return quit(); } if (e.ctrlKey || e.metaKey || e.altKey) return; key(e.key, e); });
+  addEventListener('input', (e) => { if (e.target.id === 'ed') { edit.v = e.target.value; hint(); } });
+  $('keys').addEventListener('pointerdown', (e) => e.preventDefault());
+  $('keys').addEventListener('click', (e) => { const k = e.target.closest('button')?.dataset.k; if (k) key(k === 'j k' ? 'j' : k); });
+  $('body').addEventListener('click', (e) => { if (mode === 'shell') return $('line').focus(); const r = e.target.closest('[data-i]'); if (!r || edit || mode !== 'view') return; const i = +r.dataset.i; if (i === cur) return KEY.Enter(); cur = i; msg('', 'dim', false); draw(); speak(); });
+  addEventListener('wheel', (e) => { if (mode === 'view' && !edit && !e.ctrlKey) { off += Math.sign(e.deltaY); draw(); } }, { passive: true }); addEventListener('resize', draw);
+  draw(); if (document.fonts) document.fonts.ready.then(() => { if (mode === 'view' && !edit) draw(); });
+  if (hf.preview) { cur = 2; begin(); if (!hf.reducedMotion) { const S = [() => tab(1), () => tab(1), () => keep(), () => {}, () => takeBack(), () => move(-1), () => go(), () => {}, () => back(), () => { cur = 2; begin(); }]; let i = 0; setInterval(() => { if (!hf.paused) S[i++ % S.length](); }, 1300); } }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

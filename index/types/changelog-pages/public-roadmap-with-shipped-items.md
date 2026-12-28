@@ -36,12 +36,12 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Columns are ordered by votes. "Last moved" puts the latest change of stage first
-- One vote for each person and item. Pressing again takes it back. A vote never moves the item under your pointer
+- One vote for each person and item. Pressing again takes it back and closes the message about the mail. A double press counts once. A vote never moves the item under your pointer
 - Voting signs you up for a mail when the item moves or ships. The box in the detail switches that off
 - Times are a season or half a year, never a day. Items under Thinking about have none
 - Shipped keeps 90 days, then the item lives only in the changelog
 - When an item ships, everybody who voted gets one mail
-- Similar items are found by the beginnings of the words typed, up to three, best match first
+- Similar items are found by the beginnings of the words typed, up to three, best match first. Filler words such as every, with and would are ignored
 - Not planned stays public, so nobody suggests it again without knowing why
 
 ## States
@@ -94,9 +94,9 @@ One stage at a time, chosen in tabs with numbers that stay under the header. It 
 
 ## Tested by agents, not by people
 
-- Feel: Clear and honest. The only page that can say: not yet, but we are thinking about it.
-- Reached 2 of 10 goals, 0.2 presses on average, ease 3.3 of 7
-- Easy: Is this coming? has an answer without a press at a desk; Voting, taking the vote back, and finding a similar wish while typing
-- Hard: Everything that has already happened in detail
-- Still open: Does not replace a changelog: on its own it answered one of five questions.
+- Feel: Clear and honest. The only page that can say: not decided, but we are thinking about it.
+- Reached 4 of 12 goals, 0.3 presses on average, ease 3.7 of 7
+- Easy: Is it here yet, or coming? Both are answered on the first screen at a desk; Voting, and finding a similar wish while typing
+- Hard: Fixes are not on it at all; Going away gives the day and the task, but no steps
+- Still open: Does not replace a changelog: it answered two of six questions.
 - Verdict: ship-with-caveats

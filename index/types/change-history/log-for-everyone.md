@@ -84,9 +84,9 @@ Search over the full width, the menus below it. Each entry has name and time on 
 - [Record history panel](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
 - [Timeline with collapsed repeats](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/repeats-folded.md) in Activity and timelines: The same event many times in a row becomes one line with a count.
 - [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- Alternative to [Activity history with delete](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/activity-history.md) in Privacy settings and data requests: What was recorded, day by day. Delete one entry, a day or a period, or pause it.
 - Alternative to [Automation run history](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
 - Alternative to [Run log with filters](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
-- Alternative to [Pipeline changes this week](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-changed.md) in Sales pipelines: A chart from last week's total to today's. Press a step to see its deals.
 
 ## Tested by agents, not by people
 

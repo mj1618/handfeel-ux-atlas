@@ -96,8 +96,8 @@ Headline, sentence, card with the field, then the three points and the quote. Th
 
 ## Tested by agents, not by people
 
-- Feel: Done in two presses, and nothing on the page to get lost in.
-- Reached 6 of 10 goals, 0.4 presses on average, ease 3.1 of 7
-- Easy: Field and button are on the first screen on a computer and on a phone; A slip such as .con is repaired with one press; Open it now means no waiting for the email
-- Hard: Price, and anything for employees, cannot be found on the page; What the company sells is only one line in the footer; You end up with a checklist, not with the product
+- Feel: Nothing to get lost in, and nothing to find either: one offer, one field.
+- Reached 2 of 10 goals, 1 presses on average, ease 2 of 7
+- Easy: The checklist was on its way after two presses, and Open it now saves the wait; A wrong address gets one line that says how to repair it; The way to the product comes after the thanks, and does not ask for the address again
+- Hard: Four of the five questions had no answer on the page; What the company sells is one line in the footer until the form is sent
 - Verdict: ship

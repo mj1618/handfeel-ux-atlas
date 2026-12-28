@@ -4,7 +4,7 @@
 One order on one page, with the next step in a box on top.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Every shop: it is where questions, changes, refunds and part shipments end up.
 - Avoid when: Hundreds of plain orders have to go out: nobody should open each one. Use a list, bulk labels or a scan station for those.
@@ -35,9 +35,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 - The next step is worked out from payment, items, hold and refunds: wait for money, send, send the rest, on hold, nothing left
 - Fewer items than ordered can be sent. The rest stays under "Still to send"
+- A parcel marked as sent today can be taken back, by Undo for ten seconds and afterwards by "Not sent after all" under More
+- A parcel sent without a tracking number shows "Add tracking number" in its place
 - Changing items is a mode: nothing changes until it is saved, and the button says the result, "Save and ask for $44.00" or "Save and refund $26.00"
 - Items that were sent cannot be taken off. They can only be refunded
-- A hold keeps the stock reserved, takes the order off the packing list and has a reason and a date
+- A hold keeps the stock reserved, takes the order off the packing list and shows its reason on top
 - A refund can never be more than what was paid and not yet returned
 - Address changes stop when everything is sent
 - Every action writes one line into the story, with the time and the person
@@ -46,13 +48,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 - To send, unpaid, part sent, on hold, refunded, cancelled: each has its own box on top
 - Changing: old and new amounts next to each other, and "Taken off" lines stay readable
-- Paid by card: refund goes back to the card. Paid by transfer: ask for the account
-- Not allowed to refund: the entry says who can
+- A refund goes back to the card. For a transfer (not in the demo), ask for the account
+- Not allowed to refund (not in the demo): the entry says who can
 
 ## Keyboard
 
 - Tab reaches the main button of the next-step box before the items
-- Enter in the note field adds the note
+- Enter in the note field adds the note, and in the small dialogs it saves
 - Escape closes a dialog, and the focus goes back to the button that opened it
 - After sending, the focus lands on the next main button
 
@@ -85,3 +87,11 @@ One column: next step, items, payment, story, customer. The main button stays at
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 - Alternative to [Record page with related documents bar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/related-documents-bar.md) in Record pages and their headers: Quote, order, invoice and payment in one row, with the missing one marked.
 - Alternative to [Item-by-item refund](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/item-by-item-refund.md) in Returns and refunds: Set how many of each item come back, and the refund adds itself up beside them.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete. The box on top always names the next step, so the long page rarely needs reading.
+- Reached 6 of 10 goals, 1.2 presses on average, ease 5 of 7
+- Easy: The clearest way to send a part; Money buttons say the amount before they are pressed; The whole story of an order in one place
+- Hard: Slow for a day with many orders; Long on a phone, although the main button stays in reach
+- Verdict: ship

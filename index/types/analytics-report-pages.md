@@ -15,55 +15,55 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If marketers or analysts bring their own questions: **Metric explorer** (`metric-explorer`). Any measure, split and limit can be combined in four controls.
 - If a team meets weekly about targets: **Goals scorecard** (`goals-scorecard`). Late goals come first, and an opened goal names the part that cost it most.
 - If somebody has to explain a result to others: **Analysis notebook** (`analysis-notebook`). It keeps the reasoning with the charts. Somebody has to find the reason first, with one of the others.
-- If a launch or a sale is being watched as it happens: **Live view** (`live-view`). The last minutes and today are there without a press. It does not explain anything.
+- If a launch or a sale is being watched as it happens: **Live view** (`live-view`). The last minutes, today, and each device beside its usual rate are there without a press. It does not say why.
 
 ## Compare
 
 | Option | What you see first | Presses to find the reason | Own questions | Same answer for everybody | Upkeep | On a phone |
 |---|---|---|---|---|---|---|
-| One-page overview | Five figures and a chart | One: the figure that fell | A few, by pressing rows | Yes, until somebody filters | None | Good, lists are far down |
+| One-page overview | Five figures and a chart | None or one: the row that fell | A few, by pressing rows | Yes, until somebody filters | None | Good, lists are far down |
 | Report menu with standard reports | A list of named reports | One, if you know which | Few: limit and save | Best: one report per question | Prune the list | Good, list in a drawer |
 | Metric explorer | One large chart | Two choices: measure, split | Best: any combination | Only with a shared link | None | Slower, choices in a sheet |
 | Goals scorecard | Goals that are behind | One, if it is a goal | No | Yes, targets are agreed | Targets, owners and notes | Good, one card per goal |
 | Metric tree | The biggest cause, in dollars | None, it opens there | Splits of one figure | Yes, same order for all | None once it is set up | Works, but very long |
 | Analysis notebook | A title and a conclusion | None, somebody wrote it down | Yes, while editing | Yes, for that one question | Best kept short: takes writing | Good to read, slow to edit |
-| Live view | Visits in the last 5 minutes | Not possible | No | Yes, but it changes | None | Good |
+| Live view | Visits in the last 5 minutes | Shows which device, not why | No | Yes, but it changes | None | Good |
 
 ## Options
 
 ### 1. One-page overview (`one-page-overview`)
 
-Figures, one chart and four ranked lists. Press a row and the whole page follows. Best for: Owners and small teams who read the numbers themselves, without training. Avoid when: Questions need several conditions at once, or thousands of rows. In the test: You read, you press what looks wrong, and the page answers. It never asks you to set anything up.
+Figures, one chart and four ranked lists. Press a row and the whole page follows. Best for: Owners and small teams who read the numbers themselves, without training. Avoid when: Questions need several conditions at once, or thousands of rows. In the test: Read, press the row that looks wrong, and the whole page answers. No set-up and nothing to learn.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/one-page-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/one-page-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/one-page-overview.html)
 
 ### 2. Report menu with standard reports (`report-menu`)
 
-A list of named reports at the side. Each one has the same chart and table. Best for: Companies where many people answer the same questions every week. Avoid when: There are fewer than five reports, or people do not know the names. In the test: Calm and predictable. Every answer is there, once you know the name of the report that holds it.
+A list of named reports at the side. Each one has the same chart and table. Best for: Companies where many people answer the same questions every week. Avoid when: There are fewer than five reports, or people do not know the names. In the test: Calm and predictable: the full table is there as soon as you know which report holds it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/report-menu.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/report-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/report-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/report-menu.html)
 
 ### 3. Metric explorer (`metric-explorer`)
 
-Pick a measure, a split and limits at the side. One large chart answers. Best for: Marketers and analysts who bring their own questions. Avoid when: People only want to know if things are normal today. In the test: The clearest picture of what broke: one line falls off and two do not. You have to know what to ask.
+Pick a measure, a split and limits at the side. One large chart answers. Best for: Marketers and analysts who bring their own questions. Avoid when: People only want to know if things are normal today. In the test: The clearest picture of a fault: one line drops and two do not. You have to know what to ask.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-explorer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/metric-explorer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/metric-explorer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/metric-explorer.html)
 
 ### 4. Goals scorecard (`goals-scorecard`)
 
-One row per goal: now, target, last 8 weeks and who looks after it. Worst first. Best for: Teams that meet every week to talk about what is behind. Avoid when: Nobody has agreed on targets, or people want to explore. In the test: A good start of a meeting: the worst goal is on top and has a name beside it. You cannot dig from here.
+One row per goal: now, target, last 8 weeks and who looks after it. Worst first. Best for: Teams that meet every week to talk about what is behind. Avoid when: Nobody has agreed on targets, or people want to explore. In the test: The meeting starts by itself: what is behind is on top, with a name. Digging stops after one step.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/goals-scorecard.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/goals-scorecard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/goals-scorecard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/goals-scorecard.html)
 
 ### 5. Metric tree (`metric-tree`)
 
-One figure splits into its causes, column by column, the largest first. Best for: Finding out why one main figure moved, and proving it to others. Avoid when: There is no main figure, or nothing to compare it with. In the test: It tells you the reason before you ask, in dollars. After that it takes some learning.
+One figure splits into its causes, column by column, the largest first. Best for: Finding out why one main figure moved, and proving it to others. Avoid when: There is no main figure, or nothing to compare it with. In the test: It names the reason and its price before you ask. After that every step makes the page longer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/metric-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/metric-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/metric-tree.html)
 
 ### 6. Analysis notebook (`analysis-notebook`)
 
-A document of text and live charts that explains one question from top to bottom. Best for: Reviews, one-time investigations and results that others have to believe. Avoid when: The same figures are needed every day. In the test: Reads like a short article and leaves no question open. All of that was work somebody did before.
+A document of text and live charts that explains one question from top to bottom. Best for: Reviews, one-time investigations and results that others have to believe. Avoid when: The same figures are needed every day. In the test: Reads like a short article that has thought of your questions. Somebody else did that work.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/analysis-notebook.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/analysis-notebook.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/analysis-notebook-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/analysis-notebook.html)
 
 ### 7. Live view (`live-view`)
 
-What happens right now, minute by minute, with today beside last Monday. Best for: The first hours of a launch, a sale or a change. Avoid when: Decisions about weeks and months, or finding a reason. In the test: Alive and quick to read, and no help with why. A second page beside a report, never the only one.
+What happens right now, minute by minute, with today beside last Monday. Best for: The first hours of a launch, a sale or a change. Avoid when: Decisions about weeks and months, or finding a reason. In the test: Alive and quick to read. It says that phones sell badly today, and nothing about why or since when.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/live-view.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/live-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/live-view-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/live-view.html)
 
 ## Pitfalls
@@ -78,35 +78,38 @@ What happens right now, minute by minute, with today beside last Monday. Best fo
 - A filter stays on without being seen, and somebody quotes the wrong figure. Keep it in view with a way to take it off.
 - What the company did is missing from the chart. A mark on the day of the new checkout answers most questions.
 - Empty charts with zeros before the first data. Say when figures will start to show.
+- Back leaves the page after somebody pressed three rows. Let it take off the last filter, report or split, and keep every choice in the address.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A small team that reads its own numbers: **One-page overview**. All five goals reached at both widths, never more than 2 presses, and nothing to know beforehand.
-- Best for Finding out why one main figure moved: **Metric tree**. It named the cause without a press. The overview needed 1, the explorer 2 from an unsplit chart.
-- Best for Going deeper with your own questions: **Metric explorer**. One press on "Only this" set the limit and the next split. It is the only one that shows the parts as lines in one chart. Better on a computer: a new measure takes 1 press there and 3 on a phone.
-- Best for Many people quoting the same tables: **Report menu with standard reports**. All goals reached in 0 to 3 presses with the fullest table, but only after picking the right name from 12 reports.
-- Best for A weekly meeting about targets: **Goals scorecard**. The broken goal was the first row and opened on the cause in 1 press. It could not show today.
-- Best for Explaining a finished investigation: **Analysis notebook**. Three goals answered by reading alone, because somebody had written the answer down.
-- Best for Watching the first hours of a launch: **Live view**. The only one that answered the question about this moment without a press. It reached none of the other four goals.
+- Best for A small team that reads its own numbers: **One-page overview**. It reached the first five goals at both widths with at most 2 presses, and three of them without any. Only targets and names are missing.
+- Best for Finding out why one main figure moved: **Metric tree**. The first sentence named the cause and its price in dollars without a press. Small parts cost more: 3 presses for the newsletter.
+- Best for Your own questions, with several conditions: **Metric explorer**. The hard goal took one limit, 2 presses, and the parts lie as lines in one chart. On a phone the same took 4.
+- Best for Many people quoting the same tables: **Report menu with standard reports**. All eight sources ranked without a press and the fullest table. Combining two conditions took 3 presses and two reports.
+- Best for A weekly meeting about targets: **Goals scorecard**. The only one that says which figures are under the target and who looks after them, without a press. It failed the two goals about sources.
+- Best for Explaining a finished investigation: **Analysis notebook**. Four goals were answered by reading alone, because somebody had written it down. A new question took 5 presses in edit mode.
+- Best for Watching the first hours of a launch or a change: **Live view**. The only one that answered the question about this minute without a press: the overview and the report menu go by the hour and need 2 to 4. It reached one of the other five goals.
 
 Goals:
-1. Are we earning more or less than a month ago, and by how much?
-2. Something broke recently. On which day did it begin, and who does it hit?
-3. Hard one: look only at the people it hits. Are those who come from our mailing list hurt too?
-4. Is it still broken at this moment?
-5. Before I quote that total: what exactly goes into it?
+1. Did we earn less than the month before, and by how much?
+2. Which gadget do people shop on when it goes wrong, and how much worse is it there?
+3. What day did it start, and what did we do that day?
+4. Which of the places our buyers come from got worst, and which one lost us the most money?
+5. Hard one: people on a handheld who came through our mailing. Do fewer of them buy than a month ago?
+6. It feels quiet this afternoon. Are people still buying at this minute?
+7. Which numbers are under what we promised, and who do I talk to?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| One-page overview | 5/5 | 1 | 5/5 | 6 | 5/5 | 1 | 5/5 | 5.4 | 0 |
-| Report menu with standard reports | 5/5 | 1.2 | 5/5 | 5.6 | 5/5 | 1.6 | 5/5 | 5 | 0 |
-| Metric explorer | 5/5 | 1.6 | 5/5 | 5.8 | 5/5 | 2.4 | 5/5 | 4.8 | 0 |
-| Goals scorecard | 4/5 | 1 | 4/5 | 4.6 | 4/5 | 1 | 4/5 | 4.6 | 2 |
-| Metric tree | 5/5 | 1.2 | 5/5 | 5.2 | 5/5 | 1.2 | 5/5 | 5.2 | 0 |
-| Analysis notebook | 5/5 | 0.6 | 5/5 | 5.8 | 5/5 | 0.6 | 5/5 | 5.6 | 0 |
-| Live view | 1/5 | 0 | 1/5 | 2.2 | 1/5 | 0 | 1/5 | 2 | 0 |
+| One-page overview | 6/7 | 0.7 | 6/7 | 5.1 | 6/7 | 0.7 | 6/7 | 4.6 | 0 |
+| Report menu with standard reports | 6/7 | 1 | 6/7 | 5.1 | 6/7 | 1.6 | 6/7 | 4.7 | 0 |
+| Metric explorer | 5/5 | 1.4 | 5/5 | 6 | 5/5 | 2.6 | 5/5 | 5 | 0 |
+| Goals scorecard | 4/6 | 0.7 | 4/6 | 4.8 | 4/6 | 0.7 | 4/6 | 4.7 | 4 |
+| Metric tree | 5/5 | 1 | 5/5 | 5.8 | 5/5 | 1 | 5/5 | 5.2 | 0 |
+| Analysis notebook | 5/5 | 1 | 5/5 | 6 | 5/5 | 1 | 5/5 | 5.6 | 0 |
+| Live view | 2/6 | 0 | 2/6 | 2.7 | 2/6 | 0 | 2/6 | 2.5 | 0 |
 
 ## Often used with it
 

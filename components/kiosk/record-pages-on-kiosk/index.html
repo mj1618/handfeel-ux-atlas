@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record page on a kiosk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rks { height: 100%; min-height: 900px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 25px; line-height: 33px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .rks h1, .rks p, .rks ul { margin: 0; padding: 0; } .rks h1:focus { outline: 0; }
+  .rks button { border: 0; margin: 0; padding: 0 22px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); border-radius: 22px; color: inherit; font: inherit; font-weight: 650; cursor: pointer; touch-action: manipulation; } .rks button:focus-visible { outline: 5px solid var(--accent); outline-offset: 4px; }
+  .rks .go { background: var(--accent); color: var(--on-accent); box-shadow: none; } .rks .go[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); }
+  .rks-v { height: 100%; display: flex; flex-direction: column; padding: 56px 40px 40px; }
+  .rks h1 { font-size: 56px; line-height: 62px; letter-spacing: -.03em; } .rks-sub { margin-top: 10px !important; font-size: 28px; line-height: 36px; color: var(--text-muted); }
+  .rks-rows { list-style: none; margin-top: 34px !important; border-radius: 26px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); } .rks-rows li { min-height: 104px; padding: 14px 18px 14px 28px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; } .rks-rows li + li { border-top: 2px solid var(--border); } .rks-rows small { display: block; font-size: 22px; line-height: 28px; color: var(--text-muted); } .rks-rows b { display: block; font-size: 30px; line-height: 38px; font-weight: 680; overflow-wrap: anywhere; } .rks-rows button { min-height: 72px; font-size: 24px; border-radius: 18px; color: var(--accent); }
+  .rks-foot { margin-top: auto; } .rks-pay { display: flex; justify-content: space-between; align-items: baseline; padding: 0 8px 18px; font-size: 30px; } .rks-pay b { font-size: 44px; }
+  .rks-big { display: block; width: 100%; min-height: 108px; font-size: 34px !important; border-radius: 28px !important; } .rks-big + .rks-big { margin-top: 16px; } .rks-low { min-height: 80px; font-size: 26px !important; }
+  .rks .rks-scan { flex: 1; min-height: 0; margin: 36px 0 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-size: 32px; line-height: 40px; border-radius: 32px; } .rks-scan svg { width: 250px; height: 290px; }
+  .rks-no { display: flex; justify-content: center; gap: 12px; margin-top: 34px; } .rks-no i { width: 92px; height: 116px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 62px; } .rks-no i.at { box-shadow: inset 0 0 0 5px var(--accent); }
+  .rks-err { min-height: 86px; padding-top: 16px !important; text-align: center; color: var(--bad); font-weight: 650; }
+  .rks-pad { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .rks-pad button { height: 98px; font-size: 44px; } .rks-pad .w { font-size: 26px; } .rks-two { display: grid; grid-template-columns: 200px 1fr; gap: 14px; margin-top: 14px; } .rks-two button { min-height: 100px; font-size: 30px; }
+  .rks-key { background: var(--good); color: var(--bg); } .rks-key .num { font-size: 210px; line-height: 200px; font-weight: 760; letter-spacing: -.05em; margin: 30px 0 20px; } .rks-key p { font-size: 32px; line-height: 42px; } .rks-key svg { width: 100%; height: 150px; margin-top: 34px; } .rks .rks-key button { background: var(--bg); color: var(--text); box-shadow: none; } .rks .rks-key button:focus-visible { outline-color: var(--bg); } .rks .rks-key .alt { background: none; color: var(--bg); box-shadow: inset 0 0 0 3px var(--bg); }
+  .rks-mid { justify-content: center; } .rks-mid .rks-foot { margin-top: 60px; } .rks-count { font-size: 120px; line-height: 130px; font-weight: 750; letter-spacing: -.04em; }
+  .rks-card { width: 300px; height: 200px; margin: 50px auto 0; display: block; } .rks-card .tap { animation: rks-tap 1.4s ease-in-out infinite alternate; } @keyframes rks-tap { to { transform: translateY(26px); } }
+  .rks-key .out { animation: rks-out 700ms var(--ease-out); } @keyframes rks-out { from { transform: translateY(-90px); } }
+  @media (prefers-reduced-motion: reduce) { .rks * { animation: none !important; } }
+</style>
+<main class="rks" id="rks"></main>
+<script>
+(() => {
+  const root = document.getElementById('rks'), $ = (s) => root.querySelector(s), money = (n) => `$${n.toFixed(2)}`;
+  /* Only the first letter of the family name is shown: people stand behind you. */
+  const NEW = () => ({
+    204718: { name: 'Priya R.', nights: '3 nights', dates: 'Mon 16 to Thu 19 March', room: 'Double room, city view', guests: '2 adults', breakfast: false, late: false, due: 0, no: 412, floor: '4th floor. The lift is behind you, on the left.' },
+    204719: { name: 'Theo B.', nights: '1 night', dates: 'Mon 16 to Tue 17 March', room: 'Single room, courtyard', guests: '1 adult', breakfast: true, late: false, due: 129, no: 118, floor: '1st floor. The stairs are on your right.', wait: '3:00 pm' },
+    204720: { name: 'Dorothea Q.', nights: '2 nights', dates: 'Tue 17 to Thu 19 March', room: 'Family room with two double beds and a cot', guests: '2 adults, 2 children', breakfast: true, late: false, due: 0, early: true },
+    204721: { name: 'Nadia H.', nights: '5 nights', dates: 'Mon 16 to Sat 21 March', room: 'Double room, quiet side', guests: '1 adult', breakfast: true, late: true, due: 0, no: 305, floor: '3rd floor. The lift is behind you, on the left.', flaky: true }
+  });
+  let B = NEW(), view = 'start', typed = '', err = '', cur = null, born = 0, idle = 0, before = '', keys = 1, timer, paid = false;
+  const btn = (d, t, c = '', x = '') => `<button type="button" data-d="${d}" class="${c}" ${x}>${t}</button>`, n = () => +B[cur].nights[0], people = () => +B[cur].guests[0];
+  const food = () => people() * n() * 12, total = () => { const b = B[cur]; return paid ? 0 : b.due + (b.addFood ? food() : 0) + (b.addLate ? 25 : 0); };
+  const V = {
+    start: () => `<section class="rks-v"><h1 tabindex="-1">Welcome.<br>Find your booking</h1><button type="button" class="rks-scan" data-d="scan"><svg viewBox="0 0 250 290" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" aria-hidden="true"><rect x="66" y="10" width="118" height="204" rx="18"/><path d="M92 62h26v26H92zM132 62h26v26h-26zM92 102h26v26H92zM132 102h10v10h-10zM148 118h10v10h-10z" stroke-width="8"/><path d="M20 262h210" stroke-width="16" stroke-linecap="round" style="stroke:var(--accent)"/><path d="M62 236h126" stroke-dasharray="6 16" stroke-linecap="round" style="stroke:var(--accent)"/></svg><span>Hold the code from your email<br>over the glass below</span></button>${btn('type', 'Type the booking number', 'go rks-big')}${btn('help', 'Call somebody to help', 'rks-big rks-low')}</section>`,
+    pad: () => `<section class="rks-v"><h1 tabindex="-1">Booking number</h1><p class="rks-sub">Six figures, at the top of your email</p><div class="rks-no" role="img" aria-label="${typed ? typed.split('').join(' ') : 'Nothing typed yet'}">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${i === typed.length ? 'at' : ''}">${typed[i] || ''}</i>`).join('')}</div><p class="rks-err" role="alert">${err}</p><div class="rks-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `<button type="button" data-n="${k}">${k}</button>`).join('')}${btn('clear', 'Clear', 'w')}<button type="button" data-n="0">0</button>${btn('del', 'Delete', 'w')}</div><div class="rks-two">${btn('home', 'Back')}${btn('look', 'Find my booking', 'go', typed.length < 6 ? 'aria-disabled="true"' : '')}</div></section>`,
+    load: () => `<section class="rks-v"><h1 tabindex="-1">Finding your booking…</h1><p class="rks-sub">Number ${typed}</p></section>`,
+    record: () => { const b = B[cur], t = total(), row = (a, v, x = '') => `<li><span><small>${a}</small><b>${v}</b></span>${x}</li>`;
+      return `<section class="rks-v"><h1 tabindex="-1">${b.name}<br>${b.nights}</h1><p class="rks-sub">${b.dates}</p><ul class="rks-rows">${row('Your room', b.room)}${row('Who is staying', b.guests)}${row('Breakfast', b.breakfast ? 'Included' : b.addFood ? 'Added, every morning' : 'Not booked', b.breakfast || b.early || paid ? '' : btn('food', b.addFood ? 'Take off' : `Add for ${money(food())}`))}${row('Leave on the last day', b.late || b.addLate ? 'By 2:00 pm' : 'By 11:00 am', b.late || b.early || paid ? '' : btn('late', b.addLate ? 'Take off' : 'Stay to 2 pm for $25.00'))}</ul>
+      <div class="rks-foot">${b.early ? `<p style="padding:0 8px 20px"><b>Your stay starts tomorrow, Tue 17 March.</b> The desk can see if a room is free today.</p>${btn('help', 'Call somebody to help', 'go rks-big')}` : `<div class="rks-pay"><span>To pay now</span><b>${t ? money(t) : 'Nothing'}</b></div>${btn('next', t ? `Pay ${money(t)}` : b.wait ? 'Continue' : 'Get my key', 'go rks-big')}`}${btn('home', 'This is not my booking', 'rks-big rks-low')}</div></section>`; },
+    pay: () => `<section class="rks-v"><h1 tabindex="-1">${money(total())}</h1><p class="rks-sub">Hold your card on the reader below the screen</p><svg class="rks-card" viewBox="0 0 300 200" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><g class="tap"><rect x="60" y="10" width="180" height="108" rx="14"/><path d="M60 42h180"/></g><path d="M40 184h220" stroke-width="14" style="stroke:var(--accent)"/></svg><div class="rks-foot">${btn('record', 'Back to my booking', 'rks-big')}</div></section>`,
+    key: () => { const b = B[cur]; return `<section class="rks-v rks-key"><h1 tabindex="-1">Your room is</h1><p class="num">${b.no}</p><p>${b.floor}</p><svg viewBox="0 0 640 150" fill="none" stroke="currentColor" stroke-width="7" aria-hidden="true"><path d="M170 12h300" stroke-width="14" stroke-linecap="round"/>${Array.from({ length: keys }, (_, i) => `<g class="${i === keys - 1 ? 'out' : ''}"><rect x="${(keys > 1 ? 180 : 235) + i * 110}" y="16" width="${keys > 1 ? 95 : 170}" height="112" rx="10"/></g>`).join('')}</svg><p>Take your ${keys > 1 ? 'two keys' : 'key'} below. We are open until 11:00 am on ${b.dates.split(' to ')[1]}.</p><div class="rks-foot">${keys < 2 ? btn('two', 'One more key', 'rks-big rks-low alt') : ''}${btn('home', 'Done', 'rks-big')}<p class="left" id="left" style="min-height:42px;margin-top:12px;font-size:24px;text-align:center"></p></div></section>`; },
+    later: () => { const b = B[cur]; return `<section class="rks-v"><h1 tabindex="-1">Your room is ready at ${b.wait}</h1><p class="rks-sub">${paid ? 'You have paid. ' : ''}${b.text ? 'We will text the number ending in 412.' : 'You can leave your bags at the desk now.'}</p><div class="rks-foot">${b.text ? btn('untext', 'Do not text me', 'rks-big rks-low') + btn('home', 'Done', 'go rks-big') : btn('text', 'Text me when it is ready', 'go rks-big') + btn('home', 'Done', 'rks-big rks-low')}</div></section>`; },
+    help: () => `<section class="rks-v"><h1 tabindex="-1">Somebody is coming</h1><p class="rks-sub">It takes about 2 minutes. You can stay here.</p><div class="rks-foot">${cur ? btn('record', 'Back to my booking', 'go rks-big') : btn('home', 'Back', 'go rks-big')}</div></section>`,
+    still: () => `<section class="rks-v rks-mid"><h1 tabindex="-1">Are you still there?</h1><p class="rks-count" id="count">${15 - (idle - 45)}</p><p class="rks-sub">Then this screen forgets your booking.</p><div class="rks-foot">${btn('stay', 'Yes, I am here', 'go rks-big')}${btn('home', 'No, close it', 'rks-big rks-low')}</div></section>`
+  };
+  function draw(focus) { const a = document.activeElement?.dataset, key = focus || (a?.d ? `[data-d="${a.d}"]` : a?.n ? `[data-n="${a.n}"]` : ''); root.innerHTML = V[view](); if (key && !hf.preview) ($(key) || $('.go, h1'))?.focus({ preventScroll: true }); }
+  function go(v, focus = 'h1') { clearTimeout(timer); view = v; born = performance.now(); if (v !== 'still') idle = 0; draw(focus); }
+  function home() { B = NEW(); typed = err = ''; cur = null; keys = 1; paid = false; go('start'); }
+  function look() {
+    if (typed.length < 6) { err = 'Please type all six figures.'; return draw(); } go('load'); const t = typed;
+    timer = setTimeout(() => { const b = B[t]; if (b?.flaky) { b.flaky = false; err = 'We could not reach the booking system. Your number is still here. Please try again.'; return go('pad', '[data-d=look]'); } if (!b) { err = `There is no booking ${t}. Please check the figures.`; typed = ''; return go('pad', '[data-n="1"]'); } cur = t; err = ''; go('record'); }, 700);
+  }
+  const after = () => B[cur].wait ? go('later') : go('key');
+  const digit = (k) => { err = ''; if (typed.length < 6) typed += k; draw(); if (typed.length === 6) hf.announce(typed.split('').join(' ')); };
+  const flip = (k, on, off) => { const b = B[cur]; b[k] = !b[k]; draw(); hf.announce(`${b[k] ? on : off}. To pay now: ${total() ? money(total()) : 'nothing'}`); };
+  const ACT = {
+    type: () => { typed = err = ''; go('pad', '[data-n="1"]'); }, home, look, clear: () => { typed = err = ''; draw(); }, del: () => { typed = typed.slice(0, -1); err = ''; draw(); }, scan: () => { typed = '204718'; look(); }, help: () => go('help'), record: () => go('record'),
+    food: () => flip('addFood', 'Breakfast added', 'Breakfast taken off'), late: () => flip('addLate', 'You can stay to 2 pm', 'You leave by 11 am'),
+    next: () => { if (!total()) return after(); go('pay'); timer = setTimeout(() => { paid = true; after(); }, 4000); }, two: () => { keys = 2; draw('h1'); hf.announce('The second key is below'); },
+    text: () => { B[cur].text = true; go('later'); }, untext: () => { B[cur].text = false; go('later'); }, stay: () => go(before)
+  };
+  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; idle = 0; if (b.dataset.n) return digit(b.dataset.n); if (performance.now() - born < 500) return; ACT[b.dataset.d](); });
+  addEventListener('pointerdown', () => { if (view !== 'still') idle = 0; });
+  /* A code reader types the number and presses Enter, so it works on the first screen too. */
+  let scan = '', scanAt = 0;
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; if (view !== 'still') idle = 0; if (e.key === 'Escape') return view === 'still' ? go(before) : view === 'pay' ? go('record') : view === 'start' ? 0 : home();
+    if (/^\d$/.test(e.key)) { if (view === 'pad') digit(e.key); else if (view === 'start') { if (e.timeStamp - scanAt > 1500) scan = ''; scan = (scan + e.key).slice(-6); scanAt = e.timeStamp; } } if (e.key === 'Backspace' && view === 'pad') ACT.del();
+    if (e.key === 'Enter') { if (view === 'start' && scan.length === 6) { e.preventDefault(); typed = scan; scan = ''; return look(); } if (view === 'pad' && typed.length === 6 && !document.activeElement?.dataset?.d) { e.preventDefault(); look(); } }
+    const v = { ArrowRight: 1, ArrowDown: view === 'pad' ? 3 : 1, ArrowLeft: -1, ArrowUp: view === 'pad' ? -3 : -1 }[e.key]; if (v) { e.preventDefault(); const l = [...root.querySelectorAll('button')], i = l.indexOf(document.activeElement); l[Math.max(0, Math.min(l.length - 1, i < 0 ? 0 : i + v))]?.focus(); }
+  });
+  setInterval(() => { if (hf.paused || hf.preview || ['start', 'load', 'pay'].includes(view)) return; idle++; if (view === 'key') { const l = 30 - idle; if (l <= 10) $('#left').textContent = `This closes in ${Math.max(0, l)} s`; if (l <= 0) home(); return; } if (view === 'still') { if (idle >= 60) return home(); $('#count').textContent = 60 - idle; } else if (idle >= 45) { before = view; go('still'); } }, 1000);
+  draw();
+  if (hf.preview) { typed = cur = '204718'; view = 'record'; draw(); if (!hf.reducedMotion) { const S = [() => { B[cur].addFood = true; draw(); }, () => {}, () => go('pay'), () => {}, () => { paid = true; go('key'); }, () => {}, () => { B = NEW(); paid = false; cur = '204718'; go('record'); }]; let i = 0; setInterval(() => { if (!hf.paused) S[i++ % S.length](); }, 1700); } }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

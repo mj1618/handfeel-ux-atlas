@@ -82,6 +82,7 @@ Stays a small window in the middle with 16 px on each side. Two buttons share th
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
 - Alternative to [Help popover](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
+- Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/announcement-dialog.md) in Product tours, hints and what’s new: One big piece of news in the middle of the screen, with a picture and one button.
 
 ## Tested by agents, not by people
 

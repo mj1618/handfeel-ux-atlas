@@ -34,14 +34,14 @@
   .card[inert] { transform: translateY(calc(100% + 32px)); visibility: hidden; box-shadow: none; transition: transform var(--dur-3) var(--ease-out), visibility 0s var(--dur-3); }
   .card .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--sp-2); } .card .head .ui-btn--icon { margin: -6px -8px 0 0; } .card .head p { margin-top: var(--sp-1); line-height: 20px; color: var(--text-muted); }
   .card form { display: grid; gap: var(--sp-3); margin-top: var(--sp-4); } .card .two { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .card .yes { display: none; } .card .fine { margin-top: 0; }
-  .card.is-sent form { display: none; } .card.is-sent .head p { overflow-wrap: anywhere; }
+  .card.is-sent form { display: none; } #redo { margin-top: var(--sp-4); } .card.is-sent .head p { overflow-wrap: anywhere; }
   @media (prefers-reduced-motion: reduce) { .card, .card[inert] { transition: none; } }
   @media (max-width: 860px) { .read { width: auto; margin-inline: 32px; } }
   @media (max-width: 640px) {
     .read { margin-inline: 16px; padding-block: 24px 120px; font-size: var(--fs-16); line-height: 26px; } .later .lnk { padding: 12px 0; margin-block: -12px; }
     .card { inset: auto 0 0; width: auto; padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; }
     .card:not(.is-open, .is-sent) { padding-block: 10px; } .card:not(.is-open, .is-sent) :is(form, .head p) { display: none; } .card:not(.is-open, .is-sent) .head { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; } .card:not(.is-open, .is-sent) .yes { display: inline-flex; } .card:not(.is-open, .is-sent) h2 { font-size: 15px; line-height: 20px; } .card:not(.is-open, .is-sent) .head .ui-btn--icon { margin: 0 -8px 0 0; }
-    .card .two .ui-btn { flex: 1 1 130px; }
+    .card .two .ui-btn { flex: 1 1 130px; } #redo { min-height: 44px; }
   }
 </style>
 </head>
@@ -64,6 +64,7 @@
     <div class="two"><button class="ui-btn ui-btn--primary" id="sub">Subscribe</button><button class="ui-btn" type="button" id="no">No thanks</button></div>
     <p class="fine">Every issue has a link to stop.</p>
   </form>
+  <button class="ui-btn ui-btn--sm" type="button" id="redo" hidden>Use another address</button>
 </aside>
 <script>
   const $ = id => document.getElementById(id), tick = ui.icon('check', 'sm');
@@ -88,6 +89,8 @@
   }
   /* A mistake is marked on leaving the field, and taken away as soon as it is mended. */
   function watchMail(input) {
+    /* A press on a button does not take the focus out of the field first: the mark would move the button away from under the finger. */
+    if (input.form) input.form.addEventListener('mousedown', e => { if (e.target.closest('button') && !e.target.closest('.ui-control')) e.preventDefault(); });
     input.addEventListener('blur', () => { if (input.value.trim()) fault(input, mailProblem(input.value)); });
     input.addEventListener('input', () => { if (input.hasAttribute('aria-invalid') && !mailProblem(input.value)) fault(input, ''); });
   }
@@ -103,7 +106,9 @@
   $('later').onclick = () => { if (card.classList.contains('is-sent')) card.inert = false, $('ch').focus(); else open(true); };
   $('no').onclick = $('shut').onclick = () => close(true);
   card.addEventListener('keydown', e => { if (e.key === 'Escape') close(true); });
-  function sent(to, focus) { card.classList.add('is-sent'); $('ch').textContent = 'Check your inbox'; $('cp').innerHTML = `Press the link we sent to <b>${ui.escape(to)}</b>. The first issue comes on Tuesday 5 January.`; answered = true; if (focus) $('ch').focus(); }
+  function ask() { card.classList.remove('is-sent'); $('redo').hidden = true; $('ch').textContent = words.h; $('cp').textContent = words.p; }
+  $('redo').onclick = () => { ask(); open(true); mail.select(); };
+  function sent(to, focus) { card.classList.add('is-sent'); $('redo').hidden = false; $('ch').textContent = 'Check your inbox'; $('cp').innerHTML = `Press the link we sent to <b>${ui.escape(to)}</b>. The first issue comes on Tuesday 5 January.`; answered = true; if (focus) $('ch').focus(); }
   form.addEventListener('submit', e => {
     e.preventDefault(); if (sub.getAttribute('aria-busy') === 'true') return;
     if (fault(mail, mailProblem(mail.value))) return mail.focus();
@@ -111,7 +116,7 @@
   });
   function place() {
     const s = ui.state; clearTimeout(rest);
-    card.classList.remove('is-sent', 'is-open'); $('yes').setAttribute('aria-expanded', 'false'); $('ch').textContent = words.h; $('cp').textContent = words.p; mail.value = ''; fault(mail, '');
+    ask(); card.classList.remove('is-open'); $('yes').setAttribute('aria-expanded', 'false'); mail.value = ''; fault(mail, '');
     answered = s !== 'before'; asked = false; card.inert = s === 'before' || s === 'declined';
     if (s === 'invalid') { card.classList.add('is-open'); mail.value = 'imogen@harrowstreet'; fault(mail, mailProblem(mail.value)); }
     if (s === 'sent') sent('imogen@harrowstreet.example');

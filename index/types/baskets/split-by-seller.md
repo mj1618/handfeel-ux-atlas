@@ -4,7 +4,7 @@
 Lines are grouped by seller; tick what to buy now, and the rest stays in the cart.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Marketplaces, and any shop where parts of a cart come from different places with their own delivery.
 - Avoid when: There is one seller and one parcel. Ticks then only add a way to forget something.
@@ -36,9 +36,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Ticks are remembered like numbers
 - Under the smallest order the ticks of this seller are off, and the foot says how much is missing: "Smallest order here is $50.00. Add $15.00 more". They come on as soon as it is reached
 - A seller with a smallest order is ticked as a whole
-- Codes belong to a seller and are entered at that seller
 - Sellers in the order of the newest thing. Boxes never move while the page is open
 - Minus stops at 1, because Remove stands beside it. Typing 0 removes the line. More than the stock is set back to the stock, and the line says so: "We have 5. Your quantity is now 5."
+- A typed number counts when the field is left, and the press that left it still works. If it had to be cut to the stock, a press on Checkout stays on the page and says so: "Only 5 left: A5 notebooks, pack of 3. Check the new total, then check out."
 - A removed line stays in its place as one low row, "Wireless mouse removed. Undo", until people leave the page or close the cart. It is out of the total at once
 
 ## States
@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Boxes at full width. The bar at the bottom says how many sellers and the total with all deliveries. The arrival day goes below the seller's name.
+Boxes at full width, so four sellers are a long scroll. The bar at the bottom says how many sellers and the total with all deliveries, and has the only Checkout button. The arrival day goes below the seller's name.
 
 ## Accessibility
 
@@ -79,3 +79,11 @@ Boxes at full width. The bar at the bottom says how many sellers and the total w
 - [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
 - [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
 - [Multi-step checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/multi-step-checkout.md) in Checkouts: Details, delivery and payment are separate pages, with the steps shown on top.
+
+## Tested by agents, not by people
+
+- Feel: Orderly. You see who sends what and what it costs, and unticking feels safe.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.5 of 7
+- Easy: Buying only a part is the easiest here; Every delivery price has its reason beside it; A smallest order says how much is missing
+- Hard: Long on a phone with four sellers; What is unticked is easy to forget
+- Verdict: ship

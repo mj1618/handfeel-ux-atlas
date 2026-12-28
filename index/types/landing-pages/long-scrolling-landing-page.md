@@ -102,9 +102,8 @@ One column. The header keeps the name, Sign in and a menu with the four links. H
 
 ## Tested by agents, not by people
 
-- Feel: Every question had a place and a header link that led straight to it.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 6.3 of 7
-- Easy: Each header link landed on the answer: price table, figures of a real customer, questions; Price for thirty people stood in a table, not in small print; The main button stays in reach: header on a computer, bar at the bottom on a phone
-- Hard: On a phone it is about six screens, and the links are behind the menu button; For an employee the answer is one line inside a question written for managers; The Ask buttons in the picture look real and do nothing
-- Still open: The Ask buttons in the small product picture do not answer a press
+- Feel: Every question had a place, and a header link led straight to it.
+- Reached 10 of 10 goals, 2.3 presses on average, ease 6 of 7
+- Easy: The price for thirty people stood in a table, one press away on a computer; Pressing Ask in the picture leads to the three steps that explain it; The payroll question is among the six questions, in the words people use
+- Hard: An employee has to guess that Sign in is meant for them too; On a phone it is about six screens, and the links are behind the menu button
 - Verdict: ship

@@ -92,6 +92,7 @@ The dialog is a sheet from the bottom that scrolls under a solid foot. With "Cho
 - [Scheduled export](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/scheduled-export.md): Set the days, time and people once; the file is sent by itself.
 - [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- Alternative to [Download your data](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/download-your-data.md) in Privacy settings and data requests: Tick what you want, see the size and the time, and get an email when the file is ready.
 - Alternative to [Notify when ready](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
 - Alternative to [Column and grouping report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/column-report-builder.md) in Report builders: Tick the columns you want and group the rows; every record stays visible with subtotals.
 

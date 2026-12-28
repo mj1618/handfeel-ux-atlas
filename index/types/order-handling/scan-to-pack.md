@@ -4,7 +4,7 @@
 Scan each item as it goes in the box; a wrong or extra item is caught at once.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A packing table with a scanner and label printer, from about 30 parcels a day or with items that look alike.
 - Avoid when: Products have no barcodes, or one person packs a few orders: ticking a printed list is quicker.
@@ -25,7 +25,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. The next order is already open, most urgent first
+1. The next order is already open: today's before tomorrow's, oldest first
 2. Scan each item in any order. The count goes up and the message says what is still to come
 3. After the last item the label prints by itself
 4. Stick it on, put the parcel on the named pile, press Enter for the next order
@@ -40,13 +40,15 @@ Rebuild it with the product's own components. Not tested yet.
 - Something missing: send what is in the box, or set the order aside with the reason
 - Opening the box again cancels the label, so no parcel goes out with an old one
 - Sounds are off or on per station. Good and bad scans sound different
+- A scan while the label is on the screen is not counted, and the message says to finish this parcel first
+- "Back to" with the last customer's name stays until the first item of the new order is in, so a finished box can still be opened
 
 ## States
 
 - Nothing scanned yet: "Start with any item"
 - Wrong, one too many, unknown: a large red message that stays until the next scan
 - Complete: label, two or three steps, Next order
-- No printer: the label can be printed later, and the order waits under its own heading
+- No printer (not in the demo): the label can be printed later, and the order waits under its own heading
 - All packed: how many parcels wait for the van, and how many were set aside
 
 ## Keyboard
@@ -86,3 +88,12 @@ The scan field and its message stay on top, the order below. The camera or a sma
 - Alternative to [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
 - Alternative to [Full-screen packing mode](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/full-screen-packing-mode.md) in Shop admin order pages: One box fills the screen; press each item as it goes in, print, next box.
 - Alternative to [Bulk shipping labels](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/bulk-labels.md): Buy and print all labels at once; only orders with a problem ask you something.
+
+## Tested by agents, not by people
+
+- Feel: Fast and reassuring at a table. A wrong size is named at once, in words you can act on.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 5 of 7
+- Easy: No mouse needed between orders; Wrong, one too many and unknown are three different messages
+- Hard: Useless without barcodes; You cannot jump to a certain order
+- Still open: Scanning was tried by typing codes and pressing the demo's product buttons, not with a scanner
+- Verdict: ship

@@ -19,9 +19,9 @@ Rebuild it with the product's own components.
 1. "Orders", under it whose orders these are, Export CSV at the right.
 2. Only if there are any: "2 orders wait for your approval". A row each: who and reference, what and why it needs approval, sum, Decline, Approve.
 3. One row of filters: search, Ordered by, Status, Placed, and Clear filters once one is set.
-4. Table, 44 px rows: tick box, Order, Placed, Ordered by, Reference, Delivered to, Status, Total (right-aligned), Invoice.
-5. Under it: "149 orders, $21,572.70 less $354.50 refunded", for what the filters leave. At the right "1 to 20 of 149" with arrows.
-6. With ticks, a dark bar takes the place of the table head: number selected, Invoices, Export these.
+4. Table, 44 px rows: tick box, Order, Placed, Ordered by, Reference, Delivered to, Status with "due 29 Dec" while the order is open, Total (right-aligned), Invoice.
+5. Under it: "149 orders, $21,218.20 after $354.50 refunded", for what the filters leave. At the right "1 to 20 of 149" with arrows.
+6. With ticks, a dark bar takes the place of the table head: number selected and their sum, Invoices, Export these.
 
 ## Flow
 
@@ -36,8 +36,8 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Filters add up. The search looks through number, reference, items and people. A row found by an item names it under the number: "2 x Copy paper".
-- Times that match the books: this month, last month, this quarter, then years.
-- The sum leaves out cancelled and declined orders and names refunds separately.
+- Times that match the books: this month, last month, this quarter, then for each year the whole year and every month in it.
+- The sum leaves out cancelled and declined orders, takes refunds on these orders off, and names how much that was.
 - Export CSV takes what the filters leave, all pages: order, invoice, date, buyer, reference, place, status, total, refunded.
 - Ticks count for the page in view. The box in the head ticks all twenty, Shift and a press ticks a run. Changing filter or page clears them.
 - An invoice exists once the order is sent. Until then "When sent". Refunds add a credit note to the same sheet.
@@ -62,7 +62,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Rows turn into two-line entries: number and total, then date, buyer and invoice, then status. Reference and place are in the order. Between 640 and 960 px the table stays, without the place and with an icon for the invoice. Filters stand two by two, and the bar for ticked orders sticks to the bottom.
+Rows turn into three-line entries: number and total, then date and buyer, then status with its day and the invoice. Reference and place are in the order. Between 640 and 960 px the table stays, without the place and with an icon for the invoice. Filters stand two by two, and the bar for ticked orders sticks to the bottom.
 
 ## Accessibility
 
@@ -95,8 +95,8 @@ Rows turn into two-line entries: number and total, then date, buyer and invoice,
 
 ## Tested by agents, not by people
 
-- Feel: Fast for somebody with a reference or a buyer in mind, blank for somebody who remembers a product.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 4.9 of 7
-- Easy: The invoice is in the row, for one order or for all ticked ones; The sum under the table follows every filter; Cancelled orders are easy to tell apart in one column
-- Hard: No goods until you search, so buying and returning start with typing; On its way without a day; On a phone the filters come before the first order
+- Feel: Quick and dry. Perfect with a month, a name or a number in mind, blank if you only remember the thing.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5.2 of 7
+- Easy: The invoice is in the row, for one order or for all ticked ones; Any set of orders has a sum: by filter under the table, by ticks in the bar; A search names the product it found under the number
+- Hard: No goods until you search, so returning and buying again start with typing; On a phone export and filters fill the first half of the screen
 - Verdict: ship

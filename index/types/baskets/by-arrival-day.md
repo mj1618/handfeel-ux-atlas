@@ -4,7 +4,7 @@
 Say when you need it. The cart shows what comes too late and what fixes it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Shops show an arrival day per line, or a choice of speed for the whole order at the checkout, and people compare the days in their head. Here they give the day, and the cart does the comparing and offers the cheapest set of fixes in one press. The closest found is the delivery date in ServiceNow's shopping hub: buyers set a date per line, but are not told which lines miss it or what helps. It fails if the promised days are not reliable, or if a replacement is not really the same.
 
@@ -18,8 +18,8 @@ A new idea of this library, not seen in a product yet. Shops show an arrival day
 ## Anatomy
 
 1. "When do you need it?" with No date, two likely days and Another date
-2. Box with the answer: "2 of 4 would come after Mon 4 January", what would help, and one button with its price
-3. "Choose for these 2": the late lines, each with its ways as a list: day, how, extra price
+2. Box with the answer: "2 of 4 products would come after Mon 4 January", what would help, and one button with its price
+3. "Choose for these 2": the late lines, each with its ways as a list: day, how, extra price. Once all are in time it reads "Your choice for these 2"
 4. "In time anyway": the other lines with their day
 5. Summary: which day how many items arrive, items, usual delivery, faster delivery, total, Checkout
 
@@ -53,7 +53,7 @@ A new idea of this library, not seen in a product yet. Shops show an arrival day
 
 - Tab: days, the button in the box, then line by line
 - Arrow keys: change the way inside a line
-- In the date field "fri", "+3" or "8 jan" work
+- In the date field "fri", "+3" or "8 jan" work, and a line below the field says so
 
 ## On a phone
 
@@ -61,7 +61,7 @@ Days in two rows of two. The box and its button come before the lines, so most p
 
 ## Accessibility
 
-- The answer is announced when the day changes: "2 of 4 would come after Mon 4 January"
+- The answer is announced when the day changes: "2 of 4 would come after Mon 4 January", and the new total after each choice
 - Each list of ways is a radio group with the product in its name
 - Late is said in words, not only in colour
 
@@ -82,3 +82,12 @@ Days in two rows of two. The box and its button come before the lines, so most p
 - [Cart with issue resolution](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/sorts-out-trouble.md): What changed since last time stands on top, each with buttons that settle it.
 - [Delivery and pickup options](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
 - [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
+
+## Tested by agents, not by people
+
+- Feel: One press and it is all there in time, with the price on the button. Without a deadline it is only more to read.
+- Reached 10 of 12 goals, 1.2 presses on average, ease 5.5 of 7
+- Easy: Says at once what will be late and what would help; One press fixes all of it for a known price; It never stands in the way of the checkout
+- Hard: Nothing can be put aside for later; Much more to read than a plain cart; Changing the day clears the choices made before
+- Still open: Only as good as the arrival days behind it. It should not be shown where those are guesses
+- Verdict: ship-with-caveats

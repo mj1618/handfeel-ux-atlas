@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Packing queue with a van line</title>
+<title>Packing queue with cut-off line</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -22,13 +22,15 @@
   .q > li.van { display: flex; align-items: center; gap: 12px; min-height: 0; margin: 0; padding: 10px 14px; border: 0; background: var(--strong); color: var(--on-strong); border-radius: var(--r-md); font-weight: var(--fw-strong); } .van span:last-child { margin-left: auto; font-weight: var(--fw-regular); }
   .q > li.is-below { background: color-mix(in oklab, var(--text) 3%, transparent); } .q .pr { white-space: nowrap; } .q > li.is-moved { animation: mv 1.4s var(--ease-out); } @keyframes mv { from { background: var(--wash-accent); } }
   .mail { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-md); white-space: pre-line; } .short { display: none; }
-  @media (max-width: 860px) { .big { grid-template-columns: minmax(0, 1fr); } .q > li { grid-template-columns: 66px minmax(0, 1fr) auto; } .q .what { display: none; } .q .pr { grid-column: 2; grid-row: 2; } .q .act { grid-column: 3; grid-row: 1 / span 2; } .q .at { grid-row: 1 / span 2; } }
-  @media (max-width: 640px) { .big h2 { font-size: 26px; line-height: 32px; } .q > li { gap: 2px 10px; padding: 10px; } .q > li.van { padding: 10px 12px; flex-wrap: wrap; gap: 4px 10px; } .long { display: none; } .short { display: inline; } .q > li.fold .ui-btn { flex: none; } #warn { flex-wrap: wrap; } #warn .ui-row { flex-basis: 100%; flex-wrap: wrap; } }
+  .is-first .act { display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
+  .ui-pagehead { min-height: 40px; align-items: center; }
+  @media (max-width: 860px) { .big { grid-template-columns: minmax(0, 1fr); } .q > li { grid-template-columns: 66px minmax(0, 1fr) auto; } .q .what { display: none; } .q .pr { grid-column: 2; grid-row: 2; } .q > li.is-first .what { display: block; grid-column: 2 / -1; grid-row: 3; } .q .act { grid-column: 3; grid-row: 1 / span 2; } .q .at { grid-row: 1 / span 2; } }
+  @media (max-width: 640px) { .is-first .act { flex-direction: column-reverse; align-items: stretch; } .big h2 { font-size: 26px; line-height: 32px; } .q > li { gap: 2px 10px; padding: 10px; } .q > li.van { padding: 10px 12px; flex-wrap: wrap; gap: 4px 10px; } .long { display: none; } .short { display: inline; } .q > li.fold .ui-btn { flex: none; } #warn { flex-wrap: wrap; } #warn .ui-row { flex-basis: 100%; flex-wrap: wrap; } }
 </style>
 </head>
 <body>
 <main class="ui-page ui-page--wide">
-  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Packing queue</h1></div><div class="ui-pagehead__actions"><span class="ui-num ui-muted" id="clock"></span></div></header>
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Packing queue</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--sm" id="takeback" hidden></button><span class="ui-num ui-muted" id="clock"></span></div></header>
   <div class="big"><div><h2 id="h" role="status"></h2><p id="p"></p></div><div class="people" id="peoplew"><div class="ui-field"><label class="ui-label" for="people">People packing</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="people" type="number" min="1" max="6" value="1"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div></div></div>
   <div class="ui-alert ui-alert--warn" id="warn" hidden></div>
   <ol class="q" id="q" aria-label="Orders in packing order"></ol>
@@ -108,7 +110,9 @@ Fernway Home</div></div><div class="ui-dialog__foot"><button class="ui-btn" data
   const contents = (o) => o.lines.map((l) => `${l.n} × ${nameOf(l.code)}`).join(' · ');
 
 // The line sits where the packing time runs out. Everything about it follows from three numbers: pace, people, time left
-const VAN = 930, LOAD = 15; let now, people, queue, done, all, told, moved, gone;
+// A second press within 0.4 seconds is the tail of a double press: the next order is already under the pointer, so it must not count
+let pressed = -1000; const tail = (e) => { const soon = e.timeStamp - pressed < 400; pressed = e.timeStamp; return soon; };
+const VAN = 930, LOAD = 15; let packed = [], now, people, queue, done, all, told, moved, gone;
 const mins = (o) => 3.1 + .75 * Math.min(o.items, 14), get = (id) => queue.find((o) => o.id === +id);
 const start0 = () => ORDERS.filter((o) => o.state === 'pack').sort((a, b) => (a.due > 0) - (b.due > 0) || (a.due >= 0) - (b.due >= 0) || b.express - a.express || a.id - b.id);
 // "about" times are rounded to 5 minutes, because the pace is an average
@@ -116,11 +120,11 @@ function plan() { let t = 0; return queue.map((o) => { t += mins(o) / people; re
 const span = (m) => { const r = Math.round(m / 5) * 5; return r < 60 ? `${r} min` : `${Math.floor(r / 60)} h${r % 60 ? ` ${r % 60} min` : ''}`; };
 const promised = (o) => o.due <= 0 && !told.has(o.id), about = (m) => clock(Math.round(m / 5) * 5);
 const pr = (r) => told.has(r.o.id) ? 'Told: tomorrow' : r.o.due < 0 ? '<span class="ui-badge ui-badge--bad">Late</span>' : r.o.due > 0 ? '<span class="ui-muted">Due tomorrow</span>' : r.ok ? 'Due today' : `<span class="ui-badge ui-badge--warn">${gone ? 'Was due today' : 'Due today'}</span>`;
-function row(r, i, L) { const o = r.o; return `<li data-id="${o.id}" class="${i === 0 ? 'is-first' : ''} ${r.ok ? '' : 'is-below'} ${moved === o.id ? 'is-moved' : ''}"><span class="at">${r.ok ? (i === 0 ? 'Now' : about(r.end)) : 'Tomorrow'}</span><span class="ui-two"><span title="${esc(o.name)}">${esc(o.name)}</span><small>#${o.id}, ${some(o.items, 'item')}${o.express ? ', Express' : ''}</small></span><span class="what ui-truncate ui-muted">${esc(contents(o))}</span><span class="pr">${pr(r)}${r.tight ? '<span class="ui-muted ui-small">, tight</span>' : ''}</span>
-    <span class="act">${i === 0 ? `<button class="ui-btn ui-btn--primary" data-packed="${o.id}">Packed</button>` : r.ok ? `<button class="ui-btn ui-btn--sm" data-down="${o.id}"><span class="long">Let it wait</span><span class="short">Wait</span></button>` : `<button class="ui-btn ui-btn--sm" data-up="${o.id}"><span class="long">Move above the line</span><span class="short">Move up</span></button>`}</span></li>`; }
+function row(r, i, L) { const o = r.o; return `<li data-id="${o.id}" class="${i === 0 ? 'is-first' : ''} ${r.ok ? '' : 'is-below'} ${moved === o.id ? 'is-moved' : ''}"><span class="at">${r.ok ? (i === 0 ? 'Now' : about(r.end)) : 'Tomorrow'}</span><span class="ui-two"><span title="${esc(o.name)}">${esc(o.name)}</span><small>#${o.id}, ${some(o.items, 'item')}${o.express ? ', Express' : ''}</small></span><span class="what ${i ? 'ui-truncate ' : ''}ui-muted" title="${esc(contents(o))}">${esc(contents(o))}</span><span class="pr">${pr(r)}${r.tight ? '<span class="ui-muted ui-small">, tight</span>' : ''}</span>
+    <span class="act">${i === 0 ? `<button class="ui-btn ui-btn--sm" data-down="${o.id}"><span class="long">Let it wait</span><span class="short">Wait</span></button><button class="ui-btn ui-btn--primary" data-packed="${o.id}" aria-label="Packed, ${esc(o.name)}">Packed</button>` : r.ok ? `<button class="ui-btn ui-btn--sm" data-down="${o.id}"><span class="long">Let it wait</span><span class="short">Wait</span></button>` : `<button class="ui-btn ui-btn--sm" data-up="${o.id}"><span class="long">Move above the line</span><span class="short">Move up</span></button>`}</span></li>`; }
 function draw() {
   const p = plan(), L = p.filter((r) => r.ok).length, n = p.length, below = p.slice(L), miss = below.filter((r) => promised(r.o));
-  by('clock').textContent = clock(now); by('peoplew').hidden = gone || !n;
+  by('clock').textContent = clock(now); by('takeback').hidden = gone || !packed.length; if (packed.length) { const nm = NAME(packed.at(-1).o); by('takeback').innerHTML = `<span class="long">Not packed: ${esc(nm)}</span><span class="short">Put back last</span>`; by('takeback').setAttribute('aria-label', `Put back last, ${nm}: not packed`); } by('peoplew').hidden = gone || !n;
   if (gone) { by('h').textContent = `${done} parcels left with the 3:30 pm van`; by('p').textContent = `${n} are still here. They are first in line for tomorrow’s van at 3:30 pm.`; }
   else if (!n) { by('h').textContent = 'Everything is packed'; by('p').textContent = `${done} parcels are ready for the 3:30 pm van.`; }
   else { by('h').textContent = L === n ? `All ${n} make today’s van` : `About ${L} of ${n} make today’s van`; const left = VAN - now; by('p').textContent = `It leaves at 3:30 pm, in ${Math.floor(left / 60)} h ${Math.round(left % 60)} min. ${people === 1 ? 'One person takes' : `${people} people take`} about ${span(p.at(-1).end - now)} for all ${n}.`; }
@@ -139,15 +143,18 @@ function move(o, up) {
   if (up) { spot(L); for (let k = L; k >= 1 && !plan().find((r) => r.o === o).ok; k--) spot(k); } else queue.push(o);
   const after = plan(), swap = after.filter((r) => r.o !== o && r.ok !== before.find((b) => b.o === r.o).ok).map((r) => r.o); moved = o.id; draw(); document.querySelector(`[data-id="${o.id}"] button`)?.focus({ preventScroll: true });
   const names = swap.length > 1 ? `${swap.length} others` : swap[0] && NAME(swap[0]), hurt = up && swap.some(promised);
-  ui.toast(up ? `${NAME(o)} makes the van.${names ? ` ${names} now ${swap.length > 1 ? 'miss' : 'misses'} it${hurt ? ', due today' : ''}` : ''}` : `${NAME(o)} goes tomorrow.${names ? ` ${names} now ${swap.length > 1 ? 'make' : 'makes'} it` : ''}`, { action: 'Undo', onAction() { queue = q0; draw(); (document.querySelector(`[data-id="${o.id}"] button`) ?? by('all'))?.focus({ preventScroll: true }); } });
+  ui.toast(up ? `${NAME(o)} makes the van.${names ? ` ${names} now ${swap.length > 1 ? 'miss' : 'misses'} it${hurt ? ', due today' : ''}` : ''}` : after.find((r) => r.o === o).ok ? `${NAME(o)} goes to the end of the queue and still makes the van` : `${NAME(o)} goes tomorrow.${names ? ` ${names} now ${swap.length > 1 ? 'make' : 'makes'} it` : ''}`, { action: 'Undo', onAction() { queue = q0; draw(); (document.querySelector(`[data-id="${o.id}"] button`) ?? by('all'))?.focus({ preventScroll: true }); } });
 }
+const unpack = () => { const { o, t } = packed.pop(); queue.unshift(o); now = t; done--; draw(); by('q').querySelector('[data-packed]').focus({ preventScroll: true }); };
 document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if (d.packed) { const o = get(d.packed), t = now; queue.shift(); now += mins(o) / people; done++; draw(); by('q').querySelector('[data-packed]')?.focus({ preventScroll: true }); ui.toast(`${NAME(o)} is packed`, { action: 'Undo', onAction() { queue.unshift(o); now = t; done--; draw(); by('q').querySelector('[data-packed]').focus({ preventScroll: true }); } }); }
+  if ((d.packed || d.up || d.down) && tail(e)) return;
+  if (d.packed) { const o = get(d.packed); packed.push({ o, t: now }); queue.shift(); now += mins(o) / people; done++; draw(); by('q').querySelector('[data-packed]')?.focus({ preventScroll: true }); ui.toast(`${NAME(o)} is packed`, { action: 'Undo', onAction: unpack }); }
+  else if (b.id === 'takeback') { ui.toast.clear(); unpack(); ui.toast(`${NAME(queue[0])} is back at the top`); }
   else if (d.up) move(get(d.up), true); else if (d.down) move(get(d.down), false); else if (b.id === 'all') { all = true; draw(); by('q').children[innerWidth < 641 ? 2 : 3].querySelector('button').focus({ preventScroll: true }); }
   else if (b.id === 'one') { by('people').value = ++people; draw(); by('people').focus({ preventScroll: true }); }
   else if (b.id === 'mail') { const l = plan().filter((r) => !r.ok && promised(r.o)).map((r) => r.o); by('tt').textContent = `Tell ${some(l.length, 'customer')} it leaves tomorrow`; by('tw').textContent = `To ${l.slice(0, 2).map(NAME).join(', ')}${l.length > 2 ? ` and ${l.length - 2} more` : ''}. They stay below the line, and go first tomorrow.`; by('ts').textContent = `Send ${some(l.length, 'email')}`; by('tell').returnValue = ''; ui.open('tell', b); by('tell').onclose = () => { if (by('tell').returnValue === 'send') { l.forEach((o) => told.add(o.id)); draw(); ui.toast(`${some(l.length, 'customer')} told`); (gone ? by('q').querySelector('li') : by('people')).focus?.({ preventScroll: true }); } }; } });
 const setPeople = () => { people = Math.max(1, Math.min(6, +by('people').value || 1)); draw(); }; by('people').addEventListener('change', setPeople); by('people').addEventListener('input', () => { if (by('people').value) setPeople(); });
-function start() { now = NOW; people = ui.state === 'two-people' ? 2 : 1; queue = start0(); done = 0; all = ui.state === 'whole-queue'; told = new Set(); moved = null; gone = ui.state === 'van-gone'; by('people').value = people;
+function start() { now = NOW; people = ui.state === 'two-people' ? 2 : 1; queue = start0(); packed = []; done = 0; all = ui.state === 'whole-queue'; told = new Set(); moved = null; gone = ui.state === 'van-gone'; by('people').value = people;
   if (ui.state === 'late-in-the-day') { queue = queue.slice(26); now = 805; done = 26; } if (ui.state === 'told') plan().filter((r) => !r.ok && promised(r.o)).forEach((r) => told.add(r.o.id)); if (gone) { const L = plan().filter((r) => r.ok).length; queue = queue.slice(L); done = L; now = 934; } draw(); }
 start(); document.addEventListener('ui:state', start);
 </script>

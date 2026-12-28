@@ -9,7 +9,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If visitors do not know your product yet: **Long scrolling landing page** (`long-scrolling-landing-page`). It answers what, how, proof, price and questions in order, and the only one with a full price table and figures as proof. Start here when in doubt.
+- If visitors do not know your product yet: **Long scrolling landing page** (`long-scrolling-landing-page`). It answers what, how, proof, price and questions in order. It is the only one with a full price table and figures as proof. Start here when in doubt.
 - If one look at your screen explains the product: **Product screenshot landing page** (`product-screenshot-landing-page`). People judge the real thing instead of adjectives. You need a finished, good-looking screen.
 - If you pay for the traffic and want an email address: **Lead capture page** (`lead-capture-page`). One offer, one field and no menu, so there is only one thing to do.
 - If two to four groups come with different goals: **Audience split home page** (`audience-split-home-page`). In the test an employee found what is in it for them and a way in with one press. If one group is most of your traffic, build for that group and link the others.
@@ -25,38 +25,38 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Lead capture page | One offer and one field | Getting an email address | Not on the page | 2, for the offer only | Something worth an email address | Best: fits one screen |
 | Audience split home page | A choice between groups | Visitors who are not the buyer | 2 presses, inside a question | 4, one more than the others | One page for each group | Three rows, then tabs |
 | Interactive demo landing page | A working piece of the product | Proof by doing | 1 press, in small print | 3, result comes before the email | A tool that runs without data | Result sits below the inputs |
-| Service start page | Task, time, cost, requirements | People who have already decided | No press, first screen | 7 to 9, set-up included | Only facts and plain words | One column, button after the list |
+| Service start page | Task, time, cost, requirements | People who have already decided | No press, first screen | 8, set-up included | Only facts and plain words | One column, button after the list |
 
 ## Options
 
 ### 1. Long scrolling landing page (`long-scrolling-landing-page`)
 
-Scroll through one page: promise, how it works, features, proof, price, questions. Best for: A product or service that visitors have not heard of and compare with doing nothing. Avoid when: Most visitors already know you and come to sign in, or the product explains itself at a glance. In the test: Every question had a place and a header link that led straight to it.
+Scroll through one page: promise, how it works, features, proof, price, questions. Best for: A product or service that visitors have not heard of and compare with doing nothing. Avoid when: Most visitors already know you and come to sign in, or the product explains itself at a glance. In the test: Every question had a place, and a header link led straight to it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/long-scrolling-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/long-scrolling-landing-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/long-scrolling-landing-page.html)
 
 ### 2. Product screenshot landing page (`product-screenshot-landing-page`)
 
-A large product picture fills the first screen, and each section shows another part. Best for: Software with a screen that explains itself: planners, editors, dashboards, inboxes. Avoid when: Services, things that are not built yet, or a screen that is mostly empty forms. In the test: One look told me what it does, and pressing Ask in the picture showed the next moment.
+A large product picture fills the first screen, and each section shows another part. Best for: Software with a screen that explains itself: planners, editors, dashboards, inboxes. Avoid when: Services, things that are not built yet, or a screen that is mostly empty forms. In the test: I pressed Ask in the picture and saw what happens next. No text needed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/product-screenshot-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/product-screenshot-landing-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/product-screenshot-landing-page.html)
 
 ### 3. Lead capture page (`lead-capture-page`)
 
-One offer and one email field, with no menu and nothing else to click. Best for: Adverts, guides, waiting lists, webinars and events, where an address is the goal. Avoid when: People come to look around, or arrive from search with a question about the product. In the test: Done in two presses, and nothing on the page to get lost in.
+One offer and one email field, with no menu and nothing else to click. Best for: Adverts, guides, waiting lists, webinars and events, where an address is the goal. Avoid when: People come to look around, or arrive from search with a question about the product. In the test: Nothing to get lost in, and nothing to find either: one offer, one field.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/lead-capture-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/lead-capture-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/lead-capture-page.html)
 
 ### 4. Audience split home page (`audience-split-home-page`)
 
-Visitors pick their group first, and each group gets its own page and button. Best for: Two to four groups with truly different goals: employers and job seekers, landlords and tenants, clinics and patients. Avoid when: One group makes up most of the visits, or people cannot tell which group they are. In the test: The fastest way to an answer for somebody who is not the buyer, one step slower for the buyer.
+Visitors pick their group first, and each group gets its own page and button. Best for: Two to four groups with truly different goals: employers and job seekers, landlords and tenants, clinics and patients. Avoid when: One group makes up most of the visits, or people cannot tell which group they are. In the test: Best for the employee and for payroll: one press, and the page was about them.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/audience-split-home-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/audience-split-home-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/audience-split-home-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/audience-split-home-page.html)
 
 ### 5. Interactive demo landing page (`interactive-demo-landing-page`)
 
-The first screen is a working tool you can use without an account. Best for: Tools that give a useful result from very little input: planners, calculators, editors, converters, charts. Avoid when: The value needs the visitor’s real data, a team or days of use, or the piece would be a toy. In the test: Four names in, a full week out: the page proved itself before it asked for anything.
+The first screen is a working tool you can use without an account. Best for: Tools that give a useful result from very little input: planners, calculators, editors, converters, charts. Avoid when: The value needs the visitor’s real data, a team or days of use, or the piece would be a toy. In the test: I typed names and had a week. After that I believed the rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/interactive-demo-landing-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/interactive-demo-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/interactive-demo-landing-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/interactive-demo-landing-page.html)
 
 ### 6. Service start page (`service-start-page`)
 
-Plain text says what it does, time, cost and what you need, then one Start button. Best for: Applications, registrations, set-ups, public services and claims that people do once. Avoid when: Visitors are not sure yet whether they want it, or do it every week and need no introduction. In the test: Calm and complete: price, time and what to have ready are read before the first press.
+Plain text says what it does, time, cost and what you need, then one Start button. Best for: Applications, registrations, set-ups, public services and claims that people do once. Avoid when: Visitors are not sure yet whether they want it, or do it every week and need no introduction. In the test: Calm: price, time and what to have ready are read before the first press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/service-start-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/service-start-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/service-start-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/service-start-page.html)
 
 ## Pitfalls
@@ -77,28 +77,28 @@ Plain text says what it does, time, cost and what you need, then one Start butto
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Visitors who have never heard of you and have doubts: **Long scrolling landing page**. The only page where all five goals were reached at ease 5 or more: full price table, before and after figures, and questions, each one press away on a computer.
-- Best for Software that one picture explains: **Product screenshot landing page**. Understood without a press at ease 7 at 1280 px, and signed up in three presses. Weaker on proof, ease 4.
-- Best for An advert that should bring email addresses: **Lead capture page**. Finished in two presses at both widths, the fewest of all. Price and anything for employees could not be found, so do not use it as a home page.
-- Best for Several groups, not only the buyer: **Audience split home page**. The employee got a full answer with one press at ease 7. The long page, the picture page and the demo page answered it at ease 4 to 6, the other two not at all. The buyer pays with one extra press.
-- Best for A tool that gives a result from little input: **Interactive demo landing page**. A full week was on screen after typing four names, and three presses saved it. The email was asked for last.
-- Best for People who have already decided and must get it done: **Service start page**. The only page that gave the price for thirty people without a press. It names no customer and has nothing for employees.
+- Best for Visitors who have never heard of you and have doubts: **Long scrolling landing page**. All five goals were reached at ease 5 or more, and it was the only page with every price in a table and with figures of a customer. The safe choice.
+- Best for Software that one picture explains: **Product screenshot landing page**. One press in the picture showed how a sick shift is filled, ease 7 at both widths. The long page and the audience page told it in words, ease 5 to 6.
+- Best for An advert that should bring email addresses: **Lead capture page**. The checklist was sent after two presses. Four of the five questions had no answer on the page, so do not use it as a home page.
+- Best for Several groups, not only the buyer: **Audience split home page**. The employee and the payroll question both got ease 7, the best of all pages. The buyer pays with one extra press for price and trial.
+- Best for A tool that gives a result from little input: **Interactive demo landing page**. A full week was on screen after typing or pasting names, before any address was asked. All five goals were reached, but most answers are one or two sentences.
+- Best for People who have already decided and must get it done: **Service start page**. The only page that gave the price for thirty people without a press, and the set-up was finished at the end. How it works, payroll and the way in for employees were not answered.
 
 Goals:
-1. Work out what this thing is and whether a bakery with a dozen of us could use it
-2. Find out what we would be charged with thirty of us
-3. I want it: get me all the way in
-4. Was it worth it for somebody in the same trade as me?
-5. Hard: I am not the boss, I only turn up when told. What is in it for me, and am I charged?
+1. We have thirty on the books. How much would that set me back?
+2. I like it. Let me get going with it today.
+3. One of my people has dropped out at short notice. Show me how this gets me a stand-in.
+4. I am not the boss. My boss uses this, and I want to see when I am on.
+5. Hard: our wages go through a different program. Will the two talk to each other?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Long scrolling landing page | 5/5 | 1.2 | 5/5 | 6.6 | 5/5 | 2 | 5/5 | 6 | 0 |
-| Product screenshot landing page | 5/5 | 1 | 5/5 | 5.8 | 5/5 | 1.6 | 5/5 | 5.2 | 0 |
-| Lead capture page | 3/5 | 0.4 | 3/5 | 3.2 | 3/5 | 0.4 | 3/5 | 3 | 0 |
-| Audience split home page | 5/5 | 1.6 | 5/5 | 5.2 | 5/5 | 1.8 | 5/5 | 5.2 | 0 |
-| Interactive demo landing page | 5/5 | 0.8 | 5/5 | 5.2 | 5/5 | 1.2 | 5/5 | 5 | 0 |
-| Service start page | 3/5 | 1.4 | 3/5 | 4 | 3/5 | 1.8 | 3/5 | 4 | 0 |
+| Long scrolling landing page | 5/5 | 2 | 5/5 | 6.2 | 5/5 | 2.6 | 5/5 | 5.8 | 0 |
+| Product screenshot landing page | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 2.4 | 5/5 | 6 | 0 |
+| Lead capture page | 1/5 | 1 | 1/5 | 2 | 1/5 | 1 | 1/5 | 2 | 0 |
+| Audience split home page | 5/5 | 2.4 | 5/5 | 6.2 | 5/5 | 2.6 | 5/5 | 6.2 | 0 |
+| Interactive demo landing page | 5/5 | 1.8 | 5/5 | 5.6 | 5/5 | 2.6 | 5/5 | 5.4 | 0 |
+| Service start page | 2/5 | 1.6 | 2/5 | 3.6 | 2/5 | 1.6 | 2/5 | 3.6 | 0 |
 
 ## Often used with it
 

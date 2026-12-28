@@ -51,7 +51,7 @@ Rebuild it with the product's own components.
 - First moment: one open shift
 - Second: asked, waiting for an answer
 - Third: filled
-- Picture open (?state=picture-open). Every picture grows until it meets the window, text included. On a 1280 px screen the week gains about a tenth and the close-ups half; on a phone the day becomes the whole week
+- Picture open (?state=picture-open). Every picture grows until it meets the window, text included. On a 1280 px screen the week gains about an eighth and the close-ups half; on a phone the day becomes the whole week
 - Picture not loaded (not in the demo): a quiet box of the same size with the sentence that describes it
 - Next page: empty, wrong, sending, sent
 
@@ -98,9 +98,9 @@ The text is left-aligned and the button takes the full width. The three moments 
 
 ## Tested by agents, not by people
 
-- Feel: One look told me what it does, and pressing Ask in the picture showed the next moment.
-- Reached 10 of 10 goals, 1.3 presses on average, ease 5.5 of 7
-- Easy: The whole week is visible at 1280 by 800, with the open shift marked; Three moments explain the process without a film; The part for employees has its own header link
-- Hard: The only customer voice is at the very end and no header link names it; The price for more than 25 people is in small print under the large $49; Pressing the main picture on a 1280 px screen opens it hardly larger
-- Still open: Larger view of the main picture gains almost nothing at 1280 px
+- Feel: I pressed Ask in the picture and saw what happens next. No text needed.
+- Reached 10 of 10 goals, 2.1 presses on average, ease 6.2 of 7
+- Easy: How a sick shift gets filled was clear after one press in the picture; Payroll has its own header link, and the answer is under its title; The picture keeps its size between the three moments, so the page stays still
+- Hard: The price for more than 25 people is in small print under the large $49; The part for employees says what they see but has no way in; that is Sign in at the top
+- Still open: At 1280 px the week gains only about an eighth in the larger view; the page already uses most of the width
 - Verdict: ship

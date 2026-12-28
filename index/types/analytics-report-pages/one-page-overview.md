@@ -35,10 +35,10 @@ Rebuild it with the product's own components.
 - The comparison is the same length of time directly before, so weekdays line up, or the same weekdays last year (364 days back). Today is compared with the same weekday last week up to the same minute
 - A change is written as a percentage of the earlier value plus the earlier value itself. Only a fall of 10% or more, on at least 300 earlier visits, is red
 - A list never filters itself: with Phone on, Computer and Tablet stay in the list, so one press changes over
-- Rows are ranked by the chosen figure. Rates are ranked by visits, and average order by orders, so tiny parts do not lead
+- Rows are ranked by the chosen figure. Rates are ranked by visits, and average order by orders, so tiny parts do not lead. A line above the lists says so: "The most visits first."
 - Six rows per list, then "Show all 10 pages". The filtered row is always kept in view
 - After a press the page keeps its place: the pressed row stays under the pointer
-- Up to one filter per list. Filters, figure and period are kept in the address, so the page can be reloaded or shared
+- Up to one filter per list. Filters, figure and period are kept in the address, so the page can be reloaded or shared. The Back button of the browser takes back the last choice, one press at a time
 - A conversion rate on fewer than 100 visits is not shown. It says "Too few". A point in a chart needs 20 visits, and when most points have fewer, a sentence stands in place of the line
 - Points: one per day, per week for 12 weeks, per hour for today
 
@@ -93,9 +93,9 @@ Sales gets the full width, the other four figures stand two by two. Lists follow
 
 ## Tested by agents, not by people
 
-- Feel: You read, you press what looks wrong, and the page answers. It never asks you to set anything up.
-- Reached 10 of 10 goals, 1 presses on average, ease 5.7 of 7
-- Easy: The drop and the mark on 14 December are on the first screen; One press on Phone turned the source list into the answer for the hard goal; The pressed row stayed under the pointer, and the filter bar stayed in view
-- Hard: On the phone the device list starts at about 900 px, below the first screen; Today shows phones 77% up, because last Monday was already broken. You have to remember the normal rate; Lists of rates are ordered by visits, and nothing on the page says so
-- Still open: A small change of a rate can read "1.2%, 1.4% down, was 1.2%", because rates are rounded to one decimal. The same in every option; The order of rate lists is not explained on the page
+- Feel: Read, press the row that looks wrong, and the whole page answers. No set-up and nothing to learn.
+- Reached 12 of 14 goals, 0.7 presses on average, ease 4.9 of 7
+- Easy: The fall, the day it began and the device it hits are on the first screen of a computer; Two rows pressed, Phone and Newsletter, and the rate stood there: 3.5%, was 4.2%; The pressed row keeps its place, and Back takes the last filter off
+- Hard: On a phone the lists start one screen below the figures, so a filtered figure means scrolling back up; The source that fell furthest is seventh of eight, behind "Show all 8 sources"; With Today chosen, phones look 60% up in sales, because last Monday already had the fault
+- Still open: Two presses within half a second count as one step for Back
 - Verdict: ship

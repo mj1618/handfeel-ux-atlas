@@ -84,3 +84,5 @@ Reason and evidence stack under the name, with the buttons below across the widt
 - [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - Alternative to [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- Alternative to [Privacy checkup](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/privacy-checkup.md) in Privacy settings and data requests: One question per screen about your settings. Keep each answer or change it.
+- Alternative to [Who viewed my record](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/access-log.md) in Privacy settings and data requests: A list of people and apps that opened your record, when and why. Ask, or stop them.

@@ -4,12 +4,12 @@
 A small note under the cart button shows what was added, then goes away.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops where people add one thing after another, and pages that must not be covered.
-- Avoid when: People often add the wrong version or number. The popup cannot change them; a drawer can.
+- Avoid when: People often add the wrong version or number. The popup can only add one more; taking away needs the cart page.
 - Gains: The page stays usable, so the next add is one press away; Shows where the cart is; Light to build: no dialog, no focus to manage
-- Costs: Easy to miss on a big screen; Changing a number takes a trip to the cart page; Hard to reach by keyboard, so the way on must also stand at the product
+- Costs: Easy to miss on a big screen; Taking something out or fewer of it needs a trip to the cart page; Hard to reach by keyboard, so the way on must also stand at the product
 - Seen in: Shopify themes (cart type Popup notification)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/added-popup.html (add `?state=before`, `?state=again`, `?state=limit`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/added-popup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/added-popup-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Card, 380 px, right under the cart button, which stays in view while the page scrolls
 2. Tick and "Added to your cart", close
 3. The one thing just added: picture, name, version, price
-4. Line: "Cart, 4 items" and the amount
+4. Line: "Cart, 4 items with $9.50 delivery" and the amount with that delivery in it
 5. Two buttons: View cart, Checkout
 6. At the product itself, under Add to cart: "1 in your cart" and a View cart link
 
@@ -57,7 +57,7 @@ The card sits at the bottom, 8 px from the edges, above the thumb. The page gets
 
 ## Accessibility
 
-- Announced politely: "Wireless mouse added. 4 items in your cart, $146.00"
+- Announced politely: "Wireless mouse added. 4 items in your cart, $155.50 with delivery"
 - A region with a name, not a dialog
 - If the focus is in the card when it closes, it goes back to the Add button
 - Nothing is only in the card: number and View cart are also at the product
@@ -66,6 +66,7 @@ The card sits at the bottom, 8 px from the edges, above the thumb. The page gets
 
 - Heading says what happened: "Added to your cart" or "Not added"
 - "View cart" and "Checkout" are clearly two ways, never "Continue"
+- The amount says what is in it. Without "with $9.50 delivery" people take it for the final sum and meet a higher one later
 
 ## The same job elsewhere
 
@@ -79,3 +80,12 @@ The card sits at the bottom, 8 px from the edges, above the thumb. The page gets
 - [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
 - [Quick add from the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
 - Alternative to [Product listing with cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-listing-with-cart-drawer.md) in Storefront: finding and buying: Filter a grid of products. Add one, and the basket slides in with the total.
+
+## Tested by agents, not by people
+
+- Feel: Light and out of the way. Good for adding, no help for changing your mind.
+- Reached 8 of 10 goals, 1.9 presses on average, ease 4.7 of 7
+- Easy: The shop stays usable, so the next add is one press away; It tells you how many there are and what it all costs with delivery; It goes away by itself, and the count stays at the product
+- Hard: Taking something out needs the cart page; It is gone after 8 seconds
+- Still open: On a phone the cart page behind it has Checkout below the lines, without a bar at the bottom
+- Verdict: ship

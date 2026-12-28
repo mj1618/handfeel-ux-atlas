@@ -8,8 +8,8 @@ Rebuild it with the product's own components.
 
 - Best for: The first hours of a launch, a sale or a change
 - Avoid when: Decisions about weeks and months, or finding a reason
-- Gains: A broken checkout shows within minutes; Today is compared with the same weekday until the same minute; New orders arrive in a list, so it is easy to trust
-- Costs: Watched far more than used; Small numbers jump, and people see a story in them; Last Monday had the same problem, so today looks normal. Devices show no earlier rate at all
+- Gains: Each device stands beside its usual rate, so a broken checkout shows on the first day; Today is compared with the same weekday until the same minute; New orders arrive in a list, so it is easy to trust
+- Costs: Watched far more than used; Small numbers jump, and people see a story in them; The five figures of today only know last Monday. If that day had the same fault, they look normal; No day, source or filter to look further: the reason needs another page
 - Seen in: Google Analytics, Plausible Analytics, Ghost
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/live-view.html (add `?state=paused`, `?state=stale`, `?state=night`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/live-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/live-view-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Right now: visits in the last 5 minutes as a very large number, and 30 bars of visits per minute with a dot over every minute with an order
 3. Today so far: the same five figures as in the other reports, each with last Monday until the same minute
 4. Latest orders: time, state, device and source, amount. Seven rows, newest on top
-5. Device with visits, orders and conversion today, and Source with visits in the last 30 minutes
+5. Device with visits, orders and conversion today, beside its usual rate from the last 12 weeks, and Source with visits in the last 30 minutes
 
 ## Flow
 
@@ -35,6 +35,7 @@ Rebuild it with the product's own components.
 - The bar of the current minute is an outline until the minute is full
 - "Right now" and "Now" change to the time of the figures while it is paused or not live: "Visits at 2:31 pm"
 - "Right now" is any visit that started in the last 5 minutes
+- The usual rate of a device is its average over the last 12 weeks. A change is only written after 300 visits today, and is red from 10% under the usual rate
 - No sound, no counting animation. Only new orders are tinted
 - A conversion rate on fewer than 100 visits is not shown. It says "Too few". A point in a chart needs 20 visits, and when most points have fewer, a sentence stands in place of the line
 - If no data comes, the figures stay, the status says "Not live" and it tries again every 30 seconds
@@ -54,7 +55,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The large number, then the bars in full width, then today, orders, devices and sources in one column. Pause stays beside the status.
+The large number, then the bars in full width, then today, devices, orders and sources in one column, so the usual rates come before the list of orders. Pause stays beside the status.
 
 ## Accessibility
 
@@ -64,7 +65,7 @@ The large number, then the bars in full width, then today, orders, devices and s
 
 ## Wording
 
-- "Live. 2:40:16 pm", "Not live. Last figures 2:31 pm"
+- "Live. 2:40:16 pm", "Not live. Last figures 2:31 pm", "39% down, usually 2.1%"
 - "What you see is 9 minutes old. The shop may be busier or quieter than this."
 
 ## The same job elsewhere
@@ -82,9 +83,9 @@ The large number, then the bars in full width, then today, orders, devices and s
 
 ## Tested by agents, not by people
 
-- Feel: Alive and quick to read, and no help with why. A second page beside a report, never the only one.
-- Reached 2 of 10 goals, 0 presses on average, ease 2.1 of 7
-- Easy: Phones at 1.3% beside computers at 4.0% stand there without a press; Pause holds the figures and counts what came in since
-- Hard: No period, no filter and no earlier rate per device; Nothing says what is counted in the totals; On the phone the devices come after seven orders, at about 1250 px
-- Still open: A usual rate beside each device would show that 1.3% is low
+- Feel: Alive and quick to read. It says that phones sell badly today, and nothing about why or since when.
+- Reached 4 of 12 goals, 0 presses on average, ease 2.6 of 7
+- Easy: The last order was two minutes old, and that was visible without a press; 1.3% on phones stands beside "39% down, usually 2.1%"
+- Hard: No month, no filter, no day: four of the six goals tried cannot be reached; The five figures of today look normal, because last Monday had the same fault
+- Still open: The usual rate is an average of 12 weeks, so a fault that lasts for months would become usual
 - Verdict: ship-with-caveats

@@ -91,6 +91,7 @@ The window is a sheet from the bottom. The notice stands first on the page, its 
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md): It is deleted at once, and the row offers Undo.
 - [Type to confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/type-its-name.md): The delete button stays locked until you type the name.
 - [Delete account flow](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
+- Alternative to [Auto-delete settings](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/auto-delete.md) in Privacy settings and data requests: Choose how long data is kept, and see at once how much of today’s data goes.
 - Alternative to [Default on no response](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/silence-means.md) in Approvals: The question says what happens, and when, if nobody answers in time.
 
 ## Tested by agents, not by people

@@ -293,6 +293,7 @@ let limit = 10, failed = STATE === 'could-not-load';
 const years = [...new Set(ORDERS.map((o) => D(o.placed).getFullYear()))];
 $('#when').innerHTML = `<option value="90">Last 3 months</option>${years.map((y) => `<option>${y}</option>`).join('')}<option value="all">Any time</option>`;
 const inTime = (o, w) => w === 'all' || (w === '90' ? ago(o.placed) <= 92 : D(o.placed).getFullYear() === +w);
+const urgent = (o) => needs(o) || o.st === 'late'; /* these stand above the newest */
 function card(o, q) {
   const s = says(o), list = q ? [...o.items].sort((a, b) => ui.matches(G[b.id].name, q) - ui.matches(G[a.id].name, q)) : o.items, tile = (i) => `<li>${pic(i.id)}<span>${i.q > 1 ? `<b class="ui-num">${i.q} x</b> ` : ''}${q ? ui.mark(G[i.id].name, q) : esc(G[i.id].name)}</span></li>`;
   return `<li data-row="${o.n}" class="ui-card oc${needs(o) ? ' oc--bad' : o.st === 'late' ? ' oc--late' : ''}${list.length === 1 ? ' oc--one' : ''}">
@@ -305,7 +306,7 @@ function draw() {
   $('#bar').hidden = STATE === 'none' || failed;
   if (failed) { $('#list').innerHTML = `<li><div class="ui-alert ui-alert--bad"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">We could not load your orders</p><p>They are safe. It is our side, not yours, and nothing you ordered has changed.</p></div><button class="ui-btn ui-btn--sm" id="retry">Try again</button></div></li>`; $('#more').innerHTML = ''; return; }
   if (STATE === 'none' && !ORDERS.length) { $('#list').innerHTML = `<li>${NONE}</li>`; $('#more').innerHTML = ''; return; }
-  const q = $('#q').value.trim(), w = $('#when').value, list = ORDERS.filter((o) => (q ? hits(o, q) : inTime(o, w))).sort((a, b) => needs(b) - needs(a) || b.placed.localeCompare(a.placed) || b.n - a.n), cut = list.slice(0, list.length - limit < 4 ? list.length : limit);
+  const q = $('#q').value.trim(), w = $('#when').value, list = ORDERS.filter((o) => (q ? hits(o, q) : inTime(o, w))).sort((a, b) => urgent(b) - urgent(a) || b.placed.localeCompare(a.placed) || b.n - a.n), cut = list.slice(0, list.length - limit < 4 ? list.length : limit);
   $('#when').disabled = !!q;
   $('#found').innerHTML = q ? (list.length ? `<b>${many(list.length, 'order')}</b> in all years` : '') : `<b>${many(list.length, 'order')}</b>`;
   $('#list').innerHTML = cut.map((o) => card(o, q)).join('') || `<li>${nothing(q, `all ${ORDERS.length} orders`)}</li>`;

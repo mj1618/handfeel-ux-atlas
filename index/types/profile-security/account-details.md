@@ -88,6 +88,7 @@ Label above the value, Edit at the right with a 44 px target. An open row takes 
 - [Change link on each row](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/change-each-row.md) in Details and inline editing: Each row has a Change link. It opens a small dialog for that one value.
 - [Edit one section at a time](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
 - [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/personal-data-overview.md) in Privacy settings and data requests: Every fact kept about you in a row: why, who sees it, and Correct or Delete.
 
 ## Tested by agents, not by people
 

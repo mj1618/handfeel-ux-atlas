@@ -39,6 +39,8 @@ Rebuild it with the product's own components.
 - Each goal has exactly one person
 - The parts under a goal are ranked by what they cost the whole, not by percentage, so Phone comes before a small state that fell further. For a rate that is the fall times the visits. Only parts with more than 6% of the visits count
 - Filling in all targets touches only goals without one, and Undo takes away only those
+- In the chart the name of the target stands on the side where the line does not run through it
+- Person and period are kept in the address, and Back takes back the last choice
 
 ## States
 
@@ -55,7 +57,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Each goal is a card: name and value, then target and gap, then the eight bars in full width. The person is left out of the closed card. The opened part follows under it. Add goal shrinks to a plus, so the period stays readable.
+Each goal is a card: name and value, then target and gap, then the eight bars in full width. The person stands under the name, because there is no room for a column. The opened part follows under it. Add goal shrinks to a plus, so the period stays readable.
 
 ## Accessibility
 
@@ -89,9 +91,9 @@ Each goal is a card: name and value, then target and gap, then the eight bars in
 
 ## Tested by agents, not by people
 
-- Feel: A good start of a meeting: the worst goal is on top and has a name beside it. You cannot dig from here.
-- Reached 8 of 10 goals, 1 presses on average, ease 4.6 of 7
-- Easy: Six grey bars and two red ones say when it began before anything is opened; The opened goal puts Phone first, and the note says why it broke
-- Hard: The mailing list question only worked because "Sales from the newsletter" happens to be a goal, and it answers in sales, not in the rate; The shortest period is 7 days, so today cannot be seen; The month before is only shown after a goal is opened
-- Still open: The parts under a goal cannot be opened further. Link them to a report in a real product
+- Feel: The meeting starts by itself: what is behind is on top, with a name. Digging stops after one step.
+- Reached 8 of 12 goals, 0.7 presses on average, ease 4.8 of 7
+- Easy: Six grey bars and two red ones date the fault before a goal is opened; It is the only page that says what was promised and who to ask
+- Hard: No source is among the four parts under Sales, and the parts cannot be opened; The mailing on phones is only shown in sales, not in how many buy; The month before is only shown after a goal is opened
+- Still open: In a real product the parts under a goal should link to a report
 - Verdict: ship

@@ -22,7 +22,7 @@ Rebuild it with the product's own components.
 4. Before you update: tasks with the old version
 5. Update: the path, such as 7.9, 8.9, 9.0.2, with a step for each install
 6. After you update: tasks with the new version, with their last day
-7. What you get: all changes of all versions in between, folded by part of the product
+7. What you get: all changes of all versions in between, folded by part of the product, each with its version at the right
 
 ## Flow
 
@@ -93,7 +93,7 @@ The two menus stay side by side, what you use stands under them in two columns. 
 ## Tested by agents, not by people
 
 - Feel: Like a colleague who has read all the notes for you and hands you the list.
-- Reached 8 of 10 goals, 2 presses on average, ease 4.4 of 7
-- Easy: Everything to do for one jump, in order; Ticking, copying and printing the list
-- Hard: Reading what is new: seven folded parts; Useful only when you know your version
+- Reached 10 of 12 goals, 1.5 presses on average, ease 4.1 of 7
+- Easy: Everything to do for one jump, in order, with the time it takes; The only page that also lists the backup, the open pay run and the reminder texts
+- Hard: Catching up: choose a version, then open five folded parts; The nearest date stands in the last group, not on top
 - Verdict: ship

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal data overview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  [tabindex="-1"]:focus { outline: 0; }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; max-width: 62ch; }
+  .sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .page { width: 100%; max-width: 888px; margin-inline: auto; padding: 32px 32px 56px; }
+  .page .ui-crumbs { margin-bottom: 8px; }
+  @media (max-width: 640px) { .page { padding: 16px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .page { max-width: 1080px; }
+  .grp { margin-top: 32px; } .grp__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line-press); }
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .head, .row { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 10fr) minmax(0, 8fr) 164px; gap: 0 24px; }
+  .head { padding: 0 0 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; margin-top: 24px; } .head + div > .grp:first-child { margin-top: 0; }
+  .row { align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); } .row h3 { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .row h3 + p { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+  .row p { text-wrap: pretty; } .row__why small, .row__who small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .row__acts { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px; } .lock { display: flex; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: left; } .lock .ui-icon { margin-top: 2px; }
+  .row.is-gone h3 + p { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .row form { grid-column: 1 / -1; display: grid; gap: 12px; max-width: 420px; padding: 4px 0 8px; } .row form .acts { display: flex; gap: 8px; }
+  .more { margin-top: 32px; } .t { display: none; }
+  @media (max-width: 760px) {
+    .head { display: none; } .grp, .head + div > .grp:first-child { margin-top: 24px; } .row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 16px 0; } .row__acts { justify-content: flex-start; gap: 8px; margin-top: 4px; } .row__why, .row__who { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .row__why small, .row__who small { display: inline; } .t { display: inline; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">My account</a></li><li><a href="#x">Privacy</a></li></ol></nav>
+  <h1>What we know about you</h1>
+  <p class="lead">Everything Northfield Pharmacy keeps about you, why, and who can see it. Correct what is wrong, or delete it.</p>
+  <div id="note"></div>
+  <div class="head" id="head" aria-hidden="true"><span>What we have</span><span>Why</span><span>Who sees it</span><span></span></div>
+  <div id="groups"></div>
+  <p class="sub more" id="more">Want it all in one file? <a class="ui-link" href="#x">Download your data</a>. Want to leave? <a class="ui-link" href="#x">Delete your account</a>.</p>
+</main>
+<dialog class="ui-dialog" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="ask-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes" id="ask-yes"></button></div></dialog>
+<script>
+(() => {
+  const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const I = ui.icon, esc = ui.escape;
+  const busy = (b, ms = 600) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, ms); });
+
+  const TEAM = 'Pharmacists', ALL = 'Pharmacists and customer care';
+  const GROUPS = [
+    { name: 'What you told us', sub: '', rows: [
+      { id: 'mobile', what: 'Mobile number', val: '0491 570 156', why: 'To text you when a prescription is ready', since: 'Since 11 May 2021', who: ALL, also: 'and the courier, on delivery days', edit: 'tel', warn: ['Delete your mobile number?', 'We can no longer text you when a prescription is ready. You get an email instead.'] },
+      { id: 'home', what: 'Delivery address', val: '14 Ashgrove Lane, Carlton VIC 3053', why: 'To deliver your orders', since: 'Since 2 February 2024', who: ALL, also: 'and the courier, on delivery days', edit: 'text' },
+      { id: 'allergy', what: 'Allergies', val: 'Penicillin, latex', why: 'A pharmacist checks every prescription against them', since: 'Since 11 May 2021', who: TEAM, edit: 'text', warn: ['Delete your allergies?', 'A pharmacist can no longer check your prescriptions against penicillin and latex. If an allergy is wrong, correct it instead.'] },
+      { id: 'dob', what: 'Date of birth', val: '9 April 1986', why: 'To be sure a prescription goes to the right person', since: 'Since 11 May 2021', who: TEAM, edit: 'text', lock: 'Needed while you have repeat prescriptions' }] },
+    { name: 'From using the shop', sub: '', rows: [
+      { id: 'orders', what: 'Orders and invoices', val: '143 orders', why: 'To send, take back and invoice them', since: 'Since May 2021', who: ALL, lock: 'Tax law: each is kept for 7 years', see: true },
+      { id: 'seen', what: 'Searches and products viewed', val: '487 entries, last today', why: 'To suggest products', since: 'You said yes on 3 March 2026', who: 'No person', also: 'only our suggestions', see: true, warn: ['Delete 487 searches and views?', 'They are gone for good, and your suggestions start again from nothing. New ones are recorded unless you turn that off under cookie and privacy settings.'], bulk: true },
+      { id: 'place', what: 'Rough location', val: 'Carlton, Melbourne', why: 'To show the nearest store', since: 'From your internet address, today', who: 'No person' }] },
+    { name: 'What we worked out about you', sub: 'Guesses from what you bought and looked at. They can be wrong.', guess: true, rows: [
+      { id: 'baby', what: 'Household', val: 'You have a baby or toddler', why: 'You bought baby sunscreen twice', since: 'Worked out in October 2026', who: 'No person', also: 'only our suggestions' },
+      { id: 'sleep', what: 'Interest', val: 'Sleep and relaxation', why: 'You looked at 9 sleep products', since: 'Worked out in December 2026', who: 'No person', also: 'only our suggestions' },
+      { id: 'when', what: 'Habit', val: 'You reorder about every 5 weeks', why: 'From your last 12 orders', since: 'Worked out in July 2026', who: 'No person', also: 'only our reminders' }] },
+  ];
+  const all = GROUPS.flatMap((g) => g.rows); let editing = '', fail = ui.state === 'error', asked = null;
+  if (ui.state === 'new-customer') { GROUPS[0].rows = [all[0]]; GROUPS[1].rows = []; GROUPS[2].rows = []; }
+  const row = (r, g) => {
+    if (editing === r.id) return `<li class="row" data-r="${r.id}"><form novalidate><div class="ui-field"><label class="ui-label" for="v">${r.what}</label><input class="ui-input" id="v" type="${r.edit}" value="${esc(r.val)}" aria-describedby="v-e v-h"><p class="ui-help" id="v-h">${r.why}.</p><p class="ui-error" id="v-e" hidden></p></div><div class="acts"><button class="ui-btn ui-btn--primary" data-save><span>Save</span></button><button class="ui-btn" type="button" data-stop>Cancel</button></div></form></li>`;
+    if (r.gone) return `<li class="row is-gone" data-r="${r.id}"><div><h3>${r.what}</h3><p tabindex="-1">${g.guess ? 'Removed. We will not guess this again.' : 'Deleted today'}</p></div><div></div><div></div><div class="row__acts">${r.edit ? `<button class="ui-btn ui-btn--sm" type="button" data-edit>Add again<span class="ui-sr">: ${r.what}</span></button>` : ''}</div></li>`;
+    const name = `<span class="ui-sr"> ${r.what}${g.guess ? `: ${r.val}` : ''}</span>`;
+    return `<li class="row" data-r="${r.id}"><div><h3>${r.what}</h3><p>${esc(r.val)}</p></div><p class="row__why"><span class="ui-sr">Why: </span>${r.why}<span class="t">. </span><small>${r.since}</small></p><p class="row__who"><span class="t">Seen by: </span><span class="ui-sr">Who sees it: </span>${r.who}${r.also ? `<span class="t">, </span><small>${r.also}</small>` : ''}</p>
+      <div class="row__acts">${r.edit ? `<button class="ui-btn ui-btn--sm" type="button" data-edit>Correct${name}</button>` : ''}${r.see ? `<button class="ui-btn ui-btn--sm" type="button" data-see>See all${name}</button>` : ''}${r.lock ? `<p class="lock">${I('lock', 'sm')}<span>${r.lock}</span></p>` : `<button class="ui-btn ui-btn--sm" type="button" data-del>${g.guess ? 'Not true, remove' : 'Delete'}${name}</button>`}</div></li>`;
+  };
+  function draw() {
+    id('groups').innerHTML = GROUPS.map((g, i) => `<section class="grp" aria-labelledby="g${i}"><div class="grp__h"><h2 id="g${i}">${g.name}</h2>${g.sub ? `<p class="sub">${g.sub}</p>` : ''}</div>${g.rows.length ? `<ul class="rows">${g.rows.map((r) => row(r, g)).join('')}</ul>` : `<p class="sub" style="padding:14px 0">${g.guess ? 'Nothing. We have not worked anything out about you.' : 'Nothing yet. Orders and visits show here.'}</p>`}</section>`).join('');
+  }
+  const at = (k, s) => $(`[data-r="${k}"] ${s}`), put = (r) => { r.gone = true; draw(); at(r.id, '[tabindex]').focus(); };
+  const err = (t) => { const e = id('v-e'), v = id('v'); e.hidden = !t; e.innerHTML = t ? I('alert', 'sm') + `<span>${t}</span>` : ''; if (t) { v.setAttribute('aria-invalid', 'true'); v.focus(); } };
+  function del(r) {
+    if (r.warn) { asked = r; id('ask-h').textContent = r.warn[0]; id('ask-p').textContent = r.warn[1]; id('ask-yes').textContent = r.bulk ? 'Delete 487 entries' : 'Delete'; ui.open('ask', at(r.id, '[data-del]')); return; }
+    put(r); undo(r);
+  }
+  const undo = (r) => ui.toast(`${r.edit || !GROUPS[2].rows.includes(r) ? `${r.what} deleted` : `“${r.val}” removed`}`, { action: 'Undo', ms: 10000, onAction() { r.gone = false; draw(); (at(r.id, '[data-del]') || at(r.id, 'button')).focus(); } });
+  id('ask').addEventListener('close', () => { if (id('ask').returnValue === 'yes' && asked) { const r = asked; put(r); if (!r.bulk) undo(r); else ui.toast('487 entries deleted'); } asked = null; });
+  id('groups').addEventListener('click', (e) => {
+    const b = e.target.closest('button'), li = e.target.closest('[data-r]'); if (!b || !li) return; const r = all.find((x) => x.id === li.dataset.r);
+    if (b.matches('[data-edit]')) { editing = r.id; draw(); id('v').focus(); if (r.gone) id('v').value = ''; }
+    if (b.matches('[data-stop]')) { editing = ''; draw(); at(r.id, '[data-edit]').focus(); }
+    if (b.matches('[data-del]')) del(r);
+    if (b.matches('[data-see]')) ui.toast(r.id === 'orders' ? 'Opens your orders' : 'Opens your activity, day by day');
+  });
+  id('groups').addEventListener('keydown', (e) => { if (e.key === 'Escape' && editing) { const k = editing; editing = ''; draw(); at(k, '[data-edit]').focus(); } });
+  id('groups').addEventListener('submit', async (e) => {
+    e.preventDefault(); const r = all.find((x) => x.id === editing), v = id('v').value.trim();
+    if (!v) return err(r.id === 'allergy' ? 'Type your allergies, or cancel and choose Delete.' : `Type your ${r.what.toLowerCase()}.`);
+    if (r.id === 'mobile' && v.replace(/\D/g, '').length < 10) return err('That number is too short. Write it like 0491 570 156.');
+    await busy($('[data-save]')); const same = v === r.val && !r.gone; r.val = v; r.gone = false; r.since = same ? r.since : 'You changed it today'; editing = ''; draw(); at(r.id, '[data-edit]').focus();
+    ui.toast(same ? 'Nothing changed' : r.id === 'allergy' ? 'Saved. A pharmacist checks your open prescriptions again today.' : 'Saved, and passed on to everyone who uses it');
+  });
+  if (ui.state === 'correcting') editing = 'allergy';
+  if (ui.state === 'removed') { all.find((r) => r.id === 'baby').gone = true; all.find((r) => r.id === 'place').gone = true; }
+  draw();
+  if (fail) { id('groups').hidden = id('head').hidden = true; id('more').hidden = true; id('note').innerHTML = `<div class="ui-alert ui-alert--bad" style="margin-top:24px">${I('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">We could not load what we know about you</p><p>It is still there. This page does not mean that we have nothing.</p></div><button class="ui-btn ui-btn--sm" id="retry"><span>Try again</span></button></div>`; id('retry').onclick = async () => { await busy(id('retry')); id('note').innerHTML = ''; id('groups').hidden = id('head').hidden = id('more').hidden = false; $('h1').tabIndex = -1; $('h1').focus(); }; }
+})();
+</script>
+</body>
+</html>

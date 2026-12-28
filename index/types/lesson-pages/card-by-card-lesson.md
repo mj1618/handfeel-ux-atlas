@@ -97,6 +97,7 @@ The card is the screen, without a frame. The buttons stay at the bottom, 48 px h
 
 - [Reading lesson page](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/reading-lesson-page.md): One text from top to bottom, with a short check between the parts and practice at the end.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
 
 ## Tested by agents, not by people
 

@@ -28,8 +28,8 @@
   .needs h3 { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
   .needs p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); text-wrap: pretty; }
   .needs .acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-  .fix { grid-column: 1 / -1; display: flex; gap: 8px; align-items: end; flex-wrap: wrap; padding-top: 6px; } .fix .ui-field { flex: 1 1 260px; max-width: 420px; min-width: 0; }
-  .lines { list-style: none; margin: 0; padding: 0; } .lines li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .lines b { font-variant-numeric: tabular-nums; min-width: 28px; } .lines span:last-child { margin-left: auto; }
+  .needs h3 { outline: none; } .trk { margin-left: -11px; } .fix .ui-btn { margin-top: 26px; } .fix { grid-column: 1 / -1; display: flex; gap: 8px; align-items: start; flex-wrap: wrap; padding-top: 6px; } .fix .ui-field { flex: 1 1 260px; max-width: 420px; min-width: 0; }
+  .lines { list-style: none; margin: 0; padding: 0; } .lines li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .lines b { font-variant-numeric: tabular-nums; min-width: 28px; } .lines .sh { margin-left: auto; white-space: nowrap; } .foot-start { margin-right: auto; }
   .bar-ph, .ph { display: none; }
   .none { padding: 24px 0 8px; } .noresult { padding: 48px 0; text-align: center; } .noresult p { margin: 0 0 12px; }
   .ui-bulk { position: sticky; top: 0; z-index: 3; }
@@ -40,7 +40,8 @@
     .bar-ph .ui-btn { flex: 1; }
     .needs li { grid-template-columns: minmax(0, 1fr); } .needs .acts { justify-content: flex-start; } .needs .acts .ui-btn { flex: 1; }
     .ui-figs { overflow-x: auto; } .ui-fig { flex: 0 0 98px; padding-inline: 12px; } .ui-toolbar .ui-control { flex: 1 1 100%; max-width: none; }
-    .ui-bulk { position: fixed; inset: auto 8px 8px; z-index: 5; flex-wrap: wrap; height: auto; padding: 8px 12px; } .ui-bulk .ui-bulk__sep { display: none; }
+    .lines li { display: grid; grid-template-columns: 40px 28px minmax(0, 1fr) auto; gap: 0 12px; } .lines .pic, .lines .ui-btn { grid-row: 1 / span 2; } .lines .ui-btn { grid-column: 4; } .lines .sh { grid-column: 3; margin: 0; font-size: var(--fs-13); }
+    .fix .ui-btn { margin-top: 0; } .ui-bulk { position: fixed; inset: auto 8px 8px; z-index: 5; flex-wrap: wrap; height: auto; padding: 8px 12px; } .ui-bulk .ui-bulk__sep { display: none; }
     .ui-toasts { bottom: 84px; }
   }
 </style>
@@ -135,6 +136,8 @@
   const kilos = (g) => g < 1000 ? `${g} g` : `${(g / 1000).toFixed(1)} kg`;
   const contents = (o) => o.lines.map((l) => `${l.n} × ${nameOf(l.code)}`).join(' · ');
 
+// A second press within 0.4 seconds is the tail of a double press: the next order is already under the pointer, so it must not count
+let pressed = -1000; const tail = (e) => { const soon = e.timeStamp - pressed < 400; pressed = e.timeStamp; return soon; };
 let tab = 'pack', sel = new Set(), last = null, fixing = null;
 const TRACK = (o) => `FW${3000417 + o.id * 37}`;
 ORDERS.forEach((o) => { if (o.state === 'sent') o.sentAt = 500 + (o.id - 4803) * 8; });
@@ -142,6 +145,7 @@ const ISSUES = {
   address: { why: 'The address has no house number', more: 'Orchard Lane, the courier will not take it.', acts: [['fix', 'Add the number', 1], ['ask', 'Ask the customer']] },
   risk: { why: 'The payment looks unusual', more: 'First order, $550, and the card is from another country. Not proof of anything: a call settles most of these.', acts: [['ok', 'It is fine, pack it'], ['cancel', 'Cancel and refund']] },
   stock: { why: 'The desk lamp is sold out until Wed 6 January', more: 'The 2 cushion covers are on the shelf and could go today.', acts: [['part', 'Send the covers now'], ['wait', 'Wait for the lamp']] },
+  missing: { why: 'Not on the shelf', more: 'It is the only thing in this order, so nothing can go yet.', acts: [['found', 'It is here, pack it'], ['tell', 'Tell the customer']] },
   unpaid: { why: 'The bank transfer has not arrived after 4 days', more: 'They ordered on Thursday 24 December. $230.00 is open.', acts: [['remind', 'Send a reminder'], ['paid', 'Mark as paid']] } };
 const isLate = (o) => o.state === 'pack' && o.due < 0;
 const how = (o) => o.state === 'collect' ? 'Collects it here' : o.abroad ? 'Overseas parcel' : o.express ? 'Express' : 'Standard';
@@ -150,7 +154,7 @@ const counts = () => Object.fromEntries(['pack', 'needs', 'collect', 'sent'].map
 const hit = (o) => ui.matches(`#${o.id} ${o.name} ${contents(o)}`, by('q').value);
 const wanted = () => ORDERS.filter((o) => (by('q').value || tab === 'all' || o.state === tab) && hit(o) && (!by('send').value || tab !== 'pack' || (by('send').value === 'x') === o.express));
 const who = (o, second) => `<button class="row-name ui-two" data-open="${o.id}"><span title="${esc(o.name)}">${ui.mark(o.name, by('q').value)}</span><small>#${ui.mark(String(o.id), by('q').value)}, ${second}</small></button>`;
-const first = (o) => `${o.lines[0].n > 1 ? `${o.lines[0].n} × ` : ''}${nameOf(o.lines[0].code)}${o.lines.length > 1 ? ` and ${o.lines.length - 1} more` : ''}`;
+const first = (o) => `${o.lines[0].n > 1 ? `${o.lines[0].n} × ` : ''}${nameOf(o.lines[0].code)}${o.lines.length > 1 ? ` and ${o.lines.length - 1} more` : ''}${o.rest ? `, ${some(o.rest[0].n, 'item')} later` : ''}`;
 const tick = (o) => `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" data-sel="${o.id}" ${sel.has(o.id) ? 'checked' : ''} aria-label="Select order ${o.id}, ${esc(o.name)}"></td>`;
 const group = (title, n, span, extra = '') => `<tr class="ui-table__group"><td colspan="${span}"><b>${title}</b> ${n}${extra}</td></tr>`;
 
@@ -158,7 +162,7 @@ function table(head, body) { return `<div class="ui-tablewrap"><table class="ui-
 function drawPack(list) {
   const row = (o) => `<tr aria-selected="${sel.has(o.id)}">${tick(o)}<td data-m="title">${who(o, `ordered ${dayOf(o.day).replace('Today', 'today')}`)}</td>
     <td class="mid" ><span class="ui-truncate what" style="display:block">${esc(first(o))}</span></td><td class="is-num">${o.items}</td>
-    <td data-m="meta"><span class="ph">${some(o.items, 'item')}, </span>${o.express ? '<b>Express</b>' : how(o)}</td><td class="is-num" data-m="end"><button class="ui-btn ui-btn--sm go" data-sent="${o.id}">Mark as sent</button></td></tr>`;
+    <td data-m="meta"><span class="ph">${some(o.items, 'item')}, </span>${o.express ? '<b>Express</b>' : how(o)}</td><td class="is-num" data-m="end"><button class="ui-btn ui-btn--sm go" data-sent="${o.id}" aria-label="Mark as sent, ${esc(o.name)}">Mark as sent</button></td></tr>`;
   const late = list.filter(isLate), today = list.filter((o) => o.due === 0).sort((a, b) => b.express - a.express || a.id - b.id), then = list.filter((o) => o.due > 0);
   const part = (t, l, x) => l.length ? group(t, some(l.length, 'order'), 6, x) + l.map(row).join('') : '';
   return table('<th class="is-check"><input class="ui-check" type="checkbox" data-allsel aria-label="Select all in this list"></th><th>Customer</th><th class="mid">Contents</th><th class="is-num">Items</th><th>Delivery</th><th></th>',
@@ -166,8 +170,8 @@ function drawPack(list) {
 }
 function drawNeeds(list) {
   return `<ul class="needs">${list.map((o) => { const i = ISSUES[o.issue];
-    return `<li><div><h3>${o.asked ? o.asked : i.why}</h3><p>${esc(o.name)}, #${o.id}. ${o.asked ? 'It goes back to “To pack” by itself when they answer.' : i.more}</p></div>
-      <div class="acts">${(o.asked ? [['undoask', 'I have the answer']] : i.acts).map(([k, t]) => `<button class="ui-btn" data-do="${k}" data-id="${o.id}">${t}</button>`).join('')}</div>
+    return `<li><div><h3 tabindex="-1" data-row="${o.id}">${o.asked || (o.issue === 'missing' ? `${nameOf(o.lines[0].code)} is not on the shelf` : i.why)}</h3><p>${esc(o.name)}, #${o.id}. ${o.asked ? `${o.until ?? 'It goes back to “To pack” by itself when they answer'}.` : i.more}</p></div>
+      <div class="acts">${(o.asked ? [o.back ? ['found', 'It is here, pack it'] : ['undoask', 'Decide now']] : i.acts).map(([k, t]) => `<button class="ui-btn" data-do="${k}" data-id="${o.id}">${t}</button>`).join('')}</div>
       ${fixing === o.id ? `<form class="fix" data-fix="${o.id}"><div class="ui-field"><label class="ui-label" for="st">Street and number</label><input class="ui-input" id="st" value="${esc(o.street)}" autocomplete="off"><p class="ui-error" id="ste" hidden></p></div><button class="ui-btn ui-btn--primary">Save and move to “To pack”</button></form>` : ''}</li>`; }).join('')}</ul>`;
 }
 function drawCollect(list) {
@@ -178,7 +182,7 @@ function drawCollect(list) {
 }
 function drawSent(list) {
   return table('<th>Customer</th><th>Delivery</th><th class="mid">Tracking</th><th class="is-num">Sent</th>', [...list].sort((a, b) => b.sentAt - a.sentAt).map((o) => `<tr><td data-m="title">${who(o, some(o.items, 'item'))}</td><td data-m="status">${how(o)}</td>
-    <td class="mid"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-num" data-ui-copy="${TRACK(o)}">${TRACK(o)}</button></td><td class="is-num" data-m="end">${clock(o.sentAt)}</td></tr>`).join(''));
+    <td class="mid"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-num trk" data-ui-copy="${TRACK(o)}">${TRACK(o)}</button></td><td class="is-num" data-m="end">${clock(o.sentAt)}</td></tr>`).join(''));
 }
 function drawAll(list) {
   const paid = (o) => o.issue === 'unpaid' && o.state === 'needs' ? '<span class="ui-badge ui-badge--warn">Not paid</span>' : o.state === 'cancelled' ? 'Refunded' : 'Paid';
@@ -206,33 +210,41 @@ function bulk() {
 }
 const get = (id) => ORDERS.find((o) => o.id === +id);
 function change(list, set, text) {
-  const was = list.map((o) => ({ ...o })); list.forEach((o) => { Object.assign(o, set); sel.delete(o.id); });
-  const f = document.activeElement, r = f?.closest('tr,li'), next = (r?.nextElementSibling ?? r?.previousElementSibling)?.querySelector('[data-open],[data-do]'), key = next ? (next.dataset.open ? `[data-open="${next.dataset.open}"]` : `[data-do][data-id="${next.dataset.id}"]`) : null;
+  const was = list.map((o) => ({ ...o })); list.forEach((o) => { Object.assign(o, typeof set === 'function' ? set(o) : set); sel.delete(o.id); });
+  const f = document.activeElement, r = f?.closest('tr,li'), next = (r?.nextElementSibling ?? r?.previousElementSibling)?.querySelector('[data-open],[data-row]'), key = next ? (next.dataset.open ? `[data-open="${next.dataset.open}"]` : `[data-row="${next.dataset.row}"]`) : null;
   draw(); (key && by('list').querySelector(key) || by('figs').querySelector('[aria-selected=true]')).focus({ preventScroll: true });
-  ui.toast(text, { action: 'Undo', onAction() { was.forEach((w, i) => Object.assign(list[i], w, { asked: w.asked })); draw(); (by('list').querySelector(`[data-open="${list[0].id}"], [data-do][data-id="${list[0].id}"]`) ?? by('figs').querySelector('[aria-selected=true]')).focus({ preventScroll: true }); } });
+  ui.toast(text, { action: 'Undo', ms: 10000, onAction() { was.forEach((w, i) => { Object.keys(list[i]).forEach((k) => { if (!(k in w)) delete list[i][k]; }); Object.assign(list[i], w); }); draw(); (by('list').querySelector(`[data-open="${list[0].id}"], [data-row="${list[0].id}"]`) ?? by('figs').querySelector('[aria-selected=true]')).focus({ preventScroll: true }); } });
 }
 const NAME = (o) => o.name.length > 28 ? `${o.name.slice(0, 26)}…` : o.name;
+// What goes out in part comes back under "Need you" with the rest, so nobody has to remember it
+const countOf = (lines) => lines.reduce((t, l) => t + l.n, 0);
+const SENT = (o) => o.rest ? { state: 'needs', issue: 'missing', asked: `${o.rest.map((l) => nameOf(l.code)).join(', ')} still ${o.rest.length > 1 || o.rest[0].n > 1 ? 'have' : 'has'} to go`, until: 'The other items went today, and the customer knows', back: true, lines: o.rest, items: countOf(o.rest), rest: undefined } : { state: 'sent', sentAt: NOW };
+const sentText = (o) => o.rest ? `${some(o.items, 'item')} marked as sent. The rest is under “Need you”` : `${NAME(o)} marked as sent`;
+const later = (o, code) => o.lines.length > 1 ? change([o], { rest: [...(o.rest ?? []), ...o.lines.filter((l) => l.code === code)], lines: o.lines.filter((l) => l.code !== code), items: countOf(o.lines.filter((l) => l.code !== code)) }, `${nameOf(code)} goes later, the other items can go now`)
+  : change([o], { state: 'needs', issue: 'missing' }, `${NAME(o)} moved to “Need you”`);
 const ACTS = {
+  found: (o) => change([o], { state: 'pack', issue: null, asked: undefined, until: undefined, back: undefined }, `${NAME(o)} moved to “To pack”`), tell: (o) => change([o], { asked: `The customer knows: ${nameOf(o.lines[0].code)} comes later`, until: 'Nothing goes out until it is back on the shelf', back: true }, `Email sent to ${NAME(o)}`),
   fix: (o) => { fixing = fixing === o.id ? null : o.id; draw(); by('st')?.focus(); by('st')?.setSelectionRange(0, 0); },
   ask: (o) => change([o], { asked: 'You asked for the house number, no answer yet' }, `Email sent to ${NAME(o)}`), remind: (o) => change([o], { asked: 'Reminder sent today, no payment yet' }, `Reminder sent to ${NAME(o)}`),
-  ok: (o) => change([o], { state: 'pack' }, `${NAME(o)} moved to “To pack”`), paid: (o) => change([o], { state: 'pack' }, `${NAME(o)} is paid, and moved to “To pack”`), undoask: (o) => change([o], { asked: undefined }, 'Back to your decision'),
+  ok: (o) => change([o], { state: 'pack' }, `${NAME(o)} moved to “To pack”`), paid: (o) => change([o], { state: 'pack' }, `${NAME(o)} is paid, and moved to “To pack”`), undoask: (o) => change([o], { asked: undefined, until: undefined }, 'Back to your decision'),
   cancel: (o) => change([o], { state: 'cancelled' }, `Order ${o.id} cancelled, ${ui.money(o.total)} goes back`),
-  part: (o) => change([o], { state: 'pack', lines: o.lines.filter((l) => l.code !== 'LMP-B'), items: 2 }, `Covers moved to “To pack”. ${NAME(o)} hears about the lamp`), wait: (o) => change([o], { asked: 'Waits for the desk lamp until Wed 6 January' }, `${NAME(o)} told the new date`) };
+  part: (o) => change([o], { state: 'pack', rest: o.lines.filter((l) => l.code === 'LMP-B'), lines: o.lines.filter((l) => l.code !== 'LMP-B'), items: 2 }, `Covers moved to “To pack”. ${NAME(o)} hears about the lamp`), wait: (o) => change([o], { asked: 'Waits for the desk lamp until Wed 6 January', until: 'The customer knows. The cushion covers wait with it' }, `${NAME(o)} told the new date`) };
 function openOrder(o) {
   by('ot').textContent = `${o.name}`;
   by('ob').innerHTML = `<p class="ui-muted" style="margin:0">#${o.id}, ordered ${dayOf(o.day).replace('Today', 'today')} at ${clock(o.mins)}</p>${o.note ? `<div class="ui-alert ui-alert--info"><i data-ui-icon="chat"></i><div class="ui-alert__body"><p class="ui-alert__title">Note from the customer</p><p>${esc(o.note)}</p></div></div>` : ''}
-    <ul class="lines">${o.lines.map((l) => `<li>${pic(l.code)}<b>${l.n} ×</b><span>${nameOf(l.code)}</span><span class="ui-muted">Shelf ${shelfOf(l.code)}</span></li>`).join('')}</ul>
-    <dl class="ui-dl ui-dl--start"><dt>${o.state === 'collect' ? 'Delivery' : 'Send to'}</dt><dd>${o.state === 'collect' ? 'Collects it at the counter' : `${esc(o.street)}<br>${esc(o.suburb)} ${o.st} ${o.post}`}</dd><dt>By</dt><dd>${how(o)}</dd><dt>Total</dt><dd class="ui-num">${ui.money(o.total)}</dd></dl>`;
-  by('of').innerHTML = o.state === 'pack' ? `<button class="ui-btn" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" data-ui-close="sent">Mark as sent</button>` : '<button class="ui-btn" data-ui-close>Close</button>';
+    <ul class="lines">${o.lines.map((l) => `<li>${pic(l.code)}<b>${l.n} ×</b><span>${nameOf(l.code)}</span><span class="ui-muted sh">Shelf ${shelfOf(l.code)}</span>${o.state === 'pack' ? `<button class="ui-btn ui-btn--sm" data-ui-close="miss:${l.code}" aria-label="Mark missing, ${nameOf(l.code)}">Mark missing</button>` : ''}</li>`).join('')}</ul>${o.rest ? `<p style="margin:0"><b>Goes later:</b> ${o.rest.map((l) => `${l.n} × ${nameOf(l.code)}`).join(', ')}</p>` : ''}
+    <dl class="ui-dl ui-dl--start"><dt>${o.state === 'collect' ? 'Delivery' : 'Send to'}</dt><dd>${o.state === 'collect' ? 'Collects it at the counter' : `${esc(o.street)}<br>${esc(o.suburb)} ${o.st} ${o.post}`}</dd><dt>By</dt><dd>${how(o)}</dd>${o.state === 'sent' ? `<dt>Tracking</dt><dd class="ui-num">${TRACK(o)}</dd><dt>Sent</dt><dd>Today, ${clock(o.sentAt)}</dd>` : ''}<dt>Total</dt><dd class="ui-num">${ui.money(o.total)}</dd></dl>`;
+  by('of').innerHTML = o.state === 'pack' ? `<button class="ui-btn" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" data-ui-close="sent">Mark as sent</button>` : `${o.state === 'sent' ? '<button class="ui-btn foot-start" data-ui-close="back">Not sent after all</button>' : ''}<button class="ui-btn" data-ui-close>Close</button>`;
   ui.enhance(by('order')); by('order').returnValue = ''; ui.open('order');
-  by('order').onclose = () => { if (by('order').returnValue === 'sent') change([o], { state: 'sent', sentAt: NOW }, `${NAME(o)} marked as sent`); };
+  by('order').onclose = () => { const v = by('order').returnValue; if (v === 'sent') change([o], SENT, sentText(o)); else if (v === 'back') change([o], { state: 'pack', sentAt: undefined }, `${NAME(o)} is back in “To pack”`); else if (v.startsWith('miss:')) later(o, v.slice(5)); };
 }
 document.addEventListener('ui:change', (e) => { if (e.target.closest('#figs')) { tab = e.detail.value; sel.clear(); fixing = null; by('q').value = ''; by('q').dispatchEvent(new Event('input', { bubbles: true })); by('send').value = ''; draw(); } });
 by('q').addEventListener('input', () => { sel.clear(); draw(); }); by('send').onchange = () => { sel.clear(); draw(); };
 document.addEventListener('click', (e) => {
   const t = e.target.closest('button,input'); if (!t) return; const d = t.dataset;
+  if ((d.sent || d.ready || d.hand || d.do || d.b === 'sent') && tail(e)) return;
   if (d.open) openOrder(get(d.open));
-  else if (d.sent) { const o = get(d.sent); change([o], { state: 'sent', sentAt: NOW }, `${NAME(o)} marked as sent`); }
+  else if (d.sent) { const o = get(d.sent); change([o], SENT, sentText(o)); }
   else if (d.ready) { const o = get(d.ready); change([o], { ready: 0 }, `${NAME(o)} was emailed: ready to collect`); }
   else if (d.hand) { const o = get(d.hand); change([o], { state: 'gone' }, `Handed over to ${NAME(o)}`); }
   else if (d.do) ACTS[d.do](get(d.id));
@@ -241,7 +253,7 @@ document.addEventListener('click', (e) => {
   else if ('allsel' in d) { wanted().forEach((o) => t.checked ? sel.add(o.id) : sel.delete(o.id)); bulk(); }
   else if (d.b === 'clear') { sel.clear(); bulk(); document.querySelector('[data-allsel]')?.focus(); }
   else if (d.b === 'print') ui.toast(`${some(sel.size, 'packing list')} sent to the printer`);
-  else if (d.b === 'sent') { const l = ORDERS.filter((o) => sel.has(o.id)); change(l, { state: 'sent', sentAt: NOW }, `${some(l.length, 'order')} marked as sent`); }
+  else if (d.b === 'sent') { const l = ORDERS.filter((o) => sel.has(o.id)); change(l, SENT, `${some(l.length, 'order')} marked as sent`); }
   else if ('print' in d) ui.toast(`${some(counts().pack, 'packing list')} sent to the printer`);
   else if ('start' in d) ui.toast('The packing screen opens here, with the late orders first');
   else if (t.id === 'clear') { by('q').value = ''; by('send').value = ''; by('q').dispatchEvent(new Event('input', { bubbles: true })); by('q').focus(); }
@@ -249,7 +261,7 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('submit', (e) => { const f = e.target.closest('[data-fix]'); if (!f) return; e.preventDefault(); const v = by('st').value.trim();
   if (!/\d/.test(v)) { by('st').setAttribute('aria-invalid', 'true'); by('st').setAttribute('aria-describedby', 'ste'); by('ste').hidden = false; by('ste').innerHTML = `${ui.icon('alert', 'sm')}<span>Add the house number, such as 14 Orchard Lane</span>`; by('st').focus(); return; }
-  fixing = null; const o = get(f.dataset.fix); change([o], { state: 'pack', street: v }, `${NAME(o)} moved to “To pack”`); });
+  pressed = e.timeStamp; fixing = null; const o = get(f.dataset.fix); change([o], { state: 'pack', street: v }, `${NAME(o)} moved to “To pack”`); });
 const START = { 'needs-you': 'needs', 'to-collect': 'collect', sent: 'sent', all: 'all' };
 function start() {
   if (ui.state === 'empty') ORDERS.forEach((o) => { if (o.state === 'pack') { o.state = 'sent'; o.sentAt = NOW - 5; } });

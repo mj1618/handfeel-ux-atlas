@@ -39,8 +39,8 @@
   .box .ui-textarea { min-height: 112px; } #extra { max-width: 280px; }
   .sent { display: grid; gap: var(--sp-5); justify-items: start; } .sent > * { max-width: 100%; } .sent .head { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-3); } .sent .head .ok { margin-top: 3px; } .sent p { overflow-wrap: anywhere; line-height: 22px; } .sent .head p { margin-top: var(--sp-1); }
   .sent blockquote { width: 100%; margin: 0; padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--bg); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 22px; }
-  @media (max-width: 860px) { .ask { grid-template-columns: minmax(0, 1fr); padding-block: 24px 40px; } .ask .other { display: none; } }
-  @media (max-width: 640px) { .topic { min-height: 44px; } .send { grid-template-columns: minmax(0, 1fr); } .send .ui-btn { width: 100%; } .sent .ui-btn, .answer .ui-btn { min-height: 44px; } }
+  @media (max-width: 860px) { .ask { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); padding-block: 24px 40px; } .ask .other { margin-top: var(--sp-3); gap: 0; } }
+  @media (max-width: 640px) { .ask .other .ui-link { display: inline-block; padding: 12px 0; margin-block: -6px -10px; } .topic { min-height: 44px; } .send { grid-template-columns: minmax(0, 1fr); } .send .ui-btn { width: 100%; } .sent .ui-btn, .answer .ui-btn { min-height: 44px; } }
 </style>
 </head>
 <body>
@@ -81,6 +81,8 @@
   }
   /* A mistake is marked on leaving the field, and taken away as soon as it is mended. */
   function watchMail(input) {
+    /* A press on a button does not take the focus out of the field first: the mark would move the button away from under the finger. */
+    if (input.form) input.form.addEventListener('mousedown', e => { if (e.target.closest('button') && !e.target.closest('.ui-control')) e.preventDefault(); });
     input.addEventListener('blur', () => { if (input.value.trim()) fault(input, mailProblem(input.value)); });
     input.addEventListener('input', () => { if (input.hasAttribute('aria-invalid') && !mailProblem(input.value)) fault(input, ''); });
   }

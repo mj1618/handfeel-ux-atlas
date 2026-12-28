@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record page in a car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rcr { height: 100%; min-height: 540px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 316px; gap: 32px; padding: 26px 28px; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .rcr h1, .rcr p, .rcr dl, .rcr dd { margin: 0; }
+  .rcr-info { min-width: 0; display: flex; flex-direction: column; padding: 4px 0 0 8px; }
+  .rcr-top { font-size: 26px; line-height: 34px; font-weight: 600; color: var(--text-muted); } .rcr-top.good { color: var(--good); } .rcr-top.warn { color: var(--warn); }
+  .rcr h1 { margin-top: 4px; font-size: 48px; line-height: 54px; letter-spacing: -.02em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .rcr dl { margin-top: auto; } .rcr dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; min-height: 74px; border-top: 2px solid var(--border); font-size: 30px; line-height: 36px; } .rcr dt { font-size: 26px; color: var(--text-muted); } .rcr dd { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rcr-say { margin-top: 18px !important; font-size: 32px; line-height: 42px; }
+  .rcr-acts { display: grid; gap: 14px; grid-auto-rows: 1fr; min-height: 0; } .rcr-acts.first { grid-template-rows: 1.5fr; }
+  .rcr button { border: 0; margin: 0; padding: 0 24px; min-height: 84px; display: flex; align-items: center; gap: 20px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); color: inherit; font: inherit; font-size: 29px; line-height: 34px; font-weight: 650; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .rcr button.go { background: var(--accent); color: var(--on-accent); box-shadow: none; } .rcr button.is-on { outline: 6px solid var(--accent); outline-offset: 0; } .rcr button.go.is-on { outline-color: var(--text); }
+  .rcr button:focus-visible:not(.is-on) { outline: none; }
+  .rcr svg { flex: none; width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<main class="rcr" id="rcr"></main>
+<script>
+(() => {
+  const app = document.getElementById('rcr'), svg = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+  const I = { go: svg('<path d="M12 3l8 18-8-5-8 5z"/>'), call: svg('<path d="M6 3h3l2 5-2.500 1.800a12 12 0 0 0 5.700 5.700L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>'), read: svg('<path d="M4 9v6h4l5 4V5L8 9zM17 8.500a5 5 0 0 1 0 7M19.500 6a9 9 0 0 1 0 12"/>'), mic: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'), tick: svg('<path d="M5 13l4.500 4.500L19 7"/>'), no: svg('<path d="M6 6l12 12M18 6L6 18"/>'), back: svg('<path d="M9 6L4 11l5 5M4 11h10a6 6 0 0 1 0 12"/>') };
+  const DAY = [
+    { org: 'Hartwell Property Group', who: 'Tomas', min: 14, bring: 'Office laptop', collect: '$401.00', where: 'Front desk, level 2', note: 'The car park is behind the building. Ask for Tomas at the front desk on level 2.' },
+    { org: 'Pinewood Dental', who: 'Aisha', min: 9, bring: 'Reception printer', collect: 'Nothing', where: 'Side door', note: 'They close from 12 to 1. Use the side door.', deaf: true },
+    { org: 'Westmoreland and Featherstonehaugh Surveyors', who: 'Maximiliana', min: 21, bring: 'Conference room display with wall mount', collect: '$1,248.50', where: 'Loading dock', note: '' }
+  ];
+  let stops = DAY.map((s) => ({ ...s })), total = stops.length, at = 0, on = 0, acts = [], timer, undo = null, screen = '', born = 0, route = false;
+  const say = (t) => { if (!hf.preview) hf.announce(t); }, cur = () => stops[at];
+  function mark(i) { const b = [...app.querySelectorAll('button')]; on = (i + b.length) % b.length; b.forEach((x, k) => x.classList.toggle('is-on', k === on)); if (!hf.preview && document.hasFocus()) b[on].focus({ preventScroll: true }); }
+  /* One place draws every screen. The ring, the focus and what the knob presses are always the same button. */
+  function show(name, top, head, body, buttons, tone = '', wait = 0, then) {
+    clearTimeout(timer); screen = name; acts = buttons.map((b) => b[2]); born = performance.now();
+    app.innerHTML = `<section class="rcr-info"><p class="rcr-top ${tone}">${top}</p><h1>${head}</h1>${body}</section><div class="rcr-acts ${buttons.length > 2 ? 'first' : ''}">${buttons.map(([i, t], n) => `<button type="button" class="${n ? '' : 'go'}">${I[i]}<span>${t}</span></button>`).join('')}</div>`;
+    mark(0); if (wait) timer = setTimeout(() => { if (screen === name) then(); }, wait);
+  }
+  const rows = (l) => `<dl>${l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`, line = (t) => `<p class="rcr-say">${t}</p>`;
+  function stop(quiet) {
+    const s = cur(); if (!s) { show('none', 'Today', 'No more stops', line('Drive safely. The rest is on your phone.'), [['back', 'Start the day again', () => { stops = DAY.map((x) => ({ ...x })); at = 0; route = false; stop(); }]]); return say('No more stops today.'); }
+    if (s.here) { show('here', 'You are here', s.org, rows([['Go to', s.where], ['Bring', s.bring], ['Collect', s.collect]]), [['tick', 'Handed over', handed], ['no', 'Nobody there', nobody], ['call', `Call ${s.who.slice(0, 8)}`, call]], 'good'); if (!quiet) say(`You are here. ${s.where}. Bring ${s.bring}. Collect ${s.collect}.`); return; }
+    show('stop', route ? `On the way, ${s.min} min left` : 'Next stop', s.org, rows([['Drive', `${s.min} min`], ['Bring', s.bring], ['Collect', s.collect]]), [route ? ['no', 'End the route', () => { route = false; stop(); say('Route ended.'); }] : ['go', 'Go there', go], ['call', `Call ${s.who.slice(0, 8)}`, call], ['read', 'Read the note', read], ['mic', 'Speak', listen]], route ? 'good' : '');
+  }
+  function go() { route = true; stop(true); say(`Going to ${cur().org}, ${cur().min} minutes.`); }
+  function call() {
+    const s = cur(); if (s.deaf) { s.deaf = false; show('fail', 'No signal', 'The call did not start', line('Try again in a minute.'), [['call', 'Try again', call], ['back', 'Back', () => stop(true)]], 'warn', 15000, () => stop(true)); return say('No signal. The call did not start.'); }
+    show('call', 'Calling', `${s.who}, ${s.org}`, line(''), [['no', 'End call', () => stop(true)]]);
+  }
+  const note = () => cur().note || 'There is no note for this stop.';
+  function read() { show('read', 'Note', note(), '', [['back', 'Back', () => stop(true)], ['read', 'Read again', read]], '', 14000, () => stop(true)); say(note()); }
+  function handed() { const s = cur(); undo = () => { stops.splice(at, 0, s); stop(true); say(`Taken back. ${s.org} is open again.`); }; stops.splice(at, 1); done('Handed over', s.org, s.collect === 'Nothing' ? 'Nothing to collect.' : `Take the ${s.collect} on your phone.`); }
+  function nobody() { const s = cur(), i = at; stops.splice(i, 1); const again = { ...s, here: false, min: 25 }; stops.push(again); undo = () => { stops.splice(stops.indexOf(again), 1); stops.splice(i, 0, s); stop(true); say(`Taken back. You are at ${s.org}.`); }; done('Nobody there', s.org, 'It is now your last stop today.'); }
+  function done(top, head, t) { route = false; show('done', top, head, line(t), [['tick', 'Next stop', () => stop()], ['back', 'Undo', takeBack]], 'good', 9000, () => stop(true)); say(`${top}. ${t}`); }
+  function takeBack() { const u = undo; undo = null; u ? u() : say('There is nothing to take back.'); }
+  /* The demo has no microphone: it hears these in turn. */
+  const HEAR = ['Read me the note', 'How much do they owe?', 'Call Tomas']; let ear = 0;
+  function listen() { show('hear', 'Listening', 'Go ahead', line('“Read the note”<br>“How much do they owe?”<br>“Call them”'), [['no', 'Cancel', () => stop(true)]], '', 2600, () => heard(HEAR[ear++ % 3])); }
+  function answer(q, a) { show('answer', q, a, '', [['back', 'Back', () => stop(true)]], '', 8000, () => stop(true)); say(a); }
+
+  /* Only a whole sentence does something. A name or half a sentence asks back, ordinary talk does nothing. */
+  function heard(raw) {
+    const t = raw.toLowerCase().replace(/[’']/g, "'").replace(/[.,!?]/g, '').replace(/^(please|hey|ok|okay) /, '').replace(/ (please|now)$/, '').trim(), is = (r) => new RegExp(`^(?:${r})$`).test(t), s = cur(), asked = screen === 'hear';
+    if (is('undo|undo that|take (that|it) back')) return takeBack();
+    if (is('cancel|never mind|back|go back')) return screen !== 'stop' && screen !== 'here' ? stop(true) : undefined;
+    if (is('hang up|end (the )?call')) return screen === 'call' ? stop(true) : undefined;
+    if (screen === 'sure' && is('yes|yes call|call')) return call(); if (screen === 'sure' && is('no')) return stop(true);
+    if (!s) return asked ? stop() : undefined;
+    const name = s.who.toLowerCase(), org = s.org.toLowerCase(), first = org.split(' ')[0];
+    if (is(`(call|ring|phone) (them|him|her|the customer|${name}|${first}|${org})`)) return call();
+    if (is('(read|read me|play)( me)? the notes?|what does the note say|any notes?|is there a note')) return read();
+    if (is("how much (do|does) (they|he|she) owe( us| me)?|what do i (collect|take)|how much (is it|do i collect)")) return answer('To collect', s.collect === 'Nothing' ? 'Nothing. It is paid.' : s.collect);
+    if (is("what do i bring|what am i bringing|what is it")) return answer('Bring', s.bring);
+    if (is("what's next|what is next|next stop|where (do i go|to|am i going)( next)?")) return answer('Next stop', `${s.org}, ${s.here ? 'you are here' : `${s.min} minutes`}`);
+    if (is('go there|go|start (the )?(route|navigation)|navigate( there)?|take me there') && !s.here) return go();
+    if (is('(end|stop) (the )?(route|navigation)') && route) { route = false; return stop(); }
+    if (s.here && is("handed over|(it's |it is )?done|i('ve| have) handed it over")) return handed(); if (s.here && is("nobody('s| is)? (there|here|home)|no one('s| is)? (there|here)")) return nobody();
+    if (/^(call|ring|phone)\b/.test(t) && t.split(' ').length < 4) { show('sure', 'Did you mean', `Call ${s.who}?`, '', [['call', 'Yes, call', call], ['no', 'No', () => stop(true)]], '', 9000, () => stop(true)); return say(`Call ${s.who}?`); }
+    if (asked) { show('what', 'Not understood', 'Nothing was done', line('“Read the note”<br>“Call them”<br>“Go there”'), [['mic', 'Say it again', listen], ['back', 'Back', () => stop(true)]], 'warn', 12000, () => stop(true)); say('I did not understand that. Nothing was done.'); }
+  }
+  hf.on('voice', heard);
+  /* A second press within half a second belongs to the last screen. */
+  const press = (i) => { if (performance.now() - born > 500) acts[i]?.(); };
+  app.addEventListener('click', (e) => { const i = [...app.querySelectorAll('button')].indexOf(e.target.closest('button')); if (i >= 0) press(i); });
+  app.addEventListener('focusin', (e) => { const i = [...app.querySelectorAll('button')].indexOf(e.target); if (i >= 0 && i !== on) mark(i); });
+  let turn = 0; addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); turn += e.deltaY; if (Math.abs(turn) >= 40) { mark(on + Math.sign(turn)); turn = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); return mark(on + d); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) press(on); } if (e.key === 'Escape' && !['stop', 'here', 'none'].includes(screen)) stop(true);
+  });
+  stop(true);
+  /* The drive: on the way, a minute passes every 1.500 seconds. Arriving waits until nobody is in the middle of something. */
+  setInterval(() => { const s = cur(); if (hf.paused || !route || !s || s.here) return; s.min = Math.max(0, s.min - 1); if (screen !== 'stop') return; if (!s.min) { s.here = true; route = false; return stop(); } app.querySelector('.rcr-top').textContent = `On the way, ${s.min} min left`; app.querySelector('dd').textContent = `${s.min} min`; }, 1500);
+  if (hf.preview && !hf.reducedMotion) { const S = [() => {}, () => mark(1), () => mark(2), read, () => {}, () => stop(), () => { stops[0].min = 1; go(); }, () => {}, () => { stops = DAY.map((x) => ({ ...x })); route = false; stop(); }]; let i = 0; setInterval(() => { if (!hf.paused) S[i++ % S.length](); }, 2000); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data request desk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  [tabindex="-1"]:focus { outline: 0; }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; max-width: 62ch; }
+  .sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .page { width: 100%; max-width: 888px; margin-inline: auto; padding: 32px 32px 56px; }
+  .page .ui-crumbs { margin-bottom: 8px; }
+  @media (max-width: 640px) { .page { padding: 16px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  body { overflow-x: hidden; }
+  .desk { display: grid; grid-template-columns: 340px minmax(0, 1fr); min-height: 100vh; }
+  .side { border-right: 1px solid var(--line); background: var(--bg); min-width: 0; } .side__h { padding: 20px 20px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; } .side h1 { font-size: var(--fs-20); line-height: 28px; } .side .ui-tabs { margin-inline: 20px; padding-inline: 0; }
+  .q { margin: 0; padding: 0; list-style: none; } .q button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 12px 20px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .q button:hover { background: var(--wash-1); } .q button[aria-current="true"] { background: var(--wash-accent); } .q button:focus-visible { outline-offset: -2px; } .q b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .q small { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .q .due { text-align: right; font-size: var(--fs-13); line-height: 20px; white-space: nowrap; } .q small + small { text-align: right; }
+  .is-late { color: var(--bad); font-weight: var(--fw-medium); } .is-soon { color: var(--warn); font-weight: var(--fw-medium); }
+  .main { min-width: 0; padding: 20px 32px 48px; } .main__in { max-width: 820px; } .back { display: none; }
+  .h { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; } .h > div { flex: 1 1 320px; min-width: 0; } .h h2 { font-size: var(--fs-20); line-height: 28px; text-wrap: balance; }
+  .date { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 16px 0 24px; padding: 12px 16px; border-radius: var(--r-md); background: var(--bg); } .date p { flex: 1 1 260px; } .date b { font-weight: var(--fw-strong); }
+  .steps { margin: 0; padding: 0; list-style: none; } .step { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 14px; padding-bottom: 28px; position: relative; } .step:not(:last-child)::before { content: ''; position: absolute; left: 11.5px; top: 28px; bottom: 4px; width: 1px; background: var(--line-press); } .no { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line-field); border-radius: 50%; font-size: var(--fs-12); font-weight: var(--fw-strong); } .no.is-done { background: var(--surface-2); border-color: transparent; } .no.is-now { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .step h3 { line-height: 24px; } .step.is-later h3 { font-weight: var(--fw-regular); color: var(--text-muted); } .step .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .checks { margin: 10px 0 0; padding: 0; list-style: none; } .checks li { display: flex; gap: 8px; padding: 3px 0; } .checks .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); } .checks .is-bad .ui-icon { color: var(--warn); }
+  .sys { margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .sys li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 178px; gap: 0 16px; align-items: center; min-height: 52px; padding: 8px 0; border-bottom: 1px solid var(--line); } .sys b { font-weight: var(--fw-medium); } .sys small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .sys .end { display: flex; gap: 6px; justify-content: flex-end; }
+  .hide { margin: 12px 0 0; padding: 12px 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .hide + .hide { margin-top: 8px; } .hide p + .ui-btn { margin-top: 10px; } .hide mark { border-radius: 2px; } .hide .bar { background: var(--strong); color: var(--strong); border-radius: 2px; user-select: none; }
+  .log { border-top: 1px solid var(--line-press); padding-top: 14px; } .log ol { margin: 8px 0 0; padding: 0; list-style: none; } .log li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 16px; padding: 5px 0; font-size: var(--fs-13); line-height: 20px; } .log time { color: var(--text-muted); } .log summary { cursor: pointer; font-weight: var(--fw-strong); min-height: 24px; }
+  @media (max-width: 860px) { .desk { display: block; } .side { border: 0; background: var(--surface); min-height: 100vh; } .main { padding: 12px 16px 40px; } .back { display: inline-flex; margin: 0 0 8px -10px; } .desk.is-open .side { display: none; } .desk:not(.is-open) .main { display: none; } .q button[aria-current="true"] { background: none; } .h h2 { font-size: var(--fs-20); } }
+  @media (max-width: 640px) { .side__h { padding: 16px 16px 8px; } .q button { padding: 12px 16px; } .sys li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .sys li > :first-child { grid-column: 1; } .sys li > :nth-child(2) { grid-column: 1; grid-row: 2; } .sys .end { grid-column: 2; grid-row: 1 / 3; } .step .acts > * { flex: 1 1 auto; } .log li { grid-template-columns: minmax(0, 1fr); gap: 0; } .date .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="desk is-open" id="desk">
+  <aside class="side" aria-label="Requests"><div class="side__h"><h1>Data requests</h1><button class="ui-btn ui-btn--sm" id="add">Add request</button></div><div class="ui-tabs" role="tablist" aria-label="Requests" id="tabs"><button class="ui-tab" role="tab" aria-controls="q" data-value="open">Open <span class="ui-tab__n" id="n-open"></span></button><button class="ui-tab" role="tab" aria-controls="q" data-value="done">Closed</button></div><div id="q"></div></aside>
+  <main class="main"><button class="ui-btn ui-btn--ghost back" id="back"><i data-ui-icon="arrow-left"></i>All requests</button><div class="main__in" id="main"></div></main>
+</div>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" id="m-ext"><i data-ui-icon="calendar"></i><span>Take more time</span></button><button class="ui-menu__item ui-menu__item--danger" id="m-no"><i data-ui-icon="x-circle"></i><span>Refuse request</span></button></div>
+<dialog class="ui-dialog" id="dlg"><form id="dlgf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p id="dlg-p"></p><div class="ui-field"><label class="ui-label" for="why">Reason</label><span class="ui-select"><select id="why" aria-describedby="why-e"></select></span><p class="ui-error" id="why-e" hidden></p></div><div class="ui-field"><label class="ui-label" for="say">What we tell the customer</label><textarea class="ui-textarea" id="say" rows="4"></textarea></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="dlg-go"><span></span></button></div></form></dialog>
+<dialog class="ui-dialog" id="new"><form id="newf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a request</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p class="ui-muted">For requests that came by phone, letter or in a store. The month counts from the day it reached us.</p><div class="ui-field"><label class="ui-label" for="nn">Name</label><input class="ui-input" id="nn" autofocus aria-describedby="nn-e"><p class="ui-error" id="nn-e" hidden></p></div><div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="nt">They want</label><span class="ui-select"><select id="nt"><option value="copy">A copy of their data</option><option value="delete">Their data deleted</option><option value="correct">Something corrected</option></select></span></div><div class="ui-field is-half"><label class="ui-label" for="nd">Reached us on</label><div class="ui-control" data-ui-date id="nd-c"><input class="ui-input" id="nd" data-value="2026-12-28" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add request</button></div></form></dialog>
+<script>
+(() => {
+  const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const I = ui.icon, esc = ui.escape;
+  const busy = (b, ms = 600) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, ms); });
+
+  const T = ui.date.today(), DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const day = (iso, y) => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${M[d.getMonth()]}${y ? ` ${d.getFullYear()}` : ''}`; }, left = (iso) => Math.round((ui.date.fromIso(iso) - T) / 864e5);
+  const WANT = { copy: ['Copy', 'wants a copy of their data'], delete: ['Delete', 'wants their data deleted'], correct: ['Correct', 'wants something corrected'] };
+  const sys = (list) => list.map(([n, who, st, what]) => ({ n, who, st, what }));
+  const FULL = [['Shop orders', 'Collected by itself', 'got', '143 orders'], ['Pharmacy records', 'Priya Raman', 'got', '27 prescriptions, allergies'], ['Customer care messages', 'Collected by itself', 'got', '38 messages'], ['Email newsletter', 'Collected by itself', 'none', 'Not a subscriber'], ['Paper files, Carlton store', 'Marcus Hale', 'wait', 'Asked on 21 Dec']];
+  const NONE = FULL.map(([n, who]) => [n, who, 'wait', 'Not asked yet']);
+  const R = [
+    { id: 'r1', name: 'Hassan Aziz', type: 'delete', got: '2026-11-26', due: '2026-12-26', via: 'letter', step: 3, sys: sys(FULL.map((x) => [x[0], x[1], x[2] === 'wait' ? 'got' : x[2], x[3] === 'Asked on 21 Dec' ? '1 folder' : x[3]])), hide: [] },
+    { id: 'r2', name: 'Olivia Bennett', type: 'copy', got: '2026-12-02', due: '2027-01-02', via: 'the privacy page', step: 2, sys: sys(FULL), hide: [{ at: 'Message of 12 March 2026', a: 'My husband ', b: 'Daniel', c: ' can collect it, his number is ', d: '0491 570 158', e: '.' }], signed: true },
+    { id: 'r3', name: 'Konstantina Papadimitriou-Wentworth', type: 'correct', got: '2026-12-11', due: '2027-01-11', via: 'phone', step: 1, sys: sys(NONE), hide: [] },
+    { id: 'r4', name: 'Grace Liu', type: 'copy', got: '2026-12-27', due: '2027-01-27', via: 'email', step: 1, sys: sys(NONE), hide: [] }];
+  const DONE = [{ id: 'd1', name: 'Peter Novak', type: 'copy', got: '2026-11-03', due: '2026-12-03', via: 'email', closed: 'Sent 24 Nov', step: 5, sys: sys(FULL.map((x) => [x[0], x[1], x[2] === 'wait' ? 'none' : x[2], x[3]])), hide: [] }, { id: 'd2', name: 'Unknown sender', type: 'delete', got: '2026-11-09', due: '2026-12-09', via: 'email', closed: 'Refused 12 Nov', step: 5, refused: true, sys: sys(NONE), hide: [] }];
+  R.concat(DONE).forEach((r) => { r.log = [[day(r.got) + ', 9:14 am', `Request received by ${r.via}`]]; if (r.step > 1 && !r.refused) r.log.unshift([day(ui.date.iso(ui.date.addDays(ui.date.fromIso(r.got), 1))) + ', 10:02 am', 'Identity confirmed by Mei Tan']); });
+  let tab = 'open', cur = 'r2', mode = '';
+  const S = ui.state, r2 = R[1];
+  if (S === 'check-identity') cur = 'r4';
+  if (S === 'overdue') cur = 'r1';
+  if (S === 'check-before-sending') { r2.sys[4].st = 'none'; r2.sys[4].what = 'Nothing there'; r2.step = 3; }
+  if (S === 'more-time') { r2.due = '2027-03-02'; r2.ext = true; }
+  if (S === 'sent') { r2.sys[4].st = 'none'; r2.sys[4].what = 'Nothing there'; r2.step = 5; r2.closed = 'Sent today'; R.splice(1, 1); DONE.unshift(r2); tab = 'done'; }
+  if (S === 'nothing-open') { R.length = 0; cur = ''; }
+  const find = (k) => R.concat(DONE).find((r) => r.id === k), dueText = (r) => { const n = left(r.due); return n < 0 ? [`${-n} ${n === -1 ? 'day' : 'days'} late`, 'is-late'] : n === 0 ? ['Due today', 'is-late'] : [`${n} ${n === 1 ? 'day' : 'days'} left`, n <= 7 ? 'is-soon' : '']; };
+  const STEP = { 1: 'Check identity', 2: 'Collect data', 3: 'Check and send' };
+  function list() {
+    id('n-open').textContent = R.length; const l = tab === 'open' ? [...R].sort((a, b) => a.due < b.due ? -1 : 1) : DONE;
+    id('q').innerHTML = l.length ? `<ul class="q">${l.map((r) => { const [t, c] = dueText(r); return `<li><button data-r="${r.id}"${r.id === cur ? ' aria-current="true"' : ''}><b>${esc(r.name)}</b><span class="due ${r.closed ? '' : c}">${r.closed || t}</span><small>${WANT[r.type][0]}${r.closed ? '' : `, ${STEP[r.step].toLowerCase()}`}</small><small>${r.closed ? '' : day(r.due)}</small></button></li>`; }).join('')}</ul>` : `<p class="sub" style="padding:20px">No open requests.</p>`;
+  }
+  const mark = (r, n) => `<span class="no ${r.step > n ? 'is-done' : r.step === n ? 'is-now' : ''}">${r.step > n ? I('check', 'sm') : n}</span>`;
+  const step = (r, n, title, body) => `<li class="step${r.step < n ? ' is-later' : ''}"${r.step === n ? ' aria-current="step"' : ''}>${mark(r, n)}<div><h3${r.step === n ? ' tabindex="-1"' : ''}>${title}</h3>${body}</div></li>`;
+  function draw(focus) {
+    list(); const r = find(cur), m = id('main'), first = r && r.name.split(' ')[0];
+    if (!r) { m.innerHTML = `<div class="ui-empty">${ui.art('done')}<h3>No open requests</h3><p>New ones arrive from the privacy page. Add those that come by phone or letter yourself.</p></div>`; id('desk').classList.remove('is-open'); return; }
+    const del = r.type === 'delete', fix = r.type === 'correct', open = r.sys.filter((s) => s.st === 'wait').length, [dt, dc] = dueText(r), left2 = r.hide.filter((h) => !h.ok).length;
+    const collect = r.step < 2 ? '<p class="sub">Starts when the identity is confirmed.</p>' : `<p class="sub">${open ? `${r.sys.length - open} of ${r.sys.length} places have answered.` : `All ${r.sys.length} places have answered.`}</p><ul class="sys">${r.sys.map((s, i) => `<li><div><b>${s.n}</b><small>${s.who}</small></div><span>${s.st === 'wait' ? `<span class="ui-status">${s.what}</span>` : `<span class="ui-status ui-status--done">${s.what}</span>`}</span><span class="end">${s.st === 'wait' && r.step === 2 ? `<button class="ui-btn ui-btn--sm" data-found="${i}">Found<span class="ui-sr"> in ${s.n}</span></button><button class="ui-btn ui-btn--sm" data-none="${i}">Nothing there<span class="ui-sr">: ${s.n}</span></button>` : ''}</span></li>`).join('')}</ul>${r.step === 2 ? `<div class="acts"><button class="ui-btn ui-btn--primary" data-go="3" ${open ? 'aria-disabled="true"' : ''}>All data is in</button>${open ? `<button class="ui-btn" data-nudge>Remind ${r.sys.find((s) => s.st === 'wait').who.split(' ')[0]}</button>` : ''}</div>` : ''}`;
+    const send = r.step < 3 ? `<p class="sub">${del ? 'You see what is deleted and what the law makes us keep.' : fix ? 'You see the old and the new value.' : 'You read it through and black out other people.'}</p>` : r.step === 3 ? (del ? `<ul class="checks"><li>${I('trash', 'sm')}<span>Deleted: profile, 38 messages, searches, 1 paper folder</span></li><li>${I('lock', 'sm')}<span>Kept: 143 invoices without contact details, for 7 years. Tax law.</span></li></ul><div class="acts"><button class="ui-btn ui-btn--danger" data-send>Delete and tell ${first}</button></div>`
+      : `${r.hide.length ? `<p class="sub">${left2 ? 'Other people are named here. Black them out, or say why they can stay.' : 'Other people are blacked out.'}</p>` : '<p class="sub">Nobody else is named in it.</p>'}${r.hide.map((h, i) => `<div class="hide"><p class="sub">${h.at}</p><p>${h.a}${h.ok ? '<span class="bar" aria-hidden="true">Daniel</span><span class="ui-sr">blacked out</span>' : `<mark>${h.b}</mark>`}${h.c}${h.ok ? '<span class="bar" aria-hidden="true">0491570158</span><span class="ui-sr">blacked out</span>' : `<mark>${h.d}</mark>`}${h.e}</p><button class="ui-btn ui-btn--sm" data-hide="${i}">${h.ok ? 'Show again' : 'Black out name and number'}</button></div>`).join('')}<div class="acts"><button class="ui-btn ui-btn--primary" data-send ${left2 ? 'aria-disabled="true"' : ''}>Send to ${first}</button><button class="ui-btn" data-view>Open the file</button></div>`)
+      : `<p class="sub">${r.refused ? 'Not sent: the request was refused.' : del ? 'Deleted, and the customer was told.' : 'A link that works for 30 days, after signing in.'}</p>`;
+    m.innerHTML = `<div class="h"><div><h2 id="t" tabindex="-1">${esc(r.name)} ${WANT[r.type][1]}</h2><p class="sub">Received ${day(r.got, 1)} by ${r.via}. Handled by Mei Tan.</p></div>${r.closed ? '' : `<button class="ui-btn" id="more-b" data-ui-menu="more" data-ui-align="end">More${I('chevron-down', 'sm')}</button>`}</div>
+      <div class="date"><p>${r.closed ? `<b>${r.closed}</b>, ${r.refused ? 'and the sender was told how to complain.' : `before the legal date of ${day(r.due, 1)}.`}` : `<b>Answer by ${day(r.due, 1)}</b><br><span class="sub">${r.ext ? `Extended by 2 months. ${first} was told why.` : 'One month after we received it.'}</span>`}</p>${r.closed ? '' : `<span class="${dc}">${dt}</span>`}</div>
+      ${!r.closed && left(r.due) < 0 ? `<div class="ui-alert ui-alert--bad" style="margin:-8px 0 24px">${I('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The legal date has passed</p><p>Answer today. It is too late to take more time, and ${first} can complain to the regulator.</p></div></div>` : ''}
+      <ol class="steps">${step(r, 1, r.step > 1 && !r.refused ? 'Identity confirmed' : r.refused ? 'Identity not confirmed' : 'Is it really them?', r.step > 1 ? `<p class="sub">${r.refused ? 'The sender did not answer two emails.' : r.signed ? 'Asked while signed in, with a text code.' : 'Answered from the email address in the account.'}</p>` : `<ul class="checks"><li>${I('check', 'sm')}<span>The email address belongs to a customer account</span></li><li class="is-bad">${I('alert', 'sm')}<span>Not signed in when asking</span></li></ul><div class="acts"><button class="ui-btn ui-btn--primary" data-ask>${r.asked ? 'Code sent' : 'Send a code by email'}</button><button class="ui-btn" data-go="2">I checked it myself</button></div>${r.asked ? `<p class="sub" style="margin-top:10px">Sent just now. This step finishes by itself when ${first} types the code.</p>` : ''}`)}
+      ${step(r, 2, del ? 'Find what we keep' : 'Collect the data', collect)}${step(r, 3, del ? 'Check and delete' : fix ? 'Correct and tell them' : 'Check it and send it', send)}</ol>
+      <details class="log" ${S === 'sent' ? 'open' : ''}><summary>What was done</summary><ol>${r.log.map(([a, b]) => `<li><time>${a}</time><span>${b}</span></li>`).join('')}</ol></details>`;
+    if (focus) (focus === 'step' ? $('.step h3[tabindex]') || id('t') : id('t')).focus({ preventScroll: focus === 'title' });
+  }
+  const log = (r, t) => r.log.unshift(['28 Dec, 2:10 pm', t]);
+  id('q').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; cur = b.dataset.r; id('desk').classList.add('is-open'); draw('title'); scrollTo(0, 0); });
+  id('tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; list(); });
+  id('back').onclick = () => { id('desk').classList.remove('is-open'); $(`[data-r="${cur}"]`)?.focus(); };
+  id('main').addEventListener('click', async (e) => {
+    const b = e.target.closest('button'), r = find(cur); if (!b || !r) return; const d = b.dataset;
+    if (b.getAttribute('aria-disabled') === 'true') { ui.toast('send' in d ? 'Black out the marked name and number first' : `Still waiting for: ${r.sys.filter((s) => s.st === 'wait').map((s) => s.n).join(', ')}`, { kind: 'warn' }); return; }
+    if (d.found || d.none) { const s = r.sys[+(d.found ?? d.none)]; s.st = d.found ? 'got' : 'none'; s.what = d.found ? 'Added today' : 'Nothing there'; log(r, `${s.n}: ${d.found ? 'data added' : 'nothing there'}`); draw(); (r.sys.some((x) => x.st === 'wait') ? $('[data-found]') : $('[data-go="3"]')).focus(); }
+    if ('nudge' in d) { const w = r.sys.find((s) => s.st === 'wait'); w.what = 'Reminded today'; log(r, `${w.who} reminded`); draw(); $('[data-nudge]').focus(); ui.toast(`${w.who} was reminded`); }
+    if (d.go) { r.step = +d.go; if (d.go === '2') { r.sys = sys(FULL.map((x) => x[1] === 'Collected by itself' ? [x[0], x[1], 'got', 'Found'] : [x[0], x[1], 'wait', 'Asked today'])); log(r, 'Identity confirmed by Mei Tan'); } else log(r, 'All data collected'); draw('step'); }
+    if ('ask' in d && !r.asked) { await busy(b); r.asked = true; log(r, 'Code sent by email'); draw(); $('[data-ask]').focus(); ui.say('Code sent'); }
+    if (d.hide) { const h = r.hide[+d.hide]; h.ok = !h.ok; draw(); $(`[data-hide="${d.hide}"]`).focus(); }
+    if ('view' in d) ui.toast('Opens the file as the customer will see it');
+    if ('send' in d) { await busy(b, 900); r.step = 5; r.closed = r.type === 'delete' ? 'Deleted today' : r.type === 'correct' ? 'Corrected today' : 'Sent today'; log(r, r.closed.replace(' today', '') + ' by Mei Tan'); R.splice(R.indexOf(r), 1); DONE.unshift(r); draw('title'); scrollTo(0, 0); ui.toast(`${r.name}: ${r.closed.toLowerCase()}`, { kind: 'good' }); }
+  });
+  const forms = { ext: ['Take more time', (r) => `The new date is 2 months later: ${day(ui.date.iso(ui.date.addMonths(ui.date.fromIso(r.due), 2)), 1)}. This works once, and the customer must hear why before ${day(r.due)}.`, ['There is a lot of data', 'Several requests at once'], (r) => `Hello ${r.name.split(' ')[0]},\nwe need more time for your request, because the files are in several places. You get our answer by ${day(ui.date.iso(ui.date.addMonths(ui.date.fromIso(r.due), 2)), 1)}.`, 'Extend and send'], no: ['Refuse this request?', () => 'The customer gets your reason and is told how to complain.', ['We cannot confirm who is asking', 'The same request was answered this month', 'The law makes us keep this data'], (r) => `Hello ${r.name.split(' ')[0]},\nwe cannot do what you asked, because `, 'Refuse and send'] };
+  function form(k) { mode = k; const r = find(cur), f = forms[k]; id('dlg-h').textContent = f[0]; id('dlg-p').textContent = f[1](r); id('why').innerHTML = '<option value="">Choose a reason</option>' + f[2].map((x) => `<option>${x}</option>`).join(''); id('say').value = f[3](r); $('#dlg-go span').textContent = f[4]; id('why-e').hidden = true; id('why').removeAttribute('aria-invalid'); ui.open('dlg', id('more-b')); }
+  id('m-ext').onclick = () => { const r = find(cur); if (r.ext || left(r.due) < 0) { ui.toast(r.ext ? 'This request was already extended once' : 'The legal date has passed, so it cannot be extended', { kind: 'warn' }); return; } form('ext'); };
+  id('m-no').onclick = () => form('no');
+  id('dlgf').onsubmit = async (e) => { e.preventDefault(); const r = find(cur); if (!id('why').value) { id('why-e').innerHTML = I('alert', 'sm') + '<span>Choose a reason. It is kept with the request.</span>'; id('why-e').hidden = false; id('why').setAttribute('aria-invalid', 'true'); id('why').focus(); return; } await busy(id('dlg-go')); const why = id('why').value; if (mode === 'ext') { r.due = ui.date.iso(ui.date.addMonths(ui.date.fromIso(r.due), 2)); r.ext = true; log(r, `Extended by 2 months: ${why.toLowerCase()}`); } else { r.refused = true; r.closed = 'Refused today'; r.step = 5; log(r, `Refused: ${why.toLowerCase()}`); R.splice(R.indexOf(r), 1); DONE.unshift(r); } ui.close('dlg'); draw('title'); ui.toast(`${r.name.split(' ')[0]} was told by email`); };
+  id('add').onclick = () => { id('nn').value = ''; id('nn-e').hidden = true; id('nn').removeAttribute('aria-invalid'); ui.open('new', id('add')); };
+  id('newf').onsubmit = (e) => { e.preventDefault(); const n = id('nn').value.trim(), d = id('nd-c').uiValue; if (!n) { id('nn-e').innerHTML = I('alert', 'sm') + '<span>Type the name of the person who asked.</span>'; id('nn-e').hidden = false; id('nn').setAttribute('aria-invalid', 'true'); id('nn').focus(); return; } if (!d) return id('nd').focus(); const r = { id: 'n' + Date.now(), name: n, type: id('nt').value, got: d, due: ui.date.iso(ui.date.addMonths(ui.date.fromIso(d), 1)), via: 'phone or letter', step: 1, sys: sys(NONE), hide: [], log: [['28 Dec, 2:10 pm', 'Added by Mei Tan']] }; R.push(r); cur = r.id; ui.close('new'); id('desk').classList.add('is-open'); if (tab !== 'open') $('[data-value="open"]').click(); draw('title'); ui.toast(`Added. Answer by ${day(r.due, 1)}.`); };
+  if (tab === 'done') addEventListener('load', () => $('#tabs [data-value="done"]').click());
+  if (innerWidth <= 860 && ui.state === 'default') id('desk').classList.remove('is-open');
+  draw();
+})();
+</script>
+</body>
+</html>

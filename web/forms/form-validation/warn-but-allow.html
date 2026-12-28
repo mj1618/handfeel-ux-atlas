@@ -110,7 +110,7 @@ let pressing = false;
 document.addEventListener('pointerdown', (e) => { pressing = !!e.target.closest('button'); }, true);
 for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, () => setTimeout(() => { pressing = false; }, 400), true); // on a touch screen the focus moves after the finger is up
 const form = el('form');
-const leave = (id) => { const i = el(id), was = shown[id]; if (!i.value.trim() && !tried) return; if (id === 'day') { const d = ui.date.parse(i.value); if (d) i.value = ui.date.text(d); } else if (id === 'amount' && num(i.value) >= 0) i.value = plain(num(i.value)); const r = paint(id); count(); const t = r?.wrong ?? (r?.odd && kept[id] !== i.value.trim() ? `${r.odd} ${r.why}` : ''); if (t && t !== (was?.wrong ?? (was?.odd && `${was.odd} ${was.why}`))) ui.say(t); };
+const leave = (id) => { const i = el(id), was = shown[id]; if (!i.value.trim() && !tried) return; if (id === 'day') { const d = ui.date.parse(i.value); if (d) ui.write(i, ui.date.text(d)); } else if (id === 'amount' && num(i.value) >= 0) ui.write(i, plain(num(i.value))); const r = paint(id); count(); const t = r?.wrong ?? (r?.odd && kept[id] !== i.value.trim() ? `${r.odd} ${r.why}` : ''); if (t && t !== (was?.wrong ?? (was?.odd && `${was.odd} ${was.why}`))) ui.say(t); };
 form.addEventListener('focusout', (e) => { const id = e.target.id; if (RULES[id] && !e.relatedTarget?.closest?.(`#${id}-say`)) pressing ? document.addEventListener('click', () => setTimeout(() => leave(id)), { once: true }) : leave(id); });
 form.addEventListener('input', (e) => { const id = e.target.id; if (!shown[id]) return;
   /* A question about the old value goes with the first key; the new value is judged on leaving. An error goes when it is right. */
@@ -118,7 +118,7 @@ form.addEventListener('input', (e) => { const id = e.target.id; if (!shown[id]) 
 /* A bill is paid in the future: a day without a year that has just passed means next year. */
 const ahead = (v) => { const d = ui.date.parse(v); return d && /^\s*\d{1,2}(st|nd|rd|th)?[\s/.-]*([a-z]{3,}|\d{1,2})\s*$/i.test(v) && d < ui.date.today() ? ui.date.text(new Date(d.getFullYear() + 1, d.getMonth(), d.getDate())) : v; };
 /* The kit's date box has its own message for a day it cannot read; here ours is used. */
-form.addEventListener('change', (e) => { if (e.target.id !== 'day') return; e.target.value = ahead(e.target.value); if (!ui.date.parse(e.target.value)) e.stopPropagation(); }, true);
+form.addEventListener('change', (e) => { if (e.target.id !== 'day') return; ui.write(e.target, ahead(e.target.value)); if (!ui.date.parse(e.target.value)) e.stopPropagation(); }, true);
 form.addEventListener('ui:change', (e) => { if (e.target.matches('[data-ui-date]')) { paint('day'); count(); } });
 /* What is below moves up after an answer: the second tap of a double tap must not land on it. */
 let answered = -1e4;

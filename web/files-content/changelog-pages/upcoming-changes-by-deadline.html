@@ -61,7 +61,7 @@ main > .wrap { max-width: calc(960px + 2 * var(--sp-6)); } .site > div { max-wid
 .free { display: flex; gap: var(--sp-4); padding: var(--sp-10) 0 var(--sp-4); } .free > .ui-icon { margin-top: 3px; } .free h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; outline: 0; } .free p { margin: var(--sp-1) 0 0; color: var(--text-muted); max-width: 60ch; }
 @media (max-width: 640px) {
   .year { display: none; } .bar { margin-top: var(--sp-5); } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; }
-  .due { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); scroll-margin-top: 72px; } .date { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--sp-2); } .date .ui-badge { margin: 0; } .acts { grid-template-columns: 1fr 1fr; margin-top: var(--sp-3); } .things .ui-choice { min-height: 44px; } .due summary { min-height: 44px; display: flex; align-items: center; }
+  .due { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); scroll-margin-top: 72px; } .date { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--sp-2); } .date .ui-badge { margin: 0; } .acts { grid-template-columns: 1fr 1fr; margin-top: var(--sp-3); } .things .ui-choice { min-height: 44px; } .due summary { padding: 12px 0; }
   .okrow { grid-template-columns: minmax(0, 1fr) auto; } .okrow > span:first-child { grid-row: 2; font-size: var(--fs-13); } .okrow > b { grid-column: 1; } .okrow > .ui-btn { grid-column: 2; grid-row: 1 / span 2; }
 }
 </style>
@@ -69,7 +69,7 @@ main > .wrap { max-width: calc(960px + 2 * var(--sp-6)); } .site > div { max-wid
 <body>
 <header class="ui-navbar site"><div><a class="ui-navbar__brand" href="#/">Plainbook</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#/">Product</a><a class="ui-tab" href="#/">Pricing</a><a class="ui-tab" href="#/" aria-current="page">What’s new</a><a class="ui-tab" href="#/">Help</a></nav><div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--3">NI</span><span>Northgate Interiors</span></span></div></div></header>
 <div class="ui-topbar"><a class="brand" href="#/">Plainbook</a><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button></div>
-<dialog class="ui-dialog ui-dialog--drawer" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Menu</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-nav"><li><a class="ui-nav__item" href="#/" data-ui-close><span>Product</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close><span>Pricing</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close aria-current="page"><span>What’s new</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close><span>Help</span></a></li></ul></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Menu</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-nav"><li><a class="ui-nav__item" href="#/" data-ui-close><span>Product</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close><span>Pricing</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close aria-current="page"><span>What’s new</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close><span>Help</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close><span>Northgate Interiors</span></a></li></ul></div></dialog>
 <main><div class="wrap">
 <header class="head"><div><h1>Changes you have to act on</h1><p>What stops working in Plainbook, from which day, and what it means for Northgate Interiors.</p></div><div><button class="ui-btn" data-ui-popover="sub" data-ui-align="end"><i data-ui-icon="bell"></i>Get updates</button>
 <div class="ui-popover" id="sub" popover aria-label="Get updates"><form id="subform" class="ui-stack" novalidate>
@@ -215,7 +215,15 @@ for (const line of RAW.trim().split('\n')) {
 const LATEST = RELEASES[0], ALL = RELEASES.flatMap(r => r.changes);
 const dueBadge = c => { if (!c.act) return ''; const by = ACT[c.act].by; if (!by) return '<span class="ui-badge ui-badge--warn">Do this before you update</span>'; const d = daysTo(by); return d < 0 ? '<span class="ui-badge">In force</span>' : `<span class="ui-badge ${d <= 30 ? 'ui-badge--warn' : 'ui-badge--outline'}">${n(d, 'day')} left</span>`; };
 const changeText = (c, q = '') => `<a class="t" href="#${c.id}" data-line="${c.id}">${q ? ui.mark(c.title, q) : esc(c.title)}</a>${dueBadge(c)}${c.more ? `<small>${q ? ui.mark(c.more, q) : esc(c.more)}</small>` : ''}`;
-const hits = (c, q) => ui.matches(`${c.title} ${c.more} ${AREAS[c.area]} ${c.v}`, q);
+/* Words people type that are not in the text of a change. Search finds these too */
+const ALSO = {
+  'v9-0-2-1': 'duplicate duplicated transactions statement', 'v9-0-2-2': 'overdue chase dunning', 'v9-0-2-3': 'crash monitor', 'v9-0-1-1': 'tax bas', 'v9-0-1-4': 'reconcile reconciliation',
+  'v9-0-1': 'estimate signature approve accept mobile', 'v9-0-2': 'cashflow projection prediction', 'v9-0-4': 'upfront prepayment', 'v9-0-7': 'language translation', 'v9-0-8': 'scan camera expenses',
+  'v9-0-10': 'transactions daily sync', 'v9-0-13': 'renamed clients vendors', 'v9-0-14': 'holiday vacation', 'v9-0-17': 'connection sync', 'v9-0-21': 'excel spreadsheet',
+  'v8-9-1': 'subscription recurring', 'v8-9-2': 'approval', 'v8-9-4': '2fa mfa two-factor authentication login', 'v8-9-5': 'foreign exchange', 'v8-8-1-1': 'superannuation pension rounding',
+  'v8-7-1': 'overdue chase dunning', 'v8-6-1': 'dark mode theme', 'v8-2-1': 'dark mode theme', 'v8-1-1': 'cc copy', 'v8-0-3': 'recurring subscription'
+};
+const hits = (c, q) => ui.matches(`${c.title} ${c.more} ${AREAS[c.area]} ${c.v} ${ALSO[c.id] || ''}`, q);
 /* Pressing a change marks it and copies its address */
 async function copyText(t) {
   try { await navigator.clipboard.writeText(t); return true; } catch {}

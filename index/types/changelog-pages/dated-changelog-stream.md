@@ -49,6 +49,7 @@ Rebuild it with the product's own components.
 - A gap of more than 90 days gets one line that says why
 - A withdrawn release stays, with a mark, the reason and what replaced it
 - Opening the address of a change loads as far as needed and marks the line
+- Search also finds everyday words that are not in the text: "duplicate" finds "Bank lines no longer arrive twice", "estimate" finds the signed quote
 
 ## States
 
@@ -98,13 +99,14 @@ One column. Date and version stand in one line above the entry. Kind and part of
 - [Blog list by year](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/dated-text-list.md) in Blog and news front pages: All posts as plain dated rows under their year, with no pictures.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [What changed since you last read](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/changes-since-last-read.md) in Team wiki pages: Only the lines that changed in pages you know, old crossed out and new marked.
+- Alternative to [What’s new panel](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/what-is-new.md) in Product tours, hints and what’s new: A count in the top bar opens a short dated list of changes, each with Try it.
 - Alternative to [Public roadmap with shipped items](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/public-roadmap-with-shipped-items.md): Ideas, plans, current work and shipped items stand side by side, and people vote.
 - Alternative to [Release story page](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/release-story-page.md): One big release gets its own page: why it changed, pictures, and parts you can try.
 
 ## Tested by agents, not by people
 
-- Feel: Reads like news. The line at the last visit is the best answer to: what did I miss?
-- Reached 10 of 10 goals, 1.2 presses on average, ease 5.2 of 7
-- Easy: Seeing what is new since the last visit; The nearest deadline is on the first screen
-- Hard: Reaching October means scrolling past two pictures; Working out which tasks apply to one old version
+- Feel: Reads like news. The line at the last visit tells you when you can stop reading.
+- Reached 10 of 12 goals, 0.8 presses on average, ease 5.1 of 7
+- Easy: Seeing where your last visit ended; A named fix and the nearest date are on the first screen
+- Hard: The link says 3 more things end, and the list it opens has 9 lines; Old versions: you filter, then compare dates yourself
 - Verdict: ship

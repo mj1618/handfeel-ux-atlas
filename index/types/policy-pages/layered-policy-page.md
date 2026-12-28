@@ -89,6 +89,7 @@ The same column with 16 px at the sides. All six points fit on about one screen.
 - [Accordion with value summary](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
 - [FAQ accordion](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-accordion.md) in FAQ pages: Questions are closed lines; press one and its answer opens right below.
 - [Cookie consent banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/consent-choices.md) in Banners and site-wide notices: A panel at the bottom asks about cookies, with equal buttons for yes and no.
+- Alternative to [Consent settings page](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
 
 ## Tested by agents, not by people
 

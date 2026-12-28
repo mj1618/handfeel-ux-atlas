@@ -33,6 +33,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - settings-pages (preferences; configuration page): saving-changes, team-members, permissions, checkboxes-switches, search-boxes
 - profile-security (account page; personal info): extra-checks, avatars, saving-changes, confirmations
 - notification-preferences (alert settings; preference centre): checkboxes-switches, saving-changes, date-time-fields, campaigns, working-hours
+- privacy-choices (Privacy settings and data requests; consent management): imports-exports, integrations, change-history, banners, footers, confirmations
 
 ## Dashboards
 
@@ -100,7 +101,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - blog-index-pages (Blog and news front; post list): card-grids, search-boxes, tabs, pagination, table-filters, calls-to-action, footers
 - file-managers (documents page; files page): wayfinding, uploads, bulk-actions, table-filters, card-grids, share-dialogs, menus, confirmations
 - team-wiki-pages (knowledge base; internal docs): launchers, text-editors, trees-reordering, versions-suggestions
-- changelog-pages (what's new; release notes): status-labels, tabs, banners
+- changelog-pages (what's new; release notes): product-tours, status-labels, tabs, banners
 - media-library-pages (digital asset management; DAM): uploads, file-viewers, card-grids, table-filters, search-boxes, bulk-actions, share-dialogs, confirmations
 - page-builders (website builder; page editor): saving-changes, text-editors, versions-suggestions, language-region-pickers, trees-reordering
 - video-pages (watch page; player page): comments, search-boxes

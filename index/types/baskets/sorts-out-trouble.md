@@ -4,12 +4,12 @@
 What changed since last time stands on top, each with buttons that settle it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Carts that are kept for days: office supplies, furniture, groceries, wholesale. Put it on top of the cart page.
 - Avoid when: Things are bought minutes after adding. Then a note on the line is enough.
 - Gains: Nothing turns up as a surprise in the checkout; A sold-out line still ends in a sale; The healthy part can be bought right away
-- Costs: Needs stored prices and live stock; Somebody has to keep sensible replacements; A price rise is shown loudly, and some will leave
+- Costs: Needs stored prices and live stock; The full total is not known until everything is decided; Somebody has to keep sensible replacements
 - Seen in: Instacart (choose a replacement in the cart), Staples Same Day (the same, by Instacart)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/sorts-out-trouble.html (add `?state=price-up`, `?state=sold-out`, `?state=solved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/sorts-out-trouble.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/sorts-out-trouble-phone.jpg)
@@ -17,10 +17,10 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Heading "Your cart" and when it was saved
-2. Box: "3 things changed since you were here" and one line of advice
+2. Box: "3 things changed since you were here" and one line of advice. After the first decision the heading counts down: "2 things left to decide"
 3. One entry per product: picture, what changed as a bold sentence, the facts below, two or three buttons
 4. Settled entries: tick, what was decided, Undo, in one low row
-5. Below: "Ready to buy", the lines without trouble
+5. Below: "Ready to buy", the lines without trouble, then Saved for later with everything left out and "Choose again" on each
 6. Summary with "Not decided yet" and "Total so far"
 
 ## Flow
@@ -34,12 +34,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- What asks for a decision: sold out, fewer left than wanted, price up, a code that has ended. In this order
+- What asks for a decision: sold out, fewer left than wanted, price up. In this order
 - What does not: a lower price or an earlier day. It is a green note on the line
 - Undecided products are not in the total and are never bought
 - The first button is the way that keeps closest to what people wanted. No answer is chosen for them
 - A replacement is offered only when it does the same job, and its price is on the button
-- "Leave it out" keeps the product under Saved for later
+- "Leave it out" keeps the product under Saved for later. "Choose again" there opens its entry once more
 - Entries keep their place after they are settled
 - Presses in the 0.4 seconds after a line has gone are ignored if they belong to a double-click, so the second press cannot hit the line that moved up
 
@@ -84,3 +84,11 @@ The box comes first and the buttons stack at full width. The bar at the bottom s
 - [Cart with a need-by date](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/by-arrival-day.md): Say when you need it. The cart shows what comes too late and what fixes it.
 - [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
+
+## Tested by agents, not by people
+
+- Feel: Bad news told plainly, each with an answer to press. You feel looked after, not told off.
+- Reached 12 of 12 goals, 3.2 presses on average, ease 5.6 of 7
+- Easy: Each change has its answer right beside it; What was decided can be undone in the same place; Everything can be left out with one press to check out now
+- Hard: No final total until all is decided; On a phone three points fill more than one screen
+- Verdict: ship

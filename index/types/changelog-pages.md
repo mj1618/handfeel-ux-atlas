@@ -9,12 +9,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If you change a hosted product every few weeks, or you are not sure: **Changelog stream by date** (`dated-changelog-stream`). Newest on top, with a line where the last visit ended. It answered all five test questions, so start here.
+- If you change a hosted product every few weeks, or you are not sure: **Changelog stream by date** (`dated-changelog-stream`). Newest on top, with a line where the last visit ended. It answered five of six test questions in 4 presses, so start here.
 - If people install your software, or build on it, and ask which version did what: **Version list by change type** (`version-list-with-change-types`). A fixed place for every number and kind. One press shows only what needs action, one more finds a withdrawn version.
 - If something will stop working and people must act before a day: **Upcoming changes by deadline** (`upcoming-changes-by-deadline`). It opens on the next date, names what is affected and gives the steps. It says nothing about news, so keep it beside a changelog.
 - If customers keep asking whether something is coming: **Public roadmap with shipped items** (`public-roadmap-with-shipped-items`). The only layout that says "not yet, but we are thinking about it". Only if somebody updates it every month.
-- If a release changes how people work, once or twice a year: **Release story page** (`release-story-page`). Reasons, pictures and things to try need room. Link it to the full list: later fixes and older versions are not on it.
-- If people skip versions and update from different places: **Upgrade guide between versions** (`upgrade-guide-between-versions`). It adds up the steps of all versions in between. In a list, readers have to do that themselves.
+- If a release changes how people work, once or twice a year: **Release story page** (`release-story-page`). Reasons, pictures and things to try need room. Its own fixes stand at the end, but keep a changelog beside it for other versions.
+- If people skip versions and update from different places: **Upgrade guide between versions** (`upgrade-guide-between-versions`). It adds up the steps of all versions in between, also the ones that no single entry marks as a task.
 
 ## Compare
 
@@ -24,34 +24,34 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Version list by change type | Version, then kind | Yes, but no last-visit mark | One press filters to those | Best: version, kind and search | Good: version menu stays on top | Low if written with the code |
 | Upcoming changes by deadline | Day it stops working | No: only what needs you | Best: with your own items | Not its job | Good: one column | Medium: needs account data |
 | Public roadmap with shipped items | Stage, then votes | Big items only, last 90 days | Dates, but no steps | Poor: old items leave | Fair: one stage at a time | High: stale plans lose trust |
-| Release story page | Importance | Only for big releases | Own part, one press away | Poor: one release only | Good, but long | High: pictures and demos |
-| Upgrade guide between versions | Before, update, after | Yes, but folded by area | Best for an update: a checklist | Fair: folded by area | Good, choices take one screen | High: each step needs a version |
+| Release story page | Importance | This release and its fixes | Own part, one press away | Poor: one release only | Good, but long | High: pictures and demos |
+| Upgrade guide between versions | Before, update, after | Yes, but folded by area | Best for an update: a checklist | Fair: by area, with version | Good, choices take one screen | High: each step needs a version |
 
 ## Options
 
 ### 1. Changelog stream by date (`dated-changelog-stream`)
 
-Releases run down one page by date: one story with a picture, then short lines. Best for: Hosted products that change every few weeks, read by customers who drop in now and then. Avoid when: People ask what is in version 8.5: a list by version answers that faster. In the test: Reads like news. The line at the last visit is the best answer to: what did I miss?.
+Releases run down one page by date: one story with a picture, then short lines. Best for: Hosted products that change every few weeks, read by customers who drop in now and then. Avoid when: People ask what is in version 8.5: a list by version answers that faster. In the test: Reads like news. The line at the last visit tells you when you can stop reading.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/dated-changelog-stream.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/dated-changelog-stream.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/dated-changelog-stream-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/dated-changelog-stream.html)
 
 ### 2. Version list by change type (`version-list-with-change-types`)
 
-Every version has its number, with changes under Added, Changed, Removed and Fixed. Best for: Software people install or build on, and support teams who must answer "since when?". Avoid when: Users never see a version number, or need persuading: this list explains nothing. In the test: Dry, exact and quick. You always know where you are, and it never sells anything.
+Every version has its number, with changes under Added, Changed, Removed and Fixed. Best for: Software people install or build on, and support teams who must answer "since when?". Avoid when: Users never see a version number, or need persuading: this list explains nothing. In the test: Dry, exact and quick. You always know which version you are in, and it never sells anything.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/version-list-with-change-types.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/version-list-with-change-types.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/version-list-with-change-types-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/version-list-with-change-types.html)
 
 ### 3. Upcoming changes by deadline (`upcoming-changes-by-deadline`)
 
-Only changes you must act on, sorted by the day they stop working, with a checklist. Best for: Admins and developers who must prepare before something is switched off. Avoid when: Changes rarely need action: one line in the changelog and a mail will do. In the test: Calm. You see at once what is yours to do, and ticking it off feels finished.
+Only changes you must act on, sorted by the day they stop working, with a checklist. Best for: Admins and developers who must prepare before something is switched off. Avoid when: Changes rarely need action: one line in the changelog and a mail will do. In the test: Calm. You see at once what is yours to do, by name, and ticking it off feels finished.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/upcoming-changes-by-deadline.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/upcoming-changes-by-deadline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/upcoming-changes-by-deadline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/upcoming-changes-by-deadline.html)
 
 ### 4. Public roadmap with shipped items (`public-roadmap-with-shipped-items`)
 
-Ideas, plans, current work and shipped items stand side by side, and people vote. Best for: Products made close to their customers, where the same wishes arrive every week. Avoid when: Plans are secret or change weekly, or nobody will answer suggestions. In the test: Clear and honest. The only page that can say: not yet, but we are thinking about it.
+Ideas, plans, current work and shipped items stand side by side, and people vote. Best for: Products made close to their customers, where the same wishes arrive every week. Avoid when: Plans are secret or change weekly, or nobody will answer suggestions. In the test: Clear and honest. The only page that can say: not decided, but we are thinking about it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/public-roadmap-with-shipped-items.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/public-roadmap-with-shipped-items.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/public-roadmap-with-shipped-items-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/public-roadmap-with-shipped-items.html)
 
 ### 5. Release story page (`release-story-page`)
 
-One big release gets its own page: why it changed, pictures, and parts you can try. Best for: One or two large releases a year that change how people work. Avoid when: The release is mostly fixes, or nobody has time to make the pictures. In the test: Pleasant to scroll and to try. You know why the release exists, and little about anything else.
+One big release gets its own page: why it changed, pictures, and parts you can try. Best for: One or two large releases a year that change how people work. Avoid when: The release is mostly fixes, or nobody has time to make the pictures. In the test: Pleasant to scroll and to try. You learn why the release exists, and little about other versions.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/release-story-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/release-story-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/release-story-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/release-story-page.html)
 
 ### 6. Upgrade guide between versions (`upgrade-guide-between-versions`)
@@ -75,36 +75,38 @@ Pick the version you have and the one you want, and get one checklist for the ju
 - "No results" when a filter is the reason. Say how many there are without the filter, and offer to remove it.
 - "You are up to date, nothing to do" while a deadline still runs. Being on the newest version does not reconnect a bank.
 - A search for something never built ends in silence. Link the empty result to the roadmap or to a place to ask.
+- A launch page that is frozen on launch day. Say near the title that fixes came later, and list them at the end.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for One page for a product that changes every few weeks: **Changelog stream by date**. Reached all five goals in 6 presses at both widths, and the only page that marks what is new since the last visit.
-- Best for Installed software, an API, or support staff who ask which version did what: **Version list by change type**. Reached all five goals with the fewest presses, 4 at a desk and 5 on a phone. A withdrawn version took one press at a desk.
-- Best for Something stops on a certain day and people must act: **Upcoming changes by deadline**. Day, affected banks by name and the steps were on the first screen, at both widths, without a press.
-- Best for People who are several versions behind: **Upgrade guide between versions**. From 8.6 to the latest it gave nine steps in order. The other lists left the sorting to the reader.
-- Best for Customers who keep asking whether something is coming: **Public roadmap with shipped items**. The only page that said about invoices in euros: not decided yet. The two lists could only say that nothing was found.
-- Best for One large release that changes how people work: **Release story page**. Its parts can be tried on the page and the tasks were one press away. It reached one goal of five, so put it beside a changelog, never in its place.
+- Best for One page for a product that changes every few weeks: **Changelog stream by date**. Five of six goals in 4 presses at both widths, and the only page that marks what is new since the last visit.
+- Best for Installed software, an API, or support staff who ask which version did what: **Version list by change type**. Five of six goals in 2 presses, the fewest of all. It has no mark for the last visit, so catching up was harder (ease 5 against 7).
+- Best for Something stops on a certain day and people must act: **Upcoming changes by deadline**. Day, affected banks by name and the steps were on the first screen at both widths, without a press (ease 7).
+- Best for Customers who keep asking whether something is coming: **Public roadmap with shipped items**. The only page with an answer about euros: not decided yet. The two lists could only say that nothing was found.
+- Best for People who are several versions behind: **Upgrade guide between versions**. From 8.6 it gave nine steps in order without a press (ease 7). The two lists took one press but missed the open pay run and the reminder texts (ease 4 to 5).
+- Best for One large release that changes how people work: **Release story page**. Its parts can be tried on the page, and it reached four of six goals with one press each. It knows nothing of other versions, so keep a changelog beside it.
 
 Goals:
-1. I was away for a bit. Catch me up on whatever I have not seen.
-2. Will something break on me if I ignore it? What is the last possible moment, and how do I sort it out?
-3. Can I bill a client in Europe in their own money yet?
-4. We still run 8.6. What do we need to take care of to catch up?
-5. Hard case: whatever we got around late October messed up staff pay. What happened, and what should we be running?
+1. I last looked about two weeks ago. What is different since then?
+2. What do I personally have to deal with, how soon, and how?
+3. Our statement entries came through double. Is that sorted, and in which release?
+4. Can a client OK an estimate from their mobile yet, and since when?
+5. Hard case: our office still runs the August release. Which tasks and dates come with getting current?
+6. A customer in Europe wants to pay in their own money. Is that ever going to happen?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Changelog stream by date | 5/5 | 1.2 | 5/5 | 5.4 | 5/5 | 1.2 | 5/5 | 5 | 0 |
-| Version list by change type | 5/5 | 0.8 | 5/5 | 5.8 | 5/5 | 1 | 5/5 | 5 | 0 |
-| Upcoming changes by deadline | 2/5 | 0 | 5/5 | 3.4 | 2/5 | 0 | 5/5 | 3.2 | 0 |
-| Public roadmap with shipped items | 1/5 | 0 | 5/5 | 3.4 | 1/5 | 0.4 | 5/5 | 3.2 | 0 |
-| Release story page | 1/5 | 0.6 | 4/5 | 3.2 | 1/5 | 0.6 | 4/5 | 3.2 | 2 |
-| Upgrade guide between versions | 4/5 | 2 | 5/5 | 4.6 | 4/5 | 2 | 5/5 | 4.2 | 0 |
+| Changelog stream by date | 5/6 | 0.8 | 5/6 | 5.3 | 5/6 | 0.8 | 5/6 | 4.8 | 0 |
+| Version list by change type | 5/6 | 0.5 | 5/6 | 5.3 | 5/6 | 0.5 | 5/6 | 4.5 | 0 |
+| Upcoming changes by deadline | 2/6 | 0.2 | 2/6 | 2.8 | 2/6 | 0.2 | 2/6 | 2.8 | 0 |
+| Public roadmap with shipped items | 2/6 | 0 | 2/6 | 3.8 | 2/6 | 0.5 | 2/6 | 3.5 | 0 |
+| Release story page | 4/6 | 0.8 | 4/6 | 4.8 | 4/6 | 0.8 | 4/6 | 4.7 | 0 |
+| Upgrade guide between versions | 5/6 | 1.5 | 5/6 | 4.3 | 5/6 | 1.5 | 5/6 | 3.8 | 0 |
 
 ## Often used with it
 
-[Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks.md)
+[Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=changelog-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.json

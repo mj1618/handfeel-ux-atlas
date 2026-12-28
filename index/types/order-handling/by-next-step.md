@@ -4,12 +4,12 @@
 Orders are sorted by what they need next, with one button per row for that step.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The first screen of any shop back office with more than a handful of orders a day.
 - Avoid when: Two or three orders a day: a plain list is enough. Where several people pack at once, add a board or a scan station.
 - Gains: The day's work is visible in five figures; Problem orders cannot hide among the good ones; Most orders need one press and no detail page
-- Costs: One order can fit two steps, so the rules must be fixed; Looking back over old orders needs the All tab; Each new kind of problem needs its own wording and buttons
+- Costs: One order can fit two steps, so the rules must be fixed; Says how much is left, but not whether it will be done in time; Each new kind of problem needs its own wording and buttons
 - Seen in: Shopify, Square, DoorDash
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/by-next-step.html (add `?state=needs-you`, `?state=to-collect`, `?state=sent`, `?state=all`, `?state=selected`, `?state=empty`, `?state=not-up-to-date`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/by-next-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/by-next-step-phone.jpg)
@@ -21,15 +21,16 @@ Rebuild it with the product's own components. Not tested yet.
 3. Search over every step, and a delivery filter on To pack
 4. Rows in groups with a heading: late first, then send today, then tomorrow. Each has the customer, contents, item count, service and one button
 5. Under Need you: no table, but one block per order with the reason as its title, the facts, and two ways out
-6. A drawer with the whole order, opened from the customer's name
+6. A drawer with the whole order, opened from the customer's name: items with shelf and "Mark missing", address, service, total. For a sent order: tracking number, time, and "Not sent after all"
 
 ## Flow
 
 1. Open the page. The figures say how much there is and how much is stuck
 2. Need you first: read the reason, press the way out, and the order moves to the step it now belongs in
 3. To pack: work from the top, or tick several and mark them as sent together
-4. To collect: tell the customer it is ready, then hand it over
-5. Sent today is the check at the end of the day
+4. An item is not on the shelf: open the order, press "Mark missing", then mark the rest as sent. The missing item comes back under Need you
+5. To collect: tell the customer it is ready, then hand it over
+6. Sent today is the check at the end of the day
 
 ## Behaviour
 
@@ -38,9 +39,12 @@ Rebuild it with the product's own components. Not tested yet.
 - Late means the promised day has passed. Late orders stay on top until they are sent
 - Missing address facts are typed in the row itself. Enter saves and moves the order on
 - Search looks in all steps and says which step each result is in
-- Marking as sent moves the row, changes the figures and offers Undo for a few seconds
+- Marking as sent moves the row, changes the figures and offers Undo for ten seconds. Later, "Not sent after all" in the drawer of the sent order puts it back in To pack
 - Shift with a click on a tick box selects the range
 - The All tab shows payment and parcel in two columns, because they change on their own
+- A second press within 0.4 seconds is ignored, because the next order has just moved under the pointer
+- An order with a missing item says so in its row ("1 item later"). Once the rest is sent it stands under Need you: "Fig candle, Large still has to go"
+- When the only item is missing, the order goes to Need you at once, with "It is here, pack it" and "Tell the customer"
 
 ## States
 
@@ -48,14 +52,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Not up to date: a line says since when, that packing what is shown is safe, and offers Try again
 - Selected: a bar above the rows with the count, the actions and Clear
 - Nothing found: repeats the words and offers all orders again
-- Loading: rows keep their height, figures stay empty and never show 0
+- Loading (not in the demo): rows keep their height, figures stay empty and never show 0
 
 ## Keyboard
 
 - Arrow keys move between the five figures
 - Tab goes through the rows: tick box, customer, action
 - Enter on the customer opens the order, Escape closes it and returns to the row
-- After an action the focus goes to the next row, so Enter can be pressed again
+- After marking as sent the focus goes to the next customer. Under Need you it goes to the next reason, never to its button, so a second Enter cannot decide something unread
 
 ## On a phone
 
@@ -65,7 +69,7 @@ The figures scroll sideways. Every order is two or three lines with its button a
 
 - The figures are tabs, and each name has its count
 - Late is a word, not only a colour
-- Each button names the order for screen readers: "Mark #4801 as sent"
+- Each button names the order for screen readers: "Mark as sent, Hannah Whitcombe"
 - Moves are announced: "Hannah Whitcombe marked as sent"
 
 ## Wording
@@ -84,9 +88,18 @@ The figures scroll sideways. Every order is two or three lines with its button a
 ## Also consider
 
 - [Live order board](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/live-order-board.md): Orders move across four columns as the team packs them, live on every screen.
-- [Packing queue with a van line](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/courier-cut-off-line.md): A line in the packing queue shows which orders will still make today's van.
+- [Packing queue with cut-off line](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/courier-cut-off-line.md): A line in the packing queue shows which orders will still make today's van.
 - [Stat tiles as filters](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - Alternative to [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - Alternative to [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
 - Alternative to [Order detail page](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/order-detail-page.md): One order on one page, with the next step in a box on top.
+
+## Tested by agents, not by people
+
+- Feel: The answer to "what now" is there before anything is pressed. Most work is one press per row.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 6 of 7
+- Easy: Late orders come first, under their own heading; Each stuck order says why and offers two ways out in place; A mistake can be put right after the note with Undo has gone
+- Hard: A missing item starts in the open order, not in the row; No hint whether the day's work fits before the van
+- Still open: "Start packing" shows only a note in the demo
+- Verdict: ship

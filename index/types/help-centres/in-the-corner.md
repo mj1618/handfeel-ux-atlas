@@ -83,7 +83,6 @@ No floating button, because it covers other buttons. “Help” stands in the to
 - desktop: The same corner when the chat itself is the point. See [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
 - car: Left out while driving, except a button that calls.
 - voice: Speak instead of typing, and interrupt at any time. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/)
-- Equivalent to [How-to page (task recipe)](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/task-recipe-page.md) in Documentation pages: One question per page: the working answer first, the explanation below it.
 
 ## Also consider
 
@@ -92,6 +91,7 @@ No floating button, because it covers other buttons. “Help” stands in the to
 - [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
 - [Help popover](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
 - Alternative to [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
+- Alternative to [Help side panel](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/help-beside-the-work.md) in Product tours, hints and what’s new: Help for this page opens beside it and stays open while you follow the steps.
 - Alternative to [Floating checklist widget](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/follows-you-around.md) in Setup checklists: A small guide in the corner of every page that leads you to each step.
 
 ## Tested by agents, not by people

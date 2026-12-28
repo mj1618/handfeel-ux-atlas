@@ -38,7 +38,7 @@
     {
       "if": "You run any shop at all",
       "use": "page-to-check",
-      "because": "Links, reloads, codes and long orders need a page. Build it first, then choose what adding does."
+      "because": "Links, reloads, codes, long orders and putting things aside need a page. Build it first, then choose what adding does."
     },
     {
       "if": "Adding should show the sum, with two to ten things per visit",
@@ -58,12 +58,17 @@
     {
       "if": "Several sellers send their own parcels",
       "use": "split-by-seller",
-      "because": "Each has its own delivery price, day and smallest order. For several people, take the group order."
+      "because": "Each has its own delivery price, day and smallest order. Ticks also make it the easiest way to buy only a part."
     },
     {
       "if": "Everything has to be there by a certain day",
       "use": "by-arrival-day",
       "because": "It finds the late things and fixes them for a known price."
+    },
+    {
+      "if": "Several people add to one order and one person pays, as in an office, a class or a club",
+      "use": "ordering-for-several",
+      "because": "Everybody chooses their own things, so nobody collects wishes by email, and there is one delivery and one payment."
     }
   ],
   "compare": {
@@ -92,7 +97,7 @@
       "added-popup": [
         "Only the new thing",
         "Stays usable",
-        "Not here, on the page",
+        "One more at the product",
         "None",
         "Small"
       ],
@@ -107,13 +112,13 @@
         "Sellers, with ticks",
         "Left",
         "On the line",
-        "A code per seller",
+        "A delivery price per seller",
         "Large: split delivery"
       ],
       "ordering-for-several": [
         "Who has chosen",
         "Left",
-        "Each person, own things",
+        "Each person, own things only",
         "Limit and reasons",
         "Large: invitations, two views"
       ],
@@ -140,6 +145,8 @@
   "pitfalls": [
     "\"Shipping calculated at checkout\". Show delivery for the last known postcode, and say it can change.",
     "An Update button after changing a number. People press Checkout instead and lose the change.",
+    "Redrawing the page when the number field is left. The button under the finger is replaced, and the first tap on Checkout does nothing.",
+    "Going on to the checkout with a number that was quietly cut to the stock.",
     "\"Are you sure?\" before removing. Remove it and offer Undo in the same place.",
     "Buttons called \"Continue\". It may mean go on shopping or go on to pay.",
     "Taking a sold-out thing away without a word.",
@@ -360,6 +367,7 @@
         "behaviour": [
           "Every change is kept at once. There is no Update button. The cart is on the server for people who are signed in and in the browser for guests, for at least 30 days",
           "Minus stops at 1, because Remove stands beside it. Typing 0 removes the line. More than the stock is set back to the stock, and the line says so: \"We have 5. Your quantity is now 5.\"",
+          "A typed number counts when the field is left, and the press that left it still works. If it had to be cut to the stock, a press on Checkout stays on the page and says so: \"Only 5 left: A5 notebooks, pack of 3. Check the new total, then check out.\"",
           "A removed line stays in its place as one low row, \"Wireless mouse removed. Undo\", until people leave the page or close the cart. It is out of the total at once",
           "Presses in the 0.4 seconds after a line has gone are ignored if they belong to a double-click, so the second press cannot hit the line that moved up",
           "Newest line first. The order never changes by itself while the page is open",
@@ -368,7 +376,8 @@
           "One code at a time. A refused code stays in the field with the reason. Prices do not change",
           "From 20 products each line is one low row with a smaller picture, and a search box stands above the list",
           "After signing in, the cart from other devices is added to this one. For the same product the higher number counts. A note says how many came and offers to take them out",
-          "If something changed since the last visit, use Cart with issue resolution on top of this page"
+          "If something changed since the last visit, use Cart with issue resolution on top of this page",
+          "When the last line has been removed, the Undo rows stay, the total is $0.00 and Checkout is off"
         ],
         "states": [
           "Default: 3 products, $4.00 short of free delivery",
@@ -384,12 +393,12 @@
           "Enter in the number: takes the typed number",
           "Enter in the code or postcode field: applies it, and never starts the checkout"
         ],
-        "phone": "One column. The summary follows the lines, and a bar at the bottom keeps the total and Checkout in reach all the time. Stepper, Save for later and Remove share one row under the product.",
+        "phone": "One column. The summary follows the lines. A bar at the bottom keeps \"Total with delivery\" and Checkout in reach all the time, so the summary does not repeat the button. Stepper, Save for later and Remove share one row under the product.",
         "a11y": [
           "The lines are a list, the summary a region with a name",
           "The stepper is a group with the product in its name. Its buttons say \"One more\" and \"One fewer\"",
           "A new number and the new items total are announced once",
-          "After Remove the focus is on Undo, and after Undo on Remove again",
+          "After Remove, or a typed 0, the focus is on Undo, and after Undo on Remove again",
           "The bar for free delivery has its amount in words above it"
         ],
         "copy": [
@@ -457,7 +466,7 @@
         ],
         "costs": [
           "Covers the shop after every add, and has to be closed",
-          "Little room for codes, postcode or long names",
+          "Little room: no codes, no postcode, and nothing can be put aside for later",
           "Needs careful focus and Back button handling"
         ]
       },
@@ -486,6 +495,7 @@
           "The same product again raises its number and moves the line to the top",
           "Every change is kept at once. There is no Update button. The cart is on the server for people who are signed in and in the browser for guests, for at least 30 days",
           "Minus stops at 1, because Remove stands beside it. Typing 0 removes the line. More than the stock is set back to the stock, and the line says so: \"We have 5. Your quantity is now 5.\"",
+          "A typed number counts when the field is left, and the press that left it still works. If it had to be cut to the stock, a press on Checkout stays on the page and says so: \"Only 5 left: A5 notebooks, pack of 3. Check the new total, then check out.\"",
           "A removed line stays in its place as one low row, \"Wireless mouse removed. Undo\", until people leave the page or close the cart. It is out of the total at once",
           "Only the lines scroll. Head and foot stay",
           "Slides in 180 ms, without movement when people have asked for less",
@@ -508,7 +518,7 @@
         "a11y": [
           "A modal dialog. The focus goes to its heading, so the title and number are read first",
           "Closing returns the focus to the Add button that opened it",
-          "\"Wireless mouse added. 4 items, $146.00\" is announced",
+          "\"Wireless mouse added. 4 items, $155.50 with delivery\" is announced",
           "After Remove the focus is on Undo, and after Undo on Remove again"
         ],
         "copy": [
@@ -559,7 +569,7 @@
       "usefulness": 58,
       "idea": "A small note under the cart button shows what was added, then goes away.",
       "bestFor": "Shops where people add one thing after another, and pages that must not be covered.",
-      "avoidWhen": "People often add the wrong version or number. The popup cannot change them; a drawer can.",
+      "avoidWhen": "People often add the wrong version or number. The popup can only add one more; taking away needs the cart page.",
       "tradeoffs": {
         "gains": [
           "The page stays usable, so the next add is one press away",
@@ -568,7 +578,7 @@
         ],
         "costs": [
           "Easy to miss on a big screen",
-          "Changing a number takes a trip to the cart page",
+          "Taking something out or fewer of it needs a trip to the cart page",
           "Hard to reach by keyboard, so the way on must also stand at the product"
         ]
       },
@@ -581,7 +591,7 @@
           "Card, 380 px, right under the cart button, which stays in view while the page scrolls",
           "Tick and \"Added to your cart\", close",
           "The one thing just added: picture, name, version, price",
-          "Line: \"Cart, 4 items\" and the amount",
+          "Line: \"Cart, 4 items with $9.50 delivery\" and the amount with that delivery in it",
           "Two buttons: View cart, Checkout",
           "At the product itself, under Add to cart: \"1 in your cart\" and a View cart link"
         ],
@@ -611,14 +621,15 @@
         ],
         "phone": "The card sits at the bottom, 8 px from the edges, above the thumb. The page gets enough room at its end that no product stays hidden under it.",
         "a11y": [
-          "Announced politely: \"Wireless mouse added. 4 items in your cart, $146.00\"",
+          "Announced politely: \"Wireless mouse added. 4 items in your cart, $155.50 with delivery\"",
           "A region with a name, not a dialog",
           "If the focus is in the card when it closes, it goes back to the Add button",
           "Nothing is only in the card: number and View cart are also at the product"
         ],
         "copy": [
           "Heading says what happened: \"Added to your cart\" or \"Not added\"",
-          "\"View cart\" and \"Checkout\" are clearly two ways, never \"Continue\""
+          "\"View cart\" and \"Checkout\" are clearly two ways, never \"Continue\"",
+          "The amount says what is in it. Without \"with $9.50 delivery\" people take it for the final sum and meet a higher one later"
         ]
       },
       "equivalents": [
@@ -671,8 +682,8 @@
         ],
         "costs": [
           "Needs stored prices and live stock",
-          "Somebody has to keep sensible replacements",
-          "A price rise is shown loudly, and some will leave"
+          "The full total is not known until everything is decided",
+          "Somebody has to keep sensible replacements"
         ]
       },
       "seenIn": [
@@ -683,10 +694,10 @@
       "spec": {
         "anatomy": [
           "Heading \"Your cart\" and when it was saved",
-          "Box: \"3 things changed since you were here\" and one line of advice",
+          "Box: \"3 things changed since you were here\" and one line of advice. After the first decision the heading counts down: \"2 things left to decide\"",
           "One entry per product: picture, what changed as a bold sentence, the facts below, two or three buttons",
           "Settled entries: tick, what was decided, Undo, in one low row",
-          "Below: \"Ready to buy\", the lines without trouble",
+          "Below: \"Ready to buy\", the lines without trouble, then Saved for later with everything left out and \"Choose again\" on each",
           "Summary with \"Not decided yet\" and \"Total so far\""
         ],
         "flow": [
@@ -698,12 +709,12 @@
           "The same check runs once more when Checkout is pressed"
         ],
         "behaviour": [
-          "What asks for a decision: sold out, fewer left than wanted, price up, a code that has ended. In this order",
+          "What asks for a decision: sold out, fewer left than wanted, price up. In this order",
           "What does not: a lower price or an earlier day. It is a green note on the line",
           "Undecided products are not in the total and are never bought",
           "The first button is the way that keeps closest to what people wanted. No answer is chosen for them",
           "A replacement is offered only when it does the same job, and its price is on the button",
-          "\"Leave it out\" keeps the product under Saved for later",
+          "\"Leave it out\" keeps the product under Saved for later. \"Choose again\" there opens its entry once more",
           "Entries keep their place after they are settled",
           "Presses in the 0.4 seconds after a line has gone are ignored if they belong to a double-click, so the second press cannot hit the line that moved up"
         ],
@@ -810,9 +821,9 @@
           "Ticks are remembered like numbers",
           "Under the smallest order the ticks of this seller are off, and the foot says how much is missing: \"Smallest order here is $50.00. Add $15.00 more\". They come on as soon as it is reached",
           "A seller with a smallest order is ticked as a whole",
-          "Codes belong to a seller and are entered at that seller",
           "Sellers in the order of the newest thing. Boxes never move while the page is open",
           "Minus stops at 1, because Remove stands beside it. Typing 0 removes the line. More than the stock is set back to the stock, and the line says so: \"We have 5. Your quantity is now 5.\"",
+          "A typed number counts when the field is left, and the press that left it still works. If it had to be cut to the stock, a press on Checkout stays on the page and says so: \"Only 5 left: A5 notebooks, pack of 3. Check the new total, then check out.\"",
           "A removed line stays in its place as one low row, \"Wireless mouse removed. Undo\", until people leave the page or close the cart. It is out of the total at once"
         ],
         "states": [
@@ -825,7 +836,7 @@
           "Space: ticks and unticks",
           "Tab: seller tick, then per line its tick, number, Remove"
         ],
-        "phone": "Boxes at full width. The bar at the bottom says how many sellers and the total with all deliveries. The arrival day goes below the seller's name.",
+        "phone": "Boxes at full width, so four sellers are a long scroll. The bar at the bottom says how many sellers and the total with all deliveries, and has the only Checkout button. The arrival day goes below the seller's name.",
         "a11y": [
           "Every tick has a name: \"Buy Laptop stand now\"",
           "The half state is a real mixed checkbox",
@@ -882,7 +893,8 @@
         "costs": [
           "The order waits for the slowest person",
           "Needs an invitation, two views and a closing time",
-          "People see each other's names, and perhaps their things"
+          "People see each other's names, and perhaps their things",
+          "Nothing can be kept for later, and the one who pays cannot raise a number for others"
         ]
       },
       "seenIn": [
@@ -894,7 +906,7 @@
         "anatomy": [
           "For the one who pays: name of the order, limit each, closing time",
           "Switch \"By person\" and \"By product\", and Copy invite link",
-          "One part per person: name, their things, their sum. Over the limit: the amount, the reason, Allow, Ask to change. Nothing yet: Remind",
+          "One part per person: name, their things, their sum. The one who pays comes first and has a stepper and Add something. Over the limit: the amount, the reason, Allow, Ask to change. Nothing yet: Remind",
           "Summary: \"5 of 7 have chosen\" with a bar, total, Close the order",
           "For everybody else: Your things, Add something, what is left of the limit, \"I am done\", and a list of who has chosen"
         ],
@@ -907,10 +919,12 @@
         ],
         "behaviour": [
           "Everything is saved as people add it. \"I am done\" only tells the others",
-          "Going over the limit is possible but needs a reason, and is left out of the total until it is allowed",
+          "Going over the limit is possible but needs a reason, and is left out of the total until it is allowed. For the one who pays it is only noted: \"You are $2.00 over the limit you set.\"",
           "The order closes by itself at the closing time. It never pays by itself",
+          "Whoever was left out stays in the closed list with the sum crossed out and why: \"Not in this order. $29.00 over the limit was not allowed.\"",
+          "A number that had to be cut to the stock holds up Close the order once: \"Only 5 left: A5 notebooks, pack of 3. Check the new total, then close the order.\"",
           "Reminders go to one person at a time, once a day at most, and the button says when the last one went",
-          "The one who pays can take things out but not add for others. Whoever loses something gets a message with the reason",
+          "The one who pays changes and adds only their own things, and can take out what others chose. Whoever loses something gets a message with the reason",
           "\"By product\" adds up equal things and names who gets them. Use it to check numbers and to hand things out",
           "New things show up without a reload. The part somebody is looking at does not move"
         ],
@@ -1005,8 +1019,8 @@
       "spec": {
         "anatomy": [
           "\"When do you need it?\" with No date, two likely days and Another date",
-          "Box with the answer: \"2 of 4 would come after Mon 4 January\", what would help, and one button with its price",
-          "\"Choose for these 2\": the late lines, each with its ways as a list: day, how, extra price",
+          "Box with the answer: \"2 of 4 products would come after Mon 4 January\", what would help, and one button with its price",
+          "\"Choose for these 2\": the late lines, each with its ways as a list: day, how, extra price. Once all are in time it reads \"Your choice for these 2\"",
           "\"In time anyway\": the other lines with their day",
           "Summary: which day how many items arrive, items, usual delivery, faster delivery, total, Checkout"
         ],
@@ -1036,11 +1050,11 @@
         "keyboard": [
           "Tab: days, the button in the box, then line by line",
           "Arrow keys: change the way inside a line",
-          "In the date field \"fri\", \"+3\" or \"8 jan\" work"
+          "In the date field \"fri\", \"+3\" or \"8 jan\" work, and a line below the field says so"
         ],
         "phone": "Days in two rows of two. The box and its button come before the lines, so most people never scroll to the lists. The bar at the bottom says \"2 too late\" or \"All in time\" beside the total.",
         "a11y": [
-          "The answer is announced when the day changes: \"2 of 4 would come after Mon 4 January\"",
+          "The answer is announced when the day changes: \"2 of 4 would come after Mon 4 January\", and the new total after each choice",
           "Each list of ways is a radio group with the product in its name",
           "Late is said in words, not only in colour"
         ],

@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Food, office and cleaning supplies, pet food, spare parts: anything bought again
 - Avoid when: Clothes, gifts, furniture and other things people buy once
 - Gains: A whole reorder without leaving the page; 149 orders shrink to 18 lines; Shows what is already on its way, so nobody orders twice; A place to offer the successor of something no longer sold
-- Costs: Orders on the way are one line on top and a note per product, not a list; Invoices and returns are two presses away, behind the dates of a product, and there are no totals; Needs an order list beside it for everything else; Lists what people would rather forget, so let them hide a product
+- Costs: Orders on the way are a strip of day buttons and a note per product, not a list; Invoices and returns are two presses away, behind the dates of a product, and there are no totals; Needs an order list beside it for everything else; Lists what people would rather forget, so let them hide a product
 - Seen in: Walmart (Easy Reorder), Grocery sites in Baymard's research
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/purchased-items-list.html (add `?state=searched`, `?state=no-longer-sold`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/purchased-items-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/purchased-items-list-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. "Products you have bought", under it "18 products from 149 orders".
-2. A quiet strip: "3 orders on the way. The next one arrives tomorrow" with Track.
+2. A quiet strip: "3 orders on the way. Track the one that arrives", then a button per order: Tomorrow, Wed 30 Dec, Thu 31 Dec. Three at most, soonest first.
 3. Search by name, and Sort by: Most often bought, Last bought, Name.
 4. Buttons for the kinds with their numbers: All 18, Cleaning 4, Desk 5, and last No longer sold 3.
 5. Row, 97 px: picture 72 px, name, a note under it when there is one, "Bought 59 times" with "About every 3 weeks, last 24 Dec", today's price, quantity with minus and plus, Buy again.
@@ -29,17 +29,17 @@ Rebuild it with the product's own components.
 2. Press Buy again on each thing that is needed. The row says "3 in your basket" and nothing moves.
 3. Change a quantity before or after with minus, plus or by typing.
 4. Press View basket in the bar when done.
-5. Press "Bought 59 times": the last six dates with buyer, quantity and price, each a way into that order.
+5. Press "Bought 59 times": every date with buyer, quantity and price, newest first, about six in view and the rest by scrolling. Each opens that order, with its invoice and return.
 
 ## Behaviour
 
 - One line per product and size. Cancelled orders do not count.
 - The rhythm ("About every 3 weeks") shows from four purchases on, as the time between the first and the last divided by the times. Say about, never predict.
-- The note under the name, first that fits: in your basket, on the way with its day, no longer sold, out of stock until. The note about the way opens that order.
+- The note under the name: how many are in the basket, and how many are on the way with the day. Otherwise no longer sold, or out of stock until. The note about the way opens that order.
 - Price is today's. If it changed since the last time, "was $23.90" stands under it.
 - No longer sold: grey picture, no price. If there is a successor, its picture, name, price and "Add this one". If not, "Nothing like it in the shop now".
 - Out of stock: "Email me when it is back" in place of the buttons. Pressing it again takes it back.
-- Pressing Buy again twice adds twice, and the note counts up. Undo takes back the last press only.
+- Pressing Buy again a second time adds again, and the note counts up. A double press within half a second counts once. Undo takes back the last press only.
 - The answer to a press is in the bar, not in a message over it, so View basket is never covered.
 - A new purchase shows here as soon as it is paid, not after delivery.
 - Search covers product names only, across all kinds. Pressing a kind clears it.
@@ -96,9 +96,9 @@ Picture at the left. Name and price, then how often, then quantity and Buy again
 
 ## Tested by agents, not by people
 
-- Feel: Buying again is almost no work. Ask it about an order instead of a product and you have to dig.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 5 of 7
-- Easy: One press for the usual quantity of the usual thing; The trap in the hard goal does not exist here, because cancelled orders do not count; A note on the row says when more of it is already on the way
-- Hard: Track on the strip only knows the next arrival, not the one you mean; Returns and invoices are behind "Bought 7 times", and nothing says so; There is no total anywhere
-- Still open: Needs an order list beside it. On its own it took the most presses for a return and an invoice.
+- Feel: Buying again is done before you have started. For anything about an order you go through the back door.
+- Reached 8 of 10 goals, 2.6 presses on average, ease 4.2 of 7
+- Easy: One press for the usual quantity of the usual thing; Says what is already on its way, which made the second coffee order questionable; Both purchases of the chair side by side, with their prices
+- Hard: Eight presses for a return, the most of all five; Returns and invoices are behind "Bought 7 times", and nothing says so; No totals
+- Still open: Needs an order list beside it. On its own it is the longest way to a return, and it cannot say what a month cost.
 - Verdict: ship-with-caveats

@@ -106,6 +106,7 @@ The months at the right become a small month picker beside the search box. A lin
 - [Transaction table with running balance](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transaction-table-with-running-balance.md): One month as a table: date, name, out, in, and the balance after every line.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - [Single account feed](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/single-account-feed.md) in Bank account overview pages: One balance in large type, buttons to pay, and the newest payments right below.
+- Alternative to [Activity history with delete](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/activity-history.md) in Privacy settings and data requests: What was recorded, day by day. Delete one entry, a day or a period, or pause it.
 - Alternative to [Orders by month with totals](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/order-history-by-month-with-totals.md) in Order history pages: Months fold open to their orders; each shows a bar and what was spent, refunds off.
 
 ## Tested by agents, not by people

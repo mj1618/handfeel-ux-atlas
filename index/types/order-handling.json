@@ -22,7 +22,11 @@
   "wave picking",
   "click and collect",
   "warehouse packing",
-  "order queue"
+  "order queue",
+  "order fulfilment queue",
+  "pick list",
+  "cut-off time",
+  "packing slip"
  ],
  "tags": [
   "orders",
@@ -58,7 +62,7 @@
   {
    "if": "Twenty or more parcels a day go with one courier",
    "use": "bulk-labels",
-   "because": "Labels are bought in one go, and only problem orders ask something."
+   "because": "Labels are bought in one go, and the orders with a problem stand on top with the way to fix them."
   },
   {
    "if": "Most of the time goes into walking between shelves",
@@ -68,7 +72,7 @@
   {
    "if": "The courier comes at one fixed time, and busy days bring more orders than you can pack",
    "use": "courier-cut-off-line",
-   "because": "It shows by noon which orders will miss the van, while customers can still be told. The line is an estimate."
+   "because": "It alone answers \"will we finish before the van?\", early enough to tell customers. The line is an estimate."
   }
  ],
  "compare": {
@@ -151,6 +155,7 @@
  ],
  "pitfalls": [
   "One status for everything. Payment, parcels and returns change on their own, so an order can be paid, half sent and part refunded.",
+  "A double press that also sends the next order, because its row has moved under the pointer. Ignore a second press within half a second.",
   "Stuck orders mixed among the good ones. Give them their own place, with the reason and the way out.",
   "Showing unpaid orders in the packing list.",
   "Sorting by order number only. Sort by the promised day, late ones first.",
@@ -159,7 +164,7 @@
   "A list that jumps when a colleague finishes an order, just as somebody presses a button.",
   "A scan that fails with only a red flash. Say what was scanned and what is needed.",
   "An email to the customer that nobody knew would go out. Say it beside the button.",
-  "No Undo after \"Mark as sent\"."
+  "Undo that is gone after a few seconds and nothing behind it. A parcel ticked off by mistake is noticed minutes later, so a sent order needs its own way back."
  ],
  "usedIn": [
   "logistics-screen",
@@ -356,7 +361,7 @@
     ],
     "costs": [
      "One order can fit two steps, so the rules must be fixed",
-     "Looking back over old orders needs the All tab",
+     "Says how much is left, but not whether it will be done in time",
      "Each new kind of problem needs its own wording and buttons"
     ]
    },
@@ -373,12 +378,13 @@
      "Search over every step, and a delivery filter on To pack",
      "Rows in groups with a heading: late first, then send today, then tomorrow. Each has the customer, contents, item count, service and one button",
      "Under Need you: no table, but one block per order with the reason as its title, the facts, and two ways out",
-     "A drawer with the whole order, opened from the customer's name"
+     "A drawer with the whole order, opened from the customer's name: items with shelf and \"Mark missing\", address, service, total. For a sent order: tracking number, time, and \"Not sent after all\""
     ],
     "flow": [
      "Open the page. The figures say how much there is and how much is stuck",
      "Need you first: read the reason, press the way out, and the order moves to the step it now belongs in",
      "To pack: work from the top, or tick several and mark them as sent together",
+     "An item is not on the shelf: open the order, press \"Mark missing\", then mark the rest as sent. The missing item comes back under Need you",
      "To collect: tell the customer it is ready, then hand it over",
      "Sent today is the check at the end of the day"
     ],
@@ -388,28 +394,31 @@
      "Late means the promised day has passed. Late orders stay on top until they are sent",
      "Missing address facts are typed in the row itself. Enter saves and moves the order on",
      "Search looks in all steps and says which step each result is in",
-     "Marking as sent moves the row, changes the figures and offers Undo for a few seconds",
+     "Marking as sent moves the row, changes the figures and offers Undo for ten seconds. Later, \"Not sent after all\" in the drawer of the sent order puts it back in To pack",
      "Shift with a click on a tick box selects the range",
-     "The All tab shows payment and parcel in two columns, because they change on their own"
+     "The All tab shows payment and parcel in two columns, because they change on their own",
+     "A second press within 0.4 seconds is ignored, because the next order has just moved under the pointer",
+     "An order with a missing item says so in its row (\"1 item later\"). Once the rest is sent it stands under Need you: \"Fig candle, Large still has to go\"",
+     "When the only item is missing, the order goes to Need you at once, with \"It is here, pack it\" and \"Tell the customer\""
     ],
     "states": [
      "Nothing to pack: \"Everything is packed\", and the start button is off",
      "Not up to date: a line says since when, that packing what is shown is safe, and offers Try again",
      "Selected: a bar above the rows with the count, the actions and Clear",
      "Nothing found: repeats the words and offers all orders again",
-     "Loading: rows keep their height, figures stay empty and never show 0"
+     "Loading (not in the demo): rows keep their height, figures stay empty and never show 0"
     ],
     "keyboard": [
      "Arrow keys move between the five figures",
      "Tab goes through the rows: tick box, customer, action",
      "Enter on the customer opens the order, Escape closes it and returns to the row",
-     "After an action the focus goes to the next row, so Enter can be pressed again"
+     "After marking as sent the focus goes to the next customer. Under Need you it goes to the next reason, never to its button, so a second Enter cannot decide something unread"
     ],
     "phone": "The figures scroll sideways. Every order is two or three lines with its button at the right, and \"Start packing\" stays at the bottom of the screen. Search and the filter sit above the rows.",
     "a11y": [
      "The figures are tabs, and each name has its count",
      "Late is a word, not only a colour",
-     "Each button names the order for screen readers: \"Mark #4801 as sent\"",
+     "Each button names the order for screen readers: \"Mark as sent, Hannah Whitcombe\"",
      "Moves are announced: \"Hannah Whitcombe marked as sent\""
     ],
     "copy": [
@@ -527,9 +536,11 @@
     "behaviour": [
      "The next step is worked out from payment, items, hold and refunds: wait for money, send, send the rest, on hold, nothing left",
      "Fewer items than ordered can be sent. The rest stays under \"Still to send\"",
+     "A parcel marked as sent today can be taken back, by Undo for ten seconds and afterwards by \"Not sent after all\" under More",
+     "A parcel sent without a tracking number shows \"Add tracking number\" in its place",
      "Changing items is a mode: nothing changes until it is saved, and the button says the result, \"Save and ask for $44.00\" or \"Save and refund $26.00\"",
      "Items that were sent cannot be taken off. They can only be refunded",
-     "A hold keeps the stock reserved, takes the order off the packing list and has a reason and a date",
+     "A hold keeps the stock reserved, takes the order off the packing list and shows its reason on top",
      "A refund can never be more than what was paid and not yet returned",
      "Address changes stop when everything is sent",
      "Every action writes one line into the story, with the time and the person"
@@ -537,12 +548,12 @@
     "states": [
      "To send, unpaid, part sent, on hold, refunded, cancelled: each has its own box on top",
      "Changing: old and new amounts next to each other, and \"Taken off\" lines stay readable",
-     "Paid by card: refund goes back to the card. Paid by transfer: ask for the account",
-     "Not allowed to refund: the entry says who can"
+     "A refund goes back to the card. For a transfer (not in the demo), ask for the account",
+     "Not allowed to refund (not in the demo): the entry says who can"
     ],
     "keyboard": [
      "Tab reaches the main button of the next-step box before the items",
-     "Enter in the note field adds the note",
+     "Enter in the note field adds the note, and in the small dialogs it saves",
      "Escape closes a dialog, and the focus goes back to the button that opened it",
      "After sending, the focus lands on the next main button"
     ],
@@ -642,7 +653,7 @@
      "After the last item: the label as printed, what to do with it, and Next order"
     ],
     "flow": [
-     "The next order is already open, most urgent first",
+     "The next order is already open: today's before tomorrow's, oldest first",
      "Scan each item in any order. The count goes up and the message says what is still to come",
      "After the last item the label prints by itself",
      "Stick it on, put the parcel on the named pile, press Enter for the next order"
@@ -655,13 +666,15 @@
      "Counting by hand is written into the order, so it can be checked later",
      "Something missing: send what is in the box, or set the order aside with the reason",
      "Opening the box again cancels the label, so no parcel goes out with an old one",
-     "Sounds are off or on per station. Good and bad scans sound different"
+     "Sounds are off or on per station. Good and bad scans sound different",
+     "A scan while the label is on the screen is not counted, and the message says to finish this parcel first",
+     "\"Back to\" with the last customer's name stays until the first item of the new order is in, so a finished box can still be opened"
     ],
     "states": [
      "Nothing scanned yet: \"Start with any item\"",
      "Wrong, one too many, unknown: a large red message that stays until the next scan",
      "Complete: label, two or three steps, Next order",
-     "No printer: the label can be printed later, and the order waits under its own heading",
+     "No printer (not in the demo): the label can be printed later, and the order waits under its own heading",
      "All packed: how many parcels wait for the van, and how many were set aside"
     ],
     "keyboard": [
@@ -765,7 +778,7 @@
     "anatomy": [
      "Head line: how many still have to be packed for the next van, the time, Pause updates",
      "Four columns with counts: To pack, Being packed, For the van, At the counter",
-     "Tickets: deadline and time left, customer, each item with its number, message, order number, one button",
+     "Tickets: deadline and time left, customer, each item with its number, message, order number. The small menu and the one button always stand at the lower right",
      "While somebody packs: their name and for how many minutes",
      "One button over the third column: \"The van took all 4\""
     ],
@@ -778,11 +791,11 @@
     "behaviour": [
      "Tickets are sorted by deadline, late ones first, collections next",
      "Moves by colleagues arrive by themselves on every screen, and the moved ticket is marked for a moment",
-     "Nothing moves within three seconds of a touch, a key or the mouse, so nobody presses the wrong ticket",
-     "Pause updates holds everything still and says how many changes are waiting",
-     "If two people press Start, the first one gets it and the other sees who has it",
+     "Colleagues' moves wait three seconds after a touch, a key or the mouse, and up to twelve while the pointer rests on a button, so nobody presses the wrong ticket",
+     "Pause updates holds everything still until it is pressed again",
+     "If two people press Start (not in the demo), the first one gets it and the other sees who has it",
      "Any ticket can go back a column or be moved to \"Need you\" from its small menu",
-     "Every move can be undone for a few seconds"
+     "Every move can be undone for a few seconds, and a second press within 0.4 seconds is ignored"
     ],
     "states": [
      "Empty column: one line that says what will appear there",
@@ -793,13 +806,13 @@
     "keyboard": [
      "Tab goes through the tickets column by column",
      "Enter presses the button of the ticket",
-     "After a move the focus goes to the next ticket in the same column",
+     "After Start the focus stays with your ticket on a wide screen, so Enter means Packed. On a phone, where the ticket has left the column, it goes to the next one",
      "Everything works without dragging"
     ],
     "phone": "One column at a time, chosen with tabs that show the counts. Tickets fill the width, and the button is at the lower right.",
     "a11y": [
      "Each column is a list with a heading and a count",
-     "Your own moves are announced. Moves by others only change the counts, so a screen reader is not flooded",
+     "Your own moves are announced. Moves by others only change the counts, so a screen reader is not flooded. Buttons name the customer: \"Start, Hannah Whitcombe\"",
      "Late is a word at the top of the ticket",
      "Movement is short and stops when reduced motion is set"
     ],
@@ -882,6 +895,7 @@
     ],
     "costs": [
      "Relies on correct product weights",
+     "Works with whole orders: it cannot send a part",
      "Labels and boxes must be matched by hand afterwards",
      "A wrong setting is wrong for all of them"
     ]
@@ -910,18 +924,18 @@
      "Ready ones can be bought at once. Orders with a problem stay behind and are never bought half right",
      "One answer covers every order with the same cause: the weight of the apron is typed once and kept",
      "Changing the service of the batch says how many customers paid for something faster",
-     "A row can have another service, and the total follows at once",
+     "A row can have another service or be left out, in the same select. The total follows at once, and a left-out order stays under \"To pack\", with Undo",
      "One failed label does not stop the rest. It is named, not charged, and can be tried again",
      "Two orders to the same address can share a label, and be taken apart again",
-     "Labels print in the order of the packing list",
-     "Cancelling asks the courier for the money back, and says when a label can no longer be cancelled"
+     "Labels print in the order of the table, oldest order first",
+     "All labels can be cancelled in one press, with Undo. The foot says for how long: \"Unused labels can be cancelled for 14 days\""
     ],
     "states": [
      "Nothing to fix: the questions are gone, the table is on top",
      "Buying: how many are done. The page can be left and it goes on",
      "Bought: total charged, what failed, print",
      "Printed: print again from a chosen label",
-     "Courier not reachable: nothing is charged, everything is kept for another try"
+     "Courier not reachable at all (not in the demo): nothing is charged, everything is kept for another try"
     ],
     "keyboard": [
      "Tab goes through the questions first, then the table, then the foot",
@@ -1030,21 +1044,22 @@
      "Very large orders are left out and picked on their own",
      "Not enough: type how many are there. The boxes with lower numbers are filled first, and the others show \"0 of 4\"",
      "A short pick lowers the stock to what was counted, and moves the order to \"Need you\"",
-     "Going back shows what was taken and lets it be corrected",
-     "A colleague never gets the same orders while the walk is open",
-     "Works without a connection between the shelves, and sends the result later"
+     "A second press within 0.4 seconds is ignored, so no shelf is skipped",
+     "Going back shows what was taken and lets it be corrected, also from the last screen",
+     "A colleague should never get the same orders while the walk is open (not in the demo)",
+     "Should work without a connection between the shelves and send the result later (not in the demo)"
     ],
     "states": [
      "Before the walk: number of products, items and shelves",
      "One box only: \"All in box 8\"",
      "Not enough: count on the shelf, and which boxes lose out",
      "Done: full boxes, and each short box with what is missing",
-     "Nothing to pick: says so, with the way back to the orders"
+     "Nothing to pick (not in the demo): says so, with the way back to the orders"
     ],
     "keyboard": [
      "Enter: got them, next shelf",
      "Tab: not enough, back, all shelves",
-     "With a scanner: scanning the shelf or product code confirms it instead of Enter"
+     "With a scanner (not in the demo): scanning the shelf or product code confirms it instead of Enter"
     ],
     "phone": "Made for it. The shelf code, the number and the cart fill one screen without scrolling. The buttons are at the bottom, and the full walk opens from the top right.",
     "a11y": [
@@ -1102,7 +1117,7 @@
   },
   {
    "id": "courier-cut-off-line",
-   "name": "Packing queue with a van line",
+   "name": "Packing queue with cut-off line",
    "usefulness": 38,
    "idea": "A line in the packing queue shows which orders will still make today's van.",
    "bestFor": "Small teams with a fixed collection time and more orders on busy days than they can always pack.",
@@ -1116,6 +1131,7 @@
     "costs": [
      "The line is an estimate and people may trust it too much",
      "Needs a fair guess of the time per order",
+     "Orders with a problem do not show here, and an order can only wait as a whole",
      "One more screen beside the order list"
     ]
    },
@@ -1128,31 +1144,33 @@
      "Below it, the pick-up time, the time left and how long all of it takes",
      "People packing, as a number with minus and plus",
      "A warning only when something due today is below the line, with two ways out",
-     "The queue in packing order, each with its rough time",
+     "The queue in packing order, each with its rough time. The first row shows everything that goes in the box",
      "The line, dark and with the van on it. Everything below says \"Tomorrow\""
     ],
     "flow": [
      "Look at the sentence. If all of it fits, just pack from the top",
      "If something due today is below the line: add a person and see the line move, or tell those customers now",
      "Move a single order over the line. The note says which order now misses the van",
-     "Press Packed on the first row as each parcel is done. The line follows the real pace"
+     "Press Packed on the first row as each parcel is done. The time, the sentence and the line follow"
     ],
     "behaviour": [
      "Order of the queue: late, Express, due today, then due tomorrow, oldest first",
-     "Time per order: a fixed part and a part per item, taken from the last days and corrected during the day",
+     "Time per order: a fixed part and a part per item. In a real product, take both from the last days and correct them during the day",
      "The last 15 minutes before the van are kept free for the labels and the pile",
      "Orders that finish close to the line are marked \"tight\"",
      "Times are rounded to five minutes, and the headline says \"about\"",
-     "The line only moves after a parcel is packed or somebody changes something, never while a finger is on the queue",
+     "The line only moves after a parcel is packed or somebody changes something. A second press within 0.4 seconds is ignored",
      "Moving one order up names the order that drops below",
-     "Told customers are marked, so nobody is written to twice"
+     "Told customers are marked, so nobody is written to twice",
+     "After the note with Undo is gone, a small button at the top still puts the last packed order back: \"Not packed: Lucas Ferreira\"",
+     "Every row above the line, the first one too, can wait. The note says whether it goes tomorrow or still makes the van at the end of the queue"
     ],
     "states": [
      "All fit: no warning, the line is at the end",
      "Some miss it, but none is due today: no warning, only the line",
      "Due today below the line: warning with the number of orders",
      "Van gone: what is left is first for tomorrow, and who still has to be told",
-     "No pace known yet: a starting guess that can be changed, and the text says it is a guess"
+     "No pace known yet (not in the demo): a starting guess that can be changed, and the text says it is a guess"
     ],
     "keyboard": [
      "Plus and minus of the people field work with the arrow keys",
@@ -1230,5 +1248,459 @@
  "path": "web/commerce-admin/order-handling",
  "doc": "index/types/order-handling.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option, at 1280 and 390 px. A press is a click, a tap, Enter or one typed entry, counted from the open screen. The numbers are from the final version, after the fixes below, so the way was already known. Where a goal was not reached, presses count what was tried.",
+  "date": "2026-12-28",
+  "tester": "Claude agent, did not build the demos",
+  "goals": [
+   "Finish the most overdue parcel and see that it is off your plate",
+   "Find what is stuck and why, and get one moving again",
+   "Hard: a product turns out to be absent. Get the rest off without forgetting the buyer",
+   "You ticked off the wrong one: get it back",
+   "Work out how much is left and whether you will be finished before the driver comes"
+  ],
+  "options": {
+   "by-next-step": {
+    "feel": "The answer to \"what now\" is there before anything is pressed. Most work is one press per row.",
+    "easy": [
+     "Late orders come first, under their own heading",
+     "Each stuck order says why and offers two ways out in place",
+     "A mistake can be put right after the note with Undo has gone"
+    ],
+    "hard": [
+     "A missing item starts in the open order, not in the row",
+     "No hint whether the day's work fits before the van"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "\"Start packing\" shows only a note in the demo"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 1.8,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.8,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.8,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "order-detail-page": {
+    "feel": "Calm and complete. The box on top always names the next step, so the long page rarely needs reading.",
+    "easy": [
+     "The clearest way to send a part",
+     "Money buttons say the amount before they are pressed",
+     "The whole story of an order in one place"
+    ],
+    "hard": [
+     "Slow for a day with many orders",
+     "Long on a phone, although the main button stays in reach"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 1.2,
+     "wrongTurns": 0,
+     "firstPressRight": 6,
+     "ease": 5,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 5
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 5
+      }
+     }
+    }
+   },
+   "scan-to-pack": {
+    "feel": "Fast and reassuring at a table. A wrong size is named at once, in words you can act on.",
+    "easy": [
+     "No mouse needed between orders",
+     "Wrong, one too many and unknown are three different messages"
+    ],
+    "hard": [
+     "Useless without barcodes",
+     "You cannot jump to a certain order"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Scanning was tried by typing codes and pressing the demo's product buttons, not with a scanner"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 0.8,
+     "wrongTurns": 0,
+     "firstPressRight": 6,
+     "ease": 5,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 5
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 5
+      }
+     }
+    }
+   },
+   "live-order-board": {
+    "feel": "Good to look at from a distance: who has what, and what waits for the van. Less good for problems.",
+    "easy": [
+     "You see at once what colleagues have taken",
+     "Buttons stay still while the pointer rests on one"
+    ],
+    "hard": [
+     "58 tickets in the first column make a very long scroll",
+     "Missing items need another screen"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "Two people pressing Start on the same ticket is described but not shown",
+     "The packed pile for the van shows no contents"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 1.1,
+     "wrongTurns": 0,
+     "firstPressRight": 6,
+     "ease": 4.3,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4.4
+      }
+     }
+    }
+   },
+   "bulk-labels": {
+    "feel": "A big job becomes a few questions and one button with the number and the price on it.",
+    "easy": [
+     "57 labels in one press, while 4 questions wait",
+     "One failed label is named and not charged"
+    ],
+    "hard": [
+     "One wrong label means cancelling all, or a trip to the courier",
+     "Nothing checks what is in the box"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "A single bought label cannot be cancelled in the demo"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 0.8,
+     "wrongTurns": 2,
+     "firstPressRight": 6,
+     "ease": 3.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.8,
+       "wrongTurns": 1,
+       "firstPressRight": 3,
+       "ease": 3.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.8,
+       "wrongTurns": 1,
+       "firstPressRight": 3,
+       "ease": 3.8
+      }
+     }
+    }
+   },
+   "batch-picking": {
+    "feel": "One shelf, one number, one button. Easy to use while walking, and easy to go back.",
+    "easy": [
+     "Shelf and number can be read at arm's length",
+     "The app decides who goes short, and says why"
+    ],
+    "hard": [
+     "Only one part of the job: packing and sending happen elsewhere"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Orders reserved for one picker and work without a connection are described but not shown"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 0.8,
+     "wrongTurns": 2,
+     "firstPressRight": 4,
+     "ease": 4.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.8,
+       "wrongTurns": 1,
+       "firstPressRight": 2,
+       "ease": 4.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.8,
+       "wrongTurns": 1,
+       "firstPressRight": 2,
+       "ease": 4.2
+      }
+     }
+    }
+   },
+   "courier-cut-off-line": {
+    "feel": "The only one that answers the question everybody has at noon. The line needs no explanation.",
+    "easy": [
+     "The answer is a sentence at the top",
+     "Adding a person moves the line at once",
+     "The four customers can be told from the same place"
+    ],
+    "hard": [
+     "It is an estimate and looks quite sure of itself",
+     "Problem orders need another screen"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "The time per order is a fixed guess in the demo"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 0.6,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 5.4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.4
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "The one orders screen a shop starts with",
+    "option": "by-next-step",
+    "why": "Reached four of the five goals, more than any other. Only the time before the van is missing."
+   },
+   {
+    "for": "Sending a part, changing or refunding one order",
+    "option": "order-detail-page",
+    "why": "A part went out in three presses, and the page said what the customer would be told."
+   },
+   {
+    "for": "Knowing whether today's orders will be done in time",
+    "option": "courier-cut-off-line",
+    "why": "The only one that answered it, without a press. The new idea held up."
+   },
+   {
+    "for": "Many parcels with one courier",
+    "option": "bulk-labels",
+    "why": "One press for 57 labels, one press for a wrong postcode."
+   },
+   {
+    "for": "Parcels with the right things inside",
+    "option": "scan-to-pack",
+    "why": "A wrong size was named before the box was closed, and a missing item took two presses."
+   },
+   {
+    "for": "Collecting from shelves",
+    "option": "batch-picking",
+    "why": "A short shelf took two presses and named the box that loses out."
+   },
+   {
+    "for": "Several people packing at once",
+    "option": "live-order-board",
+    "why": "The only one that shows who has which order."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "by-next-step",
+    "severity": "major",
+    "what": "A double press also acted on the next order, because its row had moved under the pointer",
+    "fix": "A second press within 0.4 seconds is ignored"
+   },
+   {
+    "option": "by-next-step",
+    "severity": "major",
+    "what": "No way to say that an item is missing. An order sent in part was forgotten afterwards",
+    "fix": "\"Mark missing\" in the open order. The missing item comes back under Need you once the rest is sent"
+   },
+   {
+    "option": "by-next-step",
+    "severity": "major",
+    "what": "A parcel marked as sent by mistake could not be taken back after the note had gone",
+    "fix": "\"Not sent after all\" in the drawer of a sent order, and Undo stays for ten seconds"
+   },
+   {
+    "option": "by-next-step",
+    "severity": "major",
+    "what": "After solving one stuck order the focus was on the next one's button, so a second Enter could approve an unusual payment",
+    "fix": "The focus goes to the next reason"
+   },
+   {
+    "option": "order-detail-page",
+    "severity": "minor",
+    "what": "A sent parcel offered to copy a tracking number it did not have",
+    "fix": "\"Add tracking number\" with a small dialog"
+   },
+   {
+    "option": "order-detail-page",
+    "severity": "minor",
+    "what": "A parcel sent by mistake could only be taken back while the note was up",
+    "fix": "\"Not sent after all\" under More"
+   },
+   {
+    "option": "scan-to-pack",
+    "severity": "major",
+    "what": "A scan while the label was showing moved on to the next order and was lost",
+    "fix": "The scan is not counted, and the message says to finish this parcel first"
+   },
+   {
+    "option": "scan-to-pack",
+    "severity": "minor",
+    "what": "After Next order there was no way back to a box closed by mistake",
+    "fix": "A button back to the last customer while the new box is empty"
+   },
+   {
+    "option": "bulk-labels",
+    "severity": "major",
+    "what": "An order could not be left out of the batch",
+    "fix": "\"Leave out\" in the service select of each row, with Undo"
+   },
+   {
+    "option": "bulk-labels",
+    "severity": "minor",
+    "what": "On a phone the result line was cut off and the hint about two orders was squeezed",
+    "fix": "Both wrap"
+   },
+   {
+    "option": "bulk-labels",
+    "severity": "minor",
+    "what": "Pressing the unit inside the weight field did nothing",
+    "fix": "The whole field takes the focus"
+   },
+   {
+    "option": "batch-picking",
+    "severity": "major",
+    "what": "A double press on \"Got 9, next\" skipped a shelf",
+    "fix": "A second press within 0.4 seconds is ignored"
+   },
+   {
+    "option": "batch-picking",
+    "severity": "minor",
+    "what": "No way back from the last screen",
+    "fix": "\"Back to the last shelf\""
+   },
+   {
+    "option": "live-order-board",
+    "severity": "major",
+    "what": "The small menu and the button moved with the time beside them and with colleagues' updates, so taps missed",
+    "fix": "Both have a fixed place at the lower right, and updates wait while the pointer rests on a button"
+   },
+   {
+    "option": "live-order-board",
+    "severity": "major",
+    "what": "A double press also acted on the next order, because its row had moved under the pointer",
+    "fix": "A second press within 0.4 seconds is ignored"
+   },
+   {
+    "option": "courier-cut-off-line",
+    "severity": "major",
+    "what": "A double press also acted on the next order, because its row had moved under the pointer",
+    "fix": "A second press within 0.4 seconds is ignored"
+   },
+   {
+    "option": "courier-cut-off-line",
+    "severity": "major",
+    "what": "On a phone the queue did not show what goes in the box",
+    "fix": "The first row shows all contents, at every width"
+   },
+   {
+    "option": "courier-cut-off-line",
+    "severity": "minor",
+    "what": "The order at the top could not wait, and with enough people the note said \"goes tomorrow\" about an order that still made the van",
+    "fix": "\"Let it wait\" on the first row too, and the note says what will happen"
+   },
+   {
+    "option": "courier-cut-off-line",
+    "severity": "minor",
+    "what": "A parcel marked as packed could only be put back while the note was up",
+    "fix": "A small button at the top puts the last one back"
+   }
+  ]
+ }
 }

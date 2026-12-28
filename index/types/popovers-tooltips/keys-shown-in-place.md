@@ -85,6 +85,7 @@ Nothing changes on a phone without a keyboard, and the line about Alt is left ou
 - [Keyboard shortcut list](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/shortcut-sheet.md): Press ? and a window lists every keyboard shortcut, with a search field on top.
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - [Menu bar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/everything-by-name.md) in Toolbars and menu bars: A row of words such as File, Edit and View, each opening a menu of commands.
+- Alternative to [Contextual hint](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/one-hint-when-needed.md) in Product tours, hints and what’s new: After you do something the slow way three times, one tip shows the faster way.
 
 ## Tested by agents, not by people
 

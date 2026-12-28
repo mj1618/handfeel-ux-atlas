@@ -4,12 +4,12 @@
 Buy and print all labels at once; only orders with a problem ask you something.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops that send 20 or more parcels a day with the same courier and mostly the same boxes.
 - Avoid when: Each parcel is weighed and measured by hand, or the label should prove that the right items are inside. Then print it at the scan station.
 - Gains: Sixty labels take one press and a few answers; Good orders do not wait for the bad ones; The price is known before anything is bought
-- Costs: Relies on correct product weights; Labels and boxes must be matched by hand afterwards; A wrong setting is wrong for all of them
+- Costs: Relies on correct product weights; Works with whole orders: it cannot send a part; Labels and boxes must be matched by hand afterwards; A wrong setting is wrong for all of them
 - Seen in: Shopify, Starshipit, ReadyToShip
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/bulk-labels.html (add `?state=all-ready`, `?state=bought`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/bulk-labels.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/bulk-labels-phone.jpg)
@@ -34,11 +34,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Ready ones can be bought at once. Orders with a problem stay behind and are never bought half right
 - One answer covers every order with the same cause: the weight of the apron is typed once and kept
 - Changing the service of the batch says how many customers paid for something faster
-- A row can have another service, and the total follows at once
+- A row can have another service or be left out, in the same select. The total follows at once, and a left-out order stays under "To pack", with Undo
 - One failed label does not stop the rest. It is named, not charged, and can be tried again
 - Two orders to the same address can share a label, and be taken apart again
-- Labels print in the order of the packing list
-- Cancelling asks the courier for the money back, and says when a label can no longer be cancelled
+- Labels print in the order of the table, oldest order first
+- All labels can be cancelled in one press, with Undo. The foot says for how long: "Unused labels can be cancelled for 14 days"
 
 ## States
 
@@ -46,7 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Buying: how many are done. The page can be left and it goes on
 - Bought: total charged, what failed, print
 - Printed: print again from a chosen label
-- Courier not reachable: nothing is charged, everything is kept for another try
+- Courier not reachable at all (not in the demo): nothing is charged, everything is kept for another try
 
 ## Keyboard
 
@@ -82,3 +82,12 @@ Settings in two columns, questions as blocks with full-width fields. Ready order
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
 - Alternative to [Order table with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/order-table-with-detail-panel.md) in Shop admin order pages: A table of orders by step, with the chosen order open beside it.
+
+## Tested by agents, not by people
+
+- Feel: A big job becomes a few questions and one button with the number and the price on it.
+- Reached 4 of 10 goals, 0.8 presses on average, ease 3.8 of 7
+- Easy: 57 labels in one press, while 4 questions wait; One failed label is named and not charged
+- Hard: One wrong label means cancelling all, or a trip to the courier; Nothing checks what is in the box
+- Still open: A single bought label cannot be cancelled in the demo
+- Verdict: ship-with-caveats

@@ -83,6 +83,8 @@
   }
   /* A mistake is marked on leaving the field, and taken away as soon as it is mended. */
   function watchMail(input) {
+    /* A press on a button does not take the focus out of the field first: the mark would move the button away from under the finger. */
+    if (input.form) input.form.addEventListener('mousedown', e => { if (e.target.closest('button') && !e.target.closest('.ui-control')) e.preventDefault(); });
     input.addEventListener('blur', () => { if (input.value.trim()) fault(input, mailProblem(input.value)); });
     input.addEventListener('input', () => { if (input.hasAttribute('aria-invalid') && !mailProblem(input.value)) fault(input, ''); });
   }

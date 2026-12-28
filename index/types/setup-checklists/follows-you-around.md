@@ -90,6 +90,8 @@ The open list would cover half the screen, so the guide is one line above the ta
 ## Also consider
 
 - [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md): All steps in one card on the home page, with the next one open.
+- [Help side panel](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/help-beside-the-work.md) in Product tours, hints and what’s new: Help for this page opens beside it and stays open while you follow the steps.
+- [Interactive walkthrough](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/learn-by-doing.md) in Product tours, hints and what’s new: Each step waits until you do the real thing, and what you make is yours.
 - [Help widget](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
 
 ## Tested by agents, not by people

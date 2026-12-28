@@ -38,8 +38,9 @@ Rebuild it with the product's own components.
 - Every report has the same form. Reports over time list days, newest first, and weeks for 12 weeks. The others list parts, largest first
 - Period, comparison and limits stay on when another report is opened. A saved report brings its own period and limits
 - A press on a column head sorts, a second press turns it round. The total stays at the bottom
-- A saved report keeps the question, not the figures: the period moves on with the calendar
+- A saved report keeps the question, not the figures: the period moves on with the calendar. After saving, the copy opens at its top
 - A conversion rate on fewer than 100 visits is not shown. It says "Too few". A point in a chart needs 20 visits, and when most points have fewer, a sentence stands in place of the line
+- The report, period and limits are kept in the address. Back goes to the report before, or takes off the last limit
 
 ## States
 
@@ -86,9 +87,9 @@ The report comes first with "All reports" above its title, which opens the list 
 
 ## Tested by agents, not by people
 
-- Feel: Calm and predictable. Every answer is there, once you know the name of the report that holds it.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 5.3 of 7
-- Easy: The full table shows visits, orders, rate and sales in one row; The limit on Phone stayed on in the next report; Typing "conv dev" and Enter opened the right report
-- Hard: Nothing on the first report points to devices. You have to pick that report yourself; Pressing Phone leaves a table with one row, and the next step is back in the list; On the phone every change of report goes through the drawer
+- Feel: Calm and predictable: the full table is there as soon as you know which report holds it.
+- Reached 12 of 14 goals, 1.3 presses on average, ease 4.9 of 7
+- Easy: The first report already ranks all eight sources, with nothing folded away; A limit stays on from report to report; Search, Enter, and the report is open with the focus on its title
+- Hard: Two questions about the same people need two reports: 3 presses, 5 on a phone; Pressing a row leaves a table with that one row; On a phone every change of report goes through the drawer
 - Still open: After a row press there is no offer to split that part by something else
 - Verdict: ship

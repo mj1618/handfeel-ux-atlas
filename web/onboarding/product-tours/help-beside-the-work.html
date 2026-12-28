@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help side panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the invoicing app every option of this type stands on ---- */
+  .ui-main { padding-bottom: 48px; }
+  main { background: var(--surface); min-height: calc(100dvh - 52px); } #edit { margin-inline: 0; }
+  .figs { position: relative; } @media (max-width: 639px) { .figs .ui-fig { flex: 1 1 0; min-width: 0; padding-inline: 8px 2px; } }
+  .rem td { vertical-align: middle; }
+  #rows-box { position: relative; } #bulk { position: absolute; inset: 0 0 auto; z-index: 3; height: 36px; } @media (max-width: 639px) { #bulk { position: fixed; inset: auto 12px calc(12px + env(safe-area-inset-bottom)); height: 56px; } #bulk .ui-btn { min-height: 44px; } }
+  .did { display: inline-flex; align-items: center; gap: 4px; min-height: var(--h-sm); color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .auto { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-4); }
+  .auto > .ui-two { flex: 1; min-width: 0; } .auto .ui-two > * { white-space: normal; }
+  .rem [data-m="meta"] { white-space: nowrap; } tr.is-fresh { background: var(--wash-accent); }
+  .none { padding: var(--sp-8) var(--sp-4); text-align: center; color: var(--text-muted); } .none b { display: block; color: var(--text); }
+  @media (max-width: 859px) { main { min-height: 100dvh; } .ui-navbar { display: none; } .ui-topbar { display: flex; } }
+  @media (min-width: 860px) { .ui-topbar { display: none; } }
+  /* ---- the card that points at something, and the ring around that thing ---- */
+  .coach { position: fixed; inset: auto; width: 312px; height: auto; font-size: var(--fs-14); line-height: 20px; text-align: left; white-space: normal; max-width: calc(100vw - 24px); margin: 0; padding: var(--sp-4); border: 0; border-radius: var(--r-lg); overflow: visible; background: var(--surface-float); color: var(--text); box-shadow: 0 0 0 1px var(--line-press), var(--shadow); }
+  .coach:focus { outline: 0; } .coach:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .coach::before { content: ""; position: absolute; left: var(--ax, 50%); top: var(--ay, 0); width: 12px; height: 12px; margin: -6.5px; rotate: 45deg; background: var(--surface-float); }
+  .coach[data-side="bottom"]::before { box-shadow: -1px -1px 0 var(--line-press); } .coach[data-side="top"]::before { box-shadow: 1px 1px 0 var(--line-press); }
+  .coach[data-side="right"]::before { box-shadow: -1px 1px 0 var(--line-press); } .coach[data-side="left"]::before { box-shadow: 1px -1px 0 var(--line-press); }
+  .coach[data-side="dock"]::before { display: none; }
+  .coach__head { display: flex; align-items: start; gap: var(--sp-2); } .coach__head h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .coach__head > .ui-btn { margin: -4px -8px -4px 0; } .coach__head > .ui-icon { margin-top: 2px; }
+  .coach p { margin: 4px 0 0; } .coach__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-4); } .coach__foot > :first-child:is(span) { margin-right: auto; }
+  .ring { position: fixed; inset: auto; margin: 0; padding: 0; border: 2px solid var(--accent); border-radius: 10px; background: none; pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) { .ring.is-new { animation: ring 500ms var(--ease-out); } @keyframes ring { from { scale: 1.12; opacity: 0; } } .coach.is-new { animation: coach var(--dur-2) var(--ease-out); } @keyframes coach { from { opacity: 0; translate: 0 6px; } } }
+  @media (max-width: 639px) { .coach { left: 12px !important; right: 12px; top: auto !important; bottom: calc(12px + env(safe-area-inset-bottom)); width: auto; } .coach__foot .ui-btn { min-height: 44px; } }
+  .work { display: grid; grid-template-columns: minmax(0, 1fr); } .work.has-help { grid-template-columns: minmax(0, 1fr) 368px; }
+  .hp { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; height: calc(100dvh - 52px); border-left: 1px solid var(--line); background: var(--bg); } .hp[hidden] { display: none; }
+  .hp__head { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 8px 12px 8px 20px; } .hp__head:has(#hp-back:not([hidden])) { padding-left: 10px; } .hp__head h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .hp__head h2:focus { outline: 0; } #hp-fold { display: none; background: none; }
+  .hp__find { padding: 0 20px 12px; } .hp__body { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 20px 24px; } .hp__body > p { margin: 0 0 var(--sp-4); }
+  .hp h3 { margin: var(--sp-4) 0 4px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .hp h3:first-child { margin-top: 0; }
+  .topics { list-style: none; margin: 0 -8px; padding: 0; } .topics button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); text-align: left; cursor: pointer; } .topics button:hover { background: var(--wash-1); } .topics button > span { flex: 1; min-width: 0; } .topics .ui-icon { color: var(--text-muted); }
+  .how { list-style: none; counter-reset: n; margin: 0; padding: 0; } .how li { counter-increment: n; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 8px; padding: 12px 0; border-top: 1px solid var(--line); } .how li::before { content: counter(n); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; color: var(--text-muted); } .how p { margin: 0; } .how .ui-btn { justify-self: start; grid-column: 2; margin-top: 8px; } .how li.is-shown::before { color: var(--accent); }
+  .end { margin-top: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); display: grid; gap: var(--sp-3); }
+  .ring.is-new { animation-iteration-count: 2; }
+  @media (max-width: 859px) {
+    .work.has-help { grid-template-columns: minmax(0, 1fr); } .hp { position: fixed; z-index: 6; inset: auto 0 0; height: 52dvh; border: 0; border-radius: 16px 16px 0 0; background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); } .hp.is-small { height: auto; padding-bottom: env(safe-area-inset-bottom); } .hp.is-small :is(.hp__find, .hp__body, #hp-back) { display: none; } .hp.is-small .hp__head { padding-left: 20px; } .hp.is-small h2 { font-size: var(--fs-14); line-height: 20px; }
+    #hp-fold { display: inline-flex; } .hp.is-small #hp-fold .ui-icon { rotate: 180deg; } .work.has-help .ui-main { padding-bottom: calc(52dvh + 24px); } .work.has-help:has(.is-small) .ui-main { padding-bottom: 120px; }
+  }
+</style>
+</head>
+<body>
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#invoices"><span class="ui-avatar ui-avatar--square ui-avatar--mark">L</span>Larkin Office Supplies</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#invoices" aria-current="page">Invoices</a><a class="ui-tab" href="#x">Customers</a><a class="ui-tab" href="#x">Bills</a><a class="ui-tab" href="#x">Reports</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost bar-btn" data-help aria-expanded="true" aria-controls="hp"><i data-ui-icon="help"></i>Help</button></div>
+</header>
+<main>
+  <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><b class="ui-truncate" style="flex:1">Larkin Office Supplies</b><button class="ui-btn ui-btn--ghost ui-btn--icon bar-btn" data-help aria-expanded="true" aria-controls="hp" aria-label="Help"><i data-ui-icon="help"></i></button></div>
+  <div class="work" id="work"><div class="ui-main">
+    <div class="ui-page" id="list">
+      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Invoices</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New invoice</button></div></header>
+      <div class="figs" id="figs-box"><div class="ui-figs" id="figs" role="tablist" aria-label="Invoices"></div></div>
+      <div id="rows-box">
+        <div class="ui-bulk" id="bulk" hidden data-ui-cover><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="bulk-remind">Send reminders</button></div>
+        <div class="ui-tablewrap"><table class="ui-table ui-table--reflow rem" data-ui-select="bulk">
+          <thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Customer</th><th>Due</th><th>Status</th><th><span class="ui-sr">Reminder</span></th><th class="is-num">Amount</th></tr></thead>
+          <tbody id="rows"></tbody></table></div>
+        <div class="none" id="none" hidden><b></b><span></span></div>
+      </div>
+      <div class="ui-card auto" id="auto"><span class="ui-two"><b id="auto-n">Automatic reminders</b><small id="auto-t"></small></span><input class="ui-switch" type="checkbox" role="switch" id="auto-on" aria-labelledby="auto-n" aria-describedby="auto-t"></div>
+    </div>
+    <div class="ui-page ui-page--narrow" id="edit" hidden>
+      <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#invoices">Invoices</a></li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1">New invoice</h1><span class="ui-badge">Draft</span></div></header>
+      <form class="ui-form" id="form" novalidate>
+        <div class="ui-field" id="f-who"><label class="ui-label" for="who">Customer</label><span class="ui-select"><select id="who" aria-describedby="who-h who-e"></select></span><p class="ui-help" id="who-h" hidden>Filled in from their last invoice.</p><p class="ui-error" id="who-e" hidden><i data-ui-icon="alert sm"></i><span>Choose who the invoice is for</span></p></div>
+        <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="what">For</label><input class="ui-input" id="what" autocomplete="off"></div>
+        <div class="ui-field is-half"><label class="ui-label" for="amt">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off"></div></div></div>
+        <div class="ui-field" id="f-rep"><label class="ui-label" for="rep">Repeat</label><span class="ui-select"><select id="rep" aria-describedby="rep-h"><option value="">Does not repeat</option><option value="week">Every week</option><option value="month">Every month</option><option value="quarter">Every 3 months</option></select></span><p class="ui-help" id="rep-h"></p></div>
+        <div class="ui-form__actions"><button class="ui-btn ui-btn--primary" id="save">Save draft</button><button class="ui-btn" type="button" id="cancel">Cancel</button></div>
+      </form>
+    </div>
+  </div><aside class="hp" id="hp" aria-label="Help">
+    <div class="hp__head"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-go="topics" id="hp-back" aria-label="All help topics"><i data-ui-icon="arrow-left"></i></button><h2 id="hp-t" tabindex="-1">Help</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="hp-fold" aria-label="Make help smaller" aria-expanded="true"><i data-ui-icon="chevron-down"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="hp-x" aria-label="Close help"><i data-ui-icon="x"></i></button></div>
+    <div class="hp__find" id="hp-find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="hp-q" placeholder="Search help" aria-label="Search help" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+    <div class="hp__body" id="hp-body"></div>
+  </aside></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Larkin Office Supplies</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav aria-label="Main on a phone"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x"><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#invoices" aria-current="page"><i data-ui-icon="receipt"></i><span>Invoices</span></a></li><li><a class="ui-nav__item" href="#x"><i data-ui-icon="users"></i><span>Customers</span></a></li><li><a class="ui-nav__item" href="#x"><i data-ui-icon="wallet"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#x"><i data-ui-icon="chart"></i><span>Reports</span></a></li></ul></nav></div></dialog>
+<script>
+{
+  /* ---- the invoicing app: a list and a form ---- */
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], id = (x) => document.getElementById(x);
+  const row = (no, who, due, amt, status, late, repeats) => ({ no, who, due, amt, status, late, repeats });
+  const START = [
+    row(1061, 'Harbour Cafe Group', '11 Jan', 186.4, 'sent'), row(1060, 'Okafor & Partners Accounting', '8 Jan', 1240, 'sent'), row(1059, 'Bellbird Primary School', '4 Jan', 642.15, 'sent', 0, 'month'),
+    row(1048, 'City Library Service', '30 Nov', 1105, 'late', 28), row(1049, 'Corner Street Books', '4 Dec', 73.9, 'late', 24), row(1052, 'Lindqvist Architects', '10 Dec', 457.25, 'late', 18),
+    row(1055, 'Tran Property Management', '14 Dec', 2415.8, 'late', 14), row(1057, 'Riverside Dental', '18 Dec', 96.5, 'late', 10), row(1058, 'Mount Albert Community Sports and Recreation Association', '21 Dec', 318, 'late', 7),
+    row(1056, 'Harbour Cafe Group', '14 Dec', 186.4, 'paid'), row(1054, 'Raman Physiotherapy', '11 Dec', 228, 'paid', 0, 'quarter'), row(1050, 'Bellbird Primary School', '4 Dec', 642.15, 'paid')];
+  const LAST = { 'Harbour Cafe Group': ['Coffee cups and napkins', 186.4], 'Okafor & Partners Accounting': ['Desk chairs', 1240], 'Bellbird Primary School': ['Paper and markers', 642.15], 'City Library Service': ['Label rolls', 1105], 'Riverside Dental': ['Printer paper', 96.5], 'Tran Property Management': ['Filing cabinets', 2415.8] };
+  const EVERY = { week: ['Every week', '4 Jan 2027', 'then every Monday'], month: ['Every month', '28 Jan 2027', 'then on the 28th of each month'], quarter: ['Every 3 months', '28 Mar 2027', 'then every 3 months'] };
+  const app = { rows: [], filter: 'all', view: 'list', next: 1062, fresh: 0 };
+  const GROUPS = [['all', 'All', () => true], ['unpaid', 'Unpaid', (r) => r.status === 'sent' || r.status === 'late'], ['late', 'Overdue', (r) => r.status === 'late'], ['repeat', 'Repeating', (r) => r.repeats]];
+  const tell = (name, detail) => document.dispatchEvent(new CustomEvent(`app:${name}`, { detail }));
+  const reminder = (r) => r.status !== 'late' ? '' : r.reminded ? `<span class="did">${ui.icon('check', 'sm')}Reminded today</span>` : `<button class="ui-btn ui-btn--sm" data-remind="${r.no}" aria-label="Remind ${ui.escape(r.who)}">Remind</button>`;
+  const badge = (r) => r.status === 'late' ? `<span class="ui-badge ui-badge--bad">${r.late} days late</span>` : `<span class="ui-status${r.status === 'paid' ? ' ui-status--done' : r.status === 'sent' ? ' ui-status--part' : ''}">${{ paid: 'Paid', sent: 'Sent', draft: 'Draft' }[r.status]}</span>`;
+  function drawFigs() {
+    if (!id('figs').children.length) id('figs').innerHTML = GROUPS.map(([k, n], i) => `<button class="ui-fig" role="tab" data-value="${k}" aria-selected="${!i}" aria-controls="rows-box"><b></b><span>${n}</span></button>`).join('');
+    GROUPS.forEach(([k, , test]) => { const t = $(`[data-value="${k}"]`, id('figs')); const n = app.rows.filter(test).length; $('b', t).textContent = n; t.classList.toggle('ui-fig--bad', k === 'late' && n > 0); t.setAttribute('aria-selected', k === app.filter); t.tabIndex = k === app.filter ? 0 : -1; });
+  }
+  function drawRows() {
+    const test = GROUPS.find(([k]) => k === app.filter)[2];
+    id('rows').innerHTML = app.rows.filter(test).map((r) => `<tr data-no="${r.no}"${r.no === app.fresh ? ' class="is-fresh"' : ''}><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select invoice ${r.no}, ${ui.escape(r.who)}"></td><td data-m="title"><span class="ui-two ui-two--wrap"><span>${ui.escape(r.who)}</span><small>INV-${r.no}${r.repeats ? `, repeats ${EVERY[r.repeats][0].toLowerCase()}` : ''}</small></span></td><td data-m="meta">${r.due}</td><td data-m="status">${badge(r)}</td><td data-m="status-end" class="is-num">${reminder(r)}</td><td class="is-num" data-m="end">${ui.money(r.amt)}</td></tr>`).join('');
+    const empty = !id('rows').children.length; $('.ui-tablewrap').hidden = empty; id('none').hidden = !empty; $('b', id('none')).textContent = app.rows.length ? 'Nothing here' : 'No invoices yet'; $('span', id('none')).textContent = app.rows.length ? 'Press All to see every invoice.' : 'Press New invoice to write the first one.';
+    unselect();
+  }
+  function unselect() { $$('.ui-check', id('rows')).forEach((c) => { c.checked = false; }); const one = $('.ui-check', id('rows')); if (one) { one.checked = true; one.click(); } else id('bulk').hidden = true; } // the click tells the kit's selection bar
+  const setFilter = (k) => { app.filter = k; drawFigs(); drawRows(); };
+  function remind(list) {
+    list.forEach((no) => { const r = app.rows.find((x) => x.no === no), cell = $(`tr[data-no="${no}"] [data-m="status-end"]`); r.reminded = true; if (cell) cell.innerHTML = reminder(r); });
+  }
+  function show(view, keep) {
+    app.view = view; id('list').hidden = view !== 'list'; id('edit').hidden = view !== 'edit'; if (!keep) scrollTo(0, 0); tell('view', view);
+  }
+  function clearForm() { id('form').reset(); $$('#form input').forEach((i) => { i.value = ''; }); sayRepeat(); wrong(false); id('who-h').hidden = true; }
+  const wrong = (on) => { id('who-e').hidden = !on; on ? id('who').setAttribute('aria-invalid', true) : id('who').removeAttribute('aria-invalid'); };
+  function sayRepeat() { const e = EVERY[id('rep').value]; id('rep-h').textContent = e ? `Next draft on ${e[1]}, ${e[2]}. You check it before it goes.` : 'For things you bill again and again, such as rent or supplies.'; }
+  function pick(who) { const last = LAST[who]; id('who').value = who; wrong(false); if (last && !id('what').value) { id('what').value = last[0]; id('amt').value = last[1].toFixed(2); id('who-h').hidden = false; } }
+  function openForm(focus = true) { clearForm(); show('edit'); if (focus) id('who').focus(); }
+  function autoText() { id('auto-t').textContent = id('auto-on').checked ? 'On. Customers get a reminder 3 days after the due date, then every 7 days.' : 'Off. Late invoices wait until you press Remind.'; }
+  function reset() { app.rows = START.map((r) => ({ ...r })); app.fresh = 0; app.next = 1062; id('auto-on').checked = false; autoText(); clearForm(); setFilter('all'); show('list'); }
+
+  id('who').innerHTML = `<option value="">Choose a customer</option>${Object.keys(LAST).sort().map((n) => `<option>${ui.escape(n)}</option>`).join('')}`;
+  document.addEventListener('ui:change', (e) => { if (e.target.closest?.('#figs')) { const k = e.detail.value; if (k !== app.filter) { setFilter(k); tell('filter', k); } } });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-remind]'), link = e.target.closest('a[href="#invoices"], a[href="#x"]');
+    if (link) { e.preventDefault(); if (link.getAttribute('href') === '#invoices') { const d = link.closest('dialog'); if (d) ui.close(d); if (app.view !== 'list') { show('list'); id('new').focus({ preventScroll: true, focusVisible: e.detail === 0 }); } } }
+    if (b) { const no = +b.dataset.remind, next = $(`tr[data-no="${no}"]`).nextElementSibling; remind([no]); ui.say('Reminder sent'); ($('[data-remind]', next ?? id('rows')) ?? $('.ui-check', id('rows'))).focus({ preventScroll: true, focusVisible: e.detail === 0 }); tell('remind', { many: false }); }
+  });
+  id('bulk-remind').onclick = () => {
+    const nos = $$('tr:has(.ui-check:checked)', id('rows')).map((t) => +t.dataset.no), due = nos.filter((n) => { const r = app.rows.find((x) => x.no === n); return r.status === 'late' && !r.reminded; });
+    remind(due); unselect(); id('figs').querySelector('[aria-selected="true"]').focus({ preventScroll: true });
+    ui.toast(due.length ? `${due.length} ${due.length === 1 ? 'reminder' : 'reminders'} sent` : 'Nothing sent. These are not late, or were reminded today.', { kind: due.length ? 'good' : 'info' }); if (due.length) tell('remind', { many: due.length > 1 });
+  };
+  document.addEventListener('ui:select', () => { const n = $$('#rows tr:has(.ui-check:checked) [data-remind]').length; id('bulk-remind').textContent = n > 1 ? `Send ${n} reminders` : 'Send reminder'; });
+  id('auto-on').onchange = () => { autoText(); tell('auto', id('auto-on').checked); };
+  id('new').onclick = () => openForm();
+  id('who').onchange = () => { if (id('who').value) pick(id('who').value); tell('who', id('who').value); };
+  id('rep').onchange = () => { sayRepeat(); tell('rep', id('rep').value); };
+  id('cancel').onclick = () => {
+    const was = ['who', 'what', 'amt', 'rep'].map((k) => id(k).value); show('list'); id('new').focus();
+    if (was.some(Boolean)) ui.toast('Invoice not saved', { kind: 'info', action: 'Bring it back', onAction() { openForm(); ['who', 'what', 'amt', 'rep'].forEach((k, i) => { id(k).value = was[i]; }); sayRepeat(); tell('back'); } });
+  };
+  id('form').onsubmit = (e) => {
+    e.preventDefault(); const who = id('who').value; if (!who) { wrong(true); id('who').focus(); tell('refused'); return; }
+    const r = row(app.next++, who, 'Not sent', parseFloat(id('amt').value.replace(/[$,\s]/g, '')) || 0, 'draft', 0, id('rep').value || undefined); app.rows.unshift(r); app.fresh = r.no; setFilter('all'); show('list'); id('new').focus({ preventScroll: true });
+    if (!tell.quiet) ui.toast(`Draft INV-${r.no} saved`); tell('saved', r);
+  };
+
+  /* ---- the card that points ---- */
+  const seen = (el) => !!el && el.offsetParent !== null, first = (sel) => $$(sel).find(seen);
+  const ring = Object.assign(document.createElement('div'), { className: 'ring' }), card = Object.assign(document.createElement('div'), { className: 'coach', tabIndex: -1 });
+  ring.setAttribute('popover', 'manual'); card.setAttribute('popover', 'manual'); card.setAttribute('role', 'dialog'); document.body.append(ring);
+  const coach = {
+    now: null,
+    /** o: target() gives an element or several, host() where the card stands in the page order, html, sides, escape(), focus */
+    show(o) {
+      coach.hide(); coach.now = o; const t = coach.targets(); if (!t.length) return coach.hide();
+      card.innerHTML = o.html; card.setAttribute('aria-label', $('h2', card).textContent); (o.host?.() ?? t.at(-1).parentElement).append(card);
+      if (!o.bare) ring.showPopover(); card.showPopover(); for (const el of [ring, card]) { el.classList.remove('is-new'); void el.offsetWidth; el.classList.add('is-new'); }
+      const narrow = innerWidth < 640; $('main').style.paddingBottom = narrow ? `${card.offsetHeight + 32}px` : ''; coach.reach(o.still); coach.place(); if (o.focus) card.focus({ preventScroll: true, focusVisible: false });
+      ui.say(o.say ?? $$('h2, p', card).map((x) => x.textContent).join('. '));
+    },
+    hide() { coach.now = null; if (card.matches(':popover-open')) card.hidePopover(); if (ring.matches(':popover-open')) ring.hidePopover(); $('main').style.paddingBottom = ''; },
+    get open() { return !!coach.now; },
+    targets() { return [coach.now?.target()].flat().filter(seen); },
+    box() { const b = coach.targets().map((t) => t.getBoundingClientRect()); if (!b.length) return null; const l = Math.min(...b.map((r) => r.left)), t = Math.min(...b.map((r) => r.top)), r = Math.max(...b.map((x) => x.right)), d = Math.max(...b.map((x) => x.bottom)); return { left: l, top: t, right: r, bottom: d, width: r - l, height: d - t }; },
+    /** Bring the target into the free part of the screen, only if it is not there already. */
+    reach(still) {
+      const b = coach.box(), top = innerWidth < 860 ? 72 : 16, end = innerHeight - card.offsetHeight - (innerWidth < 640 ? 32 : 40); if (!b || (b.top >= top && b.bottom <= end)) return;
+      const by = b.height > end - top || b.top < top ? b.top - top : b.bottom - end; scrollBy({ top: by, behavior: still || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    },
+    place() {
+      if (!coach.now) return; const b = coach.box(); if (!b) return coach.now.lost ? coach.now.lost() : coach.hide();
+      const top = innerWidth < 860 ? 56 : 0, narrow = innerWidth < 640, w = card.offsetWidth, h = card.offsetHeight, floor = narrow ? innerHeight - h - 12 : innerHeight, away = b.bottom < top + 8 || b.top > floor - 8, pad = coach.now.pad ?? 4;
+      Object.assign(ring.style, { left: `${b.left - pad}px`, top: `${b.top - pad}px`, width: `${b.width + pad * 2}px`, height: `${b.height + pad * 2}px`, boxSizing: 'border-box', visibility: away || (narrow && b.top - pad < top) ? 'hidden' : '' });
+      const back = $('[data-back]', card); if (back) back.hidden = !away;
+      if (narrow || away) { card.dataset.side = 'dock'; card.style.left = `${innerWidth - w - 24}px`; card.style.top = `${innerHeight - h - 24}px`; return; }
+      const gap = 12 + pad, fits = { bottom: b.bottom + gap + h < innerHeight - 8, top: b.top - gap - h > 8, right: b.right + gap + w < innerWidth - 8, left: b.left - gap - w > 8 };
+      const order = [...(coach.now.sides ?? []), 'bottom', 'right', 'left', 'top'], side = order.find((s) => fits[s]) ?? 'dock', clamp = (n, a, z) => Math.max(a, Math.min(n, z)); card.dataset.side = side;
+      if (side === 'dock') { card.style.left = `${innerWidth - w - 24}px`; card.style.top = `${innerHeight - h - 24}px`; return; }
+      const flat = side === 'top' || side === 'bottom', cx = b.left + Math.min(b.width / 2, 60), cy = b.top + Math.min(b.height / 2, 40);
+      const x = flat ? clamp(cx - 28, 12, innerWidth - w - 12) : side === 'right' ? b.right + gap : b.left - gap - w, y = flat ? (side === 'bottom' ? b.bottom + gap : b.top - gap - h) : clamp(cy - 28, 12, innerHeight - h - 12);
+      card.style.left = `${x}px`; card.style.top = `${y}px`; card.style.setProperty('--ax', flat ? `${clamp(cx - x, 16, w - 16)}px` : side === 'right' ? '0px' : '100%'); card.style.setProperty('--ay', flat ? (side === 'bottom' ? '0px' : '100%') : `${clamp(cy - y, 16, h - 16)}px`);
+    },
+  };
+  addEventListener('scroll', () => coach.place(), true); addEventListener('resize', () => coach.place()); addEventListener('load', () => setTimeout(() => coach.place(), 60)); new ResizeObserver(() => coach.place()).observe($('main'));
+  card.addEventListener('click', (e) => { if (e.target.closest('[data-back]')) { coach.reach(); card.focus({ preventScroll: true, focusVisible: false }); } });
+  const busy = () => !!$('dialog[open], .ui-menu:popover-open, .ui-popover:popover-open');
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && coach.now && !busy()) { e.preventDefault(); coach.now.escape?.(); } });
+  const X = '<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-act="close" aria-label="Close"><i data-ui-icon="x"></i></button>', BACK = '<button class="ui-btn ui-btn--link" type="button" data-back hidden>Go back to it</button>';
+
+  /* ---- the panel ---- */
+  const TOPICS = {
+    repeat: { title: 'Make an invoice repeat', words: 'recurring monthly subscription schedule', on: 'edit', lead: 'For anything you bill again and again. We prepare a draft each time, and you send it.', steps: [
+      ['Press <b>New invoice</b> on the Invoices page.', 'list', () => first('#new')], ['Choose the <b>customer</b>. Their last invoice is filled in.', 'edit', () => first('#f-who .ui-select')], ['Set <b>Repeat</b> to how often you bill.', 'edit', () => first('#f-rep .ui-select')], ['Press <b>Save draft</b>. The first one is ready to send now.', 'edit', () => first('#save')]] },
+    change: { title: 'Change or stop a repeat invoice', words: 'recurring cancel end pause', on: 'edit', lead: 'Drafts that are already made stay as they are.', steps: [['Press <b>Repeating</b> above the list.', 'list', () => first('#figs [data-value="repeat"]')], ['Open the invoice and choose <b>Does not repeat</b>.', 'edit', () => first('#f-rep .ui-select')]] },
+    remind: { title: 'Remind late customers', words: 'overdue unpaid chase reminder late pay', on: 'list', lead: 'A reminder is an email with the invoice and a button to pay.', steps: [['Press <b>Overdue</b> to see who is late.', 'list', () => first('#figs [data-value="late"]')], ['Tick the invoices, or press <b>Remind</b> on one of them.', 'list', () => first('#rows [data-remind]')], ['To never do this by hand, turn on <b>Automatic reminders</b>.', 'list', () => first('#auto')]] },
+    paid: { title: 'Find out who has paid', words: 'payment status received money', on: 'list', lead: 'Invoices turn to Paid when the money reaches your bank account.', steps: [['Press <b>Unpaid</b> to see what is still open.', 'list', () => first('#figs [data-value="unpaid"]')]] },
+    deposit: { title: 'Ask for a deposit', words: 'part payment upfront', on: 'edit', lead: 'Send an invoice for the first part, and one for the rest.', steps: [['Enter the first part as the <b>amount</b>.', 'edit', () => first('#amt')]] } };
+  const help = { open: false, view: 'topics', topic: null, q: '' }, small = () => innerWidth < 860;
+  const list = (keys) => `<ul class="topics">${keys.map((k) => `<li><button type="button" data-topic="${k}"><span>${ui.mark(TOPICS[k].title, help.q)}</span>${ui.icon('chevron-right', 'sm')}</button></li>`).join('')}</ul>`;
+  const ask = '<div class="end"><p class="ui-muted" style="margin:0">Still stuck?</p><button class="ui-btn" type="button" data-go="ask" style="justify-self:start"><i data-ui-icon="chat"></i>Ask a person</button></div>';
+  const PAGE = { list: 'Invoices', edit: 'New invoice' };
+  function draw(focus) {
+    const b = id('hp-body'), t = TOPICS[help.topic]; ringOff(); id('hp-back').hidden = help.view === 'topics' || help.view === 'failed'; id('hp-find').hidden = help.view === 'ask' || help.view === 'sent' || help.view === 'failed';
+    id('hp-t').textContent = { topics: 'Help', topic: t?.title, ask: 'Ask a person', sent: 'Question sent', failed: 'Help' }[help.view];
+    if (help.view === 'topics' && help.q) { const hits = Object.keys(TOPICS).filter((k) => ui.matches(`${TOPICS[k].title} ${TOPICS[k].words}`, help.q)); b.innerHTML = hits.length ? `<h3>${hits.length} ${hits.length === 1 ? 'topic' : 'topics'}</h3>${list(hits)}${ask}` : `<p>No help topic for “${ui.escape(help.q)}”.</p><button class="ui-btn" type="button" data-go="ask"><i data-ui-icon="chat"></i>Ask a person instead</button>`; help.missed = hits.length ? '' : help.q; ui.say(hits.length ? `${hits.length} topics` : 'No topics'); }
+    else if (help.view === 'topics') { const here = Object.keys(TOPICS).filter((k) => TOPICS[k].on === app.view); b.innerHTML = `<h3>For this page: ${PAGE[app.view]}</h3>${list(here)}<h3>More about invoices</h3>${list(Object.keys(TOPICS).filter((k) => !here.includes(k)))}${ask}`; }
+    else if (help.view === 'topic') b.innerHTML = `<p>${t.lead}</p><ol class="how">${t.steps.map(([text], i) => `<li><p>${text}</p><button class="ui-btn ui-btn--sm" type="button" data-show="${i}" aria-label="Show me step ${i + 1}">Show me</button></li>`).join('')}</ol><div class="end" id="rate"><div class="ui-row ui-row--wrap"><span class="ui-muted">Did this help?</span><button class="ui-btn ui-btn--sm" type="button" data-rate="yes">Yes</button><button class="ui-btn ui-btn--sm" type="button" data-rate="no">No</button></div></div>`;
+    else if (help.view === 'ask') b.innerHTML = `<form id="ask-f" class="ui-stack" novalidate><p class="ui-muted" style="margin:0">Answers come by email, usually within 2 hours on weekdays.</p><div class="ui-field"><label class="ui-label" for="ask-q">Your question</label><textarea class="ui-textarea" id="ask-q" rows="4" aria-describedby="ask-e">${ui.escape(help.missed ?? '')}</textarea><p class="ui-error" id="ask-e" hidden><i data-ui-icon="alert sm"></i><span>Write your question first</span></p></div><label class="ui-choice"><input class="ui-check" type="checkbox" checked><span class="ui-choice__text"><span>Say which page I am on</span><span class="ui-small ui-muted">${PAGE[app.view]}${t ? `, reading “${t.title}”` : ''}</span></span></label><button class="ui-btn ui-btn--primary" style="justify-self:start">Send question</button></form>`;
+    else if (help.view === 'sent') b.innerHTML = '<p>We answer by email, usually within 2 hours on weekdays. You can keep working.</p><button class="ui-btn" type="button" data-go="topics">Back to help topics</button>';
+    else b.innerHTML = '<p>Help could not be loaded. Your invoice is not affected.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" data-go="topics"><i data-ui-icon="refresh"></i>Try again</button><button class="ui-btn ui-btn--ghost" type="button" data-go="ask">Ask a person</button></div>';
+    b.scrollTop = 0; if (focus) id('hp-t').focus({ preventScroll: true, focusVisible: false });
+  }
+  function size(on) { id('hp').classList.toggle('is-small', on); id('hp-fold').setAttribute('aria-expanded', !on); id('hp-fold').setAttribute('aria-label', on ? 'Make help larger' : 'Make help smaller'); if (!on && help.topic && help.view === 'topic') id('hp-t').textContent = TOPICS[help.topic].title; }
+  function toggle(on, focus) { help.open = on; id('hp').hidden = !on; id('work').classList.toggle('has-help', on); $$('[data-help]').forEach((x) => x.setAttribute('aria-expanded', on)); if (on) { size(false); draw(focus); } else { ringOff(); if (help.view === 'sent') help.view = 'topics'; } }
+  const shut = () => { toggle(false); first('[data-help]').focus({ preventScroll: true, focusVisible: false }); };
+  /* the ring only: the words are in the panel already */
+  let mark = null, off; function ringOff() { clearTimeout(off); mark = null; if (ring.matches(':popover-open')) ring.hidePopover(); $$('.how .is-shown').forEach((x) => x.classList.remove('is-shown')); }
+  function ringAt() { const t = mark?.(); if (!t) return; const b = t.getBoundingClientRect(), lid = small() ? id('hp').getBoundingClientRect().top : innerHeight; Object.assign(ring.style, { left: `${b.left - 5}px`, top: `${b.top - 5}px`, width: `${b.width + 10}px`, height: `${b.height + 10}px`, boxSizing: 'border-box', visibility: b.bottom > lid || b.top < (small() ? 56 : 0) ? 'hidden' : '' }); }
+  function showMe(i) {
+    const [text, view, target] = TOPICS[help.topic].steps[i]; if (app.view !== view) show(view, true);
+    ringOff(); $$('.how li')[i].classList.add('is-shown'); if (small()) { size(true); id('hp-fold').focus({ preventScroll: true, focusVisible: false }); id('hp-t').innerHTML = `${i + 1}. ${text}`; }
+    const t = target(); if (!t) { ui.say('This is not on the page right now'); return ui.toast('This is not on the page right now', { kind: 'info' }); }
+    mark = target; const b = t.getBoundingClientRect(), lid = small() ? id('hp').getBoundingClientRect().top : innerHeight; if (b.top < 80 || b.bottom > lid - 24) scrollBy({ top: b.top - lid / 2, behavior: 'instant' });
+    ring.classList.remove('is-new'); ring.showPopover(); void ring.offsetWidth; ring.classList.add('is-new'); ringAt(); ui.say(`Marked on the page: ${t.textContent.trim().slice(0, 40)}`); off = setTimeout(ringOff, 8000);
+  }
+  addEventListener('scroll', ringAt, true); addEventListener('resize', ringAt); new ResizeObserver(ringAt).observe($('main'));
+  id('hp-q').addEventListener('input', () => { help.q = id('hp-q').value.trim(); help.view = 'topics'; draw(); });
+  document.addEventListener('click', (e) => {
+    const t = (s) => e.target.closest(s); if (t('[data-help]')) return help.open ? shut() : toggle(true, true); if (t('#hp-x')) return shut(); if (t('#hp-fold')) { const on = !id('hp').classList.contains('is-small'); return size(on); }
+    if (t('[data-topic]')) { help.topic = t('[data-topic]').dataset.topic; help.view = 'topic'; return draw(true); } if (t('[data-go]')) { help.view = t('[data-go]').dataset.go; if (help.view === 'topics') help.topic = null; draw(true); if (help.view === 'ask') id('ask-q').focus(); return; }
+    if (t('[data-show]')) return showMe(+t('[data-show]').dataset.show); if (t('[data-rate]')) { const yes = t('[data-rate]').dataset.rate === 'yes'; id('rate').innerHTML = yes ? '<p class="ui-muted" style="margin:0" tabindex="-1">Thank you.</p>' : ask; (yes ? $('p', id('rate')) : $('button', id('rate'))).focus({ focusVisible: false }); return; }
+    if (mark && !t('#hp') && mark()?.contains(e.target)) ringOff();
+  });
+  document.addEventListener('submit', (e) => { if (e.target.id !== 'ask-f') return; e.preventDefault(); if (!id('ask-q').value.trim()) { id('ask-e').hidden = false; id('ask-q').setAttribute('aria-invalid', true); return id('ask-q').focus(); } help.view = 'sent'; help.q = ''; id('hp-q').value = ''; draw(true); });
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || $('dialog[open]')) return; if (mark) ringOff(); else if (help.open && id('hp').contains(document.activeElement) && !(document.activeElement.id === 'hp-q' && id('hp-q').value)) shut(); });
+  document.addEventListener('app:view', () => { if (help.open && help.view === 'topics' && !help.q) draw(); }); // an article stays; the list of topics follows the page
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; reset(); Object.assign(help, { view: 'topics', topic: null, q: '', missed: '' }); id('hp-q').value = ''; if (s !== 'topics-for-this-page') openForm(false);
+    if (s === 'default') { help.view = 'topic'; help.topic = 'repeat'; } if (s === 'searching') help.q = 'late'; if (s === 'nothing-found') help.q = 'gift card'; if (s === 'ask-a-person') help.view = 'ask'; if (s === 'did-not-load') help.view = 'failed'; id('hp-q').value = help.q; id('hp-q').dispatchEvent(new Event('change', { bubbles: true }));
+    toggle(s !== 'closed'); if (s === 'default') queueMicrotask(() => { if (!small()) showMe(2); });
+  });
+}
+</script>
+</body>
+</html>

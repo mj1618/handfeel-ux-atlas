@@ -95,7 +95,7 @@ The state stands under the name of the step. Buttons go under their text. Shelf 
 
 ## Also consider
 
-- [Packing queue with a van line](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/courier-cut-off-line.md) in Orders and dispatch: A line in the packing queue shows which orders will still make today's van.
+- [Packing queue with cut-off line](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/courier-cut-off-line.md) in Orders and dispatch: A line in the packing queue shows which orders will still make today's van.
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Full-screen packing mode](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/full-screen-packing-mode.md): One box fills the screen; press each item as it goes in, print, next box.
 - [Batch picking list](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/batch-picking.md) in Orders and dispatch: Fetch items for 20 orders in one walk; the screen says which box gets how many.

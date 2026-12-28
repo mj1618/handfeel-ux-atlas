@@ -15,7 +15,7 @@
   .scope { margin: 0; color: var(--text-muted); flex-basis: 100%; }
   .ctl { display: flex; flex-wrap: wrap; gap: 8px; } .ctl .ui-select { width: auto; }
   .chart { position: relative; margin: 0; min-width: 0; border-radius: 4px; } .chart:focus-visible { outline-offset: 4px; }
-  .chart svg { display: block; width: 100%; overflow: visible; } .chart .then { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; stroke-linejoin: round; } .chart .goal { stroke: var(--text); stroke-width: 1; stroke-dasharray: 6 4; }
+  .chart svg { display: block; width: 100%; overflow: visible; } .chart .then { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; stroke-linejoin: round; } .chart .goal { stroke: var(--text); stroke-width: 1; stroke-dasharray: 6 4; } .chart .goal-name { paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
   .chart .mark { stroke: var(--text-muted); stroke-width: 1; } .chart .cross { stroke: var(--line-field); stroke-width: 1; }
   .chart .ui-chart__tip { z-index: 3; white-space: nowrap; } .chart .ui-chart__tip .was::before { background: none; border-top: 2px dashed var(--text-muted); height: 0; border-radius: 0; }
   .key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 6px; } .key i { width: 14px; border-top: 2px solid var(--_s, var(--c1)); } .key .was i { border-top-style: dashed; border-color: var(--text-muted); }
@@ -141,6 +141,7 @@ function range(S) {
 }
 const scopeText = (R) => `${R.text}${R.then ? ', compared with ' + R.thenText : ''}.${R.grain === 'hour' ? ' The day is not over.' : ''}`;
 const enough = (m, t) => m === 'rate' ? t.v >= 100 : m === 'basket' ? t.o > 0 : true;
+const wasText = (c, m, t) => (c.text === '–' ? '' : c.text + ', ') + 'was ' + show(m, t).replace('Too', 'too');
 const show = (m, t) => enough(m, t) ? METRICS[m].fmt(METRICS[m].of(t)) : 'Too few';
 function change(m, now, then) { // colour only for a fall of a tenth or more, on at least 300 visits
   if (!then) return { text: '', cls: '' };
@@ -160,12 +161,14 @@ function controls(S, change, { today = true, none = true } = {}) {
   el.innerHTML = `<span class="ui-select"><select aria-label="Period" data-c="period">${PERIOD_ORDER.filter((k) => today || k !== 'today').map((k) => `<option value="${k}"${k === String(S.period) ? ' selected' : ''}>${periods[k]}</option>`).join('')}</select></span><span class="ui-select"><select aria-label="Compare with" data-c="vs">${opts(none ? against : { before: against.before, year: against.year }, S.vs)}</select></span>`;
   el.onchange = (e) => { S[e.target.dataset.c] = e.target.value; change(); ui.say(scopeText(range(S))); };
 }
-/* The choices live in the address, so a reload or a copied link shows the same page. */
-const keep = (S) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(S)) if (k === 'only') for (const [d, i] of Object.entries(v)) p.set('only-' + d, i); else if (v != null && typeof v !== 'object') p.set(k, v); try { history.replaceState(null, '', location.pathname + location.search + '#' + p); } catch { } };
+/* The choices live in the address: a reload or a copied link shows the same page, and Back takes back the last choice. Quick steps (arrow keys) count as one. */
+let kept = 0;
+const keep = (S) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(S)) if (k === 'only') for (const [d, i] of Object.entries(v)) p.set('only-' + d, i); else if (v != null && typeof v !== 'object') p.set(k, v); const to = '#' + p, step = kept && Date.now() - kept > 500; kept ||= 1; if (to === location.hash) return; kept = Date.now(); try { history[step ? 'pushState' : 'replaceState'](null, '', location.pathname + location.search + to); } catch { } };
+const onBack = (S, redraw) => addEventListener('popstate', () => { if (!location.hash.includes('period=')) return; for (const k in S) S[k] = k === 'only' ? {} : ''; recall(S); redraw(); ui.say(['Back', onlyText(S.only || {}), scopeText(range(S))].filter(Boolean).join('. ')); if (document.activeElement === document.body) { const h = document.querySelector('h1'); h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true }); } });
 const recall = (S) => { for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k.startsWith('only-')) S.only[k.slice(5)] = +v; else if (k in S) S[k] = v; return S; };
 const howButton = (m) => `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-popover="how" data-how="${m}">How it is counted</button>`;
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-how]'); if (b) { const m = METRICS[b.dataset.how]; document.getElementById('how').innerHTML = `<p style="margin:0 0 6px"><b>${m.name}</b></p><ul style="margin:0;padding-left:18px;display:grid;gap:4px">${m.how.map((t) => `<li>${t}</li>`).join('')}</ul>`; }
-  const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(a.dataset.away + ' is another page. This demo is about Analytics.'); } }, true);
+  const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(a.dataset.away + ' is another page. This demo is about Analytics.'); } else if (e.target.closest('a[href="#analytics"]')) e.preventDefault(); }, true);
 
 /* ---- One line chart for all: hover or arrow keys for the values, marks for what happened ---- */
 function lineChart(el, o) {
@@ -185,8 +188,11 @@ function lineChart(el, o) {
     let g = ''; for (let v = 0; v <= max + 1e-9; v += step) g += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - Rr}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${o.axis(v)}</text>`;
     const room = Math.floor((W - L - Rr) / (n > 7 && n < 16 ? 52 : 74)), every = n === 28 ? (W < 480 ? 14 : 7) : Math.max(1, Math.ceil(n / room)); o.points.forEach((p, i) => { if (i % every === 0) g += `<text class="ui-chart__tick" x="${i ? x(i) : x(i) - 4}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${p.label}</text>`; });
     const path = (v) => { let d = '', pen = 0; v.forEach((a, i) => { if (a == null) { pen = 0; return; } d += (pen ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(a).toFixed(1); pen = 1; }); return d; };
-    if (o.goal) g += `<line class="goal" x1="${L}" x2="${W - Rr}" y1="${y(o.goal)}" y2="${y(o.goal)}"/><text class="ui-chart__label" x="${L + 6}" y="${y(o.goal) + (o.lines[0].values[0] >= o.goal ? 16 : -6)}">Target ${fmt(o.goal)}</text>`;
+    let late = ''; if (o.goal) { // the name of the target stands where the line does not run through it
+      const v = o.lines[0].values, hits = ([a, b]) => v.some((_, i) => i && Array.from({ length: 13 }, (_, k) => k / 12).some((k) => { const px = x(i - 1) + (x(i) - x(i - 1)) * k, py = y(v[i - 1]) + (y(v[i]) - y(v[i - 1])) * k; return (a ? px > W - Rr - 112 : px < L + 112) && py > y(o.goal) + b - 13 && py < y(o.goal) + b + 5; })), spots = [[0, 16], [0, -6], [1, 16], [1, -6]], [end, dy] = spots.find((p) => !hits(p)) || spots[0];
+      g += `<line class="goal" x1="${L}" x2="${W - Rr}" y1="${y(o.goal)}" y2="${y(o.goal)}"/>`; late = `<text class="ui-chart__label goal-name" x="${end ? W - Rr - 6 : L + 6}" y="${y(o.goal) + dy}" text-anchor="${end ? 'end' : 'start'}">Target ${fmt(o.goal)}</text>`; }
     o.points.forEach((p, i) => { if (p.event) { const right = x(i) < W - 130; g += `<line class="mark" x1="${x(i)}" x2="${x(i)}" y1="${T - 12}" y2="${H - B}"/><text class="ui-chart__label" x="${x(i) + (right ? 6 : -6)}" y="${T - 8}" text-anchor="${right ? 'start' : 'end'}">${EVENT.name}, ${short(EVENT.day)}</text>`; } });
+    g += late;
     if (o.then) g += `<path class="then" d="${path(o.then.values)}"/>`;
     o.lines.forEach((l) => g += `<path class="ui-chart__line ui-s${l.colour}" d="${path(l.values)}"/>`);
     if (Rr > 100) { const at = o.lines.map((l) => ({ l, y: y([...l.values].reverse().find((v) => v != null) || 0) + 4 })).sort((a, b) => a.y - b.y); at.forEach((a, i) => { if (i && a.y - at[i - 1].y < 16) a.y = at[i - 1].y + 16; }); const over = at.length ? at.at(-1).y - (H - B + 4) : 0; if (over > 0) at.forEach((a) => a.y -= over); at.forEach((a) => g += `<text class="ui-chart__label" x="${W - Rr + 8}" y="${a.y}">${ui.escape(a.l.name.length > 18 ? a.l.name.slice(0, 17) + '…' : a.l.name)}</text>`); }
@@ -229,7 +235,7 @@ function drawAll() {
   const limits = Object.entries(S.only).map(([k, i]) => DIMS[k].parts[i]);
   $('title').textContent = M.name + (by ? ` by ${DIMS[by].name.toLowerCase()}` : ''); $('scope').textContent = (limits.length ? `Only ${limits.join(', ')}. ` : '') + scopeText(R);
   $('changetext').textContent = 'Change: ' + M.name + (by ? ` by ${DIMS[by].name.toLowerCase()}` : ', one line') + (limits.length ? `, ${limits.length} limit${limits.length > 1 ? 's' : ''}` : '');
-  const c = change(m, now, then); $('answer').innerHTML = `<b>${show(m, now)}</b><span class="chg ${c.cls}">${then ? `${c.text}, was ${show(m, then)}` : ''}</span><span class="ui-muted ui-small">${by ? 'All together' : M.line}</span>`; $('howat').innerHTML = howButton(m);
+  const c = change(m, now, then); $('answer').innerHTML = `<b>${show(m, now)}</b><span class="chg ${c.cls}">${then ? wasText(c, m, then) : ''}</span><span class="ui-muted ui-small">${by ? 'All together' : M.line}</span>`; $('howat').innerHTML = howButton(m);
   $('grain').hidden = S.period === 'today' || S.period === '7'; $('grain').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.value === R.grain));
   const few = !enough(m, now) || !now.v; $('few').hidden = !few; if (few) $('answer').innerHTML = '<b>Too few visits</b>'; $('grain').hidden ||= few; $('copy').hidden = few; $('line').hidden = few; $('tablewrap').hidden = few;
   if (few) { $('few').innerHTML = `<div class="ui-empty"><h3>Only ${whole(now.v)} ${now.v === 1 ? 'visit matches' : 'visits match'}</h3><p>${M.name} needs at least 100 visits. Take a limit off, or choose a longer period.</p><div class="ui-empty__actions">${Object.entries(S.only).map(([k, i]) => `<button class="ui-btn" data-un="${k}">Remove ${DIMS[k].parts[i]}</button>`).join('')}</div></div>`; return; }
@@ -265,7 +271,7 @@ $('table').onclick = (e) => { const o = e.target.closest('[data-only]'), l = e.t
 document.getElementById('asks').onclick = (e) => { const a = e.target.closest('[data-ask]'); if (a) { [S.metric, S.by] = a.dataset.ask.split('|'); S.only = {}; again(); } };
 $('copy').onclick = () => { navigator.clipboard?.writeText(location.href).catch(() => { }); ui.toast('Link copied. It opens with the same measure, split and period.'); };
 $('change').onclick = () => { $('sheetbody').append($('setup')); ui.open('sheet', $('change')); }; $('sheet').addEventListener('close', () => $('sheet').closest('body').querySelector('.ui-page').prepend($('setup')));
-controls(S, drawAll); drawAll();
+controls(S, drawAll); drawAll(); onBack(S, () => { hidden.clear(); allParts = false; controls(S, drawAll); drawAll(); });
 </script>
 </body>
 </html>

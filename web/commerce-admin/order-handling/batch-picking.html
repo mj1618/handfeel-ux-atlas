@@ -29,7 +29,7 @@
   .grid button { border: 2px solid var(--accent); background: var(--surface); color: var(--text); cursor: pointer; } .grid .no { font-variant-numeric: tabular-nums; font-size: var(--fs-13); } .grid .plus { font-size: 24px; line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .grid small { grid-column: 1 / -1; font-size: 12px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .grid button[aria-pressed=true] { background: var(--wash-accent); border-color: var(--line-press); } .grid .is-short { border-color: var(--warn); } .grid .plus { white-space: nowrap; }
   .acts { display: flex; gap: 8px; } .short { padding: 16px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); display: grid; gap: 12px; } .short p { margin: 0; } .short .ui-row { flex-wrap: wrap; gap: 12px; } .short .ui-stepper { width: 150px; }
-  .stopbtn { display: none; }
+  .stopbtn { display: none; } #dt:focus { outline: none; }
   .start, .end-page { max-width: 640px; margin: 0 auto; padding: 48px 24px; } .start h2, .end-page h2 { margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -.02em; } .start > p, .end-page > p { margin: 6px 0 24px; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
   .bad { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--line); } .bad li { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .bad b { min-width: 54px; } .bad .ui-two { flex: 1; min-width: 0; }
   @media (max-width: 900px) { .walk { grid-template-columns: minmax(0, 1fr); } .stops { display: none; } .stopbtn { display: inline-flex; } .now { padding: 20px 24px 120px; } }
@@ -141,7 +141,7 @@ function draw() {
     const m = missing(), k = Object.keys(m);
     by('page').innerHTML = `<main class="end-page"><h2 tabindex="-1" id="dt">${k.length ? `${run.length - k.length} of ${run.length} boxes are complete` : `All ${run.length} boxes are complete`}</h2><p>${k.length ? `${some(k.length, 'box', 'boxes')} short. Put ${k.length === 1 ? 'it' : 'them'} on the side shelf; the order${k.length === 1 ? ' is' : 's are'} under “Need you” with what is missing.` : 'Take the cart to the packing table.'}</p>
       ${k.length ? `<ul class="bad">${k.map((b) => { const o = run[b - 1].o; return `<li><b>Box ${b}</b><span class="ui-two ui-two--wrap"><span>${esc(o.name)}, #${o.id}</span><small>Missing ${m[b].join(', ')}</small></span></li>`; }).join('')}</ul>` : ''}
-      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--xl" id="pack">Pack ${run.length - k.length} orders</button><button class="ui-btn ui-btn--xl" id="again">Pick the next ${size}</button></div></main>`; return;
+      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--xl" id="pack">Pack ${run.length - k.length} orders</button><button class="ui-btn ui-btn--xl" id="again">Pick the next ${size}</button><button class="ui-btn ui-btn--ghost ui-btn--xl" id="back">Back to the last shelf</button></div></main>`; return;
   }
   const s = stops[at], total = sum(s), have = shortN ?? (s.got ?? total); if (shortN != null) share(s, shortN);
   const cells = run.map(({ box, o }) => { const t = s.to.find((x) => x.box === box), name = `<small>${esc(o.name)}</small>`; return t ? `<li><button data-box="${box}" aria-pressed="${s.put.has(box)}" class="${t.gets < t.n ? 'is-short' : ''}" aria-label="Box ${box}, ${esc(o.name)}: put in ${t.gets}${t.gets < t.n ? ` instead of ${t.n}` : ''}"><span class="no">${s.put.has(box) ? ui.icon('check', 'sm') : box}</span><span class="plus">${t.gets < t.n ? `${t.gets} of ${t.n}` : `+${t.gets}`}</span>${name}</button></li>` : `<li><div class="off"><span class="no">${box}</span><span></span>${name}</div></li>`; }).join('');
@@ -154,13 +154,15 @@ function draw() {
       <div class="acts"><button class="ui-btn ui-btn--xl" id="back" ${stops.some((x) => x.state === 'done') ? '' : 'disabled'} aria-label="Back one shelf">${ui.icon('arrow-left')}<span>Back</span></button>${shortN != null ? '<button class="ui-btn ui-btn--xl" id="noshort">Cancel</button>' : '<button class="ui-btn ui-btn--xl" id="few">Not enough</button>'}<button class="ui-btn ui-btn--primary ui-btn--xl" id="got">${shortN != null ? (shortN ? `Took ${shortN}, go on` : 'None there, go on') : `Got ${have}, next`}</button></div></main></div>`;
   ui.enhance(by('page'));
 }
+// A second press within 0.4 seconds is the tail of a double press: the next order is already under the pointer, so it must not count
+let pressed = -1000; const tail = (e) => { const soon = e.timeStamp - pressed < 400; pressed = e.timeStamp; return soon; };
 let trail = [];
 const go = () => { const s = stops[at]; if (shortN == null) share(s, sum(s)); s.got = shortN ?? sum(s); s.state = 'done'; s.short = shortN != null; trail.push(at); shortN = null; const n = openAt(at + 1); if (n < 0) mode = 'done'; else at = n; draw(); scrollTo(0, 0); if (mode === 'done') by('dt').focus(); else { by('got').focus({ preventScroll: true }); ui.say(`Shelf ${shelfOf(stops[at].code)}, take ${sum(stops[at])} ${nameOf(stops[at].code)}`); } };
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.id === 'got') go(); else if (b.id === 'few') { shortN = Math.max(0, sum(stops[at]) - 1); draw(); by('have').focus(); by('have').select(); } else if (b.id === 'noshort') { shortN = null; share(stops[at], sum(stops[at])); draw(); by('few').focus(); }
+  if (b.id === 'got') { if (!tail(e)) go(); } else if (b.id === 'few') { shortN = Math.max(0, sum(stops[at]) - 1); draw(); by('have').focus(); by('have').select(); } else if (b.id === 'noshort') { shortN = null; share(stops[at], sum(stops[at])); draw(); by('few').focus(); }
   else if (b.dataset.h) { shortN = Math.max(0, Math.min(sum(stops[at]), shortN + +b.dataset.h)); draw(); const n = document.querySelector(`[data-h="${b.dataset.h}"]`); (n.disabled ? by('have') : n).focus(); }
-  else if (b.id === 'back') { at = trail.pop() ?? at; stops[at].state = 'open'; stops[at].got = null; shortN = null; share(stops[at], sum(stops[at])); draw(); by('got').focus(); }
+  else if (b.id === 'back') { mode = 'walk'; at = trail.pop() ?? at; stops[at].state = 'open'; stops[at].got = null; shortN = null; share(stops[at], sum(stops[at])); draw(); by('got').focus(); }
   else if (b.dataset.box) { const p = stops[at].put, x = +b.dataset.box; p.has(x) ? p.delete(x) : p.add(x); draw(); document.querySelector(`[data-box="${x}"]`).focus(); }
   else if (b.dataset.stop) { const i = +b.dataset.stop; if (by('all').open) ui.close('all'); if (stops[i].state === 'done') { stops[i].state = 'open'; stops[i].got = null; share(stops[i], sum(stops[i])); trail = trail.filter((x) => x !== i); } mode = 'walk'; at = i; shortN = null; draw(); by('got').focus({ preventScroll: true }); ui.say(`Shelf ${shelfOf(stops[i].code)}, ${nameOf(stops[i].code)}`); }
   else if (b.dataset.n) { size = +b.dataset.n; stops = plan(size); draw(); document.querySelector(`[data-n="${size}"]`).focus(); }

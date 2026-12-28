@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toasts on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tow { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 15px/1.2 var(--font-ui); user-select: none; -webkit-user-select: none; }
+  .tow [hidden] { display: none !important; }
+  .tow button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .tow button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .tow-view { position: absolute; inset: 0; overflow-y: auto; padding: 10px 8px 24px; scrollbar-width: none; } .tow-view::-webkit-scrollbar { display: none; }
+  .tow-top { display: flex; justify-content: space-between; padding: 2px 10px 9px; font-weight: 650; } .tow-top time { font-weight: 500; color: var(--text-muted); }
+  .tow .tow-row { display: block; width: 100%; min-height: 58px; margin-bottom: 5px; padding: 8px 12px; border-radius: 15px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); text-align: left; }
+  .tow-row b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; } .tow-row small { display: block; margin-top: 3px; font-size: 13.5px; color: var(--text-muted); }
+  .tow .is-good { color: var(--good); font-weight: 600; } .tow .is-bad { color: var(--bad); font-weight: 600; }
+  .tow .tow-back { display: flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px 0 6px; font-weight: 650; }
+  .tow-card h1 { margin: 2px 10px 1px; font-size: 17px; line-height: 20px; overflow-wrap: anywhere; } .tow-card p { margin: 0 10px 9px; font-size: 14px; color: var(--text-muted); }
+  .tow .tow-act { display: block; width: 100%; min-height: 46px; margin-bottom: 6px; padding: 4px 12px; border-radius: 23px; background: var(--surface-2); font-weight: 600; } .tow .tow-act.is-main { background: var(--accent); color: var(--on-accent); }
+
+  /* The answer has the whole face: a wrist is looked at for a second, and a strip at the bottom would not be read. */
+  .tow-res { display: flex; flex-direction: column; align-items: center; padding: 14px 12px 12px; background: var(--bg); text-align: center; overflow: hidden; }
+  .tow-say { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .tow-mark { position: relative; width: 82px; height: 82px; margin-bottom: 9px; } .tow-res.has-buttons .tow-mark { width: 58px; height: 58px; margin-bottom: 6px; }
+  .tow-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .tow-ring { stroke: var(--border); stroke-width: 4; } .tow-left { stroke: var(--good); stroke-width: 4; transform: rotate(-90deg); transform-origin: center; }
+  .tow-disc { fill: var(--good); } .is-failed .tow-disc { fill: var(--bad); } .is-phone .tow-disc { fill: var(--accent); }
+  .tow-glyph { stroke: var(--bg); stroke-width: 6; }
+  .is-phone .tow-glyph { stroke-width: 4; stroke: var(--on-accent); }
+  .is-busy .tow-disc, .is-busy .tow-glyph { display: none; } .is-busy .tow-left { stroke: var(--accent); animation: tow-spin 1s linear infinite; } @keyframes tow-spin { to { transform: rotate(270deg); } }
+  .tow-res h2 { margin: 0; font-size: 22px; line-height: 25px; font-weight: 700; } .tow-res.has-buttons h2 { font-size: 19px; line-height: 22px; }
+  .tow-res p { margin: 3px 0 0; font-size: 14px; line-height: 17px; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tow-btns { display: flex; gap: 6px; width: 100%; margin-top: 8px; } .tow-btns .tow-act { flex: 1; min-width: 0; margin: 0; min-height: 48px; padding: 0 6px; }
+  @media (prefers-reduced-motion: reduce) { .is-busy .tow-left { animation-duration: 6s; } }
+</style>
+<main class="tow" id="tow">
+  <section class="tow-view" id="tow-list" aria-label="Invoices"><div class="tow-top"><span id="tow-count"></span><time>10:09</time></div><div id="tow-rows"></div></section>
+  <section class="tow-view tow-card" id="tow-card" hidden></section>
+  <section class="tow-view tow-res" id="tow-res" role="group" aria-labelledby="tow-h" hidden>
+    <div class="tow-say"><div class="tow-mark"><svg viewBox="0 0 82 82" aria-hidden="true"><circle class="tow-ring" cx="41" cy="41" r="38"/><circle class="tow-disc" cx="41" cy="41" r="31"/><circle class="tow-left" id="tow-left" cx="41" cy="41" r="38" pathLength="100" stroke-dasharray="100 100"/><path class="tow-glyph" id="tow-glyph"/></svg></div><h2 id="tow-h"></h2><p id="tow-p"></p></div>
+    <div class="tow-btns" id="tow-btns"></div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('tow-' + i), root = document.getElementById('tow');
+  const inv = [['Harbour Bakery', 420, 3], ['Priya Shah', 84, 6], ['Lindqvist and Daughters Joinery', 1280, 12], ['Bright Dental', 655, 15], ['Oak Street Books', 212.5, 21]].map(([name, sum, late]) => ({ name, sum, late, s: '' }));
+  const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0 });
+  const GLYPH = { done: 'M27 42l10 10 19-21', failed: 'M41 25v20M41 56v.5', phone: 'M31 23h20v36H31zM39 53h4', busy: '' };
+  let at = null, stop = null, held = false, turned = -1e9, down = 0, signal = false, top = 0;
+
+  /* A second press that follows the first within half a second was meant for the button that was there before. */
+  addEventListener('pointerdown', () => { down = performance.now(); held = true; }, true);
+  ['pointerup', 'pointercancel'].forEach((t) => addEventListener(t, () => { held = false; }, true));
+  addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { if (e.repeat) e.preventDefault(); else down = performance.now(); } }, true);
+  root.addEventListener('click', (e) => { const t = down || performance.now(); down = 0; if (t - turned < 500) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+  const show = (id) => { ['list', 'card', 'res'].forEach((v) => { $(v).hidden = v !== id; }); turned = performance.now(); stop?.(); stop = null; };
+  const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true }); };
+  const button = (label, fn, main) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tow-act' + (main ? ' is-main' : ''); b.textContent = label; b.onclick = fn; return b; };
+  /* Runs out only while somebody can see it, and not while a finger is on the glass. */
+  function clock(ms, done, tick) {
+    let left = ms, t = performance.now();
+    const id = setInterval(() => { const n = performance.now(); if (!hf.paused && !held) left -= Math.min(200, n - t); t = n; tick?.(Math.max(0, left / ms)); if (left <= 0) { clearInterval(id); done(); } }, 50);
+    return () => clearInterval(id);
+  }
+
+  function list(back) {
+    const open = inv.filter((v) => v.s !== 'paid').length;
+    $('count').textContent = open ? `${open} unpaid` : 'All paid';
+    $('rows').innerHTML = '';
+    inv.forEach((v) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'tow-row'; b.innerHTML = '<b></b><small></small>';
+      b.firstChild.textContent = v.name; const s = b.lastChild;
+      s.textContent = v.s === 'paid' ? `${money(v.sum)}, paid` : v.s === 'failed' ? 'Reminder not sent' : v.s === 'sent' ? `${money(v.sum)}, reminded` : `${money(v.sum)}, ${v.late} days late`;
+      if (v.s === 'paid') s.className = 'is-good'; if (v.s === 'failed') s.className = 'is-bad';
+      b.onclick = () => { top = $('list').scrollTop; card(v); }; $('rows').append(b);
+    });
+    show('list'); $('list').scrollTop = top;
+    if (back) focus($('rows').children[inv.indexOf(back)]);
+    at = null;
+  }
+  function card(v) {
+    at = v; const c = $('card'); c.innerHTML = '<button type="button" class="tow-back"><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M10 3 4 9l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Invoices</button><h1></h1><p></p>';
+    c.children[0].onclick = () => list(v); c.children[1].textContent = v.name;
+    c.children[2].textContent = v.s === 'paid' ? `${money(v.sum)}, marked as paid` : `${money(v.sum)}, ${v.late} days late`;
+    if (v.s === 'paid') c.append(button('Not paid after all', () => unpaid(v)));
+    else c.append(button('Mark as paid', () => paid(v), v.s !== 'failed'), button(v.s === 'failed' ? 'Try reminder again' : v.s === 'sent' ? 'Remind again' : 'Send reminder', () => remind(v), v.s === 'failed'));
+    c.append(button('Show on phone', () => result('phone', 'Look at your phone', `Invoice for ${v.name}`, [], 2400, () => list(v))));
+    show('card'); c.scrollTop = 0; focus(c.querySelector('.is-main') ?? c.children[0]);
+  }
+  function result(kind, title, text, buttons, ms, done, vibrate) {
+    const r = $('res'); r.className = `tow-view tow-res is-${kind}${buttons.length ? ' has-buttons' : ''}`;
+    $('h').textContent = title; $('p').textContent = text; $('glyph').setAttribute('d', GLYPH[kind]);
+    $('btns').replaceChildren(...buttons); $('btns').hidden = !buttons.length;
+    const left = $('left'); left.setAttribute('stroke-dasharray', kind === 'busy' ? '25 100' : buttons.length && ms ? '100 100' : '0 100'); left.style.opacity = kind === 'failed' || (ms && !buttons.length && kind !== 'busy') ? 0 : 1;
+    show('res'); r.onclick = buttons.length || !done ? null : () => { if (performance.now() - turned < 500) return; stop?.(); done(); };
+    hf.announce(`${title}. ${text}`);
+    if (navigator.userActivation?.hasBeenActive && vibrate) navigator.vibrate?.(vibrate);
+    if (!hf.reducedMotion && kind !== 'busy') r.querySelector('.tow-mark').animate([{ transform: 'scale(.6)' }, { transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+    if (ms) stop = clock(ms, done, buttons.length ? (f) => left.setAttribute('stroke-dasharray', `${f * 100} 100`) : null);
+    if (buttons[0]) focus(buttons[0]); else { r.tabIndex = -1; focus(r); }
+  }
+  function paid(v) {
+    const was = v.s; v.s = 'paid';
+    result('done', 'Paid', `${v.name}, ${money(v.sum)}`, [button('Undo', () => { v.s = was; result('done', 'Still unpaid', v.name, [], 1600, () => list(v), 20); })], 6000, () => list(v), 30);
+  }
+  function unpaid(v) { v.s = ''; result('done', 'Unpaid again', v.name, [], 1600, () => list(v), 20); }
+  function remind(v) {
+    result('busy', 'Sending', v.name, [], 1400, () => {
+      const lost = v.sum === 84 && !signal; // one customer whose first try finds no connection
+      if (!lost) { v.s = 'sent'; return result('done', 'Reminder sent', v.name, [], 1800, () => list(v), 30); }
+      signal = true; v.s = 'failed';
+      result('failed', 'Not sent', 'No connection', [button('Try again', () => remind(v), true), button('Later', () => list(v))], 0, null, [40, 60, 40]);
+    });
+    $('res').onclick = null;
+  }
+
+  addEventListener('wheel', (e) => { e.preventDefault(); const v = $('list').hidden ? $('card') : $('list'); v.scrollTop += e.deltaY; }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (!$('card').hidden) list(at); else if (!$('res').hidden && !$('res').classList.contains('is-busy')) list(at); return; }
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault();
+    const all = [...root.querySelectorAll('button')].filter((b) => b.offsetParent), i = all.indexOf(document.activeElement), b = all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + d))];
+    b?.focus(); b?.scrollIntoView({ block: 'nearest' });
+  });
+
+  list();
+  if (hf.preview) {
+    const steps = [() => { inv[0].s = ''; at = inv[0]; paid(inv[0]); }, () => remind(inv[2])]; let k = 0;
+    steps[0](); stop?.(); $('left').setAttribute('stroke-dasharray', '72 100');
+    let n = 0; setInterval(() => { if (hf.paused || hf.reducedMotion) return; if (++n % 2) steps[++k % 2](); else if (k % 2 === 0) $('left').setAttribute('stroke-dasharray', '72 100'); }, 3300);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

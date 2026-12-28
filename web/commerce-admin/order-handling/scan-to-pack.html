@@ -124,9 +124,9 @@
   const kilos = (g) => g < 1000 ? `${g} g` : `${(g / 1000).toFixed(1)} kg`;
   const contents = (o) => o.lines.map((l) => `${l.n} × ${nameOf(l.code)}`).join(' · ');
 
-// The next orders in line. One is on the table at a time
-const LINE = [4847, 4846, 4834, 4883, 4802].map((id) => ORDERS.find((o) => o.id === id)).concat(ORDERS.filter((o) => o.state === 'pack' && ![4847, 4846, 4834, 4883, 4802].includes(o.id)));
-let at = 0, packed = 14, got = {}, mode = 'scan', said = null, part = false, aside = [], undoAside = null;
+// The next orders in line, one on the table at a time. The late ones and the other Express ones are among the 14 already packed
+const LINE = [4847, 4846, 4834, 4883].map((id) => ORDERS.find((o) => o.id === id)).concat(ORDERS.filter((o) => o.state === 'pack' && !(o.due < 0 || o.express) && ![4847, 4846, 4834, 4883].includes(o.id)).sort((a, b) => a.due - b.due || a.id - b.id));
+let prev = null, typed = '', at = 0, packed = 14, got = {}, mode = 'scan', said = null, part = false, aside = [], undoAside = null;
 const cur = () => LINE[at], need = (c) => cur().lines.find((l) => l.code === c)?.n ?? 0, inBox = () => Object.values(got).reduce((a, b) => a + b, 0);
 const box = (g) => g > 5000 ? 'large box' : g > 1500 ? 'medium box' : 'small box', track = () => `FW ${3000417 + cur().id * 37}`;
 let audio; function beep(good) { if (by('sound').getAttribute('aria-pressed') !== 'true') return; audio ??= new AudioContext(); (good ? [[880, 0]] : [[220, 0], [196, .16]]).forEach(([f, t]) => { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = f; o.type = good ? 'sine' : 'square'; g.gain.setValueAtTime(.08, audio.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + t + .13); o.connect(g).connect(audio.destination); o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .14); }); }
@@ -139,14 +139,14 @@ function draw(hit) {
     const n = inBox();
     by('order').innerHTML = `${head}<div class="done"><div class="ui-paper label"><b>${esc(o.name)}</b>${esc(o.street)}<br>${esc(o.suburb)} ${o.st} ${o.post}<div class="bars"></div><small>${track()}</small></div>
       <div class="ui-stack ui-stack--lg"><div><h3 class="ui-title" id="lt" tabindex="-1" style="margin:0 0 12px">${part ? `Label printed, with ${n} of ${o.items} items` : `All ${some(n, 'item')} in. Label printed`}</h3><ol>${o.note ? `<li>${o.note.startsWith('It is a gift') ? 'Gift: leave the price list out' : `Write on the box: “${esc(o.note.replace('Please leave it', 'Leave').replace(/\.$/, ''))}”`}</li>` : ''}<li>Close the ${box(o.grams)} and stick the label on</li><li>Put it on the ${o.express ? 'Express' : 'Standard'} pile</li></ol></div>
-      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--xl" id="nextb">Next order <kbd class="ui-kbd" data-ui-kbd="enter"></kbd></button><button class="ui-btn ui-btn--xl" id="again">Print again</button><button class="ui-btn ui-btn--ghost ui-btn--xl" id="open">Open the box again</button></div></div></div>`;
+      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--xl" id="nextb">Next order <kbd class="ui-kbd" data-ui-kbd="enter"></kbd></button><button class="ui-btn ui-btn--xl" id="again">Print again</button><button class="ui-btn ui-btn--ghost ui-btn--xl" id="open">Open the box again</button></div><p id="early" role="status" style="margin:0;color:var(--bad);font-weight:var(--fw-strong)"></p></div></div>`; typed = '';
     ui.enhance(by('order')); by('nextb').focus(); return;
   }
   const li = (l) => { const g = got[l.code] ?? 0, full = g >= l.n; return `<li class="${full ? 'is-in' : ''} ${hit === l.code ? 'is-hit' : ''}">${pic(l.code)}<div><h3>${PRODUCTS[l.code][0]}${full ? ', ' : ''}<b>${PRODUCTS[l.code][1]}</b></h3><p>Shelf ${shelfOf(l.code)}</p></div>
     <div class="count"><span class="big">${full ? `${ui.icon('check-circle')}${l.n === 1 ? 'In' : `${l.n} in`}` : `${g} of ${l.n}`}</span><button class="ui-btn ui-btn--sm" data-hand="${l.code}">Count by hand</button></div></li>`; };
   const open = o.lines.filter((l) => (got[l.code] ?? 0) < l.n), full = o.lines.filter((l) => (got[l.code] ?? 0) >= l.n);
-  by('order').innerHTML = `${head}${o.note ? `<div class="note">${ui.icon(o.note.startsWith('It is a gift') ? 'gift' : 'chat')}<span>${esc(o.note)}</span></div>` : ''}<ul class="items">${open.map(li).join('')}${full.map(li).join('')}</ul><div class="ui-row ui-row--wrap" style="margin-top:20px"><button class="ui-btn ui-btn--lg" id="gone">Something is missing</button></div>`;
-  const s = said ?? { t: inBox() ? `${inBox()} of ${o.items} in` : 'Start with any item', p: inBox() ? `Still to come: ${open.map((l) => `${l.n - (got[l.code] ?? 0)} × ${nameOf(l.code)}`).join(', ')}.` : 'The order does not matter.' };
+  by('order').innerHTML = `${head}${o.note ? `<div class="note">${ui.icon(o.note.startsWith('It is a gift') ? 'gift' : 'chat')}<span>${esc(o.note)}</span></div>` : ''}<ul class="items">${open.map(li).join('')}${full.map(li).join('')}</ul><div class="ui-row ui-row--wrap" style="margin-top:20px"><button class="ui-btn ui-btn--lg" id="gone">Something is missing</button>${prev && !inBox() ? `<button class="ui-btn ui-btn--ghost ui-btn--lg" id="prev">${ui.icon('arrow-left')}<span>Back to ${esc(prev.name)}</span></button>` : ''}</div>`;
+  const s = said ?? { t: inBox() ? `${inBox()} of ${o.items} in` : 'Start with any item', p: inBox() ? `Still to come: ${open.map((l) => `${l.n - (got[l.code] ?? 0)} × ${nameOf(l.code)}`).join(', ')}.` : `${some(o.items, 'item')} go${o.items === 1 ? 'es' : ''} in this box.` };
   by('said').className = `said ${s.kind ? `is-${s.kind}` : ''}`; by('said').innerHTML = `<b>${s.t}</b><p>${s.p}</p>`;
   const other = ['CND-L', 'MUG-S', 'TWL-B', 'CND-S'].filter((c) => !need(c)).slice(0, o.lines.length % 2 ? 1 : 2);
   by('tray').innerHTML = [...o.lines.map((l) => l.code), ...other].map((c) => `<button class="ui-btn" data-code="${c}">${pic(c)}<span>${nameOf(c)}</span></button>`).join('');
@@ -161,20 +161,23 @@ function scan(text, hand) {
   beep(!!hit); draw(hit); ready();
 }
 const ready = () => { if (mode === 'scan') by('code').focus({ preventScroll: true }); };
-function next() { at++; got = {}; said = null; mode = at >= LINE.length || packed + aside.length >= 61 ? 'finished' : 'scan'; draw(); ready(); scrollTo(0, 0); }
+function next() { prev = mode === 'label' ? { at, got, part, name: cur().name } : null; at++; got = {}; said = null; mode = at >= LINE.length || packed + aside.length >= 61 ? 'finished' : 'scan'; draw(); ready(); scrollTo(0, 0); }
 by('code').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const v = by('code').value; by('code').value = ''; scan(v); } if (e.key === 'Escape') by('code').value = ''; });
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) { if (!e.target.closest('dialog,input,label') && !String(getSelection())) ready(); return; }
   if (b.dataset.code) scan(b.dataset.code); else if (b.dataset.hand) scan(b.dataset.hand, true);
   else if (b.id === 'nextb') next(); else if (b.id === 'again') ui.toast(`Label for #${cur().id} printed again`);
+  else if (b.id === 'prev') { ({ at, got, part } = prev); prev = null; mode = 'label'; said = null; draw(); }
   else if (b.id === 'open') { mode = 'scan'; packed--; const l = cur().lines.at(-1); said = { t: 'Box open, label cancelled', p: `Scan ${nameOf(l.code)} again when it is back in, and a new label prints.` }; got[l.code] = Math.max(0, (got[l.code] ?? 0) - 1); draw(); ready(); }
   else if (b.id === 'gone') { const o = cur(), l = o.lines.filter((x) => (got[x.code] ?? 0) < x.n), n = inBox(); by('misst').textContent = `Missing: ${l.map((x) => `${x.n - (got[x.code] ?? 0)} × ${nameOf(x.code)}`).join(', ')}`; by('partw').hidden = !n; by('partt').textContent = `${some(n, 'item')} now. The customer hears that the rest follows, and the rest stays on the list.`; document.querySelectorAll('[name=m]').forEach((r) => { r.checked = r.value === (n ? 'part' : 'aside'); }); ui.open('miss'); }
   else if (b.id === 'missgo') { const v = document.querySelector('[name=m]:checked').value; ui.close('miss'); if (v === 'part') { part = true; packed++; mode = 'label'; draw(); } else { const o = cur(), was = { at, got: { ...got } }; aside.push(o.id); next(); ui.toast(`#${o.id} set aside`, { action: 'Undo', onAction() { aside.pop(); at = was.at; got = was.got; mode = 'scan'; said = null; draw(); ready(); } }); } }
   else if (b.id === 'leave') ui.toast('What is packed stays packed. This box waits here for you'); else if (b.id === 'tolist') ui.toast('The order list opens here');
 });
+// A scanner types and presses Enter. On the label step that Enter must not skip to the next order and lose the item
+document.addEventListener('keydown', (e) => { if (mode !== 'label' || by('miss').open) return; if (e.key.length === 1 && e.key !== ' ' && !e.metaKey && !e.ctrlKey) typed += e.key; else if (e.key === 'Enter') { if (e.repeat) e.preventDefault(); else if (typed) { e.preventDefault(); by('early').textContent = `${typed} was not counted. Finish this parcel first, then press Next order.`; typed = ''; beep(false); } } }, true);
 by('miss').addEventListener('close', () => setTimeout(ready));
 function start() {
-  at = 0; packed = 14; mode = 'scan'; said = null; part = false; aside = []; got = { 'VAS-T': 1, 'CND-S': 1 };
+  at = 0; prev = null; packed = 14; mode = 'scan'; said = null; part = false; aside = []; got = { 'VAS-T': 1, 'CND-S': 1 };
   if (ui.state === 'wrong') said = { kind: 'bad', t: 'Wrong one: that is Large', p: 'This order needs Fig candle, <strong>Small</strong>. Not counted.' };
   if (ui.state === 'label') { got = { 'VAS-T': 1, 'CND-S': 2 }; mode = 'label'; packed = 15; } if (ui.state === 'finished') { mode = 'finished'; packed = 60; aside = [4834]; }
   draw(); ready(); if (ui.state === 'missing') setTimeout(() => by('gone').click(), 60);

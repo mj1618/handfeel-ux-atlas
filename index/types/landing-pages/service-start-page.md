@@ -103,8 +103,8 @@ One column. The four facts stand two by two above "What you need". The button ta
 
 ## Tested by agents, not by people
 
-- Feel: Calm and complete: price, time and what to have ready are read before the first press.
-- Reached 6 of 10 goals, 1.6 presses on average, ease 4 of 7
-- Easy: Price for every size stands on the first screen, no press needed; Each step asks one thing and Back keeps the answers; Closed and half-finished are said at the top
-- Hard: It never says why anyone should want it, and names no customer; Most presses of all, because the set-up itself is part of it; An employee only learns that it is not for them
+- Feel: Calm: price, time and what to have ready are read before the first press.
+- Reached 4 of 10 goals, 1.6 presses on average, ease 3.6 of 7
+- Easy: The price for thirty people stands on the first screen; One question to a page, and Back keeps the answers; Save and return later keeps a half-finished answer, and Cancel leads back to it
+- Hard: Nothing about how the product works, so doubts stay open; Eight presses, the most of all, because the set-up is part of it
 - Verdict: ship

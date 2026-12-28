@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record page on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rtv { position: relative; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 26px; line-height: 36px; font-variant-numeric: tabular-nums; --t: var(--dur-3) var(--ease-out); }
+  .rtv h1, .rtv h2, .rtv p { margin: 0; }
+  .rtv button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .rtv button:focus-visible { outline: 0; }
+  .rtv-art { position: absolute; right: 0; top: 0; width: 800px; height: 484px; -webkit-mask: linear-gradient(90deg, transparent, #000 56%), linear-gradient(0deg, transparent, #000 34%); mask: linear-gradient(90deg, transparent, #000 56%), linear-gradient(0deg, transparent, #000 34%); -webkit-mask-composite: source-in; mask-composite: intersect; transition: opacity var(--t); } .rtv.low .rtv-art { opacity: .3; }
+  .rtv-head { position: absolute; left: 64px; top: 60px; width: 640px; transition: transform var(--t), opacity var(--t); } .rtv.low .rtv-head { transform: translateY(-300px); opacity: 0; }
+  .rtv h1 { font-size: 66px; line-height: 70px; letter-spacing: -.03em; font-weight: 780; } .rtv-meta { margin-top: 14px !important; color: var(--text-muted); font-weight: 550; } .rtv-text { margin-top: 12px !important; max-width: 540px; }
+  .rtv-acts { display: flex; gap: 18px; margin-top: 30px; } .rtv .rtv-acts button { height: 74px; padding: 0 30px; border-radius: 37px; display: flex; align-items: center; gap: 14px; white-space: nowrap; font-size: 27px; font-weight: 650; background: var(--surface-2); transition: transform var(--dur-1); } .rtv-acts svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.600; stroke-linecap: round; stroke-linejoin: round; }
+  .rtv .rtv-acts button.is-on { background: var(--text); color: var(--bg); transform: scale(1.06); }
+  .rtv-line { height: 6px; width: 300px; margin-top: 22px; border-radius: 3px; background: color-mix(in oklab, var(--text) 20%, var(--bg)); } .rtv-line i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+  .rtv-low { position: absolute; left: 0; right: 0; top: 500px; transition: transform var(--t); } .rtv.low .rtv-low { transform: translateY(-420px); }
+  .rtv-name { position: absolute; left: 64px; top: -44px; font-weight: 700; font-size: 30px; opacity: 0; transition: opacity var(--t); } .rtv.low .rtv-name { opacity: 1; }
+  .rtv-seasons { display: flex; gap: 10px; padding: 16px 64px 18px; } .rtv .rtv-seasons button { height: 56px; padding: 0 24px; border-radius: 28px; font-weight: 650; color: var(--text-muted); } .rtv .rtv-seasons button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 0 0 3px var(--border); } .rtv .rtv-seasons button.is-on { background: var(--text); color: var(--bg); box-shadow: none; }
+  .rtv-eps { position: relative; height: 250px; } .rtv-eps > div { position: absolute; left: 64px; display: flex; gap: 26px; transition: transform var(--t); }
+  .rtv .rtv-ep { width: 344px; flex: none; } .rtv-ep .pic { position: relative; display: block; height: 194px; border-radius: 16px; overflow: hidden; background: var(--surface-2); } .rtv-ep svg.sc { width: 100%; height: 100%; display: block; } .rtv-ep .pic i { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 8px; border-radius: 4px; background: rgb(0 0 0 / .6); } .rtv-ep .pic i::after { content: ""; display: block; width: var(--p); height: 100%; border-radius: 4px; background: #fff; } .rtv-ep .pic em { position: absolute; left: 12px; top: 12px; padding: 0 14px; border-radius: 10px; background: rgb(0 0 0 / .78); color: #fff; font-style: normal; font-size: 24px; line-height: 38px; font-weight: 600; }
+  .rtv-ep b { display: block; margin-top: 14px; font-size: 25px; line-height: 32px; font-weight: 650; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .rtv-ep.is-on .pic { box-shadow: 0 0 0 5px var(--bg), 0 0 0 11px var(--text); }
+  .rtv-about { padding: 26px 64px 0; min-height: 180px; max-width: 1000px; } .rtv-about h2 { font-size: 34px; line-height: 42px; } .rtv-about p { margin-top: 6px; color: var(--text-muted); } .rtv-about p b { color: var(--text); font-weight: 600; }
+  .rtv-said { position: absolute; right: 64px; top: 40px; padding: 16px 28px; border-radius: 16px; background: var(--text); color: var(--bg); font-weight: 600; z-index: 4; }
+  .rtv-play { position: absolute; inset: 0; z-index: 3; background: #07090b; color: #fff; } .rtv-play svg.sc { width: 100%; height: 100%; opacity: .78; } .rtv-play > div { position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 64px 50px; background: linear-gradient(transparent, rgb(0 0 0 / .88)); } .rtv-play h2 { font-size: 40px; line-height: 48px; } .rtv-play p { color: #dfe3e5; } .rtv-play .rtv-line { width: 100%; background: rgb(255 255 255 / .35); } .rtv-play .rtv-line i { background: #fff; }
+  .rtv-full { position: absolute; inset: 0; z-index: 3; padding: 90px 64px 0; background: var(--bg); } .rtv-full h2 { font-size: 48px; line-height: 56px; } .rtv-full p { max-width: 940px; margin-top: 18px; font-size: 29px; line-height: 42px; } .rtv-full .rtv-acts { margin-top: 44px; }
+  @media (prefers-reduced-motion: reduce) { .rtv * { transition: none !important; } }
+</style>
+<main class="rtv" id="rtv">
+  <div class="rtv-art" id="art" aria-hidden="true"></div>
+  <section class="rtv-head"><h1>The Long Way North</h1><p class="rtv-meta">Travel series, 2 seasons, for all ages</p><p class="rtv-text" id="text"></p><div class="rtv-acts" id="acts"></div></section>
+  <section class="rtv-low" aria-label="Episodes"><p class="rtv-name" aria-hidden="true">The Long Way North</p><div class="rtv-seasons" id="seasons"></div><div class="rtv-eps"><div id="eps"></div></div><div class="rtv-about" id="about"></div></section>
+  <div id="over"></div>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('rtv'), $ = (i) => document.getElementById(i);
+  /* One drawn landscape, in a different light for each episode. */
+  const SKY = [['#f3c48f', '#c96f4c', '#4a3a55', '#2a2438'], ['#a9cfe0', '#5e8ea4', '#2f5566', '#1c3643'], ['#f0dcb4', '#b7a06a', '#5d6b45', '#333f2c'], ['#b9c4e6', '#7480b5', '#3e4777', '#232849'], ['#f4b8a6', '#b4637a', '#5a3560', '#2d1f3c'], ['#cfe3d6', '#7eae9b', '#3b6e66', '#1f4440']];
+  const scene = (n, slice = 'xMidYMid') => { const [a, b, c, d] = SKY[n % 6], x = 170 + (n * 97) % 260; return `<svg class="sc" viewBox="0 0 640 360" preserveAspectRatio="${slice} slice" aria-hidden="true"><rect width="640" height="360" fill="${a}"/><circle cx="${x}" cy="${96 + n * 7 % 30}" r="34" fill="#fff" opacity=".8"/><path d="M0 220L110 ${120 + n * 9}l80 70 96-110 120 128 88-70 146 120v142H0z" fill="${b}"/><path d="M0 262l150-60 130 52 150-66 210 74v98H0z" fill="${c}"/><path d="M0 300c160-40 300 10 640-26v86H0z" fill="${d}"/><path d="M${x + 60} 360c-10-34-70-40-50-62 12-13 40-14 46-24-26 14-86 12-96 34-8 20 12 30 10 52z" fill="#fff" opacity=".55"/></svg>`; };
+  const E = [
+    [['Leaving town', 'Two friends pack a van and lock the front door for a year.', 41], ['The wrong bridge', 'A closed road turns one hour into two days.', 39], ['Rain', 'It does not stop, and they learn to like it.', 44], ['A guest', 'Somebody asks for a lift and stays for a week.', 40]],
+    [['North again', 'A year later they find out what they left in the garage.', 42], ['The ferry', 'The last boat goes at six. It is ten to six.', 38], ['Snow on the pass', 'The road closes behind them, so they have to go on.', 43], ['The village with one shop', 'Everybody there knows the van already.', 40], ['Ice', 'They cross the lake on foot, very slowly.', 45], ['The end of the road', 'There is a sign, and a bench.', 52]]
+  ].map((s) => s.map(([t, d, m]) => ({ t, d, m, at: 0 })));
+  E[0].forEach((e) => { e.at = 1; }); E[1][0].at = E[1][1].at = 1; E[1][2].at = .5; E[1][5].soon = 'Friday'; E[1][4].flaky = true;
+  let s = 1, row = 0, col = [0, 1, 2], list = false, over = null, born = 0, undo = null, timer, tick;
+  const I = { play: '<path d="M7 4l13 8-13 8z" style="fill:currentColor"/>', plus: '<path d="M12 5v14M5 12h14"/>', tick: '<path d="M5 13l4.500 4.500L19 7"/>', text: '<path d="M5 6h14M5 12h14M5 18h9"/>' }, svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+  const next = () => { for (const [i, l] of E.entries()) for (const [k, e] of l.entries()) if (e.at > 0 && e.at < 1) return [i, k]; for (const [i, l] of E.entries()) for (const [k, e] of l.entries()) if (e.at < 1 && !e.soon) return [i, k]; return [0, 0]; };
+  const left = (e) => Math.max(1, Math.round(e.m * (1 - e.at))), some = (e) => e.at > 0 && e.at < 1, tell = (t) => { if (!hf.preview) hf.announce(t); };
+  const status = (e) => e.soon ? `Out on ${e.soon}${e.ping ? '. We will remind you' : ''}` : some(e) ? `${left(e)} min left` : e.at >= 1 ? `Watched, ${e.m} min` : `${e.m} min`;
+  function draw() {
+    const [ns, nk] = next(), n = E[ns][nk]; $('text').textContent = 'Two friends drive to the end of the road, and then a little further.';
+    $('acts').innerHTML = `<button data-a="go">${svg('play')}${some(n) ? 'Continue' : 'Play'} episode ${nk + 1}</button><button data-a="list" aria-pressed="${list}">${svg(list ? 'tick' : 'plus')}My list</button><button data-a="more">${svg('text')}About</button>`;
+    document.querySelector('.rtv-head .rtv-line')?.remove(); if (some(n)) $('acts').insertAdjacentHTML('afterend', `<div class="rtv-line" role="img" aria-label="${left(n)} minutes left"><i style="width:${n.at * 100}%"></i></div>`);
+    $('seasons').innerHTML = E.map((_, i) => `<button aria-pressed="${i === s}">Season ${i + 1}</button>`).join('');
+    $('eps').innerHTML = E[s].map((e, i) => `<button class="rtv-ep" aria-label="${i + 1}. ${e.t}. ${status(e)}"><span class="pic">${scene(s * 2 + i)}${e.soon ? `<em>${e.ping ? 'Reminder set' : e.soon}</em>` : e.at >= 1 ? '<em>Watched</em>' : ''}${some(e) ? `<i style="--p:${e.at * 100}%"></i>` : ''}</span><b>${i + 1}. ${e.t}</b></button>`).join('');
+    mark();
+  }
+  const items = () => over ? [...$('over').querySelectorAll('button')] : [...[$('acts'), $('seasons'), $('eps')][row].children];
+  let ocol = 0;
+  /* The bright item, the focus and what OK does are always the same one. */
+  function mark() {
+    app.querySelectorAll('.is-on').forEach((b) => b.classList.remove('is-on')); const l = items(), i = over ? ocol : col[row], b = l[i]; app.classList.toggle('low', row > 0);
+    const k = Math.min(col[2], E[s].length - 1); $('eps').style.transform = `translateX(${-Math.max(0, Math.min(k, E[s].length - 3)) * 370}px)`; const e = E[s][k]; $('about').innerHTML = `<h2>${k + 1}. ${e.t}</h2><p><b>${status(e)}.</b> ${e.d}</p>`;
+    if (b) { b.classList.add('is-on'); if (!hf.preview) b.focus({ preventScroll: true }); } else if (!hf.preview) { app.tabIndex = -1; app.focus({ preventScroll: true }); }
+  }
+  function said(t) { app.querySelector('.rtv-said')?.remove(); const d = document.createElement('div'); d.className = 'rtv-said'; d.textContent = t; app.append(d); tell(t); clearTimeout(timer); timer = setTimeout(() => d.remove(), 5000); }
+  function open(kind, html) { over = kind; ocol = 0; born = performance.now(); $('over').innerHTML = html; mark(); }
+  function shut() { clearInterval(tick); over = null; $('over').innerHTML = ''; born = performance.now(); draw(); }
+  function play(si, k) {
+    const e = E[si][k]; s = si; col[1] = si; col[2] = k;
+    if (e.soon) { e.ping = !e.ping; draw(); return said(e.ping ? `We will remind you on ${e.soon}` : 'No reminder'); }
+    if (e.flaky) { e.flaky = false; open('fail', `<section class="rtv-full" role="alert"><h2>Episode ${k + 1} did not start</h2><p>Your TV may have lost its connection. Your place is kept.</p><div class="rtv-acts"><button data-a="retry">${svg('play')}Try again</button><button data-a="shut">Back</button></div></section>`); return tell(`Episode ${k + 1} did not start.`); }
+    if (e.at >= 1) e.at = 0; const line = () => `${Math.floor(e.at * e.m)} of ${e.m} min`;
+    open('play', `<section class="rtv-play">${scene(si * 2 + k)}<div><h2>${k + 1}. ${e.t}</h2><p id="pos">${line()}</p><div class="rtv-line"><i id="fill" style="width:${e.at * 100}%"></i></div></div></section>`); tell(`Playing episode ${k + 1}, ${e.t}`);
+    /* One second here is one minute of the film. */
+    tick = setInterval(() => { if (hf.paused) return; e.at = Math.min(1, e.at + 1 / e.m); $('pos').textContent = line(); $('fill').style.width = `${e.at * 100}%`; if (e.at >= .995) { e.at = 1; shut(); row = 2; col[2] = Math.min(k + 1, E[si].length - 1); draw(); said(`Episode ${k + 1} is finished`); } }, 1000);
+  }
+  function toList(v = !list) { if (v === list) return said(v ? 'It is on your list already' : 'It is not on your list'); list = v; undo = () => { list = !v; draw(); said(v ? 'Taken off your list again' : 'Back on your list'); }; draw(); said(v ? 'On your list' : 'Taken off your list'); }
+  function about() { open('about', `<section class="rtv-full"><h2>The Long Way North</h2><p>Two friends drive to the end of the road, and then a little further. Each episode is one stretch of the way, filmed by the two of them, with the people they met and the things that broke.</p><p>With Ines Lund and Theo Brannigan. Subtitles in English, French and German.</p><div class="rtv-acts"><button data-a="shut">Back</button></div></section>`); }
+  function ok() {
+    if (performance.now() - born < 500) return; const b = items()[over ? ocol : col[row]], a = b?.dataset.a; if (over === 'play') return;
+    if (a === 'go') return play(...next()); if (a === 'list') return toList(); if (a === 'more') return about(); if (a === 'shut') return shut(); if (a === 'retry') { over = null; $('over').innerHTML = ''; return play(s, col[2]); }
+    if (row === 1) { row = 2; return mark(); } if (row === 2) play(s, col[2]);
+  }
+  function season(i) { s = i; const k = E[i].findIndex((e) => e.at < 1); col[2] = Math.max(0, k); draw(); }
+  function move(dx, dy) {
+    if (over) { const n = items().length; if (n) { ocol = Math.max(0, Math.min(n - 1, ocol + dx)); mark(); } return; }
+    if (dy) { row = Math.max(0, Math.min(2, row + dy)); if (row === 1) { if (dy > 0 && app.classList.contains('low') === false) row = 2; col[1] = s; } return mark(); }
+    const n = items().length, c = Math.max(0, Math.min(n - 1, col[row] + dx)); if (c === col[row]) return; col[row] = c; row === 1 ? season(c) : mark();
+  }
+  addEventListener('keydown', (e) => {
+    const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (m) { e.preventDefault(); return move(...m); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) ok(); } if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); if (over) return shut(); if (row) { row = 0; mark(); } }
+  });
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (over === 'play' && !b) return shut(); if (!b || performance.now() - born < 500) return; if (over) ocol = items().indexOf(b); else { const r = [$('acts'), $('seasons'), $('eps')].findIndex((x) => x.contains(b)); row = r; col[r] = [...b.parentNode.children].indexOf(b); if (r === 1) return season(col[1]); mark(); } ok(); });
+  /* Whole sentences only. Anything else on the sofa does nothing. */
+  const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+  hf.on('voice', (raw) => {
+    const t = raw.toLowerCase().replace(/[.,!?]/g, '').replace(/^(please|ok|okay) /, '').replace(/ please$/, '').trim(), is = (r) => new RegExp(`^(?:${r})$`).test(t); let m;
+    if (is('back|go back|stop|stop playing')) { if (over) shut(); return; } if (is('undo|undo that|take (that|it) back')) { const u = undo; undo = null; return u ? u() : said('Nothing to take back'); }
+    if (is('play|continue|continue watching|keep watching|resume')) { if (over === 'play') return; if (over) shut(); return play(...next()); }
+    if (is('(add|put) (it|this)? ?(to|on) my list')) return toList(true); if (is('(take|remove) (it|this) (off|from) my list')) return toList(false);
+    if ((m = /^(?:play|watch|start) (?:season (\w+) )?episode (\w+)(?: (?:of )?season (\w+))?$/.exec(t))) { const v = (x) => NUM[x] || +x, k = v(m[2]) - 1, q = m[1] || m[3] ? v(m[1] || m[3]) - 1 : s; if (!E[q]?.[k]) return said('There is no such episode'); if (over) shut(); row = 2; s = q; col[2] = k; draw(); if (E[q][k].soon) return said(`Episode ${k + 1} is out on ${E[q][k].soon}`); return play(q, k); }
+  });
+  $('art').innerHTML = scene(4, 'xMidYMin'); draw(); app.classList.toggle('low', false);
+  if (hf.preview && !hf.reducedMotion) { const S = [() => {}, () => move(1, 0), () => move(-1, 0), () => move(0, 1), () => move(1, 0), () => move(1, 0), () => {}, () => { row = 0; col = [0, 1, 2]; draw(); }]; let i = 0; setInterval(() => { if (!hf.paused) S[i++ % S.length](); }, 1700); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

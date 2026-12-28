@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Software people install or build on, and support teams who must answer "since when?"
 - Avoid when: Users never see a version number, or need persuading: this list explains nothing
 - Gains: Exact: every change has a version, a kind and an address; All breaking changes with one press; Cheap to write: the same headings every time; Copies as plain text into a ticket or a mail
-- Costs: Dry. Nobody gets excited by a list; Large and small changes have the same weight; Means little to people who do not know their version; Does not show what is new since the last visit
+- Costs: Dry. Nobody gets excited by a list; Large and small changes have the same weight; Means little to people who do not know their version; Does not show what is new since the last visit; "You have to do something" shows tasks with a mark. A change that only needs a check afterwards is easy to miss
 - Seen in: Stripe, Visual Studio Code, Projects that follow Keep a Changelog
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/version-list-with-change-types.html (add `?state=action-needed`, `?state=withdrawn`, `?state=nothing-found`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/version-list-with-change-types.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/version-list-with-change-types-phone.jpg)
@@ -42,6 +42,8 @@ Rebuild it with the product's own components.
 - Each version and each change has an address. Opening it goes there and marks the change
 - Copy always gives the whole version, also while a filter is on
 - Something is announced under Going away at least one release before it stands under Removed
+- A press in the version list is a step in the browser history: Back returns to the version you came from
+- Search also finds everyday words that are not in the text, such as "duplicate" or "estimate"
 
 ## States
 
@@ -88,8 +90,8 @@ The version column becomes a menu that stays under the header and always shows t
 
 ## Tested by agents, not by people
 
-- Feel: Dry, exact and quick. You always know where you are, and it never sells anything.
-- Reached 10 of 10 goals, 0.9 presses on average, ease 5.4 of 7
-- Easy: One press to everything that needs action; Finding one old version, also a withdrawn one
-- Hard: No mark for what is new since the last visit; Large and small changes look the same
+- Feel: Dry, exact and quick. You always know which version you are in, and it never sells anything.
+- Reached 10 of 12 goals, 0.5 presses on average, ease 4.9 of 7
+- Easy: One press to everything marked as a task; Jumping to a version, and Back to the one before
+- Hard: You have to remember when you last looked; The task filter leaves out the reminder texts that need a check after 8.7
 - Verdict: ship

@@ -4,7 +4,7 @@
 All lines on one page, with delivery, discount code and total beside them.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Every shop needs one. Best where orders have several lines, or where people come back over days to finish.
 - Avoid when: It opens after every single add. Then people lose their place in the shop. Use a drawer or a popup for that moment.
@@ -33,6 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Every change is kept at once. There is no Update button. The cart is on the server for people who are signed in and in the browser for guests, for at least 30 days
 - Minus stops at 1, because Remove stands beside it. Typing 0 removes the line. More than the stock is set back to the stock, and the line says so: "We have 5. Your quantity is now 5."
+- A typed number counts when the field is left, and the press that left it still works. If it had to be cut to the stock, a press on Checkout stays on the page and says so: "Only 5 left: A5 notebooks, pack of 3. Check the new total, then check out."
 - A removed line stays in its place as one low row, "Wireless mouse removed. Undo", until people leave the page or close the cart. It is out of the total at once
 - Presses in the 0.4 seconds after a line has gone are ignored if they belong to a double-click, so the second press cannot hit the line that moved up
 - Newest line first. The order never changes by itself while the page is open
@@ -42,6 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - From 20 products each line is one low row with a smaller picture, and a search box stands above the list
 - After signing in, the cart from other devices is added to this one. For the same product the higher number counts. A note says how many came and offers to take them out
 - If something changed since the last visit, use Cart with issue resolution on top of this page
+- When the last line has been removed, the Undo rows stay, the total is $0.00 and Checkout is off
 
 ## States
 
@@ -61,14 +63,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column. The summary follows the lines, and a bar at the bottom keeps the total and Checkout in reach all the time. Stepper, Save for later and Remove share one row under the product.
+One column. The summary follows the lines. A bar at the bottom keeps "Total with delivery" and Checkout in reach all the time, so the summary does not repeat the button. Stepper, Save for later and Remove share one row under the product.
 
 ## Accessibility
 
 - The lines are a list, the summary a region with a name
 - The stepper is a group with the product in its name. Its buttons say "One more" and "One fewer"
 - A new number and the new items total are announced once
-- After Remove the focus is on Undo, and after Undo on Remove again
+- After Remove, or a typed 0, the focus is on Undo, and after Undo on Remove again
 - The bar for free delivery has its amount in words above it
 
 ## Wording
@@ -94,3 +96,11 @@ One column. The summary follows the lines, and a bar at the bottom keeps the tot
 - Alternative to [Product listing with cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-listing-with-cart-drawer.md) in Storefront: finding and buying: Filter a grid of products. Add one, and the basket slides in with the total.
 - Alternative to [Basket add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/basket-add-ons.md) in Related products and add-ons: Up to three small extras under a line in the basket, each added with one press.
 - Alternative to [Thank-you page with add-on offer](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md) in Order confirmation and thank-you pages: After the order facts comes one extra that you add or decline with one press.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete. Everything is where you expect it, and the total already has the delivery in it.
+- Reached 10 of 16 goals, 1 presses on average, ease 4.8 of 7
+- Easy: The total to pay is there before any press; Every change is one press and the total follows; Putting a thing aside takes one press and it stays on the same page
+- Hard: On a phone the discount code and the postcode are below the saved things; It does not help with a deadline
+- Verdict: ship

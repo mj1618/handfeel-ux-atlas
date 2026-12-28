@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record page on a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rph { position: relative; height: 100%; min-height: 560px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 17px; line-height: 24px; font-variant-numeric: tabular-nums; }
+  .rph button { border: 0; margin: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; touch-action: manipulation; } .rph button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .rph h1, .rph h2, .rph p, .rph ul, .rph dl, .rph dd { margin: 0; padding: 0; } .rph [hidden] { display: none !important; }
+  .rph svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; display: block; }
+  .rph-page { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .rph-nav { flex: none; padding: 46px 8px 0; display: grid; grid-template-columns: 88px 1fr 88px; align-items: center; background: var(--bg); position: relative; z-index: 1; border-bottom: 1px solid transparent; } .rph-nav.is-up { border-color: var(--border); }
+  .rph .rph-back { display: flex; align-items: center; gap: 2px; height: 46px; color: var(--accent); font-weight: 600; border-radius: 10px; }
+  .rph-nav b { text-align: center; font-weight: 650; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: 0; transition: opacity var(--dur-1); } .rph-nav.is-up b { opacity: 1; }
+  .rph-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px 28px; position: relative; }
+  .rph h1 { font-size: 29px; line-height: 34px; letter-spacing: -.02em; font-weight: 750; overflow-wrap: anywhere; } .rph h1:focus { outline: 0; }
+  .rph-sub { color: var(--text-muted); overflow-wrap: anywhere; }
+  .rph-next { margin-top: 16px; padding: 16px 18px 17px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); } .rph-next small { display: block; font-size: 15px; line-height: 20px; font-weight: 650; color: var(--warn); } .rph-next small.good { color: var(--good); } .rph-next small.plain { color: var(--text-muted); } .rph-next h2 { margin: 3px 0 2px; font-size: 21px; line-height: 27px; font-weight: 700; letter-spacing: -.01em; } .rph-next p { color: var(--text-muted); font-size: 16px; line-height: 22px; }
+  .rph-facts { margin-top: 14px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); } .rph .rph-fact { width: 100%; min-height: 54px; padding: 8px 14px 8px 18px; display: grid; grid-template-columns: 92px minmax(0, 1fr) 18px; gap: 10px; align-items: center; border-radius: 18px; } .rph-fact + .rph-fact { border-top: 1px solid var(--border); border-radius: 0; } .rph-fact span { color: var(--text-muted); font-size: 16px; } .rph-fact b { font-weight: 600; overflow-wrap: anywhere; } .rph-fact b em { font-style: normal; font-weight: 400; color: var(--text-muted); font-size: 15px; } .rph-fact svg { color: var(--text-muted); }
+  .rph-h { margin: 24px 2px 4px !important; font-size: 20px; line-height: 28px; font-weight: 700; }
+  .rph-log { list-style: none; } .rph-log li { padding: 11px 2px 12px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; } .rph-log time { display: block; font-size: 14px; line-height: 19px; color: var(--text-muted); } .rph-log li.new { animation: rph-new 1.8s var(--ease-out); } @keyframes rph-new { from { background: color-mix(in oklab, var(--accent) 22%, var(--bg)); } }
+  .rph .rph-link { min-height: 46px; padding: 0 2px; color: var(--accent); font-weight: 600; }
+  .rph-shot { width: 132px; height: 88px; margin-top: 8px; border-radius: 10px; background: var(--surface-2); }
+  .rph-bar { flex: none; display: grid; grid-template-columns: 1fr 72px 72px; gap: 10px; padding: 10px 16px 28px; background: var(--surface); border-top: 1px solid var(--border); }
+  .rph .rph-main { height: 56px; border-radius: 28px; padding: 0 14px; display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 650; } .rph .rph-main:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .rph .rph-tool { height: 56px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; line-height: 17px; font-weight: 600; background: var(--surface-2); }
+  .rph-said { position: absolute; z-index: 3; left: 12px; right: 12px; bottom: 106px; display: flex; align-items: center; min-height: 54px; padding: 4px 6px 4px 20px; border-radius: 18px; background: var(--text); color: var(--bg); font-weight: 550; line-height: 21px; } .rph-said span { flex: 1; padding: 6px 0; } .rph .rph-said button { min-height: 46px; padding: 0 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; } .rph .rph-said button:focus-visible { outline-color: var(--bg); }
+  .rph-dim { position: absolute; z-index: 4; inset: 0; background: rgb(0 0 0 / .45); animation: rph-in var(--dur-2); } @keyframes rph-in { from { opacity: 0; } }
+  .rph-sheet { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; max-height: 84%; overflow-y: auto; padding: 0 16px 30px; border-radius: 24px 24px 0 0; background: var(--surface); animation: rph-up var(--dur-3) var(--ease-out); } @keyframes rph-up { from { transform: translateY(100%); } }
+  .rph-grab { height: 30px; margin: 0 -16px; touch-action: none; cursor: grab; display: grid; place-items: center; } .rph-grab::before { content: ""; width: 40px; height: 5px; border-radius: 3px; background: color-mix(in oklab, var(--text) 32%, var(--surface)); }
+  .rph-sheet h2 { font-size: 23px; line-height: 30px; font-weight: 720; letter-spacing: -.01em; } .rph-sheet h2:focus { outline: 0; } .rph-sheet > p { color: var(--text-muted); margin-top: 2px; }
+  .rph-opts { display: grid; gap: 8px; margin-top: 14px; } .rph .rph-opt { min-height: 58px; padding: 8px 18px; border-radius: 16px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; } .rph-opt small { display: block; font-size: 15px; line-height: 20px; font-weight: 400; color: var(--text-muted); } .rph-opt[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--accent); } .rph-opt svg { color: var(--accent); }
+  .rph .rph-quiet { display: block; width: 100%; min-height: 50px; margin-top: 6px; text-align: center; color: var(--accent); font-weight: 600; }
+  .rph textarea { display: block; width: 100%; height: 118px; margin: 12px 0; padding: 12px 14px; border: 1px solid var(--text-muted); border-radius: 14px; background: var(--bg); font-size: 17px; line-height: 24px; resize: none; }
+  .rph-call { position: absolute; z-index: 6; inset: 0; padding: 120px 24px 60px; display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--text); color: var(--bg); } .rph-call h2 { font-size: 32px; line-height: 40px; } .rph-call h2:focus { outline: 0; } .rph-call p { font-size: 19px; margin-top: 6px; } .rph .rph-call button { margin-top: auto; min-width: 190px; height: 68px; border-radius: 34px; background: var(--bg); color: var(--bad); font-size: 20px; font-weight: 700; text-align: center; }
+  .rph .rph-call button:focus-visible { outline-color: var(--bg); outline-offset: 4px; }
+  .rph-cam { position: absolute; z-index: 6; inset: 0; display: flex; flex-direction: column; background: #101214; color: #fff; padding: 56px 0 44px; } .rph-cam > svg { flex: 1; min-height: 0; width: 100%; background: #d9dcda; } .rph-cam div { flex: none; height: 104px; display: grid; grid-template-columns: 1fr 84px 1fr; align-items: center; } .rph .rph-cam button { height: 50px; text-align: center; font-weight: 600; } .rph .rph-cam .snap { width: 78px; height: 78px; border-radius: 50%; justify-self: center; background: #fff; box-shadow: inset 0 0 0 4px #101214, 0 0 0 4px #fff; } .rph .rph-cam button:focus-visible { outline-color: #fff; outline-offset: 5px; }
+  .rph .rph-row { width: 100%; padding: 13px 2px; border-bottom: 1px solid var(--border); display: block; } .rph-row b { display: block; font-weight: 600; overflow-wrap: anywhere; } .rph-row span { color: var(--text-muted); font-size: 16px; }
+  .rph-sk { height: 18px; margin: 16px 0; border-radius: 9px; background: var(--surface-2); }
+  @media (prefers-reduced-motion: reduce) { .rph *, .rph { animation: none !important; transition: none !important; } }
+</style>
+<main class="rph" id="rph"></main>
+<script>
+(() => {
+  const root = document.getElementById('rph'), $ = (s) => root.querySelector(s), esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const I = { back: '<path d="M15 5l-7 7 7 7"/>', go: '<path d="M9 5l7 7-7 7"/>', call: '<path d="M6 3h3l2 5-2.5 1.8a12 12 0 0 0 5.700 5.700L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>', note: '<path d="M4 20l1-4L16 5l3 3L8 19z"/>', cam: '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/>', tick: '<path d="M5 13l4.500 4.500L19 7"/>', box: '<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>' };
+  const svg = (n, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+  const LAPTOP = '<rect width="300" height="200" style="fill:#d9dcda;stroke:none"/><path d="M80 36h140v92H80z" style="fill:#3b4348;stroke:#23292d"/><path d="M88 44h124v76H88z" style="fill:#7f99a3;stroke:none"/><path d="M80 128h140l24 36H56z" style="fill:#aab0b1;stroke:#6f7678"/><path d="M92 136h116M88 144h124M84 152h132" style="stroke:#4c5356;stroke-width:5;stroke-dasharray:7 3"/>';
+  const J = {
+    2207: { t: 'Office laptop, 14-inch', org: 'Hartwell Property Group', who: 'Tomas Arvedson', state: 'Waiting for approval', tone: '', next: 'Get a yes for $486.00', why: 'Tomas is asking his manager today. A yes by Friday keeps the 20th.', main: 'call', due: 'Fri 20 March', left: '$401.00', leftNote: 'if they say yes', by: 'Mirela Kos', parts: '1 to order',
+      log: [['Yesterday, 2:05 pm', 'Dev called Tomas. No answer, left a voicemail.'], ['Yesterday, 8:50 am', 'Dev moved the day from Fri 27 March to Fri 20 March.'], ['Tue 10 March', 'Tomas wrote: I will ask our manager on Thursday. We do need it back on the 20th.'], ['Tue 10 March', 'Ottilie sent the price: $486.00.'], ['Fri 6 March', 'Laptop came in. Shuts down after half an hour.']] },
+    2211: { t: 'Reception printer', org: 'Pinewood Dental', who: 'Aisha Rahman', state: 'New today', tone: 'plain', next: 'Find out what is wrong', why: 'It came in 20 minutes ago. Nobody has looked at it yet.', main: 'call', due: 'Not agreed', left: '$0.00', leftNote: 'no price yet', by: 'Nobody yet', parts: 'None', log: [] },
+    2198: { t: 'Conference room display with wall mount and two speakers', org: 'Westmoreland and Featherstonehaugh Surveyors', who: 'Maximiliana Featherstonehaugh', state: 'Ready to collect', tone: 'good', next: 'Tell them it is ready', why: 'It has been ready since Tuesday.', main: 'call', due: 'Tue 10 March', left: '$1,248.50', leftNote: '', by: 'Ottilie Brandt', parts: 'All here', log: [['Tue 10 March', 'Ottilie finished the repair.']] },
+    2203: { t: 'Label printer', org: 'Oakwood Hotel', who: 'Daniel Osei', state: 'Being repaired', tone: 'plain', next: 'Fit the new roller', why: 'The part came this morning.', main: 'call', due: 'Mon 16 March', left: '$120.00', leftNote: '', by: 'Dev Raman', parts: 'All here', log: [['Today, 8:15 am', 'The roller arrived.']], fails: 1 }
+  };
+  const FACTS = [['due', 'Due back'], ['left', 'To pay'], ['by', 'Assigned to'], ['parts', 'Parts']];
+  let id = 2207, all = false, undo = null, timer, ticker, guard = 0, draft = '', opener = null, fresh = false, listTop = 0;
+  const first = () => J[id].who.split(' ')[0], later = (f, ms) => { clearTimeout(timer); timer = setTimeout(f, ms); };
+  const hold = () => { guard = performance.now(); };
+
+  function record(top = 0) {
+    const r = J[id], log = all ? r.log : r.log.slice(0, 3);
+    root.innerHTML = `<section class="rph-page" id="page" aria-label="Repair ${id}"><header class="rph-nav"><button class="rph-back" data-d="jobs">${svg('back')}Jobs</button><b aria-hidden="true">${esc(r.t)}</b></header>
+      <div class="rph-scroll" id="scroll"><h1 tabindex="-1">${esc(r.t)}</h1><p class="rph-sub">Repair ${id}, ${esc(r.org)}</p>
+      <section class="rph-next" aria-label="Next"><small class="${r.tone}">${r.state}</small><h2>${r.next}</h2><p>${r.why}</p></section>
+      <div class="rph-facts">${FACTS.map(([k, n]) => `<button class="rph-fact" data-f="${k}"><span>${n}</span><b>${esc(r[k])}${k === 'left' && r.leftNote ? ` <em>${r.leftNote}</em>` : ''}</b>${svg('go', 18)}</button>`).join('')}</div>
+      <h2 class="rph-h">What happened</h2>${log.length ? `<ul class="rph-log">${log.map((l, i) => `<li class="${!i && fresh ? 'new' : ''}"><time>${l[0]}</time>${esc(l[1])}${l[2] ? `<svg class="rph-shot" viewBox="0 0 300 200" role="img" aria-label="Photo of the laptop">${LAPTOP}</svg>` : ''}</li>`).join('')}</ul>` : '<p class="rph-sub" style="padding:8px 2px">Nothing yet. Calls, notes and photos appear here.</p>'}${r.log.length > 3 && !all ? `<button class="rph-link" data-d="all">Show ${r.log.length - 3} older</button>` : ''}</div>
+      <div class="rph-bar">${r.main === 'order' ? `<button class="rph-main" data-d="order">${svg('box')}Order the part</button>` : `<button class="rph-main" data-d="call">${svg('call')}Call ${esc(first().slice(0, 12))}</button>`}<button class="rph-tool" data-d="note">${svg('note')}Note</button><button class="rph-tool" data-d="photo">${svg('cam')}Photo</button></div></section>`;
+    const s = $('#scroll'); s.scrollTop = top; const up = () => $('.rph-nav').classList.toggle('is-up', s.scrollTop > 40); s.addEventListener('scroll', up); up(); fresh = false;
+  }
+  function jobs() {
+    clearTimeout(timer);
+    root.innerHTML = `<section class="rph-page"><div class="rph-scroll" style="padding-top:58px"><h1 tabindex="-1">Jobs</h1><div style="margin-top:10px">${Object.entries(J).map(([k, r]) => `<button class="rph-row" data-j="${k}"><b>${esc(r.t)}</b><span>${esc(r.org)}</span><br><span>${r.state}</span></button>`).join('')}</div></div></section>`;
+    $('.rph-scroll').scrollTop = listTop; focus(`[data-j="${id}"]`);
+  }
+  const focus = (s) => { if (!hf.preview) $(s)?.focus({ preventScroll: true }); };
+  function open(k) {
+    listTop = $('.rph-scroll')?.scrollTop || 0; id = +k; all = false; undo = null;
+    root.innerHTML = `<section class="rph-page"><header class="rph-nav"><button class="rph-back" data-d="jobs">${svg('back')}Jobs</button></header><div class="rph-scroll" aria-busy="true"><h1 tabindex="-1">${esc(J[id].t)}</h1><p class="rph-sub">Repair ${id}, ${esc(J[id].org)}</p><div class="rph-sk" style="height:108px"></div><div class="rph-sk" style="height:216px"></div></div></section>`; focus('h1');
+    later(() => { if (!J[id].fails) { record(); return focus('h1'); } J[id].fails = 0; $('.rph-scroll').setAttribute('aria-busy', 'false'); $('.rph-scroll').innerHTML = `<h1 tabindex="-1">${esc(J[id].t)}</h1><p class="rph-sub">Repair ${id}, ${esc(J[id].org)}</p><section class="rph-next" role="alert"><h2>This job did not load</h2><p>You seem to have no signal here.</p><button class="rph-link" data-j="${id}">Try again</button></section>`; focus('.rph-link'); }, 650);
+  }
+  /* Change the record, write it into the history, and keep the way back. */
+  function change(set, line, said, photo) {
+    const r = J[id], old = { ...r, log: [...r.log] }, now = id, wasTop = $('#scroll')?.scrollTop || 0; Object.assign(r, set); if (line) r.log.unshift(['Just now', line, photo]); fresh = !!line;
+    close(false); record(wasTop); undo = () => { J[now] = old; record($('#scroll').scrollTop); toast('Taken back. The job is as it was.'); focus('.rph-main'); }; toast(said, true); focus('.rph-main');
+  }
+  function toast(t, u) { $('.rph-said')?.remove(); const d = document.createElement('div'); d.className = 'rph-said'; d.innerHTML = `<span>${esc(t)}</span>${u ? '<button data-d="undo">Undo</button>' : ''}`; $('#page').append(d); if (!hf.preview) hf.announce(t); later(() => d.remove(), u ? 9000 : 3500); }
+  function sheet(html, label) {
+    close(false); $('.rph-said')?.remove(); $('#page').inert = true; hold();
+    root.insertAdjacentHTML('beforeend', `<div class="rph-dim" data-d="close"></div><section class="rph-sheet" role="dialog" aria-modal="true" aria-label="${esc(label)}"><div class="rph-grab"></div><h2 tabindex="-1">${esc(label)}</h2>${html}</section>`); focus('.rph-sheet h2');
+    const s = $('.rph-sheet'), g = $('.rph-grab'); let y = null; g.onpointerdown = (e) => { y = e.clientY; g.setPointerCapture(e.pointerId); }; g.onpointermove = (e) => { if (y !== null) s.style.transform = `translateY(${Math.max(0, e.clientY - y)}px)`; };
+    g.onpointerup = (e) => { if (y === null) return; const d = e.clientY - y; y = null; d > 90 ? close() : s.style.transform = ''; }; g.onpointercancel = () => { y = null; s.style.transform = ''; };
+  }
+  function close(back = true) { const t = $('.rph-sheet textarea'); if (t) draft = t.value; root.querySelectorAll('.rph-dim, .rph-sheet, .rph-call, .rph-cam').forEach((n) => n.remove()); if ($('#page')) $('#page').inert = false; clearInterval(ticker); if (back) focus(opener || '.rph-main'); }
+  const opts = (l) => `<div class="rph-opts">${l.map(([d, a, b, on]) => `<button class="rph-opt" data-o="${d}" ${on !== undefined ? `aria-pressed="${on}"` : ''}><span>${a}${b ? `<small>${b}</small>` : ''}</span>${on ? svg('tick') : ''}</button>`).join('')}</div>`;
+
+  function call() {
+    close(false); $('#page').inert = true; let s = -2; root.insertAdjacentHTML('beforeend', `<section class="rph-call" role="dialog" aria-modal="true" aria-label="Call"><h2 tabindex="-1">${esc(J[id].who)}</h2><p id="secs">Calling…</p><button data-d="hang">End call</button></section>`); hold(); focus('[data-d=hang]');
+    ticker = setInterval(() => { if (!hf.paused) $('#secs').textContent = ++s < 1 ? 'Calling…' : `0:${String(s).padStart(2, '0')}`; }, 1000);
+  }
+  function after() { const l = id === 2207 && J[id].main === 'call' && J[id].tone === '' ? [['yes', 'Yes, go ahead', 'Work can start for $486.00'], ['no', 'No, too expensive', 'The laptop goes back as it is'], ['wait', 'Not decided yet', 'Choose when to call again'], ['none', 'Nobody answered']] : [['talk', 'We spoke'], ['none', 'Nobody answered']]; sheet(`<p>Pick one and the job is up to date.</p>${opts(l)}<button class="rph-quiet" data-d="close">Do not save this call</button>`, l.length > 2 ? `What did ${first()} say?` : 'How did the call go?'); }
+  const PICK = {
+    yes: () => change({ state: 'Approved', tone: 'good', next: 'Order the memory module', why: 'It takes 6 days and would be here on Wed 18 March.', main: 'order', leftNote: '' }, 'You called Tomas. He said yes to $486.00.', 'Saved: Tomas said yes to $486.00.'),
+    no: () => change({ state: 'Declined', tone: 'plain', next: 'Give the laptop back', why: 'Tomas said no to $486.00. The $85.00 for the check is paid.', left: '$0.00', leftNote: '', parts: 'None' }, 'You called Tomas. He said no to $486.00.', 'Saved: Tomas said no.'),
+    wait: () => sheet(opts([['w1', 'Today at 4 pm'], ['w2', 'Tomorrow at 9 am'], ['w3', 'Monday at 9 am']]), 'When do you call again?'),
+    none: () => change({ why: 'Nobody answered just now. Try again later today.' }, `You called ${first()}. Nobody answered.`, 'Saved: nobody answered.'),
+    talk: () => change({}, `You spoke with ${first()}.`, 'Saved: you spoke.')
+  };
+  ['today at 4 pm', 'tomorrow at 9 am', 'Monday at 9 am'].forEach((w, i) => { PICK['w' + (i + 1)] = () => change({ next: `Call Tomas ${w}`, why: 'He has not decided about $486.00 yet.' }, `You called Tomas. Not decided. Call again ${w}.`, `Saved. You are reminded ${w}.`); });
+  function fact(k) {
+    const r = J[id]; opener = `[data-f="${k}"]`;
+    if (k === 'due') return sheet(opts(['Fri 20 March', 'Mon 23 March', 'Wed 25 March', 'Fri 27 March'].map((d) => ['due:' + d, d, '', d === r.due])) + `<p style="margin-top:12px">${esc(first())} is not told by itself.</p>`, 'Due back');
+    if (k === 'by') return sheet(opts([['Mirela Kos', '3 open jobs'], ['Dev Raman', '6 open jobs'], ['Ottilie Brandt', '1 open job']].map(([d, n]) => ['by:' + d, d, n, d === r.by])), 'Assigned to');
+    if (k === 'left') return sheet(`<div class="rph-facts" style="margin-top:14px">${(id === 2207 ? [['Price', '$486.00'], ['Paid', '$85.00'], ['To pay', r.left]] : [['To pay', r.left]]).map(([a, b]) => `<div class="rph-fact" style="cursor:default"><span>${a}</span><b>${b}</b></div>`).join('')}</div><button class="rph-quiet" data-d="close">Close</button>`, 'Money');
+    sheet(`<div class="rph-facts" style="margin-top:14px">${(id === 2207 && r.parts !== 'None' ? [['Memory', r.parts === '1 to order' ? '1 to order' : 'Here on Wed 18 March'], ['Fan cable', 'In stock'], ['F7 key', 'In stock']] : [['Parts', r.parts]]).map(([a, b]) => `<div class="rph-fact" style="cursor:default"><span>${a}</span><b>${b}</b></div>`).join('')}</div>${id === 2207 && r.parts === '1 to order' ? opts([['order', 'Order the memory module', r.main === 'order' ? '$189.00, 6 days' : '$189.00, 6 days. Not approved yet']]) : ''}<button class="rph-quiet" data-d="close">Close</button>`, 'Parts');
+  }
+  const order = () => change({ parts: '1 on its way', main: 'call', ...(J[id].main === 'order' ? { state: 'Waiting for a part', tone: 'plain', next: 'Fit the module on Wed 18 March', why: 'It is ordered. The laptop is back in time for the 20th.' } : {}) }, 'You ordered the memory module, $189.00.', 'Ordered. Here on Wed 18 March.');
+  function photo() { close(false); $('#page').inert = true; opener = '[data-d=photo]'; root.insertAdjacentHTML('beforeend', `<section class="rph-cam" role="dialog" aria-modal="true" aria-label="Camera"><svg viewBox="0 0 300 200" aria-hidden="true">${LAPTOP}</svg><div><button data-d="close">Cancel</button><button class="snap" data-d="snap" aria-label="Take the photo"></button></div></section>`); hold(); focus('.snap'); }
+  function note() { opener = '[data-d=note]'; sheet(`<textarea aria-label="Note" placeholder="What should the others know?">${esc(draft)}</textarea><button class="rph-main" style="width:100%" data-d="save">Save the note</button>`, 'Note'); focus('textarea'); }
+
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button, .rph-dim'); if (!b || performance.now() - guard < 500) return; const { d, f, o, j } = b.dataset;
+    if (j) { hold(); return open(j); } if (f) return fact(f);
+    if (o) { if (o.startsWith('due:')) { const v = o.slice(4); return v === J[id].due ? close() : change({ due: v }, `You moved the day from ${J[id].due} to ${v}.`, `Due back ${v}.`); } if (o.startsWith('by:')) { const v = o.slice(3); return v === J[id].by ? close() : change({ by: v }, `You gave the job to ${v}.`, `${v} has the job now.`); } return o === 'order' ? order() : PICK[o](); }
+    if (d === 'save') { const t = $('textarea').value.trim(); if (!t) return $('textarea').focus(); $('textarea').value = ''; draft = ''; return change({}, `Your note: ${t}`, 'Note saved.'); }
+    ({ jobs, call: () => { opener = '[data-d=call]'; call(); }, hang: after, close, order, note, photo, undo: () => { const u = undo; undo = null; u?.(); }, all: () => { all = true; record($('#scroll').scrollTop); focus('.rph-log'); }, snap: () => change({}, 'You added a photo.', 'Photo added to the job.', true) })[d]?.();
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') return $('.rph-call') ? after() : $('.rph-sheet, .rph-cam') ? close() : $('.rph-back') && jobs();
+    const box = $('.rph-sheet, .rph-call, .rph-cam'); if (e.key === 'Tab' && box) { const l = [...box.querySelectorAll('button, textarea')], a = document.activeElement; if (e.shiftKey ? a === l[0] || a.tabIndex < 0 : a === l.at(-1)) { e.preventDefault(); (e.shiftKey ? l.at(-1) : l[0]).focus(); } }
+  });
+  record();
+  if (hf.preview && !hf.reducedMotion) { const first0 = { ...J[2207], log: [...J[2207].log] }; const S = [() => {}, call, () => {}, after, () => {}, () => PICK.yes(), () => {}, () => {}, () => { J[2207] = { ...first0, log: [...first0.log] }; record(); }]; let i = 0; setInterval(() => { if (!hf.paused) S[i++ % S.length](); }, 1500); }
+  if (hf.preview) after();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

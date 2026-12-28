@@ -10,8 +10,6 @@
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  /* room for what is wrong with the day, so that it does not push the button away while it is pressed */
-  .ui-field:has(> #dayBox:not([hidden])):not(:has(.ui-error:not([hidden])))::after { content: ''; height: 18px; }
   body { background: var(--surface); }
   .ui-navbar { padding-inline: var(--sp-6); } .ui-navbar__brand { white-space: nowrap; }
   .sum { font-variant-numeric: tabular-nums; white-space: nowrap; } .in { font-weight: var(--fw-strong); } .wait { color: var(--text-muted); }
@@ -117,9 +115,11 @@ const badge = (p) => (p.own ? `<span class="sign">${I('bank')}</span>` : face(p)
 const oops = (id, m) => { const i = $(`#${id}`), e = $(`#${id}E`); if (m) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); e.hidden = !m; e.innerHTML = m ? `${I('alert')}<span>${m}</span>` : ''; };
 /* A day or time that is missing or cannot be read is never swapped for another one: its field says so, and what was pressed waits. */
 const lacks = (box, say, focus = true, wrong = '') => { const i = box.querySelector('input'), typed = i.value.trim(); if (box.uiGap) { box.uiGap.remove(); box.uiGap = null; i.removeAttribute('aria-invalid'); } if (box.uiValue && !wrong) return false;
-  if (wrong || !typed || !box.closest('.ui-field')) { const p = document.createElement('p'); box.uiGap = p; p.className = 'ui-error'; p.id = `${i.id || box.id}-gap`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${wrong || (typed ? `Write it like ${box.matches('[data-ui-time]') ? '9:00 am' : '28 Dec 2026'}` : say)}</span>`; box.after(p);
+  if (wrong || !typed) { const p = document.createElement('p'); box.uiGap = p; p.className = 'ui-error'; p.id = `${i.id || box.id}-gap`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${wrong || say}</span>`; box.after(p);
     i.setAttribute('aria-describedby', [...new Set([...(i.getAttribute('aria-describedby') ?? '').split(' '), p.id])].join(' ').trim()); const gone = (e) => { if (box.uiGap !== p) return; p.remove(); box.uiGap = null; if (!e.detail?.bad) i.removeAttribute('aria-invalid'); }; i.addEventListener('input', gone, { once: true }); box.addEventListener('ui:change', gone, { once: true }); }
   i.setAttribute('aria-invalid', true); if (focus) i.focus(); return true; };
+/* what is wrong with a day or time can push the button away while it is pressed, so the press itself already goes back to the field */
+document.addEventListener('mousedown', (e) => { const i = document.activeElement; if (!i?.matches('[data-ui-date] input, [data-ui-time] input') || !e.target.closest('#amF .ui-btn--primary')) return; i.blur(); if (i.getAttribute('aria-invalid') === 'true') { e.preventDefault(); i.focus(); } }, true);
 const err = (id) => `<p class="ui-error" id="${id}E" hidden></p>`;
 
 function go(to, { back } = {}) {

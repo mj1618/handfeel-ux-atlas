@@ -17,10 +17,10 @@
   .cc-now { display: flex; flex-direction: column; min-width: 0; padding: 22px 20px 20px 28px; } .cc-top { display: flex; align-items: baseline; gap: 14px; font-size: 24px; line-height: 32px; font-weight: 600; } .cc-top span { color: var(--text-muted); font-weight: 500; }
   .cc-now h1 { margin: 10px 0 0; font-size: 44px; line-height: 50px; letter-spacing: -.02em; font-weight: 700; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .cc-where { margin: 8px 0 0; font-size: 26px; line-height: 34px; color: var(--text-muted); }
   .cc-eta { display: flex; align-items: center; gap: 12px; margin: auto 0; font-size: 30px; line-height: 38px; font-weight: 650; } .cc-eta.late { color: var(--warn); } .cc-eta.ok { color: var(--good); } .cc-eta small { font-size: 22px; font-weight: 500; color: var(--text-muted); }
-  .cc-acts { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; } .cc-acts.one { grid-template-columns: 1fr; } .cc .cc-act { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 96px; padding: 8px 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 26px; line-height: 30px; font-weight: 650; } .cc .cc-act.go { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .cc-acts { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; } .cc-acts.one { grid-template-columns: 1fr; } .cc-acts > :nth-child(3) { grid-column: 1 / -1; } .cc .cc-act { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 96px; padding: 8px 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 26px; line-height: 30px; font-weight: 650; } .cc .cc-act.go { background: var(--accent); color: var(--on-accent); box-shadow: none; }
   .cc-side { display: flex; flex-direction: column; min-height: 0; padding: 12px 18px 18px 8px; gap: 10px; } .cc-list { flex: 1; min-height: 0; margin: 0; padding: 8px 6px; overflow-y: auto; scrollbar-width: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; list-style: none; } .cc-list::-webkit-scrollbar { display: none; }
   .cc-list li.day { padding: 4px 8px 0; font-size: 20px; font-weight: 600; color: var(--text-muted); }
-  .cc .cc-row { scroll-margin: 9px; width: 100%; min-height: 88px; padding: 11px 18px 12px; background: var(--surface); } .cc-row b { display: block; font-size: 24px; line-height: 29px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cc-row span { color: var(--text-muted); font-size: 22px; } .cc .cc-row[aria-current=true] { background: var(--accent); color: var(--on-accent); } .cc-row[aria-current=true] span { color: inherit; }
+  .cc .cc-row { scroll-margin: 9px; width: 100%; min-height: 88px; padding: 11px 18px 12px; background: var(--surface); } .cc-row b { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; font-size: 24px; line-height: 29px; font-weight: 600; overflow: hidden; } .cc-row span { color: var(--text-muted); font-size: 22px; } .cc .cc-row[aria-current=true] { background: var(--accent); color: var(--on-accent); } .cc-row[aria-current=true] span { color: inherit; }
   .cc .cc-mic { display: flex; align-items: center; gap: 14px; min-height: 72px; margin: 0 6px; padding: 0 20px; background: var(--surface-2); font-size: 22px; font-weight: 600; } .cc-mic.on { background: var(--accent); color: var(--on-accent); }
   .cc-qs { display: grid; gap: 12px; margin: 18px 0 auto; } .cc .cc-q { min-height: 76px; padding: 8px 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 26px; line-height: 32px; font-weight: 600; }
   .cc-say { margin: auto 0; font-size: 34px; line-height: 43px; font-weight: 600; } .cc-say em { display: block; font-style: normal; font-size: 24px; line-height: 32px; font-weight: 500; color: var(--text-muted); } .cc-count { height: 8px; margin: 0 0 18px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .cc-count i { display: block; height: 100%; background: var(--accent); transform-origin: left; animation: cc-c 5s linear forwards; } @keyframes cc-c { to { transform: scaleX(0); } }
@@ -75,39 +75,148 @@
     if (!hf.preview) $('list').querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest' });
   }
   function show(v, focus = true) {
-    clearTimeout(timer); view = v; fresh = performance.now(); const x = cur, back = x && x !== list[0] && act('home', '', `Back to ${clock(list[0].s)}`), n = x && late(x), L = n > 0;
+    const held = document.activeElement?.closest?.('.cc-side') ? document.activeElement : null, heldId = held?.dataset.id;
+    clearTimeout(timer); view = v; fresh = performance.now(); const x = cur, back = x && x !== list[0] && act('home', '', `Back to ${clock(list[0].s)}`), n = x && late(x), L = n > 0, other = driving && driving !== x;
     const head = x ? `<div class="cc-top">${clock(x.s)}<span>${x.d ? near(x.d) : x.s > NOW ? `in ${span(x.s - NOW)}` : 'now'}</span></div>` : '';
+    const sentTo = told.has(x) ? `. Sent to ${esc(whom(x))}` : '', running = other ? `<br><small>Your route goes to ${esc(driving.where)}</small>` : '';
+    const eta = () => driving === x ? `<p class="cc-eta ${L ? 'late' : 'ok'}">${ic('go')}<span>On the way${L ? `, ${n} min late` : ''}<br><small>You arrive at ${clock(NOW + DRIVE[x.t])}${sentTo}</small></span></p>`
+      : n === null ? `<p class="cc-eta"><span>${DRIVE[x.t] ? `<small>${DRIVE[x.t]} min drive from here</small>` : ''}${DRIVE[x.t] ? running : running.replace('<br>', '')}</span></p>`
+      : `<p class="cc-eta ${L ? 'late' : 'ok'}">${ic('clock')}<span>${L ? `${n} min late` : 'In good time'}<br><small>${DRIVE[x.t]} min drive, arrive ${clock(NOW + DRIVE[x.t])}${sentTo}</small>${running}</span></p>`;
+    const main = () => x.tel ? act('call', 'tel', 'Call', 'go') : !DRIVE[x.t] ? '' : driving === x ? act('stop', 'x', 'End route') : act('go', 'go', other ? 'Change route' : 'Navigate', 'go');
+    const count = (s) => `<div class="cc-count"><i style="animation-duration:${s}s"></i></div>`;
     $('now').innerHTML = {
-      stop: () => !x ? '<h1>Nothing more until Wednesday</h1><p class="cc-where">Delivery, Halcyon Physiotherapy at 8:00 am</p>' : `${head}<h1>${esc(x.t)}</h1><p class="cc-where">${esc(x.where) || 'By phone'}</p>${driving === x ? `<p class="cc-eta ${L ? 'late' : 'ok'}">${ic('go')}<span>On the way${L ? `, ${n} min late` : ''}<br><small>You arrive at ${clock(NOW + DRIVE[x.t])}${told.has(x) ? `. Sent to ${esc(whom(x))}` : ''}</small></span></p>` : n === null ? '<p class="cc-eta"></p>' : `<p class="cc-eta ${L ? 'late' : 'ok'}">${ic('clock')}<span>${L ? `${n} min late` : 'In good time'}<br><small>${DRIVE[x.t]} min drive, arrive ${clock(NOW + DRIVE[x.t])}${told.has(x) ? `. Sent to ${esc(whom(x))}` : ''}</small></span></p>`}${acts(x.tel ? act('call', 'tel', 'Call', 'go') : DRIVE[x.t] ? act(driving === x ? 'stop' : 'go', driving === x ? 'x' : 'go', driving === x ? 'End route' : 'Navigate', driving === x ? '' : 'go') : '', L && !told.has(x) ? act('late', 'msg', `Say I’m ${n} min late`) : '', back)}`,
-      late: () => `${head}<p class="cc-say"><em>To ${esc(whom(x))}</em>“I’m running about ${n} minutes late. I should be there at ${clock(x.s + n)}.”</p><div class="cc-count"><i></i></div>${acts(act('cancel', 'x', 'Don’t send'), act('send', 'msg', 'Send now', 'go'))}`,
+      stop: () => !x ? '<h1>Nothing more until Wednesday</h1><p class="cc-where">Delivery, Halcyon Physiotherapy at 8:00 am</p>' : `${head}<h1>${esc(x.t)}</h1><p class="cc-where">${esc(x.where) || 'By phone'}</p>${eta()}${acts(main(), driving === x && past?.from && past.to === x ? act('undo', '', 'Undo change') : '', L && !told.has(x) ? act('late', 'msg', `Say I’m ${n} min late`) : '', back)}`,
+      late: () => `${head}<p class="cc-say"><em>To ${esc(whom(x))}</em>“I’m running about ${n} minutes late. I should be there at ${clock(x.s + n)}.”</p>${count(5)}${acts(act('cancel', 'x', 'Don’t send'), act('send', 'msg', 'Send now', 'go'))}`,
       fail: () => `${head}<p class="cc-say" role="alert">No signal<em>Your message to ${esc(whom(x))} was not sent.</em></p>${acts(act('send', 'msg', 'Try again', 'go'), act('cancel', '', 'Not now'))}`,
       sent: () => `${head}<p class="cc-say">Sent to ${esc(whom(x))}<em>${n} min late, there at ${clock(x.s + n)}</em></p>${acts(act('cancel', '', 'OK', 'go'))}`,
-      call: () => `${head}<p class="cc-say">Calling<em>${esc(x.t.replace(/^Call with | call(?=,)/, ''))}</em></p>${acts(act('cancel', 'x', 'End call', 'go'))}`,
+      dial: () => `${head}<p class="cc-say"><em>About to call</em>${esc(callee(x))}</p>${count(3)}${acts(act('cancel', 'x', 'Don’t call'), act('call', 'tel', 'Call now', 'go'))}`,
+      call: () => `${head}<p class="cc-say">Calling<em>${esc(callee(x))}</em></p>${acts(act('cancel', 'x', 'End call', 'go'))}`,
+      sure: () => `<p class="cc-say">${esc(sure.q)}<em>${esc(sure.note)}</em></p>${acts(act('cancel', 'x', 'No'), act('yes', sure.icon, sure.yes, 'go'))}`,
       ask: () => `<p class="cc-say" style="margin:8px 0 0">What would you like to know?</p><div class="cc-qs">${['What’s next?', 'When am I free?', due() ? `Tell ${whom(due())} I’m late` : 'What’s on tomorrow?'].map((q) => `<button class="cc-q" data-q="${esc(q)}">“${esc(q)}”</button>`).join('')}</div>${acts(act('cancel', 'x', 'Cancel'))}`,
-      answer: () => `<p class="cc-say">${answer}</p>${acts(act('cancel', '', 'OK', 'go'))}`,
-    }[v](); $('mic').classList.toggle('on', v === 'ask'); side(); /* a message that counts down, or a call, cannot be lost by a press beside it */ document.querySelector('.cc-side').inert = v === 'late' || v === 'call';
-    if (focus && !hf.preview) $('now').querySelector('.cc-q, .go, .cc-act')?.focus({ preventScroll: true });
+      answer: () => `<p class="cc-say">${answer}</p>${acts(act('cancel', '', 'OK', 'go'), offer && act('late', 'msg', `Tell ${esc(whom(offer))}`))}`,
+    }[v](); $('mic').classList.toggle('on', v === 'ask'); side(); /* what counts down, or a call, cannot be lost by a press beside it */ document.querySelector('.cc-side').inert = ['late', 'dial', 'call'].includes(v);
+    /* a screen that closes by itself leaves the knob on the row or button where it is */
+    if (focus === 'keep' && held) { const h = heldId ? $('list').querySelector(`[data-id="${heldId}"]`) : held; h?.focus({ preventScroll: true }); if (heldId) h?.scrollIntoView({ block: 'nearest' }); }
+    else if (focus && !hf.preview) $('now').querySelector('.cc-q, .go, .cc-act')?.focus({ preventScroll: true });
+    const close = (ms) => { timer = setTimeout(() => show('stop', 'keep'), ms); };
     if (v === 'late') { speak(`To ${whom(x)}: I’m running about ${n} minutes late. Sending in five seconds. Say stop to cancel.`); timer = setTimeout(DO.send, 5000); }
-    if (v === 'sent') { speak(`Sent to ${whom(x)}`); timer = setTimeout(() => show('stop'), 5000); } if (v === 'fail') speak('No signal. The message was not sent.'); if (v === 'answer') { speak(answer.replace(/<[^>]+>/g, ' ')); timer = setTimeout(() => show('stop'), 9000); }
+    if (v === 'dial') { speak(`Calling ${callee(x)} in three seconds. Say stop to cancel.`); timer = setTimeout(DO.call, 3000); } if (v === 'call') speak(`Calling ${callee(x)}. Say stop to end the call.`);
+    if (v === 'sent') { speak(`Sent to ${whom(x)}`); close(5000); } if (v === 'fail') speak(`No signal. The message to ${whom(x)} was not sent. Say try again, or not now.`); if (v === 'sure') { speak(`${sure.q} ${sure.note} Say yes or no.`); close(12000); } if (v === 'answer') { speak(answer.replace(/<br>/g, ', ').replace(/<em>/, '. ').replace(/<[^>]+>/g, '')); close(9000); }
   }
-  let answer = ''; /* the stop you are late for, whichever one is on the screen */
-  const due = () => list.find((x) => late(x) > 0 && !told.has(x));
-  const DO = { go: () => { driving = cur; show('stop'); speak(`Route to ${cur.where} started. You arrive at ${clock(NOW + DRIVE[cur.t])}.`); }, stop: () => { driving = null; show('stop'); }, late: () => show('late'), cancel: () => show('stop'), home: () => { cur = list[0]; show('stop'); }, call: () => show('call'), send: () => { if (!tries++) return show('fail'); told.add(cur); show('sent'); }, ask: () => show('ask') };
-  const free = () => { let at = NOW; const out = []; [...timed(0).filter((x) => x.e > NOW), { s: 1020, e: 1020 }].forEach((x) => { if (x.s - at >= 45) out.push(`${clock(at)} to ${clock(x.s)}`); at = Math.max(at, x.e); }); return out; };
-  const hear = (t) => {
-    const s = t.toLowerCase(); if (/^(stop|cancel|no|don.?t)/.test(s)) return DO.cancel(); if (view === 'late' && /send|yes/.test(s)) return DO.send(); if (view === 'late' || view === 'call') return speak(view === 'late' ? 'Say send or stop' : 'Say stop to end the call'); if (/late|tell/.test(s)) { const x = due(); if (x) { cur = x; return show('late'); } answer = told.size ? `${esc(whom([...told][0]))} knows already<em>You arrive at ${clock(NOW + DRIVE[[...told][0].t])}</em>` : 'You are in good time.<em>There is nobody to tell.</em>'; return show('answer'); }
-    if (/navigat|take me|drive|route/.test(s)) { if (DRIVE[cur?.t]) return DO.go(); answer = 'That one has no address'; return show('answer'); } if (/call|ring/.test(s)) { const x = cur?.tel ? cur : list.find((v) => v.tel); if (x) { cur = x; return show('call'); } }
-    if (/free|gap/.test(s)) { answer = `You are free today<em>${free().join('<br>')}</em>`; return show('answer'); } if (/tomorrow/.test(s)) { const l = timed(1); answer = `Tomorrow starts at ${clock(l[0].s)}<em>${esc(l[0].t)}. ${l.length} events in all.</em>`; return show('answer'); }
-    const w = WD.findIndex((n) => s.includes(n.toLowerCase())); if (w >= 0) { const d = (w - date(0).getDay() + 7) % 7, l = timed(d), a = allDay(d).filter((x) => /closed/.test(x.t)); answer = `${l.length ? `${WD[w]} starts at ${clock(l[0].s)}` : `Nothing on ${WD[w]}`}<em>${l.length ? `${esc(l[0].t)}. ${l.length === 1 ? 'Only that.' : `${l.length} events in all.`}` : a.length ? esc(a[0].t) : ''}</em>`; return show('answer'); }
-    if (/next|what|when/.test(s)) { cur = list[0]; answer = cur ? `${esc(cur.t)}<em>${clock(cur.s)}, in ${span(cur.s - NOW)}</em>` : 'Nothing more today'; return show('answer'); } answer = 'I did not get that<em>Try “What’s next?” or “When am I free?”</em>'; show('answer');
+  /* offer: the late stop an answer may lead to. topic: the stop it was about, which "there" and "them" then mean. sure: what is asked back. past: the last thing done, for undo */
+  let answer = '', offer = null, topic = null, sure = null, past = null;
+  const due = () => list.find((x) => late(x) > 0 && !told.has(x)), callee = (x) => x.t.replace(/^Call with | call(?=,)/, ''), subject = () => (view === 'answer' && topic) || cur;
+  const reply = (html, x = null, tell = null) => { answer = html; topic = x; offer = tell; show('answer'); }, askBack = (q, note, yes, icon, word, run) => { sure = { q, note, yes, icon, word, run }; show('sure'); };
+  const route = (x) => {
+    if (driving === x) { cur = x; show('stop'); return speak(`You are on the way to ${x.where} already.`); }
+    const from = driving; past = { from, to: x }; driving = cur = x; show('stop');
+    speak(`${from ? `Route changed from ${from.where} to ${x.where}` : `Route to ${x.where} started`}. You arrive at ${clock(NOW + DRIVE[x.t])}.${from ? ' Say undo to change it back.' : ''}`);
   };
+  const DO = {
+    go: () => route(cur), late: () => { if (view === 'answer' && offer) cur = offer; show('late'); }, cancel: () => show('stop'), home: () => { cur = list[0]; show('stop'); }, call: () => { past = null; show('call'); }, ask: () => show('ask'), yes: () => sure.run(),
+    stop: () => { const x = driving; past = { from: x, to: null }; driving = null; cur = x; show('stop'); speak(`Route to ${x.where} ended. Say undo to go on.`); },
+    send: () => { if (!tries++) return show('fail'); told.add(cur); past = { sent: cur }; show('sent'); },
+    undo: () => {
+      if (!past) return reply('Nothing to undo'); if (past.sent) return reply(`The message to ${esc(whom(past.sent))} has gone<em>It cannot be taken back.</em>`);
+      const { from, to } = past; past = null; driving = from; cur = from || to; show('stop'); speak(from ? `Back on the route to ${from.where}. You arrive at ${clock(NOW + DRIVE[from.t])}.` : `Route to ${to.where} ended.`);
+    },
+  };
+  const dayName = (d) => near(d) || WD[date(d).getDay()], free = (d) => { let at = d ? 540 : NOW; const out = []; [...timed(d).filter((x) => d || x.e > NOW), { s: 1020, e: 1020 }].forEach((x) => { if (x.s - at >= 45) out.push(`${clock(at)} to ${clock(x.s)}`); at = Math.max(at, x.e); }); return out; };
+
+  /* ---- Voice. Only a phrase that is a command from its first to its last word does something. A question is answered, and a command with a word that does not fit is asked back. ---- */
+  const plain = (t) => {
+    let s = t.toLowerCase().replace(/[’`]/g, "'").replace(/\bdon't\b/g, 'do not').replace(/'m\b/g, ' am').replace(/'ll\b/g, ' will').replace(/'re\b/g, ' are').replace(/\b(what|when|where|who|how)'?s\b/g, '$1 is').replace(/\bim\b/g, 'i am').replace(/\bdont\b/g, 'do not').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(), was;
+    do { was = s; s = s.replace(/^(hey|hi|ok|okay|please|so|um|uh|and|can you|could you|would you|do you know) (?=\S)/, '').replace(/(\S) (please|now|for me|thanks)$/, '$1'); } while (s !== was); return s;
+  };
+  const words = (t) => plain(t).split(' ').filter(Boolean), FILL = new Set('the a an my our to at for of on'.split(' ')), NUM = { five: 5, eight: 8, ten: 10, fifteen: 15, twenty: 20, thirty: 30 };
+  /* the stop a command names. sure only when every word fits and it fits one stop */
+  const named = (t, pool) => {
+    const w = words(t).filter((q) => !FILL.has(q)), hits = pool.map((x) => { const own = words(`${x.t} ${x.where} ${x.who}`); return { x, n: w.filter((q) => own.includes(q)).length }; }).filter((h) => h.n), best = Math.max(0, ...hits.map((h) => h.n)), top = hits.filter((h) => h.n === best);
+    return top[0] && { x: top[0].x, exact: top.length === 1 && best === w.length };
+  };
+  const YES = /^(yes|yeah|yep|sure|go ahead|do it|correct)$/, NO = /^(no|nope|stop|cancel|not|no thanks|never mind|forget it|abort)$/, WITHDRAW = /^(no|nope|stop|cancel|wait|hold on|not|never mind|abort)\b|\b(do not|never|not)\b/, THAT = /^(there|here|it|this|that|this one|that one|them|him|her)$/;
+  const unknown = () => view === 'fail' ? speak('Say try again, or not now.') : view === 'sure' ? show('sure') : reply('I did not get that<em>Try “What’s next?” or “When am I free?”</em>');
+
+  function hear(t) {
+    const s = plain(t); if (!s) return;
+    /* on the phone people talk: only the plain words end it */
+    if (view === 'call') { if (/^(stop|hang up|end( the)? call|stop( the)? call)$/.test(s)) { const c = callee(cur); show('stop'); speak(`Call with ${c} ended.`); } return; }
+    if (view === 'late' || view === 'dial') {
+      const msg = view === 'late', who = msg ? whom(cur) : callee(cur);
+      if (WITHDRAW.test(s)) { show('stop'); return speak(msg ? `Not sent to ${who}.` : `${who} was not called.`); }
+      if (YES.test(s) || (msg ? /^send( it| the message)?$/ : /^(call|ring)( it| them)?$/).test(s)) return msg ? DO.send() : DO.call();
+      show(view); return speak(msg ? `Send it to ${who}, or stop?` : `Call ${who}, or stop?`);
+    }
+    if (view === 'fail') { if (YES.test(s) || /^(try|send)( it)?( again)?$/.test(s)) return DO.send(); if (WITHDRAW.test(s)) { show('stop'); return speak(`Not sent to ${whom(cur)}.`); } }
+    if (view === 'sure') { if (YES.test(s) || s === sure.word) return sure.run(); if (WITHDRAW.test(s)) { show('stop'); return speak('Nothing was done.'); } }
+    if (NO.test(s) || /^do not\b/.test(s)) { const v = view; if (v !== 'stop') show('stop'); return speak(v === 'sent' ? `The message to ${whom(cur)} has gone already.` : driving ? 'Nothing is being sent or called. To stop the route, say end route.' : 'Nothing is being sent or called.'); }
+    if (/^(ok|okay|close|thanks|thank you|got it)$/.test(s)) return view !== 'stop' && show('stop');
+    if (/^(go )?back$/.test(s)) return view === 'stop' ? DO.home() : show('stop');
+    if (/^(undo( that| it| the change| the route| change)?|change it back)$/.test(s)) return DO.undo();
+    if (/^(end|stop|cancel) (the |this |my )?(route|navigation|navigating)$/.test(s)) return driving ? DO.stop() : reply('No route is running');
+    if (command(s) || question(s)) return; unknown();
+  }
+
+  function command(s) {
+    let q = s.match(/^(?:(?:tell|text|message|warn) (?!me\b)(\w+)(?: that)?|let (?!me\b)(\w+) know(?: that)?|say(?: that)?) (?:i|we) (?:am|are|will be) (?:(?:running|about|a bit|a little) )*(?:(\w+) (?:min|mins|minutes) )?late$/) || s.match(/^send (?:a |the |my )?(?:late )?message(?: to (\w+))?$/);
+    if (q || /^(tell|text|message|warn|say|send) (?!me\b)|^let (?!me\b)\w+ know\b/.test(s)) {
+      const x = due(), who = q && (q[1] || q[2]), min = q?.[3];
+      if (!x) { reply(told.size ? `${esc(whom([...told][0]))} knows already<em>You arrive at ${clock(NOW + DRIVE[[...told][0].t])}. That is the only message I can send.</em>` : 'You are in good time<em>There is nobody to tell.</em>'); return true; }
+      const go = () => { cur = x; show('late'); };
+      if (q && (!who || [whom(x).toLowerCase(), 'them', 'him', 'her'].includes(who)) && (!min || (NUM[min] || +min) === late(x))) go();
+      else askBack(`Tell ${whom(x)} you are ${late(x)} min late?`, 'I can send only that.', `Tell ${whom(x)}`, 'msg', 'send', go);
+      return true;
+    }
+    if ((q = s.match(/^(?:(navigate|take me|drive me|start (?:the |a )?(?:route|navigation)|change (?:the )?route|give me directions)|(?:drive|go|directions|route))(?: (to))?(?: (.+))?$/)) && (q[1] || q[3])) {
+      const rest = q[3], f = !rest || THAT.test(rest) ? { x: subject(), exact: true } : /^(the |my )?next( stop| one)?$/.test(rest) ? { x: list[0], exact: true } : named(rest, list);
+      if (!f?.x) { if (!q[1] && !q[2]) return false; reply(`I have no stop called “${esc(rest || 'that')}”<em>${driving ? 'Your route stays as it is.' : 'No route was started.'}</em>`); return true; }
+      if (!DRIVE[f.x.t]) reply(`${esc(f.x.t)}<em>${f.x.tel ? 'This one is by phone.' : 'This one has no address to drive to.'}</em>`, f.x);
+      else if (f.exact) route(f.x); else askBack(`Navigate to ${f.x.t}?`, `${f.x.where}, ${DRIVE[f.x.t]} min.${driving && driving !== f.x ? ` Ends the route to ${driving.where}.` : ''}`, 'Navigate', 'go', 'navigate', () => route(f.x));
+      return true;
+    }
+    if ((q = s.match(/^(?:call|ring|phone|dial|(?:start|make|join) (?:the |my )?(?:phone )?call)(?: (.+?))?(?: up| back)?$/))) {
+      const rest = q[1], tel = list.filter((x) => x.tel), here = subject(), ring = (x) => { cur = x; show('dial'); }, check = (x) => askBack(`Call ${callee(x)} now?`, `${clock(x.s)} ${near(x.d).toLowerCase()}`, 'Call', 'tel', 'call', () => { cur = x; DO.call(); });
+      if (!rest || THAT.test(rest)) { if (here?.tel) ring(here); else if (!rest && tel[0]) check(tel[0]); else reply(`There is no number for this stop<em>${here ? esc(here.t) : ''}</em>`); return true; }
+      const f = named(rest, tel); if (f) { if (f.exact) ring(f.x); else check(f.x); return true; }
+      const p = named(rest, list); if (!p?.exact && !list.some((x) => words(x.who).includes(rest))) return false; reply(`There is no number for ${esc(list.some((x) => words(x.who).includes(rest)) ? rest[0].toUpperCase() + rest.slice(1) : p.x.t)}<em>Nobody was called.</em>`); return true;
+    }
+    if ((q = s.match(/^(?:show|open)(?: me)? (.+)$/))) { const f = named(q[1], list); if (f?.exact) { cur = f.x; show('stop'); speak(`${f.x.t}, ${clock(f.x.s)} ${near(f.x.d).toLowerCase()}`); return true; } }
+    return false;
+  }
+
+  const SKIP = new Set('the a an my our to at for of on when is are am was with where what which who how time do does did i we you have has there any anything in it be will far long get drive tell me show give about next then route late early make free and today tomorrow meeting meetings'.split(' ').concat(WD.map((n) => n.toLowerCase())));
+  function question(s) {
+    const has = (r) => r.test(s), wday = WD.findIndex((n) => s.split(' ').includes(n.toLowerCase()));
+    if (!has(/^(what|when|where|who|which|how|is|are|am|will|do|does|did|can|should|have|has|any|anything|tell me|show me|give me)\b/) && !has(/^(on )?(next|next stop|today|tomorrow|free( today| tomorrow)?|\w+day)$/)) return false;
+    s = s.replace(/^tell me\b/, '').trim();
+    let d = has(/\btomorrow\b/) ? 1 : has(/\btoday\b/) ? 0 : null; if (wday >= 0) d = (wday - date(0).getDay() + 7) % 7 || (has(/\bnext\b/) ? 7 : 0);
+    const w = s.split(' ').filter((q) => q && !SKIP.has(q)), pool = E.filter((x) => (x.all ? x.to : x.d) >= 0 && (x.all || x.d || x.e > NOW) && (d === null || (x.all ? x.d <= d && x.to >= d : x.d === d))).sort((a, b) => a.d - b.d || (a.s || 0) - (b.s || 0));
+    const hit = pool.map((x) => { const own = words(`${x.t} ${x.who}${x.tel ? ' call phone' : ''}`); return { x, n: w.filter((q) => own.includes(q)).length }; }).sort((a, b) => b.n - a.n)[0], x = hit && hit.n && hit.n * 2 >= w.length ? hit.x : null;
+    const drive = (v) => { const n = late(v); return `${DRIVE[v.t]} min drive, arrive ${clock(NOW + DRIVE[v.t])}${n > 0 ? `, ${n} min late` : ''}`; };
+    const about = (v) => reply(`${esc(v.t)}<em>${v.all ? `${short(v.d)}${v.to > v.d ? ` to ${short(v.to)}` : ''}` : `${clock(v.s)} ${(near(v.d) || short(v.d)).replace(/^T/, 't')}${v.d ? '' : v.s > NOW ? `, in ${span(v.s - NOW)}` : ', now'}<br>${esc(v.where) || 'By phone'}${v.who ? `, with ${esc(v.who.replace(', ', ' and '))}` : ''}`}</em>`, list.includes(v) ? v : null);
+    if (has(/\b(tell|told|send|sent|know|knows|text|message)\b/)) { const v = due(); if (told.size) reply(`${esc(whom([...told][0]))} knows<em>The message that you are late was sent.</em>`); else if (v) reply(`Not yet<em>${esc(whom(v))} does not know that you are ${late(v)} min late.</em>`, v, v); else reply('Nothing was sent'); return true; }
+    if (has(/\b(free|gaps?)\b/)) { const day = d ?? 0, f = free(day), shut = allDay(day).find((v) => /closed/.test(v.t)), n = dayName(day), at = day < 2 ? n.toLowerCase() : `on ${n}`; reply(shut ? `Nothing on ${n}<em>${esc(shut.t)}</em>` : f.length ? `You are free ${at}<em>${f.join('<br>')}</em>` : `No free time ${at}`); return true; }
+    if (has(/\b(late|early|on time|in time|make it)\b/)) {
+      const v = x || (d ? null : [...list].find((e) => late(e) !== null)), n = v && late(v); if (!v) return false; if (n === null) { about(v); return true; }
+      reply(`${n > 0 ? `Yes, ${n} min late` : 'You are in good time'}<em>${esc(v.t)}<br>Starts ${clock(v.s)}, you arrive ${clock(NOW + DRIVE[v.t])}</em>`.replace('Yes, ', has(/^am i (\w+ )*late$/) ? 'Yes, ' : 'You are '), v, n > 0 && !told.has(v) ? v : null); return true;
+    }
+    if (has(/\b(far|drive|route|arrive|eta|get there|get to|leave)\b/)) { const v = x || (d === null && subject()); if (!v) return false; if (DRIVE[v.t] && list.includes(v)) reply(`${esc(v.where)}<em>${drive(v)}${driving && driving !== v ? `<br>Your route goes to ${esc(driving.where)}` : ''}</em>`, v); else about(v); return true; }
+    if (x) { about(x); return true; }
+    if (d === 0) { const l = timed(0).filter((v) => v.e > NOW); reply(l.length ? `${l.length} more today<em>${l.map((v) => `${clock(v.s)} ${esc(v.t)}`).join('<br>')}</em>` : 'Nothing more today'); return true; }
+    if (d) { const l = timed(d), a = allDay(d).filter((v) => /closed/.test(v.t)), n = dayName(d); reply(`${l.length ? `${n} starts at ${clock(l[0].s)}` : `Nothing on ${n}`}<em>${l.length ? `${esc(l[0].t)}. ${l.length === 1 ? 'Only that.' : `${l.length} events in all.`}` : a.length ? esc(a[0].t) : ''}</em>`); return true; }
+    if (has(/\bnext\b|\bcoming up$|^what is on$|^what do i have$|^where (am i going|to)$/) && !w.filter((q) => !/^(stop|one|coming|up|going|appointment|event)$/.test(q)).length) { if (list[0]) about(list[0]); else reply('Nothing more today'); return true; }
+    return false;
+  }
   hf.on('voice', hear);
-  /* the second half of a double press must not hit the button that has just appeared under the finger */
-  const bounce = () => performance.now() - fresh < 450;
+  /* the second half of a double press must not hit the button that has just appeared under the finger or the knob */
+  const bounce = () => performance.now() - fresh < 500;
   $('cc').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || (bounce() && !b.dataset.id)) return; if (b.dataset.q) return hear(b.dataset.q); if (b.id === 'mic') return view === 'ask' ? show('stop') : show('ask'); if (b.dataset.id) { cur = list.find((x) => x.id === +b.dataset.id); show('stop', false); return !hf.preview && $('list').querySelector('[aria-current=true]').focus({ preventScroll: true }); } DO[b.dataset.do](); });
   function turn(n) { $('cc').classList.add('knob'); const all = [...document.querySelectorAll('.cc button')].filter((b) => !b.closest('[inert]')), i = all.indexOf(document.activeElement), t = all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + n))]; t.focus({ preventScroll: true }); if (t.dataset.id) t.scrollIntoView({ block: 'nearest' }); }
   addEventListener('wheel', (e) => { e.preventDefault(); accum += e.deltaY; while (Math.abs(accum) >= 40) { const n = Math.sign(accum); accum -= n * 40; turn(n); } }, { passive: false });
-  addEventListener('keydown', (e) => { $('cc').classList.add('knob'); if (e.key === 'Escape') return view === 'stop' ? cur !== list[0] && DO.home() : DO.cancel(); const n = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); turn(n); } });
+  addEventListener('keydown', (e) => {
+    /* Enter presses what is ringed. After a touch there is no ring yet, so the first press only shows it, and a key held down presses once */
+    if (e.key === 'Enter' || e.key === ' ') { const b = document.activeElement, on = b?.closest?.('.cc button'), seen = $('cc').classList.contains('knob') || (on && b.matches(':focus-visible')); if (e.repeat || (on && !seen)) e.preventDefault(); if (on) $('cc').classList.add('knob'); return; }
+    $('cc').classList.add('knob'); if (e.key === 'Escape') return view === 'stop' ? cur !== list[0] && DO.home() : DO.cancel(); const n = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); turn(n); } });
   addEventListener('pointerdown', () => $('cc').classList.remove('knob'), { capture: true, passive: true });
   show('stop', false); $('list').scrollTop = 0; fresh = 0;
   if (hf.preview) { let k = 0; setInterval(() => { if (hf.paused || hf.reducedMotion) return; cur = list[[1, 2, 0, 0][k++ % 4]]; show('stop', false); }, 3000); }

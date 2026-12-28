@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity history with delete</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  [tabindex="-1"]:focus { outline: 0; }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; max-width: 62ch; }
+  .sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .page { width: 100%; max-width: 888px; margin-inline: auto; padding: 32px 32px 56px; }
+  .page .ui-crumbs { margin-bottom: 8px; }
+  @media (max-width: 640px) { .page { padding: 16px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .rec { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-top: 20px; padding: 12px 16px; border-radius: var(--r-md); background: var(--bg); } .rec > div { flex: 1 1 260px; min-width: 0; } .rec b { font-weight: var(--fw-medium); }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; } .tools .ui-control { flex: 1 1 260px; }
+  .found { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 16px; min-height: 32px; }
+  .day { margin-top: 24px; } .day__h { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 6px 0; background: var(--surface); border-bottom: 1px solid var(--line-press); } .day__h h2 span { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); margin-left: 8px; }
+  .day ul { margin: 0; padding: 0; list-style: none; } .act { display: grid; grid-template-columns: 68px 20px minmax(0, 1fr) auto; gap: 0 14px; align-items: center; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); } .act time { color: var(--text-muted); font-size: var(--fs-13); } .act > .ui-icon { color: var(--text-muted); } .act p { overflow-wrap: anywhere; } .act small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+   .t { display: none; } .end { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .none { margin-top: 32px; }
+  @media (max-width: 640px) { .rec .ui-btn { flex: 1 1 auto; } .act { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; } .act time { display: none; } .t { display: inline; } .act p { grid-column: 2; } .act .ui-btn { grid-column: 3; } .act > .ui-icon { grid-row: 1; align-self: start; margin-top: 2px; } .act { padding: 10px 0; } .tools .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">My account</a></li><li><a href="#x">Privacy</a></li></ol></nav>
+  <h1 id="h" tabindex="-1">Your activity</h1>
+  <p class="lead">What you searched for and looked at. Only you see this list. Orders and prescriptions are not in it.</p>
+  <section class="rec" id="rec" aria-label="Recording"></section>
+  <div id="body">
+    <div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Search your activity" aria-label="Search your activity"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <button class="ui-btn ui-btn--lg" data-ui-menu="kinds"><span data-ui-label>Everything</span><i data-ui-icon="chevron-down sm"></i></button>
+      <button class="ui-btn ui-btn--lg" data-ui-menu="when" data-ui-align="end"><i data-ui-icon="trash"></i>Delete by time<i data-ui-icon="chevron-down sm"></i></button></div>
+    <div class="ui-menu" id="kinds" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-kind=""><i data-ui-icon="check"></i><span>Everything</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-kind="search"><i data-ui-icon="check"></i><span>Searches</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-kind="view"><i data-ui-icon="check"></i><span>Products viewed</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-kind="read"><i data-ui-icon="check"></i><span>Advice read</span></button></div>
+    <div class="ui-menu ui-menu--sheet" id="when" popover><div class="ui-menu__label">Delete everything from</div><button class="ui-menu__item" data-days="0"><span>Today</span></button><button class="ui-menu__item" data-days="7"><span>The last 7 days</span></button><button class="ui-menu__item" data-days="30"><span>The last 30 days</span></button><button class="ui-menu__item" data-days="range"><span>Other dates</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-days="all"><span>All of it</span></button></div>
+    <div class="found" id="found" hidden></div>
+    <div id="list"></div>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="stop" popover><button class="ui-menu__item" data-pause="day"><span>For 24 hours</span></button><button class="ui-menu__item" data-pause="on"><span>Until I turn it on again</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="del"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="del-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field" id="span-f"><label class="ui-label" for="span">From and to</label><div class="ui-control" data-ui-date="range" id="span-c"><input class="ui-input" id="span" data-value="2026-12-24/2026-12-26"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><p id="del-p" aria-live="polite"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" id="del-yes" data-ui-close="yes"></button></div></dialog>
+<script>
+(() => {
+  const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const I = ui.icon, esc = ui.escape;
+  const busy = (b, ms = 600) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, ms); });
+
+  const NAMES = { search: 'search', view: 'eye', read: 'file' }, TODAY = ui.date.today(), DAY = [
+    [0, [['2:06 pm', 'search', 'magnesium for sleep', 'Phone app'], ['2:05 pm', 'view', 'Magnesium Glycinate, 120 tablets', 'Phone app'], ['11:48 am', 'view', 'Vitamin D 1000 IU, 200 capsules', 'Web browser'], ['11:47 am', 'search', 'vitamin d', 'Web browser']]],
+    [1, [['9:31 pm', 'read', 'How much sleep does a two-year-old need?', 'Phone app'], ['9:28 pm', 'search', 'toddler waking at night', 'Phone app'], ['4:12 pm', 'view', 'Digital ear thermometer', 'Web browser']]],
+    [3, [['8:02 am', 'search', 'sunscreen for babies', 'Phone app'], ['8:01 am', 'view', 'Baby Sunscreen SPF 50+, fragrance-free, for sensitive skin, 200 ml pump bottle', 'Phone app'], ['7:58 am', 'view', 'After Sun Gel with aloe, 250 ml', 'Phone app']]],
+    [6, [['6:40 pm', 'search', 'cold sore cream', 'Web browser'], ['6:39 pm', 'read', 'Cold sores: what helps and when to ask a pharmacist', 'Web browser']]],
+    [11, [['1:15 pm', 'view', 'Blood pressure monitor, upper arm', 'Web browser'], ['1:09 pm', 'search', 'blood pressure monitor', 'Web browser'], ['12:55 pm', 'search', 'sleep mask', 'Web browser']]],
+  ];
+  let n = 0, items = DAY.flatMap(([ago, list]) => list.map(([time, kind, text, where]) => ({ i: n++, ago, time, kind, text, where }))), older = 472, kind = '', paused = '', plan = null;
+  const dayName = (a) => a === 0 ? 'Today' : a === 1 ? 'Yesterday' : ((d) => `${ui.date.DAYS[d.getDay()]} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${d.getFullYear() === TODAY.getFullYear() ? '' : ` ${d.getFullYear()}`}`)(ui.date.addDays(TODAY, -a));
+  if (ui.state === 'empty') { items = []; older = 0; }
+  if (ui.state === 'paused') paused = 'on';
+  const q = () => id('q').value.trim(), hits = () => items.filter((x) => (!kind || x.kind === kind) && ui.matches(x.text, q()));
+  const s = (c, one, many) => `${c} ${c === 1 ? one : many}`;
+
+  function rec() {
+    id('rec').innerHTML = paused ? `<div><b>${paused === 'day' ? 'Recording is paused until tomorrow, 2:10 pm' : 'Recording is paused'}</b><p class="sub">Nothing new is added. What is already in the list stays until you delete it.</p></div><button class="ui-btn" id="go">Turn on again</button>` : `<div><b>Recording is on</b><p class="sub">Used for product suggestions. Older than 3 years is deleted by itself. <a class="ui-link" href="#x">Change that</a></p></div><button class="ui-btn" id="hold" data-ui-menu="stop" data-ui-align="end">${I('pause')}Pause${I('chevron-down', 'sm')}</button>`;
+    if (id('go')) id('go').onclick = () => { paused = ''; rec(); id('hold').focus(); ui.say('Recording is on'); };
+  }
+  function draw() {
+    const list = hits(), on = q() || kind, f = id('found'); f.hidden = !on || !list.length;
+    if (!f.hidden) f.innerHTML = `<span>${s(list.length, 'entry', 'entries')}${q() ? ` with “${esc(q())}”` : ''}</span><button class="ui-btn ui-btn--sm" id="del-hits">${list.length === 1 ? 'Delete this one' : `Delete these ${list.length}`}</button>`;
+    if (!items.length && !older) { id('list').innerHTML = `<div class="ui-empty none">${ui.art('search')}<h3 tabindex="-1">Nothing recorded</h3><p>${paused ? 'Recording is paused, so searches and products you look at are not added.' : 'Searches and products you look at show here from your next visit.'}</p></div>`; $('.tools').hidden = true; return; }
+    if (!list.length && on) { id('list').innerHTML = `<div class="ui-empty none"><h3>Nothing found${q() ? ` for “${esc(q())}”` : ''}</h3><p>We looked through all your activity since December 2023.</p><div class="ui-empty__actions"><button class="ui-btn" id="reset">Show everything</button></div></div>`; return; }
+    const days = [...new Set(list.map((x) => x.ago))];
+    id('list').innerHTML = days.map((a) => { const l = list.filter((x) => x.ago === a); return `<section class="day" aria-labelledby="d${a}"><div class="day__h"><h2 id="d${a}" tabindex="-1">${dayName(a)}<span>${s(l.length, 'entry', 'entries')}</span></h2>${on ? '' : `<button class="ui-btn ui-btn--sm ui-btn--ghost" data-day="${a}">Delete day<span class="ui-sr">: ${dayName(a)}</span></button>`}</div><ul>${l.map((x) => `<li class="act" data-i="${x.i}"><time>${x.time}</time>${I(NAMES[x.kind])}<p>${x.kind === 'search' ? `Searched for “${ui.mark(x.text, q())}”` : ui.mark(x.text, q())}<small>${x.kind === 'search' ? '' : x.kind === 'view' ? 'Viewed. ' : 'Read. '}${x.where}<span class="t">, ${x.time}</span></small></p><button class="ui-btn ui-btn--ghost ui-btn--icon" data-x="${x.i}" aria-label="Delete ${esc(x.text)}">${I('x')}</button></li>`).join('')}</ul></section>`; }).join('') + (older && !on ? `<div class="end"><button class="ui-btn" id="older"><span>Show older</span></button><span class="sub">${older} more entries, back to December 2023</span></div>` : '');
+  }
+  /* Small deletions happen at once with Undo; anything that cannot be seen on the screen asks first. */
+  function drop(gone, words, back) { const was = items, wasOlder = older, set = new Set(gone.map((x) => x.i)); items = items.filter((x) => !set.has(x.i)); draw(); ui.toast(words, { action: 'Undo', ms: 10000, onAction() { items = was; older = wasOlder; $('.tools').hidden = false; draw(); id('h').focus({ preventScroll: true }); } }); back?.(); }
+  id('list').addEventListener('click', async (e) => {
+    const x = e.target.closest('[data-x]'), d = e.target.closest('[data-day]');
+    if (x) { const all = $$('[data-x]'), at = all.indexOf(x), it = items.find((y) => y.i === +x.dataset.x); drop([it], 'Entry deleted', () => { const l = $$('[data-x]'); (l[Math.min(at, l.length - 1)] || id('h')).focus({ preventScroll: true }); }); }
+    if (d) { const l = items.filter((y) => y.ago === +d.dataset.day); drop(l, `${dayName(+d.dataset.day)}: ${s(l.length, 'entry', 'entries')} deleted`, () => ($('.day h2') || id('h')).focus({ preventScroll: true })); }
+    if (e.target.closest('#reset')) { id('q').value = ''; kind = ''; $$('#kinds [data-kind]').forEach((b) => b.setAttribute('aria-checked', String(!b.dataset.kind))); $('[data-ui-menu="kinds"] [data-ui-label]').textContent = 'Everything'; draw(); id('q').focus(); }
+    if (e.target.closest('#older')) { await busy(id('older')); const T = [['5:20 pm', 'view', 'Omega-3 fish oil, 400 capsules'], ['5:18 pm', 'search', 'omega 3'], ['9:03 am', 'view', 'Hay fever nasal spray, 140 doses'], ['9:01 am', 'search', 'hay fever']], a = Math.max(...items.map((y) => y.ago), 11) + 4; items = items.concat(T.map(([time, k, text]) => ({ i: n++, ago: a, time, kind: k, text, where: 'Web browser' }))); older -= 4; draw(); id('d' + a).focus({ preventScroll: true }); }
+  });
+  id('found').addEventListener('click', (e) => { if (!e.target.closest('#del-hits')) return; const l = hits(); drop(l, `${s(l.length, 'entry', 'entries')} deleted`, () => id('q').focus()); });
+  id('q').addEventListener('input', draw);
+  id('kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (b) { kind = b.dataset.kind; draw(); } });
+  id('stop').addEventListener('click', (e) => { const b = e.target.closest('[data-pause]'); if (!b) return; ui.hide(id('stop')); paused = b.dataset.pause; rec(); id('go').focus(); ui.say('Recording is paused'); });
+  function say() {
+    const c = plan.items.length + plan.extra; id('del-h').textContent = plan.title; id('del-yes').hidden = !c; id('del-yes').textContent = `Delete ${s(c, 'entry', 'entries')}`;
+    id('del-p').textContent = plan.bad ? 'Choose the first and the last day.' : c ? `${s(c, 'entry', 'entries')}. You cannot get them back, and your suggestions change.` : 'Nothing was recorded in that time.';
+  }
+  function ranged() { const v = id('span-c').uiValue; if (!v) { plan.bad = true; plan.items = []; plan.extra = 0; return say(); } plan.bad = false; const [a, b] = v.split('/'); plan.items = items.filter((x) => { const d = ui.date.iso(ui.date.addDays(TODAY, -x.ago)); return d >= a && d <= b; }); plan.extra = 0; say(); }
+  id('when').addEventListener('click', (e) => { const b = e.target.closest('[data-days]'); if (!b) return; ask(b.dataset.days); });
+  function ask(d) {
+    ui.hide(id('when')); const range = d === 'range', all = d === 'all'; id('span-f').hidden = !range;
+    plan = { title: all ? 'Delete all your activity?' : range ? 'Delete by date' : d === '0' ? 'Delete today’s activity?' : `Delete the last ${d} days?`, items: all ? items : range ? [] : items.filter((x) => x.ago <= +d), extra: all ? older : d === '30' ? 21 : 0 };
+    range ? ranged() : say(); ui.open('del', $('[data-ui-menu="when"]'));
+  }
+  id('span-c').addEventListener('ui:change', () => plan && ranged());
+  id('del').addEventListener('close', () => { if (id('del').returnValue !== 'yes') return; const set = new Set(plan.items.map((x) => x.i)), c = plan.items.length + plan.extra; items = items.filter((x) => !set.has(x.i)); older -= plan.extra; draw(); ui.toast(`${s(c, 'entry', 'entries')} deleted`); queueMicrotask(() => id('h').focus({ preventScroll: true })); });
+
+  if (ui.state === 'search' || ui.state === 'not-found') id('q').value = ui.state === 'search' ? 'sleep' : 'antibiotics';
+  rec(); draw();
+  if (ui.state === 'delete-by-date') addEventListener('load', () => setTimeout(() => ask('range'), 60));
+})();
+</script>
+</body>
+</html>

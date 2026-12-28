@@ -4,7 +4,7 @@
 Fetch items for 20 orders in one walk; the screen says which box gets how many.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Stock rooms with numbered shelves where most orders share a few popular products.
 - Avoid when: Fewer than ten orders wait, items are large, or every order has different products: then the walk saves nothing.
@@ -38,9 +38,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Very large orders are left out and picked on their own
 - Not enough: type how many are there. The boxes with lower numbers are filled first, and the others show "0 of 4"
 - A short pick lowers the stock to what was counted, and moves the order to "Need you"
-- Going back shows what was taken and lets it be corrected
-- A colleague never gets the same orders while the walk is open
-- Works without a connection between the shelves, and sends the result later
+- A second press within 0.4 seconds is ignored, so no shelf is skipped
+- Going back shows what was taken and lets it be corrected, also from the last screen
+- A colleague should never get the same orders while the walk is open (not in the demo)
+- Should work without a connection between the shelves and send the result later (not in the demo)
 
 ## States
 
@@ -48,13 +49,13 @@ Rebuild it with the product's own components. Not tested yet.
 - One box only: "All in box 8"
 - Not enough: count on the shelf, and which boxes lose out
 - Done: full boxes, and each short box with what is missing
-- Nothing to pick: says so, with the way back to the orders
+- Nothing to pick (not in the demo): says so, with the way back to the orders
 
 ## Keyboard
 
 - Enter: got them, next shelf
 - Tab: not enough, back, all shelves
-- With a scanner: scanning the shelf or product code confirms it instead of Enter
+- With a scanner (not in the demo): scanning the shelf or product code confirms it instead of Enter
 
 ## On a phone
 
@@ -83,3 +84,12 @@ Made for it. The shelf code, the number and the cart fill one screen without scr
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - Alternative to [Daily dispatch checklist](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/daily-dispatch-checklist.md) in Shop admin order pages: The day in five steps, from stuck orders to counting parcels with the courier.
+
+## Tested by agents, not by people
+
+- Feel: One shelf, one number, one button. Easy to use while walking, and easy to go back.
+- Reached 4 of 10 goals, 0.8 presses on average, ease 4.2 of 7
+- Easy: Shelf and number can be read at arm's length; The app decides who goes short, and says why
+- Hard: Only one part of the job: packing and sending happen elsewhere
+- Still open: Orders reserved for one picker and work without a connection are described but not shown
+- Verdict: ship

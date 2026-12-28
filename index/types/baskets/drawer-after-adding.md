@@ -4,12 +4,12 @@
 Adding slides the whole cart in from the side, over the page you were on.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops where people add two to ten things in one visit and like to see the sum grow.
 - Avoid when: People add many things in a row, as with groceries or office refills: closing it each time is tiring. Use the popup.
 - Gains: Nobody doubts that it worked, or what it costs so far; Numbers can be changed on the spot; Closing it leads back to exactly the same place
-- Costs: Covers the shop after every add, and has to be closed; Little room for codes, postcode or long names; Needs careful focus and Back button handling
+- Costs: Covers the shop after every add, and has to be closed; Little room: no codes, no postcode, and nothing can be put aside for later; Needs careful focus and Back button handling
 - Seen in: Shopify themes (cart type Drawer), WooCommerce Mini-Cart block
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/drawer-after-adding.html (add `?state=closed`, `?state=changed`, `?state=many`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/drawer-after-adding.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/drawer-after-adding-phone.jpg)
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The same product again raises its number and moves the line to the top
 - Every change is kept at once. There is no Update button. The cart is on the server for people who are signed in and in the browser for guests, for at least 30 days
 - Minus stops at 1, because Remove stands beside it. Typing 0 removes the line. More than the stock is set back to the stock, and the line says so: "We have 5. Your quantity is now 5."
+- A typed number counts when the field is left, and the press that left it still works. If it had to be cut to the stock, a press on Checkout stays on the page and says so: "Only 5 left: A5 notebooks, pack of 3. Check the new total, then check out."
 - A removed line stays in its place as one low row, "Wireless mouse removed. Undo", until people leave the page or close the cart. It is out of the total at once
 - Only the lines scroll. Head and foot stay
 - Slides in 180 ms, without movement when people have asked for less
@@ -64,7 +65,7 @@ Fills the screen. The foot with total and Checkout stays at the thumb. Keep shop
 
 - A modal dialog. The focus goes to its heading, so the title and number are read first
 - Closing returns the focus to the Add button that opened it
-- "Wireless mouse added. 4 items, $146.00" is announced
+- "Wireless mouse added. 4 items, $155.50 with delivery" is announced
 - After Remove the focus is on Undo, and after Undo on Remove again
 
 ## Wording
@@ -87,3 +88,12 @@ Fills the screen. The foot with total and Checkout stays at the thumb. Keep shop
 - Alternative to [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
 - Alternative to [Basket add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/basket-add-ons.md) in Related products and add-ons: Up to three small extras under a line in the basket, each added with one press.
 - Alternative to [Product tiles with cart](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/product-tiles-with-cart.md) in Point of sale and till screens: Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
+
+## Tested by agents, not by people
+
+- Feel: Quick proof that it worked, with the sum beside it. After the fifth add, closing it gets tiring.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 5.8 of 7
+- Easy: The new thing and the whole sum are seen at once; Numbers are put right without leaving the shop; Back on a phone closes it and keeps your place
+- Hard: Nothing can be kept for later; It covers the shop after every add
+- Still open: A thing cannot be put aside. Offer that on the cart page
+- Verdict: ship

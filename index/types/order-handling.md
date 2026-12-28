@@ -3,8 +3,8 @@
 
 Get every order packed, sent and settled on time, and notice the few that need a decision.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: order management, OMS, fulfilment, fulfillment, order fulfilment, orders admin, order dashboard, pick and pack, pick, pack and ship, dispatch, shipping labels, packing station, picking list, wave picking, click and collect, warehouse packing, order queue.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+7 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: order management, OMS, fulfilment, fulfillment, order fulfilment, orders admin, order dashboard, pick and pack, pick, pack and ship, dispatch, shipping labels, packing station, picking list, wave picking, click and collect, warehouse packing, order queue, order fulfilment queue, pick list, cut-off time, packing slip.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -13,9 +13,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody has to change, split, hold or refund one order: **Order detail page** (`order-detail-page`). It has the money, the parcels and the story in one place. You need it beside any of the others.
 - If wrong items end up in parcels, and products have barcodes: **Scan-to-pack station** (`scan-to-pack`). It checks each item while the box is still open.
 - If several people pack at once, or customers collect at a counter: **Live order board** (`live-order-board`). Everybody sees who has which order and what is ready.
-- If twenty or more parcels a day go with one courier: **Bulk shipping labels** (`bulk-labels`). Labels are bought in one go, and only problem orders ask something.
+- If twenty or more parcels a day go with one courier: **Bulk shipping labels** (`bulk-labels`). Labels are bought in one go, and the orders with a problem stand on top with the way to fix them.
 - If most of the time goes into walking between shelves: **Batch picking list** (`batch-picking`). One walk serves up to 30 orders.
-- If the courier comes at one fixed time, and busy days bring more orders than you can pack: **Packing queue with a van line** (`courier-cut-off-line`). It shows by noon which orders will miss the van, while customers can still be told. The line is an estimate.
+- If the courier comes at one fixed time, and busy days bring more orders than you can pack: **Packing queue with cut-off line** (`courier-cut-off-line`). It alone answers "will we finish before the van?", early enough to tell customers. The line is an estimate.
 
 ## Compare
 
@@ -27,48 +27,49 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Live order board | All open orders, as tickets | Several people packing together | 10 to 100 | Live updates on every screen | Good, one column | High: live and shared |
 | Bulk shipping labels | A chosen batch | Buying labels in one go | 20 to 250 per batch | Product weights, courier account | Works, better at a desk | High: courier errors |
 | Batch picking list | 10 to 30 orders together | Less walking | 30 or more | Shelf codes, cart with boxes | Made for it | Medium |
-| Packing queue with a van line | Today's packing queue | Knowing who misses the van | 20 to 150 | Time per order, pick-up time | Good | Medium: a fair estimate |
+| Packing queue with cut-off line | Today's packing queue | Knowing who misses the van | 20 to 150 | Time per order, pick-up time | Good | Medium: a fair estimate |
 
 ## Options
 
 ### 1. Order list by next action (`by-next-step`)
 
-Orders are sorted by what they need next, with one button per row for that step. Best for: The first screen of any shop back office with more than a handful of orders a day. Avoid when: Two or three orders a day: a plain list is enough. Where several people pack at once, add a board or a scan station.
+Orders are sorted by what they need next, with one button per row for that step. Best for: The first screen of any shop back office with more than a handful of orders a day. Avoid when: Two or three orders a day: a plain list is enough. Where several people pack at once, add a board or a scan station. In the test: The answer to "what now" is there before anything is pressed. Most work is one press per row.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/by-next-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/by-next-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/by-next-step.html)
 
 ### 2. Order detail page (`order-detail-page`)
 
-One order on one page, with the next step in a box on top. Best for: Every shop: it is where questions, changes, refunds and part shipments end up. Avoid when: Hundreds of plain orders have to go out: nobody should open each one. Use a list, bulk labels or a scan station for those.
+One order on one page, with the next step in a box on top. Best for: Every shop: it is where questions, changes, refunds and part shipments end up. Avoid when: Hundreds of plain orders have to go out: nobody should open each one. Use a list, bulk labels or a scan station for those. In the test: Calm and complete. The box on top always names the next step, so the long page rarely needs reading.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/order-detail-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/order-detail-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/order-detail-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/order-detail-page.html)
 
 ### 3. Scan-to-pack station (`scan-to-pack`)
 
-Scan each item as it goes in the box; a wrong or extra item is caught at once. Best for: A packing table with a scanner and label printer, from about 30 parcels a day or with items that look alike. Avoid when: Products have no barcodes, or one person packs a few orders: ticking a printed list is quicker.
+Scan each item as it goes in the box; a wrong or extra item is caught at once. Best for: A packing table with a scanner and label printer, from about 30 parcels a day or with items that look alike. Avoid when: Products have no barcodes, or one person packs a few orders: ticking a printed list is quicker. In the test: Fast and reassuring at a table. A wrong size is named at once, in words you can act on.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/scan-to-pack.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/scan-to-pack.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/scan-to-pack-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/scan-to-pack.html)
 
 ### 4. Live order board (`live-order-board`)
 
-Orders move across four columns as the team packs them, live on every screen. Best for: Two to eight people packing side by side, shop counters with collection, kitchens and same-day delivery. Avoid when: One person packs alone, or hundreds of orders wait: the first column becomes an endless list.
+Orders move across four columns as the team packs them, live on every screen. Best for: Two to eight people packing side by side, shop counters with collection, kitchens and same-day delivery. Avoid when: One person packs alone, or hundreds of orders wait: the first column becomes an endless list. In the test: Good to look at from a distance: who has what, and what waits for the van. Less good for problems.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/live-order-board.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/live-order-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/live-order-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/live-order-board.html)
 
 ### 5. Bulk shipping labels (`bulk-labels`)
 
-Buy and print all labels at once; only orders with a problem ask you something. Best for: Shops that send 20 or more parcels a day with the same courier and mostly the same boxes. Avoid when: Each parcel is weighed and measured by hand, or the label should prove that the right items are inside. Then print it at the scan station.
+Buy and print all labels at once; only orders with a problem ask you something. Best for: Shops that send 20 or more parcels a day with the same courier and mostly the same boxes. Avoid when: Each parcel is weighed and measured by hand, or the label should prove that the right items are inside. Then print it at the scan station. In the test: A big job becomes a few questions and one button with the number and the price on it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/bulk-labels.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/bulk-labels.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/bulk-labels-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/bulk-labels.html)
 
 ### 6. Batch picking list (`batch-picking`)
 
-Fetch items for 20 orders in one walk; the screen says which box gets how many. Best for: Stock rooms with numbered shelves where most orders share a few popular products. Avoid when: Fewer than ten orders wait, items are large, or every order has different products: then the walk saves nothing.
+Fetch items for 20 orders in one walk; the screen says which box gets how many. Best for: Stock rooms with numbered shelves where most orders share a few popular products. Avoid when: Fewer than ten orders wait, items are large, or every order has different products: then the walk saves nothing. In the test: One shelf, one number, one button. Easy to use while walking, and easy to go back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/batch-picking.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/batch-picking.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/batch-picking-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/batch-picking.html)
 
-### 7. Packing queue with a van line (`courier-cut-off-line`)
+### 7. Packing queue with cut-off line (`courier-cut-off-line`)
 
-New idea, not seen in a product yet. A line in the packing queue shows which orders will still make today's van. Best for: Small teams with a fixed collection time and more orders on busy days than they can always pack. Avoid when: The courier comes several times a day, or orders take very different times to pack: the line would jump about.
+New idea, not seen in a product yet. A line in the packing queue shows which orders will still make today's van. Best for: Small teams with a fixed collection time and more orders on busy days than they can always pack. Avoid when: The courier comes several times a day, or orders take very different times to pack: the line would jump about. In the test: The only one that answers the question everybody has at noon. The line needs no explanation.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/courier-cut-off-line.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/courier-cut-off-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/courier-cut-off-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/courier-cut-off-line.html)
 
 ## Pitfalls
 
 - One status for everything. Payment, parcels and returns change on their own, so an order can be paid, half sent and part refunded.
+- A double press that also sends the next order, because its row has moved under the pointer. Ignore a second press within half a second.
 - Stuck orders mixed among the good ones. Give them their own place, with the reason and the way out.
 - Showing unpaid orders in the packing list.
 - Sorting by order number only. Sort by the promised day, late ones first.
@@ -77,7 +78,36 @@ New idea, not seen in a product yet. A line in the packing queue shows which ord
 - A list that jumps when a colleague finishes an order, just as somebody presses a button.
 - A scan that fails with only a red flash. Say what was scanned and what is needed.
 - An email to the customer that nobody knew would go out. Say it beside the button.
-- No Undo after "Mark as sent".
+- Undo that is gone after a few seconds and nothing behind it. A parcel ticked off by mistake is noticed minutes later, so a sent order needs its own way back.
+
+## Test results
+
+agent-driven browser session, same goals on every option, at 1280 and 390 px. A press is a click, a tap, Enter or one typed entry, counted from the open screen. The numbers are from the final version, after the fixes below, so the way was already known. Where a goal was not reached, presses count what was tried., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for The one orders screen a shop starts with: **Order list by next action**. Reached four of the five goals, more than any other. Only the time before the van is missing.
+- Best for Sending a part, changing or refunding one order: **Order detail page**. A part went out in three presses, and the page said what the customer would be told.
+- Best for Knowing whether today's orders will be done in time: **Packing queue with cut-off line**. The only one that answered it, without a press. The new idea held up.
+- Best for Many parcels with one courier: **Bulk shipping labels**. One press for 57 labels, one press for a wrong postcode.
+- Best for Parcels with the right things inside: **Scan-to-pack station**. A wrong size was named before the box was closed, and a missing item took two presses.
+- Best for Collecting from shelves: **Batch picking list**. A short shelf took two presses and named the box that loses out.
+- Best for Several people packing at once: **Live order board**. The only one that shows who has which order.
+
+Goals:
+1. Finish the most overdue parcel and see that it is off your plate
+2. Find what is stuck and why, and get one moving again
+3. Hard: a product turns out to be absent. Get the rest off without forgetting the buyer
+4. You ticked off the wrong one: get it back
+5. Work out how much is left and whether you will be finished before the driver comes
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Order list by next action | 4/5 | 1.8 | 4/5 | 6 | 4/5 | 1.8 | 4/5 | 6 | 0 |
+| Order detail page | 3/5 | 1.2 | 3/5 | 5 | 3/5 | 1.2 | 3/5 | 5 | 0 |
+| Scan-to-pack station | 3/5 | 0.8 | 3/5 | 5 | 3/5 | 0.8 | 3/5 | 5 | 0 |
+| Live order board | 2/5 | 1 | 3/5 | 4.4 | 2/5 | 1.2 | 3/5 | 4.2 | 0 |
+| Bulk shipping labels | 2/5 | 0.8 | 3/5 | 3.8 | 2/5 | 0.8 | 3/5 | 3.8 | 2 |
+| Batch picking list | 2/5 | 0.8 | 2/5 | 4.2 | 2/5 | 0.8 | 2/5 | 4.2 | 2 |
+| Packing queue with cut-off line | 3/5 | 0.6 | 4/5 | 5.4 | 3/5 | 0.6 | 4/5 | 5.4 | 0 |
 
 ## Often used with it
 

@@ -4,7 +4,7 @@
 Orders move across four columns as the team packs them, live on every screen.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to eight people packing side by side, shop counters with collection, kitchens and same-day delivery.
 - Avoid when: One person packs alone, or hundreds of orders wait: the first column becomes an endless list.
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Head line: how many still have to be packed for the next van, the time, Pause updates
 2. Four columns with counts: To pack, Being packed, For the van, At the counter
-3. Tickets: deadline and time left, customer, each item with its number, message, order number, one button
+3. Tickets: deadline and time left, customer, each item with its number, message, order number. The small menu and the one button always stand at the lower right
 4. While somebody packs: their name and for how many minutes
 5. One button over the third column: "The van took all 4"
 
@@ -33,11 +33,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tickets are sorted by deadline, late ones first, collections next
 - Moves by colleagues arrive by themselves on every screen, and the moved ticket is marked for a moment
-- Nothing moves within three seconds of a touch, a key or the mouse, so nobody presses the wrong ticket
-- Pause updates holds everything still and says how many changes are waiting
-- If two people press Start, the first one gets it and the other sees who has it
+- Colleagues' moves wait three seconds after a touch, a key or the mouse, and up to twelve while the pointer rests on a button, so nobody presses the wrong ticket
+- Pause updates holds everything still until it is pressed again
+- If two people press Start (not in the demo), the first one gets it and the other sees who has it
 - Any ticket can go back a column or be moved to "Need you" from its small menu
-- Every move can be undone for a few seconds
+- Every move can be undone for a few seconds, and a second press within 0.4 seconds is ignored
 
 ## States
 
@@ -50,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab goes through the tickets column by column
 - Enter presses the button of the ticket
-- After a move the focus goes to the next ticket in the same column
+- After Start the focus stays with your ticket on a wide screen, so Enter means Packed. On a phone, where the ticket has left the column, it goes to the next one
 - Everything works without dragging
 
 ## On a phone
@@ -60,7 +60,7 @@ One column at a time, chosen with tabs that show the counts. Tickets fill the wi
 ## Accessibility
 
 - Each column is a list with a heading and a count
-- Your own moves are announced. Moves by others only change the counts, so a screen reader is not flooded
+- Your own moves are announced. Moves by others only change the counts, so a screen reader is not flooded. Buttons name the customer: "Start, Hannah Whitcombe"
 - Late is a word at the top of the ticket
 - Movement is short and stops when reduced motion is set
 
@@ -81,6 +81,15 @@ One column at a time, chosen with tabs that show the counts. Tickets fill the wi
 ## Also consider
 
 - [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md): Orders are sorted by what they need next, with one button per row for that step.
-- [Packing queue with a van line](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/courier-cut-off-line.md): A line in the packing queue shows which orders will still make today's van.
+- [Packing queue with cut-off line](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/courier-cut-off-line.md): A line in the packing queue shows which orders will still make today's van.
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - Alternative to [Table plan with open bills](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/table-plan-with-open-bills.md) in Point of sale and till screens: Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
+
+## Tested by agents, not by people
+
+- Feel: Good to look at from a distance: who has what, and what waits for the van. Less good for problems.
+- Reached 4 of 10 goals, 1.1 presses on average, ease 4.3 of 7
+- Easy: You see at once what colleagues have taken; Buttons stay still while the pointer rests on one
+- Hard: 58 tickets in the first column make a very long scroll; Missing items need another screen
+- Still open: Two people pressing Start on the same ticket is described but not shown; The packed pile for the van shows no contents
+- Verdict: ship-with-caveats

@@ -86,8 +86,8 @@ One column, no contents list. Edit stands beside the way back. While editing, th
 
 ## Tested by agents, not by people
 
-- Feel: Reads like a short article and leaves no question open. All of that was work somebody did before.
-- Reached 10 of 10 goals, 0.6 presses on average, ease 5.7 of 7
-- Easy: The first three sentences answer the first two goals; The table by source answers the hard goal by scrolling
-- Hard: The zero presses count for reading only. In an empty notebook none of the goals can be reached without writing it; With another period the numbers move and the sentences do not fit any more. The warning says so
+- Feel: Reads like a short article that has thought of your questions. Somebody else did that work.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.8 of 7
+- Easy: Four goals answered by scrolling, even the hard one, which stands in the last table; Text, charts and the list of what happens next are one page to send around
+- Hard: A question the writer did not ask takes edit mode and 5 presses; From an empty page one chart by device took 7 presses besides the typing; On a phone the choices of a chart fill three rows
 - Verdict: ship

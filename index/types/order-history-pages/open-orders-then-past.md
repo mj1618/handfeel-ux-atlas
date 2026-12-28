@@ -40,9 +40,9 @@ Rebuild it with the product's own components.
 - An order moves down as soon as it is delivered or cancelled.
 - Past orders are newest first, eight at once, then twenty more with each press.
 - In a search the row shows the picture and the name of what matched, not the first item of the order.
-- An order with several products says Buy all again, one with a single product says Buy again. It puts in everything still sold, in the same quantities, and names what was left out: "2 items added to your basket. Desk lamp: no longer sold." Undo takes out only what that press put in.
+- An order with several products says Buy all again, one with a single product says Buy again. It puts in everything still sold, in the same quantities, and names what was left out: "2 items added to your basket. Desk lamp: no longer sold." Undo takes out only what that press put in. A double press counts once.
 - One product alone: open the order and press Buy again on its line. In the basket every line has a bin, with Undo.
-- Return items shows for 30 days after delivery. It lists the goods with a tick box and a quantity, food is shown but cannot be ticked, the sum you get back follows every tick. Sending it says "Return requested" in the order, with Print return label under it. The rest of the order can still go back within the 30 days, what is already on its way back says "Already sent back".
+- Return items shows for 30 days after delivery. It lists the goods with a tick box and a quantity, food is shown but cannot be ticked, the sum you get back follows every tick. A reason has to be chosen, and none is set beforehand, because people leave a preset one as it is. Sending it says "Return requested" in the order, with Print return label under it. The rest of the order can still go back within the 30 days, what is already on its way back says "Already sent back".
 - Under the page: "An order is missing? Add an order placed without signing in". It asks for the five-digit number and the postcode, and puts the order in its place by date.
 
 ## States
@@ -63,7 +63,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Open orders one under the other, title in 20 px, buttons full width right under it, all four steps still in a row. Past orders lose nothing: name and total, then status and Buy again.
+Open orders one under the other, title in 20 px, all four steps still in a row, button full width at the foot of each. Row names wrap instead of being cut off. Past orders lose nothing: name and total, then status and Buy again.
 
 ## Accessibility
 
@@ -98,8 +98,8 @@ Open orders one under the other, title in 20 px, buttons full width right under 
 
 ## Tested by agents, not by people
 
-- Feel: The question about the parcel is answered before you ask. Everything older is a tidy list underneath.
-- Reached 10 of 10 goals, 2.1 presses on average, ease 5.3 of 7
-- Easy: The only option where the parcel goal needed no press at 1280 px; A failed payment or a missed delivery takes the first place, with its deadline; A search names the product that matched, not the first one in the order
-- Hard: On a phone three open orders push the past ones far down; Row names cut off on a phone: "Copy paper, ballpoint pens ..."; Returns and single products need the order opened
+- Feel: You have the answer about the parcel before you have read the page title. The rest is a tidy list.
+- Reached 8 of 10 goals, 2.4 presses on average, ease 4.9 of 7
+- Easy: The only layout that puts orders by arrival, so nothing has to be compared; A failed payment or missed delivery takes the first place, with its deadline; A search joins open and past orders and names what matched
+- Hard: On a phone three open orders push past ones far down; Returns and single products need the order opened; No totals
 - Verdict: ship

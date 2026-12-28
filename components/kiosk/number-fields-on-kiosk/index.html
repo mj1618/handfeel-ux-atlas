@@ -43,16 +43,22 @@
 (() => {
   const $ = (id) => document.getElementById('nfk-' + id), body = $('body');
   const START = 3.4, HOLDS = 150, LEAST = 5, READY = [10, 20, 50, 100];
-  let has = START, step = 'pick', from = 'pick', amount = 0, typed = '', ready = 0, timer, nag = null, told = 0;
-  const money = (n) => '$' + n.toFixed(2), most = () => Math.floor(HOLDS - has);
+  let has = START, step = 'pick', from = 'pick', amount = 0, typed = '', ready = 0, down = 0, refused = false, timer, nag = null, told = 0;
+  const money = (n) => '$' + n.toFixed(2), most = () => Math.floor(HOLDS - has), paid = () => Math.round(has - START);
   const say = (t) => hf.announce(t);
   const DEL = '<svg width="58" height="46" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h15a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-7-8zM13 8l6 6M19 8l-6 6"/></svg>';
   const READER = `<svg viewBox="0 0 460 380" aria-hidden="true"><rect x="70" y="190" width="320" height="176" rx="26" fill="var(--surface)" stroke="var(--border)" stroke-width="4"/><g fill="none" stroke="var(--text)" stroke-width="9" stroke-linecap="round"><path d="M196 300q16-22 0-44M222 312q26-34 0-68M248 324q36-46 0-92"/></g><g class="nfk-hand"><rect x="190" y="62" width="216" height="136" rx="16" fill="var(--accent)" transform="rotate(-12 298 130)"/><rect x="214" y="106" width="38" height="30" rx="6" fill="var(--on-accent)" opacity=".85" transform="rotate(-12 298 130)"/><path d="M214 166h92" stroke="var(--on-accent)" stroke-width="8" stroke-linecap="round" opacity=".85" transform="rotate(-12 298 130)"/></g></svg>`;
   function problem() { const n = +typed; if (n > most()) return [`A card holds $${HOLDS}. You can add $${most()} at most.`, most()]; if (typed && n < LEAST && (n * 10 > most() || typed === '0')) return [`The least you can add is $${LEAST}.`, LEAST]; return null; }
   function go(s, focus = true) {
-    clearTimeout(timer); step = s; ready = performance.now() + 300; // a second touch of a double tap must not answer the next screen
-    draw(); if (focus && !hf.preview) (body.querySelector('button') || $('stop')).focus({ preventScroll: true });
+    clearTimeout(timer); step = s; wait(); draw(); if (focus) home();
   }
+  /* A new screen opens under the finger. For half a second no button answers, Finish and Cancel included: a second touch of a double tap was meant for the screen before. */
+  const wait = () => { ready = performance.now() + 500; };
+  document.querySelector('.nfk').addEventListener('click', (e) => { if ((e.detail ? down : performance.now()) < ready) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  /* With an amount typed, focus is on Add. On a key, Enter would type one more figure. */
+  function home() { if (!hf.preview) (step === 'type' && typed ? $('go') : body.querySelector('button') || $('stop')).focus({ preventScroll: true }); }
+  /* A line under the title for five seconds. */
+  function tell(t) { $('p').textContent = t; say(t); clearTimeout(told); told = setTimeout(() => { $('p').textContent = `On your travel card now: ${money(has)}`; }, 5000); }
   function draw() {
     body.className = 'nfk-body is-' + (['pay', 'busy', 'no', 'done'].includes(step) ? 'pay' : step) + (step === 'done' ? ' is-done' : '');
     $('back').hidden = ['pick', 'busy', 'no', 'done'].includes(step); $('stop').hidden = step === 'busy'; $('stop').textContent = step === 'done' ? 'Finish' : 'Cancel';
@@ -92,14 +98,14 @@
     else if (typed.length < 3) typed = typed === '0' ? k : typed + k; else { if (!problem()) nag = [`You can add $${most()} at most.`]; fill(); return say($('rule').firstChild.textContent); }
     fill(); clearTimeout(sayT); sayT = setTimeout(() => say(typed ? `${typed} dollar${typed === '1' ? '' : 's'}. ${$('rule').firstChild.textContent}` : 'Empty'), 500);
   }
-  function choose(n, by) { nag = null; amount = n; from = by; go('pay'); say(`Pay ${n} dollars. Hold your bank card to the reader.`); }
+  function choose(n, by) { nag = null; refused = false; amount = n; from = by; go('pay'); say(`Pay ${n} dollars. Hold your bank card to the reader.`); }
   function pay() {
     go('busy', false); say('Asking your bank');
-    timer = setTimeout(() => { if (amount >= 100) { go('no'); return say('Your bank said no. Nothing was charged.'); } has = +(has + amount).toFixed(2); go('done', false); if (!hf.preview) $('stop').focus({ preventScroll: true }); say(`${amount} dollars added. Your card now has ${money(has)}.`); watch(); }, 1300);
+    timer = setTimeout(() => { if (amount >= 100 && !refused) { refused = true; go('no'); return say('Your bank said no. Nothing was charged.'); } has = +(has + amount).toFixed(2); go('done'); say(`${amount} dollars added. Your card now has ${money(has)}.`); watch(); }, 1300);
   }
-  function over() { typed = ''; amount = 0; go('pick', false); }
+  function over() { typed = ''; amount = 0; go('pick'); }
   body.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b || performance.now() < ready && !b.dataset.k) return;
+    const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.n === 'other') { typed = ''; nag = null; return go('type'); }
     if (b.dataset.n) return choose(+b.dataset.n, 'pick');
     if (b.dataset.k) { key(b.dataset.k); if (b.dataset.k === 'fix' || e.detail) $('go').focus({ preventScroll: true }); return; } // so that Enter goes on, and does not type the key again
@@ -108,9 +114,12 @@
     if (b.dataset.a === 'again') return go('pay'); if (b.dataset.a === 'less') return go(from);
   });
   $('back').onclick = () => go(step === 'pay' ? from : 'pick');
-  $('stop').onclick = () => { const paid = step === 'done'; over(); if (paid) return say('Finished'); const t = 'Cancelled. Nothing was charged.'; $('p').textContent = t; say(t); told = setTimeout(() => { $('p').textContent = `On your travel card now: ${money(has)}`; }, 5000); };
+  $('stop').onclick = () => {
+    const added = step === 'done' && amount; over();
+    tell(added ? `Finished. $${added} was added to your card.` : paid() ? `Cancelled. Nothing more was charged. You paid $${paid()} before.` : 'Cancelled. Nothing was charged.');
+  };
   addEventListener('keydown', (e) => {
-    if (e.repeat && e.key === 'Enter') return e.preventDefault(); // a held key must not choose an amount and then pay it
+    if (e.repeat && (e.key === 'Enter' || e.key === 'Escape')) return e.preventDefault(); // a held key must not choose an amount and then pay it, or go back and then cancel
     if (e.ctrlKey || e.metaKey || e.altKey || !$('idle').hidden) return;
     if (step === 'type' && (/^\d$/.test(e.key) || e.key === 'Backspace')) { e.preventDefault(); key(e.key === 'Backspace' ? 'del' : e.key); return $('go').focus({ preventScroll: true }); }
     if (e.key === 'Escape' && step !== 'busy') return $('back').hidden ? $('stop').click() : $('back').click();
@@ -121,12 +130,14 @@
     const near = all.map((el) => { const [p, q] = c(el), d = (side ? p - x : q - y) * sign, o = Math.abs(side ? q - y : p - x); return [d > 8 && (!side || o < 40) ? d + o * .6 : Infinity, el]; }).sort((m, n) => m[0] - n[0])[0]; if (near[0] < Infinity) near[1].focus();
   });
   /* Somebody walked away: ask, then clear the screen for the next person. */
-  let idle, count; const watch = () => { clearTimeout(idle); if (hf.preview) return; idle = setTimeout(() => {
+  let idle, count; const ask = (on) => { $('idle').hidden = !on; for (const el of [$('h').parentNode, body, $('back').parentNode]) el.inert = on; wait(); }; // nothing behind the question can be reached
+  const watch = () => { clearTimeout(idle); if (hf.preview) return; idle = setTimeout(() => {
     if (step === 'pick') return; if (step === 'done') { has = START; return over(); } if (step === 'busy') return watch();
-    let left = 15; const tell = () => { $('left').textContent = `This screen clears in ${left} seconds`; }; $('idle').hidden = false; tell(); $('idle').querySelector('button').focus();
-    count = setInterval(() => { if (--left) return tell(); clearInterval(count); $('idle').hidden = true; over(); }, 1000);
+    let left = 15; const show = () => { $('left').textContent = `This screen clears in ${left} seconds`; }; ask(true); show(); $('idle').querySelector('button').focus();
+    count = setInterval(() => { if (--left) return show(); clearInterval(count); ask(false); over(); }, 1000);
   }, step === 'done' ? 12000 : 45000); };
-  $('idle').querySelector('button').onclick = () => { clearInterval(count); $('idle').hidden = true; watch(); (body.querySelector('button') || $('stop')).focus({ preventScroll: true }); };
+  $('idle').querySelector('button').onclick = () => { clearInterval(count); ask(false); watch(); home(); };
+  addEventListener('pointerdown', () => { down = performance.now(); }, true);
   for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => setTimeout(watch), true);
   hf.on('pause', () => clearTimeout(idle));
   draw();

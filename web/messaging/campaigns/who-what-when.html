@@ -177,7 +177,7 @@
   const people = (n) => `${num(n)} ${n === 1 ? 'person' : 'people'}`;
   /* A day or time that is missing or cannot be read is never swapped for another one: its field says so, and what was pressed waits. */
   const lacks = (box, say, focus = true, wrong = '') => { const i = box.querySelector('input'), typed = i.value.trim(); if (box.uiGap) { box.uiGap.remove(); box.uiGap = null; i.removeAttribute('aria-invalid'); } if (box.uiValue && !wrong) return false;
-    if (wrong || !typed || !box.closest('.ui-field')) { const p = document.createElement('p'); box.uiGap = p; p.className = 'ui-error'; p.id = `${i.id || box.id}-gap`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${wrong || (typed ? `Write it like ${box.matches('[data-ui-time]') ? '9:00 am' : '28 Dec 2026'}` : say)}</span>`; box.after(p);
+    if (wrong || !typed) { const p = document.createElement('p'); box.uiGap = p; p.className = 'ui-error'; p.id = `${i.id || box.id}-gap`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${wrong || say}</span>`; box.after(p);
       i.setAttribute('aria-describedby', [...new Set([...(i.getAttribute('aria-describedby') ?? '').split(' '), p.id])].join(' ').trim()); const gone = (e) => { if (box.uiGap !== p) return; p.remove(); box.uiGap = null; if (!e.detail?.bad) i.removeAttribute('aria-invalid'); }; i.addEventListener('input', gone, { once: true }); box.addEventListener('ui:change', gone, { once: true }); }
     i.setAttribute('aria-invalid', true); if (focus) i.focus(); return true; };
   const ready = () => ({ to: R.get.length > 0, from: !!S.name.trim(), subject: !!S.sub.trim(), design: true, when: !!S.how && (S.how === 'now' || !!(S.day && S.hour)) });

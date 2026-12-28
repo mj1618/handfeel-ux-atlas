@@ -77,6 +77,8 @@
   }
   /* A mistake is marked on leaving the field, and taken away as soon as it is mended. */
   function watchMail(input) {
+    /* A press on a button does not take the focus out of the field first: the mark would move the button away from under the finger. */
+    if (input.form) input.form.addEventListener('mousedown', e => { if (e.target.closest('button') && !e.target.closest('.ui-control')) e.preventDefault(); });
     input.addEventListener('blur', () => { if (input.value.trim()) fault(input, mailProblem(input.value)); });
     input.addEventListener('input', () => { if (input.hasAttribute('aria-invalid') && !mailProblem(input.value)) fault(input, ''); });
   }
@@ -103,7 +105,8 @@
         e.preventDefault();
         if (fault(field, mailProblem(field.value))) return field.focus();
         const to = field.value.trim();
-        form.outerHTML = `<p>We sent a link to <b>${ui.escape(to)}</b>. It works for 24 hours. Look in spam if it is not there in five minutes.</p>`;
+        form.outerHTML = `<p>We sent a link to <b>${ui.escape(to)}</b>. It works for 24 hours. Look in spam if it is not there in five minutes.</p><div><button class="ui-btn" type="button" id="redo">Use another address</button></div>`;
+        $('redo').onclick = () => { go('signup'); $('su').value = to; $('su').select(); };
         const h = box.querySelector('h1'); h.textContent = 'Check your inbox'; h.nextElementSibling.remove(); h.focus();
       };
     }

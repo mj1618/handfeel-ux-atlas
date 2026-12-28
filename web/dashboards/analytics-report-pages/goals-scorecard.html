@@ -15,7 +15,7 @@
   .scope { margin: 0; color: var(--text-muted); flex-basis: 100%; }
   .ctl { display: flex; flex-wrap: wrap; gap: 8px; } .ctl .ui-select { width: auto; }
   .chart { position: relative; margin: 0; min-width: 0; border-radius: 4px; } .chart:focus-visible { outline-offset: 4px; }
-  .chart svg { display: block; width: 100%; overflow: visible; } .chart .then { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; stroke-linejoin: round; } .chart .goal { stroke: var(--text); stroke-width: 1; stroke-dasharray: 6 4; }
+  .chart svg { display: block; width: 100%; overflow: visible; } .chart .then { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; stroke-linejoin: round; } .chart .goal { stroke: var(--text); stroke-width: 1; stroke-dasharray: 6 4; } .chart .goal-name { paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
   .chart .mark { stroke: var(--text-muted); stroke-width: 1; } .chart .cross { stroke: var(--line-field); stroke-width: 1; }
   .chart .ui-chart__tip { z-index: 3; white-space: nowrap; } .chart .ui-chart__tip .was::before { background: none; border-top: 2px dashed var(--text-muted); height: 0; border-radius: 0; }
   .key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 6px; } .key i { width: 14px; border-top: 2px solid var(--_s, var(--c1)); } .key .was i { border-top-style: dashed; border-color: var(--text-muted); }
@@ -30,10 +30,11 @@
   .goals .ui-table__group > td { background: none; vertical-align: bottom; padding-bottom: 6px; } .open .why { margin: -4px 0 8px; }
   .open td { white-space: normal; background: var(--surface); }
   .notes { display: grid; gap: 12px; } .notes form { display: flex; gap: 8px; } .notes .ui-input { flex: 1; min-width: 0; } .falls { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; } .falls li { display: grid; grid-template-columns: minmax(0, 1fr) auto 76px; gap: 12px; } .falls li > :nth-child(n+2) { text-align: right; }
-  @media (max-width: 1000px) { .goals .is-owner { display: none; } }
+  .g-who { display: none; padding-left: 24px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } @media (max-width: 1000px) { .goals .is-owner { display: none; } .g-who { display: block; margin: -4px 0 6px; } }
   @media (max-width: 640px) { .goals, .goals tbody, .goals .ui-table__group, .goals .ui-table__group td, .goals tr.open, .open td { display: block; } .goals thead { display: none; } .goals.goals td { border: 0; height: auto; padding: 0; } .goals.goals .ui-table__group { padding: 14px 0 6px; } .goals tr:has(.g-name) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 4px 0 12px; border-bottom: 1px solid var(--line); background: none; }
-    .g-name { grid-area: 1 / 1; } .g-now { grid-area: 1 / 2; } .goals.goals .g-t { grid-area: 2 / 1; padding-left: 24px; text-align: left; } .g-t::before { content: "Target "; color: var(--text-muted); font-size: var(--fs-13); } .g-s { grid-area: 2 / 2; font-size: var(--fs-13); } .goals.goals .g-w { grid-area: 3 / 1 / auto / -1; padding: 8px 3px 0 27px; } .g-w .weeks { width: 100%; } .goals.goals .is-owner { display: none; } .goals .goal-btn { min-height: 44px; } .goals .target { min-height: 44px; margin-block: -4px; }
+    .g-name { grid-area: 1 / 1; } .goals.goals .g-now { grid-area: 1 / 2; align-self: start; line-height: 44px; } .goals.goals .g-who { margin: -10px 0 0; } .goals.goals .g-t { grid-area: 2 / 1; padding-left: 24px; text-align: left; } .g-t::before { content: "Target "; color: var(--text-muted); font-size: var(--fs-13); } .g-s { grid-area: 2 / 2; font-size: var(--fs-13); } .goals.goals .g-w { grid-area: 3 / 1 / auto / -1; padding: 8px 3px 0 27px; } .g-w .weeks { width: 100%; } .goals.goals .is-owner { display: none; } .goals .goal-btn { min-height: 44px; } .goals .target { min-height: 44px; margin-block: -4px; }
     #openbox { grid-template-columns: minmax(0, 1fr); padding: 12px 0 16px; } .ctl > .ui-select:nth-child(2) { flex-grow: 1.25; } #add { width: 44px; padding: 0; } #add > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+  .notes .ui-comment__body { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -127,6 +128,7 @@ function range(S) {
 }
 const scopeText = (R) => `${R.text}${R.then ? ', compared with ' + R.thenText : ''}.${R.grain === 'hour' ? ' The day is not over.' : ''}`;
 const enough = (m, t) => m === 'rate' ? t.v >= 100 : m === 'basket' ? t.o > 0 : true;
+const wasText = (c, m, t) => (c.text === '–' ? '' : c.text + ', ') + 'was ' + show(m, t).replace('Too', 'too');
 const show = (m, t) => enough(m, t) ? METRICS[m].fmt(METRICS[m].of(t)) : 'Too few';
 function change(m, now, then) { // colour only for a fall of a tenth or more, on at least 300 visits
   if (!then) return { text: '', cls: '' };
@@ -146,12 +148,14 @@ function controls(S, change, { today = true, none = true } = {}) {
   el.innerHTML = `<span class="ui-select"><select aria-label="Period" data-c="period">${PERIOD_ORDER.filter((k) => today || k !== 'today').map((k) => `<option value="${k}"${k === String(S.period) ? ' selected' : ''}>${periods[k]}</option>`).join('')}</select></span><span class="ui-select"><select aria-label="Compare with" data-c="vs">${opts(none ? against : { before: against.before, year: against.year }, S.vs)}</select></span>`;
   el.onchange = (e) => { S[e.target.dataset.c] = e.target.value; change(); ui.say(scopeText(range(S))); };
 }
-/* The choices live in the address, so a reload or a copied link shows the same page. */
-const keep = (S) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(S)) if (k === 'only') for (const [d, i] of Object.entries(v)) p.set('only-' + d, i); else if (v != null && typeof v !== 'object') p.set(k, v); try { history.replaceState(null, '', location.pathname + location.search + '#' + p); } catch { } };
+/* The choices live in the address: a reload or a copied link shows the same page, and Back takes back the last choice. Quick steps (arrow keys) count as one. */
+let kept = 0;
+const keep = (S) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(S)) if (k === 'only') for (const [d, i] of Object.entries(v)) p.set('only-' + d, i); else if (v != null && typeof v !== 'object') p.set(k, v); const to = '#' + p, step = kept && Date.now() - kept > 500; kept ||= 1; if (to === location.hash) return; kept = Date.now(); try { history[step ? 'pushState' : 'replaceState'](null, '', location.pathname + location.search + to); } catch { } };
+const onBack = (S, redraw) => addEventListener('popstate', () => { if (!location.hash.includes('period=')) return; for (const k in S) S[k] = k === 'only' ? {} : ''; recall(S); redraw(); ui.say(['Back', onlyText(S.only || {}), scopeText(range(S))].filter(Boolean).join('. ')); if (document.activeElement === document.body) { const h = document.querySelector('h1'); h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true }); } });
 const recall = (S) => { for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k.startsWith('only-')) S.only[k.slice(5)] = +v; else if (k in S) S[k] = v; return S; };
 const howButton = (m) => `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-popover="how" data-how="${m}">How it is counted</button>`;
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-how]'); if (b) { const m = METRICS[b.dataset.how]; document.getElementById('how').innerHTML = `<p style="margin:0 0 6px"><b>${m.name}</b></p><ul style="margin:0;padding-left:18px;display:grid;gap:4px">${m.how.map((t) => `<li>${t}</li>`).join('')}</ul>`; }
-  const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(a.dataset.away + ' is another page. This demo is about Analytics.'); } }, true);
+  const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(a.dataset.away + ' is another page. This demo is about Analytics.'); } else if (e.target.closest('a[href="#analytics"]')) e.preventDefault(); }, true);
 
 /* ---- One line chart for all: hover or arrow keys for the values, marks for what happened ---- */
 function lineChart(el, o) {
@@ -171,8 +175,11 @@ function lineChart(el, o) {
     let g = ''; for (let v = 0; v <= max + 1e-9; v += step) g += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - Rr}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${o.axis(v)}</text>`;
     const room = Math.floor((W - L - Rr) / (n > 7 && n < 16 ? 52 : 74)), every = n === 28 ? (W < 480 ? 14 : 7) : Math.max(1, Math.ceil(n / room)); o.points.forEach((p, i) => { if (i % every === 0) g += `<text class="ui-chart__tick" x="${i ? x(i) : x(i) - 4}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${p.label}</text>`; });
     const path = (v) => { let d = '', pen = 0; v.forEach((a, i) => { if (a == null) { pen = 0; return; } d += (pen ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(a).toFixed(1); pen = 1; }); return d; };
-    if (o.goal) g += `<line class="goal" x1="${L}" x2="${W - Rr}" y1="${y(o.goal)}" y2="${y(o.goal)}"/><text class="ui-chart__label" x="${L + 6}" y="${y(o.goal) + (o.lines[0].values[0] >= o.goal ? 16 : -6)}">Target ${fmt(o.goal)}</text>`;
+    let late = ''; if (o.goal) { // the name of the target stands where the line does not run through it
+      const v = o.lines[0].values, hits = ([a, b]) => v.some((_, i) => i && Array.from({ length: 13 }, (_, k) => k / 12).some((k) => { const px = x(i - 1) + (x(i) - x(i - 1)) * k, py = y(v[i - 1]) + (y(v[i]) - y(v[i - 1])) * k; return (a ? px > W - Rr - 112 : px < L + 112) && py > y(o.goal) + b - 13 && py < y(o.goal) + b + 5; })), spots = [[0, 16], [0, -6], [1, 16], [1, -6]], [end, dy] = spots.find((p) => !hits(p)) || spots[0];
+      g += `<line class="goal" x1="${L}" x2="${W - Rr}" y1="${y(o.goal)}" y2="${y(o.goal)}"/>`; late = `<text class="ui-chart__label goal-name" x="${end ? W - Rr - 6 : L + 6}" y="${y(o.goal) + dy}" text-anchor="${end ? 'end' : 'start'}">Target ${fmt(o.goal)}</text>`; }
     o.points.forEach((p, i) => { if (p.event) { const right = x(i) < W - 130; g += `<line class="mark" x1="${x(i)}" x2="${x(i)}" y1="${T - 12}" y2="${H - B}"/><text class="ui-chart__label" x="${x(i) + (right ? 6 : -6)}" y="${T - 8}" text-anchor="${right ? 'start' : 'end'}">${EVENT.name}, ${short(EVENT.day)}</text>`; } });
+    g += late;
     if (o.then) g += `<path class="then" d="${path(o.then.values)}"/>`;
     o.lines.forEach((l) => g += `<path class="ui-chart__line ui-s${l.colour}" d="${path(l.values)}"/>`);
     if (Rr > 100) { const at = o.lines.map((l) => ({ l, y: y([...l.values].reverse().find((v) => v != null) || 0) + 4 })).sort((a, b) => a.y - b.y); at.forEach((a, i) => { if (i && a.y - at[i - 1].y < 16) a.y = at[i - 1].y + 16; }); const over = at.length ? at.at(-1).y - (H - B + 4) : 0; if (over > 0) at.forEach((a) => a.y -= over); at.forEach((a) => g += `<text class="ui-chart__label" x="${W - Rr + 8}" y="${a.y}">${ui.escape(a.l.name.length > 18 ? a.l.name.slice(0, 17) + '…' : a.l.name)}</text>`); }
@@ -227,7 +234,7 @@ function drawAll() {
 }
 function row({ g, now, goal, off, level }, W, R) {
   const M = METRICS[g.m], v = W.map((w) => M.of(count(w.pieces, g.only)) || 0), top = Math.max(...v, g.week || 0) * 1.04, p = PEOPLE[g.who], on = opened === g.id;
-  return `<tr><td class="g-name"><button class="goal-btn" data-open="${g.id}" aria-expanded="${on}">${ui.icon('chevron-right', 'sm')}<span>${ui.escape(g.name)}</span></button></td><td class="is-num g-now"><b>${M.fmt(now)}</b></td><td class="is-num g-t"><button class="target" data-target="${g.id}" aria-label="Target for ${ui.escape(g.name)}">${goal == null ? 'Set target' : M.fmt(goal)}</button></td><td class="is-num g-s ${level === 'behind' ? 'short' : ''}">${off == null ? '' : Math.abs(off) < .5 ? 'on target' : `${Math.abs(off) < 9.95 ? +Math.abs(off).toFixed(1) : Math.round(Math.abs(off))}% ${off < 0 ? 'short' : 'over'}`}</td>
+  return `<tr><td class="g-name"><button class="goal-btn" data-open="${g.id}" aria-expanded="${on}">${ui.icon('chevron-right', 'sm')}<span>${ui.escape(g.name)}</span></button><small class="g-who">${p[0]}</small></td><td class="is-num g-now"><b>${M.fmt(now)}</b></td><td class="is-num g-t"><button class="target" data-target="${g.id}" aria-label="Target for ${ui.escape(g.name)}">${goal == null ? 'Set target' : M.fmt(goal)}</button></td><td class="is-num g-s ${level === 'behind' ? 'short' : ''}">${off == null ? '' : Math.abs(off) < .5 ? 'on target' : `${Math.abs(off) < 9.95 ? +Math.abs(off).toFixed(1) : Math.round(Math.abs(off))}% ${off < 0 ? 'short' : 'over'}`}</td>
     <td class="g-w"><span class="weeks${g.week ? '' : ' no'}" style="--t:${(g.week || 0) / top * 100}%" role="img" aria-label="${g.week ? `${v.filter((a) => a < g.week).length} of the last 8 weeks missed the target` : 'Last 8 weeks'}">${v.map((a) => `<i style="height:${a / top * 100}%"${g.week && a < g.week ? ' class="is-short"' : ''}></i>`).join('')}</span></td><td class="is-owner"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--${p[1]}">${g.who}</span><span>${p[0]}</span></span></td></tr>${on ? `<tr class="open"><td colspan="6"><div id="openbox"></div></td></tr>` : ''}`;
 }
 /* What a part did to the whole: a small part that halves matters less than a large one that slips. */
@@ -253,7 +260,7 @@ $('who').onchange = $('period').onchange = () => { S.who = $('who').value; S.per
 $('nm').innerHTML = Object.entries(METRICS).map(([k, m]) => `<option value="${k}">${m.name}</option>`).join(''); $('np').innerHTML = '<option value="">The whole shop</option>' + KEYS.map((k) => `<optgroup label="${DIMS[k].name}">${DIMS[k].parts.map((p, i) => `<option value="${k}:${i}">${p}</option>`).join('')}</optgroup>`).join(''); $('no').innerHTML = Object.entries(PEOPLE).map(([k, p]) => `<option value="${k}">${p[0]}</option>`).join('');
 $('add').onclick = () => ui.open('new', $('add'));
 $('new').addEventListener('close', () => { if ($('new').returnValue !== 'add') return; const [k, i] = $('np').value.split(':'), g = { id: 'n' + goals.length, m: $('nm').value, only: k ? { [k]: +i } : {}, week: null, who: $('no').value, notes: [] }; g.name = METRICS[g.m].name + (k ? ', ' + DIMS[k].parts[i] : ''); goals.push(g); S.who = ''; drawAll(); const b = $('table').querySelector(`[data-target="${g.id}"]`); b.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); ui.toast(`${g.name} added. It needs a target.`); });
-drawAll();
+drawAll(); onBack(S, drawAll);
 </script>
 </body>
 </html>

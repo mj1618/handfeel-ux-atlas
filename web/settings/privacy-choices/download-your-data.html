@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download your data</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  [tabindex="-1"]:focus { outline: 0; }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; max-width: 62ch; }
+  .sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .page { width: 100%; max-width: 888px; margin-inline: auto; padding: 32px 32px 56px; }
+  .page .ui-crumbs { margin-bottom: 8px; }
+  @media (max-width: 640px) { .page { padding: 16px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .page { max-width: 1016px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 24px 48px; align-items: start; margin-top: 24px; }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } legend { padding: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } fieldset + fieldset { margin-top: 28px; }
+  .what { margin: 10px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .what li { border-bottom: 1px solid var(--line); } .what li.is-all { border-bottom-color: var(--line-press); }
+  .what label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; min-height: 56px; padding: 8px 0; cursor: pointer; } .what .is-all label { min-height: 44px; } .what label > .ui-num { color: var(--text-muted); font-size: var(--fs-13); } .what small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; } .what b { font-weight: var(--fw-medium); }
+  .as { margin-top: 10px; }
+  .sum { position: sticky; top: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; } .sum .ui-dl { margin: 12px 0 16px; } .sum p { margin-top: 12px; } .sum .ui-error { margin: 0 0 12px; }
+  .file { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px 24px; margin-top: 24px; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 16px; align-items: start; } .file > .ui-icon { margin-top: 2px; } .file.is-ready > .ui-icon { color: var(--good); } .file.is-bad > .ui-icon { color: var(--bad); } .file__acts { display: flex; flex-wrap: wrap; gap: 8px; } .file progress { margin: 14px 0 6px; width: 100%; } .file__in { grid-column: 2 / -1; } .file .ui-dl { margin-top: 12px; max-width: 420px; } .file dd { text-align: left; } .file .ui-dl { grid-template-columns: 120px minmax(0, 1fr); }
+  .part { display: flex; gap: 8px; margin-top: 12px; } .part .ui-icon { color: var(--warn); margin-top: 2px; }
+  .old { margin-top: 40px; } .old ul { margin: 8px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .old li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding: 12px 0; border-bottom: 1px solid var(--line); } .old li span + span { color: var(--text-muted); }
+  .safe { margin-top: 24px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .sum { position: static; } }
+  @media (max-width: 640px) { .file { grid-template-columns: 24px minmax(0, 1fr); padding: 16px; gap: 4px 12px; } .file__acts { grid-column: 1 / -1; margin-top: 12px; } .file__acts > * { flex: 1; } .file .ui-dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .file dd + dt { margin-top: 8px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">My account</a></li><li><a href="#x">Privacy</a></li></ol></nav>
+  <h1 id="h" tabindex="-1">Download your data</h1>
+  <p class="lead" id="lead">Get a copy of what Northfield Pharmacy keeps about you. Nothing is deleted.</p>
+  <div id="file" aria-live="polite"></div>
+  <form class="cols" id="f" novalidate>
+    <div>
+      <fieldset><legend>What should be in it?</legend><ul class="what" id="what"></ul></fieldset>
+      <fieldset><legend>What is it for?</legend><div class="ui-choices ui-choices--list as">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="as" value="read" checked><span class="ui-choice__text"><span>To read or print</span><span class="ui-small ui-muted">PDF documents and photos</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="as" value="move"><span class="ui-choice__text"><span>To move to another service</span><span class="ui-small ui-muted">CSV and JSON files that other software can read</span></span></label></div></fieldset>
+    </div>
+    <section class="sum" aria-labelledby="sum-h"><h2 id="sum-h">Your copy</h2>
+      <dl class="ui-dl"><dt>Size</dt><dd class="ui-num" id="size"></dd><dt>Ready in</dt><dd id="wait"></dd><dt>Kept for</dt><dd>7 days</dd></dl>
+      <p class="ui-error" id="none" hidden></p>
+      <button class="ui-btn ui-btn--primary ui-btn--block" id="go"><span>Prepare my copy</span></button>
+      <p class="sub">We email olivia.bennett@example.com when it is ready. You can leave this page.</p></section>
+  </form>
+  <section class="old" aria-labelledby="old-h"><h2 id="old-h">Earlier copies</h2><ul id="old"></ul></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="pw"><form id="pwf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Is it you?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p>The file has your prescriptions and addresses in it, so we ask for your password first.</p><div class="ui-field"><label class="ui-label" for="pass">Password</label><div class="ui-control"><input class="ui-input" id="pass" type="password" autocomplete="current-password" autofocus aria-describedby="pass-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pass" aria-label="Show password"><i data-ui-icon="eye"></i></button></div><p class="ui-error" id="pass-e" hidden></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="get"><span>Download</span></button></div></form></dialog>
+<script>
+(() => {
+  const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const I = ui.icon, esc = ui.escape;
+  const busy = (b, ms = 600) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, ms); });
+
+  const KINDS = [
+    { id: 'profile', name: 'Profile and addresses', what: 'Name, birthday, contact details, 2 addresses, allergies', kb: 40 },
+    { id: 'orders', name: 'Orders and invoices', what: '143 orders since May 2021', kb: 18400 },
+    { id: 'scripts', name: 'Prescriptions', what: '27 prescriptions and their repeats', kb: 5200 },
+    { id: 'chat', name: 'Messages with a pharmacist', what: '38 messages and 6 photos', kb: 24100, slow: true },
+    { id: 'seen', name: 'Searches and products viewed', what: '487 entries from the last 3 years', kb: 310 },
+    { id: 'consent', name: 'Your privacy choices', what: 'What you agreed to and when, and who opened your record', kb: 60 },
+  ];
+  const size = (kb) => kb >= 1000 ? `${Math.round(kb / 1000)} MB` : `${kb} KB`;
+  const pick = new Set(KINDS.map((k) => k.id)), old = [{ d: '12 June 2026', t: 'Everything, 39 MB', s: 'Deleted on 19 June' }];
+  let job = null, timer = 0, left = 5;
+  if (ui.state === 'nothing-ready') old.length = 0;
+
+  id('what').innerHTML = `<li class="is-all"><label><input class="ui-check" type="checkbox" id="all"><span>Everything</span><span class="ui-num" id="all-n"></span></label></li>` + KINDS.map((k) => `<li><label><input class="ui-check" type="checkbox" data-k="${k.id}"><span><b>${k.name}</b><small>${k.what}</small></span><span class="ui-num">${size(k.kb)}</span></label></li>`).join('');
+  const total = () => KINDS.filter((k) => pick.has(k.id)).reduce((n, k) => n + k.kb, 0);
+  function paint() {
+    $$('[data-k]').forEach((c) => { c.checked = pick.has(c.dataset.k); }); const a = id('all'); a.checked = pick.size === KINDS.length; a.indeterminate = !!pick.size && !a.checked; id('all-n').textContent = `${pick.size} of ${KINDS.length} chosen`;
+    id('size').textContent = pick.size ? `About ${size(total())}` : 'Nothing chosen'; id('wait').textContent = !pick.size ? '' : pick.has('chat') ? 'About 1 hour' : 'A few minutes'; if (!pick.size) id('wait').textContent = '-'; else id('none').hidden = true;
+    id('old').innerHTML = old.map((o) => `<li><span>${o.d}. ${o.t}</span><span>${o.s}</span></li>`).join(''); $('.old').hidden = !old.length;
+  }
+  id('what').addEventListener('change', (e) => { const c = e.target; if (c.id === 'all') KINDS.forEach((k) => c.checked ? pick.add(k.id) : pick.delete(k.id)); else c.checked ? pick.add(c.dataset.k) : pick.delete(c.dataset.k); paint(); });
+
+  const what = () => job.list.length === KINDS.length ? 'Everything' : KINDS.filter((k) => job.list.includes(k.id)).map((k) => k.name).join(', ');
+  function draw(focus) {
+    const el = id('file'); id('f').hidden = !!job; id('lead').hidden = !!job;
+    if (!job) { el.innerHTML = ''; return; }
+    const facts = `<dl class="ui-dl"><dt>In it</dt><dd>${what()}</dd><dt>Format</dt><dd>${job.as === 'read' ? 'PDF documents and photos' : 'CSV and JSON files'}</dd>${job.at === 'making' ? '' : `<dt>File</dt><dd>One ZIP file, ${size(job.kb)}</dd>`}</dl>`;
+    el.innerHTML = job.at === 'making' ? `<section class="file">${I('clock')}<div><h2 tabindex="-1">We are preparing your copy</h2><p class="sub">Asked for today at 2:10 pm. It takes about 1 hour. We email olivia.bennett@example.com, so you can leave this page.</p></div><div class="file__acts"><button class="ui-btn" type="button" data-do="cancel">Cancel</button></div><div class="file__in"><progress class="ui-progress" max="${job.list.length}" value="${job.done}" aria-label="Preparing your copy"></progress><p class="sub ui-num" id="prog">${job.done} of ${job.list.length} parts collected</p>${facts}</div></section>`
+      : job.at === 'failed' ? `<section class="file is-bad">${I('x-circle')}<div><h2 tabindex="-1">Your copy could not be prepared</h2><p class="sub">Something went wrong on our side. Your choices are kept, and nothing was sent.</p></div><div class="file__acts"><button class="ui-btn ui-btn--primary" type="button" data-do="again">Try again</button><button class="ui-btn" type="button" data-do="new">Change choices</button></div></section>`
+      : `<section class="file is-ready">${I('check-circle')}<div><h2 tabindex="-1">Your copy is ready</h2><p class="sub">Download it by <b class="ui-strong">4 January 2027</b>. Then we delete the file, not your data.${left < 5 ? ` ${left} of 5 downloads left.` : ''}</p></div><div class="file__acts"><button class="ui-btn ui-btn--primary" type="button" data-do="get">${I('download')}<span>Download ${size(job.kb)}</span></button></div><div class="file__in">${facts}${job.miss ? `<p class="part">${I('alert', 'sm')}<span>6 photos from your messages are missing: they could not be read. <button class="ui-link" type="button" data-do="ask">Ask us to add them</button></span></p>` : ''}<p class="sub safe">Keep it somewhere only you can open. On a shared computer, delete it after use.</p><div class="file__acts" style="margin-top:16px"><button class="ui-btn ui-btn--sm" type="button" data-do="new">Prepare another copy</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-do="del">Delete this file now</button></div></div></section>`;
+    if (focus) $('h2', el).focus({ preventScroll: true });
+  }
+  /* The real thing takes minutes or hours. Here each part takes a second, so the change can be seen. */
+  function run() { clearInterval(timer); timer = setInterval(() => { if (!job || job.at !== 'making') return clearInterval(timer); job.done++; if (job.done >= job.list.length) { job.at = 'ready'; clearInterval(timer); draw(); ui.toast('Your copy is ready', { kind: 'good' }); return; } $('.file progress').value = job.done; id('prog').textContent = `${job.done} of ${job.list.length} parts collected`; }, 1200); }
+  const start = (at, more) => { job = { at, list: [...pick], kb: total(), as: $('[name="as"]:checked').value, done: 0, ...more }; };
+  id('f').onsubmit = async (e) => { e.preventDefault(); if (!pick.size) { const n = id('none'); n.innerHTML = I('alert', 'sm') + '<span>Choose at least one kind of data.</span>'; n.hidden = false; ui.say('Choose at least one kind of data.'); id('all').focus(); return; } await busy(id('go')); start('making'); left = 5; draw(true); scrollTo(0, 0); run(); };
+  id('file').addEventListener('click', (e) => {
+    const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
+    if (d === 'cancel') { job = null; draw(); id('h').focus(); ui.toast('Cancelled. Nothing was prepared.'); }
+    if (d === 'new') { if (job.at === 'ready') old.unshift({ d: '28 December 2026', t: `${what()}, ${size(job.kb)}`, s: 'Ready until 4 January' }); job = null; paint(); draw(); id('h').focus(); }
+    if (d === 'again') { job.at = 'making'; job.done = 0; draw(true); run(); }
+    if (d === 'del') { old.unshift({ d: '28 December 2026', t: `${what()}, ${size(job.kb)}`, s: 'Deleted today' }); job = null; paint(); draw(); id('h').focus(); ui.toast('The file is deleted. Your data is still in your account.'); }
+    if (d === 'ask') { const p = e.target.closest('.part'); p.innerHTML = I('check', 'sm') + '<span tabindex="-1">Asked today. We email you when the photos are added, by 4 January.</span>'; $('span', p).focus(); }
+    if (d === 'get') { id('pass').value = ''; bad(''); ui.open('pw', e.target.closest('button')); }
+  });
+  const bad = (t) => { const n = id('pass-e'); n.hidden = !t; n.innerHTML = t ? I('alert', 'sm') + `<span>${t}</span>` : ''; t ? id('pass').setAttribute('aria-invalid', 'true') : id('pass').removeAttribute('aria-invalid'); if (t) id('pass').focus(); };
+  /* In this demo any password of 8 characters or more is right. */
+  id('pwf').onsubmit = async (e) => { e.preventDefault(); const v = id('pass').value; if (v.length < 8) return bad(v ? 'That is not your password. Try again.' : 'Type your password.'); await busy(id('get')); left--; ui.close('pw'); draw(); ui.toast('Download started: northfield-data.zip', { kind: 'good' }); };
+
+  if (ui.state === 'some') { ['orders', 'chat', 'seen', 'consent'].forEach((k) => pick.delete(k)); $('[value="move"]').checked = true; }
+  paint();
+  if (ui.state === 'preparing') { start('making', { done: 3 }); draw(); }
+  if (ui.state === 'ready') { start('ready'); draw(); }
+  if (ui.state === 'part-missing') { start('ready', { miss: true }); draw(); }
+  if (ui.state === 'failed') { start('failed'); draw(); }
+})();
+</script>
+</body>
+</html>

@@ -91,3 +91,4 @@ The pad fills the width and lines wrap. “Set up so far” comes below the butt
 - [Paste from spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
 - [Template picker](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/choose-a-template.md): Pick a ready set-up for your trade, look inside first, or start empty.
 - [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
+- Alternative to [Interactive walkthrough](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/learn-by-doing.md) in Product tours, hints and what’s new: Each step waits until you do the real thing, and what you make is yours.

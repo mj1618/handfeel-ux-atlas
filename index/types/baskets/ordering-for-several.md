@@ -4,12 +4,12 @@
 Several people add their own things to one order; one person closes it and pays.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Offices, classes, clubs and families: lunches, supplies, uniforms, equipment for new staff.
 - Avoid when: One person decides for all. A normal cart with a note per line is faster.
 - Gains: Nobody collects wishes by email; One delivery and one payment; A limit per person needs no policing
-- Costs: The order waits for the slowest person; Needs an invitation, two views and a closing time; People see each other's names, and perhaps their things
+- Costs: The order waits for the slowest person; Needs an invitation, two views and a closing time; People see each other's names, and perhaps their things; Nothing can be kept for later, and the one who pays cannot raise a number for others
 - Seen in: DoorDash (group orders), Uber Eats (group orders)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/ordering-for-several.html (add `?state=member`, `?state=over-limit`, `?state=ready`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/ordering-for-several.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/ordering-for-several-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. For the one who pays: name of the order, limit each, closing time
 2. Switch "By person" and "By product", and Copy invite link
-3. One part per person: name, their things, their sum. Over the limit: the amount, the reason, Allow, Ask to change. Nothing yet: Remind
+3. One part per person: name, their things, their sum. The one who pays comes first and has a stepper and Add something. Over the limit: the amount, the reason, Allow, Ask to change. Nothing yet: Remind
 4. Summary: "5 of 7 have chosen" with a bar, total, Close the order
 5. For everybody else: Your things, Add something, what is left of the limit, "I am done", and a list of who has chosen
 
@@ -33,10 +33,12 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Everything is saved as people add it. "I am done" only tells the others
-- Going over the limit is possible but needs a reason, and is left out of the total until it is allowed
+- Going over the limit is possible but needs a reason, and is left out of the total until it is allowed. For the one who pays it is only noted: "You are $2.00 over the limit you set."
 - The order closes by itself at the closing time. It never pays by itself
+- Whoever was left out stays in the closed list with the sum crossed out and why: "Not in this order. $29.00 over the limit was not allowed."
+- A number that had to be cut to the stock holds up Close the order once: "Only 5 left: A5 notebooks, pack of 3. Check the new total, then close the order."
 - Reminders go to one person at a time, once a day at most, and the button says when the last one went
-- The one who pays can take things out but not add for others. Whoever loses something gets a message with the reason
+- The one who pays changes and adds only their own things, and can take out what others chose. Whoever loses something gets a message with the reason
 - "By product" adds up equal things and names who gets them. Use it to check numbers and to hand things out
 - New things show up without a reload. The part somebody is looking at does not move
 
@@ -82,3 +84,12 @@ The bar at the bottom shows how many have chosen and Close the order, for member
 - [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
 - [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
 - [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+
+## Tested by agents, not by people
+
+- Feel: Clear who wants what and who is missing. Heavy for one person, a relief for seven.
+- Reached 10 of 12 goals, 2.8 presses on average, ease 4.5 of 7
+- Easy: The one who wants too much is settled with one press and his reason is there; Closing names who will get nothing; By product adds up equal things
+- Hard: You cannot change a number for somebody else; Closing and paying are two steps
+- Still open: Nothing can be moved to a later order
+- Verdict: ship-with-caveats

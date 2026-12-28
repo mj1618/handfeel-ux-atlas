@@ -87,6 +87,7 @@ One column in the same order. The red box stays first. “Not right?” moves un
 - [Test results in plain words](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/results-explained.md): Each result says what it means and what to do. The number and its range come after.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 - [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
+- Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/personal-data-overview.md) in Privacy settings and data requests: Every fact kept about you in a row: why, who sees it, and Correct or Delete.
 
 ## Tested by agents, not by people
 

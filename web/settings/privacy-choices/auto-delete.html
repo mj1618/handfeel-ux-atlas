@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto-delete settings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  [tabindex="-1"]:focus { outline: 0; }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; max-width: 62ch; }
+  .sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .page { width: 100%; max-width: 888px; margin-inline: auto; padding: 32px 32px 56px; }
+  .page .ui-crumbs { margin-bottom: 8px; }
+  @media (max-width: 640px) { .page { padding: 16px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .page { max-width: 952px; }
+  .pick { margin-top: 24px; } .pick h2 { margin-bottom: 10px; } .pick .ui-cards { --min: 180px; }
+  .keep { margin-top: 32px; } .keep__h { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 4px 24px; padding-bottom: 10px; border-bottom: 1px solid var(--line-press); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--text-muted); font-size: var(--fs-13); } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 10px; height: 10px; border-radius: 2px; }
+  .on { background: color-mix(in oklab, var(--text) 62%, var(--surface)); } .off { background: color-mix(in oklab, var(--bad) 16%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bad) 62%, var(--surface)); }
+  .kind { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 296px) 168px; gap: 4px 28px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .kind h3 { font-weight: var(--fw-medium); } .kind .goes { color: var(--bad); }
+  .bars { display: flex; align-items: flex-end; gap: 2px; height: 40px; border-bottom: 1px solid var(--line-press); } .bars i { flex: 1; min-width: 0; border-radius: 1px 1px 0 0; } .axis { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
+  .fix { display: flex; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; grid-column: 2 / -1; } .fix .ui-icon { margin-top: 2px; }
+  .do { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; } .do p { flex: 1 1 280px; }
+  .wait { margin-top: 20px; }
+  @media (max-width: 760px) { .kind { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px 0; } .fix { grid-column: 1; } .do .ui-btn { width: 100%; } .do p { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">My account</a></li><li><a href="#x">Privacy</a></li></ol></nav>
+  <h1 id="h" tabindex="-1">Delete old data automatically</h1>
+  <p class="lead">Choose how long we keep your data. Anything older is deleted every night.</p>
+  <div id="note"></div>
+  <form id="f" novalidate>
+    <section class="pick"><h2 id="pick-h">Keep my data for</h2><div class="ui-cards" role="radiogroup" aria-labelledby="pick-h" id="cards"></div></section>
+    <section class="keep" aria-labelledby="keep-h"><div class="keep__h"><h2 id="keep-h">What that does to today’s data</h2><p class="key" aria-hidden="true"><span><i class="on"></i>Stays</span><span><i class="off"></i>Is deleted</span></p></div><div id="kinds"></div></section>
+    <div class="do" id="do"><button class="ui-btn ui-btn--primary" id="save"><span id="save-t"></span></button><p class="sub" id="do-p" aria-live="polite"></p></div>
+  </form>
+</main>
+<script>
+(() => {
+  const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const I = ui.icon, esc = ui.escape;
+  const busy = (b, ms = 600) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, ms); });
+
+  const TERMS = [[3, '3 months', 'Suggestions get rougher'], [18, '18 months', 'Suggestions stay as good as now'], [36, '3 years', 'For looking things up later'], [0, 'Until I delete it', 'Nothing goes by itself']];
+  /* 36 months, oldest first. Invented, but always the same. */
+  const months = (seed, total0, from = 0) => { const w = Array.from({ length: 36 }, (_, i) => i < from ? 0 : 1 + .35 * Math.sin(i * 1.7 + seed) + .4 * Math.cos(i * .6 + seed * 2) + i / 40), k = total0 / w.reduce((a, b) => a + b, 0); let left = 0; return w.map((v) => { left += v * k; const n = Math.round(left); left -= n; return n; }); };
+  const KINDS = [
+    { id: 'seen', name: 'Searches and products viewed', one: 'entry', many: 'entries', m: months(1, 487) },
+    { id: 'chat', name: 'Messages with a pharmacist', one: 'message', many: 'messages', m: months(4, 38) },
+    { id: 'cart', name: 'Baskets you did not order', one: 'basket', many: 'baskets', m: months(2, 42, 9) },
+    { id: 'place', name: 'Rough locations', one: 'place', many: 'places', m: months(6, 96, 14) },
+  ];
+  const FIXED = [['Orders and invoices', 'Kept for 7 years. Tax law asks for it, so you cannot change this.'], ['Prescriptions and allergies', 'Kept while you are a customer, so a pharmacist can check new prescriptions.']];
+  const sum = (a) => a.reduce((x, y) => x + y, 0), say = (n, k) => `${n} ${n === 1 ? k.one : k.many}`, term = (t) => TERMS.find((x) => x[0] === t)[1].toLowerCase();
+  let base = 18, own = {}, saved = { base: 36, own: {} }, sched = null, fail = ui.state === 'error';
+  if (ui.state === 'default') base = 18;
+  if (ui.state === 'nothing-old') { KINDS.forEach((k) => { k.m = k.m.map((v, i) => i < 33 ? 0 : v); }); base = 3; }
+  if (ui.state === 'one-different') { base = 3; own = { chat: 0 }; }
+  const of = (k, s = { base, own }) => k.id in s.own ? s.own[k.id] : s.base, cut = (k, t) => t ? 36 - t : 0, goes = (k) => sum(k.m.slice(0, cut(k, of(k))));
+  const total = () => sum(KINDS.map(goes)), dirty = () => base !== saved.base || KINDS.some((k) => of(k) !== of(k, saved));
+
+  id('cards').innerHTML = TERMS.map(([v, t, d]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="t" value="${v}"><span class="ui-choice__text"><b>${t}</b><span class="ui-small ui-muted">${d}</span></span></label>`).join('');
+  id('kinds').innerHTML = KINDS.map((k) => `<div class="kind"><div><h3>${k.name}</h3><p class="sub" id="${k.id}-n"></p></div><div><div class="bars" id="${k.id}-b" role="img">${k.m.map((v) => `<i style="height:${v ? Math.max(8, Math.round(v / Math.max(...k.m) * 100)) : 0}%"></i>`).join('')}</div><div class="axis" aria-hidden="true"><span>3 years ago</span><span>Today</span></div></div><span class="ui-select"><select data-own="${k.id}" aria-label="${k.name}: keep for"></select></span></div>`).join('') + FIXED.map(([n, t]) => `<div class="kind"><h3>${n}</h3><p class="fix">${I('lock', 'sm')}<span>${t}</span></p></div>`).join('');
+
+  function paint() {
+    $$('[name="t"]').forEach((r) => { r.checked = +r.value === base; });
+    KINDS.forEach((k) => {
+      const t = of(k), c = cut(k, t), n = goes(k), all = sum(k.m), el = id(k.id + '-n');
+      $$('i', id(k.id + '-b')).forEach((b, i) => { b.className = i < c ? 'off' : 'on'; });
+      el.innerHTML = n ? `<span class="goes">${n} of ${say(all, k)} deleted</span>` : `All ${say(all, k)} stay`;
+      id(k.id + '-b').setAttribute('aria-label', n ? `${n} of ${say(all, k)} are older than ${term(t)}` : `All ${say(all, k)} stay`);
+      const s = $(`[data-own="${k.id}"]`); if (s.dataset.b !== String(base)) { s.dataset.b = base; s.innerHTML = `<option value="">Same: ${term(base)}</option>` + TERMS.filter((x) => x[0] !== base).map((x) => `<option value="${x[0]}">${x[1]}</option>`).join(''); } s.value = k.id in own ? String(own[k.id]) : '';
+    });
+    const n = total(), d = dirty(); id('do').hidden = !d;
+    id('save-t').textContent = n ? `Save and delete ${n} items` : 'Save';
+    id('do-p').innerHTML = n ? 'They go tonight at 3 am. Until then you can stop it. Want to keep them? <a class="ui-link" href="#x">Download a copy first</a>.' : 'Nothing is deleted today.';
+  }
+  id('f').addEventListener('change', (e) => {
+    if (e.target.name === 't') { base = +e.target.value; Object.keys(own).forEach((k) => { if (own[k] === base) delete own[k]; }); }
+    if (e.target.dataset.own) { const v = e.target.value; v === '' ? delete own[e.target.dataset.own] : own[e.target.dataset.own] = +v; }
+    paint();
+  });
+  function note(focus) {
+    const el = id('note');
+    el.innerHTML = sched ? `<div class="ui-alert ${sched.n ? 'ui-alert--warn' : 'ui-alert--good'} wait" tabindex="-1">${I(sched.n ? 'clock' : 'check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${sched.n ? `${sched.n} items will be deleted tonight at 3 am` : 'Saved'}</p><p>${sched.n ? 'After that nobody can bring them back, and neither can we.' : `We keep your data ${saved.base ? `for ${term(saved.base)}` : 'until you delete it'}.`}</p></div>${sched.n ? '<button class="ui-btn ui-btn--sm" type="button" id="halt">Stop this</button>' : ''}</div>` : '';
+    if (focus) $('.ui-alert', el).focus({ preventScroll: true }); if (focus) scrollTo({ top: 0 });
+    if (id('halt')) id('halt').onclick = () => { saved = sched.was; base = saved.base; own = { ...saved.own }; sched = null; note(); paint(); id('h').focus(); ui.toast('Stopped. Everything stays, and your earlier setting is back.'); };
+  }
+  function keep() { const was = sched?.was || saved; saved = { base, own: { ...own } }; sched = { n: total(), was }; note(true); id('do').hidden = true; }
+  id('f').onsubmit = async (e) => {
+    e.preventDefault(); if (!dirty()) return; await busy(id('save'));
+    if (fail) { fail = false; oops(); return; } keep();
+  };
+  const oops = () => { id('note').innerHTML = `<div class="ui-alert ui-alert--bad wait">${I('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Not saved, and nothing was deleted</p><p>We could not reach the server. Your earlier setting, 3 years, still counts.</p></div></div>`; scrollTo({ top: 0 }); ui.say('Not saved, and nothing was deleted'); };
+  paint();
+  if (ui.state === 'scheduled') { sched = { n: total(), was: saved }; saved = { base, own: {} }; note(); id('do').hidden = true; }
+  if (ui.state === 'error') { fail = false; oops(); }
+})();
+</script>
+</body>
+</html>

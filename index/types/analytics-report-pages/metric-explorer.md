@@ -41,7 +41,7 @@ Rebuild it with the product's own components.
 - A new split or limit brings all lines back
 - At least one line stays in the chart
 - With a split the period before is only in the table, not in the chart
-- All choices are kept in the address
+- All choices are kept in the address. Back takes back the last one
 - A conversion rate on fewer than 100 visits is not shown. It says "Too few". A point in a chart needs 20 visits, and when most points have fewer, a sentence stands in place of the line
 
 ## States
@@ -92,9 +92,9 @@ Only the result is shown. A bar at the bottom names the choice, "Change: Visits 
 
 ## Tested by agents, not by people
 
-- Feel: The clearest picture of what broke: one line falls off and two do not. You have to know what to ask.
-- Reached 10 of 10 goals, 2 presses on average, ease 5.3 of 7
-- Easy: "Only this" set the limit and moved the split on in one press; Three lines in one chart made the cause obvious; No Run button, every choice answers at once
-- Hard: The second goal was tried from the state without a split, because the opening example already shows the answer; The newsletter is folded into "Everything else (3)" and needs a press on Show and some scrolling; On the phone a new measure takes three presses
-- Still open: Parts opened from "Everything else" have no line in the chart
+- Feel: The clearest picture of a fault: one line drops and two do not. You have to know what to ask.
+- Reached 10 of 10 goals, 2 presses on average, ease 5.5 of 7
+- Easy: The opening example shows the cause before anything is pressed; One limit on Newsletter answered the hard goal in 2 presses; Every choice answers at once, and Back takes it back
+- Hard: The worst source sits in "Everything else (3)": 4 presses, 6 on a phone; Six daily lines by source cross all the time and say little; On a phone each question goes through the sheet
+- Still open: Parts opened from "Everything else" have no line in the chart; The first goals are easy partly because the opening example is about devices
 - Verdict: ship
