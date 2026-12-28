@@ -14,7 +14,7 @@ Repo: `{{REPO}}`. Your batch: `{{BATCH}}`: {{TYPES}}.
 Your briefs:
 
 ```
-cd {{REPO}} && node -e 'const c=JSON.parse(require("fs").readFileSync("research/webkit-catalogue.json"));for(const id of process.argv.slice(1))console.log(JSON.stringify(c.types.find(t=>t.id===id),null,1))' {{TYPE_IDS}}
+cd {{REPO}} && node -e 'const r=f=>JSON.parse(require("fs").readFileSync(f)).types,c=[...r("backlog.json"),...r("research/webkit-catalogue.json")];for(const id of process.argv.slice(1))console.log(JSON.stringify(c.find(t=>t.id===id),null,1))' {{TYPE_IDS}}
 ```
 
 **1. Settle the options.** Challenge the brief. Would choosing this option change how a person does the job? If not, drop it into `smallVariations`.

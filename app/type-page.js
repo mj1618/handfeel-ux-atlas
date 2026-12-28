@@ -30,7 +30,7 @@ export function createTypePage({ main, kit, type: t, theme, start, onPick, onCom
 
   main.innerHTML = `<div class="t-page">
     <div class="t-head"><h1>${esc(t.name)}</h1><p>${esc(t.job ?? t.summary)}</p>
-      <p class="t-count">${n} way${n === 1 ? '' : 's'} to build it. <span>${t.tested ? 'Tested by agents.' : 'Not tested yet.'}</span></p></div>
+      <p class="t-count">${n} way${n === 1 ? '' : 's'} to build it. <span>${!t.tested ? 'Not tested yet.' : t.variants.some((v) => v.untested) ? `${t.variants.filter((v) => !v.untested).length} of ${n} tested by agents.` : 'Tested by agents.'}</span></p></div>
     <section class="t-live" id="live" aria-labelledby="live-h" tabindex="-1">
       ${n > 1 ? `<fieldset class="tabs"><legend class="vh">Which one to try</legend>${t.variants.map((v) => `<label><input class="vh" type="radio" name="live" value="${v.id}"><span>${esc(v.name)}</span></label>`).join('')}</fieldset>` : ''}
       <div class="t-bar"><h2 id="live-h"></h2>${widthButtons('w', small ? 'phone' : 'desktop')}<label class="state" hidden>Show <select></select></label><a class="link" target="_blank" rel="noopener">${icon('out')}Open alone</a></div>

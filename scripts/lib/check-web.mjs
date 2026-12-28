@@ -104,7 +104,7 @@ export function checkType(t, { types, componentIds, refs, fail, warn, broken }) 
       if (lost) fail(`review.json ${id}: ${lost} result(s) point at a goal that is not in "goals"`);
     }
     const untested = listed.filter((id) => !(id in tested));
-    if (untested.length) fail(`review.json: no results for ${some(untested)}`);
+    if (untested.length) warn(`not tested yet: ${some(untested)}`); // building and testing are separate jobs, see scripts/status.mjs
     arr(r.best).forEach((b) => { if (b?.option) look('review.json best', b.option); });
   }
 }

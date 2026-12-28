@@ -100,7 +100,7 @@ export const typeJson = (t) => `${JSON.stringify(entry(t), null, 1)}\n`;
 /** Enough to list, search, link and draw every type. The long parts are only in index/types/<type>.json. */
 const brief = (t) => {
   const { decide, compare, smallVariations, pitfalls, sources, created, review, variants, devices, linkedFrom, ...rest } = entry(t);
-  return { ...rest, tested: !!review, variants: variants.map(({ spec, tradeoffs, avoidWhen, states, linkedFrom: _, ...v }) => v) };
+  return { ...rest, tested: !!review, variants: variants.map(({ spec, tradeoffs, avoidWhen, states, linkedFrom: _, ...v }) => (review && !review.options?.[v.id] ? { ...v, untested: true } : v)) };
 };
 
 export function kitJson({ types }) {
@@ -206,7 +206,7 @@ ${block('Anatomy', steps(spec.anatomy))}${block('Flow', steps(spec.flow))}${bloc
 
 ${line(m.job ?? m.summary)}
 
-Read this page, choose, then open "Full behaviour" of the one option you take. ${r ? 'Tested by agents: results below.' : 'Not tested yet.'}
+Read this page, choose, then open "Full behaviour" of the one option you take. ${!r ? 'Not tested yet.' : t.variants.every((v) => v.review) ? 'Tested by agents: results below.' : `Tested by agents: results below. Not tested yet: ${t.variants.filter((v) => !v.review).map((v) => v.id).join(', ')}.`}
 ${count(t.variants.length, 'option')}, most useful first.${usefulness(m) === null ? '' : ` Usefulness ${usefulness(m)} of 100, which is how likely a normal product needs this.`}${strings(m.aka).length ? ` Also called: ${strings(m.aka).map(line).join(', ')}.` : ''}
 Optional, if your user wants more certainty: [blind tests in the product](${SITE}skills/handfeel-ui-library/SKILL.md).
 ${block('Choose', decide)}${block('Compare', compare)}

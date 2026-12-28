@@ -88,7 +88,7 @@ function webItems(web, places, words) {
       const level = t.level ?? places.types[t.id] ?? place.level, formFactors = ['desktop', 'tablet', 'phone'];
       const [w, h] = v.previewSize ?? [1200, 750];
       return {
-        web: t, option: v, nth: i + 1, of: all.length, id: `${t.id}/${v.id}`, name: v.name, summary: v.idea ?? '', demo: v.path, path: v.path, preview: v.preview, tested: t.tested,
+        web: t, option: v, nth: i + 1, of: all.length, id: `${t.id}/${v.id}`, name: v.name, summary: v.idea ?? '', demo: v.path, path: v.path, preview: v.preview, tested: t.tested && !v.untested,
         form: 'desktop', formFactors, level, tier: 'everyday', origin: v.origin === 'original' ? 'original' : 'sourced', category: place.category, usefulness: v.usefulness, rank: useful(t), mix: 0, created: t.created,
         domains: [], styles: [], interactions: [], aka: t.aka ?? [], tags: t.tags ?? [], related: [], sources: [],
         viewport: { w: 1200, h: Math.max(320, Math.min(v.height ?? 750, 1000)) }, picture: { w, h }, cropped: v.width !== 'full',

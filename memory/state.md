@@ -1,14 +1,10 @@
 # State
 
-As of 2026-12-28. Everything that was half finished is finished: built, tested and passing `check.mjs`. 1531 options in 235 types, 301 components. What nobody has started is in [next.md](next.md), sections 1 to 5.
+As of 2026-12-28. Everything that was half finished is finished: built, tested and passing `check.mjs`.
 
-## Live, but not tested yet
+What is planned, built and tested is read from the files: [index/status.md](../index/status.md) or `node scripts/status.mjs`. Do not keep such lists here.
 
-The check does not report a type without any `review.json`. These 26 have none: agent-work, ai-screen, alert-watch, analytics-screen, automation-runs, banking-screen, budgets-forecasts, campaigns, code-blocks, connect-and-verify, content-screen, education-screen, form-builders, funnel-retention-charts, gantt, health-screen, hiring, hr-screen, page-builders, pay-runs, product-tours, quizzes, rosters, sync-presence, team-schedulers, tree-tables. Use `prompts/web-test.md`.
-
-Five components have no `review.json` either: planisphere-star-wheel, spinning-loop-reels, manual-docking-hud, stalked-radar-disc, edible-exit-confirm. Use `prompts/test-and-fix.md`, then `prompts/final-test.md`.
-
-Everyday components without a blind first-use result cannot get the verdict `ship`, so `ship-with-caveats` on those often means "not blind-tested", not "has a fault". `openIssues` tells which.
+Everyday components without a first-use test cannot get the verdict `ship`, so `ship-with-caveats` on those often means "no first-use test", not "has a fault". `openIssues` tells which. The faults fixed on 2026-12-28 in 18 components were only checked by the agent that fixed them.
 
 ## Faults in the kit, seen by several testers
 

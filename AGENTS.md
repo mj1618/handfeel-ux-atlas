@@ -79,6 +79,7 @@ MIT licensed. The patterns come from the products in `sources`; the code and art
 | `node scripts/drive.mjs <id> <steps> --out <dir>` | Use the demo with real input |
 | `node scripts/measure.mjs <id>` | Numbers for `review.json` |
 | `npm run index` | Integrator only: regenerates `index/`, `llms.txt`, `llms-full.txt` |
+| `node scripts/status.mjs [--build] [--review] [<id>]` | What is planned, built and tested. Overview: [index/status.md](index/status.md), plans: [backlog.json](backlog.json) |
 | `npm test` | Before a commit: themes, all components, index freshness |
 
 Details and step formats: [scripts/README.md](scripts/README.md).

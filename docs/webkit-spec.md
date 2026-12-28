@@ -158,10 +158,10 @@ Test it: look only at the preview pictures and the names for five seconds. If yo
 
 ### 4.2 Exception: visual designs of marketing pages
 
-On a marketing page the look is part of what is being chosen: it says what kind of business this is before a word is read. So one type, `landing-page-designs`, offers **visual directions** as its options, and there only:
+On a marketing page the look is part of what is being chosen: it says what kind of business this is before a word is read. So the types whose id ends in `-designs` (`landing-page-designs`, `hero-designs`, `shop-home-designs`...) offer **visual directions** as their options, and there only:
 
 - An option is a whole visual direction: type, colour, pictures, space, shape and tone together, on a complete landing page with its hero. Another accent colour or font on the same page is still a small variation.
-- Each option has the invented business it suits best, instead of one shared scenario (rule 3). All of them hold the same parts, so they can be compared: hero with one main action, what you get, proof, price, questions, last call to action, footer.
+- Each option has the invented business it suits best, instead of one shared scenario (rule 3). All options of a type hold the same parts, so they can be compared. For a landing page: hero with one main action, what you get, proof, price, questions, last call to action, footer.
 - It may set its own colours, type and spacing in local CSS instead of the kit's look (rule 1), but keeps 4.5:1 text, visible focus, keyboard, reduced motion, 360 to 1600 px and no network requests. The kit's themes need not change it.
 - Artwork is drawn for the demo in SVG or CSS. No photo stand-ins such as grey boxes, nothing traced or copied from a kit or a site.
 - `spec` gets the design rules somebody needs to rebuild the direction with their own brand: type scale, colour roles and proportions, spacing, picture style, motion, and what breaks it.
@@ -169,6 +169,8 @@ On a marketing page the look is part of what is being chosen: it says what kind 
 The structure of a landing page is chosen in `landing-pages`, a hero's in `heroes`. The two choices are independent.
 
 ## 5. Testing: side by side
+
+Building and testing are separate jobs and may be weeks apart. A type is published as soon as it is built and passes the check; until it has been tested the site and the agent pages say "Not tested yet". `node scripts/status.mjs --review` lists what is waiting. Nobody writes a `review.json` without having tested.
 
 A fresh agent, never the builder, does **the same 3 to 5 goals on every option of the type** (an option added later may bring goals of its own, up to 9 in all, tried on it and its nearest neighbours), from screenshots and presses, at 1280 and 390 px, and
 records per option: reached or not, presses, wrong turns, first press right, ease out of 7, one honest sentence on how it feels, easy, hard.

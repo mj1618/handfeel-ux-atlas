@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, listComponents, taxonomy, devices, TIERS, tierOf, usefulness, byUsefulness, USEFUL_BANDS, writeAtomic, parseArgs, rejectUnknown } from './lib/components.mjs';
+import { readStatus, statusMd } from './lib/status.mjs';
 import { createRefs } from './lib/web.mjs';
 import { SITE, readKit, kitJson, kitLines, kitFacets, kitLlms, kitLists, kitFull, kitTables, typePages, typeJson, linkBack } from './lib/web-index.mjs';
 
@@ -241,6 +242,7 @@ const files = {
   'index/by-screen.md': byScreen,
   'index/by-app.md': byApp,
   'index/specialist.md': specialist,
+  'index/status.md': statusMd(readStatus()),
   'llms.txt': llms,
   'llms-full.txt': full,
 };

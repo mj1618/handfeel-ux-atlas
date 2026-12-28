@@ -66,6 +66,7 @@ function checkStatic(c, ids) {
   }
   if (c.review) {
     validate(schemas.review, c.review).forEach((e) => fail(`review.json ${e}`));
+    if (!c.review.final) warn('no final test yet');
     if (c.review.final?.verdict !== 'needs-work' && c.review.rounds?.at?.(-1)?.findings?.some?.((f) => f.severity === 'blocker' && !f.fixed)) warn('review has an unfixed blocker in the last round');
   }
   for (const f of readdirSync(path.join(ROOT, c.dir))) if (!FILES.has(f) && f !== '.DS_Store' && !f.endsWith('.tmp')) warn(`unexpected file ${f}: demos are one self-contained index.html`);

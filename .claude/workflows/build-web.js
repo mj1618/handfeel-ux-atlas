@@ -1,10 +1,10 @@
 export const meta = {
   name: 'handfeel-ui-library-build-web',
   description: 'Build web index types, then have a fresh agent test all options side by side, fix and record',
-  whenToUse: 'args: { repo, scratch, notes?, lanes? (most agents at a time), batches (most valuable first): [{ key, types: [{ id, variants }] }] }',
+  whenToUse: 'args: { repo, scratch, notes?, lanes? (most agents at a time), review? (false = build only), batches (most valuable first): [{ key, types: [{ id, variants }] }] }',
   phases: [{ title: 'Build' }, { title: 'Test side by side' }, { title: 'Second look' }],
 }
-const { repo, scratch, batches, notes = '', lanes = 16 } = args
+const { repo, scratch, batches, notes = '', lanes = 16, review = true } = args // review: false builds only; the tests come later
 let free = lanes
 const waiting = []
 const run = async (...a) => {
@@ -20,6 +20,7 @@ const TESTED = { type: 'object', required: ['types', 'kitProblems'], properties:
 const out = await pipeline(batches,
   b => b.built ? { types: [], kitProblems: [] } : run(p(b, 'web-build'), { label: `build:${b.key}`, phase: 'Build', schema: BUILT }),
   async (built, b) => {
+    if (!review) return built && { key: b.key, built: built.types, tested: null, kitProblems: built.kitProblems || [] }
     const t = await run(p(b, 'web-test'), { label: `test:${b.key}`, phase: 'Test side by side', schema: TESTED })
     const again = (t?.types || []).filter(x => x.bigChanges || x.stillOpen || !x.checkPasses)
     let second = null
