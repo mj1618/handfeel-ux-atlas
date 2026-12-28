@@ -2,6 +2,13 @@
 
 Most useful first. The rule for the order is in [decisions.md](decisions.md). Before building anything, search for it: `node scripts/find.mjs <words>`.
 
+## 0. Page designs for marketing pages (asked for by the owner, 2026-12-28)
+
+The owner feels that page designs such as landing pages and hero headers are missing. By structure they are here: 11 types and 66 options in `web/marketing`, all of them live. But seen side by side, the 6 landing pages and 7 heroes look like one design: white, one blue, small type, no pictures. On a marketing page the look is part of the choice, and our rule "a different look is not an option" leaves that out.
+
+Proposal: for landing pages and heroes first, complete pages in clearly different visual directions (for example picture-led, big type, dark product, warm and local, editorial, playful), each with when it fits and what it costs. Original artwork, nothing taken from a kit. This needs a small exception in `docs/webkit-spec.md` for marketing pages. The owner has not decided yet: ask before building.
+Also cheap: marketing pages are hard to find on the site, because the list starts with the most useful elements and "Pages" holds several hundred.
+
 ## 1. Found by comparing with Tailwind Plus (2026-12-28)
 
 All 93 of its categories were compared with this index by name, and seven were opened and looked at. Most are covered here, usually with more real choices, because many of its variants differ only in look. These are the gaps. Take the need, not the design: its blocks are licensed.
