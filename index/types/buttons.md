@@ -112,7 +112,7 @@ Under 560 px of room the main action comes first at full width, 44 px high. Defa
 - Usual action with an arrow for others (`buttons/split-with-default`): One press does the usual thing. The arrow beside it holds the less usual versions of the same act. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/split-with-default.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/split-with-default.jpg)
 - menus/short-action-list (not in the index yet)
 - toolbars/folds-into-more (not in the index yet)
-- page-headers/title-and-action (not in the index yet)
+- Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-and-action.jpg)
 
 ### 2. Reports its own progress (`buttons/reports-its-own-progress`)
 
@@ -430,7 +430,7 @@ Same row and same button, 36 px high with a 44 px touch area. No "Stop", because
 **Also consider**
 
 - Switch that saves itself (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
-- segmented-controls/many-on-at-once (not in the index yet)
+- Toggle button group (`segmented-controls/many-on-at-once`): Each part is its own switch, so choices add up instead of replacing one another. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/many-on-at-once.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg)
 - notification-preferences/three-levels (not in the index yet)
 
 ### 6. Press again to confirm (`buttons/press-again-to-confirm`)
@@ -508,8 +508,8 @@ The same. The button is 36 px high with a 44 px touch area, and both presses lan
 
 **Also consider**
 
-- Ask beside the button (`confirmations/ask-beside-the-button`): The question opens right at the button, small and near, and the page stays in view and in use. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/ask-beside-the-button.html)
-- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html)
+- Ask beside the button (`confirmations/ask-beside-the-button`): The question opens right at the button, small and near, and the page stays in view and in use. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/ask-beside-the-button.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/ask-beside-the-button.jpg)
+- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
 - bulk-actions/bar-over-the-list (not in the index yet)
 
 ## Pitfalls
@@ -538,7 +538,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- page-headers (not in the index yet)
+- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
 - dialogs (not in the index yet)
 - form-layouts (not in the index yet)
 - data-tables (not in the index yet)
@@ -552,7 +552,7 @@ Not separate options. Vary these yourself.
 - Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
 - toasts (not in the index yet)
 - Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
-- segmented-controls (not in the index yet)
+- Segmented controls and toggles (`segmented-controls`): Flip one view between a few close alternatives, or switch several view options on and off. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md)
 
 ## Sources
 
@@ -564,4 +564,5 @@ Not separate options. Vary these yourself.
 - [Merging a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/merging-a-pull-request), GitHub Docs. A split button in daily use: the merge methods sit behind the arrow, and you pick one there before you press.
 - [Usability pitfalls of disabled buttons, and how to avoid them](https://smashingmagazine.com/2021/08/frustrating-design-patterns-disabled-buttons/), Smashing Magazine. Why disabled buttons leave people stuck, and the advice to keep them focusable, explain the reason and link to the first problem.
 - [Inline confirmations in JavaScript UI](https://weblog.west-wind.com/posts/2025/Feb/26/Inline-Confirmations-in-JavaScript-UI), Rick Strahl. A delete button that turns into its own confirmation and goes back after about five seconds, with the limits: little room for a message, and cancelling is not obvious.
+- [Managing your subscriptions](https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-subscriptions-for-activity-on-github/managing-your-subscriptions), GitHub Docs. Watching and unwatching repositories: something one person switches on for themselves and takes back later.
 - [ARIA: aria-pressed attribute](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed), MDN. Either the label stays and aria-pressed changes, or the label changes and aria-pressed is left out. Never both.

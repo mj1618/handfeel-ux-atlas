@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add it if it is missing: search and pick fields</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The booking card. On a phone it is the page itself. */
+  .desk { max-width: 600px; margin: 0 auto; padding: 32px 20px 48px; }
+  .desk h1 { font-size: var(--fs-16); line-height: 24px; }
+  .desk .ui-card__head { padding-right: var(--sp-4); }
+  .desk .ui-card__foot { min-height: 60px; }
+  .desk .ui-card__foot p { flex: 1; margin: 0; }
+  .desk .ui-help { min-height: 18px; }
+  @media (max-width: 640px) {
+    body { background: var(--surface); }
+    .desk { padding: 0; } .desk > .ui-card { border: 0; border-radius: 0; }
+    .desk .ui-card__foot { background: none; } .desk .ui-help { min-height: 36px; }
+  }
+  /* The list: a thin busy line, the rows, and one line that says how many there are */
+  .pick { position: relative; display: flex; flex-direction: column; min-height: 0; background: var(--surface-float); }
+  .pick[popover] { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; border-radius: var(--r-lg); box-shadow: var(--shadow); color: var(--text); max-height: min(400px, calc(100dvh - 16px)); overflow: hidden; }
+  .pick[popover]:not(:popover-open) { display: none; }
+  .ui-combo:has(> .pick:popover-open) > :is(.ui-help, .ui-error) { visibility: hidden; }
+  .pick .ui-listbox { flex: 1; min-height: 0; background: inherit; }
+  .pick [role="group"] { background: inherit; }
+  .pick [role="group"] + [role="group"] { margin-top: 4px; }
+  .pick .ui-option { min-height: 48px; }
+  .pick .ui-option[aria-disabled="true"]:hover { background: none; }
+  .pick .ui-two > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* A row that is always in sight, whatever the list above it does */
+  .pick .pick__last { position: sticky; bottom: -4px; z-index: 1; margin: 4px -4px -4px; padding: 4px; border-top: 1px solid var(--line); }
+  .pick [role="group"]:first-child.pick__last { margin-top: -4px; border-top: 0; }
+  .pick__foot { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .pick__foot:empty { display: none; }
+  .pick__busy { position: absolute; inset: 0 0 auto; height: 2px; z-index: 2; overflow: hidden; background: var(--wash-2); }
+  .pick__busy::after { content: ""; position: absolute; inset: 0; width: 30%; background: var(--accent); animation: slide 1s linear infinite; }
+  @keyframes slide { from { translate: -100% 0; } to { translate: 340% 0; } }
+  @media (prefers-reduced-motion: reduce) { .pick__busy::after { width: 100%; animation: none; opacity: .6; } }
+  .ui-option--note { cursor: default; color: var(--text-muted); }
+  .full .ui-command__head { padding-left: 4px; }
+  /* On a phone the count goes above the rows: the keyboard covers the bottom of the screen */
+  @media (max-width: 640px) {
+    .pick .ui-option { min-height: 60px; } .pick .ui-two > small { white-space: normal; }
+    .full .ui-command__head { height: 60px; padding-right: 4px; } .full .pick__foot { order: -1; padding: 8px 16px; border-top: 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+  }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+  .ui-help button { margin: -4px 0; padding: 4px 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  /* The few things a new owner needs, in the form, right under the box */
+  .new { display: grid; gap: var(--sp-4); padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--bg); }
+  .new[hidden] { display: none; }
+  .new h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; }
+  .new__actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .new .ui-alert .new__actions { margin-top: var(--sp-2); }
+  @media (max-width: 640px) { .new { margin-inline: -8px; padding: var(--sp-4) 12px; } }
+</style>
+</head>
+<body>
+<main class="desk">
+  <form class="ui-card" id="visit" novalidate aria-labelledby="title">
+    <header class="ui-card__head"><h1 class="ui-card__title" id="title">Register an animal</h1><span class="ui-muted ui-small">Hill branch</span></header>
+    <div class="ui-card__body ui-stack">
+      <div class="ui-field"><label class="ui-label" for="owner">Owner</label>
+        <div class="ui-combo" id="owner-field">
+          <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="owner" placeholder="Name or phone"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-clear tabindex="-1" aria-label="Clear the owner" hidden><i data-ui-icon="x sm"></i></button></div>
+          <div class="pick" popover="manual"><div class="pick__busy" hidden></div><div class="ui-listbox" role="listbox" id="owner-list" aria-label="Owners"></div><p class="pick__foot"></p></div>
+          <p class="ui-help" id="owner-help"></p>
+          <dialog class="ui-dialog ui-dialog--command full" aria-label="Find or add an owner">
+            <div class="ui-command__head"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Back to the form"><i data-ui-icon="arrow-left"></i></button><input class="ui-command__input" type="search" enterkeyhint="search" placeholder="Name or phone" aria-label="Find or add an owner"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-wipe aria-label="Clear the text" hidden><i data-ui-icon="x"></i></button></div>
+            <div class="pick ui-command"><div class="pick__busy" hidden></div><div class="ui-listbox" role="listbox" id="owner-full" aria-label="Owners"></div><p class="pick__foot"></p></div>
+          </dialog>
+        </div>
+      </div>
+      <section class="new" id="new" aria-labelledby="new-title" hidden>
+        <h2 id="new-title">New owner</h2>
+        <div class="pair">
+          <div class="ui-field"><label class="ui-label" for="first">First name</label><input class="ui-input" id="first" autocomplete="off"></div>
+          <div class="ui-field"><label class="ui-label" for="last">Last name</label><input class="ui-input" id="last" autocomplete="off"></div>
+        </div>
+        <div class="ui-field"><label class="ui-label" for="mobile">Mobile</label><input class="ui-input" id="mobile" type="tel" autocomplete="off" aria-describedby="mobile-help"><p class="ui-help" id="mobile-help"></p></div>
+        <div class="ui-alert ui-alert--warn" id="same" role="alert" hidden></div>
+        <div class="new__actions" id="new-actions"><button type="button" class="ui-btn ui-btn--primary" id="add">Add owner</button><button type="button" class="ui-btn ui-btn--ghost" id="cancel">Cancel</button></div>
+      </section>
+      <div class="pair">
+        <div class="ui-field"><label class="ui-label" for="pet">Animal’s name</label><input class="ui-input" id="pet" autocomplete="off"></div>
+        <div class="ui-field"><label class="ui-label" for="breed">Breed</label><input class="ui-input" id="breed" autocomplete="off"></div>
+      </div>
+    </div>
+    <footer class="ui-card__foot"><p id="note" class="ui-small"></p><button class="ui-btn ui-btn--primary" id="save">Register</button></footer>
+  </form>
+</main>
+<script>
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = ui.escape, D = ui.date;
+
+  /* ---------- Records: 24 written by hand, the rest made up from word lists so that a long list is really long ---------- */
+  const BRANCHES = ['Hill', 'Harbour', 'Station', 'Mill'];
+  const animal = (name, kind, breed, born, owner, phone, postcode, branch, last, tag, chip, more) => ({ name, kind, breed, born, owner, phone, postcode, branch, last, tag, chip, ...more });
+  const ANIMALS = [
+    animal('Biscuit', 'dog', 'Beagle', 2020, 'Priya Mehta', '0491 570 156', '3041', 'Hill', '2026-11-14', 'MB-4071-K', '956 000 012 840 713'),
+    animal('Biscuit', 'cat', 'Domestic shorthair', 2015, 'Joan Castellano', '0491 570 157', '3188', 'Harbour', '2026-09-02', 'MB-2216-D', '956 000 009 118 204'),
+    animal('Biscuit', 'rabbit', 'Mini lop', 2024, 'Leo Ferreira', '0491 570 158', '3067', 'Mill', '2026-12-19', 'MB-5530-R', '956 000 015 330 962'),
+    animal('Biscotti', 'dog', 'Miniature dachshund', 2023, 'Anya Kowalczyk-Reid', '0491 570 159', '3041', 'Hill', '2026-12-28', 'MB-4988-T', '956 000 014 702 335'),
+    animal('Bandit', 'ferret', 'Ferret', 2024, 'Priya Mehta', '0491 570 156', '3041', 'Hill', '2026-10-06', 'MB-5102-C', '956 000 015 019 447'),
+    animal('Pepper', 'dog', 'Kelpie', 2017, 'Duc Pham', '0491 570 110', '3012', 'Station', '2026-12-28', 'MB-3340-H', '956 000 010 556 081'),
+    animal('Pepper', 'cat', 'Russian Blue', 2009, 'Marguerite O’Shaughnessy', '0491 570 313', '3041', 'Hill', '2026-03-03', 'MB-1187-A', '956 000 004 200 318', { stop: 'Died 3 March 2026' }),
+    animal('Sir Reginald Fluffington of Little Marrowbone', 'cat', 'Persian', 2018, 'Gwendolyn Harcourt-Pemberton-Oyelaran', '0491 570 737', '3142', 'Harbour', '2026-12-28', 'MB-3702-V', '956 000 011 094 550'),
+    animal('Miso', 'cat', 'Siamese', 2026, 'Zoë Lindqvist', '0491 571 266', '3067', 'Mill', '2026-12-22', 'MB-5611-B', '956 000 015 877 120'),
+    animal('Juniper', 'dog', 'Border collie', 2021, 'Rosalind Achtenberg', '0491 571 491', '3041', 'Hill', '2026-12-28', 'MB-4215-N', '956 000 013 101 876'),
+    animal('Ranger', 'dog', 'German shepherd', 2019, 'Harbour Search and Rescue', '0491 571 804', '3207', 'Harbour', '2026-12-11', 'MB-3909-S', '956 000 011 640 027', { stop: 'Only Harbour can open this record' }),
+    animal('Mochi', 'cat', 'Ragdoll', 2022, 'Oluwaseun Bankole', '0491 572 549', '3012', 'Station', '2026-12-28', 'MB-4460-F', '956 000 013 779 612'),
+    animal('Waffles', 'guinea pig', 'Guinea pig', 2025, 'Théo Marchetti', '0491 572 665', '3067', 'Mill', '2026-08-17', 'MB-5388-J', '956 000 015 204 893'),
+  ].map((r, i) => ({ ...r, id: i }));
+  {
+    let seed = 41; const any = (list) => list[(seed = (seed * 16807) % 2147483647) % list.length], num = (n) => (seed = (seed * 16807) % 2147483647) % n;
+    const names = 'Alfie Archie Banjo Basil Bella Bento Billie Bluey Bonnie Boots Button Charlie Chester Cleo Clover Coco Cooper Daisy Dexter Dolly Dusty Edith Ernie Felix Fern Finn Frankie Ginger Gus Hazel Henry Honey Hugo Indie Iris Jasper Jet Kiki Kip Lenny Lola Louie Lulu Luna Mabel Maggie Marlow Maple Max Milo Minnie Monty Nala Ned Nellie Nutmeg Olive Oscar Otis Peaches Penny Pickle Pip Poppy Quincy Ralph Remy Rosie Ruby Rufus Rusty Sage Scout Sooty Stella Sunny Teddy Tilly Toast Toby Treacle Truffle Walter Willow Winnie Ziggy'.split(' ');
+    const first = 'Aaron Abena Alice Amara Andre Beatriz Ben Bronte Camille Carlos Chidi Claire Colin Dana Deepa Dimitri Elena Emeka Esther Fatima Felicity Fraser Grace Hamish Hanna Hiro Imogen Ivan Jade Jorge Kavya Keiko Lachlan Leila Lars Magda Marcus Mina Nadia Nikhil Noor Oscar Paloma Petra Quentin Rania Ruth Samir Sofia Stuart Tala Tess Uma Victor Wanda Xavier Yasmin Yusuf Zara Zeke'.split(' ');
+    const last = 'Abara Aldous Bakshi Barlow Beaumont Calloway Cardoso Chaudhry Dacosta Delacroix Eastwick Ekwueme Falkner Fontaine Galloway Ghosh Hallstrom Haddad Ibarra Inglis Jankowski Joshi Kaplan Kettering Langley Lombardi Macready Mbeki Mehrotra Nakagawa Norwood Okonjo Osterman Pascoe Petrov Quill Ramanathan Rosales Sandoval Schumann Takahashi Thibault Underhill Valdez Vance Whitlam Wickham Yilmaz Zielinski'.split(' ');
+    const breeds = [['dog', 'Labrador'], ['dog', 'Cavoodle'], ['dog', 'Staffordshire bull terrier'], ['dog', 'Greyhound'], ['dog', 'Beagle'], ['dog', 'Kelpie'], ['dog', 'Border collie'], ['dog', 'Jack Russell'], ['cat', 'Domestic shorthair'], ['cat', 'Domestic longhair'], ['cat', 'Burmese'], ['cat', 'Maine Coon'], ['rabbit', 'Netherland dwarf'], ['bird', 'Cockatiel']];
+    for (let i = ANIMALS.length; i < 48216; i++) {
+      const [kind, breed] = any(breeds), day = D.addDays(D.today(), -5 - num(1400)), n = String(num(1e9)).padStart(9, '0');
+      ANIMALS.push(animal(any(names), kind, breed, 2010 + num(16), `${any(first)} ${any(last)}`, `(03) 5550 ${String(num(1e4)).padStart(4, '0')}`, String(3000 + num(260)), any(BRANCHES), D.iso(day), `MB-${String(10000 + i)}-${'ABCDFHJKNRST'[i % 12]}`, `956 001 ${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}`, { id: i }));
+    }
+  }
+
+  /* ---------- Matching: every word must start a word of the record, in any order. Digits match anywhere. Accents do not matter. ---------- */
+  const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const split = (q) => fold(q).split(/[\s\-,.·]+/).filter(Boolean);
+  const digits = (s) => s.replace(/\D/g, '');
+  const NUMBERS = /\d/;
+  for (const r of ANIMALS) { r.text = ` ${fold(`${r.name} ${r.owner} ${r.breed} ${r.kind} ${r.branch}`).replace(/-/g, ' ')} ${fold(r.owner).replace(/.*[’']/, '')} `; r.nums = `${digits(r.phone)} ${digits(r.chip)} ${r.postcode}`; }
+  /** The text as safe HTML with the matching word starts in <mark>. */
+  function hit(text, q) {
+    const w = split(q).sort((a, b) => b.length - a.length); if (!w.length) return esc(text);
+    const plain = [...text].map((c) => fold(c)[0] ?? c).join(''), at = new RegExp(`(^|[^a-z0-9])(${w.map((x) => x.replace(/[^a-z0-9]/g, '\\$&')).join('|')})`, 'g');
+    let out = '', from = 0;
+    for (const m of plain.matchAll(at)) { const a = m.index + m[1].length, b = a + m[2].length; if (a < from) continue; out += `${esc(text.slice(from, a))}<mark>${esc(text.slice(a, b))}</mark>`; from = b; }
+    return out + esc(text.slice(from));
+  }
+  const HERE = 'Hill';
+  function find(q, max = 8) {
+    const w = split(q), numbers = w.every((x) => !/[a-z]/.test(x)) ? digits(q) : '';
+    const rows = ANIMALS.filter((r) => (numbers ? r.nums.replace(/ /g, '|').includes(numbers) : w.every((x) => r.text.includes(` ${x}`) || (NUMBERS.test(x) && r.nums.includes(x)))));
+    const score = (r) => { const n = fold(r.name); return (r.stop ? 8 : 0) + (n === w.join(' ') ? 0 : n.startsWith(w[0]) ? 1 : w.some((x) => n.includes(x)) ? 2 : 4); };
+    return { total: rows.length, rows: rows.map((r) => [score(r), r]).sort((a, b) => a[0] - b[0] || (b[1].branch === HERE) - (a[1].branch === HERE) || (a[1].last < b[1].last ? 1 : -1)).slice(0, max).map((x) => x[1]) };
+  }
+  /** How many letters must change to get from one word to the other. */
+  function apart(a, b) {
+    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { let prev = row[0]; row[0] = i; for (let j = 1; j <= b.length; j++) { const keep = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] !== b[j - 1])); prev = keep; } }
+    return row[b.length];
+  }
+  const count = (n) => n.toLocaleString('en-AU');
+  const age = (r) => { const y = 2026 - r.born; return y < 1 ? 'under a year' : `${y} ${y === 1 ? 'year' : 'years'}`; };
+  const kindOf = (r) => `${r.breed}, ${age(r)}`;
+  const day = (iso) => (iso === D.iso(D.today()) ? 'today' : D.text(D.fromIso(iso), iso.slice(0, 4) !== '2026'));
+
+  /* ---------- The field. A list under it on a wide screen, a full screen with its own text box on a phone. ----------
+     o.search(q) answers { rows, total }; o.view(q, answer) says what to show: [{ label, rows: [{ html, off, run }] }] and a foot line. */
+  function combo(root, o) {
+    const input = $('.ui-control > input', root), box = $('.ui-control', root), help = $('.ui-help', root), clear = $('[data-clear]', root), dialog = $('dialog', root), narrow = matchMedia('(max-width: 640px)');
+    let value = null, typed = false, kept = '', live = null; // live: the surface that is open; kept: words typed on the full screen and not used yet
+    const surface = (text, wrap) => {
+      const list = $('[role="listbox"]', wrap), foot = $('.pick__foot', wrap), busy = $('.pick__busy', wrap);
+      let job = 0, wait, slow, speak, rows = [], pending = false, queued = false;
+      const nav = ui.listbox(text, list, { first: false, pick: (el) => run(rows[+el.dataset.i]) });
+      const run = (r) => r.run(me);
+      const draw = ({ groups, foot: line = '', first = true, say }) => {
+        rows = []; list.innerHTML = groups.map((g) => {
+          const html = g.rows.map((r) => { const i = rows.push(r) - 1; return `<div class="ui-option${r.note ? ' ui-option--note' : ''}" role="option" id="${list.id}-${i}" data-i="${i}" aria-selected="${!!r.on}"${r.off || r.note ? ' aria-disabled="true"' : ''}>${r.html}</div>`; }).join('');
+          return `<div role="group"${g.last ? ' class="pick__last"' : ''}${g.label ? ` aria-label="${esc(g.label)}"` : ''}>${g.label ? `<div class="ui-listbox__label" aria-hidden="true">${esc(g.label)}</div>` : ''}${html}</div>`;
+        }).join('');
+        foot.textContent = line; list.scrollTop = 0; nav.set(first ? nav.all()[0] : null, false);
+        if (me.popup) ui.place(wrap, box, { width: true });
+        clearTimeout(speak); if (say) speak = setTimeout(() => hf.announce(say), 500);
+        const only = nav.all(); if (queued && only.length === 1 && rows[+only[0].dataset.i].record) run(rows[+only[0].dataset.i]); queued = false;
+      };
+      /** Asks 100 ms after the last key. The old rows stay until the new ones are there; an answer to an older question is thrown away. */
+      const ask = (q, now) => {
+        const mine = ++job; clearTimeout(wait); clearTimeout(slow); busy.hidden = true;
+        if (!q.trim()) { pending = false; draw(o.before(value)); return; }
+        pending = true; slow = setTimeout(() => { busy.hidden = false; }, 400);
+        wait = setTimeout(async () => {
+          let next; try { next = o.view(q, await o.search(q)); } catch { next = o.failed(q, () => ask(q, true)); }
+          if (mine !== job) return; clearTimeout(slow); busy.hidden = true; pending = false; draw(next);
+        }, now ? 0 : 100);
+      };
+      text.addEventListener('keydown', (e) => {
+        if (e.isComposing || !me.isOpen()) return;
+        if (e.key === 'Enter' && pending) { e.preventDefault(); e.stopImmediatePropagation(); queued = true; }
+        else if (e.key === 'Enter' && !nav.active) { e.preventDefault(); e.stopImmediatePropagation(); if (nav.all().length) { nav.set(nav.all()[0]); if (o.checkFirst) hf.announce(o.checkFirst); } }
+        else if (e.key === 'Tab' && !e.shiftKey && !pending && nav.active && rows[+nav.active.dataset.i].record && me.popup) run(rows[+nav.active.dataset.i]);
+      }, true);
+      const me = { patch: (record, html) => rows.forEach((r, i) => { if (r.record === record) list.querySelector(`[data-i="${i}"]`).innerHTML = html(r); }), text, wrap, list, nav, ask, draw, stop: () => { job++; clearTimeout(wait); clearTimeout(slow); clearTimeout(speak); busy.hidden = true; pending = queued = false; nav.set(null); }, isOpen: () => live === me };
+      return me;
+    };
+
+    const under = surface(input, $('.pick', root)), over = surface($('input', dialog), $('.pick', dialog)); under.popup = true;
+    const name = help.id; input.setAttribute('aria-describedby', name);
+    const setMode = () => { input.readOnly = narrow.matches; input.setAttribute('aria-haspopup', narrow.matches ? 'dialog' : 'listbox'); if (live) shut(); };
+    const wipe = $('[data-wipe]', dialog), paint = () => { clear.hidden = !input.value; };
+    const words = (q) => { over.text.value = q; kept = q; wipe.hidden = !q; };
+    wipe.addEventListener('click', () => { words(''); over.text.focus(); over.ask('', true); });
+    const tell = (text, bad) => { help.className = bad ? 'ui-error' : 'ui-help'; help.innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : text; input.setAttribute('aria-invalid', !!bad); };
+
+    function open(q = '') {
+      if (live) return; input.setAttribute('aria-expanded', true);
+      if (narrow.matches) { live = over; q ||= kept; ui.open(dialog, input); words(q); over.text.select(); over.text.focus(); over.ask(q, true); return; }
+      live = under; ui.show(under.wrap, box, { width: true, manual: true }); under.ask(q, true);
+    }
+    function shut() {
+      const was = live; if (!was) return; live = null; was.stop(); input.setAttribute('aria-expanded', false);
+      if (was === over) { ui.close(dialog); input.focus({ preventScroll: true }); } else ui.hide(under.wrap);
+    }
+    function set(record, quiet) {
+      value = record; typed = false; kept = ''; input.value = record ? o.label(record) : ''; paint(); shut();
+      tell(record ? o.after(record) : o.hint); if (!quiet) o.change?.(record);
+    }
+    under.text.addEventListener('input', () => { typed = true; paint(); tell(o.hint); if (live) under.ask(input.value); else open(input.value); });
+    over.text.addEventListener('input', () => { words(over.text.value); over.ask(kept); });
+    input.addEventListener('keydown', (e) => {
+      if (/^Arrow(Down|Up)$/.test(e.key) && !live) { e.preventDefault(); e.stopImmediatePropagation(); open(typed ? input.value : ''); }
+      else if (narrow.matches && !live && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(''); }
+      else if (e.key === 'Escape' && live) { e.preventDefault(); shut(); }
+      else if (e.key === 'Escape' && typed) { e.preventDefault(); set(value, true); }
+    }, true);
+    box.addEventListener('click', (e) => { if (e.target.closest('[data-clear]')) return; if (!narrow.matches) { input.focus(); if (!typed) input.select(); } open(typed ? input.value : ''); });
+    clear.addEventListener('click', () => { set(null); input.focus(); });
+    input.addEventListener('blur', () => { if (live === over || document.activeElement === input) return; if (live) shut(); leave(); });
+    /** Leaving never picks and never throws the words away. An empty box means: nobody chosen. */
+    const leave = () => { if (!typed) return; if (!input.value.trim()) set(null); else { const m = o.unfinished(input.value.trim()); if (m) tell(m, true); } };
+    dialog.addEventListener('close', () => { if (live === over) { live = null; over.stop(); input.setAttribute('aria-expanded', false); } });
+    for (const s of [under, over]) for (const [k, v] of Object.entries({ role: 'combobox', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, 'aria-autocomplete': 'list', 'aria-controls': s.list.id })) s.text.setAttribute(k, v);
+    over.text.setAttribute('aria-expanded', true); input.setAttribute('aria-expanded', false);
+    narrow.addEventListener('change', setMode); setMode(); tell(o.hint); paint();
+    return { set, hold(q) { value = null; typed = true; shut(); input.value = q; paint(); }, open, shut, tell, input, get value() { return value; }, type(q) { if (!narrow.matches) { typed = true; input.value = q; paint(); } open(q); }, patch: (record, html) => live?.patch(record, html), retype(q) { if (live === over) words(q); else { typed = true; input.value = q; } live.ask(q, true); } };
+  }
+
+  /* ---------- After the button: say what happened next to it, with a way back. The button stays where it was, so a second press does nothing. ---------- */
+  function finish(button, note, text, undo) {
+    const was = button.textContent; button.setAttribute('aria-disabled', true); button.textContent = 'Done';
+    note.innerHTML = `${esc(text)} <button type="button" class="ui-btn ui-btn--link">Undo</button>`; hf.announce(text);
+    $('button', note).onclick = () => { note.textContent = ''; button.removeAttribute('aria-disabled'); button.textContent = was; button.focus(); undo?.(); };
+  }
+  const isDone = (button) => button.getAttribute('aria-disabled') === 'true';
+
+  /* ---------- Owners, with the animals they bring ---------- */
+  const OWNERS = new Map();
+  for (const r of [animal('Tansy', 'cat', 'Burmese', 2019, 'Rosalyn Achterberg-Voss', '0491 573 770', '3012', 'Station', '2025-05-20', '', ''), animal('Clementine', 'dog', 'Whippet', 2022, 'Samuel Lee', '0491 573 087', '3041', 'Hill', '2026-12-28', '', ''), animal('Hobbes', 'cat', 'Bengal', 2020, 'Samuel Lee', '0491 574 118', '3188', 'Harbour', '2026-07-08', '', ''), ...ANIMALS]) {
+    const key = r.id >= 13 ? r.owner : r.owner + r.phone, o = OWNERS.get(key) ?? OWNERS.set(key, { name: r.owner, phone: r.phone, branch: r.branch, last: r.last, pets: [] }).get(key);
+    o.pets.push(r.name); if (r.last > o.last) o.last = r.last;
+  }
+  const PEOPLE = [...OWNERS.values()], index = (o) => Object.assign(o, { text: ` ${fold(o.name).replace(/[-’']/g, ' ')} ${fold(o.name).replace(/.*[’']/, '')} `, nums: digits(o.phone) });
+  PEOPLE.forEach(index);
+  /** Names a slip or a mishearing away: each word typed has a partner that differs by at most two letters. */
+  const almost = (q) => {
+    const w = split(q).filter((x) => /[a-z]/.test(x)); if (w.length < 2 || w.join('').length < 6) return [];
+    return PEOPLE.map((o) => { const have = o.text.trim().split(' '); return [w.reduce((n, x) => { const d = Math.min(...have.map((h) => (Math.abs(h.length - x.length) > 2 ? 9 : apart(x, h)))); return n + (d > (x.length > 5 ? 2 : 1) ? 9 : d); }, 0), o]; }).filter((x) => x[0] < 4).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  };
+  const people = (q) => {
+    const w = split(q), n = /[a-z]/i.test(q) ? '' : digits(q), all = PEOPLE.filter((o) => (n ? o.nums.includes(n) : w.every((x) => o.text.includes(` ${x}`))));
+    const rows = all.sort((a, b) => (b.branch === HERE) - (a.branch === HERE) || (a.last < b.last ? 1 : -1)).slice(0, 6);
+    return { total: all.length, rows, near: all.length > 2 ? [] : almost(q).filter((o) => !all.includes(o)).slice(0, 3) };
+  };
+
+  const state = hf.preview && ui.state === 'default' ? 'near-match' : ui.state;
+  const tidy = (s) => (s === s.toLowerCase() || s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s\-’'])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()) : s).trim().replace(/\s+/g, ' ');
+  const pets = (o) => (o.pets.length > 3 ? `${o.pets.slice(0, 2).join(', ')} and ${o.pets.length - 2} more` : o.pets.join(', ').replace(/, ([^,]*)$/, ' and $1')) || 'No animals yet';
+  const ownerRow = (o, q = '', on) => ({ record: o, on, run: () => { hidePanel(); field.set(o); },
+    html: `<span class="ui-two"><span>${hit(o.name, q)}</span><small>${/\d/.test(q) && !/[a-z]/i.test(q) ? 'Phone ' : ''}${esc(o.phone)} · ${esc(pets(o))}</small></span><span class="ui-option__end">${esc(o.branch)}${on ? ui.icon('check', 'sm') : ''}</span>` });
+  const addRow = (q, same) => { const n = /[a-z]/i.test(fold(q)) ? tidy(q) : ''; return state === 'cannot-add'
+    ? { note: true, html: `${ui.icon('lock')}<span class="ui-two"><span>Only reception leads can add owners</span><small>Ask Wen Halloran at Hill.</small></span>` }
+    : { run: () => startAdding(q), html: `${ui.icon('plus')}<span class="ui-option__text">${same ? `Add another <b>${esc(n)}</b>` : n ? `Add <b>${esc(n)}</b> as a new owner` : `Add a new owner with <b>${esc(q.trim())}</b>`}</span>` }; };
+
+  const recent = PEOPLE.filter((o) => ['Rosalind Achtenberg', 'Samuel Lee', 'Anya Kowalczyk-Reid', 'Priya Mehta'].includes(o.name) && o.branch === HERE);
+  const field = combo(document.getElementById('owner-field'), {
+    search: (q) => new Promise((yes) => setTimeout(() => yes(people(q)), 140)),
+    hint: 'New here? Type the full name and add them from the list.',
+    checkFirst: 'Check this name first.',
+    label: (o) => o.name,
+    after: (o) => (o.isNew ? `New owner, added just now. ${esc(o.phone)} <button type="button" class="ui-link" data-undo>Undo</button>` : `${esc(o.phone)}. Brings ${esc(pets(o))} to ${o.branch}.`),
+    unfinished: (q) => (panel.hidden ? `“${esc(q)}” is not an owner yet. Choose or add them from the list, or clear the box.` : ''),
+    before: (now) => ({ first: false, foot: 'Type a name or a phone number',
+      groups: [...(now ? [{ label: 'Chosen', rows: [ownerRow(now, '', true)] }] : []), { label: 'Here today', rows: recent.filter((o) => o !== now).map((o) => ownerRow(o)) }] }),
+    view(q, { rows, total, near }) {
+      const same = PEOPLE.some((o) => fold(o.name) === fold(q.trim())), add = addRow(q, same);
+      return { first: rows.length > 0 || !near.length, say: rows.length ? `${total} ${total === 1 ? 'owner' : 'owners'}, or add a new one` : near.length ? `No exact match. ${near.length} ${near.length === 1 ? 'name is' : 'names are'} almost the same.` : 'No owner matches. Press Enter to add them.',
+        groups: [...(rows.length ? [{ label: total > rows.length ? `First ${rows.length} of ${count(total)}` : '', rows: rows.map((o) => ownerRow(o, q, o === field.value)) }] : []),
+          ...(near.length ? [{ label: rows.length ? 'Almost the same name' : 'Is it one of these?', rows: near.map((o) => ownerRow(o)) }] : []),
+          ...(!rows.length && !near.length ? [{ rows: [{ note: true, html: `<span class="ui-option__text">No owner matches “${esc(q.trim())}”</span>` }] }] : []), { last: true, rows: [add] }] };
+    },
+    failed: () => ({ groups: [{ rows: [{ note: true, html: 'The search did not answer.' }] }] }),
+  });
+
+  /* ---------- Adding: name and phone, nothing more. The rest of the record can wait. ---------- */
+  const at = (id) => document.getElementById(id), panel = at('new'), first = at('first'), last = at('last'), mobile = at('mobile'), mobileHelp = at('mobile-help'), same = at('same');
+  const hidePanel = () => { panel.hidden = true; };
+  const mobileSays = (text, bad) => { mobileHelp.className = bad ? 'ui-error' : 'ui-help'; mobileHelp.innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : text; mobile.setAttribute('aria-invalid', !!bad); };
+  function startAdding(q) {
+    const name = /[a-z]/i.test(fold(q)) ? tidy(q).split(' ') : [], cut = name.length > 2 ? Math.max(1, name.findIndex((w, i) => i && /^(van|von|de|da|di|del|der|la|le|bin|al)$/i.test(w))) : 1;
+    field.hold(name.length ? name.join(' ') : q.trim()); field.tell('Not an owner yet. A name and a mobile are enough for now.');
+    first.value = (name.length > 2 && cut === 1 && !/^(van|von|de|da|di|del|der|la|le|bin|al)$/i.test(name[1]) ? name.slice(0, -1) : name.slice(0, cut)).join(' '); last.value = name.join(' ').slice(first.value.length).trim(); mobile.value = name.length ? '' : q.trim();
+    panel.hidden = false; same.hidden = true; at('new-actions').hidden = false; mobileSays('For reminders and for when the animal is ready to go home.');
+    (!first.value ? first : !last.value ? last : mobile).focus();
+  }
+  const stopAdding = () => { hidePanel(); field.input.focus(); field.input.select(); field.tell('Not added. Pick somebody else, or type again.'); };
+  function add(anyway) {
+    const n = digits(mobile.value), taken = PEOPLE.find((o) => o.nums === n);
+    if (!first.value.trim()) { first.focus(); return; }
+    if (!/^0\d{9}$/.test(n)) { mobileSays(n ? 'A number has ten digits and starts with 0.' : 'Add a number we can reach them on.', true); mobile.focus(); return; }
+    mobileSays('For reminders and for when the animal is ready to go home.');
+    if (taken && !anyway) {
+      same.innerHTML = `${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(taken.name)} already has this number</p><p>Brings ${esc(pets(taken))} to ${taken.branch}.</p><div class="new__actions"><button type="button" class="ui-btn" data-use>Use ${esc(taken.name)}</button><button type="button" class="ui-btn ui-btn--ghost" data-anyway>They share a phone, add</button></div></div>`;
+      same.hidden = false; at('new-actions').hidden = true;
+      $('[data-use]', same).onclick = () => { hidePanel(); field.set(taken); at('pet').focus(); }; $('[data-anyway]', same).onclick = () => add(true); $('[data-use]', same).focus(); return;
+    }
+    const person = index({ name: `${first.value.trim()} ${last.value.trim()}`.trim(), phone: n.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3'), branch: HERE, last: D.iso(D.today()), pets: [], isNew: true });
+    PEOPLE.unshift(person); recent.unshift(person); hidePanel(); field.set(person); hf.announce(`${person.name} added`); at('pet').focus();
+  }
+  at('add').onclick = () => add(); at('cancel').onclick = stopAdding;
+  mobile.addEventListener('input', () => { if (mobile.getAttribute('aria-invalid') === 'true') mobileSays('For reminders and for when the animal is ready to go home.'); same.hidden = true; at('new-actions').hidden = false; });
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); add(); } else if (e.key === 'Escape') { e.preventDefault(); stopAdding(); } });
+  field.input.addEventListener('input', hidePanel);
+  document.getElementById('owner-help').addEventListener('click', (e) => {
+    if (!e.target.closest('[data-undo]')) return; const p = field.value; for (const l of [PEOPLE, recent]) l.splice(l.indexOf(p), 1);
+    field.hold(p.name); field.tell(`${esc(p.name)} was not kept. Pick somebody else, or add them again.`); field.input.focus(); field.input.select();
+  });
+
+  const save = at('save'), note = at('note');
+  at('visit').addEventListener('submit', (e) => {
+    e.preventDefault(); if (isDone(save)) return;
+    if (!panel.hidden) { add(); return; }
+    if (!field.value) { field.tell('Choose or add the owner first.', true); field.input.focus(); return; }
+    if (!at('pet').value.trim()) { at('pet').setAttribute('aria-invalid', true); at('pet').focus(); return; }
+    finish(save, note, `${at('pet').value.trim()} is registered to ${field.value.name}.`);
+  });
+  at('pet').addEventListener('input', () => at('pet').removeAttribute('aria-invalid'));
+
+  addEventListener('DOMContentLoaded', () => {
+    const start = { 'near-match': 'Rosalind Achterberg', 'no-match': 'Ngozi Whitcombe-Hale', 'cannot-add': 'Ngozi Whitcombe-Hale' }[state];
+    if (start) { if (!hf.preview) field.input.focus({ preventScroll: true }); else $('.ui-control').classList.add('is-focus'); field.type(start); }
+    if (state === 'adding' || state === 'created') startAdding('Rosalind Achterberg');
+    if (state === 'created') { mobile.value = '0491 574 632'; add(); }
+  });
+</script>
+</body>
+</html>

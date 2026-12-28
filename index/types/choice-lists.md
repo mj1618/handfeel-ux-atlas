@@ -112,7 +112,7 @@ The same list. Rows grow from 36 to at least 44 px and the mark from 16 to 20 px
 - Cards with the facts (`choice-lists/cards-with-facts`): Each option shows its price, details and limits on the same lines, so comparing happens before choosing. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/cards-with-facts.html)
 - Opens its own questions (`choice-lists/opens-its-own-questions`): Choosing an answer unfolds only the questions that belong to it, right under it, and keeps them if you switch. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/opens-its-own-questions.html)
 - selects/system-list (not in the index yet)
-- segmented-controls/choose-one-view (not in the index yet)
+- Segmented control (`segmented-controls/choose-one-view`): All choices stay side by side, one is always on, and one press swaps the view in place. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
 - None of these (`checkboxes-switches/none-of-these`): A last option set apart says no on purpose, so an empty answer is never mistaken for one. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/none-of-these.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/none-of-these.jpg)
 
 ### 2. Cards with the facts (`choice-lists/cards-with-facts`)
@@ -500,7 +500,7 @@ Not separate options. Vary these yourself.
 - Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md)
 - selects (not in the index yet)
 - Checkboxes and switches (`checkboxes-switches`): Turn things on or off, or pick any number from a visible list. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md)
-- segmented-controls (not in the index yet)
+- Segmented controls and toggles (`segmented-controls`): Flip one view between a few close alternatives, or switch several view options on and off. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md)
 - Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 
 ## Sources

@@ -108,13 +108,14 @@
   const failure = (title, text) => `<div class="ui-alert ui-alert--bad" role="alert" id="failure">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div></div>`;
 
   const line = (icon, title, note) => `<li>${ui.icon(icon)}<span><b>${title}</b>${note ? `<small>${note}</small>` : ''}</span></li>`;
+  const names = (g) => (g.length > 3 ? `${g.length} guests` : [g.slice(0, -1).join(', '), g.at(-1)].filter(Boolean).join(' and '));
   const sum = (list, key) => list.reduce((n, s) => n + (s[key] || 0), 0);
   /* Only what is really there gets a line: an empty show has none. */
   function losses(list) {
     const one = list.length === 1 && list[0], recs = sum(list, 'recs'), eps = list.filter((s) => s.next), guests = eps.flatMap((s) => s.next.guests), fans = sum(list, 'fans');
     return [
       recs && line('mic', count(recs, 'recording'), `${count(sum(list, 'hours'), 'hour')} of radio, gone from the website too.`),
-      eps.length && line('calendar', one ? `The episode on ${one.next.day}` : `${count(eps.length, 'episode')} this week`, guests.length ? `${guests.join(' and ')} ${guests.length > 1 ? 'are' : 'is'} booked. We email them that it is off.` : 'Its place in the schedule falls free.'),
+      eps.length && line('calendar', one ? `The episode on ${one.next.day}` : `${count(eps.length, 'episode')} this week`, guests.length ? `${names(guests)} ${guests.length > 1 ? 'are' : 'is'} booked. We email them that it is off.` : 'Its place in the schedule falls free.'),
       fans && line('users', count(fans, 'follower'), 'They stop getting new episodes. We do not write to them.'),
     ].filter(Boolean).join('');
   }

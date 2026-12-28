@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky section bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.skip { position: absolute; left: 8px; top: 8px; z-index: 30; padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); transform: translateY(-80px); }
+.skip:focus { transform: none; }
+.site { display: flex; align-items: center; gap: var(--sp-3); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+.site a { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); color: var(--text); text-decoration: none; }
+.site .ui-avatar:last-child { margin-left: auto; }
+h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+.lead { margin: 4px 0 0; color: var(--text-muted); max-width: 64ch; }
+:is(h1, h2, h3)[tabindex="-1"]:focus { outline: 0; }
+.rows { border-top: 1px solid var(--line); }
+.prose { font-size: var(--fs-16); line-height: 26px; max-width: 66ch; }
+.prose h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+.prose > h2:not(:first-child) { margin-top: var(--sp-8); }
+.prose h3 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.prose p { margin: 0 0 var(--sp-3); }
+.prose :is(ul, ol) { margin: 0 0 var(--sp-3); padding-left: 22px; } .prose li { margin-bottom: 6px; padding-left: 4px; } .prose li::marker { color: var(--text-muted); }
+@media (max-width: 860px) { .site { padding: 0 var(--sp-4); } h1 { font-size: 22px; line-height: 28px; } }
+.ui-crumbs a { padding-block: 4px; }
+#main { outline: 0; }
+.wrap { max-width: 1040px; margin-inline: auto; padding-inline: var(--sp-8); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: var(--sp-10); align-items: center; padding-block: var(--sp-6) var(--sp-8); }
+.hero h1 { font-size: var(--fs-32); line-height: 40px; margin-top: var(--sp-3); }
+.hero .ui-row { margin-top: var(--sp-5); gap: var(--sp-4); }
+.scene { display: block; width: 100%; aspect-ratio: 42 / 24; border-radius: var(--r-lg); background: color-mix(in oklab, var(--info) 10%, var(--surface)); }
+.bar { position: sticky; top: 0; z-index: 6; background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; gap: var(--sp-6); }
+.bar .ui-tabs { flex: 1; min-width: 0; background: none; scrollbar-width: none; gap: var(--sp-6); position: relative; } .bar .ui-tab { height: 52px; }
+.bar .ui-tab[aria-current] { color: var(--text); } .bar .ui-tab[aria-current]::after { background: var(--text); }
+.bar .act { display: flex; align-items: center; gap: var(--sp-4); visibility: hidden; opacity: 0; transition: opacity var(--dur-2); } .bar.is-stuck .act { visibility: visible; opacity: 1; }
+.sec { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-8); padding-block: var(--sp-10); border-bottom: 1px solid var(--line); } .sec:last-child { border: 0; padding-bottom: var(--sp-16); }
+.sec > h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+.sec .ui-dl--rows > div:first-child { padding-top: 2px; } .sec .prose > :first-child { margin-top: 0; }
+.rev { padding: 0 0 var(--sp-5); margin: 0 0 var(--sp-5); border-bottom: 1px solid var(--line); } .rev:last-child { border: 0; margin: 0; padding: 0; } .rev p { margin: 4px 0 0; max-width: 62ch; }
+.dock { display: none; }
+@media (max-width: 860px) {
+  .wrap { padding-inline: var(--sp-4); } .hero { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); padding-block: var(--sp-4) var(--sp-5); } .scene { order: -1; aspect-ratio: 42 / 18; } .hero h1 { font-size: var(--fs-24); line-height: 32px; margin-top: 4px; }
+  .sec { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding-block: var(--sp-8); }
+}
+@media (max-width: 640px) {
+  .bar .wrap { padding-inline: 0; } .bar .ui-tabs { margin: 0; padding-inline: var(--sp-4); gap: var(--sp-5); mask: linear-gradient(90deg, transparent, var(--text) 16px calc(100% - 24px), transparent); } .bar .act { display: none; }
+  .dock { position: fixed; inset: auto 0 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .hero .ui-row { display: none; } .sec:last-child { padding-bottom: 104px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-skip>Skip to the page</a>
+<header class="site"><a href="#huts"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">M</span>Moorland Hut Trust</a><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Ines Varga">IV</span></header>
+<main id="main" tabindex="-1"></main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="dates"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Which nights?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="nights">First night to last morning</label><div class="ui-control" data-ui-date="range" id="range"><input class="ui-input" id="nights" data-value="2027-01-08/2027-01-10" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><p id="cost" role="status" style="margin:0"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="ask">Ask for these nights</button></div></dialog>
+<script>
+/* ---- the site: 38 huts and one handbook, the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const REGIONS = [['north', 'North region'], ['west', 'West moor'], ['east', 'East side'], ['south', 'South dales']].map(([id, name]) => ({ id, name }));
+const HUTS = `Birk Hut n 510 12 Spring 11-19|Black Tor Hut n 690 10 Stream 12-08|Crag Hut n 640 14 Stream 11-02|Drovers Hut n 455 18 Borehole 12-01|Fell End Hut n 580 8 Rain tank 11-24|Harr Head Hut n 720 10 Stream 10-30|Ling Hut n 495 16 Spring 12-14|Long Rigg Hut n 610 12 Stream 11-12|Mossdale Hut n 540 20 Borehole 12-03|Raven Hut n 705 6 Rain tank 11-04|Scar Hut n 665 14 Spring 12-17|Shepherds Hut n 430 22 Mains 12-10|Tarn Hut n 590 16 Rain tank 10-26|Whinstone Hut n 560 12 Spring 11-27|Bracken Hut w 380 18 Mains 12-02|Cairn Hut w 615 10 Stream 11-16|Cotton Moss Hut w 470 12 Rain tank 12-07|Hag Hut w 525 8 Stream 10-31|Heron Hut w 340 24 Mains 11-25|Peat Bank Hut w 495 14 Spring 12-11|Quarry Hut w 420 16 Borehole 11-20|Sundew Hut w 450 10 Rain tank 12-04|Tor End Hut w 580 12 Stream 11-09|Wether Hut w 510 14 Spring 12-15|Beacon Hut e 465 16 Borehole 11-30|Curlew Hut e 390 20 Mains 12-09|Dyke Hut e 505 10 Stream 11-03|Gorse Hut e 415 12 Rain tank 11-23|High Fold Hut e 620 8 Spring 12-16|Plover Hut e 440 14 Borehole 12-05|Sike Hut e 535 12 Stream 11-14|Windy Gap Hut e 660 10 Rain tank 10-29|Alder Hut s 290 26 Mains 12-12|Beck Hut s 320 18 Stream 11-18|Clough Hut s 410 14 Spring 11-26|Hazel Hut s 355 20 Mains 12-06|Limekiln Hut s 385 12 Borehole 11-10|Stile Hut s 330 16 Rain tank 12-13`.split('|').map((line) => {
+  const [, name, r, high, beds, water, tested] = line.match(/^(.+ Hut) (\w) (\d+) (\d+) (.+) (\d\d-\d\d)$/), region = REGIONS.find((x) => x.id[0] === r);
+  return { id: name.toLowerCase().replace(/ /g, '-'), name, region, high, beds, water, tested: ui.date.fromIso(`2026-${tested}`) };
+});
+const hutOf = (id) => HUTS.find((h) => h.id === id), dueOn = (h) => ui.date.addDays(h.tested, 56);
+const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`;
+const isDue = (h) => dueOn(h) <= ui.date.today();
+const dueText = (h) => { const n = Math.round((ui.date.today() - dueOn(h)) / 864e5); return n > 0 ? `Overdue since ${day(dueOn(h))}` : n === 0 ? 'Due today' : `Due ${day(dueOn(h))}`; };
+const facts = (h) => `<dl class="ui-dl ui-dl--rows"><div><dt>Region</dt><dd>${h.region.name}</dd></div><div><dt>Height</dt><dd class="ui-num">${h.high} m</dd></div><div><dt>Beds</dt><dd class="ui-num">${h.beds}</dd></div><div><dt>Water</dt><dd>${h.water}</dd></div><div><dt>Last water test</dt><dd>${day(h.tested)}. ${dueText(h)}</dd></div></dl>`;
+const rows = (list) => `<ul class="ui-list ui-list--flush rows">${list.map((x) => `<li><a class="ui-list__row" href="#${x.to}"><span class="ui-two ui-two--wrap"><span>${esc(x.name)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span><i data-ui-icon="chevron-right sm"></i></a></li>`).join('')}</ul>`;
+const hutRow = (h) => ({ to: h.id, name: h.name, sub: `${h.high} m, ${h.beds} beds. Water test ${dueText(h).replace(/^./, (c) => c.toLowerCase())}` });
+const here = () => decodeURIComponent(location.hash.slice(1));
+history.scrollRestoration = 'manual';
+document.addEventListener('click', (e) => { if (e.target.closest('[data-skip]')) { e.preventDefault(); $('#main').focus(); $('#main').scrollIntoView(); } });
+const price = (h) => 38 + Math.round(h.high / 20), STILL = matchMedia('(prefers-reduced-motion: reduce)');
+const REVIEWS = [['Rosalind T.', 'November', 'Warm within an hour, and the drying room works. Bring more kindling than you think.'], ['Emeka A.', 'October', 'We came in after dark and the warden had kept two beds. The last kilometre is steep and not marked well.'], ['Hanne and Piet', 'September', 'Quiet by ten, as promised. The water tastes of nothing, which is what you want.'], ['Joaquin M.', 'August', 'Full house, so the kitchen was busy at seven. Eat early or late.']];
+const SCENE = `<svg class="scene" viewBox="0 0 420 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Drawing of a stone hut under a ridge"><g style="fill:color-mix(in oklab, var(--text-muted) 22%, var(--surface))"><path d="M0 150 70 92l48 34 74-72 62 58 46-30 120 74v90H0z"/></g><path style="fill:color-mix(in oklab, var(--text-muted) 38%, var(--surface))" d="M0 186c70-30 120-24 190-8s150 12 230-16v80H0z"/><path style="fill:var(--surface);stroke:var(--text);stroke-width:2;stroke-linejoin:round" d="M172 190v-34h86v34z"/><path style="fill:var(--text)" d="m162 158 18-28h70l18 28zM234 118h10v14h-10z"/><path style="fill:var(--warn)" d="M184 166h13v11h-13zM233 166h13v11h-13z"/><path style="fill:var(--text)" d="M208 164h14v26h-14z"/><path style="fill:none;stroke:var(--surface);stroke-width:5;stroke-linecap:round" d="M215 194c-4 14 34 16 20 30-4 5-10 9-12 16"/></svg>`;
+/* The parts of a hut page: a word for the bar, a heading for the page. Three to seven of them. */
+const PARTS = [
+  ['facts', 'Facts', 'Facts', (h) => facts(h)],
+  ['beds', 'Beds', 'Beds and rooms', (h) => `<dl class="ui-dl ui-dl--rows"><div><dt>Long room</dt><dd>${Math.ceil(h.beds * .6)} bunks, mixed</dd></div><div><dt>Loft</dt><dd>${h.beds - Math.ceil(h.beds * .6)} mattresses, by a ladder</dd></div><div><dt>Bedding</dt><dd>Blankets and pillows are here. Bring a sleeping sheet</dd></div><div><dt>Late arrivals</dt><dd>One bed is kept free until ten at night</dd></div></dl>`],
+  ['access', 'Access', 'Getting there', (h) => `<div class="prose"><h3>From the valley road</h3><p>${(h.high / 90).toFixed(1)} km and about ${Math.round(h.high / 260)} hours on a stony path. The last kilometre is steep and has no signs, so allow light for it.</p><h3>From the next hut</h3><p>Four to five hours along the ridge. Do not take it in gusts over 60 km/h: there is nowhere to turn off.</p><h3>By wheelchair</h3><p>The path is not suitable. Heron Hut and Alder Hut have a track to the door.</p></div>`],
+  ['water', 'Water', 'Water', (h) => `<div class="prose"><p>The water comes from ${h.water === 'Mains' ? 'the mains' : `a ${h.water.toLowerCase()}`} and was last tested on ${day(h.tested)}. Plan on 15 litres a day for each person.</p><h3>If a test fails</h3><p>You will find a “Boil before drinking” sign on every tap. Boil water for three minutes, for everything that goes in a mouth, teeth included. The warden changes the filter and tests again after an hour.</p></div>`],
+  ['rules', 'Rules', 'House rules', () => `<div class="prose"><ul><li>Quiet from ten until six.</li><li>Take your rubbish back down with you.</li><li>Dogs sleep in the porch, on a lead indoors.</li><li>No stoves of your own inside. The kitchen has two rings.</li><li>Leave your bed as you found it, by nine.</li></ul></div>`],
+  ['reviews', 'Reviews', 'Reviews', () => REVIEWS.map(([n, m, t]) => `<article class="rev"><b>${n}</b> <span class="ui-muted ui-small">stayed in ${m}</span><p>${t}</p></article>`).join('')],
+];
+
+let page, held = false, now;
+function draw(moved) {
+  if (!here()) history.replaceState(null, '', '#crag-hut' + ({ scrolled: ':water', last: ':reviews' }[ui.state] ?? ''));
+  const [p, part] = here().split(':'), h = hutOf(p), region = REGIONS.find((r) => r.id === p);
+  if (p !== page) {
+    page = p; now = undefined; if (h) hut(h);
+    else if (region) simple(region.name, `${HUTS.filter((x) => x.region === region).length} huts.`, rows(HUTS.filter((x) => x.region === region).map(hutRow)), { to: 'huts', name: 'Huts' });
+    else simple('Huts', '38 huts in four regions.', rows(REGIONS.map((r) => ({ to: r.id, name: r.name, sub: `${HUTS.filter((x) => x.region === r).length} huts` }))));
+    if (moved && !part) { scrollTo(0, 0); $('h1').focus({ preventScroll: true }); }
+    if (part) jump(part, moved, true); else follow();
+  } else if (h) jump(part, moved);
+}
+function simple(name, lead, body, up) {
+  document.title = `${name}, Moorland Hut Trust`;
+  $('#main').innerHTML = `<div class="ui-page ui-page--narrow"><div>${up ? `<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#${up.to}">${up.name}</a></li><li aria-current="page">${name}</li></ol></nav>` : ''}<h1 tabindex="-1" style="margin-top:8px">${name}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}</div>${body}</div>`;
+}
+function hut(h) {
+  document.title = `${h.name}, Moorland Hut Trust`; const cost = `<span><b class="ui-num">$${price(h)}</b> <span class="ui-muted">a bed, each night</span></span>`, btn = '<button class="ui-btn ui-btn--primary" data-ui-dialog="dates">Check dates</button>';
+  $('#main').innerHTML = `<div class="wrap hero"><div><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#huts">Huts</a></li><li><a href="#${h.region.id}">${h.region.name}</a></li></ol></nav><h1 tabindex="-1">${h.name}</h1><p class="lead">Stone hut at ${h.high} metres with ${h.beds} beds, a warden and a drying room. Open all year.</p><div class="ui-row" id="first">${btn}${cost}</div></div>${SCENE}</div>
+    <div class="bar"><div class="wrap"><nav class="ui-tabs" aria-label="On this page">${PARTS.map(([id, word]) => `<a class="ui-tab" href="#${h.id}:${id}" data-id="${id}">${word}</a>`).join('')}</nav><div class="act">${cost}${btn}</div></div></div>
+    <div class="wrap">${PARTS.map(([id, , head, body]) => `<section class="sec" aria-labelledby="${id}"><h2 id="${id}" tabindex="-1">${head}</h2><div>${body(h)}</div></section>`).join('')}</div>
+    <div class="dock">${cost}${btn}</div>`;
+}
+/* The part being read is the last one whose heading is above a line a third down the window. At the very end it is the last part. */
+function follow() {
+  const bar = $('.bar'); if (!bar) return; const b = $('#first').getBoundingClientRect(); bar.classList.toggle('is-stuck', b.height > 0 ? b.bottom < 0 : bar.getBoundingClientRect().top <= 0); if (held) return;
+  const heads = $$('.sec > h2'), end = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  mark((end ? heads.at(-1) : heads.filter((h) => h.getBoundingClientRect().top <= bar.offsetHeight + innerHeight / 3 && bar.getBoundingClientRect().top <= 1).at(-1))?.id ?? '');
+}
+function mark(id) {
+  if (id === now) return; now = id; const strip = $('.bar .ui-tabs');
+  $$('.ui-tab', strip).forEach((a) => (a.dataset.id === (id || PARTS[0][0]) ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+  const a = $('[aria-current]', strip); strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: STILL.matches ? 'instant' : 'smooth' });
+  if (!held) history.replaceState(null, '', `#${page}${id ? `:${id}` : ''}`);
+}
+function jump(id, moved, instant) {
+  const h = id ? document.getElementById(id) : $('h1'), y = id ? h.closest('.sec').getBoundingClientRect().top + scrollY - $('.bar').offsetHeight + 1 : 0;
+  held = true; mark(id ?? ''); scrollTo({ top: y, behavior: STILL.matches || instant ? 'instant' : 'smooth' }); if (moved) h.focus({ preventScroll: true });
+}
+['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, () => { held = false; }, { passive: true }));
+let queued; addEventListener('scroll', () => { queued ||= requestAnimationFrame(() => { queued = 0; follow(); }); }, { passive: true }); addEventListener('resize', follow);
+document.addEventListener('click', (e) => { const a = e.target.closest('.bar .ui-tab'); if (!a) return; e.preventDefault(); if (a.hash !== location.hash) history.pushState(null, '', a.hash); setTimeout(() => draw(true)); });
+addEventListener('popstate', () => draw(true));
+
+const cost = () => { const [a, b] = ($('#range').uiValue || '2027-01-08/2027-01-10').split('/').map(ui.date.fromIso), n = Math.max(1, Math.round((b - a) / 864e5)), h = hutOf(page); $('#cost').innerHTML = `${n} night${n === 1 ? '' : 's'} at ${h.name}, <b class="ui-num">$${n * price(h)}</b> for each bed.`; };
+document.addEventListener('ui:open', (e) => { if (e.target.id === 'dates') cost(); }); $('#range').addEventListener('ui:change', cost);
+$('#ask').onclick = () => { ui.close('dates'); ui.toast(`Asked for these nights at ${hutOf(page).name}. The warden answers by email.`); };
+document.addEventListener('ui:state', () => { history.replaceState(null, '', '#'); page = null; draw(); });
+draw();
+</script>
+</body>
+</html>

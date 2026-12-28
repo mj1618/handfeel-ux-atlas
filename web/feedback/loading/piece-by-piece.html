@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading: piece by piece</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1360px; margin: 0 auto; padding: 24px 24px 56px; display: grid; gap: 20px; }
+  .brand { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-md); background: var(--text); color: var(--surface); }
+  .brand svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .ui-topbar { gap: 10px; padding: 0 16px; }
+
+  /* The strip that sets how fast the pretend server answers. It is not part of the design. */
+  .demo { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; min-height: 48px; padding: 7px 24px; border-bottom: 1px dashed var(--line-field); background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); }
+  .demo b { color: var(--text); font-weight: var(--fw-strong); }
+  .demo .ui-segment > button { padding: 0 10px; font-size: var(--fs-13); }
+  [data-preview] .demo { display: none; }
+
+  /* Outline bars. Each stands in a line box of the text it replaces, so both have the same height. */
+  .bar { display: block; height: 20px; padding: 5px 0; }
+  .bar > .ui-skel { max-width: 100%; }
+  .ui-two .bar { height: 18px; padding: 4px 0; overflow: visible; }
+  .is-num .bar > .ui-skel { margin-left: auto; }
+  @media (prefers-reduced-motion: reduce) { .ui-skel, .ui-progress { animation: none !important; } }
+
+  @media (max-width: 860px) { .ui-toasts { bottom: 72px; } main { padding: 16px 16px 96px; gap: 16px; } .demo { padding: 7px 16px; } }
+  @media (max-width: 640px) {
+    .demo { gap: 8px; } .demo .ui-segment { flex: 1; } .demo .ui-segment > button { flex: 1; padding: 0 4px; }
+    .demo__long { display: none; }
+  }
+  .day { display: grid; grid-template-columns: minmax(0, 1fr) 328px; gap: 24px 32px; align-items: start; }
+  .side { display: grid; gap: 24px; }
+  .part > .ui-heading { margin-bottom: 4px; }
+  .part .ui-heading { justify-content: space-between; flex-wrap: nowrap; }
+  .part .ui-heading small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); letter-spacing: 0; white-space: nowrap; }
+  .part .ui-dl--rows > div { grid-template-columns: 128px minmax(0, 1fr); }
+  .part .ui-list__row { min-height: 52px; }
+  @media (max-width: 980px) { .day { grid-template-columns: minmax(0, 1fr); } .side { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) {
+    .day, .side { display: flex; flex-direction: column; align-items: stretch; } .side { display: contents; } .part--weather { order: -1; }
+    .part .ui-dl--rows > div { grid-template-columns: 128px minmax(0, 1fr); padding: 8px 0; } .part .ui-dl--rows dt { grid-column: auto; }
+  }
+  /* Bookings. On a phone the same cells become a list. */
+  .flights { table-layout: fixed; }
+  .flights th:nth-child(1) { width: 64px; } .flights th:nth-child(3) { width: 20%; } .flights th:nth-child(4) { width: 13%; } .flights th:nth-child(5) { width: 200px; }
+  .flights :is(td, th):first-child { padding-left: 0; } .flights :is(td, th):nth-child(5) { padding-right: 0; }
+  .flights .at { font-weight: var(--fw-medium); }
+  .flights .state { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+  .flights td.ui-truncate { max-width: 0; }
+  .flights .who { display: none; }
+  @container ui-table (max-width: 640px) {
+    .flights.ui-table--reflow tbody tr { padding: 10px 0; min-height: 72px; grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 8px; }
+    .flights.ui-table--reflow [data-m="check"] { padding-top: 0; font-size: var(--fs-14); }
+    .flights.ui-table--reflow [data-m="end"] { grid-row: 1 / span 2; align-self: center; }
+    .flights .state { flex-direction: column; align-items: flex-end; justify-content: center; gap: 4px; min-height: 52px; font-size: var(--fs-13); }
+    .flights .state--due > .ui-status { display: none; }
+  }
+
+  /* A piece that failed takes exactly the room its content would have had, so its neighbours stay where they are. */
+  .piece { display: grid; } .piece > * { grid-area: 1 / 1; min-width: 0; }
+  .piece > .is-shape { visibility: hidden; }
+  @media (max-width: 640px) { .demo b { display: none; } .demo .ui-segment > button { flex: auto; } }
+  .gone { z-index: 1; display: grid; align-content: start; justify-items: start; gap: 2px; padding: 14px 0; } .gone p { margin: 0; max-width: 72ch; text-wrap: pretty; } .gone .ui-btn { margin-top: 10px; }
+  .gone p:first-child { display: flex; gap: 8px; font-weight: var(--fw-strong); } .gone p:first-child .ui-icon { color: var(--bad); }
+</style>
+</head>
+<body>
+<aside class="demo" aria-label="Demo controls, not part of the design">
+  <span><b>Demo</b></span>
+  <span class="ui-segment" role="group" aria-label="What happens">
+    <button type="button" aria-pressed="false" value="all">All fine</button><button type="button" aria-pressed="true" value="weather">No weather</button><button type="button" aria-pressed="false" value="flights">No bookings</button>
+  </span>
+  <button type="button" class="ui-btn ui-btn--sm" id="again"><svg class="ui-icon"><use href="#i-refresh"/></svg>Open again</button>
+</aside>
+<!-- handfeel:component:start -->
+<div id="frame"></div>
+<main>
+  <div class="ui-pagehead"><div class="ui-pagehead__title"><h1>Saturday 14 March</h1></div></div>
+  <div class="day">
+    <section class="part" aria-label="Bookings" data-piece="flights"><div class="piece"></div></section>
+    <div class="side">
+      <section class="part part--weather" aria-labelledby="h-w" data-piece="weather"><h2 class="ui-heading" id="h-w">Weather <small class="ui-num" id="seen">&nbsp;</small></h2><div class="piece"></div></section>
+      <section class="part" aria-labelledby="h-p" data-piece="planes"><h2 class="ui-heading" id="h-p">Aircraft</h2><div class="piece"></div></section>
+    </div>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const esc = ui.escape, hold = hf.preview; // a gallery card stands still
+  const bar = (w) => `<span class="bar"><span class="ui-skel" style="width:${w}"></span></span>`;
+
+  /* ---- The frame: the same links in the bar on top and at the bottom of a phone ---- */
+  const logo = '<span class="brand" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2 8c3-2.500 5.500-1.500 8 2.500C12.500 6.500 15 5.500 18 8M7.500 12.500 10 14.500l2.500-2"/></svg></span>';
+  function frame(pages = [], current) {
+    const link = (p, cls) => `<a ${cls ? `class="${cls}"` : ''} href="#${p.id}" data-page="${p.id}"${p.id === current ? ' aria-current="page"' : ''}>${cls ? '' : ui.icon(p.icon)}<span>${p.name}</span></a>`;
+    $('#frame').innerHTML = `<header class="ui-navbar"><span class="ui-navbar__brand">${logo}Fulmar Flight School</span>${pages.length ? `<nav class="ui-navbar__links" aria-label="Main">${pages.map((p) => link(p, 'ui-tab')).join('')}</nav>` : ''}<span class="ui-navbar__end"><span class="ui-avatar ui-avatar--3 ui-avatar--sm" role="img" aria-label="Signed in as Edda Holm">EH</span></span></header>
+      <header class="ui-topbar">${logo}<span class="ui-truncate">Fulmar Flight School</span></header>`;
+    if (pages.length) $('#tabs').innerHTML = pages.map((p) => link(p, '')).join('');
+  }
+  const current = (id) => $$('[data-page]').forEach((a) => (a.dataset.page === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+
+  /* ---- A pretend server. ask() returns a function that forgets the question, so a late answer can never land. ---- */
+  const ask = (ms, answer) => { if (hold) return () => {}; const t = setTimeout(answer, ms); return () => clearTimeout(t); };
+
+  /* ---- Saturday 14 March at Fulmar Flight School. It is 09:24. ---- */
+  const FLIGHTS = [
+    ['08:00', 'Oliver Hartley', 'Check before first solo', 'Priya Nair', 'Petrel', 'landed', 'Landed 08:52'],
+    ['09:15', 'Amara Obi', 'Circuits and landings', 'Tomas Lindqvist', 'Tern', 'flying', 'Flying since 09:18'],
+    ['10:30', 'Maximiliana Featherstonehaugh-Abernathy', 'Navigation 3: Fulmar Bay to Port Erskine and back', 'Wen Zhao', 'Skua', 'due'],
+    ['11:45', 'Jonas Beck', 'Stalls and slow flight', 'Priya Nair', 'Petrel', 'due'],
+    ['13:00', '', '', 'Tomas Lindqvist', 'Tern', 'free'],
+    ['14:15', 'Sina Rahimi', 'Trial lesson, 30 minutes', 'Priya Nair', 'Shearwater', 'due'],
+    ['15:30', 'Lucy Tran', 'Crosswind landings', 'Tomas Lindqvist', 'Tern', 'due'],
+    ['16:45', 'Hugo Martins', 'Night circuits', 'Wen Zhao', 'Skua', 'off', 'Cancelled by student'],
+  ].map(([at, name, lesson, with_, plane, state, note], i) => ({ i, at, name, lesson, with: with_, plane, state, note }));
+  const MARKS = { landed: ['Landed', 'done'], flying: ['Flying', 'part ui-status--info'], due: ['Due', ''], in: ['Checked in', 'done ui-status--good'], free: ['Free', ''], off: ['Cancelled', 'stopped'] };
+
+  const stateOf = (f) => `<span class="ui-status ui-status--${MARKS[f.state][1] || 'open'}">${f.note ?? MARKS[f.state][0]}</span>${f.state === 'due' || f.state === 'in' ? `<button type="button" class="ui-btn ui-btn--sm" data-check="${f.i}" aria-label="${f.state === 'due' ? 'Check in' : 'Undo check-in for'} ${esc(f.name)}">${f.state === 'due' ? 'Check in' : 'Undo'}</button>` : ''}`;
+  const first = (n) => n.split(' ')[0];
+  const flightRow = (f) => `<tr><td class="ui-num at" data-m="check">${f.at}</td>
+    <td data-m="title">${f.name ? `<span class="ui-two"><span class="ui-strong" title="${esc(f.name)}">${esc(f.name)}</span><small title="${esc(f.lesson)}">${esc(f.lesson)}</small></span>` : '<span class="ui-two"><span class="ui-muted">Nobody booked</span><small>One hour, dual</small></span>'}</td>
+    <td class="ui-truncate">${f.with}</td><td class="ui-truncate">${f.plane}</td><td data-m="end"><div class="state state--${f.state}">${stateOf(f)}</div></td><td class="who" data-m="meta">${first(f.with)}, ${f.plane}</td></tr>`;
+  /* The outline has the real columns, the real start times (the school has eight slots a day) and bars for the rest. */
+  const flightBars = (f, i) => `<tr><td class="ui-num at" data-m="check">${f.at}</td><td data-m="title"><span class="ui-two">${bar(['34%', '28%', '46%', '30%', '38%', '32%', '26%', '36%'][i])}${bar(['52%', '44%', '62%', '48%', '36%', '54%', '40%', '34%'][i])}</span></td>
+    <td>${bar('72%')}</td><td>${bar('64%')}</td><td data-m="end"><div class="state">${bar('72px')}</div></td><td class="who" data-m="meta">${bar('96px')}</td></tr>`;
+  const flightTable = (rows, caption = 'Bookings') => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow flights"><caption class="ui-sr">${caption}</caption><thead><tr><th scope="col">Start</th><th scope="col">Student</th><th scope="col">Instructor</th><th scope="col">Aircraft</th><th scope="col">Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+
+  /* Checking in works as soon as the row is there, whatever else is still on its way. */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-check]'); if (!b) return;
+    const f = FLIGHTS[b.dataset.check], cell = b.closest('.state'); f.state = f.state === 'due' ? 'in' : 'due';
+    cell.className = `state state--${f.state}`; cell.innerHTML = stateOf(f); $('button', cell).focus(); hf.announce(f.state === 'in' ? `${f.name} checked in` : `${f.name} is due again`);
+  });
+
+  const WEATHER = [['Wind', '230° at 14 kt, gusts 22'], ['Crosswind', '9 kt on runway 19'], ['Visibility', '10 km or more'], ['Cloud', 'Broken at 2,400 ft']];
+  const PLANES = [['Tern', 'FS-01, two seats', 'Back about 10:15', 'part ui-status--info'], ['Petrel', 'FS-02, two seats', 'Ready', 'done ui-status--good'], ['Skua', 'FS-03, four seats', 'Ready', 'done ui-status--good'], ['Gannet', 'FS-04, four seats', 'Workshop until Monday', 'stopped'], ['Shearwater', 'FS-05, two seats', 'Needs fuel', 'warn']];
+  const weatherRows = (value) => `<dl class="ui-dl ui-dl--rows">${WEATHER.map(([k, v], i) => `<div><dt>${k}</dt><dd class="ui-num">${value(v, i)}</dd></div>`).join('')}</dl>`;
+  const weatherBars = () => weatherRows((v, i) => bar(['84%', '66%', '62%', '74%'][i]));
+  const planeRows = () => `<ul class="ui-list ui-list--flush">${PLANES.map(([n, s, t, m]) => `<li class="ui-list__row"><span class="ui-two"><span class="ui-strong">${n}</span><small>${s}</small></span><span class="ui-status ui-status--${m}">${t}</span></li>`).join('')}</ul>`;
+  const planeBars = () => `<ul class="ui-list ui-list--flush">${PLANES.map((p, i) => `<li class="ui-list__row"><span class="ui-two">${bar(['30%', '36%', '28%', '40%', '52%'][i])}${bar('66%')}</span>${bar(['104px', '56px', '56px', '132px', '72px'][i])}</li>`).join('')}</ul>`;
+
+  /* ---- Three sources, three waits. A piece knows nothing about the others. ---- */
+  const PIECES = {
+    flights: { ms: 900, name: 'Bookings', real: () => flightTable(FLIGHTS.map(flightRow).join('')), bars: () => flightTable(FLIGHTS.map(flightBars).join('')), why: 'The booking list did not answer. The rest of the page is not affected.' },
+    planes: { ms: 2400, name: 'Aircraft', real: planeRows, bars: planeBars, why: '' },
+    weather: { ms: 4000, name: 'Weather', real: () => weatherRows((v) => v), bars: weatherBars, why: 'The weather service did not answer. The rest of the page is not affected.' },
+  };
+  const QUIET = 300, state = {}, forget = {};
+  let breaks = 'weather';
+
+  function show(id, now) {
+    const p = PIECES[id], sec = $(`[data-piece="${id}"]`), box = $('.piece', sec); state[id] = now;
+    box.setAttribute('aria-busy', now === 'bars' || now === 'quiet');
+    const bars = `<div class="${now === 'bars' ? '' : 'is-shape'}" aria-hidden="true">${p.bars()}</div>`;
+    box.innerHTML = now === 'real' ? p.real() : now === 'failed' ? `${bars}<div class="gone"><p>${ui.icon('alert')}${p.name} did not load</p><p class="ui-muted">${p.why}</p><button type="button" class="ui-btn ui-btn--sm" data-retry="${id}">Try again<span class="ui-sr">, ${p.name}</span></button></div>` : bars;
+    if (id === 'weather') $('#seen').innerHTML = now === 'real' ? 'Observed 09:10' : '&nbsp;';
+  }
+
+  /* What a screen reader hears: the main piece, every failure, and one line when nothing is left to wait for. */
+  function tell(id) {
+    const left = Object.values(state).some((s) => s === 'bars' || s === 'quiet'), failed = Object.keys(state).filter((k) => state[k] === 'failed').map((k) => PIECES[k].name);
+    if (state[id] === 'failed') hf.announce(`${PIECES[id].name} did not load`);
+    else if (!left) hf.announce(failed.length ? `Everything has loaded except ${failed.join(' and ')}` : 'Everything has loaded');
+    else if (id === 'flights') hf.announce('Bookings loaded');
+  }
+
+  function get(id, ms, fails) {
+    forget[id]?.forEach((f) => f());
+    show(id, 'quiet');
+    forget[id] = [ask(QUIET, () => show(id, 'bars')), ask(ms, () => { show(id, fails ? 'failed' : 'real'); tell(id); })];
+  }
+  function open() {
+    if (!hold) hf.announce('Loading Saturday 14 March');
+    for (const id in PIECES) get(id, PIECES[id].ms, breaks === id);
+  }
+
+  document.addEventListener('click', (e) => {
+    const r = e.target.closest('[data-retry]');
+    if (r) { // only this piece asks again; focus waits on its heading, not on a button that is gone
+      const id = r.dataset.retry, sec = $(`[data-piece="${id}"]`); sec.tabIndex = -1; sec.focus({ preventScroll: true });
+      get(id, 1600, false); show(id, 'bars'); hf.announce(`Loading ${PIECES[id].name.toLowerCase()} again`);
+    }
+  });
+  $('.demo').addEventListener('ui:change', (e) => { breaks = e.detail.value; open(); });
+  $('#again').onclick = open;
+
+  frame();
+  /* ?state= shows one moment and stands still until something is pressed. */
+  const still = { 'first-part': ['real', 'bars', 'bars'], 'one-failed': ['real', 'real', 'failed'], all: ['real', 'real', 'real'], 'main-failed': ['failed', 'real', 'real'] }[ui.state] ?? (hold ? ['real', 'bars', 'failed'] : null);
+  if (still) Object.keys(PIECES).forEach((id, i) => show(id, still[i])); else open();
+});
+</script>
+</body>
+</html>

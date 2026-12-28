@@ -364,7 +364,7 @@ Telephone keyboard for the number. The result goes under the box instead of besi
 - Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/hint-then-error.html)
 - number-fields/typed-money (not in the index yet)
 - address-fields/search-then-check (not in the index yet)
-- comboboxes/paste-or-scan-to-find (not in the index yet)
+- Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`): The field takes a scanner, a camera or a pasted number, and a complete code opens the record at once, with no list between. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/paste-or-scan-to-find.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg)
 
 ### 5. Checks as you type (`text-fields/checks-while-you-type`)
 
@@ -446,7 +446,7 @@ The fixed part of the address moves above the box inside the same frame, so the 
 
 - Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/hint-then-error.html)
 - Beside each field, on leaving (`form-validation/beside-each-field`): Each field is checked when you leave it, and the message goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html)
-- comboboxes/filter-as-you-type (not in the index yet)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
 
 ### 6. Starts from a template (`text-fields/filled-from-a-template`)
 
@@ -567,7 +567,7 @@ Not separate options. Vary these yourself.
 - Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - number-fields (not in the index yet)
 - selects (not in the index yet)
-- comboboxes (not in the index yet)
+- Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md)
 - saving-changes (not in the index yet)
 - Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md)
 

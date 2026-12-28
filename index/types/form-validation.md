@@ -207,7 +207,7 @@ The list fills the width and each line is at least 44 px high with a rule betwee
 
 - Beside each field, on leaving (`form-validation/beside-each-field`): Each field is checked when you leave it, and the message goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html)
 - multi-step-forms/check-then-send (not in the index yet)
-- Opens to the details (`inline-messages/opens-to-the-list`): One line says how many of how many failed, and opening it lists each case with its reason and its own fix. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/opens-to-the-list.html)
+- Opens to the details (`inline-messages/opens-to-the-list`): One line says how many of how many failed, and opening it lists each case with its reason and its own fix. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/opens-to-the-list.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/opens-to-the-list.jpg)
 
 ### 3. Rules that tick off as you type (`form-validation/rules-that-tick-off`)
 

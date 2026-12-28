@@ -11,7 +11,7 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   main { max-width: 864px; margin: 0 auto; padding: 32px; display: grid; gap: 16px; }
-  .ui-pagehead .ui-control { width: 260px; }
+  .ui-pagehead .ui-control { width: 260px; } #find::-webkit-search-cancel-button { display: none; }
 
   /* The summary only leads to the marks. It stays in view while you go through them. */
   .sum { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line-press); background: var(--surface); border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0; }
@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const one = n === 1 ? open()[0] : null, at = seen().findIndex((t) => t.i === now);
     const text = !n ? `<b>All ${T.length} tools are fine.</b> Nothing left to put right.`
       : (one ? `<b>${one.name}:</b> ${one.trouble.what[0].toLowerCase() + one.trouble.what.slice(1)}` : `<b>${n} tools have a problem.</b> ${stuck ? `${stuck} cannot be lent.` : 'All can still be lent.'}`)
-        + (vis < n ? ` <span>${n - vis === 1 ? '1 is' : `${n - vis} are`} hidden by your search.</span> <button class="ui-btn ui-btn--link ui-btn--sm" id="all" style="height:auto;padding:0">Show all</button>` : '');
+        + (vis < n ? ` <span>${one ? 'It is' : n - vis === 1 ? '1 is' : `${n - vis} are`} hidden by your search.</span> <button class="ui-btn ui-btn--link ui-btn--sm" id="all" style="height:auto;padding:0">Show all</button>` : '');
     el.innerHTML = `${ui.icon(n ? 'alert' : 'check-circle')}<p>${text}</p>${vis > 1 ? `<span class="sum__at ui-num">${at < 0 ? '' : `${at + 1} of ${vis}`}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Problem before" aria-keyshortcuts="P">${ui.icon('arrow-up', 'sm')}</button>` : ''}${vis ? `<button class="ui-btn" id="next" aria-keyshortcuts="N">${vis > 1 ? '<span>Next<span class="wide"> problem</span></span>' : 'Show it'}${ui.icon('arrow-down', 'sm')}</button>` : ''}`;
     $('#next')?.addEventListener('click', () => go(1)); $('#prev')?.addEventListener('click', () => go(-1));
     $('#all')?.addEventListener('click', () => { $('#find').value = ''; $('#find').dispatchEvent(new Event('input', { bubbles: true })); $('#next')?.focus(); });

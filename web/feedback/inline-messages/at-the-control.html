@@ -47,7 +47,7 @@
     .answer p { flex: 1; }
     .answer > .ui-btn { margin: 0; }
     .answer > .ui-btn:not(.ui-btn--link) { margin: 4px 0 4px auto; }
-    .answer > .ui-btn--link { margin: -8px 0; height: 36px; }
+    .answer > .ui-btn--link { margin: -8px 0; height: 36px; min-width: 44px; justify-content: flex-end; }
   }
 </style>
 </head>
@@ -118,6 +118,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const b = e.target.closest('[data-lend]'); if (!b || b.getAttribute('aria-disabled') || b.getAttribute('aria-busy')) return;
     const t = TOOLS.find((x) => x.id === b.closest('li').dataset.id); wait(b, () => lend(t));
   });
+  /* A quick second press while the button is busy would select text */
+  $('#tools').addEventListener('mousedown', (e) => { if (e.detail > 1) e.preventDefault(); });
   $('#send').onclick = () => {
     if (out === 2 && sent === null) return answer('send', 'bad', 'Not sent.', 'His list is empty. Lend a tool first.');
     wait($('#send'), () => { sent = out; answer('send', 'good', '', `Sent to ${PHONE} at ${NOW}.`); });

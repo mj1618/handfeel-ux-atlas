@@ -18,7 +18,7 @@
   .why:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); }
   .why > .ui-icon { color: var(--text-muted); }
   .why .ui-badge { justify-self: start; margin-left: -6px; }
-  .reason { color: var(--text-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-wrap: pretty; }
+  .reason { color: var(--text-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; text-wrap: pretty; }
   .late { color: var(--warn); font-weight: var(--fw-medium); }
   .pop { width: min(340px, calc(100vw - 32px)); }
   .pop h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); text-wrap: pretty; }
@@ -68,7 +68,8 @@
   const STATE = { ready: ['Ready', ''], back: ['Back', 'ui-status--done'], repair: ['In repair', 'ui-status--stopped'] };
   const word = { ...Object.fromEntries(Object.entries(STATE).map(([k, v]) => [k, v[0]])), overdue: 'Overdue', missing: 'Missing' };
   const mark = (b) => (STATE[b.state] ? `<span class="ui-status ${STATE[b.state][1]}">${STATE[b.state][0]}</span>` : `<span class="ui-badge ui-badge--bad">${ui.icon(b.state === 'missing' ? 'alert' : 'clock')}${word[b.state]}</span>`);
-  const sentence = (b) => (b.reason ? `${b.reason}, since ${b.since}` : '');
+  const short = (s) => (s.length <= 84 ? s : `${s.slice(0, 84).replace(/\s+\S*$/, '')}...`); // the reason is cut, never the date
+  const sentence = (b) => (b.reason ? `${short(b.reason)}, since ${b.since}` : '');
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
   function draw(focus) {
@@ -102,7 +103,7 @@
   };
 
   if (ui.state === 'long-text') {
-    Object.assign(bikes[3], { reason: 'waiting for a left-hand crank arm and bottom bracket that Dalgety Cycle Parts has on back order from its own supplier until the end of the month', more: '29 inch model, 175 mm crank. Two other suppliers were asked on Monday and neither has the part.' });
+    Object.assign(bikes[3], { reason: 'waiting for a left-hand crank arm and bottom bracket that Dalgety Cycle Parts has on back order from its own supplier until the end of the month', more: '29 inch model, 175 mm crank. Two other suppliers were asked on Monday and neither has the part.', facts: [['Expected', 'Friday 31 July'], ['Looking after it', 'Malik Osei']], acts: [['The parts have come', (b) => { set(b, 'repair', 'Malik is fitting the crank', 'Parts from Dalgety Cycle Parts.'); b.acts = [ready]; }]] });
     Object.assign(bikes[0], { reason: 'the customer’s sister answered and says it was left with the campsite office at Point Winnaretta', more: 'She gave the campsite number. Nobody has rung it yet.' });
   }
   draw();

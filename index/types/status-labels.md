@@ -145,7 +145,7 @@ The label carries why and since when, so nobody opens the record just to find ou
 
 - Since is a time for today, a weekday for the last six days, then a date
 - Every change of reason starts Since again
-- The reason takes at most two lines and is then cut. The full text is always the title of the panel
+- A reason over about 84 characters is cut at a word. The date after it never is. The full text is always the title of the panel
 - No reason given is shown as such, in the warning tone. Its panel asks why and offers the three usual answers
 - A panel opens on press, not on hover, because it holds buttons
 - One panel at a time. Pressing outside or Escape closes it
@@ -157,7 +157,7 @@ The label carries why and since when, so nobody opens the record just to find ou
 - Open: panel with facts and next step
 - No reason: No reason given, since 2 July, and the panel asks
 - Promise broken: Promised by 10 July in the warning tone
-- Long reason: two lines, then cut
+- Long reason: cut with three dots, the date stays
 - Error in the panel: the message sits under the field and focus goes back to it
 
 **Keyboard**

@@ -38,7 +38,6 @@
     .ui-pagehead, .bar { padding-inline: var(--sp-4); }
     .bar .ui-select { flex: 1; width: auto; } .bar #odd { margin-left: 0; flex: 1 0 100%; }
     .ui-card { border-radius: 0; border-inline: 0; }
-    .ui-table--reflow tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; }
     .ui-table--reflow tbody .pairs { grid-column: 2 / span 2; width: auto; padding: 0 !important; margin-top: 8px; }
     .pair { width: 100%; grid-template-columns: 1fr 1fr !important; } .half { min-height: 42px; white-space: normal; }
     .half .ui-status { white-space: normal; }
@@ -78,12 +77,13 @@
     { n: 305, who: 'Lucía Fernández', count: 2, total: 76, money: 'unpaid', mText: 'Nothing taken. The bikes came back on Monday.', bikes: 'back', bText: 'Bikes 3 and 5, Monday at 4:40 pm.' },
     { n: 296, who: 'Bartholomew Fitzgerald-Nakamura', count: 1, total: 210, money: 'part', mText: '$60.00 on Friday. $150.00 is still to pay.', bikes: 'late', late: '3 days', bText: 'Bike 18, due Saturday at 5:00 pm.' },
   ];
-  if (ui.state === 'long-text') { MONEY.part[0] = 'Anzahlung eingegangen'; MONEY.refunded[0] = 'Vollständig zurückerstattet'; MONEY.declined[0] = 'Kartenzahlung abgelehnt'; MONEY.paid[0] = 'Bezahlt'; MONEY.bill[0] = 'In Rechnung gestellt'; MONEY.unpaid[0] = 'Nicht bezahlt'; BIKES.back[0] = 'Zurückgegeben'; BIKES.out[0] = 'Noch nicht zurückgegeben'; BIKES.late[0] = 'Überfällig seit'; document.documentElement.lang = 'de'; }
+  if (ui.state === 'long-text') { MONEY.part[0] = 'Anzahlung eingegangen'; MONEY.refunded[0] = 'Vollständig zurückerstattet'; MONEY.declined[0] = 'Kartenzahlung abgelehnt'; MONEY.paid[0] = 'Bezahlt'; MONEY.bill[0] = 'In Rechnung gestellt'; MONEY.unpaid[0] = 'Nicht bezahlt'; BIKES.back[0] = 'Zurückgegeben'; BIKES.out[0] = 'Noch nicht zurückgegeben'; BIKES.late[0] = 'Überfällig seit'; hires.forEach((h) => { h.late = { '45 min': '45 Min.', '3 days': '3 Tagen' }[h.late]; }); }
+  const german = ui.state === 'long-text' ? ' lang="de"' : '';
 
-  const clash = (h) => (h.money === 'refunded' && h.bikes !== 'back' ? 'Refunded, but the bike is still out' : h.money === 'unpaid' && h.bikes === 'back' ? 'Back, but never paid for' : '');
+  const clash = (h) => (h.money === 'refunded' && h.bikes !== 'back' ? (german ? 'Erstattet, aber das Rad fehlt noch' : 'Refunded, but the bike is still out') : h.money === 'unpaid' && h.bikes === 'back' ? (german ? 'Zurückgegeben, aber nie bezahlt' : 'Back, but never paid for') : '');
   const badMoney = (h) => ['unpaid', 'declined'].includes(h.money);
   const wordM = (h) => MONEY[h.money][0];
-  const wordB = (h) => (h.bikes === 'some' ? `${h.back} of ${h.count} back` : h.bikes === 'late' ? `${BIKES.late[0]} ${h.late}` : BIKES[h.bikes][0]);
+  const wordB = (h) => (h.bikes === 'some' ? german ? `${h.back} von ${h.count} zurück` : `${h.back} of ${h.count} back` : h.bikes === 'late' ? `${BIKES.late[0]} ${h.late}` : BIKES[h.bikes][0]);
   const half = (word, [, mark, icon], bad) => `<span class="half${bad ? ' is-bad' : ''}">${bad ? ui.icon(icon) + word : `<span class="ui-status ${mark}">${word}</span>`}</span>`;
 
   let oddOnly = false;
@@ -102,13 +102,13 @@
     const shown = hires.filter((h) => (m === 'any' || h.money === m) && (b === 'any' || h.bikes === b) && (!oddOnly || clash(h) || h.kept));
     $('rows').innerHTML = shown.map((h) => { const c = clash(h); return `<tr><td class="ui-num ui-muted" data-m="meta">Hire ${h.n}</td>
       <td data-m="title"><span class="ui-two"><span>${e(h.who)}</span><small>${h.count} ${h.count === 1 ? 'bike' : 'bikes'}</small></span></td><td class="is-num" data-m="end">${cash(h.total)}</td>
-      <td class="pairs" data-m="status"><button type="button" class="pair" id="pair-${h.n}" data-ui-popover="pop-${h.n}" aria-label="Hire ${h.n}. Money: ${wordM(h)}. ${h.count === 1 ? 'Bike' : 'Bikes'}: ${wordB(h)}.${c ? ` ${c}.` : ''}">${half(wordM(h), MONEY[h.money], badMoney(h))}${half(wordB(h), BIKES[h.bikes], h.bikes === 'late')}</button>
+      <td class="pairs" data-m="status"${german}><button type="button" class="pair" id="pair-${h.n}" data-ui-popover="pop-${h.n}" aria-label="Hire ${h.n}. Money: ${wordM(h)}. ${h.count === 1 ? 'Bike' : 'Bikes'}: ${wordB(h)}.${c ? ` ${c}.` : ''}">${half(wordM(h), MONEY[h.money], badMoney(h))}${half(wordB(h), BIKES[h.bikes], h.bikes === 'late')}</button>
       ${c ? `<div class="clash">${ui.icon('alert')}${c}</div>` : ''}</td></tr>`; }).join('');
     $('pops').innerHTML = shown.map((h) => { const a = act(h), c = clash(h); return `<div class="ui-popover pop" id="pop-${h.n}" popover aria-label="Hire ${h.n}, ${e(h.who)}">${c ? `<p>${ui.icon('alert')}<span>${c}. ${h.money === 'refunded' ? 'Get the bike back, or charge for the hire again.' : 'Ask for the money before the hire is closed.'}</span></p>` : ''}
       <div class="sides"><section class="side"><h3>Money</h3><b>${wordM(h)}</b><span>${h.mText}</span>${a.money ? `<button type="button" class="ui-btn ui-btn--sm" data-n="${h.n}" data-do="money">${a.money[0]}</button>` : ''}</section>
       <section class="side"><h3>${h.count === 1 ? 'Bike' : 'Bikes'}</h3><b>${wordB(h)}</b><span>${h.bText}</span>${a.bikes ? `<button type="button" class="ui-btn ui-btn--sm" data-n="${h.n}" data-do="bikes">${a.bikes}</button>` : ''}</section></div></div>`; }).join('');
     $('wrap').hidden = !shown.length; $('none').hidden = shown.length > 0;
-    $('noneTitle').textContent = `No hire is both “${m === 'any' ? 'any' : MONEY[m][0]}” and “${b === 'any' ? 'any' : BIKES[b][0]}”`;
+    $('noneTitle').textContent = m === 'any' || b === 'any' ? 'No hire matches' : `No hire is both “${MONEY[m][0]}” and “${BIKES[b][0]}”`;
     fit();
     if (focus) ($(`pair-${focus}`) ?? $('fMoney')).focus();
   }

@@ -391,7 +391,7 @@ This is the phone form. From 641 px up the round tick becomes two buttons with w
 - triage-queues/one-at-a-time (not in the index yet)
 - menus/actions-on-the-row (not in the index yet)
 - bulk-actions/bar-over-the-list (not in the index yet)
-- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html)
+- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
 
 ## Pitfalls
 
@@ -434,7 +434,7 @@ Not separate options. Vary these yourself.
 - pagination (not in the index yet)
 - table-filters (not in the index yet)
 - empty-states (not in the index yet)
-- loading (not in the index yet)
+- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel/index/types/loading.md)
 - bulk-actions (not in the index yet)
 - card-grids (not in the index yet)
 

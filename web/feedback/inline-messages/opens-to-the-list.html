@@ -24,9 +24,9 @@
 
   .case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 116px; gap: 4px 16px; align-items: center; min-height: 56px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
   .case > .ui-btn, .case > .case__end { justify-self: end; }
-  .case p { margin: 0; text-wrap: pretty; } .case.is-done p { color: var(--text-muted); } .case p .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 6px; color: var(--good); }
-  .case__form { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: end; justify-content: flex-end; gap: 8px; padding: 8px 0; }
-  .case__form .ui-field { width: 220px; } .case__form .ui-btn { height: var(--h-lg); }
+  .case p { margin: 0; text-wrap: pretty; } .case.is-done p { color: var(--text-muted); } .case > p > .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 6px; color: var(--good); }
+  .case__form { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-end; gap: 8px; padding: 8px 0; }
+  .case__form .ui-field { width: 260px; } .case__form .ui-btn { height: var(--h-lg); margin-top: 26px; }
   .group { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 0; padding: 6px 16px; border-bottom: 1px solid var(--line); background: var(--bg); font-size: var(--fs-14); font-weight: var(--fw-strong); }
   .group > span { flex: 1; } .group small { font-size: inherit; font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 6px; }
   .more { padding: 4px 14px; border-bottom: 1px solid var(--line); }
@@ -40,7 +40,7 @@
     main { padding: 16px 0 32px; } .ui-pagehead { padding: 0 16px; }
     .ui-card { border-inline: 0; border-radius: 0; } .rep__line { border-radius: 0; align-items: flex-start; } .ui-card__foot { border-radius: 0; }
     .case { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 16px; } .case > .ui-two { grid-column: 1 / -1; } .case .ui-two > * { white-space: normal; } .case > p { font-size: var(--fs-13); } .case.is-bare > .ui-two { grid-column: 1; } .case.is-bare > p { display: none; }
-    .case__form { justify-content: stretch; } .case__form .ui-field { width: 100%; } .case__form .ui-btn { flex: 1; }
+    .case__form { justify-content: stretch; } .case__form .ui-field { width: 100%; } .case__form .ui-btn { flex: 1; margin-top: 0; }
     .group { flex-wrap: wrap; } .ui-list__row .ui-two > * { white-space: normal; }
   }
 </style>
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function edit(li, c, i) {
     li.querySelector('[data-fix]').style.visibility = 'hidden';
     const f = document.createElement('form'); f.className = 'case__form'; f.noValidate = true;
-    f.innerHTML = `<div class="ui-field"><label class="ui-label" for="tel">Mobile number</label><input class="ui-input" id="tel" type="tel" inputmode="tel" autocomplete="off" placeholder="0491 570 156" value="${c.num ?? ''}"></div><button type="button" class="ui-btn">Cancel</button><button class="ui-btn ui-btn--primary">Save and send</button><p class="ui-error" id="tel-e" style="flex-basis:100%;justify-content:flex-end" hidden></p>`;
+    f.innerHTML = `<div class="ui-field"><label class="ui-label" for="tel">Mobile number</label><input class="ui-input" id="tel" type="tel" inputmode="tel" autocomplete="off" placeholder="0491 570 156" value="${c.num ?? ''}"><p class="ui-error" id="tel-e" hidden></p></div><button type="button" class="ui-btn">Cancel</button><button class="ui-btn ui-btn--primary">Save and send</button>`;
     li.append(f); const inp = f.querySelector('input'); inp.focus(); inp.setSelectionRange(99, 99);
     const quit = () => { f.remove(); const b = li.querySelector('[data-fix]'); b.style.visibility = ''; b.focus(); };
     f.querySelector('[type=button]').onclick = quit; f.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); quit(); } };

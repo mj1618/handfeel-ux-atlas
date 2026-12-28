@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filter as you type: search and pick fields</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The booking card. On a phone it is the page itself. */
+  .desk { max-width: 600px; margin: 0 auto; padding: 32px 20px 48px; }
+  .desk h1 { font-size: var(--fs-16); line-height: 24px; }
+  .desk .ui-card__head { padding-right: var(--sp-4); }
+  .desk .ui-card__foot { min-height: 60px; }
+  .desk .ui-card__foot p { flex: 1; margin: 0; }
+  .desk .ui-help { min-height: 18px; }
+  @media (max-width: 640px) {
+    body { background: var(--surface); }
+    .desk { padding: 0; } .desk > .ui-card { border: 0; border-radius: 0; }
+    .desk .ui-card__foot { background: none; } .desk .ui-help { min-height: 36px; }
+  }
+  /* The list: a thin busy line, the rows, and one line that says how many there are */
+  .pick { position: relative; display: flex; flex-direction: column; min-height: 0; background: var(--surface-float); }
+  .pick[popover] { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; border-radius: var(--r-lg); box-shadow: var(--shadow); color: var(--text); max-height: min(400px, calc(100dvh - 16px)); overflow: hidden; }
+  .pick[popover]:not(:popover-open) { display: none; }
+  .ui-combo:has(> .pick:popover-open) > :is(.ui-help, .ui-error) { visibility: hidden; }
+  .pick .ui-listbox { flex: 1; min-height: 0; background: inherit; }
+  .pick [role="group"] { background: inherit; }
+  .pick [role="group"] + [role="group"] { margin-top: 4px; }
+  .pick .ui-option { min-height: 48px; }
+  .pick .ui-option[aria-disabled="true"]:hover { background: none; }
+  .pick .ui-two > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* A row that is always in sight, whatever the list above it does */
+  .pick .pick__last { position: sticky; bottom: -4px; z-index: 1; margin: 4px -4px -4px; padding: 4px; border-top: 1px solid var(--line); }
+  .pick [role="group"]:first-child.pick__last { margin-top: -4px; border-top: 0; }
+  .pick__foot { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .pick__foot:empty { display: none; }
+  .pick__busy { position: absolute; inset: 0 0 auto; height: 2px; z-index: 2; overflow: hidden; background: var(--wash-2); }
+  .pick__busy::after { content: ""; position: absolute; inset: 0; width: 30%; background: var(--accent); animation: slide 1s linear infinite; }
+  @keyframes slide { from { translate: -100% 0; } to { translate: 340% 0; } }
+  @media (prefers-reduced-motion: reduce) { .pick__busy::after { width: 100%; animation: none; opacity: .6; } }
+  .ui-option--note { cursor: default; color: var(--text-muted); }
+  .full .ui-command__head { padding-left: 4px; }
+  /* On a phone the count goes above the rows: the keyboard covers the bottom of the screen */
+  @media (max-width: 640px) {
+    .pick .ui-option { min-height: 60px; } .pick .ui-two > small { white-space: normal; }
+    .full .ui-command__head { height: 60px; padding-right: 4px; } .full .pick__foot { order: -1; padding: 8px 16px; border-top: 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+  }
+  .when { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+  .pick .ui-option__end { max-width: 44%; white-space: normal; text-align: right; line-height: 18px; }
+</style>
+</head>
+<body>
+<main class="desk">
+  <form class="ui-card" id="visit" novalidate aria-labelledby="title">
+    <header class="ui-card__head"><h1 class="ui-card__title" id="title">Book a visit</h1><span class="ui-muted ui-small">Hill branch</span></header>
+    <div class="ui-card__body ui-stack">
+      <div class="ui-field"><label class="ui-label" for="animal">Animal</label>
+        <div class="ui-combo" id="animal-field">
+          <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="animal" placeholder="Name, owner or phone"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-clear tabindex="-1" aria-label="Clear the animal" hidden><i data-ui-icon="x sm"></i></button></div>
+          <div class="pick" popover="manual"><div class="pick__busy" hidden></div><div class="ui-listbox" role="listbox" id="animal-list" aria-label="Animals"></div><p class="pick__foot"></p></div>
+          <p class="ui-help" id="animal-help"></p>
+          <dialog class="ui-dialog ui-dialog--command full" aria-label="Find an animal">
+            <div class="ui-command__head"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Back to the form"><i data-ui-icon="arrow-left"></i></button><input class="ui-command__input" type="search" enterkeyhint="search" placeholder="Name, owner or phone" aria-label="Find an animal"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-wipe aria-label="Clear the text" hidden><i data-ui-icon="x"></i></button></div>
+            <div class="pick ui-command"><div class="pick__busy" hidden></div><div class="ui-listbox" role="listbox" id="animal-full" aria-label="Animals"></div><p class="pick__foot"></p></div>
+          </dialog>
+        </div>
+      </div>
+      <div class="ui-field"><label class="ui-label" for="reason">Reason</label><input class="ui-input" id="reason" value="Yearly check and vaccination"></div>
+      <div class="when">
+        <div class="ui-field"><label class="ui-label" for="date">Day</label><div class="ui-control" data-ui-date><input class="ui-input" id="date" data-value="2026-12-30"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-field"><label class="ui-label" for="time">Time</label><span class="ui-select"><select id="time"><option>9:00 am</option><option>9:20 am</option><option selected>10:40 am</option><option>2:20 pm</option></select></span></div>
+      </div>
+    </div>
+    <footer class="ui-card__foot"><p id="note" class="ui-small"></p><button class="ui-btn ui-btn--primary" id="book">Book visit</button></footer>
+  </form>
+</main>
+<script>
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = ui.escape, D = ui.date;
+
+  /* ---------- Records: 24 written by hand, the rest made up from word lists so that a long list is really long ---------- */
+  const BRANCHES = ['Hill', 'Harbour', 'Station', 'Mill'];
+  const animal = (name, kind, breed, born, owner, phone, postcode, branch, last, tag, chip, more) => ({ name, kind, breed, born, owner, phone, postcode, branch, last, tag, chip, ...more });
+  const ANIMALS = [
+    animal('Biscuit', 'dog', 'Beagle', 2020, 'Priya Mehta', '0491 570 156', '3041', 'Hill', '2026-11-14', 'MB-4071-K', '956 000 012 840 713'),
+    animal('Biscuit', 'cat', 'Domestic shorthair', 2015, 'Joan Castellano', '0491 570 157', '3188', 'Harbour', '2026-09-02', 'MB-2216-D', '956 000 009 118 204'),
+    animal('Biscuit', 'rabbit', 'Mini lop', 2024, 'Leo Ferreira', '0491 570 158', '3067', 'Mill', '2026-12-19', 'MB-5530-R', '956 000 015 330 962'),
+    animal('Biscotti', 'dog', 'Miniature dachshund', 2023, 'Anya Kowalczyk-Reid', '0491 570 159', '3041', 'Hill', '2026-12-28', 'MB-4988-T', '956 000 014 702 335'),
+    animal('Bandit', 'ferret', 'Ferret', 2024, 'Priya Mehta', '0491 570 156', '3041', 'Hill', '2026-10-06', 'MB-5102-C', '956 000 015 019 447'),
+    animal('Pepper', 'dog', 'Kelpie', 2017, 'Duc Pham', '0491 570 110', '3012', 'Station', '2026-12-28', 'MB-3340-H', '956 000 010 556 081'),
+    animal('Pepper', 'cat', 'Russian Blue', 2009, 'Marguerite O’Shaughnessy', '0491 570 313', '3041', 'Hill', '2026-03-03', 'MB-1187-A', '956 000 004 200 318', { stop: 'Died 3 March 2026' }),
+    animal('Sir Reginald Fluffington of Little Marrowbone', 'cat', 'Persian', 2018, 'Gwendolyn Harcourt-Pemberton-Oyelaran', '0491 570 737', '3142', 'Harbour', '2026-12-28', 'MB-3702-V', '956 000 011 094 550'),
+    animal('Miso', 'cat', 'Siamese', 2026, 'Zoë Lindqvist', '0491 571 266', '3067', 'Mill', '2026-12-22', 'MB-5611-B', '956 000 015 877 120'),
+    animal('Juniper', 'dog', 'Border collie', 2021, 'Rosalind Achtenberg', '0491 571 491', '3041', 'Hill', '2026-12-28', 'MB-4215-N', '956 000 013 101 876'),
+    animal('Ranger', 'dog', 'German shepherd', 2019, 'Harbour Search and Rescue', '0491 571 804', '3207', 'Harbour', '2026-12-11', 'MB-3909-S', '956 000 011 640 027', { stop: 'Only Harbour can open this record' }),
+    animal('Mochi', 'cat', 'Ragdoll', 2022, 'Oluwaseun Bankole', '0491 572 549', '3012', 'Station', '2026-12-28', 'MB-4460-F', '956 000 013 779 612'),
+    animal('Waffles', 'guinea pig', 'Guinea pig', 2025, 'Théo Marchetti', '0491 572 665', '3067', 'Mill', '2026-08-17', 'MB-5388-J', '956 000 015 204 893'),
+  ].map((r, i) => ({ ...r, id: i }));
+  {
+    let seed = 41; const any = (list) => list[(seed = (seed * 16807) % 2147483647) % list.length], num = (n) => (seed = (seed * 16807) % 2147483647) % n;
+    const names = 'Alfie Archie Banjo Basil Bella Bento Billie Bluey Bonnie Boots Button Charlie Chester Cleo Clover Coco Cooper Daisy Dexter Dolly Dusty Edith Ernie Felix Fern Finn Frankie Ginger Gus Hazel Henry Honey Hugo Indie Iris Jasper Jet Kiki Kip Lenny Lola Louie Lulu Luna Mabel Maggie Marlow Maple Max Milo Minnie Monty Nala Ned Nellie Nutmeg Olive Oscar Otis Peaches Penny Pickle Pip Poppy Quincy Ralph Remy Rosie Ruby Rufus Rusty Sage Scout Sooty Stella Sunny Teddy Tilly Toast Toby Treacle Truffle Walter Willow Winnie Ziggy'.split(' ');
+    const first = 'Aaron Abena Alice Amara Andre Beatriz Ben Bronte Camille Carlos Chidi Claire Colin Dana Deepa Dimitri Elena Emeka Esther Fatima Felicity Fraser Grace Hamish Hanna Hiro Imogen Ivan Jade Jorge Kavya Keiko Lachlan Leila Lars Magda Marcus Mina Nadia Nikhil Noor Oscar Paloma Petra Quentin Rania Ruth Samir Sofia Stuart Tala Tess Uma Victor Wanda Xavier Yasmin Yusuf Zara Zeke'.split(' ');
+    const last = 'Abara Aldous Bakshi Barlow Beaumont Calloway Cardoso Chaudhry Dacosta Delacroix Eastwick Ekwueme Falkner Fontaine Galloway Ghosh Hallstrom Haddad Ibarra Inglis Jankowski Joshi Kaplan Kettering Langley Lombardi Macready Mbeki Mehrotra Nakagawa Norwood Okonjo Osterman Pascoe Petrov Quill Ramanathan Rosales Sandoval Schumann Takahashi Thibault Underhill Valdez Vance Whitlam Wickham Yilmaz Zielinski'.split(' ');
+    const breeds = [['dog', 'Labrador'], ['dog', 'Cavoodle'], ['dog', 'Staffordshire bull terrier'], ['dog', 'Greyhound'], ['dog', 'Beagle'], ['dog', 'Kelpie'], ['dog', 'Border collie'], ['dog', 'Jack Russell'], ['cat', 'Domestic shorthair'], ['cat', 'Domestic longhair'], ['cat', 'Burmese'], ['cat', 'Maine Coon'], ['rabbit', 'Netherland dwarf'], ['bird', 'Cockatiel']];
+    for (let i = ANIMALS.length; i < 48216; i++) {
+      const [kind, breed] = any(breeds), day = D.addDays(D.today(), -5 - num(1400)), n = String(num(1e9)).padStart(9, '0');
+      ANIMALS.push(animal(any(names), kind, breed, 2010 + num(16), `${any(first)} ${any(last)}`, `(03) 5550 ${String(num(1e4)).padStart(4, '0')}`, String(3000 + num(260)), any(BRANCHES), D.iso(day), `MB-${String(10000 + i)}-${'ABCDFHJKNRST'[i % 12]}`, `956 001 ${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}`, { id: i }));
+    }
+  }
+
+  /* ---------- Matching: every word must start a word of the record, in any order. Digits match anywhere. Accents do not matter. ---------- */
+  const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const split = (q) => fold(q).split(/[\s\-,.·]+/).filter(Boolean);
+  const digits = (s) => s.replace(/\D/g, '');
+  const NUMBERS = /\d/;
+  for (const r of ANIMALS) { r.text = ` ${fold(`${r.name} ${r.owner} ${r.breed} ${r.kind} ${r.branch}`).replace(/-/g, ' ')} ${fold(r.owner).replace(/.*[’']/, '')} `; r.nums = `${digits(r.phone)} ${digits(r.chip)} ${r.postcode}`; }
+  /** The text as safe HTML with the matching word starts in <mark>. */
+  function hit(text, q) {
+    const w = split(q).sort((a, b) => b.length - a.length); if (!w.length) return esc(text);
+    const plain = [...text].map((c) => fold(c)[0] ?? c).join(''), at = new RegExp(`(^|[^a-z0-9])(${w.map((x) => x.replace(/[^a-z0-9]/g, '\\$&')).join('|')})`, 'g');
+    let out = '', from = 0;
+    for (const m of plain.matchAll(at)) { const a = m.index + m[1].length, b = a + m[2].length; if (a < from) continue; out += `${esc(text.slice(from, a))}<mark>${esc(text.slice(a, b))}</mark>`; from = b; }
+    return out + esc(text.slice(from));
+  }
+  const HERE = 'Hill';
+  function find(q, max = 8) {
+    const w = split(q), numbers = w.every((x) => !/[a-z]/.test(x)) ? digits(q) : '';
+    const rows = ANIMALS.filter((r) => (numbers ? r.nums.replace(/ /g, '|').includes(numbers) : w.every((x) => r.text.includes(` ${x}`) || (NUMBERS.test(x) && r.nums.includes(x)))));
+    const score = (r) => { const n = fold(r.name); return (r.stop ? 8 : 0) + (n === w.join(' ') ? 0 : n.startsWith(w[0]) ? 1 : w.some((x) => n.includes(x)) ? 2 : 4); };
+    return { total: rows.length, rows: rows.map((r) => [score(r), r]).sort((a, b) => a[0] - b[0] || (b[1].branch === HERE) - (a[1].branch === HERE) || (a[1].last < b[1].last ? 1 : -1)).slice(0, max).map((x) => x[1]) };
+  }
+  /** How many letters must change to get from one word to the other. */
+  function apart(a, b) {
+    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { let prev = row[0]; row[0] = i; for (let j = 1; j <= b.length; j++) { const keep = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] !== b[j - 1])); prev = keep; } }
+    return row[b.length];
+  }
+  const count = (n) => n.toLocaleString('en-AU');
+  const age = (r) => { const y = 2026 - r.born; return y < 1 ? 'under a year' : `${y} ${y === 1 ? 'year' : 'years'}`; };
+  const kindOf = (r) => `${r.breed}, ${age(r)}`;
+  const day = (iso) => (iso === D.iso(D.today()) ? 'today' : D.text(D.fromIso(iso), iso.slice(0, 4) !== '2026'));
+
+  /* ---------- The field. A list under it on a wide screen, a full screen with its own text box on a phone. ----------
+     o.search(q) answers { rows, total }; o.view(q, answer) says what to show: [{ label, rows: [{ html, off, run }] }] and a foot line. */
+  function combo(root, o) {
+    const input = $('.ui-control > input', root), box = $('.ui-control', root), help = $('.ui-help', root), clear = $('[data-clear]', root), dialog = $('dialog', root), narrow = matchMedia('(max-width: 640px)');
+    let value = null, typed = false, kept = '', live = null; // live: the surface that is open; kept: words typed on the full screen and not used yet
+    const surface = (text, wrap) => {
+      const list = $('[role="listbox"]', wrap), foot = $('.pick__foot', wrap), busy = $('.pick__busy', wrap);
+      let job = 0, wait, slow, speak, rows = [], pending = false, queued = false;
+      const nav = ui.listbox(text, list, { first: false, pick: (el) => run(rows[+el.dataset.i]) });
+      const run = (r) => r.run(me);
+      const draw = ({ groups, foot: line = '', first = true, say }) => {
+        rows = []; list.innerHTML = groups.map((g) => {
+          const html = g.rows.map((r) => { const i = rows.push(r) - 1; return `<div class="ui-option${r.note ? ' ui-option--note' : ''}" role="option" id="${list.id}-${i}" data-i="${i}" aria-selected="${!!r.on}"${r.off || r.note ? ' aria-disabled="true"' : ''}>${r.html}</div>`; }).join('');
+          return `<div role="group"${g.last ? ' class="pick__last"' : ''}${g.label ? ` aria-label="${esc(g.label)}"` : ''}>${g.label ? `<div class="ui-listbox__label" aria-hidden="true">${esc(g.label)}</div>` : ''}${html}</div>`;
+        }).join('');
+        foot.textContent = line; list.scrollTop = 0; nav.set(first ? nav.all()[0] : null, false);
+        if (me.popup) ui.place(wrap, box, { width: true });
+        clearTimeout(speak); if (say) speak = setTimeout(() => hf.announce(say), 500);
+        const only = nav.all(); if (queued && only.length === 1 && rows[+only[0].dataset.i].record) run(rows[+only[0].dataset.i]); queued = false;
+      };
+      /** Asks 100 ms after the last key. The old rows stay until the new ones are there; an answer to an older question is thrown away. */
+      const ask = (q, now) => {
+        const mine = ++job; clearTimeout(wait); clearTimeout(slow); busy.hidden = true;
+        if (!q.trim()) { pending = false; draw(o.before(value)); return; }
+        pending = true; slow = setTimeout(() => { busy.hidden = false; }, 400);
+        wait = setTimeout(async () => {
+          let next; try { next = o.view(q, await o.search(q)); } catch { next = o.failed(q, () => ask(q, true)); }
+          if (mine !== job) return; clearTimeout(slow); busy.hidden = true; pending = false; draw(next);
+        }, now ? 0 : 100);
+      };
+      text.addEventListener('keydown', (e) => {
+        if (e.isComposing || !me.isOpen()) return;
+        if (e.key === 'Enter' && pending) { e.preventDefault(); e.stopImmediatePropagation(); queued = true; }
+        else if (e.key === 'Enter' && !nav.active) { e.preventDefault(); e.stopImmediatePropagation(); if (nav.all().length) { nav.set(nav.all()[0]); if (o.checkFirst) hf.announce(o.checkFirst); } }
+        else if (e.key === 'Tab' && !e.shiftKey && !pending && nav.active && rows[+nav.active.dataset.i].record && me.popup) run(rows[+nav.active.dataset.i]);
+      }, true);
+      const me = { patch: (record, html) => rows.forEach((r, i) => { if (r.record === record) list.querySelector(`[data-i="${i}"]`).innerHTML = html(r); }), text, wrap, list, nav, ask, draw, stop: () => { job++; clearTimeout(wait); clearTimeout(slow); clearTimeout(speak); busy.hidden = true; pending = queued = false; nav.set(null); }, isOpen: () => live === me };
+      return me;
+    };
+
+    const under = surface(input, $('.pick', root)), over = surface($('input', dialog), $('.pick', dialog)); under.popup = true;
+    const name = help.id; input.setAttribute('aria-describedby', name);
+    const setMode = () => { input.readOnly = narrow.matches; input.setAttribute('aria-haspopup', narrow.matches ? 'dialog' : 'listbox'); if (live) shut(); };
+    const wipe = $('[data-wipe]', dialog), paint = () => { clear.hidden = !input.value; };
+    const words = (q) => { over.text.value = q; kept = q; wipe.hidden = !q; };
+    wipe.addEventListener('click', () => { words(''); over.text.focus(); over.ask('', true); });
+    const tell = (text, bad) => { help.className = bad ? 'ui-error' : 'ui-help'; help.innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : text; input.setAttribute('aria-invalid', !!bad); };
+
+    function open(q = '') {
+      if (live) return; input.setAttribute('aria-expanded', true);
+      if (narrow.matches) { live = over; q ||= kept; ui.open(dialog, input); words(q); over.text.select(); over.text.focus(); over.ask(q, true); return; }
+      live = under; ui.show(under.wrap, box, { width: true, manual: true }); under.ask(q, true);
+    }
+    function shut() {
+      const was = live; if (!was) return; live = null; was.stop(); input.setAttribute('aria-expanded', false);
+      if (was === over) { ui.close(dialog); input.focus({ preventScroll: true }); } else ui.hide(under.wrap);
+    }
+    function set(record, quiet) {
+      value = record; typed = false; kept = ''; input.value = record ? o.label(record) : ''; paint(); shut();
+      tell(record ? o.after(record) : o.hint); if (!quiet) o.change?.(record);
+    }
+    under.text.addEventListener('input', () => { typed = true; paint(); tell(o.hint); if (live) under.ask(input.value); else open(input.value); });
+    over.text.addEventListener('input', () => { words(over.text.value); over.ask(kept); });
+    input.addEventListener('keydown', (e) => {
+      if (/^Arrow(Down|Up)$/.test(e.key) && !live) { e.preventDefault(); e.stopImmediatePropagation(); open(typed ? input.value : ''); }
+      else if (narrow.matches && !live && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(''); }
+      else if (e.key === 'Escape' && live) { e.preventDefault(); shut(); }
+      else if (e.key === 'Escape' && typed) { e.preventDefault(); set(value, true); }
+    }, true);
+    box.addEventListener('click', (e) => { if (e.target.closest('[data-clear]')) return; if (!narrow.matches) { input.focus(); if (!typed) input.select(); } open(typed ? input.value : ''); });
+    clear.addEventListener('click', () => { set(null); input.focus(); });
+    input.addEventListener('blur', () => { if (live === over || document.activeElement === input) return; if (live) shut(); leave(); });
+    /** Leaving never picks and never throws the words away. An empty box means: nobody chosen. */
+    const leave = () => { if (!typed) return; if (!input.value.trim()) set(null); else { const m = o.unfinished(input.value.trim()); if (m) tell(m, true); } };
+    dialog.addEventListener('close', () => { if (live === over) { live = null; over.stop(); input.setAttribute('aria-expanded', false); } });
+    for (const s of [under, over]) for (const [k, v] of Object.entries({ role: 'combobox', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, 'aria-autocomplete': 'list', 'aria-controls': s.list.id })) s.text.setAttribute(k, v);
+    over.text.setAttribute('aria-expanded', true); input.setAttribute('aria-expanded', false);
+    narrow.addEventListener('change', setMode); setMode(); tell(o.hint); paint();
+    return { set, hold(q) { value = null; typed = true; shut(); input.value = q; paint(); }, open, shut, tell, input, get value() { return value; }, type(q) { if (!narrow.matches) { typed = true; input.value = q; paint(); } open(q); }, patch: (record, html) => live?.patch(record, html), retype(q) { if (live === over) words(q); else { typed = true; input.value = q; } live.ask(q, true); } };
+  }
+
+  /* ---------- After the button: say what happened next to it, with a way back. The button stays where it was, so a second press does nothing. ---------- */
+  function finish(button, note, text, undo) {
+    const was = button.textContent; button.setAttribute('aria-disabled', true); button.textContent = 'Done';
+    note.innerHTML = `${esc(text)} <button type="button" class="ui-btn ui-btn--link">Undo</button>`; hf.announce(text);
+    $('button', note).onclick = () => { note.textContent = ''; button.removeAttribute('aria-disabled'); button.textContent = was; button.focus(); undo?.(); };
+  }
+  const isDone = (button) => button.getAttribute('aria-disabled') === 'true';
+
+  /* ---------- One animal as a row: the name, then what tells it from its namesakes, then the branch. ---------- */
+  function hitNumber(text, q) {
+    const want = digits(q); let from = -1, seen = ''; const at = []; [...text].forEach((c, i) => { if (/\d/.test(c)) { seen += c; at.push(i); } });
+    if (want.length > 1) from = seen.indexOf(want); if (from < 0) return esc(text);
+    const a = at[from], b = at[from + want.length - 1] + 1; return `${esc(text.slice(0, a))}<mark>${esc(text.slice(a, b))}</mark>${esc(text.slice(b))}`;
+  }
+  const byNumber = (r, q) => { const n = digits(q); if (n.length < 2 || /[a-z]/i.test(q)) return ''; return digits(r.phone).includes(n) ? hitNumber(r.phone, q) : digits(r.chip).includes(n) ? `Chip ${hitNumber(r.chip, q)}` : `Postcode ${hitNumber(r.postcode, q)}`; };
+  const animalRow = (r, q = '', on) => ({ record: r, off: !!r.stop, on, run: () => field.set(r),
+    html: `<span class="ui-two"><span>${hit(r.name, q)}</span><small>${byNumber(r, q) || hit(kindOf(r), q)} · ${hit(r.owner, q)}</small></span><span class="ui-option__end">${r.stop ? esc(r.stop) : hit(r.branch, q)}${on ? ui.icon('check', 'sm') : ''}</span>` });
+
+  /* ---------- The search. It answers from memory, after the time a real one would take. ---------- */
+  const state = hf.preview && ui.state === 'default' ? 'typing' : ui.state;
+  let broken = state === 'failed';
+  const speed = (q) => (state === 'loading' && q !== 'bis' ? 6000 : 140);
+  const search = (q) => new Promise((yes, no) => setTimeout(() => (broken ? (broken = false, no(new Error('no answer'))) : yes(find(q))), speed(q)));
+  const TODAY = [3, 9, 7, 11, 5].map((i) => ANIMALS[i]);
+  /** The nearest name or surname that does exist, for a slip of the finger. */
+  const NAMES = [...new Set(ANIMALS.flatMap((r) => [r.name, r.owner.split(' ').at(-1)]).filter((n) => !n.includes(' ')))];
+  const meant = (q) => { const w = fold(q.trim()); if (w.length < 4 || /[\d\s]/.test(w)) return null; return NAMES.map((n) => [apart(w, fold(n)), n]).filter((x) => x[0] <= (w.length > 6 ? 3 : 2)).sort((a, b) => a[0] - b[0])[0]?.[1]; };
+
+  const field = combo(document.getElementById('animal-field'), {
+    search,
+    hint: 'Part of a name is enough. Add the owner or breed in any order.',
+    label: (r) => `${r.name}, ${r.owner}`,
+    after: (r) => `${esc(kindOf(r))}. Last visit ${day(r.last)}, ${r.branch}. ${r.phone}`,
+    unfinished: (q) => `“${esc(q)}” is not an animal yet. Choose one from the list, or clear the box.`,
+    before: (now) => ({ first: false, foot: `${count(ANIMALS.length)} animals in four branches`,
+      groups: [...(now ? [{ label: 'Chosen', rows: [animalRow(now, '', true)] }] : []), { label: 'Here today', rows: TODAY.filter((r) => r !== now).map((r) => animalRow(r)) }] }),
+    view(q, { rows, total }) {
+      if (rows.length) return { groups: [{ rows: rows.map((r) => animalRow(r, q, r === field.value)) }], foot: total > rows.length ? `First ${rows.length} of ${count(total)}. ${/[a-z]/i.test(q) ? 'Add the owner or breed' : 'Add more digits'} to narrow it.` : `${total} ${total === 1 ? 'animal' : 'animals'}`, say: `${count(total)} ${total === 1 ? 'animal' : 'animals'}` };
+      const near = meant(q);
+      return { say: `No animal matches ${q}${near ? `. Did you mean ${near}?` : ''}`, foot: 'Looked in all four branches', groups: [{ rows: [{ note: true, html: `<span class="ui-option__text">No animal matches “${esc(q.trim())}”</span>` },
+        ...(near ? [{ run: () => field.retype(near), html: `${ui.icon('search')}<span class="ui-option__text">Search for <b>${esc(near)}</b></span>` }] : [])] }] };
+    },
+    failed: (q, again) => ({ say: 'The search did not answer. Press Enter to try again.', groups: [{ rows: [{ note: true, html: `${ui.icon('offline')}<span class="ui-two"><span>The search did not answer</span><small>What you typed is still here.</small></span>` }, { run: again, html: `${ui.icon('refresh')}<span class="ui-option__text">Try again</span>` }] }] }),
+  });
+
+  const book = document.getElementById('book'), note = document.getElementById('note');
+  document.getElementById('visit').addEventListener('submit', (e) => {
+    e.preventDefault(); if (isDone(book)) return;
+    if (!field.value) { field.tell(field.input.value.trim() ? `“${esc(field.input.value.trim())}” is not an animal yet. Choose one from the list, or clear the box.` : 'Choose the animal this visit is for.', true); field.input.focus(); return; }
+    finish(book, note, `Booked ${field.value.name} for ${document.getElementById('date').value}, ${document.getElementById('time').value}.`);
+  });
+
+  addEventListener('DOMContentLoaded', () => {
+    const start = { typing: 'biscuit', 'no-match': 'biscoot', loading: 'bis', failed: 'biscuit' }[state];
+    if (state === 'chosen') field.set(ANIMALS[0], true);
+    if (!start) return;
+    if (!hf.preview) field.input.focus({ preventScroll: true }); else $('.ui-control').classList.add('is-focus');
+    field.type(start); if (state === 'loading') setTimeout(() => field.retype('biscuit'), 500);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presets with a custom value, Saltmarsh Weather Desk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .desk { max-width: 664px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); container: desk / inline-size; }
+  .desk h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); letter-spacing: -.018em; } .desk h1 + p { margin: 2px 0 var(--sp-6); color: var(--text-muted); }
+  /* The chosen part is a raised piece with a line around it, so it shows without colour */
+  .ui-segment > button { position: relative; white-space: nowrap; }
+  .ui-segment > button[aria-checked="true"] { background: var(--surface-raised); color: var(--text); box-shadow: 0 0 0 1px var(--line-field); }
+  @media (forced-colors: active) { .ui-segment > button[aria-checked="true"] { outline: 2px solid; outline-offset: -2px; } }
+  @media (max-width: 640px) { .ui-segment > button { height: 44px; } }
+  .ask { margin: 0 0 var(--sp-2); font-weight: var(--fw-medium); }
+  .own { position: relative; display: inline-grid; } .own > * { grid-area: 1 / 1; }
+  .own > button, .own > .type { min-width: 92px; } .own > button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: calc(var(--h-md) - 4px); padding: 0 12px; border: 0; border-radius: calc(var(--r-md) - 2px); background: none; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); cursor: pointer; white-space: nowrap; }
+  .own > button:hover { color: var(--text); } .own > button[aria-checked="true"] { background: var(--surface-raised); color: var(--text); box-shadow: 0 0 0 1px var(--line-field); }
+  .own > button .ui-icon { color: var(--text-muted); margin-right: -4px; } .own > button:not([aria-checked="true"]) .ui-icon { display: none; }
+  .type { display: flex; align-items: center; gap: 4px; padding: 0 10px; border-radius: calc(var(--r-md) - 2px); background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-field); font-size: var(--fs-13); color: var(--text-muted); } .type[hidden] { display: none; }
+  .type:focus-within { box-shadow: 0 0 0 2px var(--accent); } .type.is-bad { box-shadow: 0 0 0 1px var(--bad); } .type.is-bad:focus-within { box-shadow: 0 0 0 2px var(--bad); }
+  .type input { width: 44px; height: 100%; min-width: 0; flex: 1; padding: 0; border: 0; outline: 0; background: none; color: var(--text); text-align: right; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .under { min-height: 48px; margin: var(--sp-3) 0 var(--sp-5); max-width: 60ch; } .under p { margin: 0; } .under .ui-error { display: flex; } .under .ui-error + p { margin-top: 2px; }
+  .late { color: var(--warn); }
+  .plot { height: 220px; } .plot svg { display: block; overflow: visible; } .plot .tide { fill: none; stroke: var(--c1); stroke-width: 2; } .plot .peak { fill: var(--c1); stroke: var(--surface); stroke-width: 2; }
+  .plot .bell { stroke: var(--text); stroke-width: 1.5; } .plot .pin { fill: var(--text); stroke: var(--surface); stroke-width: 2; } .plot .pin.is-missed { fill: var(--surface); stroke: var(--text-muted); } .plot .gap { stroke: var(--text); stroke-width: 1.5; } .plot .now { stroke: var(--text-muted); stroke-dasharray: 2 3; }
+  @container desk (max-width: 480px) { .ui-segment { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr); width: 100%; } .own > button, .own > .type { min-width: 0; } .own { display: grid; } .under { min-height: 68px; } }
+  @media (max-width: 640px) { .desk { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .ui-segment > button { padding: 0 6px; } .own > button { height: 44px; padding: 0 6px; } .type { height: 44px; } .type input { font-size: 16px; } }
+</style>
+</head>
+<body>
+<main class="desk"><!-- handfeel:component:start -->
+  <h1>High water reminder</h1><p>Kettle Point. Next high water today at <span id="hw"></span>.</p>
+  <p class="ask" id="ask">Text me this long before</p>
+  <div class="ui-segment" role="radiogroup" aria-labelledby="ask" id="parts">
+    <button type="button" role="radio" aria-checked="false" data-value="15">15 min</button><button type="button" role="radio" aria-checked="true" data-value="30">30 min</button><button type="button" role="radio" aria-checked="false" data-value="60">60 min</button><span class="own" role="presentation"><button type="button" role="radio" aria-checked="false" id="own"></button><span class="type" id="type" hidden><input id="field" aria-labelledby="ask unit" aria-describedby="under" inputmode="numeric" autocomplete="off" maxlength="9"><span id="unit">min</span></span></span>
+  </div>
+  <div class="under" id="under"></div>
+  <div class="plot" id="plot"></div>
+<!-- handfeel:component:end --></main>
+<script>
+/* Saltmarsh Weather Desk: the same nine harbours in every option of this type. All times are kept as UTC so no time zone can move them. */
+const MIN = 6e4, HOUR = 36e5, DAY = 864e5, today = ui.date.today(), T0 = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()), NOW = T0 + 10 * HOUR + 40 * MIN;
+const HARBOURS = [ // name, minutes after Kettle Point, size of the tide, wind and gust in knots
+  ['Kettle Point', 0, 1.35, 12, 18], ['Little Samphire', 25, 1.2, 9, 14], ['Port Averill', 70, 1.3, 14, 21],
+  ['Gullwing Reach', 130, 1.05, 17, 26], ['Marram Head', 190, 1.25, 28, 41], ['Saint Orrin’s Quay', 240, 1.1, 11, 16],
+  ['Blackwater Steps', 300, .8, 6, 9], ['Old Ballast Wharf and Upper Slipway', 350, .9, 8, 13], ['Far Skerry', 95, 1.3, 33, 47],
+].map(([name, lag, size, wind, gust]) => ({ name, lag, size, wind, gust, offline: name === 'Far Skerry' }));
+const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), WEEK = 'Sun Mon Tue Wed Thu Fri Sat'.split(' ');
+const at = (t) => new Date(Math.round(t / MIN) * MIN);
+const clock = (t) => { const d = at(t), h = d.getUTCHours(), m = d.getUTCMinutes(); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const dayMonth = (t) => `${at(t).getUTCDate()} ${MONTHS[at(t).getUTCMonth()]}`, dayText = (t) => `${WEEK[at(t).getUTCDay()]} ${dayMonth(t)}`;
+/* Height in metres: two tides a day, larger around the full moon */
+const height = (h, t) => { const u = t - T0 - 14.1 * HOUR - h.lag * MIN; return 1.9 + h.size * (1 + .26 * Math.cos(2 * Math.PI * (t - T0 + 2 * DAY) / (14.765 * DAY))) * Math.cos(2 * Math.PI * u / (12.4206 * HOUR)) + .1 * Math.cos(2 * Math.PI * (u - 3 * HOUR) / (24.8412 * HOUR)); };
+const rising = (h, t) => height(h, t + 3 * MIN) > height(h, t - 3 * MIN);
+/* The next high or low water after a moment */
+const next = (h, t, high) => { let a = t; const up = () => rising(h, a); while (up() !== high) a += 6 * MIN; while (up() === high) a += MIN; return { t: a, h: height(h, a) }; };
+const metres = (n) => `${n.toFixed(1)} m`;
+const svgEl = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${inner}</svg>`;
+const $ = (id) => document.getElementById(id), place = HARBOURS[0], HW = next(place, NOW, true), LATER = next(place, HW.t + 20 * HOUR, true), PRESETS = [15, 30, 60], LEAST = 5, MOST = 360;
+let value = 30, own = null, editing = false;
+$('hw').textContent = clock(HW.t);
+const long = (m) => { const h = Math.floor(m / 60), r = m % 60, one = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`; return [h && one(h, 'hour'), r && one(r, 'minute')].filter(Boolean).join(' '); };
+/* 45, 45 min, 1h 30, 1:30, 1.5 h and 2 hours are all understood */
+function read(text) {
+  const s = text.trim().toLowerCase(); let m;
+  if (/^-?\d+(\.\d+)?\s*(m|min|mins|minutes?)?$/.test(s)) return Math.round(parseFloat(s));
+  if ((m = s.match(/^(\d+)\s*(?:h|hr|hours?|:)\s*(\d{1,2})\s*(?:m|min)?$/))) return +m[1] * 60 + +m[2];
+  if ((m = s.match(/^(\d+(?:\.\d+)?)\s*(?:h|hrs?|hours?)$/))) return Math.round(+m[1] * 60);
+  return NaN;
+}
+const wrong = (n) => Number.isNaN(n) ? 'Type a number of minutes, such as 45' : n < LEAST ? `The shortest is ${LEAST} minutes` : n > MOST ? `The longest is ${MOST} minutes, which is 6 hours` : '';
+
+function paint(error = '') {
+  const parts = [...$('parts').querySelectorAll('[role="radio"]')], mine = !PRESETS.includes(value);
+  $('own').innerHTML = own === null ? 'Other' : `${own} min${ui.icon('edit', 'sm')}`; $('own').setAttribute('aria-label', own === null ? 'Other, type your own' : `${own} min, your own`);
+  parts.forEach((p) => { const is = p === $('own') ? mine : +p.dataset.value === value; p.setAttribute('aria-checked', is); p.tabIndex = is ? 0 : -1; });
+  if (editing) parts.forEach((p) => p.setAttribute('aria-checked', false));
+  $('own').hidden = editing; $('own').style.visibility = editing ? 'hidden' : ''; $('type').hidden = !editing; $('type').classList.toggle('is-bad', !!error); $('field').setAttribute('aria-invalid', !!error);
+  const t = HW.t - value * MIN, late = t < NOW, first = late ? LATER.t - value * MIN : t, away = Math.round((t - NOW) / MIN);
+  $('under').innerHTML = error ? `<p class="ui-error"><i data-ui-icon="alert sm"></i><span>${error}</span></p><p class="ui-small ui-muted">The reminder is still set to ${long(value)}.</p>`
+    : late ? `<p><b>First text tomorrow at ${clock(first)}.</b></p><p class="ui-small late">Today’s would have been at ${clock(t)}, ${long(-away)} ago.</p>` : `<p><b>Next text today at ${clock(t)}.</b></p><p class="ui-small ui-muted">${away ? `In ${long(away)}` : 'Now'}, ${long(value)} before high water.</p>`;
+  draw(t, late);
+}
+function draw(t, late) {
+  const W = $('plot').clientWidth, H = $('plot').clientHeight; if (!W) return; const a = T0 + 7.75 * HOUR, b = T0 + 15.75 * HOUR, L = 34, R = 8, T = 34, B = 26, x = (q) => L + (q - a) / (b - a) * (W - L - R), y = (m) => T + (4 - m) / 4 * (H - T - B), p = [];
+  for (let i = 0; i <= 160; i++) { const q = a + (b - a) * i / 160; p.push(`${x(q).toFixed(1)} ${y(height(place, q)).toFixed(1)}`); }
+  let s = [0, 2, 4].map((m) => `<line class="${m ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - R}" y1="${y(m)}" y2="${y(m)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(m) + 4}" text-anchor="end">${m}${m === 4 ? ' m' : ''}</text>`).join('');
+  for (let q = 8; q <= 15; q += W < 420 ? 2 : 1) s += `<text class="ui-chart__tick" x="${x(T0 + q * HOUR)}" y="${H - 5}" text-anchor="middle">${clock(T0 + q * HOUR).replace(':00', '')}</text>`;
+  s += `<line class="now" x1="${x(NOW)}" x2="${x(NOW)}" y1="${T}" y2="${y(0)}"/>${Math.abs(x(NOW) - x(t)) > 58 ? `<text class="ui-chart__tick" x="${x(NOW)}" y="${T - 6}" text-anchor="middle">Now</text>` : ''}<path class="tide" d="M${p.join('L')}"/>`;
+  s += `<line class="bell" x1="${x(t)}" x2="${x(t)}" y1="${T - 2}" y2="${y(0)}" ${late ? 'stroke-dasharray="4 4"' : ''}/><circle class="pin ${late ? 'is-missed' : ''}" cx="${x(t)}" cy="${y(height(place, t))}" r="6"/>`;
+  const near = x(HW.t) - x(t) < 128; s += `<text class="ui-chart__label" x="${Math.max(L, near ? x(t) - 6 : x(t))}" y="${T - 22}" text-anchor="${x(t) < L + 50 ? 'start' : near ? 'end' : 'middle'}">${late ? 'Too late today' : `Text ${clock(t)}`}</text>`;
+  s += `<circle class="peak" cx="${x(HW.t)}" cy="${y(HW.h)}" r="5"/><text class="ui-chart__label" x="${x(HW.t)}" y="${T - 22}" text-anchor="${near ? 'start' : 'middle'}">High ${clock(HW.t)}</text>`;
+  $('plot').innerHTML = svgEl(W, H, s);
+}
+function type() { editing = true; $('field').value = own ?? ''; paint(); $('field').focus(); $('field').select(); }
+function apply(text, { stay } = {}) {
+  if (!text.trim()) return cancel(stay);
+  const n = read(text), e = wrong(n); if (e) { paint(e); ui.say(`${e}. The reminder is still set to ${long(value)}.`); return false; }
+  editing = false; if (!PRESETS.includes(n)) own = n; value = n; paint(); told(); if (stay) $('parts').querySelector('[aria-checked="true"]').focus(); return true;
+}
+function cancel(stay) { editing = false; paint(); if (stay) $('own').focus(); }
+const told = () => ui.say($('under').textContent);
+$('parts').addEventListener('mousedown', (e) => { if (editing && e.target.closest('[data-value]')) editing = 'leaving'; });
+document.addEventListener('pointerup', () => setTimeout(() => { if (editing === 'leaving') cancel(); }, 60));
+$('parts').addEventListener('click', (e) => {
+  const p = e.target.closest('[role="radio"]'); if (!p) return;
+  if (p !== $('own')) { editing = false; value = +p.dataset.value; paint(); told(); p.focus({ focusVisible: false }); }
+  else if (own === null || value === own) type(); else { value = own; paint(); told(); }
+});
+$('parts').addEventListener('keydown', (e) => {
+  if (e.target === $('field')) { if (e.key === 'Enter') { e.preventDefault(); apply($('field').value, { stay: true }); } if (e.key === 'Escape') { e.preventDefault(); cancel(true); } return; }
+  const list = [...$('parts').querySelectorAll('[role="radio"]')], i = list.indexOf(e.target), to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: list.length - 1 }[e.key]; if (i < 0 || to === undefined) return;
+  e.preventDefault(); const p = list[(to + list.length) % list.length];
+  if (p === $('own') && own === null) { p.focus(); return; } value = p === $('own') ? own : +p.dataset.value; paint(); told(); p.focus();
+});
+$('field').addEventListener('input', () => { if ($('type').classList.contains('is-bad')) paint(); });
+$('field').addEventListener('blur', () => { if (editing === true && document.hasFocus()) apply($('field').value); });
+paint(); let was = 0; new ResizeObserver(() => { const w = $('plot').clientWidth; if (w !== was) { was = w; paint($('type').classList.contains('is-bad') ? $('under').querySelector('.ui-error span').textContent : ''); } }).observe($('plot'));
+document.addEventListener('ui:state', () => {
+  if (ui.state === 'typing') type(); if (ui.state === 'own-value') apply('90'); if (ui.state === 'too-late') apply('240'); if (ui.state === 'wrong') { type(); $('field').value = '500'; apply('500'); }
+});
+</script>
+</body>
+</html>

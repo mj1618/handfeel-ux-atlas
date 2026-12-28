@@ -39,6 +39,7 @@ Nothing is asked. It happens at once, the row says so in its place with Undo bes
 - Costs: You must build a real way back: a soft delete, a list to restore from and a date for the final erasure; Says little about what else is affected; People who miss the line have to know about the list of deleted things
 - Seen in: Notion keeps deleted pages in a trash they can be restored from, Gmail keeps deleted messages for 30 days, IBM Carbon asks for no confirmation when a deletion is easy to undo, Front lets a sent message be undone for a short time
 - Live demo: https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html (add `?state=undone`, `?state=many`, `?state=failed`, `?state=expired`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/do-it-and-offer-undo-phone.jpg)
 
 **Anatomy**
 
@@ -111,8 +112,9 @@ The table becomes a two-line list with a 40 px bin that takes touches in 44 px. 
 
 - toasts/done-with-undo (not in the index yet)
 - file-managers/bin-with-days (not in the index yet)
-- Wait, then gone (`confirmations/wait-then-gone`): It is switched off at once and erased on a named day, and until then anybody on the team sees it and can stop it. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/wait-then-gone.html)
-- Ask beside the button (`confirmations/ask-beside-the-button`): The question opens right at the button, small and near, and the page stays in view and in use. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/ask-beside-the-button.html)
+- Wait, then gone (`confirmations/wait-then-gone`): It is switched off at once and erased on a named day, and until then anybody on the team sees it and can stop it. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/wait-then-gone.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/wait-then-gone.jpg)
+- Ask beside the button (`confirmations/ask-beside-the-button`): The question opens right at the button, small and near, and the page stays in view and in use. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/ask-beside-the-button.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/ask-beside-the-button.jpg)
+- Give everything a new home first (`confirmations/move-things-first`): What is inside must go somewhere before the container can be removed, and one step moves it and deletes the rest. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/move-things-first.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/move-things-first.jpg)
 
 ### 2. Say what will happen (`confirmations/say-what-it-does`)
 
@@ -125,6 +127,7 @@ A short window counts what goes with it, who is affected and what stays, above a
 - Costs: Stops the work and hides the page; You must be able to count what is affected, quickly and correctly; Loses its effect when it is used for small things
 - Seen in: IBM Carbon asks for a confirmation that explains the result for deletions of moderate impact, GitHub lists the effects of deleting a repository before it goes on, Nielsen Norman Group recommends naming the act and its result in the question
 - Live demo: https://mj1618.github.io/handfeel/web/overlays/confirmations/say-what-it-does.html (add `?state=many`, `?state=empty`, `?state=counting`, `?state=working`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/say-what-it-does.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/say-what-it-does-phone.jpg)
 
 **Anatomy**
 
@@ -198,9 +201,9 @@ The window is a sheet from the bottom with a handle, at most the height of the s
 
 **Also consider**
 
-- Ask beside the button (`confirmations/ask-beside-the-button`): The question opens right at the button, small and near, and the page stays in view and in use. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/ask-beside-the-button.html)
-- Type its name (`confirmations/type-its-name`): The button stays locked until you have typed the name of the thing that will be gone. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/type-its-name.html)
-- Give everything a new home first (`confirmations/move-things-first`): What is inside must go somewhere before the container can be removed, and one step moves it and deletes the rest. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/move-things-first.html)
+- Ask beside the button (`confirmations/ask-beside-the-button`): The question opens right at the button, small and near, and the page stays in view and in use. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/ask-beside-the-button.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/ask-beside-the-button.jpg)
+- Type its name (`confirmations/type-its-name`): The button stays locked until you have typed the name of the thing that will be gone. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/type-its-name.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/type-its-name.jpg)
+- Give everything a new home first (`confirmations/move-things-first`): What is inside must go somewhere before the container can be removed, and one step moves it and deletes the rest. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/move-things-first.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/move-things-first.jpg)
 - bulk-actions/some-cannot (not in the index yet)
 - dialogs/one-thing-to-know (not in the index yet)
 
@@ -215,6 +218,7 @@ The question opens right at the button, small and near, and the page stays in vi
 - Costs: Room for one sentence only; Easy to do by habit, so it protects less than a window; One thing at a time, and it needs careful placing near the edges
 - Seen in: Ant Design has it as a component of its own, Popconfirm, for quick checks before an act
 - Live demo: https://mj1618.github.io/handfeel/web/overlays/confirmations/ask-beside-the-button.html (add `?state=done`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/ask-beside-the-button.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/ask-beside-the-button-phone.jpg)
 
 **Anatomy**
 
@@ -282,8 +286,8 @@ Stays beside the button, that is the point of it: same 300 px panel with 40 px b
 
 **Also consider**
 
-- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html)
-- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/say-what-it-does.html)
+- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
+- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/say-what-it-does.jpg)
 - popovers-tooltips/tiny-form (not in the index yet)
 
 ### 4. Type its name (`confirmations/type-its-name`)
@@ -297,6 +301,7 @@ The button stays locked until you have typed the name of the thing that will be 
 - Costs: Slow, and slower on a phone; Hard for people who spell, type or see with difficulty; One at a time only
 - Seen in: GitHub asks for the repository’s name before it deletes it, GitLab asks for the project’s name, IBM Carbon asks for the name when the impact is high, WorkOS asks for a typed phrase before a connection is deleted
 - Live demo: https://mj1618.github.io/handfeel/web/overlays/confirmations/type-its-name.html (add `?state=typing`, `?state=wrong`, `?state=unlocked`, `?state=long-name`, `?state=working`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/type-its-name.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/type-its-name-phone.jpg)
 
 **Anatomy**
 
@@ -370,8 +375,8 @@ A sheet from the bottom. The focus starts on Keep the show, not in the field, so
 
 **Also consider**
 
-- Wait, then gone (`confirmations/wait-then-gone`): It is switched off at once and erased on a named day, and until then anybody on the team sees it and can stop it. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/wait-then-gone.html)
-- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/say-what-it-does.html)
+- Wait, then gone (`confirmations/wait-then-gone`): It is switched off at once and erased on a named day, and until then anybody on the team sees it and can stop it. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/wait-then-gone.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/wait-then-gone.jpg)
+- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/say-what-it-does.jpg)
 - profile-security/leaving (not in the index yet)
 
 ### 5. Give everything a new home first (`confirmations/move-things-first`)
@@ -385,6 +390,7 @@ What is inside must go somewhere before the container can be removed, and one st
 - Costs: The longest of all: one decision for each kind of content; Needs destinations that can take the contents, and moving that can continue after a failure
 - Seen in: Google Workspace lets an admin transfer a user’s files and calendar to somebody else before the account is deleted, Shopify asks for a location to take over stock when another one is deactivated
 - Live demo: https://mj1618.github.io/handfeel/web/overlays/confirmations/move-things-first.html (add `?state=start`, `?state=ready`, `?state=split`, `?state=empty`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/move-things-first.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/move-things-first-phone.jpg)
 
 **Anatomy**
 
@@ -459,8 +465,8 @@ A sheet of nearly full height. Each choice moves under its row, the count stands
 **Also consider**
 
 - team-members/someone-is-leaving (not in the index yet)
-- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/say-what-it-does.html)
-- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html)
+- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/say-what-it-does.jpg)
+- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
 
 ### 6. Wait, then gone (`confirmations/wait-then-gone`)
 
@@ -473,6 +479,7 @@ It is switched off at once and erased on a named day, and until then anybody on 
 - Costs: Somebody must run it: reminders, a switched-off state, an erasure that happens on time; The thing lingers in lists for weeks; Needs a separate way for requests to erase at once
 - Seen in: GitLab marks a deleted project as pending, makes it read-only and erases it after 30 days, Notion holds deleted pages for a further period before they are gone, Google Workspace can bring back a deleted user for 20 days
 - Live demo: https://mj1618.github.io/handfeel/web/overlays/confirmations/wait-then-gone.html (add `?state=several`, `?state=last-day`, `?state=cancelled`, `?state=final`, `?state=asking`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/wait-then-gone.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/wait-then-gone-phone.jpg)
 
 **Anatomy**
 
@@ -546,8 +553,8 @@ The window is a sheet from the bottom. The notice stands first on the page, its 
 
 **Also consider**
 
-- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html)
-- Type its name (`confirmations/type-its-name`): The button stays locked until you have typed the name of the thing that will be gone. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/type-its-name.html)
+- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
+- Type its name (`confirmations/type-its-name`): The button stays locked until you have typed the name of the thing that will be gone. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/type-its-name.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/type-its-name.jpg)
 - profile-security/leaving (not in the index yet)
 
 ## Pitfalls

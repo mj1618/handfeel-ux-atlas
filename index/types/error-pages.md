@@ -376,15 +376,15 @@ Blocks stand one under the other in the usual order. A failed block may shrink t
 
 **The same job elsewhere**
 
-- phone: The same card with the same message; pulling the page down tries every failed part at once. See loading/piece-by-piece (not in the index yet)
+- phone: The same card with the same message; pulling the page down tries every failed part at once. See Piece by piece (`loading/piece-by-piece`): The important part comes first and each part stands on its own, so one failure does not take the page. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/piece-by-piece.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/piece-by-piece.jpg)
 - watch: The last value stays with its time, "$14.20, yesterday". No message, no button.
 - panel: The value is crossed out or shown as dashes with "No signal since 14:32", never as the last number without a time.
 
 **Also consider**
 
 - 500 page with retry and saved work (`error-pages/broken-try-again`): It admits the fault, shows that the work is kept, and goes on trying by itself, so the person can stay or leave. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/error-pages/broken-try-again.html), [picture](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/broken-try-again.jpg)
-- loading/piece-by-piece (not in the index yet)
-- Note in the section (`inline-messages/note-in-the-section`): A box between the heading of a section and its content, with a title, one line and one or two actions. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/note-in-the-section.html)
+- Piece by piece (`loading/piece-by-piece`): The important part comes first and each part stands on its own, so one failure does not take the page. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/piece-by-piece.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/piece-by-piece.jpg)
+- Note in the section (`inline-messages/note-in-the-section`): A box between the heading of a section and its content, with a title, one line and one or two actions. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/note-in-the-section.jpg)
 
 ### 5. Maintenance page with live status (`error-pages/down-for-work`)
 
@@ -514,7 +514,7 @@ Not separate options. Vary these yourself.
 
 - search-boxes (not in the index yet)
 - empty-states (not in the index yet)
-- loading (not in the index yet)
+- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel/index/types/loading.md)
 - Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
 - banners (not in the index yet)
 - share-dialogs (not in the index yet)
