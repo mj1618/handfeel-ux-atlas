@@ -24,7 +24,7 @@
   .row .is-said { color: var(--text-muted); } .is-said .ui-icon { color: var(--good); }
   .row.is-back { animation: back 2.4s var(--ease-out); } @keyframes back { 0%, 50% { background: var(--wash-accent); box-shadow: -8px 0 var(--wash-accent), 8px 0 var(--wash-accent); } }
   .row small.is-bad { color: var(--bad); white-space: normal; } .row__sum { display: none; }
-  @media (max-width: 640px) { .row { gap: var(--sp-3); } .row > .ui-num { display: none; } .row__sum { display: inline; } }
+  @media (max-width: 640px) { .row { gap: var(--sp-3); } .row > .ui-num { display: none; } .row__sum { display: inline; } .row__paid { display: none; } }
   /* The messages. Bottom left, because the row buttons are on the right. */
   .toasts { position: absolute; z-index: 50; left: 16px; bottom: 16px; width: 400px; }
   .toasts ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
@@ -33,19 +33,21 @@
   .toast > :is(.ui-icon, .ui-spinner) { flex: none; } .toast.ui-toast--warn > .ui-icon { color: var(--warn); } .toast.ui-toast--info > .ui-icon { color: var(--info); }
   .toast__text { flex: 1; min-width: 0; } .toast__text p { margin: 0; font-weight: var(--fw-medium); text-wrap: pretty; }
   .toast__text small { display: block; overflow: hidden; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); text-overflow: ellipsis; }
+  .toast__pair { display: flex; } .toast__pair > :first-child { overflow: hidden; text-overflow: ellipsis; } .toast__pair > :last-child { flex: none; white-space: pre; }
   .toast__text .ui-progress { margin-top: 7px; }
   .toast__acts { display: flex; gap: var(--sp-2); flex: none; }
   .toast--two { flex-wrap: wrap; row-gap: 8px; } .toast--two > .toast__acts { order: 9; flex-basis: 100%; padding-left: 30px; } .toast--two > .toast__text { flex-basis: 200px; }
   .toast--two > .ui-icon { align-self: flex-start; margin-top: 1px; } .toast--two small { white-space: normal; }
   @media (max-width: 640px) { .toasts { left: 10px; right: 10px; bottom: 10px; width: auto; } .toasts.is-over-keys { bottom: calc(var(--keys) + 8px); } }
-  .stage { --tall: 443px; }
+  .stage { --tall: 499px; }
   .stack__foot { display: flex; justify-content: space-between; gap: var(--sp-2); margin-top: var(--sp-2); } .stack__foot > .ui-btn { --_bg: var(--surface-float); box-shadow: var(--shadow); border-color: transparent; }
   .is-stack ol { position: relative; display: block; }
   .is-stack .toast { position: absolute; inset: auto 0 0; animation: none; transition: transform var(--dur-3) var(--ease-out), opacity var(--dur-2); transform-origin: bottom center; overflow: hidden; }
   .is-stack .toast.is-new { animation: arrive var(--dur-3) var(--ease-out); } @keyframes arrive { from { transform: translateY(24px); opacity: 0; } }
   .is-stack .is-behind > * { visibility: hidden; } .is-stack .is-far, .is-stack .is-gone { opacity: 0; visibility: hidden; }
   .is-stack .is-behind { outline: 1px solid var(--line-press); outline-offset: -1px; }
-  .is-stack::before { content: ""; position: absolute; inset: -10px; z-index: -1; border-radius: calc(var(--r-lg) + 8px); background: var(--bg); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity var(--dur-2); } .is-fanned::before { opacity: 1; pointer-events: auto; }
+  .is-stack::before { content: ""; position: absolute; inset: -10px; z-index: -1; border-radius: calc(var(--r-lg) + 8px); background: var(--bg); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity var(--dur-2); } .is-stack.has-foot::before { opacity: 1; pointer-events: auto; }
+  .is-stack.has-foot .toast.is-front { box-shadow: 0 0 0 1px var(--line); }
   .is-fanned .toast { box-shadow: 0 0 0 1px var(--line); }
 </style>
 </head>
@@ -72,7 +74,7 @@ let seq = 100, quietUntil = 0, settleTimer;
 let rowEnd = (o) => o.hold ? `<span class="slot is-said">${ui.icon('check', 'sm')}Paid</span>` : `<button class="ui-btn slot" data-do="pay" data-n="${o.n}" data-key="c${o.n}" aria-label="Mark paid, ${code(o.n)}">Mark paid</button>`;
 let rowNote = (o) => o.bad ? `<small class="is-bad">Not saved. ${o.bad}</small>` : `<small class="ui-num">${code(o.n)}<span class="row__sum">, ${o.sum}</span>, due ${o.due}</small>`;
 let extra = () => '';
-const rowHtml = (o, end) => `<li class="row${o.back ? ' is-back' : ''}" data-row="${o.n}"><span class="ui-two"><span title="${ui.escape(o.name)}">${ui.escape(o.name)}</span>${end ? `<small class="ui-num">${code(o.n)}<span class="row__sum">, ${o.sum}</span>, paid ${o.at}</small>` : rowNote(o)}</span><span class="ui-num">${o.sum}</span><span class="row__end">${end ?? rowEnd(o)}</span></li>`;
+const rowHtml = (o, end) => `<li class="row${o.back ? ' is-back' : ''}" data-row="${o.n}"><span class="ui-two"><span title="${ui.escape(o.name)}">${ui.escape(o.name)}</span>${end ? `<small class="ui-num">${code(o.n)}<span class="row__sum">, ${o.sum}</span>, <span class="row__paid">paid </span>${o.at}</small>` : rowNote(o)}</span><span class="ui-num">${o.sum}</span><span class="row__end">${end ?? rowEnd(o)}</span></li>`;
 function draw() {
   const key = document.activeElement?.dataset?.key, open = invoices.filter((o) => !o.paid || o.hold);
   $('#n-todo').textContent = todo().length; $('#n-paid').textContent = 20 - todo().length;
@@ -128,6 +130,8 @@ const canHover = matchMedia('(hover: hover)').matches;
 let held = false, finger = false, cameFrom = null, onLayout = () => {}, onLeave = null;
 const shout = (text) => { $('#urgent').textContent = ''; setTimeout(() => { $('#urgent').textContent = text; }, 60); setTimeout(() => { if ($('#urgent').textContent === text) $('#urgent').textContent = ''; }, 6000); };
 
+/* A long name gives way, an amount never does: "$1,28..." would be a wrong amount. */
+const subHtml = (text) => { const m = /^(.*)(, \$[\d,.]+)$/.exec(text); return m ? `<span class="toast__pair"><span>${ui.escape(m[1])}</span><span>${m[2]}</span></span>` : ui.escape(text); };
 const iconOf = (name) => name ? ui.icon(name) : '';
 /** slot: a new message takes the place of the old one in the same slot. ms: 0 stays. */
 function toast(o) {
@@ -143,7 +147,7 @@ function paint(t) {
   const { el } = t, was = el.contains(document.activeElement);
   el.className = `ui-toast toast ui-toast--${t.kind}${t.actions.length > 1 ? ' toast--two' : ''}`; el.style.animation = t.shown ? 'none' : ''; t.shown = true;
   el.innerHTML = `${t.busy ? '<span class="ui-spinner" aria-hidden="true"></span>' : iconOf({ bad: 'x-circle', warn: 'alert', info: 'info', back: 'undo', plain: 'send', none: '' }[t.kind] ?? 'check-circle')}
-    <div class="toast__text"><p>${ui.escape(t.text)}</p>${t.sub ? `<small class="ui-num" title="${ui.escape(t.sub)}">${ui.escape(t.sub)}</small>` : ''}${t.of ? `<progress class="ui-progress" max="${t.of}" value="${t.done}" aria-label="${ui.escape(t.text)}"></progress>` : ''}</div>
+    <div class="toast__text"><p>${ui.escape(t.text)}</p>${t.sub ? `<small class="ui-num" title="${ui.escape(t.sub)}">${subHtml(t.sub)}</small>` : ''}${t.of ? `<progress class="ui-progress" max="${t.of}" value="${t.done}" aria-label="${ui.escape(t.text)}"></progress>` : ''}</div>
     ${t.actions.length ? `<div class="toast__acts">${t.actions.map((a, i) => `<button type="button" class="ui-btn ui-btn--sm" data-act="${i}">${a.label}</button>`).join('')}</div>` : ''}
     ${t.close ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-act="x" aria-label="Close: ${ui.escape(t.text)}">${ui.icon('x', 'sm')}</button>` : ''}`;
   if (was) goBack(); onLayout();
@@ -209,16 +213,16 @@ wentBack = (n) => { toast({ slot: 'done', kind: 'back', text: backText({ ns: [n]
 /* ---------- This option ---------- */
 /* Every press leaves its own message with its own Undo. Folded they are one card high; fanned out they can all be read, and all clocks stop. */
 box.classList.add('is-stack'); box.insertAdjacentHTML('beforeend', '<div class="stack__foot" hidden><button type="button" class="ui-btn ui-btn--sm" id="fan" aria-expanded="false"></button><button type="button" class="ui-btn ui-btn--sm" id="closeall" hidden>Close all</button></div>');
-const foot = $('.stack__foot'), fan = $('#fan'), closeAll = $('#closeall'), GAP = 8, MOST = 6;
+const foot = $('.stack__foot'), fan = $('#fan'), closeAll = $('#closeall'), GAP = 8, most = () => Math.max(2, Math.min(6, Math.floor(($('.stage').clientHeight - 84) / 68))); // six, or as many as fit
 let pinned = false, fanned = false, offSince = 0;
 const order2 = () => [...list.children].map((el) => live.get(el)); // the newest first
 onLayout = () => {
-  const all = order2(); if (!all.length) { foot.hidden = true; pinned = fanned = false; box.classList.remove('is-fanned'); return; }
+  const all = order2(); if (!all.length) { foot.hidden = true; pinned = fanned = false; box.classList.remove('is-fanned', 'has-foot'); return; }
   let up = 0; const front = all[0]; all.forEach((t) => { t.el.style.height = ''; }); const h = all.map((t) => t.el.offsetHeight);
   all.forEach((t, i) => { const { el } = t; el.style.zIndex = 50 - i; el.classList.toggle('is-front', !i); el.classList.toggle('is-behind', !!i && !fanned); el.classList.toggle('is-far', i > 2 && !fanned); el.classList.toggle('is-gone', !!t.gone);
     el.style.transform = fanned ? `translateY(${-up}px)` : `translateY(${-i * 12}px) scale(${1 - Math.min(i, 3) * .045})`; if (!fanned && i) el.style.height = `${h[0]}px`; if (fanned) up += h[i] + GAP; });
   list.style.height = `${fanned ? up - GAP : h[0] + Math.min(all.length - 1, 2) * 12}px`;
-  const n = all.filter((t) => !t.gone).length; foot.hidden = all.length < 2; fan.textContent = pinned ? 'Show less' : `Show all ${n}`; fan.setAttribute('aria-expanded', pinned); closeAll.hidden = !fanned; box.classList.toggle('is-fanned', fanned);
+  const n = all.filter((t) => !t.gone).length; foot.hidden = all.length < 2; box.classList.toggle('has-foot', all.length > 1); fan.textContent = pinned ? 'Show less' : fanned ? 'Keep open' : `Show all ${n}`; fan.setAttribute('aria-expanded', pinned); closeAll.hidden = !fanned; box.classList.toggle('is-fanned', fanned);
 };
 function setFan(on) {
   if (on === fanned) return; fanned = on;
@@ -235,7 +239,7 @@ document.addEventListener('pointerdown', (e) => { if (pinned && !box.contains(e.
 /* While the fan is open nothing closes up: a message that is finished keeps its place, so the next Undo never slides under the pointer. */
 const nextFocus = (t) => { if (!t.el.contains(document.activeElement)) return; const all = order2(), i = all.indexOf(t), other = [...all.slice(i + 1), ...all.slice(0, i).reverse()].find((x) => !x.gone && !x.spent); other ? $('button', other.el).focus() : goBack(); };
 onLeave = (t) => { if (!fanned || order2().filter((x) => !x.gone).length < 2) return false; nextFocus(t); t.gone = true; onLayout(); return true; };
-answer = (a, silent) => { const all = order2(); if (all.length >= MOST) drop(all.at(-1)); a.toast = toast({ text: a.text, sub: a.sub, ms: 10000, actions: [{ label: 'Undo', run: () => takeBack(a) }] }); const { el } = a.toast; el.classList.add('is-new'); setTimeout(() => el.classList.remove('is-new'), 400); if (!silent && !told) { told = true; ui.say(`${a.text}. Press F6 to reach the messages.`); } };
+answer = (a, silent) => { const all = order2(); if (all.length >= most()) drop(all.at(-1)); a.toast = toast({ text: a.text, sub: a.sub, ms: 10000, actions: [{ label: 'Undo', run: () => takeBack(a) }] }); const { el } = a.toast; el.classList.add('is-new'); setTimeout(() => el.classList.remove('is-new'), 400); if (!silent && !told) { told = true; ui.say(`${a.text}. Press F6 to reach the messages.`); } };
 takeBack = (a) => {
   if (a.undone) return; a.undone = true; putBack(a.ns); ui.say(`${backText(a)}.`); const t = a.toast && live.has(a.toast.el) && !a.toast.gone ? a.toast : null, p = { kind: 'back', text: backText(a), sub: a.sub, actions: [], spent: true, ms: SHORT };
   if (t) { nextFocus(t); t.update(p); } else toast(p);

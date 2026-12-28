@@ -4,7 +4,7 @@
 One button opens all filters in a sheet; "Show 34 companies" applies them.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any list with several filters on a phone, and slow lists where each change costs a wait
 - Avoid when: There are one or two filters: put them on the page. Or people compare rows while they adjust
@@ -16,17 +16,17 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. On the page: a "Filters: 2" button, the choices in grey words beside it ("Customer, 10 to 100") and Clear all
+1. On the page: a "Filters: 2" button, Clear all, and the choices in grey words ("Customer · 10 to 100 employees"), on a line of their own on a phone
 2. The sheet: handle (phone), title, cross
 3. First the field with few values as buttons to press (Status)
-4. Then yearly value and employees, each with a bar chart of how the rows are spread, a slider with two ends, and the choice in words at the right of the title
+4. Then yearly value and employees, each with two number boxes at the right of the title, a bar chart of how the rows are spread, and a slider with two ends
 5. Then one row for each long field (Industry, City, Next call, Plan, Founded) with its current choice and an arrow
-6. A foot that is always in view: Clear all, and the main button "Show 34 companies"
+6. A foot that is always in view: Clear all (Clear, inside one field), and the main button "Show 34 companies"
 
 ## Flow
 
 1. Press Filters. The sheet opens with what is on now
-2. Press Trial, drag a slider end. The number on the button follows every step
+2. Press Trial, drag a slider end or type 50 in a number box. The number on the button follows every step
 3. Press City. The sheet turns into the list of 200 cities with a search line and a back arrow. The foot stays. Tick, then go back. The row now says "Leeds"
 4. Press "Show 34 companies". The sheet closes, the list changes once, the page is at the top and the focus is on the count
 5. Close with the cross, Escape, a pull down or a press outside: nothing changes. If there were changes, a message says "Closed. The list has not changed." and offers "Use the changes"
@@ -36,11 +36,12 @@ Rebuild it with the product's own components. Not tested yet.
 - The sheet works on a draft. The list behind it is never touched before the button
 - Two levels at most: the sheet, and one field. Nothing opens on top of it
 - Slider steps are uneven, finer where most rows are: £500, £1,000, £2,000 up to £50,000 and no limit. The two ends cannot meet
-- An end at the edge means no limit and is written that way: "£5,000 or less"
+- An end at the edge means no limit, and its number box is empty
 - If counting takes longer than about a third of a second the button says "Show companies" without a number, and still works. The number comes when it is known
 - Clear all empties the draft only. It takes the button to make it real
 - Values inside one field widen (software or retail). Different fields narrow (software and 11 to 50 employees).
 - Every change is written to the page address, so a reload, a bookmark or a sent link opens the same list. The address is replaced, not added to the history: Back leaves the page in one press.
+- The number boxes take any number, not only the slider steps, and the slider goes to the nearest step around it. A box marks its old number when it gets the focus, so typing replaces it. From larger than To is swapped when the box is left
 
 ## States
 
@@ -68,6 +69,7 @@ This is the phone form. The sheet covers all but the top 40 px and can be pulled
 - Slider ends are named "Employees, least" and "Employees, most" and read their value with the unit. The bar chart is hidden from screen readers
 - The new number is read out 600 ms after the last change
 - After Show the focus is on the count above the list
+- Number boxes are named "Employees from" and "Employees to". They are also the exact way for anybody who cannot drag
 
 ## Wording
 
@@ -89,3 +91,12 @@ This is the phone form. The sheet covers all but the top 40 px and can be pulled
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
+
+## Tested by agents, not by people
+
+- Feel: Calm on a phone. The number on the button says what comes before anything changes. On a wide screen it is a detour.
+- Reached 10 of 10 goals, 5.2 presses on average, ease 5.1 of 7
+- Easy: The count on the button after each choice; Same presses at both widths; Several filters, one change of the list
+- Hard: Taking one filter off needs the sheet again; The list is covered while choosing
+- Still open: Minor: one filter cannot be removed from the page itself. Chips above the list would solve it, at the price of more height.
+- Verdict: ship

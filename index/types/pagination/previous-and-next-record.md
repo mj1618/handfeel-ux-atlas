@@ -4,12 +4,12 @@
 From an open record, go straight to the next one, with "14 of 48" beside it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Reading results one after another: orders, applicants, tickets, articles, photos
 - Avoid when: People open one record and are done, or need to see several at once
 - Gains: No trip back to the list between two records; You see what comes next before you go; "14 of 48" says how much is left; One key per record
-- Costs: Does not replace the pages of the list itself; The filter and sort have to travel to the record page; A record opened from a link has no list, so the buttons have to go
+- Costs: Does not replace the pages of the list itself: it cannot reach a date or the oldest record alone; The filter and sort have to travel to the record page; A record opened from a link has no list, so the buttons have to go
 - Seen in: GOV.UK, Workday Canvas
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previous-and-next-record.html (add `?state=first`, `?state=last`, `?state=deleted-record`, `?state=opened-from-a-link`, `?state=long-name`, `?state=list`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/previous-and-next-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/previous-and-next-record-phone.jpg)
@@ -37,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A record that was deleted meanwhile keeps its place and says so. The positions of the others do not change.
 - Opened from a link, without a list: no position, no steps, and the way back says "All orders".
 - With unsaved changes, save or ask before the step.
+- The list shows the newest 100. Whoever stepped further finds the list longer, so the last order is still in it and marked.
 
 ## States
 
@@ -60,7 +61,7 @@ Previous and Next move to a bar at the bottom edge, half the width each, 48 px h
 ## Accessibility
 
 - The bar buttons and the blocks are two navigation landmarks with different names
-- After a step the record and position are read out: "Order 10875, Margaux Oyelaran, 15 of 48". The focus stays on the button
+- After a step the record and position are read out: "Order 10875, Margaux Oyelaran, 15 of 48". The focus stays on the button, or on the title when a key was used
 - From a block the focus goes to the title of the new record
 - The position is in the document title
 
@@ -81,3 +82,11 @@ Previous and Next move to a bar at the bottom edge, half the width each, 48 px h
 - [Numbered pages](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/numbered-pages.md): The list is cut into pages, and you press a number or Next.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
+
+## Tested by agents, not by people
+
+- Feel: By far the quickest way to read one after another. It goes nowhere else, so it needs a real list beside it.
+- Reached 6 of 10 goals, 2.4 presses on average, ease 4.6 of 7
+- Easy: Three orders in full took 2 presses, against 5 in every list; "15 of 48" and the name of the next customer are there before you go; The list came back scrolled to the last order read, tinted
+- Hard: No way to a date or to the first order: the list in the demo ends after the newest 100; On a phone the two named blocks and the bottom bar offer the same step twice
+- Verdict: ship

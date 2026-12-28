@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const say1 = () => {
       const r = readDate(word.value); heard.classList.remove('is-bad');
       heard.innerHTML = !word.value.trim() ? 'Write a day, or pick one below.' : r.either ? `<b>${short(r.either[0])}</b>. For ${short(r.either[1])}, pick it below.` : r.d && r.d < today && gap(today, r.d) < 0 ? `${short(r.d)} has passed.` : r.d ? `<b>${long(r.d)}</b>, ${away(r.d)}` : r.bad && !r.lost ? r.bad : 'Keep writing';
-      const d = r.d ?? r.either?.[0]; if (d && gap(today, d) >= 0) cal.set(d); else if (r.month && gap(today, r.month) > 0) cal.move(r.month);
+      const d = r.d ?? r.either?.[0]; if (d && gap(today, d) >= 0) cal.set(d); else { if (word.value.trim()) cal.unset(); if (r.month && gap(today, r.month) > 0) cal.move(r.month); } // nothing is marked for a word that is not a day
       return d && gap(today, d) >= 0 ? d : null;
     };
     word.addEventListener('input', say1);

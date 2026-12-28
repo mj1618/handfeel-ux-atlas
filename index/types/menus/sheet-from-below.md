@@ -93,8 +93,9 @@ This is the phone form. On a wide screen the same rows open as a dropdown menu a
 
 ## Tested by agents, not by people
 
-- Feel: Calm and roomy on a phone. The invoice is named on top, and Cancel is always in the same place.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 6.7 of 7
-- Easy: Rows of 52 px, hard to miss; Four ways to leave were tried and all changed nothing: Cancel, the dimmed page, pulling down, Escape; The question before Void stays in the same sheet
-- Hard: It hides the lower half of the list; Eleven rows are more than fit
+- Feel: Roomy and calm. The bill is named on top and Cancel is always in the same place.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.8 of 7
+- Easy: Large rows that are hard to miss; Cancel, the dimmed page, pulling down and Escape all leave without a change; The reason for a disabled row is in the row
+- Hard: Opening another sheet removes the last message, and its Undo with it; It covers the lower half of the list
+- Still open: Undo is lost as soon as the next sheet opens. Keep the message until it runs out.
 - Verdict: ship

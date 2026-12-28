@@ -4,12 +4,12 @@
 Type what you want in plain words; it becomes filters you can see and correct.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who know what they want and not what the fields are called, or many fields and rare visits
 - Avoid when: The same filter is needed every day, or a wrong reading would be costly and hard to notice
 - Gains: No fields to learn: one line sets three or four filters; The result is ordinary chips, so it can be checked and fixed by hand; Teaches the fields as a side effect
-- Costs: Slower than one press for simple filters, and there is a wait; It can misread, and people may not check; Needs a language model or a good set of rules, and a fallback when it is away
+- Costs: Slower than one press for simple filters, and there is a wait; It can misread or skip words, and people may not check; Needs a language model or a good set of rules, and a fallback when it is away
 - Seen in: Ramp (AI search on tables), Linear (filter with AI)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/ask-in-words.html (add `?state=understood`, `?state=asked`, `?state=nothing`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/ask-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/ask-in-words-phone.jpg)
@@ -42,7 +42,8 @@ Rebuild it with the product's own components. Not tested yet.
 - The sentence stays in the line, to be edited
 - If the reading fails or the service is away, keep the words and offer to look for them in the names
 - The address holds the filters, not the sentence, so a link does not depend on a second reading
-- In the demo a small set of fixed rules stands in for the language model
+- In the demo a small set of fixed rules stands in for the language model. It knows a limited number of phrases, and names what it does not know
+- Words that turn a value round (not, except, excluding, without) belong to the value behind them. Test them first: a missed "not" shows the exact opposite of the question
 
 ## States
 
@@ -89,3 +90,12 @@ The line fills the width and the keyboard's own key says Search. Long sentences 
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - [Sentence filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md): The filter is a readable sentence, and its underlined words are menus.
+
+## Tested by agents, not by people
+
+- Feel: Impressive when the words are known, and honest about the ones that are not. One still reads the chips each time.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.1 of 7
+- Easy: The hard goal in one sentence; Words that were not used are quoted, never dropped in silence; The result is ordinary chips
+- Hard: Which words work is found by trying; On a phone only half of a long question can be seen
+- Still open: The demo reads fixed phrases, and some were added because of this test. The results say nothing about how well a real language model would read them.; Minor: the line does not grow with a long question on a phone.
+- Verdict: ship-with-caveats

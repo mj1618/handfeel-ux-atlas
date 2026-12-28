@@ -78,6 +78,9 @@ function draw() {
 }
 function leave() { if (!on) return; on = false; draw(); }
 function read(id, by) { reading = id; [$('#info-t').textContent, $('#info-p').textContent] = NEWS[id]; ui.open('info', by); if (id === 'repeat') $('.dot').classList.remove('is-new'); }
+/* A double press opens a dialog once: for half a second the second press cannot close it or hit a button in it */
+let openedAt = 0; document.addEventListener('ui:open', () => { openedAt = performance.now(); }, true);
+for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => { if (e.detail && performance.now() - openedAt < 500 && e.target.closest?.('dialog')) { e.stopPropagation(); e.preventDefault(); } }, true);
 let closedAt = 0;
 for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => { if (performance.now() - closedAt < 500 && e.detail) { e.stopPropagation(); e.preventDefault(); } }, true); // the page moved up: a second press was meant for the cross
 document.addEventListener('click', (e) => {

@@ -7,7 +7,7 @@ One of 9 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Working through records: filling gaps, checking, updating
-- Avoid when: The form is long, or needs care and quiet
+- Avoid when: The form is long, or people mostly create new records. The panel is for changing what is there
 - Gains: Next record in one press, with saving included; You see where you are and what is left; The neighbours are there to compare with
 - Costs: The form is narrow; The list loses columns; Needs clear rules for unsaved changes
 - Seen in: Salesforce split view, Carbon Design System (side panel)
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A corrected record keeps its place in the list until the list is loaded again, even when it no longer fits the filter. Rows never jump while somebody works
 - The two buttons stay where they are. Only their words change
 - If nothing is missing, focus goes to the title, so the record is read out and nothing is changed by accident
+- A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
 
 ## States
 

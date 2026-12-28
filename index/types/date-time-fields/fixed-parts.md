@@ -88,8 +88,8 @@ Parts are 40 px high with number keys. When you can, use the system date and tim
 ## Tested by agents, not by people
 
 - Feel: Very quick to put one wrong figure right; stiff for anything else.
-- Reached 6 of 7 goals, 4.6 presses on average, ease 4.7 of 7
-- Easy: Four figures change the time and the cursor moves on alone; The line below says the hours worked at once
-- Hard: Nothing to choose from; Six Tab stops for each box; Parts are 33 px wide on a phone
+- Reached 10 of 10 goals, 5.9 presses on average, ease 4.9 of 7
+- Easy: One minute later was a press and an arrow key; One run of figures filled date and time; The line below says the hours worked at once
+- Hard: Emptying it took 13 presses or more; Nothing to choose from; Parts are 33 px wide on a phone, and there is no step without arrow keys
 - Still open: On a phone the smallest part is 33 px wide; use the system picker there where possible
 - Verdict: ship-with-caveats

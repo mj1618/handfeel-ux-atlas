@@ -144,7 +144,8 @@ function draw() {
   const q = $('q').value.trim(), role = $('role').value;
   const n = (r) => people.filter((p) => p.role === r).length;
   $('role').innerHTML = `<option value="">Any role</option>${Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${k === role ? ' selected' : ''}>${r.name}s (${n(k)})</option>`).join('')}${invites.length ? `<option value="invited"${role === 'invited' ? ' selected' : ''}>Invited (${invites.length})</option>` : ''}`;
-  $('seats').textContent = `${used().toLocaleString('en-AU')} of ${limit} seats used. An open invitation holds a seat. Viewers are free.`;
+  const over = used() - limit;
+  $('seats').textContent = `${over > 0 ? `${used().toLocaleString('en-AU')} seats used: ${limit} in your plan, ${over} extra at $${SEAT_PRICE} a month from the day they join.` : `${used().toLocaleString('en-AU')} of ${limit} seats used.`} An open invitation holds a seat. Viewers are free.`;
   const inv = invites.filter((i) => (!role || role === 'invited' || i.role === role) && ui.matches(i.email, q));
   const all = role === 'invited' ? [] : people.filter((p) => (!role || p.role === role) && ui.matches(`${p.name} ${p.email}`, q)).sort((a, b) => (a.id === me ? -1 : b.id === me ? 1 : rank[a.role] - rank[b.role] || a.name.localeCompare(b.name)));
   const pages = Math.max(1, Math.ceil(all.length / PER_PAGE)); page = Math.min(page, pages - 1);
@@ -207,7 +208,7 @@ $('m-more').addEventListener('click', (e) => {
   if (act === 'reset') ui.toast(`Password reset sent to ${x.email}`);
   if (act === 'cancel') { const at = invites.indexOf(x); invites.splice(at, 1); draw(); $('q').focus(); ui.toast(`Invitation to ${x.email} cancelled. The link no longer works.`, { action: 'Undo', onAction() { invites.splice(at, 0, x); draw(); } }); }
   if (act === 'suspend') { x.suspended = !x.suspended; draw(); back(x.id, 'more'); ui.toast(x.suspended ? `${first(x)} is suspended and signed out everywhere. Nothing was deleted.` : `${first(x)} can sign in again`, { action: 'Undo', onAction() { x.suspended = !x.suspended; draw(); } }); }
-  if (act === 'remove') ask(`Remove ${x.name}?`, `${first(x)} is signed out everywhere at once. ${owns(x) ? `${owns(x)} will have no owner.` : `What ${first(x)} made stays.`} You can bring ${first(x)} back for 30 days.`, 'Remove from team', () => { people = people.filter((p) => p !== x); draw(); $('q').focus(); ui.toast(`${x.name} was removed`, { action: 'Undo', onAction() { people.push(x); draw(); back(x.id, 'more'); } }); }, true);
+  if (act === 'remove') ask(`Remove ${x.name}?`, `${first(x)} is signed out everywhere at once. ${owns(x) ? `${owns(x)} stay in ${first(x)}’s name until you move them.` : `What ${first(x)} made stays.`} You can bring ${first(x)} back for 30 days.`, 'Remove from team', () => { people = people.filter((p) => p !== x); if (!people.some((p) => ui.matches(`${p.name} ${p.email}`, $('q').value.trim()))) $('q').value = ''; draw(); $('q').focus(); ui.toast(`${x.name} was removed`, { action: 'Undo', onAction() { people.push(x); draw(); back(x.id, 'more'); } }); }, true);
   if (act === 'leave') ask('Leave Larkfield Supplies?', 'You are signed out at once. To come back you need a new invitation from Marcus Webb.', 'Leave', () => { $('page').innerHTML = '<div class="ui-empty gone"><h3 tabindex="-1">You left Larkfield Supplies</h3><p>Marcus Webb has been told. To come back, ask for a new invitation.</p></div>'; $('page').querySelector('h3').focus(); }, true);
 });
 function ask(title, text, yes, fn, bad) { $('a-title').textContent = title; $('a-text').textContent = text; $('a-yes').textContent = yes; $('a-yes').className = `ui-btn ui-btn--${bad ? 'danger' : 'primary'}`; onYes = fn; ui.open('d-ask', document.querySelector(`[data-more="${target.id}"]`)); }

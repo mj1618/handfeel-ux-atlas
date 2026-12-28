@@ -4,19 +4,19 @@
 The usual filters sit in a row above the list; each button shows what is chosen.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Lists that everybody narrows by the same few fields: orders, invoices, bookings, contacts
 - Avoid when: There are more than about six filters, or the useful ones differ from person to person
 - Gains: Nothing to learn: the possible filters can be read before anything is pressed; One look at the row says why the list is short, with no second line of chips; Two presses to filter: open, choose
-- Costs: Takes a full row even when nobody filters; Falls apart beyond six buttons, and every new field asks for another one; A button grows when it is set, so the ones after it move sideways
+- Costs: Takes a full row even when nobody filters; Falls apart beyond six buttons, and a field without a button cannot be filtered at all; A button grows when it is set, so the ones after it move sideways
 - Seen in: Shopify Polaris (promoted filters, at most two or three), Shopify storefront themes (horizontal toolbar, for fewer than five filters), 24% of the shops Baymard measured
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/row-of-dropdowns.html (add `?state=some`, `?state=none`, `?state=no-match`, `?state=slow`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/row-of-dropdowns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/row-of-dropdowns-phone.jpg)
 
 ## Anatomy
 
-1. One row directly above the table: a search box for name or number (232 px), then the filters in the order people use them, then "Clear all"
+1. One row directly above the table: a search box for name or number (200 px), then the filters in the order people use them, then "Clear all"
 2. A filter that is off: a normal button with the field name and a small down arrow
 3. A filter that is on, in the same place: "Industry: Software" with a firmer border and a light fill. The arrow is replaced by a cross that clears only this filter
 4. The box under a button: search line (only with more than eight values), values with a tick box and a count, a foot with "Clear" and "Done"
@@ -37,7 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Applies at once, with no Apply button. Typed numbers apply 250 ms after the last key, the name search after 200 ms
 - The number beside a value is how many rows it would show with every other filter still on. The filter on its own field is left out of that sum, so ticking one industry does not turn the others to 0.
 - Values that are already chosen come first when the list opens. After that nothing moves while it is open, whatever is ticked.
-- One value is written out ("Software"). More are shortened to the first and a number ("Software +2")
+- One or two values are written out ("Software, Retail"). More are shortened to the first and a number ("Software +2"). All values but one reads as "not Lost"
 - Ranges include both ends. From larger than To is swapped when the field is left, without a complaint
 - Pressing the chosen range again takes it off
 - Long lists (200 cities) are ordered by how many rows they hold. The search matches anywhere in the word and marks what matched
@@ -57,14 +57,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: search box, each filter, its cross, Clear all
 - Enter or Space on a filter: opens its box
-- Up, Down: move through the values. Type to search in long lists
+- Up, Down: move through the values. Type to search in long lists, or to jump to a value in short ones
 - Enter (or Space in short lists): tick or untick
 - Escape: close and return to the button
 - /: jump to the name search
 
 ## On a phone
 
-The search box takes its own line. The filters stay one row that scrolls sideways, with the last one cut off so it is clear that there are more. A box opens from the bottom as a sheet with 48 px rows, a title and a cross. With more than five filters use one button and a sheet with a count instead.
+The search box takes its own line. The filters stay one row that scrolls sideways, with the last one cut off so it is clear that there are more. "Clear 2" stands first, then the filters that are on, then the rest, and the row goes back to its start after a change, so what is on is seen without a swipe. A box opens from the bottom as a sheet with 48 px rows, a title and a cross. With more than five filters use one button and a sheet with a count instead.
 
 ## Accessibility
 
@@ -92,3 +92,12 @@ The search box takes its own line. The filters stay one row that scrolls sideway
 - [Quick filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/one-press-chips.md): Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
 - [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
 - [Column header filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/in-the-column-heads.md): Press a column heading to sort or filter that column, as in a spreadsheet.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to work out: read the row, press the field, tick. The row itself then says why the list is short.
+- Reached 10 of 10 goals, 4.7 presses on average, ease 5.6 of 7
+- Easy: The first press was right for every goal; Set filters read as field and value: "Employees: 50 or fewer"; The empty list names the filter to take out and how many companies come back
+- Hard: Leaving a value out means ticking all the others; On a phone the fields at the end of the row take one or two swipes
+- Still open: Minor: with three long filters set, the row breaks into two lines at 768 px.
+- Verdict: ship

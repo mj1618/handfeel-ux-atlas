@@ -9,13 +9,13 @@ Rebuild it with the product's own components.
 - Best for: Most products that anybody may join
 - Avoid when: Somebody has to approve the account, or the person was invited and you know most of the answers
 - Gains: Shortest way in for a stranger; Works with password managers and providers; Nothing to learn
-- Costs: Asks before it has given anything; The email is not proven yet, so a typo has to be caught later; Everybody starts alone, also when their team is here. A line of advice is all it can offer; A reload empties both fields
+- Costs: Asks before it has given anything; The email is not proven yet, so a typo has to be caught later; Everybody starts alone, also when their team is here. A line of advice is all it can offer; A reload keeps the email, but the password has to be typed again
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/one-short-form.html (add `?state=weak-password`, `?state=exists`, `?state=no-email`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/one-short-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/one-short-form-phone.jpg)
 
 ## Anatomy
 
-1. Left half: the form, 344 px wide, centred in height. Right half: a small look at the product, decoration only
+1. Left half: the form, 344 px wide, starting at the same height in every state, so nothing jumps when an error appears. Right half: a small look at the product, decoration only
 2. Mark and name of the product
 3. Title ("Create your account") and one line with what it does and what it costs
 4. Email field
@@ -47,6 +47,8 @@ Rebuild it with the product's own components.
 - Change corrects the address and sends a new link. The old link stops working
 - Where the person came from (a shared invoice, a pricing plan) is remembered, and that is where they land
 - Sign in keeps an address that is typed already. With none it asks for it: an email field above the password, and a way back to creating an account
+- The email is kept in the browser tab through a reload, the password never. Back in the browser goes from sign-in to the form, not off the page
+- A second quick press on a button that opens a dialog does not close the dialog again
 
 ## States
 
@@ -74,7 +76,7 @@ The picture is left out. One column, controls 44 px high, field text 16 px so th
 - autocomplete: username for the email, new-password for the password, current-password once it is sign-in
 - The verdict is announced 0.9 seconds after the last letter, not at every letter. The bar is hidden from screen readers
 - When the page becomes sign-in, focus goes to the password and the change is announced
-- After signing up, focus goes to the title of the new page
+- After signing up, focus goes to the title of the new page. After a task is done it goes to the next task
 
 ## Wording
 
@@ -99,9 +101,9 @@ The picture is left out. One column, controls 44 px high, field text 16 px so th
 
 ## Tested by agents, not by people
 
-- Feel: Quick and expected. The password line explains itself, and a known email turns into sign-in without scolding.
-- Reached 6 of 10 goals, 2.7 presses on average, ease 5 of 7
-- Easy: Both fields and all ways in fit one phone screen; A weak password is refused with the reason; A known email changes the page into sign-in
-- Hard: Finding colleagues: the page can only say to ask them; A reload loses what was typed
+- Feel: Fast and familiar. The line under the password says why a weak one is weak, and a known email simply becomes sign-in.
+- Reached 8 of 10 goals, 2.6 presses on average, ease 5.4 of 7
+- Easy: Two fields, everything fits one phone screen; A wrong address or password is explained in words, beside the field; A known email leads to sign-in with the address filled in
+- Hard: Colleagues: the page can only say to ask them for an invitation; A password with the product's name is refused, which surprises before the reason is read
 - Still open: The demo accepts any password of 8 characters or more for an existing account
 - Verdict: ship

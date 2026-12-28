@@ -181,7 +181,7 @@
     answer: (b) => ui.open('d-answer', b), print: () => window.print(),
     call: () => toast(`${who(job.contact)}, ${job.phone}`, { kind: 'info', action: 'Copy number', onAction: () => navigator.clipboard?.writeText(job.phone).catch(() => {}) }),
     write: () => change((j) => { j.told = true; tell('out', 'Told Tomas the laptop can be picked up.'); }, 'Message sent to Tomas', '#next h2', false),
-    order: () => change((j) => { j.card = true; if (j.step === 'agreed') j.step = 'ordered'; tell('note', 'Ordered one memory module. Expected Wed 18 March.'); }, 'Memory module ordered, expected Wed 18 March'),
+    order: (b) => change((j) => { j.card = true; if (j.step === 'agreed') j.step = 'ordered'; tell('note', 'Ordered one memory module. Expected Wed 18 March.'); }, 'Memory module ordered, expected Wed 18 March', b?.dataset?.then ?? '#next h2'),
     archive: () => change((j) => { j.archived = true; }, 'Job archived', 'h1'), restore: () => change((j) => { j.archived = false; }, 'Job is back', 'h1'),
     copy: () => { navigator.clipboard?.writeText(location.href).catch(() => {}); toast('Link copied'); }
   };
@@ -197,6 +197,9 @@
     const head = small ? (low ? `<b>${who(e.by)}</b> ${text[0].toLowerCase()}${text.slice(1)}` : e.kind === 'call' ? text : `<b>${who(e.by)}</b> ${text}`) : `<b>${who(e.by)}</b>${HEADS[e.kind] ? ` <span class="ui-muted">${HEADS[e.kind]}</span>` : ''}`;
     return `<article class="ev ev--${e.kind}${small ? ' ev--small' : ''}${e.t === 'just now' && e === job.story[0] ? ' is-new' : ''}">${small ? icon(ICONS[e.kind]) : face(e.by)}<div class="ev__h">${head}</div><time>${when}</time>${small ? '' : `<div class="ev__b">${text}</div>`}${e.shots ? `<div class="ev__b shots">${e.shots.map(shot).join('')}</div>` : ''}</article>`;
   }
+
+  /* the one part that is missing */
+  const moduleAt = () => job.card ? 'One here, one due Wed 18 March' : job.step === 'refused' ? 'One here, no more needed' : 'One here, one to order', canOrder = () => !job.card && !job.archived && job.step !== 'refused';
 
   /* ---- this option ---- */
   /* a note for the team; what is typed survives a redraw */
@@ -228,7 +231,7 @@
     $('#strip').innerHTML = ORDER().map((k) => { const [l, v, sub, pop, tone] = F[k]; return `<button class="cell${tone ? ` cell--${tone}` : ''}" id="c-${k}" ${pop ? `data-ui-popover="pop-${k}"` : `data-retry${money_ === 'wait' ? ' aria-busy="true"' : ''}`}><span class="cell__l">${tone === 'bad' ? icon('alert', 'sm').replace('class="', 'style="margin:0" class="') : ''}${l}${icon(pop ? 'chevron-down' : 'refresh', 'sm')}</span><span class="cell__v">${h(v)}</span><span class="cell__s">${sub}</span></button>`; }).join('');
     $('#pops').innerHTML = ORDER().filter((k) => F[k][3]).map((k) => `<div class="ui-popover${k === 'wanted' && !job.archived ? ' ui-popover--cal' : ''}" popover id="pop-${k}" aria-label="${F[k][0]}"><div class="ui-stack">${F[k][3]}</div></div>`).join('');
     $('#jot').innerHTML = jot(); $('#last').innerHTML = job.story.slice(0, all ? 99 : 3).map((e) => entry(e, e.t === 'just now' ? e.t : day(e.d).slice(4))).join(''); $('#all').textContent = all ? 'Show the last 3' : `Show all ${job.story.length}`; $('#all').hidden = job.story.length <= 3; $('#all').setAttribute('aria-expanded', all);
-    $('#rest').innerHTML = [['Fault', h(job.fault)], ...(late ? [['Assigned to', who(job.carer)]] : []), ['Contact', `${who(job.contact)}<br><a class="ui-link" href="mailto:${h(job.email)}">${h(job.email)}</a>`], ['Serial number', job.serial], ['Warranty', job.warranty], ['Condition', h(job.condition)], ['Repaired before', 'Screen, October 2024. Charger, June 2022.'], ['Came in', `${day(job.arrived)}, taken in by Dev`]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+    $('#rest').innerHTML = [['Fault', h(job.fault)], ['Parts', `<span id="parts-now" tabindex="-1" style="outline:0">Memory module: ${late ? 'one here, one due Fri 20 March' : moduleAt()[0].toLowerCase() + moduleAt().slice(1)}</span>${canOrder() ? '<br><button class="ui-btn ui-btn--sm" style="margin-top:6px" data-do="order" data-then="#parts-now">Order the module</button>' : ''}`], ...(late ? [['Assigned to', who(job.carer)]] : []), ['Contact', `${who(job.contact)}<br><a class="ui-link" href="mailto:${h(job.email)}">${h(job.email)}</a>`], ['Serial number', job.serial], ['Warranty', job.warranty], ['Condition', h(job.condition)], ['Repaired before', 'Screen, October 2024. Charger, June 2022.'], ['Came in', `${day(job.arrived)}, taken in by Dev`]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   }
   const put = (k, v, name, say) => { ui.close(`pop-${k}`); change((j) => { tell('change', `changed ${name} from ${say(j[k]) || 'nothing'} to ${say(v)}`); j[k] = v; if (k === 'shelf') since = 'Moved just now'; }, `${name}: ${say(v)}`, `#c-${k}`); };
   $('#pops').addEventListener('change', (e) => { if (e.target.id === 's-shelf' && e.target.value) put('shelf', e.target.value, 'Location', (v) => v); if (e.target.id === 's-carer' && e.target.value) put('carer', e.target.value, 'Assigned to', (v) => v && who(v)); });

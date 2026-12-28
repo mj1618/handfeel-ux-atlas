@@ -80,7 +80,7 @@ One column: text box, role, then the groups. The bar with the cost and a full-wi
 ## The same job elsewhere
 
 - phone: Pick people from the contacts as removable chips instead of pasting text. See [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
-- desktop: For hundreds with teams and roles in columns: import a file and match its columns.
+- desktop: For hundreds with teams and roles in columns: import a file and match its columns. See [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
 
 ## Also consider
 

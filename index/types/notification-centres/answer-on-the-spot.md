@@ -96,5 +96,5 @@ The answers are under the question, wide and 44 px high: yes and no side by side
 - Reached 10 of 10 goals, 1.2 presses on average, ease 5.3 of 7
 - Easy: One press approved the leave, and the row said so in place; A second quick press did no harm; Declining offers two usual reasons, and typed words survive Escape
 - Hard: Everything that is only news is far down, most of all on a phone; Five questions with buttons fill a screen
-- Still open: Not tried with a long list of questions: the demo has five; Pressing Enter twice slowly on Approve gives the answer and then takes it back, because focus moves to Undo
+- Still open: Not tried with a long list of questions: the demo has five; Pressing Enter twice on Approve gives the answer and then takes it back, because focus moves to Undo
 - Verdict: ship

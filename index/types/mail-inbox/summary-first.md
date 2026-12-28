@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: People who get far more than they can read and open the inbox to find out what to do.
 - Avoid when: A missed message has serious results, or messages may not be sent to a language model.
-- Gains: Answers "what do I have to do?" without opening anything; Due dates decide the order, not arrival; Replies start from a suggestion
+- Gains: Answers "what do I have to do?" without opening anything; Due dates decide the order, not arrival; Replies start from a suggestion; Newsletters and receipts go in one press for each group
 - Costs: Can be wrong or leave something out; People have to check it until they trust it; Takes seconds and money to write, and needs a fallback; Things that are not a task, such as an advert, are far down the page
 - Seen in: Gmail (AI Inbox, in beta when checked)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/summary-first.html (add `?state=empty`, `?state=loading`, `?state=error`)
@@ -41,7 +41,7 @@ Rebuild it with the product's own components.
 - Every message is counted somewhere on the page, so nothing disappears silently.
 - If writing fails, show the plain list at once.
 - After something is put away, another press to put away is ignored for 400 ms, and holding E archives one message only.
-- After a message is put away the page stays where it was, with focus on the next line.
+- After Done, Later or "Not something for me" the page stays where it was, with focus on the line next to it. The same goes for a group you archive.
 
 ## States
 
@@ -52,12 +52,13 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- J, K: next, previous thing to do
+- J, K: next, previous line, also under "Not sure about these"
 - R: see the suggested reply
 - E: done
 - O: open the message
 - A: switch between summary and messages
 - /: search all messages
+- Z: undo, again for the step before
 
 ## On a phone
 
@@ -89,9 +90,9 @@ One column. The reply button sits under its line, the message opens as a full sc
 
 ## Tested by agents, not by people
 
-- Feel: The answer is on top of the page. You mostly decide, and seldom read.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 5.8 of 7
-- Easy: The message with a deadline at 10:30 was the first line, in red; The reply was already written and only needed a press
-- Hard: The advert is in a closed group at the bottom of a long page; The demo shows a perfect summary. A real one makes mistakes
+- Feel: The page answers the question before you ask it. You decide more than you read.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.1 of 7
+- Easy: Who needs an answer today: no press at all, at both widths; Saying yes took 2 presses, because the reply was already written; One press for all the newsletters
+- Hard: The newsletters are at the very end of a long page; Later is behind the three dots
 - Still open: Quality of the summary was not tested, because its text is written into the demo; Search takes one extra press, under Messages
 - Verdict: ship-with-caveats

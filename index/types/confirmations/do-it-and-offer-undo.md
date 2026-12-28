@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Page title with a button at its right, "Deleted projects" and a count
 2. Table: checkbox, name with owner below, due date, number of tasks, a bin button at the end of the row
 3. After a deletion the row keeps its place and height and becomes one line: name, the word "deleted", then an Undo button straight after the words
-4. For several at once, a dark bar in the place of the table head: "3 projects deleted." with Undo all at its right
+4. For several at once, a dark bar in the place of the table head: "3 projects deleted." with Undo all at its right (Undo when only one could go)
 5. A drawer from the right, "Deleted projects": each with its number of tasks, when and by whom it was deleted, the day it is erased, and Restore
 
 ## Flow
@@ -89,9 +89,9 @@ The table becomes a two-line list with a 40 px bin that takes touches in 44 px. 
 
 ## Tested by agents, not by people
 
-- Feel: The fastest by far. Nothing moves, and Undo sits where you are already looking.
-- Reached 8 of 10 goals, 1.8 presses on average, ease 5.7 of 7
-- Easy: One press to delete and one to take it back; The row keeps its height, so no other bin slides under the pointer; After the line has closed, the project is still in Deleted projects for 30 days
-- Hard: It never says who else is affected; On a phone a long name is cut off in the Undo line
+- Feel: The quickest, and the calmest too, because nothing is final.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 6 of 7
+- Easy: One press to delete, one to take it back, and the list never moves; Cmd+Z or Ctrl+Z works as well; After the line has closed, Restore is in the drawer for 30 days
+- Hard: Says nothing about the people affected; With several deleted rows, each Undo stands at a different place because it follows the name; A long name is cut short in the line on a phone
 - Still open: The failed state is shown as it looks afterwards. The demo does not play the row going away and coming back.
 - Verdict: ship

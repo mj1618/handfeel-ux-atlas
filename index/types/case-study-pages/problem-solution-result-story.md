@@ -92,3 +92,4 @@ One column in this order: title, sentence, the three short parts as rows, pictur
 - [Results-first case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/results-first-case-study.md): Three large figures come first; charts and text below explain each one.
 - [Implementation timeline case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/implementation-timeline-case-study.md): Shows the switch week by week: what was done, by whom, and what went wrong.
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
+- [Selected case studies](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/selected-case-studies.md) in Portfolio pages: Three to five projects told in full on the page, each beside a large picture.

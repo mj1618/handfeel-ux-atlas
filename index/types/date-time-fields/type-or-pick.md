@@ -95,8 +95,7 @@ Same field, 44 px high with 16 px text. The calendar opens under it with 44 px d
 ## Tested by agents, not by people
 
 - Feel: Write it any way and it answers with the full weekday; the calendar is one press away.
-- Reached 7 of 7 goals, 3.3 presses on average, ease 6.4 of 7
-- Easy: Any way of writing a date that was tried was read or questioned; The error says what is true of the month: February has 28 days
-- Hard: 3/4 was read as next April and refused as too far ahead, which takes a second look; The month moves one at a time
-- Still open: On a phone the demo keeps the space of the open calendar after a date is picked
+- Reached 10 of 10 goals, 2.7 presses on average, ease 6.7 of 7
+- Easy: 25 may, 6/7, in 2 weeks and next fri were all read or questioned; 6/7 gave two buttons with real dates instead of a guess; The reason stands under the box: June has 30 days
+- Hard: The month moves one at a time, so a date far off is better typed; While the calendar is open it covers the line that reads the date back, and repeats it at its foot
 - Verdict: ship

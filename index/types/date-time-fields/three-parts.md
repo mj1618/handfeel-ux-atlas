@@ -88,7 +88,7 @@ The same three boxes in one row. Day and year bring up number keys; the month ke
 ## Tested by agents, not by people
 
 - Feel: Plain and certain for a date you know by heart; no help at all for one you do not.
-- Reached 5 of 7 goals, 4.9 presses on average, ease 4.7 of 7
-- Easy: Nothing to guess about the order; The age makes a wrong year easy to see; Only the wrong box is marked
-- Hard: No way to see a weekday or a month; Three boxes to visit with a finger
+- Reached 10 of 10 goals, 5.5 presses on average, ease 5.8 of 7
+- Easy: 1931 was no harder than last year; The age makes a wrong year easy to see; Only the wrong box is marked
+- Hard: Three boxes to visit, and on a phone each needs its own tap; Nothing to look through; Three boxes to empty one by one
 - Verdict: ship

@@ -68,7 +68,7 @@
   ],
   "rows": {
    "numbered-pages": [
-    "Type a page number",
+    "Type a page; a date takes guesses",
     "Page number and address",
     "Exact range and total",
     "Within one page",
@@ -84,7 +84,7 @@
     "Medium: Back must work"
    ],
    "next-and-previous": [
-    "Go to a day",
+    "Type a day or a month",
     "The address holds a row",
     "Dates only, or a limit",
     "Within one page",
@@ -92,7 +92,7 @@
     "Small, and fast on large data"
    ],
    "previous-and-next-record": [
-    "No, one at a time",
+    "No, needs a list beside it",
     "The list marks the last one",
     "14 of 48",
     "No, one at a time",
@@ -124,6 +124,7 @@
   "Back from a detail page lands at the top of the list. This is the most common complaint about load more and infinite scroll.",
   "A filter or a new order keeps the old page number and shows an empty page. Always go to the start.",
   "The Next button moves when page 9 becomes page 10, so the second press hits something else.",
+  "\"3 new orders\" slides in above the rows and pushes everything down, just as somebody presses Next. Give it a place that is always free.",
   "A pager with a single page. Leave it out and show only the total.",
   "Infinite scroll above a footer: nobody can reach the footer.",
   "Select all, when only this page is selected and nobody says so.",
@@ -239,7 +240,8 @@
     "costs": [
      "Rows on two pages cannot be compared",
      "Needs an exact total, which is slow on very large data",
-     "New rows at the front push others to the next page"
+     "New rows at the front push others to the next page",
+     "Finding a date means guessing pages: three to four jumps to one month in 1,248 orders"
     ]
    },
    "seenIn": [
@@ -256,7 +258,7 @@
      "Right in the bar: Previous, the numbers, Next",
      "Up to 7 pages: all numbers. More: always seven places. Near the start 1 2 3 4 5 … 250, in the middle 1 … 120 121 122 … 250, near the end 1 … 246 247 248 249 250",
      "The gap is a button. It opens a small panel \"Go to page [ ] of 250\"",
-     "Compact form for a narrow panel: arrow, \"Page 3 of 250\", arrow. The text is the button for the same panel"
+     "Compact form for a narrow panel: arrow, \"Page 3 of 250\" with a small arrow down, arrow. The text is the button for the same panel, and the arrow down shows that"
     ],
     "flow": [
      "Press Next: the next number is marked at once, the rows follow, the list goes to its top, and Next is still under the pointer.",
@@ -273,14 +275,15 @@
      "One page only: no pager, just the total.",
      "While a page loads the old rows stay. After 1 second they turn into grey rows of the same number, so the pager does not jump. A page seen before is shown at once.",
      "If several pages are pressed quickly, only the last one is shown.",
-     "A page number typed outside the range is refused: \"Pages go from 1 to 250\"."
+     "A page number typed outside the range is refused: \"Pages go from 1 to 250\".",
+     "A press anywhere on a row opens the order, not only on the name."
     ],
     "states": [
      "First, middle and last page; the last can be short",
      "Up to seven pages: no gap",
      "One page: no pager",
      "Slow: old rows, after 1 second grey rows",
-     "Failed: \"Page 121 did not load. Try again, or go to another page.\" in place of the rows; the pager keeps working",
+     "Failed: \"Page 121 did not load. Try again, or go to another page.\" in place of the rows; the pager stays where it was and keeps working",
      "A page that is gone: the last page, with \"There is no page 260 any more. This is the last one, page 250.\""
     ],
     "keyboard": [
@@ -398,7 +401,8 @@
      "One load at a time. A second press does nothing.",
      "A new filter starts again with the first batch.",
      "Ask the server for \"6 after this one\", not for \"batch 3\". Then nothing comes twice when a new row was added in front.",
-     "Fewer rows than one batch: no button and no bar."
+     "Fewer rows than one batch: no button and no bar.",
+     "A press anywhere on a row opens the order, not only on the name."
     ],
     "states": [
      "Start: the first batch",
@@ -503,15 +507,15 @@
    "spec": {
     "anatomy": [
      "Above the table: the total. Exact up to 1,000, above that \"More than 1,000 orders\". Beside it \"Go to a day\" and the filter",
-     "Only when there are any: a button \"Show 3 new orders\" above the rows",
+     "Only when there are any: a button \"Show 3 new orders\" in the free part of the top row, next to the total, so nothing below it moves",
      "The table, newest first. 25 rows is a good default; the demo shows 5",
      "Under it: Newer and Newest at the left, the span in the middle, \"5 Aug, 12:41 pm to 3 Aug, 1:08 pm\", Older at the right"
     ],
     "flow": [
      "The newest rows are shown. Press Older: the next ones, from the top of the list.",
      "Press Newer to come back, or Newest to go straight to the front.",
-     "Type \"14 dec\" under Go to a day: the list starts with the last order of that day.",
-     "New orders arrive: a button above the rows counts them. Nothing moves until it is pressed. The added rows are marked New.",
+     "Type \"14 dec\" under Go to a day: the list starts with the last order of that day. \"march 2025\" and \"2025\" work too, and start with the last order of that month or year.",
+     "New orders arrive: a button in the top row counts them. Nothing moves until it is pressed. The added rows are marked New.",
      "Open an order and go back: the same rows, the same place, the row tinted."
     ],
     "behaviour": [
@@ -521,22 +525,24 @@
      "The newest page is always full, so going back to it can repeat a few rows of the page after it.",
      "Look for new rows every 30 seconds, and only tell on the newest page.",
      "Stop counting at 1,000 (or 10,000). A filter that brings the number below that shows the exact total.",
-     "A day without orders starts at the nearest day before it. A day before the first order: \"There are no orders before 1 Jan 2020\".",
-     "A new filter starts at the newest."
+     "A day without orders starts at the nearest day before it. A day before the first order goes to the oldest page and says \"The first order was on 20 Nov 2023\".",
+     "A new filter starts at the newest.",
+     "A day that makes no sense is explained right under the box: \"Write it like 14 Dec 2026, or Dec 2026\". The list stays.",
+     "A press anywhere on a row opens the order, not only on the name."
     ],
     "states": [
-     "Newest, middle, oldest; the oldest adds \"That is the oldest order.\"",
+     "Newest, middle, oldest; the oldest adds \"That is the oldest order.\" under the buttons, so they do not move",
      "New orders: the button \"Show 3 new orders\"",
      "Known total: \"48 unpaid orders\"",
      "Slow: the old rows stay for 1 second, then grey rows",
-     "Failed: \"These orders did not load. Your place in the list is kept.\" with Try again"
+     "Failed: \"These orders did not load. Your place in the list is kept.\" with Try again; the buttons stay where they were"
     ],
     "keyboard": [
      "Tab: Newer, Newest, Older",
      "Enter: goes there and keeps the focus on the button, so Enter again goes on",
-     "In the date box: 24/12, 24 dec, thu and -14 all work, Enter goes"
+     "In the date box: 24/12, 24 dec, thu, dec 2025 and 2025 all work, Enter goes"
     ],
-    "phone": "The span sits above two buttons that share the width, 48 px high. Newest is left out; the filter or Newer leads back. Rows have two lines.",
+    "phone": "The span sits above two buttons that share the width, 48 px high. Newest is left out; the filter or Newer leads back. The button for new rows is shortened to \"3 new orders\" and sits at the right of the total. Rows have two lines.",
     "a11y": [
      "A navigation landmark named \"Newer and older orders\"",
      "The span is read out after every step",
@@ -617,7 +623,7 @@
      "One key per record"
     ],
     "costs": [
-     "Does not replace the pages of the list itself",
+     "Does not replace the pages of the list itself: it cannot reach a date or the oldest record alone",
      "The filter and sort have to travel to the record page",
      "A record opened from a link has no list, so the buttons have to go"
     ]
@@ -646,7 +652,8 @@
      "At the first record Previous has no effect, at the last Next. The next block is then replaced by \"That is the last of 48\" and Back to the list.",
      "A record that was deleted meanwhile keeps its place and says so. The positions of the others do not change.",
      "Opened from a link, without a list: no position, no steps, and the way back says \"All orders\".",
-     "With unsaved changes, save or ask before the step."
+     "With unsaved changes, save or ask before the step.",
+     "The list shows the newest 100. Whoever stepped further finds the list longer, so the last order is still in it and marked."
     ],
     "states": [
      "Middle, first, last",
@@ -664,7 +671,7 @@
     "phone": "Previous and Next move to a bar at the bottom edge, half the width each, 48 px high. The way back and \"14 of 48\" stay at the top. The two blocks stack.",
     "a11y": [
      "The bar buttons and the blocks are two navigation landmarks with different names",
-     "After a step the record and position are read out: \"Order 10875, Margaux Oyelaran, 15 of 48\". The focus stays on the button",
+     "After a step the record and position are read out: \"Order 10875, Margaux Oyelaran, 15 of 48\". The focus stays on the button, or on the title when a key was used",
      "From a block the focus goes to the title of the new record",
      "The position is in the document title"
     ],
@@ -860,5 +867,302 @@
  "path": "web/navigation/pagination",
  "doc": "index/types/pagination.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option",
+  "date": "2026-12-28",
+  "tester": "Claude, web test agent (not the builder)",
+  "goals": [
+   "Show me the sales that come after the ones on my screen",
+   "Hard: get me to a sale from about March 2025",
+   "Show me the very first sale we ever made",
+   "Look at one sale from a little further down, then put me back exactly where I was",
+   "Read three sales in full, one straight after another"
+  ],
+  "options": {
+   "numbered-pages": {
+    "feel": "Solid and familiar. Next stays under the pointer and the last page is one press away. A date is a guessing game.",
+    "easy": [
+     "The oldest order took one press on a desktop: the last number",
+     "After an order was read, Back showed the same page with that row tinted. A reload kept the page too",
+     "A number that does not exist is refused with the allowed range, and the list stays"
+    ],
+    "hard": [
+     "March 2025 took three or four guesses at a page number, three presses each",
+     "On a phone there is no button for the last page: open the panel and type 250",
+     "Two quick presses on Next go two pages on"
+    ],
+    "openIssues": [],
+    "verdict": "ship",
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 4.5,
+     "wrongTurns": 1,
+     "firstPressRight": 10,
+     "ease": 5.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 4.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 4.6,
+       "wrongTurns": 1,
+       "firstPressRight": 5,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "load-more": {
+    "feel": "One large button and nothing to think about, as long as what you want is near the top.",
+    "easy": [
+     "New rows start where the button was, tinted, and the page does not move",
+     "Back and reload brought the same number of rows and the same place",
+     "A double press loads one batch, not two"
+    ],
+    "hard": [
+     "Given up on March 2025 and on the first order in one attempt: ten loads in all 1,248 orders had only reached mid December 2026",
+     "Each load on a phone needs a scroll of about one screen before the next press"
+    ],
+    "openIssues": [],
+    "verdict": "ship",
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 6.8,
+     "wrongTurns": 0,
+     "firstPressRight": 6,
+     "ease": 4.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 6.8,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 6.8,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4.2
+      }
+     }
+    }
+   },
+   "next-and-previous": {
+    "feel": "Calm. Two buttons with the dates between them, and the day box does what page numbers cannot.",
+    "easy": [
+     "\"march 2025\" in the day box led there at once, against three or four guesses with page numbers",
+     "New orders wait behind a button beside the total, and no row or button moves",
+     "The address holds a row, so a reload showed the same orders"
+    ],
+    "hard": [
+     "Nothing says how to reach the first order. Typing a very early date works, but has to be thought of",
+     "There is no sign of how far it still goes"
+    ],
+    "openIssues": [],
+    "verdict": "ship",
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 3.2,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 6.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.2,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 6.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.2,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 6.2
+      }
+     }
+    }
+   },
+   "previous-and-next-record": {
+    "feel": "By far the quickest way to read one after another. It goes nowhere else, so it needs a real list beside it.",
+    "easy": [
+     "Three orders in full took 2 presses, against 5 in every list",
+     "\"15 of 48\" and the name of the next customer are there before you go",
+     "The list came back scrolled to the last order read, tinted"
+    ],
+    "hard": [
+     "No way to a date or to the first order: the list in the demo ends after the newest 100",
+     "On a phone the two named blocks and the bottom bar offer the same step twice"
+    ],
+    "openIssues": [],
+    "verdict": "ship",
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 2.4,
+     "wrongTurns": 4,
+     "firstPressRight": 6,
+     "ease": 4.6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 2.4,
+       "wrongTurns": 2,
+       "firstPressRight": 3,
+       "ease": 4.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 2.4,
+       "wrongTurns": 2,
+       "firstPressRight": 3,
+       "ease": 4.6
+      }
+     }
+    }
+   },
+   "infinite-scroll": {
+    "feel": "Fast in every direction. The month in the bar and the handle on the rail always say where you are.",
+    "easy": [
+     "March 2025: press the month, type it, Enter",
+     "The first order: one press at the foot of the rail, or one drag on a phone",
+     "After a jump, a button named after the old place leads back"
+    ],
+    "hard": [
+     "Rows say 30 Mar without a year; the year is only in the month heading and the bar",
+     "On a phone the rail takes 68 px from the rows, so long names are cut sooner"
+    ],
+    "openIssues": [],
+    "verdict": "ship",
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2.6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.5,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.6
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "Tables and search results in daily work",
+    "option": "numbered-pages",
+    "why": "First, last and next were 1 press each on a desktop, and the page survived Back and a reload. Only dates were slow: 9 to 12 presses"
+   },
+   {
+    "for": "Short browsing lists, above all on phones and above a footer",
+    "option": "load-more",
+    "why": "1 press for more and the exact place after Back, but it could not reach March 2025 or the first order"
+   },
+   {
+    "for": "Orders, payments and logs that keep arriving",
+    "option": "next-and-previous",
+    "why": "A month typed in the day box took 3 presses, and new orders moved nothing"
+   },
+   {
+    "for": "Reading or handling records one after another",
+    "option": "previous-and-next-record",
+    "why": "Three orders in full took 2 presses, against 5 in all the others. Add it to one of the lists: alone it reached neither far goal"
+   },
+   {
+    "for": "Long histories where people know roughly when",
+    "option": "infinite-scroll",
+    "why": "The first order took 1 press and March 2025 took 3, the fewest of all five. It is also the most work to build"
+   }
+  ],
+  "fixed": [
+   {
+    "option": "next-and-previous",
+    "severity": "major",
+    "what": "The button for new orders came in by itself above the table and pushed everything down 40 px. The press on Older missed, at both widths",
+    "fix": "It now sits in the free part of the top row, beside the total. Nothing moves when it arrives"
+   },
+   {
+    "option": "next-and-previous",
+    "severity": "major",
+    "what": "\"march 2025\" in the day box only gave a red border, without a word of explanation",
+    "fix": "A month or a year is accepted and starts with its last order. Anything else is explained under the box"
+   },
+   {
+    "option": "next-and-previous",
+    "severity": "major",
+    "what": "A date before the first order was refused, so the first order could not be reached in a sensible number of presses",
+    "fix": "It goes to the oldest orders and says when the first one was"
+   },
+   {
+    "option": "numbered-pages",
+    "severity": "major",
+    "what": "Only the name in a row opened the order. A press anywhere else in the row did nothing. The same in load more and in previous and next only",
+    "fix": "The whole row opens the order in all three"
+   },
+   {
+    "option": "previous-and-next-record",
+    "severity": "minor",
+    "what": "After stepping past the 100th order the list came back at the top, without the order",
+    "fix": "The list then goes on past that order, scrolls to it and marks it"
+   },
+   {
+    "option": "previous-and-next-record",
+    "severity": "minor",
+    "what": "Stepping by key lost the focus when it was on the title, and the badges in the list did not line up",
+    "fix": "The focus moves to the new title, and amounts have a fixed width"
+   },
+   {
+    "option": "numbered-pages",
+    "severity": "minor",
+    "what": "On a phone \"Page 1 of 250\" did not look as if it could be pressed",
+    "fix": "A small arrow down beside it"
+   },
+   {
+    "option": "numbered-pages",
+    "severity": "minor",
+    "what": "When a page failed to load, the pager jumped up to the message. The same in previous and next only",
+    "fix": "The space of the rows is kept, so the buttons stay"
+   },
+   {
+    "option": "next-and-previous",
+    "severity": "minor",
+    "what": "On the last page the line \"That is the oldest order.\" pushed both buttons down",
+    "fix": "The line is under the buttons"
+   }
+  ]
+ }
 }

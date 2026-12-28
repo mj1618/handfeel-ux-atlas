@@ -9,14 +9,14 @@ Rebuild it with the product's own components.
 - Best for: Medium risk in rows, cards and toolbars, where one sentence is enough.
 - Avoid when: The loss needs a list to explain, or a single slip would hurt for months.
 - Gains: Two presses close together: about the fastest way that still asks; You can see which row you are about to delete; Changing your mind costs nothing, just carry on elsewhere
-- Costs: Room for one sentence only; Easy to do by habit, so it protects less than a window; One thing at a time, and it needs careful placing near the edges
+- Costs: Room for one sentence only; Easy to do by habit, so it protects less than a window; One thing at a time, and it needs careful placing so that its Delete is not where another button was
 - Seen in: Ant Design has it as a component of its own, Popconfirm, for quick checks before an act
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/ask-beside-the-button.html (add `?state=done`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/ask-beside-the-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/ask-beside-the-button-phone.jpg)
 
 ## Anatomy
 
-1. A 300 px panel under the bin, its right edge on the button’s right edge, 4 px below
+1. A 300 px panel under the row, its right edge where the button begins, 4 px below. The column of bins stays free
 2. The question in bold with the name: "Delete Mobile app?"
 3. One grey line: "Its 41 tasks go with it, for good."
 4. Two buttons of equal width: Keep on the left, Delete in red on the right
@@ -32,9 +32,9 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Opens above the button when there is no room below, and never leaves the screen by more than an 8 px margin. It follows its button when the page scrolls.
-- Neither answer lies under the pointer when it opens, so a double-click on the bin only opens the question. Delete ignores presses in the first 400 ms.
+- Delete never lies where a bin was: the panel stands beside the column of bins, so going straight on to the next bin cannot press it. A double-click on the bin only opens the question, and Delete ignores presses in the first 400 ms.
 - Pressing the same bin again closes it.
-- Only one question is open at a time.
+- Only one question is open at a time, and it closes when the focus leaves it. It never stays beside one row while you are on another.
 - While it works, a press outside does not close it. If it fails, the reason appears under the sentence and Delete becomes Try again.
 - The row keeps its height for at least 4 seconds, and for as long as the pointer is over the list, so that no other bin slides under it.
 - There is no undo here. If you can offer one, do not ask at all.
@@ -51,13 +51,13 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Enter or Space on the bin: opens it, focus on Keep
-- Tab: to Delete, then on into the page
-- Escape: closes it and returns to the bin
+- Tab: to Delete, then closes it and returns to the bin. Shift+Tab from Keep does the same
+- Escape: closes it and returns to the bin, except while it works
 - Enter on Keep: closes it
 
 ## On a phone
 
-Stays beside the button, that is the point of it: same 300 px panel with 40 px buttons that take 44 px touches. Long names wrap to three lines. If there is more than one sentence to say, use a sheet instead.
+Stays beside the button, that is the point of it: same 300 px panel (272 px on the narrowest phones) with 40 px buttons that take 44 px touches, left of the bins. Long names wrap to three lines. If there is more than one sentence to say, use a sheet instead.
 
 ## Accessibility
 
@@ -67,7 +67,7 @@ Stays beside the button, that is the point of it: same 300 px panel with 40 px b
 
 ## Wording
 
-- One question, one line. If you need a second line of facts, you need a window
+- One question, one line. If you need a second line of facts, you need a dialog
 - The buttons can be short, Keep and Delete, because the name is right above them
 - "for good" when there is no way back
 
@@ -86,8 +86,8 @@ Stays beside the button, that is the point of it: same 300 px panel with 40 px b
 
 ## Tested by agents, not by people
 
-- Feel: Quick and close by. You never lose sight of the row.
-- Reached 8 of 10 goals, 2.2 presses on average, ease 5.5 of 7
-- Easy: The marked row and the question are seen together; Pressing another bin moves the question there in one press; It opens above the button when there is no room below
-- Hard: One sentence cannot carry guests and members; It covers the next one or two rows and their bins; No way to delete several together
+- Feel: Light and quick. The question is where you are looking.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 5 of 7
+- Easy: The row is marked and stays in view; The bins of the other rows stay free, and pressing one moves the question there; Opens above the row when there is no room below
+- Hard: One sentence cannot say who is affected; Hides part of the next one or two rows; One project at a time
 - Verdict: ship

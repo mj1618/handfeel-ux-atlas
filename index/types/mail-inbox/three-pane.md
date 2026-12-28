@@ -8,8 +8,8 @@ Rebuild it with the product's own components.
 
 - Best for: Mixed mail read at a desk all day, where people compare messages and jump between them.
 - Avoid when: Windows are narrower than about 1000 px, or the inbox sits inside another page.
-- Gains: The list stays in sight, so you never lose your place; One press opens a message, and none are needed to go back; Everybody who has used a mail program knows it
-- Costs: The message gets about half the width; Each row needs three lines, so fewer messages fit; Moving down the list marks messages read unless you add a delay
+- Gains: The list stays in sight, so you never lose your place; One press opens a message, and none are needed to go back; Several can be ticked and cleared without leaving the open message; Everybody who has used a mail program knows it
+- Costs: The message gets about half the width; Each row needs three lines: 7 messages in view, against 16 with one line; Nothing shows which message is urgent; Moving down the list marks messages read unless you add a delay
 - Seen in: Outlook (reading pane at the right), Gmail (reading pane right of the inbox)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/three-pane.html (add `?state=empty`, `?state=loading`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/three-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/three-pane-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Folders, 184 px: Inbox with its unread count, Later, Sent, Archive, Bin.
-2. List, 352 px: search, All or Unread, number of messages, then rows under day headings. Row: unread dot, sender, time, subject, one line of text.
+2. List, 352 px: search, All or Unread, number of messages, then rows under day headings. Row: unread dot, sender, time, subject, one line of text. A tick shows on hover.
 3. Message, the rest: a bar with archive, later, mark unread and bin; subject; messages of the thread; files; reply box at the bottom.
 
 ## Flow
@@ -27,16 +27,21 @@ Rebuild it with the product's own components.
 3. Archive, delete or put off the open message: the next older one opens, focus moves to its row, and it counts as read after 1 second.
 4. Archive or Later on another row, with the buttons that show on hover: the row goes, and the open message and the scroll position stay.
 5. Press the reply box: it grows and shows "Send" and "Send and archive".
+6. Tick a row: a bar with "2 selected" shows above the list, with select all, archive, later, unread, bin and close. Every row then shows its tick.
+7. Open another folder and come back: the same message is open and the list is at the same place.
 
 ## Behaviour
 
 - A press marks a message read at once. Moving with the arrow keys marks it read only after 1 second, so passing by does not count.
 - With the Unread filter on, messages you read stay in the list until you change the filter. Rows never vanish under the pointer.
 - Search covers all folders and shows the first result at the right. Clearing it brings back the message that was open and the place in the list.
-- Every change shows a toast with Undo for 8 seconds. Z undoes too.
+- Every change shows a toast with Undo for 8 seconds. Pressing Undo or Z again goes further back, up to 20 steps, and the toast names the step that comes next.
 - Later offers this afternoon 2 pm, tomorrow 8 am, Monday 8 am, or a day from a calendar.
 - A half-written reply is kept as a draft when you leave, and the row says Draft.
 - After something is put away, another press to put away is ignored for 400 ms, and holding E archives one message only.
+- Ctrl or Cmd and a press ticks one more row, Shift and a press ticks everything in between.
+- A reply does not move the message in the list. It opens at the last message they wrote, with your answers below it.
+- Automatic mail has no reply box. R says "Site Bookings does not read replies", and letters typed after it are ignored until you pause, so they do not act as shortcuts.
 
 ## States
 
@@ -52,13 +57,14 @@ Rebuild it with the product's own components.
 - E: archive
 - H: later
 - U: mark unread
+- X: tick. Escape: untick all
 - /: search
-- Z: undo
+- Z: undo, again for the step before
 - ?: list of shortcuts
 
 ## On a phone
 
-One pane at a time. The list is first, folders are a menu on the title, and a message fills the screen with Back, Archive, Later, Unread and Bin on top. Archiving returns to the list at the same place. Between 860 and 1100 px the folder column becomes the menu and two panes stay.
+One pane at a time. The list is first, folders are a menu on the title, "Select" shows the ticks, and a message fills the screen with Back, Archive, Later, Unread and Bin on top. Archiving returns to the list at the same place. Between 860 and 1100 px the folder column becomes the menu and two panes stay.
 
 ## Accessibility
 
@@ -86,9 +92,9 @@ One pane at a time. The list is first, folders are a menu on the title, and a me
 
 ## Tested by agents, not by people
 
-- Feel: Steady. The list never leaves, so every side trip ends where it began.
-- Reached 10 of 10 goals, 2.5 presses on average, ease 5.8 of 7
-- Easy: Looking up an old message and returning: 2 presses; Later from the row, without opening the message; Unread, open and read rows are easy to tell apart
-- Hard: The deadline of the urgent message is only in its text; Seven messages in view, the early start question was below the fold
-- Still open: The toast covers the last rows of the list until it goes away; R on an automatic message does nothing and does not say so, and letters typed after it work as shortcuts
+- Feel: Steady. Never the fastest, never in the way: the list and the open message are both always there.
+- Reached 10 of 10 goals, 5.5 presses on average, ease 5.4 of 7
+- Easy: Saying yes took 3 presses and the row stayed where it was; Putting off the enquiry took 2 presses from its row, without opening it; Ticks work beside an open message
+- Hard: Finding who needs an answer today means opening messages: 5 of them; Seven messages in view, so clearing six newsletters means scrolling
+- Still open: The toast covers the last rows of the list until it goes away; the list can be scrolled clear of it
 - Verdict: ship

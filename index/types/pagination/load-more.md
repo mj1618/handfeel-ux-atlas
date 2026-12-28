@@ -4,7 +4,7 @@
 A button at the end adds the next rows under the ones you have.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Product listings, galleries, activity and news, above all on phones
 - Avoid when: People need something in the middle of thousands, or must know which rows are done
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A new filter starts again with the first batch.
 - Ask the server for "6 after this one", not for "batch 3". Then nothing comes twice when a new row was added in front.
 - Fewer rows than one batch: no button and no bar.
+- A press anywhere on a row opens the order, not only on the name.
 
 ## States
 
@@ -81,3 +82,11 @@ The button is 48 px high and as wide as the screen. Rows have two lines. Everyth
 - [Infinite scroll with position](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/infinite-scroll.md): Scrolling loads more by itself, and a rail shows the month you are at and lets you jump.
 - [Numbered pages](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/numbered-pages.md): The list is cut into pages, and you press a number or Next.
 - [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+
+## Tested by agents, not by people
+
+- Feel: One large button and nothing to think about, as long as what you want is near the top.
+- Reached 6 of 10 goals, 6.8 presses on average, ease 4.2 of 7
+- Easy: New rows start where the button was, tinted, and the page does not move; Back and reload brought the same number of rows and the same place; A double press loads one batch, not two
+- Hard: Given up on March 2025 and on the first order in one attempt: ten loads in all 1,248 orders had only reached mid December 2026; Each load on a phone needs a scroll of about one screen before the next press
+- Verdict: ship

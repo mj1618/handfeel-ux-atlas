@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Few messages that each take days, such as quotes, applications or press requests.
 - Avoid when: There are more than about 50 open messages, or most need no answer.
 - Gains: Shows whose move it is; Shows who has not answered you, and for how long; Two people can share it without asking
-- Costs: Each column shows only five or six cards; Automatic mail does not fit; Goes stale unless replies move the cards by themselves; On a phone you see one column, so an urgent card can be behind another tab
+- Costs: Each column shows only five or six cards; Automatic mail does not fit; Goes stale unless replies move the cards by themselves; On a phone you see one column, so an urgent card can be behind another tab; No way to tick several cards
 - Seen in: Drag (board over a mailbox)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/board-by-stage.html (add `?state=answer-arrives`, `?state=empty`, `?state=loading`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/board-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/board-by-stage-phone.jpg)
@@ -26,7 +26,8 @@ Rebuild it with the product's own components.
 1. Press a card: the message opens at the side.
 2. Send a reply: the card moves to "Waiting for them" by itself, and the toast says so.
 3. They answer: the card comes back to "To answer", on top.
-4. Drag a card to another column, or use the menu on it.
+4. Drag a card to another column, or use the menu on it: the four stages, Later and Archive.
+5. Notices opens a list at the side. Press one to read it, or archive it from its row.
 
 ## Behaviour
 
@@ -34,9 +35,10 @@ Rebuild it with the product's own components.
 - Only mail from people makes a card. Notices are a list with "Archive 17 with nothing to do".
 - Done cards leave after 7 days.
 - A press becomes a drag after 6 px. Escape puts the card back.
-- Search hides other cards and keeps the columns.
-- Every change shows a toast with Undo for 8 seconds. Z undoes too.
+- Search filters the cards and keeps the columns. Finds that are not on the board (notices, archive, later) are listed above it: "Found, but not on the board: 2".
+- Every change shows a toast with Undo for 8 seconds. Pressing Undo or Z again goes further back, up to 20 steps, and the toast names the step that comes next.
 - After something is put away, another press to put away is ignored for 400 ms, and holding E archives one message only.
+- On a phone a search opens the first column that has a match.
 
 ## States
 
@@ -53,17 +55,19 @@ Rebuild it with the product's own components.
 - Enter: open
 - R: open and reply
 - E: archive
+- H: later
 - N: notices
+- Z: undo, again for the step before
 
 ## On a phone
 
-One column at a time, chosen with tabs that show the count. No dragging: the menu on the card has the four stages. Search stays above the tabs.
+One column at a time, chosen with tabs that show the count. No dragging: the menu on the card has the four stages, Later and Archive. After a move the focus goes to the next card in the same column. Search stays above the tabs.
 
 ## Accessibility
 
 - Each column is a named region with a list.
 - Dragging is never the only way: menu and keys do the same.
-- A move is announced and focus follows the card.
+- A move is announced and focus follows the card, except on a phone, where it stays in the column.
 
 ## Wording
 
@@ -84,9 +88,9 @@ One column at a time, chosen with tabs that show the count. No dragging: the men
 
 ## Tested by agents, not by people
 
-- Feel: Clear about whose move it is, but it splits one inbox over many places.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 5.7 of 7
-- Easy: Due dates are on the cards, the late one in red; A sent reply moved the card to Waiting for them by itself
-- Hard: On a phone the urgent card is behind the second tab; Only 5 of 8 cards to answer are in view; Automatic mail is somewhere else
-- Still open: Later is only in the open message, not in the menu on the card
+- Feel: Good at who owes whom an answer. Tiring for everything that needs no answer.
+- Reached 10 of 10 goals, 4.2 presses on average, ease 5.1 of 7
+- Easy: Dates are on the cards, the late one in red, so nothing had to be opened; Bringing a finished card back is one choice in its menu
+- Hard: Newsletters are in a side list and go one by one: 7 presses; The people who need an answer today are in two columns, New and To answer; On a phone every goal but two starts with a tab
+- Still open: No way to tick several cards; A newcomer is under New, not To answer, even when it is due today
 - Verdict: ship-with-caveats

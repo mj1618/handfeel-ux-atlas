@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. People: "New" above "Seen before", rows with a face.
 3. Updates: "Look at these" on top with the reason in words, then "Just so you know" with "Archive all".
 4. Receipts: table of shop, what for, date, amount, and the sum.
-5. Reading: a stream of texts open in full, with reading time and "Done reading".
+5. Reading: "6 to read" with "Archive all 6", then a stream of texts open in full, with reading time and "Done reading".
 
 ## Flow
 
@@ -37,8 +37,10 @@ Rebuild it with the product's own components.
 - "Archive all" in Updates leaves out what is under "Look at these".
 - A message you opened stays under "New" until you leave the tab.
 - Search covers all tabs and names the tab in each result. Clearing it returns to the same place in the tab.
-- Every change shows a toast with Undo for 8 seconds. Z undoes too.
+- Every change shows a toast with Undo for 8 seconds. Pressing Undo or Z again goes further back, up to 20 steps, and the toast names the step that comes next.
 - After something is put away, another press to put away is ignored for 400 ms, and holding E archives one message only.
+- Every folder keeps its tab and scroll position.
+- Automatic mail has no reply box. R says "Site Bookings does not read replies", and letters typed after it are ignored until you pause, so they do not act as shortcuts.
 
 ## States
 
@@ -58,6 +60,7 @@ Rebuild it with the product's own components.
 - H: later
 - U: mark unread
 - /: search
+- Z: undo, again for the step before
 
 ## On a phone
 
@@ -88,8 +91,9 @@ The four tabs fit in one row; a fifth would scroll sideways. Receipts turn into 
 
 ## Tested by agents, not by people
 
-- Feel: Tidy. What people wrote is alone on the page, the rest waits its turn.
-- Reached 10 of 10 goals, 3 presses on average, ease 5.7 of 7
-- Easy: The advert was the first thing under Reading, with Done reading beside it; A warning on the tab says that 3 updates need a look
-- Hard: Reading covers the list with a panel, so each message has to be closed; Four places to check
+- Feel: Calm. People alone on the first page, and the newsletters were gone in two presses.
+- Reached 10 of 10 goals, 4.2 presses on average, ease 5.8 of 7
+- Easy: Archive all 6 under Reading; Two lines of text on a wide screen: only two messages had to be opened to know who is waiting today
+- Hard: On a phone the second line is short and six messages had to be opened; Each message opens over the list and has to be closed
+- Still open: The demo sorts every message correctly. Real sorting makes mistakes, and that was not tested
 - Verdict: ship

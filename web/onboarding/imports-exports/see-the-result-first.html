@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The import page: a head that says where you are, the work, and a foot with the one main button */
+  .imp { display: flex; flex-direction: column; min-height: 100dvh; background: var(--surface); }
+  .imp__head { display: flex; align-items: center; gap: var(--sp-6); padding: var(--sp-3) var(--sp-8); border-bottom: 1px solid var(--line); }
+  .imp__head h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); white-space: nowrap; }
+  .imp__head .ui-steps { flex: 0 1 600px; margin: 0 auto; white-space: nowrap; } .imp__head .ui-steps a { padding-block: 4px !important; } .ui-toasts { bottom: 76px; }
+  .imp__body { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); }
+  .imp__body > header { margin-bottom: var(--sp-6); } .imp__body h2 { margin: 0; } .imp__lead { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+  .imp__foot { position: sticky; z-index: 5; bottom: 0; display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-8); border-top: 1px solid var(--line); background: var(--surface); }
+  .imp__foot p { flex: 1; min-width: 0; margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .try { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-6); font-size: var(--fs-13); color: var(--text-muted); }
+  .is-warn.is-warn { color: var(--warn); } .is-bad.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+  .run { max-width: 480px; margin: 15vh auto 0; } .run h2 { margin-bottom: var(--sp-4); } .run p { color: var(--text-muted); }
+  .drop { max-width: 640px; } .drop .ui-drop { min-height: 220px; }
+  @media (max-width: 639px) {
+    .imp__head { flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); } .imp__head h1 { flex: 1; } .imp__head .ui-steps { order: 3; flex: 1 0 100%; margin: 0; } .imp__head .ui-steps > li:not([aria-current]) { flex: 0 1 40px !important; } .ui-toasts { bottom: 132px; }
+    .imp__body { padding: var(--sp-5) var(--sp-4) var(--sp-8); }
+    .imp__foot { flex-wrap: wrap; padding: var(--sp-3) var(--sp-4); } .imp__foot p { flex: 1 0 100%; } .imp__foot .ui-btn--primary { flex: 1; }
+  }
+  .imp__body { max-width: 1280px; padding-top: var(--sp-6); } .imp__body > header { display: flex; align-items: flex-end; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); margin-bottom: var(--sp-4); } .imp__body > header > div { flex: 1 1 320px; }
+  .ui-figs { margin-bottom: var(--sp-2); } .ui-fig { flex: 0 1 200px; } .imp__head h1 { flex: 1; }
+  .res { table-layout: fixed; min-width: 1100px; } .res th { padding-block: 6px; vertical-align: bottom; } .res th.w-s { width: 112px; } .res th.w-m { width: 244px; } .res th.w-l { width: 168px; }
+  .head { display: grid; justify-items: start; gap: 0; width: 100%; min-height: 40px; padding: 2px 6px; margin-left: -6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); text-align: left; cursor: pointer; } .head:hover { background: var(--wash-1); }
+  .head span { display: flex; align-items: center; gap: 4px; font-weight: var(--fw-strong); font-size: var(--fs-13); } .head small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .res td { vertical-align: top; overflow-wrap: anywhere; padding-block: 10px; } .line { display: flex; gap: var(--sp-2); white-space: nowrap; } .line small { min-width: 24px; line-height: inherit; } .two { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .res .ui-input { margin: -6px 0 0 -8px; width: calc(100% + 8px); min-width: 0; } .res .ui-error { margin: 4px 0 0; }
+  .was { display: block; color: var(--text-muted); text-decoration: line-through; font-size: var(--fs-13); } .now { font-weight: var(--fw-strong); } .ok { display: flex; gap: 4px; align-items: center; font-size: var(--fs-13); color: var(--good); }
+  .more-rows { display: flex; align-items: center; justify-content: center; gap: var(--sp-3); padding: var(--sp-4) 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .out { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-3); margin: 0 0 var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); } .ui-alert { margin-bottom: var(--sp-4); }
+  .pairs { display: grid; gap: var(--sp-3); margin: 0; padding: 0; list-style: none; } .pairs li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); align-items: center; }
+  .phone-cols { display: none; }
+  @media (max-width: 639px) { .res { min-width: 0; } .imp__body { padding-top: var(--sp-4); } .phone-cols { display: inline-flex; } .ui-fig { flex: 1 0 104px; padding: 8px 12px 10px; } .res.res tr { display: block; padding: var(--sp-3) var(--sp-4) !important; } .res.res td { display: block; padding: 0; text-align: left; font-size: var(--fs-13); color: var(--text-muted); } .res.res td[data-m="title"] { font-size: var(--fs-14); font-weight: var(--fw-strong); color: var(--text); }
+    .res.res td:is(.is-gone, .is-less) { display: none; } .res.res td:is(.is-wrong, .is-now) { padding: 6px 0; color: var(--text); } .res td[data-l]::before { content: attr(data-l); display: block; font-weight: var(--fw-medium); } .res .ui-input { margin: 4px 0 0; width: 100%; } .res .ui-error { font-weight: var(--fw-regular); } }
+</style>
+</head>
+<body>
+<div class="imp">
+  <header class="imp__head"><h1>Import customers</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="leave" aria-label="Leave the import"><i data-ui-icon="x"></i></button></header>
+  <main class="imp__body" id="body"></main><footer class="imp__foot" id="foot"></footer>
+</div>
+<div class="ui-popover" id="col" popover><div class="ui-field"><label class="ui-label" for="col-s" id="col-l"></label><span class="ui-select"><select id="col-s"></select></span></div><div id="col-more"></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="cols" aria-labelledby="cols-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cols-t">Where each column goes</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="pairs" id="cols-b"></ul></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="button" data-ui-close>Done</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="undo" aria-labelledby="undo-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="undo-t">Undo this import?</h2></div><div class="ui-dialog__body"><p id="undo-p" style="margin:0"></p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" type="button" data-ui-close="yes">Undo import</button></div></dialog>
+<script>
+/* ---------- Small helpers ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const esc = ui.escape, n0 = (n) => new Intl.NumberFormat('en-AU').format(n);
+const count = (n, one, many = `${one}s`) => `${n0(n)} ${n === 1 ? one : many}`;
+const nice = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`;
+
+/* ---------- The sample file: customers of a trade supplier, out of an old spreadsheet ---------- */
+const FIRST = 'Amelia Daniel Priya Marcus Sofia Liam Hannah Omar Grace Lachlan Mei Thomas Aisha Ruben Chloe Samuel Ingrid Hugo Nadia Patrick Zoë Callum Farah Elliot Leila Jasper Rosa Kenji Maeve Tobias Anika Felix Bronwyn Mateo Yasmin Oscar Tess Vikram Elena Finn'.split(' ');
+const LAST = "Hartley Nguyen Raghunathan Webb Castellano O'Brien Fischer Haddad Okafor Campbell Lin Whitfield Rahman De Vries Morgan Sutherland Larsen Bennett Petrov Gallagher Vandersloot-Papadimitriou Kerr Aziz Marsh Hosseini Cole Moretti Tanaka Doyle Lindqvist Sharma Novak Pritchard Alvarez Demir Byrne Fraser Iyer Kowalski Reid Abbott Chua Dawson Ellery Forde Grant Hughes Ibrahim".replace('De Vries', 'De_Vries').split(' ').map((n) => n.replace('_', ' '));
+const TRADES = ['Joinery', 'Interiors', 'Plumbing', 'Landscapes', 'Property Group', 'Electrical', 'Building Co', 'Kitchens', 'Physiotherapy and Sports Rehabilitation Centre', 'Primary School', 'Roofing', 'Cafe'];
+const TOWNS = ['Geelong', 'Ballarat', 'Footscray', 'Bendigo', 'Werribee', 'Torquay', 'Brunswick', 'Sunbury', 'Ocean Grove', 'Preston'];
+const plain = (t) => t.normalize('NFD').replace(/[^a-zA-Z]/g, '').toLowerCase();
+const HEADINGS = ['Customer', 'Business', 'E-mail', 'Tel no.', 'Area', 'Code', 'Date', 'Last order', 'Acc', 'Old ref'];
+const ODD = { 45: [2, (m) => m.replace('.example', '')], 131: [2, (m) => m.replace('@', ' @')], 262: [2, (m) => `${m}; accounts`], 377: [2, (m) => m.replace('@', '@@')], 588: [2, (m) => m.split('@')[0]],
+  88: [6, () => '31/02/2023'], 170: [6, () => 'spring 2019'], 305: [6, () => '14/13/2020'], 502: [6, () => '2018'], 12: [0, () => ''], 213: [0, () => ''], 419: [0, () => ''] };
+function sampleRow(i) {
+  const f = FIRST[i % 40], l = LAST[(5 * i + Math.floor(i / 40)) % 48], h = (i * 2654435761) >>> 0, code = 'TTRWR'[i % 5], two = (n) => String(n).padStart(2, '0'), far = i >= 640 ? i : '';
+  const firm = code !== 'R' || ODD[i]?.[0] === 0 ? `${l} ${TRADES[(h >>> 5) % 12]}` : '';
+  const row = [`${f} ${l}`, firm, firm ? `${plain(f)}${far}@${plain(l)}${plain(firm.slice(l.length)).slice(0, 9)}.example` : `${plain(f)}.${plain(l)}${far}@mail.example`,
+    i % 3 ? `0491 570 ${100 + (h >>> 7) % 900}` : `(03) 5550 ${String(1000 + (h >>> 9) % 9000)}`, TOWNS[(h >>> 11) % 10], code,
+    i ? `${two(1 + (h >>> 3) % 28)}/${two(1 + (h >>> 8) % 12)}/${2016 + (h >>> 13) % 11}`.replace('/2026', '/2025') : '03/04/2021', `${two(1 + (h >>> 6) % 27)}/12/2026`, (((h >>> 10) % 6) * 12.5).toFixed(2), `C-${1001 + i}`];
+  const odd = ODD[i]; if (odd) row[odd[0]] = odd[1](row[odd[0]]);
+  return row;
+}
+const sampleRows = (n) => Array.from({ length: n }, (_, i) => sampleRow(i));
+/* 28 of them are customers already, some with an older phone number or town */
+const HERE = new Map();
+for (let i = 4; i < 640; i += 23) { const r = sampleRow(i); HERE.set(r[2], { name: r[0], company: r[1], email: r[2], phone: i % 3 ? `(03) 5550 ${2000 + i}` : r[3], town: i % 3 ? r[4] : TOWNS[(TOWNS.indexOf(r[4]) + 3) % 10], group: { T: 'Trade', R: 'Retail', W: 'Wholesale' }[r[5]], since: r[6], credit: r[8] }); }
+
+/* ---------- Reading a file: separator, quotes, headings, dates ---------- */
+function cells(text) {
+  text = text.replace(/^\uFEFF/, ''); const first = text.split(/\r?\n/, 1)[0], sep = ['\t', ';', ',', '|'].map((s) => [first.split(s).length, s]).sort((a, b) => b[0] - a[0])[0][1];
+  const out = []; let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) { const c = text[i];
+    if (quoted) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; } else cell += c; }
+    else if (c === '"' && !cell) quoted = true; else if (c === sep) { row.push(cell.trim()); cell = ''; }
+    else if (c === '\n') { row.push(cell.trim()); out.push(row); row = []; cell = ''; } else if (c !== '\r') cell += c; }
+  row.push(cell.trim()); out.push(row);
+  return out.filter((r) => r.some(Boolean));
+}
+const FIELDS = [
+  { id: 'name', label: 'Name', must: true, aka: ['name', 'customer', 'full name', 'contact', 'contact name', 'customer name'] },
+  { id: 'company', label: 'Company', aka: ['company', 'business', 'organisation', 'organization', 'firm', 'company name'] },
+  { id: 'email', label: 'Email', aka: ['email', 'e-mail', 'mail', 'email address'] },
+  { id: 'phone', label: 'Phone', aka: ['phone', 'tel', 'tel no.', 'telephone', 'mobile', 'phone number'] },
+  { id: 'town', label: 'Suburb', aka: ['suburb', 'town', 'city'] },
+  { id: 'group', label: 'Customer group', aka: ['group', 'customer group'] },
+  { id: 'since', label: 'Customer since', aka: ['customer since', 'since', 'joined', 'created'] },
+  { id: 'credit', label: 'Store credit', aka: ['store credit', 'credit'] }];
+const field = (id) => FIELDS.find((f) => f.id === id);
+const MAIL = /^[^\s@;,]+@[^\s@;,]+\.[^\s@;,.]{2,}$/, GROUPS = ['Retail', 'Trade', 'Wholesale'];
+function toDate(text, order = 'dmy') {
+  let m = text.match(/^(\d{4})-(\d\d?)-(\d\d?)$/), y, mo, d;
+  if (m) [, y, mo, d] = m.map(Number);
+  else { m = text.match(/^(\d\d?)[/.-](\d\d?)[/.-](\d{4})$/); if (!m) return { why: `“${text}” is not a full date` }; [, d, mo, y] = m.map(Number); if (order === 'mdy') [d, mo] = [mo, d]; }
+  if (mo > 12 || !mo) return { why: `There is no month ${mo}` };
+  const date = new Date(y, mo - 1, d); return date.getMonth() === mo - 1 ? { date } : { why: `${ui.date.MONTHS[mo - 1]} ${y} has no day ${d}` };
+}
+/** Which field each column fits: by its heading first, then by what is in it. */
+function guess(head, rows) {
+  const taken = new Set(), some = (c) => rows.slice(0, 40).map((r) => r[c] ?? '').filter(Boolean), most = (list, ok) => list.length && list.filter(ok).length / list.length > 0.7;
+  const map = head.map((h) => { const f = FIELDS.find((x) => !taken.has(x.id) && x.aka.includes(h.trim().toLowerCase())); if (f) taken.add(f.id); return f ? { to: f.id, how: 'name' } : null; });
+  const by = [['email', (v) => MAIL.test(v)], ['phone', (v) => /^[\d ()+]{8,}$/.test(v)], ['since', (v) => !!toDate(v).date], ['group', (v) => /^[TRW]$/.test(v) || GROUPS.includes(v)], ['town', (v) => TOWNS.includes(v)], ['name', (v) => /^\p{L}[\p{L}'-]+ \p{L}/u.test(v)], ['company', (v) => /\p{L}{3}/u.test(v)]];
+  return map.map((m, c) => { if (m) return m; const f = by.find(([id, ok]) => !taken.has(id) && most(some(c), ok)); if (!f) return { to: '', how: /ref|last/i.test(head[c]) ? 'left' : 'none' }; taken.add(f[0]); return { to: f[0], how: 'values' }; });
+}
+function toJob(name, all, headings = true) {
+  const head = headings ? all[0] : all[0].map((_, i) => `Column ${String.fromCharCode(65 + i)}`), rows = headings ? all.slice(1) : all;
+  const job = { name, all, headings, head, rows, map: guess(head, rows), order: 'dmy', codes: { T: 'Trade', R: 'Retail', W: 'Wholesale' }, edits: new Map(), skip: new Set(), blank: new Set(), twins: 'update' };
+  const c = job.map.findIndex((m) => m.to === 'since'); if (c >= 0) { const v = rows.map((r) => r[c] ?? ''), ok = (o) => v.filter((x) => toDate(x, o).date).length; if (ok('mdy') > ok('dmy')) job.order = 'mdy'; }
+  return job;
+}
+const looksLikeHeadings = (r) => !r.some((v) => MAIL.test(v) || toDate(v).date || /^[\d ()+.]{6,}$/.test(v));
+const FILES = { 'customers-2026.csv': () => [HEADINGS, ...sampleRows(640)], 'no-headings.csv': () => sampleRows(24), 'all-stores.csv': () => [HEADINGS, ...sampleRows(80000)] };
+const openSample = (name) => { const all = FILES[name](); return toJob(name, all, looksLikeHeadings(all[0])); };
+
+/** Every row as the customer it will become. state: bad, new, change, same or skip. */
+function check(job) {
+  const at = {}; job.map.forEach((m, c) => { if (m.to) at[m.to] = c; }); const seen = new Map();
+  return job.rows.map((r, i) => {
+    const mine = job.edits.get(i) ?? {}, raw = {}, val = {}, bad = {};
+    for (const f of FIELDS) { const v = mine[f.id] ?? (at[f.id] == null ? '' : r[at[f.id]] ?? ''); raw[f.id] = v; val[f.id] = v;
+      if (!v) { if (f.must) bad[f.id] = 'Every customer needs a name'; continue; }
+      if (f.id === 'email') { if (!MAIL.test(v)) bad.email = v.includes(';') ? 'Two addresses. Keep one' : !v.includes('@') ? 'The part from the @ on is missing' : /\s/.test(v) ? 'There is a space in it' : /@.*@/.test(v) ? 'It has two @ signs' : 'Add the ending, such as .com'; else { const k = v.toLowerCase(); if (seen.has(k)) bad.email = `Same address as row ${seen.get(k)}`; else seen.set(k, i + 1 + (job.headings ? 1 : 0)); } }
+      if (f.id === 'since') { const d = toDate(v, job.order); if (d.date) val.since = nice(d.date); else bad.since = d.why; }
+      if (f.id === 'group') val.group = job.codes[v] ?? v;
+      if (f.id === 'credit') { const n = +v.replace(/[$,\s]/g, ''); if (Number.isNaN(n)) bad.credit = 'Not an amount'; else val.credit = n ? ui.money(n) : ''; }
+      if (bad[f.id] && job.blank.has(f.id) && !f.must) { delete bad[f.id]; val[f.id] = ''; } }
+    const twin = HERE.get(val.email), change = [];
+    if (twin) for (const f of FIELDS) { const old = f.id === 'since' ? nice(toDate(twin.since).date) : f.id === 'credit' ? (+twin.credit ? ui.money(+twin.credit) : '') : twin[f.id]; if (val[f.id] && val[f.id] !== old) change.push({ id: f.id, from: old, to: val[f.id] }); }
+    const state = job.skip.has(i) ? 'skip' : Object.keys(bad).length ? 'bad' : !twin ? 'new' : change.length && job.twins === 'update' ? 'change' : 'same';
+    return { i, line: job.lines?.[i] ?? i + 1 + (job.headings ? 1 : 0), raw, val, bad, twin, change, state };
+  });
+}
+const tally = (list) => list.reduce((t, r) => { t[r.state]++; return t; }, { bad: 0, new: 0, change: 0, same: 0, skip: 0 });
+/** A real CSV file, made in the page. */
+function download(name, rows) {
+  const text = rows.map((r) => r.map((v) => /[",\n]/.test(v) ? `"${String(v).replaceAll('"', '""')}"` : v).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF', text], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+/** Reads a file of the visitor. It never leaves the page. */
+async function openOwn(file) {
+  if (!/\.(csv|tsv|txt)$/i.test(file.name)) throw new Error(`${file.name} is not a spreadsheet file this can read. Save it as CSV and choose it again.`);
+  const bytes = await file.arrayBuffer(); let text; try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch { text = new TextDecoder('windows-1252').decode(bytes); }
+  const all = cells(text); if (all.length < 2 && !(all[0]?.length > 1)) throw new Error(`${file.name} has no rows in it.`);
+  return toJob(file.name, all, looksLikeHeadings(all[0]));
+}
+
+/* ---------- One screen: the customer list as it will be ---------- */
+let mode = 'preview', job, list = [], view = 'all', shown = 25, order = [], timer = 0, done = null, before = null, error = '';
+const body = $('#body'), foot = $('#foot'), SHOW = ['name', 'company', 'email', 'phone', 'town', 'group', 'since', 'credit'];
+/** Rows stay in the order of the file. What a row was when the file was read is kept, so a repaired row does not leave its list. */
+function load(next) { job = next; list = check(job); order = list.map((r) => [0, r.i, r.state]); view = 'all'; shown = 25; mode = 'preview'; draw(); }
+const inView = () => order.filter(([, i, was]) => view === 'all' ? true : view === 'bad' ? was === 'bad' : view === 'change' ? list[i].twin && list[i].state !== 'bad' : list[i].state === view).map(([, i]) => list[i]);
+const from = (id) => { const c = job.map.findIndex((m) => m.to === id); return c < 0 ? null : c; };
+function draw() { ({ choose, preview, running, finished })[mode](); $('#leave').hidden = mode === 'finished'; }
+
+function choose() {
+  body.innerHTML = `<div class="drop"><h2 class="ui-title" tabindex="-1">Choose the file with your customers</h2><p class="imp__lead" style="margin-bottom:var(--sp-6)">You see the result first. Nothing is saved until you say so.</p>
+    <label class="ui-drop"><i data-ui-icon="upload"></i><b>Drop a CSV file here</b><span>or choose one, up to 100,000 rows</span><input type="file" accept=".csv,.tsv,.txt" aria-label="Choose a file"></label>
+    ${error ? `<p class="ui-error" role="alert" style="margin-top:var(--sp-3)">${ui.icon('alert', 'sm')}<span>${esc(error)}</span></p>` : ''}
+    <div class="try"><span>Try it with:</span>${[...Object.keys(FILES), 'price-list.pdf'].map((f) => `<button class="ui-btn ui-btn--sm" type="button" data-file="${f}">${f}</button>`).join('')}</div></div>`; foot.hidden = true;
+}
+function preview() {
+  const t = tally(list), ready = t.new + t.change, named = from('name') != null, out = job.map.flatMap((m, c) => m.to ? [] : [c]), rows = inView();
+  const troubled = order.filter(([, , was]) => was === 'bad').length;
+  const again = !ready && t.same, tabs = [['all', list.length, 'All rows'], ['bad', t.bad, t.bad || !troubled ? 'Need a look' : 'All fixed'], ['change', t.change + (again ? t.same : 0), again ? 'Already here' : 'Will change'], ['new', t.new, 'New'], ...(t.same && !again ? [['same', t.same, 'Already here']] : [])];
+  body.innerHTML = `<header><div><h2 class="ui-title" tabindex="-1">${again ? 'Everything in this file is already here' : 'Your customers after the import'}</h2><p class="imp__lead">${again ? done && !done.undone && done.name === job.name ? `You imported ${esc(job.name)} today at 10:25 am. Nothing in it has changed since.` : 'Your customers already have the same details.' : `From ${esc(job.name)}. Press a heading if a column is in the wrong place.`}</p></div><button class="ui-btn phone-cols" type="button" id="open-cols">Columns</button><button class="ui-btn" type="button" id="other">Choose another file</button></header>
+    <div class="ui-figs" role="tablist" aria-label="Rows">${tabs.map(([v, n, l]) => `<button class="ui-fig ${v === 'bad' && n ? 'ui-fig--bad' : ''}" role="tab" data-value="${v}" aria-selected="${v === view}"><b>${n0(n)}</b><span>${l}</span></button>`).join('')}</div>
+    ${out.length ? `<p class="out"><span>Left out</span>${out.map((c) => `<button class="ui-btn ui-btn--link" type="button" data-col="${c}">${esc(job.head[c])}</button>${job.map[c].how === 'none' ? ' <span class="is-warn">(no match found)</span>' : ''}`).join('')}</p>` : ''}
+    <div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Customers after the import"><table class="ui-table ui-table--reflow res"><thead><tr><th class="w-s">Row</th>${SHOW.filter((id) => from(id) != null || id === 'name').map((id) => { const c = from(id); return `<th class="${id === 'email' ? 'w-m' : id === 'company' || id === 'name' ? 'w-l' : ''}"><button class="head" type="button" data-col="${c ?? ''}" data-field="${id}"><span>${field(id).label}${ui.icon('chevron-down', 'sm')}</span><small>${c == null ? 'No column yet' : `from ${esc(job.head[c])}`}</small></button></th>`; }).join('')}</tr></thead>
+      <tbody>${rows.slice(0, shown).map(row).join('') || `<tr><td colspan="9" data-m="title" class="ui-muted">${view === 'bad' ? 'No row has a problem.' : 'No rows of this kind.'}</td></tr>`}</tbody></table></div>
+    ${rows.length > shown ? `<div class="more-rows"><span>${n0(Math.min(shown, rows.length))} of ${n0(rows.length)}</span><button class="ui-btn ui-btn--sm" type="button" id="more">Show 50 more</button></div>` : ''}`;
+  foot.hidden = false; const wait = t.bad + t.skip;
+  foot.innerHTML = again ? `<p>${count(t.same, 'customer')} the same${wait ? `, ${count(wait, 'row')} with a problem` : ''}.</p><button class="ui-btn ui-btn--primary" type="button" id="other2">Choose another file</button>`
+    : `<p>${named ? `Nothing is saved yet. ${wait ? `${count(wait, 'row')} ${wait === 1 ? 'waits' : 'wait'} until ${wait === 1 ? 'it is' : 'they are'} fixed.` : ''}` : '<span class="is-bad">Choose the column that holds the name. Every customer needs one.</span>'}</p><button class="ui-btn ui-btn--primary" type="button" id="run" ${named && ready ? '' : 'disabled'}>Import ${count(ready, 'customer')}</button>`;
+}
+function row(r) {
+  const was = order[r.i][2] === 'bad', skip = r.state === 'skip', seen = SHOW.filter((id) => from(id) != null || id === 'name');
+  const tag = skip ? '<span class="ui-muted">Left out</span>' : r.state === 'bad' ? '<span class="ui-badge ui-badge--bad">Fix</span>' : was ? `<span class="ok">${ui.icon('check', 'sm')}Fixed</span>` : { new: 'New', change: 'Changes', same: 'The same' }[r.state];
+  return `<tr><td data-m="status"><span class="line"><small class="ui-num ui-muted"><span class="ui-sr">Row </span>${n0(r.line)}</small><span>${tag}</span></span>${was ? `<button class="ui-btn ui-btn--link ui-btn--sm" type="button" id="skip-${r.i}" data-skip="${r.i}" aria-label="${skip ? 'Bring back' : 'Leave out'} row ${r.line}">${skip ? 'Bring back' : 'Leave out'}</button>` : ''}</td>${seen.map((id) => cell(r, id, was, skip)).join('')}</tr>`;
+}
+function cell(r, id, was, skip) {
+  const m = id === 'name' ? 'title' : 'meta', l = field(id).label, why = r.bad[id], ch = r.change.find((x) => x.id === id), touched = job.edits.get(r.i)?.[id] != null;
+  if ((why || (was && touched)) && !skip) return `<td data-m="${m}" ${m === 'meta' ? `data-l="${l}"` : ''} class="is-wrong"><input class="ui-input ui-input--sm" id="fix-${r.i}-${id}" data-fix="${r.i}" data-f="${id}" value="${esc(r.raw[id])}" aria-label="${l}, row ${r.line}" ${why ? `aria-invalid="true" aria-describedby="why-${r.i}-${id}"` : ''}>${why ? `<p class="ui-error" id="why-${r.i}-${id}"><span>${esc(why)}</span></p>` : ''}</td>`;
+  if (ch && ch.from && r.state === 'change') return `<td data-m="${m}" ${m === 'meta' ? `data-l="${l}"` : ''} class="is-now"><span class="was"><span class="ui-sr">was </span>${esc(ch.from)}</span><span class="now">${esc(ch.to)}</span></td>`;
+  const v = esc(r.val[id] || ''); return `<td data-m="${m}" class="${v ? ['town', 'group', 'since', 'credit'].includes(id) ? 'is-less' : '' : 'is-gone'}">${v ? `<span class="two" title="${v}">${v.replace('@', '@<wbr>')}</span>` : '<span class="ui-muted" aria-label="Empty">–</span>'}</td>`;
+}
+/* Where a column goes: asked right at its heading */
+const goes = (c) => `<option value="">Leave it out</option>${FIELDS.map((f) => `<option value="${f.id}" ${job.map[c].to === f.id ? 'selected' : ''}>${f.label}</option>`).join('')}`;
+function askColumn(b) {
+  const c = b.dataset.col, id = b.dataset.field, s = $('#col-s'), free = c === '';
+  $('#col-l').textContent = id ? `${field(id).label} comes from` : `${job.head[c]} goes into`; s.dataset.field = id ?? ''; s.dataset.c = c;
+  s.innerHTML = id ? `${free ? '<option value="">Choose a column</option>' : ''}${job.head.map((h, i) => `<option value="${i}" ${String(i) === c ? 'selected' : ''}>${esc(h)}: ${esc(job.rows.find((r) => r[i])?.[i] ?? 'empty').slice(0, 24)}</option>`).join('')}${free || field(id).must ? '' : '<option value="-">No column, leave it out</option>'}` : goes(c);
+  const d = id === 'since' && !free && job.rows.map((r) => r[c]).find((x) => /^(0?[1-9]|1[0-2])\/(0?[1-9]|1[0-2])\/\d{4}$/.test(x ?? '')), codes = id === 'group' && !free ? [...new Set(job.rows.map((r) => r[c]).filter(Boolean))].filter((x) => !GROUPS.includes(x)).slice(0, 6) : [];
+  $('#col-more').innerHTML = d ? `<fieldset class="ui-choices" style="margin-top:var(--sp-4)"><legend>${d} means</legend>${['dmy', 'mdy'].map((o) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="order" value="${o}" ${job.order === o ? 'checked' : ''}><span>${nice(toDate(d, o).date)}</span></label>`).join('')}</fieldset>`
+    : codes.length ? `<div class="ui-stack ui-stack--sm" style="margin-top:var(--sp-4)">${codes.map((x) => `<label class="ui-spread"><span><b>${esc(x)}</b> means</span><span class="ui-select ui-select--sm" style="width:140px"><select data-code="${esc(x)}" aria-label="${esc(x)} means">${[...(GROUPS.includes(job.codes[x]) ? [] : [x]), ...GROUPS].map((g) => `<option ${job.codes[x] === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select></span></label>`).join('')}</div>` : '';
+  ui.show($('#col'), b, {}); s.focus();
+}
+function put(c, id) { const was = job.map.findIndex((m, i) => i !== c && id && m.to === id); if (was >= 0) job.map[was] = { to: '', how: 'out' }; job.map[c] = { to: id, how: id ? 'you' : 'out' }; job.edits.clear(); load({ ...job }); return was; }
+
+function running() {
+  const t = tally(list), total = t.new + t.change; let n = 0; foot.hidden = true;
+  body.innerHTML = `<div class="run"><h2 class="ui-title" tabindex="-1">Importing customers</h2><progress class="ui-progress ui-progress--thick" max="${total}" value="0" aria-label="Importing customers"></progress><p class="ui-num" id="n">0 of ${n0(total)}</p><p>You can close this page. The import goes on, and we email you when it is done.</p></div>`; $('h2', body).focus();
+  clearInterval(timer); timer = setInterval(() => { n = Math.min(total, n + Math.ceil(total / (total > 5000 ? 60 : 14))); $('progress', body).value = n; $('#n').textContent = `${n0(n)} of ${n0(total)}`; if (n >= total) { clearInterval(timer); before = new Map(HERE); for (const r of list) if (['new', 'change'].includes(r.state) && r.val.email) HERE.set(r.val.email, { ...r.val, since: r.raw.since || '01/01/2020', credit: r.raw.credit }); done = { name: job.name, added: t.new, updated: t.change, left: list.filter((r) => ['bad', 'skip'].includes(r.state)), rows: list.filter((r) => ['new', 'change'].includes(r.state)) }; mode = 'finished'; draw(); scrollTo(0, 0); $('h2', body).focus(); } }, 90);
+}
+function finished() {
+  const d = done; foot.hidden = true;
+  $('#undo-p').textContent = `${count(d.added, 'new customer')} will be removed and ${n0(d.updated)} go back to how they were. Orders placed since then are kept.`;
+  body.innerHTML = `<header><div><h2 class="ui-title" tabindex="-1">Customers</h2></div><button class="ui-btn" type="button" id="other">Import another file</button></header>
+    <div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${count(d.added + d.updated, 'customer')} imported</p><p>${n0(d.added)} new, ${n0(d.updated)} updated. You can undo this until 27 January.</p></div><button class="ui-btn ui-btn--sm" type="button" data-ui-dialog="undo">Undo import</button></div>
+    ${d.left.length ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${count(d.left.length, 'row')} not imported</p><p>They wait here for 30 days. Fix them now, or download them with the reasons.</p></div><button class="ui-btn ui-btn--sm" type="button" id="resume">Fix them</button><button class="ui-btn ui-btn--sm" type="button" id="left">Download</button></div>` : ''}
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Name</th><th>Email</th><th>Suburb</th><th>Import</th></tr></thead><tbody>${d.rows.slice(0, 12).map((r) => `<tr><td data-m="title"><span class="ui-two"><span>${esc(r.val.name)}</span><small>${esc(r.val.company)}</small></span></td><td data-m="meta">${esc(r.val.email)}</td><td>${esc(r.val.town)}</td><td data-m="status">${r.twin ? 'Updated' : 'New'}</td></tr>`).join('')}</tbody></table></div><p class="ui-small ui-muted">The first ${Math.min(12, d.rows.length)} of ${n0(d.rows.length)}.</p>`;
+}
+
+/* ---------- What people press ---------- */
+const again = (fn) => { const id = document.activeElement?.id, x = $('.ui-tablewrap--scroll')?.scrollLeft; fn(); if (id) document.getElementById(id)?.focus({ preventScroll: true }); const w = $('.ui-tablewrap--scroll'); if (w && x) w.scrollLeft = x; };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.file) { if (FILES[b.dataset.file]) load(openSample(b.dataset.file)); else { error = `${b.dataset.file} is not a spreadsheet file this can read. Save it as CSV and choose it again.`; draw(); } }
+  else if (b.dataset.col != null) askColumn(b);
+  else if (b.dataset.skip) again(() => { const i = +b.dataset.skip; job.skip.has(i) ? job.skip.delete(i) : job.skip.add(i); list = check(job); preview(); });
+  else if (b.id === 'more') { shown += 50; again(preview); } else if (b.id === 'run') { mode = 'running'; draw(); }
+  else if (['other', 'other2'].includes(b.id)) { mode = 'choose'; error = ''; draw(); $('h2', body).focus(); }
+  else if (b.id === 'open-cols') { $('#cols-b').innerHTML = job.head.map((h, c) => `<li><span class="ui-two"><span>${esc(h)}</span><small>${esc(job.rows.find((r) => r[c])?.[c] ?? 'Empty')}</small></span><span class="ui-select"><select data-pair="${c}" aria-label="${esc(h)} goes into">${goes(c)}</select></span></li>`).join(''); ui.open('cols', b); }
+  else if (b.id === 'left') { download('customers-not-imported.csv', [[...job.head, 'What is wrong'], ...done.left.map((r) => [...job.rows[r.i], Object.values(r.bad)[0] ?? 'Left out by you'])]); ui.toast('customers-not-imported.csv downloaded, with the reason in the last column'); }
+  else if (b.id === 'resume') { const rows = done.left.map((r) => job.rows[r.i]); const next = toJob(`${count(rows.length, 'row')} left from ${job.name}`, [job.head, ...rows]); next.lines = done.left.map((r) => r.line); next.map = job.map; next.codes = job.codes; next.order = job.order; load(next); }
+  else if (b.id === 'leave') { ui.toast(mode === 'running' ? 'The import goes on without you' : 'Nothing was saved. The file is kept for 7 days', { action: mode === 'running' ? '' : 'Go back', onAction() { mode = 'preview'; draw(); } }); if (mode !== 'running') { mode = 'choose'; draw(); } }
+});
+body.addEventListener('ui:change', (e) => { if (!e.target.closest('.ui-figs')) return; const v = e.detail.value; if (v === view) return; view = v; shown = 25; preview(); $(`.ui-fig[data-value="${v}"]`).focus(); });
+document.addEventListener('change', (e) => { const t = e.target;
+  if (t.id === 'col-s') { ui.hide($('#col')); if (t.dataset.field) { if (t.value === '-') put(+t.dataset.c, ''); else if (t.value !== '') put(+t.value, t.dataset.field); } else { const c = +t.dataset.c, w = put(c, t.value); ui.toast(t.value ? `${job.head[c]} now goes into ${field(t.value).label}${w >= 0 ? `. ${job.head[w]} is left out` : ''}` : `${job.head[c]} is left out`); } }
+  else if (t.name === 'order') { job.order = t.value; load(job); ui.hide($('#col')); } else if (t.dataset.code) { job.codes[t.dataset.code] = t.value; again(() => { list = check(job); preview(); }); }
+  else if (t.dataset.pair) { put(+t.dataset.pair, t.value); $$('#cols-b select').forEach((s) => { s.value = job.map[+s.dataset.pair].to; }); }
+  else if (t.dataset.fix) { const i = +t.dataset.fix; job.edits.set(i, { ...job.edits.get(i), [t.dataset.f]: t.value.trim() }); setTimeout(() => again(() => { list = check(job); preview(); ui.say(list[i].state === 'bad' ? Object.values(list[i].bad)[0] : `Row ${list[i].line} is ready`); }), 0); } });
+document.addEventListener('ui:files', async (e) => { const f = e.detail.files[0]; if (!f) return; try { load(await openOwn(f)); } catch (x) { error = x.message; draw(); } });
+$('#undo').addEventListener('close', (e) => { if (e.target.returnValue === 'yes') { done.undone = true; if (before) { HERE.clear(); before.forEach((v, k) => HERE.set(k, v)); } load(openSample('customers-2026.csv')); ui.toast('Import undone. Your customers are as they were before'); } e.target.returnValue = ''; });
+/* ---------- Demo states ---------- */
+function start(state) {
+  clearInterval(timer); load(openSample('customers-2026.csv'));
+  if (state === 'problems') { view = 'bad'; draw(); } if (state === 'choose') { mode = 'choose'; draw(); }
+  if (state === 'done' || state === 'same-file') { done = { name: job.name, added: 600, updated: 28, left: list.filter((r) => r.state === 'bad'), rows: list.filter((r) => r.state !== 'bad') }; before = new Map(HERE); if (state === 'done') { mode = 'finished'; draw(); } else { for (const r of list) if (r.state !== 'bad') HERE.set(r.val.email, { ...r.val, since: r.raw.since, credit: r.raw.credit }); load(job); } }
+}
+document.addEventListener('ui:state', (e) => start(e.detail?.state ?? ui.state)); start(ui.state);
+</script>
+</body>
+</html>

@@ -87,5 +87,6 @@ Name and line on top, then Follow, Message and About in one row. The filters scr
 
 ## Also consider
 
+- [Project thumbnail grid](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md) in Portfolio pages: All projects as pictures of one size, each opening its own page.
 - [Bento grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
 - [Link in bio page](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/link-in-bio-page.md): One narrow column: picture, one line and a short list of large links.

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paste from spreadsheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .ui-page { max-width: 1040px; margin: 0 auto; }
+  .ui-tablewrap { position: relative; } #out { grid-template-columns: minmax(0, 1fr); } #out > * { min-width: 0; } .box { position: relative; } .box textarea { height: 148px; min-height: 148px; font-family: var(--font-mono); font-size: var(--fs-13); line-height: 22px; white-space: pre; overflow: auto; tab-size: 18; } .box.is-empty textarea { height: 260px; }
+  .hint { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-1); padding: var(--sp-4); text-align: center; color: var(--text-muted); pointer-events: none; } .hint b { color: var(--text); font-size: var(--fs-16); }
+  .got { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-1) var(--sp-4); } .got h2 { margin: 0; } .got p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .grid { width: 100%; border-collapse: collapse; } .grid :is(th, td) { padding: 0; border: 1px solid var(--line); text-align: left; } .grid thead th { min-width: 132px; padding: 6px; background: var(--surface-2); } .grid thead th:is(:first-child, :last-child) { min-width: 0; } .grid th.is-row { width: 40px; padding: 0 8px; text-align: right; font-weight: var(--fw-regular); font-size: var(--fs-12); color: var(--text-muted); background: var(--surface-2); }
+  .grid input { width: 100%; min-width: 0; height: 36px; padding: 0 10px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-13); } .grid input:focus { outline: 2px solid var(--accent); outline-offset: -2px; } .grid td.is-off input { color: var(--text-muted); text-decoration: line-through; } .grid td.is-no { box-shadow: inset 0 0 0 1px var(--bad); } .grid td.is-no p { margin: 0; padding: 0 10px 6px; font-size: var(--fs-12); color: var(--bad); } .grid td:last-child { width: 40px; } .grid tr.is-here td input { color: var(--text-muted); }
+  .bar { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; gap: var(--sp-3); margin: 0; padding: var(--sp-3) 0; border-top: 1px solid var(--line); background: var(--surface); } .bar p { flex: 1; margin: 0; font-size: var(--fs-13); color: var(--text-muted); } .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); } .is-bad { color: var(--bad); }
+  .ui-toasts { bottom: 76px; }
+  @media (max-width: 639px) { .grid, .grid tbody, .grid tr, .grid td { display: block; border: 0; } .grid thead { display: block; } .grid thead tr { display: grid; gap: var(--sp-2); padding-block: var(--sp-3); } .grid thead th { min-width: 0 !important; } .grid thead th { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--sp-2); padding: 0; border: 0; background: none; } .grid thead th:is(:first-child, :last-child) { display: none; } .grid thead th::before { content: attr(data-eg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+    .grid thead tr { padding-inline: var(--sp-3); } .grid tbody tr { position: relative; padding: var(--sp-2) var(--sp-3); border-top: 1px solid var(--line); } .grid th.is-row { display: none; } .grid td { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; margin-right: 44px; } .grid td::before { content: attr(data-l); font-size: var(--fs-13); color: var(--text-muted); } .grid td.is-off, .grid td.is-blank { display: none; } .grid td.is-no p { grid-column: 2; } .grid td:last-child { position: absolute; top: 4px; right: 0; display: block; width: 44px; margin: 0; } .grid td:last-child::before { content: none; } .grid input { font-size: 16px; height: 40px; }
+    .got { grid-template-columns: 1fr; } .bar { flex-wrap: wrap; } .bar p { flex-basis: 100%; } .bar .ui-btn--primary { flex: 1; } .ui-toasts { bottom: 132px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Add customers from a spreadsheet</h1></div></header>
+  <div class="box" id="box"><label class="ui-sr" for="text">Paste the copied cells here</label><textarea class="ui-textarea" id="text" spellcheck="false" autocomplete="off" aria-describedby="hint"></textarea><div class="hint" id="hint"></div></div>
+  <div class="try" id="try"><span>Try it with:</span><button class="ui-btn ui-btn--sm" type="button" data-try="cells">24 rows with headings</button><button class="ui-btn ui-btn--sm" type="button" data-try="plain">Rows without headings</button><button class="ui-btn ui-btn--sm" type="button" data-try="mail">Names from an email</button></div>
+  <div id="out" class="ui-stack"></div>
+</main>
+<script>
+/* ---------- Small helpers ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const esc = ui.escape, n0 = (n) => new Intl.NumberFormat('en-AU').format(n);
+const count = (n, one, many = `${one}s`) => `${n0(n)} ${n === 1 ? one : many}`;
+const nice = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`;
+
+/* ---------- The sample file: customers of a trade supplier, out of an old spreadsheet ---------- */
+const FIRST = 'Amelia Daniel Priya Marcus Sofia Liam Hannah Omar Grace Lachlan Mei Thomas Aisha Ruben Chloe Samuel Ingrid Hugo Nadia Patrick Zoë Callum Farah Elliot Leila Jasper Rosa Kenji Maeve Tobias Anika Felix Bronwyn Mateo Yasmin Oscar Tess Vikram Elena Finn'.split(' ');
+const LAST = "Hartley Nguyen Raghunathan Webb Castellano O'Brien Fischer Haddad Okafor Campbell Lin Whitfield Rahman De Vries Morgan Sutherland Larsen Bennett Petrov Gallagher Vandersloot-Papadimitriou Kerr Aziz Marsh Hosseini Cole Moretti Tanaka Doyle Lindqvist Sharma Novak Pritchard Alvarez Demir Byrne Fraser Iyer Kowalski Reid Abbott Chua Dawson Ellery Forde Grant Hughes Ibrahim".replace('De Vries', 'De_Vries').split(' ').map((n) => n.replace('_', ' '));
+const TRADES = ['Joinery', 'Interiors', 'Plumbing', 'Landscapes', 'Property Group', 'Electrical', 'Building Co', 'Kitchens', 'Physiotherapy and Sports Rehabilitation Centre', 'Primary School', 'Roofing', 'Cafe'];
+const TOWNS = ['Geelong', 'Ballarat', 'Footscray', 'Bendigo', 'Werribee', 'Torquay', 'Brunswick', 'Sunbury', 'Ocean Grove', 'Preston'];
+const plain = (t) => t.normalize('NFD').replace(/[^a-zA-Z]/g, '').toLowerCase();
+const HEADINGS = ['Customer', 'Business', 'E-mail', 'Tel no.', 'Area', 'Code', 'Date', 'Last order', 'Acc', 'Old ref'];
+const ODD = { 45: [2, (m) => m.replace('.example', '')], 131: [2, (m) => m.replace('@', ' @')], 262: [2, (m) => `${m}; accounts`], 377: [2, (m) => m.replace('@', '@@')], 588: [2, (m) => m.split('@')[0]],
+  88: [6, () => '31/02/2023'], 170: [6, () => 'spring 2019'], 305: [6, () => '14/13/2020'], 502: [6, () => '2018'], 12: [0, () => ''], 213: [0, () => ''], 419: [0, () => ''] };
+function sampleRow(i) {
+  const f = FIRST[i % 40], l = LAST[(5 * i + Math.floor(i / 40)) % 48], h = (i * 2654435761) >>> 0, code = 'TTRWR'[i % 5], two = (n) => String(n).padStart(2, '0'), far = i >= 640 ? i : '';
+  const firm = code !== 'R' || ODD[i]?.[0] === 0 ? `${l} ${TRADES[(h >>> 5) % 12]}` : '';
+  const row = [`${f} ${l}`, firm, firm ? `${plain(f)}${far}@${plain(l)}${plain(firm.slice(l.length)).slice(0, 9)}.example` : `${plain(f)}.${plain(l)}${far}@mail.example`,
+    i % 3 ? `0491 570 ${100 + (h >>> 7) % 900}` : `(03) 5550 ${String(1000 + (h >>> 9) % 9000)}`, TOWNS[(h >>> 11) % 10], code,
+    i ? `${two(1 + (h >>> 3) % 28)}/${two(1 + (h >>> 8) % 12)}/${2016 + (h >>> 13) % 11}`.replace('/2026', '/2025') : '03/04/2021', `${two(1 + (h >>> 6) % 27)}/12/2026`, (((h >>> 10) % 6) * 12.5).toFixed(2), `C-${1001 + i}`];
+  const odd = ODD[i]; if (odd) row[odd[0]] = odd[1](row[odd[0]]);
+  return row;
+}
+const sampleRows = (n) => Array.from({ length: n }, (_, i) => sampleRow(i));
+/* 28 of them are customers already, some with an older phone number or town */
+const HERE = new Map();
+for (let i = 4; i < 640; i += 23) { const r = sampleRow(i); HERE.set(r[2], { name: r[0], company: r[1], email: r[2], phone: i % 3 ? `(03) 5550 ${2000 + i}` : r[3], town: i % 3 ? r[4] : TOWNS[(TOWNS.indexOf(r[4]) + 3) % 10], group: { T: 'Trade', R: 'Retail', W: 'Wholesale' }[r[5]], since: r[6], credit: r[8] }); }
+
+/* ---------- Reading a file: separator, quotes, headings, dates ---------- */
+function cells(text) {
+  text = text.replace(/^\uFEFF/, ''); const first = text.split(/\r?\n/, 1)[0], sep = ['\t', ';', ',', '|'].map((s) => [first.split(s).length, s]).sort((a, b) => b[0] - a[0])[0][1];
+  const out = []; let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) { const c = text[i];
+    if (quoted) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; } else cell += c; }
+    else if (c === '"' && !cell) quoted = true; else if (c === sep) { row.push(cell.trim()); cell = ''; }
+    else if (c === '\n') { row.push(cell.trim()); out.push(row); row = []; cell = ''; } else if (c !== '\r') cell += c; }
+  row.push(cell.trim()); out.push(row);
+  return out.filter((r) => r.some(Boolean));
+}
+const FIELDS = [
+  { id: 'name', label: 'Name', must: true, aka: ['name', 'customer', 'full name', 'contact', 'contact name', 'customer name'] },
+  { id: 'company', label: 'Company', aka: ['company', 'business', 'organisation', 'organization', 'firm', 'company name'] },
+  { id: 'email', label: 'Email', aka: ['email', 'e-mail', 'mail', 'email address'] },
+  { id: 'phone', label: 'Phone', aka: ['phone', 'tel', 'tel no.', 'telephone', 'mobile', 'phone number'] },
+  { id: 'town', label: 'Suburb', aka: ['suburb', 'town', 'city'] },
+  { id: 'group', label: 'Customer group', aka: ['group', 'customer group'] },
+  { id: 'since', label: 'Customer since', aka: ['customer since', 'since', 'joined', 'created'] },
+  { id: 'credit', label: 'Store credit', aka: ['store credit', 'credit'] }];
+const field = (id) => FIELDS.find((f) => f.id === id);
+const MAIL = /^[^\s@;,]+@[^\s@;,]+\.[^\s@;,.]{2,}$/, GROUPS = ['Retail', 'Trade', 'Wholesale'];
+function toDate(text, order = 'dmy') {
+  let m = text.match(/^(\d{4})-(\d\d?)-(\d\d?)$/), y, mo, d;
+  if (m) [, y, mo, d] = m.map(Number);
+  else { m = text.match(/^(\d\d?)[/.-](\d\d?)[/.-](\d{4})$/); if (!m) return { why: `“${text}” is not a full date` }; [, d, mo, y] = m.map(Number); if (order === 'mdy') [d, mo] = [mo, d]; }
+  if (mo > 12 || !mo) return { why: `There is no month ${mo}` };
+  const date = new Date(y, mo - 1, d); return date.getMonth() === mo - 1 ? { date } : { why: `${ui.date.MONTHS[mo - 1]} ${y} has no day ${d}` };
+}
+/** Which field each column fits: by its heading first, then by what is in it. */
+function guess(head, rows) {
+  const taken = new Set(), some = (c) => rows.slice(0, 40).map((r) => r[c] ?? '').filter(Boolean), most = (list, ok) => list.length && list.filter(ok).length / list.length > 0.7;
+  const map = head.map((h) => { const f = FIELDS.find((x) => !taken.has(x.id) && x.aka.includes(h.trim().toLowerCase())); if (f) taken.add(f.id); return f ? { to: f.id, how: 'name' } : null; });
+  const by = [['email', (v) => MAIL.test(v)], ['phone', (v) => /^[\d ()+]{8,}$/.test(v)], ['since', (v) => !!toDate(v).date], ['group', (v) => /^[TRW]$/.test(v) || GROUPS.includes(v)], ['town', (v) => TOWNS.includes(v)], ['name', (v) => /^\p{L}[\p{L}'-]+ \p{L}/u.test(v)], ['company', (v) => /\p{L}{3}/u.test(v)]];
+  return map.map((m, c) => { if (m) return m; const f = by.find(([id, ok]) => !taken.has(id) && most(some(c), ok)); if (!f) return { to: '', how: /ref|last/i.test(head[c]) ? 'left' : 'none' }; taken.add(f[0]); return { to: f[0], how: 'values' }; });
+}
+function toJob(name, all, headings = true) {
+  const head = headings ? all[0] : all[0].map((_, i) => `Column ${String.fromCharCode(65 + i)}`), rows = headings ? all.slice(1) : all;
+  const job = { name, all, headings, head, rows, map: guess(head, rows), order: 'dmy', codes: { T: 'Trade', R: 'Retail', W: 'Wholesale' }, edits: new Map(), skip: new Set(), blank: new Set(), twins: 'update' };
+  const c = job.map.findIndex((m) => m.to === 'since'); if (c >= 0) { const v = rows.map((r) => r[c] ?? ''), ok = (o) => v.filter((x) => toDate(x, o).date).length; if (ok('mdy') > ok('dmy')) job.order = 'mdy'; }
+  return job;
+}
+const looksLikeHeadings = (r) => !r.some((v) => MAIL.test(v) || toDate(v).date || /^[\d ()+.]{6,}$/.test(v));
+const FILES = { 'customers-2026.csv': () => [HEADINGS, ...sampleRows(640)], 'no-headings.csv': () => sampleRows(24), 'all-stores.csv': () => [HEADINGS, ...sampleRows(80000)] };
+const openSample = (name) => { const all = FILES[name](); return toJob(name, all, looksLikeHeadings(all[0])); };
+
+/** Every row as the customer it will become. state: bad, new, change, same or skip. */
+function check(job) {
+  const at = {}; job.map.forEach((m, c) => { if (m.to) at[m.to] = c; }); const seen = new Map();
+  return job.rows.map((r, i) => {
+    const mine = job.edits.get(i) ?? {}, raw = {}, val = {}, bad = {};
+    for (const f of FIELDS) { const v = mine[f.id] ?? (at[f.id] == null ? '' : r[at[f.id]] ?? ''); raw[f.id] = v; val[f.id] = v;
+      if (!v) { if (f.must) bad[f.id] = 'Every customer needs a name'; continue; }
+      if (f.id === 'email') { if (!MAIL.test(v)) bad.email = v.includes(';') ? 'Two addresses. Keep one' : !v.includes('@') ? 'The part from the @ on is missing' : /\s/.test(v) ? 'There is a space in it' : /@.*@/.test(v) ? 'It has two @ signs' : 'Add the ending, such as .com'; else { const k = v.toLowerCase(); if (seen.has(k)) bad.email = `Same address as row ${seen.get(k)}`; else seen.set(k, i + 1 + (job.headings ? 1 : 0)); } }
+      if (f.id === 'since') { const d = toDate(v, job.order); if (d.date) val.since = nice(d.date); else bad.since = d.why; }
+      if (f.id === 'group') val.group = job.codes[v] ?? v;
+      if (f.id === 'credit') { const n = +v.replace(/[$,\s]/g, ''); if (Number.isNaN(n)) bad.credit = 'Not an amount'; else val.credit = n ? ui.money(n) : ''; }
+      if (bad[f.id] && job.blank.has(f.id) && !f.must) { delete bad[f.id]; val[f.id] = ''; } }
+    const twin = HERE.get(val.email), change = [];
+    if (twin) for (const f of FIELDS) { const old = f.id === 'since' ? nice(toDate(twin.since).date) : f.id === 'credit' ? (+twin.credit ? ui.money(+twin.credit) : '') : twin[f.id]; if (val[f.id] && val[f.id] !== old) change.push({ id: f.id, from: old, to: val[f.id] }); }
+    const state = job.skip.has(i) ? 'skip' : Object.keys(bad).length ? 'bad' : !twin ? 'new' : change.length && job.twins === 'update' ? 'change' : 'same';
+    return { i, line: job.lines?.[i] ?? i + 1 + (job.headings ? 1 : 0), raw, val, bad, twin, change, state };
+  });
+}
+const tally = (list) => list.reduce((t, r) => { t[r.state]++; return t; }, { bad: 0, new: 0, change: 0, same: 0, skip: 0 });
+/** A real CSV file, made in the page. */
+function download(name, rows) {
+  const text = rows.map((r) => r.map((v) => /[",\n]/.test(v) ? `"${String(v).replaceAll('"', '""')}"` : v).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF', text], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+/** Reads a file of the visitor. It never leaves the page. */
+async function openOwn(file) {
+  if (!/\.(csv|tsv|txt)$/i.test(file.name)) throw new Error(`${file.name} is not a spreadsheet file this can read. Save it as CSV and choose it again.`);
+  const bytes = await file.arrayBuffer(); let text; try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch { text = new TextDecoder('windows-1252').decode(bytes); }
+  const all = cells(text); if (all.length < 2 && !(all[0]?.length > 1)) throw new Error(`${file.name} has no rows in it.`);
+  return toJob(file.name, all, looksLikeHeadings(all[0]));
+}
+
+/* ---------- Pasted text becomes rows while you look ---------- */
+const text = $('#text'), out = $('#out'), LIMIT = 500, own = new Map(); let job = null, gone = new Set(), last = '';
+const tabs = (rows) => rows.map((r) => r.join('\t')).join('\n'), some = [0, 1, 2, 3, 4], PART = sampleRows(24).map((r) => some.map((c) => r[c]));
+PART[6][2] = 'hannah@sharmaprimarysc'; const HEAD = some.map((c) => HEADINGS[c]);
+const TRY = { cells: tabs([HEAD, ...PART]), plain: tabs(PART.slice(0, 6)), mail: 'Amelia Hartley <amelia@hartleyjoinery.example>, Daniel O\'Brien <daniel@obrieninteriors.example>;\nPriya Lin <priya.lin@mail.example>, omar.byrne@mail.example' };
+$('#hint').innerHTML = `<b>Copy the cells in your spreadsheet, then paste them here</b><span>Press ${ui.keyText('mod+v')}. Names and emails from a message work too.</span>`;
+/** "Name <address>, Name <address>" is a list of people as well. */
+function people(t) { const list = t.split(/[\n,;]+/).map((x) => x.trim()).filter(Boolean).map((x) => { const m = x.match(/^"?([^"<]*?)"?\s*<([^>]+)>$/); return m ? [m[1], m[2]] : MAIL.test(x) ? [x.split('@')[0].split(/[._]/).map((w) => w[0]?.toUpperCase() + w.slice(1)).join(' '), x] : null; }); return list.length && list.every(Boolean) ? list : null; }
+function read() {
+  const t = text.value; if (t === last) return; last = t; gone = new Set();
+  if (!t.trim()) { job = null; return draw(); }
+  const all = people(t) ?? cells(t), wide = Math.max(...all.map((r) => r.length)); all.forEach((r) => { while (r.length < wide) r.push(''); });
+  job = toJob('the pasted cells', all, all.length > 1 && looksLikeHeadings(all[0]) && !all[0].some((c) => TOWNS.includes(c)) && (all[0].some((h) => FIELDS.some((f) => f.aka.includes(h.toLowerCase()))))); draw();
+}
+function draw() {
+  $('#box').classList.toggle('is-empty', !job); $('#hint').hidden = !!text.value; $('#try').hidden = !!job;
+  if (!job) { out.innerHTML = ''; return; }
+  const list = check(job).filter((r) => !gone.has(r.i)), t = tally(list), named = job.map.some((m) => m.to === 'name'), ready = t.new + t.change, over = list.length > LIMIT;
+  out.innerHTML = `<div class="got"><h2 class="ui-title">${count(list.length, 'customer')} found</h2><p>${job.headings ? 'The first row was read as headings.' : 'No heading row found.'} <button class="ui-btn ui-btn--link ui-btn--sm" type="button" id="heads">${job.headings ? 'It is a customer' : 'The first row has headings'}</button></p><button class="ui-btn ui-btn--sm" type="button" id="clear">Paste something else</button></div>
+    ${over ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${n0(list.length)} rows are a lot to paste</p><p>Up to ${LIMIT} work here. For more, save the sheet as a file and import that.</p></div></div>` : ''}
+    <div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Customers found"><table class="grid"><thead><tr><th><span class="ui-sr">Row</span></th>${job.head.map((h, c) => `<th ${job.map[c].to === 'email' ? 'style="min-width:216px"' : ''} data-eg="${esc(job.rows.find((r) => r[c])?.[c] ?? '')}"><span class="ui-select ui-select--sm"><select data-c="${c}" id="c${c}" aria-label="Column ${c + 1}${job.headings ? `, ${esc(h)},` : ''} goes into"><option value="">Leave out</option>${FIELDS.map((f) => `<option value="${f.id}" ${job.map[c].to === f.id ? 'selected' : ''}>${f.label}</option>`).join('')}</select></span></th>`).join('')}<th><span class="ui-sr">Remove</span></th></tr></thead>
+      <tbody>${list.slice(0, 100).map((r, k) => `<tr class="${r.state === 'same' ? 'is-here' : ''}"><th class="is-row" scope="row">${k + 1}</th>${job.head.map((h, c) => { const f = job.map[c].to, why = f && r.bad[f], v = f ? r.raw[f] : job.rows[r.i][c] ?? '', l = f ? field(f).label : 'Left out'; return `<td data-l="${l}" class="${why ? 'is-no' : f ? v ? '' : 'is-blank' : 'is-off'}"><input id="x${r.i}-${c}" data-i="${r.i}" data-f="${f}" value="${esc(v)}" aria-label="${l}, row ${k + 1}" ${f ? '' : 'readonly tabindex="-1"'} ${why ? `aria-invalid="true" aria-describedby="w${r.i}-${c}"` : ''}>${why ? `<p id="w${r.i}-${c}">${esc(why)}</p>` : ''}</td>`; }).join('')}<td><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-gone="${r.i}" aria-label="Remove ${esc(r.val.name || `row ${k + 1}`)}">${ui.icon('x', 'sm')}</button></td></tr>`).join('')}</tbody></table></div>
+    ${list.length > 100 ? `<p class="ui-small ui-muted">The first 100 of ${n0(list.length)}.</p>` : ''}
+    <div class="bar"><p>${!named ? '<span class="is-bad">Choose which column holds the name.</span>' : [t.bad && `${count(t.bad, 'row')} ${t.bad === 1 ? 'needs' : 'need'} fixing and ${t.bad === 1 ? 'stays' : 'stay'} here.`, t.change && `${count(t.change, 'customer')} already here will be updated.`, t.same && `${count(t.same, 'customer')} already here.`].filter(Boolean).join(' ') || 'All rows are ready.'}</p><button class="ui-btn ui-btn--primary" type="button" id="add" ${named && ready && !over ? '' : 'disabled'}>Add ${count(ready, 'customer')}</button></div>`;
+}
+const keep = (fn) => { const id = document.activeElement?.id, w = $('.ui-tablewrap')?.scrollLeft ?? 0; fn(); if ($('.ui-tablewrap')) $('.ui-tablewrap').scrollLeft = w; if (id) document.getElementById(id)?.focus({ preventScroll: true }); };
+function add() {
+  const list = check(job).filter((r) => !gone.has(r.i)), ready = list.filter((r) => ['new', 'change'].includes(r.state)), was = new Set(gone), old = new Map(HERE), rest = list.filter((r) => r.state === 'bad').length;
+  ready.forEach((r) => { gone.add(r.i); if (r.val.email) HERE.set(r.val.email, { ...r.val, since: '28/12/2026' }); }); list.filter((r) => r.state === 'same').forEach((r) => gone.add(r.i));
+  if (rest) { draw(); $('.is-no input')?.focus(); } else { text.value = ''; read(); text.focus(); }
+  const saved = [job, last]; ui.toast(`${count(ready.length, 'customer')} added${rest ? `. ${count(rest, 'row')} left to fix` : ''}`, { action: 'Undo', ms: 10000, onAction() { HERE.clear(); old.forEach((v, k) => HERE.set(k, v)); if (!job) { text.value = kept.text; last = kept.text; job = kept.job; } gone = was; draw(); } });
+}
+let kept = {};
+text.addEventListener('input', read);
+/* A paste goes over what was there: nobody wants two lists run together. */
+text.addEventListener('paste', (e) => { const t = e.clipboardData?.getData('text/plain'); if (!t) return; e.preventDefault(); text.value = t; read(); ui.say(`${job ? n0(job.rows.length) : 0} customers found`); });
+/* A paste anywhere on the page counts, as long as no field has the focus. */
+document.addEventListener('paste', (e) => { if (e.target.closest?.('input, textarea')) return; const t = e.clipboardData?.getData('text/plain'); if (t) { text.value = t; read(); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.try) { text.value = TRY[b.dataset.try]; read(); } else if (b.id === 'clear') { const t = text.value; text.value = ''; read(); text.focus(); ui.toast('Cleared', { action: 'Undo', onAction() { text.value = t; read(); } }); }
+  else if (b.id === 'heads') { job = toJob(job.name, job.all, !job.headings); gone = new Set(); draw(); $('#heads').focus(); }
+  else if (b.dataset.gone) { const i = +b.dataset.gone, rows = $$('[data-gone]'), at = rows.indexOf(b); gone.add(i); draw(); ($$('[data-gone]')[at] ?? $$('[data-gone]').at(-1) ?? text).focus(); ui.toast('Row removed', { action: 'Undo', onAction() { gone.delete(i); draw(); } }); }
+  else if (b.id === 'add') { kept = { text: text.value, job }; add(); } });
+out.addEventListener('change', (e) => { const t = e.target; if (t.dataset.c) { const c = +t.dataset.c, was = job.map.findIndex((m, i) => i !== c && t.value && m.to === t.value); if (was >= 0) job.map[was] = { to: '', how: 'out' }; job.map[c] = { to: t.value, how: 'you' }; } else if (t.dataset.f) { const i = +t.dataset.i; job.edits.set(i, { ...job.edits.get(i), [t.dataset.f]: t.value.trim() }); } else return; setTimeout(() => keep(draw), 0); });
+/* Enter goes down one row, as in a spreadsheet */
+out.addEventListener('keydown', (e) => { if (!e.target.dataset.f || !['Enter', 'ArrowDown', 'ArrowUp'].includes(e.key)) return; e.preventDefault(); const td = e.target.closest('td'), tr = td.parentElement, to = e.key === 'ArrowUp' ? tr.previousElementSibling : tr.nextElementSibling; to?.cells[td.cellIndex].querySelector('input')?.focus(); });
+/* ---------- Demo states ---------- */
+function start(state) { last = null; text.value = { empty: '', email: TRY.mail, 'too-many': tabs([HEAD, ...sampleRows(620).map((r) => some.map((c) => r[c]))]) }[state] ?? TRY.cells; read(); }
+document.addEventListener('ui:state', (e) => start(e.detail?.state ?? ui.state)); start(ui.state);
+</script>
+</body>
+</html>

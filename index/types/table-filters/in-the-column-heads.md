@@ -4,7 +4,7 @@
 Press a column heading to sort or filter that column, as in a spreadsheet.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Wide work tables used by people who live in spreadsheets: accounts, stock, logistics
 - Avoid when: Useful fields are not columns, columns can be hidden, or much of the use is on phones
@@ -16,11 +16,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Each column head is one button over its full width, 48 px high. A small arrow appears on hover and focus
+1. Each column head is one button over its full width, 48 px high, with a small grey arrow at all times. An arrow only on hover hides that heads can be pressed
 2. A filtered head: tinted, a line under it, and a second line with a funnel and the choice in words ("11 to 50")
 3. The sorted column shows an arrow
 4. The box under a head: two lines for the order in words ("Fewest first", "Most first"), then the values or ranges of this column, then "Clear filter" and Done
-5. Above the table: "163 companies of 1,900" and "Clear 3 column filters"
+5. Above the table: "163 companies of 1,900" and Clear all
 
 ## Flow
 
@@ -46,7 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Closed and unfiltered: a normal table
 - Open: the box under a head
-- Filtered: marked heads and the line with the number of column filters
+- Filtered: marked heads, and Clear all beside the count
 - No matches: "No company matches all 3 filters", then up to three buttons, each taking out one filter and saying what that brings back ("Without Status: Lost, 8 companies"), most rows first, and Clear all. The heads stay in place above it, so the filters can still be seen and changed
 
 ## Keyboard
@@ -59,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The table becomes a list without heads. A button "Sort and filter: 3 on" opens a sheet with one row for each column and its current choice. Each row opens the same box as a sheet.
+The table becomes a list without heads. A button "Sort and filter: 3 on" opens a sheet with one row for each column and its current choice, and "Show 126 companies" at the foot. Each row opens the same box as a sheet. What is on also stands above the list as chips with a cross, because there are no heads to show it.
 
 ## Accessibility
 
@@ -84,3 +84,12 @@ The table becomes a list without heads. A button "Sort and filter: 3 on" opens a
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
+
+## Tested by agents, not by people
+
+- Feel: Quick and natural for anybody used to spreadsheets: the filter is where the values are. On a phone it is a chain of sheets.
+- Reached 10 of 10 goals, 5.2 presses on average, ease 4.8 of 7
+- Easy: No searching for the right field: it is the column; The head keeps the answer in view: "11 to 50"
+- Hard: On a phone each column is a sheet inside a sheet; Nothing that is not a column can be filtered
+- Still open: Phone: 8 presses for two values, against 4 to 6 in the panel, the sheet and the dropdown bar.; Minor: a filtered column that scrolls out of view takes its filter with it. This table was not wide enough to test that.
+- Verdict: ship-with-caveats

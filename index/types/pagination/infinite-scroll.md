@@ -4,7 +4,7 @@
 Scrolling loads more by itself, and a rail shows the month you are at and lets you jump.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Photos, files, messages and history in time order, in the thousands
 - Avoid when: Lists to be worked through or compared, pages with a footer, and results sorted by relevance
@@ -87,3 +87,11 @@ The rail stays, 68 px wide, with a 44 px handle. While it is held, the month is 
 - [Previous and next only](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/next-and-previous.md): Two buttons, Newer and Older, with the dates you are looking at between them.
 - [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
 - [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+
+## Tested by agents, not by people
+
+- Feel: Fast in every direction. The month in the bar and the handle on the rail always say where you are.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6.5 of 7
+- Easy: March 2025: press the month, type it, Enter; The first order: one press at the foot of the rail, or one drag on a phone; After a jump, a button named after the old place leads back
+- Hard: Rows say 30 Mar without a year; the year is only in the month heading and the bar; On a phone the rail takes 68 px from the rows, so long names are cut sooner
+- Verdict: ship

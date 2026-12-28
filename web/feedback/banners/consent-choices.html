@@ -19,7 +19,7 @@
   .cookies { position: fixed; inset: auto 0 0; z-index: 10; max-height: min(86dvh, 640px); display: flex; flex-direction: column; border-top: 1px solid var(--line-press); background: var(--surface-float); box-shadow: var(--shadow); } .cookies[hidden] { display: none; }
   .cookies__in { display: flex; flex-direction: column; width: 100%; max-width: 1040px; min-height: 0; margin: 0 auto; padding: 20px 32px; gap: 16px; } .cookies h2 { margin: 0 0 4px; font-size: var(--fs-16); line-height: var(--lh-16); } .cookies p { margin: 0; text-wrap: pretty; } .cookies :focus-visible { outline-offset: 2px; } .cookies h2:focus { outline: 0; }
   .cookies__ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 40px; } .cookies__acts { display: flex; align-items: center; gap: 8px; } .cookies__acts .is-same { width: 152px; }
-  .cookies__list { min-height: 0; overflow: auto; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .cookies__list li { border-bottom: 1px solid var(--line); } .cookies__list .ui-choice, .cookies__fixed { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 10px 4px; } .cookies__list .ui-switch { order: 2; }
+  .cookies__list { min-height: 0; overflow: auto; overscroll-behavior: contain; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .cookies__list li { border-bottom: 1px solid var(--line); } .cookies__list .ui-choice, .cookies__fixed { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 10px 4px; } .cookies__list .ui-switch { order: 2; }
   .cookies__said { display: flex; align-items: center; gap: 12px; } .cookies__said p { flex: 1; } .cookies__said > .ui-icon { color: var(--good); }
   @media (max-width: 860px) { .cookies__ask { grid-template-columns: minmax(0, 1fr); } .goods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; } }
   @media (max-width: 640px) { .app { gap: 12px; padding: 0 16px; } .app b { display: none; } .app .ui-tab { min-width: 44px; } main { padding: 16px; } .foot { padding: 20px 16px; } .foot :is(a, button) { min-height: 44px; display: inline-flex; align-items: center; } .cookies__in { padding: 16px; gap: 12px; } .cookies__acts { flex-wrap: wrap; } .cookies__acts .is-same { flex: 1 1 40%; width: auto; } .cookies__acts > :last-child:not(.is-same) { flex: 1 1 100%; } }
@@ -41,7 +41,7 @@ let shop = 'desks', basket = 0;
 function drawShop() { const [name, list] = GOODS[shop]; $('#title').textContent = name; $$('.app .ui-tab').forEach((a) => a.hash === `#${shop}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); $('#goods').innerHTML = list.map(([n, p, i]) => `<li><span class="goods__pic"><svg viewBox="0 0 88 72" aria-hidden="true">${i}</svg></span><span>${n}</span><span class="ui-num">${ui.money(p)}</span><button type="button" class="ui-btn ui-btn--sm" data-add aria-label="Add ${n}">Add</button></li>`).join(''); }
 /* ---------- This option: yes and no weigh the same, and the choice stays open ---------- */
 const KINDS = [['stats', 'Counting visits', 'Which pages are used, without your name. Kept for 13 months.'], ['tips', 'Products picked for you', 'Remembers what you looked at in this shop. Kept for 6 months.'], ['ads', 'Advertising on other sites', 'Shared with 4 advertising companies. Kept for 3 months.']];
-let choice = null, view = 'ask', from = null; // choice: null until somebody answered
+let choice = null, view = 'ask', from = null, movedAt = 0; // choice: null until somebody answered
 const box = $('#cookies'), all = (v) => Object.fromEntries(KINDS.map(([k]) => [k, v]));
 const said = () => { const on = KINDS.filter(([k]) => choice[k]).map(([, n]) => n.toLowerCase()); return !on.length ? 'Only necessary cookies are used.' : on.length === KINDS.length ? 'All cookies are allowed.' : `Necessary cookies are used, and the ones for ${on.join(' and ')}.`; };
 const cross = (l) => `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-c="close" aria-label="${l}">${ui.icon('x')}</button>`;
@@ -53,12 +53,14 @@ function draw(focus) {
       <ul class="cookies__list"><li><div class="cookies__fixed"><span class="ui-choice__text"><span>Necessary</span><span class="ui-small ui-muted">Keeps your basket and your sign-in. The shop does not work without them.</span></span><span class="ui-small ui-muted">Always on</span></div></li>${KINDS.map(([k, n, t]) => `<li><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" name="${k}"${now[k] ? ' checked' : ''}><span class="ui-choice__text"><span>${n}</span><span class="ui-small ui-muted">${t}</span></span></label></li>`).join('')}</ul>
       <div class="cookies__acts">${two}<button type="button" class="ui-btn ui-btn--primary" data-c="save">Save my choices</button></div>`
     : `<div class="cookies__ask"><div><h2 tabindex="-1" id="ck">May we use cookies?</h2><p>The basket and sign-in need a few. We would also like to count visits, suggest products and advertise on other sites. The shop works either way.</p></div><div class="cookies__acts">${two}<button type="button" class="ui-btn ui-btn--ghost" data-c="pick">Choose</button></div></div>`}</div>`;
-  room(); if (focus) $('#ck')?.focus({ preventScroll: true });
+  room(); movedAt = performance.now(); if (focus) $('#ck')?.focus({ preventScroll: true });
 }
 const room = () => document.body.style.setProperty('--room', view ? `${box.offsetHeight}px` : '0px');
 new ResizeObserver(room).observe(box);
 function answer(v) { choice = v; view = 'said'; draw(true); ui.say(`Saved. ${said()}`); }
 function leave() { const back = from; view = ''; from = null; draw(); (back || $('#title')).focus({ preventScroll: true }); }
+/* The panel has just changed: a second press meant for the old button must not hit the new one, which could save an answer nobody gave */
+for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => { if (e.detail && performance.now() - movedAt < 500 && box.contains(e.target)) { e.stopPropagation(); e.preventDefault(); } }, true);
 document.addEventListener('click', (e) => {
   const c = e.target.closest('[data-c]')?.dataset.c, a = e.target.closest('.app .ui-tab'), f = e.target.closest('[data-foot]');
   if (c === 'no') answer(all(false)); if (c === 'yes') answer(all(true)); if (c === 'pick') { view = 'pick'; draw(true); } if (c === 'save') answer(Object.fromEntries(KINDS.map(([k]) => [k, $(`[name=${k}]`).checked]))); if (c === 'close') leave();

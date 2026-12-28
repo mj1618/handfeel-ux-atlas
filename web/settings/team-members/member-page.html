@@ -40,6 +40,7 @@ html { scroll-padding-bottom: 150px; } html, body { height: 100%; } body { backg
 }
 @media (max-width: 480px) { .acc > div { grid-template-columns: minmax(0, 1fr) 138px; gap: 4px 12px; } .bar .ui-savebar { flex-wrap: wrap; } .bar p { flex-basis: 100%; } .bar .ui-btn { flex: 1; } }
 @media (max-width: 640px) { .ui-select > select { height: 44px; } .ui-btn.ui-btn--icon:not(.ui-control *) { min-width: 44px; } }
+body:has(#bar:not([hidden])) .ui-toasts { bottom: 84px; } @media (max-width: 480px) { body:has(#bar:not([hidden])) .ui-toasts { bottom: 146px; } }
 </style>
 </head>
 <body>
@@ -164,7 +165,7 @@ document.addEventListener('click', (e) => {
   if (act === 'out') { p.out = true; drawForm(); $('detail').focus({ preventScroll: true }); ui.toast(`${n} is signed out on 2 devices`); }
   if (act === 'suspend') { p.suspended = !p.suspended; draw(); $('detail').focus({ preventScroll: true }); if (!p.suspended) ui.toast(`${n} can sign in again`); }
 });
-$('d-gone').addEventListener('ui:open', () => { $('gone-t').textContent = `Remove ${who.name}?`; $('gone-p').textContent = `${who.name.split(' ')[0]} is signed out everywhere at once. The orders and notes stay. You can undo this for 30 days.`; });
+$('d-gone').addEventListener('ui:open', () => { $('gone-t').textContent = `Remove ${who.name}?`; $('gone-p').textContent = `${who.name.split(' ')[0]} is signed out everywhere at once. Open orders and customers stay in ${who.name.split(' ')[0]}’s name until you move them. You can undo this for 30 days.`; });
 $('d-gone').addEventListener('close', (e) => { if (e.target.returnValue !== 'yes') return; e.target.returnValue = ''; gone = who; goneAt = people.indexOf(gone); people.splice(goneAt, 1); who = null; $('panes').dataset.at = 'list'; draw(); if (matchMedia('(max-width: 860px)').matches) { $('q').focus(); ui.toast(`${gone.name} was removed`, { action: 'Undo', onAction: comeBack }); } else $('gone-h').focus(); });
 function comeBack() { if (!gone || people.includes(gone)) return; people.splice(goneAt, 0, gone); who = gone; $('panes').dataset.at = 'page'; draw(); $('detail').focus({ preventScroll: true }); }
 

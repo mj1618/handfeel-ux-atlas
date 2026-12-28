@@ -63,7 +63,7 @@ The same. The filters take the full width and the line of text has room for two 
 
 - The rows have aria-busy="true" while they are old, and are inert when they belong to another filter
 - "Loading unpaid orders" or "Checking for new orders" is announced once, then the answer: "2 unpaid orders". A failure is announced with what is still shown
-- The moving line is hidden from screen readers. With reduced motion it stands still and the text says it
+- The moving line is hidden from screen readers. With reduced motion it stands still over the full width, and the text says it
 
 ## Wording
 

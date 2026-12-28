@@ -87,9 +87,9 @@ The menu is a sheet from the bottom. A row with an arrow slides its rows over th
 
 ## Tested by agents, not by people
 
-- Feel: Tidy at first sight and steady under the pointer, but half of it stays unseen until each group is opened.
-- Reached 10 of 10 goals, 2.3 presses on average, ease 5.9 of 7
-- Easy: A diagonal move across Export as kept Mark as open; Letters and arrow keys reach any row quickly; Escape goes back one level at a time
-- Hard: On a phone six presses to see everything; Guessing which group holds the thing
+- Feel: Short and tidy at first sight, but half of it stays unseen until every group has been opened.
+- Reached 10 of 10 goals, 3 presses on average, ease 5.9 of 7
+- Easy: A diagonal move across Export as kept Mark as open at three speeds; Left and Escape go back one level at a time; On a phone the back row names the group
+- Hard: Seven presses on a phone to see everything and leave; Guessing which group holds the thing
 - Still open: A desktop pattern: on touch every grouped action costs one more press.
 - Verdict: ship-with-caveats

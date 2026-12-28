@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: File lists, tables, boards and canvases that people work in for hours.
 - Avoid when: It would be the only way to an action. Nothing on the screen says that it exists.
 - Gains: The menu opens where the hand is; One menu for one row or many; Takes no space on the page
-- Costs: Invisible, so new people do not find it; Replaces the browser's own menu; On touch it needs a long press; Actions that do not apply are missing, with no reason given
+- Costs: Invisible, so new people do not find it; Replaces the browser's own menu; On touch it needs a long press; With several rows, an action that fits none of them is missing without a reason
 - Seen in: Google Drive, Apple platforms, as context menus
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/right-click-where-you-are.html (add `?state=one`, `?state=several`, `?state=empty-space`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/right-click-where-you-are.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/right-click-where-you-are-phone.jpg)
@@ -32,7 +32,8 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Actions that fit none of the selected rows are left out.
+- For one row, Edit and Void stay in place when they are blocked, disabled and with the reason: Paid invoices are locked. Actions that make no sense for its status, such as Mark as paid on a paid one, are left out.
+- For several rows, actions that fit none of them are left out.
 - Actions that fit only some say so: Mark 2 of 3 as paid.
 - Near an edge the menu moves in, so that it stays 8 px inside the window.
 - The press that closes the menu does not also select the row under it.
@@ -43,7 +44,7 @@ Rebuild it with the product's own components.
 ## States
 
 - At rest: nothing selected, Actions is disabled.
-- One: no heading, no numbers.
+- One: no heading, no numbers. Blocked rows are grey, with the reason underneath.
 - Several: heading, and numbers in the rows.
 - Empty space: the menu of the whole list.
 - Done: rows show their new status, one message with Undo.
@@ -56,10 +57,11 @@ Rebuild it with the product's own components.
 - Ctrl A or Cmd A: select all. Escape: select none
 - Enter, Shift F10 or the menu key: open the menu at the row
 - In the menu: Up, Down, a letter, Enter, Escape. Focus goes back to the row
+- Escape closes an open menu first and keeps the selection. Only the next Escape clears it
 
 ## On a phone
 
-A tap selects, a second tap deselects. Holding a row for half a second opens the menu as a sheet from the bottom, with the invoice number and customer on top. Actions in the bar opens the same sheet.
+A tap selects, a second tap deselects. Holding a row for half a second opens the menu as a sheet from the bottom, with the invoice number and customer on top. The focus goes into the sheet, and lifting the finger does not press anything. Actions in the bar opens the same sheet.
 
 ## Accessibility
 
@@ -87,9 +89,9 @@ A tap selects, a second tap deselects. Holding a row for half a second opens the
 
 ## Tested by agents, not by people
 
-- Feel: Very quick once known, and the only one here that acts on several rows in one go. Until then it is invisible.
-- Reached 8 of 10 goals, 2.6 presses on average, ease 5 of 7
-- Easy: One menu for two or three invoices, with the numbers in the rows; Closing it with a press does not select the row underneath; Near the edge of the window it stays inside
-- Hard: Knowing that it exists; Finding out why an action is not there
-- Still open: Needs the visible Actions button next to it.; Rows that do not apply are left out without a reason, as Apple advises for this kind of menu.
+- Feel: Very quick once known, and one menu for several rows. Until then only the grey Actions button hints at it.
+- Reached 10 of 10 goals, 2 presses on average, ease 5.9 of 7
+- Easy: One menu for one row or several, with the numbers in the rows; A paid invoice now says why it cannot be edited or voided; Closing the menu does not select the row underneath
+- Hard: Finding out that a right-click or a long press works; With several rows, actions that fit none are simply missing
+- Still open: Needs the visible Actions button next to it.
 - Verdict: ship-with-caveats

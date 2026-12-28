@@ -24,6 +24,7 @@
   .field > .ui-input.ui-input.ui-input { flex: 1 1 64px; width: 64px; min-width: 60px; height: 26px; padding: 0 0 0 6px; }
   .chip { max-width: min(100%, 260px); padding: 0; } .chip > button { flex: none; } .chip > .chip__name { flex: 0 1 auto; width: auto; max-width: 100%; min-width: 0; display: block; padding: 0 2px 0 8px; overflow: hidden; text-overflow: ellipsis; color: inherit; font: inherit; line-height: 26px; }
   .chip:has(:focus-visible) { background: var(--primary); color: var(--on-primary); } .chip > button:focus-visible { outline: 0; } .chip:has(:focus-visible) > button { color: inherit; background: none; }
+  #list { max-width: calc(100vw - 32px); }
   .lab { display: flex; align-items: center; gap: 4px; min-height: 32px; } .lab > .ui-label { margin-right: auto; }
   .sort { margin-top: 20px; } .sort > h3 { margin: 0 0 8px; font-size: 14px; font-weight: var(--fw-strong); }
   .held { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .held > li { display: grid; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); } .held b { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
@@ -112,7 +113,8 @@ mailto:nina.novak@example.com`;
     held.push(...bad, ...sent); at = null;
     const were = (n) => (n === 1 ? 'One was' : `${n} were`), says = !pasted ? (had.size ? 'That person is there already.' : '') : [put ? `Added ${put}.` : 'Nobody new.', twice.size && `${were(twice.size)} in the list twice.`, had.size && `${were(had.size)} there already.`].filter(Boolean).join(' ');
     result = says; undo = says && pasted && (put || bad.length || sent.length) ? was : null;
-    draw(); ui.say([put && !pasted ? `${found[0].name || found[0].mail} added.` : says, bad.length + sent.length ? `${bad.length + sent.length} to check.` : ''].filter(Boolean).join(' '));
+    draw(); if (put) field.scrollTop = field.scrollHeight;   // what was just added is in sight
+    ui.say([put && !pasted ? `${found[0].name || found[0].mail} added.` : says, bad.length + sent.length ? `${bad.length + sent.length} to check.` : ''].filter(Boolean).join(' '));
   }
   const flash = (mail) => setTimeout(() => $$('.chip').find((c) => c.title.includes(mail))?.animate([{ outline: '2px solid var(--accent)' }, { outline: '2px solid transparent' }], 1200));
 
@@ -140,6 +142,7 @@ mailto:nina.novak@example.com`;
   const nav = ui.listbox(el, list, { first: false, pick: (o) => { if (document.activeElement !== el) return; el.value = ''; take(o.dataset.mail); shut(); } });
   const isShown = () => list.matches(':popover-open'), shut = () => { ui.hide(list); el.setAttribute('aria-expanded', false); nav.set(null); };
   function suggest() {
+    field.scrollTop = field.scrollHeight;
     const q = el.value.trim(), ask = q && !at, hits = ask ? LIVE.filter((b) => !box.some((p) => p.mail === b.mail) && ui.matches(`${b.name} ${b.mail}`, q)).slice(0, 6) : [], there = ask && !hits.length && box.some((p) => ui.matches(`${p.name} ${p.mail}`, q)); if (!hits.length && (!ask || q.includes('@'))) return shut();
     list.innerHTML = hits.map((b) => `<div class="ui-option" role="option" data-mail="${b.mail}"><span class="ui-two"><span>${ui.mark(b.name, q)}</span><small>${esc(b.mail)}</small></span></div>`).join('') || `<p class="ui-listbox__none">${there ? `“${esc(q)}” is already added` : `Nobody matches “${esc(q)}”. Type a full email address to invite somebody new.`}</p>`;
     if (!isShown()) ui.show(list, field, { width: true, manual: true }); el.setAttribute('aria-expanded', true); ui.place(list, field, { width: true }); nav.refresh(); nav.set(nav.all()[0] ?? null, false);

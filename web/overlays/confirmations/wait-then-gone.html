@@ -38,7 +38,7 @@
   .projects tr.is-going .ui-two > span { color: var(--text-muted); }
   .day { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); align-items: end; } .day output { display: grid; min-height: var(--h-lg); align-content: center; font-weight: var(--fw-medium); }
   .plan { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); } .plan li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: var(--sp-3); padding: 10px 0; } .plan li + li { border-top: 1px solid var(--line); } .plan b { font-weight: var(--fw-medium); }
-  @media (max-width: 640px) { .going .ui-alert > .ui-icon { display: none; } .going__do { flex: 1 1 100%; } .going__do .ui-btn { flex: 1; } .plan li { grid-template-columns: 96px minmax(0, 1fr); } }
+  @media (max-width: 640px) { .going .ui-alert > .ui-icon { display: none; } .going__list .going__sent { width: 40px; padding: 0; justify-content: center; } .going__list .going__sent span { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .going__do { flex: 1 1 100%; } .going__do .ui-btn { flex: 1; } .plan li { grid-template-columns: 96px minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -112,14 +112,14 @@
     }).join('');
     $('#going').innerHTML = gone.map((g) => `<div class="ui-alert ui-alert--info" data-w="${g.s.id}">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(g.s.name)} was erased on ${short(g.day)}, as planned</p><p>Its ${count(g.s.tasks, 'task')} cannot be brought back.</p></div><button type="button" class="ui-btn" data-ui-dismiss>Close</button></div>`).join('')
       + (waiting.length > 2 ? together() : waiting.map((w) => { if (w.kept) return kept(w.s); const soon = left(w.day) < 3, s = w.s; return `<div class="ui-alert ui-alert--${soon ? 'warn' : 'info'}" data-w="${s.id}">${ui.icon(soon ? 'alert' : 'clock')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(s.name)} will be erased ${soon ? inDays(w.day) : `on ${long(w.day)}`}</p><p>${soon ? `On ${long(w.day)} at 9:00 am. It is read-only until then.` : `That is ${inDays(w.day)}. It is read-only until then.`}</p></div>
-        <div class="going__do">${s.tasks ? (w.sent ? `<span class="going__sent">${ui.icon('check', 'sm')}Copy on its way</span>` : `<button type="button" class="ui-btn" data-copy="${s.id}"><span>Email me a copy</span></button>`) : ''}<button type="button" class="ui-btn ui-btn--primary" data-keep="${s.id}">Keep the project</button></div></div>`; }).join(''));
+        <div class="going__do">${s.tasks ? (w.sent ? `<span class="going__sent">${ui.icon('check', 'sm')}<span>Copy on its way</span></span>` : `<button type="button" class="ui-btn" data-copy="${s.id}"><span>Email me a copy</span></button>`) : ''}<button type="button" class="ui-btn ui-btn--primary" data-keep="${s.id}">Keep the project</button></div></div>`; }).join(''));
   }
   function together() {
     const n = waiting.filter((w) => !w.kept).length;
     return `<div class="ui-alert ui-alert--info">${ui.icon(n ? 'clock' : 'check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${n ? `${count(n, 'project')} will be erased` : 'Nothing will be erased'}</p><p>${n ? `${n === 1 ? 'It is' : 'They are'} read-only until then.` : 'All of them are open again.'}</p></div>
       <ul class="going__list">${waiting.map(({ s, day, sent, kept }) => (kept
-        ? `<li data-w="${s.id}"><span class="ui-two ui-two--wrap"><b>${esc(s.name)} stays</b><small>It is open again. The team has been told.</small></span><button type="button" class="ui-btn" data-gone>Close</button></li>`
-        : `<li data-w="${s.id}" ${left(day) < 3 ? 'class="is-soon"' : ''}><span class="ui-two ui-two--wrap"><b>${esc(s.name)}</b><small>${long(day)}, ${inDays(day)}</small></span>${s.tasks ? (sent ? `<span class="going__sent">${ui.icon('check', 'sm')}Copy on its way</span>` : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-copy="${s.id}" data-ui-tip="Email me a copy" aria-label="Email me a copy of ${esc(s.name)}">${ui.icon('mail')}</button>`) : ''}<button type="button" class="ui-btn" data-keep="${s.id}" aria-label="Keep ${esc(s.name)}">Keep</button></li>`)).join('')}</ul></div>`;
+        ? `<li data-w="${s.id}"><span class="ui-two ui-two--wrap"><b>${esc(s.name)} stays</b><small>It is open again.${s.people ? ' The team has been told.' : ''}</small></span><button type="button" class="ui-btn" data-gone>Close</button></li>`
+        : `<li data-w="${s.id}" ${left(day) < 3 ? 'class="is-soon"' : ''}><span class="ui-two ui-two--wrap"><b>${esc(s.name)}</b><small>${long(day)}, ${inDays(day)}</small></span>${s.tasks ? (sent ? `<span class="going__sent">${ui.icon('check', 'sm')}<span>Copy on its way</span></span>` : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-copy="${s.id}" data-ui-tip="Email me a copy" aria-label="Email me a copy of ${esc(s.name)}">${ui.icon('mail')}</button>`) : ''}<button type="button" class="ui-btn" data-keep="${s.id}" aria-label="Keep ${esc(s.name)}">Keep</button></li>`)).join('')}</ul></div>`;
   }
   function ask(id, by) {
     const s = now = project(id);
@@ -155,11 +155,11 @@
     waiting = waiting.filter((w) => !(w.kept && w.s.id === box.dataset.w)); gone = gone.filter((g) => g.s.id !== box.dataset.w); if (list) paint(); $('h1').focus({ focusVisible: false }); acted = performance.now();
   }, true);
   document.addEventListener('mousedown', (e) => { if (performance.now() - acted < 400) e.preventDefault(); });
-  const kept = (s) => `<div class="ui-alert ui-alert--good" data-w="${s.id}">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(s.name)} stays</p><p>It is open again. The team has been told.</p></div><button type="button" class="ui-btn" data-ui-dismiss>Close</button></div>`;
+  const kept = (s) => `<div class="ui-alert ui-alert--good" data-w="${s.id}">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(s.name)} stays</p><p>It is open again.${s.people ? ' The team has been told.' : ''}</p></div><button type="button" class="ui-btn" data-ui-dismiss>Close</button></div>`;
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.delete) ask(b.dataset.delete, b); else if (b.id === 'go') go(); else if (b.dataset.keep) keep(b.dataset.keep);
-    else if (b.dataset.copy) { b.setAttribute('aria-busy', 'true'); await wait(800); const w = waiting.find((x) => x.s.id === b.dataset.copy); if (w) { w.sent = true; if (b.isConnected) { const had = document.activeElement === b; b.outerHTML = `<span class="going__sent">${ui.icon('check', 'sm')}Copy on its way</span>`; if (had) $(`[data-w="${w.s.id}"] [data-keep]`).focus({ focusVisible: false }); } ui.say('A file with the tasks is on its way to your email.'); } }
+    else if (b.dataset.copy) { b.setAttribute('aria-busy', 'true'); await wait(800); const w = waiting.find((x) => x.s.id === b.dataset.copy); if (w) { w.sent = true; if (b.isConnected) { const had = document.activeElement === b; b.outerHTML = `<span class="going__sent">${ui.icon('check', 'sm')}<span>Copy on its way</span></span>`; if (had) $(`[data-w="${w.s.id}"] [data-keep]`).focus({ focusVisible: false }); } ui.say('A file with the tasks is on its way to your email.'); } }
   });
 
   /* ---- States ---- */

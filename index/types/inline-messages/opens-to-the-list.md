@@ -90,6 +90,7 @@ The line keeps the count and 'Show', and the causes wrap below. Each failure is 
 ## Also consider
 
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
+- [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
 - [Alert on the row](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/on-the-thing-itself.md): Each row with a problem shows its own warning and fix. A line on top counts them.
 
 ## Tested by agents, not by people

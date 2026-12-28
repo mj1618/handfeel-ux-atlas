@@ -20,7 +20,7 @@
   .ui-page { padding-bottom: 112px; } .ui-toolbar .ui-select { width: 176px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(228px, 100%), 1fr)); column-gap: var(--sp-5); margin: 0; padding: 0; list-style: none; }
   .card { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; margin-bottom: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
-  .card:hover { border-color: var(--line-field); } .card:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .card { -webkit-touch-callout: none; } .card:hover { border-color: var(--line-field); } .card:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
   .card.is-on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); background: var(--wash-accent); }
   .pic { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
   .name { padding: var(--sp-3) var(--sp-4) 0; color: inherit; font-weight: var(--fw-medium); text-decoration: none; outline: 0; } .name::after { content: ""; position: absolute; inset: 0; } .grid:not(.is-choosing) .card:hover .name { text-decoration: underline; text-underline-offset: 3px; }
@@ -160,6 +160,16 @@
     /* Once something is selected a press on a card selects. Enter on the name (a click without a pointer) still opens */
     if (on.size && e.detail && !e.metaKey && !e.ctrlKey) { e.preventDefault(); toggle(id, e.shiftKey); $('.ui-check', c).focus({ preventScroll: true, focusVisible: false }); }
   });
+  /* With a finger: hold a card to start selecting, the way phone photo apps do. The press that follows must not open it */
+  let hold = 0, held = false, x0 = 0, y0 = 0; const letGo = () => clearTimeout(hold);
+  $('#body').addEventListener('pointerdown', (e) => {
+    held = false; const c = e.target.closest('.card'); if (!c || e.pointerType === 'mouse' || e.target.closest('.tick')) return;
+    x0 = e.clientX; y0 = e.clientY; hold = setTimeout(() => { held = true; if (!on.has(+c.dataset.id)) toggle(+c.dataset.id); }, 450);
+  });
+  $('#body').addEventListener('pointermove', (e) => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 10) letGo(); });
+  for (const end of ['pointerup', 'pointercancel']) $('#body').addEventListener(end, letGo);
+  $('#body').addEventListener('contextmenu', (e) => { if (held || e.pointerType === 'touch') e.preventDefault(); });
+  $('#body').addEventListener('click', (e) => { if (held) { held = false; e.preventDefault(); e.stopPropagation(); } }, true);
   $('#body').addEventListener('mousedown', (e) => { if (e.shiftKey) e.preventDefault(); });
   const clear = () => { on.clear(); last = null; tell(); speak(); };
   $('#none').onclick = () => { clear(); $('.name')?.focus({ preventScroll: true }); };

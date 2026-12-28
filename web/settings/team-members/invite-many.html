@@ -25,10 +25,13 @@ body { background: var(--surface); }
 .rows form { display: flex; gap: 8px; grid-column: 1 / -1; } .rows form .ui-input { flex: 1; min-width: 0; }
 .bar { position: sticky; bottom: 0; z-index: 3; margin-inline: -32px; padding: 0 32px; background: var(--surface); border-top: 1px solid var(--line-press); }
 .bar > div { display: flex; align-items: center; gap: 16px; min-height: 68px; } .bar p { flex: 1; margin: 0; } .bar p b { display: block; } .bar p span { color: var(--text-muted); font-size: var(--fs-13); }
+.rows form .ui-error { flex-basis: 100%; margin: 0; } .rows form { flex-wrap: wrap; }
+body:has(#edit:not([hidden])) .ui-toasts { bottom: 84px; } /* messages stay off the send button */
 .sent { max-width: 640px; }
 .sent .ui-pagehead h1 { outline: 0; } .sent .acts { display: flex; gap: 8px; margin-top: 24px; padding-bottom: 32px; }
 #out .ui-empty { border: 1px solid var(--line); border-radius: var(--r-lg); padding-block: 72px; }
 @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .paste textarea { min-height: 176px; } .bar { margin-inline: -16px; padding: 0 16px; } #out .ui-empty { padding-block: 32px; } }
+@media (max-width: 480px) { body:has(#edit:not([hidden])) .ui-toasts { bottom: 146px; } }
 @media (max-width: 480px) { .bar > div { flex-wrap: wrap; gap: 8px; padding: 10px 0 12px; } .bar p { flex-basis: 100%; } .bar .ui-btn { flex: 1; } .rows .ui-select { width: 112px; } .rows form { flex-wrap: wrap; } .rows form .ui-input { flex-basis: 100%; } }
 @media (max-width: 640px) { .ui-select > select { height: 44px; } .ui-btn.ui-btn--icon:not(.ui-control *) { min-width: 44px; } }
 </style>
@@ -139,6 +142,8 @@ function draw() {
 }
 const lines = (fn) => { const l = $('text').value.split('\n'); fn(l); $('text').value = l.join('\n'); };
 
+/* A mail program puts everybody on one line: "Ella <ella@...>; Finn <finn@...>". Give each person a line */
+$('text').addEventListener('input', (e) => { if (e.inputType !== 'insertFromPaste') return; const t = $('text').value, u = t.replace(/;[ \t]*|>[ \t]*,[ \t]*/g, (m) => (m[0] === '>' ? '>\n' : '\n')); if (u !== t) $('text').value = u; });
 $('text').addEventListener('input', () => { fixing = null; clearTimeout(timer); timer = setTimeout(() => { const n = draw(), t = `${many(n.ok, 'person', 'people')} to invite${n.fix ? `, ${n.fix} to fix` : ''}`; if (t !== last) ui.say(last = t); }, 200); });
 $('role-all').innerHTML = PICK.map((k) => `<option value="${k}"${k === 'member' ? ' selected' : ''}>${ROLES[k].name}</option>`).join('');
 $('role-all').onchange = () => { own = {}; draw(); };
@@ -151,8 +156,9 @@ $('out').addEventListener('click', (e) => {
   if ('fix' in b.dataset) { fixing = n; draw(); $('out').querySelector('form input').focus(); }
   if ('stop' in b.dataset) { fixing = null; draw(); $('out').querySelector(`[data-line="${n}"] button`)?.focus(); }
 });
-$('out').addEventListener('submit', (e) => { e.preventDefault(); const li = e.target.closest('li'), i = e.target.querySelector('input'), v = i.value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(v)) { i.setAttribute('aria-invalid', 'true'); i.focus(); ui.say(`Type a full address, such as name@${DOMAIN}`); return; } put(+li.dataset.line, li.dataset.mail, v); });
+$('out').addEventListener('submit', (e) => { e.preventDefault(); const li = e.target.closest('li'), i = e.target.querySelector('input'), v = i.value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(v)) { return refuse(i); } put(+li.dataset.line, li.dataset.mail, v); });
 $('out').addEventListener('keydown', (e) => { if (e.key === 'Escape' && fixing !== null) { const n = fixing; fixing = null; draw(); $('out').querySelector(`[data-line="${n}"] button`)?.focus(); } });
+function refuse(i, why = `Type a full address, such as name@${DOMAIN}`) { const f = i.form; i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', 'why'); f.querySelector('.ui-error')?.remove(); f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="why">${ui.icon('alert', 'sm')}<span>${esc(why)}</span></p>`); i.oninput = () => { i.removeAttribute('aria-invalid'); f.querySelector('.ui-error')?.remove(); }; i.focus(); ui.say(why); }
 function put(n, old, mail) { lines((l) => { l[n] = old ? l[n].replace(old, mail) : `${l[n].trim()} <${mail}>`; }); fixing = null; draw(); ui.say(`${mail} is ready`); ($('out').querySelector(`[data-key="${CSS.escape(mail.toLowerCase())}"]`) ?? $('text')).focus(); }
 
 $('send').onclick = () => {
@@ -173,7 +179,7 @@ $('done').addEventListener('click', (e) => {
   if (e.target.closest('#again')) { const all = $('text').value.split('\n'); $('text').value = sent.rest.map((x) => all[x.line]).join('\n'); show(); $('text').focus(); }
   if (e.target.closest('#fin')) ui.toast('The members page would open here, with these people under Invited');
 });
-$('done').addEventListener('submit', (e) => { e.preventDefault(); const x = sent.list.find((q) => q.key === sent.edit), v = e.target.querySelector('input').value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(v) || v.toLowerCase() === x.key) { const i = e.target.querySelector('input'); i.setAttribute('aria-invalid', 'true'); i.focus(); return; } Object.assign(x, { mail: v, key: v.toLowerCase(), refused: false }); sent.edit = null; result(); ui.toast(`Invitation sent to ${v}`); });
+$('done').addEventListener('submit', (e) => { e.preventDefault(); const x = sent.list.find((q) => q.key === sent.edit), v = e.target.querySelector('input').value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(v) || v.toLowerCase() === x.key) return refuse(e.target.querySelector('input'), v.toLowerCase() === x.key ? 'This is the address that was refused' : undefined); Object.assign(x, { mail: v, key: v.toLowerCase(), refused: false }); sent.edit = null; result(); ui.toast(`Invitation sent to ${v}`); });
 function show() { $('edit').hidden = false; $('done').hidden = true; fixing = null; draw(); }
 function start() {
   own = {}; sent = null; $('role-all').value = 'member'; let t = SAMPLE;

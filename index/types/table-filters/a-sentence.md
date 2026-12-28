@@ -4,7 +4,7 @@
 The filter is a readable sentence, and its underlined words are menus.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Reports and lists for people who rarely filter, and any filter that will be read by somebody else
 - Avoid when: There are more than about six conditions, or the product is translated into many languages
@@ -15,7 +15,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. One sentence, 20 px, at most 60 characters a line
+1. One sentence, 20 px, at most 84 characters a line
 2. Fixed words in plain text. Words that can be changed are underlined: a grey line while they mean "any", the accent colour once something is chosen
 3. Four words are always there: industry, employees, city, status. Four more can be added: founded, value, plan, next call
 4. Under it: "Add to the sentence" and "Start again"
@@ -44,7 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Nothing chosen: every word says any
 - Open word: the box, with the word marked
-- Long: eight conditions on four lines. Beyond that use Add a filter
+- Long: eight conditions on three lines, seven or eight on a phone. Beyond that use Add a filter
 - No matches: "No company matches all 3 filters", then up to three buttons, each taking out one filter and saying what that brings back ("Without Status: Lost, 8 companies"), most rows first, and Clear all.
 
 ## Keyboard
@@ -81,3 +81,12 @@ The same sentence at 18 px with 40 px between lines, so that words can be presse
 
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Natural-language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md): Type what you want in plain words; it becomes filters you can see and correct.
+
+## Tested by agents, not by people
+
+- Feel: The clearest answer to "what am I looking at". Pressing a word is odd once, then obvious.
+- Reached 10 of 10 goals, 4.9 presses on average, ease 5.7 of 7
+- Easy: The words that can change name what can be asked; "Not lost" is said as one would say it; Nearly the same presses at both widths
+- Hard: Next call is hidden behind Add to the sentence; The words move when the sentence grows
+- Still open: With eight conditions the sentence takes eight lines at 360 px.; Each language needs its own sentence. This was not tested.
+- Verdict: ship

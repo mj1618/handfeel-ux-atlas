@@ -81,7 +81,7 @@ Full width with 16 px text. The buttons are the quicker way there, and the only 
 ## Tested by agents, not by people
 
 - Feel: Write it your way, and it answers in one clear form.
-- Reached 7 of 7 goals, 3 presses on average, ease 6.4 of 7
-- Easy: Every way of writing a length that was tried was understood; The likely slip is offered as a button
-- Hard: The add buttons only add; taking time off needs the keyboard; A bare 8 is taken as hours and has to be checked
+- Reached 10 of 10 goals, 2.5 presses on average, ease 6.8 of 7
+- Easy: 2h15, 100 and 45 min were all read; More and less are one press, also on a phone; 30h offered 30 min as a button
+- Hard: A bare 2 is taken as hours and has to be checked; Words such as three quarters of an hour are refused
 - Verdict: ship

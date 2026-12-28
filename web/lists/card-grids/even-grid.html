@@ -40,7 +40,7 @@
 <body>
 <main class="ui-page ui-page--wide" id="all">
   <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Products</h1><span class="ui-muted ui-num" id="count"></span></div>
-    <div class="ui-pagehead__actions" id="tools"><span class="ui-select"><select id="sort" aria-label="Order"><option value="id">Newest first</option><option value="sold">Best selling first</option><option value="stock">Lowest stock first</option><option value="price">Lowest price first</option><option value="name">Name, A to Z</option></select></span></div></header>
+    <div class="ui-pagehead__actions" id="tools"><span class="ui-select"><select id="sort" aria-label="Order"><option value="id">Newest first</option><option value="sold">Best selling first</option><option value="stock">Lowest stock first</option><option value="price">Lowest price first</option><option value="dear">Highest price first</option><option value="name">Name, A to Z</option></select></span></div></header>
   <div id="body"></div>
 </main>
 <main class="ui-page ui-page--wide" id="one" hidden></main>
@@ -131,7 +131,7 @@
   /* ---- cards ---- */
   const card = (p) => `<li class="card">${picture(p, 'pic')}<a class="name" href="#product-${p.id}"><span>${ui.escape(p.name)}</span></a><p class="facts"><b>${money(p.price)}</b>${stockOf(p)}</p></li>`;
   const UP = { price: 1, stock: 1 };
-  const inOrder = () => { const k = $('#sort').value; return [...items].sort((a, b) => k === 'name' ? a.name.localeCompare(b.name) : k === 'id' ? a.id - b.id : (a[k] - b[k]) * (UP[k] || -1) || a.id - b.id); };
+  const inOrder = () => { const k = $('#sort').value; return [...items].sort((a, b) => k === 'name' ? a.name.localeCompare(b.name) : k === 'dear' ? b.price - a.price || a.id - b.id : k === 'id' ? a.id - b.id : (a[k] - b[k]) * (UP[k] || -1) || a.id - b.id); };
   function draw() {
     const n = items.length;
     $('#count').textContent = n; $('#count').hidden = n < 2; $('#tools').hidden = n < 2;

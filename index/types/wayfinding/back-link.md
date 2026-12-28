@@ -4,7 +4,7 @@
 One link that returns to the list you came from, with its filter and scroll place.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Records opened from a filtered list or a search: invoices, orders, tickets, customers.
 - Avoid when: People arrive from everywhere and need to see what the page belongs to: use breadcrumbs.
@@ -81,3 +81,11 @@ The same link, 44 px high, above the title. Rows in the list become two lines.
 - [Previous and next record](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/previous-and-next-record.md) in Pagination and loading more: From an open record, go straight to the next one, with "14 of 48" beside it.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
+
+## Tested by agents, not by people
+
+- Feel: It puts you down on the row you left, with the filter still on. You carry on as if you had never gone.
+- Reached 8 of 10 goals, 1 presses on average, ease 5.2 of 7
+- Easy: A row far down a filtered list was tinted, focused and at the same height after the return; After marking an invoice as paid, the focus went to the row that took its place; A search for "bell" was still typed in after the return; A double press went back only once
+- Hard: It does not tell where the record belongs; Opened from an email it can only offer the plain list
+- Verdict: ship

@@ -4,7 +4,7 @@
 Each level has a menu, so you can switch customer and stay on the same page.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Many records with the same pages: customers, projects, companies, shops, sites.
 - Avoid when: Levels have few items, or the pages under each record differ.
@@ -86,3 +86,11 @@ Above the title stands one button, 44 px high: "Customers / Bellbird Foods" and 
 - [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
 - [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open or do anything quickly, without going through menus.
 - [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
+
+## Tested by agents, not by people
+
+- Feel: Swap the customer and the page stays put. Quick on a wide screen; on a phone it is a small detour through a sheet.
+- Reached 8 of 10 goals, 1.5 presses on average, ease 5.1 of 7
+- Easy: The same page for another firm took two presses, the fewest from an open page without passing through a list; Typing "oak" and Enter opened Oakline Furniture; A firm without projects opened its main page and said why
+- Hard: Name and arrow are two targets side by side that do different things; On a phone one step out takes two presses, where plain breadcrumbs take one
+- Verdict: ship

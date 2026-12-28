@@ -37,9 +37,10 @@ Rebuild it with the product's own components.
 - Not now closes the dialog and changes nothing. It is not asked again by itself
 - The email has an account: send a sign-in link, and add this invoice next to the ones that are there. Never replace, never merge
 - Until that link is opened the bar keeps saying the invoice is only in this browser
-- Once saved there is no Save button. Every change is saved
+- Once saved there is no Save button. Every change is saved, and Start empty becomes New invoice: the saved one stays and the next number starts
 - Start empty and Remove line can be undone
 - Sign in on the top bar takes the work along
+- A second quick press on Save or Email to customer does not close the dialog the first one opened
 
 ## States
 
@@ -89,9 +90,9 @@ Each line becomes two rows: the item, then quantity, price, amount and remove. T
 
 ## Tested by agents, not by people
 
-- Feel: You are working at once. The email question comes with its reason and gives the same invoice back.
-- Reached 8 of 10 goals, 1.8 presses on average, ease 5.2 of 7
-- Easy: No form before the first result; The bar always says whether the work is saved; Nothing is lost on a reload
-- Hard: Nothing leads to colleagues; On a phone the bar takes about a sixth of the screen
-- Still open: Work without an account is kept for one browser tab in the demo. A product should keep it in the browser for longer
+- Feel: You are working before you notice there was no form. The email question comes when you ask to save, so it feels fair.
+- Reached 8 of 10 goals, 2 presses on average, ease 5.2 of 7
+- Easy: Nothing to fill in before the first result; The bar always says whether the work is saved; A reload loses nothing
+- Hard: No way to colleagues; A known address ends in a trip to the mailbox; On a phone the bar takes about a sixth of the screen
+- Still open: Work without an account is kept for one browser tab in the demo. A product should keep it longer
 - Verdict: ship

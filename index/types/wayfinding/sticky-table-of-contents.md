@@ -4,7 +4,7 @@
 The page's headings stay beside the text, and the one you are reading is marked.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Handbooks, help articles, policies, contracts and reports with 8 to 30 headings.
 - Avoid when: The page is under about three screens long.
@@ -84,3 +84,12 @@ Under 860 px the column goes. A line of 52 px sticks to the top edge with the cu
 - [Guide split into pages](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/guide-in-pages.md): One part per page, with a list of parts on top and the next part named at the end.
 - [Sticky section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-section-navigation.md): A row of section links stays at the top and marks the section in view.
 - [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md): Let people skim what there is and open only what they need.
+
+## Tested by agents, not by people
+
+- Feel: The whole handbook is in sight and the mark keeps up as you scroll. On a phone it shrinks to one line you have to notice.
+- Reached 6 of 10 goals, 0.9 presses on average, ease 4 of 7
+- Easy: Part 13 of 14 was one press away, and the right line was marked; The browser's Back returned to the exact scroll place; Shift+Tab from the text leads straight into the list
+- Hard: When a part folds its subheadings, the lines below move up, so a second press at the same place can miss; The last part stops about 300 px below the top edge, not at it; It says nothing about what the handbook belongs to
+- Still open: The list moves by up to four lines when the marked part changes; On a phone the name of the document is not on screen after scrolling
+- Verdict: ship

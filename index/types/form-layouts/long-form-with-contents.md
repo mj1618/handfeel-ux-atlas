@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Records of 30 fields or more, filled in any order and over several visits
 - Avoid when: People need to be led, or later questions depend on earlier ones. Use steps
 - Gains: Everything can be searched, compared and printed on one page; Any order, and it can be left half done; Errors out of view are counted in the contents
-- Costs: Forty fields look like a lot of work; The contents take a column; Needs a draft, because nobody finishes in one go
+- Costs: Forty fields look like a lot of work; The contents take a column; Needs a draft, because nobody finishes in one go; Sending with gaps takes one press for each stretch that is missing
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/long-form-with-contents.html (add `?state=middle`, `?state=errors-marked`, `?state=sent`, `?state=blank`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/long-form-with-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/long-form-with-contents-phone.jpg)
 
@@ -39,6 +39,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Moving with Tab into another section moves the mark
 - Every change is saved as a draft 0.7 seconds after the last key. The bar says "Saving", then "Draft saved"
 - Leaving is always allowed. The draft waits in the project list
+- A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
+- A new customer name typed and left without pressing the list is kept. When only one known name fits, that one is taken
 
 ## States
 

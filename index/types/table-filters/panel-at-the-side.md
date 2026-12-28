@@ -4,7 +4,7 @@
 All values are listed beside the results with counts; tick to narrow.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops, catalogues and archives where people learn what there is by looking at the choices
 - Avoid when: The table needs the width, or people already know the two filters they use
@@ -17,10 +17,10 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Left: a 240 px panel that stays in view while the list scrolls, and scrolls by itself when it is taller
-2. One group for each field, most used first. The first five are open, the rest closed with the choice beside the name
+2. One group for each field, most used first. The five most used are open, the rest closed with the choice beside the name
 3. A value: tick box, name, count at the right edge
 4. Six values, then "Show all 13". Cities also have "Search 200 cities"
-5. Employees and yearly value: From and To
+5. Employees and yearly value: From and To. Next call: one choice of six (any day, overdue, today and so on), each with a count
 6. Right: chips for what is on, each with a cross, and Clear all. Then the count, "Hide filters", and the table
 
 ## Flow
@@ -58,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Under 860 px the panel leaves the page. A "Filters: 3 on" button opens the same panel as a sheet with 44 px rows and the foot "Clear all" and "Show 145 companies". Ticks still apply at once behind it, and the button only closes it. The chips stay above the list.
+Under 860 px the panel leaves the page. A "Filters: 3 on" button opens the same panel as a sheet with 44 px rows and the foot "Clear all" and "Show 145 companies". Ticks still apply at once behind it, and the button only closes it. The chips stay above the list. The title and the cross of the sheet stay in view while the groups scroll.
 
 ## Accessibility
 
@@ -85,3 +85,12 @@ Under 860 px the panel leaves the page. A "Filters: 3 on" button opens the same 
 
 - [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
+
+## Tested by agents, not by people
+
+- Feel: The fewest presses on a desktop, and the counts tell a good deal before any press. On a phone it is a long scroll.
+- Reached 10 of 10 goals, 3.9 presses on average, ease 5.4 of 7
+- Easy: Both values of the first goal in two presses; Chips and ticks are always in step; Every value shows its count before it is pressed
+- Hard: Fields low in the panel need scrolling; On a phone every choice starts with opening the sheet
+- Still open: Minor: after a double press on the name of a value the keyboard focus is lost.
+- Verdict: ship

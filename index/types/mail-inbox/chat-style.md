@@ -9,14 +9,14 @@ Rebuild it with the product's own components.
 - Best for: Short messages with customers or colleagues, from any channel, where the history with a person matters.
 - Avoid when: Long formal mail, many people on one message, or mostly automatic mail.
 - Gains: Everything with one person is in one place; Answering takes no step: the box is always there; Same form on phone and computer
-- Costs: Different subjects mix in one stream; Long mail and tables look bad in bubbles; Notices do not fit and need a place of their own; Rows show the last line, not the subject, so an urgent one is hard to spot
+- Costs: Different subjects mix in one stream; Long mail and tables look bad in bubbles; Notices do not fit and need a place of their own; Rows show the last line, not the subject, so an urgent one is hard to spot; People are put away one at a time
 - Seen in: Spike (mail as chat), Shopify Inbox (customer chats)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/chat-style.html (add `?state=empty`, `?state=loading`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/chat-style.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/chat-style-phone.jpg)
 
 ## Anatomy
 
-1. People list, 336 px: search, then People, Your turn, Notices. Row: face, name, last line ("You: " if yours), time, number of new messages.
+1. People list, 336 px: search, then People, Your turn, Notices. Row: face, name, last line ("You: " if yours), time, number of new messages. Last line of the list: "Show 2 done or for later".
 2. Conversation: name and role on top with Later and Done; bubbles, theirs left and yours right; a thin line with the subject where it changes; a "New" line above the first unread message.
 3. Bottom: "About" with the subject the answer belongs to, the text box, Send.
 4. Above 1180 px a side panel with this person's subjects and files.
@@ -25,8 +25,9 @@ Rebuild it with the product's own components.
 
 1. Press a person: the conversation opens at the end, with the "New" line in view, and counts as read.
 2. Type and press Enter: the bubble appears at once with "sent", and the focus stays in the box.
-3. Done: the person leaves the list until they write again.
+3. Done: the person leaves the list until they write again. "Show 2 done or for later" lists them, marked "Done" or "Back 16 Mar", and Reopen brings one back.
 4. Press a subject or file at the side: the conversation scrolls to it.
+5. Notices: "Done with 17 that need nothing" clears them together and leaves the ones to look at.
 
 ## Behaviour
 
@@ -35,7 +36,7 @@ Rebuild it with the product's own components.
 - The answer goes to the subject of the last message, unless you choose another under "About".
 - Automatic mail is one list under Notices and has no reply box.
 - Unsent text is kept per person.
-- Every change shows a toast with Undo for 8 seconds. Z undoes too.
+- Every change shows a toast with Undo for 8 seconds. Pressing Undo or Z again goes further back, up to 20 steps, and the toast names the step that comes next.
 - After something is put away, another press to put away is ignored for 400 ms, and holding E archives one message only.
 - Search looks through every message of every person. Clearing it brings back the person who was open.
 
@@ -64,6 +65,7 @@ The people list is the first screen, a conversation the second, with Back, Later
 - Read out a message that arrives, but not the whole conversation when the person changes.
 - Each bubble says who wrote it and when, also in words.
 - The number of new messages is part of the row's name.
+- After Done the focus is on the next person in the list.
 
 ## Wording
 
@@ -85,9 +87,9 @@ The people list is the first screen, a conversation the second, with Back, Later
 
 ## Tested by agents, not by people
 
-- Feel: Answering feels like a messenger: press a person, type, Enter.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 5.3 of 7
-- Easy: Everything a person wrote is there, with the subject above each part; The box to answer is always open
-- Hard: The urgent row reads "The panel saw stopped halfw…", so its subject and deadline are hidden; An advert as a chat with a shop looks odd
-- Still open: After Done the next person is shown but still counts as unread until pressed
+- Feel: Answering is the lightest of all. Sorting and clearing are the heaviest.
+- Reached 10 of 10 goals, 7.1 presses on average, ease 4.6 of 7
+- Easy: The box is open as soon as the person is; People who are done are one press away, and Reopen puts them back
+- Hard: Newsletters are chats with shops: 13 presses for six of them; Rows show the last words, not the subject, so everybody has to be opened to see what is due today
+- Still open: Newsletters cannot be cleared apart from receipts and bookings with one button; After Done the next person is shown but still counts as unread until pressed
 - Verdict: ship

@@ -19,25 +19,25 @@ Rebuild it with the product's own components.
 2. Steps across the page: You, Photo ID, Your business, Check and send. Done ones can be pressed
 3. Left: the question as the title, why it is asked, the fields, Back and a button that names the next part
 4. Right: "What happens next" with the person who reads it, the day of the answer, and what you can do after it
-5. Last part: all answers in three groups with Change, how often to be paid, Send application
+5. Last part: all answers in three groups with Change, and Send application. No new question here
 6. After sending, the same page shape: the news as the title, what you can do now, and on the right the progress, what you sent, and Withdraw application
 
 ## Flow
 
 1. You: name, email, date of birth. Under 18: the page says the account holder must be 18, and gives a link to send to one
-2. Photo ID: passport or licence (photo now, or later), video call (choose a time), no photo ID (which other papers count). Each answer opens only its own questions
-3. Your business: name, type, phone, and in one line what you sell
+2. Photo ID: passport or licence (photo now, or later), video call (choose a time), no photo ID (which other papers count). Each answer opens only its own questions. Once a photo is added, "I will send it later" goes away
+3. Your business: name, type, phone, in one line what you sell, and how often you want to be paid
 4. Check and send. Applying is free, and the page says so
 5. In review: the reader's name, the day of the answer, and two things to do meanwhile
-6. One more thing: the reader's own words, your old photo beside the place for the new one, or another way to prove it. Sending it goes back to review
+6. One more thing: the reader's own words, your old photo beside the place for the new one, or a video call at a time you choose. Sending it goes back to review
 7. Approved: what works from today, and the first thing to do (connect the bank account)
 
 ## Behaviour
 
 - Each part is checked when you press Next. Marks on the fields, focus on the first
 - Saved at every step and after each field. The link in the first message opens it where you stopped, for 30 days. After sending, the same address opens the status page
-- Going back never loses an answer. Change on the last page opens that part, and Next walks forward again
-- Date of birth is three number fields. Focus never jumps by itself: people press Tab after two digits, and a jump makes them skip the month. A day that does not exist is said at once
+- Going back never loses an answer, with the Back button on the page or the one in the browser. Change on the last page opens that part, and Next walks forward again. After sending, Back stays on the status page
+- Date of birth is three number fields. Focus never jumps by itself: people press Tab after two digits, and a jump makes them skip the month. Entering a field selects what is in it, so typing replaces it. A day that does not exist is said at once
 - Files: photo or PDF, up to 10 MB. Refused files say which and why
 - Promise a day, not a number of hours, and count working days. If the day passes, write first and give a new one
 - Missing something: ask for that one thing, say the rest is fine, keep the application open, and give two weeks
@@ -94,9 +94,9 @@ The steps become a bar with only the current name. The box on the right moves un
 
 ## Tested by agents, not by people
 
-- Feel: Long, but never in the dark: who reads it, by which day, and what to do meanwhile is always in view.
-- Reached 8 of 10 goals, 4.7 presses on average, ease 4.6 of 7
-- Easy: Stop and come back at any point; More needed asks for one thing and shows what was wrong
-- Hard: About ten answers before anything happens; On a phone the check page is long
-- Still open: Taking a photo was not tried in the tests, only sending it later and the video call; Going from review to approved can only be seen through the demo states
+- Feel: Long but calm. Each part asks one kind of thing, and you always see who reads it and by which day.
+- Reached 8 of 10 goals, 6 presses on average, ease 4.5 of 7
+- Easy: Stop, reload or go back without losing an answer; No photo ID is an answer too, not a dead end; When something is missing it shows the old photo and asks for one thing
+- Hard: About ten answers before anything happens; The check page is two phone screens long
+- Still open: Going from review to approved can only be seen through the demo states; An email with a typo can be seen on the check page, but not corrected after sending without withdrawing
 - Verdict: ship-with-caveats

@@ -18,6 +18,7 @@
   .toast > :is(.ui-icon, .ui-spinner) { flex: none; } .toast.ui-toast--warn > .ui-icon { color: var(--warn); } .toast.ui-toast--info > .ui-icon { color: var(--info); }
   .toast__text { flex: 1; min-width: 0; } .toast__text p { margin: 0; font-weight: var(--fw-medium); text-wrap: pretty; }
   .toast__text small { display: block; overflow: hidden; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); text-overflow: ellipsis; }
+  .toast__pair { display: flex; } .toast__pair > :first-child { overflow: hidden; text-overflow: ellipsis; } .toast__pair > :last-child { flex: none; white-space: pre; }
   .toast__text .ui-progress { margin-top: 7px; }
   .toast__acts { display: flex; gap: var(--sp-2); flex: none; }
   .toast--two { flex-wrap: wrap; row-gap: 8px; } .toast--two > .toast__acts { order: 9; flex-basis: 100%; padding-left: 30px; } .toast--two > .toast__text { flex-basis: 200px; }
@@ -44,6 +45,8 @@ const canHover = matchMedia('(hover: hover)').matches;
 let held = false, finger = false, cameFrom = null, onLayout = () => {}, onLeave = null;
 const shout = (text) => { $('#urgent').textContent = ''; setTimeout(() => { $('#urgent').textContent = text; }, 60); setTimeout(() => { if ($('#urgent').textContent === text) $('#urgent').textContent = ''; }, 6000); };
 
+/* A long name gives way, an amount never does: "$1,28..." would be a wrong amount. */
+const subHtml = (text) => { const m = /^(.*)(, \$[\d,.]+)$/.exec(text); return m ? `<span class="toast__pair"><span>${ui.escape(m[1])}</span><span>${m[2]}</span></span>` : ui.escape(text); };
 const iconOf = (name) => name ? ui.icon(name) : '';
 /** slot: a new message takes the place of the old one in the same slot. ms: 0 stays. */
 function toast(o) {
@@ -59,7 +62,7 @@ function paint(t) {
   const { el } = t, was = el.contains(document.activeElement);
   el.className = `ui-toast toast ui-toast--${t.kind}${t.actions.length > 1 ? ' toast--two' : ''}`; el.style.animation = t.shown ? 'none' : ''; t.shown = true;
   el.innerHTML = `${t.busy ? '<span class="ui-spinner" aria-hidden="true"></span>' : iconOf({ bad: 'x-circle', warn: 'alert', info: 'info', back: 'undo', plain: 'send', none: '' }[t.kind] ?? 'check-circle')}
-    <div class="toast__text"><p>${ui.escape(t.text)}</p>${t.sub ? `<small class="ui-num" title="${ui.escape(t.sub)}">${ui.escape(t.sub)}</small>` : ''}${t.of ? `<progress class="ui-progress" max="${t.of}" value="${t.done}" aria-label="${ui.escape(t.text)}"></progress>` : ''}</div>
+    <div class="toast__text"><p>${ui.escape(t.text)}</p>${t.sub ? `<small class="ui-num" title="${ui.escape(t.sub)}">${subHtml(t.sub)}</small>` : ''}${t.of ? `<progress class="ui-progress" max="${t.of}" value="${t.done}" aria-label="${ui.escape(t.text)}"></progress>` : ''}</div>
     ${t.actions.length ? `<div class="toast__acts">${t.actions.map((a, i) => `<button type="button" class="ui-btn ui-btn--sm" data-act="${i}">${a.label}</button>`).join('')}</div>` : ''}
     ${t.close ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-act="x" aria-label="Close: ${ui.escape(t.text)}">${ui.icon('x', 'sm')}</button>` : ''}`;
   if (was) goBack(); onLayout();
@@ -119,15 +122,25 @@ const KINDS = [
   ['Loading', { kind: 'none', busy: true, text: 'Saving changes', close: false, ms: 0 }],
   ['Long text', { kind: 'good', text: 'Lakeside Property Management and Maintenance Services was added to Monthly statements', ms: 8000 }]];
 const slow = { 'Try again': ['Saving customer', 'Customer saved'], Reload: ['Loading the new version', 'You have the newest version'], Stay: ['', 'You stay signed in'], View: ['', 'Opened the task'] };
+const runs = (o) => (x) => { const [wait, end] = slow[o.act]; x.update({ kind: wait ? 'none' : 'good', busy: !!wait, text: wait || end, sub: '', actions: [], close: !wait, ms: wait ? 0 : 5000 }); if (wait) setTimeout(() => x.update({ busy: false, kind: 'good', text: end, close: true, ms: 5000 }), 1400); setTimeout(() => ui.say(`${end}.`), wait ? 1400 : 0); };
 function show(o) {
-  const t = toast({ slot: 'only', ...o, actions: o.act ? [{ label: o.act, run: (x) => { const [wait, end] = slow[o.act]; x.update({ kind: 'none', busy: !!wait, text: wait || end, sub: '', actions: [], close: !wait, ms: wait ? 0 : 5000 }); if (wait) setTimeout(() => { x.update({ busy: false, kind: 'good', text: end, close: true, ms: 5000 }); ui.say(`${end}.`); }, 1400); } }] : [] });
+  const t = toast({ slot: 'only', ...o, actions: o.act ? [{ label: o.act, run: runs(o) }] : [] });
   if (o.busy) setTimeout(() => { if (live.has(t.el)) { t.update({ busy: false, kind: 'good', text: 'Changes saved', close: true, ms: 5000 }); ui.say('Changes saved.'); } }, 1800);
   o.kind === 'bad' ? shout(`${o.text}. ${o.sub}`) : ui.say(`${o.text}.${o.act ? ` Press F6 to reach ${o.act}.` : ''}`);
 }
 $('#kinds').innerHTML = KINDS.map(([name], i) => `<li class="kind"><div class="kind__name"><h2>${name}</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" data-show="${i}" data-key="s${i}" aria-label="Show: ${name}">Show</button></div><div class="ui-toast toast" role="group" aria-label="${name}, example"></div></li>`).join('');
-$$('#kinds .toast').forEach((el, i) => { const o = KINDS[i][1]; paint({ el, close: true, ...o, actions: o.act ? [{ label: o.act }] : [] }); });
-/* The buttons of an example do the same as those of the live one. The example itself stays. */
-$('#kinds').addEventListener('click', (e) => { const s = e.target.closest('[data-show]'), a = e.target.closest('[data-act]'); if (s) show(KINDS[+s.dataset.show][1]); if (a) { const i = $$('#kinds .toast').indexOf(a.closest('.toast')); if (a.dataset.act !== 'x') { show(KINDS[i][1]); [...live.values()].at(-1).actions[0].run([...live.values()].at(-1)); } } });
+const examples = $$('#kinds .toast').map((el, i) => {
+  const t = { el, i, update(p) { Object.assign(t, p); t.changed = performance.now(); paint(t); }, reset() { clearTimeout(t.timer); const o = KINDS[i][1]; el.style.visibility = ''; t.update({ kind: 'good', busy: false, sub: '', close: true, ...o, actions: o.act ? [{ label: o.act, run: runs(o) }] : [] }); } };
+  t.reset(); t.changed = -1000; return t;
+});
+/* The buttons of an example answer in the example itself, which is back as it was after a while. "Show" brings back one that was closed. */
+$('#kinds').addEventListener('click', (e) => {
+  const s = e.target.closest('[data-show]'), a = e.target.closest('[data-act]');
+  if (s) { const t = examples[+s.dataset.show]; if (t.el.style.visibility) t.reset(); show(KINDS[t.i][1]); }
+  if (!a) return; const t = examples[$$('#kinds .toast').indexOf(a.closest('.toast'))]; if (e.detail && performance.now() - t.changed < (e.detail > 1 ? 600 : 250)) return;
+  cameFrom = $(`[data-show="${t.i}"]`);
+  if (a.dataset.act === 'x') { if (t.el.contains(document.activeElement)) goBack(); clearTimeout(t.timer); t.el.style.visibility = 'hidden'; } else { t.actions[0].run(t); t.timer = setTimeout(t.reset, 6000); }
+});
 if (ui.state === 'live') { show(KINDS[5][1]); hold(); }
 </script>
 </body>

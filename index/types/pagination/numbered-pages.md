@@ -4,12 +4,12 @@
 The list is cut into pages, and you press a number or Next.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tables, work lists and search results
 - Avoid when: People browse for pleasure, or rows are added so fast that page 3 is never the same twice
 - Gains: Any page is two steps away: press the gap, type the number; A page is a finished piece of work of known size; Next stays under the pointer, one press per page; Every page has an address to share
-- Costs: Rows on two pages cannot be compared; Needs an exact total, which is slow on very large data; New rows at the front push others to the next page
+- Costs: Rows on two pages cannot be compared; Needs an exact total, which is slow on very large data; New rows at the front push others to the next page; Finding a date means guessing pages: three to four jumps to one month in 1,248 orders
 - Seen in: IBM Carbon, GOV.UK, Tremor Blocks
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/numbered-pages.html (add `?state=middle`, `?state=last`, `?state=one-page`, `?state=slow`, `?state=failed`, `?state=page-gone`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/numbered-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/numbered-pages-phone.jpg)
@@ -23,7 +23,7 @@ Rebuild it with the product's own components. Not tested yet.
 5. Right in the bar: Previous, the numbers, Next
 6. Up to 7 pages: all numbers. More: always seven places. Near the start 1 2 3 4 5 … 250, in the middle 1 … 120 121 122 … 250, near the end 1 … 246 247 248 249 250
 7. The gap is a button. It opens a small panel "Go to page [ ] of 250"
-8. Compact form for a narrow panel: arrow, "Page 3 of 250", arrow. The text is the button for the same panel
+8. Compact form for a narrow panel: arrow, "Page 3 of 250" with a small arrow down, arrow. The text is the button for the same panel, and the arrow down shows that
 
 ## Flow
 
@@ -43,6 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - While a page loads the old rows stay. After 1 second they turn into grey rows of the same number, so the pager does not jump. A page seen before is shown at once.
 - If several pages are pressed quickly, only the last one is shown.
 - A page number typed outside the range is refused: "Pages go from 1 to 250".
+- A press anywhere on a row opens the order, not only on the name.
 
 ## States
 
@@ -50,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Up to seven pages: no gap
 - One page: no pager
 - Slow: old rows, after 1 second grey rows
-- Failed: "Page 121 did not load. Try again, or go to another page." in place of the rows; the pager keeps working
+- Failed: "Page 121 did not load. Try again, or go to another page." in place of the rows; the pager stays where it was and keeps working
 - A page that is gone: the last page, with "There is no page 260 any more. This is the last one, page 250."
 
 ## Keyboard
@@ -89,3 +90,11 @@ The bar becomes two 52 px arrow buttons at the edges with "Page 121 of 250" and 
 - [Previous and next record](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/previous-and-next-record.md): From an open record, go straight to the next one, with "14 of 48" beside it.
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+
+## Tested by agents, not by people
+
+- Feel: Solid and familiar. Next stays under the pointer and the last page is one press away. A date is a guessing game.
+- Reached 10 of 10 goals, 4.5 presses on average, ease 5.8 of 7
+- Easy: The oldest order took one press on a desktop: the last number; After an order was read, Back showed the same page with that row tinted. A reload kept the page too; A number that does not exist is refused with the allowed range, and the list stays
+- Hard: March 2025 took three or four guesses at a page number, three presses each; On a phone there is no button for the last page: open the panel and type 250; Two quick presses on Next go two pages on
+- Verdict: ship

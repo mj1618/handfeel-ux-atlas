@@ -90,3 +90,4 @@ The four figures become two by two. The request box becomes a bar at the bottom,
 ## Also consider
 
 - [One-page profile with sections](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/one-page-profile-with-sections.md): Everything on one long page: about, work, services and reviews under each other.
+- [Property and rental listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md): Judge a home, room, vehicle or thing to hire from its page, then ask for it, book it or go and see it.

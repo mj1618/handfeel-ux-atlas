@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Title: "Delete Mobile app for good?"
-2. One short paragraph on what is erased, with numbers and the guests who are expected, that ends in "Nobody can bring it back, not even us."
+2. One short paragraph on what is erased, how many members lose access and which guests are expected, that ends in "Nobody can bring it back, not even us."
 3. A ruled row with the last way to save it: "Want to keep the tasks?" and Email me a copy
 4. Label with the name in bold: "Type Mobile app to delete it", then the field
 5. A line under the field that says what helps now
@@ -92,8 +92,8 @@ A sheet from the bottom. The focus starts on Keep the project, not in the field,
 
 ## Tested by agents, not by people
 
-- Feel: Slow on purpose. By the time the button turns red you have read what you are deleting.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 5.1 of 7
-- Easy: Capitals and extra spaces do not matter; The locked button says what is missing when it is pressed; A long name asks for a short word instead
-- Hard: Typing on a phone, where the keyboard takes half the screen; Several in a row is tiring
+- Feel: Slow on purpose. You have read the name before the button turns red.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 4.1 of 7
+- Easy: Capitals and extra spaces do not matter; One missing letter kept the button locked, and pressing it said what to type; A long name is replaced by a short word
+- Hard: Too heavy for small or empty things; Typing on a phone, with one press more to start
 - Verdict: ship

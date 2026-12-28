@@ -52,7 +52,7 @@
   .ends { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--line); flex: none; } .ends .ui-label { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); } .ends .ui-field { gap: 4px; }
   .ends .ui-control { gap: 4px; }
   @media (max-width: 640px) {
-    .count { column-gap: 8px; } .count h2 span { font-size: var(--fs-13); margin-left: 0; } .count .sort { display: block; width: 156px; }
+    .count { column-gap: 8px; } .count h2 span { font-size: var(--fs-13); margin-left: 0; } .count .sort { display: block; width: clamp(128px, 37vw, 156px); }
     .pop[popover] { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100vw; max-width: none; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; padding-bottom: env(safe-area-inset-bottom); }
     .pop:popover-open { max-height: 80dvh; animation: ui-sheet var(--dur-3) var(--ease-out); } .pop[popover]::backdrop { background: color-mix(in srgb, var(--bg) 20%, transparent); backdrop-filter: brightness(.6); }
     .pop__head { display: flex; } .pop .ui-option { min-height: 48px; padding-inline: 12px; } .pop__foot { padding: 8px 12px; } .find { height: 48px; padding-inline: 16px; } .find > input { font-size: 16px; } .ends { padding-inline: 16px; }
@@ -259,7 +259,12 @@
   /** Arrow keys and Enter from ui.listbox. Space too, when the list itself has the focus. */
   function arrows(input, box, pick) {
     const nav = ui.listbox(input, box, { pick, first: true });
-    if (input === box) { box.addEventListener('focus', () => { if (!nav.active) nav.set(nav.all().find((o) => o.getAttribute('aria-selected') === 'true') ?? nav.all()[0]); }); box.addEventListener('keydown', (e) => { if (e.key === ' ' && nav.active) { e.preventDefault(); pick(nav.active, e); } }); }
+    if (input === box) { box.addEventListener('focus', () => { if (!nav.active) nav.set(nav.all().find((o) => o.getAttribute('aria-selected') === 'true') ?? nav.all()[0]); }); let typed = '', gone; box.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && !typed && nav.active) { e.preventDefault(); return pick(nav.active, e); } if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); return nav.set(nav.all().at(e.key === 'Home' ? 0 : -1)); }
+      /* Letters jump to the value that starts with them. */
+      if (e.key.length === 1) { e.preventDefault(); clearTimeout(gone); typed += e.key.toLowerCase(); gone = setTimeout(() => { typed = ''; }, 700); const to = nav.all().find((o) => $('.ui-option__text', o).textContent.toLowerCase().startsWith(typed)); if (to) nav.set(to); }
+    }); }
     return nav;
   }
   const editor = (host, f, o) => ({ list: ticks, number: range, date: dates })[FIELDS[f].kind](host, f, o);

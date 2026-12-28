@@ -44,7 +44,7 @@
   .cols { display: flex; align-items: end; gap: 6px; height: 116px; } .cols > div { flex: 1; display: grid; gap: 4px; text-align: center; font-size: 12px; line-height: 14px; color: var(--text-muted); } .cols i { display: block; background: var(--c1); border-radius: 3px 3px 0 0; }
   .cols > div { min-width: 0; } @media (max-width: 640px) { .cols { gap: 4px; } .cols span span { display: none; } }
   .long { display: grid; gap: 10px; font-size: 12px; line-height: 16px; } .long .track { height: 10px; margin-top: 2px; }
-  .mini .bar.is-none { background: none; }
+  .mini--zero .track { margin-right: 48px; } .mini .bar.is-none { background: none; }
   .none { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-10) var(--sp-4); }
   @media (max-width: 640px) {
     .bars, .bars.is-compared { --cols: minmax(0, 1fr) auto auto; } .bars tr > :nth-child(2) { grid-row: 2; grid-column: 1 / -1; } .bars tr > :nth-child(3) { grid-column: 3; min-width: 64px; } .is-compared tr > :nth-child(3) { display: none; } .is-compared tr > :nth-child(4) { grid-column: 3; min-width: 64px; }
@@ -138,7 +138,7 @@
   const WEEK = [['Mon', 251], ['Tue', 229], ['Wed', 221], ['Thu', 224], ['Fri', 233], ['Sat', 208], ['Sun', 209]], DIFF = CATS.filter((c) => ['Rugs', 'Lighting', 'Bathroom', 'Tableware'].includes(c.name)).map((c) => [c.name, c.v - c.was]).sort((a, b) => b[1] - a[1]);
   const FORMS = [
     ['Columns', 'For days, ages and other fixed orders', `<div class="cols">${WEEK.map(([d, v]) => `<div><i style="height:${v / 251 * 78}px"></i><span>${d[0]}<span>${d.slice(1)}</span></span></div>`).join('')}</div>`],
-    ['Above and below zero', 'Change on last year, one line for zero', `<div class="mini mini--rows">${DIFF.map(([n, v]) => { const w = Math.abs(v) / 28008 * 38; return `<div><span>${n}</span><div class="track"><span class="zero" style="left:32%"></span><span class="bar${v < 0 ? ' is-below' : ''}" style="left:${v < 0 ? 32 - w : 32}%;width:${w}%"></span><span class="v" style="${v < 0 ? 'left:calc(32% + 6px)' : `left:calc(${32 + w}% + 6px)`}">${v > 0 ? '+' : '−'}$${Math.round(Math.abs(v) / 1000)}k</span></div></div>`; }).join('')}</div>`],
+    ['Above and below zero', 'Change on last year, one line for zero', `<div class="mini mini--rows mini--zero">${DIFF.map(([n, v]) => { const w = Math.abs(v) / 28008 * 60; return `<div><span>${n}</span><div class="track"><span class="zero" style="left:40%"></span><span class="bar${v < 0 ? ' is-below' : ''}" style="left:${v < 0 ? 40 - w : 40}%;width:${w}%"></span><span class="v" style="${v < 0 ? 'left:calc(40% + 6px)' : `left:calc(${40 + w}% + 6px)`}">${v > 0 ? '+' : '−'}$${Math.round(Math.abs(v) / 1000)}k</span></div></div>`; }).join('')}</div>`],
     ['Long names', 'The name gets its own line, never cut', `<div class="long">${[['Washed linen duvet cover, queen size', 86.8], ['Stoneware dinner plate, set of 4', 56.2], ['Flatwoven wool rug, 160 × 230 cm', 33.4]].map(([n, v]) => `<div>${n}<div class="track"><span class="bar" style="left:0;width:${v / 86.8 * 100}%"></span></div></div>`).join('')}</div>`],
     ['One giant', 'Never cut the long bar; the figures help', mini([['Wholesale', 912, '$912k'], ['Online', 41, '$41k'], ['Shop', 23, '$23k'], ['Phone', 4, '$4k']])],
     ['Missing data', 'Says so; zero would be a lie', mini([['Fitzroy', 304, '$304k'], ['Carlton', 268, '$268k'], ['Geelong', null, '<span class="ui-muted">No data since May</span>'], ['Ballarat', 0, '$0']])],

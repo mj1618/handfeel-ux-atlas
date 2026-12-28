@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export dialog</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } #rows td { overflow-wrap: anywhere; } .ui-page { max-width: 1120px; margin: 0 auto; min-height: 900px; } .ui-chip b { font-weight: var(--fw-medium); }
+  #ex { width: min(640px, calc(100vw - 32px)); } #ex fieldset { margin: 0; } .q { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .q > * { min-width: 0; } .q__row { display: flex; flex-wrap: wrap; gap: 0 var(--sp-6); } .q .ui-choice { min-height: 28px; align-items: center; } .q .ui-choice > .ui-num { color: var(--text-muted); }
+  .q legend { font-weight: var(--fw-strong); } .pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 var(--sp-4); margin: var(--sp-1) 0 0 28px; padding: var(--sp-2) 0; }
+  .peek { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); } .peek table { border-collapse: collapse; font-size: var(--fs-12); white-space: nowrap; } .peek :is(th, td) { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: left; } .peek th { background: var(--surface-2); font-weight: var(--fw-strong); } .peek tr:last-child td { border-bottom: 0; } .peek :is(th, td) + :is(th, td) { border-left: 1px solid var(--line); }
+  .peek__t { display: flex; justify-content: space-between; gap: var(--sp-3); margin: 0 0 var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); } .peek__t b { color: var(--text); overflow-wrap: anywhere; }
+  .job { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); } .job > div { flex: 1; min-width: 0; } .job p { margin: 0; } .job .ui-progress { margin: var(--sp-2) 0; }
+  @media (max-width: 639px) { #ex { width: 100%; } .ui-page { padding-bottom: 96px; } .pick { margin-left: 0; } .job { flex-wrap: wrap; } .job > div { flex-basis: 100%; } .q .ui-choice { min-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Customers</h1></div><div class="ui-pagehead__actions">
+    <span class="ui-btn-group"><button class="ui-btn" type="button" id="open"><i data-ui-icon="download"></i>Export</button><button class="ui-btn ui-btn--icon" type="button" data-ui-menu="quick" data-ui-align="end" aria-label="Export at once"><i data-ui-icon="chevron-down sm"></i></button></span></div></header>
+  <div class="ui-menu" id="quick" popover><button class="ui-menu__item" type="button" data-now="xlsx"><i data-ui-icon="table"></i><span id="q1"></span></button><button class="ui-menu__item" type="button" data-now="pdf"><i data-ui-icon="printer"></i><span id="q2"></span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" id="open2"><i data-ui-icon="sort"></i><span>Choose what goes in</span></button></div>
+  <div id="job" aria-live="polite" hidden></div>
+  <div class="ui-row ui-row--wrap" id="chips"></div>
+  <div><div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" type="button" id="open3">Export selected</button></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" data-ui-select="bulk"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Name</th><th>Email</th><th>Phone</th><th>Suburb</th><th>Group</th></tr></thead><tbody id="rows"></tbody></table></div><p class="ui-small ui-muted" id="n"></p></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ex" aria-labelledby="ex-t"><form id="form">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ex-t">Export customers</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="q" id="q"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go"><span></span></button></div></form></dialog>
+<script>
+/* ---------- Small helpers ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const esc = ui.escape, n0 = (n) => new Intl.NumberFormat('en-AU').format(n);
+const count = (n, one, many = `${one}s`) => `${n0(n)} ${n === 1 ? one : many}`;
+const nice = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`;
+
+/* ---------- The sample file: customers of a trade supplier, out of an old spreadsheet ---------- */
+const FIRST = 'Amelia Daniel Priya Marcus Sofia Liam Hannah Omar Grace Lachlan Mei Thomas Aisha Ruben Chloe Samuel Ingrid Hugo Nadia Patrick Zoë Callum Farah Elliot Leila Jasper Rosa Kenji Maeve Tobias Anika Felix Bronwyn Mateo Yasmin Oscar Tess Vikram Elena Finn'.split(' ');
+const LAST = "Hartley Nguyen Raghunathan Webb Castellano O'Brien Fischer Haddad Okafor Campbell Lin Whitfield Rahman De Vries Morgan Sutherland Larsen Bennett Petrov Gallagher Vandersloot-Papadimitriou Kerr Aziz Marsh Hosseini Cole Moretti Tanaka Doyle Lindqvist Sharma Novak Pritchard Alvarez Demir Byrne Fraser Iyer Kowalski Reid Abbott Chua Dawson Ellery Forde Grant Hughes Ibrahim".replace('De Vries', 'De_Vries').split(' ').map((n) => n.replace('_', ' '));
+const TRADES = ['Joinery', 'Interiors', 'Plumbing', 'Landscapes', 'Property Group', 'Electrical', 'Building Co', 'Kitchens', 'Physiotherapy and Sports Rehabilitation Centre', 'Primary School', 'Roofing', 'Cafe'];
+const TOWNS = ['Geelong', 'Ballarat', 'Footscray', 'Bendigo', 'Werribee', 'Torquay', 'Brunswick', 'Sunbury', 'Ocean Grove', 'Preston'];
+const plain = (t) => t.normalize('NFD').replace(/[^a-zA-Z]/g, '').toLowerCase();
+const HEADINGS = ['Customer', 'Business', 'E-mail', 'Tel no.', 'Area', 'Code', 'Date', 'Last order', 'Acc', 'Old ref'];
+const ODD = { 45: [2, (m) => m.replace('.example', '')], 131: [2, (m) => m.replace('@', ' @')], 262: [2, (m) => `${m}; accounts`], 377: [2, (m) => m.replace('@', '@@')], 588: [2, (m) => m.split('@')[0]],
+  88: [6, () => '31/02/2023'], 170: [6, () => 'spring 2019'], 305: [6, () => '14/13/2020'], 502: [6, () => '2018'], 12: [0, () => ''], 213: [0, () => ''], 419: [0, () => ''] };
+function sampleRow(i) {
+  const f = FIRST[i % 40], l = LAST[(5 * i + Math.floor(i / 40)) % 48], h = (i * 2654435761) >>> 0, code = 'TTRWR'[i % 5], two = (n) => String(n).padStart(2, '0'), far = i >= 640 ? i : '';
+  const firm = code !== 'R' || ODD[i]?.[0] === 0 ? `${l} ${TRADES[(h >>> 5) % 12]}` : '';
+  const row = [`${f} ${l}`, firm, firm ? `${plain(f)}${far}@${plain(l)}${plain(firm.slice(l.length)).slice(0, 9)}.example` : `${plain(f)}.${plain(l)}${far}@mail.example`,
+    i % 3 ? `0491 570 ${100 + (h >>> 7) % 900}` : `(03) 5550 ${String(1000 + (h >>> 9) % 9000)}`, TOWNS[(h >>> 11) % 10], code,
+    i ? `${two(1 + (h >>> 3) % 28)}/${two(1 + (h >>> 8) % 12)}/${2016 + (h >>> 13) % 11}`.replace('/2026', '/2025') : '03/04/2021', `${two(1 + (h >>> 6) % 27)}/12/2026`, (((h >>> 10) % 6) * 12.5).toFixed(2), `C-${1001 + i}`];
+  const odd = ODD[i]; if (odd) row[odd[0]] = odd[1](row[odd[0]]);
+  return row;
+}
+const sampleRows = (n) => Array.from({ length: n }, (_, i) => sampleRow(i));
+/* 28 of them are customers already, some with an older phone number or town */
+const HERE = new Map();
+for (let i = 4; i < 640; i += 23) { const r = sampleRow(i); HERE.set(r[2], { name: r[0], company: r[1], email: r[2], phone: i % 3 ? `(03) 5550 ${2000 + i}` : r[3], town: i % 3 ? r[4] : TOWNS[(TOWNS.indexOf(r[4]) + 3) % 10], group: { T: 'Trade', R: 'Retail', W: 'Wholesale' }[r[5]], since: r[6], credit: r[8] }); }
+
+/* ---------- Reading a file: separator, quotes, headings, dates ---------- */
+function cells(text) {
+  text = text.replace(/^\uFEFF/, ''); const first = text.split(/\r?\n/, 1)[0], sep = ['\t', ';', ',', '|'].map((s) => [first.split(s).length, s]).sort((a, b) => b[0] - a[0])[0][1];
+  const out = []; let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) { const c = text[i];
+    if (quoted) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; } else cell += c; }
+    else if (c === '"' && !cell) quoted = true; else if (c === sep) { row.push(cell.trim()); cell = ''; }
+    else if (c === '\n') { row.push(cell.trim()); out.push(row); row = []; cell = ''; } else if (c !== '\r') cell += c; }
+  row.push(cell.trim()); out.push(row);
+  return out.filter((r) => r.some(Boolean));
+}
+const FIELDS = [
+  { id: 'name', label: 'Name', must: true, aka: ['name', 'customer', 'full name', 'contact', 'contact name', 'customer name'] },
+  { id: 'company', label: 'Company', aka: ['company', 'business', 'organisation', 'organization', 'firm', 'company name'] },
+  { id: 'email', label: 'Email', aka: ['email', 'e-mail', 'mail', 'email address'] },
+  { id: 'phone', label: 'Phone', aka: ['phone', 'tel', 'tel no.', 'telephone', 'mobile', 'phone number'] },
+  { id: 'town', label: 'Suburb', aka: ['suburb', 'town', 'city'] },
+  { id: 'group', label: 'Customer group', aka: ['group', 'customer group'] },
+  { id: 'since', label: 'Customer since', aka: ['customer since', 'since', 'joined', 'created'] },
+  { id: 'credit', label: 'Store credit', aka: ['store credit', 'credit'] }];
+const field = (id) => FIELDS.find((f) => f.id === id);
+const MAIL = /^[^\s@;,]+@[^\s@;,]+\.[^\s@;,.]{2,}$/, GROUPS = ['Retail', 'Trade', 'Wholesale'];
+function toDate(text, order = 'dmy') {
+  let m = text.match(/^(\d{4})-(\d\d?)-(\d\d?)$/), y, mo, d;
+  if (m) [, y, mo, d] = m.map(Number);
+  else { m = text.match(/^(\d\d?)[/.-](\d\d?)[/.-](\d{4})$/); if (!m) return { why: `“${text}” is not a full date` }; [, d, mo, y] = m.map(Number); if (order === 'mdy') [d, mo] = [mo, d]; }
+  if (mo > 12 || !mo) return { why: `There is no month ${mo}` };
+  const date = new Date(y, mo - 1, d); return date.getMonth() === mo - 1 ? { date } : { why: `${ui.date.MONTHS[mo - 1]} ${y} has no day ${d}` };
+}
+/** Which field each column fits: by its heading first, then by what is in it. */
+function guess(head, rows) {
+  const taken = new Set(), some = (c) => rows.slice(0, 40).map((r) => r[c] ?? '').filter(Boolean), most = (list, ok) => list.length && list.filter(ok).length / list.length > 0.7;
+  const map = head.map((h) => { const f = FIELDS.find((x) => !taken.has(x.id) && x.aka.includes(h.trim().toLowerCase())); if (f) taken.add(f.id); return f ? { to: f.id, how: 'name' } : null; });
+  const by = [['email', (v) => MAIL.test(v)], ['phone', (v) => /^[\d ()+]{8,}$/.test(v)], ['since', (v) => !!toDate(v).date], ['group', (v) => /^[TRW]$/.test(v) || GROUPS.includes(v)], ['town', (v) => TOWNS.includes(v)], ['name', (v) => /^\p{L}[\p{L}'-]+ \p{L}/u.test(v)], ['company', (v) => /\p{L}{3}/u.test(v)]];
+  return map.map((m, c) => { if (m) return m; const f = by.find(([id, ok]) => !taken.has(id) && most(some(c), ok)); if (!f) return { to: '', how: /ref|last/i.test(head[c]) ? 'left' : 'none' }; taken.add(f[0]); return { to: f[0], how: 'values' }; });
+}
+function toJob(name, all, headings = true) {
+  const head = headings ? all[0] : all[0].map((_, i) => `Column ${String.fromCharCode(65 + i)}`), rows = headings ? all.slice(1) : all;
+  const job = { name, all, headings, head, rows, map: guess(head, rows), order: 'dmy', codes: { T: 'Trade', R: 'Retail', W: 'Wholesale' }, edits: new Map(), skip: new Set(), blank: new Set(), twins: 'update' };
+  const c = job.map.findIndex((m) => m.to === 'since'); if (c >= 0) { const v = rows.map((r) => r[c] ?? ''), ok = (o) => v.filter((x) => toDate(x, o).date).length; if (ok('mdy') > ok('dmy')) job.order = 'mdy'; }
+  return job;
+}
+const looksLikeHeadings = (r) => !r.some((v) => MAIL.test(v) || toDate(v).date || /^[\d ()+.]{6,}$/.test(v));
+const FILES = { 'customers-2026.csv': () => [HEADINGS, ...sampleRows(640)], 'no-headings.csv': () => sampleRows(24), 'all-stores.csv': () => [HEADINGS, ...sampleRows(80000)] };
+const openSample = (name) => { const all = FILES[name](); return toJob(name, all, looksLikeHeadings(all[0])); };
+
+/** Every row as the customer it will become. state: bad, new, change, same or skip. */
+function check(job) {
+  const at = {}; job.map.forEach((m, c) => { if (m.to) at[m.to] = c; }); const seen = new Map();
+  return job.rows.map((r, i) => {
+    const mine = job.edits.get(i) ?? {}, raw = {}, val = {}, bad = {};
+    for (const f of FIELDS) { const v = mine[f.id] ?? (at[f.id] == null ? '' : r[at[f.id]] ?? ''); raw[f.id] = v; val[f.id] = v;
+      if (!v) { if (f.must) bad[f.id] = 'Every customer needs a name'; continue; }
+      if (f.id === 'email') { if (!MAIL.test(v)) bad.email = v.includes(';') ? 'Two addresses. Keep one' : !v.includes('@') ? 'The part from the @ on is missing' : /\s/.test(v) ? 'There is a space in it' : /@.*@/.test(v) ? 'It has two @ signs' : 'Add the ending, such as .com'; else { const k = v.toLowerCase(); if (seen.has(k)) bad.email = `Same address as row ${seen.get(k)}`; else seen.set(k, i + 1 + (job.headings ? 1 : 0)); } }
+      if (f.id === 'since') { const d = toDate(v, job.order); if (d.date) val.since = nice(d.date); else bad.since = d.why; }
+      if (f.id === 'group') val.group = job.codes[v] ?? v;
+      if (f.id === 'credit') { const n = +v.replace(/[$,\s]/g, ''); if (Number.isNaN(n)) bad.credit = 'Not an amount'; else val.credit = n ? ui.money(n) : ''; }
+      if (bad[f.id] && job.blank.has(f.id) && !f.must) { delete bad[f.id]; val[f.id] = ''; } }
+    const twin = HERE.get(val.email), change = [];
+    if (twin) for (const f of FIELDS) { const old = f.id === 'since' ? nice(toDate(twin.since).date) : f.id === 'credit' ? (+twin.credit ? ui.money(+twin.credit) : '') : twin[f.id]; if (val[f.id] && val[f.id] !== old) change.push({ id: f.id, from: old, to: val[f.id] }); }
+    const state = job.skip.has(i) ? 'skip' : Object.keys(bad).length ? 'bad' : !twin ? 'new' : change.length && job.twins === 'update' ? 'change' : 'same';
+    return { i, line: job.lines?.[i] ?? i + 1 + (job.headings ? 1 : 0), raw, val, bad, twin, change, state };
+  });
+}
+const tally = (list) => list.reduce((t, r) => { t[r.state]++; return t; }, { bad: 0, new: 0, change: 0, same: 0, skip: 0 });
+/** A real CSV file, made in the page. */
+function download(name, rows) {
+  const text = rows.map((r) => r.map((v) => /[",\n]/.test(v) ? `"${String(v).replaceAll('"', '""')}"` : v).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF', text], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+/** Reads a file of the visitor. It never leaves the page. */
+async function openOwn(file) {
+  if (!/\.(csv|tsv|txt)$/i.test(file.name)) throw new Error(`${file.name} is not a spreadsheet file this can read. Save it as CSV and choose it again.`);
+  const bytes = await file.arrayBuffer(); let text; try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch { text = new TextDecoder('windows-1252').decode(bytes); }
+  const all = cells(text); if (all.length < 2 && !(all[0]?.length > 1)) throw new Error(`${file.name} has no rows in it.`);
+  return toJob(file.name, all, looksLikeHeadings(all[0]));
+}
+
+/* ---------- The list behind the dialog ---------- */
+const job0 = openSample('customers-2026.csv'), ALL = check(job0).filter((r) => r.state !== 'bad').map((r) => ({ ...r.val, i: r.i, last: nice(toDate(job0.rows[r.i][7]).date), credit: job0.rows[r.i][8], orders: 1 + (r.i * 7) % 23 })).sort((a, b) => a.name.localeCompare(b.name));
+const COLS = [['name', 'Name'], ['company', 'Company'], ['email', 'Email'], ['phone', 'Phone'], ['town', 'Suburb'], ['group', 'Customer group'], ['since', 'Customer since'], ['last', 'Last order'], ['orders', 'Orders'], ['credit', 'Store credit'], ['id', 'Customer number']], SHOWN = ['name', 'company', 'email', 'phone', 'town', 'group'];
+let filters = { group: 'Trade', town: 'Geelong' }, picked = [], view = [], set, running = 0;
+const cellOf = (r, c) => c === 'id' ? `C-${1001 + r.i}` : String(r[c] ?? '');
+function table() {
+  view = ALL.filter((r) => Object.entries(filters).every(([k, v]) => r[k] === v)); picked = [];
+  $('#chips').innerHTML = Object.entries(filters).map(([k, v]) => `<span class="ui-chip"><button type="button">${k === 'group' ? 'Group' : 'Suburb'} <b>${v}</b></button><button type="button" data-off="${k}" aria-label="Remove filter ${v}">${ui.icon('x', 'sm')}</button></span>`).join('') || '<button class="ui-btn ui-btn--sm" type="button" id="refilter">Show trade customers in Geelong</button>';
+  $('#rows').innerHTML = view.slice(0, 12).map((r) => `<tr data-i="${r.i}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${esc(r.name)}"></td><td data-m="title"><span class="ui-two"><span>${esc(r.name)}</span><small>${esc(r.company)}</small></span></td><td data-m="meta">${esc(r.email)}</td><td>${esc(r.phone)}</td><td data-m="end">${esc(r.town)}</td><td>${esc(r.group)}</td></tr>`).join('');
+  $('#n').textContent = `1 to 12 of ${n0(view.length)} customers`; $('#q1').textContent = `These ${n0(view.length)} for Excel`; $('#q2').textContent = `These ${n0(view.length)} as a PDF`;
+}
+
+/* ---------- The dialog: three questions, and the file as it will be ---------- */
+const fresh = () => ({ which: picked.length ? 'picked' : Object.keys(filters).length ? 'view' : 'all', per: 'customer', cols: 'shown', own: [...SHOWN], type: 'xlsx' });
+const KIND = { xlsx: ['Excel', 'xlsx'], csv: ['CSV, for other programs', 'csv'], pdf: ['PDF, to print', 'pdf'] };
+const chosen = () => set.which === 'picked' ? ALL.filter((r) => picked.includes(r.i)) : set.which === 'view' ? view : ALL;
+const columns = () => set.cols === 'shown' ? SHOWN : set.cols === 'all' ? COLS.map((c) => c[0]) : COLS.map((c) => c[0]).filter((c) => set.own.includes(c));
+const ordersOf = (list) => list === ALL ? 80214 : list.reduce((n, r) => n + r.orders, 0);
+const size = (b) => b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.max(4, Math.round(b / 1000))} KB`;
+function plan() {
+  const list = chosen(), cols = columns(), orders = set.per === 'order', n = orders ? ordersOf(list) : list.length;
+  const what = set.which === 'all' ? 'all' : set.which === 'picked' ? 'selected' : Object.values(filters).join('-').toLowerCase();
+  return { list, cols, orders, n, big: n > 10000, too: set.type === 'pdf' && n > 2000, name: `${orders ? 'orders' : 'customers'}-${what}-2026-12-28.${KIND[set.type][1]}`, bytes: n * (cols.length + (orders ? 4 : 0)) * 14 };
+}
+const radio = (name, v, text, n = '') => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${v}" ${set[name] === v ? 'checked' : ''} ${name === 'which' && set.which === v ? 'autofocus' : ''}><span>${text}</span>${n === '' ? '' : `<span class="ui-num">${n0(n)}</span>`}</label>`;
+function ask() {
+  const p = plan(), f = Object.values(filters);
+  $('#q').innerHTML = `<fieldset class="ui-choices"><legend>Which customers</legend>${picked.length ? radio('which', 'picked', 'Selected', picked.length) : ''}${f.length ? radio('which', 'view', `This list: ${f.join(', ')}`, view.length) : ''}${radio('which', 'all', 'All customers', ALL.length)}</fieldset>
+    <fieldset class="ui-choices"><legend>One row for each</legend><div class="q__row">${radio('per', 'customer', 'Customer')}${radio('per', 'order', 'Order')}</div></fieldset>
+    <fieldset class="ui-choices"><legend>Columns</legend><div class="q__row">${radio('cols', 'shown', 'As in the list', SHOWN.length)}${radio('cols', 'all', 'Everything', COLS.length)}${radio('cols', 'own', 'Choose', set.cols === 'own' ? columns().length : '')}</div>${set.cols === 'own' ? `<div class="pick">${COLS.map(([id, l]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" name="own" value="${id}" ${set.own.includes(id) ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>` : ''}</fieldset>
+    <div class="ui-field"><label class="ui-label" for="type">File</label><span class="ui-select"><select id="type" name="type">${Object.entries(KIND).map(([k, v]) => `<option value="${k}" ${set.type === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></span></div>
+    <div><p class="peek__t"><b>${esc(p.name)}</b><span class="ui-num">${size(p.bytes)}</span></p>${p.cols.length ? peek(p) : ''}
+      ${!p.cols.length ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Tick at least one column</span></p>` : p.too ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>A PDF holds up to 2,000 rows. Choose Excel, or fewer customers.</span></p>` : `<p class="ui-help">${p.big ? 'This takes a few minutes. We email you a link when it is ready.' : p.cols.some((c) => ['email', 'phone'].includes(c)) ? 'The file holds emails and phone numbers. Share it with care.' : 'Downloads at once.'}</p>`}</div>`;
+  $('#go').disabled = !p.cols.length || p.too; $('#go span').textContent = `Export ${count(p.n, p.orders ? 'order' : 'customer')}`;
+}
+function rowsOf(p, max = Infinity) {
+  const head = p.cols.map((c) => COLS.find((x) => x[0] === c)[1]), out = [p.orders ? ['Order', 'Order date', 'Total', ...head] : head];
+  for (const r of p.list) for (let k = 0; k < (p.orders ? r.orders : 1); k++) { if (out.length > max) return out; const v = p.cols.map((c) => cellOf(r, c)); out.push(p.orders ? [`#${4182 - k * 9 - r.i}`, `${1 + (r.i + k * 3) % 27} ${['Dec', 'Nov', 'Oct'][k % 3]} 2026`, (38.5 + ((r.i * 31 + k * 57) % 900)).toFixed(2), ...v] : v); }
+  return out;
+}
+const peek = (p) => { const [h, ...rows] = rowsOf(p, 3); return `<div class="peek" tabindex="0" role="region" aria-label="First rows of the file"><table><thead><tr>${h.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.slice(0, 3).map((r) => `<tr>${r.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; };
+function start(by) { set = fresh(); ask(); ui.open('ex', by); }
+
+/* ---------- Small files download, large ones are prepared ---------- */
+const saved = (name) => ui.toast(name.endsWith('.csv') ? `${name} downloaded` : `${name} would download here${name.endsWith('.xlsx') ? '. This demo saves a CSV' : ''}`);
+function send(p) {
+  if (!p.big) { if (set.type === 'csv' || set.type === 'xlsx') download(p.name.replace('.xlsx', '.csv'), rowsOf(p)); saved(p.name); return; }
+  const box = $('#job'); let part = 0; box.hidden = false; clearInterval(running);
+  const show = () => { box.innerHTML = part < 100 ? `<div class="job">${ui.icon('file')}<div><p><b>Preparing ${esc(p.name)}</b></p><progress class="ui-progress" max="100" value="${part}" aria-label="Preparing the file"></progress><p class="ui-small ui-muted">${n0(Math.round(p.n * part / 100))} of ${n0(p.n)} orders. You can leave: we email you the link.</p></div><button class="ui-btn ui-btn--sm" type="button" id="stop">Cancel</button></div>`
+    : `<div class="job">${ui.icon('check-circle')}<div><p><b>${esc(p.name)} is ready</b></p><p class="ui-small ui-muted">${count(p.n, 'order')}, ${size(p.bytes)}. The link works until 4 January, and only when you are signed in.</p></div><button class="ui-btn ui-btn--sm" type="button" id="get">${ui.icon('download', 'sm')}Download</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="hide" aria-label="Hide">${ui.icon('x', 'sm')}</button></div>`; };
+  box.uiPlan = p; show(); running = setInterval(() => { if (hf.paused) return; part = Math.min(100, part + 4); if (part === 100) { clearInterval(running); show(); } else { $('progress', box).value = part; $('small, .ui-small', box).textContent = `${n0(Math.round(p.n * part / 100))} of ${n0(p.n)} orders. You can leave: we email you the link.`; } }, 140); scrollTo({ top: 0 });
+}
+
+/* ---------- What people press ---------- */
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (['open', 'open2', 'open3'].includes(b.id)) start(b.id === 'open2' ? $('#open') : b);
+  else if (b.dataset.now) { set = { ...fresh(), which: Object.keys(filters).length ? 'view' : 'all', type: b.dataset.now }; send(plan()); }
+  else if (b.dataset.off) { delete filters[b.dataset.off]; table(); } else if (b.id === 'refilter') { filters = { group: 'Trade', town: 'Geelong' }; table(); }
+  else if (b.id === 'stop') { clearInterval(running); $('#job').hidden = true; ui.toast('Export cancelled'); $('#open').focus(); }
+  else if (b.id === 'get') saved($('#job').uiPlan.name); else if (b.id === 'hide') { $('#job').hidden = true; $('#open').focus(); }
+});
+document.addEventListener('ui:select', (e) => { picked = e.detail.rows.map((r) => +r.dataset.i); });
+$('#form').addEventListener('change', (e) => { const t = e.target; if (t.name === 'own') set.own = t.checked ? [...set.own, t.value] : set.own.filter((x) => x !== t.value); else { set[t.name] = t.value; if (t.name === 'cols' && t.value === 'own') set.own = [...SHOWN]; }
+  const top = $('.ui-dialog__body').scrollTop; ask(); $('.ui-dialog__body').scrollTop = top; (t.id ? document.getElementById(t.id) : $(`[name="${t.name}"][value="${t.value}"]`, $('#form')))?.focus({ preventScroll: true }); });
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); const p = plan(); ui.close('ex'); send(p); });
+/* ---------- Demo states ---------- */
+function show(state) {
+  table(); clearInterval(running); $('#job').hidden = true;
+  if (['quick', 'preparing'].includes(state)) { ui.close('ex'); if (state === 'preparing') { set = { ...fresh(), which: 'all', per: 'order', type: 'csv' }; send(plan()); } return; }
+  start($('#open')); if (state === 'choose-columns') { set.cols = 'own'; ask(); }
+}
+addEventListener('load', () => { show(ui.state); document.addEventListener('ui:state', (e) => show(e.detail?.state ?? ui.state)); });
+</script>
+</body>
+</html>

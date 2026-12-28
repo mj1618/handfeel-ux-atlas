@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Lots of mail, much of it cleared in groups without opening, and inboxes inside another product.
 - Avoid when: People read nearly every message, or need to look at the list while they read.
 - Gains: Shows about twice as many messages as three panes; Ticking many and clearing them at once is easy; The message gets the whole width and its own address
-- Costs: The list is gone while you read; Looking something up and returning takes 5 presses, against 2 with panes; A long line is hard to follow on a very wide screen
+- Costs: The list is gone while you read; Looking something up and returning takes 4 presses, against 2 with panes; A long line is hard to follow on a very wide screen
 - Seen in: Gmail (no split)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/full-width-list.html (add `?state=open`, `?state=empty`, `?state=loading`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/full-width-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/full-width-list-phone.jpg)
@@ -33,11 +33,14 @@ Rebuild it with the product's own components.
 - The selection bar has a tick for everything that is listed now, also after a search.
 - Unread rows are bold on a plain background, read rows are normal on a light grey one.
 - Row actions also show when the row has keyboard focus.
-- Every change shows a toast with Undo for 8 seconds. Z undoes too.
+- Every change shows a toast with Undo for 8 seconds. Pressing Undo or Z again goes further back, up to 20 steps, and the toast names the step that comes next.
 - Later offers this afternoon 2 pm, tomorrow 8 am, Monday 8 am, or a day from a calendar.
 - A half-written reply is kept as a draft when you leave, and the row says Draft.
 - After something is put away, another press to put away is ignored for 400 ms, and holding E archives one message only.
 - Search covers all folders. Clearing it returns to the same place in the list.
+- Every folder keeps its scroll position.
+- A reply does not move the message in the list. It opens at the last message they wrote, with your answers below it.
+- Automatic mail has no reply box. R says "Site Bookings does not read replies", and letters typed after it are ignored until you pause, so they do not act as shortcuts.
 
 ## States
 
@@ -55,6 +58,7 @@ Rebuild it with the product's own components.
 - E: archive the open message or the ticked ones
 - U, H, R: unread, later, reply
 - Escape: back to the list, or untick all
+- Z: undo, again for the step before
 
 ## On a phone
 
@@ -86,8 +90,8 @@ Rows get three lines: sender and time, subject, one line of text. A "Select" but
 
 ## Tested by agents, not by people
 
-- Feel: Fast to scan, and calm to read. Going in and out of messages is the price.
-- Reached 10 of 10 goals, 3 presses on average, ease 5.4 of 7
-- Easy: Most of what is new is in view at once; Three ticks and one press clear three messages; Back returns to the same row, marked
-- Hard: 5 presses to look something up and return; The deadline of the urgent message is only in its text
+- Feel: Quick to scan and to clear. Reading several messages is a lot of in and out.
+- Reached 10 of 10 goals, 6.1 presses on average, ease 5.4 of 7
+- Easy: Sixteen messages in view at once; Back returns to the same row; Later and Archive are on the row under the pointer
+- Hard: Nine presses to find who needs an answer today, four of them Back; The one line of text ends before the date
 - Verdict: ship

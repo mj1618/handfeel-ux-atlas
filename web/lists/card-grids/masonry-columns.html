@@ -19,8 +19,8 @@
   .more { display: grid; justify-items: center; gap: var(--sp-2); } .more p { margin: 0; }
   /* The picture in full */
   .full { width: min(1080px, calc(100vw - 48px)); max-width: none; } .full .ui-dialog__title small { margin-left: 10px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
-  .see { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; justify-items: center; padding: 0 0 var(--sp-5); } .see img { display: block; max-width: 100%; height: min(68dvh, 620px); object-fit: contain; border-radius: var(--r-md); }
-  @media (max-width: 640px) { .full { width: 100vw; } .see { grid-template-columns: 1fr 1fr; gap: var(--sp-3); padding: 0 0 var(--sp-4); } .see > .stand { grid-column: 1 / -1; grid-row: 1; padding: 0 var(--sp-4); } .see img { height: auto; max-height: 64dvh; } .see > button:first-of-type { justify-self: end; } .see > button:last-of-type { justify-self: start; } }
+  .see { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; justify-items: center; padding: 0 0 var(--sp-5); } .stand { width: 100%; touch-action: pan-y pinch-zoom; } .see img { display: block; margin-inline: auto; width: auto; max-width: 100%; height: min(68dvh, 620px); object-fit: contain; user-select: none; -webkit-user-drag: none; border-radius: var(--r-md); }
+  @media (max-width: 640px) { .full { width: 100vw; } /* The picture stands in the middle, the arrows under the thumb */ .see { flex: 1; min-height: 0; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-6); padding: 0 0 var(--sp-6); } .see > .stand { grid-column: 1 / -1; grid-row: 1; padding: 0 var(--sp-4); } .see img { height: auto; max-height: 72dvh; } .see > button:first-of-type { justify-self: end; } .see > button:last-of-type { justify-self: start; } }
 </style>
 </head>
 <body>
@@ -151,16 +151,27 @@
     now = (i + S.length) % S.length; const p = S[now]; $('#full-t').innerHTML = `${p.name}<small class="ui-num">${now + 1} of ${S.length}</small>`;
     $('#stand').innerHTML = `<img src="${p.src()}" width="${p.w}" height="${p.h}" alt="${p.name}">`; $('#prev').hidden = $('#next').hidden = S.length < 2; ui.say(`${p.name}, ${now + 1} of ${S.length}`);
   }
+  history.scrollRestoration = 'manual';
   const cardOf = (id) => $(`[data-id="${id}"] .shot`);
   $('#wall')?.addEventListener('click', (e) => {
     const li = e.target.closest('li'); if (!li || ui.state === 'loading') return; const id = +li.dataset.id;
     if (lost.has(id)) { lost.delete(id); li.outerHTML = item(S[id]); place(); cardOf(id).focus({ preventScroll: true }); ui.say('Loaded'); return; }
-    show(id); ui.open('full', cardOf(id));
+    open(id, cardOf(id)); history.pushState(1, '', '#photo-' + (id + 1)); pushed = true;
   });
-  $('#prev').onclick = () => show(now - 1); $('#next').onclick = () => show(now + 1);
-  $('#full').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(now - 1); if (e.key === 'ArrowRight') show(now + 1); });
+  /* The photo has its own address, and the Back button of the browser closes it instead of leaving the page */
+  let pushed = false; const open = (id, by) => { show(id); ui.open('full', by); };
+  const step = (by) => { show(now + by); history.replaceState(1, '', '#photo-' + (now + 1)); };
+  const asked = () => { const m = /^#photo-(\d+)$/.exec(location.hash); return m && S[m[1] - 1] && +m[1] - 1; };
+  addEventListener('popstate', () => { const id = asked(); pushed = typeof id === 'number'; if (pushed) open(id, cardOf(id)); else ui.close('full'); });
+  if (typeof asked() === 'number') addEventListener('load', () => open(asked()));
+  $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
+  /* Swipe with a finger */
+  let x0 = null, y0 = 0; $('#stand').addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; } });
+  $('#stand').addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (S.length > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1); });
+  $('#stand').addEventListener('pointercancel', () => { x0 = null; });
+  $('#full').addEventListener('keydown', (e) => { if (S.length < 2) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
   /* Closing lands on the photo that was last seen, wherever it is on the wall */
-  $('#full').addEventListener('close', () => { if (now >= shown) $('#next-lot').click(); setTimeout(() => { const c = cardOf(now); if (!c) return; c.focus({ preventScroll: true, focusVisible: true }); const r = c.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) scrollBy(0, r.top - 80); }); });
+  $('#full').addEventListener('close', () => { if (pushed) { pushed = false; history.back(); } else if (location.hash) history.replaceState(null, '', location.pathname + location.search); if (now >= shown) $('#next-lot').click(); setTimeout(() => { const c = cardOf(now); if (!c) return; c.focus({ preventScroll: true, focusVisible: true }); const r = c.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) scrollBy(0, r.top - 80); }); });
 </script>
 </body>
 </html>

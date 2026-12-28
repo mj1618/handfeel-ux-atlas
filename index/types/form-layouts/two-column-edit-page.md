@@ -8,7 +8,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Records that are opened and edited often: products, projects, posts, customers
 - Avoid when: There are fewer than eight fields, or people fill it in once from top to bottom
-- Gains: Status, dates and owner are seen without scrolling; Uses a wide screen without making fields too wide; New and existing records share one page
+- Gains: Status, dates and owner are seen without scrolling; Uses a wide screen without making fields too wide; New and existing records share one page; A changed date is saved in two presses, with nothing opened
 - Costs: Two columns to read, so something on the right can be missed; On a phone the side column ends up at the bottom; Somebody has to decide what belongs on which side
 - Seen in: Shopify admin apps (details template)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/two-column-edit-page.html (add `?state=edited`, `?state=invalid`, `?state=new`)
@@ -19,7 +19,8 @@ Rebuild it with the product's own components. Not tested yet.
 1. Breadcrumb, then the title with the saved status as a badge: "Website redesign", Not started
 2. Left, the wide column: cards for "Details" (project name, customer, description) and "Price" (price, deposit)
 3. Right, 320 px: small cards for "Status", "Dates" (start, due) and "Organise" (type, owner), then who created it and when
-4. A bar right below the navigation, only while something is changed: "Unsaved changes" at the left, "Discard" and "Save" at the right
+4. A bar in the place of the navigation, only while something is changed: "Unsaved changes" at the left, "Discard" and "Save" at the right
+5. Right after creating, an "Add another" button at the right of the title
 
 ## Flow
 
@@ -28,6 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Press Save. The bar goes away, a message says "Saved", and title and badge show the new values
 4. If something is wrong, the bar says "2 things to fix" and the page goes to the first one
 5. Press Discard to go back to the saved values. The message offers Undo for 10 seconds
+6. After creating a new one, the same page shows it with its number, and "Add another" gives the next empty page
 
 ## Behaviour
 
@@ -38,6 +40,9 @@ Rebuild it with the product's own components. Not tested yet.
 - The first press of Save checks everything. From then on each message leaves as soon as its field is right
 - Leaving with changes does not lose them: the page stays, says "Save or discard your changes first", and puts the focus on Save
 - A new record uses the same page, empty, with the bar in view from the start: "New project, not saved yet"
+- A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
+- A new customer name typed and left without pressing the list is kept. When only one known name fits, that one is taken
+- The bar covers the navigation instead of pushing the page down. Nothing on the page moves when it comes or goes
 
 ## States
 
@@ -54,14 +59,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column: details, price, status, dates, organise. The saved status stays at the top as a badge, because its card is now far down. The bar with Discard and Save sits at the bottom of the screen.
+One column: details, price, status, dates, organise. The saved status stays at the top as a badge, because its card is now far down. The bar with Discard and Save sits at the bottom of the screen. Messages appear above the bar, never on it.
 
 ## Accessibility
 
 - Each card is a region named by its heading
 - Reading order is left column first, then right, the same as on a phone
 - The count is a button with words that goes to the first problem
-- After Save the focus stays where it was, and "Saved" is announced
+- After Save with the keyboard shortcut the focus stays where it was. After pressing the button, which goes away, it moves to the title. "Saved" is announced
 
 ## Wording
 

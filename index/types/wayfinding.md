@@ -3,7 +3,7 @@
 
 Show people where they are, and let them go up a level or jump to a part of the page.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: breadcrumbs, breadcrumb trail, back link, back button, table of contents, TOC, on this page, in-page navigation, anchor navigation, scrollspy, section nav, jump links, skip link, previous and next, dropdown breadcrumbs, sibling navigation, chapter navigation.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Breadcrumbs (`breadcrumbs`)
 
-One line of links from the top level down to this page. Best for: Products with three or more levels, where people arrive deep from search, email or a shared link. Avoid when: The product is flat, or the page is a step in a form.
+One line of links from the top level down to this page. Best for: Products with three or more levels, where people arrive deep from search, email or a shared link. Avoid when: The product is flat, or the page is a step in a form. In the test: You read it without noticing it. One press up always lands where the word says, and nothing needs explaining.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/breadcrumbs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumbs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumbs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/breadcrumbs.html)
 
 ### 2. Sticky table of contents (`sticky-table-of-contents`)
 
-The page's headings stay beside the text, and the one you are reading is marked. Best for: Handbooks, help articles, policies, contracts and reports with 8 to 30 headings. Avoid when: The page is under about three screens long.
+The page's headings stay beside the text, and the one you are reading is marked. Best for: Handbooks, help articles, policies, contracts and reports with 8 to 30 headings. Avoid when: The page is under about three screens long. In the test: The whole handbook is in sight and the mark keeps up as you scroll. On a phone it shrinks to one line you have to notice.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-table-of-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-table-of-contents-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/sticky-table-of-contents.html)
 
 ### 3. Back link (`back-link`)
 
-One link that returns to the list you came from, with its filter and scroll place. Best for: Records opened from a filtered list or a search: invoices, orders, tickets, customers. Avoid when: People arrive from everywhere and need to see what the page belongs to: use breadcrumbs.
+One link that returns to the list you came from, with its filter and scroll place. Best for: Records opened from a filtered list or a search: invoices, orders, tickets, customers. Avoid when: People arrive from everywhere and need to see what the page belongs to: use breadcrumbs. In the test: It puts you down on the row you left, with the filter still on. You carry on as if you had never gone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/back-link.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/back-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/back-link-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/back-link.html)
 
 ### 4. Sticky section navigation (`sticky-section-navigation`)
 
-A row of section links stays at the top and marks the section in view. Best for: Long customer, product or property pages with three to seven parts and one main action. Avoid when: There are more than seven parts, long names or subheadings: use a contents list. If people need only one part at a time, use tabs.
+A row of section links stays at the top and marks the section in view. Best for: Long customer, product or property pages with three to seven parts and one main action. Avoid when: There are more than seven parts, long names or subheadings: use a contents list. If people need only one part at a time, use tabs. In the test: Six words, one press each, and the page glides there. The name and the main button stay with you.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-section-navigation.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-section-navigation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-section-navigation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/sticky-section-navigation.html)
 
 ### 5. Breadcrumbs with dropdowns (`breadcrumb-dropdowns`)
 
-Each level has a menu, so you can switch customer and stay on the same page. Best for: Many records with the same pages: customers, projects, companies, shops, sites. Avoid when: Levels have few items, or the pages under each record differ.
+Each level has a menu, so you can switch customer and stay on the same page. Best for: Many records with the same pages: customers, projects, companies, shops, sites. Avoid when: Levels have few items, or the pages under each record differ. In the test: Swap the customer and the page stays put. Quick on a wide screen; on a phone it is a small detour through a sheet.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/breadcrumb-dropdowns.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumb-dropdowns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumb-dropdowns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/breadcrumb-dropdowns.html)
 
 ### 6. Guide split into pages (`guide-in-pages`)
 
-One part per page, with a list of parts on top and the next part named at the end. Best for: Guides, courses and manuals read in order, or where search brings people straight to one part. Avoid when: People skim across parts or search inside the text: one page with a contents list is better.
+One part per page, with a list of parts on top and the next part named at the end. Best for: Guides, courses and manuals read in order, or where search brings people straight to one part. Avoid when: People skim across parts or search inside the text: one page with a contents list is better. In the test: Short and calm: one part, then the name of the next. You always know it is part 4 of 14.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/guide-in-pages.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/guide-in-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/guide-in-pages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/guide-in-pages.html)
 
 ## Pitfalls
@@ -71,6 +71,33 @@ One part per page, with a list of parts on top and the next part named at the en
 - Moving the page but not the keyboard focus. The next Tab then starts from the top.
 - A page with two parents and two trails. Give it one home and link the other on the page.
 - Two sticky bars on top of each other.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Many levels, and people who land deep inside: **Breadcrumbs**. The only one that showed every level above at once, and one step out took one press at both widths
+- Best for Looking something up in one long page: **Sticky table of contents**. Part 13 of 14 took one press, and Back returned to the exact line
+- Best for Working through a filtered list, record by record: **Back link**. Two presses to open a record and return, with filter, scroll place and row all kept
+- Best for The same page for one customer after another: **Breadcrumbs with dropdowns**. Two presses, against three with plain breadcrumbs; on a phone three against four
+- Best for One long record with a few sections and one main action: **Sticky section navigation**. One press to any section on a phone too, where the contents list needs two, and the main button stays on screen
+- Best for A guide read in order: **Guide split into pages**. The next part is named where the text ends, and "Part 4 of 14" was clear without a press
+
+Goals:
+1. Tell me what I am looking at and what it belongs to
+2. Take me one step out from here, to whatever holds this
+3. Get me straight to a topic much further on, skipping what is in between
+4. Have a look at something else, then put me exactly where I was
+5. Hard: show me this same thing, but for a different firm
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Breadcrumbs | 4/5 | 1.2 | 4/5 | 4.8 | 4/5 | 1.4 | 4/5 | 4.4 | 0 |
+| Sticky table of contents | 3/5 | 0.6 | 3/5 | 4.4 | 3/5 | 1.2 | 3/5 | 3.6 | 0 |
+| Back link | 4/5 | 1 | 4/5 | 5.2 | 4/5 | 1 | 4/5 | 5.2 | 0 |
+| Sticky section navigation | 3/5 | 0.6 | 3/5 | 4.6 | 3/5 | 0.6 | 3/5 | 4 | 0 |
+| Breadcrumbs with dropdowns | 4/5 | 1.2 | 4/5 | 5.6 | 4/5 | 1.8 | 4/5 | 4.6 | 0 |
+| Guide split into pages | 3/5 | 0.6 | 3/5 | 4.4 | 3/5 | 1 | 3/5 | 4.2 | 0 |
 
 ## Often used with it
 

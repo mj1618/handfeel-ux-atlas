@@ -85,3 +85,5 @@ The box is short and the result stands under it. Scanning comes first in practic
 ## Also consider
 
 - [Product picker](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/pick-from-price-list.md): Products on the left, the quote on the right; press Add to put one on it.
+- [Paste from spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
+- [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.

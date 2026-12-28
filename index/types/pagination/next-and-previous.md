@@ -4,7 +4,7 @@
 Two buttons, Newer and Older, with the dates you are looking at between them.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Transactions, activity, logs, mail and any very large list in time order
 - Avoid when: People need an exact total, or jump about in a list that is not in time order
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Above the table: the total. Exact up to 1,000, above that "More than 1,000 orders". Beside it "Go to a day" and the filter
-2. Only when there are any: a button "Show 3 new orders" above the rows
+2. Only when there are any: a button "Show 3 new orders" in the free part of the top row, next to the total, so nothing below it moves
 3. The table, newest first. 25 rows is a good default; the demo shows 5
 4. Under it: Newer and Newest at the left, the span in the middle, "5 Aug, 12:41 pm to 3 Aug, 1:08 pm", Older at the right
 
@@ -25,8 +25,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The newest rows are shown. Press Older: the next ones, from the top of the list.
 2. Press Newer to come back, or Newest to go straight to the front.
-3. Type "14 dec" under Go to a day: the list starts with the last order of that day.
-4. New orders arrive: a button above the rows counts them. Nothing moves until it is pressed. The added rows are marked New.
+3. Type "14 dec" under Go to a day: the list starts with the last order of that day. "march 2025" and "2025" work too, and start with the last order of that month or year.
+4. New orders arrive: a button in the top row counts them. Nothing moves until it is pressed. The added rows are marked New.
 5. Open an order and go back: the same rows, the same place, the row tinted.
 
 ## Behaviour
@@ -37,26 +37,28 @@ Rebuild it with the product's own components. Not tested yet.
 - The newest page is always full, so going back to it can repeat a few rows of the page after it.
 - Look for new rows every 30 seconds, and only tell on the newest page.
 - Stop counting at 1,000 (or 10,000). A filter that brings the number below that shows the exact total.
-- A day without orders starts at the nearest day before it. A day before the first order: "There are no orders before 1 Jan 2020".
+- A day without orders starts at the nearest day before it. A day before the first order goes to the oldest page and says "The first order was on 20 Nov 2023".
 - A new filter starts at the newest.
+- A day that makes no sense is explained right under the box: "Write it like 14 Dec 2026, or Dec 2026". The list stays.
+- A press anywhere on a row opens the order, not only on the name.
 
 ## States
 
-- Newest, middle, oldest; the oldest adds "That is the oldest order."
+- Newest, middle, oldest; the oldest adds "That is the oldest order." under the buttons, so they do not move
 - New orders: the button "Show 3 new orders"
 - Known total: "48 unpaid orders"
 - Slow: the old rows stay for 1 second, then grey rows
-- Failed: "These orders did not load. Your place in the list is kept." with Try again
+- Failed: "These orders did not load. Your place in the list is kept." with Try again; the buttons stay where they were
 
 ## Keyboard
 
 - Tab: Newer, Newest, Older
 - Enter: goes there and keeps the focus on the button, so Enter again goes on
-- In the date box: 24/12, 24 dec, thu and -14 all work, Enter goes
+- In the date box: 24/12, 24 dec, thu, dec 2025 and 2025 all work, Enter goes
 
 ## On a phone
 
-The span sits above two buttons that share the width, 48 px high. Newest is left out; the filter or Newer leads back. Rows have two lines.
+The span sits above two buttons that share the width, 48 px high. Newest is left out; the filter or Newer leads back. The button for new rows is shortened to "3 new orders" and sits at the right of the total. Rows have two lines.
 
 ## Accessibility
 
@@ -82,3 +84,11 @@ The span sits above two buttons that share the width, 48 px high. Newest is left
 - [Numbered pages](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/numbered-pages.md): The list is cut into pages, and you press a number or Next.
 - [Infinite scroll with position](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/infinite-scroll.md): Scrolling loads more by itself, and a rail shows the month you are at and lets you jump.
 - [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
+
+## Tested by agents, not by people
+
+- Feel: Calm. Two buttons with the dates between them, and the day box does what page numbers cannot.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6.2 of 7
+- Easy: "march 2025" in the day box led there at once, against three or four guesses with page numbers; New orders wait behind a button beside the total, and no row or button moves; The address holds a row, so a reload showed the same orders
+- Hard: Nothing says how to reach the first order. Typing a very early date works, but has to be thought of; There is no sign of how far it still goes
+- Verdict: ship

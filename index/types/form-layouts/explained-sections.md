@@ -40,8 +40,11 @@ Rebuild it with the product's own components. Not tested yet.
 - An email is needed only while the switch is on. Turning it off says what that means: "You will have to tell them yourself"
 - The deposit shows its amount as soon as there is a price
 - Without permission to change a section, its text stays and the fields become plain facts, with a line that says who can change them
-- After creating: a message with Undo for 10 seconds, which puts the answers back
-- Cancel does not ask. What was typed can be brought back
+- After creating, the form gives way to the answer: "P-1064 is on the project list", with "Add another project" and "Change this one"
+- Cancel does not ask. What was typed can be brought back for 10 seconds. Cancelling a change goes back to the saved record
+- A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
+- A new customer name typed and left without pressing the list is kept. When only one known name fits, that one is taken
+- Messages appear above the bar, so they never cover its buttons
 
 ## States
 
@@ -50,6 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 - restricted: Money as facts with a lock and a name to ask
 - errors: messages at the fields, count in the bar
 - saving: the button spins for as long as it takes and keeps its width
+- created: the answer in one line, with the next one and this one a press away
 
 ## Keyboard
 
@@ -68,6 +72,7 @@ Each text moves above its fields, under the heading. Pairs become single fields.
 - The side text comes before the fields in the reading order
 - The count is a button with words, not just a number
 - Focus goes to the first wrong field, scrolled to the middle so that the bar does not cover it
+- After creating, focus goes to the heading of the answer
 
 ## Wording
 

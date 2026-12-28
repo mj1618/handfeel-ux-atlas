@@ -4,12 +4,12 @@
 Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A handful of questions that come up every day, phones, and work done standing up
 - Avoid when: People need their own values or ranges, or more than about ten chips would be needed
 - Gains: One press, and nothing opens; The words are answers, not field names, so newcomers understand them; Counts show what is worth pressing
-- Costs: Only the questions somebody thought of beforehand; The set has to be looked after as the work changes; It is not obvious which chips replace each other
+- Costs: Only the questions somebody thought of beforehand. Anything else needs another option beside it; The set has to be looked after as the work changes; It is not obvious which chips replace each other
 - Seen in: Jira (custom filters shown as buttons above a board), Android filter chips in Material components
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/one-press-chips.html (add `?state=none`, `?state=dead-ends`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/one-press-chips.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/one-press-chips-phone.jpg)
@@ -19,14 +19,14 @@ Rebuild it with the product's own components. Not tested yet.
 1. One row of seven to nine rounded chips above the list, most used first
 2. A chip that is off: words, then how many rows it would leave
 3. A chip that is on: accent border and light fill, and a cross in the place of the number. The width stays nearly the same
-4. Beside the count of the list: "Turn off 2"
+4. Beside the count of the list: "Clear 2"
 
 ## Flow
 
 1. Press "Customers". It turns on, the list changes, and the numbers on the other chips follow
 2. Press "Near London" as well: both count
 3. Press "Open deals": it replaces "Customers", because both are about status
-4. Press a chip that is on to turn it off. "Turn off 2" clears them together
+4. Press a chip that is on to turn it off. "Clear 2" clears them together
 
 ## Behaviour
 
@@ -40,7 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## States
 
-- None on: all chips quiet, no Turn off
+- None on: all chips quiet, no Clear
 - Some on
 - Dead ends: grey chips with 0
 - No matches: "No company matches all 3 filters", then up to three buttons, each taking out one filter and saying what that brings back ("Without Status: Lost, 8 companies"), most rows first, and Clear all.
@@ -81,3 +81,12 @@ One row that scrolls sideways to the edge of the screen, 40 px chips with a 44 p
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
 - [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
 - [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
+
+## Tested by agents, not by people
+
+- Feel: Unbeatable for a question it knows, useless for one it does not. Four of the five goals had no chip.
+- Reached 2 of 10 goals, 0.3 presses on average, ease 2.3 of 7
+- Easy: Overdue calls in one press; Counts on the chips show dead ends before they are pressed
+- Hard: No way to ask for an industry or a size; Pressing Open deals quietly turns Customers off, because both are about status
+- Still open: Not enough alone when people need their own values. Use it with Add filter or a dropdown bar.; Minor: on a phone a chip that is on can be out of view at the end of the row. "Clear 4" still says how many are on.
+- Verdict: ship-with-caveats

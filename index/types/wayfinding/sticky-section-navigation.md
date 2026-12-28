@@ -4,7 +4,7 @@
 A row of section links stays at the top and marks the section in view.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long customer, product or property pages with three to seven parts and one main action.
 - Avoid when: There are more than seven parts, long names or subheadings: use a contents list. If people need only one part at a time, use tabs.
@@ -80,3 +80,12 @@ The same bar at the top edge. It scrolls sideways, its edges fade to show there 
 - [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md): The page's headings stay beside the text, and the one you are reading is marked.
 - [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
 - [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
+
+## Tested by agents, not by people
+
+- Feel: Six words, one press each, and the page glides there. The name and the main button stay with you.
+- Reached 6 of 10 goals, 0.6 presses on average, ease 4.3 of 7
+- Easy: Any section took one press, on a phone too; The customer's name and New invoice stayed on screen after scrolling; The browser's Back returned to the exact scroll place
+- Hard: It looks like tabs, though everything is on one page; The last three sections share the final screen, so the pressed one does not reach the top; No way out to the list
+- Still open: On a phone the word Notes is 40 px wide, 4 px under the target size
+- Verdict: ship

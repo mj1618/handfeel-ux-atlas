@@ -34,7 +34,7 @@ Rebuild it with the product's own components.
 
 - Opens under the button. If there is more room above, it opens upwards. It stays 8 px inside the window.
 - Taller than 420 px or the window: it scrolls inside, and the last visible row is cut in half to show that there is more.
-- It floats above everything, so a scrolling panel does not cut it off.
+- It floats above everything, so a scrolling panel does not cut it off and nothing on the page moves when it opens or closes.
 - What cannot be done now is disabled, not removed, so the other rows keep their place.
 - Pressing a disabled row does nothing. The menu stays open with the reason in view.
 - The row under the pointer takes the focus, so only one row is ever highlighted.
@@ -94,8 +94,8 @@ The same menu under the button, floating over the page, with rows of 44 px. From
 
 ## Tested by agents, not by people
 
-- Feel: Quick and dull in the best way. The button says what it holds, and the message with Undo appears right under it.
-- Reached 10 of 10 goals, 2 presses on average, ease 6.4 of 7
-- Easy: The first press was right every time; The reason for a disabled row is read without opening anything else; Undo is next to the button that was just pressed
-- Hard: Ten rows already need a scroll; Everything takes two presses, also what is used all day
+- Feel: Plain and quick. The word on the button says what is inside, and Undo appears right under it.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.7 of 7
+- Easy: The first press was right on every goal; Undo is next to the button that was just pressed; Nothing on the page moves when a menu opens or closes
+- Hard: Two presses for everything, also for what is done all day; Ten rows already need a scroll
 - Verdict: ship

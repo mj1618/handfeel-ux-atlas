@@ -88,33 +88,34 @@ One row per person with their city and local time; change one and the other foll
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Typing one value counts as one press; so does each key such as Tab or Enter. The last goal was done at 1280 px only., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Writing one value counts as one press; so does each key such as Tab or Enter. On goals 0, 1 and 2 the value differs with the kind of field: a day, a time, a birthday or a length. Second round, by a tester who had not seen the first., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for An ordinary date in a business form: **Date input with calendar**. 3 presses for a known date and 2 for one found in the calendar, with ease 6 or 7 on all of them
-- Best for A start and an end time: **Time picker with durations**. A usual length took 1 press from the open list, and an odd time was typed in 3
-- Best for A date of birth or a date on a document: **Day, month and year fields**. Reached with ease 6 and the wrong box was named. It was the one option with nothing to look through at either width, so only for dates known by heart
-- Best for A due date on something in a list: **Quick date menu**. A likely day took 1 press in the open menu; an unlikely one took 3
-- Best for Only some days are possible: **Inline calendar with availability**. The only option where a blocked choice was answered with the nearest that works: 3 presses, ease 7
-- Best for Logging time spent: **Duration field**. 2h45 took 3 presses, and 30h was put right with one press on the offered 30 min
-- Best for Correcting an exact date and time at a desk: **Segmented date and time input**. The fewest presses for a known answer, 2, but nothing to browse on a phone
-- Best for Two people in different time zones: **Time with time zone**. The other person's time was typed directly in 3 presses, with no sum to do
+- Best for An ordinary date in a business form: **Date input with calendar**. 3 presses for a known date, 2 to shift it by a day, and the only one that asked when 6/7 could be two days. Ease 6 or 7 on every goal
+- Best for A start and an end time: **Time picker with durations**. One step later took 2 presses with the new length in view, and 10 pm to 1.30 was read as the next day
+- Best for A date of birth or a date on a document: **Day, month and year fields**. 1931 took the same 6 presses as any other year, with no calendar to page back, and the wrong box was named
+- Best for A due date on something in a list: **Quick date menu**. A likely day took 2 presses at both widths and removing it 2; a day that is not listed took 3 to 5
+- Best for Only some days are possible: **Inline calendar with availability**. The only option that answered a taken day with the nearest free ones: 3 presses to a booking, ease 7
+- Best for Logging time spent: **Duration field**. 2h15 took 3 presses, a quarter more or less 1, and 30h was put right with one press on the offered 30 min
+- Best for Correcting an exact date and time at a desk: **Segmented date and time input**. A whole date and time went in with 2 presses and a minute was shifted with 2. Avoid it where the answer may be left empty: that took 14
+- Best for Two people in different time zones: **Time with time zone**. The other person's 10 am was typed directly in 3 presses, and the row said at once that it is 2 am here
 
 Goals:
-1. It says the wrong thing. I already know the right answer: put that in.
-2. I do not know yet. Let me look through what I can have and take one.
-3. I give an answer that cannot be right. Tell me why, and let me put it right.
-4. Do the first one again without touching the mouse.
+1. I know exactly what it should be. Put it in, and be sure it was taken the way I meant.
+2. I was slightly out. Shift it by the smallest step.
+3. The awkward one: it can be read two ways, runs past midnight, lies long ago, is somewhere else, or nothing is free for weeks.
+4. I gave something that cannot be. Find out why and put it right.
+5. I do not need it any more. Take it away again.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Date input with calendar | 4/4 | 3.3 | 4/4 | 6.5 | 3/3 | 3.3 | 3/3 | 6.3 | 0 |
-| Time picker with durations | 4/4 | 3.3 | 4/4 | 6.8 | 3/3 | 3 | 3/3 | 6.7 | 0 |
-| Day, month and year fields | 3/4 | 5 | 3/4 | 5 | 2/3 | 4.7 | 2/3 | 4.3 | 2 |
-| Quick date menu | 4/4 | 4 | 4/4 | 6.3 | 3/3 | 3 | 3/3 | 6.3 | 0 |
-| Segmented date and time input | 4/4 | 5.8 | 3/4 | 5 | 2/3 | 3 | 2/3 | 4.3 | 1 |
-| Inline calendar with availability | 4/4 | 4.5 | 4/4 | 6.5 | 3/3 | 2.3 | 3/3 | 7 | 0 |
-| Duration field | 4/4 | 3 | 4/4 | 6.5 | 3/3 | 3 | 3/3 | 6.3 | 0 |
-| Time with time zone | 4/4 | 5 | 3/4 | 5.8 | 3/3 | 3.7 | 2/3 | 5.7 | 2 |
+| Date input with calendar | 5/5 | 2.8 | 5/5 | 6.8 | 5/5 | 2.6 | 5/5 | 6.6 | 0 |
+| Time picker with durations | 4/5 | 4.2 | 5/5 | 5.4 | 4/5 | 4.2 | 5/5 | 5.4 | 2 |
+| Day, month and year fields | 5/5 | 5.4 | 5/5 | 6 | 5/5 | 5.6 | 5/5 | 5.6 | 0 |
+| Quick date menu | 5/5 | 3.4 | 5/5 | 6.4 | 5/5 | 3.8 | 5/5 | 6 | 0 |
+| Segmented date and time input | 5/5 | 5.6 | 5/5 | 5.2 | 5/5 | 6.2 | 5/5 | 4.6 | 0 |
+| Inline calendar with availability | 5/5 | 2.4 | 5/5 | 6.8 | 5/5 | 2.2 | 5/5 | 6.8 | 0 |
+| Duration field | 5/5 | 2.6 | 5/5 | 6.8 | 5/5 | 2.4 | 5/5 | 6.8 | 0 |
+| Time with time zone | 4/5 | 3.6 | 5/5 | 5.4 | 4/5 | 3.4 | 5/5 | 5.2 | 2 |
 
 ## On other devices
 

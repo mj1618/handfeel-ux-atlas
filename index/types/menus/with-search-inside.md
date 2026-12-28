@@ -16,24 +16,24 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Button: Move to project, with a small arrow. After a choice it shows a tick and the project.
+1. Button: Move to project, with a small arrow. After a choice it shows a tick, the project and the customer.
 2. Panel 340 px wide and at most 348 px high.
 3. Search field on top with the cursor in it: Find a project. It stays while the rows scroll.
 4. Recent: the last three projects used.
 5. All projects, by customer: the full list, 140 in the demo, customers from A to Z.
-6. Row: project on the left, customer in grey on the right. Closed or Current instead of the customer where it applies.
+6. Row: project on the left, customer in grey on the right. Current or closed is added after the customer: Yarra Legal, closed.
 
 ## Flow
 
 1. Press Move to project. The cursor is in the field.
 2. Choose a recent one, or type web.
 3. Only matches are left, the matching letters are marked, and the first row is highlighted.
-4. Press Enter. The menu closes, the button shows the project, and a message offers Undo.
+4. Press Enter. The menu closes, the button shows project and customer, and a message offers Undo.
 5. Type Trade fair 2027, which does not exist. The only row says Create “Trade fair 2027”. Press it, or Down and Enter.
 
 ## Behaviour
 
-- Every typed word must start a word of the project or the customer, in any order: harb web finds Website redesign of Harbour Bakery.
+- Every typed word must start a word of the project or the customer, in any order: kest pho finds Photo shoot of Kestrel Media.
 - Recent matches come first.
 - From the first letter on, Enter takes the first match.
 - With an empty field nothing is highlighted and Enter does nothing, so nothing moves by accident.
@@ -49,8 +49,8 @@ Rebuild it with the product's own components.
 - Filtered: matches only, without headings.
 - None: No project matches zz.
 - Create: one row that creates what was typed and uses it.
-- Disabled: Closed or Current at the right end.
-- Done: button with tick and project.
+- Disabled: current or closed after the customer, the row in grey.
+- Done: button with tick, project and customer.
 
 ## Keyboard
 
@@ -59,6 +59,7 @@ Rebuild it with the product's own components.
 - Down, Up: highlight a row, the cursor stays in the field
 - Enter: choose the highlighted row. Nothing happens when no row is highlighted
 - Escape: close, focus back on the button
+- Tab: close, focus back on the button
 
 ## On a phone
 
@@ -68,12 +69,13 @@ The panel sits at the top of the screen, almost full width and half its height, 
 
 - The panel is a dialog, the field a combobox, the rows options in a listbox. aria-activedescendant follows the highlighted row.
 - Do not put a text field into role menu.
-- Announce the number of matches after typing: 28 projects. Or: No match. Press Down to create it.
+- Announce the number of matches after typing: 5 projects. Or: No match. Press Down to create it.
 
 ## Wording
 
 - The placeholder says what to look for: Find a project, not Search.
 - The create row repeats what was typed.
+- Two projects can share a name, so the button and the message name the customer too.
 
 ## The same job elsewhere
 
@@ -90,9 +92,9 @@ The panel sits at the top of the screen, almost full width and half its height, 
 
 ## Tested by agents, not by people
 
-- Feel: Fast as soon as a few letters are known. Without them it is a very long list.
-- Reached 10 of 10 goals, 1.9 presses on average, ease 5.9 of 7
-- Easy: Typing kest pho left one row of 140; The three recent ones need no typing; A typing slip and Enter no longer change anything
+- Feel: Fast as soon as part of a name is known. Without one it is a long list.
+- Reached 10 of 10 goals, 2.3 presses on average, ease 5.9 of 7
+- Easy: Typing kest pho left one row of 140; Recent projects need no typing; The button and the message name the customer too
 - Hard: Looking through all of it is not realistic; Closed is all it says about a project that cannot be chosen
 - Still open: Tested without a real on-screen keyboard, which would take about half of a phone screen.
 - Verdict: ship

@@ -24,7 +24,7 @@
   .row .is-said { color: var(--text-muted); } .is-said .ui-icon { color: var(--good); }
   .row.is-back { animation: back 2.4s var(--ease-out); } @keyframes back { 0%, 50% { background: var(--wash-accent); box-shadow: -8px 0 var(--wash-accent), 8px 0 var(--wash-accent); } }
   .row small.is-bad { color: var(--bad); white-space: normal; } .row__sum { display: none; }
-  @media (max-width: 640px) { .row { gap: var(--sp-3); } .row > .ui-num { display: none; } .row__sum { display: inline; } }
+  @media (max-width: 640px) { .row { gap: var(--sp-3); } .row > .ui-num { display: none; } .row__sum { display: inline; } .row__paid { display: none; } }
   /* The tick stands where "Mark paid" was, Undo beside it, so a double-click does not undo. */
   .tidy[hidden] { display: none; } .tidy { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 var(--sp-2) 0 var(--sp-4); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
   .scroll { padding-bottom: var(--sp-4); } .stage { --tall: 331px; } #copy { width: 104px; padding: 0; }
@@ -54,7 +54,7 @@ let seq = 100, quietUntil = 0, settleTimer;
 let rowEnd = (o) => o.hold ? `<span class="slot is-said">${ui.icon('check', 'sm')}Paid</span>` : `<button class="ui-btn slot" data-do="pay" data-n="${o.n}" data-key="c${o.n}" aria-label="Mark paid, ${code(o.n)}">Mark paid</button>`;
 let rowNote = (o) => o.bad ? `<small class="is-bad">Not saved. ${o.bad}</small>` : `<small class="ui-num">${code(o.n)}<span class="row__sum">, ${o.sum}</span>, due ${o.due}</small>`;
 let extra = () => '';
-const rowHtml = (o, end) => `<li class="row${o.back ? ' is-back' : ''}" data-row="${o.n}"><span class="ui-two"><span title="${ui.escape(o.name)}">${ui.escape(o.name)}</span>${end ? `<small class="ui-num">${code(o.n)}<span class="row__sum">, ${o.sum}</span>, paid ${o.at}</small>` : rowNote(o)}</span><span class="ui-num">${o.sum}</span><span class="row__end">${end ?? rowEnd(o)}</span></li>`;
+const rowHtml = (o, end) => `<li class="row${o.back ? ' is-back' : ''}" data-row="${o.n}"><span class="ui-two"><span title="${ui.escape(o.name)}">${ui.escape(o.name)}</span>${end ? `<small class="ui-num">${code(o.n)}<span class="row__sum">, ${o.sum}</span>, <span class="row__paid">paid </span>${o.at}</small>` : rowNote(o)}</span><span class="ui-num">${o.sum}</span><span class="row__end">${end ?? rowEnd(o)}</span></li>`;
 function draw() {
   const key = document.activeElement?.dataset?.key, open = invoices.filter((o) => !o.paid || o.hold);
   $('#n-todo').textContent = todo().length; $('#n-paid').textContent = 20 - todo().length;

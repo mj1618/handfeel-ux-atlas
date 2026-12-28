@@ -4,12 +4,12 @@
 Type field:value in one line, with suggestions and errors at the exact word.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who filter all day and share filters as text: support, engineering, logs, large archives
 - Avoid when: Most people come once a week, or the list is used on phones
 - Gains: The fastest way to an exact filter once it is known; Can be copied, sent, saved in a note and typed again; No limit on fields, exclusions and ranges
-- Costs: Has to be learned, and the suggestions are the only teacher; Easy to get slightly wrong; Awkward on a phone keyboard
+- Costs: Has to be learned, and the suggestions are the only teacher; Easy to get slightly wrong; On a phone the line shows only its last two parts
 - Seen in: GitHub issues (suggests values and warns about problems), Sentry (key:value search), Expensify (search operators)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/typed-query.html (add `?state=typed`, `?state=none`, `?state=invalid`, `?state=no-match`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/typed-query.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/typed-query-phone.jpg)
@@ -24,8 +24,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Press / and start typing "ind". The list offers "industry:". Tab takes it, and the values follow with counts
-2. Tab or Enter takes "software" and adds a space for the next part
+1. Press / and start typing "sof". The list offers industry:software with its count, and “sof” in the name. Enter takes the marked line and adds a space for the next part
+2. Type "ind" and the list offers "industry:". Enter takes it, and the values follow with counts. A number field offers its signs: <= up to, >= at least
 3. The list below follows while typing
 4. Type "employes>50". After a short pause the word gets a wavy line, and the error offers "Use employees"
 5. Remove a chip or change it in its box: the text is rewritten to match
@@ -36,12 +36,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Capitals do not matter. Parts are joined with and
 - > and < leave the number itself out. >= and <= include it
 - Values already in the line are not offered again. Suggestions that begin with the letters come before those that contain them
-- Suggestions never choose themselves: Enter without a marked line only closes the list. Tab takes the first
+- While letters are being typed the first suggestion is marked, and Enter or Tab takes it. In an empty line nothing is marked, and Enter only closes the list
 - A mistake is not marked while its word is still being typed. It shows after 900 ms, on Enter, or when the line is left. As long as there are suggestions for the word it is only unfinished, not wrong
 - An unfinished part (industry:) is not a mistake. It is ignored until it has a value
 - With a mistake in the line, the last filter that worked stays, the chips get a dashed outline and the line says so
 - Suggested corrections are the nearest field or value by letters changed or swapped
 - Every change is written to the page address, so a reload, a bookmark or a sent link opens the same list. The address is replaced, not added to the history: Back leaves the page in one press.
+- People type the value, not the field. Offer the matching field:value for a loose word, with the plain name search as the last line, or "software" quietly searches names
+- After a finished part the list stays away until the next letter, the down arrow or a press in the line, so it does not lie over the chips
 
 ## States
 
@@ -61,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The line has the full width, with the two buttons on the next line. Capitals, correction and spelling help are switched off. The suggestions carry most of the typing: field, value, done. If phones matter, lead with chips and keep this for the desktop.
+The line has the full width, with the two buttons on the next line. Capitals, correction and spelling help are switched off. The suggestions carry most of the typing: field, value, done. They open below the chips, so both can be reached. If phones matter, lead with chips and keep this for the desktop.
 
 ## Accessibility
 
@@ -87,3 +89,12 @@ The line has the full width, with the two buttons on the next line. Capitals, co
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Natural-language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md): Type what you want in plain words; it becomes filters you can see and correct.
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+
+## Tested by agents, not by people
+
+- Feel: The fastest with a keyboard once suggestions do the remembering. The minus sign has to be known.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.4 of 7
+- Easy: A value can be typed without its field; A mistake names the word and offers the right one; Chips below repeat the filter in plain words
+- Hard: Nothing offers "either" or "not": it is only in How to write it; On a phone the line shows only its last two parts
+- Still open: For people who filter every day. Others need one of the pressed options.; Minor: while the text is being replaced the list passes through "all companies" for a moment.
+- Verdict: ship-with-caveats

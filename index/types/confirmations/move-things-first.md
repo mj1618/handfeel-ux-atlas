@@ -92,8 +92,8 @@ A sheet of nearly full height. Each choice moves under its row, the count stands
 
 ## Tested by agents, not by people
 
-- Feel: More of a small job than a question, but nothing is lost at the end of it.
-- Reached 10 of 10 goals, 3 presses on average, ease 5.4 of 7
-- Easy: Put it all in one project fills every part at once; The locked button jumps to the first part without a place; After a failure it says what has moved and goes on from there
-- Hard: Up to ten presses when every part goes somewhere else; On a phone the list by list view needs scrolling
+- Feel: A small job instead of a question, and the work inside survives.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 5.4 of 7
+- Easy: One choice at the top fills every row; The list then shows where the tasks went, with the new total; After a stop halfway one press moves the rest
+- Hard: Every kind of content needs a decision when the parts go to different places; Nearly fills a phone screen
 - Verdict: ship

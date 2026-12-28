@@ -39,6 +39,9 @@ Rebuild it with the product's own components. Not tested yet.
 - After saving, the ticked answers are kept, people is 1 and deposit is 30, and everything else is empty. The cursor goes to Customer, or to Name when the customer is kept
 - F8 copies the same field from the last project and moves on
 - Correcting changes the title of the frame and the button to "Save correction". Cancel or Esc returns to the project that was being typed
+- A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
+- On a computer the cursor stands in Customer when the page opens. On a phone it does not, because the keyboard would cover the form
+- The count, "2 fields to fix", goes down as each one is put right
 
 ## States
 
@@ -84,3 +87,4 @@ The blocks stand one below the other and the fields grow to finger size. The foo
 
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - [Edit form in side panel](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/beside-the-list.md): The form opens in a panel on the right while the list stays in view.
+- [Paste from spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.

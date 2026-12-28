@@ -4,7 +4,7 @@
 One part per page, with a list of parts on top and the next part named at the end.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Guides, courses and manuals read in order, or where search brings people straight to one part.
 - Avoid when: People skim across parts or search inside the text: one page with a contents list is better.
@@ -85,3 +85,12 @@ Same order, but the list is folded to its line and opens in place, one column wi
 - [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md): The page's headings stay beside the text, and the one you are reading is marked.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md): Let someone move through a long list and find their place again.
+
+## Tested by agents, not by people
+
+- Feel: Short and calm: one part, then the name of the next. You always know it is part 4 of 14.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.3 of 7
+- Easy: The name, the number of the part and the next part were all on the first screen; Part 13 took one press on a wide screen; Tab and Enter alone turned the pages, and focus landed on the new heading
+- Hard: On a phone the full list pushes the text off the screen while it is open; A quick double press on Next can skip a part; Text in other parts cannot be found without the one-page view
+- Still open: A double press on Next can go two parts ahead
+- Verdict: ship

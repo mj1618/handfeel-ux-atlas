@@ -89,7 +89,7 @@ The same two rows with the time at the right edge. The day takes the full width,
 ## Tested by agents, not by people
 
 - Feel: Type on either clock and the other follows; bad hours say so in one word.
-- Reached 7 of 7 goals, 4.4 presses on average, ease 5.7 of 7
-- Easy: No sums: either row can be typed in; Asleep and The next day are said in words; A weekly call warns about the clock change
-- Hard: Hours that suit both are not shown until you pick a bad one; The day only moves one at a time
+- Reached 8 of 10 goals, 3.5 presses on average, ease 5.3 of 7
+- Easy: Ishiko's 10 am could be typed directly, with no sum; The offer of a better hour is one press; A weekly call named the one week that is an hour out
+- Hard: Hours that suit both are only shown after a bad one; While something unreadable is being typed the other clock shows a passing guess; On a phone a small step means typing the time again
 - Verdict: ship

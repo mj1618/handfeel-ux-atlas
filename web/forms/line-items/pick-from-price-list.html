@@ -21,7 +21,7 @@
   .ui-toasts { bottom: 76px; } html { scroll-padding-bottom: 76px; }
   .ui-page { display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: 0; } .ui-page > .bar { margin-top: auto; }
   #picks { width: 380px; max-width: calc(100vw - 16px); }
-  .err { display: flex; gap: 6px; margin: 0; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .ui-dialog .err { color: var(--bad); } .err .ui-icon { margin-top: 2px; }
+  .err { display: flex; gap: 6px; margin: 0; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .ui-dialog .err { color: var(--bad); } #sheet-t { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } .err .ui-icon { margin-top: 2px; }
   @media (max-width: 800px) { .foot { grid-template-columns: minmax(0, 1fr); } .foot .ui-totals { grid-column: 1; } }
   @media (max-width: 800px) { .bar { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } }
   @media (max-width: 480px) { #picks { width: calc(100vw - 32px); } #picks .ui-option { min-height: 48px; } }
@@ -136,7 +136,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   const amount = (l) => (blank(l) || fault(l) ? null : Math.round(+(num(l.qty) * num(l.price) * (100 - (num(l.disc) || 0))).toFixed(4)) / 100);
   function sums(lines) {
     const s = { sub: 0, gst: 0, none: 0, off: 0, n: 0, wrong: [] };
-    lines.forEach((l) => { if (blank(l)) return; s.n++; const a = amount(l); if (a === null) { s.wrong.push(l); return; } s.sub += a; s[l.tax] += a; s.off += num(l.qty) * num(l.price) - a; });
+    lines.forEach((l) => { if (blank(l)) return; s.n++; const a = amount(l); if (a === null) { s.wrong.push(l); return; } s.sub += a; s[l.tax] += a; if (num(l.disc)) s.off += Math.round(+(num(l.qty) * num(l.price) * 100).toFixed(4)) / 100 - a; });
     s.tax = Math.round(+(s.gst * 10).toFixed(4)) / 100; s.total = s.sub + s.tax; return s;
   }
   const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
@@ -253,7 +253,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   const mark = (el, reveal) => { active?.classList.remove('is-active'); active = el; el?.classList.add('is-active'); if (reveal) el?.scrollIntoView({ block: 'nearest' }); };
   const drawCats = () => { by('cats').innerHTML = CATS.map((c) => `<button type="button" aria-pressed="${c === cat}">${esc(c)}</button>`).join(''); };
   function drawMine() {
-    mine.innerHTML = lines.map((l) => { const f = l.seen && fault(l), a = amount(l); return `<li><button class="ui-list__row${l === fresher ? ' is-new' : ''}" type="button" data-id="${l.id}"><span class="ui-two"><span>${esc(l.name || 'New line')}</span><small class="${f ? 'is-bad' : ''}">${f ? esc(f.say) : `${esc(l.qty)} × ${esc(l.price)}${+l.disc ? `, ${esc(l.disc)}% off` : ''}${l.tax === 'none' ? ', no GST' : ''}`}</small></span><span class="ui-list__end ui-num">${a === null ? '–' : cash(a)}</span></button></li>`; }).join('') || '<li class="ui-list__row ui-muted">Nothing yet. Add items from the product list.</li>';
+    mine.innerHTML = lines.map((l) => { const f = l.seen && fault(l), a = amount(l); return `<li><button class="ui-list__row${l === fresher ? ' is-new' : ''}" type="button" data-id="${l.id}"><span class="ui-two"><span>${esc(l.name || 'New line')}</span><small class="${f ? 'is-bad' : ''}">${f ? esc(f.say) : `${esc(l.qty)} × ${esc(l.price)}${+l.disc ? `, ${esc(l.disc)}% off` : ''}${l.tax === 'none' ? ', no GST' : ''}`}</small></span><span class="ui-list__end"><span class="ui-num">${a === null ? '–' : cash(a)}</span><i data-ui-icon="chevron-right sm"></i></span></button></li>`; }).join('') || '<li class="ui-list__row ui-muted">Nothing yet. Add items from the product list.</li>';
     const s = drawTotals(lines); by('n').textContent = plural(s.n, 'line'); by('pick-n').textContent = `${plural(s.n, 'line')}, ${ui.money(s.total)}`; bar.dirty(); if (fresher) { const e = lineEl(fresher)?.parentElement, b = e?.getBoundingClientRect(), m = mine.getBoundingClientRect(); if (e && b.bottom > m.bottom) mine.scrollTop += b.bottom - m.bottom; else if (e && b.top < m.top) mine.scrollTop -= m.top - b.top; } fresher = null;
   }
   function swap(code) { $$(`.good[data-code="${code}"]`, goods).forEach((g) => { g.lastElementChild.outerHTML = control(item(code)); }); }

@@ -16,7 +16,13 @@
   "narrow results",
   "filter sheet",
   "quick filters",
-  "column filter"
+  "column filter",
+  "multi-select filter",
+  "advanced search",
+  "narrow down",
+  "facet panel",
+  "filter by",
+  "filter builder"
  ],
  "tags": [
   "search",
@@ -31,9 +37,9 @@
    "because": "They can be seen without pressing anything, and the buttons say what is on."
   },
   {
-   "if": "There are ten or more fields and each person needs a different few",
+   "if": "There are ten or more fields and each person needs a different few, or people must leave a value out",
    "use": "add-a-filter",
-   "because": "It takes the same room for any number of fields, and it can say \"is not\"."
+   "because": "It takes the same room for any number of fields, and \"is not\" is a word on the chip."
   },
   {
    "if": "It is a phone and there is more than one filter, or every change costs a wait",
@@ -48,7 +54,7 @@
   {
    "if": "The same handful of questions is asked all day",
    "use": "one-press-chips",
-   "because": "One press for each, in the words people use. If they always come as a set, make it a saved view."
+   "because": "One press for each. Everything else is out of reach, so put \"Add filter\" behind the last chip."
   },
   {
    "if": "Experts filter all day, and send filters to each other",
@@ -72,7 +78,7 @@
     "2 to 6 fields",
     "No",
     "At once",
-    "Row scrolls sideways"
+    "Set ones first, row scrolls"
    ],
    "add-a-filter": [
     "3",
@@ -104,7 +110,7 @@
     "Up to 10 ready filters",
     "No",
     "At once",
-    "Very good"
+    "Good, but later chips hide"
    ],
    "in-the-column-heads": [
     "2",
@@ -118,17 +124,17 @@
     "Type, then Enter",
     "Three examples",
     "Any number of fields",
-    "Partly",
+    "Yes, \"not\" or \"except\"",
     "After a short wait",
     "Good, with dictation"
    ],
    "typed-query": [
-    "Type",
+    "Type, then Enter",
     "Fields, once focused",
     "Any number of fields",
     "Yes",
     "While typing",
-    "Awkward"
+    "Works by tapping suggestions"
    ],
    "a-sentence": [
     "2",
@@ -153,6 +159,7 @@
   "A short list with no visible reason. Whatever the option, the filters that are on must be readable without opening anything",
   "\"No results\" and nothing else. Name the filter to blame and offer to take it out",
   "Values that jump to a new place when one is ticked, so that the next press hits the wrong one",
+  "A field that is a column in the table but cannot be filtered. People look for it, find nothing, and sort instead",
   "A count that ignores the other filters, or that drops to 0 for every other value of the same field",
   "Hiding empty values. People then think the value does not exist",
   "Reloading and scrolling to the top after each tick",
@@ -333,7 +340,7 @@
     ],
     "costs": [
      "Takes a full row even when nobody filters",
-     "Falls apart beyond six buttons, and every new field asks for another one",
+     "Falls apart beyond six buttons, and a field without a button cannot be filtered at all",
      "A button grows when it is set, so the ones after it move sideways"
     ]
    },
@@ -344,7 +351,7 @@
    ],
    "spec": {
     "anatomy": [
-     "One row directly above the table: a search box for name or number (232 px), then the filters in the order people use them, then \"Clear all\"",
+     "One row directly above the table: a search box for name or number (200 px), then the filters in the order people use them, then \"Clear all\"",
      "A filter that is off: a normal button with the field name and a small down arrow",
      "A filter that is on, in the same place: \"Industry: Software\" with a firmer border and a light fill. The arrow is replaced by a cross that clears only this filter",
      "The box under a button: search line (only with more than eight values), values with a tick box and a count, a foot with \"Clear\" and \"Done\"",
@@ -363,7 +370,7 @@
      "Applies at once, with no Apply button. Typed numbers apply 250 ms after the last key, the name search after 200 ms",
      "The number beside a value is how many rows it would show with every other filter still on. The filter on its own field is left out of that sum, so ticking one industry does not turn the others to 0.",
      "Values that are already chosen come first when the list opens. After that nothing moves while it is open, whatever is ticked.",
-     "One value is written out (\"Software\"). More are shortened to the first and a number (\"Software +2\")",
+     "One or two values are written out (\"Software, Retail\"). More are shortened to the first and a number (\"Software +2\"). All values but one reads as \"not Lost\"",
      "Ranges include both ends. From larger than To is swapped when the field is left, without a complaint",
      "Pressing the chosen range again takes it off",
      "Long lists (200 cities) are ordered by how many rows they hold. The search matches anywhere in the word and marks what matched",
@@ -381,12 +388,12 @@
     "keyboard": [
      "Tab: search box, each filter, its cross, Clear all",
      "Enter or Space on a filter: opens its box",
-     "Up, Down: move through the values. Type to search in long lists",
+     "Up, Down: move through the values. Type to search in long lists, or to jump to a value in short ones",
      "Enter (or Space in short lists): tick or untick",
      "Escape: close and return to the button",
      "/: jump to the name search"
     ],
-    "phone": "The search box takes its own line. The filters stay one row that scrolls sideways, with the last one cut off so it is clear that there are more. A box opens from the bottom as a sheet with 48 px rows, a title and a cross. With more than five filters use one button and a sheet with a count instead.",
+    "phone": "The search box takes its own line. The filters stay one row that scrolls sideways, with the last one cut off so it is clear that there are more. \"Clear 2\" stands first, then the filters that are on, then the rest, and the row goes back to its start after a change, so what is on is seen without a swipe. A box opens from the bottom as a sheet with 48 px rows, a title and a cross. With more than five filters use one button and a sheet with a count instead.",
     "a11y": [
      "The row is a group named \"Filters\". Each button says field and value, so \"Industry: Software\" is heard without opening it",
      "Buttons carry aria-expanded and aria-haspopup=\"dialog\". The box is a dialog with the field as its name",
@@ -461,7 +468,7 @@
     ],
     "costs": [
      "The possible filters are hidden behind a button",
-     "One step more for the first filter: field, then value",
+     "The slowest for a first filter: add, field, value, done",
      "Three pressable parts and a cross in one small chip need care with fingers"
     ]
    },
@@ -490,7 +497,7 @@
      "One chip per field. Adding a field that is in use opens its values, with the earlier choice ticked",
      "Values inside one field widen (software or retail). Different fields narrow (software and 11 to 50 employees).",
      "\"Match all\" is the start. \"Match any\" changes the join between chips for all of them. For brackets (this and either of those) use a rule builder instead",
-     "One and two values are written out, from three on \"Software +2\"",
+     "One and two values are written out, from three on \"Software +2\", and all but one as \"not Lost\"",
      "The number beside a value is how many rows it would show with every other filter still on. The filter on its own field is left out of that sum, so ticking one industry does not turn the others to 0.",
      "Values that are already chosen come first when the list opens. After that nothing moves while it is open, whatever is ticked.",
      "Applies at once. Changing \"is\" to \"is not\" keeps the value",
@@ -507,7 +514,7 @@
     ],
     "keyboard": [
      "F: open Add filter, anywhere outside a text field",
-     "Up, Down, Enter: choose a field or value",
+     "Up, Down, Enter: choose a field or value. Letters jump to a value in short lists",
      "Tab: moves through the parts of each chip",
      "Enter on a part: opens it",
      "Backspace or Delete on any part of a chip: removes the chip",
@@ -604,16 +611,16 @@
    ],
    "spec": {
     "anatomy": [
-     "On the page: a \"Filters: 2\" button, the choices in grey words beside it (\"Customer, 10 to 100\") and Clear all",
+     "On the page: a \"Filters: 2\" button, Clear all, and the choices in grey words (\"Customer · 10 to 100 employees\"), on a line of their own on a phone",
      "The sheet: handle (phone), title, cross",
      "First the field with few values as buttons to press (Status)",
-     "Then yearly value and employees, each with a bar chart of how the rows are spread, a slider with two ends, and the choice in words at the right of the title",
+     "Then yearly value and employees, each with two number boxes at the right of the title, a bar chart of how the rows are spread, and a slider with two ends",
      "Then one row for each long field (Industry, City, Next call, Plan, Founded) with its current choice and an arrow",
-     "A foot that is always in view: Clear all, and the main button \"Show 34 companies\""
+     "A foot that is always in view: Clear all (Clear, inside one field), and the main button \"Show 34 companies\""
     ],
     "flow": [
      "Press Filters. The sheet opens with what is on now",
-     "Press Trial, drag a slider end. The number on the button follows every step",
+     "Press Trial, drag a slider end or type 50 in a number box. The number on the button follows every step",
      "Press City. The sheet turns into the list of 200 cities with a search line and a back arrow. The foot stays. Tick, then go back. The row now says \"Leeds\"",
      "Press \"Show 34 companies\". The sheet closes, the list changes once, the page is at the top and the focus is on the count",
      "Close with the cross, Escape, a pull down or a press outside: nothing changes. If there were changes, a message says \"Closed. The list has not changed.\" and offers \"Use the changes\""
@@ -622,11 +629,12 @@
      "The sheet works on a draft. The list behind it is never touched before the button",
      "Two levels at most: the sheet, and one field. Nothing opens on top of it",
      "Slider steps are uneven, finer where most rows are: £500, £1,000, £2,000 up to £50,000 and no limit. The two ends cannot meet",
-     "An end at the edge means no limit and is written that way: \"£5,000 or less\"",
+     "An end at the edge means no limit, and its number box is empty",
      "If counting takes longer than about a third of a second the button says \"Show companies\" without a number, and still works. The number comes when it is known",
      "Clear all empties the draft only. It takes the button to make it real",
      "Values inside one field widen (software or retail). Different fields narrow (software and 11 to 50 employees).",
-     "Every change is written to the page address, so a reload, a bookmark or a sent link opens the same list. The address is replaced, not added to the history: Back leaves the page in one press."
+     "Every change is written to the page address, so a reload, a bookmark or a sent link opens the same list. The address is replaced, not added to the history: Back leaves the page in one press.",
+     "The number boxes take any number, not only the slider steps, and the slider goes to the nearest step around it. A box marks its old number when it gets the focus, so typing replaces it. From larger than To is swapped when the box is left"
     ],
     "states": [
      "Open: with the current choice",
@@ -647,7 +655,8 @@
      "Status buttons use aria-pressed. The thicker border says it without colour",
      "Slider ends are named \"Employees, least\" and \"Employees, most\" and read their value with the unit. The bar chart is hidden from screen readers",
      "The new number is read out 600 ms after the last change",
-     "After Show the focus is on the count above the list"
+     "After Show the focus is on the count above the list",
+     "Number boxes are named \"Employees from\" and \"Employees to\". They are also the exact way for anybody who cannot drag"
     ],
     "copy": [
      "The button is the answer: \"Show 34 companies\". Not \"Apply\", not \"Done\"",
@@ -730,10 +739,10 @@
    "spec": {
     "anatomy": [
      "Left: a 240 px panel that stays in view while the list scrolls, and scrolls by itself when it is taller",
-     "One group for each field, most used first. The first five are open, the rest closed with the choice beside the name",
+     "One group for each field, most used first. The five most used are open, the rest closed with the choice beside the name",
      "A value: tick box, name, count at the right edge",
      "Six values, then \"Show all 13\". Cities also have \"Search 200 cities\"",
-     "Employees and yearly value: From and To",
+     "Employees and yearly value: From and To. Next call: one choice of six (any day, overdue, today and so on), each with a count",
      "Right: chips for what is on, each with a cross, and Clear all. Then the count, \"Hide filters\", and the table"
     ],
     "flow": [
@@ -765,7 +774,7 @@
      "Space on a value: tick",
      "Tab on into the chips and the table: the panel comes before the list in reading order"
     ],
-    "phone": "Under 860 px the panel leaves the page. A \"Filters: 3 on\" button opens the same panel as a sheet with 44 px rows and the foot \"Clear all\" and \"Show 145 companies\". Ticks still apply at once behind it, and the button only closes it. The chips stay above the list.",
+    "phone": "Under 860 px the panel leaves the page. A \"Filters: 3 on\" button opens the same panel as a sheet with 44 px rows and the foot \"Clear all\" and \"Show 145 companies\". Ticks still apply at once behind it, and the button only closes it. The chips stay above the list. The title and the cross of the sheet stay in view while the groups scroll.",
     "a11y": [
      "The panel is a region named \"Filters\". Groups are native details and summary",
      "Real checkboxes with their count in the label: \"Retail 66\"",
@@ -843,7 +852,7 @@
      "Counts show what is worth pressing"
     ],
     "costs": [
-     "Only the questions somebody thought of beforehand",
+     "Only the questions somebody thought of beforehand. Anything else needs another option beside it",
      "The set has to be looked after as the work changes",
      "It is not obvious which chips replace each other"
     ]
@@ -857,13 +866,13 @@
      "One row of seven to nine rounded chips above the list, most used first",
      "A chip that is off: words, then how many rows it would leave",
      "A chip that is on: accent border and light fill, and a cross in the place of the number. The width stays nearly the same",
-     "Beside the count of the list: \"Turn off 2\""
+     "Beside the count of the list: \"Clear 2\""
     ],
     "flow": [
      "Press \"Customers\". It turns on, the list changes, and the numbers on the other chips follow",
      "Press \"Near London\" as well: both count",
      "Press \"Open deals\": it replaces \"Customers\", because both are about status",
-     "Press a chip that is on to turn it off. \"Turn off 2\" clears them together"
+     "Press a chip that is on to turn it off. \"Clear 2\" clears them together"
     ],
     "behaviour": [
      "A chip can stand for one value (Free plan), several (Open deals: leads and trials), a range (Over £20,000), a relative day (Call this week) or the person (Owned by me)",
@@ -875,7 +884,7 @@
      "For anything else put \"Add filter\" after the last chip, and let its result appear in the same row"
     ],
     "states": [
-     "None on: all chips quiet, no Turn off",
+     "None on: all chips quiet, no Clear",
      "Some on",
      "Dead ends: grey chips with 0",
      "No matches: \"No company matches all 3 filters\", then up to three buttons, each taking out one filter and saying what that brings back (\"Without Status: Lost, 8 companies\"), most rows first, and Clear all."
@@ -970,11 +979,11 @@
    ],
    "spec": {
     "anatomy": [
-     "Each column head is one button over its full width, 48 px high. A small arrow appears on hover and focus",
+     "Each column head is one button over its full width, 48 px high, with a small grey arrow at all times. An arrow only on hover hides that heads can be pressed",
      "A filtered head: tinted, a line under it, and a second line with a funnel and the choice in words (\"11 to 50\")",
      "The sorted column shows an arrow",
      "The box under a head: two lines for the order in words (\"Fewest first\", \"Most first\"), then the values or ranges of this column, then \"Clear filter\" and Done",
-     "Above the table: \"163 companies of 1,900\" and \"Clear 3 column filters\""
+     "Above the table: \"163 companies of 1,900\" and Clear all"
     ],
     "flow": [
      "Press Employees. The box opens under the head",
@@ -997,7 +1006,7 @@
     "states": [
      "Closed and unfiltered: a normal table",
      "Open: the box under a head",
-     "Filtered: marked heads and the line with the number of column filters",
+     "Filtered: marked heads, and Clear all beside the count",
      "No matches: \"No company matches all 3 filters\", then up to three buttons, each taking out one filter and saying what that brings back (\"Without Status: Lost, 8 companies\"), most rows first, and Clear all. The heads stay in place above it, so the filters can still be seen and changed"
     ],
     "keyboard": [
@@ -1007,7 +1016,7 @@
      "Up, Down, Enter: choose",
      "Escape: back to the head"
     ],
-    "phone": "The table becomes a list without heads. A button \"Sort and filter: 3 on\" opens a sheet with one row for each column and its current choice. Each row opens the same box as a sheet.",
+    "phone": "The table becomes a list without heads. A button \"Sort and filter: 3 on\" opens a sheet with one row for each column and its current choice, and \"Show 126 companies\" at the foot. Each row opens the same box as a sheet. What is on also stands above the list as chips with a cross, because there are no heads to show it.",
     "a11y": [
      "Heads are real th cells with aria-sort. The button inside is named \"Employees, filtered: 11 to 50. Sort and filter\"",
      "A set filter is shown by words, a funnel and a line, not only by tint",
@@ -1078,7 +1087,7 @@
     ],
     "costs": [
      "Slower than one press for simple filters, and there is a wait",
-     "It can misread, and people may not check",
+     "It can misread or skip words, and people may not check",
      "Needs a language model or a good set of rules, and a fallback when it is away"
     ]
    },
@@ -1112,7 +1121,8 @@
      "The sentence stays in the line, to be edited",
      "If the reading fails or the service is away, keep the words and offer to look for them in the names",
      "The address holds the filters, not the sentence, so a link does not depend on a second reading",
-     "In the demo a small set of fixed rules stands in for the language model"
+     "In the demo a small set of fixed rules stands in for the language model. It knows a limited number of phrases, and names what it does not know",
+     "Words that turn a value round (not, except, excluding, without) belong to the value behind them. Test them first: a missed \"not\" shows the exact opposite of the question"
     ],
     "states": [
      "Empty: three examples",
@@ -1204,7 +1214,7 @@
     "costs": [
      "Has to be learned, and the suggestions are the only teacher",
      "Easy to get slightly wrong",
-     "Awkward on a phone keyboard"
+     "On a phone the line shows only its last two parts"
     ]
    },
    "seenIn": [
@@ -1221,8 +1231,8 @@
      "The same filter as chips below, always"
     ],
     "flow": [
-     "Press / and start typing \"ind\". The list offers \"industry:\". Tab takes it, and the values follow with counts",
-     "Tab or Enter takes \"software\" and adds a space for the next part",
+     "Press / and start typing \"sof\". The list offers industry:software with its count, and “sof” in the name. Enter takes the marked line and adds a space for the next part",
+     "Type \"ind\" and the list offers \"industry:\". Enter takes it, and the values follow with counts. A number field offers its signs: <= up to, >= at least",
      "The list below follows while typing",
      "Type \"employes>50\". After a short pause the word gets a wavy line, and the error offers \"Use employees\"",
      "Remove a chip or change it in its box: the text is rewritten to match"
@@ -1232,12 +1242,14 @@
      "Capitals do not matter. Parts are joined with and",
      "> and < leave the number itself out. >= and <= include it",
      "Values already in the line are not offered again. Suggestions that begin with the letters come before those that contain them",
-     "Suggestions never choose themselves: Enter without a marked line only closes the list. Tab takes the first",
+     "While letters are being typed the first suggestion is marked, and Enter or Tab takes it. In an empty line nothing is marked, and Enter only closes the list",
      "A mistake is not marked while its word is still being typed. It shows after 900 ms, on Enter, or when the line is left. As long as there are suggestions for the word it is only unfinished, not wrong",
      "An unfinished part (industry:) is not a mistake. It is ignored until it has a value",
      "With a mistake in the line, the last filter that worked stays, the chips get a dashed outline and the line says so",
      "Suggested corrections are the nearest field or value by letters changed or swapped",
-     "Every change is written to the page address, so a reload, a bookmark or a sent link opens the same list. The address is replaced, not added to the history: Back leaves the page in one press."
+     "Every change is written to the page address, so a reload, a bookmark or a sent link opens the same list. The address is replaced, not added to the history: Back leaves the page in one press.",
+     "People type the value, not the field. Offer the matching field:value for a loose word, with the plain name search as the last line, or \"software\" quietly searches names",
+     "After a finished part the list stays away until the next letter, the down arrow or a press in the line, so it does not lie over the chips"
     ],
     "states": [
      "Empty: the example \"industry:software value>5000\" in grey",
@@ -1253,7 +1265,7 @@
      "Enter: take the marked one, or close the list",
      "Escape: close the suggestions, keep the text"
     ],
-    "phone": "The line has the full width, with the two buttons on the next line. Capitals, correction and spelling help are switched off. The suggestions carry most of the typing: field, value, done. If phones matter, lead with chips and keep this for the desktop.",
+    "phone": "The line has the full width, with the two buttons on the next line. Capitals, correction and spelling help are switched off. The suggestions carry most of the typing: field, value, done. They open below the chips, so both can be reached. If phones matter, lead with chips and keep this for the desktop.",
     "a11y": [
      "The line is a combobox with a listbox. aria-activedescendant follows the arrows",
      "A mistake sets aria-invalid, and the message is an alert with the wrong word in quotes",
@@ -1334,7 +1346,7 @@
    },
    "spec": {
     "anatomy": [
-     "One sentence, 20 px, at most 60 characters a line",
+     "One sentence, 20 px, at most 84 characters a line",
      "Fixed words in plain text. Words that can be changed are underlined: a grey line while they mean \"any\", the accent colour once something is chosen",
      "Four words are always there: industry, employees, city, status. Four more can be added: founded, value, plan, next call",
      "Under it: \"Add to the sentence\" and \"Start again\"",
@@ -1360,7 +1372,7 @@
     "states": [
      "Nothing chosen: every word says any",
      "Open word: the box, with the word marked",
-     "Long: eight conditions on four lines. Beyond that use Add a filter",
+     "Long: eight conditions on three lines, seven or eight on a phone. Beyond that use Add a filter",
      "No matches: \"No company matches all 3 filters\", then up to three buttons, each taking out one filter and saying what that brings back (\"Without Status: Lost, 8 companies\"), most rows first, and Clear all."
     ],
     "keyboard": [
@@ -1421,8 +1433,8 @@
    "path": "web/tables/table-filters/a-sentence.html",
    "preview": "web/tables/table-filters/previews/a-sentence.jpg",
    "previewSize": [
-    1200,
-    700
+    1020,
+    595
    ],
    "previewPhone": "web/tables/table-filters/previews/a-sentence-phone.jpg"
   }
@@ -1431,5 +1443,547 @@
  "path": "web/tables/table-filters",
  "doc": "index/types/table-filters.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option",
+  "date": "2026-12-28",
+  "tester": "Testing agent, not the builder. It used every option before reading the code, fixed what it found, then repeated the goals. The numbers are from that repeat on the final version, when it knew the options, so no wrong turns is the best case. What went wrong on the first try is under \"fixed\". A press is a click, a tap, Enter, a swipe, or Start over. Typing is not counted.",
+  "goals": [
+   "Show only the tech firms that already buy from us.",
+   "Of those, show just the ones with 50 staff or fewer.",
+   "Take the staff limit off again and keep the rest.",
+   "Start over. Who was I meant to ring before today?",
+   "Start over. Tech firms and shops together, but not the ones that turned us down."
+  ],
+  "options": {
+   "row-of-dropdowns": {
+    "feel": "Nothing to work out: read the row, press the field, tick. The row itself then says why the list is short.",
+    "easy": [
+     "The first press was right for every goal",
+     "Set filters read as field and value: \"Employees: 50 or fewer\"",
+     "The empty list names the filter to take out and how many companies come back"
+    ],
+    "hard": [
+     "Leaving a value out means ticking all the others",
+     "On a phone the fields at the end of the row take one or two swipes"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Minor: with three long filters set, the row breaks into two lines at 768 px."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 4.7,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 5.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      }
+     }
+    }
+   },
+   "add-a-filter": {
+    "feel": "Slow for the first filter, then exact. The only pressed option where \"not the lost ones\" is said in so many words.",
+    "easy": [
+     "\"is not\" sits on the chip where one looks for it",
+     "Same steps at both widths",
+     "Removing one filter is a single press"
+    ],
+    "hard": [
+     "Four presses for each filter",
+     "Nothing shows which fields exist until Add filter is pressed"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Minor: the \"is\" part of a chip is 27 px wide and 38 px high on a phone."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.3,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.4
+      }
+     }
+    }
+   },
+   "sheet-with-a-count": {
+    "feel": "Calm on a phone. The number on the button says what comes before anything changes. On a wide screen it is a detour.",
+    "easy": [
+     "The count on the button after each choice",
+     "Same presses at both widths",
+     "Several filters, one change of the list"
+    ],
+    "hard": [
+     "Taking one filter off needs the sheet again",
+     "The list is covered while choosing"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Minor: one filter cannot be removed from the page itself. Chips above the list would solve it, at the price of more height."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 5.2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.1,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 5.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 5.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 4.8
+      }
+     }
+    }
+   },
+   "panel-at-the-side": {
+    "feel": "The fewest presses on a desktop, and the counts tell a good deal before any press. On a phone it is a long scroll.",
+    "easy": [
+     "Both values of the first goal in two presses",
+     "Chips and ticks are always in step",
+     "Every value shows its count before it is pressed"
+    ],
+    "hard": [
+     "Fields low in the panel need scrolling",
+     "On a phone every choice starts with opening the sheet"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Minor: after a double press on the name of a value the keyboard focus is lost."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 3.9,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 5,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 4.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      }
+     }
+    }
+   },
+   "one-press-chips": {
+    "feel": "Unbeatable for a question it knows, useless for one it does not. Four of the five goals had no chip.",
+    "easy": [
+     "Overdue calls in one press",
+     "Counts on the chips show dead ends before they are pressed"
+    ],
+    "hard": [
+     "No way to ask for an industry or a size",
+     "Pressing Open deals quietly turns Customers off, because both are about status"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "Not enough alone when people need their own values. Use it with Add filter or a dropdown bar.",
+     "Minor: on a phone a chip that is on can be out of view at the end of the row. \"Clear 4\" still says how many are on."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 2,
+     "presses": 0.3,
+     "wrongTurns": 0,
+     "firstPressRight": 2,
+     "ease": 2.3,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 0.2,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2.4
+      }
+     }
+    }
+   },
+   "in-the-column-heads": {
+    "feel": "Quick and natural for anybody used to spreadsheets: the filter is where the values are. On a phone it is a chain of sheets.",
+    "easy": [
+     "No searching for the right field: it is the column",
+     "The head keeps the answer in view: \"11 to 50\""
+    ],
+    "hard": [
+     "On a phone each column is a sheet inside a sheet",
+     "Nothing that is not a column can be filtered"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "Phone: 8 presses for two values, against 4 to 6 in the panel, the sheet and the dropdown bar.",
+     "Minor: a filtered column that scrolls out of view takes its filter with it. This table was not wide enough to test that."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 5.2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 4.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 6.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 4.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.4
+      }
+     }
+    }
+   },
+   "ask-in-words": {
+    "feel": "Impressive when the words are known, and honest about the ones that are not. One still reads the chips each time.",
+    "easy": [
+     "The hard goal in one sentence",
+     "Words that were not used are quoted, never dropped in silence",
+     "The result is ordinary chips"
+    ],
+    "hard": [
+     "Which words work is found by trying",
+     "On a phone only half of a long question can be seen"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "The demo reads fixed phrases, and some were added because of this test. The results say nothing about how well a real language model would read them.",
+     "Minor: the line does not grow with a long question on a phone."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 1.8,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.1,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 4.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.4
+      }
+     }
+    }
+   },
+   "typed-query": {
+    "feel": "The fastest with a keyboard once suggestions do the remembering. The minus sign has to be known.",
+    "easy": [
+     "A value can be typed without its field",
+     "A mistake names the word and offers the right one",
+     "Chips below repeat the filter in plain words"
+    ],
+    "hard": [
+     "Nothing offers \"either\" or \"not\": it is only in How to write it",
+     "On a phone the line shows only its last two parts"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "For people who filter every day. Others need one of the pressed options.",
+     "Minor: while the text is being replaced the list passes through \"all companies\" for a moment."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2.2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 4.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "a-sentence": {
+    "feel": "The clearest answer to \"what am I looking at\". Pressing a word is odd once, then obvious.",
+    "easy": [
+     "The words that can change name what can be asked",
+     "\"Not lost\" is said as one would say it",
+     "Nearly the same presses at both widths"
+    ],
+    "hard": [
+     "Next call is hidden behind Add to the sentence",
+     "The words move when the sentence grows"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "With eight conditions the sentence takes eight lines at 360 px.",
+     "Each language needs its own sentence. This was not tested."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 4.9,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.7,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 5,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 4.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "A list that everybody narrows by the same few fields",
+    "option": "row-of-dropdowns",
+    "why": "First press right on every goal, 1 to 4 presses for everyday filters, and nothing to learn."
+   },
+   {
+    "for": "Many fields, or filters with \"is not\"",
+    "option": "add-a-filter",
+    "why": "It says \"Status is not Lost\" outright, at the price of four presses for each filter."
+   },
+   {
+    "for": "Phones and slow lists",
+    "option": "sheet-with-a-count",
+    "why": "Same presses on phone and desktop, exact numbers can be typed, and the button says what comes."
+   },
+   {
+    "for": "Looking around in a large collection on a desktop",
+    "option": "panel-at-the-side",
+    "why": "Two presses for two values, with counts in view before the first."
+   },
+   {
+    "for": "The same questions every day",
+    "option": "one-press-chips",
+    "why": "One press, but only one of the five goals had a chip. Put it beside another option."
+   },
+   {
+    "for": "Experts at a keyboard",
+    "option": "typed-query",
+    "why": "One or two presses for every goal on the desktop, the hard one too."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "ask-in-words",
+    "severity": "major",
+    "what": "\"software or retail excluding lost\" showed only the lost companies, the opposite of the question.",
+    "fix": "Words such as not, except, excluding and without now turn round the value behind them."
+   },
+   {
+    "option": "ask-in-words",
+    "severity": "major",
+    "what": "Everyday wording was not understood: \"buy from us\", \"50 staff or fewer\", \"should I have rung\".",
+    "fix": "More phrases for customers, limits, overdue calls, shops and lost companies."
+   },
+   {
+    "option": "typed-query",
+    "severity": "major",
+    "what": "\"sof\" searched the names only and gave 88 companies, with no hint that industry:software exists.",
+    "fix": "A loose word offers matching values with their counts, and the name search as the last line."
+   },
+   {
+    "option": "typed-query",
+    "severity": "major",
+    "what": "Enter ignored the suggestion in view and searched for half a word.",
+    "fix": "The first match is marked while typing, and Enter takes it."
+   },
+   {
+    "option": "typed-query",
+    "severity": "major",
+    "what": "The suggestions lay over the chips, so a filter could not be removed without closing them first.",
+    "fix": "They stay away after a finished part on the desktop, and open below the chips on a phone."
+   },
+   {
+    "option": "typed-query",
+    "severity": "minor",
+    "what": "Employees was put in as \"employees>\", with no hint for \"up to\".",
+    "fix": "Number fields offer their four signs in words."
+   },
+   {
+    "option": "sheet-with-a-count",
+    "severity": "major",
+    "what": "50 employees could not be set: three drags ended on 100 and 75, with no scale and nothing to type into.",
+    "fix": "Two number boxes above each slider that take any number."
+   },
+   {
+    "option": "sheet-with-a-count",
+    "severity": "minor",
+    "what": "The choices on the page were cut off on a phone and did not say what \"10 to 100\" counts.",
+    "fix": "A line of their own, with the word: \"10 to 100 employees\"."
+   },
+   {
+    "option": "row-of-dropdowns",
+    "severity": "major",
+    "what": "Next call is a column but had no filter, so overdue calls could not be found.",
+    "fix": "A sixth dropdown, Next call."
+   },
+   {
+    "option": "row-of-dropdowns",
+    "severity": "major",
+    "what": "On a phone, filters that were on and Clear all were out of view at the end of the row.",
+    "fix": "Clear and the filters that are on stand first, and the row returns to its start."
+   },
+   {
+    "option": "panel-at-the-side",
+    "severity": "major",
+    "what": "No group for Next call, so overdue calls could not be found.",
+    "fix": "A Next call group with one choice and counts."
+   },
+   {
+    "option": "panel-at-the-side",
+    "severity": "major",
+    "what": "On a phone the title and the cross of the sheet scrolled away, and the groups slid under the handle.",
+    "fix": "Only the groups scroll."
+   },
+   {
+    "option": "in-the-column-heads",
+    "severity": "major",
+    "what": "Nothing at rest showed that the heads can be pressed.",
+    "fix": "A small grey arrow in every head that filters."
+   },
+   {
+    "option": "in-the-column-heads",
+    "severity": "major",
+    "what": "On a phone the page said \"2 on\" but not which.",
+    "fix": "Chips above the list, and \"Show 126 companies\" at the foot of the sheet."
+   },
+   {
+    "option": "one-press-chips",
+    "severity": "minor",
+    "what": "\"Turn off 2\" was an odd way to say it.",
+    "fix": "\"Clear 2\"."
+   },
+   {
+    "option": "a-sentence",
+    "severity": "minor",
+    "what": "The sentence broke into two lines with half the width free.",
+    "fix": "Up to 84 characters a line."
+   },
+   {
+    "option": "all options",
+    "severity": "major",
+    "what": "In a short list of values, typing letters did nothing and Enter took the first value.",
+    "fix": "Letters jump to the value that starts with them. Home and End work too."
+   },
+   {
+    "option": "all options",
+    "severity": "minor",
+    "what": "Three of four statuses read \"Lead +2\".",
+    "fix": "All values but one now read \"not Lost\"."
+   },
+   {
+    "option": "all options",
+    "severity": "minor",
+    "what": "On a phone the order box fell to a line of its own, and boxes with numbers or days opened without the focus.",
+    "fix": "Narrower order box, and the focus goes to the first choice."
+   }
+  ]
+ }
 }

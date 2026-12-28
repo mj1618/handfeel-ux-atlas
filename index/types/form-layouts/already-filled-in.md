@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Repeat orders, uploads, emails and imported data
 - Avoid when: Little is known beforehand, or most guesses would be wrong
 - Gains: Three decisions instead of fourteen answers; The words it came from are there to judge by; Works for software that reads, and for plain copies of an earlier record
-- Costs: People stop checking when it is usually right; Needs an honest measure of doubt; A wrong answer among the sure ones is easy to miss
+- Costs: People stop checking when it is usually right; Needs an honest measure of doubt; A wrong answer among the sure ones is easy to miss; Ends after one record: the way to the next one is through the inbox
 - Seen in: Gusto (proposed clock-out times with a reason)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/already-filled-in.html (add `?state=corrected`, `?state=all-clear`, `?state=sure-open`, `?state=reading`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/already-filled-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/already-filled-in-phone.jpg)
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - "Not a project" sets it aside with Undo. The email stays where it is
 - If more than a third of the answers would be doubtful, or reading fails, open the ordinary form with what is sure and say so in one line
 - After creating: the record in one sentence, and Undo
+- A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
 
 ## States
 

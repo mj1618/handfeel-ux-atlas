@@ -4,7 +4,7 @@
 One line of links from the top level down to this page.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with three or more levels, where people arrive deep from search, email or a shared link.
 - Avoid when: The product is flat, or the page is a step in a form.
@@ -87,3 +87,12 @@ Under 340 px of room the line becomes a link to the parent, with a chevron, 44 p
 - [Breadcrumbs with dropdowns](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/breadcrumb-dropdowns.md): Each level has a menu, so you can switch customer and stay on the same page.
 - [Back link](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/back-link.md): One link that returns to the list you came from, with its filter and scroll place.
 - [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
+
+## Tested by agents, not by people
+
+- Feel: You read it without noticing it. One press up always lands where the word says, and nothing needs explaining.
+- Reached 8 of 10 goals, 1.3 presses on average, ease 4.6 of 7
+- Easy: One step out took one press at both widths; Eight levels stayed on one line; the dots listed the four hidden ones in order; Arrow keys, Enter and Escape worked in the folded menu, and focus went to the new title
+- Hard: Changing to another firm means going out and in again: three presses, four on a phone; It does not keep a filter or a scroll place; On a phone everything above the parent is behind All levels
+- Still open: The demo pages are small cards, so the browser's own Back does not step through them
+- Verdict: ship

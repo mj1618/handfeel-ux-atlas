@@ -86,7 +86,8 @@ The two boxes stay side by side. The list is as wide as its box and at least 224
 ## Tested by agents, not by people
 
 - Feel: The length beside each time answers the real question before you choose.
-- Reached 7 of 7 goals, 3.1 presses on average, ease 6.7 of 7
-- Easy: One press for a usual length; An odd time is accepted and put in its place in the list; Moving the start keeps the length
-- Hard: The open list covers the line with the length or the error until it closes
+- Reached 8 of 10 goals, 4.2 presses on average, ease 5.4 of 7
+- Easy: One step later was two presses, with the new length in view; 10 pm to 1.30 was understood as the next day and said so; Moving the start keeps the length
+- Hard: The open list covers part of the line with the length or the error; Emptying a box brings the old time back
+- Still open: There is no way to leave the end open; add a clear button where that is a valid answer
 - Verdict: ship

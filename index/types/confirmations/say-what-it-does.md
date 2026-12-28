@@ -17,10 +17,10 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Title, a question with the name: "Delete Mobile app?"
-2. One line: "This goes with it, and nobody can bring it back."
+2. One line: "You cannot undo this. It also affects:"
 3. A ruled list, one loss a line: icon, the number in medium weight ("41 tasks"), what that means below in grey
 4. What stays, with a tick: "64 logged hours stay in your reports."
-5. For several: "Which 5 projects", closed, opens a list with names and numbers; and a line with a lock for those that will not go
+5. For several: "Which 5 projects", the names with their numbers, open up to 5 and folded from 6 on; and a line with a lock for those that will not go
 6. Footer, right-aligned: Keep the project, then the red button Delete project
 
 ## Flow
@@ -34,8 +34,8 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Only losses that exist get a line. Order: content first, then appointments with other people, then who loses access.
-- A thing with nothing in it gets no list, only: "It has no tasks, meetings or members, so nothing goes with it. You cannot get it back."
-- People are named up to 3, and the line says what the product will do about them: "Maya Cohen and Samir Haddad are invited. We email them that it is off."
+- A thing with nothing in it gets no list, only: "It is empty: no tasks, meetings or members. You cannot undo this."
+- People are named up to 3, and the line says what the product will do about them: "Maya Cohen and Samir Haddad get an email that it is cancelled."
 - For several, the numbers are added up and the button counts: "Delete 5 projects". The count leaves out what cannot be deleted, and a line says which and why.
 - If counting takes longer than a moment, the window opens with grey lines and "Looking up what goes with it.", and the red button stays off until the numbers are there. Never show zero while you do not know.
 - For the first 400 ms no answer can be pressed, and a press outside does not close the window until 500 ms, so the second half of a double-click cannot answer or dismiss a question nobody has read.
@@ -47,7 +47,7 @@ Rebuild it with the product's own components.
 
 - Open: losses, what stays, two buttons
 - Counting: grey lines, red button off
-- Several: totals, names on request, exceptions with the reason
+- Several: totals, the names, exceptions with the reason
 - Empty: one sentence, no list
 - Working: the red button turns, everything else is off
 - Failed: "Nothing was deleted" with the reason, Try again
@@ -57,7 +57,7 @@ Rebuild it with the product's own components.
 - Tab: from Keep the project to Delete project, and round inside the window
 - Enter: presses the focused button, which is Keep the project at first
 - Escape: keeps the project, except while it works
-- Enter on "Which 5 projects": opens the names
+- Enter on "Which 5 projects": folds or opens the names
 
 ## On a phone
 
@@ -75,7 +75,7 @@ The window is a sheet from the bottom with a handle, at most the height of the s
 - Question and button use the same verb and the same thing: "Delete 5 projects?" and "Delete 5 projects"
 - Never "Are you sure?", never Yes and No, and not Cancel next to a thing that can itself be cancelled
 - Numbers before nouns: "8 members", then what changes for them
-- Say what you do not do as well: "We do not write to them."
+- Say what you do not do as well: "They lose access and are not notified."
 
 ## The same job elsewhere
 
@@ -94,8 +94,8 @@ The window is a sheet from the bottom with a handle, at most the height of the s
 
 ## Tested by agents, not by people
 
-- Feel: Calm and complete. You know exactly what you are agreeing to, at the price of one interruption.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 6.6 of 7
-- Easy: One look shows the 41 tasks, the two guests, the 8 members and what stays; Several at once are added up in one dialog, and the locked project is named with the reason; A second click or a second Enter never lands on the red button
-- Hard: The dialog covers the row it is about; Long for a project with little in it, though an empty one gets a single sentence
+- Feel: Clear and complete. One interruption, and you know what you agree to.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 5.4 of 7
+- Easy: One look tells what is lost, who gets an email and what stays; Five at once are added up, named one by one, and the locked project is left out with the reason; A double-click on the bin or on the red button does nothing extra
+- Hard: Covers the row it is about; Once confirmed there is no way back
 - Verdict: ship

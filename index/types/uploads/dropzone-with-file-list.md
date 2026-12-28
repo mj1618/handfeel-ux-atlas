@@ -86,3 +86,4 @@ The area becomes a lower button: "Choose files or take a photo". Rows stay, ques
 
 - [File upload button](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/file-upload-button.md): Press "Choose file"; the file and its actions take the button's place.
 - [Background upload queue](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/background-upload-queue.md): Uploads run in a small corner panel while you keep working on other pages.
+- [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.

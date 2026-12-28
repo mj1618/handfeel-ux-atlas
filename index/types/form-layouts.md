@@ -59,7 +59,7 @@ A summary beside the form shows price and date changing as you answer. Best for:
 
 ### 6. Edit form in side panel (`beside-the-list`)
 
-The form opens in a panel on the right while the list stays in view. Best for: Working through records: filling gaps, checking, updating. Avoid when: The form is long, or needs care and quiet.
+The form opens in a panel on the right while the list stays in view. Best for: Working through records: filling gaps, checking, updating. Avoid when: The form is long, or people mostly create new records. The panel is for changing what is there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/beside-the-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/beside-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/beside-the-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/beside-the-list.html)
 
 ### 7. Long form with section navigation (`long-form-with-contents`)
@@ -88,6 +88,8 @@ The whole record on one screen, filled with the keyboard only. Enter moves on. B
 - Fields that are switched off without a reason. Say why it cannot change, or show the value as text.
 - Throwing away what was typed because of a press outside a window. Keep it, or offer it back.
 - A section menu without states. If it does not show what is done and what is wrong, it only takes space.
+- A save bar that pushes the page down when it appears. The next press lands on the wrong field. Let it cover something that does not matter just then.
+- A date without a year read as this year. In December, "19 feb" then becomes a day that passed ten months ago, and is saved like that.
 
 ## Often used with it
 

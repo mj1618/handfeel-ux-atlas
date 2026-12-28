@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import from another app</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The import page: a head that says where you are, the work, and a foot with the one main button */
+  .imp { display: flex; flex-direction: column; min-height: 100dvh; background: var(--surface); }
+  .imp__head { display: flex; align-items: center; gap: var(--sp-6); padding: var(--sp-3) var(--sp-8); border-bottom: 1px solid var(--line); }
+  .imp__head h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); white-space: nowrap; }
+  .imp__head .ui-steps { flex: 0 1 600px; margin: 0 auto; white-space: nowrap; } .imp__head .ui-steps a { padding-block: 4px !important; } .ui-toasts { bottom: 76px; }
+  .imp__body { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); }
+  .imp__body > header { margin-bottom: var(--sp-6); } .imp__body h2 { margin: 0; } .imp__lead { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+  .imp__foot { position: sticky; z-index: 5; bottom: 0; display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-8); border-top: 1px solid var(--line); background: var(--surface); }
+  .imp__foot p { flex: 1; min-width: 0; margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .try { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-6); font-size: var(--fs-13); color: var(--text-muted); }
+  .is-warn.is-warn { color: var(--warn); } .is-bad.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+  .run { max-width: 480px; margin: 15vh auto 0; } .run h2 { margin-bottom: var(--sp-4); } .run p { color: var(--text-muted); }
+  .drop { max-width: 640px; } .drop .ui-drop { min-height: 220px; }
+  @media (max-width: 639px) {
+    .imp__head { flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); } .imp__head h1 { flex: 1; } .imp__head .ui-steps { order: 3; flex: 1 0 100%; margin: 0; } .imp__head .ui-steps > li:not([aria-current]) { flex: 0 1 40px !important; } .ui-toasts { bottom: 132px; }
+    .imp__body { padding: var(--sp-5) var(--sp-4) var(--sp-8); }
+    .imp__foot { flex-wrap: wrap; padding: var(--sp-3) var(--sp-4); } .imp__foot p { flex: 1 0 100%; } .imp__foot .ui-btn--primary { flex: 1; }
+  }
+  .imp__body { max-width: 880px; } .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--sp-3); margin: var(--sp-5) 0 0; padding: 0; list-style: none; }
+  .app { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 72px; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; text-align: left; cursor: pointer; } .app:hover { background: var(--wash-1); } .app .ui-two { flex: 1; min-width: 0; } .app .ui-two small { white-space: normal; }
+  .kinds { margin: 0; padding: 0; list-style: none; } .kinds > li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 72px; align-items: center; gap: 0 var(--sp-4); min-height: 64px; padding: var(--sp-2) 0; border-top: 1px solid var(--line); } .kinds > li > label { display: contents; cursor: pointer; } .kinds .ui-num { text-align: right; font-weight: var(--fw-strong); } .kinds .is-off .ui-num { font-weight: var(--fw-regular); color: var(--text-muted); } .kinds .ui-two small { white-space: normal; }
+  .stays { margin-top: var(--sp-8); } .stays ul { margin: var(--sp-2) 0 0; padding: 0; list-style: none; } .stays li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 0 var(--sp-4); padding: 6px 0; } .stays li span:last-child { color: var(--text-muted); }
+  .who { margin: 0; padding: 0; list-style: none; } .who li { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 300px); align-items: center; gap: var(--sp-4); min-height: 60px; padding: var(--sp-2) 0; border-top: 1px solid var(--line); }
+  .go > li { grid-template-columns: 20px minmax(0, 1fr) minmax(0, 220px) 130px; } .go .ui-num { font-weight: var(--fw-regular); } .go .ui-progress { width: 100%; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-6); } .app-in { display: flex; align-items: center; gap: var(--sp-3); }
+  @media (max-width: 639px) { .imp__head { padding-top: var(--sp-3); } .kinds:not(.go) > li > span:empty { display: none; } .kinds > li { grid-template-columns: 20px minmax(0, 1fr) auto; } .kinds > li > .ui-select { grid-column: 2; grid-row: 2; margin-top: 6px; } .stays li { grid-template-columns: 1fr; } .who li { grid-template-columns: 16px minmax(0, 1fr); padding: var(--sp-3) 0; } .who li > .ui-two { grid-column: 1 / -1; } .go > li { grid-template-columns: 20px minmax(0, 1fr) auto; } .go .ui-progress { grid-column: 2 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<div class="imp"><header class="imp__head"><h1>Import from another app</h1><ol class="ui-steps" id="steps"></ol></header><main class="imp__body" id="body"></main><footer class="imp__foot" id="foot"></footer></div>
+<dialog class="ui-dialog" id="ask" aria-labelledby="ask-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p style="margin-top:0">You sign in there and allow us to read. Nothing in that account is changed or deleted.</p><ul class="ui-stack ui-stack--sm" style="margin:0;padding:0;list-style:none"><li class="ui-row"><i data-ui-icon="check sm"></i><span id="ask-w"></span></li><li class="ui-row"><i data-ui-icon="x sm"></i>No access to passwords or saved cards</li><li class="ui-row"><i data-ui-icon="clock sm"></i>The connection ends by itself after 30 days</li></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="allow"><span></span></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="undo" aria-labelledby="undo-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="undo-t">Undo this import?</h2></div><div class="ui-dialog__body"><p style="margin:0">Everything it brought over is removed here, and 28 customers go back to how they were. The other app is not touched.</p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" type="button" data-ui-close="yes">Undo import</button></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const n0 = (n) => new Intl.NumberFormat('en-AU').format(n), count = (n, one, many = `${one}s`) => `${n0(n)} ${n === 1 ? one : many}`;
+const STEPS = ['App', 'What to bring', 'People', 'Import'];
+const APPS = [['tradebook', 'Tradebook', ['customers', 'products', 'orders', 'notes', 'files'], 1], ['clientshelf', 'Clientshelf', ['customers', 'notes', 'files'], 4], ['orderpile', 'Orderpile', ['customers', 'products', 'orders'], 3], ['listwell', 'Listwell Mail', ['customers', 'notes'], 6], ['ledgerlane', 'Ledgerlane', ['customers', 'products'], 5], ['deskhand', 'Deskhand', ['customers', 'files'], 2]];
+/* What the other app holds. needs: comes along by itself, because the kind makes no sense without it. */
+const KINDS = [{ id: 'customers', name: 'Customers', n: 640, note: '28 are here already and will be updated', on: true }, { id: 'products', name: 'Products', n: 184, note: 'With prices, without stock counts', on: true },
+  { id: 'orders', name: 'Orders', n: 2315, note: 'Needs customers and products', needs: ['customers', 'products'], on: true, span: { all: ['All years', 9870], two: ['Last 2 years', 2315], open: ['Open orders only', 41] }, pick: 'two' }, { id: 'notes', name: 'Notes', n: 1120, note: 'Needs customers. Keeps author and date', needs: ['customers'], on: true }, { id: 'files', name: 'Files', n: 412, note: '1.8 GB. Adds about 40 minutes', needs: ['customers'], on: false }];
+const STAYS = [['Saved cards', 'Card data may not leave Tradebook. Customers enter it again'], ['7 automations', 'They work differently here. We email you the list'], ['Passwords', 'Everybody gets an invitation instead']];
+const TEAM = ['Priya Raghunathan', 'Marcus Webb', 'Hannah Fischer', 'Omar Haddad'];
+const PEOPLE = [['Priya R.', 'priya@harrow.example', 'Priya Raghunathan'], ['Marcus Webb', 'marcus@harrow.example', 'Marcus Webb'], ['H. Fischer', 'hannah@harrow.example', 'Hannah Fischer'], ['Omar', 'omar@harrow.example', 'Omar Haddad'], ['Grace Okafor', 'grace@harrow.example', ''], ['front desk', 'shared sign-in, 212 notes', '']];
+let step = 1, app = APPS[0], who = [], timer = 0, moved = {}, phase = 'going', later = 0;
+const body = $('#body'), foot = $('#foot'), held = () => KINDS.filter((k) => app[2].includes(k.id)), holds = (a) => KINDS.filter((k) => a[2].includes(k.id)).map((k, i) => i ? k.name.toLowerCase() : k.name).join(', '), chosen = () => held().filter((k) => k.on), size = (k) => k.span ? k.span[k.pick][1] : k.n;
+const mark = (a) => `<span class="ui-avatar ui-avatar--square ui-avatar--${a[3]}" aria-hidden="true">${a[1][0]}</span>`;
+const minutes = () => Math.max(1, Math.round(chosen().reduce((n, k) => n + size(k) * (k.id === 'files' ? 0.1 : 0.002), 0)));
+function draw(focus) {
+  $('#steps').innerHTML = STEPS.map((s, i) => `<li ${i < step || (step === 3 && phase === 'done') ? 'class="is-done"' : i === step ? 'aria-current="step"' : ''}>${i < step && step < 3 ? `<a href="#${i}" data-go="${i}">${s}</a>` : s}</li>`).join('');
+  [apps, what, people, going][step](); if (focus) { scrollTo(0, 0); $('h2', body).tabIndex = -1; $('h2', body).focus({ preventScroll: true }); }
+}
+function apps() {
+  foot.hidden = true;
+  body.innerHTML = `<header><h2 class="ui-title">Where is your data now?</h2></header><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Find your app" aria-label="Find your app"></div><ul class="apps" id="apps"></ul>`; listApps('');
+}
+function listApps(q) {
+  const hits = APPS.filter((a) => ui.matches(a[1], q));
+  $('#apps').innerHTML = hits.map((a) => `<li><button class="app" type="button" data-app="${a[0]}">${mark(a)}<span class="ui-two"><span>${ui.mark(a[1], q)}</span><small>${holds(a)}</small></span>${ui.icon('chevron-right', 'sm')}</button></li>`).join('') + `<li><button class="app" type="button" data-file><span class="ui-avatar ui-avatar--square" aria-hidden="true">${ui.icon('file', 'sm')}</span><span class="ui-two"><span>${hits.length ? 'Any other app' : `${esc(q)} is not on the list`}</span><small>Export a CSV file there and import it here</small></span>${ui.icon('chevron-right', 'sm')}</button></li>`;
+}
+function what() {
+  body.innerHTML = `<header><div class="ui-spread"><h2 class="ui-title">What should come over from ${app[1]}?</h2><span class="app-in ui-small ui-muted">Connected as office@harrow.example <button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-go="0">Change</button></span></div></header>
+    <ul class="kinds">${held().map((k) => `<li class="${k.on ? '' : 'is-off'}"><label><input class="ui-check" type="checkbox" data-kind="${k.id}" id="k-${k.id}" ${k.on ? 'checked' : ''}><span class="ui-two"><span>${k.name}</span><small>${k.note}</small></span></label>${k.span ? `<span class="ui-select ui-select--sm"><select id="span" aria-label="Which orders" ${k.on ? '' : 'disabled'}>${Object.entries(k.span).map(([v, [l]]) => `<option value="${v}" ${k.pick === v ? 'selected' : ''}>${l}</option>`).join('')}</select></span>` : '<span></span>'}<span class="ui-num">${n0(size(k))}</span></li>`).join('')}</ul>
+    <section class="stays"><div class="ui-heading"><h3>Does not come over</h3></div><ul>${STAYS.map(([a, b]) => `<li><span>${a}</span><span>${b.replace('Tradebook', app[1])}</span></li>`).join('')}</ul></section>`;
+  foot.hidden = false; const any = chosen().length;
+  foot.innerHTML = `<p>${any ? `Takes about ${count(minutes(), 'minute')}. Nothing changes in ${app[1]}.` : 'Tick at least one kind.'}</p><button class="ui-btn" type="button" data-go="0">Back</button><button class="ui-btn ui-btn--primary" type="button" data-go="2" ${any ? '' : 'disabled'}>Next: match people</button>`;
+}
+function people() {
+  const open = who.filter((w) => !w).length;
+  body.innerHTML = `<header><h2 class="ui-title">Who is who?</h2><p class="imp__lead">So that notes and orders keep their owner. Same emails were matched for you.</p></header>
+    <ul class="who">${PEOPLE.map(([n, m], i) => `<li><span class="ui-two"><span>${esc(n)}</span><small>${esc(m)}</small></span>${ui.icon('arrow-right', 'sm')}<span class="ui-select"><select id="w${i}" data-who="${i}" aria-label="${esc(n)} is">${TEAM.map((t) => `<option ${who[i] === t ? 'selected' : ''}>${t}</option>`).join('')}${m.includes('@') ? `<option value="invite" ${who[i] === 'invite' ? 'selected' : ''}>Invite ${esc(m)}</option>` : ''}<option value="" ${who[i] ? '' : 'selected'}>Nobody, only keep the name</option></select></span></li>`).join('')}</ul>`;
+  const inv = who.filter((w) => w === 'invite').length;
+  foot.hidden = false; foot.innerHTML = `<p>${open ? `${count(open, 'person', 'people')} stay as a name only.` : 'Everybody has a match.'}${inv ? ` ${count(inv, 'invitation')} sent when the import starts.` : ''}</p><button class="ui-btn" type="button" data-go="1">Back</button><button class="ui-btn ui-btn--primary" type="button" id="start">Import ${n0(chosen().reduce((n, k) => n + size(k), 0))} records</button>`;
+}
+function going() {
+  foot.hidden = true; const list = chosen(), all = list.reduce((n, k) => n + size(k), 0), sum = list.reduce((n, k) => n + (moved[k.id] ?? 0), 0), done = phase === 'done';
+  if (phase === 'undone' || phase === 'stopped') { body.innerHTML = `<header><h2 class="ui-title">${phase === 'undone' ? 'Import undone' : 'Import stopped'}</h2><p class="imp__lead">${phase === 'undone' ? 'Everything is as it was before.' : 'What had come over was removed again.'} Your data is still in ${app[1]}.</p></header><button class="ui-btn ui-btn--primary" type="button" data-go="1">Choose again</button>`; return; }
+  body.innerHTML = `<header><h2 class="ui-title">${done ? `${n0(sum)} records came over from ${app[1]}` : `Bringing your data over from ${app[1]}`}</h2><p class="imp__lead" id="lead">${done ? 'You can undo this until 27 January.' : 'You can go on working or close this page. We email you when it is done.'}</p></header>
+    <ul class="kinds go">${list.map((k) => { const n = moved[k.id] ?? 0, full = n >= size(k), odd = k.id === 'notes' && full ? 3 : 0; return `<li data-k="${k.id}"><span>${full ? `<span class="is-good">${ui.icon('check')}</span>` : ''}</span><span class="ui-two"><span>${k.name}</span>${odd ? '<small>3 had no customer. They are under General notes</small>' : k.id === 'customers' && full ? '<small>612 new, 28 updated</small>' : ''}</span>${full ? '<span></span>' : `<progress class="ui-progress" max="${size(k)}" value="${n}" aria-label="${k.name}"></progress>`}<span class="ui-num">${n0(n)}${full ? '' : ` of ${n0(size(k))}`}</span></li>`; }).join('')}</ul>
+    ${done ? `<div class="ui-alert" style="margin-top:var(--sp-6)">${ui.icon('refresh')}<div class="ui-alert__body"><p class="ui-alert__title">Still working in ${app[1]}?</p><p id="sync">${later ? `${count(later, 'change')} brought over at 10:41 am. You can do this again until 27 January.` : 'On the day you switch, bring over only what is new or changed since today.'}</p></div><button class="ui-btn ui-btn--sm" type="button" id="catch"><span>Bring over changes</span></button></div><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="see">See your customers</button><button class="ui-btn" type="button" data-ui-dialog="undo">Undo import</button></div>` : `<div class="acts"><button class="ui-btn" type="button" id="stop">Stop the import</button></div>`}`;
+}
+function run() {
+  step = 3; phase = 'going'; moved = {}; later = 0; draw(true); clearInterval(timer);
+  timer = setInterval(() => { if (hf.paused) return; const k = chosen().find((x) => (moved[x.id] ?? 0) < size(x)); if (!k) { clearInterval(timer); phase = 'done'; draw(true); ui.say('Import finished'); return; }
+    const n = moved[k.id] = Math.min(size(k), (moved[k.id] ?? 0) + Math.ceil(size(k) / 9)), li = $(`[data-k="${k.id}"]`); if (n >= size(k)) going(); else { $('progress', li).value = n; $('.ui-num', li).textContent = `${n0(n)} of ${n0(size(k))}`; } }, 130);
+}
+/* ---------- What people press ---------- */
+let wanted = APPS[0];
+document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (!b) return;
+  if (b.dataset.go) { e.preventDefault(); step = +b.dataset.go; phase = 'going'; draw(true); }
+  else if (b.dataset.app) { wanted = APPS.find((a) => a[0] === b.dataset.app); $('#ask-t').textContent = `Connect ${wanted[1]}`; $('#ask-w').textContent = `Read ${holds(wanted).toLowerCase()}`; $('#allow span').textContent = `Sign in to ${wanted[1]}`; ui.open('ask', b); }
+  else if (b.dataset.file != null) ui.toast('This opens the file import, with a guide for exporting from your app');
+  else if (b.id === 'allow') { if (b.ariaBusy === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (!$('#ask').open) return; ui.close('ask'); app = wanted; step = 1; draw(true); }, 900); }
+  else if (b.id === 'start') run(); else if (b.id === 'stop') { clearInterval(timer); phase = 'stopped'; draw(true); }
+  else if (b.id === 'catch') { if (b.ariaBusy === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { later = 14; going(); $('#catch').focus(); ui.say('14 changes brought over'); }, 1100); }
+  else if (b.id === 'see') ui.toast('This opens the customer list, showing only what came over');
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'find') listApps(e.target.value); });
+document.addEventListener('change', (e) => { const t = e.target;
+  if (t.dataset.kind) { const k = KINDS.find((x) => x.id === t.dataset.kind); k.on = t.checked; const along = [];
+    if (k.on) for (const id of k.needs ?? []) { const o = KINDS.find((x) => x.id === id); if (!o.on) { o.on = true; along.push(o.name); } } else for (const o of held()) if (o.on && o.needs?.includes(k.id)) { o.on = false; along.push(o.name); }
+    if (along.length) ui.toast(k.on ? `${along.join(' and ')} ticked too: ${k.name.toLowerCase()} need them` : `${along.join(' and ')} left out too: they need ${k.name.toLowerCase()}`); what(); $(`#k-${k.id}`).focus(); }
+  else if (t.id === 'span') { KINDS[2].pick = t.value; what(); $('#span').focus(); } else if (t.dataset.who) { who[+t.dataset.who] = t.value; people(); $(`#${t.id}`).focus(); } });
+$('#undo').addEventListener('close', (e) => { if (e.target.returnValue === 'yes') { phase = 'undone'; draw(true); } e.target.returnValue = ''; });
+/* ---------- Demo states ---------- */
+function start(state) { clearInterval(timer); who = PEOPLE.map((p) => p[2]); phase = 'going'; step = { apps: 0, people: 2, moving: 3, done: 3 }[state] ?? 1; if (state === 'done') { phase = 'done'; moved = Object.fromEntries(chosen().map((k) => [k.id, size(k)])); } if (state === 'moving') { moved = { customers: 640, products: 184, orders: 1240 }; } draw(); }
+document.addEventListener('ui:state', (e) => start(e.detail?.state ?? ui.state)); start(ui.state);
+</script>
+</body>
+</html>

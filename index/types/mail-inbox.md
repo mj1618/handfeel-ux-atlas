@@ -4,72 +4,74 @@
 See what is new, read it, and answer or put away each message without losing your place.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: email inbox, mail client, message centre, messages page, inbox layout, unified inbox, shared inbox, customer messages, triage inbox, inbox zero, priority inbox, reading pane, email triage, focus and reply, chat inbox, AI inbox, inbox board, email kanban.
+7 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: email inbox, mail client, message centre, messages page, inbox layout, unified inbox, shared inbox, customer messages, triage inbox, inbox zero, priority inbox, reading pane, email triage, focus and reply, chat inbox, AI inbox, inbox board, email kanban, mail layouts, split view inbox.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If mail of all kinds, read at a desk through the day (or you are not sure): **Three-pane inbox** (`three-pane`). You never leave the list. Looking up an old message and coming back took 2 presses in the test, against 5 with a full-width list.
-- If there is a lot, and much of it is cleared without reading: **Full-width list** (`full-width-list`). 16 messages in view against 7 in three panes, and many can be ticked and cleared at once.
+- If mail of all kinds, read at a desk through the day (or you are not sure): **Three-pane inbox** (`three-pane`). All five test goals took 2 to 7 presses at 1280 px. The list stays beside the message, so there is nothing to go back to.
+- If there is a lot, and much of it is cleared without reading: **Full-width list** (`full-width-list`). 16 messages in view against 7 in three panes, with a tick on every row. The price is a page change for each message you read.
 - If short messages with customers or colleagues you write to again and again: **Conversation inbox** (`chat-style`). The whole history with a person is in one place, and the box to answer is always open. If answers take days, look at board-by-stage.
-- If automatic mail buries the messages from people: **Split inbox** (`split-by-kind`). People come first. A newsletter went with 2 presses, a whole kind goes with one.
-- If people get more than they can read, and you can run a language model on it: **AI summary inbox** (`summary-first`). The only one that put the message with a deadline this morning on top. Keep a plain inbox one press away for what it misses.
-- If you already have a list, and people want to get through what is new: **One message at a time** (`one-at-a-time`). Add it as a button on the list. It removes choosing, but the urgent message was seventh in the queue.
+- If automatic mail buries the messages from people: **Split inbox** (`split-by-kind`). People come first, and 6 newsletters went with 2 presses, against 7 in a list with ticks.
+- If people get more than they can read, and you can run a language model on it: **AI summary inbox** (`summary-first`). Who needs an answer today was on top with no press at all. Keep a plain inbox one press away for what it misses.
+- If you already have a list, and people want to get through what is new: **One message at a time** (`one-at-a-time`). Add it as a button on the list, not instead of it. It removes choosing, but the urgent message was seventh in the queue.
 
 ## Compare
 
-| Option | Seen at 1280 x 800 | Spotting the urgent one | Look something up, come back | Clearing many at once | On a phone | Biggest risk |
+| Option | In view at 1280 x 800 | Who needs an answer today | Clearing 6 newsletters | Look something up, come back | On a phone | Biggest risk |
 |---|---|---|---|---|---|---|
-| Three-pane inbox | 7 | Read the subjects yourself | 2 presses, the list stays | Not built in: add ticks | List, then message | Marked read by passing over |
-| Full-width list | 16 | Read the subjects, most in view | 5 presses, same scroll place | Best: tick any, or all | List, then message | No list while you read |
-| Conversation inbox | 9 people | Hard: rows show no subject | 2 presses, the list stays | No, person by person | Best known: like a messenger | Answering under the wrong subject |
-| Split inbox | 9 of one kind | Easier: only people in view | 5 presses, same tab | One press for each kind | Same tabs, one column | Urgent mail in another tab |
-| One message at a time | 1 | Worst: oldest first, no dates | 3 presses, the queue waits | Only automatic mail, as a pile | Best: four buttons for the thumb | Urgent one far down the queue |
-| AI summary inbox | 5 things to do | Best: on top, with the time | Search is under Messages | Receipts and newsletters by group | One long page | Wrong, or leaves something out |
-| Kanban inbox | 17 in four columns | Good: red date in its column | Search filters the columns | Only the Done column | Weakest: one column at a time | Cards that nobody moves |
+| Three-pane inbox | 7 messages | Open them: 5 presses | 7 presses, with ticks | 2 presses, the list stays | List, then message | Marked read by passing over |
+| Full-width list | 16 messages | Open them: 9 presses | 7 presses, with ticks | 4 presses, same scroll place | List, then message | No list while you read |
+| Conversation inbox | 9 people | Open them, rows show no subject | 13 presses, or all notices together | 2 presses, the list stays | Best known: like a messenger | Answering under the wrong subject |
+| Split inbox | 9 of one kind | Two text lines help: 3 presses | 2 presses, the whole tab | 4 presses, same tab | Same tabs, one column | Urgent mail in another tab |
+| One message at a time | 1 message | Worst: step through, no dates | Only the 2 unread ones | 3 presses, the queue waits | Best: four buttons for the thumb | Urgent one far down the queue |
+| AI summary inbox | 5 things to do | Best: on top, no press | 1 press, far down the page | Search is under Messages | One long page | Wrong, or leaves something out |
+| Kanban inbox | 17 cards in four columns | Good: dates on cards, two columns | 7 presses, one by one | Search filters the columns | Weakest: one column at a time | Cards that nobody moves |
 
 ## Options
 
 ### 1. Three-pane inbox (`three-pane`)
 
-Folders, message list and the open message sit side by side. Best for: Mixed mail read at a desk all day, where people compare messages and jump between them. Avoid when: Windows are narrower than about 1000 px, or the inbox sits inside another page. In the test: Steady. The list never leaves, so every side trip ends where it began.
+Folders, message list and the open message sit side by side. Best for: Mixed mail read at a desk all day, where people compare messages and jump between them. Avoid when: Windows are narrower than about 1000 px, or the inbox sits inside another page. In the test: Steady. Never the fastest, never in the way: the list and the open message are both always there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/three-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/three-pane-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/three-pane.html)
 
 ### 2. Full-width list (`full-width-list`)
 
-One line per message across the page; a message opens as its own page. Best for: Lots of mail, much of it cleared in groups without opening, and inboxes inside another product. Avoid when: People read nearly every message, or need to look at the list while they read. In the test: Fast to scan, and calm to read. Going in and out of messages is the price.
+One line per message across the page; a message opens as its own page. Best for: Lots of mail, much of it cleared in groups without opening, and inboxes inside another product. Avoid when: People read nearly every message, or need to look at the list while they read. In the test: Quick to scan and to clear. Reading several messages is a lot of in and out.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/full-width-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/full-width-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/full-width-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/full-width-list.html)
 
 ### 3. Conversation inbox (`chat-style`)
 
-People on the left, one running chat with each person on the right. Best for: Short messages with customers or colleagues, from any channel, where the history with a person matters. Avoid when: Long formal mail, many people on one message, or mostly automatic mail. In the test: Answering feels like a messenger: press a person, type, Enter.
+People on the left, one running chat with each person on the right. Best for: Short messages with customers or colleagues, from any channel, where the history with a person matters. Avoid when: Long formal mail, many people on one message, or mostly automatic mail. In the test: Answering is the lightest of all. Sorting and clearing are the heaviest.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/chat-style.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/chat-style-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/chat-style.html)
 
 ### 4. Split inbox (`split-by-kind`)
 
-Tabs for People, Updates, Receipts and Reading, each shown its own way. Best for: Inboxes where automatic mail outnumbers people, or where kinds need different handling. Avoid when: There are fewer than about 20 messages, or the product cannot sort them reliably. In the test: Tidy. What people wrote is alone on the page, the rest waits its turn.
+Tabs for People, Updates, Receipts and Reading, each shown its own way. Best for: Inboxes where automatic mail outnumbers people, or where kinds need different handling. Avoid when: There are fewer than about 20 messages, or the product cannot sort them reliably. In the test: Calm. People alone on the first page, and the newsletters were gone in two presses.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/split-by-kind.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/split-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/split-by-kind-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/split-by-kind.html)
 
 ### 5. One message at a time (`one-at-a-time`)
 
-Shows one new message with four large buttons, then the next. Best for: Clearing 5 to 30 new messages in one go, as a mode started from an ordinary inbox. Avoid when: People look for a certain message, or urgent ones must be picked out first. In the test: Restful in order, awkward out of order. Good as a mode, not as the inbox.
+Shows one new message with four large buttons, then the next. Best for: Clearing 5 to 30 new messages in one go, as a mode started from an ordinary inbox. Avoid when: People look for a certain message, or urgent ones must be picked out first. In the test: Restful in order, slow for anything else. A mode, not an inbox.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/one-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/one-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/one-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/one-at-a-time.html)
 
 ### 6. AI summary inbox (`summary-first`)
 
-A page of things to do and to know, each linked to its message. Best for: People who get far more than they can read and open the inbox to find out what to do. Avoid when: A missed message has serious results, or messages may not be sent to a language model. In the test: The answer is on top of the page. You mostly decide, and seldom read.
+A page of things to do and to know, each linked to its message. Best for: People who get far more than they can read and open the inbox to find out what to do. Avoid when: A missed message has serious results, or messages may not be sent to a language model. In the test: The page answers the question before you ask it. You decide more than you read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/summary-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/summary-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/summary-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/summary-first.html)
 
 ### 7. Kanban inbox (`board-by-stage`)
 
-Messages are cards in columns: New, To answer, Waiting, Done. Best for: Few messages that each take days, such as quotes, applications or press requests. Avoid when: There are more than about 50 open messages, or most need no answer. In the test: Clear about whose move it is, but it splits one inbox over many places.
+Messages are cards in columns: New, To answer, Waiting, Done. Best for: Few messages that each take days, such as quotes, applications or press requests. Avoid when: There are more than about 50 open messages, or most need no answer. In the test: Good at who owes whom an answer. Tiring for everything that needs no answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/board-by-stage.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/board-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/board-by-stage-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/board-by-stage.html)
 
 ## Pitfalls
 
 - Marking as read whatever the selection passes over. Wait a second, and leave the message shown on arrival unread.
 - Archive with no undo. People go fast here and will hit the wrong one.
+- Undo that reaches only the last step. The wrong one is often noticed one message later.
 - Losing the scroll position, the open message or the focus after archive, after Back, or when a search is cleared.
+- Moving a message to the top, or folding away what they wrote, when you answer it. The place and the question are lost.
 - The next message slides under the pointer and a double press archives it unseen. Ignore a second press for 400 ms, and ignore a held key.
 - A failed load that looks like an empty inbox.
 - Rows that vanish from the Unread filter the moment they are read.
@@ -80,32 +82,32 @@ Messages are cards in columns: New, To answer, Waiting, Done. Best for: Few mess
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses count clicks and taps, not typing or scrolling. Numbers are for the version after the fixes. One tester used all seven, so the messages were already known by the later ones., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. The paths were first found by looking at the page, then run again with real presses on the final version, which is where the numbers come from. Presses count clicks and taps, not typing or scrolling. One tester used all seven and knew the messages by then, so wrong turns are fewer than for a newcomer, and the third goal counts only messages whose row did not show enough. Ease is the tester's judgement., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A normal inbox on a computer, when you are not sure: **Three-pane inbox**. No goal took more than 3 presses at 1280 px, and looking up an old message and returning took 2.
-- Best for A lot of mail, most of it cleared unread: **Full-width list**. 16 messages in view against 7 in three panes, and several can be ticked and archived together. Reading costs more: 5 presses to look something up and return.
-- Best for Customers or colleagues you write to again and again: **Conversation inbox**. With the person open, a reply took 2 presses, below everything they wrote before. It was the hardest list to find the urgent message in: rows show no subject.
-- Best for More automatic mail than mail from people: **Split inbox**. The easiest place to get rid of the advert, ease 7: it was the first thing in its tab. The nine new messages from people stood alone on the first page.
-- Best for Knowing what is urgent without reading: **AI summary inbox**. The deadline at 10:30 was the first line of the page, ease 7 at both widths. This holds only as long as the summary is right, which was not tested.
-- Best for Clearing new mail on a phone, as a mode beside a list: **One message at a time**. In order, one press decides each message and the buttons stay under the thumb. Out of order it was the slowest: 4 presses for three of the five goals.
-- Best for Few messages that take days, on a wide screen: **Kanban inbox**. It shows due dates and who has not answered, and a sent reply moved its own card. On a phone the urgent card was hidden behind a tab.
+- Best for A normal inbox on a computer, when you are not sure: **Three-pane inbox**. All five goals reached with 2 to 7 presses at 1280 px, and none scored below 4 of 7. It is the only one that could answer, tick and put off without leaving the list.
+- Best for A lot of mail, most of it cleared unread: **Full-width list**. 16 messages in view against 7 in three panes, for the same 7 presses to tick and clear six newsletters. Reading costs more: 9 presses against 5 to find who needs an answer today.
+- Best for Customers or colleagues you write to again and again: **Conversation inbox**. A reply is a person, the box and Send, with everything they wrote above it. Clearing was the slowest of all: 13 presses for six newsletters.
+- Best for More automatic mail than mail from people: **Split inbox**. Six newsletters gone with 2 presses, and only two messages opened to see who is waiting. On a phone the rows are shorter and that took six. The sorting itself was not tested.
+- Best for Knowing who needs an answer today without opening anything: **AI summary inbox**. The three people were the first three lines: no press at either width. The reply to the first took 2 presses. This holds only as long as the summary is right, which was not tested.
+- Best for Clearing new mail on a phone, as a mode beside a list: **One message at a time**. In order, one press decides each message. It is not an inbox by itself: it reached only 2 of 6 newsletters, and anything out of turn took 4 presses.
+- Best for Few messages that take days, on a wide screen: **Kanban inbox**. Dates and waiting times are on the cards, so finding who needs an answer today took no press at 1280 px. Newsletters took 7 presses, and on a phone the urgent card is behind a tab.
 
 Goals:
-1. See what has come in since yesterday, and open the one that cannot wait.
-2. Tell the woman choosing a worktop that the cost and the fitting day both stand.
-3. Get the special offer out of your way, then change your mind.
-4. No time for the early start question now. Have it come back tomorrow morning.
-5. Hard: halfway through, look up what the town hall said about loud machines, then carry on where you were.
+1. Something broke at work and a colleague is stuck. See what he wants and say yes to him.
+2. The bedroom enquiry is not for today. Make it go away and come back by itself next week.
+3. You have ten minutes before a meeting. Find out who must hear from you today.
+4. Get rid of all the adverts and newsletters, and leave what matters.
+5. Hard: you put away two people's messages, the wrong tax and the price rise, then notice the first still needs work. Bring it back and carry on from where you stopped.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Three-pane inbox | 5/5 | 2 | 5/5 | 6.2 | 5/5 | 3 | 5/5 | 5.4 | 0 |
-| Full-width list | 5/5 | 3 | 5/5 | 5.4 | 5/5 | 3 | 5/5 | 5.4 | 0 |
-| Conversation inbox | 5/5 | 2.4 | 5/5 | 5.6 | 5/5 | 3.2 | 5/5 | 5 | 0 |
-| Split inbox | 5/5 | 3 | 5/5 | 5.8 | 5/5 | 3 | 5/5 | 5.6 | 0 |
-| One message at a time | 5/5 | 3.4 | 5/5 | 4 | 5/5 | 3.4 | 5/5 | 4.2 | 0 |
-| AI summary inbox | 5/5 | 2.4 | 5/5 | 6 | 5/5 | 2.4 | 5/5 | 5.6 | 0 |
-| Kanban inbox | 5/5 | 2.4 | 5/5 | 6 | 5/5 | 2.8 | 5/5 | 5.4 | 0 |
+| Three-pane inbox | 5/5 | 4.4 | 5/5 | 5.8 | 5/5 | 6.6 | 5/5 | 5 | 0 |
+| Full-width list | 5/5 | 5.2 | 5/5 | 5.8 | 5/5 | 7 | 5/5 | 5 | 0 |
+| Conversation inbox | 5/5 | 6.4 | 5/5 | 4.8 | 5/5 | 7.8 | 5/5 | 4.4 | 0 |
+| Split inbox | 5/5 | 3 | 5/5 | 6.2 | 5/5 | 5.4 | 5/5 | 5.4 | 0 |
+| One message at a time | 4/5 | 5.8 | 5/5 | 3.6 | 4/5 | 5.8 | 5/5 | 3.8 | 0 |
+| AI summary inbox | 5/5 | 2.2 | 5/5 | 6.2 | 5/5 | 2.2 | 5/5 | 6 | 0 |
+| Kanban inbox | 5/5 | 3.8 | 5/5 | 5.4 | 5/5 | 4.6 | 5/5 | 4.8 | 0 |
 
 ## On other devices
 

@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 1. Open the link in the message. The page checks it before showing anything
 2. Read who, what and as what. Type a password. Press Join
 3. Land in the team itself, on what is waiting: three bills and payments with "Check off"
-4. No, thank you: the inviter can see it, a reason is optional, and the way back is open until the last day
+4. No, thank you: the inviter can see it, a reason is optional, and the way back is open until the last day. Back in the browser returns to the invitation too
 
 ## Behaviour
 
@@ -37,7 +37,7 @@ Rebuild it with the product's own components.
 - The address has an account: ask for that password only, the button says "Sign in and join", and "Email me a link instead" helps those who forgot it
 - Signed in with the invited address: no fields at all, one press
 - Signed in with another address: ask which one joins, with what each would mean. Never switch or merge silently
-- Use another: allowed, but that address gets a link to prove it, and the inviter sees the address that was used. If it has an account already, pressing Join turns the form into sign-in instead of creating a second one
+- Use another: allowed, but that address gets a link to prove it, and the inviter sees the address that was used. A line under the field takes you back to the invited address. If the other one has an account already, pressing Join turns the form into sign-in instead of creating a second one
 - Joined already: say since when, and offer the way in. It is not an error
 - Taken back by the inviter: show the same page as run out. Do not say what was offered
 - The role comes from the invitation and cannot be changed here
@@ -52,10 +52,11 @@ Rebuild it with the product's own components.
 - Already in: "You joined as a bookkeeper on Monday 21 December", one button that opens it
 - Said no: a reason in your own words, or back to the invitation
 - Joined: the team with something to do
+- Joined with another address: a line says where the link went and until when it works, with Change to correct a typo
 
 ## Keyboard
 
-- Tab: Use another, name, password, show, Join, No
+- Tab: Use another, name, password, show, Join, No, thank you
 - Arrow keys: choose between the two accounts
 - Enter in a field: the main button
 
@@ -91,8 +92,8 @@ The halves stack, the letter first. Keep it to one screen: who, what, note, role
 
 ## Tested by agents, not by people
 
-- Feel: Warm and short. You see who asked, why, and what you may do before you type anything.
-- Reached 10 of 10 goals, 3 presses on average, ease 6.1 of 7
-- Easy: Two presses from the link to the team; Expired, wrong account and already in each have one clear way on
-- Hard: On a phone the letter comes first, so the form starts below the middle; Using another address takes two extra presses
+- Feel: Personal and short. You know who asked, why, and what you may do before you type a single letter.
+- Reached 10 of 10 goals, 2.9 presses on average, ease 6.3 of 7
+- Easy: One field is all that is missing; Expired, wrong account and already in each have one clear way on; A no can be taken back
+- Hard: On a phone you scroll past the letter to reach the button; It needs somebody who sent it
 - Verdict: ship

@@ -34,7 +34,7 @@ Rebuild it with the product's own components.
 - The main action is not repeated in the menu.
 - Buttons and dots are always visible. Hover only tints the row.
 - Rows do not move after an action, even if they would now sort elsewhere.
-- After an action that changes the row, the button says Done and ignores presses for 2 seconds. A double click cannot start the next action.
+- After an action that changes the row, the button says Done and ignores presses for 2 seconds. A double click counts once, also on Download PDF.
 - One menu serves the whole table and is filled for the row it opens from.
 - Near the bottom of the window the menu opens upwards.
 - Messages appear at the bottom left, away from the buttons.
@@ -86,9 +86,9 @@ Each row shows customer, status and amount on the left, a short button such as R
 
 ## Tested by agents, not by people
 
-- Feel: The fastest one for daily work. The button in each row tells what the invoice needs next.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 6.5 of 7
-- Easy: The usual action is one press, on a phone too; A double press does not start the next action: the button says Done for two seconds; The status changes in the row, so there is no doubt
-- Hard: Many Tab stops before the lower rows; Six outlined buttons in a column make the table busier
-- Still open: The smallest target on a phone measured 42 px, the size of the kit buttons.
+- Feel: The fastest for daily work: the bakery got its reminder with one press, and the message named it.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 7 of 7
+- Easy: One press for the usual action, on a phone too; Each button already says what the row needs next; A double press counts once
+- Hard: After two seconds the row does not show that a reminder went out, so it can be sent again; Two Tab stops per row before the lower rows are reached
+- Still open: A sent reminder leaves no trace in the row once the message is gone. In a product, show when the last one was sent.
 - Verdict: ship

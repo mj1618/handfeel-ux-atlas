@@ -53,13 +53,18 @@ const OFFLINE = 5, after = {}; // what an example turned into
 const AFTER = { back: { kind: 'good', title: 'You are back online.', text: 'Everything is saved.', close: 'Close' }, plan: { kind: 'good', title: 'Team plan chosen.', text: 'The first payment is on 31 December.', close: 'Close' }, retry: { kind: 'good', title: 'Email works again.', text: 'All 4 invoices were sent.', close: 'Close' } };
 const paint = (n) => note(n).replace('ui-alert--mode', 'note--mode');
 function draw() { $('#kinds').innerHTML = KINDS.map(([name, n], i) => `<li class="kind" data-i="${i}"><div class="kind__name"><h2>${name}</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-top="${i}" aria-label="Show at the top: ${name}">Show at the top</button></div>${paint(after[i] || n)}</li>`).join(''); }
-let live = null;
+let live = null, movedAt = 0;
+/* A double press opens a dialog once: for half a second the second press cannot close it or hit a button in it */
+let openedAt = 0; document.addEventListener('ui:open', () => { openedAt = performance.now(); }, true);
+for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => { if (e.detail && performance.now() - openedAt < 500 && e.target.closest?.('dialog')) { e.stopPropagation(); e.preventDefault(); } }, true);
 /* The page moves down once at its top. Further down, what you are reading stays where it is. */
 function top_(n) {
-  const slot = $('#slot'), before = slot.offsetHeight, y = scrollY; live = n; slot.innerHTML = n ? paint(n) : '';
+  const slot = $('#slot'), before = slot.offsetHeight, y = scrollY; live = n; movedAt = performance.now(); slot.innerHTML = n ? paint(n) : '';
   slot.classList.toggle('is-stuck', !!n && (['warn', 'bad', 'mode'].includes(n.kind) || (y > 0 && slot.classList.contains('is-stuck')))); if (y > before) scrollTo(0, y + slot.offsetHeight - before);
   if (n) ui.say(`${n.title} ${n.text}`);
 }
+/* The page has just moved: for half a second a second press cannot hit the banner that came under the pointer */
+for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => { if (e.detail && performance.now() - movedAt < 500 && e.target.closest('#slot')) { e.stopPropagation(); e.preventDefault(); } }, true);
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-top]'), b = e.target.closest('[data-act]'); if (t) { top_(KINDS[t.dataset.top][1]); return; } if (!b) return;
   const i = b.closest('.kind')?.dataset.i, act = b.dataset.act, put = (n) => { if (i === undefined) { top_(n); if (n) $('#slot .note').focus(); else $('#kinds button').focus({ preventScroll: true }); } else { after[i] = n; draw(); $(`.kind[data-i="${i}"] .note`).focus({ preventScroll: true }); } };

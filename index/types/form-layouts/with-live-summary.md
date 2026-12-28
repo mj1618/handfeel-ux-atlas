@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Orders, quotes and bookings, where people try answers until the outcome suits them
 - Avoid when: The answers have no visible result, or the result needs a slow calculation
 - Gains: Each answer shows at once what it costs and when it is ready; No separate step to check the order; People find a price that suits them by themselves
-- Costs: The rules for price and date must run in the page; Two things to look at. The summary has to stay calm; On a phone most of it is hidden in a sheet
+- Costs: The rules for price and date must run in the page; Two things to look at. The summary has to stay calm; On a phone most of it is hidden in a sheet; The date is worked out, so a day somebody asked for needs its own field
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/with-live-summary.html (add `?state=partial`, `?state=empty`, `?state=too-many`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/with-live-summary.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/with-live-summary-phone.jpg)
 
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - More than 60 pages gets its message at once, and the amounts that depend on it become dashes
 - Lines keep their order: type, pages, languages, support, extras as listed in the form, tax, total
 - After creating: a message with the total, and Undo
+- A new customer name typed and left without pressing the list is kept. When only one known name fits, that one is taken
 
 ## States
 

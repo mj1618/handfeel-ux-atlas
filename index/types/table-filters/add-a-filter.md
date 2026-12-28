@@ -4,12 +4,12 @@
 One Add filter button offers every field; each condition becomes a chip you can edit.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Records with ten or more fields, where each person uses a different two or three
 - Avoid when: People are new to the data and need to see what can be filtered, or everybody uses the same three filters
 - Gains: Takes the same small space for five fields or fifty; Says "is not" and "match any", which rows of dropdowns cannot; Typing a value ("retail") finds it without knowing its field
-- Costs: The possible filters are hidden behind a button; One step more for the first filter: field, then value; Three pressable parts and a cross in one small chip need care with fingers
+- Costs: The possible filters are hidden behind a button; The slowest for a first filter: add, field, value, done; Three pressable parts and a cross in one small chip need care with fingers
 - Seen in: Linear (each part of a filter can be pressed to change it, F opens the menu), Notion, Shopify order lists
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/add-a-filter.html (add `?state=several`, `?state=none`, `?state=any`, `?state=old-value`, `?state=no-match`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/add-a-filter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/add-a-filter-phone.jpg)
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - One chip per field. Adding a field that is in use opens its values, with the earlier choice ticked
 - Values inside one field widen (software or retail). Different fields narrow (software and 11 to 50 employees).
 - "Match all" is the start. "Match any" changes the join between chips for all of them. For brackets (this and either of those) use a rule builder instead
-- One and two values are written out, from three on "Software +2"
+- One and two values are written out, from three on "Software +2", and all but one as "not Lost"
 - The number beside a value is how many rows it would show with every other filter still on. The filter on its own field is left out of that sum, so ticking one industry does not turn the others to 0.
 - Values that are already chosen come first when the list opens. After that nothing moves while it is open, whatever is ticked.
 - Applies at once. Changing "is" to "is not" keeps the value
@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - F: open Add filter, anywhere outside a text field
-- Up, Down, Enter: choose a field or value
+- Up, Down, Enter: choose a field or value. Letters jump to a value in short lists
 - Tab: moves through the parts of each chip
 - Enter on a part: opens it
 - Backspace or Delete on any part of a chip: removes the chip
@@ -93,3 +93,12 @@ Chips wrap, 40 px high, with a 44 px cross. Add filter and every chip part open 
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md): All values are listed beside the results with counts; tick to narrow.
 - [Natural-language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md): Type what you want in plain words; it becomes filters you can see and correct.
 - [Sentence filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md): The filter is a readable sentence, and its underlined words are menus.
+
+## Tested by agents, not by people
+
+- Feel: Slow for the first filter, then exact. The only pressed option where "not the lost ones" is said in so many words.
+- Reached 10 of 10 goals, 6 presses on average, ease 5.3 of 7
+- Easy: "is not" sits on the chip where one looks for it; Same steps at both widths; Removing one filter is a single press
+- Hard: Four presses for each filter; Nothing shows which fields exist until Add filter is pressed
+- Still open: Minor: the "is" part of a chip is 27 px wide and 38 px high on a phone.
+- Verdict: ship

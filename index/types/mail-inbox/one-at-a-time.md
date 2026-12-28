@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Clearing 5 to 30 new messages in one go, as a mode started from an ordinary inbox.
 - Avoid when: People look for a certain message, or urgent ones must be picked out first.
 - Gains: No choosing what to open next; You see how much is left, and when you are finished; Large buttons in one place, good for a thumb
-- Costs: No overview: the urgent one was seventh, with nothing to mark it; Taking one out of turn costs 2 extra presses; Needs an ordinary list beside it
+- Costs: No overview: the urgent one was seventh, with nothing to mark it; Taking one out of turn costs 2 extra presses; Mail you have read before is out of reach, except by search; Needs an ordinary list beside it
 - Seen in: HEY (Focus & Reply)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/one-at-a-time.html (add `?state=pile`, `?state=finished`, `?state=empty`, `?state=loading`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/one-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/one-at-a-time-phone.jpg)
@@ -26,19 +26,19 @@ Rebuild it with the product's own components.
 1. Opens on the first new message. People come first, longest wait first.
 2. Choose one of the four: the next message slides in.
 3. Reply opens a box in the place of the buttons. "Send and archive" goes on to the next.
-4. Automatic mail comes last in two piles ("5 notices and receipts"), with one decision for each pile.
+4. Automatic mail comes last in two piles ("5 notices and receipts"). One press decides a whole pile, or each message in it has its own archive button.
 5. The end says it is the end.
 
 ## Behaviour
 
-- Only new messages are in the queue. Its length is fixed at the start, so the number never grows while you work.
+- Only new messages are in the queue, so a newsletter you have read before does not come up. Its length is fixed at the start, so the number never grows while you work.
 - Presses are ignored for half a second after a change, so a double press cannot decide the next message unseen.
-- Undo brings the message back, with the text of a sent reply.
+- Undo brings the message back, with the text of a sent reply. Undo or Z again goes back one more, up to 20 steps.
 - Keep leaves the message in the inbox, marked read.
 - "See what is left" lets you take one out of turn. Nothing is skipped.
 - Later offers this afternoon 2 pm, tomorrow 8 am, Monday 8 am, or a day from a calendar.
 - Search looks through all folders. A result opens in a panel at the side, and closing it returns to the same message in the queue.
-- One pile is one decision: "Archive 2" takes both newsletters. A single one can be read there, but not put away alone.
+- "Archive 2" takes both newsletters. Archive one alone and the title and the button count down.
 
 ## States
 
@@ -89,9 +89,9 @@ Its best form. Four buttons with icon and word along the bottom, under the thumb
 
 ## Tested by agents, not by people
 
-- Feel: Restful in order, awkward out of order. Good as a mode, not as the inbox.
-- Reached 10 of 10 goals, 3.4 presses on average, ease 4.1 of 7
-- Easy: The buttons never move, and a double press does not decide the next one; You see how many are left
-- Hard: The urgent message was seventh of eleven and nothing said so; Taking a certain message out of turn costs 2 extra presses each time; The advert could only go together with another newsletter
-- Still open: The queue goes by waiting time. Without due dates it cannot put the urgent one first; Newsletters in a pile cannot be archived one by one
+- Feel: Restful in order, slow for anything else. A mode, not an inbox.
+- Reached 8 of 10 goals, 5.8 presses on average, ease 3.7 of 7
+- Easy: In order, one press decides each message and the buttons never move; Undo walks back through the queue, message by message
+- Hard: Four presses to answer the colleague, because he was seventh and had to be fetched; Mail that was read before is not in the queue, so four of the six newsletters stayed
+- Still open: The queue goes by waiting time. Without due dates it cannot put the urgent one first; It cannot clear old mail; it needs a list beside it
 - Verdict: ship-with-caveats

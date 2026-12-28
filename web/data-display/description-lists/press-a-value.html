@@ -25,7 +25,7 @@ body { background: var(--surface); }
   .fact dt { padding-top: 8px; color: var(--text-muted); } .fact dd { margin: 0; min-width: 0; }
   /* The value and its field share one box, so opening it moves nothing */
   .val { display: flex; align-items: flex-start; gap: 8px; width: calc(100% + 12px); min-height: var(--h-lg); margin: 0 0 0 -12px; padding: 7px 11px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; overflow-wrap: anywhere; }
-  .val > span { flex: 0 1 auto; min-width: 0; } .val > .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  .val > span { flex: 0 1 auto; min-width: 0; } .val > .ui-badge { flex: none; } .val > .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
   button.val { cursor: text; } button.val:hover { background: var(--wash-1); } button.val:hover > .ui-icon { color: var(--text); }
   .val--fixed { padding-right: 0; }
   .field { margin-left: -12px; } .field .ui-textarea { min-height: 128px; field-sizing: content; line-height: 20px; }
@@ -121,7 +121,7 @@ $('#foot').textContent = canEdit ? (matchMedia('(pointer: coarse)').matches ? 'T
 /* Resting: the value is a button with a pencil that is always there */
 function rest(c, trouble = '') {
   const { f, dd } = c; c.open = false; const fixed = FIXED[f.id] || !canEdit, text = read(f) || (fixed ? 'Not set' : `Add ${f.label.toLowerCase()}`);
-  dd.innerHTML = (fixed ? `<div class="val val--fixed"><span class="${f.value ? '' : 'none'}">${esc(text)}</span></div>` : `<button type="button" class="val" aria-labelledby="change k-${f.id} v-${f.id}"${trouble ? ` aria-describedby="e-${f.id}"` : ''}><span id="v-${f.id}" class="${f.value ? '' : 'none'}">${esc(text)}</span>${icon(f.value ? 'edit' : 'plus', 'sm')}</button>`) + (trouble ? `<p class="ui-error" id="e-${f.id}">${icon('alert', 'sm')}<span>${esc(trouble)}</span></p>` : '');
+  dd.innerHTML = (fixed ? `<div class="val val--fixed"><span class="${f.value ? '' : 'none'}">${esc(text)}</span></div>` : `<button type="button" class="val" aria-labelledby="change k-${f.id} v-${f.id}"${trouble ? ` aria-describedby="e-${f.id}"` : ''}><span id="v-${f.id}" class="${f.value ? '' : 'none'}">${esc(text)}</span>${soon(f)}${icon(f.value ? 'edit' : 'plus', 'sm')}</button>`) + (trouble ? `<p class="ui-error" id="e-${f.id}">${icon('alert', 'sm')}<span>${esc(trouble)}</span></p>` : '');
   if (FIXED[f.id] && canEdit) c.side.innerHTML = `<span>${FIXED[f.id]}</span>`;
 }
 const status = (c, html, bad) => { c.side.className = `side${bad ? ' is-bad' : ''}`; c.side.innerHTML = html; };

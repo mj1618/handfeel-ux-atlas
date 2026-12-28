@@ -43,7 +43,9 @@ Rebuild it with the product's own components.
 - You can be in more than one, so a request does not close the other rows
 - A new name that shares two words with a team that is here shows that team while typing. It warns, it does not stop
 - The address has an account: the same code signs in. The list shows the workspaces the person is in, with Open, and a new one stays possible
-- Coming back or reloading while the code is on its way opens the code page again with the same address. The mailbox is where people go
+- A reload stays where it was: on the code page with the same address, or on the list with the requests that were sent. The mailbox is where people go in between
+- Back in the browser goes one page back: from a team to the list, from the list to the email. It skips the code, which was used
+- An address with a typo fails at the code page, because no message comes. Use another address leads back with the old one selected
 
 ## States
 
@@ -92,8 +94,8 @@ One column. The button for a new workspace goes under its text too. Buttons go u
 
 ## Tested by agents, not by people
 
-- Feel: The code is a detour, then the list answers the question most sign-ups never ask: is my team here?
-- Reached 10 of 10 goals, 3.3 presses on average, ease 6.2 of 7
-- Easy: Accept, Join and Ask to join say how you get in; One code covers both new and returning people; A new name that looks like an existing team is flagged
-- Hard: Nothing is shown before the code arrives; On a phone the new workspace button is below the fold with three teams
+- Feel: The code slows you down for a moment. Then the list answers what other sign-ups never ask: is my team here?
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6.6 of 7
+- Easy: Accept, Join and Ask to join say how you get in; New and returning people do the same thing; A new name that resembles an existing team is pointed out
+- Hard: Nothing to see until the code has arrived; On a phone the button for a new workspace is below three teams
 - Verdict: ship

@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Accounts, workspaces and large archives that belong to several people.
 - Avoid when: People need it gone now, for privacy or cost, or the list would fill with things in waiting.
 - Gains: Catches the mistakes that only a colleague notices; Time to take a copy; A date gives everybody the same expectation
-- Costs: Somebody must run it: reminders, a switched-off state, an erasure that happens on time; The thing lingers in lists for weeks; Needs a separate way for requests to erase at once; One at a time, and with two notices a phone shows little of the list below
+- Costs: Somebody must run it: reminders, a switched-off state, an erasure that happens on time; The thing lingers in lists for weeks; Needs a separate way for requests to erase at once; Deleted one at a time, and on a phone the notices take the top third of the screen or more
 - Seen in: GitLab marks a deleted project as pending, makes it read-only and erases it after 30 days, Notion holds deleted pages for a further period before they are gone, Google Workspace can bring back a deleted user for 20 days
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/wait-then-gone.html (add `?state=several`, `?state=last-day`, `?state=cancelled`, `?state=final`, `?state=asking`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/wait-then-gone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/wait-then-gone-phone.jpg)
@@ -17,10 +17,10 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. A window with the day: a choice of 7, 14, 30 or 90 days, and beside it the date it comes to
-2. A plan in three ruled rows: Today, the reminder, the last day, each with what happens
+2. A plan in three ruled rows: Today with the number of members who are told, the reminder, the last day
 3. Footer: Keep the project, then a red button with the date: Erase on 27 January
 4. Afterwards a notice above the list, on every page of the project: the name and the day in bold, what holds until then, Email me a copy and Keep the project
-5. In the list the row is grey, with "Goes on 27 January" in place of its due date and a return arrow in place of the bin
+5. In the list the row is grey, with "Deletes on 27 January" in place of its due date and a return arrow in place of the bin
 
 ## Flow
 
@@ -36,17 +36,17 @@ Rebuild it with the product's own components.
 - Erased at 9:00 am, a working hour, never at midnight.
 - Who started it does not matter: everybody who can see the project can keep it.
 - Always write the day of the week and the date, and the number of days second. "Soon" is not a date.
-- Deleted one at a time. Each has its own notice, the nearest day first.
+- Deleted one at a time. One or two waiting projects have a notice each. From three on, one notice lists them, the nearest day first, each with its date, a copy button and Keep.
 - The answers ignore presses in the first 400 ms after a notice appears or changes, so the second half of a double-click on Keep the project neither closes the news nor presses the bin that came back in the row.
 - The news "Mobile app stays" takes the exact place of its notice, so nothing below moves. It stays until it is closed or something else is deleted.
-- Keeping it changes nothing inside. Guests were told the meeting is off, so invite them again.
+- Keeping it changes nothing inside. Guests were told the meeting is cancelled, so invite them again.
 - If the start fails nothing has changed, and the window says so.
 - A project that belongs to somebody else has a lock where the others have a bin. Pressing it says who can delete it ("Only Head office can delete this project. They share it with 14 teams.").
 
 ## States
 
 - Scheduled: quiet notice with the day, "It is read-only until then."
-- Several: one notice each, nearest first
+- Several: one notice with a line for each, nearest first
 - Last day: amber, "tomorrow", with the hour
 - Cancelled: "Mobile app stays", open again
 - Final: erased as planned, cannot be brought back
@@ -94,9 +94,8 @@ The window is a sheet from the bottom. The notice stands first on the page, its 
 
 ## Tested by agents, not by people
 
-- Feel: Relaxed. A date and one button make it easy to change your mind, or for a colleague to.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 5.7 of 7
-- Easy: The date is on the button, in the notice and in the row; Keep the project works from the notice and from the row; The plan says what happens today, on the reminder day and on the last day
-- Hard: Notices pile up when several wait at the same time; The project stays in the list until the date
-- Still open: From about three waiting projects on, one notice that lists them all would be better than one each
-- Verdict: ship-with-caveats
+- Feel: Unhurried. The date is everywhere and one press stops it.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.2 of 7
+- Easy: The button itself holds the date; It can be stopped from the notice and from the row; Three or more waiting projects share one notice
+- Hard: The project stays in the list until the date; On a phone the notices take the top third of the screen or more
+- Verdict: ship

@@ -87,7 +87,7 @@ The month takes the full width with 48 px days and 11 px words. The panel sticks
 ## Tested by agents, not by people
 
 - Feel: You see what is possible before you press, and a no comes with the nearest yes.
-- Reached 7 of 7 goals, 3.6 presses on average, ease 6.7 of 7
-- Easy: Boxes mark the possible days without relying on colour; A full day offers the nearest days that work
-- Hard: Peak replaces the number of seats left in the day itself; No way to type a date
+- Reached 10 of 10 goals, 2.3 presses on average, ease 6.8 of 7
+- Easy: A day with too few seats offered the nearest that work; A month that is shut says why and jumps to the first open day; Undo stands where the answer came
+- Hard: Peak replaces the number of seats left in the day itself; No way to type a date; It is the largest option by far
 - Verdict: ship

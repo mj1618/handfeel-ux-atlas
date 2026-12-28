@@ -87,8 +87,8 @@ A sheet of half the screen from the bottom, with Done at the top. The table abov
 
 ## Tested by agents, not by people
 
-- Feel: Satisfying: every tick changes the table beside it, and the count on the button remembers what was changed.
-- Reached 10 of 10 goals, 1.9 presses on average, ease 6.1 of 7
-- Easy: Four changes with one opening; The title says 2 of 6, so a filter is not mistaken for lost rows; Reset view brings everything back in one press
-- Hard: On a phone half of the table is covered, and the filter is found only after a swipe
+- Feel: Each tick changes the table at once, and the number on the button keeps count.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.7 of 7
+- Easy: Several changes with one opening; 2 of 6 in the title explains where the other rows went; Reset view undoes everything in one press
+- Hard: On a phone the filter and Reset view are found only after a swipe
 - Verdict: ship

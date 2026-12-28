@@ -58,6 +58,7 @@
   .grp:last-child { border: 0; margin: 0; }
   .grp h2 { margin: 0 0 4px; font-size: var(--fs-14); line-height: 24px; font-weight: var(--fw-strong); }
   .grp dl { margin: 0; }
+  .grp__h { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: 4px; } .grp__h h2 { margin: 0; outline: 0; }
   .fact { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; }
   .fact dt { padding: 6px 0; color: var(--text-muted); }
   .fact dd { margin: 0; min-width: 0; }
@@ -204,7 +205,7 @@
     answer: (b) => ui.open('d-answer', b), print: () => window.print(),
     call: () => toast(`${who(job.contact)}, ${job.phone}`, { kind: 'info', action: 'Copy number', onAction: () => navigator.clipboard?.writeText(job.phone).catch(() => {}) }),
     write: () => change((j) => { j.told = true; tell('out', 'Told Tomas the laptop can be picked up.'); }, 'Message sent to Tomas', '#next h2', false),
-    order: () => change((j) => { j.card = true; if (j.step === 'agreed') j.step = 'ordered'; tell('note', 'Ordered one memory module. Expected Wed 18 March.'); }, 'Memory module ordered, expected Wed 18 March'),
+    order: (b) => change((j) => { j.card = true; if (j.step === 'agreed') j.step = 'ordered'; tell('note', 'Ordered one memory module. Expected Wed 18 March.'); }, 'Memory module ordered, expected Wed 18 March', b?.dataset?.then ?? '#next h2'),
     archive: () => change((j) => { j.archived = true; }, 'Job archived', 'h1'), restore: () => change((j) => { j.archived = false; }, 'Job is back', 'h1'),
     copy: () => { navigator.clipboard?.writeText(location.href).catch(() => {}); toast('Link copied'); }
   };
@@ -221,6 +222,9 @@
     return `<article class="ev ev--${e.kind}${small ? ' ev--small' : ''}${e.t === 'just now' && e === job.story[0] ? ' is-new' : ''}">${small ? icon(ICONS[e.kind]) : face(e.by)}<div class="ev__h">${head}</div><time>${when}</time>${small ? '' : `<div class="ev__b">${text}</div>`}${e.shots ? `<div class="ev__b shots">${e.shots.map(shot).join('')}</div>` : ''}</article>`;
   }
 
+  /* the one part that is missing */
+  const moduleAt = () => job.card ? 'One here, one due Wed 18 March' : job.step === 'refused' ? 'One here, no more needed' : 'One here, one to order', canOrder = () => !job.card && !job.archived && job.step !== 'refused';
+
   /* ---- this option ---- */
   let editing = null, failed = false, said = null, office = true, showing = 'all', fresh = false;
   const SHELVES = ['Bay 1, bench', 'Bay 2, shelf A', 'Bay 3, shelf A', 'Bay 3, shelf B', 'Test room', 'Van'];
@@ -236,6 +240,10 @@
       ['price', 'Price', () => priceText()],
       ['paid', 'Paid', () => `<span class="ui-num">${money(job.paid)}</span>`],
       ['owed', 'Balance due', () => owedText()]] : null],
+    ['Parts', fresh ? [] : [
+      ['module', 'Memory module', () => moduleAt()],
+      ['cable', 'Fan cable', () => 'In stock'],
+      ['f7', 'F7 key', () => 'In stock']]],
     ['The laptop', [
       ['serial', 'Serial number', () => h(job.serial), 'text'],
       ['warranty', 'Warranty', () => h(job.warranty)],
@@ -245,7 +253,7 @@
       ['phone', 'Phone', () => `<a class="ui-link" href="tel:${job.phone.replaceAll(' ', '')}">${h(job.phone)}</a>`],
       ['email', 'Email', () => `<a class="ui-link" href="mailto:${h(job.email)}">${h(job.email)}</a>`]]]];
   const NAMES = { wanted: 'Due back', carer: 'Assigned to', shelf: 'Location', serial: 'Serial number', condition: 'Condition' };
-  const FIRST = ['wanted', 'carer', 'shelf', 'price'];
+  const FIRST = ['wanted', 'carer', 'shelf', 'owed'];
   const asText = (k, v) => k === 'wanted' ? day(v) : k === 'carer' ? (v ? who(v) : 'nobody') : v || 'nothing';
 
   function editor(k, kind) {
@@ -256,26 +264,28 @@
     return `<div class="fact__edit" data-edit="${k}" data-kind="${kind}">${box}${failed ? `<p class="ui-error" role="alert">${icon('alert', 'sm')}<span>Not saved: there is no connection. What you typed is still here.</span></p>` : ''}${kind === 'person' || kind === 'shelf' ? '' : `<div class="ui-row"><button class="ui-btn ui-btn--sm ui-btn--primary" data-save>${failed ? 'Try again' : 'Save'}</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-cancel>Cancel</button></div>`}</div>`;
   }
   function drawFacts() {
-    const groups = FACTS();
-    $('#facts').innerHTML = groups.map(([name, rows]) => `<section class="grp"${rows?.some(([k]) => FIRST.includes(k)) ? '' : ' data-rest'}><h2>${name}</h2>${rows ? `<dl>${rows.map(([k, l, show, kind]) => `<div class="fact"${FIRST.includes(k) ? '' : ' data-rest'}><dt>${l}</dt><dd>${editing === k ? editor(k, kind) : kind && !job.archived ? `<button class="fact__v" data-fact="${k}" aria-label="${l}: ${h(asText(k, job[k]))}. Change"><span>${show()}</span>${icon('edit', 'sm')}</button>` : `<div class="fact__v"><span>${show()}</span></div>`}${said?.k === k ? `<div class="fact__said" role="status">${icon('check')}Saved<button class="ui-btn ui-btn--link ui-btn--sm" data-undo>Undo</button></div>` : ''}</dd></div>`).join('')}</dl>` : `<p class="ui-muted">Only the office sees prices. Ask Ottilie if you need one.</p>`}</section>`).join('')
+    const groups = FACTS(), box = $('[data-edit]'), typed = box?.dataset.edit === editing ? $('input, select, textarea', box).value : null; /* a redraw keeps what is being typed */
+    $('#facts').innerHTML = groups.map(([name, rows]) => `<section class="grp"${rows?.some(([k]) => FIRST.includes(k)) ? '' : ' data-rest'}>${name === 'Parts' ? `<div class="grp__h"><h2 id="parts-t" tabindex="-1">Parts</h2>${canOrder() && !fresh ? '<button class="ui-btn ui-btn--sm" data-do="order" data-then="#parts-t">Order the module</button>' : ''}</div>${fresh ? '<p class="ui-muted">Listed here once the fault is found.</p>' : ''}` : `<h2>${name}</h2>`}${rows ? `<dl>${rows.map(([k, l, show, kind]) => `<div class="fact"${FIRST.includes(k) ? '' : ' data-rest'}><dt>${l}</dt><dd>${editing === k ? editor(k, kind) : kind && !job.archived ? `<button class="fact__v" data-fact="${k}" aria-label="${l}: ${h(asText(k, job[k]))}. Change"><span>${show()}</span>${icon('edit', 'sm')}</button>` : `<div class="fact__v"><span>${show()}</span></div>`}${said?.k === k ? `<div class="fact__said" role="status">${icon('check')}Saved<button class="ui-btn ui-btn--link ui-btn--sm" data-undo>Undo</button></div>` : ''}</dd></div>`).join('')}</dl>` : `<p class="ui-muted">Only the office sees prices. Ask Ottilie if you need one.</p>`}</section>`).join('')
       + (fresh ? '' : `<section class="grp" data-rest><h2>Repaired before</h2><a class="was" href="#"><span>Screen replaced</span><span class="ui-muted">October 2024</span></a><a class="was" href="#"><span>New charger</span><span class="ui-muted">June 2022</span></a><a class="was" href="#"><span class="ui-link">All 412 jobs for Hartwell</span></a></section>`)
       + `<button class="ui-btn ui-btn--ghost ui-btn--block all" id="all" aria-expanded="${$('#facts').classList.contains('is-all')}">${$('#facts').classList.contains('is-all') ? 'Fewer details' : 'All details'}</button>`;
+    if (typed !== null) $('[data-edit] :is(input, select, textarea)').value = typed;
   }
   function save(k, v) {
     if (v === job[k]) { editing = null; drawFacts(); return back(k); }
     if (failed === 'always') return;
-    const was = job[k]; failed = false; job[k] = v; editing = null; said = { k, was };
-    tell('change', `changed ${NAMES[k]} from ${asText(k, was)} to ${asText(k, v)}`); render(); back(k);
-    clearTimeout(save.t); save.t = setTimeout(() => { if (said?.k === k && !$('.fact__said:is(:hover, :focus-within)')) { said = null; const had = document.activeElement?.dataset?.fact; drawFacts(); if (had) back(had); } }, 7000);
+    const was = job[k]; failed = false; job[k] = v; editing = null;
+    tell('change', `changed ${NAMES[k]} from ${asText(k, was)} to ${asText(k, v)}`); said = { k, was, entry: job.story[0] }; render(); back(k);
+    clearTimeout(save.t); save.t = setTimeout(() => { if (said?.k === k && !$('.fact__said:is(:hover, :focus-within)')) { said = null; $('.fact__said')?.remove(); } }, 7000);
   }
   const back = (k) => $(`[data-fact="${k}"]`)?.focus({ preventScroll: true });
-  function edit(k) { editing = k; said = null; failed = false; drawFacts(); const f = $('[data-edit] :is(input, select, textarea)'); f?.focus(); if (f?.tagName === 'INPUT') f.select(); else if (f?.tagName === 'TEXTAREA') f.setSelectionRange(f.value.length, f.value.length); }
+  /* going to another detail saves the one that is open; a day nobody can read keeps it open */
+  function edit(k) { const box = $('[data-edit]'); if (box && editing !== k && read(box) !== job[editing]) { const was = editing; commit(box); if (editing === was) return; } editing = k; if (said?.k === k) said = null; failed = false; drawFacts(); const f = $('[data-edit] :is(input, select, textarea)'); f?.focus(); if (f?.tagName === 'INPUT') f.select(); else if (f?.tagName === 'TEXTAREA') f.setSelectionRange(f.value.length, f.value.length); }
   const read = (box) => { const f = $('input, select, textarea', box); if (box.dataset.kind === 'date') { const d = ui.date.parse(f.value.trim().replace(/^[a-z]+\.?,?\s+(?=\d)/i, '')); return d ? ui.date.iso(d) : null; } return f.value.trim(); };
   function commit(box) { const v = read(box); if (v === null) { $('input', box).setAttribute('aria-invalid', 'true'); if (!$('.ui-error', box)) $('.ui-control', box).insertAdjacentHTML('afterend', `<p class="ui-error" role="alert">${icon('alert', 'sm')}<span>Write a day, such as 27 Mar</span></p>`); return; } save(box.dataset.edit, v); }
   $('#facts').addEventListener('click', (e) => {
     const f = e.target.closest('[data-fact]'), box = e.target.closest('[data-edit]');
     if (f) edit(f.dataset.fact); else if (e.target.closest('[data-save]')) { failed = false; commit(box); } else if (e.target.closest('[data-cancel]')) { const k = editing; editing = null; failed = false; drawFacts(); back(k); }
-    else if (e.target.closest('[data-undo]')) { const { k, was } = said; job[k] = was; job.story.shift(); said = null; render(); back(k); ui.say('Undone'); }
+    else if (e.target.closest('[data-undo]')) { const { k, was, entry: line } = said; job[k] = was; job.story = job.story.filter((x) => x !== line); said = null; render(); back(k); ui.say('Undone'); }
     else if (e.target.closest('#all')) { $('#facts').classList.toggle('is-all'); drawFacts(); $('#all').focus({ preventScroll: true }); }
   });
   $('#facts').addEventListener('keydown', (e) => { const box = e.target.closest('[data-edit]'); if (!box || e.target.closest('button')) return;

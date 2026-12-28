@@ -21,24 +21,29 @@ Rebuild it with the product's own components. Not tested yet.
 3. Below them a quiet button that names what else there is: "Type, dates, price and more"
 4. Foot: a tick box "Create another after this" at the left, "Create project" at the right
 5. The full page: the same two fields first, then type, owner, due, price and note
+6. In the head of the window, beside the title, one line when there is something to say: "P-1064 created, Add details" or "Kept from before, Start again"
 
 ## Flow
 
 1. Press New project, or the N key. The cursor stands in the project name
 2. Type a name, choose a customer, press Enter. The window closes
 3. The project is the first row of the list and tinted for a few seconds. A message says "P-1064 created" and offers "Add details"
-4. With "Create another" ticked, the window stays: a line says what was created, the name is empty, the customer is kept, the cursor is back in the name
+4. With "Create another" ticked, the window stays: a line beside its title says what was created, the name is empty, the customer is kept, the cursor is back in the name
 5. Or press "Type, dates, price and more": the window becomes the full page with what was typed, and the cursor stands in the first empty field
 
 ## Behaviour
 
 - Only the name and the customer are needed, in the window and on the full page
 - A project without a due date shows "Add details" in that column of the list. It opens the full page of that project
-- Closing the window keeps what was typed. The next time it says "Kept from before" and offers "Start again"
+- Closing the window keeps what was typed and says so: "What you typed is kept", with "Open it". The next time the window says "Kept from before" and offers "Start again"
 - Creating clears the window, so a finished project never comes back as a draft
 - The tick box keeps its setting while the page is open
-- Cancel on the full page goes back to the list and offers to bring the project back
+- Cancel on the full page goes back to the list and offers to bring back what was typed, for a new project and for a change
 - The full page has its own address, so it can be opened in a tab or sent to somebody
+- A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
+- A new customer name typed and left without pressing the list is kept. When only one known name fits, that one is taken
+- The name of a project in the list opens its full form
+- The window keeps its height when the line in its head comes or goes, so a second press on Create never lands beside the button
 
 ## States
 

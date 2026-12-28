@@ -16,7 +16,7 @@
   .one { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); align-items: start; } .one > :first-child { width: 100%; aspect-ratio: 1; border-radius: var(--r-lg); object-fit: cover; }
   .one h1 { margin: 0 0 var(--sp-2); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; text-wrap: balance; } .one .price { margin: 0 0 var(--sp-5); font-size: var(--fs-20); } .back { justify-self: start; margin-left: -10px; }
   @media (max-width: 640px) { .one { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .one > :first-child { aspect-ratio: 5 / 4; } }
-  html { scroll-padding-top: 76px; } @media (max-width: 640px) { html { scroll-padding-top: 124px; } }
+  html { scroll-padding-top: 112px; } @media (max-width: 640px) { html { scroll-padding-top: 124px; } }
   .bar { position: sticky; top: 0; z-index: 3; margin: 0 calc(-1 * var(--sp-8)); padding: var(--sp-3) var(--sp-8); background: var(--bg); } .bar.is-stuck { box-shadow: 0 1px 0 var(--line); }
   .bar .ui-select { width: 168px; } .bar .ui-control { width: 240px; } .ui-segment > button { min-width: 84px; }
   @media (max-width: 860px) { .bar { margin-inline: -16px; padding-inline: 16px; } #all { padding-inline: 16px; } }
@@ -30,7 +30,8 @@
   .card .name { padding: var(--sp-3) var(--sp-4) 0; }
   .facts { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sp-3); margin: 0; padding: 4px var(--sp-4) var(--sp-4); font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .facts > b { color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-regular); }
   /* ... and as rows, with the facts a card has no room for */
-  .rows tr { position: relative; } .rows thead th { white-space: nowrap; } .rows td { height: 60px; } .rows .thumb { width: 44px; height: 44px; border-radius: var(--r-md); object-fit: cover; display: block; } .rows .nopic > span { display: none; }
+  .rows tr { position: relative; } .rows thead th { white-space: nowrap; }
+  @media (min-width: 641px) { .rows thead th { position: sticky; top: 60px; z-index: 2; background: var(--surface); border-bottom: 0; box-shadow: inset 0 -1px var(--line-press); } .rows thead th:first-child { border-top-left-radius: var(--r-lg); } .rows thead th:last-child { border-top-right-radius: var(--r-lg); } } .rows td { height: 60px; } .rows .thumb { width: 44px; height: 44px; border-radius: var(--r-md); object-fit: cover; display: block; } .rows .nopic > span { display: none; }
   .rows .is-thumb { width: 60px; padding-right: 0; } .rows td:not(.is-num, .is-thumb) { min-width: 0; } .rows tr:has(a:focus-visible) { outline-offset: -2px; } .rows .small { display: none; }
   .was-open { background: var(--wash-accent) !important; }
   @media (max-width: 640px) {
@@ -47,7 +48,7 @@
   <div class="ui-toolbar bar" id="bar">
     <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear search"><i data-ui-icon="x sm"></i></button></div>
     <span class="ui-select"><select id="cat" aria-label="Category"><option value="">All categories</option><option>Kitchen</option><option>Decor</option><option>Lighting</option><option>Furniture</option><option>Textiles</option></select></span>
-    <span class="ui-select"><select id="sort" aria-label="Order"><option value="id">Newest first</option><option value="sold">Best selling first</option><option value="stock">Lowest stock first</option><option value="price">Lowest price first</option><option value="name">Name, A to Z</option></select></span>
+    <span class="ui-select"><select id="sort" aria-label="Order"><option value="id">Newest first</option><option value="sold">Best selling first</option><option value="stock">Lowest stock first</option><option value="price">Lowest price first</option><option value="price-down">Highest price first</option><option value="name">Name, A to Z</option><option value="name-down" hidden>Name, Z to A</option><option value="stock-down" hidden>Highest stock first</option><option value="sold-up" hidden>Slowest selling first</option></select></span>
     <div class="ui-toolbar__end"><span class="ui-segment" id="view" role="group" aria-label="Show as"><button type="button" aria-pressed="false" data-value="grid"><i data-ui-icon="grid sm"></i><span>Grid</span></button><button type="button" aria-pressed="true" data-value="list"><i data-ui-icon="list sm"></i><span>List</span></button></span></div>
   </div>
   <div id="body"></div>
@@ -134,8 +135,11 @@
   if (/filtered/.test(ui.state)) { $('#q').value = 'mug'; $('#cat').value = 'Kitchen'; } if (ui.state === 'no-match') { $('#q').value = 'sofa'; $('#cat').value = 'Furniture'; }
   $('[data-ui-clear]').hidden = !$('#q').value;
 
-  const q = () => $('#q').value.trim(), UP = { price: 1, stock: 1 };
-  const found = () => { const k = $('#sort').value, c = $('#cat').value; return P.filter((p) => (!c || p.category === c) && ui.matches(p.name, q())).sort((a, b) => k === 'name' ? a.name.localeCompare(b.name) : k === 'id' ? a.id - b.id : (a[k] - b[k]) * (UP[k] || -1) || a.id - b.id); };
+  const q = () => $('#q').value.trim(), UP = { price: 1, stock: 1, 'sold-up': 1 };
+  /* The order lives in one place; a heading of the list sets the same menu. First press: the way people usually want it */
+  const HEAD = { name: ['name', 'name-down', 'ascending'], stock: ['stock', 'stock-down', 'ascending'], sold: ['sold', 'sold-up', 'descending'], price: ['price', 'price-down', 'ascending'] };
+  const head = (k, text, cls) => { const now = HEAD[k].indexOf($('#sort').value), way = HEAD[k][2], other = way === 'ascending' ? 'descending' : 'ascending'; return `<th class="${cls}" aria-sort="${now < 0 ? 'none' : now ? other : way}"><button type="button" class="ui-sort" data-head="${k}">${text}${ui.icon('arrow-down')}</button></th>`; };
+  const found = () => { const way = $('#sort').value, k = way.split('-')[0], c = $('#cat').value; return P.filter((p) => (!c || p.category === c) && ui.matches(p.name, q())).sort((a, b) => k === 'name' ? a.name.localeCompare(b.name) * (way === k ? 1 : -1) : k === 'id' ? a.id - b.id : (a[k] - b[k]) * (UP[way] || -1) || a.id - b.id); };
   const mine = (p) => `data-id="${p.id}"${p.id === lastOpen ? ' class="@ was-open"' : ' class="@"'}`;
   const link = (p) => `<a class="name" href="#product-${p.id}">${ui.mark(p.name, q())}</a>`;
   const card = (p) => `<li ${mine(p).replace('@', 'card')}>${picture(p, 'pic')}${link(p)}<p class="facts"><b>${money(p.price)}</b>${stockOf(p)}</p></li>`;
@@ -146,21 +150,25 @@
     $$('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view));
     $('#body').innerHTML = !n ? `<div class="ui-card ui-empty"><h3>No products match${q() ? ` “${ui.escape(q())}”` : ''}${$('#cat').value ? ` in ${$('#cat').value}` : ''}</h3><p>Check the spelling, or look in all categories.</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Clear search and category</button></div></div>`
       : view === 'grid' ? `<ul class="grid" role="list" aria-label="Products">${list.map(card).join('')}</ul>`
-      : `<div class="ui-card"><table class="ui-table rows"><caption class="ui-sr">Products</caption><thead><tr><th class="is-thumb"><span class="ui-sr">Picture</span></th><th>Product</th><th>Category</th><th class="is-num">Stock</th><th class="is-num">Sold in 30 days</th><th class="is-num">Price</th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></div>`;
+      : `<div class="ui-card"><table class="ui-table rows"><caption class="ui-sr">Products</caption><thead><tr><th class="is-thumb"><span class="ui-sr">Picture</span></th>${head('name', 'Product', '')}<th>Category</th>${head('stock', 'Stock', 'is-num')}${head('sold', 'Sold in 30 days', 'is-num')}${head('price', 'Price', 'is-num')}</tr></thead><tbody>${list.map(row).join('')}</tbody></table></div>`;
   }
   /* The first product fully in view keeps its height on the screen when the view changes */
   function change(next) {
     if (next === view) return;
-    const under = $('#bar').getBoundingClientRect().bottom, all = $$('[data-id]');
+    const under = Math.max($('#bar').getBoundingClientRect().bottom, $('.rows th')?.getBoundingClientRect().bottom || 0), all = $$('[data-id]');
     const first = scrollY > 8 && (all.find((x) => x.getBoundingClientRect().top >= under - 24) || all.at(-1)), id = first && first.dataset.id;
     view = next; store.set(view); draw();
-    if (id) { const el = $(`[data-id="${id}"]`), bar = $('#bar').getBoundingClientRect().height; scrollTo(0, scrollY + el.getBoundingClientRect().top - bar - 12); }
+    if (id) { const el = $(`[data-id="${id}"]`), bar = $('#bar').getBoundingClientRect().height + (innerWidth > 640 && $('.rows th')?.offsetHeight || 0); scrollTo(0, scrollY + el.getBoundingClientRect().top - bar - (view === 'grid' ? 12 : 0)); }
     ui.say(view === 'grid' ? 'Shown as a grid' : 'Shown as a list');
   }
   $('#view').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) change(b.dataset.value); });
   let typing; $('#q').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { scrollTo(0, 0); draw(); }, 120); });
   $('#cat').onchange = $('#sort').onchange = () => { scrollTo(0, 0); draw(); };
-  $('#body').addEventListener('click', (e) => { if (e.target.closest('#clear')) { $('#q').value = $('#cat').value = ''; $('[data-ui-clear]').hidden = true; draw(); $('#q').focus(); } });
+  $('#body').addEventListener('click', (e) => {
+    const h = e.target.closest('[data-head]')?.dataset.head;
+    if (h) { $('#sort').value = HEAD[h][$('#sort').value === HEAD[h][0] ? 1 : 0]; draw(); scrollTo(0, 0); $(`[data-head="${h}"]`).focus({ preventScroll: true }); ui.say($('#sort').selectedOptions[0].text); }
+    if (e.target.closest('#clear')) { $('#q').value = $('#cat').value = ''; $('[data-ui-clear]').hidden = true; draw(); $('#q').focus(); }
+  });
   addEventListener('scroll', () => $('#bar').classList.toggle('is-stuck', scrollY > 60), { passive: true });
   window.onReturn = (id) => { lastOpen = id; const y = scrollY; draw(); scrollTo(0, y); };
   draw();
